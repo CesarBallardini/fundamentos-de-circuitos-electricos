@@ -1,0 +1,57 @@
+# Fundamentos de circuitos eléctricos
+
+[![sitio](https://img.shields.io/website?url=https%3A%2F%2Fcesarballardini.github.io%2Ffundamentos-de-circuitos-electricos%2F&label=sitio&up_message=en%20l%C3%ADnea&down_message=ca%C3%ADdo)](https://cesarballardini.github.io/fundamentos-de-circuitos-electricos/)
+[![build](https://github.com/CesarBallardini/fundamentos-de-circuitos-electricos/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/CesarBallardini/fundamentos-de-circuitos-electricos/actions/workflows/build.yml?query=branch%3Amain)
+[![test](https://github.com/CesarBallardini/fundamentos-de-circuitos-electricos/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/CesarBallardini/fundamentos-de-circuitos-electricos/actions/workflows/test.yml?query=branch%3Amain)
+[![check](https://github.com/CesarBallardini/fundamentos-de-circuitos-electricos/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/CesarBallardini/fundamentos-de-circuitos-electricos/actions/workflows/check.yml?query=branch%3Amain)
+[![Python 3.14](https://img.shields.io/badge/python-3.14-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://github.com/pre-commit/pre-commit)
+[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logoColor=white)](https://conventionalcommits.org)
+[![Material for MkDocs](https://img.shields.io/badge/Material%20for%20MkDocs-526CFE?logo=materialformkdocs&logoColor=white)](https://squidfunk.github.io/mkdocs-material/)
+
+Material de estudio previo al curso *Power Grid Topology Optimization*, sobre el libro de Alexander y Sadiku,
+*Fundamentos de circuitos eléctricos*, 3.ª edición en español.
+
+## Contenido
+
+- **Apuntes** (`docs/apuntes/`): los capítulos 1 a 19 y los apéndices A y B, con fórmulas en KaTeX y diagramas en
+  Mermaid. Cada errata del libro que se encontró está señalada.
+- **Diapositivas** (`slides/`): un mazo por capítulo en Quarto reveal.js, para teléfono, tableta y portátil, con notas
+  del presentador; también se exportan a `.pptx`.
+- **Respuestas** (`docs/respuestas/`): todos los problemas de fin de capítulo, pares e impares, resueltos en Python y
+  verificados con pruebas, muchas de ellas en ngspice.
+- **Ejercicios** (`docs/exercises/`): ejemplos de los capítulos 1, 2, 3 y 10 en SPICE, Python y Octave.
+- **Simulador**: ngspice compilado a WebAssembly corre los bloques `spice` dentro de las páginas del sitio.
+- **Libro** (`docs/libro/`): los capítulos convertidos a Markdown; se publican fuera de la navegación.
+
+El PDF del libro y sus páginas escaneadas no forman parte del repositorio.
+
+## Requisitos
+
+- [uv](https://docs.astral.sh/uv/), que instala Python 3.14 y las dependencias desde `uv.lock`.
+- Docker, para ngspice, Quarto y Playwright.
+- `make`.
+
+## Uso
+
+```sh
+make install       # entorno y hooks de git
+make docs-serve    # sitio con recarga en vivo en http://127.0.0.1:8000/
+make test          # pruebas de las herramientas, los ejercicios y las respuestas
+make slides-serve  # diapositivas con recarga en vivo en http://127.0.0.1:4200/
+make slides-check  # verifica las diapositivas en teléfono, tableta y portátil
+make slides-pptx   # un .pptx por capítulo en slides/_pptx
+make help          # todos los objetivos
+```
+
+El sitio se publica en GitHub Pages en cada push a `main`. Las diapositivas se generan localmente.
+
+## Guías de trabajo
+
+- `tools/APUNTES.md`: cómo se escriben los apuntes.
+- `tools/DIAPOSITIVAS.md`: cómo se arman y verifican los mazos.
+- `tools/REVISION.md`: cómo se revisa un capítulo contra el libro.
+- `tools/RESPUESTAS.md`: cómo se resuelven y prueban los problemas.
+- `tools/AGENTES.md`: el protocolo de progreso reanudable de los trabajos largos.
