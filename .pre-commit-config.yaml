@@ -28,6 +28,8 @@ repos:
       - id: trailing-whitespace
         # Dos espacios al final son un salto de línea en Markdown.
         args: [--markdown-linebreak-ext=md]
+        # En un parche, una línea de contexto vacía es un espacio solo: quitarlo impide aplicar el parche.
+        exclude: \.patch$
       - id: mixed-line-ending
       # El trabajo entra por una rama y un pull request. CI corre con SKIP=no-commit-to-branch.
       - id: no-commit-to-branch

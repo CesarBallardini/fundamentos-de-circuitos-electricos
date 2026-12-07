@@ -1115,4 +1115,3 @@ El capítulo no tiene problemas de mayor extensión.
 Los más cercanos a los temas de estos apuntes: el 15.2 (las transformadas de $\cos(\omega t + \theta)$ y $\text{sen}(\omega t + \theta)$, donde se puede comprobar la fila corregida de la tabla 15.2); el 15.24 a 15.26 (valores inicial y final; en los dos incisos del 15.26 hay polos en el semiplano derecho, un par complejo en $0.16 \pm j1.17$ en el a y uno real en $s = 2$ en el b, que invalidan el teorema del valor final); el 15.40 (un par complejo con el resultado escrito como coseno con fase, como el residuo complejo de la sección 15.4); el 15.47 (respuesta al impulso y respuesta al escalón de una función de transferencia); y el 15.50 (una ecuación de segundo orden con excitación senoidal, que deja un régimen permanente y un transitorio, como el ejemplo del cortocircuito).
 
 Las preguntas de repaso de las pp. 708–709 sirven como autoevaluación rápida.
-
