@@ -1,6 +1,7 @@
 name: build
 
 # Construcción estricta del sitio en cada PR y push a main: un enlace roto o una página fuera del nav fallan aquí.
+# En un push a main, además, el sitio construido se publica en GitHub Pages.
 
 on:
   push:
@@ -9,9 +10,10 @@ on:
 
 permissions: {}
 
+# Un PR cancela su corrida anterior; una publicación en curso no se cancela a medias.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -28,3 +30,25 @@ jobs:
 
       - name: Construir el sitio
         run: uv run --frozen mkdocs build --strict -d ./site
+
+      - name: Subir el sitio para Pages
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ./site
+
+  deploy:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: publicar
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
