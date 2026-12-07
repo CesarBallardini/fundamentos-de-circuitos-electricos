@@ -1,6 +1,7 @@
 name: build
 
 # Construcción estricta del sitio en cada PR y push a main: un enlace roto o una página fuera del nav fallan aquí.
+# Las diapositivas se generan con la misma imagen de Quarto que `make slides` y van al sitio en diapositivas/.
 # En un push a main, además, el sitio construido se publica en GitHub Pages.
 
 on:
@@ -18,7 +19,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # Medido: generar los 21 mazos lleva unos 2 min con la imagen ya hecha; construirla agrega la descarga del
+    # navegador sin interfaz. 20 min deja margen para ambas cosas y para el sitio.
+    timeout-minutes: 20
     permissions:
       contents: read
     steps:
@@ -30,6 +33,15 @@ jobs:
 
       - name: Construir el sitio
         run: uv run --frozen mkdocs build --strict -d ./site
+
+      - name: Construir la imagen de Quarto
+        run: docker build -t fundamentos/quarto tools/quarto
+
+      - name: Generar las diapositivas
+        run: docker run --rm -v "$PWD/slides:/slides" -w /slides fundamentos/quarto quarto render
+
+      - name: Agregar las diapositivas al sitio
+        run: cp -r slides/_site site/diapositivas
 
       - name: Subir el sitio para Pages
         if: github.event_name == 'push'

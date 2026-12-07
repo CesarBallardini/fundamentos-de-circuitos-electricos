@@ -46,7 +46,9 @@ make slides-pptx   # un .pptx por capítulo en slides/_pptx
 make help          # todos los objetivos
 ```
 
-El sitio se publica en GitHub Pages en cada push a `main`. Las diapositivas se generan localmente.
+El sitio se publica en GitHub Pages en cada push a `main`, con las diapositivas en
+[`diapositivas/`](https://cesarballardini.github.io/fundamentos-de-circuitos-electricos/diapositivas/). Los `.pptx` se
+generan localmente.
 
 ## Guías de trabajo
 
