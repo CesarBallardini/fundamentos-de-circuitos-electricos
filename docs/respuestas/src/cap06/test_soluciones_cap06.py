@@ -522,7 +522,7 @@ def test_6_46_a_6_48_y_6_64_cd_spice(spice, tmp_path):
 
 def test_6_64_conmutacion_spice(spice, tmp_path):
     v = transitorio(
-        spice, tmp_path, 'problema_6_64', ['V64 s 0 12', 'R64 s b 4', 'L64 b 0 0.5 ic=-6'], '0.1u', '3',
+        spice, tmp_path, 'problema_6_64', ['V64 s 0 12', 'R64 s b 4', 'L64 b 0 0.5 ic=-6'], '10u', '3',
         {'v0': ('v(b)', 1e-7), 'vf': ('v(b)', 3.0)},
     )  # fmt: skip
     r = s.problema_6_64()
