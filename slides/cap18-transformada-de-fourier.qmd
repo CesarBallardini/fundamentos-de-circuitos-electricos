@@ -1,0 +1,1264 @@
+---
+title: "Capítulo 18: Transformada de Fourier"
+subtitle: "Fundamentos de circuitos eléctricos"
+---
+
+## Objetivos
+
+- Pasar de la serie a la transformada y leer un espectro continuo.
+- Obtener transformadas con una tabla corta de pares y las propiedades.
+- Resolver circuitos con $H(\omega)$ y repartir energías con Parseval.
+- Elegir entre Fourier y Laplace; explicar la AM y el muestreo.
+- Predecir el aliasing y el error de la DFT de un ciclo en una falla.
+
+::: {.ref}
+Capítulo 18, secciones 18.1 a 18.8 (pp. 809–840).
+:::
+
+::: {.notes}
+El capítulo 17 descompuso una señal periódica en armónicas, un espectro de líneas.
+Aquí la señal no se repite: un pulso, una exponencial que se apaga, la corriente de una falla que dura cinco ciclos.
+La serie se convierte en una integral, la transformada de Fourier, con sus propiedades, su uso en circuitos y el teorema de Parseval para la energía.
+Para el curso de optimización de topología, este capítulo es el puente hacia la medición digital.
+Un relé, una PMU o un analizador de calidad de energía no ven la señal continua: ven muestras y con ellas calculan fasores.
+Tres preguntas de ese mundo se contestan aquí: qué armónicas se disfrazan de fundamental al muestrear, cómo se reparte en frecuencia la energía de una falla, y por qué la DFT de un ciclo se equivoca mientras dura la componente de cd.
+Los cuatro ejemplos propios usan los datos supuestos de los capítulos 7, 14 y 15.
+:::
+
+# 18.1 Introducción
+
+::: {.notes}
+Ubicamos la transformada entre sus dos parientes, la serie de Fourier y la transformada de Laplace, y vemos el recorrido del capítulo, que termina en el muestreo y la medición digital.
+:::
+
+## Mapa del capítulo
+
+```{mermaid}
+%%{init: {"themeVariables": {"fontSize": "24px"}}}%%
+flowchart LR
+  A["Serie de<br/>Fourier"] --> B["Transformada<br/>F(ω)"]
+  B --> C["Circuitos<br/>y energía"]
+  C --> D["Muestreo<br/>y medición"]
+```
+
+- Como la serie: describe una señal por su contenido de frecuencias.
+- Como Laplace: una transformada integral, pero sin condiciones iniciales.
+- Señales no periódicas, definidas para todo $t$, también antes de 0.
+
+::: {.ref}
+Sección 18.1, p. 810.
+:::
+
+::: {.notes}
+Con la serie de Fourier, la transformada comparte el objetivo: decir qué frecuencias tiene una señal.
+Con la de Laplace comparte la forma: una integral que lleva una función del tiempo a una función de la frecuencia.
+Lo nuevo es la clase de señales: funciones que no se repiten y que pueden existir desde menos infinito, como la función signo.
+El precio es que no hay lugar para condiciones iniciales, que Laplace maneja sin esfuerzo.
+El recorrido sigue el diagrama.
+La sección 18.2 obtiene la transformada como límite de la serie; la 18.3 arma una caja de herramientas de pares y propiedades; la 18.4 resuelve circuitos y la 18.5 calcula energías con Parseval.
+La 18.6 compara con Laplace, y la 18.7 cierra con la modulación de amplitud y el muestreo, que en la red es la base de todo instrumento digital.
+:::
+
+# 18.2 Definición de la transformada de Fourier
+
+::: {.notes}
+Hacemos crecer el período de una señal periódica hasta que queda un solo pulso: las líneas del espectro se juntan, la serie se vuelve una integral y aparecen los primeros pares.
+:::
+
+## De la serie a la integral
+
+:::: {.columns}
+::: {.column width="60%"}
+![](img/cap18/grafica-serie-a-transformada.png){fig-alt="Gráfica propia: los coeficientes del tren de pulsos de altura 10 y ancho 2 multiplicados por el período, T·cn, dibujados como líneas en ω = nω0, junto con la envolvente 20 senc(ω) a trazos. Arriba, con T = 10 s, las líneas están separadas 0.628 rad/s; abajo, con T = 40 s, están separadas 0.157 rad/s y son cuatro veces más; en los dos casos todas las líneas caen sobre la misma envolvente, que vale 20 en ω = 0 y se anula en ±π, ±2π y ±3π." width="100%" style="max-height: 62vh"}
+:::
+::: {.column width="40%"}
+- Al crecer $T$ las líneas se juntan: $\Delta\omega = 2\pi/T$.
+- Cada $c_n$ baja como $1/T$.
+- $Tc_n$ no cambia: cae sobre una envolvente fija.
+- Esa envolvente es la transformada.
+:::
+::::
+
+::: {.ref}
+Sección 18.2, ecuaciones (18.1) a (18.7), pp. 810–812; gráfica propia.
+:::
+
+::: {.notes}
+Se toma el tren de pulsos del capítulo 17, de altura 10 y ancho 2, y se lo mira con dos períodos distintos.
+Al alargar el período, los pulsos vecinos se alejan y en el límite sólo queda uno.
+En el espectro pasan dos cosas.
+Las líneas se acercan, porque su separación es dos pi sobre T.
+Y cada coeficiente se achica en proporción a uno sobre T, porque el pulso ocupa una fracción cada vez menor del período.
+Pero el producto T por c n no depende de T: es la integral del pulso aislado multiplicado por e a la menos j omega t, evaluada en n omega cero.
+La gráfica lo muestra: con T igual a 10 y con T igual a 40 las líneas caen sobre la misma curva, veinte por senc de omega.
+Cuando T tiende a infinito, la suma sobre n se vuelve una integral y esa envolvente continua es la transformada de Fourier.
+:::
+
+## La transformada y su inversa
+
+$$
+F(\omega) = \mathcal{F}[f(t)] = \int_{-\infty}^{\infty} f(t)\,e^{-j\omega t}\,dt
+$$
+
+$$
+f(t) = \mathcal{F}^{-1}[F(\omega)] = \frac{1}{2\pi}\int_{-\infty}^{\infty} F(\omega)\,e^{j\omega t}\,d\omega
+$$
+
+- Con la serie: $c_n = F_p(n\omega_0)/T$, muestras de la transformada de un período.
+- $F(\omega)$ es una densidad: A·s, es decir, amperios por hertz.
+- Si $f$ es real, $F(-\omega) = F^*(\omega)$: basta dibujar $\omega > 0$.
+
+::: {.ref}
+Sección 18.2, ecuaciones (18.8) a (18.10), p. 812.
+:::
+
+::: {.notes}
+La primera integral es la transformada de Fourier y la segunda, la inversa; juntas forman un par.
+La relación con la serie queda escrita en una línea: si F p es la transformada de un período aislado, los coeficientes de la versión periódica son sus muestras en los múltiplos de omega cero, divididas por T.
+Lo más importante para interpretar un espectro continuo es que F de omega es una densidad.
+Los coeficientes c n tienen las unidades de la señal; F de omega, en cambio, dice cuánta señal hay por unidad de frecuencia.
+Si la corriente se mide en amperios, su transformada se mide en amperios segundo, es decir, amperios por hertz.
+Una señal con espectro continuo no contiene ninguna senoide de amplitud finita.
+F es compleja: su módulo es el espectro de amplitud y su ángulo, el de fase.
+Para una señal real, el módulo es par y la fase impar, como en la serie, y alcanza con las frecuencias positivas.
+:::
+
+## Los pares básicos
+
+| $f(t)$ | $F(\omega)$ | Libro |
+|:--|:--|:--|
+| $\delta(t - t_0)$ | $e^{-j\omega t_0}$ | ej. 18.1a |
+| $e^{j\omega_0t}$ | $2\pi\,\delta(\omega - \omega_0)$ | ej. 18.1b |
+| $\cos\omega_0t$ | $\pi[\delta(\omega - \omega_0) + \delta(\omega + \omega_0)]$ | ej. 18.1c |
+| pulso de altura $A$ y ancho $\tau$ | $A\tau\,\text{senc}(\omega\tau/2)$ | ej. 18.2 |
+| $e^{-at}u(t)$, $a > 0$ | $1/(a + j\omega)$ | ej. 18.3 |
+
+: {tbl-colwidths="[36,46,18]"}
+
+- Basta $\int\lvert f\rvert\,dt < \infty$; escalón y senoide, con impulsos.
+- Pulso más angosto, primer cero más lejos: $\omega = 2\pi/\tau$.
+
+::: {.ref}
+Sección 18.2, ecuación (18.11), ejemplos 18.1 a 18.3, pp. 813–815.
+:::
+
+::: {.notes}
+Cinco pares alcanzan para empezar, y cada uno sale de integrar la definición o la inversa.
+El impulso contiene todas las frecuencias con la misma densidad.
+La exponencial compleja es un impulso en omega cero, y el coseno, la semisuma de dos exponenciales, da dos impulsos.
+El pulso da la función senc: con altura 10 y ancho 2 es la envolvente de la gráfica anterior, con ceros en múltiplos de pi.
+Cuanto más breve el pulso, más lejos su primer cero: una señal corta ocupa una banda ancha.
+La exponencial de encendido es la que más se usa en la red, porque describe la componente de cd de una falla.
+Sobre la existencia: alcanza con que la señal sea absolutamente integrable, pero no es necesario.
+La rampa no tiene transformada; el escalón, la constante y la senoide sí, si se admiten impulsos.
+Los problemas de práctica 18.1 a 18.3 aplican lo mismo a compuertas, impulsos corridos y la exponencial de apagado.
+:::
+
+## El coseno: el peso del impulso es el fasor
+
+$$
+x(t) = X_m\cos(\omega_1t + \theta),
+\qquad
+\mathbf{X} = X_m\angle\theta
+$$
+
+$$
+X(\omega) = \pi\,\mathbf{X}\,\delta(\omega - \omega_1) + \pi\,\mathbf{X}^*\,\delta(\omega + \omega_1)
+$$
+
+- Toda la senoide está en dos impulsos, en $\pm\omega_1$.
+- El análisis fasorial es la transformada restringida a senoides eternas.
+- Una señal periódica: impulsos $2\pi c_n$ en cada $n\omega_0$.
+
+::: {.ref}
+Sección 18.2, ejemplo 18.1c, p. 814.
+:::
+
+::: {.notes}
+Conviene leer el par del coseno con ojos de electricista.
+Una senoide eterna de amplitud X m y fase theta tiene una transformada hecha de dos impulsos, en más y menos omega uno.
+El peso de cada impulso es pi por el fasor de pico, y pi por su conjugado.
+Toda la señal está concentrada en esas dos frecuencias, y no hay nada entre ellas.
+Así, el análisis fasorial de los capítulos 9 a 11 resulta ser la transformada de Fourier restringida a señales de este tipo.
+Con una señal periódica cualquiera pasa lo mismo, armónica por armónica: un impulso de peso dos pi c n en cada múltiplo de la fundamental.
+Errata del libro: Problema 18.20a, p. 843, escribe la transformada de una señal periódica como F(ω) = Σ cₙ δ(ω − nω₀); debe decir 2π Σ cₙ δ(ω − nω₀), porque cada término cₙ e^(jnω₀t) se transforma en 2π cₙ δ(ω − nω₀), del mismo modo que ℱ[1] = 2π δ(ω) en el ejemplo 18.1.
+:::
+
+# 18.3 Propiedades de la transformada de Fourier
+
+::: {.notes}
+En lugar de integrar cada vez, se combina una tabla corta de pares con un puñado de propiedades.
+Cerramos con el primer ejemplo propio: el espectro de la componente de cd de una corriente de falla.
+:::
+
+## Las propiedades (1)
+
+| Propiedad | $f(t)$ | $F(\omega)$ |
+|:--|:--|:--|
+| Linealidad | $a_1f_1 + a_2f_2$ | $a_1F_1 + a_2F_2$ |
+| Escalamiento | $f(at)$ | $F(\omega/a)/\lvert a\rvert$ |
+| Retardo | $f(t - t_0)$ | $e^{-j\omega t_0}F(\omega)$ |
+| Corrimiento en frecuencia | $e^{j\omega_0t}f(t)$ | $F(\omega - \omega_0)$ |
+| Modulación | $f(t)\cos\omega_0t$ | $\tfrac12[F(\omega - \omega_0) + F(\omega + \omega_0)]$ |
+| Derivación | $d^nf/dt^n$ | $(j\omega)^nF(\omega)$ |
+
+: {tbl-colwidths="[30,28,42]"}
+
+::: {.ref}
+Sección 18.3, ecuaciones (18.12) a (18.31), tabla 18.1, pp. 816–819 y 824.
+:::
+
+::: {.notes}
+Cada propiedad se demuestra con un cambio de variable en la definición, y casi todas tienen su gemela en la tabla 15.1 de Laplace.
+La linealidad permite transformar término por término.
+El escalamiento dice que comprimir en el tiempo estira en frecuencia; lo vemos enseguida.
+Un retardo no cambia el espectro de amplitud: sólo agrega una fase que crece en proporción a la frecuencia.
+Por ejemplo, la exponencial de encendido retrasada dos segundos tiene la transformada e a la menos j dos omega sobre uno más j omega.
+El corrimiento en frecuencia es el dual: multiplicar por una exponencial compleja traslada todo el espectro.
+Como el coseno es la semisuma de dos exponenciales, multiplicar por un coseno deja dos copias de mitad de altura en más y menos omega cero: es la modulación, base de la sección 18.7.
+Derivar multiplica por j omega y realza las frecuencias altas, como hace un inductor con la tensión.
+:::
+
+## Las propiedades (2)
+
+| Propiedad | $f(t)$ | $F(\omega)$ |
+|:--|:--|:--|
+| Integración | $\int_{-\infty}^t f\,d\lambda$ | $F/j\omega + \pi F(0)\,\delta(\omega)$ |
+| Derivación en frecuencia | $t^nf(t)$ | $j^n\,d^nF/d\omega^n$ |
+| Inversión | $f(-t)$ | $F(-\omega)$ |
+| Dualidad | $F(t)$ | $2\pi f(-\omega)$ |
+| Convolución | $f_1 * f_2$ | $F_1F_2$ |
+| Producto | $f_1f_2$ | $F_1 * F_2/2\pi$ |
+
+: {tbl-colwidths="[30,28,42]"}
+
+::: {.ref}
+Sección 18.3, ecuaciones (18.34) a (18.51), tabla 18.1, pp. 820–825.
+:::
+
+::: {.notes}
+Integrar divide por j omega y agrega un impulso en el origen, proporcional al área de la señal: si el área no es nula, la integral termina en una constante, y una constante tiene un impulso en cero.
+Multiplicar por t equivale a derivar la transformada.
+Invertir el tiempo invierte la frecuencia; para una señal real eso es conjugar.
+La dualidad aprovecha que la definición y la inversa tienen casi la misma forma: cada par de la tabla sirve dos veces.
+Las dos últimas filas son las más usadas.
+La convolución en el tiempo, que describe la respuesta de un sistema lineal, se vuelve un producto.
+Y el producto en el tiempo se vuelve una convolución en frecuencia dividida por dos pi: es lo que ocurre al mirar una señal por una ventana finita, como hace un relé.
+Las demostraciones del libro ocupan las ecuaciones 18.13 a 18.51.
+:::
+
+## Escalamiento: breve en el tiempo, ancho en la frecuencia
+
+$$
+f(at) \;\Leftrightarrow\; \frac{1}{\lvert a\rvert}\,F\!\left(\frac{\omega}{a}\right)
+$$
+
+- $\lvert a\rvert > 1$ comprime la señal y estira su espectro.
+- $p(2t)$ dura $\tau/2$: el primer cero pasa de $1/\tau$ a $2/\tau$ Hz.
+- Un instrumento rápido necesita una banda ancha (capítulo 14).
+- Con $a = -1$ sale la inversión en el tiempo.
+
+::: {.ref}
+Sección 18.3, ecuaciones (18.15) a (18.19), figura 18.9, pp. 816–818.
+:::
+
+::: {.notes}
+Con a mayor que uno, f de a t es la misma señal recorrida más rápido, y su transformada se estira en frecuencia y baja de altura.
+El pulso comprimido a la mitad tiene el primer cero al doble de frecuencia.
+Es la idea del ancho de banda del capítulo 14 dicha al revés: seguir un cambio rápido exige una banda ancha.
+Errata del libro: Escalamiento temporal, pp. 816–817, llama «expansión temporal» al caso |a| > 1 y «compresión temporal» al caso |a| < 1; debe decir compresión temporal para |a| > 1 y expansión temporal para |a| < 1, porque con a = 2 el pulso p(2t) dura τ/2 en lugar de τ, como el propio libro muestra en (18.19b) y en la figura 18.9, y su espectro se ensancha.
+Errata del libro: Figura 18.9, p. 818, rotula «a)» los dos pares de gráficas; debe decir b) el de abajo, el del pulso p(2t), porque el pie de la figura nombra un inciso a), la transformada del pulso, y un inciso b), la reducción de su duración.
+:::
+
+## Derivación, integración y el escalón
+
+$$
+\frac{df}{dt} \;\Leftrightarrow\; j\omega\,F(\omega)
+$$
+
+$$
+\mathcal{F}[u(t)] = \pi\,\delta(\omega) + \frac{1}{j\omega}
+$$
+
+- $e^{-at}u(t)$ sin integrar: $f' = -af + \delta$, y $j\omega F = -aF + 1$.
+- El escalón promedia 1/2: medio impulso de una constante.
+- Laplace da $1/s$: el impulso aparece porque el polo está sobre el eje.
+
+::: {.ref}
+Sección 18.3, ecuaciones (18.28) a (18.36), pp. 819–820; demostración, p. 824.
+:::
+
+::: {.notes}
+La propiedad de derivación ahorra integrales.
+La exponencial de encendido cumple que su derivada es menos a por ella misma más un impulso, por el salto en cero.
+Transformando, j omega F es igual a menos a F más uno, y se despeja F sin integrar nada.
+El escalón es la integral del impulso.
+Su transformada es uno sobre j omega más un impulso de peso pi, la mitad del de una constante unitaria, porque el escalón vale en promedio un medio.
+La transformada de Laplace del escalón es uno sobre s; la diferencia es ese impulso, y la sección 18.6 explica por qué aparece: el polo está justo sobre el eje j omega.
+Errata del libro: Demostración de la integración en el tiempo, p. 824, define el escalón como u(t − λ) = 1 si t − λ > 0 y 0 si t − λ > 0; debe decir 0 si t − λ < 0, porque la misma condición no puede dar los dos valores, y la línea siguiente del libro, con λ > t, es la versión correcta.
+:::
+
+## Dualidad y convolución
+
+- Dualidad: si $f(t) \Leftrightarrow F(\omega)$, entonces $F(t) \Leftrightarrow 2\pi f(-\omega)$.
+- $e^{-\lvert t\rvert} \Leftrightarrow 2/(1 + \omega^2)$ da $2/(1 + t^2) \Leftrightarrow 2\pi e^{-\lvert\omega\rvert}$.
+
+$$
+y = h * x
+\quad\Leftrightarrow\quad
+Y(\omega) = H(\omega)\,X(\omega)
+$$
+
+- Dos pulsos unitarios de ancho 2: un triángulo, $(2\,\text{sen}\,\omega/\omega)^2$.
+- Producto en el tiempo: convolución en la frecuencia, como una ventana.
+
+::: {.ref}
+Sección 18.3, ecuaciones (18.38) a (18.48), figuras 18.11 y 18.12, pp. 821–823.
+:::
+
+::: {.notes}
+La dualidad dice que cada par sirve dos veces.
+De la exponencial de doble lado, cuya transformada es dos sobre uno más omega cuadrado, sale sin integrar que dos sobre uno más t cuadrado tiene la transformada dos pi por e a la menos módulo de omega.
+Del impulso, de espectro plano, sale que una constante tiene un espectro concentrado en un impulso.
+La convolución es la razón principal para usar la transformada en circuitos.
+La respuesta de un sistema lineal es la convolución de la entrada con la respuesta al impulso, una integral para cada instante; en frecuencia es una multiplicación para cada omega.
+La figura 18.12 lo muestra con dos pulsos iguales: su convolución es un triángulo, y la transformada del triángulo es el producto de dos senc.
+La versión dual, el producto en el tiempo, es mirar una señal por una ventana: vuelve en la DFT de un ciclo.
+:::
+
+## Más casos del libro, en una línea
+
+- Ej. 18.4: $\text{sgn}\,t \Leftrightarrow 2/j\omega$; $e^{-a\lvert t\rvert} \Leftrightarrow 2a/(a^2 + \omega^2)$.
+- Ej. 18.4c: por dualidad, $\text{sen}\,t/t$ tiene un espectro rectangular.
+- Ej. 18.5: triángulo por su segunda derivada: $F = 2(1 - \cos\omega)/\omega^2$.
+- Ej. 18.6: fracciones parciales: $f = (18e^{-4t} - 8e^{-2t})\,u(t)$.
+- Ej. 18.6: $1 + 12/(\omega^2 + 9)$ da $\delta(t) + 2e^{-3\lvert t\rvert}$, de doble lado.
+
+::: {.ref}
+Sección 18.3, ejemplos 18.4 a 18.6 y problemas de práctica, pp. 826–829.
+:::
+
+::: {.notes}
+La función signo sale de tres maneras, y la más corta es derivarla: su derivada son dos impulsos, así que j omega F es dos; no hay impulso en el origen porque su valor medio es nulo.
+El seno de t sobre t tiene, por dualidad del pulso, un espectro rectangular: la señal limitada en banda ideal del muestreo.
+El triángulo se resuelve derivando dos veces, porque su segunda derivada son tres impulsos.
+En el ejemplo 18.6 la inversa se hace como en Laplace, con s en lugar de j omega y fracciones parciales; el segundo caso da una señal de doble lado que Laplace unilateral no representa.
+Errata del libro: Figura 18.38, p. 844, rotula t el eje horizontal de la gráfica de F(ω); debe decir ω, porque la figura muestra la transformada que el problema 18.34 pide invertir, y la variable de F es la frecuencia.
+Errata del libro: Problema 18.32b, p. 844, da F₂(ω) = 2e^(|ω|); debe decir 2e^(−|ω|), porque 2e^(|ω|) crece sin límite y la integral inversa (18.9) diverge, mientras que 2e^(−|ω|) tiene inversa, (2/π)/(1 + t²), por el par dual (18.42).
+:::
+
+## Ejemplo A (original): la cd de una corriente de falla
+
+- **Datos supuestos:** barra de 13.2 kV, 50 Hz; falla de 10 kA eficaces, $\tau = 45$ ms.
+- Con cd máxima: $i = I_m(e^{-t/\tau} - \cos\omega_1t)\,u(t)$, $I_m = 14.142$ kA.
+
+$$
+D(\omega) = \mathcal{F}\!\left[I_me^{-t/\tau}u(t)\right] = \frac{I_m\tau}{1 + j\omega\tau}
+$$
+
+| $f$ (Hz) | $\lvert D\rvert$ (A·s) | Fase | Respecto de 0 Hz |
+|:--|:--|:--|:--|
+| 0 | 636.40 | $0^\circ$ | 0 dB |
+| 3.537 (corte) | 450.00 | $-45^\circ$ | $-3.01$ dB |
+| 50 | 44.90 | $-85.95^\circ$ | $-23.03$ dB |
+
+::: {.ref}
+Sección 18.2, ejemplo 18.3, p. 815; sección 18.3, ecuación (18.35), p. 820; ejemplo propio.
+:::
+
+::: {.notes}
+Los datos supuestos son los de los capítulos 7 y 15: barra de 13.2 kilovoltios, 50 hertz, cortocircuito trifásico de 10 kiloamperios eficaces y constante de tiempo de la red de 45 milisegundos, con X sobre R igual a 14.14.
+Si la falla ocurre en el ángulo de tensión que maximiza la cd, la corriente arranca en cero y es la diferencia entre una exponencial y un coseno, los dos de amplitud I m.
+Con el par de la exponencial de encendido, la cd tiene la transformada de un pasabajas de primer orden, con corte en 3.537 hertz.
+En cero hertz vale el área bajo la exponencial, I m por tau, como dice la propiedad de integración.
+En 50 hertz la fase es menos el arco tangente de X sobre R: menos el ángulo de la impedancia de la red.
+Y vale 44.9 amperios segundo, veintitrés decibeles por debajo del origen, pero no cero.
+:::
+
+## Ejemplo A: el espectro, y una constante de tiempo doble
+
+:::: {.columns}
+::: {.column width="56%"}
+![](img/cap18/grafica-cd-decreciente.png){fig-alt="Gráfica propia de la falla con componente de cd máxima. Arriba, durante 100 ms: la corriente total arranca en cero y llega a 25.49 kA a los 9.82 ms; la componente de cd, a trazos, arranca en 14.1 kA y decae con τ = 45 ms; la componente de ca, de puntos, oscila con 14.1 kA de amplitud. Abajo, en escalas logarítmicas de 0.1 Hz a 1 kHz, el espectro de amplitud de la cd para τ = 45 ms y τ = 90 ms: planos en 636 y 1273 A·s hasta sus cortes de 3.54 y 1.77 Hz, y después los dos sobre la recta Im/ω; en 50 Hz valen 44.9 y 45.0 A·s." width="100%" style="max-height: 64vh"}
+:::
+::: {.column width="44%"}
+- Pico de $i$: 25.49 kA a los 9.82 ms.
+- Sobre el corte, $\lvert D\rvert \approx I_m/\omega$: no depende de $\tau$.
+- $\tau_2 = 90$ ms: $D_2(\omega) = 2D(2\omega)$.
+- 0 Hz: 1272.8 A·s; corte: 1.768 Hz.
+- 50 Hz: 44.99 A·s, sólo 0.19 % más.
+:::
+::::
+
+::: {.ref}
+Sección 18.3, ecuación (18.15), p. 816; ejemplo propio y gráfica propia.
+:::
+
+::: {.notes}
+Arriba, la corriente en los primeros 100 milisegundos: arranca en cero, como exige la inductancia, y llega a 25.49 kiloamperios a los 9.82 milisegundos, 1.8 veces la amplitud de la parte de ca.
+Abajo, el espectro de amplitud de la cd en escalas logarítmicas: plano hasta el corte y después cae como uno sobre f.
+Por encima del corte el espectro sólo depende del salto inicial, I m sobre omega, y no de tau, como anticipa la propiedad de derivación.
+Cerca de un generador la constante de tiempo puede ser el doble.
+La propiedad de escalamiento con a igual a un medio da la nueva transformada sin calcular nada: el valor en cero se duplica y el corte baja a la mitad.
+En 50 hertz, en cambio, el espectro cambia apenas un 0.19 por ciento.
+Una cd más larga agrega contenido sólo en las frecuencias muy bajas.
+:::
+
+## Ejemplo A: una banda, no una línea
+
+- La ca, que empieza en $t = 0$: un pico angosto en 50 Hz.
+- La cd: espectro continuo, máximo en 0 Hz, cola $1/f$ que cruza 50 Hz.
+
+$$
+\frac{W(f < f_b)}{W} = \frac{2}{\pi}\arctan(2\pi f_b\tau)
+$$
+
+- 60.8 % de su energía bajo 5 Hz; 91.1 % bajo 25 Hz.
+- Un cero en 0 Hz no alcanza: la cd que decae es una banda.
+
+::: {.ref}
+Sección 18.3, problema 18.17; sección 18.5, ecuación (18.65), p. 833; ejemplo propio.
+:::
+
+::: {.notes}
+Un relé quiere el fasor de 50 hertz de la corriente.
+La parte de ca, si durara para siempre, serían dos impulsos en más y menos 50 hertz; como empieza en cero, su transformada es la del coseno por el escalón, un pico angosto alrededor de 50 hertz.
+La cd, en cambio, tiene un espectro continuo con máximo en el origen y una cola que pasa por 50 hertz sin anularse.
+Con el teorema de Parseval de la sección 18.5 se calcula qué fracción de su energía cae por debajo de una frecuencia: el arco tangente de la fórmula.
+El 60.8 por ciento está por debajo de 5 hertz y el 91.1 por ciento por debajo de 25; el 9 por ciento restante queda en la zona que deja pasar un filtro centrado en 50 hertz.
+Por eso un filtro con un cero en cero hertz no basta: la cd que decae no es una línea sino una banda.
+El ejemplo D mide el error que eso produce.
+:::
+
+# 18.4 Aplicaciones en circuitos
+
+::: {.notes}
+La transformada hace con cualquier excitación lo que el fasor hacía con una senoide.
+Resolvemos dos ejemplos del libro, uno con una entrada exponencial, verificado con ngspice, y otro con una senoide, para ver que el método contiene al análisis fasorial.
+:::
+
+## Fasores generalizados
+
+$$
+Z_L = j\omega L,
+\qquad
+Z_C = \frac{1}{j\omega C}
+$$
+
+$$
+H(\omega) = \frac{Y(\omega)}{X(\omega)},
+\qquad
+Y(\omega) = H(\omega)\,X(\omega)
+$$
+
+- Valen divisores, nodos, lazos y Thevenin; $H(\omega) = \mathcal{F}[h(t)]$.
+- Transformar, resolver en $j\omega$, antitransformar por fracciones parciales.
+- Sin condiciones iniciales: supone el circuito en reposo antes de la entrada.
+
+::: {.ref}
+Sección 18.4, ecuaciones (18.52) a (18.56), pp. 829–830.
+:::
+
+::: {.notes}
+Las ecuaciones de los elementos se transforman igual que en el capítulo 9: la resistencia queda igual, la inductancia se vuelve j omega L y la capacitancia, uno sobre j omega C.
+Con esas impedancias valen todas las técnicas de los capítulos 2 a 4.
+La función de transferencia es el cociente entre las transformadas de la salida y de la entrada; es la H de s del capítulo 16 con s igual a j omega, y es también la transformada de la respuesta al impulso, porque un impulso tiene transformada uno.
+El procedimiento tiene cuatro pasos: transformar la entrada, pasar el circuito a j omega, resolver con álgebra compleja y antitransformar, casi siempre con fracciones parciales.
+La limitación importante es que la respuesta vale para todo t y supone el circuito en reposo antes de que llegue la excitación.
+Para una maniobra sobre un circuito con energía almacenada, el camino es Laplace.
+:::
+
+## Ejemplo 18.7 del libro: un *RC* con entrada exponencial
+
+:::: {.columns}
+::: {.column width="40%"}
+![](img/cap18/fig-18-18.png){fig-alt="Figura 18.18: una fuente de tensión vi(t) alimenta, a través de un resistor de 2 Ω, un capacitor de 1 F; la tensión de salida vo(t) se toma sobre el capacitor, con el + arriba." width="100%"}
+:::
+::: {.column width="60%"}
+- $v_i = 2e^{-3t}u(t)$ V; se busca $v_o$ sobre el capacitor.
+
+$$
+V_i(\omega) = \frac{2}{3 + j\omega}
+$$
+
+$$
+H(\omega) = \frac{1/j\omega}{2 + 1/j\omega} = \frac{1}{1 + j2\omega}
+$$
+:::
+::::
+
+::: {.ref}
+Sección 18.4, ejemplo 18.7, figura 18.18, p. 830.
+:::
+
+::: {.notes}
+El circuito es un resistor de dos ohms y un capacitor de un faradio en serie, alimentados por una exponencial que se apaga con constante de un tercio de segundo.
+El primer paso es transformar la entrada con el par de la exponencial de encendido: dos sobre tres más j omega.
+El segundo es pasar el circuito al dominio de la frecuencia: la salida sale de un divisor de tensión entre la resistencia y la impedancia del capacitor.
+Multiplicando arriba y abajo por j omega queda uno sobre uno más j dos omega, un pasabajas con corte en medio radián por segundo.
+La entrada tiene su propio corte, en tres radianes por segundo.
+Lo que sigue es multiplicar las dos y antitransformar el producto.
+:::
+
+## Ejemplo 18.7: la solución
+
+$$
+\begin{aligned}
+V_o(\omega) &= \frac{2}{(3 + j\omega)(1 + j2\omega)} \\
+&= \frac{0.4}{0.5 + j\omega} - \frac{0.4}{3 + j\omega}
+\end{aligned}
+$$
+
+$$
+v_o(t) = 0.4\left(e^{-0.5t} - e^{-3t}\right)u(t)\ \text{V}
+$$
+
+- Parte de 0 y vuelve a 0; máximo de 0.2329 V en $t = \ln 6/2.5 = 0.7167$ s.
+- En 1 Ω, la entrada lleva 0.6667 J y la salida, $2/21 = 0.0952$ J.
+
+::: {.ref}
+Sección 18.4, ejemplo 18.7, p. 830; sección 18.5 para la energía.
+:::
+
+::: {.notes}
+Sacando el dos del factor uno más j dos omega como factor común, el producto queda con dos polos simples, en j omega igual a menos tres y a menos un medio.
+Cada residuo vale uno sobre tres menos un medio, 0.4, con el signo que corresponde, y la tabla de pares da la respuesta en el tiempo.
+Hay tres controles.
+La tensión parte de cero, como debe un capacitor descargado, y vuelve a cero, porque la entrada se apaga.
+Su máximo está donde se igualan las derivadas de las dos exponenciales, a los 0.7167 segundos, con 0.2329 voltios.
+Y pasado el primer segundo domina el término lento, el del circuito.
+Por Parseval, la entrada lleva 0.6667 joules en un ohm y la salida sólo 0.0952: el filtro deja afuera casi todo lo que la entrada tenía por encima de su corte.
+:::
+
+## Ejemplo 18.7: verificación con ngspice
+
+:::: {.columns}
+::: {.column width="58%"}
+```spice
+Ejemplo 18.7: RC con entrada exponencial
+B1 1 0 V = 2*exp(-3*time)
+R1 1 2 2
+C1 2 0 1 IC=0
+.tran 0.1m 5 0 0.1m UIC
+.meas tran v05 FIND v(2) AT=0.5
+.meas tran v2 FIND v(2) AT=2
+.meas tran v4 FIND v(2) AT=4
+.meas tran vmax MAX v(2)
+```
+:::
+::: {.column width="42%"}
+- La fuente comportamental es la exponencial misma.
+- 0.5 s: 0.22227 V; 2 s: 0.14616 V; 4 s: 0.054132 V.
+- Máximo: 0.23294 V a los 0.7167 s.
+- Igual a la fórmula en cinco cifras.
+:::
+::::
+
+::: {.ref}
+Sección 18.4, ejemplo 18.7, p. 830; verificación propia con ngspice.
+:::
+
+::: {.notes}
+El simulador no conoce la transformada de Fourier: resuelve el circuito en el tiempo, paso a paso, y por eso es un control independiente.
+La entrada es una fuente comportamental, que escribe la exponencial directamente en función del tiempo de simulación.
+El capacitor arranca descargado, con la condición inicial cero y la opción UIC, que coincide con lo que supone la transformada: el circuito en reposo antes de la excitación.
+Con un paso de una décima de milisegundo, las mediciones dan 0.22227 voltios a medio segundo, 0.14616 a los dos segundos y 0.054132 a los cuatro, y el máximo, 0.23294 voltios a los 0.7167 segundos.
+Los cuatro valores coinciden con la fórmula en cinco cifras significativas.
+La netlist se corrió con ngspice en modo de lotes.
+:::
+
+## Ejemplo 18.8 del libro: una senoide, con la transformada
+
+:::: {.columns}
+::: {.column width="40%"}
+![](img/cap18/fig-18-20.png){fig-alt="Figura 18.20: una fuente de corriente is(t), con la flecha hacia arriba, alimenta en paralelo un resistor de 2 Ω y una rama formada por un resistor de 4 Ω en serie con un capacitor de 0.5 F; la corriente io(t) baja por esa rama." width="100%"}
+:::
+::: {.column width="60%"}
+- $i_s = 10\,\text{sen}\,2t$ A; se busca $i_o$, en la rama de 4 Ω.
+
+$$
+H(\omega) = \frac{2}{6 + 2/j\omega} = \frac{j\omega}{1 + j3\omega}
+$$
+
+$$
+I_s(\omega) = j10\pi\left[\delta(\omega + 2) - \delta(\omega - 2)\right]
+$$
+:::
+::::
+
+::: {.ref}
+Sección 18.4, ejemplo 18.8, figura 18.20, p. 831.
+:::
+
+::: {.notes}
+Ahora la entrada es una senoide eterna, el caso que ya resolvíamos con fasores, y conviene ver que la transformada llega al mismo lugar.
+La rama de salida tiene la resistencia de cuatro ohms y el capacitor de medio faradio, cuya impedancia es dos sobre j omega.
+El divisor de corriente pone la otra rama, la de dos ohms, en el numerador, y la suma de las dos ramas en el denominador.
+Ordenando queda j omega sobre uno más j tres omega.
+La fuente, por el par del seno, son dos impulsos en más y menos dos radianes por segundo, con pesos imaginarios de signo opuesto.
+El producto de H por la entrada ya no figura en la tabla, así que se aplica la inversa directamente.
+:::
+
+## Ejemplo 18.8: los impulsos eligen $H(\pm 2)$
+
+$$
+i_o(t) = 5\left[\frac{2}{1 + j6}\,e^{j2t} + \frac{2}{1 - j6}\,e^{-j2t}\right]
+$$
+
+$$
+i_o(t) = 3.288\cos(2t - 80.54^\circ)\ \text{A}
+$$
+
+- Con fasores: $\mathbf{I}_s = 10\angle -90^\circ$ A y $H(j2) = 0.3288\angle 9.46^\circ$.
+- $\mathbf{I}_o = 3.288\angle -80.54^\circ$ A: con una senoide, la transformada *es* el método fasorial.
+- ngspice, `.ac` a $1/\pi$ Hz: 3.28798 A y $-80.538^\circ$.
+
+::: {.ref}
+Sección 18.4, ejemplo 18.8, p. 831; verificación propia con ngspice.
+:::
+
+::: {.notes}
+En la integral inversa, los impulsos seleccionan el valor del resto del integrando en más y menos dos.
+Los dos términos son conjugados, así que su suma es dos veces la parte real del primero.
+Como uno más j seis vale 6.083 con un ángulo de 80.54 grados, la corriente es una senoide de 3.288 amperios atrasada 80.54 grados.
+Con fasores sale en dos líneas: el seno es un coseno atrasado noventa grados, H en j dos vale 0.3288 con 9.46 grados, y el producto es el mismo fasor.
+Los impulsos eligen H en más y menos omega cero, y la inversa arma la senoide.
+Lo que la transformada agrega es que el mismo procedimiento sirve cuando la entrada no es una senoide.
+Un análisis .ac en ngspice da 3.28798 amperios, y el balance de potencia cierra: 67.57 watts de la fuente, repartidos en 45.95 y 21.62.
+:::
+
+## Más casos del libro, en una línea
+
+- Práctica 18.7: un *RL* con $H = 4/(4 + j\omega)$ y entrada $2\,\text{sgn}(t)$.
+- La salida está en $-2$ V antes de 0: $v_o = -2 + 4(1 - e^{-4t})u(t)$ V.
+- La «condición inicial» sale sola, porque la entrada existe desde siempre.
+- Práctica 18.8: divisor de corriente a 4 rad/s: $\mathbf{I}_o = 11.18\angle 26.57^\circ$ A.
+
+::: {.ref}
+Sección 18.4, problemas de práctica 18.7 y 18.8, pp. 830–831.
+:::
+
+::: {.notes}
+El problema de práctica 18.7 muestra la otra cara de la falta de condiciones iniciales.
+La función signo vale menos uno antes de cero, así que la entrada es menos dos voltios desde menos infinito; como H en cero vale uno, la constante pasa entera y la salida está en menos dos.
+En cero la entrada salta a más dos, y la salida sube con constante de un cuarto de segundo.
+El valor previo de menos dos voltios lo obtiene la transformada sin que nadie lo dé.
+En el 18.8, la rama de seis ohms y dos henrys vale diez ohms a 53.13 grados a cuatro radianes por segundo, y el divisor da 11.18 amperios; un .ac en ngspice da 11.1803.
+Errata del libro: Problema de práctica 18.8, p. 831, da como respuesta 11.8 cos(4t + 26.57°) A; debe decir 11.18 cos(4t + 26.57°) A, porque |𝐈ₒ| = 20 · |6 + j8|/|16 + j8| = 200/17.889 = 11.18 A; el ángulo impreso es el correcto.
+:::
+
+# 18.5 Teorema de Parseval
+
+::: {.notes}
+La energía de una señal se puede calcular en el tiempo o en la frecuencia, y en la frecuencia se puede repartir por bandas.
+Lo aplicamos a la corriente de una falla, cuya integral de Joule calienta los conductores.
+:::
+
+## La energía, en el tiempo y en la frecuencia
+
+$$
+\begin{aligned}
+W_{1\Omega} &= \int_{-\infty}^{\infty} f^2(t)\,dt \\
+&= \frac{1}{2\pi}\int_{-\infty}^{\infty} \lvert F(\omega)\rvert^2\,d\omega \\
+&= \frac{1}{\pi}\int_0^{\infty} \lvert F(\omega)\rvert^2\,d\omega
+\end{aligned}
+$$
+
+- En una banda: la misma integral entre $\omega_1$ y $\omega_2$.
+- En 1 Ω, $\lvert F\rvert^2$ son J/Hz: la densidad espectral de energía.
+- Capítulo 17: potencia en líneas. Aquí: energía finita en una banda.
+
+::: {.ref}
+Sección 18.5, ecuaciones (18.57) a (18.65), pp. 832–833.
+:::
+
+::: {.notes}
+Para comparar tensiones y corrientes con la misma vara, el libro mide la energía en una resistencia de un ohm, donde la potencia es el cuadrado de la señal.
+El teorema de Parseval dice que esa energía se puede calcular igual con el módulo de la transformada al cuadrado.
+La demostración reemplaza un factor por su inversa y cambia el orden de integración.
+Como el módulo al cuadrado es par, alcanza con las frecuencias positivas, y la energía en una banda es la misma integral entre sus límites.
+El libro lo resume así: «De hecho, |F(ω)|² es a veces conocida como la densidad espectral de energía de la señal f(t)» — p. 832.
+La diferencia con el Parseval del capítulo 17 es de fondo: allí la señal periódica tenía energía infinita, y lo que se repartía en las líneas era la potencia; aquí la energía es finita y ninguna frecuencia aislada lleva energía.
+:::
+
+## Ejemplo 18.10 del libro: la energía en una banda
+
+- $v = e^{-2t}u(t)$ en 1 Ω: ¿qué fracción de la energía hay en $\lvert\omega\rvert < 10$ rad/s?
+
+$$
+\lvert F(\omega)\rvert^2 = \frac{1}{4 + \omega^2}
+$$
+
+$$
+\begin{aligned}
+W &= \frac{1}{\pi}\int_0^{\infty}\frac{d\omega}{4 + \omega^2} = 0.25\,\text{J} \\
+W_{\lvert\omega\rvert < 10} &= \frac{1}{\pi}\int_0^{10}\frac{d\omega}{4 + \omega^2} = 0.2186\,\text{J}
+\end{aligned}
+$$
+
+- Fracción: 87.4 %. Para $e^{-at}u(t)$: $(2/\pi)\arctan(\omega_b/a)$.
+
+::: {.ref}
+Sección 18.5, ejemplo 18.10, p. 834.
+:::
+
+::: {.notes}
+La transformada de la exponencial es uno sobre dos más j omega, y su módulo al cuadrado es uno sobre cuatro más omega cuadrado.
+Las dos integrales son arcos tangentes.
+La energía total es 0.25 joules, igual a la integral en el tiempo de e a la menos cuatro t.
+La que está por debajo de diez radianes por segundo es el arco tangente de cinco sobre dos pi, 0.2186 joules: el 87.4 por ciento.
+Para cualquier exponencial de encendido, la fracción por debajo de omega b depende sólo del cociente entre la banda y la frecuencia de corte de la señal; es la fórmula que usamos para la cd de la falla.
+El ejemplo 18.9 calcula 41.67 joules en diez ohms para cinco por e a la menos tres t.
+Los problemas de práctica 18.9 y 18.10 dan 50 joules para una exponencial de doble lado y un 84.4 por ciento por debajo de cuatro radianes por segundo.
+:::
+
+## Ejemplo B (original): la integral de Joule de una falla
+
+- **Datos supuestos** del ejemplo A; el interruptor corta en el primer cero tras cinco ciclos.
+- $t_c = 104.689$ ms, de $e^{-t/\tau} = \cos\omega_1t$.
+
+| Término de $\int_0^{t_c} i^2\,dt$ | Valor ($10^6$ A²s) |
+|:--|:--|
+| cd: $I_m^2\,\tfrac{\tau}{2}(1 - e^{-2t_c/\tau})$ | 4.457 |
+| ca: $I_m^2\,(t_c/2 + \text{sen}\,2\omega_1t_c/4\omega_1)$ | 10.500 |
+| cruzado | $-0.212$ |
+| total | 14.745 |
+
+: {tbl-colwidths="[70,30]"}
+
+- Simétrica, 10 kA durante $t_c$: 10.469. La asimetría suma un 41 %.
+
+::: {.ref}
+Sección 18.5, ecuaciones (18.57) y (18.58), p. 832; ejemplo propio.
+:::
+
+::: {.notes}
+Los datos supuestos son los del ejemplo A: la corriente de falla con cd máxima.
+El interruptor la corta en el primer cero de corriente después de cinco ciclos; resolviendo la igualdad entre la exponencial y el coseno cerca de 105 milisegundos se obtiene 104.689.
+La integral de Joule, la integral del cuadrado de la corriente, es la energía por ohm de resistencia: lo que calienta los conductores.
+El cuadrado tiene tres términos y los tres se integran en forma cerrada.
+La cd aporta 4.457 millones de amperios cuadrados segundo, la ca 10.500, y el término cruzado resta 0.212.
+Una corriente simétrica de 10 kiloamperios eficaces durante el mismo tiempo daría 10.469.
+La asimetría agrega un 41 por ciento a la energía térmica, casi todo por la cd.
+La capacidad de corta duración de un cable o un equipo se da como corriente admisible durante un tiempo, que es una forma de fijar esta integral.
+:::
+
+## Ejemplo B: la misma energía, con Parseval
+
+- Entre 0 y $t_c$, tres exponenciales: $p_0 = -1/\tau$ y $p_{1,2} = \pm j\omega_1$.
+
+$$
+\int_0^{t_c} e^{pt}\,e^{-j\omega t}\,dt = \frac{1 - e^{(p - j\omega)t_c}}{j\omega - p}
+$$
+
+- $I(\omega)$: tres términos así, con pesos $I_m$, $-I_m/2$ y $-I_m/2$.
+
+$$
+\frac{1}{\pi}\int_0^{\infty}\lvert I(\omega)\rvert^2\,d\omega = 14.745 \times 10^6\ \text{A}^2\text{s}
+$$
+
+- Igual que en el tiempo; ngspice, con `meas integ`: $1.47450 \times 10^7$ A²s.
+
+::: {.ref}
+Sección 18.5, ecuación (18.64), p. 833; ejemplo propio.
+:::
+
+::: {.notes}
+Para usar Parseval hace falta la transformada de la corriente cortada en t c.
+En ese intervalo la corriente es una suma de tres exponenciales: la cd, con exponente menos uno sobre tau, y el coseno, escrito como dos exponenciales complejas de mitad de amplitud.
+Cada exponencial cortada en t c tiene una transformada de la misma forma, que sale de integrar la definición entre cero y t c.
+La transformada total es la suma de tres términos con pesos I m, menos I m medios y menos I m medios.
+La integral numérica del módulo al cuadrado, con quad en tramos cortados en 25, 50, 75 y 1000 hertz, da 14.745 millones, el mismo valor que en el tiempo, con una diferencia relativa de nueve por diez a la menos catorce.
+Un tercer control independiente: el circuito RL de la falla en ngspice, con la integral del cuadrado de la corriente hasta t c, da lo mismo, y el pico de 25.489 kiloamperios a los 9.819 milisegundos.
+:::
+
+## Ejemplo B: dónde está la energía
+
+![](img/cap18/grafica-energia-falla.png){fig-alt="Gráfica propia de la densidad espectral de energía de la corriente de falla despejada a los 104.7 ms, entre 0 y 150 Hz. Una zona sombreada de 0 a 25 Hz, que parte de unos 560 mil A²s/Hz en 0 Hz y decae con pequeñas ondulaciones, lleva el 29.0 % de la energía; otra de 25 a 75 Hz, con un lóbulo principal entre unos 40 y 60 Hz y su máximo de 1094 mil A²s/Hz en 49.43 Hz, lleva el 70.6 %; por encima de 75 Hz la densidad es casi nula." style="max-height: 48vh"}
+
+- 0–25 Hz: 29.0 %, casi toda la cd; 25–75 Hz: 70.6 %, la ca; 75–1000 Hz: 0.33 %.
+- El lóbulo de 50 Hz tiene unos $2/t_c \approx 19$ Hz entre ceros: la ventana de 105 ms.
+
+::: {.ref}
+Sección 18.5, ecuación (18.65), p. 833; sección 18.3, ecuación (18.47), p. 823; gráfica propia.
+:::
+
+::: {.notes}
+La densidad espectral en las frecuencias positivas, dos veces el módulo de la transformada al cuadrado, tiene dos zonas bien separadas.
+La banda baja, hasta 25 hertz, lleva el 29 por ciento de la energía y es casi entera la componente de cd, cuya energía sola es el 30 por ciento del total.
+La banda de 25 a 75 hertz lleva el 70.6 por ciento y es la ca.
+Por encima de 75 hertz queda un tercio de punto por ciento.
+La banda de 50 hertz no es un impulso, porque la corriente dura sólo 105 milisegundos: esa ventana convoluciona el impulso con una senc de unos 19 hertz entre ceros, y el pico de la densidad queda en 49.43 hertz.
+Cuanto más rápido despeja el interruptor, más ancho es ese lóbulo y más se mezcla con la cd.
+El filtro de 50 hertz de un relé deja pasar esa banda, y con ella la cola de la cd.
+:::
+
+# 18.6 Comparación de las transformadas de Fourier y de Laplace
+
+::: {.notes}
+Las dos transformadas se parecen tanto que conviene tener claro en qué se diferencian y cuándo una es la otra evaluada en el eje j omega.
+En la red conviven: una para las maniobras y otra para la medición.
+:::
+
+## Fourier y Laplace, lado a lado
+
+| | Laplace (capítulo 15) | Fourier |
+|:--|:--|:--|
+| Intervalo | de $0^-$ a $\infty$ | de $-\infty$ a $\infty$ |
+| Variable | $s = \sigma + j\omega$ | sólo el eje $j\omega$ |
+| Condiciones iniciales | entran en la derivada | no entran |
+| $t\,u(t)$, $e^{at}u(t)$ | tienen transformada | no la tienen |
+| $e^{-a\lvert t\rvert}$, $\text{sgn}\,t$ | no las representa | sí |
+| Uso típico | maniobras, estabilidad | espectros, energía, medición |
+
+: {tbl-colwidths="[30,36,34]"}
+
+::: {.ref}
+Sección 18.6, p. 835.
+:::
+
+::: {.notes}
+La transformada de Laplace del capítulo 15 es unilateral: integra desde cero menos, y por eso las condiciones iniciales aparecen en la transformada de la derivada.
+Su variable recorre una región del plano complejo, y eso le permite transformar señales que crecen, como la rampa o una exponencial creciente.
+La de Fourier integra desde menos infinito, así que representa señales de doble lado, como la exponencial de doble lado o la función signo, que Laplace unilateral no ve.
+Pero su variable vive sólo sobre el eje j omega: una señal que crece no tiene transformada.
+La última fila resume el uso.
+Laplace es la herramienta de los transitorios, las maniobras y la estabilidad.
+Fourier es la de los espectros, la energía por bandas, los filtros y la medición.
+:::
+
+## Cuándo alcanza el eje $j\omega$
+
+$$
+F(\omega) = F(s)\big|_{s = j\omega}
+$$
+
+- Vale si $f = 0$ para $t < 0$ y todos los polos están a la izquierda.
+- Polo sobre el eje: falta un impulso; $u(t)$ da $1/s$ y $\pi\delta(\omega) + 1/j\omega$.
+- Polo a la derecha, como $e^{at}u(t)$: no hay transformada de Fourier.
+- En la red: Laplace para la maniobra, Fourier para lo que mide el relé.
+
+::: {.ref}
+Sección 18.6, ecuación (18.66), p. 835.
+:::
+
+::: {.notes}
+El puente entre las dos transformadas es una sustitución.
+Si la señal es nula antes de cero y absolutamente integrable, su transformada de Fourier es la de Laplace leída sobre el eje j omega.
+La condición equivale a que todos los polos estén en el semiplano izquierdo: entonces el eje está dentro de la región de convergencia.
+Por eso las senoides amortiguadas de la tabla 18.2 son las de la tabla 15.2 con s igual a j omega.
+Cuando un polo está justo sobre el eje, la sustitución deja afuera un impulso: el escalón y el coseno que empieza en cero son los casos típicos.
+Con polos a la derecha la transformada de Fourier directamente no existe.
+En los estudios de una red las dos conviven: la corriente previa a una falla es una condición inicial, para Laplace; lo que el relé calcula con las muestras de esa corriente es Fourier.
+:::
+
+# 18.7 Aplicaciones
+
+::: {.notes}
+Las dos aplicaciones del libro, la modulación de amplitud y el muestreo, tienen su versión en la red.
+Con el muestreo llegamos a la medición digital: el aliasing de una armónica y el fasor que calcula un relé durante una falla.
+:::
+
+## Modulación de amplitud
+
+$$
+f(t) = V_c\,[1 + m(t)]\cos\omega_ct
+$$
+
+$$
+\begin{aligned}
+F(\omega) &= \pi V_c\left[\delta(\omega - \omega_c) + \delta(\omega + \omega_c)\right] \\
+&\quad + \tfrac{V_c}{2}\left[M(\omega - \omega_c) + M(\omega + \omega_c)\right]
+\end{aligned}
+$$
+
+- La portadora queda en dos impulsos; $M$ se copia a cada lado.
+- Un tono $\omega_m$: bandas laterales inferior y superior en $\omega_c \mp \omega_m$.
+- Una modulante de hasta $f_u$ ocupa $2f_u$ alrededor de la portadora.
+
+::: {.ref}
+Sección 18.7.1, ecuaciones (18.67) y (18.68), figuras 18.22 a 18.24, pp. 836–837.
+:::
+
+::: {.notes}
+Una señal de audio no se transmite tal cual: se monta sobre una portadora de alta frecuencia.
+La definición del libro: «La modulación de amplitud (AM) es un proceso mediante el cual la amplitud de la portadora se controla por la señal modulante» — p. 836.
+La propiedad de modulación da el espectro sin cálculo: la portadora son dos impulsos, y el espectro de la modulante aparece copiado, con mitad de altura, a cada lado de ella.
+Con un tono son tres líneas; con una modulante real, cada banda lateral ocupa f u hertz, y dos emisoras más cercanas que dos f u se superponen.
+El receptor recupera la modulante por demodulación.
+Errata del libro: Sección 18.7.1, p. 836, dice que la senoide de frecuencia ωc − ωm «se conoce como banda lateral»; debe decir banda lateral inferior, porque la de ωc + ωm es la superior y la figura 18.23 rotula «Banda lateral inferior» la línea de ωc − ωm.
+:::
+
+## Bandas laterales: ejemplo 18.11 y una oscilación de la red
+
+- Ej. 18.11: música de 15 Hz a 30 kHz sobre una portadora de 1.2 MHz.
+- Inferior: 1 170 000 a 1 199 985 Hz; superior: 1 200 015 a 1 230 000 Hz.
+- **Datos supuestos:** $v = V_m[1 + 0.1\cos 2\pi t]\cos\omega_1t$, una oscilación de 1 Hz.
+- Líneas en 49, 50 y 51 Hz; las laterales valen $0.05\,V_m$.
+- Ventana de un ciclo: 0.99934 en $50 \pm 1$ Hz; de diez ciclos: 0.93549.
+
+::: {.ref}
+Sección 18.7.1, ejemplo 18.11, p. 838; ejemplo propio con datos supuestos.
+:::
+
+::: {.notes}
+En el ejemplo 18.11, entre 1 199 985 y 1 200 015 hertz sólo está la portadora, porque la música no tiene nada por debajo de 15 hertz.
+En la red, la misma propiedad describe una tensión de 50 hertz cuya amplitud oscila, como en una oscilación electromecánica entre generadores.
+Con los datos supuestos, una oscilación del 10 por ciento a un hertz, aparecen dos laterales en 49 y 51 hertz.
+Una ventana de un ciclo casi no las atenúa; una de diez ciclos las achata un 6.5 por ciento: rechazar lo que no interesa contra seguir los cambios rápidos.
+Errata del libro: Ejemplo 18.11, p. 838, escribe «1 200 000 − 30 000 Hz − 1 170 000 Hz» y, del mismo modo, las dos líneas siguientes; debe decir «= 1 170 000 Hz», «= 1 199 985 Hz» y «= 1 200 015 Hz», porque el segundo signo es el resultado de la operación, como en la cuarta línea, que sí dice «= 1 230 000 Hz»; leído como resta, cada línea daría 0 Hz.
+:::
+
+## Muestreo: multiplicar por un tren de impulsos
+
+:::: {.columns}
+::: {.column width="34%"}
+![](img/cap18/fig-18-25.png){fig-alt="Figura 18.25: a) una señal continua g(t) que oscila suavemente; b) un tren de impulsos unitarios δ(t − nTs) en −Ts, 0, Ts, 2Ts, 3Ts y siguientes; c) la señal muestreada, una serie de impulsos cuyas alturas son los valores de g en esos instantes. El eje vertical de c) está rotulado g(t) en el libro; es la señal muestreada gs(t)." width="100%" style="max-height: 64vh"}
+:::
+::: {.column width="66%"}
+$$
+g_s(t) = \sum_{n=-\infty}^{\infty} g(nT_s)\,\delta(t - nT_s)
+$$
+
+$$
+G_s(\omega) = \frac{1}{T_s}\sum_{n=-\infty}^{\infty} G(\omega + n\omega_s)
+$$
+
+- Muestrear repite el espectro cada $\omega_s = 2\pi/T_s$.
+- El tren de impulsos tiene todos sus $c_n = 1/T_s$.
+:::
+::::
+
+::: {.ref}
+Sección 18.7.2, ecuaciones (18.69) a (18.72), figura 18.25, pp. 838–839.
+:::
+
+::: {.notes}
+Un sistema digital no procesa la señal entera sino sus valores cada T s segundos.
+El libro modela el muestreo como el producto de la señal por un tren de impulsos: el resultado es otro tren, con los pesos iguales a las muestras.
+La transformada es una suma de exponenciales, una por muestra, y una identidad que el libro no demuestra la convierte en una suma de copias del espectro original, corridas en múltiplos de omega s.
+Se justifica con lo visto: el tren de impulsos es periódico, su serie de Fourier tiene todos los coeficientes iguales a uno sobre T s, y cada término exponencial, al multiplicar a la señal, corre su espectro.
+Con una gaussiana y T s de 0.7 segundos, las dos sumas coinciden en doce cifras.
+Errata del libro: Figura 18.25, p. 838, rotula g(t) el eje vertical de la parte c); debe decir gₛ(t), porque esa parte es la señal muestreada, que el texto y (18.69) llaman gₛ(t), mientras que g(t) es la señal continua de la parte a).
+:::
+
+## Teorema del muestreo y aliasing
+
+$$
+f_s = \frac{1}{T_s} \ge 2W
+$$
+
+- Sin componentes sobre $W$ y $f_s \ge 2W$: las copias no se tocan.
+- Si se tocan, $f$ aparece en $\lvert f - kf_s\rvert$: aliasing (solapamiento).
+- $2W$ es la razón de Nyquist; ej. 18.12: 5 kHz pide 10 kHz.
+- Relés y PMU: $N$ muestras por ciclo; la PMU supuesta, 48 (2400 Hz).
+
+::: {.ref}
+Sección 18.7.2, ecuación (18.73), ejemplo 18.12, p. 839.
+:::
+
+::: {.notes}
+Si la señal no tiene componentes por encima de W hertz y se muestrea a más de dos W, las copias del espectro no se tocan y un pasabajas recupera la original.
+Si se tocan, una componente de frecuencia f reaparece en la copia corrida y se vuelve indistinguible de una componente real de esa otra frecuencia: es el aliasing.
+El capítulo 17 llegó al mismo teorema contando incógnitas: N armónicas, dos N más uno valores por período.
+En el ejemplo 18.12, una señal telefónica de 5 kilohertz pide 10; con un 60 por ciento de margen, 16 kilohertz.
+En la red, la PMU supuesta del capítulo 14 toma 48 muestras por ciclo.
+Errata del libro: Recuadro del teorema del muestreo, p. 839, dice que la señal se recupera con muestras tomadas «con una frecuencia al menos dos veces superior que 2 W muestras por segundo»; debe decir al menos 2W muestras por segundo, porque el propio libro escribe a continuación fₛ ≥ 2W (18.73) y el ejemplo 18.12 usa 2W = 10 kHz como mínimo; la frase impresa exigiría 4W.
+:::
+
+## Ejemplo C (original): una tensión con armónicas, muestreada
+
+- **Datos supuestos:** fundamental de $7621\angle 30^\circ$ V eficaces, 50 Hz.
+
+| Armónica | $f$ (Hz) | Amplitud (% de $V_1$) | Fase |
+|:--|:--|:--|:--|
+| 5.ª | 250 | 4 | $-60^\circ$ |
+| 7.ª | 350 | 3 | $110^\circ$ |
+| 25.ª | 1250 | 2 | $75^\circ$ |
+
+- $N = 48$ (2400 Hz): la 5.ª y la 7.ª, en su lugar; la 25.ª, en 1150 Hz.
+- Sobre 50 Hz caen 2350 y 2450 Hz: los órdenes $kN \pm 1$.
+
+::: {.ref}
+Sección 18.7.2, ecuación (18.73), p. 839; ejemplo propio; capítulo 14 (filtro de la PMU).
+:::
+
+::: {.notes}
+Los datos supuestos son la tensión de fase de la barra de 13.2 kilovoltios, 7621 voltios eficaces, con tres armónicas: la quinta y la séptima, típicas de un rectificador, y una vigésimo quinta de 1250 hertz, como la que puede dejar un convertidor.
+El fasor de la fundamental se calcula con la DFT de un ciclo, que se ve en detalle más adelante.
+Con 48 muestras por ciclo la frecuencia de Nyquist es 1200 hertz.
+La quinta y la séptima están por debajo y aparecen donde están.
+La vigésimo quinta está 50 hertz por encima: la copia corrida la pone en 1150 hertz, una falsa vigésimo tercera, con la fase cambiada de signo.
+Sobre 50 hertz caen las componentes de 2350 y 2450 hertz.
+La regla general: con N muestras por ciclo, las armónicas de orden k N más o menos uno se confunden con la fundamental.
+:::
+
+## Ejemplo C: con 24 muestras, la 25.ª cae en 50 Hz
+
+:::: {.columns}
+::: {.column width="56%"}
+![](img/cap18/grafica-aliasing.png){fig-alt="Gráfica propia. Arriba, durante un ciclo de 20 ms: la armónica 25, de 1250 Hz, como una oscilación rápida, y sus muestras tomadas a 1200 Hz, que caen exactamente sobre una senoide de 50 Hz con la misma fase. Abajo, la frecuencia aparente en función de la real, entre 0 y 2500 Hz, para 24 y 48 muestras por ciclo: dos líneas en zigzag que suben hasta la frecuencia de Nyquist (600 o 1200 Hz) y bajan hasta cero en la de muestreo; la armónica 25 aparece en 50 Hz con 24 muestras y en 1150 Hz con 48." width="100%" style="max-height: 64vh"}
+:::
+::: {.column width="44%"}
+- $1250 = 1200 + 50$: las mismas muestras que una de 50 Hz.
+- $\hat{\mathbf{V}}_1 = 7621\angle 30^\circ + 152.4\angle 75^\circ$ V.
+- $\hat{\mathbf{V}}_1 = 7729.5\angle 30.80^\circ$ V: TVE de 2.00 %.
+- Más que el 1 % de referencia del capítulo 14.
+:::
+::::
+
+::: {.ref}
+Sección 18.7.2, p. 839; ejemplo propio y gráfica propia.
+:::
+
+::: {.notes}
+Con 24 muestras por ciclo la frecuencia de muestreo es 1200 hertz y la de Nyquist, 600.
+Como 1250 es 1200 más 50, la vigésimo quinta cae exactamente sobre 50 hertz, y con su misma fase.
+La gráfica de arriba lo muestra: las muestras de la armónica rápida caen sobre una senoide de 50 hertz.
+Ningún cálculo posterior puede separarlas, y la DFT entrega la suma de los dos fasores.
+El error vectorial total, el TVE, es el módulo de la diferencia entre el fasor estimado y el verdadero, relativo al verdadero: aquí, exactamente el 2 por ciento, con 1.42 por ciento de error de módulo y 0.8 grados de ángulo.
+Supera el uno por ciento que el capítulo 14 tomó como referencia de la norma de sincrofasores IEC/IEEE 60255-118-1.
+La quinta y la séptima no producen error: la DFT las rechaza exactamente.
+:::
+
+## Ejemplo C: con el Butterworth del capítulo 14
+
+| Caso | $\hat{\mathbf{V}}_1$ (V) | TVE (%) |
+|:--|:--|:--|
+| $N = 48$ | $7621.0\angle 30.00^\circ$ | 0 |
+| $N = 24$, sin filtro | $7729.5\angle 30.80^\circ$ | 2.00 |
+| $N = 24$, con filtro | $7618.8\angle 29.88^\circ$ | 0.204 |
+
+: {tbl-colwidths="[40,36,24]"}
+
+- Filtro de 2.º orden con corte en 400 Hz: $\lvert H(1250\,\text{Hz})\rvert = 0.1019$.
+- $H(50\,\text{Hz}) = 0.99988\angle -10.18^\circ$, que el cálculo divide.
+- El filtro no elimina el solapamiento: lo reduce en su atenuación.
+
+::: {.ref}
+Sección 18.7.2, p. 839; ejemplo propio; capítulo 14, filtro antialiasing de la PMU.
+:::
+
+::: {.notes}
+El remedio es filtrar antes de muestrear.
+El Butterworth de segundo orden del capítulo 14, con corte en 400 hertz, atenúa la vigésimo quinta a 0.1019, menos 19.84 decibeles.
+En 50 hertz tiene una ganancia de 0.99988 con menos 10.18 grados, un error conocido que el cálculo compensa dividiendo.
+El fasor estimado queda en 7618.8 voltios con 29.88 grados, y el TVE baja a 0.204 por ciento: el dos por ciento original multiplicado por la atenuación relativa.
+El filtro no elimina el solapamiento: lo reduce en la proporción de su atenuación.
+Por eso el diseño del capítulo 14 combinó un filtro de segundo orden con 48 muestras por ciclo: la primera componente que cae sobre 50 hertz está en 2350, donde el filtro ya atenúa 30.8 decibeles.
+La DFT directa de las muestras reproduce los tres fasores de la tabla.
+:::
+
+## La DFT de un ciclo: la integral de Fourier, muestreada
+
+$$
+\mathbf{X} = \frac{\sqrt2}{T}\int_{t_0}^{t_0 + T} x(t)\,e^{-j\omega_1(t - t_0)}\,dt
+$$
+
+$$
+\hat{\mathbf{X}} = \frac{\sqrt2}{N}\sum_{n=0}^{N-1} x[n]\,e^{-j2\pi n/N}
+$$
+
+- Es $\sqrt2/T$ por la transformada de la señal recortada, en 50 Hz.
+- Exacta para la fundamental; rechaza toda armónica salvo las $kN \pm 1$.
+
+::: {.ref}
+Sección 18.2, ecuación (18.8), p. 812; sección 18.7.2, p. 838; desarrollo propio.
+:::
+
+::: {.notes}
+Para obtener el fasor eficaz de la fundamental con un ciclo de señal que empieza en t cero se usa la primera integral.
+Con una senoide da exactamente su fasor eficaz, referido al comienzo de la ventana; multiplicarlo por e a la menos j omega uno t cero lo refiere a t igual a cero.
+Cualquier armónica entera da cero, por la ortogonalidad del capítulo 17.
+Leída con la definición de la transformada, la fórmula es la transformada de Fourier de la señal recortada por la ventana, evaluada en 50 hertz.
+Con N muestras por ciclo, la integral se aproxima por la regla de los rectángulos, y lo que resulta es el término k igual a uno de la DFT de las N muestras.
+Para una armónica h, la suma vale N si h menos o más uno es múltiplo de N y cero en otro caso.
+Así, la DFT es exacta para la fundamental y rechaza exactamente toda armónica salvo las k N más o menos uno: las mismas del ejemplo C.
+:::
+
+## La DFT de un ciclo como filtro
+
+$$
+\lvert H(f)\rvert = \left\lvert\text{senc}\left[\pi(f - 50)T\right]\right\rvert,
+\qquad
+T = 20\,\text{ms}
+$$
+
+- Es el pulso de ancho $T$ del ejemplo 18.2, corrido a 50 Hz.
+- Ceros en $50 + k/T$: 0, 100, 150 Hz… y también en $-50$ Hz.
+- Entre ceros deja pasar: 0.637 en 25 y en 75 Hz.
+- Rechaza una cd constante, pero no una cd que decae.
+
+::: {.ref}
+Sección 18.2, ejemplo 18.2, p. 815; sección 18.3, ecuación (18.25), p. 818; desarrollo propio.
+:::
+
+::: {.notes}
+Si la entrada es una exponencial compleja de frecuencia f, la integral de un ciclo da, relativa a lo que da en 50 hertz, el módulo de la fórmula.
+Es la transformada del pulso rectangular de ancho T, el ejemplo 18.2, corrida a 50 hertz por la propiedad de corrimiento en frecuencia.
+Vale uno en 50 hertz y se anula en 50 más k sobre T para k distinto de cero: en cero hertz, en cada armónica entera y también en menos 50, la mitad negativa de la propia fundamental.
+Por eso rechaza las armónicas y una cd constante.
+Pero entre los ceros deja pasar: en 25 y en 75 hertz la ganancia es dos sobre pi, 0.637.
+Una cd que decae no es una línea en cero hertz: como vimos en el ejemplo A, su espectro ocupa toda la zona entre cero y 50 hertz, justo donde el lóbulo principal deja pasar.
+:::
+
+## Ejemplo D (original): el fasor de una corriente de falla
+
+- **Datos supuestos:** la falla de los ejemplos A y B; relé con $N = 48$.
+- Fasor de régimen, $10\angle 180^\circ$ kA, exacto en cualquier ventana.
+- Aporte de la cd: una serie geométrica de razón $r\,e^{-j2\pi/N}$, $r = e^{-T_s/\tau}$.
+
+$$
+\hat{\mathbf{I}}_{cd}(t_0) = 1145.4\angle -82.21^\circ\,e^{-t_0/\tau}\ \text{A}
+$$
+
+- Continua: $\tfrac{\sqrt2}{T}(1 - e^{-T/\tau})\,D(\omega_1) = 1139.3\angle -85.95^\circ$ A.
+
+::: {.ref}
+Sección 18.7.2, p. 838; sección 18.3, ejemplo A; ejemplo propio.
+:::
+
+::: {.notes}
+El relé de la línea muestrea la corriente de falla de los ejemplos A y B con 48 muestras por ciclo, el dato supuesto de la PMU, y calcula el fasor con una ventana de un ciclo cada vez que llega una muestra.
+La parte de ca es menos I m por el coseno, así que su fasor eficaz es 10 kiloamperios a 180 grados, y la DFT lo da exacto en cualquier ventana.
+Las muestras de la cd forman una serie geométrica, que se suma en forma cerrada: 1145.4 amperios a menos 82.21 grados, por e a la menos t cero sobre tau.
+La versión continua es raíz de dos sobre T por la transformada de la cd recortada a un ciclo, que vale uno menos e a la menos T sobre tau por D en 50 hertz.
+Así, el error del fasor lo fija el valor del espectro de la cd en 50 hertz.
+Las dos versiones difieren en medio por ciento y 3.7 grados, porque la regla de los rectángulos no es exacta para una exponencial.
+:::
+
+## Ejemplo D: el fasor estimado, ciclo por ciclo
+
+| Ventana (ms) | $\hat{\mathbf{I}}$ (A) | Error de módulo | TVE |
+|:--|:--|:--|:--|
+| 0 a 20 | $9909.9\angle -173.42^\circ$ | $-0.90$ % | 11.45 % |
+| 20 a 40 | $9927.2\angle -175.80^\circ$ | $-0.73$ % | 7.34 % |
+| 40 a 60 | $9947.1\angle -177.31^\circ$ | $-0.53$ % | 4.71 % |
+| 80 a 100 | $9975.6\angle -178.90^\circ$ | $-0.24$ % | 1.94 % |
+
+- TVE $= 11.454\,\% \cdot e^{-t_0/\tau}$: casi todo error de ángulo.
+- La cd, a $-82^\circ$, está casi en cuadratura con el fasor de $180^\circ$.
+
+::: {.ref}
+Sección 18.7.2, p. 838; ejemplo propio.
+:::
+
+::: {.notes}
+Sumando las dos partes con las ventanas alineadas con los ciclos sale la tabla.
+El módulo casi no se equivoca, menos de un uno por ciento, pero el ángulo arranca casi siete grados corrido, y el TVE de la primera ventana es 11.45 por ciento.
+La razón es geométrica: el aporte de la cd está a menos 82 grados, casi en cuadratura con el fasor de régimen, así que lo hace girar más que crecer.
+El TVE decae exactamente como la cd, con la misma constante de tiempo de 45 milisegundos, y vale 11.454 por ciento por e a la menos t cero sobre tau.
+Baja del uno por ciento sólo para ventanas que empiezan después de tau por el logaritmo de 11.454, 109.7 milisegundos.
+Es decir, para ventanas que terminan a los 129.7 milisegundos: más de seis ciclos después de la falla.
+:::
+
+## Ejemplo D: el TVE según dónde termina la ventana
+
+![](img/cap18/grafica-tve-ventana.png){fig-alt="Gráfica propia del error del fasor de la corriente de falla calculado con la DFT de un ciclo y 48 muestras, en escala logarítmica de 0.1 a 20 %, en función del instante en que termina la ventana, de 20 a 200 ms. El TVE es una recta descendente que parte de 11.45 % y cruza la línea del 1 % a los 129.7 ms; el valor absoluto del error de módulo oscila debajo de esa recta, con picos que la tocan cada 10 ms y ceros entre ellos." style="max-height: 50vh"}
+
+- TVE < 1 % sólo con ventanas que terminan después de 129.7 ms.
+- Módulo: 11 016 A (+10.2 %) a 25.00 ms; 9187 A (−8.1 %) a 35.42 ms.
+
+::: {.ref}
+Sección 18.7.2, p. 838; ejemplo propio y gráfica propia.
+:::
+
+::: {.notes}
+La gráfica recorre todas las ventanas posibles, una por cada muestra nueva, y no sólo las alineadas con los ciclos.
+El TVE no depende de la alineación: es una recta en escala logarítmica, que parte de 11.45 por ciento y cruza el uno por ciento a los 129.7 milisegundos.
+El error de módulo, en cambio, oscila: en las ventanas intermedias el aporte de la cd gira respecto del fasor de régimen y a veces se suma y a veces se resta.
+El máximo es 11 016 amperios, un 10.2 por ciento de más, en la ventana que termina a los 25 milisegundos; el mínimo, 9187, un 8.1 por ciento de menos, a los 35.42.
+El error de módulo supera el uno por ciento por última vez en la ventana que termina a los 126.25 milisegundos.
+Cada ventana termina un ciclo después de su comienzo, un intervalo de muestreo después de su última muestra.
+Un elemento de sobrecorriente instantáneo ajustado justo sobre la corriente de una falla externa puede ver ese exceso transitorio y actuar donde no debería.
+:::
+
+## Ejemplo D: por qué, y qué hace un relé
+
+:::: {.columns}
+::: {.column width="56%"}
+![](img/cap18/grafica-dft-ciclo.png){fig-alt="Gráfica propia. Arriba, entre −200 y 400 Hz, la respuesta en frecuencia de la DFT de un ciclo: un lóbulo principal centrado en 50 Hz con valor 1, ceros en todos los múltiplos de 50 Hz salvo el propio 50 (incluidos 0 y −50 Hz) y lóbulos laterales de 0.22 o menos; a trazos, el espectro de la cd normalizado, con un pico angosto en 0 Hz que vale 0.14 en 25 Hz. Abajo, el módulo estimado de la corriente con ventanas de un ciclo que terminan entre 20 y 200 ms: oscila alrededor de 10 kA con amplitud decreciente, con un máximo de 11.02 kA y un mínimo de 9.19 kA en las primeras ventanas, y se asienta hacia los 150 ms." width="100%" style="max-height: 64vh"}
+:::
+::: {.column width="44%"}
+- El lóbulo principal va de 0 a 100 Hz: en 25 Hz pasa el 64 %.
+- Ahí la cd todavía vale el 14 % de su valor en 0 Hz.
+- Un ciclo no separa los dos espectros: sólo el tiempo.
+- Relés: esperar, o un filtro mímico, con su cero en $s = -1/\tau$.
+:::
+::::
+
+::: {.ref}
+Sección 18.7.2, p. 838; sección 18.6, p. 835; ejemplo propio y gráfica propia.
+:::
+
+::: {.notes}
+Arriba, las dos curvas explican el error.
+La DFT de un ciclo tiene un cero en cero hertz, pero su lóbulo principal ocupa de cero a 100 hertz, y en 25 hertz deja pasar el 64 por ciento.
+En esa misma frecuencia, el espectro de amplitud de la cd todavía vale el 14 por ciento de su valor en el origen.
+Ninguna ventana de un ciclo puede separar una exponencial lenta de la fundamental, porque sus espectros se superponen; sólo el tiempo, con la cd extinguiéndose, resuelve el problema.
+Abajo, el módulo estimado oscila alrededor de 10 kiloamperios y se asienta hacia los 150 milisegundos.
+Los relés atacan el problema de dos maneras: aceptan el retardo, o anteponen un filtro diseñado para anular una exponencial con una constante de tiempo dada, el llamado filtro mímico, cuyo cero, en el lenguaje de Laplace, está en menos uno sobre tau y no en el origen.
+Un relé de distancia ve el error de ángulo como un error de impedancia.
+:::
+
+# 18.8 Resumen
+
+::: {.notes}
+Juntamos las fórmulas del capítulo en una tabla y los problemas recomendados de cada sección.
+Los ejemplos están desarrollados en los apuntes, con sus verificaciones numéricas.
+:::
+
+## Resumen
+
+| Idea | Fórmula |
+|:--|:--|
+| Transformada | $F(\omega) = \int f\,e^{-j\omega t}dt$; $f = \tfrac{1}{2\pi}\int F\,e^{j\omega t}d\omega$ |
+| Pares | $\delta \Leftrightarrow 1$; $e^{-at}u \Leftrightarrow 1/(a + j\omega)$; $u \Leftrightarrow \pi\delta + 1/j\omega$ |
+| Propiedades | $f(at)$: $F(\omega/a)/\lvert a\rvert$; $f'$: $j\omega F$; $f_1 * f_2$: $F_1F_2$ |
+| Circuitos | $Y = HX$, $H = \mathcal{F}[h]$; sin condiciones iniciales |
+| Parseval | $W_{1\Omega} = \int f^2dt = \tfrac1\pi\int_0^\infty\lvert F\rvert^2d\omega$ |
+| Laplace | $F(\omega) = F(s)\rvert_{s = j\omega}$ con los polos a la izquierda |
+| Muestreo | copias cada $f_s$; $f_s \ge 2W$; los órdenes $kN \pm 1$ caen en 50 Hz |
+| DFT de un ciclo | $\tfrac{\sqrt2}{N}\sum x[n]e^{-j2\pi n/N}$; error de la cd $\propto e^{-t_0/\tau}$ |
+
+: {tbl-colwidths="[24,76]"}
+
+::: {.ref}
+Sección 18.8, pp. 839–840.
+:::
+
+::: {.notes}
+La transformada de Fourier es el límite de la serie cuando el período crece sin límite, y su espectro es una densidad.
+Breve en el tiempo es ancho en la frecuencia.
+Con una tabla corta de pares y las propiedades se obtienen casi todas las transformadas sin integrar.
+En un circuito, la convolución se vuelve un producto, y con una senoide eterna el método es el fasorial.
+Parseval reparte la energía de un transitorio por bandas.
+Muestrear repite el espectro: lo que está sobre la mitad de f s reaparece debajo y sólo un filtro analógico previo lo reduce.
+La DFT de un ciclo rechaza las armónicas enteras pero no una cd que decae.
+Errata del libro: Resumen, punto 7, p. 840, dice que no se pierde información si la frecuencia de muestreo es «por lo menos el doble de la tasa de Nyquist»; debe decir por lo menos la tasa de Nyquist, porque la tasa de Nyquist ya es 2W (p. 839), y el doble exigiría 4W, en contra de (18.73).
+:::
+
+## Para practicar
+
+| Sección | Para empezar | Todos |
+|:--|:--|:--|
+| 18.2 y 18.3 Definición y propiedades | 18.10, 18.17, 18.25, 18.30 | 18.1 a 18.35 |
+| 18.4 Circuitos | 18.43, 18.45, 18.47 | 18.36 a 18.51 |
+| 18.5 Parseval | 18.54, 18.56, 18.57 | 18.52 a 18.57 |
+| 18.7 Aplicaciones | 18.58, 18.62, 18.65, 18.66 | 18.58 a 18.67 |
+| Mayor extensión | 18.68, 18.69 | 18.68 y 18.69 |
+
+: {tbl-colwidths="[42,34,24]"}
+
+::: {.ref}
+Preguntas de repaso, pp. 840–841; problemas, pp. 841–847.
+:::
+
+::: {.notes}
+La columna del medio propone un recorrido corto por sección; la de la derecha da los rangos completos.
+Los marcados como difíciles son el 18.16, el 18.29, el 18.32, el 18.33 y el 18.67.
+Los más cercanos a los ejemplos propios: el 18.17, una senoide que empieza en cero; el 18.56, el 18.57 y el 18.68, energía por bandas; el 18.65 y el 18.66, frecuencias de Nyquist.
+Los ejemplos están desarrollados en los [apuntes](../apuntes/cap18-transformada-de-fourier/).
+Errata del libro: Encabezado de los problemas, p. 846, dice «Sección 18.6 Aplicaciones»; debe decir sección 18.7, porque la 18.6 es la comparación de las transformadas de Fourier y de Laplace y las aplicaciones son la 18.7.
+Errata del libro: Pie de la figura 18.54, p. 846, dice «Para el problema 18.9»; debe decir 18.59, porque es el problema 18.59 el que nombra el sistema lineal de la figura 18.54, y la figura del problema 18.9 es otra, la 18.34 de la p. 842.
+:::

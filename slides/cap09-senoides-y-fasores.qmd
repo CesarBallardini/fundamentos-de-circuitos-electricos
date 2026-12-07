@@ -1,0 +1,1312 @@
+---
+title: "Capítulo 9: Senoides y fasores"
+subtitle: "Fundamentos de circuitos eléctricos"
+---
+
+## Objetivos
+
+- Leer amplitud, fase, $\omega$, $f$ y $T$ de una senoide, y comparar fases.
+- Pasar de una senoide a su fasor y volver, con referencia coseno.
+- Calcular impedancias y admitancias de *R*, *L*, *C* y sus combinaciones.
+- Aplicar LTK, LCK, divisores y estrella-delta a circuitos de ca.
+- Analizar desfasadores y puentes de ca; fasores de barra, líneas y bancos.
+
+::: {.ref}
+Capítulo 9, secciones 9.1 a 9.9 (pp. 370–402).
+:::
+
+::: {.notes}
+Hasta el capítulo 8 las fuentes eran constantes, de cd (también llamada corriente continua), o se conectaban de golpe, y el interés estaba en el transitorio.
+Desde ahora las fuentes son senoidales y nos interesa el régimen que queda cuando el transitorio se apagó.
+El capítulo construye la herramienta que vuelve manejable ese régimen, el fasor: un número complejo que guarda la amplitud y la fase de una senoide.
+Con fasores, las derivadas se vuelven productos por j omega, cada elemento pasivo tiene una impedancia y las leyes de Kirchhoff siguen valiendo.
+Un circuito de ca se resuelve entonces con el álgebra de los circuitos resistivos, sólo que con números complejos.
+Para quien va a trabajar con redes de potencia es probablemente el capítulo más importante del libro: un flujo de potencia, una corriente de cortocircuito simétrica o la carga de una línea se calculan con fasores.
+Los ejemplos propios usan barras, líneas, bancos de capacitores y transformadores desfasadores, con valores de pico como el libro.
+:::
+
+# 9.1 Introducción
+
+::: {.notes}
+Una sección breve que explica por qué el libro estudia las senoides y qué parte de la respuesta vamos a calcular: la de estado estable senoidal.
+Vemos también el recorrido del capítulo, de la senoide al circuito de ca completo.
+:::
+
+## Mapa del capítulo
+
+```{mermaid}
+%%{init: {"themeVariables": {"fontSize": "24px"}}}%%
+flowchart LR
+  A["9.2<br/>Senoide"] --> B["9.3<br/>Fasor"]
+  B --> C["9.4 y 9.5<br/>Impedancia"]
+  C --> D["9.6 y 9.7<br/>Kirchhoff,<br/>serie, paralelo"]
+  D --> G["9.8 Desfasadores<br/>y puentes"]
+  D --> H["Cap. 10:<br/>nodos, lazos"]
+```
+
+- Cada paso traduce al dominio fasorial una herramienta conocida de cd.
+
+::: {.ref}
+Sección 9.1, pp. 370–371.
+:::
+
+::: {.notes}
+El recorrido tiene una lógica simple.
+Primero se describe la senoide con sus parámetros; después se define el fasor, que guarda su amplitud y su fase.
+Con el fasor se traduce la relación entre tensión y corriente de cada elemento, y de esas relaciones sale la impedancia, una ley de Ohm con números complejos.
+Se comprueba que las leyes de Kirchhoff valen entre fasores, y con eso todas las técnicas de los capítulos 2 a 4 pasan a la ca: serie y paralelo, divisores, estrella-delta.
+El capítulo cierra con dos aplicaciones, los desfasadores y los puentes, y deja para el capítulo 10 el análisis nodal, el de lazo y los teoremas con fasores.
+Conviene tener presente que no hay ninguna ley nueva: sólo cambia el tipo de número con que se hacen las cuentas.
+:::
+
+## Por qué senoides
+
+- Aparecen solas: un *RLC* subamortiguado responde con una senoide amortiguada.
+- Un generador que gira a velocidad constante produce una tensión senoidal.
+- Toda señal periódica es suma de senoides (Fourier, capítulo 17).
+- Su derivada y su integral son senoides de la misma frecuencia.
+- Pasado el transitorio, queda el **estado estable senoidal**.
+
+::: {.ref}
+Sección 9.1, pp. 370–371.
+:::
+
+::: {.notes}
+La ca se impuso a fines del siglo diecinueve porque, con transformadores, se puede elevar la tensión para transmitir con menos corriente y menos pérdidas.
+El libro da cuatro motivos para estudiar las senoides.
+Aparecen en la naturaleza, como vimos en la respuesta subamortiguada del capítulo 8.
+Son fáciles de generar y de transmitir: es la forma de onda de todas las redes públicas.
+Cualquier señal periódica se descompone en senoides, así que resolver con una senoide permite resolver con cualquier excitación periódica.
+Y se derivan y se integran sin cambiar de forma, que es lo que hace funcionar a los fasores.
+Al conectar una fuente senoidal, la respuesta tiene una parte natural, que se apaga con las constantes de tiempo, y una forzada de la frecuencia de la fuente.
+Este capítulo y los cinco siguientes tratan sólo la forzada: el estado estable senoidal.
+El ejemplo del cortocircuito del capítulo 7 recuerda lo que se pierde al ignorar la otra parte.
+:::
+
+# 9.2 Senoides
+
+::: {.notes}
+Fijamos el vocabulario de la senoide: amplitud, frecuencia angular, período, frecuencia y fase.
+Después aprendemos a comparar dos senoides, que exige escribirlas de la misma forma, y a sumar un coseno con un seno.
+:::
+
+## Amplitud, frecuencia y período
+
+$$
+v(t) = V_m\operatorname{sen}\omega t,
+\qquad
+T = \frac{2\pi}{\omega},
+\qquad
+f = \frac{1}{T},
+\qquad
+\omega = 2\pi f
+$$
+
+- $V_m$: amplitud; $\omega$: rad/s; $f$: Hz; periódica: $v(t + T) = v(t)$.
+- 50 Hz: $\omega = 314.16\,\text{rad/s}$, $T = 20\,\text{ms}$; 60 Hz: $\omega = 376.99\,\text{rad/s}$.
+- Ejemplo 9.1: $12\cos(50t + 10^\circ)$: $T = 0.1257\,\text{s}$, $f = 7.958\,\text{Hz}$.
+
+::: {.ref}
+Sección 9.2, ecuaciones (9.1) a (9.6), ejemplo 9.1, pp. 371–372 y 375.
+:::
+
+::: {.notes}
+V sub m es la amplitud, el valor máximo; omega es la frecuencia angular en radianes por segundo, y omega t el argumento.
+La función se repite cada vez que el argumento avanza dos pi; el tiempo que tarda es el período T, dos pi sobre omega.
+Reemplazar t por t más T no cambia nada, y por eso la senoide es periódica.
+La cantidad de ciclos por segundo es la frecuencia f, en hertz, la inversa del período.
+Hay dos frecuencias y no hay que mezclarlas: omega aparece en las fórmulas de los circuitos, y f es la que se mide y se especifica.
+Una red de 50 Hz tiene omega igual a cien pi y un período de 20 milisegundos.
+El 377 que aparece en tantos problemas del libro es la frecuencia angular de las redes de 60 Hz.
+En el ejemplo 9.1 se leen directamente amplitud 12 V, fase 10 grados y omega 50 radianes por segundo; de ahí salen el período y la frecuencia.
+:::
+
+## Fase, adelanto y atraso
+
+$$
+v_1(t) = V_m\operatorname{sen}\omega t,
+\qquad
+v_2(t) = V_m\operatorname{sen}(\omega t + \phi)
+$$
+
+- Con $\phi > 0$, $v_2$ **adelanta** a $v_1$ en $\phi$: llega antes a cada máximo.
+- Dicho al revés, $v_1$ **se atrasa** $\phi$ respecto de $v_2$.
+- $\phi = 0$: en fase. Sólo se comparan senoides de igual frecuencia.
+
+::: {.ref}
+Sección 9.2, ecuaciones (9.7) y (9.8), figura 9.2, p. 373.
+:::
+
+::: {.notes}
+La forma general agrega una fase phi al argumento.
+Al evaluar hay que sumar cantidades de la misma unidad: omega t está en radianes, y la costumbre de dar la fase en grados obliga a convertir antes.
+Si phi es positiva, v sub 2 pasa por cada máximo, cada cero y cada mínimo phi sobre omega segundos antes que v sub 1: se dice que la adelanta.
+Las dos frases, v sub 2 adelanta a v sub 1 y v sub 1 se atrasa respecto de v sub 2, dicen lo mismo.
+Si phi es cero están en fase; si no, desfasadas.
+Las amplitudes pueden ser distintas, pero la frecuencia tiene que ser la misma: con frecuencias distintas la diferencia de fase cambia con el tiempo y no tiene sentido hablar de adelanto.
+Para leer la diferencia de fase, las dos senoides tienen que estar escritas igual, las dos en coseno o las dos en seno, y con amplitud positiva; eso es lo que resuelve la diapositiva siguiente.
+:::
+
+## Pasar de seno a coseno
+
+- Un signo menos suma o resta 180°: $-\cos x = \cos(x \pm 180^\circ)$.
+- Un seno es un coseno atrasado 90°: $\operatorname{sen}x = \cos(x - 90^\circ)$.
+- Un coseno es un seno adelantado 90°: $\cos x = \operatorname{sen}(x + 90^\circ)$.
+- Ejemplo 9.2: $v_1 = -10\cos(\omega t + 50^\circ) = 10\cos(\omega t - 130^\circ)$.
+- $v_2 = 12\operatorname{sen}(\omega t - 10^\circ) = 12\cos(\omega t - 100^\circ)$: **$v_2$ adelanta 30°**.
+
+::: {.ref}
+Sección 9.2, ecuaciones (9.9) y (9.10), ejemplo 9.2, pp. 373 y 375.
+:::
+
+::: {.notes}
+Las tres reglas salen de las fórmulas de suma de ángulos, la ecuación 9.10 del libro.
+Con ellas se lleva cualquier senoide a un coseno con amplitud positiva.
+En el ejemplo 9.2, v sub 1 tiene un signo menos delante: se suman 180 grados a la fase, o se restan, y conviene elegir la opción que deja la fase entre menos 180 y 180 grados.
+Así queda 10 coseno de omega t menos 130 grados.
+v sub 2 está en seno: se restan 90 grados y queda 12 coseno de omega t menos 100 grados.
+Las fases son menos 130 y menos 100 grados, así que v sub 2 adelanta a v sub 1 en 30 grados.
+Si se hubiera elegido más 230 grados para v sub 1, la diferencia saldría de 330 grados, que es en realidad un atraso de 30 grados: por eso se mantiene la fase en el intervalo de menos 180 a 180.
+Con fasores, en la sección siguiente, la misma comparación es un cociente.
+:::
+
+## Suma de un coseno y un seno
+
+$$
+A\cos\omega t + B\operatorname{sen}\omega t = C\cos(\omega t - \theta),
+\qquad
+C = \sqrt{A^2 + B^2},
+\qquad
+\theta = \tan^{-1}\frac{B}{A}
+$$
+
+$$
+3\cos\omega t - 4\operatorname{sen}\omega t = 5\cos(\omega t + 53.1^\circ)
+$$
+
+- Si $A < 0$, al ángulo de la calculadora se le suman 180°.
+- Es la suma de fasores de la sección 9.3, hecha con un dibujo.
+
+::: {.ref}
+Sección 9.2, ecuaciones (9.11) a (9.13), figuras 9.3 y 9.4, p. 374.
+:::
+
+::: {.notes}
+El libro ofrece un método gráfico: unos ejes con el coseno horizontal y el seno hacia abajo.
+A se lleva sobre el eje del coseno y B sobre el del seno; la hipotenusa del triángulo da la amplitud C, y el ángulo da la fase.
+En el ejemplo, C es la raíz de 9 más 16, igual a 5, y theta es el arco tangente de menos 4 tercios, menos 53.1 grados, así que la fase del coseno resultante es más 53.1 grados.
+El arco tangente sólo devuelve ángulos entre menos 90 y 90 grados; si A es negativo hay que sumar 180 grados, y el dibujo muestra en qué cuadrante cae el resultado.
+Este método es un adelanto de los fasores: A coseno más B seno es la parte real del complejo A menos j B por e a la j omega t.
+Los ejes con el seno hacia abajo son el plano complejo con el eje imaginario invertido, y por eso el libro advierte que no se los confunda con los de la sección siguiente.
+:::
+
+# 9.3 Fasores
+
+::: {.notes}
+La sección central del capítulo.
+Repasamos los números complejos, definimos el fasor con la identidad de Euler, vemos cómo se derivan e integran senoides con fasores y lo aplicamos a la tensión de dos barras de una red de 132 kV.
+:::
+
+## Números complejos
+
+$$
+z = x + jy = r\angle\phi = re^{j\phi},
+\qquad
+j = \sqrt{-1}
+$$
+
+$$
+r = \sqrt{x^2 + y^2},
+\quad
+\phi = \tan^{-1}\frac{y}{x};
+\qquad
+x = r\cos\phi,
+\quad
+y = r\operatorname{sen}\phi
+$$
+
+- Rectangular, polar y exponencial: tres formas del mismo número.
+- $-3 + j4 = 5\angle 126.87^\circ$: segundo cuadrante, no $-53.13^\circ$.
+
+::: {.ref}
+Sección 9.3, ecuaciones (9.14) a (9.17), figura 9.6, pp. 376–377.
+:::
+
+::: {.notes}
+En circuitos la unidad imaginaria se escribe j, porque la i queda para la corriente.
+x es la parte real e y la imaginaria; r es el módulo, o magnitud, y phi el ángulo, o fase.
+Las conversiones son las del triángulo rectángulo: el módulo es la hipotenusa y el ángulo sale del arco tangente.
+Con el arco tangente vale la misma advertencia de antes: la calculadora no distingue el segundo cuadrante del cuarto.
+Menos 3 más j 4 está a 126.87 grados, y la calculadora contesta menos 53.13 si no se le suman 180.
+En Python, cmath punto phase o numpy punto angle resuelven el cuadrante solos.
+La forma exponencial conecta los complejos con las senoides, a través de la identidad de Euler que veremos en dos diapositivas.
+El apéndice B del libro tiene un repaso más completo.
+:::
+
+## Operaciones
+
+| Operación | Forma cómoda | Ec. |
+|:--|:--|:--|
+| Suma | $(x_1 + x_2) + j(y_1 + y_2)$ | (9.18a) |
+| Resta | $(x_1 - x_2) + j(y_1 - y_2)$ | (9.18b) |
+| Producto | $r_1 r_2\angle(\phi_1 + \phi_2)$ | (9.18c) |
+| Cociente | $(r_1/r_2)\angle(\phi_1 - \phi_2)$ | (9.18d) |
+| Inverso | $(1/r)\angle -\phi$ | (9.18e) |
+| Raíz cuadrada | $\sqrt{r}\angle(\phi/2)$ | (9.18f) |
+| Conjugado | $x - jy = r\angle -\phi$ | (9.18g) |
+| Inverso de $j$ | $1/j = -j$ | (9.18h) |
+
+: {tbl-colwidths="[28,52,20]"}
+
+::: {.ref}
+Sección 9.3, ecuaciones (9.18a) a (9.18h), ejemplo 9.3, pp. 377 y 381.
+:::
+
+::: {.notes}
+Cada operación tiene su forma cómoda: sumar y restar en rectangular, multiplicar y dividir en polar.
+Dos hechos se usan todo el tiempo.
+Multiplicar por j, que es uno con ángulo de 90 grados, gira 90 grados en sentido antihorario sin cambiar el módulo; multiplicar por menos j gira en sentido horario.
+Y multiplicar por e a la j alfa gira un ángulo alfa cualquiera, que es exactamente lo que hace un transformador desfasador ideal, como veremos en la sección 9.8.
+En el ejemplo 9.3, 40 con ángulo de 50 grados más 20 con ángulo de menos 30 grados se suman en rectangular y dan 47.73 con ángulo de 25.63 grados.
+Su raíz cuadrada se saca en polar: raíz del módulo y mitad del ángulo, 6.91 con ángulo de 12.81 grados.
+La parte b del ejemplo combina conjugado, producto y cociente, y da 0.565 con ángulo de menos 160.13 grados.
+:::
+
+## De la senoide al fasor
+
+:::: {.columns}
+::: {.column width="62%"}
+![](img/cap09/grafica-fasor-giratorio.png){fig-alt="Gráfica propia en dos paneles. A la izquierda, el plano complejo con un círculo de radio 105.2 kV y dos flechas: en t = 0 a menos 12 grados y en t = 2 ms a más 24 grados, con sus proyecciones sobre el eje real. A la derecha, v_B(t) entre 0 y 25 ms, una senoide de 105.2 kV de amplitud con los puntos 102.90 kV en t = 0 y 96.10 kV en t = 2 ms." width="100%"}
+:::
+::: {.column width="38%"}
+$$
+e^{j\phi} = \cos\phi + j\operatorname{sen}\phi
+$$
+
+$$
+v(t) = \operatorname{Re}\bigl(\mathbf{V}e^{j\omega t}\bigr)
+$$
+
+$$
+\mathbf{V} = V_m\angle\phi
+$$
+
+- El fasor es la flecha en $t = 0$.
+:::
+::::
+
+::: {.ref}
+Sección 9.3, ecuaciones (9.19) a (9.24), figura 9.7, pp. 378–379; gráfica propia.
+:::
+
+::: {.notes}
+La identidad de Euler dice que el coseno y el seno son la parte real y la imaginaria de e a la j phi.
+Entonces V sub m coseno de omega t más phi es la parte real de V sub m e a la j phi por e a la j omega t.
+El primer factor no depende del tiempo: es el fasor.
+El segundo es común a todas las tensiones y corrientes de un circuito de una sola frecuencia.
+«Un fasor es un número complejo que representa la amplitud y la fase de una senoide.» — p. 376.
+La gráfica usa la tensión de la barra B del ejemplo que viene, 105.2 kV con ángulo de menos 12 grados a 50 Hz.
+La flecha gira en sentido antihorario a omega radianes por segundo, y su proyección sobre el eje real es el valor instantáneo: 102.90 kV en t igual a cero y 96.10 kV dos milisegundos después, cuando giró 36 grados.
+El libro llama sinor a la flecha giratoria, y dibuja el plano girado para alinear la proyección con la curva.
+:::
+
+## Dominio temporal y dominio fasorial
+
+:::: {.columns}
+::: {.column width="58%"}
+| Dominio temporal | Dominio fasorial |
+|:--|:--|
+| $V_m\cos(\omega t + \phi)$ | $V_m\angle\phi$ |
+| $V_m\operatorname{sen}(\omega t + \phi)$ | $V_m\angle(\phi - 90^\circ)$ |
+
+- Ejemplo 9.4: $-4\operatorname{sen}(30t + 50^\circ)\;\to\;4\angle 140^\circ$.
+- Ejemplo 9.5: $j8e^{-j20^\circ} = 8\angle 70^\circ$.
+:::
+::: {.column width="42%"}
+![](img/cap09/fig-9-08.png){fig-alt="Figura 9.8: diagrama fasorial con ejes real e imaginario; el fasor V de largo Vm forma un ángulo phi positivo, en la dirección de adelanto; el fasor I de largo Im forma un ángulo menos theta, en la dirección de retardo; ambos giran a omega en sentido antihorario." width="100%"}
+:::
+::::
+
+::: {.ref}
+Sección 9.3, ecuación (9.25), tabla 9.1, figura 9.8, ejemplos 9.4 y 9.5, pp. 379–383.
+:::
+
+::: {.notes}
+La tabla 9.1 resume la receta: llevar la senoide a coseno con amplitud positiva y leer el módulo y el ángulo.
+Para volver se escribe un coseno con el módulo como amplitud y el ángulo como fase, a la frecuencia que da el contexto.
+En el ejemplo 9.4, el signo menos y el seno se absorben juntos: menos seno de x es coseno de x más 90 grados, y el fasor queda 4 con ángulo de 140 grados.
+En el 9.5, multiplicar por j suma 90 grados al ángulo, y la tensión es 8 coseno de omega t más 70 grados.
+Se podría usar el seno como referencia, pero no se pueden mezclar las dos convenciones en un mismo problema; el libro, los apuntes y la página de ejercicios del capítulo 10 usan el coseno.
+El dibujo de los fasores es el diagrama fasorial: el de mayor ángulo está adelantado, porque si todo el diagrama gira en sentido antihorario llega antes a cualquier posición.
+El lado derecho se llama dominio fasorial o frecuencial: omega no figura en el fasor, pero el resultado depende de ella.
+:::
+
+## Fasores de pico y fasores eficaces
+
+- En el libro, el módulo del fasor es la **amplitud** (valor de pico).
+- En potencia se usa el **valor eficaz**, $V_m/\sqrt{2}$ (capítulo 11).
+- Barra de 132 kV: 76.21 kV eficaces de fase, 107.78 kV de pico.
+- Kirchhoff, impedancias y divisores no cambian; la potencia sí: $\tfrac{1}{2}$.
+
+::: {.ref}
+Sección 9.3, ecuación (9.24); el valor eficaz se define en el capítulo 11.
+:::
+
+::: {.notes}
+Este mazo sigue al libro: el módulo de un fasor es la amplitud de la senoide.
+En los sistemas de potencia, en cambio, se usa el valor eficaz, la amplitud dividida por raíz de dos, que el libro presenta en el capítulo 11.
+Además, una tensión nominal de red se da entre fases: una barra de 132 kV tiene 132 sobre raíz de tres, 76.21 kV eficaces entre fase y neutro, que son 107.78 kV de pico.
+Las leyes de Kirchhoff, las impedancias y los divisores no cambian con la convención, porque son lineales y el factor raíz de dos aparece en los dos miembros.
+Sólo cambian las fórmulas de potencia, que con fasores de pico llevan un medio que con fasores eficaces desaparece.
+Al leer datos de una red, conviene preguntar siempre dos cosas: si los fasores son de pico o eficaces, y si la tensión es entre fases o entre fase y neutro.
+Las unidades de medición fasorial de una red informan fasores eficaces: como referencia, la norma IEEE C37.118 define así el sincrofasor.
+:::
+
+## Derivar, integrar y sumar con fasores
+
+$$
+\frac{dv}{dt} \;\Longleftrightarrow\; j\omega\mathbf{V},
+\qquad
+\int v\,dt \;\Longleftrightarrow\; \frac{\mathbf{V}}{j\omega}
+$$
+
+- Una ecuación integrodiferencial se vuelve algebraica; da el estado estable.
+- Ejemplo 9.7: $\mathbf{I}(4 - j10) = 50\angle 75^\circ$, $i = 4.642\cos(2t + 143.2^\circ)$ A.
+- Ejemplo 9.6: el fasor de una suma es la suma de los fasores.
+- $\mathbf{V}$ no depende de $t$ y es complejo; $v(t)$ es real.
+
+::: {.ref}
+Sección 9.3, ecuaciones (9.26) a (9.28), ejemplos 9.6 y 9.7, pp. 380–384.
+:::
+
+::: {.notes}
+Derivar un coseno da otro coseno multiplicado por omega y adelantado 90 grados; en el plano complejo eso es multiplicar por j omega.
+Integrar es dividir por j omega; la constante de integración se descarta porque en estado estable senoidal no hay términos constantes.
+En el ejemplo 9.7, cuatro i más ocho veces la integral de i menos tres veces di dt igual a 50 coseno de 2t más 75 grados: con omega igual a 2, la integral pasa a menos j 4 I y la derivada a j 2 I.
+Queda una ecuación algebraica cuya solución es 4.642 amperes con ángulo de 143.2 grados; es sólo la respuesta de estado estable, sin condiciones iniciales.
+Como la parte real es lineal, sumar senoides de la misma frecuencia es sumar fasores; el ejemplo 9.6 da 3.218 coseno de omega t menos 56.97 grados.
+Error típico: escribir V de t, o un fasor multiplicado por un coseno, que mezcla los dos dominios.
+Los fasores sirven para una sola frecuencia conocida.
+:::
+
+## Ejemplo resuelto 1 (original): dos barras de 132 kV
+
+- Datos supuestos. Barra A, 132 kV, 50 Hz: referencia, $v_A = V_{mA}\cos\omega t$.
+- PMU en la barra B: $v_B = 105.2\operatorname{sen}(\omega t + 78^\circ)$ kV.
+
+$$
+V_{mA} = \sqrt{2}\cdot\frac{132}{\sqrt{3}} = 107.78\,\text{kV}
+\quad\Rightarrow\quad
+\mathbf{V}_A = 107.78\angle 0^\circ\,\text{kV}
+$$
+
+$$
+v_B = 105.2\cos(\omega t - 12^\circ)\,\text{kV}
+\quad\Rightarrow\quad
+\mathbf{V}_B = 105.2\angle -12^\circ\,\text{kV}
+$$
+
+::: {.ref}
+Aplica la sección 9.3, ecuaciones (9.10) y (9.25).
+:::
+
+::: {.notes}
+Es un ejemplo propio, con datos supuestos.
+La barra A de una subestación es de 132 kV eficaces entre fases, en una red de 50 Hz, y su tensión de fase se toma como referencia de ángulos.
+En la barra B, al otro extremo de una línea, una unidad de medición fasorial sincronizada por GPS con la de A registra la misma fase como 105.2 seno de omega t más 78 grados, en kV de pico.
+Omega es 314.16 radianes por segundo y el período 20 milisegundos.
+La amplitud de A sale de la tensión nominal: se divide por raíz de tres para pasar a fase y se multiplica por raíz de dos para pasar a pico.
+La tensión de B está en seno, así que se restan 90 grados para escribirla en coseno.
+Se piden los fasores, cuál adelanta, un valor instantáneo y la tensión que queda aplicada a la línea.
+:::
+
+## Ejemplo resuelto 1: adelanto, instante y diferencia
+
+- b\) $\mathbf{V}_A/\mathbf{V}_B = 1.0245\angle 12^\circ$: $v_A$ adelanta 12°, es decir 0.667 ms.
+- c\) En $t = 2\,\text{ms}$, $\omega t = 36^\circ$: $v_B = 105.2\cos 24^\circ = 96.10\,\text{kV}$.
+- d\) $\mathbf{V}_B = 102.90 - j21.87\,\text{kV}$.
+
+$$
+\mathbf{V}_A - \mathbf{V}_B = 4.88 + j21.87 = 22.41\angle 77.43^\circ\,\text{kV}
+$$
+
+- Los módulos difieren 2.58 kV; la diferencia de fasores es de 22.41 kV.
+
+::: {.ref}
+Aplica la sección 9.3, ecuaciones (9.16) y (9.18).
+:::
+
+::: {.notes}
+El cociente de los fasores tiene ángulo positivo, así que v sub A adelanta a v sub B en 12 grados.
+En tiempo, 12 grados son 12 trescientos sesentavos del período: cada máximo de v sub B llega 0.667 milisegundos después que el de v sub A.
+Para el valor instantáneo, a los 2 milisegundos omega t vale 0.2 pi radianes, 36 grados.
+La expresión original da lo mismo: 105.2 seno de 114 grados, 96.10 kV.
+El error típico es evaluar omega t en radianes y sumarle la fase en grados.
+Para restar, se pasa V sub B a rectangular.
+La tensión aplicada a la línea tiene una amplitud de 22.41 kV, aunque los módulos de las barras difieren en sólo 2.58 kV.
+Muestreando v sub A menos v sub B en dos períodos con NumPy, el máximo es 22.409 kV, la amplitud del fasor diferencia.
+En eficaces, B está a 128.84 kV entre fases, el 97.6 % de la nominal.
+:::
+
+## Ejemplo resuelto 1: el ángulo manda
+
+![](img/cap09/grafica-dos-barras.png){fig-alt="Gráfica propia: diagrama fasorial con V_A de 107.78 kV sobre el eje real, V_B de 105.2 kV a menos 12 grados, el ángulo delta de 12 grados entre ellos, y el fasor diferencia V_A menos V_B de 22.41 kV a 77.43 grados, que une la punta de V_B con la de V_A." width="80%"}
+
+- Casi toda la diferencia es la parte imaginaria, $V_{mB}\operatorname{sen}12^\circ$.
+
+::: {.ref}
+Aplica la sección 9.3, figura 9.8; gráfica propia.
+:::
+
+::: {.notes}
+El diagrama muestra por qué la diferencia es grande: los dos fasores tienen casi el mismo largo, pero el ángulo de 12 grados separa sus puntas en dirección casi vertical.
+En una red de transmisión los módulos de las tensiones de barra se mantienen cerca del nominal, en general dentro de más o menos 5 %, un valor de referencia habitual en los códigos de red, pero los ángulos difieren en varios grados, o en decenas de grados entre los extremos de un sistema extenso.
+La corriente de una línea la determina sobre todo esa diferencia de ángulos.
+Con la potencia del capítulo 11 se demuestra que, en una línea de reactancia X sin resistencia, la potencia activa transportada es V sub A por V sub B por el seno de delta sobre X, con valores eficaces.
+Las unidades de medición fasorial existen precisamente para medir esos ángulos en tiempo real.
+:::
+
+# 9.4 Relaciones fasoriales de elementos de circuitos
+
+::: {.notes}
+Para resolver circuitos con fasores falta traducir la relación entre tensión y corriente de cada elemento pasivo.
+Lo hacemos para el resistor, el inductor y el capacitor, siempre con la convención pasiva de signos.
+:::
+
+## Resistor, inductor y capacitor
+
+| Elemento | Dominio temporal | Dominio fasorial | $\mathbf{I}$ respecto de $\mathbf{V}$ |
+|:--|:--|:--|:--|
+| $R$ | $v = Ri$ | $\mathbf{V} = R\mathbf{I}$ | en fase |
+| $L$ | $v = L\,\dfrac{di}{dt}$ | $\mathbf{V} = j\omega L\,\mathbf{I}$ | atrasada 90° |
+| $C$ | $i = C\,\dfrac{dv}{dt}$ | $\mathbf{V} = \dfrac{\mathbf{I}}{j\omega C}$ | adelantada 90° |
+
+: {tbl-colwidths="[16,28,28,28]"}
+
+- Derivar adelanta 90°: en $C$, $i$ es la derivada de $v$; en $L$, al revés.
+
+::: {.ref}
+Sección 9.4, ecuaciones (9.29) a (9.37), tabla 9.2, figuras 9.9 a 9.14, pp. 385–386.
+:::
+
+::: {.notes}
+Para el resistor, la ley de Ohm se aplica igual a los fasores: tensión y corriente están en fase.
+Para el inductor, si la corriente es I sub m coseno de omega t más phi, la tensión L di dt es omega L I sub m coseno de omega t más phi más 90 grados.
+Su fasor es j omega L por el fasor de la corriente: la tensión es omega L veces mayor y está adelantada 90 grados, o, como prefiere decirlo el libro, la corriente se atrasa 90 grados.
+Para el capacitor, la corriente es C dv dt, y el fasor de la corriente es j omega C por el de la tensión: la corriente adelanta 90 grados.
+Es la regla de la derivada de la sección anterior aplicada a cada elemento.
+Para no confundirse alcanza con recordar la ecuación temporal: la magnitud que es derivada de la otra es la que adelanta.
+La tabla del libro tiene sólo las dos columnas del medio; la de fases se agregó aquí.
+:::
+
+## Adelanto, atraso y reactores
+
+- «$\mathbf{I}_L$ se atrasa 90°» y «$\mathbf{V}_L$ se adelanta 90°» dicen lo mismo.
+- En potencia: carga **inductiva**, corriente **atrasada**; capacitiva, adelantada.
+- Reactor en derivación: $\mathbf{I} = \mathbf{V}/(j\omega L)$, sin potencia activa.
+- Ejemplo 9.8: $12\angle 45^\circ$ V sobre 0.1 H a 60 rad/s: $\mathbf{I} = 2\angle -45^\circ$ A.
+
+::: {.ref}
+Sección 9.4, ecuación (9.35), ejemplo 9.8, p. 386.
+:::
+
+::: {.notes}
+Adelanto y atraso dependen de quién se toma como referencia, y las preguntas de repaso del libro juegan con eso.
+En los sistemas de potencia la costumbre es dar el ángulo de la corriente respecto de la tensión: una carga inductiva, como un motor, toma corriente atrasada, y un banco de capacitores la toma adelantada.
+En potencia, el inductor como equipo se llama reactor.
+Hay reactores serie, que limitan corrientes de cortocircuito, y reactores en derivación, que absorben el exceso de reactivo de las líneas largas en vacío.
+Un reactor ideal en derivación toma una corriente atrasada exactamente 90 grados y no consume potencia activa: guarda energía en su campo magnético y la devuelve en cada ciclo.
+En el ejemplo 9.8, j omega L vale j 6 ohms; se divide el fasor de tensión por 6 con ángulo de 90 grados y la corriente queda 2 coseno de 60t menos 45 grados, atrasada 90 grados.
+:::
+
+# 9.5 Impedancia y admitancia
+
+::: {.notes}
+Las tres relaciones de la sección anterior tienen la misma forma si se divide la tensión por la corriente.
+Ese cociente, la impedancia, y su inverso, la admitancia, son las herramientas con que se resuelve todo circuito de ca.
+:::
+
+## La ley de Ohm fasorial
+
+$$
+\mathbf{Z} = \frac{\mathbf{V}}{\mathbf{I}}
+\qquad\text{o}\qquad
+\mathbf{V} = \mathbf{Z}\mathbf{I}
+$$
+
+| Elemento | Impedancia | Admitancia |
+|:--|:--|:--|
+| $R$ | $\mathbf{Z} = R$ | $\mathbf{Y} = 1/R$ |
+| $L$ | $\mathbf{Z} = j\omega L$ | $\mathbf{Y} = -j/(\omega L)$ |
+| $C$ | $\mathbf{Z} = -j/(\omega C)$ | $\mathbf{Y} = j\omega C$ |
+
+- $\mathbf{Z}$ se mide en ohms, depende de $\omega$ y **no es un fasor**.
+
+::: {.ref}
+Sección 9.5, ecuaciones (9.38) a (9.40), tabla 9.3, p. 387.
+:::
+
+::: {.notes}
+El cociente entre el fasor de tensión y el de corriente vale R, j omega L o uno sobre j omega C según el elemento.
+Con ese cociente, la impedancia, cualquier elemento pasivo, o cualquier red de ellos vista desde dos terminales, cumple una ley de Ohm con números complejos.
+«Aunque es la relación entre dos fasores, la impedancia no es un fasor, porque no corresponde a una cantidad que varíe senoidalmente.» — p. 387.
+Un fasor representa una función del tiempo; la impedancia es un número complejo que relaciona dos de ellas, y multiplicarla por e a la j omega t no significa nada.
+El libro la escribe en negrita, como los fasores, sólo porque es compleja.
+La admitancia es la inversa, en siemens.
+Uno sobre j es menos j, y por eso la impedancia del capacitor y la admitancia del inductor llevan un signo menos.
+:::
+
+## Frecuencia, resistencia y reactancia
+
+- $\omega = 0$: $\mathbf{Z}_L = 0$, $\mathbf{Z}_C \to \infty$; $\omega \to \infty$: al revés.
+
+$$
+\mathbf{Z} = R + jX = |\mathbf{Z}|\angle\theta,
+\qquad
+|\mathbf{Z}| = \sqrt{R^2 + X^2},
+\qquad
+\theta = \tan^{-1}\frac{X}{R}
+$$
+
+- $X > 0$: **inductiva** (corriente atrasada); $X < 0$: **capacitiva**.
+- $X_L = \omega L$; $X_C = -1/(\omega C)$. En potencia, a veces $-jX_C$ con $X_C > 0$.
+
+::: {.ref}
+Sección 9.5, ecuaciones (9.41) a (9.45), figura 9.15, pp. 387–388.
+:::
+
+::: {.notes}
+La impedancia del inductor crece con la frecuencia y la del capacitor decrece.
+En cd el inductor es un cortocircuito y el capacitor un circuito abierto, como ya sabíamos; a frecuencias muy altas ocurre lo contrario.
+Esto da una regla para controlar resultados: un circuito resuelto en ca tiene que reproducir el de cd cuando omega vale cero.
+Como número complejo, la impedancia tiene una parte real, la resistencia, y una imaginaria, la reactancia, las dos en ohms.
+Si la reactancia es positiva, la impedancia es inductiva y la corriente se atrasa respecto de la tensión un ángulo theta entre cero y 90 grados; si es negativa, capacitiva.
+Muchos textos de potencia llaman X sub C al valor positivo uno sobre omega C y escriben menos j X sub C: hay que mirar qué signo usa cada fuente.
+La R de una red no es la de un resistor: R y X dependen de la frecuencia.
+:::
+
+## Admitancia, conductancia y susceptancia
+
+$$
+\mathbf{Y} = \frac{1}{\mathbf{Z}} = G + jB = \frac{R - jX}{R^2 + X^2}
+$$
+
+$$
+G = \frac{R}{R^2 + X^2},
+\qquad
+B = -\frac{X}{R^2 + X^2}
+$$
+
+- $G \ne 1/R$ salvo que $X = 0$.
+- $B$ tiene el signo opuesto a $X$: el capacitor tiene $B = \omega C > 0$.
+
+::: {.ref}
+Sección 9.5, ecuaciones (9.46) a (9.50), p. 388.
+:::
+
+::: {.notes}
+La admitancia es la inversa de la impedancia y se mide en siemens; su parte real es la conductancia y la imaginaria la susceptancia.
+Para separarlas se multiplica numerador y denominador por el conjugado de la impedancia, y el denominador queda real: R al cuadrado más X al cuadrado.
+De ahí salen dos consecuencias que conviene grabar.
+La conductancia no es la inversa de la resistencia, salvo que la reactancia sea nula: depende también de la reactancia.
+Y la susceptancia tiene el signo contrario de la reactancia: una carga inductiva tiene susceptancia negativa, y un capacitor, positiva.
+La admitancia es la magnitud natural para todo lo que está en paralelo, y en una red de potencia casi todo lo está: cargas, bancos y reactores cuelgan de las barras.
+Por eso la red se describe con la matriz de admitancias de barra, el objeto central de la optimización de topología.
+:::
+
+## Ejemplo resuelto 2 (ejemplo 9.9 del libro)
+
+:::: {.columns}
+::: {.column width="45%"}
+![](img/cap09/fig-9-16.png){fig-alt="Figura 9.16: fuente vs = 10 cos 4t a la izquierda; la corriente i circula por un resistor de 5 Ω y vuelve por un capacitor de 0.1 F, cuya tensión v tiene el más arriba." width="100%"}
+:::
+::: {.column width="55%"}
+- $v_s = 10\cos 4t$ V; se piden $i(t)$ y $v(t)$.
+- $\mathbf{Z}_C = 1/(j4 \cdot 0.1) = -j2.5\,\Omega$.
+
+$$
+\mathbf{Z} = 5 - j2.5 = 5.590\angle -26.57^\circ\,\Omega
+$$
+
+- Capacitiva: la corriente adelantará 26.57° a la fuente.
+:::
+::::
+
+::: {.ref}
+Sección 9.5, ejemplo 9.9, figura 9.16, p. 389.
+:::
+
+::: {.notes}
+Una fuente de 10 coseno de 4t volts alimenta un resistor de 5 ohms en serie con un capacitor de 0.1 farads, y se piden la corriente y la tensión del capacitor.
+Primero se pasa todo al dominio fasorial.
+La frecuencia angular es 4 radianes por segundo, así que el capacitor tiene impedancia uno sobre j por 4 por 0.1, menos j 2.5 ohms.
+La fuente es el fasor 10 con ángulo cero.
+El circuito es un solo lazo, y la impedancia total es la suma de las dos.
+Tiene reactancia negativa, así que es capacitiva, y ya se puede anticipar que la corriente adelantará a la fuente el ángulo de la impedancia cambiado de signo.
+Es la misma secuencia de siempre: dominio fasorial, álgebra compleja, y vuelta al tiempo.
+:::
+
+## Ejemplo resuelto 2: solución
+
+$$
+\mathbf{I} = \frac{10\angle 0^\circ}{5.590\angle -26.57^\circ} = 1.789\angle 26.57^\circ\,\text{A}
+$$
+
+$$
+\mathbf{V} = \frac{-j2.5}{5 - j2.5}\cdot 10\angle 0^\circ = 4.472\angle -63.43^\circ\,\text{V}
+$$
+
+- $i = 1.789\cos(4t + 26.57^\circ)$ A; $v = 4.472\cos(4t - 63.43^\circ)$ V.
+- LTK: $(8 + j4) + (2 - j4) = 10$; módulos: $8.944 + 4.472 \ne 10$.
+
+::: {.ref}
+Sección 9.5, ejemplo 9.9, p. 389; divisor de tensión (9.61), p. 391.
+:::
+
+::: {.notes}
+La corriente es la tensión de la fuente dividida por la impedancia total, y en polar el cociente es inmediato: 1.789 amperes con ángulo de 26.57 grados, o 1.6 más j 0.8 en rectangular.
+El libro obtiene la tensión del capacitor multiplicando la corriente por su impedancia; aquí se usa el divisor de tensión de la sección 9.7, que la da sin pasar por la corriente.
+La corriente adelanta exactamente 90 grados a la tensión del capacitor, como debe.
+Para verificar, la tensión del resistor es 5 por I, 8 más j 4, y sumada con la del capacitor, 2 menos j 4, da 10: se cumple la LTK con fasores.
+Los módulos, en cambio, no se suman: 8.944 más 4.472 es 13.4, porque las dos tensiones están en cuadratura y se combinan como los catetos de un triángulo.
+Un análisis .ac en ngspice a 0.6366 hertz da los mismos fasores.
+:::
+
+## Ejemplo resuelto 3 (original): una línea de 80 km
+
+- Datos supuestos: 132 kV, 50 Hz, $0.12 + j0.40\,\Omega/\text{km}$ por fase; línea corta.
+
+$$
+\mathbf{Z} = (0.12 + j0.40)\cdot 80 = 9.6 + j32 = 33.41\angle 73.30^\circ\,\Omega
+$$
+
+- $L = 0.40/(100\pi) = 1.273\,\text{mH/km}$: 101.9 mH; $X/R = 3.33$.
+- $G = 9.6/1116.16 = 8.601\,\text{mS}$, $B = -28.67\,\text{mS}$; $1/R = 104.2\,\text{mS}$.
+
+::: {.ref}
+Aplica la sección 9.5, ecuaciones (9.44) y (9.50), y la serie (9.59).
+:::
+
+::: {.notes}
+Es un ejemplo propio: las barras A y B del ejemplo anterior están unidas por una línea de 80 kilómetros, cuyo conductor tiene a 50 hertz 0.12 ohms y 0.40 ohms de reactancia por kilómetro y por fase, valores supuestos del orden de los de una línea aérea de 132 kV.
+Es lo bastante corta para representarla sólo con su impedancia serie, despreciando la capacitancia a tierra.
+Los 80 tramos de un kilómetro están en serie, así que los parámetros se multiplican por la longitud.
+La inductancia sale de X igual a omega L.
+La relación X sobre R de 3.33 indica una línea claramente inductiva; en tensiones mayores es todavía más alta.
+La conductancia de la admitancia serie es doce veces menor que uno sobre R: como domina la reactancia, la admitancia es casi una susceptancia pura, negativa por ser inductiva.
+Es la admitancia que la línea aporta a la matriz de admitancias de barra.
+A 60 hertz la reactancia sería 38.4 ohms: un dato de reactancia sin su frecuencia está incompleto.
+:::
+
+## Ejemplo resuelto 3: corriente y caídas
+
+$$
+\mathbf{I} = \frac{\mathbf{V}_A - \mathbf{V}_B}{\mathbf{Z}} = \frac{22\,410\angle 77.43^\circ}{33.41\angle 73.30^\circ} = 670.8\angle 4.13^\circ\,\text{A}
+$$
+
+$$
+\mathbf{V}_R = 9.6\,\mathbf{I} = 6.44\angle 4.13^\circ\,\text{kV},
+\qquad
+\mathbf{V}_X = j32\,\mathbf{I} = 21.46\angle 94.13^\circ\,\text{kV}
+$$
+
+- 474.3 A eficaces, de A hacia B: A está adelantada.
+- La caída reactiva triplica la resistiva: base del flujo de potencia de cd.
+
+::: {.ref}
+Aplica las secciones 9.5 y 9.6, ecuaciones (9.40) y (9.55).
+:::
+
+::: {.notes}
+La tensión aplicada a la línea es la diferencia calculada en el ejemplo anterior, 22.41 kV con ángulo de 77.43 grados.
+Dividida por la impedancia da 670.8 amperes de pico con ángulo de 4.13 grados, 474.3 amperes eficaces.
+La corriente está casi en fase con V sub A y adelanta 16.1 grados a V sub B.
+La caída en la resistencia está en fase con la corriente y la de la reactancia adelantada 90 grados; su suma vuelve a dar 22.41 kV, aunque sus módulos suman 27.9.
+Un análisis .ac a 50 hertz en ngspice, con las barras como fuentes ideales, da la misma corriente.
+Como la caída en la reactancia es más de tres veces la de la resistencia, los cálculos rápidos de flujos que usan muchas formulaciones de optimización de topología, el llamado flujo de potencia de cd, desprecian la resistencia y tratan cada línea como una reactancia pura.
+:::
+
+# 9.6 Las leyes de Kirchhoff en el dominio frecuencial
+
+::: {.notes}
+Las leyes de Kirchhoff valen en cada instante.
+Aquí se muestra que valen también entre fasores, y con eso todas las técnicas de análisis de cd pasan a los circuitos de ca.
+:::
+
+## LTK y LCK con fasores
+
+$$
+\operatorname{Re}\bigl[(\mathbf{V}_1 + \mathbf{V}_2 + \dots + \mathbf{V}_n)\,e^{j\omega t}\bigr] = 0 \;\;\forall t
+\quad\Rightarrow\quad
+\sum_k \mathbf{V}_k = 0
+$$
+
+$$
+\sum_k \mathbf{I}_k = 0
+$$
+
+- Se suman **fasores**, no módulos ni lecturas de voltímetro.
+- $|\mathbf{V}_R| = 12\,\text{V}$, $|\mathbf{V}_C| = 5\,\text{V}$ en serie: la fuente da 13 V.
+
+::: {.ref}
+Sección 9.6, ecuaciones (9.51) a (9.57), pp. 389–390.
+:::
+
+::: {.notes}
+En estado estable senoidal todas las tensiones de un lazo son cosenos de la misma frecuencia, y su suma es cero en cada instante.
+Por la linealidad de la parte real, esa suma es la parte real de la suma de los fasores por e a la j omega t.
+Si la suma de los fasores fuera un número distinto de cero, su parte real multiplicada por e a la j omega t sería un coseno, que no puede ser nulo en todo instante; luego la suma de los fasores es cero.
+El libro justifica el paso diciendo que e a la j omega t no se anula; el argumento completo necesita que la igualdad valga para todo t.
+Con las corrientes que salen de un nodo pasa lo mismo.
+El error típico es sumar módulos: en la pregunta de repaso 9.9, un circuito *RC* serie con 12 V en el resistor y 5 V en el capacitor tiene una fuente de 13 V, no de 17, porque las dos tensiones están a 90 grados.
+:::
+
+# 9.7 Combinaciones de impedancias
+
+::: {.notes}
+Con la ley de Ohm fasorial y las leyes de Kirchhoff, las reglas de serie, paralelo, divisores y estrella-delta del capítulo 2 pasan intactas a la ca.
+Las aplicamos a dos ejemplos: el 9.12 del libro y un banco de capacitores.
+:::
+
+## Serie y divisor de tensión
+
+$$
+\mathbf{Z}_{\text{eq}} = \mathbf{Z}_1 + \mathbf{Z}_2 + \dots + \mathbf{Z}_N
+$$
+
+$$
+\mathbf{V}_1 = \frac{\mathbf{Z}_1}{\mathbf{Z}_1 + \mathbf{Z}_2}\,\mathbf{V},
+\qquad
+\mathbf{V}_2 = \frac{\mathbf{Z}_2}{\mathbf{Z}_1 + \mathbf{Z}_2}\,\mathbf{V}
+$$
+
+- El factor es complejo: cambia la fase y puede tener módulo mayor que 1.
+
+::: {.ref}
+Sección 9.7, ecuaciones (9.58) a (9.61), figura 9.18, pp. 390–391.
+:::
+
+::: {.notes}
+N impedancias en serie llevan la misma corriente, y la LTK dice que la tensión total es la corriente por la suma de las impedancias.
+Con dos impedancias, la tensión en cada una es la total multiplicada por su impedancia sobre la suma: el divisor de tensión.
+La forma es la del caso resistivo, pero el factor del divisor ahora es complejo.
+Puede correr la fase, y si hay inductores y capacitores puede tener módulo mayor que uno: una tensión parcial mayor que la total.
+Eso no viola nada, porque las tensiones se suman como fasores y pueden compensarse.
+El mismo fenómeno hace que el extremo abierto de una línea larga quede a más tensión que el extremo alimentado, el llamado efecto Ferranti.
+En el ejemplo 9.9 usamos este divisor para obtener la tensión del capacitor directamente.
+:::
+
+## Paralelo y divisor de corriente
+
+$$
+\mathbf{Y}_{\text{eq}} = \mathbf{Y}_1 + \mathbf{Y}_2 + \dots + \mathbf{Y}_N,
+\qquad
+\mathbf{Z}_{\text{eq}} = \frac{\mathbf{Z}_1\mathbf{Z}_2}{\mathbf{Z}_1 + \mathbf{Z}_2}
+$$
+
+$$
+\mathbf{I}_1 = \frac{\mathbf{Z}_2}{\mathbf{Z}_1 + \mathbf{Z}_2}\,\mathbf{I},
+\qquad
+\mathbf{I}_2 = \frac{\mathbf{Z}_1}{\mathbf{Z}_1 + \mathbf{Z}_2}\,\mathbf{I}
+$$
+
+- En serie se suman impedancias; en paralelo, admitancias.
+- Cada rama se lleva la fracción que indica la impedancia de la **otra**.
+
+::: {.ref}
+Sección 9.7, ecuaciones (9.62) a (9.66), figura 9.19, pp. 391–392.
+:::
+
+::: {.notes}
+N impedancias en paralelo tienen la misma tensión, y la LCK dice que la corriente total es la tensión por la suma de las inversas de las impedancias, es decir, de las admitancias.
+Con dos ramas, la impedancia equivalente es el producto sobre la suma, como con resistores.
+El divisor de corriente sale de que la tensión es la misma en las dos ramas: cada rama se lleva la fracción que indica la impedancia de la otra, y por eso la de menor impedancia lleva más corriente.
+Dos líneas en paralelo entre las mismas barras se reparten la corriente así, y la más corta se carga más.
+El ejemplo del transformador desfasador de la sección 9.8 muestra cómo se modifica ese reparto.
+En la red, la matriz de admitancias de barra es la versión matricial de esta suma de admitancias en paralelo.
+:::
+
+## Estrella y delta
+
+$$
+\mathbf{Z}_1 = \frac{\mathbf{Z}_b\mathbf{Z}_c}{\mathbf{Z}_a + \mathbf{Z}_b + \mathbf{Z}_c},
+\qquad
+\mathbf{Z}_a = \frac{\mathbf{Z}_1\mathbf{Z}_2 + \mathbf{Z}_2\mathbf{Z}_3 + \mathbf{Z}_3\mathbf{Z}_1}{\mathbf{Z}_1}
+$$
+
+$$
+\mathbf{Z}_\Delta = 3\mathbf{Z}_Y
+\quad\text{(equilibrada)}
+$$
+
+- Ejemplo 9.10: $\mathbf{Z}_{\text{ent}} = 3.22 - j11.07\,\Omega$ a 50 rad/s.
+- Ejemplo 9.11: $-j25 \parallel j20 = j100\,\Omega$; $\mathbf{V}_o = 17.15\angle 15.96^\circ$ V.
+
+::: {.ref}
+Sección 9.7, ecuaciones (9.67) a (9.69), figura 9.22, ejemplos 9.10 y 9.11, pp. 392–394.
+:::
+
+::: {.notes}
+Las conversiones del capítulo 2 valen con impedancias; las demás ramas siguen el mismo patrón.
+Una rama de la estrella es el producto de las dos ramas de la delta que tocan su vértice, dividido por la suma de las tres.
+Una rama de la delta es la suma de los productos de a pares de la estrella, dividida por la rama de la estrella del vértice opuesto.
+Si las tres ramas son iguales, la delta es el triple de la estrella: un banco de capacitores en delta equivale a uno en estrella con el triple de capacitancia, caso del capítulo 12.
+En el ejemplo 9.10, las dos ramas en paralelo dan 3.22 menos j 1.07, y el capacitor en serie suma menos j 10.
+En el 9.11, el paralelo de un capacitor de menos j 25 y un inductor de j 20 da j 100: es inductivo porque domina la rama de menor impedancia, y el divisor con 60 ohms da la salida.
+:::
+
+## Ejemplo resuelto 4 (ejemplo 9.12 del libro)
+
+:::: {.columns}
+::: {.column width="55%"}
+![](img/cap09/fig-9-28.png){fig-alt="Figura 9.28: la fuente de 50∠0° V con 12 Ω en serie llega al nodo a; de a salen j4 Ω hacia b y 2 Ω en serie con −j4 Ω hacia c; entre b y c hay 8 Ω; de b a tierra −j3 Ω y de c a tierra j6 Ω en serie con 8 Ω." width="100%"}
+:::
+::: {.column width="45%"}
+- Se pide $\mathbf{I}$; no hay nada en serie ni en paralelo.
+- La delta $a$, $b$, $c$ suma $10\,\Omega$; se pasa a estrella:
+:::
+::::
+
+$$
+\mathbf{Z}_{an} = \frac{j4(2 - j4)}{10} = 1.6 + j0.8,
+\quad
+\mathbf{Z}_{bn} = j3.2,
+\quad
+\mathbf{Z}_{cn} = 1.6 - j3.2\,\Omega
+$$
+
+::: {.ref}
+Sección 9.7, ejemplo 9.12, figuras 9.28 y 9.29, p. 395.
+:::
+
+::: {.notes}
+Una fuente de 50 volts con ángulo cero alimenta, a través de 12 ohms, una red de tres nodos a, b y c; se pide la corriente de la fuente.
+Entre a y b hay j 4 ohms, entre a y c la serie de 2 ohms y menos j 4, y entre b y c 8 ohms; de b a tierra baja un capacitor de menos j 3, y de c, j 6 en serie con 8 ohms.
+No hay ningún par de impedancias en serie o en paralelo para combinar: las tres ramas entre a, b y c forman una delta.
+Se la convierte en estrella.
+La suma de las tres ramas es j 4 más 2 menos j 4 más 8, 10 ohms reales.
+Cada rama de la estrella es el producto de las dos ramas que llegan a su vértice dividido por 10.
+:::
+
+## Ejemplo resuelto 4: reducción y verificación
+
+- Por $b$: $j3.2 - j3 = j0.2$; por $c$: $1.6 - j3.2 + 8 + j6 = 9.6 + j2.8\,\Omega$.
+
+$$
+\mathbf{Z} = 12 + (1.6 + j0.8) + \frac{j0.2\,(9.6 + j2.8)}{9.6 + j3.0} = 13.604 + j0.999\,\Omega
+$$
+
+$$
+\mathbf{I} = \frac{50\angle 0^\circ}{13.64\angle 4.20^\circ} = 3.666\angle -4.20^\circ\,\text{A}
+$$
+
+- Nodal: $\mathbf{V}_b = 10.93\angle -95.29^\circ$ V, mayor que $\mathbf{V}_a = 6.926\angle 27.71^\circ$ V.
+
+::: {.ref}
+Sección 9.7, ejemplo 9.12, figura 9.29, p. 395.
+:::
+
+::: {.notes}
+Desde el centro n de la estrella hay dos caminos a tierra: por b, j 3.2 en serie con menos j 3, que deja apenas j 0.2; por c, la rama de la estrella más j 6 y 8 ohms.
+Su paralelo es 0.0038 más j 0.1988, y sumado a 12 ohms y a la rama de a da la impedancia total.
+El libro redondea el paralelo a j 0.2 y da el ángulo como 4.204 grados; sin redondear es 4.199.
+Para verificar sin convertir nada, se resuelven las ecuaciones de nodo en a, b y c: la corriente que sale es la misma, y ngspice con omega igual a uno también la reproduce.
+Lo interesante es la tensión de b, 10.93 V, mayor que la de a, que la alimenta.
+En el camino por b, el inductor equivalente y el capacitor casi se cancelan: están cerca de la resonancia serie del capítulo 14, y la corriente grande produce tensiones parciales grandes.
+En ca, una tensión interna puede superar a la de la fuente.
+:::
+
+## Ejemplo resuelto 5 (original): banco de capacitores
+
+- Datos supuestos: barra de 13.2 kV, 50 Hz; carga de $40 + j30\,\Omega$ por fase.
+- Se busca un banco que deje la corriente del alimentador en fase con $\mathbf{V}$.
+
+$$
+\mathbf{Y}_{\text{carga}} = \frac{40 - j30}{2500} = 0.016 - j0.012\,\text{S}
+$$
+
+$$
+\omega C = 0.012\,\text{S}
+\;\Rightarrow\;
+C = \frac{0.012}{100\pi} = 38.20\,\mu\text{F},
+\qquad
+\mathbf{Y}_{\text{eq}} = 0.016\,\text{S}
+$$
+
+::: {.ref}
+Aplica la sección 9.7, ecuaciones (9.50) y (9.64).
+:::
+
+::: {.notes}
+Es un ejemplo propio, con datos supuestos.
+Una barra de 13.2 kV y 50 hertz alimenta una carga industrial que por fase, en su estrella equivalente, se comporta como 40 más j 30 ohms: inductiva.
+Se quiere instalar en la misma barra un banco de capacitores en estrella que haga que la corriente del alimentador quede en fase con la tensión.
+Carga y banco están en paralelo, así que conviene trabajar con admitancias, que se suman.
+La admitancia de la carga sale multiplicando por el conjugado: 0.016 menos j 0.012 siemens.
+Para que la suma sea real, el banco tiene que aportar una susceptancia de más 0.012 siemens, y como la del capacitor es omega C, la capacitancia por fase es 38.20 microfarads.
+El conjunto queda como una admitancia real de 0.016 siemens, 62.5 ohms resistivos.
+:::
+
+## Ejemplo resuelto 5: corrientes
+
+:::: {.columns}
+::: {.column width="55%"}
+![](img/cap09/grafica-banco.png){fig-alt="Gráfica propia: diagrama fasorial con la tensión V de referencia sobre el eje real; I carga de 215.6 A a menos 36.87 grados; desde su punta, I banco de 129.3 A vertical hacia arriba; la suma, I alim de 172.4 A, queda sobre el eje real, en fase con V." width="100%"}
+:::
+::: {.column width="45%"}
+- $V_m = 10.778\,\text{kV}$ de fase, de referencia.
+- $\mathbf{I}_{\text{carga}} = 172.4 - j129.3$ A.
+- $\mathbf{I}_{\text{banco}} = j129.3$ A.
+- $\mathbf{I}_{\text{alim}} = 172.4\angle 0^\circ$ A: 20 % menos corriente.
+- Pérdidas: $0.8^2 = 64\,\%$.
+:::
+::::
+
+::: {.ref}
+Aplica la sección 9.7, ecuaciones (9.57) y (9.64); gráfica propia.
+:::
+
+::: {.notes}
+La tensión de fase tiene amplitud raíz de dos por 13.2 kV sobre raíz de tres, 10.778 kV, y se la toma como referencia.
+Multiplicada por cada admitancia da las corrientes: la de la carga, 215.6 amperes atrasada 36.87 grados; la del banco, 129.3 amperes adelantada 90 grados.
+La LCK suma fasores: la componente atrasada de la carga y la del banco se cancelan, y el alimentador lleva sólo 172.4 amperes en fase.
+Las corrientes de las ramas suman 344.9 amperes en módulo y la del alimentador es 172.4: otra vez, la LCK vale para fasores, no para módulos.
+La corriente baja un 20 %, y las pérdidas del alimentador, proporcionales al cuadrado, un 36 %.
+Un análisis .ac en ngspice da los mismos fasores.
+En términos del capítulo 11, el banco es de unos 2.09 megavars.
+Conectar o desconectar bancos es una de las maniobras que un problema de optimización puede decidir: cada banco suma omega C al elemento diagonal de su barra.
+:::
+
+# 9.8 Aplicaciones
+
+::: {.notes}
+Entre las aplicaciones de ca de los circuitos *RC*, *RL* y *RLC*, el libro elige dos: los desfasadores y los puentes.
+Agregamos el desfasador de una red de transmisión, que corre la fase sin atenuar y redistribuye corrientes entre líneas paralelas.
+:::
+
+## 9.8.1 Desfasadores *RC*
+
+:::: {.columns}
+::: {.column width="30%"}
+![](img/cap09/fig-9-31.png){fig-alt="Figura 9.31: a) capacitor C en serie y salida Vo sobre el resistor R; b) resistor R en serie y salida Vo sobre el capacitor C; en ambos, la entrada Vi y la corriente I entran por el terminal superior." width="100%"}
+:::
+::: {.column width="70%"}
+$$
+\theta = \tan^{-1}\frac{-X_C}{R} = \tan^{-1}\frac{1}{\omega RC}
+$$
+
+- a\) Salida en $R$: $\dfrac{j\omega RC}{1 + j\omega RC}$, **adelantada** $\theta$.
+- b\) Salida en $C$: $\dfrac{1}{1 + j\omega RC}$, **atrasada** $90^\circ - \theta$.
+- El desfase depende de $R$, $C$ y la frecuencia.
+:::
+::::
+
+::: {.ref}
+Sección 9.8.1, ecuación (9.70) corregida, figuras 9.31 y 9.32, p. 396.
+:::
+
+::: {.notes}
+Un desfasador entrega una salida corrida en fase respecto de la entrada, para compensar un desfase o para producir uno buscado.
+En el *RC* serie la impedancia es capacitiva, así que la corriente adelanta a la entrada un ángulo theta entre cero y 90 grados.
+Tomada sobre el resistor, la salida está en fase con la corriente y adelanta theta; sobre el capacitor, va 90 grados detrás de la corriente y se atrasa 90 menos theta.
+El módulo de la salida es coseno de theta en el primero y seno de theta en el segundo: cuanto más se acerca el desfase a 90 grados, más chica es la salida.
+Errata del libro: (9.70), p. 396, dice θ = tan⁻¹(X_C/R) con X_C = −1/(ωC); debe decir θ = tan⁻¹(−X_C/R) = tan⁻¹(1/(ωRC)), porque con X_C negativo la fórmula impresa da un ángulo negativo y el texto afirma que la corriente adelanta entre 0 y 90 grados.
+La fórmula impresa sólo vale si X_C se toma en valor absoluto.
+:::
+
+## Etapas en cascada
+
+- Para más de unos 60° se encadenan etapas.
+- Cada etapa carga a la anterior: los desfases se suman sólo aproximadamente.
+- Ejemplo 9.13: dos etapas con $R = |X_C| = 20\,\Omega$: $\mathbf{V}_o = \tfrac{1}{3}\angle 90^\circ\,\mathbf{V}_i$.
+- Aislada, cada etapa daría $0.707\angle 45^\circ$; cargada, la primera da $0.471\angle 45^\circ$.
+
+::: {.ref}
+Sección 9.8.1, ejemplo 9.13, figuras 9.33 y 9.34, p. 397.
+:::
+
+::: {.notes}
+Una sola etapa sirve para desfases moderados, porque cerca de 90 grados la salida se vuelve muy chica.
+Para desfases mayores se conectan etapas en cascada.
+Pero la segunda etapa es la carga de la primera y cambia su divisor, así que los desfases se suman sólo de manera aproximada.
+En el ejemplo 9.13, dos etapas iguales con el resistor y el capacitor de 20 ohms de módulo, y salida sobre el resistor, dan exactamente 90 grados de adelanto con un tercio de la amplitud.
+La primera etapa, cargada por la segunda, conserva sus 45 grados pero baja su módulo de 0.707 a 0.471.
+Dos etapas separadas por un amplificador operacional, que no carga a la anterior, darían la mitad de la amplitud con el mismo desfase: con un separador la suma es exacta.
+:::
+
+## Ejemplo resuelto 6 (ejemplo 9.14 del libro)
+
+:::: {.columns}
+::: {.column width="37%"}
+![](img/cap09/fig-9-35.png){fig-alt="Figura 9.35: a) entrada, 150 Ω en serie, 10 mH a tierra, 100 Ω en serie y 5 mH a tierra, con la salida sobre el último inductor; b) el mismo circuito en el dominio fasorial con j125.7 Ω y j62.83 Ω, el nodo intermedio V1 y la impedancia Z vista desde V1 hacia la derecha." width="100%"}
+:::
+::: {.column width="63%"}
+- Dos etapas *RL*; se pide el desfase a 2 kHz.
+- $X_1 = 4000\pi \cdot 0.01 = 125.7\,\Omega$; $X_2 = 62.83\,\Omega$.
+
+$$
+\mathbf{Z} = \frac{j125.7\,(100 + j62.83)}{100 + j188.5} = 69.55\angle 60.09^\circ\,\Omega
+$$
+
+- $\mathbf{Z}$: lo que ve el nodo $\mathbf{V}_1$ hacia la derecha.
+:::
+::::
+
+::: {.ref}
+Sección 9.8.1, ejemplo 9.14, figura 9.35, p. 398.
+:::
+
+::: {.notes}
+El circuito tiene dos etapas *RL* en cascada: 150 ohms en serie y 10 milihenrys en derivación, luego 100 ohms en serie y 5 milihenrys en derivación, con la salida sobre el último inductor.
+A 2 kilohertz omega es 4000 pi, y los inductores valen j 125.7 y j 62.83 ohms.
+Cada etapa es un divisor con el resistor en serie y el inductor en derivación; aislada, adelantaría la salida 90 grados menos el arco tangente de omega L sobre R.
+Juntas pueden superar los 90 grados.
+Para tener en cuenta la carga de la segunda etapa sobre la primera, se calcula la impedancia que se ve desde el nodo intermedio hacia la derecha: el inductor de 10 milihenrys en paralelo con la segunda etapa completa.
+Da 34.68 más j 60.29 ohms.
+:::
+
+## Ejemplo resuelto 6: dos divisores en cadena
+
+$$
+\frac{\mathbf{V}_1}{\mathbf{V}_i} = \frac{\mathbf{Z}}{\mathbf{Z} + 150} = 0.3580\angle 42.01^\circ,
+\qquad
+\frac{\mathbf{V}_o}{\mathbf{V}_1} = \frac{j62.83}{100 + j62.83} = 0.5320\angle 57.86^\circ
+$$
+
+$$
+\frac{\mathbf{V}_o}{\mathbf{V}_i} = 0.1905\angle 99.87^\circ
+$$
+
+- La salida adelanta casi 100°, con el 19 % de la amplitud.
+- A 1 kHz: 122.5° y 8 %; a 4 kHz: 78.5° y 38 %.
+
+::: {.ref}
+Sección 9.8.1, ejemplo 9.14, p. 398.
+:::
+
+::: {.notes}
+El primer divisor da la tensión del nodo intermedio con la impedancia Z ya calculada; el segundo, la salida a partir de esa tensión.
+Las ganancias se multiplican: los módulos se multiplican y los ángulos se suman, y queda un adelanto de 99.87 grados con un 19 % de la amplitud de entrada.
+Para verificar, las dos ecuaciones de nodo con una entrada unitaria dan los mismos fasores, y un análisis .ac en ngspice a 2 kilohertz da 0.1905 con ángulo de 99.87 grados.
+El mismo circuito da 122.5 grados a 1 kilohertz y 78.5 grados a 4 kilohertz: un desfasador pasivo está diseñado para una frecuencia.
+Y si se conecta una carga de 100 ohms en la salida, el desfase cae a 75.9 grados: el libro avisa que una carga altera el resultado, y este número muestra cuánto.
+:::
+
+## Ejemplo resuelto 7 (original): transformador desfasador
+
+- Ideal: $\mathbf{V}_{\text{sal}} = \mathbf{V}_{\text{ent}}\,e^{j\alpha}$, una rotación sin cambio de módulo.
+- $\mathbf{V}_A = 107.78\angle 0^\circ$ kV; consumo en B: $1000\angle -10^\circ$ A.
+- Línea 1: 80 km, $\mathbf{Z}_1 = 9.6 + j32\,\Omega$, límite supuesto: 550 A.
+- Línea 2: 120 km, $\mathbf{Z}_2 = 1.5\,\mathbf{Z}_1$, con el desfasador al comienzo.
+
+$$
+\alpha = 0:
+\quad
+\mathbf{I}_1 = \frac{\mathbf{Z}_2}{\mathbf{Z}_1 + \mathbf{Z}_2}\,\mathbf{I}_L = 600\angle -10^\circ\,\text{A},
+\quad
+\mathbf{I}_2 = 400\angle -10^\circ\,\text{A}
+$$
+
+::: {.ref}
+Aplica las secciones 9.3 y 9.7, ecuaciones (9.18c) y (9.66).
+:::
+
+::: {.notes}
+Es un ejemplo propio, con datos supuestos y un desfasador idealizado.
+En una red de transmisión el desfasador no es un circuito *RC*: es un transformador que inserta en serie con una línea una tensión tal que la salida es la entrada girada un ángulo alfa ajustable.
+Idealizado, es la multiplicación por e a la j alfa.
+La barra A alimenta la barra B por dos líneas en paralelo con el conductor del ejemplo 3; la segunda es una vez y media más larga.
+Sin desfase, el divisor de corriente reparte el consumo de B: el factor es real porque las dos líneas tienen el mismo ángulo de impedancia.
+La línea corta se lleva el 60 %, 600 amperes de pico, y está sobrecargada respecto de sus 550.
+La tensión de B queda en 100.38 kV con ángulo de menos 10.28 grados.
+:::
+
+## Ejemplo resuelto 7: la corriente de circulación
+
+$$
+\mathbf{I}_1 = \frac{\mathbf{Z}_2\,\mathbf{I}_L}{\mathbf{Z}_1 + \mathbf{Z}_2} - \mathbf{I}_{\text{circ}},
+\qquad
+\mathbf{I}_2 = \frac{\mathbf{Z}_1\,\mathbf{I}_L}{\mathbf{Z}_1 + \mathbf{Z}_2} + \mathbf{I}_{\text{circ}}
+$$
+
+$$
+\mathbf{I}_{\text{circ}} = \frac{\mathbf{V}_A\,(e^{j\alpha} - 1)}{\mathbf{Z}_1 + \mathbf{Z}_2}
+$$
+
+- Superposición: reparto natural más una corriente que recorre el lazo.
+- $|e^{j\alpha} - 1| = 2\operatorname{sen}(\alpha/2) \approx \alpha$: tensión en cuadratura.
+
+::: {.ref}
+Aplica las secciones 9.6 y 9.7, ecuaciones (9.55), (9.57) y (9.66).
+:::
+
+::: {.notes}
+Con desfase, la línea 2 arranca en V sub A por e a la j alfa.
+Las dos líneas terminan en la misma barra, así que la tensión de B calculada por cualquiera de ellas tiene que ser la misma; y la LCK en B pide que las dos corrientes sumen el consumo.
+Despejando de esas dos ecuaciones sale el resultado.
+Se lee como una superposición: al reparto natural del divisor se suma una corriente de circulación, impulsada por la tensión que el desfasador inserta en el lazo formado por las dos líneas.
+Esa corriente sale por la línea 2 y vuelve por la línea 1, así que descarga una y carga la otra.
+Para ángulos chicos, la tensión insertada vale aproximadamente V sub A por alfa en radianes y está casi a 90 grados de V sub A: el desfasador inserta una tensión en cuadratura.
+:::
+
+## Ejemplo resuelto 7: efecto del ángulo
+
+:::: {.columns}
+::: {.column width="64%"}
+![](img/cap09/grafica-desfasador.png){fig-alt="Gráfica propia: corriente de pico de cada línea en función de alfa entre menos 4 y 10 grados. La de la línea 1 baja de 600 A en alfa = 0 a 522.8 A en alfa = 4 grados; la de la línea 2 sube de 400 A a 481.0 A; se cruzan en alfa = 5.09 grados con 503.1 A; una recta a trazos marca el límite de 550 A de la línea 1, que su curva cruza en alfa = 2.55 grados." width="100%"}
+:::
+::: {.column width="36%"}
+- c\) $\alpha = 4^\circ$: $\mathbf{I}_{\text{circ}} = 90.07\angle 18.70^\circ$ A.
+- $\mathbf{I}_1 = 522.8\angle -14.75^\circ$ A: dentro del límite.
+- $\mathbf{I}_2 = 481.0\angle -4.84^\circ$ A.
+- d\) Igual módulo: $\alpha = 5.09^\circ$, 503.1 A.
+:::
+::::
+
+::: {.ref}
+Aplica las secciones 9.3 y 9.7; gráfica propia.
+:::
+
+::: {.notes}
+Con alfa igual a 4 grados la tensión insertada es 7.523 kV con ángulo de 92 grados, y dividida por la suma de las impedancias da 90.07 amperes de circulación.
+La línea 1 baja a 522.8 amperes y queda dentro de su límite; la barra B queda en 99.79 kV con ángulo de menos 8.59 grados.
+Los módulos suman 1003.7 amperes, algo más que el consumo, porque las corrientes ya no están en fase.
+La gráfica muestra que la línea 1 queda dentro de su límite desde 2.55 grados, y que con 5.09 grados las dos llevan 503.1 amperes; los dos ángulos salen por bisección.
+Con ángulo negativo la corriente se empuja hacia la línea 1.
+Un análisis .ac en ngspice con dos fuentes ideales reproduce estos fasores.
+El desfasador redistribuye corrientes sin cambiar la topología; abrir la línea 1, en cambio, mandaría todo por la línea 2: ésa es la palanca que estudia la optimización de topología.
+:::
+
+## 9.8.2 Puentes de ca
+
+:::: {.columns}
+::: {.column width="42%"}
+![](img/cap09/fig-9-37.png){fig-alt="Figura 9.37: fuente Vs; dos ramas en paralelo con ella, la izquierda con Z1 arriba y Z2 abajo, con V1 sobre Z2, y la derecha con Z3 arriba y Zx abajo, con V2 sobre Zx; un medidor de ca une los puntos medios." width="100%"}
+:::
+::: {.column width="58%"}
+$$
+\mathbf{V}_1 = \mathbf{V}_2
+\;\Rightarrow\;
+\mathbf{Z}_x = \frac{\mathbf{Z}_3}{\mathbf{Z}_1}\,\mathbf{Z}_2
+$$
+
+$$
+L_x = \frac{R_2}{R_1}\,L_s,
+\qquad
+C_x = \frac{R_1}{R_2}\,C_s
+$$
+
+- Igualdad compleja: **dos** condiciones reales, dos ajustes.
+:::
+::::
+
+::: {.ref}
+Sección 9.8.2, ecuaciones (9.71) a (9.75), figuras 9.37 y 9.38, p. 399.
+:::
+
+::: {.notes}
+Un puente de ca mide una inductancia o una capacitancia desconocida comparándola con una conocida, con el principio del puente de Wheatstone de la sección 4.10, pero con fuente y detector de ca.
+Está equilibrado cuando por el medidor no circula corriente, es decir cuando las tensiones de los dos puntos medios son iguales.
+Igualando los dos divisores de tensión, la incógnita queda como Z sub 3 sobre Z sub 1 por Z sub 2.
+Es la condición del puente de resistencias, con una diferencia: es una igualdad entre complejos, así que son dos condiciones reales y en general hacen falta dos ajustes.
+En los puentes de la figura 9.38 se compara la incógnita con un inductor o un capacitor patrón; como los dos elementos son del mismo tipo, los j omega se cancelan y el equilibrio no depende de la frecuencia.
+Los puentes de Maxwell y de Wien de los problemas 9.84 y 9.85 equilibran también pérdidas o miden frecuencia.
+:::
+
+## Ejemplo 9.15 del libro: un puente a 2 kHz
+
+- $\mathbf{Z}_1 = 1\,\text{k}\Omega$, $\mathbf{Z}_2 = 4.2\,\text{k}\Omega$; $\mathbf{Z}_3$: 1.5 MΩ en paralelo con 12 pF.
+- $\mathbf{Z}_3 = 1.427 - j0.3228\,\text{M}\Omega$; $\mathbf{Z}_x = 4.2\,\mathbf{Z}_3 = 5.993 - j1.356\,\text{M}\Omega$.
+- Serie: 5.993 MΩ con 58.69 pF.
+- Paralelo: 6.3 MΩ con $12/4.2 = 2.857\,\text{pF}$.
+
+::: {.ref}
+Sección 9.8.2, ejemplo 9.15, pp. 400–401.
+:::
+
+::: {.notes}
+Con omega R sub 3 C sub 3 igual a 0.2262 se obtiene Z sub 3, y el equilibrio da Z sub x igual a 4.2 veces Z sub 3.
+Como serie, la parte real es la resistencia y la reactancia da el capacitor.
+Como paralelo, 4.2 veces un *RC* paralelo es otro *RC* paralelo, con la resistencia multiplicada y la capacitancia dividida por 4.2.
+En ngspice, con 10 V a 2 kilohertz y la disposición de la figura 9.37, los puntos medios quedan a 8.0769 V con ángulo nulo.
+El listado del libro da 9.993 V porque simula otra disposición, también equilibrada: Z sub 1 sobre Z sub 3 y Z sub 2 sobre Z sub x; ngspice la reproduce.
+Errata del libro: ejemplo 9.15, p. 401, dice C_x = −(−1.356)/(2π(2000)(5.917² + 1.356²)) = 2.852 μF; debe decir 5.993² en el denominador y C_x = 2.857 pF (12 pF/4.2), porque la parte real de Z_x es 5.993 MΩ y, con las impedancias en MΩ, el cociente (2.86 × 10⁻⁶) lleva un factor 10⁻⁶ más; el valor impreso no sale de ninguno de los dos números, porque con 5.917 el cociente da 2.93 × 10⁻⁶, no 2.852.
+:::
+
+# 9.9 Resumen
+
+::: {.notes}
+Repasamos lo esencial del capítulo en dos diapositivas y cerramos con los problemas recomendados por sección, antes del capítulo 10, donde el análisis nodal, el de lazo y los teoremas pasan a la ca.
+:::
+
+## Resumen (1 de 2)
+
+- Fasor: $v(t) = \operatorname{Re}(\mathbf{V}e^{j\omega t})$, $\mathbf{V} = V_m\angle\phi$, referencia coseno.
+- Derivar es multiplicar por $j\omega$; integrar, dividir por $j\omega$.
+- $\mathbf{Z} = \mathbf{V}/\mathbf{I} = R + jX$; $\mathbf{Y} = 1/\mathbf{Z} = G + jB$.
+- Kirchhoff, serie, paralelo y divisores valen para fasores, no para módulos.
+- En la red, el ángulo entre barras impulsa la corriente de las líneas.
+
+::: {.ref}
+Sección 9.9, p. 402.
+:::
+
+::: {.notes}
+En estado estable senoidal todas las tensiones y corrientes son senoides de la frecuencia de la fuente, y el fasor guarda lo único que las distingue: la amplitud y la fase.
+Para pasar al fasor, primero coseno con amplitud positiva; para volver, un coseno con el módulo y el ángulo del fasor.
+Las ecuaciones diferenciales del circuito se vuelven algebraicas, y su solución es directamente el régimen permanente.
+La impedancia no es un fasor; su reactancia es positiva en las cargas inductivas y negativa en las capacitivas, y la susceptancia tiene el signo contrario.
+Las leyes de Kirchhoff y la de Ohm valen para fasores, y con ellas todas las técnicas de cd; lo que no vale es sumar módulos.
+En una red de potencia, las líneas son impedancias serie casi reactivas, los bancos y reactores son admitancias en derivación, y el desfasador es una rotación del fasor.
+:::
+
+## Resumen (2 de 2)
+
+| Elemento | $\mathbf{Z}$ | $\mathbf{Y}$ | $\mathbf{I}$ respecto de $\mathbf{V}$ | En cd | Frecuencia muy alta |
+|:--|:--|:--|:--|:--|:--|
+| $R$ | $R$ | $1/R$ | en fase | resistor | resistor |
+| $L$ | $j\omega L$ | $-j/(\omega L)$ | atrasada 90° | cortocircuito | circuito abierto |
+| $C$ | $-j/(\omega C)$ | $j\omega C$ | adelantada 90° | circuito abierto | cortocircuito |
+
+: {tbl-colwidths="[11,14,14,19,20,22]"}
+
+- Desfasador *RC*: $\theta = \tan^{-1}\bigl(1/(\omega RC)\bigr)$; puente: $\mathbf{Z}_x = \mathbf{Z}_3\mathbf{Z}_2/\mathbf{Z}_1$.
+
+::: {.ref}
+Sección 9.9, p. 402; tablas 9.2 y 9.3, pp. 386–387.
+:::
+
+::: {.notes}
+La tabla junta lo que hay que saber de memoria de cada elemento: su impedancia, su admitancia, la fase de su corriente y cómo se comporta en los dos extremos de frecuencia.
+Las dos últimas columnas sirven para controlar resultados: un circuito resuelto en ca tiene que reproducir el de cd si se hace omega igual a cero.
+El desfasador *RC* corre la fase un ángulo que depende de R, C y la frecuencia, y lo paga con amplitud; el transformador desfasador de la red corre la fase sin atenuar.
+El puente de ca se equilibra con dos condiciones reales, porque la igualdad es entre complejos.
+En el capítulo 10 estas herramientas se combinan con el análisis nodal y de lazo, la superposición y los equivalentes de Thevenin y Norton.
+:::
+
+## Para practicar
+
+| Sección | Para empezar | Todos |
+|:----------------------------------------|:-------------------------|:-------------|
+| 9.2 Senoides | 9.1, 9.3, 9.5 | 9.1 a 9.6 |
+| 9.3 Fasores | 9.8, 9.11, 9.16, 9.19, 9.24 | 9.7 a 9.27 |
+| 9.4 Relaciones fasoriales de elementos | 9.28, 9.30, 9.33 | 9.28 a 9.34 |
+| 9.5 y 9.6 Impedancia, Kirchhoff | 9.35, 9.37, 9.40, 9.45 | 9.35 a 9.55 |
+| 9.7 Combinaciones de impedancias | 9.56, 9.58, 9.61, 9.62 | 9.56 a 9.73 |
+| 9.8 Aplicaciones | 9.74, 9.79, 9.81, 9.84 | 9.74 a 9.85 |
+| Problemas de mayor extensión | 9.89, 9.92, 9.93 | 9.86 a 9.93 |
+
+::: {.ref}
+Preguntas de repaso, p. 403; problemas, pp. 403–412.
+:::
+
+::: {.notes}
+La columna del medio propone un recorrido corto que cubre cada tema; la de la derecha da los rangos completos.
+El libro no tiene problemas propios para la sección 9.6: las leyes de Kirchhoff con fasores se practican en los de 9.5 y 9.7.
+El único problema con asterisco, el más difícil, es el 9.55.
+El 9.33, un *RL* serie del que sólo se conocen lecturas de voltímetros, ejercita la advertencia sobre los módulos; el 9.61 parece de estrella-delta, pero al seguir los nodos sus cuatro impedancias quedan en paralelo: primero los nodos, después la transformación.
+El 9.92 y el 9.93, sobre una línea de transmisión y un sistema fuente, línea y carga, son los más cercanos a los ejemplos propios.
+En la figura del problema 9.60, la rama del capacitor está impresa como «ñj50 Ω»; se lee menos j 50 ohms.
+En la del 9.50, la «ñ» debajo de v sub x es el signo menos de su polaridad.
+Este capítulo todavía no tiene página de ejercicios resueltos; los ejemplos del mazo están desarrollados en los [apuntes](../apuntes/cap09-senoides-y-fasores/).
+:::

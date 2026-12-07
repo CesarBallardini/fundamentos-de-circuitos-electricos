@@ -1,0 +1,57 @@
+[project]
+name = "fundamentos-de-circuitos-electricos"
+# Requerido por la tabla [project]: no se construye ni se distribuye nada. La versión real es la etiqueta de git
+# (commitizen, version_provider = "scm").
+version = "0.0.0"
+description = "Libro de estudio previo al curso Power Grid Topology Optimization: Alexander y Sadiku en Markdown, ejercicios en Python, Octave y SPICE, y ngspice en el navegador."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+[tool.uv]
+# Un libro, no un paquete: uv maneja el entorno y el lockfile, pero nunca construye el proyecto.
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=9",
+    "ruff",
+    "pre-commit",
+    "commitizen",
+]
+doc = [
+    # MkDocs 2.0 elimina el sistema de plugins y cambia la configuración a TOML: se sube a propósito, no de paso.
+    "mkdocs>=1.6,<2",
+    "mkdocs-material>=9.7.5",
+]
+# Conversión del PDF (tools/fix_pdf_unicode.py, tools/extract_pages.py, tools/crop_figure.py).
+book = [
+    "pymupdf>=1.28",
+    "pillow>=13",
+]
+# Ejercicios resueltos (docs/exercises/src).
+exercises = [
+    "numpy>=2.5",
+    "scipy>=1.18",
+]
+# Gráficas propias de apuntes y diapositivas (tools/graficas/capNN.py).
+graficas = [
+    "matplotlib>=3.10",
+]
+
+[tool.commitizen]
+# Conventional Commits: el hook commit-msg de pre-commit en cada commit local y `cz check` sobre el título del PR en
+# CI (un squash merge usa el título del PR como asunto del commit).
+name = "cz_conventional_commits"
+tag_format = "v$version"
+version_scheme = "pep440"
+version_provider = "scm"
+update_changelog_on_bump = false
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers -p no:cacheprovider"
+testpaths = ["tests", "docs"]
+pythonpath = ["tools"]
+# Las advertencias son errores. Cada excepción que se agregue nombra un mensaje concreto y dice por qué no se
+# puede corregir.
+filterwarnings = ["error"]

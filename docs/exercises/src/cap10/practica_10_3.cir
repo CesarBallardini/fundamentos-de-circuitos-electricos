@@ -1,0 +1,13 @@
+Problema de practica 10.3 - analisis de lazo en ca (figura 10.8)
+* Impedancias en omega = 1 rad/s: -j2 ohm = 0.5 F, j4 ohm = 4 H.
+* Vio (0 V) mide Io, la corriente que baja por el resistor de 8 ohm.
+R1 p p1 8
+Vio p1 0 DC 0
+C1 p m 0.5
+L1 m 0 4
+R2 m r 6
+V1 r 0 AC 10 30
+* Fuente de 2 /0 A que empuja de r hacia m
+I1 r m AC 2 0
+.ac lin 1 0.159154943 0.159154943
+.end

@@ -1,0 +1,38 @@
+name: test
+
+# Las pruebas de las herramientas y de los ejercicios. Octave y ngspice vienen de los paquetes de Ubuntu, así los
+# %!test de Octave y la comparación SPICE contra Python corren de verdad en lugar de omitirse.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup-python
+        with:
+          sync-args: "--group dev --group book --group exercises --frozen"
+
+      - name: Instalar Octave y ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends octave ngspice
+          octave-cli --version | head -1
+          ngspice --version | head -2
+
+      - name: Correr las pruebas
+        run: uv run --frozen pytest

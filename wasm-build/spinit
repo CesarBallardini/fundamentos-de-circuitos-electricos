@@ -1,0 +1,19 @@
+* spinit mínimo para ngspice compilado a WebAssembly.
+*
+* El Dockerfile lo incrusta en el sistema de archivos en memoria (MEMFS) con
+*   --embed-file spinit@/ngspice/share/ngspice/scripts/spinit
+* que es la ruta donde ngspice lo busca: configure usa --prefix=/ngspice, de
+* modo que Spice_Lib_Dir = /ngspice/share/ngspice y Lib_Path = .../scripts.
+*
+* Diferencias con el spinit estándar de ngspice:
+* - No carga modelos de código XSPICE (.cm) ni modelos OSDI (.osdi): esta
+*   compilación los desactiva, porque se cargan con dlopen(), que no existe
+*   en un módulo WebAssembly autónomo.
+* - No fija num_threads: no hay OpenMP ni pthreads.
+alias exit quit
+alias acct rusage all
+* No estimar la memoria de los análisis: en WebAssembly no existe
+* /proc/meminfo, la memoria disponible se lee como 0 y cada .tran emitiría
+* una advertencia falsa ("memory required ... is more than the DRAM memory
+* available"). La memoria del módulo crece sola (ALLOW_MEMORY_GROWTH).
+set no_mem_check

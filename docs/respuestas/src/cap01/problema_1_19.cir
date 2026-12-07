@@ -1,0 +1,8 @@
+Problema 1.19 - corriente I de la figura 1.30
+* El elemento central (1 A con 9 V) se representa con 9 ohm; el de 3 V, con una fuente de 3 V cuya corriente es I.
+I1 0 n DC 4
+R2 n 0 9
+V3 n m DC 3
+V6 m 0 DC 6
+.op
+.end

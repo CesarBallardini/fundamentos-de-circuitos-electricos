@@ -1,0 +1,41 @@
+"""Junta capturas de diapositivas en hojas de contacto, para revisarlas de a muchas.
+
+Uso: python tools/hoja_de_contacto.py <carpeta> <patrón> <columnas> <filas> <ancho de celda> <prefijo de salida>
+Ejemplo: python tools/hoja_de_contacto.py capturas 'cap06-*-tableta-*.png' 4 3 400 hojas/cap06-tableta
+escribe hojas/cap06-tableta-01.png, -02.png, … con 12 capturas cada una, rotuladas con su número.
+"""
+
+import glob
+import pathlib
+import sys
+
+from PIL import Image, ImageDraw
+
+
+def main(carpeta, patron, columnas, filas, ancho, salida):
+    """Escribe una hoja por cada columnas × filas capturas, en el orden de sus nombres."""
+    columnas, filas, ancho = int(columnas), int(filas), int(ancho)
+    archivos = sorted(glob.glob(f'{carpeta}/{patron}'))
+    por_hoja = columnas * filas
+    pathlib.Path(salida).parent.mkdir(parents=True, exist_ok=True)
+    for inicio in range(0, len(archivos), por_hoja):
+        grupo = archivos[inicio : inicio + por_hoja]
+        imagenes = []
+        for archivo in grupo:
+            with Image.open(archivo) as imagen:
+                alto = int(imagen.height * ancho / imagen.width)
+                imagenes.append(imagen.convert('RGB').resize((ancho, alto)))
+        alto = max(imagen.height for imagen in imagenes)
+        hoja = Image.new('RGB', (columnas * (ancho + 10), filas * (alto + 30)), 'gray')
+        dibujo = ImageDraw.Draw(hoja)
+        for k, (imagen, archivo) in enumerate(zip(imagenes, grupo, strict=True)):
+            x, y = (k % columnas) * (ancho + 10), (k // columnas) * (alto + 30)
+            hoja.paste(imagen, (x, y + 25))
+            dibujo.text((x + 4, y + 5), archivo.rsplit('-', 1)[-1], fill='yellow')
+        nombre = f'{salida}-{inicio // por_hoja + 1:02d}.png'
+        hoja.save(nombre)
+        print(nombre)
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:])

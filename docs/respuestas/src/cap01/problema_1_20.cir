@@ -1,0 +1,12 @@
+Problema 1.20 - tension Vo de la figura 1.31
+* Los elementos con corriente indicada se representan con fuentes de corriente; VIo (0 V) mide Io.
+V1 a 0 DC 30
+VE2 a b DC 12
+I3 b 0 DC 3
+I4 b c DC 1
+I5 b d DC 2
+VIo d c DC 0
+* Fuente dependiente 5Io con el - en c y el + en tierra
+H6 0 c VIo 5
+.op
+.end

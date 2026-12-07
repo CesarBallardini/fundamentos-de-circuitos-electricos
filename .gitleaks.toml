@@ -1,0 +1,22 @@
+# Configuración de gitleaks.
+#
+# `gitleaks dir` recorre el árbol de trabajo, incluidas carpetas que git ignora (.venv, node_modules, site): no son
+# lugares desde donde pueda filtrarse un secreto propio. El hook de pre-commit sólo ve lo que está en el stage.
+#
+# [\/] en lugar de / porque en Windows las rutas usan barra invertida.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Carpetas generadas, de terceros o de caché: nunca se versionan"
+paths = [
+  '''(^|[\/])\.venv[\/]''',
+  '''(^|[\/])\.venv-[^\/]+[\/]''',
+  '''(^|[\/])node_modules[\/]''',
+  '''(^|[\/])site[\/]''',
+  '''(^|[\/])\.cache[\/]''',
+  '''(^|[\/])\.pytest_cache[\/]''',
+  '''(^|[\/])\.ruff_cache[\/]''',
+  '''(^|[\/])book[\/]''',
+]

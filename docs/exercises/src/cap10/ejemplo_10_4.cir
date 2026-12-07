@@ -1,0 +1,13 @@
+Ejemplo 10.4 - superlazo en ca (figuras 10.9 y 10.10)
+* Impedancias en omega = 1 rad/s: -j4 ohm = 0.25 F, -j2 ohm = 0.5 F, j5 ohm = 5 H.
+* Nodos: t (arriba), ml, mm y mr (fila del medio, de izquierda a derecha). Vo = v(mm).
+C1 t ml 0.25
+V1 ml 0 AC 10 0
+R1 ml mm 8
+C2 mm 0 0.5
+I1 mm t AC 4 0
+L1 mm mr 5
+R2 t mr 6
+I2 0 mr AC 3 0
+.ac lin 1 0.159154943 0.159154943
+.end

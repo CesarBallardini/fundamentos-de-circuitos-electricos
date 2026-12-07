@@ -1,0 +1,25 @@
+Problema 7.79: llave de dos vias que pasa el nodo p de la fuente de 12 V (a) a la rama 5 ohm + 4 V (b)
+* La fuente de 4 V tiene el borne negativo hacia el resistor: v(q) = -4 V.
+* Vm es un amperimetro (0 V) en serie con el inductor: i(Vm) es io hacia abajo.
+* Cada medida se llama <senal>_<k> y la prueba la compara con senales_7_79()[<senal>] en el instante at=.
+V12 s 0 12
+Sa s p ka 0 llave
+Sb p b kb 0 llave
+Vka ka 0 PWL(0 1 1n 0)
+Vkb kb 0 PWL(0 0 1n 1)
+R5 b q 5
+V4 0 q 4
+R3 p n 3
+Vm n n2 0
+L1 n2 0 0.1
+R4 n 0 4
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.op
+.control
+tran 10u 0.3 0 10u
+meas tran io_1 find i(Vm) at=0.01
+meas tran io_2 find i(Vm) at=0.0375
+meas tran io_3 find i(Vm) at=0.08
+meas tran io_4 find i(Vm) at=0.25
+.endc
+.end

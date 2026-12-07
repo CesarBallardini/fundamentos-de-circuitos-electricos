@@ -1,0 +1,121 @@
+# Guía para escribir los apuntes de un capítulo
+
+Los apuntes son la versión de estudio de cada capítulo de Alexander y Sadiku, *Fundamentos de circuitos eléctricos*,
+3.ª ed.: una página MkDocs por capítulo, `docs/apuntes/capNN-<tema>.md` (o `apX-<tema>.md` para un apéndice), que
+se lee junto al libro antes del curso *Power Grid Topology Optimization*. Las diapositivas del capítulo
+(`slides/capNN-<tema>.qmd`, ver `tools/DIAPOSITIVAS.md`) se escriben **después**, a partir de estos apuntes: los
+apuntes son la fuente de los conceptos, la notación y los ejemplos. Todo en español.
+
+## Regla principal: contenido original
+
+Las mismas reglas de originalidad de `tools/DIAPOSITIVAS.md`, sin excepciones:
+
+- Se resume y explica con palabras propias, con otra estructura que la del libro. Ninguna oración del libro se
+  copia, ni se copia cambiando unas pocas palabras. No se reproducen párrafos, recuadros, notas al margen, preguntas
+  de repaso, enunciados de problemas ni las secciones «Perfiles históricos» o «Desarrollo de su carrera».
+- Ecuaciones, leyes, definiciones técnicas y valores numéricos son hechos: se escriben completos, con la notación y
+  la numeración de ecuaciones del libro como referencia (`\tag{2.13}` sólo si es la ecuación del libro).
+- Citas textuales: como en las notas del presentador, sólo frases cortas (una o dos oraciones), entre « », con la
+  página, y como máximo una o dos por sección del libro.
+- Los ejemplos tomados del libro se citan («Ejemplo 2.5 del libro»), con el enunciado resumido en una línea con otras
+  palabras, y se resuelven de nuevo con razonamiento propio. Al menos la mitad de los ejemplos son originales.
+- `docs/libro/` contiene transcripciones del libro: **no** se usan como fuente de texto. La fuente son las páginas
+  escaneadas (`book/work/capNN/pages/pNNNN.png`) y su texto (`pNNNN.txt`), para entender y verificar.
+
+## Estructura de la página
+
+1. `# Capítulo N: <tema>` y un párrafo de presentación: de qué trata el capítulo y para qué sirve más adelante (en
+   particular, en el análisis de redes eléctricas de potencia, cuando corresponda).
+2. `## Objetivos`: lista de lo que se puede hacer al terminar.
+3. Una sección `## N.M <título>` por cada sección del libro, en su orden, con subsecciones `###` por idea. Cada sección
+   explica el concepto, da las fórmulas, la intuición física, los casos particulares y los errores típicos.
+4. Ejemplos resueltos, entre 4 y 8 por capítulo, junto a la sección que aplican, como
+   `### Ejemplo: <tema>` (original) o `### Ejemplo 2.5 del libro: <tema>`, con enunciado, planteo, solución paso a
+   paso y verificación (por ejemplo, el balance de potencia). Cada número se verifica con un cálculo en Python.
+   Al resolver de nuevo un ejemplo del libro conviene verificarlo de otra forma que el libro (un balance de
+   potencia, otro método), lo que además deja claro que la solución es propia.
+   Si las diapositivas del capítulo ya existen, se reutilizan sus ejemplos originales con los mismos valores.
+5. `## Resumen`: lo esencial en una lista o una tabla de fórmulas.
+6. `## Para practicar`: los números de los problemas del libro recomendados por sección y, si existe, el enlace a la
+   página de ejercicios resueltos (`../exercises/sadiku-capNN.md`).
+
+Cada sección termina con una línea de referencia en cursiva: *Libro: sección 2.4, ecuaciones (2.13)–(2.17), figuras
+2.16–2.20.*
+
+## Formato
+
+- Markdown de Material for MkDocs. Fórmulas KaTeX: `$…$` en línea y `$$…$$` en bloque, en líneas propias; nada de
+  `\(...\)` ni entornos que KaTeX no soporte. Fasores en negrita (`\mathbf{V}`), unidades en texto.
+- Una oración por línea en el archivo fuente, para que `git diff` muestre qué oración cambió.
+- Admoniciones de Material para destacar: `!!! note`, `!!! tip` (atajos), `!!! warning` (errores típicos).
+- Tablas para comparar (serie frente a paralelo, tipos de fuentes).
+- Diagramas de bloques, de flujo o de pasos de un método: bloque ` ```mermaid `, dibujados de nuevo. Mermaid no
+  sirve para dibujar circuitos.
+
+## Figuras
+
+- Los circuitos se muestran con la figura del libro recortada del PDF, como apoyo de una explicación propia.
+  Se guardan en `docs/apuntes/img/capNN/fig-N-MM.png` (número de figura del libro) y se insertan con texto
+  alternativo descriptivo: `![Circuito con fuente de 10 V y resistores de 2 Ω y 3 Ω en serie.](img/cap02/fig-2-12.png)`.
+  Las diapositivas copian de ahí las que necesiten.
+- Sólo las figuras necesarias (circuitos de ejemplos, esquemas clave); nunca fotografías del libro.
+- Si a la figura le falta un rótulo en el propio PDF (pasa: «2» en lugar de «p₂»), el texto alternativo y la
+  explicación dicen cuál es el rótulo correcto.
+- Recortes: `tools/crop_figure.py book/work/sadiku-unicode.pdf <página> x0 y0 x1 y1 <salida.png>` recorta un
+  rectángulo exacto a 200 ppp (puntos PDF = píxeles × 72 / 150 en las páginas de `book/work/capNN/pages/`). Los
+  recortes automáticos de `docs/libro/img/capNN/pNNNN-K.png` pueden servir de punto de partida, pero suelen incluir el
+  pie «Figura x.y» o cortar rótulos: comprobar cada recorte mirándolo.
+- Los circuitos de los ejemplos originales se describen con texto, fórmulas o una tabla de elementos y nodos.
+
+## Verificación
+
+```sh
+tools/check_markdown.sh docs/apuntes/capNN-<tema>.md   # fórmulas KaTeX e imágenes: debe dar OK
+```
+
+- Releer la página buscando frases que se parezcan al libro y reescribirlas.
+- Comprobar cada resultado numérico de los ejemplos con Python.
+- Ningún archivo nombra una IA, un modelo, su fabricante ni un asistente.
+
+## Convenciones comunes (apuntes, diapositivas, respuestas)
+
+- **Páginas:** se citan las páginas impresas del libro, que son la página del PDF menos 28 (la página 109 del PDF es
+  la 81 impresa). Los archivos `book/work/capNN/pages/pNNNN.*` usan la numeración del PDF.
+- **Erratas del libro:** se escribe el valor correcto y se señala con una admonición
+  `!!! warning "Errata del libro"` en los apuntes y los ejercicios (en las diapositivas, una línea en las notas):
+  qué dice el libro, qué debería decir y por qué. En las notas, con la forma fija «Errata del libro: (2.17), p. 38,
+  dice …; debe decir …, porque …».
+  La matemática va en KaTeX en los apuntes y en Unicode en las notas; una errata por línea, nunca dos juntas.
+  La admonición tiene sólo la frase de la errata, igual a la línea de las notas; toda explicación extra va fuera de
+  la admonición. Con matemática en línea simple, un script puede comparar las dos copias.
+- **Cifras de los datos intermedios:** un ejemplo que imprime una matriz (o un ángulo) y después resultados calculados
+  con ella la imprime con cifras suficientes para que esos resultados se reproduzcan; para una matriz de admitancia
+  de una red, cuatro decimales como mínimo.
+- **Retoque de recortes:** si la barra gris del margen o un ícono del libro se superpone a la figura y un rectángulo
+  no la evita, se puede pintar de blanco con PIL; nunca se modifica el contenido del circuito.
+- **Rótulos que faltan en el PDF** (pasa: «2» en lugar de «p₂»): se pueden restituir redibujándolos en la misma
+  posición, con el valor tomado del texto del libro, y se dice en una línea junto a la figura (o en las notas).
+- **Figuras en los dos lados:** toda figura que usan las diapositivas está también en `docs/apuntes/img/capNN/`, con el
+  mismo nombre y el mismo contenido.
+- **Bordes de los recortes:** mirar el borde inferior de cada recorte; no deben quedar restos del pie «Figura x.y».
+- **Enlaces a otras páginas MkDocs** desde los apuntes: al archivo `.md` (`../exercises/sadiku-cap02.md`). Desde las
+  diapositivas, a la URL publicada del sitio (`../exercises/sadiku-cap02/`).
+- **Fórmulas y el shell:** los archivos se escriben con las herramientas de edición de archivos, no con `echo`,
+  `sed -i` ni heredocs del shell, que pueden comerse una barra invertida (`\\` queda `\`, y las filas de una matriz se juntan).
+  `tools/check_markdown.sh` señala las filas terminadas en una sola barra.
+- **Incisos a), b), c):** cada uno en su propio renglón de lista (`- a) …`); sin el guion, MkDocs los junta en un
+  solo párrafo.
+- **Gráficas propias:** `tools/graficas/capNN.py` (matplotlib), guardadas como `grafica-<tema>.png` en las dos carpetas
+  de imágenes; el script se corre con
+  `uv run --frozen --group graficas python -X utf8 -I tools/graficas/capNN.py slides/img/capNN docs/apuntes/img/capNN`
+  (`-X utf8` para que Windows imprima Ω y °; `-I` ignora `PYTHONIOENCODING`).
+  Ruff sólo sobre el script propio (`uv run --frozen ruff format tools/graficas/capNN.py` y `ruff check` igual): otros
+  agentes pueden estar editando los demás scripts de la carpeta.
+- **Normas y datos externos:** un valor que no sale del libro (una norma, un dato típico de la red) se presenta como
+  valor de referencia, con su origen, y sin detalles de cláusulas citados de memoria.
+- **Datos supuestos:** en un ejemplo propio, los valores inventados (tensión de la barra, impedancia de la línea,
+  límites) se rotulan «datos supuestos», en el cuerpo y en las notas del presentador.
+- **Terminología del libro:** se usan los términos de la edición en español («análisis de lazo», «superlazo»,
+  «PSpice») y, si hay un sinónimo más común, se lo menciona una vez («también llamado análisis de mallas»).
+  Corriente continua: «cd» y «ca», como el libro («cd», también llamada corriente continua, una vez).
+  Otros términos del libro: «retroalimentación» (no «realimentación», que se menciona una vez como sinónimo).

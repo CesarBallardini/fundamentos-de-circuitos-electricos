@@ -1,0 +1,14 @@
+Problema 8.69: RLC paralelo sin fuente, 1 ohm, 10 H y 2.5 F, con v(0) = 30 V e i(0) = 2 A
+* Las condiciones iniciales se fijan con IC= y el analisis usa uic.
+* Cada medida se llama <senal>_<k> y la prueba la compara con senales_8_69()[<senal>] en el instante at=.
+R1 a 0 1
+Vm a a2 0
+L1 a2 0 10 IC=2
+C1 a 0 2.5 IC=30
+.tran 5m 20 0 5m uic
+.meas tran i_1 find i(Vm) at=1
+.meas tran i_2 find i(Vm) at=5
+.meas tran i_3 find i(Vm) at=10
+.meas tran i_4 find i(Vm) at=15
+.meas tran i_5 find i(Vm) at=19.9
+.end

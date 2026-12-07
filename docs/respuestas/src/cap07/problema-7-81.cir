@@ -1,0 +1,18 @@
+Problema 7.81: pulso de 10 V (0 a 1 s), 5 ohm hasta el nodo a, 20 ohm y 2 H de a a tierra
+* El pulso se escribe como PWL con flancos de 1 ns.
+* Vm es un amperimetro (0 V) en serie con el inductor: i(Vm) es la corriente i hacia abajo.
+* Cada medida se llama <senal>_<k> y la prueba la compara con senales_7_81()[<senal>] en el instante at=.
+V1 s 0 PWL(0 0 1n 10 1 10 1.000000001 0)
+R5 s a 5
+R20 a 0 20
+Vm a a2 0
+L1 a2 0 2
+.op
+.control
+tran 0.1m 4 0 0.1m
+meas tran i_1 find i(Vm) at=0.25
+meas tran i_2 find i(Vm) at=0.999
+meas tran i_3 find i(Vm) at=1.5
+meas tran i_4 find i(Vm) at=3
+.endc
+.end

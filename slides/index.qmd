@@ -1,0 +1,30 @@
+---
+title: "Fundamentos de circuitos eléctricos"
+subtitle: "Diapositivas por capítulo"
+format: html
+---
+
+Diapositivas de estudio previas al curso *Power Grid Topology Optimization*, con base en Alexander y Sadiku,
+*Fundamentos de circuitos eléctricos*, 3.ª ed.
+
+- [Capítulo 1: Conceptos básicos](cap01-conceptos-basicos.html)
+- [Capítulo 2: Leyes básicas](cap02-leyes-basicas.html)
+- [Capítulo 3: Métodos de análisis](cap03-metodos-de-analisis.html)
+- [Capítulo 4: Teoremas de circuitos](cap04-teoremas-de-circuitos.html)
+- [Capítulo 5: Amplificadores operacionales](cap05-amplificadores-operacionales.html)
+- [Capítulo 6: Capacitores e inductores](cap06-capacitores-e-inductores.html)
+- [Capítulo 7: Circuitos de primer orden](cap07-circuitos-de-primer-orden.html)
+- [Capítulo 8: Circuitos de segundo orden](cap08-circuitos-de-segundo-orden.html)
+- [Capítulo 9: Senoides y fasores](cap09-senoides-y-fasores.html)
+- [Capítulo 10: Análisis senoidal en estado estable](cap10-analisis-senoidal-en-estado-estable.html)
+- [Capítulo 11: Análisis de potencia de ca](cap11-analisis-de-potencia-de-ca.html)
+- [Capítulo 12: Circuitos trifásicos](cap12-circuitos-trifasicos.html)
+- [Capítulo 13: Circuitos magnéticamente acoplados](cap13-circuitos-magneticamente-acoplados.html)
+- [Capítulo 14: Respuestas en frecuencia](cap14-respuestas-en-frecuencia.html)
+- [Capítulo 15: Introducción a la transformada de Laplace](cap15-introduccion-a-la-transformada-de-laplace.html)
+- [Capítulo 16: Aplicaciones de la transformada de Laplace](cap16-aplicaciones-de-la-transformada-de-laplace.html)
+- [Capítulo 17: Las series de Fourier](cap17-las-series-de-fourier.html)
+- [Capítulo 18: Transformada de Fourier](cap18-transformada-de-fourier.html)
+- [Capítulo 19: Redes de dos puertos](cap19-redes-de-dos-puertos.html)
+- [Apéndice A: Ecuaciones simultáneas e inversión de matrices](apA-ecuaciones-simultaneas-e-inversion-de-matrices.html)
+- [Apéndice B: Números complejos](apB-numeros-complejos.html)

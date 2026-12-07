@@ -1,0 +1,14 @@
+Problema 5.76: circuito del problema 5.19 con el modelo del 741 del ejemplo 5.1
+* Modelo: Ri = 2 Mohm, A = 2e5, Ro = 50 ohm. Vio mide la corriente de salida io (de Ro hacia el nodo o).
+Vs s 0 1
+R1 s a 2k
+R2 a 0 4k
+R3 a n 4k
+R4 n o 10k
+R5 o 0 5k
+Ri 0 n 2meg
+Ea x 0 0 n 2e5
+Ro x y 50
+Vio y o 0
+.op
+.end

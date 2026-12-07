@@ -1,0 +1,9 @@
+Ejemplo 3.10 - tensiones de nodo (figura 3.31)
+V1 1 0 DC 120
+R1 1 2 20
+R2 2 0 30
+R3 2 3 10
+R4 3 0 40
+I1 0 3 DC 3
+.op
+.end

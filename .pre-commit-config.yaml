@@ -1,0 +1,87 @@
+# `pre-commit install` tiene que conectar también commit-msg y pre-push, o los controles de esas etapas nunca corren.
+default_install_hook_types:
+  - pre-commit
+  - commit-msg
+  - pre-push
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        # ngspice.wasm (unos 5 MB) es el motor de simulación del sitio: se versiona a propósito.
+        exclude: ^docs/assets/js/ngspice/ngspice\.wasm$
+      - id: check-ast
+      - id: check-case-conflict
+      - id: check-docstring-first
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-symlinks
+      - id: check-toml
+      - id: check-vcs-permalinks
+      - id: check-yaml
+        # mkdocs.yml usa etiquetas de Python (!!python/name:) para los bloques mermaid y spice, que un cargador
+        # seguro rechaza; --unsafe verifica la sintaxis sin construirlas.
+        args: [--unsafe]
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        # Dos espacios al final son un salto de línea en Markdown.
+        args: [--markdown-linebreak-ext=md]
+      - id: mixed-line-ending
+      # El trabajo entra por una rama y un pull request. CI corre con SKIP=no-commit-to-branch.
+      - id: no-commit-to-branch
+        args: [--branch=main]
+
+  # gitleaks es un binario de Go, no un paquete de PyPI: viene de su propio repositorio.
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: local
+    hooks:
+      # ruff y commitizen corren con `uv run --frozen`, así usan la versión exacta de uv.lock, la misma que
+      # `make lint` y CI.
+      - id: ruff-check
+        name: ruff check --fix
+        entry: uv run --frozen ruff check --fix
+        language: system
+        types: [python]
+
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --frozen ruff format
+        language: system
+        types: [python]
+
+      - id: uv-lock-check
+        name: uv lock --check
+        description: falla si uv.lock no está al día con pyproject.toml
+        entry: uv lock --check
+        language: system
+        pass_filenames: false
+
+      # Cada fórmula de los capítulos y ejercicios compila en KaTeX y cada imagen existe. Corre en Docker
+      # (tools/check_markdown.sh) para no exigir Node en la máquina.
+      - id: check-markdown
+        name: fórmulas KaTeX e imágenes del Markdown
+        entry: tools/check_markdown.sh
+        language: script
+        files: ^docs/.*\.md$
+
+      - id: commitizen
+        name: commitizen (Conventional Commits)
+        entry: uv run --frozen python -m commitizen check --commit-msg-file
+        language: system
+        stages: [commit-msg]
+
+      # En el push, no en el commit: GitHub arma el título por defecto del PR a partir del nombre de la rama.
+      - id: check-branch-name
+        name: nombre de rama y título del PR
+        entry: .pre-commit-hooks/check-branch-name.sh
+        language: script
+        stages: [pre-push]
+        pass_filenames: false
+        always_run: true
+        verbose: true

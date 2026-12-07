@@ -1,0 +1,16 @@
+Ejemplo 3.11 - fuente de tension controlada por tension (figuras 3.34 y 3.35)
+* Vi1, Vi2 y Vi3 (0 V) miden i1, i2 e i3, como los IPROBE de PSpice.
+V1 s 0 DC 24
+R1 s a 4
+R2 a n1 2
+Vi1 n1 0 DC 0
+R6 a b 1
+R5 a x 2
+* E1 = 3 vo, con vo la tension de b (sobre R4)
+E1 b x b 0 3
+R3 b n2 8
+Vi2 n2 0 DC 0
+R4 b n3 4
+Vi3 n3 0 DC 0
+.op
+.end

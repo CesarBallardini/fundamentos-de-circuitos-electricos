@@ -1,0 +1,12 @@
+* Problema 3.81: circuito del ejemplo 3.4 (figura 3.12)
+R2 1 0 2
+V20 1 2 20
+I10 0 2 10
+R6 2 3 6
+R4 3 0 4
+* 3vx con vx = v1 - v4
+Evx 3 4 1 4 3
+R1 4 0 1
+R3 1 4 3
+.op
+.end

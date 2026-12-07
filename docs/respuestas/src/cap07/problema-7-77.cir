@@ -1,0 +1,25 @@
+Problema 7.77: llave que se abre en t = 0 entre la fuente de 5 A y el capacitor de 100 mF
+* La llave es un interruptor controlado por tension: cerrado mientras Vk = 1 y abierto desde t = 1 ns.
+* El punto de operacion inicial de .tran da v(0) con la llave cerrada.
+* Cada medida se llama <senal>_<k> y la prueba la compara con senales_7_77()[<senal>] en el instante at=.
+I1 0 a 5
+R4 a 0 4
+S1 a b k 0 llave
+Vk k 0 PWL(0 1 1n 0)
+R6 b 0 6
+C1 b c 0.1
+R20 c 0 20
+R5 c d 5
+V30 d 0 30
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.op
+.control
+tran 1m 6 0 1m
+let vc = v(b) - v(c)
+meas tran v_1 find vc at=0.2
+meas tran v_2 find vc at=0.5
+meas tran v_3 find vc at=1
+meas tran v_4 find vc at=2
+meas tran v_5 find vc at=5
+.endc
+.end

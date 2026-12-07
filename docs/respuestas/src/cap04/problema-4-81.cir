@@ -1,0 +1,20 @@
+Problema 4.81: Thevenin en a-b del circuito de la figura 4.126 (problema 4.60)
+* Copia "o": a-b abiertos, voc = v(ao). Copia "c": a-b en corto, isc = i(vcorto).
+* El terminal b es la referencia.
+I1o ao 0 2
+V1o ao n1o 18
+R1o n1o n2o 4
+I2o n2o n1o 3
+R2o n2o 0 6
+V2o ao n3o 10
+R3o n3o 0 5
+I1c ac 0 2
+V1c ac n1c 18
+R1c n1c n2c 4
+I2c n2c n1c 3
+R2c n2c 0 6
+V2c ac n3c 10
+R3c n3c 0 5
+Vcorto ac 0 0
+.op
+.end

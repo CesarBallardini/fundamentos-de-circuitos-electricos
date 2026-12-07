@@ -1,0 +1,25 @@
+Problema 7.78: la fuente de 108 V pasa de alimentar el nodo n por 6 ohm (a) a hacerlo por 3 ohm (b)
+* Llave de dos vias como dos interruptores complementarios que conmutan en t = 1 ns.
+* Vm es un amperimetro (0 V) en serie con el inductor: i(Vm) es la corriente i hacia abajo.
+* Cada medida se llama <senal>_<k> y la prueba la compara con senales_7_78()[<senal>] en el instante at=.
+V1 s 0 108
+Sa s a ka 0 llave
+Sb s b kb 0 llave
+Vka ka 0 PWL(0 1 1n 0)
+Vkb kb 0 PWL(0 0 1n 1)
+Ra a n 6
+Rb b n 3
+R6 n 0 6
+R4 n m 4
+Vm m m2 0
+L1 m2 0 2
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.op
+.control
+tran 0.1m 2 0 0.1m
+meas tran i_1 find i(Vm) at=0.1
+meas tran i_2 find i(Vm) at=0.3
+meas tran i_3 find i(Vm) at=0.6
+meas tran i_4 find i(Vm) at=1.5
+.endc
+.end

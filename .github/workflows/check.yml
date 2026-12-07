@@ -1,0 +1,38 @@
+name: check
+
+# Los hooks de pre-commit son la única fuente de verdad de lint, formato, secretos y fórmulas KaTeX: correr los
+# mismos aquí evita que CI y un commit local discrepen sobre qué versión o qué reglas se aplicaron.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup-python
+        with:
+          sync-args: "--group dev --frozen"
+
+      - name: Configurar la caché de pre-commit
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit|${{ hashFiles('.python-version', '.pre-commit-config.yaml') }}
+
+      # no-commit-to-branch se omite porque CI construye legítimamente con main.
+      - name: Correr los hooks de pre-commit
+        run: SKIP=no-commit-to-branch uv run --frozen pre-commit run --all-files

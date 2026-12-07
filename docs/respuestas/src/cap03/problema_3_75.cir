@@ -1,0 +1,10 @@
+* Problema 3.75: circuito del 3.58 (circulo con nodo central), referencia en el nodo inferior B
+* Nodos: p (izquierda), q (derecha), c (centro), 0 (abajo)
+Rpq p q 30
+Rpb p 0 30
+Rqb q 0 30
+Rpc p c 10
+Rqc q c 10
+V120 c 0 120
+.op
+.end

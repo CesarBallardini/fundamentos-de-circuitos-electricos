@@ -1,0 +1,15 @@
+Problema 4.80: Thevenin entre a y b del circuito de la figura 4.125 (problema 4.59)
+* Copia "o": a-b abiertos, voc = v(ao) - v(bo). Copia "c": a-b en corto, isc = i(vcorto).
+I1o 0 to 8
+R1o to ao 10
+R2o ao 0 50
+R3o to bo 20
+R4o bo 0 40
+I1c 0 tc 8
+R1c tc ac 10
+R2c ac 0 50
+R3c tc bc 20
+R4c bc 0 40
+Vcorto ac bc 0
+.op
+.end

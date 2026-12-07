@@ -1,0 +1,34 @@
+name: validate-pr-title
+
+# Un squash merge usa el título del PR como asunto del commit: el título recibe el mismo control de Conventional
+# Commits que un mensaje de commit local.
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate-pr-title:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup-python
+        with:
+          sync-args: "--group dev --frozen"
+
+      # El título pasa por el entorno y no se interpola en el script: es texto que controla quien abre el PR.
+      - name: Verificar el título del PR con Conventional Commits
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: uv run --frozen cz check --message "$PR_TITLE"

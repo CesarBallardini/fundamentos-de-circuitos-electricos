@@ -1,0 +1,18 @@
+Problema 4.79: Thevenin en a-b del circuito de la figura 4.123 (problema 4.57)
+* Copia "o": a-b abiertos, voc = v(ao). Copia "c": a-b en corto, isc = i(vcorto).
+* La fuente G (0.5 vx, con vx la tension del 6 ohm) entrega corriente al terminal a.
+V1o po 0 50
+R1o po mo 3
+R2o mo 0 6
+R3o mo ao 2
+G1o 0 ao mo 0 0.5
+R4o ao 0 10
+V1c pc 0 50
+R1c pc mc 3
+R2c mc 0 6
+R3c mc ac 2
+G1c 0 ac mc 0 0.5
+R4c ac 0 10
+Vcorto ac 0 0
+.op
+.end

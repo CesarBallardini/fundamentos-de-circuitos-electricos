@@ -1,0 +1,16 @@
+Problema 4.76: Thevenin en a-b del circuito de la figura 4.102 (problema 4.34)
+* Copia "o": a-b abiertos, voc = v(ao). Copia "c": a-b en corto por una fuente de 0 V, isc = i(vcorto).
+* RTh = voc/isc. El terminal b es la referencia.
+V1o po 0 40
+R1o po mo 10
+R2o mo 0 40
+R3o mo ao 20
+I1o mo ao 3
+V1c pc 0 40
+R1c pc mc 10
+R2c mc 0 40
+R3c mc ac 20
+I1c mc ac 3
+Vcorto ac 0 0
+.op
+.end

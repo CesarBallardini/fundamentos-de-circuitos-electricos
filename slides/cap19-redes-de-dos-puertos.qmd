@@ -1,0 +1,1401 @@
+---
+title: "Capítulo 19: Redes de dos puertos"
+subtitle: "Fundamentos de circuitos eléctricos"
+---
+
+## Objetivos
+
+- Calcular o medir los seis conjuntos de parámetros abriendo o cortocircuitando un puerto.
+- Reconocer una red recíproca y pasar de un conjunto de parámetros a otro.
+- Combinar redes: en serie se suman $z$, en paralelo $y$, en cascada se multiplica $T$.
+- Modelar una línea π y un transformador con *ABCD*, y explicar el efecto Ferranti.
+- Leer $\mathbf{Y}_{\text{bus}}$ como parámetros $y$, reducirla por Kron y abrir una línea con un término de rango uno.
+
+::: {.ref}
+Capítulo 19, secciones 19.1 a 19.10 (pp. 849–889).
+:::
+
+::: {.notes}
+Hasta ahora resolvíamos cada circuito por dentro, elemento por elemento.
+Este capítulo cambia el punto de vista: una red con un par de terminales de entrada y otro de salida se describe sólo por la relación entre sus dos tensiones y sus dos corrientes, una matriz de 2 por 2.
+Hay seis maneras de elegir esa matriz, y todas describen la misma red.
+Para el curso de optimización de topología éste es el capítulo más directo del libro.
+Los parámetros de transmisión, también llamados ABCD, son la forma estándar de una línea y de un transformador.
+Los parámetros de admitancia, llevados a n puertos, son la matriz de admitancias de barra del capítulo 10.
+Eliminar barras internas es la reducción de Kron, y abrir una línea es restar a esa matriz un término de rango uno.
+Los ejemplos propios usan la red de tres barras del capítulo 10 y el transformador del capítulo 13, con sus mismos datos supuestos.
+:::
+
+# 19.1 Introducción
+
+::: {.notes}
+Una sección corta: qué es un puerto, qué supuestos hace el libro y cuáles son los seis conjuntos de parámetros.
+También vemos el recorrido del capítulo y dónde aparece la red de potencia.
+:::
+
+## Mapa del capítulo
+
+```{mermaid}
+%%{init: {"themeVariables": {"fontSize": "24px"}}}%%
+flowchart LR
+  A["19.2 a 19.5<br/>Seis conjuntos"] --> B["19.6<br/>Conversiones"]
+  B --> C["19.7<br/>Interconexión"]
+  C --> D["Red de<br/>potencia"]
+```
+
+- Red de potencia: línea π, $\mathbf{Y}_{\text{bus}}$, reducción de Kron, apertura de una línea.
+- Al final, 19.8 y 19.9: simulación, transistores y filtros en escalera.
+
+::: {.ref}
+Sección 19.1, p. 850.
+:::
+
+::: {.notes}
+Las secciones 19.2 a 19.5 presentan los conjuntos de a uno: impedancia, admitancia, híbridos y transmisión, cada uno con sus ensayos y sus condiciones de existencia.
+La 19.6 muestra cómo pasar de uno a otro, y la 19.7 cómo combinar varias redes en serie, en paralelo y en cascada.
+En el camino agregamos tres partes que el libro no trae y que son el puente con el curso: la matriz de admitancias de barra como parámetros de n puertos, la reducción de Kron como una conversión parcial y la apertura de una línea como un cambio de rango uno.
+Cerramos con la simulación de los ensayos en ngspice, la versión libre de PSpice, y con las dos aplicaciones del libro, los amplificadores con transistores y la síntesis de filtros en escalera.
+:::
+
+## Puertos y caja negra
+
+:::: {.columns}
+::: {.column width="40%"}
+![](img/cap19/fig-19-01.png){fig-alt="Figura 19.1: a) una red lineal de un puerto, con la tensión V entre sus dos terminales y la corriente I que entra por el de arriba y sale por el de abajo. b) Una red lineal de dos puertos, con V1 e I1 en el puerto de la izquierda y V2 e I2 en el de la derecha; las dos corrientes entran a la red por el borne superior de cada puerto." style="max-height: 60vh"}
+:::
+::: {.column width="60%"}
+- Puerto: la corriente que entra por un borne sale por el otro.
+- Dos puertos: cuatro variables, sólo dos independientes.
+- Supuestos: red lineal, sin fuentes independientes.
+- $\mathbf{I}_1$ e $\mathbf{I}_2$ **entran** a la red por el borne $+$.
+- Una línea o un transformador: el programa de redes sólo ve sus parámetros.
+:::
+::::
+
+::: {.ref}
+Sección 19.1, figura 19.1, p. 850.
+:::
+
+::: {.notes}
+«Un puerto es un acceso a la red y consta de un par de terminales.» — p. 850.
+Lo que lo define es que al puerto no le queda corriente: cada ampere que entra por un borne vuelve a salir por el otro.
+Un resistor visto desde sus bornes es una red de un puerto, y se describe con un solo número.
+Una red de dos puertos tiene cuatro variables en sus terminales, pero si se fijan dos, con fuentes o con lo que se conecte afuera, la red determina las otras dos.
+Los dos puertos pueden compartir un borne, como un transistor o una línea monofásica equivalente.
+El libro supone una red lineal y sin fuentes independientes, aunque puede tener fuentes dependientes; así las relaciones son lineales y homogéneas.
+La convención de signos importa: las dos corrientes entran a la red por el borne positivo.
+En una red de potencia esta mirada es la natural: el programa de flujo de potencia nunca ve el circuito interno de una línea o de una subestación, sólo sus parámetros entre barras.
+:::
+
+## Seis maneras de escribir lo mismo
+
+| Conjunto | Se despejan | En función de | Sección |
+|:--|:--|:--|:--|
+| Impedancia, $z$ | $\mathbf{V}_1$, $\mathbf{V}_2$ | $\mathbf{I}_1$, $\mathbf{I}_2$ | 19.2 |
+| Admitancia, $y$ | $\mathbf{I}_1$, $\mathbf{I}_2$ | $\mathbf{V}_1$, $\mathbf{V}_2$ | 19.3 |
+| Híbridos, $h$ | $\mathbf{V}_1$, $\mathbf{I}_2$ | $\mathbf{I}_1$, $\mathbf{V}_2$ | 19.4 |
+| Híbridos inversos, $g$ | $\mathbf{I}_1$, $\mathbf{V}_2$ | $\mathbf{V}_1$, $\mathbf{I}_2$ | 19.4 |
+| Transmisión, $T$ (*ABCD*) | $\mathbf{V}_1$, $\mathbf{I}_1$ | $\mathbf{V}_2$, $-\mathbf{I}_2$ | 19.5 |
+| Transmisión inversa, $t$ | $\mathbf{V}_2$, $\mathbf{I}_2$ | $\mathbf{V}_1$, $-\mathbf{I}_1$ | 19.5 |
+
+: {tbl-colwidths="[36,22,24,18]"}
+
+- Todos describen la misma red; alguno puede no existir.
+
+::: {.ref}
+Sección 19.1, p. 850.
+:::
+
+::: {.notes}
+Con dos variables independientes elegidas entre cuatro hay seis combinaciones, y el libro les da nombre a todas.
+Los parámetros z se miden en ohms y los y en siemens; los otros cuatro mezclan unidades: tienen una impedancia, una admitancia y dos cocientes adimensionales.
+Los dos conjuntos de transmisión usan la corriente que sale de la red por el otro puerto, con signo menos, y veremos por qué al conectar bloques en cascada.
+Cuál conviene depende de qué se conoce, de cómo se conecta la red con otras y de cuál existe: hay redes que no tienen alguno de los conjuntos.
+En los sistemas de potencia se usan sobre todo dos: los de transmisión para una línea o un transformador, y los de admitancia para la red entera.
+:::
+
+# 19.2 Parámetros de impedancia
+
+::: {.notes}
+El primer conjunto: las tensiones en función de las corrientes.
+Vemos cómo se miden con un puerto abierto, qué es una red recíproca, su equivalente T y por qué estos parámetros a veces no existen, que es justamente el caso de los modelos de línea.
+:::
+
+## Parámetros $z$: ensayos en vacío
+
+$$
+\begin{bmatrix} \mathbf{V}_1 \\ \mathbf{V}_2 \end{bmatrix}
+=
+\begin{bmatrix} \mathbf{z}_{11} & \mathbf{z}_{12} \\ \mathbf{z}_{21} & \mathbf{z}_{22} \end{bmatrix}
+\begin{bmatrix} \mathbf{I}_1 \\ \mathbf{I}_2 \end{bmatrix}
+$$
+
+$$
+\mathbf{z}_{11} = \left.\frac{\mathbf{V}_1}{\mathbf{I}_1}\right|_{\mathbf{I}_2 = 0},
+\qquad
+\mathbf{z}_{21} = \left.\frac{\mathbf{V}_2}{\mathbf{I}_1}\right|_{\mathbf{I}_2 = 0}
+$$
+
+- Puerto 2 abierto: $\mathbf{z}_{11}$ y $\mathbf{z}_{21}$; puerto 1 abierto: $\mathbf{z}_{12}$ y $\mathbf{z}_{22}$.
+- $\mathbf{z}_{12}$ y $\mathbf{z}_{21}$: impedancias de transferencia.
+
+::: {.ref}
+Sección 19.2, ecuaciones (19.1)–(19.6), pp. 850–851.
+:::
+
+::: {.notes}
+Si las dos corrientes son las variables independientes, por ejemplo porque la red se alimenta con dos fuentes de corriente, cada tensión es una combinación lineal de ellas.
+Para aislar un coeficiente se anula una corriente, es decir, se deja un puerto en circuito abierto.
+Bastan dos experimentos: se excita el puerto 1 con el 2 abierto y se leen las dos tensiones, y después al revés.
+Por eso se llaman parámetros de impedancia en circuito abierto.
+z 11 y z 22 son las impedancias que se ven en cada puerto con el otro abierto.
+z 12 y z 21 dicen cuántos volts aparecen en un puerto por cada ampere que entra por el otro.
+El error típico es olvidar que la corriente del puerto abierto es cero y que, por lo tanto, la tensión de ese puerto es sólo la que transfiere la red.
+:::
+
+## Reciprocidad y equivalente T
+
+![](img/cap19/fig-19-05.png){fig-alt="Figura 19.5: a) el equivalente en T de una red recíproca: dos impedancias en serie, z11 − z12 del lado del puerto 1 y z22 − z12 del lado del puerto 2, y una impedancia z12 desde el punto medio hasta la línea inferior común. b) El equivalente general: en el puerto 1, la impedancia z11 en serie con una fuente de tensión controlada z12 I2; en el puerto 2, la impedancia z22 en serie con una fuente controlada z21 I1."}
+
+- Sólo R, L, C y bobinas acopladas: $\mathbf{z}_{12} = \mathbf{z}_{21}$ (recíproca); simétrica si además $\mathbf{z}_{11} = \mathbf{z}_{22}$.
+- Ejemplo 19.1: T de 20, 30 y 40 Ω → $\mathbf{z}_{11} = 60$, $\mathbf{z}_{22} = 70$, $\mathbf{z}_{12} = 40\,\Omega$.
+
+::: {.ref}
+Sección 19.2, figuras 19.4 y 19.5, ejemplo 19.1, pp. 852–853.
+:::
+
+::: {.notes}
+Una red formada sólo por resistores, capacitores, inductores y bobinas acopladas tiene las dos impedancias de transferencia iguales: se llama recíproca.
+El libro lo muestra con una fuente ideal de tensión en un puerto y un amperímetro en cortocircuito en el otro: si se intercambian, la lectura no cambia.
+Las fuentes dependientes, en general, rompen esa igualdad.
+Una red recíproca tiene sólo tres parámetros independientes y se reemplaza por la T de la izquierda; la de la derecha, con dos fuentes controladas, sirve para cualquier red.
+En el ejemplo 19.1 el razonamiento va al revés: la red ya es una T, y se leen los parámetros sumando las ramas que recorre cada corriente.
+Una línea con el modelo π nominal es recíproca y simétrica; un transformador con su impedancia referida a un lado es recíproco pero no simétrico.
+:::
+
+## Cuándo no existen los parámetros $z$
+
+$$
+\mathbf{V}_1 = \frac{1}{n}\mathbf{V}_2,
+\qquad
+\mathbf{I}_1 = -n\mathbf{I}_2
+$$
+
+- Transformador ideal $1:n$: con el secundario abierto, $\mathbf{I}_1 = 0$ para cualquier $\mathbf{V}_1$.
+- Una impedancia serie sola (línea corta, transformador sin magnetización): tampoco.
+- Esas redes sí tienen parámetros de transmisión: por eso se usan en potencia.
+
+::: {.ref}
+Sección 19.2, ecuación (19.7), figura 19.6, pp. 852–853.
+:::
+
+::: {.notes}
+Los parámetros z suponen que las tensiones se pueden escribir en función de las corrientes, y eso no siempre se puede.
+El transformador ideal fija un cociente entre las tensiones y otro entre las corrientes, pero ninguna relación entre una tensión y una corriente.
+Con el secundario abierto no circula corriente por el primario, sea cual sea su tensión: z 11 sería infinita.
+El mismo problema tiene una impedancia serie sola, sin ningún camino del borne de arriba a la línea común: con el puerto 2 abierto, la corriente del puerto 1 también es nula.
+Ése es justamente el modelo de una línea corta o de un transformador sin rama de magnetización.
+Estas redes tienen parámetros y o, sobre todo, parámetros de transmisión, que existen para todos los bloques de una red de potencia.
+:::
+
+# 19.3 Parámetros de admitancia
+
+::: {.notes}
+El conjunto dual: las corrientes en función de las tensiones, medidas con un puerto en cortocircuito.
+Su equivalente es una π, la forma del modelo de una línea, y su extensión a n puertos es la matriz de admitancias de barra.
+:::
+
+## Parámetros $y$: ensayos en cortocircuito
+
+$$
+\begin{bmatrix} \mathbf{I}_1 \\ \mathbf{I}_2 \end{bmatrix}
+=
+\begin{bmatrix} \mathbf{y}_{11} & \mathbf{y}_{12} \\ \mathbf{y}_{21} & \mathbf{y}_{22} \end{bmatrix}
+\begin{bmatrix} \mathbf{V}_1 \\ \mathbf{V}_2 \end{bmatrix}
+$$
+
+$$
+\mathbf{y}_{11} = \left.\frac{\mathbf{I}_1}{\mathbf{V}_1}\right|_{\mathbf{V}_2 = 0},
+\qquad
+\mathbf{y}_{21} = \left.\frac{\mathbf{I}_2}{\mathbf{V}_1}\right|_{\mathbf{V}_2 = 0}
+$$
+
+- $[\mathbf{y}] = [\mathbf{z}]^{-1}$ cuando las dos existen.
+- Línea entre dos barras: $\mathbf{y}_{12} = -\mathbf{y}_{\text{serie}}$, el signo menos de $\mathbf{Y}_{\text{bus}}$.
+
+::: {.ref}
+Sección 19.3, ecuaciones (19.8)–(19.13), pp. 855–856.
+:::
+
+::: {.notes}
+Ahora las independientes son las tensiones, como si la red se alimentara con dos fuentes de tensión.
+Para aislar cada parámetro se anula una tensión, es decir, se pone un puerto en cortocircuito; por eso se llaman parámetros de admitancia en cortocircuito.
+Los parámetros z e y juntos son los parámetros de inmitancia.
+Un detalle de signos: y 21 es la corriente que entra por el puerto 2 en cortocircuito.
+En una red pasiva, la corriente que llega por la red sale por ese corto, así que y 21 suele tener parte real negativa.
+Por la misma razón, en una línea entre dos barras el elemento fuera de la diagonal es menos la admitancia serie: es el signo menos que ya conocíamos de la matriz de admitancias de barra.
+:::
+
+## Equivalente π y $\mathbf{Y}_{\text{bus}}$ por inspección
+
+![](img/cap19/fig-19-13.png){fig-alt="Figura 19.13: a) el equivalente π de una red recíproca: una admitancia −y12 en la rama superior entre los dos puertos, una admitancia y11 + y12 del puerto 1 a la línea inferior y otra y22 + y12 del puerto 2 a la línea inferior. b) El equivalente general: en el puerto 1, la admitancia y11 en paralelo con una fuente de corriente controlada y12 V2; en el puerto 2, la admitancia y22 en paralelo con una fuente controlada y21 V1."}
+
+- Es el modelo π de una línea, y la regla de inspección del capítulo 10 leída al revés.
+- Ejemplo 19.3: π de 4, 2 y 8 Ω → $\mathbf{y}_{11} = 0.75$, $\mathbf{y}_{12} = -0.5$, $\mathbf{y}_{22} = 0.625$ S.
+
+::: {.ref}
+Sección 19.3, figura 19.13, ejemplo 19.3, pp. 855–856.
+:::
+
+::: {.notes}
+Una red recíproca, con y 12 igual a y 21, se reemplaza por tres admitancias en π: menos y 12 en la rama de arriba, y lo que sobra de cada diagonal, y 11 más y 12 o y 22 más y 12, a la línea común.
+Es exactamente la forma del modelo π de una línea de transmisión.
+Y es la regla de armado de la matriz de admitancias de barra leída al revés: la admitancia serie entre dos barras es menos el elemento fuera de la diagonal, y lo que sobra en la diagonal es lo que va a tierra.
+En el ejemplo 19.3 la red ya es una π, con 2 ohms en la rama serie y 4 y 8 ohms a tierra, y los parámetros se leen de la figura sin plantear ecuaciones.
+Si la red no es recíproca, hace falta la versión de la derecha, con una fuente de corriente controlada en cada puerto.
+:::
+
+## Ejemplo 19.4 del libro: planteo
+
+:::: {.columns}
+::: {.column width="50%"}
+![](img/cap19/fig-19-17.png){fig-alt="Figura 19.17: a la izquierda el puerto 1, con la corriente i que entra; un resistor de 8 Ω hasta un nodo, de donde baja un resistor de 2 Ω a la línea inferior; del nodo sale un resistor de 4 Ω hasta el puerto 2, y en paralelo con él, por arriba, una fuente de corriente controlada 2i con la flecha hacia el puerto 2."}
+:::
+::: {.column width="50%"}
+- 8 Ω al nodo $o$, 2 Ω a tierra, 4 Ω al puerto 2.
+- Fuente $2\mathbf{I}_1$ en paralelo con el de 4 Ω.
+- Atajo: $\mathbf{V}_1$ y $\mathbf{V}_2$ como datos; una ecuación en $o$.
+
+$$
+\mathbf{V}_o = \frac{2\mathbf{V}_2 - \mathbf{V}_1}{5}
+$$
+:::
+::::
+
+::: {.ref}
+Ejemplo 19.4 del libro, figura 19.17, p. 857.
+:::
+
+::: {.notes}
+Se piden los parámetros y de esta red, que tiene una fuente de corriente controlada por la corriente de entrada.
+El libro hace los dos ensayos de cortocircuito por separado, uno con cada puerto en corto.
+Hay un camino más corto: dejar las dos tensiones de puerto como datos literales y escribir una sola ecuación nodal para la única incógnita interna, la tensión del nodo o.
+La corriente de entrada es la del resistor de 8 ohms, V 1 menos V o sobre 8.
+En el nodo o salen corrientes por los tres resistores y también la de la fuente controlada, que vale dos veces esa corriente de entrada.
+Al despejar, los términos con V o se simplifican y queda V o igual a dos V 2 menos V 1, sobre 5.
+Con eso, los cuatro parámetros salen a la vez.
+:::
+
+## Ejemplo 19.4 del libro: solución
+
+$$
+\mathbf{I}_1 = \frac{\mathbf{V}_1 - \mathbf{V}_o}{8} = 0.15\,\mathbf{V}_1 - 0.05\,\mathbf{V}_2
+$$
+
+$$
+\mathbf{I}_2 = \frac{\mathbf{V}_2 - \mathbf{V}_o}{4} - 2\mathbf{I}_1 = -0.25\,\mathbf{V}_1 + 0.25\,\mathbf{V}_2
+$$
+
+$$
+[\mathbf{y}] = \begin{bmatrix} 0.15 & -0.05 \\ -0.25 & 0.25 \end{bmatrix}\text{S},
+\qquad
+[\mathbf{z}] = \begin{bmatrix} 10 & 2 \\ 10 & 6 \end{bmatrix}\Omega
+$$
+
+- $\mathbf{y}_{12} \ne \mathbf{y}_{21}$ y $\mathbf{z}_{12} \ne \mathbf{z}_{21}$: no es recíproca en ningún conjunto.
+
+::: {.ref}
+Ejemplo 19.4 del libro, figura 19.18, pp. 857–858.
+:::
+
+::: {.notes}
+Reemplazando V o, la corriente de entrada queda 0.15 V 1 menos 0.05 V 2.
+En el puerto 2 entran I 2, la corriente del resistor de 4 ohms y la de la fuente, y la suma es nula; de ahí sale la segunda fila.
+Son los mismos cuatro valores que el libro obtiene con sus dos ensayos.
+La verificamos en ngspice con un análisis .op: la fuente controlada como un elemento F que mide la corriente de entrada con una fuente de 0 volts, y dos fuentes de tensión en los puertos, una de 1 volt y la otra de 0.
+Las corrientes son 0.15 y menos 0.25 amperes con 1 volt en el puerto 1, y menos 0.05 y 0.25 con 1 volt en el puerto 2.
+El determinante de y vale 0.025, distinto de cero, así que existen los parámetros z, y tampoco ahí son iguales los de transferencia: la falta de reciprocidad no depende del conjunto elegido.
+:::
+
+# Más allá del libro: de dos puertos a $n$ puertos
+
+::: {.notes}
+El libro se queda en dos puertos, pero nada de lo anterior depende de que sean dos.
+Con un puerto entre cada barra y tierra, los parámetros y de una red son su matriz de admitancias de barra; lo comprobamos con la red de tres barras.
+:::
+
+## $\mathbf{Y}_{\text{bus}}$: los parámetros $y$ de $n$ puertos
+
+- Un puerto entre cada barra y tierra: $\mathbf{I} = \mathbf{Y}_{\text{bus}}\mathbf{V}$.
+- $(\mathbf{Y}_{\text{bus}})_{ij}$: 1 V en la barra $j$, todas las demás en cortocircuito.
+- Rama $\mathbf{y}_b$ de $k$ a $m$: $\mathbf{a}_b = \mathbf{e}_k - \mathbf{e}_m$; de $k$ a tierra, $\mathbf{a}_b = \mathbf{e}_k$.
+
+$$
+\mathbf{Y}_{\text{bus}} = \sum_{b} \mathbf{y}_b\,\mathbf{a}_b\mathbf{a}_b^T,
+\qquad
+\mathbf{Z}_{\text{bus}} = \mathbf{Y}_{\text{bus}}^{-1}
+$$
+
+- Las ramas comparten tensiones y suman corrientes: se suman sus $y$.
+
+::: {.ref}
+Más allá del libro; generaliza las ecuaciones (19.10) y (19.55).
+:::
+
+::: {.notes}
+En una red de n barras definimos un puerto entre cada barra y tierra: las corrientes de puerto son las inyecciones y las tensiones de puerto, las tensiones de barra.
+El elemento i, j se mide como en dos puertos: 1 volt en la barra j, todas las demás en cortocircuito, y la corriente que entra por la barra i.
+La misma matriz se arma rama por rama.
+Una rama vista desde los n puertos tiene parámetros y iguales a su admitancia por el producto a por a transpuesta, con más uno y menos uno en sus dos barras.
+Todas las ramas comparten las tensiones de barra y suman sus corrientes: están en paralelo en el sentido de la sección 19.7, y sus matrices se suman.
+Con la matriz de incidencia, es A por la diagonal de admitancias por A transpuesta.
+Como cada término es simétrico, la red es recíproca; un transformador desfasador es la excepción.
+La inversa, la matriz de impedancias de barra, son los parámetros z.
+:::
+
+## Ejemplo (original): la red de tres barras
+
+![](img/cap10/grafica-red-tres-barras.png){fig-alt="Gráfica propia del capítulo 10: diagrama unifilar de la red de tres barras. Arriba, la barra 1 a la izquierda y la barra 3 a la derecha, unidas por la línea 1-3 de 120 km y 14.4 + j48 Ω. Abajo, al centro, la barra 2, unida a la 1 por la línea de 80 km y 9.6 + j32 Ω y a la 3 por la de 50 km y 6 + j20 Ω. En la barra 1, un generador de E_G = 112∠6° kV detrás de j25 Ω; en la barra 3, una red externa de E_R = 108∠0° kV detrás de j8 Ω; en la barra 2, una carga de 200 + j60 Ω y un banco de capacitores de j1 mS. Al pie: datos supuestos, 132 kV, 50 Hz, por fase, valores de pico." style="max-height: 44vh"}
+
+- Datos supuestos (capítulo 10), fuentes apagadas; 1 V en la barra 1, las otras en corto:
+- $\mathbf{I}_1 = 14.335 - j87.783$, $\mathbf{I}_2 = -8.601 + j28.670$, $\mathbf{I}_3 = -5.734 + j19.113$ mS.
+
+::: {.ref}
+Aplica la sección 19.3 y la ecuación (19.10); ejemplo propio, gráfica del capítulo 10.
+:::
+
+::: {.notes}
+Ejemplo original, con la red del capítulo 10 y sus datos supuestos, que no corresponden a ninguna red real.
+Las fuerzas electromotrices del generador y de la red externa se apagan: quedan sus reactancias, j 25 y j 8 ohms, como ramas a tierra.
+Obtenemos la primera columna de los parámetros y con la definición.
+Con 1 volt en la barra 1 y las otras dos a tierra, conducen sólo la línea 1-2, la línea 1-3 y la reactancia del generador; la línea 2-3, la carga y el banco tienen los dos extremos a tierra.
+La corriente que entra por la barra 1 es la suma de las tres.
+Las que entran por las barras 2 y 3 son las de las líneas con el signo cambiado, porque salen de la red por los cortocircuitos.
+Ésa es la primera columna de la matriz.
+:::
+
+## Ejemplo (original): la matriz y las tensiones
+
+- $\mathbf{Y}_{\text{bus}}$, en mS:
+
+$$
+\begin{bmatrix}
+14.3349 - j87.7829 & -8.6009 + j28.6697 & -5.7339 + j19.1131 \\
+-8.6009 + j28.6697 & 26.9495 - j74.9174 & -13.7615 + j45.8716 \\
+-5.7339 + j19.1131 & -13.7615 + j45.8716 & 19.4954 - j189.9847
+\end{bmatrix}
+$$
+
+- Datos supuestos: tres términos $\mathbf{y}\,\mathbf{a}\mathbf{a}^T$ y las ramas a tierra; la del capítulo 10.
+- Inyecciones de Norton: $\mathbf{V}_2 = 106.27\angle -2.84^\circ$ kV, como en el capítulo 10.
+- $Z_{22} = 5.1157 + j17.8007\,\Omega$: el Thevenin de la barra 2.
+
+::: {.ref}
+Aplica la sección 19.3; ejemplo propio, datos supuestos del capítulo 10.
+:::
+
+::: {.notes}
+Con los mismos datos supuestos, sumando las tres líneas, cada una como su admitancia por a por a transpuesta, y la diagonal de las ramas a tierra, sale la matriz completa, con cuatro decimales como en el capítulo 10 y el apéndice A: con tres, el ángulo de la barra 2 saldría menos 2.85 grados.
+Su primera columna es la del ensayo anterior.
+Es simétrica: la red de tres puertos es recíproca.
+Con las fuentes convertidas en inyecciones de Norton, 4480 amperes con menos 84 grados en la barra 1 y 13 500 con menos 90 en la barra 3, la solución da 110.02, 106.27 y 107.94 kilovolts de pico en las tres barras.
+La inversa son los parámetros z: su elemento 2, 2 es la impedancia de entrada en circuito abierto de la barra 2, la de Thevenin que el capítulo 10 usó para el cortocircuito.
+En ngspice, con 1 volt en una barra y 0 en las otras, cada columna se reproduce en los cuatro decimales.
+:::
+
+# 19.4 Parámetros híbridos
+
+::: {.notes}
+Cuando ni z ni y existen, o cuando lo cómodo es medir con un puerto en corto y el otro abierto, se mezclan las variables.
+Son los parámetros de los transistores, y también los del transformador ideal.
+:::
+
+## Parámetros $h$ y $g$
+
+$$
+\begin{bmatrix} \mathbf{V}_1 \\ \mathbf{I}_2 \end{bmatrix}
+= [\mathbf{h}]
+\begin{bmatrix} \mathbf{I}_1 \\ \mathbf{V}_2 \end{bmatrix},
+\qquad
+[\mathbf{g}] = [\mathbf{h}]^{-1}
+$$
+
+- $\mathbf{h}_{11}$, $\mathbf{h}_{21}$: salida en corto; $\mathbf{h}_{12}$, $\mathbf{h}_{22}$: entrada abierta.
+- Recíproca: $\mathbf{h}_{12} = -\mathbf{h}_{21}$. Son los parámetros de los transistores.
+
+$$
+[\mathbf{h}]_{\text{ideal}} =
+\begin{bmatrix} 0 & 1/n \\ -1/n & 0 \end{bmatrix}
+$$
+
+- El transformador ideal, sin $z$ ni $y$, sí tiene $h$.
+
+::: {.ref}
+Sección 19.4, ecuaciones (19.14)–(19.21), ejemplos 19.5–19.7, pp. 858–862.
+:::
+
+::: {.notes}
+Los parámetros h despejan la tensión de entrada y la corriente de salida.
+Cada uno es de distinta naturaleza: h 11 es una impedancia de entrada con la salida en corto, h 12 una ganancia de tensión inversa con la entrada abierta, h 21 una ganancia de corriente con la salida en corto y h 22 una admitancia de salida con la entrada abierta.
+El signo menos de la reciprocidad viene de que h 21 compara la corriente que entra por el puerto 2 con la que entra por el 1.
+En el ejemplo 19.5, una T de 2, 3 y 6 ohms, salen h 21 igual a menos dos tercios y h 12 igual a dos tercios.
+El transformador ideal ya está escrito en esta forma: su h 11 es cero porque con el secundario en corto el primario también lo está.
+Los parámetros g despejan las otras dos variables y son la inversa de h.
+:::
+
+# 19.5 Parámetros de transmisión
+
+::: {.notes}
+El conjunto de los sistemas de potencia: la entrada en función de la salida.
+Vemos su definición, la reciprocidad como determinante unitario, los bloques con que se arma cualquier modelo de red y el ejemplo propio de la línea 1-3 con su efecto Ferranti.
+:::
+
+## Parámetros de transmisión (*ABCD*)
+
+$$
+\begin{bmatrix} \mathbf{V}_1 \\ \mathbf{I}_1 \end{bmatrix}
+=
+\begin{bmatrix} \mathbf{A} & \mathbf{B} \\ \mathbf{C} & \mathbf{D} \end{bmatrix}
+\begin{bmatrix} \mathbf{V}_2 \\ -\mathbf{I}_2 \end{bmatrix}
+$$
+
+:::: {.columns}
+::: {.column width="42%"}
+![](img/cap19/fig-19-31.png){fig-alt="Figura 19.31: una red lineal de dos puertos con la tensión V1 y la corriente I1 que entra por el puerto 1, y en el puerto 2 la tensión V2 y una flecha −I2 que sale de la red hacia la derecha."}
+:::
+::: {.column width="58%"}
+- $-\mathbf{I}_2$ sale hacia la carga: la salida de un bloque es la entrada del siguiente.
+- Vacío: $\mathbf{A} = \mathbf{V}_1/\mathbf{V}_2$, $\mathbf{C} = \mathbf{I}_1/\mathbf{V}_2$.
+- Corto: $\mathbf{B} = -\mathbf{V}_1/\mathbf{I}_2$, $\mathbf{D} = -\mathbf{I}_1/\mathbf{I}_2$.
+:::
+::::
+
+::: {.ref}
+Sección 19.5, ecuaciones (19.22)–(19.25), figura 19.31, pp. 863–864.
+:::
+
+::: {.notes}
+Los parámetros de transmisión separan los extremos: escriben la tensión y la corriente de entrada en función de las de salida.
+La variable de salida es menos I 2, la corriente que sale de la red hacia la carga; así el vector de salida de un bloque es, sin cambiar de signo, el de entrada del siguiente.
+Es también la convención de potencia, que piensa una línea entre un extremo emisor y uno receptor; por eso estos números se llaman constantes generalizadas de la línea.
+A y D son adimensionales, B es una impedancia y C una admitancia.
+Los dos ensayos, en vacío y en cortocircuito, son exactamente los ensayos clásicos de una línea o de un transformador.
+Cuidado con la trampa del libro: los parámetros de transmisión inversa no son la inversa de esta matriz; difieren en el signo de los elementos fuera de la diagonal.
+Errata del libro: pie de la figura 19.31, p. 864, dice «parámetros ADCB»; debe decir «parámetros ABCD», porque así los nombra el texto de la misma página y en ese orden se leen, por filas, en la matriz de (19.23).
+:::
+
+## Reciprocidad y bloques básicos
+
+$$
+\Delta_T = \mathbf{A}\mathbf{D} - \mathbf{B}\mathbf{C} = 1
+\qquad \text{(red recíproca)}
+$$
+
+| Bloque | $[\mathbf{T}]$ |
+|:--|:--|
+| Impedancia serie $\mathbf{Z}$ | $\begin{bmatrix} 1 & \mathbf{Z} \\ 0 & 1 \end{bmatrix}$ |
+| Admitancia en derivación $\mathbf{Y}$ | $\begin{bmatrix} 1 & 0 \\ \mathbf{Y} & 1 \end{bmatrix}$ |
+| Transformador ideal $1:n$ | $\begin{bmatrix} 1/n & 0 \\ 0 & n \end{bmatrix}$ |
+
+: {tbl-colwidths="[60,40]"}
+
+- Serie: $\mathbf{C} = 0$, sin $z$. Derivación: $\mathbf{B} = 0$, sin $y$.
+
+::: {.ref}
+Sección 19.5, ecuación (19.30), p. 865; los bloques salen de (19.22).
+:::
+
+::: {.notes}
+Una red recíproca cumple que el determinante de su matriz de transmisión vale 1; sale de la igualdad z 12 igual a z 21 con la tabla de conversiones.
+Si además A es igual a D, la red es simétrica.
+El determinante unitario es la prueba rápida de cualquier cuenta con líneas y transformadores: si no da 1, hay un error.
+Casi todo modelo de red se arma con estos tres bloques, cada uno leído de la definición en un renglón.
+Por la impedancia serie la corriente pasa sin cambio y la tensión cae Z por la corriente; en la derivación la tensión es la misma y la rama toma Y por V 2; el transformador ideal es su propia ecuación escrita en esta forma.
+Los tres tienen determinante 1.
+La impedancia serie no tiene parámetros z y la derivación no tiene y, como vimos, pero los de transmisión existen para todos.
+:::
+
+## Con una carga y con una fuente
+
+$$
+\mathbf{Z}_{\text{ent}} = \frac{\mathbf{A}\mathbf{Z}_L + \mathbf{B}}{\mathbf{C}\mathbf{Z}_L + \mathbf{D}}
+$$
+
+$$
+\mathbf{V}_{\text{Th}} = \frac{\mathbf{V}_s}{\mathbf{A} + \mathbf{C}\mathbf{Z}_s},
+\qquad
+\mathbf{Z}_{\text{Th}} = \frac{\mathbf{D}\mathbf{Z}_s + \mathbf{B}}{\mathbf{C}\mathbf{Z}_s + \mathbf{A}}
+$$
+
+- Ejemplo 19.9: $[\mathbf{T}] = [4,\ 20\,\Omega;\ 0.1\,\text{S},\ 2]$, 50 V con 10 Ω.
+- $\mathbf{Z}_{\text{Th}} = 40/5 = 8\,\Omega$, $\mathbf{V}_{\text{Th}} = 10$ V: 3.125 W en una carga de 8 Ω.
+
+::: {.ref}
+Sección 19.5, ejemplos 19.8 y 19.9, pp. 865–866.
+:::
+
+::: {.notes}
+Dos fórmulas que se usan todo el tiempo y que salen de la definición en un par de renglones.
+Con una carga en el puerto 2, la tensión de salida es Z L por menos I 2; reemplazando en las dos ecuaciones y dividiendo, queda la impedancia de entrada.
+Con una fuente de tensión e impedancia interna en el puerto 1, se busca el equivalente de Thevenin visto desde el puerto 2: la tensión en vacío y la impedancia con la fuente anulada.
+En el ejemplo 19.9 del libro, Z Th vale 2 por 10 más 20, sobre 0.1 por 10 más 4, es decir 8 ohms, y la tensión de Thevenin es 50 sobre 5, 10 volts.
+La carga que recibe la máxima potencia es entonces de 8 ohms, y recibe 10 al cuadrado sobre 4 por 8, 3.125 watts.
+En el ejemplo 19.8, en cambio, la fuente controlada se nota en un determinante de 1.176, distinto de 1.
+:::
+
+## Ejemplo (original): la línea 1-3 con el modelo π
+
+- Datos supuestos: 120 km, $0.12 + j0.40\,\Omega$/km, $2.8\,\mu$S/km; eficaces, por fase.
+
+$$
+[\mathbf{T}] =
+\begin{bmatrix} 1 & 0 \\ \mathbf{Y}/2 & 1 \end{bmatrix}
+\begin{bmatrix} 1 & \mathbf{Z} \\ 0 & 1 \end{bmatrix}
+\begin{bmatrix} 1 & 0 \\ \mathbf{Y}/2 & 1 \end{bmatrix}
+$$
+
+$$
+\mathbf{Z} = 14.4 + j48\,\Omega,
+\qquad
+\mathbf{Y} = j336\,\mu\text{S}
+$$
+
+$$
+\mathbf{A} = \mathbf{D} = 0.99194\angle 0.140^\circ,
+\qquad
+\mathbf{C} = 334.65\angle 90.07^\circ\,\mu\text{S}
+$$
+
+- $\mathbf{A} = 1 + \mathbf{Z}\mathbf{Y}/2$, $\mathbf{B} = \mathbf{Z}$; simétrica y $\Delta_T = 1$.
+
+::: {.ref}
+Aplica la sección 19.5 y la ecuación (19.61); ejemplo propio, datos supuestos.
+:::
+
+::: {.notes}
+Ejemplo original.
+La línea 1-3 de la red del capítulo 10 tiene 120 kilómetros; allí la tratamos como línea corta, sólo con su impedancia serie.
+Le agregamos la capacitancia a tierra con una susceptancia de 2.8 microsiemens por kilómetro, un dato supuesto del orden de una línea aérea de 132 kV, repartida mitad en cada extremo.
+Usamos valores eficaces por fase, como en el capítulo 13.
+El modelo π nominal es una cascada de tres bloques: derivación, serie, derivación, y su producto da A igual a D, uno más Z Y sobre 2, B igual a Z y C igual a Y por uno más Z Y sobre 4.
+A queda apenas por debajo de 1: es todo el efecto de la capacitancia en una línea de este largo.
+El determinante da 1 y A es igual a D: recíproca y simétrica, como una red pasiva dispuesta en espejo.
+En ngspice, los ensayos en vacío y en corto reproducen los cuatro parámetros con seis cifras.
+:::
+
+## Ejemplo (original): del receptor al emisor
+
+- Datos supuestos: 132 kV en el receptor, 40 MW con fp 0.95 inductivo.
+
+$$
+\mathbf{V}_R = 76.21\angle 0^\circ\,\text{kV},
+\qquad
+\mathbf{I}_R = -\mathbf{I}_2 = 184.163\angle -18.195^\circ\,\text{A}
+$$
+
+$$
+\begin{bmatrix} \mathbf{V}_S \\ \mathbf{I}_S \end{bmatrix}
+= [\mathbf{T}]
+\begin{bmatrix} \mathbf{V}_R \\ \mathbf{I}_R \end{bmatrix}
+=
+\begin{bmatrix} 81.246\angle 5.477^\circ\,\text{kV} \\ 176.42\angle -10.158^\circ\,\text{A} \end{bmatrix}
+$$
+
+- Emisor a 140.72 kV entre fases (+6.6 %); pérdidas 1.409 MW, rendimiento 96.6 %.
+- $|\mathbf{I}_S| < |\mathbf{I}_R|$: la línea genera más reactivo del que consume.
+
+::: {.ref}
+Aplica la sección 19.5; ejemplo propio, datos supuestos.
+:::
+
+::: {.notes}
+Con datos supuestos: el receptor a 132 kV entre fases y una carga de 40 megawatts con factor de potencia 0.95 inductivo, que toma 13.147 megavars.
+La tensión de fase es 132 sobre raíz de tres, y la corriente que sale de la línea hacia la carga es el conjugado de la potencia sobre tres veces esa tensión.
+Una sola multiplicación por la matriz da el estado del emisor: los parámetros ABCD hacen en una línea lo que la ley de Ohm en un resistor.
+El emisor debe estar a 140.72 kV entre fases, adelantado 5.48 grados.
+Entran 41.409 más j 11.589 megavoltamperes: las pérdidas son 1.409 megawatts y el rendimiento, 96.6 por ciento.
+Los ángulos llevan tres decimales porque la potencia los resta.
+La reactiva que entra es 1.56 megavars menor que la que sale: la capacitancia genera más de lo que consume la reactancia serie.
+Si con el emisor fijo se desconecta la carga, el receptor sube a 141.866 kV: una regulación del 7.47 por ciento.
+:::
+
+## Ejemplo (original): efecto Ferranti
+
+$$
+\mathbf{V}_S = \mathbf{A}\mathbf{V}_R
+\quad\Rightarrow\quad
+|\mathbf{V}_R| = \frac{132\,\text{kV}}{0.99194} = 133.07\,\text{kV}
+$$
+
+- Datos supuestos; emisor a 132 kV, receptor en vacío: sube 0.81 %.
+- $\mathbf{I}_S = \mathbf{C}\mathbf{V}_R = 25.71\angle 89.93^\circ$ A: entrega 5.88 Mvar.
+- $1/|\mathbf{A}| \approx 1 + XB/2$: crece con el cuadrado del largo.
+- Remedio: reactores en derivación, o abrir una línea poco cargada.
+
+::: {.ref}
+Aplica la sección 19.5; ejemplo propio, datos supuestos.
+:::
+
+::: {.notes}
+Seguimos con los datos supuestos de la línea, ahora con el emisor a 132 kV.
+En vacío la corriente de salida es nula, y la primera ecuación se reduce a V S igual a A por V R.
+Como el módulo de A es menor que 1, el receptor queda a más tensión que el emisor: es el efecto Ferranti.
+La corriente del emisor es la de carga de la línea, casi en cuadratura y adelantada, y la línea abierta entrega 5.88 megavars a la red que la alimenta.
+La explicación física es el divisor de tensión del capítulo 9: la corriente capacitiva atraviesa la inductancia serie y su caída, en contrafase, suma tensión.
+Con la resistencia despreciable, uno sobre A es aproximadamente uno más X por B sobre 2, y como X y B crecen con el largo, la subida crece con su cuadrado.
+Para el curso es una consecuencia de topología: una línea que queda abierta en un extremo eleva su tensión, y abrir una línea poco cargada es una maniobra habitual para controlar tensiones altas.
+:::
+
+## Ejemplo (original): la tensión del receptor y el largo
+
+![](img/cap19/grafica-linea-pi.png){fig-alt="Gráfica propia, en dos paneles. A la izquierda, la tensión del receptor de la línea de 120 km, en kV entre fases, en función de la potencia de la carga entre 0 y 80 MW, con el emisor fijo en 132 kV, para tres factores de potencia. Las tres curvas parten de 133.07 kV en vacío (marcado como efecto Ferranti), por encima de la línea de trazos del emisor en 132 kV; con fp 0.95 capacitivo la tensión casi no baja y cruza los 132 kV cerca de 50 MW; con fp 1 baja hasta unos 119 kV a 80 MW; con fp 0.95 inductivo cae más rápido, pasa por 122.3 kV a 40 MW y llega a unos 106 kV a 80 MW. A la derecha, la subida de tensión en vacío en por ciento en función del largo de la línea, de 0 a 400 km: crece como una parábola, con 0.81 % a 120 km y 5.29 % a 300 km; la curva del modelo π nominal y la de parámetros distribuidos casi coinciden. Al pie, los datos supuestos: 0.12 + j0.40 Ω/km, 2.8 µS/km, 50 Hz." style="max-height: 48vh"}
+
+- Emisor fijo en 132 kV: con 40 MW y fp 0.95 inductivo, el receptor cae a 122.3 kV.
+- En vacío: 0.81 % a 120 km, 5.29 % a 300 km, 9.79 % a 400 km.
+
+::: {.ref}
+Aplica la sección 19.5; gráfica propia, datos supuestos.
+:::
+
+::: {.notes}
+La gráfica de la izquierda fija el emisor en 132 kV y varía la carga de la línea de 120 kilómetros, para tres factores de potencia.
+Todas las curvas parten de 133.07 kV en vacío, por encima del emisor.
+Con carga capacitiva la tensión casi no cae; con factor de potencia unitario baja a unos 119 kV con 80 megawatts, y con carga inductiva cae mucho más rápido.
+La de la derecha muestra la subida en vacío en función del largo: una parábola, como anticipaba el producto X por B.
+El modelo π nominal concentra la capacitancia en los extremos; el de parámetros distribuidos, que el libro no trata, tiene A igual al coseno hiperbólico de gamma por el largo, y da 0.81, 5.25 y 9.65 por ciento.
+Las dos curvas sólo se separan en las líneas largas, de varios cientos de kilómetros.
+Los datos son supuestos.
+:::
+
+# 19.6 Relaciones entre parámetros
+
+::: {.notes}
+Los seis conjuntos relacionan las mismas cuatro variables, así que de uno se pasa a otro con álgebra.
+Vemos los dos mecanismos del libro, una versión resumida de la tabla 19.1 y, después, cómo el segundo mecanismo se vuelve la reducción de Kron.
+:::
+
+## Dos maneras de convertir
+
+- **Invertir**, si se intercambian dependientes e independientes: $[\mathbf{y}] = [\mathbf{z}]^{-1}$, $[\mathbf{g}] = [\mathbf{h}]^{-1}$.
+
+$$
+\mathbf{y}_{11} = \frac{\mathbf{z}_{22}}{\Delta_z},
+\qquad
+\mathbf{y}_{12} = -\frac{\mathbf{z}_{12}}{\Delta_z}
+$$
+
+- **Despejar y sustituir**: de $z$ a $h$, se despeja $\mathbf{I}_2$ de la segunda ecuación.
+
+$$
+\mathbf{h}_{11} = \frac{\Delta_z}{\mathbf{z}_{22}},
+\qquad
+\mathbf{h}_{21} = -\frac{\mathbf{z}_{21}}{\mathbf{z}_{22}}
+$$
+
+::: {.ref}
+Sección 19.6, ecuaciones (19.31)–(19.43), pp. 868–869.
+:::
+
+::: {.notes}
+Hay dos mecanismos, y el libro muestra uno de cada uno.
+Si dos conjuntos tienen las variables dependientes e independientes intercambiadas, uno es la inversa del otro: así se pasa de z a y, o de h a g, con la regla corta de 2 por 2 y el determinante delta z.
+Si las variables están mezcladas de otra manera, se despeja de una ecuación la variable que cambia de lado y se la reemplaza en la otra.
+Para ir de z a h, la segunda ecuación da I 2 en función de V 2 e I 1, y al sustituirla en la primera salen los cuatro parámetros h.
+La tabla 19.1 reúne las treinta conversiones; comprobadas con NumPy sobre matrices complejas al azar, veintinueve coinciden y una tiene el signo cambiado.
+Errata del libro: tabla 19.1, p. 869, fila de g₂₂ y columna de los parámetros t, dice −b/d; debe decir b/d, porque al despejar I₁ de la segunda ecuación de (19.26) y reemplazarla en la primera queda V₂ = (Δₜ/d)V₁ + (b/d)I₂.
+:::
+
+## Desde los parámetros de transmisión
+
+| Conjunto | Desde $[\mathbf{T}]$ | Existe si | Recíproca si |
+|:--|:--|:--|:--|
+| $z$ | $[\mathbf{A},\ \Delta_T;\ 1,\ \mathbf{D}]/\mathbf{C}$ | $\mathbf{C} \ne 0$ | $\mathbf{z}_{12} = \mathbf{z}_{21}$ |
+| $y$ | $[\mathbf{D},\ -\Delta_T;\ -1,\ \mathbf{A}]/\mathbf{B}$ | $\mathbf{B} \ne 0$ | $\mathbf{y}_{12} = \mathbf{y}_{21}$ |
+| $h$ | $[\mathbf{B},\ \Delta_T;\ -1,\ \mathbf{C}]/\mathbf{D}$ | $\mathbf{D} \ne 0$ | $\mathbf{h}_{12} = -\mathbf{h}_{21}$ |
+| $g$ | $[\mathbf{C},\ -\Delta_T;\ 1,\ \mathbf{B}]/\mathbf{A}$ | $\mathbf{A} \ne 0$ | $\mathbf{g}_{12} = -\mathbf{g}_{21}$ |
+| $T$ | — | hay transferencia | $\Delta_T = 1$ |
+
+: {tbl-colwidths="[14,40,22,24]"}
+
+- Ejemplo 19.10: $\Delta_T = 37$, y $\mathbf{z}_{12} = 18.5 \ne \mathbf{z}_{21} = 0.5\,\Omega$.
+
+::: {.ref}
+Sección 19.6, tabla 19.1, ejemplos 19.10 y 19.11, pp. 869–871.
+:::
+
+::: {.notes}
+Resumimos la tabla en las conversiones que salen de los parámetros de transmisión, que son las que más se usan en potencia.
+Cada matriz se lee por filas: por ejemplo, z 11 es A sobre C y z 21 es uno sobre C.
+Cada fórmula divide por algo, y el conjunto existe sólo si ese algo no es cero: por eso la impedancia serie, con C nulo, no tiene parámetros z, y la derivación, con B nulo, no tiene y.
+La última columna muestra que la reciprocidad es una sola propiedad escrita de seis maneras.
+En el ejemplo 19.10 del libro el determinante vale 37: la red no es recíproca, y se ve en los z de transferencia, 18.5 y 0.5 ohms.
+En el ejemplo 19.11, un amplificador no inversor, el determinante de y es nulo y la red no tiene parámetros z.
+:::
+
+# Más allá del libro: la reducción de Kron
+
+::: {.notes}
+El mecanismo de despejar y sustituir, aplicado a una red de n puertos con barras sin inyección, es la reducción de Kron: la forma de construir un equivalente de red.
+La aplicamos a la barra de carga de la red de tres barras.
+:::
+
+## Kron: despejar y sustituir con $n$ puertos
+
+$$
+\begin{bmatrix} \mathbf{I}_A \\ \mathbf{0} \end{bmatrix}
+=
+\begin{bmatrix} \mathbf{Y}_{AA} & \mathbf{Y}_{AB} \\ \mathbf{Y}_{BA} & \mathbf{Y}_{BB} \end{bmatrix}
+\begin{bmatrix} \mathbf{V}_A \\ \mathbf{V}_B \end{bmatrix}
+$$
+
+$$
+\mathbf{Y}_{\text{red}} = \mathbf{Y}_{AA} - \mathbf{Y}_{AB}\,\mathbf{Y}_{BB}^{-1}\,\mathbf{Y}_{BA}
+$$
+
+- Barras $B$ sin inyección: de paso, o con su carga ya en la matriz.
+- Complemento de Schur: simétrica si $\mathbf{Y}_{\text{bus}}$ lo es.
+- En $z$: $\mathbf{Y}_{\text{red}}^{-1}$ es el bloque $AA$ de $\mathbf{Z}_{\text{bus}}$.
+
+::: {.ref}
+Más allá del libro; extiende el método de despejar y sustituir de la sección 19.6.
+:::
+
+::: {.notes}
+Separamos las barras en las que se conservan, el grupo A, y las que se eliminan, el grupo B, donde la corriente inyectada es nula.
+Son barras de paso, o barras cuya carga es una admitancia constante que ya está dentro de la matriz.
+La segunda fila da V B en función de V A; sustituyendo en la primera queda la matriz reducida: los parámetros y de la red vista sólo desde las barras de A, con las de B dentro de la caja negra.
+Es la eliminación de Gauss de las variables de B, y en álgebra lineal se llama complemento de Schur.
+Dos propiedades útiles: si la matriz original es simétrica, la reducida también, así que la red reducida sigue siendo recíproca.
+Y en parámetros z la reducción es trivial: se borran las filas y columnas de las barras eliminadas, porque con corriente nula sus columnas no aportan.
+:::
+
+## Ejemplo (original): eliminar la barra 2
+
+$$
+(\mathbf{Y}_{\text{red}})_{ij} = \mathbf{Y}_{ij} - \frac{\mathbf{Y}_{i2}\,\mathbf{Y}_{2j}}{\mathbf{Y}_{22}},
+\qquad
+i, j \in \{1, 3\}
+$$
+
+$$
+\mathbf{Y}_{\text{red}} =
+\begin{bmatrix}
+11.686 - j76.846 & -9.972 + j36.612 \\
+-9.972 + j36.612 & 12.715 - j161.986
+\end{bmatrix}\text{mS}
+$$
+
+- El $(1, 3)$ pasó de $-5.7339 + j19.1131$ a $-9.972 + j36.612$ mS.
+- Datos supuestos: mismas $\mathbf{V}_1$ y $\mathbf{V}_3$; $\mathbf{V}_2 = 106.27\angle -2.84^\circ$ kV, después.
+
+::: {.ref}
+Más allá del libro; ejemplo propio, datos supuestos del capítulo 10.
+:::
+
+::: {.notes}
+Ejemplo original, con la matriz de la red de tres barras, datos supuestos y valores de pico.
+En la barra 2 sólo hay la carga y el banco, que ya están en la matriz como admitancias: su inyección es nula y se puede eliminar.
+Con un solo elemento en el grupo B, la inversa es una división, y la fórmula se aplica elemento por elemento.
+La matriz reducida sigue siendo simétrica.
+El elemento fuera de la diagonal casi se duplicó: las barras 1 y 3 ahora están unidas también por el camino que pasaba por la barra 2.
+Resolviendo la red reducida con las inyecciones de las dos fuentes salen 110.02 y 107.94 kilovolts, las mismas tensiones que con la red completa.
+La barra eliminada se recupera con la fila que se usó para eliminarla.
+La reducida se publica con tres decimales, los que se reproducen desde la matriz de cuatro.
+En ngspice, midiendo los parámetros y de la red de dos puertos con la barra 2 libre, se obtiene esta matriz.
+:::
+
+## Ejemplo (original): el equivalente π
+
+| Rama | Admitancia (mS) | Representa |
+|:--|:--|:--|
+| Serie 1-3 | $9.972 - j36.612$ | línea equivalente, $6.93 + j25.43\,\Omega$ |
+| De 1 a tierra | $1.714 - j40.234$ | generador ($-j40$) y un resto |
+| De 3 a tierra | $2.743 - j125.374$ | red externa ($-j125$) y un resto |
+
+: {tbl-colwidths="[22,30,48]"}
+
+- Dos caminos en paralelo darían $7.49 + j24.96\,\Omega$: la diferencia es la carga.
+- Datos supuestos; vale para ese estado: si se abre una línea interna, se reduce de nuevo.
+
+::: {.ref}
+Más allá del libro; aplica la figura 19.13a); ejemplo propio.
+:::
+
+::: {.notes}
+Con el equivalente π de la sección 19.3, y los mismos datos supuestos, la rama serie es menos el elemento fuera de la diagonal, y cada rama a tierra es la suma de su fila.
+La rama serie es una línea equivalente entre las barras 1 y 3; se parece al paralelo de la línea directa con el camino 1-2-3, que daría 7.49 más j 24.96 ohms.
+La diferencia, y los pequeños restos que aparecen a tierra junto al generador y a la red externa, son la carga y el banco de la barra 2, que la reducción reparte entre las barras que quedan.
+Así se construyen los equivalentes de red: el resto del sistema se reemplaza por una red pequeña vista desde las barras de frontera.
+Tiene dos precios: la matriz reducida es más densa, y vale sólo para el estado de las barras eliminadas.
+Por eso un optimizador de topología trabaja con la red completa y dispersa, y reduce sólo las zonas que no toca.
+:::
+
+# 19.7 Interconexión de redes
+
+::: {.notes}
+Tres maneras de conectar redes de dos puertos en las que el conjunto se calcula con una sola operación: sumar z, sumar y o multiplicar matrices de transmisión.
+Después, el ejemplo 19.14 del libro y un transformador con su alimentador.
+:::
+
+## En serie y en paralelo
+
+:::: {.columns}
+::: {.column width="50%"}
+![](img/cap19/fig-19-39.png){fig-alt="Figura 19.39: dos redes Na y Nb, una encima de la otra. La corriente I1 entra por el borne superior de Na en el puerto 1, recorre Na, pasa del borne inferior de Na al superior de Nb y vuelve por el borne inferior de Nb; lo mismo en el puerto 2 con I2. La tensión V1 del conjunto es V1a + V1b, y V2 es V2a + V2b." style="max-height: 36vh"}
+
+$$
+[\mathbf{z}] = [\mathbf{z}_a] + [\mathbf{z}_b]
+$$
+
+- Serie: misma corriente, tensiones que se suman.
+:::
+::: {.column width="50%"}
+![](img/cap19/fig-19-40.png){fig-alt="Figura 19.40: dos redes Na y Nb con sus puertos 1 unidos borne a borne y sus puertos 2 también; la corriente I1 del conjunto se reparte en I1a e I1b, I2 en I2a e I2b, y las tensiones V1 y V2 son las mismas para las dos redes." style="max-height: 36vh"}
+
+$$
+[\mathbf{y}] = [\mathbf{y}_a] + [\mathbf{y}_b]
+$$
+
+- Paralelo: misma tensión, corrientes que se suman.
+:::
+::::
+
+::: {.ref}
+Sección 19.7, ecuaciones (19.44)–(19.55), figuras 19.39 y 19.40, pp. 871–873.
+:::
+
+::: {.notes}
+En serie, las dos redes llevan la misma corriente en cada puerto y sus tensiones se suman; sumando sus ecuaciones de parámetros z, se suman las matrices.
+En paralelo, las dos redes tienen las mismas tensiones en cada puerto y sus corrientes se suman; sumando sus ecuaciones de parámetros y, se suman esas matrices.
+La conexión en paralelo es la que ya usamos para armar la matriz de admitancias de barra como suma de ramas.
+En el ejemplo 19.12 un resistor de 10 ohms común a los dos puertos agrega 10 ohms a los cuatro z; en el 19.13 dos redes π en paralelo suman sus y.
+Errata del libro: (19.51), p. 872, dice I2a = y21b V1b + y22b V2b; debe decir I2b, porque es la segunda ecuación de la red Nb, cuyos parámetros y tensiones lleva el lado derecho, y la red Na ya tiene su I2a en (19.50).
+:::
+
+## En cascada: se multiplican las $[\mathbf{T}]$
+
+![](img/cap19/fig-19-41.png){fig-alt="Figura 19.41: dos redes en fila, Na a la izquierda y Nb a la derecha. El puerto 1 del conjunto es el de Na (V1, I1); el puerto 2 de Na (V2a, I2a) está unido al puerto 1 de Nb (V1b, I1b), con I2a entrando a Na e I1b entrando a Nb; el puerto 2 del conjunto es el de Nb (V2, I2)." style="max-height: 26vh"}
+
+$$
+[\mathbf{T}] = [\mathbf{T}_a]\,[\mathbf{T}_b]
+$$
+
+- $\mathbf{V}_{2a} = \mathbf{V}_{1b}$ y $-\mathbf{I}_{2a} = \mathbf{I}_{1b}$: para eso sirve el $-\mathbf{I}_2$.
+- No conmuta: el orden es el del circuito, de la fuente a la carga.
+- Serie y paralelo exigen la condición de puerto en cada subred; la cascada la cumple siempre.
+
+::: {.ref}
+Sección 19.7, ecuaciones (19.56)–(19.61), figura 19.41, p. 873.
+:::
+
+::: {.notes}
+«Se dice que dos redes están en cascada cuando la salida de una es la entrada de la otra.» — p. 873.
+Gracias al signo de menos I 2 en la definición, el vector de salida de la primera red es literalmente el de entrada de la segunda, y la matriz del conjunto es el producto.
+El producto de matrices no conmuta: hay que multiplicar en el orden en que la energía recorre el circuito.
+Las reglas de serie y de paralelo suponen que cada subred sigue siendo de dos puertos después de conectarla, es decir, que lo que entra por un borne de cada puerto sale por el otro.
+En las figuras del libro las redes tienen un borne común, y la condición se cumple; si no, puede aparecer una corriente que entra por un puerto y sale por otro, y se intercala un transformador ideal 1 a 1.
+En la cascada la condición se cumple sola.
+:::
+
+## Ejemplo 19.14 del libro: planteo
+
+:::: {.columns}
+::: {.column width="40%"}
+![](img/cap19/fig-19-47.png){fig-alt="Figura 19.47: a) la escalera de 4 Ω en serie, 1 Ω en derivación, 8 Ω en serie, 2 Ω en derivación y 6 Ω en serie, cortada por una línea de trazos vertical después del resistor de 8 Ω: a la izquierda la red Na (4 Ω, 1 Ω, 8 Ω), a la derecha la red Nb (2 Ω, 6 Ω). b) Una red T general, con R1 y R3 en la rama superior y R2 de la unión a la línea inferior." style="max-height: 60vh"}
+:::
+::: {.column width="60%"}
+- Escalera 4, 1, 8, 2 y 6 Ω, cortada en dos T.
+- $N_a$: 4, 1 y 8 Ω; $N_b$: 0, 2 y 6 Ω.
+- Una T es serie · derivación · serie:
+
+$$
+\mathbf{A} = 1 + \frac{R_1}{R_2},
+\qquad
+\mathbf{B} = R_3 + \frac{R_1(R_2 + R_3)}{R_2}
+$$
+
+$$
+\mathbf{C} = \frac{1}{R_2},
+\qquad
+\mathbf{D} = 1 + \frac{R_3}{R_2}
+$$
+:::
+::::
+
+::: {.ref}
+Ejemplo 19.14 del libro, figuras 19.46 y 19.47, p. 876.
+:::
+
+::: {.notes}
+Se piden los parámetros de transmisión de una escalera de cinco resistores: 4 ohms en serie, 1 en derivación, 8 en serie, 2 en derivación y 6 en serie.
+El libro la corta en dos redes T: la primera con 4, 1 y 8 ohms, y la segunda con una rama serie de 0 ohms, 2 en la común y 6 a la salida.
+Para una T general con R 1 y R 3 en serie y R 2 en la rama común, los cuatro parámetros salen de los ensayos en vacío y en cortocircuito.
+También salen multiplicando tres bloques de la sección 19.5: serie, derivación y serie.
+Errata del libro: respuesta del problema de práctica 19.14, p. 877, dice A = 29.25 y B = 2200 Ω; debe decir A = 6.3 y B = 472 Ω, porque es el producto de los bloques de la figura 19.48, y con los valores impresos la impedancia de entrada en vacío, A/C = 68.8 Ω, superaría a la del resistor de 20 Ω conectado en paralelo con el puerto 1.
+:::
+
+## Ejemplo 19.14 del libro: solución
+
+$$
+[\mathbf{T}_a] = \begin{bmatrix} 5 & 44\,\Omega \\ 1\,\text{S} & 9 \end{bmatrix},
+\qquad
+[\mathbf{T}_b] = \begin{bmatrix} 1 & 6\,\Omega \\ 0.5\,\text{S} & 4 \end{bmatrix}
+$$
+
+$$
+[\mathbf{T}] = [\mathbf{T}_a][\mathbf{T}_b] = \begin{bmatrix} 27 & 206\,\Omega \\ 5.5\,\text{S} & 42 \end{bmatrix}
+$$
+
+- Determinantes $45 - 44$, $4 - 3$ y $1134 - 1133$: todos valen 1.
+- Vacío: $\mathbf{A}/\mathbf{C} = 4.909\,\Omega = 4 + 1 \parallel (8 + 2)$.
+- Al revés, $[\mathbf{T}_b][\mathbf{T}_a] = [11,\ 98;\ 6.5,\ 58]$: otra escalera.
+
+::: {.ref}
+Ejemplo 19.14 del libro, p. 876.
+:::
+
+::: {.notes}
+Las dos matrices salen de las fórmulas de la T, y su producto da A igual a 27, B igual a 206 ohms, C igual a 5.5 siemens y D igual a 42, como en el libro.
+Los tres determinantes valen 1: todo es recíproco, como debe ser en una red de resistores.
+Una verificación sin matrices: la impedancia de entrada con la salida abierta es A sobre C, 4.909 ohms, y la escalera da 4 más 1 en paralelo con 10, lo mismo.
+Con la salida en corto, B sobre D es 4.905 ohms, y la escalera da 4 más 1 en paralelo con 8 más 2 en paralelo con 6.
+En ngspice, con un análisis .op y 1 volt en la entrada, los dos ensayos dan los cuatro números.
+Multiplicando al revés sale otra matriz, también de determinante 1, pero es otra escalera, con N b primero; la misma escalera recorrida desde la salida sólo intercambia A y D.
+:::
+
+## Ejemplo (original): transformador y alimentador
+
+- Datos supuestos del capítulo 13: 40 MVA, 132/13.2 kV, $\mathbf{Z}_T = 1.960 + j43.52\,\Omega$ en 132 kV.
+- Alimentador $\mathbf{Z}_a = 0.4 + j0.8\,\Omega$; eficaces, por fase.
+
+$$
+[\mathbf{T}_{\text{tr}}] =
+\begin{bmatrix} 1 & \mathbf{Z}_T \\ 0 & 1 \end{bmatrix}
+\begin{bmatrix} 10 & 0 \\ 0 & 0.1 \end{bmatrix}
+$$
+
+$$
+[\mathbf{T}] = [\mathbf{T}_{\text{tr}}]\begin{bmatrix} 1 & \mathbf{Z}_a \\ 0 & 1 \end{bmatrix}
+=
+\begin{bmatrix} 10 & 4.196 + j12.352\,\Omega \\ 0 & 0.1 \end{bmatrix}
+$$
+
+- $\Delta_T = 1$; $\mathbf{C} = 0$: el conjunto no tiene parámetros $z$.
+
+::: {.ref}
+Aplica la sección 19.7 y la ecuación (19.61); ejemplo propio, datos supuestos del capítulo 13.
+:::
+
+::: {.notes}
+Ejemplo original, con los datos supuestos del capítulo 13: una subestación de 40 megavoltamperes que baja de 132 a 13.2 kV, con u k del 10 por ciento, y un alimentador que sale de la barra de 13.2 kV.
+El transformador es su impedancia serie, referida a 132 kV, seguida de un transformador ideal con n igual a 0.1; su matriz es el producto de esos dos bloques.
+El conjunto agrega el alimentador a continuación, otra impedancia serie.
+El determinante vale 10 por 0.1, es decir 1.
+B sobre A, 0.4196 más j 1.2352 ohms, es la impedancia serie total referida a 13.2 kV: el alimentador más la del transformador dividida por cien.
+Como no hay ninguna rama en derivación, C es nulo y no existen los parámetros z; una rama de magnetización le daría un C pequeño.
+:::
+
+## Ejemplo (original): la carga y el orden
+
+- Datos supuestos: barra de 132 kV a la nominal; carga $\mathbf{Z}_c = 10.4544 + j5.0633\,\Omega$.
+
+$$
+\mathbf{V}_2 = \frac{\mathbf{V}_1}{\mathbf{A} + \mathbf{B}/\mathbf{Z}_c} = 7044.6\angle -4.24^\circ\,\text{V}
+$$
+
+- 12.20 kV entre fases; carga con 606.46 A, y 60.65 A del lado de 132 kV.
+- Desde 132 kV: $3\mathbf{V}_1\mathbf{I}_1^* = 11.998 + j6.950$ MVA, como en el capítulo 13.
+- Orden equivocado: 12.95 kV, con el alimentador del lado de 132 kV.
+
+::: {.ref}
+Aplica la sección 19.7; ejemplo propio, datos supuestos del capítulo 13.
+:::
+
+::: {.notes}
+La barra de 132 kV está a su tensión nominal, 76.21 kV de fase, y la carga es la del capítulo 13, también con datos supuestos, con un decimal más: redondeada a 10.454 más j 5.063 ohms, la corriente saldría 606.48 amperes.
+Con la tensión de salida igual a Z c por menos I 2, la primera fila de la matriz da la tensión de la carga: 12.20 kV entre fases.
+La corriente de la carga es 606.46 amperes, y la segunda fila, D por esa corriente, da 60.65 amperes del lado de 132 kV: diez veces menos, como manda el transformador ideal.
+La potencia que entrega la barra es la misma que en el capítulo 13, donde se resolvió en por unidad; aquí bastaron dos productos de matrices.
+Si se multiplican las matrices al revés, la carga quedaría a 12.95 kV: esa cuenta pone el alimentador del lado de 132 kV, donde su impedancia pesa cien veces menos.
+En ngspice, con el ideal armado con fuentes controladas E y F, se obtienen las mismas cifras.
+:::
+
+# Más allá del libro: abrir una línea
+
+::: {.notes}
+Como la matriz de admitancias de barra es una suma de ramas en paralelo, abrir una línea es restar un solo término de rango uno.
+Vemos cómo se actualiza la solución sin resolver de nuevo, el movimiento elemental de la optimización de topología.
+:::
+
+## Abrir una línea: un cambio de rango uno
+
+$$
+\mathbf{Y}' = \mathbf{Y}_{\text{bus}} - \mathbf{y}\,\mathbf{a}\mathbf{a}^T,
+\qquad
+\mathbf{a} = \mathbf{e}_k - \mathbf{e}_m
+$$
+
+- Cambian cuatro elementos; cerrar la línea suma el mismo término.
+
+$$
+\mathbf{Z}' = \mathbf{Z} + \frac{\mathbf{y}\,(\mathbf{Z}\mathbf{a})(\mathbf{a}^T\mathbf{Z})}{1 - \mathbf{y}\,\mathbf{a}^T\mathbf{Z}\mathbf{a}},
+\qquad
+\mathbf{Z} = \mathbf{Y}_{\text{bus}}^{-1}
+$$
+
+- Sherman y Morrison: la nueva inversa sale de la anterior.
+- Línea con modelo π: también salen sus ramas a tierra, rango 2 (Woodbury).
+
+::: {.ref}
+Más allá del libro; aplica la ecuación (19.55); ver también el apéndice A.
+:::
+
+::: {.notes}
+En la sección 19.3 armamos la matriz de admitancias de barra sumando los parámetros y de cada rama: es la conexión en paralelo aplicada a n puertos.
+La consecuencia para la topología es inmediata: abrir la línea entre las barras k y m, de admitancia serie y, es restar su término.
+La diferencia es una matriz de rango uno que toca sólo cuatro elementos, y cerrar una línea es sumar el mismo término.
+La inversa de una matriz que cambió en un término de rango uno se obtiene de la anterior sin invertir de nuevo: es la fórmula de Sherman y Morrison, que el apéndice A presenta junto con la factorización LU.
+Si la línea tiene modelo π, también se restan sus dos admitancias a tierra y el cambio pasa a tener rango 2; la idea se extiende con la fórmula de Woodbury.
+Aquí usamos el modelo de línea corta del capítulo 10.
+:::
+
+## Lo que dice la fórmula en el circuito
+
+$$
+\mathbf{V}' = \mathbf{V} + (\mathbf{Z}\mathbf{a})\,\Delta\mathbf{I},
+\qquad
+\Delta\mathbf{I} = \frac{\mathbf{I}_{km}}{1 - \mathbf{y}\,\mathbf{a}^T\mathbf{Z}\mathbf{a}}
+$$
+
+- $\mathbf{I}_{km} = \mathbf{y}\,\mathbf{a}^T\mathbf{V}$: la corriente de la línea antes de abrirla.
+- Abrir = dejar la línea e inyectar $\pm\Delta\mathbf{I}$ en $k$ y $m$, hasta anular su corriente.
+- $\mathbf{a}^T\mathbf{Z}\mathbf{a}$: Thevenin entre $k$ y $m$, con la línea incluida.
+- Denominador nulo: $\mathbf{Y}'$ singular, una parte queda sin camino a tierra.
+
+::: {.ref}
+Más allá del libro; usa el equivalente de Thevenin de una barra del capítulo 10.
+:::
+
+::: {.notes}
+Multiplicando la fórmula por las inyecciones aparece una lectura de circuito.
+Abrir la línea equivale a dejarla en su lugar e inyectar una corriente delta I en la barra k y menos delta I en la barra m, del valor justo para que por la línea no circule nada.
+El efecto de ese par de inyecciones sobre todas las barras es la combinación de columnas Z por a.
+El denominador compara la impedancia de Thevenin entre k y m con la de la propia línea.
+Si se anula, la matriz nueva es singular y la red abierta no tiene solución única: pasa cuando la apertura deja una parte de la red sin ningún camino a tierra, una isla.
+En un problema de optimización de topología se evalúan muchas aperturas candidatas sobre la misma red, y cada una cuesta una actualización de rango uno sobre una factorización que ya existe, no una factorización nueva.
+:::
+
+## Ejemplo (original): abrir la línea 2-3
+
+$$
+\Delta\mathbf{Y} = -\mathbf{y}_{23}\,\mathbf{a}\mathbf{a}^T,
+\qquad
+\mathbf{a} = (0,\ 1,\ -1)
+$$
+
+- $\mathbf{y}_{23} = 13.7615 - j45.8716$ mS; cambian $Y_{22}$, $Y_{33}$, $Y_{23}$ e $Y_{32}$: rango 1.
+- Resolviendo de nuevo $(\mathbf{Y}_{\text{bus}} + \Delta\mathbf{Y})\,\mathbf{V}' = \mathbf{I}$:
+
+$$
+\mathbf{V}_1' = 108.63\angle 0.07^\circ,
+\qquad
+\mathbf{V}_2' = 101.93\angle -7.65^\circ\,\text{kV}
+$$
+
+- $\mathbf{V}_3' = 108.08\angle 0.02^\circ$ kV: 100.8 %, 94.6 % y 100.3 % de 107.78 kV.
+- Datos supuestos del capítulo 10, valores de pico.
+
+::: {.ref}
+Más allá del libro; ejemplo propio, datos supuestos del capítulo 10.
+:::
+
+::: {.notes}
+Ejemplo original, con la red de tres barras, sus datos supuestos y valores de pico.
+El cambio de la matriz es menos la admitancia de la línea 2-3 por a por a transpuesta, con a igual a 0, 1, menos 1.
+Sus filas 2 y 3 son una la opuesta de la otra y la primera es nula: el rango es 1.
+Primero el camino caro: con las mismas inyecciones, se resuelve de nuevo el sistema con la matriz cambiada.
+Las barras 1 y 3 casi no se mueven, pero la barra 2 cae al 94.6 por ciento de la amplitud nominal de fase y su ángulo se separa casi 8 grados.
+Es la misma tensión que el capítulo 10 encontró como tensión de Thevenin de la barra 2 con esa línea abierta.
+En ngspice, quitando la línea de la netlist, las tres tensiones coinciden.
+Ahora las obtenemos sin resolver otra vez.
+:::
+
+## Ejemplo (original): con la actualización de rango uno
+
+- Datos supuestos; antes: $\mathbf{I}_{23} = 219.67\angle 173.66^\circ$ A, $\mathbf{a}^T\mathbf{Z}\mathbf{a} = 14.66\angle 71.44^\circ\,\Omega$.
+
+$$
+1 - \mathbf{y}_{23}\,\mathbf{a}^T\mathbf{Z}\mathbf{a} = 0.29825 + j0.0228 = 0.29912\angle 4.37^\circ
+$$
+
+$$
+\Delta\mathbf{I} = \frac{219.67\angle 173.66^\circ}{0.29912\angle 4.37^\circ} = 734.39\angle 169.29^\circ\,\text{A}
+$$
+
+- $\Delta\mathbf{V}_2 = (\mathbf{Z}\mathbf{a})_2\,\Delta\mathbf{I} = 9.754\angle -121.67^\circ$ kV.
+- $\Delta\mathbf{I}$ es 3.34 veces $\mathbf{I}_{23}$: la línea era el camino principal.
+
+::: {.ref}
+Más allá del libro; ejemplo propio, datos supuestos del capítulo 10.
+:::
+
+::: {.notes}
+Con los mismos datos supuestos, antes de abrirla, la línea 2-3 llevaba 219.67 amperes; el ángulo cercano a 180 grados dice que circulaba de la barra 3 a la 2.
+La impedancia de Thevenin entre las barras 2 y 3 es Z 22 más Z 33 menos dos Z 23, 14.66 ohms.
+Con el denominador sale la corriente que hay que inyectar, 734.39 amperes; el módulo del denominador lleva cinco cifras porque divide, y con 0.2991 saldrían 734.44.
+El vector Z por a, la segunda columna de la matriz de impedancias menos la tercera, multiplicado por esa corriente sin redondear, da los cambios de las tres tensiones.
+Sumados a las tensiones de la red completa, dan las de la diapositiva anterior, con una diferencia de 5 por 10 a la menos 11 volts en NumPy.
+El producto de la admitancia por la impedancia de Thevenin vale 0.70: el resto de la red ofrece entre esas barras un camino 2.35 veces más impedante que la propia línea.
+Por eso la corriente a inyectar es 3.34 veces la que llevaba.
+:::
+
+## Ejemplo (original): la redistribución de corrientes
+
+![](img/cap19/grafica-apertura-linea.png){fig-alt="Gráfica propia, en dos paneles: la red de tres barras como un triángulo, con la barra 1 arriba a la izquierda, la 3 arriba a la derecha y la 2 abajo al centro. A la izquierda, la red completa: barra 1 a 110.02∠1.50° kV (102.1 %), barra 2 a 106.27∠−2.84° kV (98.6 %), barra 3 a 107.94∠−0.56° kV (100.2 %), con 270 A en la línea 1-2, 88 A en la 1-3 y 220 A en la 2-3. A la derecha, con la línea 2-3 abierta y dibujada a trazos: barra 1 a 108.63∠0.07° kV (100.8 %), barra 2 a 101.93∠−7.65° kV (94.6 %), barra 3 a 108.08∠0.02° kV (100.3 %), con 469 A en la línea 1-2 y 11 A en la 1-3. Al pie: datos supuestos del capítulo 10, 132 kV, 50 Hz, por fase, valores de pico, porcentajes de 107.78 kV." style="max-height: 48vh"}
+
+- Línea 1-2: de 269.5 a 469.1 A; línea 1-3: de 88.3 a 11.1 A; carga: de 509.0 a 488.2 A.
+- La barra 2 queda radial desde el generador: cae al 94.6 %.
+
+::: {.ref}
+Más allá del libro; gráfica propia, datos supuestos del capítulo 10.
+:::
+
+::: {.notes}
+Con la línea 2-3 abierta, toda la carga de la barra 2 llega desde el generador por la línea 1-2, que casi duplica su corriente: de 269.5 a 469.1 amperes de pico.
+La línea 1-3 queda casi vacía, con 11.1 amperes, y la carga toma un poco menos, 488.2 amperes, porque su tensión bajó.
+La red se volvió radial para la barra de carga.
+Es el compromiso del capítulo 10 visto desde la matriz: abrir una línea puede servir para bajar una corriente de cortocircuito o un flujo, pero redistribuye todo.
+Un optimizador tiene que evaluar cada apertura candidata contra los límites de corriente de las otras líneas y los de tensión de las barras.
+La actualización de rango uno es la que hace barato ese recorrido.
+Los datos son los supuestos del capítulo 10.
+:::
+
+# 19.8 Cálculo de los parámetros de dos puertos utilizando PSpice
+
+::: {.notes}
+Un simulador no conoce los parámetros de dos puertos, pero resuelve el circuito con lo que se le conecte.
+Reproducimos los ensayos de la definición con fuentes de 1 volt o de 1 ampere, en ngspice, y revisamos el ejemplo 19.16, cuyos resultados impresos están mal.
+:::
+
+## Los ensayos en un simulador
+
+| Conjunto | Fuente | Otro puerto | Se lee |
+|:--|:--|:--|:--|
+| $z$ | 1 A | abierto | $\mathbf{z}_{11} = \mathbf{V}_1$, $\mathbf{z}_{21} = \mathbf{V}_2$ |
+| $y$ | 1 V | en corto | $\mathbf{y}_{11} = \mathbf{I}_1$, $\mathbf{y}_{21} = \mathbf{I}_2$ |
+| $T$ | 1 V | abierto | $\mathbf{A} = 1/\mathbf{V}_2$, $\mathbf{C} = \mathbf{I}_1/\mathbf{V}_2$ |
+| $T$ | 1 V | en corto | $\mathbf{B} = -1/\mathbf{I}_2$, $\mathbf{D} = -\mathbf{I}_1/\mathbf{I}_2$ |
+
+: {tbl-colwidths="[14,14,20,52]"}
+
+- Corto: una fuente de 0 V, que hace de amperímetro; abierto sin camino de cd: $10^{12}\,\Omega$.
+- Con L o C, `.ac` de un solo punto; `i(V2)` es la corriente que **sale** de la red.
+
+::: {.ref}
+Sección 19.8, ejemplo 19.15, figuras 19.49 y 19.50, pp. 877–878.
+:::
+
+::: {.notes}
+La idea del libro es copiar la definición: una fuente de 1 ampere o de 1 volt en un puerto, para que el parámetro sea lo que se lee, y el otro puerto abierto o en corto.
+Sin inductores ni capacitores alcanza un análisis de cd.
+Hay que mirar el signo: en ngspice la corriente de una fuente es la que entra por su borne positivo, la que sale de la red.
+En el ejemplo 19.15, con 1 ampere y la salida en corto, salen h 11 igual a 10 ohms y h 21 igual a menos 0.5.
+Errata del libro: pie de la figura 19.49, p. 877, dice «Para el problema de práctica 19.15»; debe decir ejemplo 19.15, porque es el circuito que resuelve ese ejemplo y el problema de práctica 19.15 tiene su propia figura, la 19.51.
+Errata del libro: pie de la figura 19.50, p. 877, dice «Para el problema de práctica 19.15»; debe decir ejemplo 19.15, porque los dos esquemas son los que usa ese ejemplo para calcular h₁₁, h₂₁, h₁₂ y h₂₂.
+:::
+
+## Ejemplo 19.16 del libro: la netlist
+
+:::: {.columns}
+::: {.column width="58%"}
+```spice
+* Ejemplo 19.16: z11 y z21 a 1e6 rad/s
+I1 0 1 dc 0 ac 1
+R1 1 0 8k
+C1 1 0 4n
+L1 1 2 2u
+G1 2 0 1 0 0.05
+R2 2 0 2k
+.ac lin 1 159154.943 159154.943
+```
+:::
+::: {.column width="42%"}
+![](img/cap19/fig-19-52.png){fig-alt="Figura 19.52: en el puerto 1, un resistor de 8 kΩ con la tensión vx y un capacitor de 4 nF, ambos a la línea inferior; una inductancia de 2 µH en la rama superior; en el puerto 2, una fuente de corriente controlada vx/20 dirigida hacia abajo y un resistor de 2 kΩ, ambos a la línea inferior."}
+
+- $f = 10^6/2\pi = 159\,154.9$ Hz.
+- `G1`: $\mathbf{v}_x/20$ del nodo 2 a tierra.
+- Segundo ensayo: `I2 0 2`.
+:::
+::::
+
+::: {.ref}
+Ejemplo 19.16 del libro, figura 19.52, pp. 878–879.
+:::
+
+::: {.notes}
+A un millón de radianes por segundo hace falta un análisis de ca de un solo punto, a 159 154.9 hertz.
+Se inyecta 1 ampere en el puerto 1 con el puerto 2 abierto, y las tensiones de los nodos 1 y 2 son z 11 y z 21.
+La fuente va del nodo 0 al 1, para que la corriente entre a la red.
+G 1 es la fuente v x sobre 20, del nodo 2 a tierra.
+El segundo ensayo inyecta en el nodo 2 y da z 12 y z 22.
+Errata del libro: respuesta del problema de práctica 19.16, p. 880, dice z₁₁ = 3.987∠175.5° Ω, z₂₁ = 0.0175∠−2.65° Ω y z₂₂ = 0.2651∠91.9° Ω; debe decir 3.987∠−4.55°, 0.0175∠177.35° y 0.2651∠−88.10° Ω, porque z₂₂ es la impedancia de 8 Ω en paralelo con 10 mF, que no puede tener parte real negativa, y los otros dos tienen el mismo giro de 180°.
+Errata del libro: ejemplo 19.16, p. 879, dice que se teclea «0.1519MEG» como frecuencia inicial y final del barrido; debe decir 0.15915MEG, porque 10⁶/2π = 159 155 Hz, como el mismo ejemplo escribe en la p. 878.
+:::
+
+## Ejemplo 19.16 del libro: resultados
+
+$$
+\mathbf{z}_{11} = 19.69\angle -4.46^\circ\,\Omega,
+\qquad
+\mathbf{z}_{21} = 19.79\angle -10.23^\circ\,\Omega
+$$
+
+$$
+\mathbf{z}_{12} = 19.69\angle -4.52^\circ\,\Omega,
+\qquad
+\mathbf{z}_{22} = 19.54\angle -4.50^\circ\,\Omega
+$$
+
+- $\mathbf{z}_{12} \ne \mathbf{z}_{21}$: la fuente controlada hace a la red no recíproca.
+- A mano: la inversa de la matriz nodal ($j2\,\Omega$, $-j250\,\Omega$) da las mismas seis cifras.
+- El libro imprime ángulos de unos 175°: fuente de prueba al revés y 151.9 kHz.
+
+::: {.ref}
+Ejemplo 19.16 del libro, pp. 879–880.
+:::
+
+::: {.notes}
+Los dos ensayos dan estos cuatro valores; los de transferencia difieren, como corresponde a una red con una fuente controlada.
+Como control, a un millón de radianes por segundo la inductancia vale j 2 ohms y el capacitor menos j 250; la matriz de admitancias de los dos nodos, con la fuente controlada en la fila del nodo 2, invertida, da los mismos números que ngspice.
+Un z 11 con ángulo de 175 grados tendría parte real negativa, y desde el puerto 1 se ve casi un resistor de 20 ohms.
+Los valores del libro se reproducen invirtiendo la fuente y simulando a 151.9 kilohertz.
+Errata del libro: ejemplo 19.16, p. 879, dice z₁₁ = 19.70∠175.7° Ω y z₂₁ = 19.79∠170.2° Ω; debe decir z₁₁ = 19.69∠−4.46° Ω y z₂₁ = 19.79∠−10.23° Ω, porque los valores impresos corresponden a la fuente de 1 A conectada al revés y a la frecuencia equivocada de 151.9 kHz.
+Errata del libro: ejemplo 19.16, p. 880, dice z₁₂ = 19.70∠175.7° Ω y z₂₂ = 19.56∠175.7° Ω; debe decir z₁₂ = 19.69∠−4.52° Ω y z₂₂ = 19.54∠−4.50° Ω, por las mismas dos causas que los de la p. 879.
+:::
+
+# 19.9 Aplicaciones
+
+::: {.notes}
+Las dos aplicaciones del libro: un amplificador con transistor descrito por sus parámetros h, y la síntesis de un filtro pasabajas en escalera a partir de sus parámetros y.
+En las dos aparece una conexión con las líneas.
+:::
+
+## Circuitos transistorizados
+
+:::: {.columns}
+::: {.column width="55%"}
+![](img/cap19/fig-19-57.png){fig-alt="Figura 19.57: una fuente Vs con un resistor Rs alimenta, con la corriente Ib, el puerto de entrada de una red de dos puertos encerrada en un rectángulo de trazos: hie en serie con una fuente de tensión controlada hre·Vc; en el puerto de salida, una fuente de corriente controlada hfe·Ib en paralelo con hoe, con la tensión Vc y la corriente Ic que entra desde la carga RL. Dos flechas marcan Zent hacia la red desde la fuente y Zsal hacia la red desde la carga."}
+:::
+::: {.column width="45%"}
+$$
+A_i = \frac{h_{fe}}{1 + h_{oe}R_L}
+$$
+
+$$
+\mathbf{Z}_{\text{ent}} = h_{ie} - \frac{h_{re}h_{fe}R_L}{1 + h_{oe}R_L}
+$$
+
+- Ejemplo 19.17: $A_v = -59.46$, $\mathbf{Z}_{\text{sal}} = 76.6$ kΩ, $\mathbf{V}_o = -105.02$ mV.
+:::
+::::
+
+- Con *ABCD*, $\mathbf{V}_2/\mathbf{V}_1 = \mathbf{Z}_L/(\mathbf{A}\mathbf{Z}_L + \mathbf{B})$: en vacío, $1/\mathbf{A}$, el efecto Ferranti.
+
+::: {.ref}
+Sección 19.9.1, ecuaciones (19.62)–(19.79), figura 19.57, ejemplo 19.17, pp. 880–885.
+:::
+
+::: {.notes}
+Para un transistor se usan los parámetros h de emisor común, los que dan los fabricantes.
+La impedancia de entrada depende de la carga a través de h re.
+En el ejemplo 19.17 la ganancia desde la fuente es menos 32.82.
+Con parámetros ABCD, la ganancia en vacío de una línea es uno sobre A: el efecto Ferranti.
+Errata del libro: ejemplo 19.17, p. 884, dice V_o = −105.09∠0° mV (y lo repite en la p. 885); debe decir −105.02 mV, porque es la ganancia del circuito, −32.82, por los 3.2 mV de la fuente.
+Errata del libro: ejemplo 19.17, p. 885, dice «Impedancia de entrada del circuito = 0.032/1.7927 × 10⁻⁶»; debe decir 0.0032/1.7927 × 10⁻⁶, porque la fuente es de 3.2 mV y con 0.032 V el cociente daría 17 850 Ω, no los 1785 Ω que se escriben a continuación.
+Errata del libro: ejemplo 19.17, p. 885, dice «Los cálculos producen 72.6 kΩ» y usa ese valor en el paralelo con la carga; debe decir 76.6 kΩ, la impedancia de salida calculada en la misma página, y el paralelo con 1.2 kΩ es entonces 1181.5 Ω.
+:::
+
+## Síntesis de una escalera *LC*
+
+:::: {.columns}
+::: {.column width="34%"}
+![](img/cap19/fig-19-63.png){fig-alt="Figura 19.63a): red en escalera con una inductancia L1 en la rama superior desde el puerto 1, un capacitor C2 a la línea inferior y otra inductancia L3 en la rama superior hasta el puerto 2, cargado con un resistor de 1 Ω; V1 a la entrada y V2 sobre la carga."}
+:::
+::: {.column width="66%"}
+$$
+\mathbf{H}(s) = \frac{-\mathbf{y}_{21}}{\mathbf{Y}_L + \mathbf{y}_{22}}
+$$
+
+- Butterworth de orden 3: $\mathbf{y}_{22} = (2s^2 + 1)/(s^3 + 2s)$.
+- División larga: $L_3 = 0.5$ H, $C_2 = 1.333$ F, $L_1 = 1.5$ H.
+- Control con *ABCD*: $1/(\mathbf{A} + \mathbf{B})$ es la $\mathbf{H}(s)$ pedida.
+:::
+::::
+
+::: {.ref}
+Sección 19.9.2, ecuación (19.81), figura 19.63, ejemplo 19.18, pp. 886–889.
+:::
+
+::: {.notes}
+Un filtro pasabajas pasivo es una escalera de inductancias en serie y capacitores en derivación.
+Con fuente ideal y una carga de admitancia Y L, la segunda ecuación de los parámetros y da la función de transferencia.
+Las escaleras sin pérdidas tienen parámetros y que son cocientes de un polinomio par y uno impar: se separa el denominador deseado en esas dos partes, se divide por la impar y se identifican y 21 e y 22.
+Después se saca un elemento por vez de y 22 con divisiones de polinomios.
+El control más corto es la cascada de tres bloques, serie, derivación y serie: con la carga de 1 ohm, uno sobre A más B es la función pedida, y el determinante vale 1.
+Es la misma estructura que una línea larga representada por varias secciones π en cascada.
+Errata del libro: ejemplo 19.18, p. 888, dice «Comparando las ecuaciones (19.19.1) y (19.19.2)»; debe decir (19.18.1) y (19.18.2), porque son las dos expresiones de H(s) que el ejemplo acaba de numerar y no existen ecuaciones 19.19.x.
+:::
+
+# 19.10 Resumen
+
+::: {.notes}
+Repasamos lo esencial: los seis conjuntos, la reciprocidad, las tres conexiones y lo que cada idea significa en una red de potencia.
+Cerramos con los problemas recomendados.
+:::
+
+## Resumen
+
+- Seis conjuntos para una misma red; cada uno se mide abriendo o cortocircuitando un puerto.
+- Recíproca: $\mathbf{z}_{12} = \mathbf{z}_{21}$, o $\Delta_T = 1$; serie sin $z$, derivación sin $y$.
+- Serie suma $z$, paralelo suma $y$, cascada multiplica $T$ en el orden del circuito.
+- Línea π y transformador: matrices con $\Delta_T = 1$; Ferranti es $|\mathbf{A}| < 1$.
+- $\mathbf{Y}_{\text{bus}}$: parámetros $y$; Kron: complemento de Schur; abrir una línea: rango uno.
+
+::: {.ref}
+Sección 19.10, p. 889.
+:::
+
+::: {.notes}
+Cuatro números describen una red de dos puertos, y hay seis maneras de elegirlos; elegir el conjunto es elegir el ensayo cómodo, y alguno puede no existir.
+La reciprocidad deja tres parámetros independientes; en transmisión se reconoce porque el determinante vale 1, la prueba rápida de cualquier cálculo con líneas y transformadores.
+Las tres conexiones se resuelven con una operación, y la cascada exige el orden del circuito.
+Una línea, un transformador o un alimentador son matrices de 2 por 2, y un camino radial es su producto.
+La matriz de admitancias de barra son los parámetros y de la red vista desde sus barras; la reducción de Kron da los equivalentes de red; y abrir o cerrar una línea es un término de rango uno, que permite evaluar muchas maniobras candidatas sin resolver de nuevo.
+:::
+
+## Para practicar
+
+| Sección | Para empezar | Todos |
+|:--|:--|:--|
+| 19.2 Impedancia | 19.1, 19.3, 19.4, 19.6, 19.13 | 19.1 a 19.16 |
+| 19.3 Admitancia | 19.18, 19.20, 19.22, 19.24, 19.28 | 19.17 a 19.29 |
+| 19.4 Híbridos | 19.30, 19.31, 19.34, 19.38, 19.42 | 19.30 a 19.42 |
+| 19.5 Transmisión | 19.43, 19.44, 19.45, 19.48 | 19.43 a 19.51 |
+| 19.6 Relaciones | 19.53, 19.54, 19.58, 19.60 | 19.52 a 19.64 |
+| 19.7 Interconexión | 19.65, 19.67, 19.73 | 19.65 a 19.75 |
+| 19.8 PSpice | 19.76, 19.80, 19.84 | 19.76 a 19.87 |
+| 19.9 y extensión | 19.89, 19.91, 19.95, 19.99 | 19.88 a 19.99 |
+
+: {tbl-colwidths="[30,44,26]"}
+
+::: {.ref}
+Problemas, pp. 890–901; desarrollo completo de los ejemplos en los [apuntes del capítulo](../apuntes/cap19-redes-de-dos-puertos/).
+:::
+
+::: {.notes}
+La columna del medio propone un recorrido corto por sección; la de la derecha da los rangos completos.
+La última fila junta las aplicaciones con el problema de mayor extensión, el 19.99.
+Los más cercanos al curso son el 19.43, con los bloques de un solo elemento; el 19.48, con los ensayos en vacío y en corto de una red dada por sus parámetros ABCD; el 19.54, una fila de la tabla de conversiones; el 19.67, tres redes iguales en paralelo; y el 19.73, tres copias de una red en cascada, la potencia de una matriz, como varias secciones π de una línea.
+Los marcados como más difíciles son el 19.2, el 19.17, del 19.69 al 19.72, el 19.74, el 19.75, el 19.92 y el 19.93.
+Los ejemplos del libro que no tienen diapositiva propia están resueltos en los apuntes del capítulo.
+:::

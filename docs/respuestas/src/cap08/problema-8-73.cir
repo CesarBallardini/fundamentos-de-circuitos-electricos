@@ -1,0 +1,20 @@
+Problema 8.73: el circuito del 8.25; el inductor pasa de la rama de 30 V y 2 ohm a la referencia en t = 0
+* La llave de dos vias une el comun con la referencia (en 0.3 ns) antes de soltar el contacto de la fuente (0.8 ns).
+* Cada medida se llama <senal>_<k> y la prueba la compara con senales_8_73()[<senal>] en el instante at=.
+V1 s 0 30
+R2 s A 2
+S1 p A kd 0 llave
+Vkd kd 0 PWL(0 1 0.5n 1 1n 0)
+S2 p 0 kh 0 llave
+Vkh kh 0 PWL(0 0 0.5n 1)
+L1 p o 1
+R8 o 0 8
+C1 o 0 0.25
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.tran 1m 4 0 1m
+.meas tran vo_1 find v(o) at=0.5
+.meas tran vo_2 find v(o) at=1
+.meas tran vo_3 find v(o) at=2
+.meas tran vo_4 find v(o) at=3
+.meas tran vo_5 find v(o) at=3.99
+.end

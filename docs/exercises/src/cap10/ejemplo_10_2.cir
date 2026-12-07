@@ -1,0 +1,12 @@
+Ejemplo 10.2 - supernodo en ca (figura 10.4)
+* El libro da impedancias: se simula en omega = 1 rad/s, donde jX ohm es una bobina de X H
+* y -jX ohm un capacitor de 1/X F.
+I1 0 1 AC 3 0
+C1 1 0 0.333333333333
+R1 1 2 4
+V1 1 2 AC 10 45
+L1 2 0 6
+R2 2 0 12
+* f = 1 / (2 pi) Hz
+.ac lin 1 0.159154943 0.159154943
+.end

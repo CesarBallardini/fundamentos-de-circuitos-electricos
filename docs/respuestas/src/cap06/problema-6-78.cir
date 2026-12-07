@@ -1,0 +1,27 @@
+Problema 6.78: computadora analogica para v'' + 2v' + v = 10 sen 2t, v(0) = 2, v'(0) = 0
+* Integrador A: entradas 10 sen 2t (1 Mohm), su salida x (500 kohm) y z = -v (1 Mohm); x = -v'.
+* Integrador B: entrada x (1 Mohm); salida o = v, con el capacitor precargado para que v(0) = 2 V.
+* Inversor: z = -v. Amplificadores ideales: fuentes controladas de ganancia 1e6.
+Vf s 0 SIN(0 10 0.3183098861837907 0 0)
+RA1 s na 1meg
+RA2 x na 500k
+RA3 z na 1meg
+CA na x 1u ic=0
+EA x 0 0 na 1e6
+RB x nb 1meg
+CB nb o 1u ic=-2
+EB o 0 0 nb 1e6
+RI1 o ni 1meg
+RI2 ni z 1meg
+EI z 0 0 ni 1e6
+.control
+set numdgt=10
+tran 1m 10 0 1m uic
+meas tran v1 find v(o) at=1
+meas tran v2 find v(o) at=2
+meas tran v5 find v(o) at=5
+meas tran v10 find v(o) at=10
+print v1 v2 v5 v10
+.endc
+.op
+.end

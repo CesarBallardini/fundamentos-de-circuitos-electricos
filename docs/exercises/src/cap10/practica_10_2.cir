@@ -1,0 +1,10 @@
+Problema de practica 10.2 - supernodo en ca (figura 10.6)
+* Impedancias en omega = 1 rad/s: j4 ohm = 4 H, -j1 ohm = 1 F.
+V1 s 0 AC 15 0
+R1 s 1 4
+L1 1 0 4
+V2 1 2 AC 20 60
+C1 2 0 1
+R2 2 0 2
+.ac lin 1 0.159154943 0.159154943
+.end

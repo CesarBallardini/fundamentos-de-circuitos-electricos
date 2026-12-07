@@ -1,0 +1,31 @@
+Problema 7.80: la llave pasa del contacto a (union de las dos mitades) al contacto b (3 ohm) en t = 0
+* Llave de dos vias como dos interruptores complementarios que conmutan en t = 1 ns.
+* Vm es un amperimetro (0 V) en serie con el inductor de 4 H: i(Vm) es iL hacia abajo.
+* Cada medida se llama <senal>_<k> y la prueba la compara con senales_7_80()[<senal>] en el instante at=.
+V30 s 0 30
+R10 s l 10
+R5 l 0 5
+Sa l r ka 0 llave
+Sb r b kb 0 llave
+Vka ka 0 PWL(0 1 1n 0)
+Vkb kb 0 PWL(0 0 1n 1)
+R3 b 0 3
+R6 r 0 6
+Vm r r2 0
+L1 r2 0 4
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.op
+.control
+tran 1m 10 0 1m
+meas tran il_1 find i(Vm) at=0.5
+meas tran il_2 find i(Vm) at=2
+meas tran il_3 find i(Vm) at=6
+meas tran vo_1 find v(r) at=0.01
+meas tran vo_2 find v(r) at=2
+let i2 = v(r) / 6
+meas tran i2_1 find i2 at=1
+let i1 = v(l) / 5
+meas tran i1_1 find i1 at=0.01
+meas tran i1_2 find i1 at=9
+.endc
+.end

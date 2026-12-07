@@ -1,0 +1,11 @@
+Problema de practica 3.3 - supernodo (figura 3.11)
+* v es la tension del nodo a; i es la corriente del resistor de 2 ohm, que mide Vi.
+V7 s 0 DC 7
+R1 s a 4
+V3 b a DC 3
+R2 a 0 3
+Vi b bi DC 0
+R3 bi 0 2
+R4 b 0 6
+.op
+.end

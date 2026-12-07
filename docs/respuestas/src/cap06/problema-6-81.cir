@@ -1,0 +1,26 @@
+Problema 6.81: computadora analogica para v'' + 5v = -2f(t), condiciones iniciales nulas
+* Integrador A: f por 500 kohm y v por 200 kohm, C = 1 uF: x = v'.
+* Integrador B: x por 1 Mohm, C = 1 uF: u = -v. Inversor: v = -u.
+* Funcion de prueba: f(t) = 1 + 0.5 sen t.
+Vf f 0 SIN(1 0.5 0.1591549430918953 0 0)
+RA1 f na 500k
+RA2 v na 200k
+CA na x 1u ic=0
+EA x 0 0 na 1e6
+RB x nb 1meg
+CB nb u 1u ic=0
+EB u 0 0 nb 1e6
+RI1 u ni 1meg
+RI2 ni v 1meg
+EI v 0 0 ni 1e6
+.control
+set numdgt=10
+tran 1m 6 0 1m uic
+meas tran v1 find v(v) at=1
+meas tran v2 find v(v) at=2
+meas tran v4 find v(v) at=4
+meas tran v6 find v(v) at=6
+print v1 v2 v4 v6
+.endc
+.op
+.end

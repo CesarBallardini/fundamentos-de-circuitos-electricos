@@ -1,0 +1,16 @@
+Problema 6.70: integrador con vo = -50 veces la integral de vi (R = 100 kohm, C = 0.2 uF)
+* Entrada de prueba: 1 V de cd desde t = 0, asi que vo = -50t.
+* Amplificador operacional ideal: fuente de tension controlada de ganancia 1e6 (entrada + a tierra).
+Vi i 0 1
+R1 i n 100k
+C1 n o 0.2u ic=0
+Ea o 0 0 n 1e6
+.control
+set numdgt=10
+tran 0.1m 0.2 0 0.1m uic
+meas tran vo1 find v(o) at=0.1
+meas tran vo2 find v(o) at=0.2
+print vo1 vo2
+.endc
+.op
+.end

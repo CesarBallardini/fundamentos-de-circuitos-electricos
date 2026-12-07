@@ -1,0 +1,56 @@
+Parche de ejemplo para ngspice-47 (src/sharedspice.c, función shared_exit).
+
+Qué hace:
+  - Intercepta los errores fatales de ngspice compilado como biblioteca
+    compartida. En WebAssembly no hay hilo de fondo (bg_run), así que se
+    elimina la espera activa con usleep() antes de devolver el control, y el
+    mensaje de error fatal pasa a ser uno propio que el cliente JavaScript
+    puede reconocer para recrear el motor.
+  - El resto del comportamiento (callback ControlledExit y longjmp de vuelta
+    a ngSpice_Command/ngSpice_Circ) no cambia.
+
+Cómo activarlo:
+  1. Renombrar este archivo quitando el sufijo ".example":
+       mv patches/01-safe-exit.patch.example patches/01-safe-exit.patch
+  2. Volver a compilar desde wasm-build/:
+       ./build.sh
+  El Dockerfile aplica, en orden alfabético, todos los patches/*.patch con
+  "patch -p1" sobre el árbol fuente de ngspice; si alguno no aplica, la
+  compilación falla. Los archivos ".patch.example" nunca se aplican.
+
+Cómo escribir un parche propio:
+  - Extraer ngspice-47.tar.gz dos veces (a/ y b/), editar b/ y generar el
+    diff con "diff -u a/src/archivo.c b/src/archivo.c > patches/NN-nombre.patch".
+  - Este texto previo a la primera línea "---" es ignorado por patch(1).
+
+--- a/src/sharedspice.c
++++ b/src/sharedspice.c
+@@ -2135,12 +2135,14 @@
+     /* alert caller to detach dll (if we are in the main thread),
+     or detach after a short sleep, if immediate is true, and we are
+     in a worker thread */
++#ifndef __EMSCRIPTEN__
+     if (immediate)
+ #if defined(__MINGW32__) || defined(_MSC_VER)
+         Sleep(100); // va: windows native
+ #else
+         usleep(10000);
+ #endif
++#endif /* En WebAssembly no hay hilo de fondo: no se espera. */
+     /* status >= 1000 tells us that we react on command 'quit'
+       hand this information over to caller */
+     if (status >= 1000) {
+@@ -2150,7 +2152,13 @@
+     }
+     else {
+         coquit = FALSE;
++#ifdef __EMSCRIPTEN__
++        /* Error fatal interceptado: se informa con un texto propio que el
++           cliente JavaScript reconoce para recrear el motor. */
++        fprintf(stderr, "Error: fatal en ngspice (estado %d); el motor WebAssembly debe reiniciarse\n", status);
++#else
+         fprintf(stderr, "Error: ngspice.dll cannot recover and awaits to be reset or detached\n");
++#endif
+     }
+ #ifndef low_latency
+     // set flag to stop the printsend thread

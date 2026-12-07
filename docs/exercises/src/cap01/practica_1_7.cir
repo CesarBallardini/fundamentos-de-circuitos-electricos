@@ -1,0 +1,10 @@
+Problema de practica 1.7 - potencia de cada componente (figura 1.16)
+* Los elementos 1 y 4 se modelan con fuentes de corriente de 8 A y 5 A.
+* VI (0 V) mide la corriente I que controla la fuente H3 = 0.6 I.
+I1 0 l DC 8
+V2 l m DC 2
+H3 m 0 VI 0.6
+VI m n4 DC 0
+I4 n4 0 DC 5
+.op
+.end

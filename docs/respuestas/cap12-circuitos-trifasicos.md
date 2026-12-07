@@ -1,0 +1,143 @@
+# Respuestas del capítulo 12: Circuitos trifásicos
+
+Respuestas de todos los problemas de fin de capítulo, calculadas con las soluciones de
+`src/cap12/soluciones_cap12.py` y verificadas por sus pruebas.
+No provienen del apéndice de respuestas del libro.
+Las magnitudes van en unidades del SI y los fasores en forma polar (módulo∠ángulo).
+
+## Sección 12.2
+
+| Problema | Respuesta | Método |
+|---|---|---|
+| 12.1 | a) Van = 230.9∠−30.00° V; a) Vbn = 230.9∠−150.00° V; a) Vcn = 230.9∠90.00° V; b) Van = 230.9∠30.00° V; b) Vbn = 230.9∠150.00° V; b) Vcn = 230.9∠−90.00° V | Valores rms. \|Vp\| = 400/√3; en abc Vab adelanta 30° a Van, en acb la atrasa 30°. *Nota: Se toma Vab = 400∠0° V como referencia.* |
+| 12.2 | secuencia = acb; Vbn = 160∠150.00° V | Vcn atrasa 120° a Van, así que después de a pasa por su máximo c: secuencia acb; Vbn = Van∠+120°. |
+| 12.3 | secuencia = abc; Van = 208∠−110.00° V | Vcn atrasa 120° a Vbn: secuencia abc; Van adelanta 120° a Vbn. |
+| 12.4 | Ia = 2.887∠−30.00° A; Ib = 2.887∠−150.00° A; Ic = 2.887∠90.00° A | Valores rms. Equivalente por fase: Ia = (200/√3)/(40∠30°). *Nota: Se toma Van como referencia (Van = 115.5∠0° V); con otra referencia todos los ángulos se desplazan lo mismo.* |
+| 12.5 | vAB(t) = $259.8\cos(\omega t + 62^\circ)$ V; vBC(t) = $259.8\cos(\omega t - 58^\circ)$ V; vCA(t) = $259.8\cos(\omega t - 178^\circ)$ V | Fasores de pico: VAB = VAN − VBN = 150√3∠62°; amplitudes de pico de 259.8 V. |
+
+## Sección 12.3
+
+| Problema | Respuesta | Método |
+|---|---|---|
+| 12.6 | Ia = 19.68∠−26.57° A; Ib = 19.68∠−146.57° A; Ic = 19.68∠93.43° A; Vab = 381.1∠30.00° V; Vbc = 381.1∠−90.00° V; Vca = 381.1∠150.00° V; VAN = 220 V; VBN = 220∠−120.00° V; VCN = 220∠120.00° V | Valores rms. Equivalente por fase: Ia = 220/(10 + j5); Vab = √3·220∠30°; VAN = Ia·Z. |
+| 12.7 | Ia = 44∠53.13° A; Ib = 44∠−66.87° A; Ic = 44∠173.13° A | Valores rms. Equivalente por fase: Ia = 440/(6 − j8) = 44∠53.13° A. |
+| 12.8 | Ia = 5.396∠−35.11° A; Ib = 5.396∠−155.11° A; Ic = 5.396∠84.89° A; VAN = 92.84∠19.35° V; VBN = 92.84∠−100.65° V; VCN = 92.84∠139.35° V | Valores rms. Equivalente por fase con la línea en serie: Ia = 100∠20°/(10.6 + j15.2). |
+| 12.9 | Ia = 4.8∠−36.87° A; Ib = 4.8∠−156.87° A; Ic = 4.8∠83.13° A; In = 0 A | Valores rms. Equivalente por fase: Ia = 120/(20 + j15) = 4.8∠−36.87° A; In = Ia + Ib + Ic = 0. |
+| 12.10 | Ia = 7.641∠20.32° A; Ib = 10∠−120.00° A; Ic = 16.92∠97.38° A; In = 10.78∠90.05° A | Valores rms. Con neutro ideal cada fase es independiente: Ia = 220/(27 − j10), Ib = 220∠−120°/22, Ic = 220∠120°/(12 + j5); In = Ia + Ib + Ic, de N a n por el neutro. |
+
+## Sección 12.4
+
+| Problema | Respuesta | Método |
+|---|---|---|
+| 12.11 | VL = 207.8 V; IL = 99.85 A; Vab = 207.8∠30.00° V; IAB = 57.65∠86.31° A; Ia = 99.85∠56.31° A | Valores rms. Vab = √3·120∠30°, IAB = Vab/Zp, Ia = √3·IAB∠−30°. |
+| 12.12 | Ia = 5.5∠−45.00° A; Ib = 5.5∠−165.00° A; Ic = 5.5∠75.00° A | Valores rms. Delta a estrella: ZΔ/3 = 20∠45° Ω; Ia = 110/(20∠45°) = 5.5∠−45° A. |
+| 12.13 | IL = 20.43 A; Ia = 20.43∠21.80° A; P = 3755 W | Valores rms. Equivalente por fase: Ia = 110/(5 − j2); P = 3·\|Ia\|²·Re(ZΔ/3). |
+| 12.14 | Ia = 17.65∠−28.07° A; Ib = 17.65∠−148.07° A; Ic = 17.65∠91.93° A; literal: Ia = 12.45∠−84.85° A; literal: Ib = 33.44∠−55.62° A; literal: Ic = 44.72∠116.57° A | Valores rms. Equivalente por fase: Ia = 100/(5 + j2.667); la lectura literal, por nodos. *Nota: La figura tiene dos defectos de dibujo: la fuente de 100∠−120° V tiene el + hacia n (literalmente Vbn = 100∠60°) y la línea b cruza sin puente el conductor que sube de la línea c al vértice C, lo que por la convención del libro sería una unión (b quedaría unida a C y su 1 + j2 Ω entre C y B). Se informan las corrientes del circuito Y-Δ balanceado que pide la sección y, como literal, las de la figura tal como está impresa.* |
+| 12.15 | IL = 13.66 A; Ia = 13.66∠6.78° A | Valores rms. Equivalente por fase: (8 − j10) ∥ (12 + j5) en serie con 1 + j1 Ω. *Nota: Ia toma Van como referencia (0°).* |
+| 12.16 | a) Ia = 17.32 A; a) Ib = 17.32∠−120.00° A; a) Ic = 17.32∠120.00° A; b) Z = 11∠−30.00° Ω | Valores rms. ICA = −IAC = 10∠150°, IAB = 10∠30°; cada corriente de línea es √3 veces la de fase, atrasada 30°. |
+| 12.17 | IAB = 5.774∠5.00° A; IBC = 5.774∠−115.00° A; ICA = 5.774∠125.00° A | Valores rms. IAB = Ia∠30°/√3 = 5.774∠5° A, en secuencia abc. |
+| 12.18 | IAB = 46.19∠53.13° A; IBC = 46.19∠−66.87° A; ICA = 46.19∠173.13° A | Valores rms. VAB = 692.8∠90° V sobre 15∠36.87° Ω. |
+
+## Sección 12.5
+
+| Problema | Respuesta | Método |
+|---|---|---|
+| 12.19 | IAB = 5.471∠−18.43° A; IBC = 5.471∠−138.43° A; ICA = 5.471∠101.57° A; Ia = 9.476∠−48.43° A; Ib = 9.476∠−168.43° A; Ic = 9.476∠71.57° A | Valores rms. IAB = 173/(30 + j10); Ia = √3·IAB∠−30°. |
+| 12.20 | IAB = 14∠−36.87° A; IBC = 14∠−156.87° A; ICA = 14∠83.13° A; Ia = 24.25∠−66.87° A; Ib = 24.25∠173.13° A; Ic = 24.25∠53.13° A | Valores rms. IAB = 210/(12 + j9); Ia = IAB − ICA = √3·IAB∠−30°. |
+| 12.21 | a) IAC = 17.96∠−98.66° A; b) Ib = 31.11∠171.34° A | Valores rms. VAC = 230∠−60° V; IAC = VAC/(10 + j8); Ib = √3·IBC∠−30°. |
+| 12.22 | Ia = 15.54∠−28.40° A; Ib = 15.54∠−148.40° A; Ic = 15.54∠91.60° A | Valores rms. Equivalente por fase: Van = 208∠−30°/√3; Z = 2 + (4 − j5) ∥ (4 + j6) Ω. *Nota: El enunciado no da ZY y llama ZL = 2 Ω a la impedancia que la figura rotula Zl, la de línea. Se supone ZY = 4 + j6 Ω, un dato que falta y está por confirmar; sin la estrella (sólo la delta) Ia valdría 15.38 A.* |
+| 12.23 | a) IL = 13.99 A; b) W1 (línea A) = 0 W; b) W2 (línea C) = 2448 W; b) P = 2448 W | Valores rms. W1 = VL·IL·cos(θ + 30°) = 0 porque θ = 60°; W2 = VL·IL·cos(θ − 30°). |
+| 12.24 | Ia = 11.24∠−30.98° A; Ib = 11.24∠−150.98° A; Ic = 11.24∠89.02° A; IAB = 6.489∠−0.98° A; IBC = 6.489∠−120.98° A; ICA = 6.489∠119.02° A | Valores rms. Equivalente por fase: Ia = 240.2/(1 + j1 + 20∠30°); IAB = Ia∠30°/√3. *Nota: Las corrientes de fase de la fuente en delta son iguales a las de la carga, por simetría.* |
+
+## Sección 12.6
+
+| Problema | Respuesta | Método |
+|---|---|---|
+| 12.25 | Ia = 17.74∠4.78° A; Ib = 17.74∠−115.22° A; Ic = 17.74∠124.78° A | Valores rms. Estrella equivalente de la fuente y equivalente por fase con Z = 13 − j6 Ω. |
+| 12.26 | IaA = 2.55∠2.01° A; IbB = 2.55∠−117.99° A; IcC = 2.55∠122.01° A | Valores rms. Van = 72.17∠−30° V sobre 28.30∠−32.01° Ω. |
+| 12.27 | VL carga = 159 V; VAB = 159∠1.68° V | Valores rms. Divisor de tensión por fase: \|VAN\| = 120.1·\|6 + j4\|/\|8 + j5\|; VL = √3·\|VAN\|. |
+| 12.28 | Ia = 10.16∠−60.00° A; Ib = −10.16 A; Ic = 10.16∠60.00° A; VAN = 254∠−30.00° V; VBN = 254∠−150.00° V; VCN = 254∠90.00° V | Valores rms. VAN = 254∠−30° V; Ia = VAN/(25∠30°) = 10.16∠−60° A. *Nota: Se toma VAB = 440∠0° V como referencia.* |
+
+## Sección 12.7
+
+| Problema | Respuesta | Método |
+|---|---|---|
+| 12.29 | S carga = 1733∠41.42° VA | Valores rms. Equivalente por fase; la potencia de la carga excluye la de la línea. |
+| 12.30 | P = 1020 W | Valores rms. P = 3·(208/√3)²·cos 45°/30; el neutro no lleva corriente. |
+| 12.31 | a) Zp = 7.68∠36.87° Ω; b) IL = 54.13 A; c) C = 0.0002072 F | Valores rms. Zp = VL²/conj(S) por fase; la corriente mínima se logra con fp unitario. *Nota: El capacitor va en paralelo con cada rama de la delta, a la tensión de línea.* |
+| 12.32 | a) ZY = 1.92∠60.00° Ω; b) Ia = 72.17∠−90.00° A; b) Ib = 72.17∠150.00° A; b) Ic = 72.17∠30.00° A | Valores rms. ZY = Vp²/conj(Sfase) = 1.92∠60° Ω; Ia = 138.6∠−30°/ZY. |
+| 12.33 | IL = 7.692 A; VL = 360.3 V | Valores rms. En estrella la corriente de línea es la de fase: IL = \|S\|/(3·Vp). |
+| 12.34 | IL = 6.732 A; S = 2565∠−57.99° VA | Valores rms. S = 3·\|Ia\|²·Z: la carga es capacitiva (Q < 0). |
+| 12.35 | a) IL = 9.109 A; b) S = 3629∠22.17° VA; c) fp = 0.9261 | Valores rms. Equivalente por fase con las dos cargas en paralelo; fp = P/\|S\| (en atraso). |
+| 12.36 | a) S carga = $1\times 10^{6}$∠41.41° VA; a) S fuente = $1.212\times 10^{6}$∠36.32° VA; b) P línea = $2.268\times 10^{5}$ W; c) VL fuente = 5092 V | Valores rms. Equivalente por fase con Van de la carga como referencia. *Nota: Se toma 4200 V como la tensión de línea en la carga.* |
+| 12.37 | IL = 55.51 A; ZL = 2.163∠−53.13° Ω | Valores rms. Fp en adelanto: el ángulo de la impedancia es negativo (carga capacitiva). |
+| 12.38 | S carga = 1840∠53.13° VA | Valores rms. Equivalente por fase: la impedancia del neutro no interviene porque In = 0. *Nota: La fuente de 110∠240° V es la de −120°: la terna es abc.* |
+| 12.39 | P carga = 431.1 W | Valores rms. Análisis nodal con la estrella equivalente de la fuente; P = Σ\|Ifase\|²·Rfase. |
+| 12.40 | P = 1541 W | Valores rms. Equivalente por fase con la delta pasada a estrella. |
+| 12.41 | IL = 9.021 A | Valores rms. IL = P/(√3·VL·fp). |
+| 12.42 | IL = 8.944 A; VL = 774.6 V | Valores rms. Sólo la parte resistiva absorbe potencia: P = 3·IL²·R. |
+| 12.43 | S cargas = 4523∠−14.68° VA | Valores rms. Equivalente por fase de 12.15; S = 3·\|Ia\|²·Zcargas. |
+| 12.44 | VL fuente = 375.4 V; fp fuente = 0.7344 | Valores rms. Equivalente por fase; fp en atraso (la fuente entrega Q > 0). |
+| 12.45 | IL = 834 A; VL generador = 3363 V | Valores rms. Equivalente por fase con VAN de la carga como referencia. *Nota: Con 834 A la caída en la línea es mayor que la tensión de la carga; el resultado es correcto para los datos, aunque no sería un sistema realista.* |
+| 12.46 | P estrella = 121 W; P delta = 363 W; mayor = delta (3 veces la de la estrella) | Valores rms. P = 3·V²/R con la tensión que ve cada resistencia. |
+| 12.47 | S = $9.367\times 10^{5}$∠3.45° VA; IL = 39.19 A; fp = 0.9982 | Valores rms. Suma de potencias complejas; el fp resulta en atraso (Q > 0). |
+| 12.48 | a) IaA = 24.34∠−12.65° A; a) IbB = 10.81∠−142.62° A; a) IcC = 19.27∠141.90° A; b) S fuente = $1.24\times 10^{4}$∠2.55° VA | Valores rms. Análisis nodal (las impedancias de línea en serie con la delta desbalanceada). |
+| 12.49 | a) P delta = 5808 W; b) P estrella = 1936 W | Valores rms. Potencia de cada rama \|V/Z\|²·R; la delta absorbe el triple. |
+| 12.50 | S2 = 6648∠74.29° VA; Z2 = 8.664∠74.29° Ω | Valores rms. Diferencia de potencias complejas; Z = Vp²/conj(S) por fase. |
+
+## Sección 12.8
+
+| Problema | Respuesta | Método |
+|---|---|---|
+| 12.51 | a) IAB = 24∠−36.87° A; a) IBC = 50.62∠147.65° A; a) ICA = 24∠−120.00° A; b) IaA = 31.85∠11.57° A; b) IbB = 74.57∠146.19° A; b) IcC = 56.9∠−57.28° A | Valores rms. Ley de Ohm en cada rama de la delta y LCK en A, B y C. *Nota: Por las polaridades de la figura, Vbc = 240∠120° V y Vca = 240∠−120° V: la fuente está en secuencia acb.* |
+| 12.52 | Ia = 6∠60.00° A; Ib = 4 A; Ic = 3∠−150.00° A; In = 5.748∠40.02° A | Valores rms. Ia = Van/ZAN, etc.; In = Ia + Ib + Ic, de N a n por el neutro. |
+| 12.53 | a) Ia = 3.417∠−66.36° A; a) Ib = 1.417∠−123.55° A; a) Ic = 4.351∠97.76° A; b) P = 1635 W; b) S = 2009∠35.54° VA; VNn = 155.3∠−118.06° V | Valores rms. Millman para el neutro flotante de la carga; S = Σ\|I\|²·Z. *Nota: La rama de la fase a está dibujada como una bobina rotulada 100 Ω: se toma como una reactancia inductiva j100 Ω.* |
+| 12.54 | Ia = 2.625 A; Ib = 1.941∠−176.31° A; Ic = 2.625∠30.00° A; S = 1182∠48.88° VA | Valores rms. Cada fase con su tensión de fase; S = Σ Vfase·conj(I). |
+| 12.55 | IAB = 9.6∠−90.00° A; IBC = 8∠−150.00° A; ICA = 6∠120.00° A; S = 4503∠46.45° VA | Valores rms. Ley de Ohm en cada rama de la delta. *Nota: Se toma VAB = 240∠0° V como referencia; S no depende de esa elección.* |
+| 12.56 | a) Ia = 132∠30.00° A; a) Ib = 47.22∠143.79° A; a) Ic = 120.9∠−129.06° A; b) P = $2.904\times 10^{4}$ W; c) S fuente = $6.494\times 10^{4}$∠−63.43° VA | Valores rms. Vab = 762.1∠30° V; corrientes de fase por ley de Ohm y de línea por LCK. |
+| 12.57 | Ia = 1.959∠−18.10° A; Ib = 1.466∠−130.55° A; Ic = 1.947∠117.82° A; VNn = 82.35∠−147.37° V | Valores rms. Millman para el neutro flotante; las tres corrientes suman cero. |
+
+## Sección 12.9
+
+| Problema | Respuesta | Método |
+|---|---|---|
+| 12.58 | Ia = 7.641∠20.32° A; Ib = 10∠−120.00° A; Ic = 16.92∠97.38° A; In = 10.78∠90.05° A | Valores rms. Red completa por análisis nodal y simulación .ac de ngspice (en las pruebas); coincide con la solución por fases de 12.10. |
+| 12.59 | VAN = 220.6∠−34.56° V; VBN = 214.1∠−81.49° V; VCN = 49.91∠−50.59° V | Valores rms. ZA = −j13.26 Ω, ZB = 40 Ω, ZC = j3.770 Ω; Millman y simulación .ac a 60 Hz. *Nota: La rama C está dibujada como bobina pero rotulada 10 mF; se toma 10 mH. Si fuera un capacitor de 10 mF, \|VAN\|, \|VBN\| y \|VCN\| valdrían 170.8, 171.5 y 2.486 V.* |
+| 12.60 | Io = 19.53∠−15.17° A | Valores rms. Análisis nodal y simulación .ac de ngspice (en las pruebas). |
+| 12.61 | IaA = 11.14∠36.99° A; VBN = 230.8∠−133.40° V | Valores rms. Equivalente por fase: −j12 ∥ (10 + j15) en serie con 4 + j3 Ω. |
+| 12.62 | Iab = 3.432∠−46.31° A; IbB = 10.39∠−78.40° A | Valores rms. Análisis nodal con la estrella equivalente y simulación .ac de la delta a 60 Hz. *Nota: Iab es la corriente que recorre la fuente Vab de a hacia b; con fuentes ideales sólo queda fijada si las tres fuentes tienen la misma impedancia interna (en la simulación, 1 µΩ cada una).* |
+| 12.63 | IaA = 18.67∠−21.10° A; IAC = 12.38∠−35.95° A | Valores rms. Análisis nodal y simulación .ac de ngspice (en las pruebas). *Nota: La figura rotula Z1 a las impedancias de línea; se leen como Zl = 2 + j1 Ω, el dato del enunciado, y Z1 = 40 + j20 Ω es sólo la rama AB.* |
+| 12.64 | IaA = 6.682∠−38.33° A; IbB = 7.296∠−141.22° A; IcC = 8.725∠87.07° A; IAB = 4.54∠34.18° A; IBC = 2.795∠−133.75° A; ICA = 6.857∠102.51° A | Valores rms. Análisis nodal con la estrella equivalente; la simulación usa la delta de fuentes. |
+| 12.65 | IaA = 11.4∠8.67° A; IbB = 11.4∠−111.33° A; IcC = 11.4∠128.67° A | Valores rms. Equivalente por fase con la fuente y la carga en estrella. |
+
+## Sección 12.10
+
+| Problema | Respuesta | Método |
+|---|---|---|
+| 12.66 | a) Vp = 120.1 V; b) I1 = 2.502 A; b) I2 = 3.002∠−120.00° A; b) I3 = 2.001∠120.00° A; b) In = 0.8667∠90.00° A; c) W1 = 300.4 W; c) W2 = 360.5 W; c) W3 = 240.4 W; d) P = 901.3 W | Valores rms. Ley de Ohm por fase con V1n = 120.1∠0° V (abc); cada lectura es Vp²/R. *Nota: In se cuenta en el sentido de su flecha, hacia la carga: In = −(I1 + I2 + I3).* |
+| 12.67 | a) Wa = $9.767\times 10^{4}$ W; a) Wb = $8.867\times 10^{4}$ W; a) Wc = $8.267\times 10^{4}$ W; b) In = 109∠−23.41° A | Valores rms. Motor: 221 kW repartidos en tres; In = Σ P/Vfase de los focos (fp 1), de la carga a la fuente. |
+| 12.68 | a) \|S\| = 4801 VA; b) fp = 0.9373; c) Ip = 8.4 A; d) Vp = 190.5 V | Valores rms. Relaciones de la conexión en estrella. |
+| 12.69 | IL = 94.31 A; S cargas = $3.398\times 10^{4}$∠32.05° VA; S fuente = $3.961\times 10^{4}$∠−4.81° VA | Valores rms. Suma de potencias complejas; la de la fuente incluye la línea. |
+| 12.70 | P = 800 W; Q = −2771 var; fp = 0.2774; Zp = 23.09∠−73.90° Ω | Valores rms. Método de los dos wattímetros: P = P1 + P2, Q = √3(P2 − P1); Zp = (240/√3)/6∠θ. *Nota: El enunciado da P1 = 1200 Ω; un wattímetro mide potencia, así que se lee 1200 W. Con P1 > P2 la fórmula da θ = −73.90°, una carga capacitiva (fp en adelanto); un motor es inductivo, así que probablemente las lecturas están intercambiadas y la impedancia sería 23.09∠73.90° Ω con fp 0.2774 en atraso. Los datos no son del todo coherentes: P/(√3·VL·IL) = 0.3208, no 0.2774.* |
+| 12.71 | a) W1 = 2591 W; a) W2 = 4808 W; b) \|S\| = 7451 VA; S = 7451∠−6.81° VA | Valores rms. Ley de Ohm en la delta, LCK en los vértices; W1 + W2 = P total aunque la carga esté desbalanceada. |
+| 12.72 | W1 = $1.86\times 10^{4}$ W; W2 = 1336 W; P = $1.994\times 10^{4}$ W | Valores rms. θ = −56.31° (capacitiva): W1 = VL·IL·cos(θ + 30°), W2 = VL·IL·cos(θ − 30°). *Nota: W1 tiene la bobina de corriente en la línea a y la de tensión entre a y b; W2, la de corriente en c y la de tensión entre c y b.* |
+| 12.73 | W1 = 2360 W; W2 = −632.5 W; P = 1728 W | Valores rms. Las tres tensiones de línea valen 240 V (la delta está balanceada); corrientes de línea por LCK. *Nota: El conductor de las bobinas de tensión cruza sin puente la línea común: por la convención del libro es una unión, y cada bobina queda entre su línea y la común.* |
+| 12.74 | W1 = 205.2 W; W2 = 371.7 W; P = 576.9 W | Valores rms. Millman para el centro de la estrella; las lecturas suman 3·Vp²·R/\|Z\|². *Nota: Como en 12.73, el cruce sin puente une las bobinas de tensión a la línea común.* |
+| 12.75 | a) I = 0.02 A; b) I = 0.2 A | I = V/R; la de b) es un valor rms. |
+| 12.76 | pérdidas (120 V)/(240 V) = 4 | I = P/V, así que I²R = P²R/V²: a la mitad de tensión, el doble de corriente y cuatro veces las pérdidas. *Nota: Se supone la misma resistencia R del cableado y del aparato en los dos casos.* |
+
+## Mayor extensión
+
+| Problema | Respuesta | Método |
+|---|---|---|
+| 12.77 | P generador = 3060 W; pérdidas generador = 320 W | Balance de potencia activa: 3060 W = 2500 W + 240 W + pérdidas. |
+| 12.78 | Qc por fase = 4948 var; C = 0.0002034 F | Valores rms. Corrección del fp por fase, con el capacitor a Vp = 254 V. |
+| 12.79 | Ia = 17.15∠−19.65° A; Ib = 17.15∠−139.65° A; Ic = 17.15∠100.35° A; VAN = 223∠2.97° V; VBN = 223∠−117.03° V; VCN = 223∠122.97° V | Valores rms. Equivalente por fase. |
+| 12.80 | S2 = $2.562\times 10^{4}$∠63.57° VA; \|S2\| = $2.562\times 10^{4}$ VA; fp2 = 0.4451 | Valores rms. Diferencia de potencias complejas; fp2 en atraso (Q2 > 0). |
+| 12.81 | S cargas = $4.512\times 10^{5}$∠21.45° VA; VL fuente = 516 V | Valores rms. Equivalente por fase con VAN de las cargas como referencia. |
+| 12.82 | VL fuente = 6745 V; S cargas = $1.749\times 10^{6}$∠38.25° VA | Valores rms. Suma de las potencias de las dos cargas y equivalente por fase de la línea. |
+| 12.83 | S = $1.981\times 10^{5}$∠28.41° VA; IL = 238.3 A | Valores rms. La potencia de entrada del motor es la de salida sobre el rendimiento. |
+| 12.84 | Ia = 1.736∠−3.29° A; Ib = 5.825∠−120.98° A; Ic = 7.827∠92.27° A; In = 3.149∠−60.00° A | Valores rms. Superposición de las corrientes de cada carga a partir de su potencia compleja. *Nota: In se cuenta en el sentido de su flecha, hacia las cargas: es la corriente de los focos cambiada de signo.* |
+| 12.85 | R por fase = 2.133 Ω; IL = 64.95 A | Valores rms. Tres resistencias iguales en estrella, 9 kW cada una. *Nota: Es un diseño posible: también sirven varios elementos por fase siempre que cada fase sume la misma resistencia.* |
+| 12.86 | IaA = 4.869∠3.67° A; IbB = 7.149∠166.90° A; InN = 2.856∠−42.55° A | Valores rms. Análisis nodal; las tres corrientes suman cero. |
+| 12.87 | In = 1.449∠−176.60° A; S1 = 1440∠29.62° VA; S2 = 1303∠33.61° VA | Valores rms. Análisis nodal y simulación .ac de ngspice (en las pruebas). *Nota: In va del punto medio de las fuentes hacia las cargas por el neutro.* |

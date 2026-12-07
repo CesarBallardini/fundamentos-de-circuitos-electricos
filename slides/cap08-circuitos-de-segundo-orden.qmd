@@ -1,0 +1,1324 @@
+---
+title: "Capítulo 8: Circuitos de segundo orden"
+subtitle: "Fundamentos de circuitos eléctricos"
+---
+
+## Objetivos
+
+- Obtener $x(0^+)$, $dx(0^+)/dt$ y $x(\infty)$ con dos elementos de almacenamiento.
+- Calcular $\alpha$, $\omega_0$ y las frecuencias naturales de un *RLC* en serie o en paralelo.
+- Reconocer los tres casos de amortiguamiento y escribir la respuesta de cada uno.
+- Resolver cualquier circuito de segundo orden con cuatro pasos, a mano y con ngspice.
+- Estimar corrientes de conexión de bancos, la TTR de un interruptor y un filtro *LC*.
+
+::: {.ref}
+Capítulo 8, secciones 8.1 a 8.12 (pp. 314–357).
+:::
+
+::: {.notes}
+El capítulo 7 trató circuitos con un solo elemento de almacenamiento; ahora hay dos, un capacitor y un inductor o dos del mismo tipo que no se pueden combinar.
+La ecuación pasa a tener una derivada segunda, y la respuesta a una maniobra ya no es siempre una exponencial: puede ser una suma de dos exponenciales o una oscilación que se apaga.
+Dos números deciden la forma: el factor de amortiguamiento alfa, que fijan las resistencias, y la frecuencia natural no amortiguada omega cero, que fijan L y C.
+Al terminar vamos a poder resolver los circuitos *RLC* en serie y en paralelo, con y sin fuente, y cualquier otro circuito de segundo orden.
+En la red de potencia estas oscilaciones aparecen en casi todas las maniobras: la conexión de bancos de capacitores, la tensión que aparece entre los contactos de un interruptor al cortar una falla y los filtros de los convertidores.
+Los cuatro ejemplos originales calculan justamente esos casos.
+:::
+
+# 8.1 Introducción
+
+::: {.notes}
+Una sección corta: qué hace que un circuito sea de segundo orden, los cuatro tipos que muestra el libro y el recorrido del capítulo, que repite el del capítulo 7 con un paso previo para obtener la derivada inicial.
+:::
+
+## Dos elementos de almacenamiento
+
+:::: {.columns}
+::: {.column width="28%"}
+![](img/cap08/fig-8-01.png){fig-alt="Figura 8.1: cuatro circuitos de segundo orden. a) fuente vs con R, L y C en serie; b) fuente de corriente is con R, C y L en paralelo; c) fuente vs con R1, L1 en derivación, R2 y L2; d) fuente de corriente is con C1, R en serie y C2." style="max-height: 64vh;"}
+:::
+::: {.column width="72%"}
+- Segundo orden: al eliminar variables queda una derivada segunda.
+- Hacen falta dos elementos de almacenamiento que no se combinen en uno.
+- a\) *RLC* en serie; b) *RLC* en paralelo.
+- c\) y d): dos inductores o dos capacitores separados por un resistor.
+- Para oscilar hace falta un $L$ y un $C$, o un elemento activo.
+:::
+::::
+
+::: {.ref}
+Sección 8.1, figura 8.1, p. 314.
+:::
+
+::: {.notes}
+«Un circuito de segundo orden se caracteriza por una ecuación diferencial de segundo orden.» — p. 314.
+El requisito es tener dos elementos de almacenamiento que no se puedan reducir a uno equivalente.
+Los casos c y d de la figura muestran que no hace falta que sean de tipos distintos: el resistor del medio impide combinar los dos inductores o los dos capacitores.
+Lo que sí cambia es lo que la respuesta puede hacer: con un solo tipo de elemento pasivo la energía no tiene con quién intercambiarse, y la respuesta no oscila.
+El recorrido del capítulo es el del capítulo 7: primero cómo obtener los valores iniciales y finales, después el *RLC* en serie y en paralelo sin fuente, luego con una fuente de cd, el método general, los amplificadores operacionales, la simulación y la dualidad.
+Todas las fuentes son de cd; las senoidales llegan en el capítulo 9, y los circuitos resonantes y los filtros, en el 14.
+:::
+
+# 8.2 Determinación de valores iniciales y finales
+
+::: {.notes}
+Una ecuación de segundo orden tiene dos constantes de integración, así que hace falta, además del valor inicial, la derivada inicial.
+Vemos cómo obtenerla de la corriente del capacitor y la tensión del inductor, con el ejemplo 8.2 del libro.
+:::
+
+## Tres datos antes de resolver
+
+$$
+\begin{aligned}
+v(0^+) &= v(0^-), & i(0^+) &= i(0^-) \\[4pt]
+\frac{dv(0^+)}{dt} &= \frac{i_C(0^+)}{C}, & \frac{di(0^+)}{dt} &= \frac{v_L(0^+)}{L}
+\end{aligned}
+$$
+
+- Datos: $x(0^+)$, $dx(0^+)/dt$ y $x(\infty)$.
+- En $0^+$: $C$ es una fuente de tensión $v(0^+)$ y $L$, una de corriente $i(0^+)$.
+- En régimen de cd: $C$ abierto, $L$ en cortocircuito.
+
+::: {.ref}
+Sección 8.2, ecuaciones (8.1a) y (8.1b), ejemplo 8.1, pp. 314–316.
+:::
+
+::: {.notes}
+La tensión del capacitor y la corriente del inductor no pueden saltar; las demás variables sí, y hay que calcularlas en cero más con el circuito posterior a la maniobra.
+Las derivadas iniciales salen de las propias ecuaciones de los elementos, así que el problema se reduce a hallar la corriente del capacitor y la tensión del inductor en cero más.
+Para eso se dibuja el circuito en cero más con el capacitor reemplazado por una fuente de tensión y el inductor por una de corriente, y se lo resuelve como un circuito resistivo.
+Conviene mirar con cuidado la polaridad de v y el sentido de i: casi todos los errores de signo de la derivada vienen de ahí.
+En el ejemplo 8.1, con el interruptor cerrado, i(0) vale 2 A y v(0) 4 V; al abrir, los 2 A pasan por el capacitor de 0.1 F y dv/dt vale 20 V/s, mientras que la LTK deja cero volts sobre el inductor.
+Al final, el capacitor abierto corta la corriente y queda a 12 V.
+:::
+
+## Ejemplo resuelto 1 (ejemplo 8.2 del libro)
+
+:::: {.columns}
+::: {.column width="50%"}
+![](img/cap08/fig-8-05.png){fig-alt="Figura 8.5: fuente de corriente 3u(t) A hacia arriba; resistor de 2 Ω con tensión vR; resistor de 4 Ω en la rama superior; capacitor de 1/2 F con vC positiva arriba, en serie con una fuente de 20 V con el más arriba; inductor de 0.6 H con iL hacia abajo." width="100%"}
+:::
+::: {.column width="50%"}
+- Antes: la fuente de 3 A vale cero y $L$ pone *b* a tierra.
+- $i_L(0^-) = 0$, $v_R(0^-) = 0$, $v_C(0^-) = -20\,\text{V}$.
+- En $0^+$: $v_b = v_C + 20 = 0$, el nodo *b* sigue a 0 V.
+- $v_R(0^+) = 3\,(2 \parallel 4) = 4\,\text{V}$; el 1 A del resistor de 4 Ω entra al capacitor.
+:::
+::::
+
+::: {.ref}
+Sección 8.2, ejemplo 8.2, figura 8.5, p. 317.
+:::
+
+::: {.notes}
+Se piden las tres variables marcadas, i sub L, v sub C y v sub R, en cero más, sus derivadas y sus valores finales.
+Para t negativo la fuente de corriente vale cero, es decir, es un circuito abierto.
+En régimen de cd el inductor pone el nodo b a tierra: no circula corriente por los resistores, y la tensión del capacitor compensa a la fuente de 20 V, menos 20 V.
+En cero más, la continuidad da i sub L igual a cero y v sub C igual a menos 20 V.
+La tensión del nodo b es la del capacitor más la de la fuente, así que sigue en cero aunque el inductor ya no la fije.
+Los 3 A se reparten entonces entre el resistor de 2 Ω y el de 4 Ω, que termina en cero volts: v sub R salta de 0 a 4 V.
+El ampere que llega a b no puede ir al inductor, que todavía lleva cero, y entra entero al capacitor.
+:::
+
+## Ejemplo resuelto 1: derivadas y valores finales
+
+$$
+\frac{di_L(0^+)}{dt} = \frac{v_b(0^+)}{0.6} = 0,
+\qquad
+\frac{dv_C(0^+)}{dt} = \frac{1\,\text{A}}{1/2\,\text{F}} = 2\,\text{V/s}
+$$
+
+- LCK en *a*: $v_R = 4 + v_b/3$, así que $dv_R(0^+)/dt = \tfrac{1}{3} \cdot 2 = \tfrac{2}{3}\,\text{V/s}$.
+- Final: $i_L(\infty) = 1\,\text{A}$, $v_C(\infty) = -20\,\text{V}$, $v_R(\infty) = 4\,\text{V}$.
+- $v_R$ empieza y termina en 4 V, pero sale con pendiente: no está quieta.
+
+::: {.ref}
+Sección 8.2, ejemplo 8.2, figuras 8.6 y 8.7, pp. 317–319.
+:::
+
+::: {.notes}
+La derivada de la corriente del inductor es su tensión, la del nodo b, dividida por L: cero.
+La del capacitor es su corriente, 1 A, dividida por medio farad: 2 V/s.
+Para v sub R conviene escribir la LCK del nodo a con v sub b cualquiera; sale v sub R igual a 4 más v sub b tercios, y como la fuente de 20 V es constante, la pendiente de v sub R es un tercio de la de v sub C.
+El libro llega al mismo valor resolviendo un sistema de dos ecuaciones derivadas.
+Al final el inductor vuelve a cortocircuitar el nodo b y el divisor de corriente le da 1 A.
+Una simulación en ngspice confirma las tres pendientes, y muestra que el circuito es subamortiguado: v sub R arranca en 4 V, se aleja y vuelve oscilando.
+Errata del libro: ejemplo 8.2, p. 319, dice «vR = 5iR» y obtiene diR/dt = 2/15 A/s; debe decir vR = 2iR y 1/3 A/s, porque vR es la tensión del resistor de 2 Ω.
+:::
+
+# 8.3 Circuito RLC en serie sin fuente
+
+::: {.notes}
+El primer circuito completo: un resistor, un inductor y un capacitor en un solo lazo, con energía inicial.
+Aparecen la ecuación característica, los parámetros alfa y omega cero y los tres casos de amortiguamiento, con el ejemplo 8.4 del libro y la conexión de un banco junto a otro en servicio.
+:::
+
+## La ecuación del lazo
+
+:::: {.columns}
+::: {.column width="35%"}
+![](img/cap08/fig-8-08.png){fig-alt="Figura 8.8: lazo único con R y L en la rama superior y C a la derecha; la corriente I0 del inductor va hacia la derecha, la corriente de lazo i gira en sentido horario y V0 tiene el más arriba del capacitor." width="100%"}
+:::
+::: {.column width="65%"}
+$$
+\frac{d^2 i}{dt^2} + \frac{R}{L}\,\frac{di}{dt} + \frac{i}{LC} = 0
+$$
+
+$$
+i(0) = I_0,
+\qquad
+\frac{di(0)}{dt} = -\frac{1}{L}\,(RI_0 + V_0)
+$$
+
+- Se busca $i$, la corriente del inductor, que no salta.
+- La segunda condición sale de la LTK en $t = 0$.
+:::
+::::
+
+::: {.ref}
+Sección 8.3, ecuaciones (8.2) a (8.5), figura 8.8, pp. 319–320.
+:::
+
+::: {.notes}
+El capacitor arranca cargado a V sub cero y el inductor lleva I sub cero.
+La LTK del lazo suma la caída en el resistor, la del inductor y la del capacitor, que es la integral de la corriente dividida por C.
+Derivando una vez desaparece la integral, y dividiendo por L queda la ecuación de segundo orden, lineal y homogénea.
+Hacen falta dos condiciones: la corriente inicial, que es la del inductor, y su derivada, que sale de evaluar la LTK en t igual a cero, donde la integral vale V sub cero.
+Cuidado con las polaridades: la fórmula de la derivada supone el V sub cero de la figura, con el más del capacitor del lado hacia el que va la corriente.
+Si el capacitor está cargado al revés respecto de la corriente elegida, V sub cero cambia de signo.
+Es más seguro escribir cada vez la LTK en cero más que memorizar la fórmula.
+:::
+
+## La ecuación característica
+
+$$
+s^2 + \frac{R}{L}\,s + \frac{1}{LC} = 0
+\quad\Longleftrightarrow\quad
+s^2 + 2\alpha s + \omega_0^2 = 0
+$$
+
+$$
+s_{1,2} = -\alpha \pm \sqrt{\alpha^2 - \omega_0^2},
+\qquad
+\alpha = \frac{R}{2L},
+\qquad
+\omega_0 = \frac{1}{\sqrt{LC}}
+$$
+
+- $s_1$, $s_2$: frecuencias naturales (Np/s); $\omega_0$: frecuencia natural no amortiguada (rad/s).
+- $\alpha$: factor de amortiguamiento (Np/s); $\zeta = \alpha/\omega_0$: razón de amortiguamiento.
+
+::: {.ref}
+Sección 8.3, ecuaciones (8.6) a (8.11) y (8.8a), pp. 320–321.
+:::
+
+::: {.notes}
+Como en el capítulo 7, se prueba una solución exponencial, A e a la st.
+Cada derivada multiplica por s, la exponencial no se anula y A igual a cero es la solución trivial, así que tiene que anularse el polinomio: es la ecuación característica.
+Sus dos raíces, las frecuencias naturales, deciden cómo es la respuesta.
+Conviene memorizar la forma con alfa y omega cero: el coeficiente de s es dos alfa y el término independiente es omega cero al cuadrado, cualquiera sea el circuito.
+Alfa también se llama frecuencia neperiana; el neper, como el radián, es adimensional, y el nombre sólo recuerda que la cantidad está en un exponente real.
+A omega cero el libro también la llama frecuencia resonante.
+La razón de amortiguamiento zeta compara las dos: menor que uno, la respuesta oscila; mayor que uno, no.
+:::
+
+## Tres casos
+
+| Caso | Condición | Raíces | Respuesta $i(t)$ |
+|:---------------|:-----------------|:-----------------------|:-----------------------------------------|
+| Sobreamortiguado | $\alpha > \omega_0$ | reales y negativas | $A_1e^{s_1t} + A_2e^{s_2t}$ |
+| Críticamente amortiguado | $\alpha = \omega_0$ | dobles, $s = -\alpha$ | $(A_2 + A_1t)\,e^{-\alpha t}$ |
+| Subamortiguado | $\alpha < \omega_0$ | $-\alpha \pm j\omega_d$ | $e^{-\alpha t}(B_1\cos\omega_d t + B_2\,\text{sen}\,\omega_d t)$ |
+
+- $\omega_d = \sqrt{\omega_0^2 - \alpha^2}$: frecuencia natural amortiguada.
+- Las constantes salen de evaluar la forma y su derivada en $t = 0$.
+
+::: {.ref}
+Sección 8.3, ecuaciones (8.12) a (8.26), figura 8.9, pp. 321–323.
+:::
+
+::: {.notes}
+Cada raíz da una solución, y como la ecuación es lineal, su suma también lo es: es la solución general, con las dos constantes que fijan las condiciones iniciales.
+Si las raíces son reales y distintas, la respuesta es una suma de dos exponenciales decrecientes; la raíz más cercana a cero es la lenta y domina al final.
+Si son iguales, queda una sola constante y falta una solución: agrupando la ecuación se llega a una de primer orden, y la segunda solución resulta ser t por la exponencial.
+Si son complejas, las identidades de Euler convierten las dos exponenciales en un coseno y un seno de frecuencia omega d dentro de una envolvente e a la menos alfa t.
+Para imponer las condiciones, en el caso subamortiguado sale directamente B1 igual a i(0) y menos alfa B1 más omega d B2 igual a la derivada inicial.
+Conocida i, el resto sale de ella: v sub R es R i y v sub L es L di/dt.
+:::
+
+## Qué dicen los tres casos
+
+- El resistor apaga la respuesta; con $R = 0$, oscila sin fin a $\omega_0$.
+- La oscilación es energía que va y viene entre $C$ y $L$.
+- El crítico llega antes sin oscilar; el sobreamortiguado es el más lento.
+- En serie, más $R$ significa más amortiguamiento.
+- 8.3: con 40 Ω, 4 H y 1/4 F, $s_1 = -0.101$ y $s_2 = -9.899$.
+
+::: {.ref}
+Sección 8.3, figura 8.9, ejemplo 8.3, pp. 322–324.
+:::
+
+::: {.notes}
+El resistor convierte en calor, ciclo a ciclo, la energía inicial; sin él, el circuito *LC* oscila para siempre, algo que en la práctica sólo consigue un oscilador activo.
+El capacitor se descarga cargando el campo magnético del inductor, que luego recarga el capacitor con la polaridad opuesta: el libro llama resonancia a ese vaivén que se apaga.
+«Si se desea la respuesta que aproxime con más rapidez el valor final sin oscilación o resonancia, el circuito críticamente amortiguado es la opción correcta.» — p. 324.
+A ojo, una respuesta crítica y una levemente sobreamortiguada son casi iguales.
+En el ejemplo 8.3, alfa vale 5 y omega cero 1: es sobreamortiguado.
+La parte lenta tiene una constante de tiempo de unos 10 segundos, aunque L sobre R sea 0.1 s: demasiado amortiguamiento hace la respuesta lenta, no rápida.
+En el circuito en paralelo, como vamos a ver, el efecto de R es el opuesto.
+:::
+
+## Ejemplo resuelto 2 (ejemplo 8.4 del libro)
+
+:::: {.columns}
+::: {.column width="48%"}
+![](img/cap08/fig-8-10.png){fig-alt="Figura 8.10: fuente de 10 V, resistor de 4 Ω e interruptor que se abre en t = 0; después, en paralelo, el capacitor de 0.02 F (v positiva arriba) en serie con 3 Ω, y el resistor de 6 Ω en serie con el inductor de 0.5 H; la corriente i va hacia la derecha por la rama superior." width="100%"}
+:::
+::: {.column width="52%"}
+- En régimen hasta $t = 0$, cuando se abre el interruptor; se pide $i(t)$.
+- $C$ abierto: $i(0) = 10/(4 + 6) = 1\,\text{A}$ y $v(0) = 6\,\text{V}$.
+- Después queda un lazo: $R = 3 + 6 = 9\,\Omega$, 0.5 H y 0.02 F.
+- LTK en $0^+$: $0.5\,di/dt = 6 - 9$, $di(0^+)/dt = -6\,\text{A/s}$.
+:::
+::::
+
+::: {.ref}
+Sección 8.3, ejemplo 8.4, figuras 8.10 y 8.11, pp. 324–325.
+:::
+
+::: {.notes}
+Antes de abrir, el capacitor está abierto y la rama de 3 Ω no lleva corriente; el inductor es un cortocircuito, y toda la corriente de la fuente, 1 A, pasa por los 6 Ω y el inductor.
+La tensión del capacitor es la de la rama del inductor, 6 V, porque el resistor de 3 Ω no tiene caída.
+Al abrir, la fuente y su resistor de 4 Ω quedan afuera, y lo que queda es un solo lazo: el capacitor, los dos resistores en serie y el inductor.
+La corriente i sale por el borne positivo del capacitor, así que el capacitor la impulsa.
+En vez de usar la fórmula de la derivada con su signo, conviene escribir la LTK en cero más: L por di/dt es la tensión del capacitor menos la caída en los 9 Ω, 6 menos 9, menos 3 V.
+La corriente arranca en 1 A y empieza a bajar a razón de 6 A/s.
+Errata del libro: ejemplo 8.4, p. 324, dice que el inductor actúa «como circuito derivado»; debe decir como cortocircuito, porque en régimen de cd su tensión es nula, como dibuja la figura 8.11a).
+:::
+
+## Ejemplo resuelto 2: solución
+
+$$
+\alpha = \frac{9}{2 \cdot 0.5} = 9\,\text{s}^{-1},
+\qquad
+\omega_0 = \frac{1}{\sqrt{0.5 \cdot 0.02}} = 10\,\text{rad/s},
+\qquad
+\omega_d = 4.359\,\text{rad/s}
+$$
+
+$$
+i(t) = e^{-9t}\left(\cos 4.359t + 0.6882\,\text{sen}\,4.359t\right)\,\text{A},
+\qquad t > 0
+$$
+
+- $B_1 = i(0) = 1$; $-9B_1 + 4.359B_2 = -6$, así que $B_2 = 0.6882$.
+- Energía inicial $0.25 + 0.36 = 0.61\,\text{J}$: la que disipan los 9 Ω.
+
+::: {.ref}
+Sección 8.3, ejemplo 8.4, figura 8.12, pp. 325–326.
+:::
+
+::: {.notes}
+Como alfa es menor que omega cero, la respuesta es subamortiguada, con la forma del seno y el coseno dentro de la envolvente e a la menos 9 t.
+La primera condición da B1 igual a 1; la de la derivada, menos alfa B1 más omega d B2 igual a menos 6, da B2.
+Una buena verificación es la energía: al abrir, el inductor guarda 0.25 J y el capacitor 0.36 J, y la integral de 9 i al cuadrado entre cero e infinito da exactamente 0.61 J.
+Un análisis transitorio en ngspice, con las condiciones iniciales cargadas en los elementos, da 0.4867 A a los 0.1 s, el valor de la fórmula.
+La razón de amortiguamiento es 0.9: subamortiguado, pero por poco.
+La corriente cruza por cero a los 0.499 s, cuando la envolvente ya vale 0.011, y su valor más negativo es de apenas menos 2.3 mA: que una respuesta sea subamortiguada no significa que la oscilación se vea.
+:::
+
+## Ejemplo resuelto 3 (original): bancos *back-to-back*
+
+- Dos bancos de 6 Mvar en una barra de 13.2 kV, 50 Hz; el 1 está en servicio.
+- El 2, descargado, entra en el pico, $V_m = 10.778\,\text{kV}$; el lazo tiene 20 µH y 0.05 Ω.
+- Por fase, $C = 109.61\,\mu\text{F}$; la red casi no interviene: *RLC* en serie sin fuente.
+
+$$
+C_{\text{eq}} = \frac{C}{2} = 54.81\,\mu\text{F},
+\qquad
+i(0) = 0,
+\qquad
+\frac{di(0^+)}{dt} = \frac{V_m}{L} = 539\,\text{A/µs}
+$$
+
+::: {.ref}
+Aplica la sección 8.3, ecuaciones (8.5) y (8.10).
+:::
+
+::: {.notes}
+Es un ejemplo propio, con valores supuestos.
+Conectar un banco de capacitores al lado de otro que ya está en servicio se llama conexión back-to-back, y el peor instante es el pico de la tensión de fase.
+Cada banco, de 6 Mvar trifásicos en estrella a tierra, tiene 109.61 microfarads por fase y una corriente nominal de 262 A eficaces, 371 A de pico.
+Durante el primer milisegundo la red no alcanza a intervenir: su inductancia, 2.2 mH, es cien veces la del lazo entre los bancos.
+Queda un lazo sin fuente con el banco 1 cargado a V sub m, la inductancia y la resistencia del lazo y el banco 2 descargado; los dos capacitores en serie equivalen a la mitad de C, cargado a la diferencia de tensiones.
+La corriente del lazo arranca en cero, porque es la de un inductor, y toda la tensión queda sobre la inductancia: crece a más de 500 A por microsegundo.
+:::
+
+## Ejemplo resuelto 3: la corriente de conexión
+
+$$
+\alpha = 1250\,\text{s}^{-1},
+\qquad
+\omega_0 = 30\,205\,\text{rad/s}\ (4807\,\text{Hz}),
+\qquad
+\zeta = 0.041
+$$
+
+$$
+i(t) = \frac{V_m}{\omega_d L}\,e^{-\alpha t}\,\text{sen}\,\omega_d t,
+\qquad
+I_{\text{pico}} \le \frac{V_m}{Z_0},
+\qquad
+Z_0 = \sqrt{\frac{L}{C_{\text{eq}}}} = 0.604\,\Omega
+$$
+
+- Cota de 17.84 kA; el máximo exacto es 16.75 kA a los 50.7 µs.
+- Es 45 veces el pico nominal (371 A), a casi 5 kHz.
+
+::: {.ref}
+Aplica la sección 8.3, ecuaciones (8.11) y (8.26).
+:::
+
+::: {.notes}
+Con 20 microhenrys y 54.81 microfarads, alfa vale 1250 y omega cero más de 30 mil radianes por segundo: muy subamortiguado.
+Como la corriente arranca en cero, B1 es cero, y la derivada inicial da B2: la corriente es un seno amortiguado.
+Omega d por L es casi omega cero por L, que es la raíz de L sobre C; esa magnitud, en ohms, es la impedancia característica del lazo, y el cociente entre la tensión disponible y ella acota el pico.
+El máximo exacto, un poco menor por la caída de la envolvente, llega a un cuarto de período.
+Una corriente de casi 17 kA a 5 kHz es la que tiene que cerrar el interruptor del banco 2: su pico y su frecuencia son dos de los valores que se especifican al comprarlo.
+Una simulación en ngspice con la red completa da 17.16 kA, un 2.5 % más, porque el banco 1 en servicio eleva su barra a 1.0246 veces V sub m.
+:::
+
+## Ejemplo resuelto 3: energía y reactor
+
+- La carga se conserva: los dos bancos terminan a $V_m/2 = 5.389\,\text{kV}$.
+- Energía: 6366 J al principio y 3183 J al final; se disipa la mitad.
+- La mitad, cualquiera sea $R$: la resistencia sólo fija la duración (3.7 ms).
+- c\) Para 6 kA: $Z_0 \ge 1.796\,\Omega$, $L \ge 176.8\,\mu\text{H}$, reactor de 157 µH.
+- Con el reactor, la frecuencia baja a 1.62 kHz.
+
+::: {.ref}
+Aplica la sección 8.3; el reparto de la energía es el de la carga de un capacitor (capítulo 7).
+:::
+
+::: {.notes}
+La carga del banco 1 termina repartida entre los dos, y como son iguales, cada uno queda a la mitad de la tensión.
+La energía final es la mitad de la inicial: la otra mitad se disipa en el lazo.
+El resultado no depende de la resistencia, que sólo decide cuánto tarda; con 0.05 Ω, la amplitud cae al 1 % en 3.7 milisegundos.
+Es el mismo rendimiento del 50 % que tiene cargar un capacitor a través de un resistor, visto en el capítulo 7: al unir dos capacitores a distinta tensión siempre se pierde energía, y si R fuera nula se iría en radiación o en un arco.
+En la red real, la fuente vuelve a cargar los dos bancos a la tensión de la barra en algunos ciclos.
+Para limitar el pico a 6 kA, un valor supuesto para el interruptor, la impedancia característica tiene que crecer a 1.796 Ω: hace falta un reactor limitador de unos 157 microhenrys en serie con cada banco.
+:::
+
+# 8.4 Circuito RLC en paralelo sin fuente
+
+::: {.notes}
+El dual del caso anterior: los tres elementos comparten la tensión.
+La ecuación tiene la misma forma, con otro factor de amortiguamiento, y una tabla compara los dos circuitos.
+Cerramos con el ejemplo 8.5 del libro, que muestra los tres casos con el mismo circuito.
+:::
+
+## La ecuación del nodo
+
+:::: {.columns}
+::: {.column width="38%"}
+![](img/cap08/fig-8-13.png){fig-alt="Figura 8.13: R, L y C en paralelo entre un nodo superior de tensión v y tierra; en cada elemento la corriente baja desde el nodo; I0 es la corriente inicial del inductor y V0 la tensión inicial del capacitor." width="100%"}
+:::
+::: {.column width="62%"}
+$$
+\frac{d^2 v}{dt^2} + \frac{1}{RC}\,\frac{dv}{dt} + \frac{v}{LC} = 0
+$$
+
+$$
+\alpha = \frac{1}{2RC},
+\qquad
+\omega_0 = \frac{1}{\sqrt{LC}}
+$$
+
+- Se busca $v$, la tensión común, que es la del capacitor.
+- $\omega_0$ es la del serie; $\alpha$ baja cuando $R$ crece.
+:::
+::::
+
+::: {.ref}
+Sección 8.4, ecuaciones (8.27) a (8.32), figura 8.13, p. 326.
+:::
+
+::: {.notes}
+Los tres elementos están entre los mismos dos nodos, y con la convención pasiva la corriente de cada uno baja desde el nodo superior.
+Las condiciones iniciales son otra vez la corriente del inductor, I sub cero, y la tensión del capacitor, V sub cero.
+La LCK en el nodo superior suma la corriente del resistor, v sobre R, la del inductor, la integral de v dividida por L, y la del capacitor, C dv/dt.
+Derivando y dividiendo por C queda la ecuación de segundo orden, con la misma forma que la del serie.
+La frecuencia natural no amortiguada no cambia; lo que cambia es alfa, que ahora es inversamente proporcional a R.
+Un resistor grande en paralelo casi no deja pasar corriente y casi no amortigua: en el límite, con R infinito, es un *LC* sin pérdidas.
+:::
+
+## Formas de la respuesta y derivada inicial
+
+$$
+v(t) =
+\begin{cases}
+A_1 e^{s_1 t} + A_2 e^{s_2 t} & \alpha > \omega_0 \\
+(A_1 + A_2 t)\,e^{-\alpha t} & \alpha = \omega_0 \\
+e^{-\alpha t}\left(A_1\cos\omega_d t + A_2\,\text{sen}\,\omega_d t\right) & \alpha < \omega_0
+\end{cases}
+$$
+
+$$
+v(0) = V_0,
+\qquad
+\frac{dv(0)}{dt} = -\frac{V_0 + RI_0}{RC}
+$$
+
+- La derivada es $i_C(0)/C$: el capacitor entrega lo que piden $R$ y $L$.
+- Después: $i_R = v/R$, $i_C = C\,dv/dt$, y la LCK da la de $L$.
+
+::: {.ref}
+Sección 8.4, ecuaciones (8.33) a (8.38), p. 327.
+:::
+
+::: {.notes}
+Las tres formas son las de la sección 8.3, escritas para v, con omega d igual a la raíz de omega cero al cuadrado menos alfa al cuadrado.
+Las condiciones de cada caso también se pueden escribir con los elementos: sobreamortiguado si L es mayor que 4 R al cuadrado C, crítico si es igual, subamortiguado si es menor.
+La derivada inicial sale de evaluar la LCK en t igual a cero: la corriente del capacitor tiene que cubrir la del resistor, V sub cero sobre R, y la del inductor, I sub cero, con el signo cambiado.
+Conocida v, las demás variables salen de ella.
+Errata del libro: sección 8.4, p. 327, dice «la tensión del capacitor es vC = C dv/dt»; debe decir que la corriente del capacitor es iC = C dv/dt, porque en el circuito en paralelo la tensión del capacitor es la propia v y derivándola se obtiene la corriente.
+:::
+
+## Serie frente a paralelo
+
+| | *RLC* en serie | *RLC* en paralelo |
+|:--|:--|:--|
+| Variable que se busca | corriente $i$ del inductor | tensión $v$ del capacitor |
+| Factor de amortiguamiento | $\alpha = R/(2L)$ | $\alpha = 1/(2RC)$ |
+| Frecuencia natural no amortiguada | $\omega_0 = 1/\sqrt{LC}$ | $\omega_0 = 1/\sqrt{LC}$ |
+| Derivada inicial | $-(RI_0 + V_0)/L$ | $-(V_0 + RI_0)/(RC)$ |
+| Sin pérdidas cuando | $R = 0$ | $R \to \infty$ |
+| Más $R$ | más amortiguamiento | menos amortiguamiento |
+
+: {tbl-colwidths="[36,32,32]"}
+
+::: {.ref}
+Secciones 8.3 y 8.4, ecuaciones (8.5), (8.11), (8.32) y (8.38), pp. 320–327.
+:::
+
+::: {.notes}
+La tabla resume lo que conviene llevar de las dos secciones.
+En el serie se busca primero la corriente del lazo, que es la del inductor; en el paralelo, la tensión común, que es la del capacitor: en los dos casos, una variable que no salta.
+Omega cero es la misma en los dos; alfa no.
+En el serie, el resistor está en el camino de la corriente que oscila, y cuanto mayor es, más energía disipa en cada ciclo.
+En el paralelo, el resistor es un camino alternativo para la corriente, y cuanto mayor es, menos corriente toma y menos disipa.
+Las dos columnas son duales, como se verá en la sección 8.10: se pasa de una a la otra intercambiando tensión con corriente, resistencia con conductancia e inductancia con capacitancia.
+Resolver una es resolver la otra.
+:::
+
+## Ejemplos 8.5 y 8.6 del libro
+
+![](img/cap08/grafica-tres-casos.png){fig-alt="Gráfica del ejemplo 8.5: tres paneles con la tensión v entre 0 y 1 s, todas desde 5 V. Con R = 1.923 Ω cae muy rápido y queda apenas negativa; con R = 5 Ω cruza el cero y llega a -0.68 V antes de volver; con R = 6.25 Ω cruza el cero, baja a -0.90 V y oscila levemente hacia cero."}
+
+- 8.5: 1 H, 10 mF, $v(0) = 5\,\text{V}$, $i(0) = 0$; al subir $R$ baja el amortiguamiento.
+
+::: {.ref}
+Sección 8.4, ejemplos 8.5 y 8.6, figuras 8.14 y 8.15, pp. 328–331; gráfica propia.
+:::
+
+::: {.notes}
+En el ejemplo 8.5 omega cero vale 10 y la derivada inicial es menos 5 sobre RC.
+Con 1.923 Ω, alfa vale 26: raíces menos 2 y menos 50, y v igual a menos 0.2083 e a la menos 2t más 5.208 e a la menos 50t.
+Con 5 Ω, alfa es 10, igual a omega cero: v igual a 5 menos 50 t, por e a la menos 10t.
+Con 6.25 Ω, alfa es 8 y las raíces menos 8 más o menos j6: v igual a 5 coseno 6t menos 6.667 seno 6t, por e a la menos 8t.
+En el ejemplo 8.6 la fuente de 40 V deja el inductor de 0.4 H con 0.5 A y el capacitor de 20 microfarads con 25 V; después, el paralelo con 50 Ω arranca con derivada nula, sus raíces son menos 854 y menos 146, y v vale menos 5.18 e a la menos 854t más 30.18 e a la menos 146t; el libro redondea omega cero y obtiene menos 5.156 y 30.16.
+:::
+
+# 8.5 Respuesta escalón de un circuito RLC en serie
+
+::: {.notes}
+Ahora una fuente de cd se conecta de golpe a un *RLC* en serie.
+La respuesta es la transitoria de la sección 8.3 más un valor final, y el caso desde el reposo da la sobretensión de casi el doble que aparece al conectar un banco de capacitores, el cuarto ejemplo resuelto.
+:::
+
+## La ecuación con fuente
+
+:::: {.columns}
+::: {.column width="35%"}
+![](img/cap08/fig-8-18.png){fig-alt="Figura 8.18: fuente Vs, interruptor que se cierra en t = 0, resistor R e inductor L en la rama superior con la corriente i hacia la derecha, y capacitor C con la tensión v positiva arriba." width="100%"}
+:::
+::: {.column width="65%"}
+$$
+\frac{d^2 v}{dt^2} + \frac{R}{L}\,\frac{dv}{dt} + \frac{v}{LC} = \frac{V_s}{LC}
+$$
+
+$$
+v(t) = \underbrace{V_s}_{v_{ss}} + \underbrace{v_t(t)}_{\text{forma de la 8.3}}
+$$
+
+- La fuente no cambia $\alpha$, $\omega_0$ ni las raíces.
+- Constantes con $v(0)$ y $dv(0)/dt = i(0)/C$, en la respuesta completa.
+:::
+::::
+
+::: {.ref}
+Sección 8.5, ecuaciones (8.39) a (8.45), figura 8.18, pp. 331–332.
+:::
+
+::: {.notes}
+Ahora conviene buscar la tensión del capacitor, porque su valor final es evidente.
+La LTK del lazo para t positivo, con i igual a C dv/dt, da la misma ecuación que en la sección 8.3 pero con un segundo miembro constante.
+El primer miembro no cambió, así que la ecuación característica y las raíces no dependen de la fuente.
+La respuesta tiene dos partes: la transitoria, que se extingue y tiene la forma de la respuesta sin fuente según el caso de amortiguamiento, y la de estado estable, que con el capacitor abierto en régimen de cd es la tensión de la fuente.
+El error más frecuente es imponer las condiciones iniciales a la transitoria sola: hay que imponerlas a la respuesta completa.
+El método vale para cualquier variable: su valor final más una transitoria ajustada con su valor y su derivada iniciales.
+:::
+
+## Desde el reposo: casi el doble
+
+$$
+v(t) = V_s\left[1 - e^{-\alpha t}\left(\cos\omega_d t + \frac{\alpha}{\omega_d}\,\text{sen}\,\omega_d t\right)\right],
+\qquad
+i(t) = \frac{V_s}{\omega_d L}\,e^{-\alpha t}\,\text{sen}\,\omega_d t
+$$
+
+$$
+v_{\max} = V_s\left(1 + e^{-\alpha\pi/\omega_d}\right)
+\quad\text{en}\quad
+t = \frac{\pi}{\omega_d}
+$$
+
+- Sin pérdidas, el capacitor llega al doble de $V_s$; el exceso es el sobrepaso.
+- La corriente no pasa de $V_s/Z_0$, con $Z_0 = \sqrt{L/C}$.
+
+::: {.ref}
+Sección 8.5, ecuación (8.44c) con $v(0) = 0$ e $i(0) = 0$.
+:::
+
+::: {.notes}
+Es el caso que más se usa en la práctica: el capacitor descargado y el inductor sin corriente, y una respuesta subamortiguada.
+Las condiciones dan A1 igual a menos V sub s y A2 igual a alfa sobre omega d por A1, y la corriente, C por la derivada de v, resulta un seno amortiguado.
+Como la derivada de v es proporcional a ese seno, el primer máximo de la tensión está a medio período, en pi sobre omega d.
+Sin amortiguamiento, la tensión llega al doble de la de la fuente: la energía que el inductor acumula mientras el capacitor sube hasta V sub s lo lleva otro tanto más allá.
+Con amortiguamiento, el exceso relativo es e a la menos alfa pi sobre omega d, el sobrepaso, en inglés overshoot.
+La corriente máxima, cerca de un cuarto de período, está acotada por la tensión dividida por la impedancia característica, como en el ejemplo de los bancos.
+:::
+
+## Ejemplo 8.7 del libro
+
+- 24 V, $R$, 1 H y 0.25 F; un resistor de 1 Ω sobre $C$ se desconecta en $t = 0$.
+- Antes, $i(0) = 24/(R + 1)$ y $v(0) = i(0)$; después, $\omega_0 = 2$ y $\alpha = R/2$.
+- $R = 5\,\Omega$: $v = 24 + \tfrac{4}{3}\left(-16e^{-t} + e^{-4t}\right)\,\text{V}$.
+- $R = 4\,\Omega$, crítico: $v = 24 - 19.2\,(1 + t)\,e^{-2t}\,\text{V}$.
+- $R = 1\,\Omega$: $v = 24 + (21.69\,\text{sen}\,1.936t - 12\cos 1.936t)\,e^{-0.5t}\,\text{V}$.
+
+::: {.ref}
+Sección 8.5, ejemplo 8.7, figuras 8.19 y 8.20, pp. 333–336.
+:::
+
+::: {.notes}
+El ejemplo resuelve el mismo circuito con tres valores de R, uno para cada caso.
+Antes de la maniobra, el inductor es un cortocircuito y el capacitor un circuito abierto, así que la corriente es 24 sobre R más 1 y el capacitor queda a la tensión del resistor de 1 Ω.
+La derivada inicial es i(0) sobre 0.25 F, y el valor final, 24 V.
+Con 5 Ω, las raíces son menos 1 y menos 4, y la corriente es cuatro tercios de 4 e a la menos t menos e a la menos 4t.
+Con 4 Ω el caso es crítico, y con 1 Ω, subamortiguado: la tensión llega a 38.99 V a los 0.94 s.
+La figura 8.20 superpone las tres curvas: la crítica es la que se acerca más rápido a 24 V sin pasarse.
+Errata del libro: figura 8.20, p. 336, el eje vertical dice 0, 5, 10, 15, 20, 35, 30, 35, 40; el rótulo entre 20 y 30 debe ser 25, porque la escala va de 5 en 5.
+:::
+
+## Ejemplo resuelto 4 (original): conexión de un banco
+
+- Banco de 6 Mvar descargado; barra de 13.2 kV, 50 Hz, 250 MVA y $X/R = 10$.
+- Cierra en el pico: por unos ms, la fuente es una cd de $V_m = 10.778\,\text{kV}$.
+- Es la figura 8.18 con $V_s = V_m$, $v(0) = 0$ e $i(0) = 0$.
+
+$$
+\begin{aligned}
+L_s &= \frac{V_{LL}^2}{\omega S_{cc}} = 2.2185\,\text{mH}, \quad R_s = 0.0697\,\Omega, \quad \alpha = 15.7\,\text{s}^{-1} \\[4pt]
+f_0 &= f\,\sqrt{\frac{S_{cc}}{Q}} = 50\sqrt{\frac{250}{6}} = 322.7\,\text{Hz}
+\end{aligned}
+$$
+
+::: {.ref}
+Aplica la sección 8.5, ecuaciones (8.40) y (8.44c).
+:::
+
+::: {.notes}
+Es un ejemplo propio, con el banco del ejemplo back-to-back, pero solo en la barra; la potencia de cortocircuito y X/R también son valores supuestos.
+La red vista desde la barra es una fuente detrás de su impedancia de cortocircuito: 0.697 Ω por fase, con una resistencia de un décimo.
+El transitorio dura pocos milisegundos, y en ese lapso la tensión de la fuente, que estaba en su pico, casi no cambia: se la puede reemplazar por una fuente de cd.
+Queda la respuesta escalón de un *RLC* en serie que parte del reposo.
+Omega cero al cuadrado es uno sobre L C, y el producto de omega L por omega C es la potencia del banco sobre la de cortocircuito; de ahí sale una fórmula práctica: la frecuencia de conexión es la de la red por la raíz del cociente entre la potencia de cortocircuito y la del banco.
+Crece con la potencia de la barra y baja con el tamaño del banco.
+:::
+
+## Ejemplo resuelto 4: corriente y sobretensión
+
+:::: {.columns}
+::: {.column width="62%"}
+![](img/cap08/grafica-conexion-banco.png){fig-alt="Gráfica de la conexión del banco durante 6 ms, modelo de cd. Arriba, la corriente arranca en cero, llega a 2.37 kA a los 0.77 ms y oscila a 323 Hz; la línea del pico nominal está en 0.37 kA. Abajo, la tensión del banco arranca en cero, llega a 21.30 kV a los 1.55 ms, casi el doble de Vm = 10.78 kV, y oscila alrededor de Vm." width="100%"}
+:::
+::: {.column width="38%"}
+- $Z_0 = \sqrt{L_s/C} = 4.499\,\Omega$; $V_m/Z_0 = 2396\,\text{A}$.
+- Máximo: 2367 A, 6.4 veces el pico nominal.
+- $v_{\max} = 1.976\,V_m = 21.30\,\text{kV}$.
+:::
+::::
+
+::: {.ref}
+Aplica la sección 8.5, ecuación (8.44c); gráfica propia.
+:::
+
+::: {.notes}
+La razón de amortiguamiento es 0.0077, así que las fórmulas del caso desde el reposo se aplican directamente.
+La impedancia característica, 4.5 Ω, acota la corriente en unos 2400 A; el máximo exacto es 2367 A a los 0.77 milisegundos, 6.4 veces el pico de la corriente nominal del banco.
+Sin amortiguamiento, esa relación sería exactamente la raíz del cociente de potencias, 6.45.
+La tensión del banco llega casi al doble de la cresta de la red a los 1.55 milisegundos, medio período de la oscilación.
+En la red real la oscilación se apaga mucho antes, porque las cargas de la barra también disipan; aun así, esa sobretensión de casi dos por unidad viaja por la red y llega a las demás instalaciones.
+Para reducirla se usan interruptores con cierre sincronizado, que cierran cuando la tensión pasa por cero, o resistores y reactores de preinserción.
+:::
+
+## Ejemplo resuelto 4: carga residual y fuente real
+
+- c\) Con $-V_m$ residual el escalón es $2V_m$: 4734 A y hasta $2.95\,V_m = 31.8\,\text{kV}$.
+- Por eso no se reconecta hasta que el resistor de descarga baja la tensión.
+- d\) ngspice con $V_m\cos\omega t$: 2335 A y $1.909\,V_m = 20.58\,\text{kV}$.
+- El modelo de cd sobrestima la tensión en 3.5 % y la corriente en 1.3 %.
+- La conexión *back-to-back* es siete veces más severa: la limitan µH, no mH.
+
+::: {.ref}
+Aplica la sección 8.5; el resistor de descarga es el del capítulo 7.
+:::
+
+::: {.notes}
+Si el banco se reconecta demasiado rápido y conserva una carga de menos V sub m, la tensión que impulsa la corriente es la diferencia, dos V sub m: la corriente se duplica y la tensión oscila alrededor de V sub m con una amplitud inicial de dos V sub m, hasta casi tres por unidad.
+Por eso los bancos tienen un bloqueo que impide reconectarlos hasta que el resistor de descarga del capítulo 7 baje la tensión residual.
+Una simulación en ngspice con la fuente senoidal real da un primer pico de 2335 A a los 0.76 ms y una tensión máxima de 20.58 kV a los 1.51 ms.
+El modelo de cd exagera un poco porque en 1.5 milisegundos la fuente real ya bajó al 89 % de su pico.
+Comparada con la conexión back-to-back, ésta es mucho más suave: aquí limita la inductancia de la red, de milihenrios; allá, sólo la de las barras, de microhenrios.
+:::
+
+# 8.6 Respuesta escalón de un circuito RLC en paralelo
+
+::: {.notes}
+El dual de la sección anterior: una fuente de corriente de cd alimenta un *RLC* en paralelo.
+Lo aplicamos al filtro *LC* que alimenta un convertidor, y vemos por qué hace falta amortiguarlo.
+:::
+
+## La ecuación con fuente de corriente
+
+:::: {.columns}
+::: {.column width="38%"}
+![](img/cap08/fig-8-22.png){fig-alt="Figura 8.22: fuente de corriente Is, interruptor en paralelo con ella que se abre en t = 0, y R, L y C en paralelo; la corriente i baja por el inductor y v es la tensión común, positiva arriba." width="100%"}
+:::
+::: {.column width="62%"}
+$$
+\frac{d^2 i}{dt^2} + \frac{1}{RC}\,\frac{di}{dt} + \frac{i}{LC} = \frac{I_s}{LC}
+$$
+
+$$
+i(t) = I_s + i_t(t),
+\qquad
+\frac{di(0)}{dt} = \frac{v(0)}{L}
+$$
+
+- Se busca la $i$ del inductor: en régimen se lleva toda $I_s$.
+- 8.8: $i = 4 + 0.0655\left(e^{-0.5218t} - e^{-11.978t}\right)\,\text{A}$.
+:::
+::::
+
+::: {.ref}
+Sección 8.6, ecuaciones (8.46) a (8.50), figura 8.22, ejemplo 8.8, pp. 336–339.
+:::
+
+::: {.notes}
+El interruptor deja de cortocircuitar la fuente de corriente en t igual a cero.
+Ahora conviene buscar la corriente del inductor, porque su valor final es evidente: en régimen de cd el inductor es un cortocircuito y se lleva toda la corriente de la fuente.
+La LCK en el nodo superior, con v igual a L di/dt, da la ecuación del paralelo con un segundo miembro constante; la característica es la misma de la sección 8.4.
+La respuesta es el valor final más la transitoria del caso que corresponda, y las constantes salen de la corriente inicial y de su derivada, la tensión inicial dividida por L.
+En el ejemplo 8.8 el inductor de 20 H ya llevaba 4 A y el capacitor de 8 mF estaba a 15 V; al apagarse la fuente de tensión, los dos resistores de 20 Ω quedan en paralelo, alfa vale 6.25 y omega cero 2.5: un caso sobreamortiguado con raíces menos 0.5218 y menos 11.978.
+:::
+
+## Ejemplo resuelto 5 (original): filtro *LC* de un enlace de cd
+
+| Elemento | Entre | Valor |
+|:--|:--|:--|
+| Fuente de cd ideal | $s$ y tierra | 800 V |
+| Inductor $L$ y, en paralelo, resistor $R_d$ | $s$ y $o$ | 1 mH y 0.5 Ω |
+| Capacitor $C$ | $o$ y tierra | 2 mF |
+| Carga del convertidor | de $o$ a tierra | $100\,u(t)$ A |
+
+: {tbl-colwidths="[50,25,25]"}
+
+$$
+\frac{v}{R_d} + i + C\,\frac{dv}{dt} = I_o,
+\qquad
+v = 800 - v_o
+$$
+
+- Es la (8.46): con la fuente apagada, $L$, $R_d$ y $C$ quedan en paralelo.
+
+::: {.ref}
+Aplica la sección 8.6, ecuación (8.46).
+:::
+
+::: {.notes}
+Es un ejemplo propio, con valores supuestos.
+Un convertidor, por ejemplo el inversor de un sistema de baterías, toma su energía de un bus de 800 V a través de un filtro *LC*.
+Para amortiguar el filtro hay un resistor en paralelo con el inductor, que en régimen no disipa nada porque el inductor lo cortocircuita.
+El convertidor está en vacío y en t igual a cero empieza a tomar 100 A: se lo modela como una fuente de corriente escalón.
+Llamando v a la tensión sobre el paralelo de L y R sub d, la LCK en el nodo de la carga dice que lo que llega por L y R sub d se reparte entre el capacitor y la carga.
+Como la fuente de 800 V es constante, la derivada de v sub o es menos la de v, y queda exactamente la ecuación del *RLC* en paralelo con fuente de corriente.
+:::
+
+## Ejemplo resuelto 5: la respuesta
+
+$$
+\alpha = \frac{1}{2R_dC} = 500\,\text{s}^{-1},
+\qquad
+\omega_0 = \frac{1}{\sqrt{LC}} = 707.1\,\text{rad/s},
+\qquad
+\omega_d = 500\,\text{rad/s}
+$$
+
+$$
+\begin{aligned}
+i(t) &= 100 - 100\,e^{-500t}\left(\cos 500t + \text{sen}\,500t\right)\,\text{A} \\[4pt]
+v_o(t) &= 800 - L\,\frac{di}{dt} = 800 - 100\,e^{-500t}\,\text{sen}\,500t\,\text{V}
+\end{aligned}
+$$
+
+- $i(0) = 0$ y $di(0)/dt = v(0)/L = 0$, así que $A_1 = A_2 = -100$.
+- Caída máxima en $t = \pi/2000 = 1.571\,\text{ms}$: 32.24 V, el 4.0 %.
+
+::: {.ref}
+Aplica la sección 8.6, ecuación (8.49).
+:::
+
+::: {.notes}
+Antes del escalón no circula corriente por el inductor y el capacitor está a 800 V, así que v vale cero y la derivada inicial de la corriente también.
+Alfa es 500 y omega cero 707: un caso subamortiguado con zeta igual a 0.707, cuya oscilación amortiguada es de 500 radianes por segundo, 79.6 Hz.
+Las dos condiciones dan A1 y A2 iguales a menos 100.
+En el instante del escalón el inductor no puede cambiar su corriente, y toda la carga sale del capacitor: la tensión empieza a caer.
+La corriente del inductor sube, la caída se detiene y la tensión vuelve a 800 V.
+El mínimo está donde la derivada de e a la menos 500t por seno de 500t se anula, cuando la tangente vale uno: a pi sobre 2000 segundos.
+La corriente del inductor llega a 104.3 A a los 6.28 ms, un sobrepaso de 4.3 %.
+Un análisis en ngspice da un mínimo de 767.76 V a los 1.57 ms.
+:::
+
+## Ejemplo resuelto 5: el amortiguamiento
+
+:::: {.columns}
+::: {.column width="62%"}
+![](img/cap08/grafica-filtro-lc.png){fig-alt="Gráfica de la tensión vo de la carga durante 20 ms tras el escalón de 100 A. Sin Rd oscila entre 729 y 871 V sin apagarse; con Rd = 0.5 Ω baja a 767.8 V a los 1.57 ms y vuelve a 800 V con una sola oscilación visible; con Rd = 0.354 Ω baja a 774 V y vuelve sin oscilar." width="100%"}
+:::
+::: {.column width="38%"}
+- Sin $R_d$: $I_oZ_0 = 70.7\,\text{V}$, oscilando sin fin a 112.5 Hz.
+- $R_d = \tfrac{1}{2}\sqrt{L/C} = 0.354\,\Omega$: crítico, 26.0 V.
+- $R_d$ disipa $\tfrac{1}{2}LI_o^2 = 5\,\text{J}$, cualquiera sea su valor.
+:::
+::::
+
+::: {.ref}
+Aplica la sección 8.6; gráfica propia.
+:::
+
+::: {.notes}
+Sin el resistor, el filtro convierte cada escalón de carga en una oscilación permanente de amplitud I sub o por la impedancia característica, 70.7 V.
+Con el resistor que da amortiguamiento crítico, la tensión es I sub o sobre C por t e a la menos omega cero t, y su mínimo, 26 V por debajo de 800, está a los 1.41 ms.
+El resistor de 0.5 Ω queda en el medio: una sola oscilación visible y una caída de 32 V.
+El balance de energía es curioso: la carga recibe L I sub o al cuadrado menos que con tensión constante; la mitad queda guardada en el inductor y la otra mitad la disipa R sub d, cualquiera sea su valor.
+Con un control de convertidor encima, la oscilación sin amortiguar puede incluso crecer, porque un convertidor que regula su potencia se comporta, ante pequeñas variaciones, como una resistencia negativa.
+Por eso estos filtros se diseñan amortiguados, como éste, con zeta igual a 0.707.
+:::
+
+# 8.7 Circuitos generales de segundo orden
+
+::: {.notes}
+El método de cuatro pasos que resuelve cualquier circuito de segundo orden, aunque no sea un *RLC* en serie ni en paralelo.
+Lo aplicamos al ejemplo 8.10 del libro, con dos inductores, y a la tensión que aparece entre los contactos de un interruptor que corta una falla.
+:::
+
+## Los cuatro pasos
+
+```{mermaid}
+%%{init: {"themeVariables": {"fontSize": "24px"}}}%%
+flowchart LR
+  A["1. x(0), dx(0)/dt<br/>y x(∞)"] --> B["2. Sin fuentes:<br/>s1, s2, forma<br/>de x_t"]
+  B --> C["3. x_ss = x(∞)"]
+  C --> D["4. x_t + x_ss,<br/>constantes"]
+```
+
+- Sin fuentes suele quedar un *RLC* en serie o en paralelo; si no, un determinante.
+- 8.9: $s^2 + 5s + 6 = 0$ y $v = 4 + 12e^{-2t} - 4e^{-3t}\,\text{V}$.
+
+::: {.ref}
+Sección 8.7, ecuaciones (8.51) y (8.52), ejemplo 8.9, figuras 8.25 a 8.28, pp. 339–341.
+:::
+
+::: {.notes}
+El primer paso es el de la sección 8.2: los valores iniciales y el final.
+El segundo, apagar las fuentes independientes y llegar a la ecuación característica; según sus raíces se elige la forma de la transitoria, con dos constantes.
+El tercero, tomar como respuesta forzada el valor final, y el cuarto, sumar las dos y ajustar las constantes con el valor y la derivada iniciales.
+Con las fuentes apagadas, un circuito que parecía complicado suele reducirse a un *RLC* en serie o en paralelo, o a uno de primer orden si los dos elementos se pueden combinar.
+Si no, se escriben las ecuaciones de lazo o de nodo reemplazando cada derivada por s y cada integral por uno sobre s, y el determinante igualado a cero es la ecuación característica: un anticipo de la transformada de Laplace de los capítulos 15 y 16.
+En el ejemplo 8.9, en cero más el capacitor entrega toda la corriente del resistor de 2 Ω; los valores finales son 2 A y 4 V.
+:::
+
+## Ejemplo resuelto 6 (ejemplo 8.10 del libro)
+
+:::: {.columns}
+::: {.column width="45%"}
+![](img/cap08/fig-8-29.png){fig-alt="Figura 8.29: fuente 7u(t) V, resistor de 3 Ω e inductor de 1/2 H en la rama superior; resistor de 1 Ω vertical con vo positiva arriba; inductor de 1/5 H a la derecha; corrientes de lazo i1 e i2 en sentido horario." width="100%"}
+:::
+::: {.column width="55%"}
+- Se pide $v_o(t)$; el resistor de 1 Ω impide combinar los inductores.
+- Fuente apagada y lazos con $d/dt \to s$:
+
+$$
+\begin{vmatrix}
+4 + \tfrac{1}{2}s & -1 \\
+-1 & 1 + \tfrac{1}{5}s
+\end{vmatrix} = 0
+$$
+
+- $s^2 + 13s + 30 = 0$: raíces $-3$ y $-10$, sobreamortiguado.
+:::
+::::
+
+::: {.ref}
+Sección 8.7, ejemplo 8.10, figura 8.29, p. 341.
+:::
+
+::: {.notes}
+El circuito no tiene capacitores y aun así es de segundo orden, porque el resistor de 1 Ω separa los dos inductores.
+El libro obtiene primero las dos corrientes de lazo y de ellas v sub o; aquí buscamos v sub o directamente, y la ecuación característica sale del determinante.
+Con la fuente apagada, el lazo izquierdo tiene 3 más 1 Ω y el inductor de medio henry, el derecho 1 Ω y el de un quinto, y el resistor de 1 Ω es común.
+Reemplazando cada derivada por s, el determinante del sistema es un décimo de s al cuadrado más 1.3 s más 3; multiplicado por 10 da la ecuación con raíces menos 3 y menos 10.
+Las constantes de tiempo, un tercio y un décimo de segundo, no son las de ningún inductor por separado: el resistor común los acopla, y las raíces son propiedades del circuito entero.
+:::
+
+## Ejemplo resuelto 6: condiciones y solución
+
+- $v_o(0^+) = 1 \cdot (i_1 - i_2) = 0$; sobre el de 1/5 H, $v_o = 0$: $di_2(0^+)/dt = 0$.
+- LTK a la izquierda: $7 = v_{L1}$, $di_1(0^+)/dt = 14\,\text{A/s}$; $dv_o(0^+)/dt = 14\,\text{V/s}$.
+- Al final, el inductor de 1/5 H cortocircuita el resistor: $v_o(\infty) = 0$.
+
+$$
+v_o(t) = 2\left(e^{-3t} - e^{-10t}\right)\,\text{V},
+\qquad t > 0
+$$
+
+- Máximo de 0.836 V a los 0.172 s; ngspice da 0.8357 V.
+
+::: {.ref}
+Sección 8.7, ejemplo 8.10, figuras 8.30 y 8.31, pp. 341–342.
+:::
+
+::: {.notes}
+Las corrientes de los dos inductores arrancan en cero, así que v sub o arranca en cero.
+El inductor de un quinto de henry tiene la tensión v sub o, nula, y su corriente no cambia; por el de medio henry, la LTK del lazo izquierdo deja los 7 V enteros sobre el inductor, porque el resistor de 3 Ω y v sub o son nulos.
+La pendiente de v sub o es la diferencia de las pendientes de las dos corrientes: 14 V/s.
+Al final, el inductor de un quinto pone en cortocircuito al resistor de 1 Ω, y por los dos inductores circulan 7 tercios de ampere.
+Con A más B igual a cero y menos 3A menos 10B igual a 14 sale A igual a 2.
+La tensión es un pulso: arranca en cero porque los inductores no dejan pasar corriente al principio, y vuelve a cero porque al final un inductor cortocircuita el resistor.
+La integración numérica de las ecuaciones de lazo da también la i1 del libro.
+:::
+
+## Ejemplo resuelto 7 (original): TTR de un interruptor
+
+- Un interruptor de la barra de 13.2 kV y 250 MVA despeja una falla en sus bornes.
+- Del lado de la barra: $C = 20\,\text{nF}$ a tierra y $R = 1000\,\Omega$ (cargas y líneas).
+- Corta en el cero de la corriente, con la fuente en $V_m$: fuente de cd, $L_s$, $C \parallel R$.
+
+$$
+\alpha = \frac{1}{2RC} = 25\,000\,\text{s}^{-1},
+\qquad
+\omega_0 = \frac{1}{\sqrt{L_sC}} = 150\,126\,\text{rad/s},
+\qquad
+\zeta = 0.167
+$$
+
+::: {.ref}
+Aplica la sección 8.7, ecuaciones (8.32) y (8.52).
+:::
+
+::: {.notes}
+Es un ejemplo propio, en la barra de los ejemplos anteriores, con la inductancia de la red de 2.2185 mH, una capacidad y una resistencia supuestas, y el equivalente por fase sin la resistencia de la fuente.
+La corriente de falla, limitada por esa inductancia, es de 10.93 kA eficaces y atrasa 90 grados respecto de la tensión.
+El arco del interruptor se apaga cuando la corriente pasa por cero, y en ese instante la tensión de la fuente está en su pico.
+Justo antes, la falla mantenía la barra a cero; justo después, la barra queda unida a la fuente sólo a través de la inductancia, y la tensión entre los contactos es la de la barra.
+En las decenas de microsegundos del transitorio la fuente casi no cambia.
+El circuito no es un *RLC* en serie ni en paralelo, pero con la fuente apagada la inductancia, C y R quedan en paralelo: alfa y omega cero salen de las fórmulas de la sección 8.4, y la frecuencia natural no amortiguada es de 23.9 kHz.
+:::
+
+## Ejemplo resuelto 7: pico y crecimiento
+
+:::: {.columns}
+::: {.column width="62%"}
+![](img/cap08/grafica-ttr.png){fig-alt="Gráfica de la tensión entre los contactos durante 100 µs. Sin resistencia oscila entre 0 y 21.56 kV; con R = 1000 Ω llega a 17.12 kV a los 21.2 µs y oscila amortiguada alrededor de Vm = 10.78 kV; con R = 300 Ω sube a 12.1 kV y se asienta casi sin oscilar." width="100%"}
+:::
+::: {.column width="38%"}
+- $v(0) = 0$, $dv(0)/dt = 0$, $v(\infty) = V_m$: un escalón desde el reposo.
+- Pico: $1.588\,V_m = 17.12\,\text{kV}$ a los 21.2 µs.
+- Crecimiento medio: 0.81 kV/µs.
+:::
+::::
+
+::: {.ref}
+Aplica las secciones 8.5 y 8.7; gráfica propia.
+:::
+
+::: {.notes}
+La tensión de la barra arranca en cero, porque la falla la tenía a cero, y con derivada nula, porque la corriente del inductor era nula en el instante del corte.
+Su valor final es la tensión de la fuente.
+Es la misma forma que la conexión de un capacitor descargado de la sección 8.5, así que el pico está a medio período, en pi sobre omega d, y vale V sub m por uno más el sobrepaso.
+El cociente entre el pico y V sub m se llama factor de amplitud de la TTR, la tensión transitoria de restablecimiento, en inglés TRV.
+Una simulación en ngspice con la fuente senoidal real da 17.118 kV a los 21.22 microsegundos: en ese lapso la fuente de 50 Hz no se movió.
+Después de cortar, el medio entre los contactos tiene que recuperar su rigidez dieléctrica más rápido de lo que crece esta tensión; si no, el arco se reenciende y la falla vuelve a circular.
+:::
+
+## Ejemplo resuelto 7: efecto del amortiguamiento
+
+| $R$ (Ω) | $\zeta$ | Factor de amplitud | Tiempo al pico (µs) |
+|:--|:--|:--|:--|
+| 300 | 0.555 | 1.123 | 25.2 |
+| 500 | 0.333 | 1.330 | 22.2 |
+| 1000 | 0.167 | 1.588 | 21.2 |
+| 3000 | 0.056 | 1.840 | 21.0 |
+| $\infty$ | 0 | 2.000 | 20.9 |
+
+- Sin sobrepaso si $R < \tfrac{1}{2}\sqrt{L_s/C} = 166.5\,\Omega$.
+- Las normas describen la TTR con un pico y una velocidad de crecimiento.
+
+::: {.ref}
+Aplica la sección 8.7; los valores salen de la fórmula del pico de la sección 8.5.
+:::
+
+::: {.notes}
+Sin resistencia, el factor de amplitud sería 2: 21.56 kV en 20.9 microsegundos, con un crecimiento medio de 1.03 kV por microsegundo.
+Las cargas y las líneas conectadas a la barra amortiguan la oscilación, y cuanto menor es la resistencia equivalente, más bajo es el pico; por debajo del valor crítico la tensión ya no supera a V sub m.
+El tiempo al pico cambia poco, porque lo fija sobre todo omega cero.
+Las normas de interruptores, por ejemplo IEC 62271-100 e IEEE C37.04, citadas sólo como referencia, describen la TTR que un interruptor tiene que soportar con una envolvente que, en su forma más simple, se resume en un pico y una velocidad de crecimiento: los dos valores que calcula este ejemplo.
+Una capacidad mayor del lado de la barra baja omega cero y hace más lenta la TTR; por eso a veces se agregan capacitores junto al interruptor.
+En un sistema trifásico el primer polo que corta suele ver una tensión mayor que la de este equivalente por fase, y las normas lo tienen en cuenta con un factor que depende de la puesta a tierra.
+:::
+
+# 8.8 Circuitos de segundo orden con amplificadores operacionales
+
+::: {.notes}
+Con un amplificador operacional, dos capacitores alcanzan para una respuesta de segundo orden, incluso oscilatoria, sin inductores.
+Una sola diapositiva, con el filtro activo del ejemplo 8.11 del libro.
+:::
+
+## Dos capacitores y un seguidor
+
+$$
+\frac{d^2 v_o}{dt^2} + \left(\frac{1}{R_1C_2} + \frac{1}{R_2C_2}\right)\frac{dv_o}{dt} + \frac{v_o}{R_1R_2C_1C_2} = \frac{v_s}{R_1R_2C_1C_2}
+$$
+
+- 8.11: 10 kΩ, 10 kΩ, 20 µF y 100 µF: $v_o'' + 2v_o' + 5v_o = 5v_s$, raíces $-1 \pm j2$.
+- Con $v_s = 10u(t)$ mV: $v_o = 10 - e^{-t}(10\cos 2t + 5\,\text{sen}\,2t)\,\text{mV}$.
+- Resistores iguales: $\omega_0 = 1/(R\sqrt{C_1C_2})$ y $\zeta = \sqrt{C_1/C_2}$.
+
+::: {.ref}
+Sección 8.8, ejemplo 8.11, figuras 8.33 y 8.34, pp. 344–346.
+:::
+
+::: {.notes}
+En la práctica los dos elementos de almacenamiento de un circuito con amplificadores son capacitores, porque un inductor ocupa lugar, pesa y disipa.
+Con un solo tipo de elemento pasivo el circuito puede oscilar igual: el amplificador, que es activo, cumple el papel de intercambiar la energía.
+En el ejemplo 8.11, R1 va de la fuente al nodo 1, R2 del nodo 1 a la entrada no inversora, C1 de esa entrada a tierra y C2 del nodo 1 a la salida, que está unida a la entrada inversora: un seguidor.
+Es un filtro activo paso bajas de segundo orden, conocido como Sallen-Key.
+Las LCK en el nodo 1 y en la entrada no inversora, eliminando la tensión del nodo 1, dan la ecuación.
+En régimen no circula corriente por los resistores y la salida copia la entrada; los capacitores arrancan descargados, así que la salida y su derivada empiezan en cero.
+La razón de amortiguamiento es uno sobre raíz de 5, 0.45: el producto de los capacitores fija la frecuencia y su cociente, el amortiguamiento.
+:::
+
+# 8.9 Análisis de circuitos RLC con PSpice
+
+::: {.notes}
+El simulador no distingue un circuito de segundo orden de uno de primero, pero el paso de tiempo tiene que seguir la oscilación.
+Resolvemos el ejemplo 8.12 del libro a mano y lo comprobamos con ngspice, la alternativa libre a *PSpice*.
+:::
+
+## El simulador con circuitos *RLC*
+
+- `.tran` integra paso a paso, desde el punto de operación o con `IC`.
+- El paso, chico frente al período $2\pi/\omega_d$, y no sólo frente a $1/\alpha$.
+- El tiempo final, unas cinco veces $1/|s_1|$ o $1/\alpha$.
+- Pulsos y escaleras: `PWL` con flancos de 1 ms o menos.
+- 8.13: $\alpha = 3.5$, $\omega_0 = \sqrt{6}$: $i = 4.8e^{-t} - 0.8e^{-6t}\,\text{A}$.
+
+::: {.ref}
+Sección 8.9, ejemplos 8.12 y 8.13, figuras 8.38 a 8.43, pp. 346–349.
+:::
+
+::: {.notes}
+Como en el capítulo 7, el análisis transitorio integra las ecuaciones del circuito paso a paso, con las condiciones iniciales de un análisis de cd previo o cargadas a mano en cada elemento.
+Dos detalles importan más que antes.
+Si el paso de tiempo no es chico frente al período de la oscilación, el simulador recorta los picos, aunque la envolvente se vea bien.
+Y el tiempo final lo fija la raíz más lenta: en el caso sobreamortiguado, la más cercana a cero.
+Las formas de onda por tramos se describen con una fuente lineal por tramos, VPWL en *PSpice* o PWL en ngspice, con flancos cortos en lugar de saltos verticales.
+En el ejemplo 8.13, un inductor de 7 H con 4 A queda en paralelo con un capacitor descargado de 1/42 F y un resistor de 6 Ω: un *RLC* en paralelo sobreamortiguado, cuya corriente arranca con pendiente nula porque la tensión inicial es cero.
+El libro gira el inductor y el capacitor en el esquema para fijar el sentido de la corriente; en ngspice basta con cuidar el orden de los nodos.
+:::
+
+## Ejemplo resuelto 8 (ejemplo 8.12 del libro): a mano
+
+:::: {.columns}
+::: {.column width="32%"}
+![](img/cap08/fig-8-35.png){fig-alt="Figura 8.35: a) pulso vs de 12 V entre 0 y 2 s; b) fuente vs, resistor de 60 Ω en serie, resistor de 60 Ω a tierra, inductor de 3 H en serie y capacitor de 1/27 F a tierra con la tensión v positiva arriba." width="100%"}
+:::
+::: {.column width="68%"}
+- Thevenin visto desde $L$: 6 V durante el pulso, detrás de 30 Ω.
+- *RLC* en serie: $\alpha = 5$, $\omega_0 = 3$, raíces $-1$ y $-9$.
+
+- $0 < t < 2$: $v = 6 - 6.75\,e^{-t} + 0.75\,e^{-9t}$
+- $2 < t < 4$: $v = 5.836\,e^{-(t-2)} - 0.750\,e^{-9(t-2)}$
+- En volts: 3.517, 5.086, 2.147 y 0.790 en 1, 2, 3 y 4 s.
+:::
+::::
+
+::: {.ref}
+Sección 8.9, ejemplo 8.12, figuras 8.35 a 8.37, pp. 346–347.
+:::
+
+::: {.notes}
+La fuente con los dos resistores de 60 Ω es, vista desde el inductor, un Thevenin de la mitad de la tensión detrás de 30 Ω, y queda un *RLC* en serie sobreamortiguado.
+En el primer tramo se parte del reposo hacia 6 V; las dos condiciones dan A2 igual a 0.75 y A1 igual a menos 6.75.
+A los 2 s el pulso termina y el circuito sigue sin fuente, desde 5.086 V y 33.83 mA.
+El coeficiente menos 0.75 del segundo tramo es exacto: el escalón de bajada vuelve a crear con signo opuesto el término rápido, que ya se había extinguido.
+Errata del libro: ejemplo 8.12, p. 346, dice «se trata de un circuito *RLC* en paralelo»; debe decir en serie, porque tras el Thevenin la resistencia, el inductor y el capacitor forman un solo lazo.
+Errata del libro: ejemplo 8.12, p. 347, dice «0 = 9A2 − A2 + 6»; debe decir 0 = −9A2 + A2 + 6, porque A1 = −9A2.
+Errata del libro: ejemplo 8.12, p. 347, dice v(1) = −3.552 V; debe decir 3.517 V, porque es lo que da la suma y lo que muestra la figura 8.37.
+:::
+
+## Ejemplo resuelto 8: con ngspice
+
+:::: {.columns}
+::: {.column width="58%"}
+```spice
+Ejemplo 8.12: pulso de 12 V durante 2 s
+Vs  s 0 PWL(0 0 1m 12 2 12 2.001 0)
+R1  s a 60
+R2  a 0 60
+L1  a b 3
+C1  b 0 {1/27}
+.tran 1m 4
+.meas tran v1 FIND v(b) AT=1
+.meas tran v2 FIND v(b) AT=2
+.meas tran v3 FIND v(b) AT=3
+.meas tran v4 FIND v(b) AT=4
+.end
+```
+:::
+::: {.column width="42%"}
+- Da 3.516, 5.086, 2.148 y 0.790 V en 1, 2, 3 y 4 s.
+- Las diferencias de 1 mV vienen del flanco de 1 ms.
+- El máximo, 5.09 V, llega justo después del final del pulso.
+:::
+::::
+
+::: {.ref}
+Sección 8.9, ejemplo 8.12, figuras 8.36 y 8.37, p. 347.
+:::
+
+::: {.notes}
+El archivo reproduce el circuito con el pulso descrito por tramos: sube a 12 V en un milisegundo, se mantiene hasta los 2 s y vuelve a cero en otro milisegundo.
+El capacitor de un veintisieteavo de farad se escribe como una expresión entre llaves, que ngspice evalúa.
+El análisis transitorio de 4 s con paso de un milisegundo alcanza, porque no hay oscilación y las constantes de tiempo son de 1 s y 0.11 s.
+Las cuatro mediciones dan los valores del cálculo a mano con diferencias de un milivolt, que vienen de que el pulso del simulador no sube en forma instantánea.
+El máximo de la tensión no está exactamente al final del pulso, sino unos 18 ms después: la corriente del inductor sigue cargando el capacitor hasta anularse.
+Los problemas de la sección 8.9 se pueden resolver con ngspice siguiendo este archivo.
+:::
+
+# 8.10 Dualidad
+
+::: {.notes}
+El serie y el paralelo resultaron tener la misma ecuación con los papeles cambiados.
+La dualidad generaliza esa observación: vemos la tabla de pares y un procedimiento gráfico para dibujar el dual de un circuito plano.
+:::
+
+## Pares duales
+
+| Elemento o concepto | Dual |
+|:--|:--|
+| Resistencia $R$ | Conductancia $G$ |
+| Inductancia $L$ | Capacitancia $C$ |
+| Tensión $v$ | Corriente $i$ |
+| Fuente de tensión | Fuente de corriente |
+| Nodo | Lazo |
+| Trayectoria en serie | Trayectoria en paralelo |
+| Circuito abierto | Cortocircuito |
+| LTK y Thevenin | LCK y Norton |
+
+: {tbl-colwidths="[50,50]"}
+
+::: {.ref}
+Sección 8.10, tabla 8.1, p. 350.
+:::
+
+::: {.notes}
+Se llaman duales dos circuitos cuyo análisis de lazo, en uno, y análisis nodal, en el otro, dan ecuaciones idénticas salvo por el nombre de las variables.
+Resolver uno es resolver el otro: el factor de amortiguamiento del paralelo, uno sobre dos R C, es el dual del serie, R sobre dos L, con la conductancia en lugar de la resistencia y la capacitancia en lugar de la inductancia.
+La tabla 8.1 del libro da los pares; aquí la LTK y el teorema de Thevenin van en la misma fila.
+Hay límites.
+La potencia no tiene dual, porque el principio vale para relaciones lineales y la potencia es cuadrática.
+Algunos elementos lineales tampoco lo tienen: el libro da como ejemplo la inductancia mutua del capítulo 13.
+Y sólo los circuitos planos, los que se dibujan sin cruces, tienen dual, porque el método necesita que cada lazo sea una malla bien definida.
+:::
+
+## Cómo dibujar el dual
+
+![](img/cap08/fig-8-45.png){fig-alt="Figura 8.45: a) el circuito original con los nodos 1, 2 y 0 y las líneas que cruzan cada elemento; b) el dual redibujado: fuente de 6 A, resistor de 0.5 Ω e interruptor que se abre en t = 0 entre el nodo 1 y tierra, capacitor de 2 F entre los nodos 1 y 2, e inductor de 10 mH del nodo 2 a tierra." style="max-height: 50vh;"}
+
+- Un nodo por malla y la referencia afuera; cada elemento cruzado pasa a su dual.
+- 8.14: 6 V, 2 Ω, 2 H y 10 mF pasan a 6 A, 0.5 Ω, 2 F y 10 mH.
+
+::: {.ref}
+Sección 8.10, ejemplos 8.14 y 8.15, figuras 8.44 a 8.51, pp. 351–352.
+:::
+
+::: {.notes}
+Se marca un nodo dentro de cada malla y la referencia del dual por fuera del dibujo; después se unen los nodos con líneas que crucen un elemento cada una.
+El elemento compartido por dos mallas queda entre los dos nodos correspondientes; el que está en una sola, entre ese nodo y la referencia.
+Un resistor de R ohms pasa a uno de R siemens, un inductor de L henrys a un capacitor de L farads, y un interruptor en serie que se cierra, a uno en paralelo que se abre.
+Una fuente de tensión que impulsa la corriente de malla en sentido horario pasa a una fuente de corriente que va de la referencia al nodo de esa malla.
+En el ejemplo 8.14, el inductor compartido se convierte en el capacitor de 2 F entre los nodos 1 y 2, y el capacitor de 10 mF, sólo en la malla 2, en un inductor de 10 mH; las mallas del original y los nodos del dual dan las mismas ecuaciones.
+En el 8.15, la corriente de malla de menos 3 A que fija una fuente pasa a ser una tensión de nodo de menos 3 V.
+:::
+
+# 8.11 Aplicaciones
+
+::: {.notes}
+Con fuentes de cd y maniobras, el libro analiza dos aplicaciones: la generación de la chispa en el encendido de un automóvil y el suavizado de la salida de un convertidor digital-analógico.
+:::
+
+## 8.11.1 Sistema de encendido de un automóvil
+
+:::: {.columns}
+::: {.column width="40%"}
+![](img/cap08/fig-8-52.png){fig-alt="Figura 8.52: batería de 12 V, resistor de 4 Ω y capacitor de 1 µF con tensión vC, en paralelo con un interruptor que se abre en t = 0; inductor de 8 mH (bobina de encendido) con tensión vL y corriente i hacia abajo; a la derecha, la bujía." width="100%"}
+:::
+::: {.column width="60%"}
+- 8.16: $i(0) = 12/4 = 3\,\text{A}$, $v_C(0) = 0$, $di(0^+)/dt = 0$.
+- *RLC* en serie: $\alpha = 250\,\text{s}^{-1}$, $\omega_0 = 11\,180\,\text{rad/s}$, $\zeta = 0.022$.
+
+$$
+v_L(t) = L\,\frac{di}{dt} = -268\,e^{-250t}\,\text{sen}\,11\,180t\,\text{V}
+$$
+
+- Pico de unos $-259\,\text{V}$ a los 140 µs; un transformador lo eleva.
+:::
+::::
+
+::: {.ref}
+Sección 8.11.1, ejemplo 8.16, figura 8.52, pp. 353–355.
+:::
+
+::: {.notes}
+La parte del encendido que genera la alta tensión es un *RLC* en serie: la batería, la resistencia del cableado, la bobina de encendido y un capacitor, el condensador, en paralelo con el interruptor.
+Con el interruptor cerrado la bobina lleva 3 A y el capacitor está en cortocircuito.
+Al abrir, la LTK deja cero volts sobre la bobina, así que la corriente arranca con pendiente nula.
+Las condiciones dan A igual a 3 y B igual a 0.0671, y la tensión de la bobina es un seno amortiguado de 268 V de amplitud.
+El libro toma el pico en el primer máximo del seno; el máximo exacto está un poco antes, a los 138.5 µs, y vale lo mismo.
+La bujía necesita miles de volts: la bobina es en realidad un transformador, tema del capítulo 13.
+Errata del libro: (8.16.5), p. 354, dice it(t) = e^−α (A cos ωd t + B sen ωd t); debe decir e^−αt, porque la envolvente depende del tiempo, como se usa en (8.16.7).
+:::
+
+## 8.11.2 Circuitos suavizadores
+
+- Un convertidor D/A entrega una escalera; un *RLC* la suaviza.
+- 8.17: escalera de 4, 10, −2 y 0 V, de 1 s cada escalón, sobre 1 Ω, 1 H y 1 F.
+- $\alpha = 0.5$, $\omega_0 = 1$: $\zeta = 0.5$, sobrepaso de 16 % a los $\pi/\omega_d = 3.63\,\text{s}$.
+- La salida no alcanza a seguir los saltos: es una curva suave y atrasada.
+- Los filtros de mejor desempeño se diseñan en el capítulo 14.
+
+::: {.ref}
+Sección 8.11.2, ejemplo 8.17, figuras 8.53 a 8.57, pp. 355–356.
+:::
+
+::: {.notes}
+En una transmisión digital, al receptor le llegan números; un convertidor digital-analógico los vuelve tensión, pero sostiene cada valor hasta que llega el siguiente, y lo que entrega es una escalera.
+Para recuperar una señal continua se la pasa por un circuito suavizador, que puede ser un *RLC* en serie con la salida en el capacitor; en otras páginas el libro lo llama también de alisamiento o nivelador.
+El libro resuelve el ejemplo 8.17 sólo con *PSpice*.
+Con lo que sabemos se puede anticipar el resultado: la razón de amortiguamiento es 0.5, así que la respuesta a un escalón tendría un sobrepaso de 16 % y llegaría al pico a los 3.63 s, mucho después de que termina cada escalón de 1 s.
+Por eso la salida va detrás de la escalera como una curva suave.
+Un suavizador menos retrasado tendría una frecuencia natural más cercana a la de muestreo.
+:::
+
+# 8.12 Resumen
+
+::: {.notes}
+Repasamos lo esencial en dos diapositivas, una de fórmulas y una de ideas, y cerramos con los problemas recomendados por sección, antes del capítulo 9, donde las fuentes pasan a ser senoidales.
+:::
+
+## Resumen (1 de 2)
+
+| Idea | Fórmula | Libro |
+|:----------------------|:----------------------------------------------|:-----------|
+| Continuidad | $v(0^+) = v(0^-)$, $i(0^+) = i(0^-)$ | (8.1) |
+| Derivadas iniciales | $i_C(0^+)/C$ y $v_L(0^+)/L$ | 8.2 |
+| Ecuación característica | $s^2 + 2\alpha s + \omega_0^2 = 0$ | (8.8a) |
+| Frecuencias naturales | $s_{1,2} = -\alpha \pm \sqrt{\alpha^2 - \omega_0^2}$ | (8.10), (8.31) |
+| *RLC* en serie | $\alpha = R/(2L)$, $\omega_0 = 1/\sqrt{LC}$ | (8.11) |
+| *RLC* en paralelo | $\alpha = 1/(2RC)$, $\omega_0 = 1/\sqrt{LC}$ | (8.32) |
+| Respuesta escalón | $x(t) = x(\infty) + x_t(t)$ | (8.44), (8.49) |
+| Pico desde el reposo | $x(\infty)\left(1 + e^{-\alpha\pi/\omega_d}\right)$, en $\pi/\omega_d$ | 8.5 |
+
+: {tbl-colwidths="[31,47,22]"}
+
+::: {.ref}
+Sección 8.12, puntos 1, 2, 4 y 5, pp. 356–357.
+:::
+
+::: {.notes}
+Las fórmulas que conviene tener a mano.
+Las dos primeras filas dan los tres datos de todo problema; las cuatro siguientes, el carácter de la respuesta; la de la respuesta escalón, cómo se arma la solución con fuentes de cd; y la última, el pico de un escalón que parte del reposo, que es la base de los ejemplos de la red.
+Alfa frente a omega cero decide el caso: mayor, sobreamortiguado; igual, crítico; menor, subamortiguado, con omega d igual a la raíz de omega cero al cuadrado menos alfa al cuadrado.
+La forma de la transitoria es la misma en el serie y en el paralelo, y las constantes se ajustan siempre en la respuesta completa.
+Errata del libro: resumen, p. 357, punto 2, dice ω0 = 1/0√LC; debe decir ω0 = 1/√LC, como en (8.11) y (8.32), porque el «0» es un resto de tipografía.
+:::
+
+## Resumen (2 de 2)
+
+- Tres datos: $x(0)$, $dx(0)/dt$ y $x(\infty)$; la derivada sale de $i_C$ o de $v_L$.
+- La ecuación característica depende sólo del circuito sin fuentes.
+- Oscila sólo si $L$ y $C$ intercambian energía, o si hay un elemento activo.
+- Poco amortiguamiento: casi el doble de tensión, y corriente cerca de $V/Z_0$.
+- Al unir dos capacitores a distinta tensión se pierde la mitad de la energía.
+
+::: {.ref}
+Sección 8.12, puntos 1, 3 y 7, pp. 356–357; ejemplos originales de las secciones 8.3 a 8.7.
+:::
+
+::: {.notes}
+Un circuito de segundo orden necesita tres datos además de su ecuación, y la derivada inicial siempre sale de la corriente del capacitor o de la tensión del inductor en cero más.
+Las fuentes de cd sólo agregan el valor final; las raíces las fija el circuito con las fuentes apagadas.
+La respuesta oscila sólo si hay intercambio de energía entre un capacitor y un inductor, o un amplificador que lo reemplace, y el amortiguamiento crítico es el más rápido sin sobrepaso.
+Con poco amortiguamiento, un escalón lleva el capacitor casi al doble del valor final y la corriente al cociente entre la tensión y la impedancia característica: es la sobretensión y la corriente de conexión de un banco, y la TTR de un interruptor.
+La pérdida de la mitad de la energía al unir dos capacitores no depende de la resistencia del lazo.
+Y los circuitos duales comparten las ecuaciones: basta resolver uno.
+:::
+
+## Para practicar
+
+| Sección | Para empezar | Todos |
+|:----------------------------------------|:-------------------------|:-------------|
+| 8.2 Valores iniciales y finales | 8.1, 8.3, 8.5 | 8.1 a 8.6 |
+| 8.3 *RLC* en serie sin fuente | 8.7, 8.10, 8.13, 8.16 | 8.7 a 8.21 |
+| 8.4 *RLC* en paralelo sin fuente | 8.22, 8.23, 8.24 | 8.22 a 8.25 |
+| 8.5 Escalón en un *RLC* en serie | 8.26, 8.30, 8.33, 8.39 | 8.26 a 8.44 |
+| 8.6 Escalón en un *RLC* en paralelo | 8.45, 8.47, 8.50 | 8.45 a 8.52 |
+| 8.7 y 8.8 Generales y con AO | 8.53, 8.55, 8.58, 8.63 | 8.53 a 8.67 |
+| 8.9 y 8.10 *PSpice* y dualidad | 8.68, 8.70, 8.74, 8.75 | 8.68 a 8.77 |
+| 8.11 y mayor extensión | 8.78, 8.79, 8.80, 8.81 | 8.78 a 8.83 |
+
+::: {.ref}
+Preguntas de repaso, pp. 357–358; problemas, pp. 358–367.
+:::
+
+::: {.notes}
+La columna del medio propone un recorrido corto por sección; la de la derecha da los rangos completos.
+En la fila de las secciones 8.7 y 8.8 conviene sumar el 8.65.
+Los problemas 8.8 a 8.11 dan directamente la ecuación diferencial y sirven para practicar la parte matemática; el 8.12 y el 8.13 piden elegir C o R para un amortiguamiento dado.
+Los de la sección 8.9, y el 8.73, se pueden hacer con ngspice siguiendo el archivo del ejemplo 8.12.
+El 8.79, el 8.80 y el 8.81, de diseño, son los más cercanos a los ejemplos originales.
+Los problemas con asterisco, 8.21, 8.37, 8.41, 8.42 y 8.67, son los más difíciles, y las preguntas de repaso sirven como autoevaluación rápida.
+Este capítulo todavía no tiene página de ejercicios resueltos; los ejemplos del mazo están desarrollados con más detalle en los [apuntes](../apuntes/cap08-circuitos-de-segundo-orden/).
+:::

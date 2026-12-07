@@ -1,0 +1,14 @@
+Problema de practica 10.4 - superlazo en ca (figura 10.11)
+* Impedancias en omega = 1 rad/s: -j4 ohm = 0.25 F, j8 ohm = 8 H, -j6 ohm = 1/6 F.
+* Vertices del puente: t (arriba), l (izquierda), r (derecha); el de abajo es tierra.
+* Vio (0 V) mide Io, la corriente del resistor de 10 ohm.
+V1 s 0 AC 50 0
+R1 s s1 10
+Vio s1 t DC 0
+C1 t l 0.25
+L1 t r 8
+R2 l 0 5
+C2 r 0 0.166666666667
+I1 l r AC 2 0
+.ac lin 1 0.159154943 0.159154943
+.end

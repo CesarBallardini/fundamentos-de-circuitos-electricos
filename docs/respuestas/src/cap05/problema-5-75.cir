@@ -1,0 +1,12 @@
+Problema 5.75: inversor del ejemplo 5.1 con un modelo lineal del LM324
+* Modelo lineal: Ri = 2 Mohm entre las entradas, fuente A*vd (A = 1e5) detras de Ro = 50 ohm.
+* La entrada no inversora es tierra; Vi mide la corriente del 20 kohm, de la entrada inversora a la salida.
+Vs s 0 2
+R1 s n 10k
+Vi n m 0
+R2 m o 20k
+Ri 0 n 2meg
+Ea x 0 0 n 1e5
+Ro x o 50
+.op
+.end

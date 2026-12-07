@@ -1,0 +1,11 @@
+Ejemplo 2.15 - transformacion estrella-delta (figura 2.52)
+* El terminal b es la referencia; la corriente i es -v1#branch.
+V1 a 0 DC 120
+R1 a c 12.5
+R2 a n 10
+R3 c n 5
+R4 c 0 15
+R5 n 0 20
+R6 a 0 30
+.op
+.end

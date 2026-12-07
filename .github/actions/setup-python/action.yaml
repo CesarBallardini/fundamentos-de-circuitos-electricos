@@ -1,0 +1,26 @@
+name: Preparar el entorno de Python
+description: Instala uv y sincroniza el entorno desde el lockfile versionado.
+
+# Python no se instala con actions/setup-python: uv provee el intérprete de .python-version durante `uv sync`, así
+# CI coincide con un `make install` local.
+
+inputs:
+  uv-version:
+    description: Versión de uv a instalar.
+    required: false
+    default: "0.13.7"
+  sync-args:
+    description: Argumentos de `uv sync`.
+    required: false
+    default: "--all-groups --frozen"
+
+runs:
+  using: composite
+  steps:
+    - uses: ./.github/actions/install-uv
+      with:
+        uv-version: ${{ inputs.uv-version }}
+
+    - name: Sincronizar el entorno
+      shell: bash
+      run: uv sync ${{ inputs.sync-args }}

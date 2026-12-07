@@ -1,0 +1,13 @@
+Problema 8.68: escalon unitario en un RLC serie de 2 ohm, 1 H y 1 F
+* Cada medida se llama <senal>_<k> y la prueba la compara con senales_8_68()[<senal>] en el instante at=.
+Vs s 0 PWL(0 0 1n 1)
+R1 s a 2
+L1 a b 1
+C1 b 0 1
+.tran 1m 6 0 1m
+.meas tran v_1 find v(b) at=0.5
+.meas tran v_2 find v(b) at=1
+.meas tran v_3 find v(b) at=2
+.meas tran v_4 find v(b) at=4
+.meas tran v_5 find v(b) at=5.9
+.end

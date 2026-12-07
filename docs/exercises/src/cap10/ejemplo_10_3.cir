@@ -1,0 +1,13 @@
+Ejemplo 10.3 - analisis de lazo en ca (figura 10.7)
+* Impedancias en omega = 1 rad/s: j10 ohm = 10 H, -j2 ohm = 0.5 F.
+* Nodos: a (arriba a la izquierda), b (entre la fuente de 5 A y el 8 ohm), e (entre los dos -j2 ohm),
+* g (terminal + de la fuente de 20 /90). Io = -i(v1): la corriente que sube por la fuente.
+I1 b a AC 5 0
+R1 b 0 8
+L1 b e 10
+C1 a e 0.5
+C2 e 0 0.5
+R2 a g 4
+V1 g 0 AC 20 90
+.ac lin 1 0.159154943 0.159154943
+.end

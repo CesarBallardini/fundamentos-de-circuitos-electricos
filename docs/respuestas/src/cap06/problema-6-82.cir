@@ -1,0 +1,19 @@
+Problema 6.82: vo = 10 vs + 2 veces la integral de vs, con un solo amplificador
+* No inversor: Ri = 100 kohm de la entrada inversora a tierra; de la salida a esa entrada,
+* Rf = 900 kohm en serie con C = 5 uF. Entrada de prueba: vs = sen 2t, asi que vo = 10 sen 2t + 1 - cos 2t.
+Vs s 0 SIN(0 1 0.3183098861837907 0 0)
+Ri n 0 100k
+Rf n m 900k
+C1 m o 5u ic=0
+E1 o 0 s n 1e6
+.control
+set numdgt=10
+tran 1m 4 0 1m uic
+meas tran vo1 find v(o) at=0.5
+meas tran vo2 find v(o) at=1
+meas tran vo3 find v(o) at=2.5
+meas tran vo4 find v(o) at=4
+print vo1 vo2 vo3 vo4
+.endc
+.op
+.end

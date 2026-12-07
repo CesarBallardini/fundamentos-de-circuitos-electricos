@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+.pytest_cache/
+.ruff_cache/
+# Salida de MkDocs y caché de Material
+site/
+.cache/
+# Libro con derechos de autor: el PDF original y el material de trabajo de la conversión (páginas renderizadas,
+# texto extraído, PDF con fuentes corregidas). No se redistribuyen.
+*.pdf
+book/
+# KaTeX para tools/check_markdown.mjs (npm ci --prefix tools)
+tools/node_modules/
+# Archivo temporal de las pruebas de SPICE
+docs/exercises/src/_tmp_ngspice.cir
+# Salidas de Quarto: diapositivas HTML, .pptx, capturas de la verificación y caché
+slides/_site/
+slides/_pptx/
+slides/_capturas/
+slides/.quarto/

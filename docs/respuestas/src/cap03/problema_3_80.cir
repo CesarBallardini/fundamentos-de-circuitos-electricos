@@ -1,0 +1,12 @@
+* Problema 3.80: figura 3.120
+I8 4 1 8
+R10 1 2 10
+R12 2 3 12
+R4 2 0 4
+R2 4 0 2
+R1 4 0 1
+V20 3 0 20
+* 6Io con Io = -v4/2 (corriente de tierra hacia v4 por el 2 ohm)
+Eio 2 3 4 0 -3
+.op
+.end

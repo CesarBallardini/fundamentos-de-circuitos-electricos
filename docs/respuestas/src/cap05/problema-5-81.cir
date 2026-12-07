@@ -1,0 +1,16 @@
+Problema 5.81: dos no inversores en cascada (ejemplo 5.9) con un modelo lineal del LM324
+* Modelo: Ri = 2 Mohm, A = 1e5, Ro = 50 ohm. Vio mide io, la corriente del 10 kohm de la salida hacia b.
+Vs s 0 20m
+R1 n1 0 3k
+R2 n1 a 12k
+Ri1 s n1 2meg
+E1 x1 0 s n1 1e5
+Ro1 x1 a 50
+R3 b 0 4k
+Vio o w 0
+R4 w b 10k
+Ri2 a b 2meg
+E2 x2 0 a b 1e5
+Ro2 x2 o 50
+.op
+.end

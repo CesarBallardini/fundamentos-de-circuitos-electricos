@@ -1,0 +1,11 @@
+Problema 1.18 - potencias de la figura 1.29
+* Los elementos 2 y 4 se representan con fuentes de tensión de su tensión indicada; el elemento 3, con una fuente
+* de corriente de 14 A hacia abajo. La corriente de V2 (de a a b) es la I que controla a F5.
+V1 a 0 DC 30
+V2 a b DC 10
+I3 b 0 DC 14
+V4 b c DC 8
+* Fuente dependiente 0.4I: inyecta la corriente en el nodo c
+F5 0 c V2 0.4
+.op
+.end

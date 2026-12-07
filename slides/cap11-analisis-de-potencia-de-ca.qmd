@@ -1,0 +1,1301 @@
+---
+title: "Capítulo 11: Análisis de potencia de ca"
+subtitle: "Fundamentos de circuitos eléctricos"
+---
+
+## Objetivos
+
+- Separar $p(t)$ en promedio y oscilación; hallar la carga de máxima potencia.
+- Calcular valores eficaces, incluso de corrientes con armónicos.
+- Obtener $P$, $Q$, $S$ y fp de una carga con $\mathbf{S} = \mathbf{V}_{\text{rms}}\mathbf{I}_{\text{rms}}^*$.
+- Calcular el flujo por una línea entre dos barras y el balance de una red.
+- Dimensionar un banco de capacitores; leer un wattímetro y una factura.
+
+::: {.ref}
+Capítulo 11, secciones 11.1 a 11.10 (pp. 458–489).
+:::
+
+::: {.notes}
+Los capítulos 9 y 10 nos enseñaron a calcular tensiones y corrientes en estado estable senoidal.
+Este capítulo pregunta qué hacen esas tensiones y corrientes con la energía.
+La respuesta no es un solo número: la potencia instantánea oscila al doble de la frecuencia de la red, y de ella salen la potencia promedio, la reactiva, la aparente y el factor de potencia.
+Las cuatro se reúnen en un solo número complejo, la potencia compleja, que se calcula directamente con los fasores.
+Para el curso de optimización de redes éste es el capítulo del vocabulario: las cargas se dan en MW y Mvar, los límites de las líneas en MVA, y un flujo de potencia es un balance de potencia compleja en cada barra.
+Al terminar vamos a poder resolver cada una de esas cuentas y verificarlas con un balance.
+:::
+
+# 11.1 Introducción
+
+::: {.notes}
+Una sección corta: el centro pasa de las tensiones y corrientes a la potencia.
+Vemos el recorrido del capítulo y por qué cada magnitud que aparece en él tiene un uso concreto en una red eléctrica de potencia.
+:::
+
+## Mapa del capítulo
+
+```{mermaid}
+%%{init: {"themeVariables": {"fontSize": "24px"}}}%%
+flowchart LR
+  A["11.2<br/>p(t) y P"] --> B["11.3<br/>Máxima<br/>transferencia"]
+  A --> C["11.4<br/>Valor eficaz"]
+  C --> D["11.5 y 11.6<br/>S, fp,<br/>P + jQ"]
+  D --> F["11.7<br/>Conservación"]
+  D --> G["11.8<br/>Corrección<br/>del fp"]
+  G --> H["11.9<br/>Medición<br/>y costo"]
+```
+
+- Fasores de **pico** en 11.2 y 11.3; fasores **eficaces** desde 11.4.
+
+::: {.ref}
+Sección 11.1, p. 458.
+:::
+
+::: {.notes}
+El libro define primero la potencia instantánea y su promedio, y con ellas resuelve la máxima transferencia de potencia en ca.
+Después introduce el valor eficaz, que permite escribir las potencias sin el factor un medio, y con él define la potencia aparente, el factor de potencia y la potencia compleja.
+La potencia compleja se conserva en cualquier red: ésa es la sección 11.7, y es la ecuación que resuelve un flujo de potencia.
+La corrección del factor de potencia es la primera aplicación de esa conservación, y el capítulo cierra con la medición y la facturación de la energía.
+Atención al cambio de convención: hasta la sección 11.3 los fasores son de pico, como en los capítulos 9 y 10; desde la 11.4, eficaces.
+Lo marcamos con una diapositiva propia cuando llegue.
+:::
+
+## El vocabulario de la red
+
+- Una carga se da en MW y Mvar, no en ohms.
+- Líneas y transformadores tienen límites térmicos en MVA, no en MW.
+- Flujo de potencia: tensiones de barra que cierran el balance de $\mathbf{S}$ (11.7).
+- Potencia por una línea: $P \approx V_AV_B\operatorname{sen}\delta/X$ (11.6).
+- Bancos de capacitores en Mvar (11.8); tarifas con recargo por fp (11.9).
+
+::: {.ref}
+Sección 11.1, p. 458; las aplicaciones a la red son de los apuntes.
+:::
+
+::: {.notes}
+Esta lista anticipa dónde aparece cada concepto del capítulo en el trabajo diario con redes.
+Los datos de una carga en un caso de flujo de potencia son su potencia activa y su potencia reactiva, no una impedancia.
+Un transformador o una línea se calienta por la corriente, sin importar su fase, y por eso su límite se escribe sobre la potencia aparente.
+El flujo de potencia busca las tensiones de barra para las que la potencia compleja que entra a cada barra es igual a la que sale; es la conservación de la sección 11.7.
+La fórmula de la potencia transportada por una línea, que el capítulo 9 adelantó, se demuestra en la sección 11.6 y es la base del flujo de potencia de cd de las formulaciones de optimización de topología.
+Los bancos que un optimizador conecta o desconecta se dimensionan con la fórmula de la sección 11.8.
+:::
+
+# 11.2 Potencia instantánea y promedio
+
+::: {.notes}
+Partimos del producto de la tensión por la corriente, lo separamos en una parte constante y una que oscila, y vemos que sólo la constante interesa.
+Cerramos con el ejemplo 11.4 del libro, resuelto por nodos.
+:::
+
+## La potencia instantánea
+
+$$
+\begin{aligned}
+p(t) &= v(t)\,i(t) = V_mI_m\cos(\omega t + \theta_v)\cos(\omega t + \theta_i) \\
+&= \tfrac{1}{2}V_mI_m\cos(\theta_v - \theta_i) + \tfrac{1}{2}V_mI_m\cos(2\omega t + \theta_v + \theta_i)
+\end{aligned}
+$$
+
+- Término constante: sólo depende de la **diferencia** de fases.
+- Término de frecuencia $2\omega$: en una red de 50 Hz, late a 100 Hz.
+- Si $\theta_v \ne \theta_i$, a ratos $p < 0$: la red **devuelve** energía.
+
+::: {.ref}
+Sección 11.2, ecuaciones (11.1) a (11.5), figura 11.1, pp. 458–459.
+:::
+
+::: {.notes}
+La potencia instantánea es el producto de la tensión por la corriente, con la convención pasiva de signos: positiva si el elemento recibe energía, negativa si la devuelve.
+Con una tensión y una corriente senoidales de la misma frecuencia, la identidad del producto de cosenos separa el producto en dos términos.
+El primero es constante y depende sólo de la diferencia entre la fase de la tensión y la de la corriente.
+El segundo es una senoide de frecuencia doble, de amplitud un medio de V sub m por I sub m, que no depende de esa diferencia.
+Como la oscilación está centrada en el término constante y tiene siempre la misma amplitud, si la tensión y la corriente no están en fase hay intervalos de cada ciclo con potencia negativa.
+Eso sólo puede pasar si hay inductores o capacitores, que guardan energía en una parte del ciclo y la devuelven en la siguiente.
+:::
+
+## Ejemplo 11.1 del libro: $p(t)$ en un período
+
+:::: {.columns}
+::: {.column width="68%"}
+![](img/cap11/grafica-potencia-instantanea.png){fig-alt="Gráfica propia: potencia instantánea del ejemplo 11.1 del libro durante un período de la tensión, 16.67 ms. Arriba, v(t) de 120 V de pico e i(t) de 10 A de pico, con la corriente atrasada 55°. Abajo, p(t) oscila al doble de frecuencia entre un máximo de 944.1 W y un mínimo de −255.9 W, alrededor de una recta a trazos en 344.1 W, la potencia promedio; las zonas con p negativa están sombreadas." width="100%" style="max-height: 64vh"}
+:::
+::: {.column width="32%"}
+- Constante: $P = 344.1$ W.
+- Oscilación: $600\cos(754t + 35^\circ)$ W.
+- $p < 0$ el 30.6 % del tiempo.
+:::
+::::
+
+::: {.ref}
+Sección 11.2, ejemplo 11.1, p. 461; gráfica propia.
+:::
+
+::: {.notes}
+El ejemplo 11.1 del libro toma una tensión de 120 V de pico con fase de 45 grados y una corriente de 10 A de pico con fase de menos 10 grados, a 377 radianes por segundo, la frecuencia de una red de 60 Hz.
+La diferencia de fases es de 55 grados, así que el término constante vale 600 por coseno de 55 grados, 344.1 W, y la oscilación tiene una amplitud de 600 W; el libro redondea ese término a 344.2 W.
+La gráfica muestra las dos partes: la potencia sube hasta 944.1 W, baja hasta menos 255.9 W y repite su forma dos veces por cada período de la tensión.
+Las zonas sombreadas, el 30.6 % del tiempo, son los intervalos en que la carga devuelve energía a la fuente.
+La recta a trazos es el promedio, que es lo único que registra un medidor.
+:::
+
+## La potencia promedio, también con fasores
+
+$$
+P = \frac{1}{T}\int_0^T p(t)\,dt = \tfrac{1}{2}V_mI_m\cos(\theta_v - \theta_i)
+$$
+
+$$
+P = \tfrac{1}{2}\operatorname{Re}\bigl[\mathbf{V}\mathbf{I}^*\bigr],
+\qquad
+\tfrac{1}{2}\mathbf{V}\mathbf{I}^* = \tfrac{1}{2}V_mI_m\angle(\theta_v - \theta_i)
+$$
+
+- El promedio de la senoide de $2\omega$ es cero: queda el término constante.
+- Se conjuga la **corriente**: con $\mathbf{V}^*\mathbf{I}$, la parte imaginaria cambia de signo.
+
+::: {.ref}
+Sección 11.2, ecuaciones (11.6) a (11.10), pp. 459–460.
+:::
+
+::: {.notes}
+«La potencia promedio, en watts, es el promedio de la potencia instantánea a lo largo de un periodo» — p. 459.
+Al integrar, el término de frecuencia doble promedia cero sobre un período, y queda sólo el término constante.
+Se llama también potencia real o activa, y es la que se convierte en calor, luz o trabajo.
+Como el coseno es par, el orden de la resta no importa: sólo la diferencia de fases.
+Para calcularla no hacen falta las senoides; alcanzan los fasores.
+El producto de la tensión por el conjugado de la corriente resta los ángulos, y su parte real, dividida por dos, es la potencia promedio.
+Hay que conjugar la corriente y no la tensión: la parte real sería la misma, pero la imaginaria, que en la sección 11.6 es la potencia reactiva, cambiaría de signo.
+:::
+
+## Resistor y elemento reactivo
+
+- Resistor, $\theta_v = \theta_i$: $P = \tfrac{1}{2}I_m^2R = \tfrac{1}{2}|\mathbf{I}|^2R$, y $p(t) \ge 0$ siempre.
+- $L$ o $C$, $\theta_v - \theta_i = \pm 90^\circ$: $P = 0$; toma y devuelve todo.
+- En $\mathbf{Z} = R + jX$ sólo absorbe la $R$: $P = \tfrac{1}{2}|\mathbf{I}|^2R$.
+- Ejemplo 11.2: $120\,\text{V}$ sobre $30 - j70\,\Omega$: $P = 37.24$ W.
+- Ejemplo 11.3: la fuente entrega 2.5 W y el resistor absorbe 2.5 W.
+
+::: {.ref}
+Sección 11.2, ecuaciones (11.11) y (11.12), ejemplos 11.2 y 11.3, pp. 460–462.
+:::
+
+::: {.notes}
+Con una carga resistiva la tensión y la corriente están en fase, el coseno vale uno y el término constante es igual a la amplitud de la oscilación: la potencia instantánea nunca baja de cero, y el resistor nunca devuelve energía.
+Con un inductor o un capacitor ideales la diferencia de fases es de 90 grados, el término constante se anula y la potencia instantánea es una senoide pura: el elemento toma energía durante medio ciclo y la devuelve entera en el otro.
+En una impedancia general sólo la parte resistiva absorbe potencia promedio.
+En el ejemplo 11.2, la corriente de 1.576 A de pico por los 30 ohms da 37.24 W.
+En el 11.3 la fuente entrega 2.5 W a un resistor de 4 ohms en serie con un capacitor, y el resistor absorbe exactamente esos 2.5 W.
+En una red trifásica equilibrada, los términos de frecuencia doble de las tres fases se cancelan y la potencia total no late.
+:::
+
+## Ejemplo resuelto 1 (ejemplo 11.4 del libro)
+
+![](img/cap11/fig-11-05.png){fig-alt="Figura 11.5: a) fuente de corriente de 4∠0° A (elemento 1) hacia arriba a la izquierda; resistor de 20 Ω (elemento 2) arriba hacia el nodo central; inductor de j10 Ω (elemento 3) del nodo central a la línea inferior; capacitor de −j5 Ω (elemento 4) arriba hacia la derecha; fuente de tensión de 60∠30° V (elemento 5) a la derecha, con el + arriba. b) el mismo circuito con la tensión V1 sobre la fuente de corriente, V2 sobre el resistor y las corrientes de lazo I1 e I2, ambas en sentido horario." width="100%"}
+
+$$
+4 = \frac{\mathbf{V}_a}{j10} + \frac{\mathbf{V}_a - \mathbf{V}_s}{-j5},
+\qquad
+\mathbf{V}_s = 60\angle 30^\circ = 51.96 + j30\,\text{V}
+$$
+
+::: {.ref}
+Sección 11.2, ejemplo 11.4, figura 11.5, p. 463.
+:::
+
+::: {.notes}
+Se pide la potencia promedio de cada una de las dos fuentes y de cada elemento pasivo.
+Los fasores son de pico, como en el libro.
+El libro lo resuelve por lazos, con las corrientes de la figura b; aquí lo resolvemos por nodos, porque hay un solo nodo desconocido.
+Llamamos V sub a a la tensión del nodo central, arriba del inductor, respecto de la línea inferior.
+La fuente de corriente impone 4 amperes en su rama, que llegan a ese nodo a través del resistor de 20 ohms.
+La ley de corrientes en el nodo central dice que esos 4 amperes se reparten entre el inductor, hacia abajo, y el capacitor, hacia la fuente de tensión.
+Además de la potencia promedio vamos a calcular la reactiva de cada elemento, como adelanto de la sección 11.7.
+:::
+
+## Ejemplo resuelto 1: tensiones y corrientes
+
+$$
+\mathbf{V}_a = \frac{4 + j0.2\,\mathbf{V}_s}{j0.1} = 103.92 + j20 = 105.8\angle 10.89^\circ\,\text{V}
+$$
+
+$$
+\mathbf{I}_L = \frac{\mathbf{V}_a}{j10} = 10.58\angle -79.11^\circ\,\text{A},
+\qquad
+\mathbf{I}_C = \frac{\mathbf{V}_a - \mathbf{V}_s}{-j5} = 10.58\angle 79.11^\circ\,\text{A}
+$$
+
+$$
+\mathbf{V}_1 = 20 \cdot 4 + \mathbf{V}_a = 183.92 + j20 = 185.0\angle 6.21^\circ\,\text{V}
+$$
+
+- $\mathbf{I}_C$ es la $\mathbf{I}_2$ del libro, y $\mathbf{I}_L = \mathbf{I}_1 - \mathbf{I}_2$.
+
+::: {.ref}
+Sección 11.2, ejemplo 11.4, pp. 463–464.
+:::
+
+::: {.notes}
+Las admitancias del inductor y del capacitor suman menos j 0.1 más j 0.2, es decir j 0.1 siemens, y al despejar queda la tensión del nodo central.
+La corriente del inductor va hacia abajo; la del capacitor va de izquierda a derecha y entra a la fuente de tensión por su terminal positivo.
+La tensión de la fuente de corriente, con el más arriba, es la del nodo central más la caída de 80 V en el resistor.
+Las dos corrientes coinciden con las de lazo del libro.
+Errata del libro: ejemplo 11.4, p. 464, dice que la tensión del inductor es j10(I₁ − I₂) = 10.58∠−79.1° + 90°; debe decir 105.8∠10.9° V, porque el módulo de la corriente, 10.58 A, se multiplica por los 10 Ω de la reactancia; la línea siguiente del libro ya usa 105.8 V, así que P₃ = 0 no cambia.
+:::
+
+## Ejemplo resuelto 1: potencia de cada elemento
+
+| Elemento | Cálculo | $P$ (W) | $Q$ (VAR) |
+|:--|:--|--:|--:|
+| 1, fuente de corriente | $-\tfrac{1}{2}\mathbf{V}_1 (4)$ | −367.8 | −40 |
+| 2, resistor de 20 Ω | $\tfrac{1}{2}(4)^2(20)$ | 160.0 | 0 |
+| 3, inductor de $j10\,\Omega$ | $\tfrac{1}{2}\lvert\mathbf{I}_L\rvert^2(j10)$ | 0 | 560 |
+| 4, capacitor de $-j5\,\Omega$ | $\tfrac{1}{2}\lvert\mathbf{I}_C\rvert^2(-j5)$ | 0 | −280 |
+| 5, fuente de tensión | $\tfrac{1}{2}\mathbf{V}_s\mathbf{I}_C^*$ | 207.8 | −240 |
+| Suma | | 0 | 0 |
+
+: {tbl-colwidths="[34,34,16,16]"}
+
+- La fuente de tensión **absorbe** 207.8 W: $\mathbf{I}_C$ entra por su $+$.
+
+::: {.ref}
+Sección 11.2, ejemplo 11.4, p. 464.
+:::
+
+::: {.notes}
+Cada fila es un medio de la tensión por el conjugado de la corriente, con la convención pasiva: la fuente de corriente entrega su corriente por el terminal positivo, y por eso su potencia absorbida lleva un signo menos.
+La columna P es la respuesta del libro.
+La fuente de corriente entrega 367.8 W, que se reparten entre el resistor, con 160 W, y la fuente de tensión, que absorbe 207.8 W porque su corriente entra por el terminal positivo y forma con su tensión un ángulo de 49.1 grados, menor que 90.
+El inductor y el capacitor no absorben potencia promedio.
+La columna Q no está en el libro, y también suma cero: el inductor absorbe 560 y los demás elementos aportan lo que le falta.
+Un análisis .ac en ngspice con omega igual a uno, 10 henrys y 0.2 farads, da las mismas tensiones y corrientes.
+:::
+
+# 11.3 Máxima transferencia de potencia promedio
+
+::: {.notes}
+Extendemos a la ca el teorema de máxima transferencia de la sección 4.8: ahora la carga tiene dos parámetros que ajustar, su resistencia y su reactancia.
+Veremos también por qué una red eléctrica no trabaja nunca en ese punto.
+:::
+
+## La carga conjugada
+
+:::: {.columns}
+::: {.column width="32%"}
+![](img/cap11/fig-11-07.png){fig-alt="Figura 11.7: a) un bloque «Circuito lineal» con dos terminales a los que se conecta una impedancia de carga ZL; b) el equivalente de Thevenin: fuente VTh en serie con ZTh, que alimenta a ZL con una corriente I." width="100%"}
+:::
+::: {.column width="68%"}
+$$
+P = \frac{|\mathbf{V}_{\text{Th}}|^2R_L/2}{(R_{\text{Th}} + R_L)^2 + (X_{\text{Th}} + X_L)^2}
+$$
+
+$$
+\mathbf{Z}_L = R_{\text{Th}} - jX_{\text{Th}} = \mathbf{Z}_{\text{Th}}^*,
+\qquad
+P_{\text{máx}} = \frac{|\mathbf{V}_{\text{Th}}|^2}{8R_{\text{Th}}}
+$$
+
+- $X_L = -X_{\text{Th}}$ cancela la reactancia; luego $R_L = R_{\text{Th}}$.
+:::
+::::
+
+::: {.ref}
+Sección 11.3, ecuaciones (11.13) a (11.20), figura 11.7, pp. 464–465.
+:::
+
+::: {.notes}
+El circuito que alimenta la carga se reemplaza por su equivalente de Thevenin, y la potencia promedio de la carga es un medio del cuadrado de la corriente por la resistencia de carga.
+La reactancia de la carga aparece sólo en el denominador, sumada a la de Thevenin y al cuadrado: la potencia es máxima si ese término se anula, es decir, si la reactancia de la carga cancela la de la fuente.
+Con esa condición, la derivada respecto de la resistencia se anula cuando la resistencia de carga es igual a la de Thevenin.
+Las dos condiciones juntas dicen que la carga debe ser la conjugada de la impedancia de Thevenin; el libro dice que la carga está equilibrada, y en comunicaciones se dice adaptada.
+La potencia máxima es el cuadrado de la tensión de Thevenin de pico sobre ocho R de Thevenin; con valor eficaz, sobre cuatro, como en cd.
+:::
+
+## Carga resistiva y redes de potencia
+
+- Si $X_L = 0$ obligado: $R_L = \sqrt{R_{\text{Th}}^2 + X_{\text{Th}}^2} = |\mathbf{Z}_{\text{Th}}|$.
+- Adaptada, la carga recibe lo mismo que pierde $R_{\text{Th}}$: rendimiento $\le 50\,\%$.
+- Comunicaciones: se adapta. Red eléctrica: $|\mathbf{Z}_{\text{carga}}| \gg |\mathbf{Z}_{\text{red}}|$.
+- En la red reaparece como **límite** de transmisión (sección 11.6).
+
+::: {.ref}
+Sección 11.3, ecuación (11.21), p. 465; problemas 11.86 y 11.95.
+:::
+
+::: {.notes}
+Si la carga sólo puede ser un resistor, la condición de la reactancia no se puede cumplir, y la derivada da como resistencia óptima el módulo de la impedancia de Thevenin, no su parte real.
+La potencia que se obtiene es menor que la máxima, porque la reactancia de la fuente queda sin compensar.
+Con la carga adaptada, la resistencia de Thevenin disipa lo mismo que la carga: el rendimiento es como mucho del 50 por ciento.
+Eso se acepta en comunicaciones, donde la señal es débil y lo que importa es aprovecharla, como en la antena del problema 11.95.
+En una red eléctrica importa el rendimiento: la impedancia de la carga es decenas de veces mayor que la de la red, y las pérdidas son unos pocos por ciento.
+La idea vuelve como límite: una línea tiene una potencia máxima transmisible, y operar cerca de ella es operar cerca de la pérdida de estabilidad.
+:::
+
+## Ejemplo resuelto 2 (ejemplo 11.5 del libro)
+
+:::: {.columns}
+::: {.column width="45%"}
+![](img/cap11/fig-11-08.png){fig-alt="Figura 11.8: fuente de 10∠0° V a la izquierda; resistor serie de 4 Ω hacia un nodo del que baja una rama de 8 Ω en serie con −j6 Ω; desde ese nodo, un inductor de j5 Ω en serie lleva a la carga ZL, a la derecha." width="100%"}
+:::
+::: {.column width="55%"}
+$$
+\begin{aligned}
+\mathbf{Z}_{\text{Th}} &= j5 + 4 \parallel (8 - j6) \\
+&= 2.933 + j4.467\,\Omega
+\end{aligned}
+$$
+
+$$
+\mathbf{V}_{\text{Th}} = 10\,\frac{8 - j6}{12 - j6} = 7.454\angle -10.30^\circ\,\text{V}
+$$
+
+- Sin carga, el inductor no lleva corriente.
+:::
+::::
+
+::: {.ref}
+Sección 11.3, ejemplo 11.5, figura 11.8, p. 466.
+:::
+
+::: {.notes}
+Se busca la impedancia de carga que extrae la máxima potencia promedio del circuito, y el valor de esa potencia.
+Los fasores siguen siendo de pico.
+Para la impedancia de Thevenin se pasiva la fuente, que queda en cortocircuito: desde la carga se ve el inductor de j 5 ohms en serie con el paralelo del resistor de 4 ohms y la rama de 8 menos j 6 ohms.
+El paralelo vale 2.933 menos j 0.533 ohms, y sumado al inductor da una impedancia inductiva.
+Para la tensión de Thevenin se deja la carga abierta: el inductor no lleva corriente y no tiene caída, así que la tensión de salida es la de la rama de 8 menos j 6, que sale de un divisor de tensión con el resistor de 4 ohms.
+:::
+
+## Ejemplo resuelto 2: la carga y su potencia
+
+$$
+\mathbf{Z}_L = \mathbf{Z}_{\text{Th}}^* = 2.933 - j4.467\,\Omega,
+\qquad
+P_{\text{máx}} = \frac{7.454^2}{8 \cdot 2.933} = 2.368\,\text{W}
+$$
+
+- Carga capacitiva: cancela la reactancia inductiva de la fuente.
+- Sólo resistiva: $R_L = |\mathbf{Z}_{\text{Th}}| = 5.344\,\Omega$, recibe 1.678 W (71 %).
+- La fuente entrega 7.77 W: sólo el 30.5 % llega a la carga.
+
+::: {.ref}
+Sección 11.3, ejemplo 11.5, p. 466; ejemplo 11.6, p. 467.
+:::
+
+::: {.notes}
+La carga óptima es la conjugada de la impedancia de Thevenin: una resistencia de 2.933 ohms con una reactancia capacitiva de 4.467 ohms.
+La potencia máxima, con la tensión de pico, es 2.368 W.
+Una maximización numérica de la fórmula de la potencia sobre la resistencia y la reactancia de carga llega a los mismos valores, y ngspice también.
+Si la carga sólo pudiera ser un resistor, el óptimo sería el módulo de la impedancia de Thevenin, 5.344 ohms, con 1.678 W, el 71 por ciento del máximo; un resistor igual a la resistencia de Thevenin recibiría todavía menos, 1.499 W.
+Con la carga adaptada, la corriente de la fuente es 1.553 A en fase con su tensión, y la fuente entrega 7.77 W: el rendimiento es del 30.5 por ciento, inaceptable en una red de potencia.
+El ejemplo 11.6 del libro aplica el caso resistivo.
+:::
+
+# 11.4 Valor eficaz o rms
+
+::: {.notes}
+Definimos el valor eficaz como el equivalente térmico en cd, lo calculamos para una senoide y para una suma de componentes de distinta frecuencia, y desde aquí pasamos a trabajar con fasores eficaces.
+El ejemplo propio es una corriente con armónicos.
+:::
+
+## El valor eficaz: equivalente térmico
+
+$$
+I_{\text{rms}} = \sqrt{\frac{1}{T}\int_0^T i^2\,dt},
+\qquad
+V_{\text{rms}} = \sqrt{\frac{1}{T}\int_0^T v^2\,dt}
+$$
+
+$$
+\text{senoide:}\quad
+I_{\text{rms}} = \frac{I_m}{\sqrt{2}},
+\qquad
+V_{\text{rms}} = \frac{V_m}{\sqrt{2}}
+$$
+
+- La cd que calienta un resistor igual que la corriente periódica.
+- $1/\sqrt{2}$ vale **sólo** para senoides; la fase no importa.
+- 230 V eficaces: picos de 325 V; en la red de 120 V, 170 V.
+
+::: {.ref}
+Sección 11.4, ecuaciones (11.22) a (11.29), figura 11.13, p. 468.
+:::
+
+::: {.notes}
+La pregunta es qué corriente continua calentaría un resistor igual que una corriente periódica dada.
+La potencia promedio en el resistor es R por el promedio de i al cuadrado; en cd es I al cuadrado por R; igualando sale la definición.
+La receta se lee de afuera hacia adentro como raíz de la media del cuadrado, en inglés root mean square: por eso se llama valor rms, o cuadrático medio.
+El orden importa: primero el cuadrado, después el promedio, al final la raíz.
+Para una senoide, el coseno al cuadrado promedia un medio, y el valor eficaz es la amplitud sobre raíz de dos.
+Ese factor vale sólo para senoides: una onda cuadrada, una triangular o una corriente con armónicos tienen otra relación entre pico y valor eficaz.
+Los 230 V de un tomacorriente son eficaces; la tensión llega a 325 V de pico.
+:::
+
+## Cambio de convención: desde aquí, fasores eficaces
+
+$$
+P = \tfrac{1}{2}V_mI_m\cos(\theta_v - \theta_i) = V_{\text{rms}}I_{\text{rms}}\cos(\theta_v - \theta_i),
+\qquad
+P = I_{\text{rms}}^2R
+$$
+
+$$
+\mathbf{V}_{\text{rms}} = \frac{\mathbf{V}}{\sqrt{2}} = V_{\text{rms}}\angle\theta_v,
+\qquad
+\mathbf{S} = \tfrac{1}{2}\mathbf{V}\mathbf{I}^* = \mathbf{V}_{\text{rms}}\mathbf{I}_{\text{rms}}^*
+$$
+
+- Impedancias y Kirchhoff no cambian; las potencias pierden el $\tfrac{1}{2}$.
+- Mezclar: eficaz con $\tfrac{1}{2}$ da la mitad; pico sin $\tfrac{1}{2}$, el doble.
+- Ejemplos propios, siempre eficaces: «132 kV» son eficaces entre fases.
+
+::: {.ref}
+Sección 11.4, ecuaciones (11.30), (11.31) y (11.38), pp. 469 y 471.
+:::
+
+::: {.notes}
+Hasta la sección 11.3 los fasores fueron de pico, y las potencias llevaron un factor un medio.
+Reemplazando la amplitud por raíz de dos veces el valor eficaz, ese factor desaparece: P es el producto de los valores eficaces por el coseno de la diferencia de fases.
+El libro define entonces el fasor eficaz, el de pico dividido por raíz de dos, y desde aquí escribe todo con él.
+Las impedancias no cambian, porque el factor se cancela en el cociente; las leyes de Kirchhoff tampoco, porque son lineales.
+Sólo cambian las fórmulas de potencia.
+Un fasor rotulado rms, como la fuente de 30 V rms de la figura 11.18, es eficaz.
+El error típico es mezclar las dos convenciones.
+En la red se usa siempre el valor eficaz: una barra de 132 kV tiene 132 kV eficaces entre fases, 76.21 kV de fase.
+Los voltímetros y amperímetros de ca indican valores eficaces.
+:::
+
+## Componentes de distinta frecuencia
+
+$$
+i(t) = I_0 + \sum_k \sqrt{2}\,I_k\cos(k\omega t + \phi_k)
+\quad\Rightarrow\quad
+I_{\text{rms}} = \sqrt{I_0^2 + I_1^2 + I_2^2 + \cdots}
+$$
+
+- Los productos cruzados de frecuencias distintas promedian cero.
+- Misma frecuencia: primero se suman los fasores, después el módulo.
+- Ejemplo 11.7: la onda de la figura 11.14 tiene 8.165 A eficaces.
+- Ejemplo 11.8: media onda de 10 V de pico: 5 V eficaces, no 7.07 V.
+
+::: {.ref}
+Sección 11.4, ejemplos 11.7 y 11.8, figura 11.14, pp. 469–470; problema 11.37.
+:::
+
+::: {.notes}
+Al elevar al cuadrado una suma de senoides de distinta frecuencia aparecen los cuadrados de cada término y los productos cruzados.
+Cada producto cruzado es, por la identidad del producto de cosenos, una suma de senoides de frecuencias suma y diferencia, que promedian cero en un período.
+Sólo quedan los cuadrados, y los valores eficaces se suman como los catetos de un triángulo rectángulo, sin importar las fases.
+Con componentes de la misma frecuencia no: ahí la fase manda, y primero hay que sumar los fasores.
+El ejemplo 11.7 integra una rampa y un escalón por tramos y obtiene 66.67 amperes al cuadrado de valor medio cuadrático, 8.165 A eficaces.
+El 11.8 es una senoide rectificada en media onda: conserva la mitad de la energía de la senoide entera, y su valor eficaz es la mitad del pico, no el pico sobre raíz de dos.
+:::
+
+## Ejemplo resuelto 3 (original): corriente con armónicos
+
+- Datos supuestos: tensión de fase de 230 V eficaces, 50 Hz, de referencia.
+- Cargas electrónicas: fundamental de 100 A atrasada 20° y armónicas 3, 5 y 7.
+
+$$
+\begin{aligned}
+i(t) = \sqrt{2}\,\bigl[&100\cos(\omega t - 20^\circ) + 30\cos(3\omega t + 40^\circ) \\
+&+ 20\cos(5\omega t - 70^\circ) + 10\cos(7\omega t + 15^\circ)\bigr]\ \text{A}
+\end{aligned}
+$$
+
+$$
+I_{\text{rms}} = \sqrt{100^2 + 30^2 + 20^2 + 10^2} = 106.77\,\text{A},
+\qquad
+\text{THD} = \frac{37.42}{100} = 37.4\,\%
+$$
+
+::: {.ref}
+Aplica la sección 11.4, ecuación (11.27).
+:::
+
+::: {.notes}
+Es un ejemplo propio, con datos supuestos: el contenido armónico se eligió del orden del de un edificio comercial con muchas computadoras, iluminación LED y variadores de velocidad.
+La tensión es senoidal; la corriente no, y su análisis de Fourier, que es el tema del capítulo 17, da una fundamental de 100 A eficaces y armónicas de orden 3, 5 y 7.
+Se piden la corriente eficaz, la distorsión armónica total, las potencias, el aumento de pérdidas y el factor de cresta.
+Las componentes son de frecuencias distintas, así que sus valores eficaces se suman en cuadratura.
+Aunque las armónicas suman 60 A si se suman sus módulos, sólo agregan 6.8 A al valor eficaz.
+La distorsión armónica total es el cociente entre el valor eficaz de las armónicas y el de la fundamental.
+:::
+
+## Ejemplo resuelto 3: potencia, fp y pérdidas
+
+$$
+P = 230 \cdot 100\cos 20^\circ = 21.61\,\text{kW},
+\qquad
+S = 230 \cdot 106.77 = 24.56\,\text{kVA}
+$$
+
+$$
+\text{fp} = \frac{21.61}{24.56} = 0.880
+\qquad
+(\cos 20^\circ = 0.940)
+$$
+
+- Sólo la fundamental aporta $P$: la tensión no tiene armónicas.
+- Pérdidas: $11\,400/10\,000 = 1.14$, un 14 % más para la misma $P$.
+- Un capacitor corrige el desplazamiento, no la distorsión: filtros.
+
+::: {.ref}
+Aplica las secciones 11.4 y 11.5, ecuaciones (11.30), (11.31) y (11.36).
+:::
+
+::: {.notes}
+La potencia promedio es el promedio del producto de la tensión por la corriente.
+Los productos de la tensión, que sólo tiene fundamental, por las armónicas de corriente son productos de senoides de distinta frecuencia y promedian cero: sólo la fundamental aporta potencia.
+La potencia aparente, en cambio, usa la corriente eficaz completa, y el factor de potencia queda en 0.880.
+El coseno del ángulo de la fundamental, 0.940, se llama factor de potencia de desplazamiento; el verdadero es menor, porque las armónicas agregan corriente sin agregar potencia.
+Las pérdidas en los conductores crecen con el cuadrado de la corriente eficaz: un 14 por ciento más que con la fundamental sola.
+Muestreando la corriente y la tensión con dos millones de puntos en NumPy se obtienen los mismos 106.771 A y 21 612.9 W.
+:::
+
+## Ejemplo resuelto 3: pico y factor de cresta
+
+:::: {.columns}
+::: {.column width="68%"}
+![](img/cap11/grafica-armonicos.png){fig-alt="Gráfica propia: un período, 20 ms, de la corriente del ejemplo. La forma de onda, deformada por las armónicas, tiene un pico de 190.74 A en t = 0.174 ms y otro negativo del mismo valor medio período después; se superponen la fundamental sola, de 141.4 A de pico, a trazos, y dos rectas horizontales en más y menos 106.77 A, el valor eficaz." width="100%"}
+:::
+::: {.column width="32%"}
+- Pico: 190.74 A en 0.174 ms.
+- Cresta: $190.74/106.77 = 1.79$; senoide: 1.41.
+- Pico$/\sqrt{2}$ = 134.9 A: un 26 % de más.
+:::
+::::
+
+::: {.ref}
+Aplica la sección 11.4; gráfica propia.
+:::
+
+::: {.notes}
+El pico de la corriente se buscó a partir del máximo de la grilla de muestreo y se refinó con la raíz de la derivada: 190.74 A, a los 0.174 milisegundos.
+El factor de cresta, pico sobre valor eficaz, es 1.79, contra raíz de dos de una senoide.
+Un instrumento que midiera el pico y lo dividiera por raíz de dos indicaría 134.9 A, un 26 por ciento de más: con ondas no senoidales hace falta un instrumento de verdadero valor eficaz, true rms, que aplique la definición.
+Para la red, una carga con armónicos ocupa capacidad de transporte por encima de lo que consume, igual que una carga inductiva.
+En un sistema trifásico de cuatro hilos las terceras armónicas de las tres fases están en fase y se suman en el neutro: aquí serían 90 A, aunque la carga esté equilibrada.
+Como referencia, la IEEE 519 y la serie IEC 61000 limitan la distorsión que un usuario puede inyectar.
+:::
+
+# 11.5 Potencia aparente y factor de potencia
+
+::: {.notes}
+La potencia promedio se separa en dos factores: el producto de los valores eficaces, que es la potencia aparente, y el coseno de la diferencia de fases, que es el factor de potencia.
+Aprendemos a calificarlo como adelantado o atrasado.
+:::
+
+## Potencia aparente y factor de potencia
+
+$$
+P = V_{\text{rms}}I_{\text{rms}}\cos(\theta_v - \theta_i) = S\cos(\theta_v - \theta_i)
+$$
+
+$$
+S = V_{\text{rms}}I_{\text{rms}}\ (\text{VA}),
+\qquad
+\text{fp} = \frac{P}{S} = \cos(\theta_v - \theta_i)
+$$
+
+- $\theta_v - \theta_i$ es el ángulo de $\mathbf{Z} = \mathbf{V}_{\text{rms}}/\mathbf{I}_{\text{rms}}$.
+- fp = 1: carga resistiva; fp = 0: puramente reactiva, con $S \ne 0$.
+
+::: {.ref}
+Sección 11.5, ecuaciones (11.32) a (11.39), pp. 470–471.
+:::
+
+::: {.notes}
+La potencia promedio con valores eficaces separa dos factores de naturaleza distinta.
+El primero, el producto de los valores eficaces, es la potencia aparente: lo que parecería consumir la carga si fuera un resistor y se le midieran tensión y corriente.
+Para no confundirla con la potencia promedio se mide en volt-amperes, no en watts.
+El segundo es el factor de potencia, adimensional: la fracción de la aparente que se convierte en potencia promedio.
+Como el cociente de los fasores de tensión y corriente de una carga es su impedancia, el ángulo del factor de potencia es el ángulo de la impedancia, y se puede calcular sin conocer ni la tensión ni la corriente.
+El factor de potencia va de cero a uno: uno con una carga resistiva, cero con una puramente reactiva, que tiene potencia aparente pero no consume nada en promedio.
+:::
+
+## Atrasado, adelantado y equipos en kVA
+
+- **Atrasado**: la corriente va detrás de la tensión; carga inductiva (motores).
+- **Adelantado**: la corriente va adelante; carga capacitiva.
+- «fp 0.8» sin calificar está incompleto: piden correcciones opuestas.
+- Un transformador de 1 MVA da 1 MW con fp 1, sólo 0.7 MW con fp 0.7.
+- Ejemplo 11.9: 240 VA, fp 0.866 adelantado; ejemplo 11.10: fp 0.9734 adelantado.
+
+::: {.ref}
+Sección 11.5, ejemplos 11.9 y 11.10, figura 11.18, p. 472; problema 11.94.
+:::
+
+::: {.notes}
+El coseno no distingue el signo del ángulo, así que se agrega una palabra.
+La palabra describe siempre a la corriente respecto de la tensión de la misma carga: atrasado si la corriente se atrasa, que es el caso de una carga inductiva, y adelantado si se adelanta, que es el de una capacitiva.
+Los motores, que son la mayor parte de la carga de una red, tienen factor de potencia atrasado.
+Un transformador, un generador o un cable se calientan por la corriente, sin importar su fase, y su aislación depende de la tensión: lo que limitan es el producto de los valores eficaces, la potencia aparente.
+Por eso se especifican en kVA, y los límites térmicos de las líneas en un problema de optimización se escriben sobre la potencia aparente o la corriente, no sobre la potencia activa.
+En el ejemplo 11.9 la corriente adelanta 30 grados a la tensión; en el 11.10, la carga es capacitiva y toma 125.4 W.
+:::
+
+# 11.6 Potencia compleja
+
+::: {.notes}
+La potencia compleja reúne en un solo número la potencia promedio, la reactiva, la aparente y el factor de potencia.
+Es la magnitud con que trabaja todo programa de flujo de potencia.
+La aplicamos a una línea entre dos barras.
+:::
+
+## Potencia compleja
+
+$$
+\mathbf{S} = \mathbf{V}_{\text{rms}}\mathbf{I}_{\text{rms}}^* = I_{\text{rms}}^2\mathbf{Z} = \frac{V_{\text{rms}}^2}{\mathbf{Z}^*} = P + jQ
+$$
+
+$$
+P = V_{\text{rms}}I_{\text{rms}}\cos(\theta_v - \theta_i) = I_{\text{rms}}^2R,
+\qquad
+Q = V_{\text{rms}}I_{\text{rms}}\operatorname{sen}(\theta_v - \theta_i) = I_{\text{rms}}^2X
+$$
+
+- $|\mathbf{S}|$ es la potencia aparente; $\angle\mathbf{S}$, el ángulo del fp.
+- $I^2\mathbf{Z}$ con corriente conocida (una línea); $V^2/\mathbf{Z}^*$ con tensión conocida (una barra).
+
+::: {.ref}
+Sección 11.6, ecuaciones (11.40) a (11.50), figura 11.20, pp. 473–474.
+:::
+
+::: {.notes}
+La potencia aparente y el factor de potencia no dicen si la carga es inductiva o capacitiva sin una palabra adicional; la potencia compleja sí.
+Se multiplica el fasor eficaz de tensión por el conjugado del de corriente; con fasores de pico, la mitad de ese producto, que da el mismo número.
+En forma polar, su módulo es la potencia aparente y su ángulo el del factor de potencia.
+Reemplazando la tensión por la impedancia por la corriente, o la corriente por la tensión sobre la impedancia, salen las otras dos formas.
+La parte real es la potencia promedio, asociada a la resistencia; la imaginaria es la potencia reactiva, asociada a la reactancia.
+La forma con la corriente conviene para elementos en serie, como una línea; la forma con la tensión, para elementos conectados a una barra, como una carga o un banco de capacitores.
+:::
+
+## Potencia reactiva y triángulo de potencia
+
+:::: {.columns}
+::: {.column width="55%"}
+| Carga | $Q$ | fp |
+|:--|:--|:--|
+| Resistiva | 0 | 1 |
+| Inductiva | $> 0$, absorbe | atrasado |
+| Capacitiva | $< 0$, entrega | adelantado |
+
+: {tbl-colwidths="[34,36,30]"}
+:::
+::: {.column width="45%"}
+$$
+S = |\mathbf{S}| = \sqrt{P^2 + Q^2}
+$$
+
+- Triángulo: catetos $P$ y $Q$, hipotenusa $S$.
+- Ejemplo 11.12: 12 kVA, fp 0.856 atrasado: $\mathbf{S} = 10.27 + j6.204$ kVA.
+:::
+::::
+
+::: {.ref}
+Sección 11.6, ecuación (11.51), figuras 11.21 y 11.22, ejemplos 11.11 y 11.12, pp. 474–476.
+:::
+
+::: {.notes}
+La potencia reactiva se mide en volt-amperes reactivos, VAR, que la norma internacional escribe var.
+«Representa un intercambio sin pérdidas entre la carga y la fuente» — p. 474.
+Sin pérdidas en la carga reactiva misma: la corriente de ese intercambio sí calienta los conductores.
+En sistemas de potencia se dice que un motor o un reactor consume reactiva y que un capacitor la genera.
+Con P y Q como catetos, el triángulo de potencia da la aparente y el ángulo del factor de potencia: alcanzan dos datos para completar los demás.
+En el ejemplo 11.11 la carga es capacitiva, con fp 0.5 adelantado.
+Errata del libro: ejemplo 11.12, p. 477, dice «O = S senθ = 12 000 × 0.517 = 6.204 kVA»; debe decir Q = S senθ = 6.204 kVAR, porque es la potencia reactiva, que se mide en VAR; la línea siguiente del libro ya escribe S = 10.272 + j6.204 kVA, con la letra correcta.
+:::
+
+## Ejemplo resuelto 4 (original): flujo entre dos barras
+
+- Datos supuestos: la línea de 132 kV y 80 km del capítulo 9, 50 Hz.
+- $\mathbf{Z} = 9.6 + j32\,\Omega$ por fase; A a 132 kV, B a 128.84 kV atrasada 12°.
+
+$$
+\mathbf{V}_A = \frac{132}{\sqrt{3}}\angle 0^\circ = 76.210\angle 0^\circ\,\text{kV},
+\qquad
+\mathbf{V}_B = 74.388\angle -12^\circ\,\text{kV}
+$$
+
+$$
+\mathbf{I} = \frac{\mathbf{V}_A - \mathbf{V}_B}{\mathbf{Z}} = \frac{15.85\angle 77.43^\circ\,\text{kV}}{33.41\angle 73.30^\circ\,\Omega} = 474.3\angle 4.13^\circ\,\text{A}
+$$
+
+::: {.ref}
+Aplica la sección 11.6, ecuación (11.41); ejemplos resueltos 1 y 3 del capítulo 9.
+:::
+
+::: {.notes}
+Es un ejemplo propio, con los mismos datos supuestos de los ejemplos del capítulo 9.
+Las barras A y B de una red trifásica de 50 Hz están unidas por una línea corta de 9.6 más j 32 ohms por fase.
+La barra A está a 132 kV entre fases y es la referencia de ángulos; la B está a 128.84 kV, atrasada 12 grados.
+Trabajamos con el equivalente por fase y valores eficaces: se divide la tensión entre fases por raíz de tres.
+En el capítulo 9 las mismas tensiones eran de pico, 107.78 y 105.2 kV.
+La tensión de B va con cinco cifras, 74.388 kV, porque la reactiva es muy sensible: con 128.8 kV, Q sub A pasaría de menos 7.81 a menos 7.64 Mvar.
+Se piden la corriente, la potencia compleja que sale de A, la que llega a B y las pérdidas, y después la fórmula de la línea sin resistencia.
+La corriente es la de 670.8 A de pico del capítulo 9 dividida por raíz de dos.
+:::
+
+## Ejemplo resuelto 4: potencia en cada extremo
+
+$$
+\begin{aligned}
+\mathbf{S}_A &= 3\,\mathbf{V}_A\mathbf{I}^* = 108.16 - j7.81\,\text{MVA} \\
+\mathbf{S}_B &= 3\,\mathbf{V}_B\mathbf{I}^* = 101.68 - j29.41\,\text{MVA} \\
+\mathbf{S}_{\text{pérd}} &= 3\,I_{\text{rms}}^2\mathbf{Z} = 6.48 + j21.60\,\text{MVA} = \mathbf{S}_A - \mathbf{S}_B
+\end{aligned}
+$$
+
+- Pérdidas: 6.48 MW, el 6.0 % de lo que A inyecta.
+- $P$ va de A a B; $Q$, de B a A: entran 29.41 Mvar por B y salen 7.81 por A.
+
+::: {.ref}
+Aplica la sección 11.6, ecuaciones (11.41) y (11.46).
+:::
+
+::: {.notes}
+La potencia compleja en cada extremo es tres veces la tensión de fase por el conjugado de la corriente.
+S sub A es lo que la barra A inyecta en la línea; S sub B, lo que la línea entrega a la barra B.
+Las pérdidas se calculan con la forma que usa la corriente, aplicada a la impedancia serie, y coinciden con la diferencia entre los dos extremos: es un balance de potencia compleja.
+La línea pierde 6.48 MW en su resistencia y consume 21.60 Mvar en su reactancia.
+Los signos de Q dicen de dónde salen esos Mvar.
+Q sub B negativo significa que la línea entrega a B una potencia reactiva negativa, es decir, que B entrega 29.41 Mvar a la línea; y Q sub A negativo dice que A, en lugar de enviar reactiva, recibe 7.81 Mvar.
+Así, la activa va de A a B y la reactiva, de B hacia A: la reactancia se queda con 21.60 y el resto sale por A.
+:::
+
+## Ejemplo resuelto 4: la línea sin resistencia
+
+$$
+\mathbf{S}_A = \mathbf{V}_A\,\frac{\mathbf{V}_A^* - \mathbf{V}_B^*}{-jX} = \frac{V_AV_B\operatorname{sen}\delta}{X} + j\,\frac{V_A^2 - V_AV_B\cos\delta}{X}
+$$
+
+- Tensiones entre fases (sin el 3); $\delta$: adelanto de A sobre B.
+- $P = 132 \cdot 128.84\operatorname{sen}12^\circ/32 = 110.5$ MW: a 2 % de 108.16.
+- $\delta$ chico: $P \approx V_AV_B\,\delta/X$, base del flujo de potencia de cd.
+- Máximo con $\delta = 90^\circ$: $V_AV_B/X = 531.5$ MW, el límite de la línea.
+- $Q_A = 24.6$ Mvar sin $R$: la reactiva iría de la tensión mayor a la menor.
+
+::: {.ref}
+Aplica las secciones 11.3 y 11.6, ecuación (11.41); capítulo 9, ejemplo resuelto 1.
+:::
+
+::: {.notes}
+Con resistencia nula la impedancia es j X, y conviene usar tensiones entre fases con A en ángulo delta y B en cero: tres veces el cuadrado de la tensión de fase es el cuadrado de la tensión entre fases, y el factor tres desaparece.
+La parte real es la fórmula que el capítulo 9 anunció: la potencia activa depende del seno de la diferencia de ángulos y va de la barra adelantada a la atrasada.
+Para esta línea da 110.5 MW, a un 2 por ciento del valor exacto.
+Con ángulos chicos el seno se reemplaza por el ángulo en radianes, y la potencia queda lineal en los ángulos: es el flujo de potencia de cd de las formulaciones de optimización de topología.
+El máximo, con 90 grados, es el límite de transferencia de la línea, la versión de red de la sección 11.3.
+La parte imaginaria dice que, sin resistencia y con delta chico, la reactiva va de la barra de mayor tensión a la de menor: aquí A enviaría 24.6 Mvar.
+:::
+
+## Ejemplo resuelto 4: ¿por qué falla la regla de $Q$?
+
+![](img/cap11/grafica-flujo-dos-barras.png){fig-alt="Gráfica propia en dos paneles. A la izquierda, la potencia activa que sale de A en función del ángulo delta entre 0 y 90 grados: la curva sin resistencia, V_A V_B sen delta sobre X, llega a 531.5 MW en 90 grados, y la exacta con R, a trazos, casi coincide hasta unos 30 grados y después queda por encima, porque incluye las pérdidas; en delta = 12 grados la exacta vale 108.16 MW. A la derecha, con delta = 12 grados y X = 32 Ω, P_A y Q_A en función de la resistencia de la línea entre 0 y 9.6 Ω: P_A pasa de 110.5 a 108.16 MW casi sin cambiar, y Q_A baja casi en línea recta de 24.6 a menos 7.81 Mvar, cruzando cero en X/R = 4.49." width="100%"}
+
+- $R$ de 0 a 9.6 Ω: $P_A$ cambia 2 %; $Q_A$ pasa de $+24.6$ a $-7.81$ Mvar.
+
+::: {.ref}
+Aplica la sección 11.6; gráfica propia.
+:::
+
+::: {.notes}
+La gráfica de la izquierda muestra que la fórmula sin resistencia sigue a la exacta en todo el rango de operación normal, que es de ángulos chicos; la diferencia crece cerca del límite.
+La de la derecha explica la discrepancia de la reactiva.
+Con el ángulo fijo en 12 grados y la reactancia en 32 ohms, se aumenta la resistencia desde cero hasta los 9.6 ohms reales.
+La potencia activa casi no se mueve; la reactiva que sale de A cae casi en línea recta, se anula cuando X sobre R vale 4.49 y termina en menos 7.81 Mvar.
+La resistencia gira el ángulo de la corriente, y como la reactiva es la parte de la potencia en cuadratura con la tensión, un giro pequeño la cambia mucho.
+Las reglas «P sigue a los ángulos, Q sigue a los módulos» valen tanto mejor cuanto mayor es X sobre R, como en las líneas de 220 kV o más; en una línea de distribución hay que hacer la cuenta completa.
+:::
+
+## Ejemplo resuelto 4: verificación con ngspice
+
+:::: {.columns}
+::: {.column width="58%"}
+```spice
+Linea entre dos barras, por fase, 50 Hz
+VA a 0 AC 76210.2 0
+VB b 0 AC 74387.6 -12
+R1 a m 9.6
+L1 m b 101.859m
+.ac lin 1 50 50
+.control
+run
+let ia = -i(VA)
+let ic = real(ia) - j(imag(ia))
+print v(a)*ic v(b)*ic
+.endc
+.end
+```
+:::
+::: {.column width="42%"}
+- $L = 32/(100\pi) = 101.859$ mH.
+- $\mathbf{V}_A\mathbf{I}^* = 36.052 - j2.604$ MVA.
+- $\mathbf{V}_B\mathbf{I}^* = 33.893 - j9.802$ MVA.
+- Por fase: un tercio de lo trifásico.
+:::
+::::
+
+::: {.ref}
+Aplica la sección 11.6; verificación propia con ngspice.
+:::
+
+::: {.notes}
+El archivo representa una fase de la red con dos fuentes de tensión eficaz: la barra A a 76 210.2 V con ángulo cero y la barra B a 74 387.6 V con ángulo de menos 12 grados.
+La línea es un resistor de 9.6 ohms en serie con un inductor cuya reactancia a 50 Hz es de 32 ohms.
+El análisis .ac se hace en una sola frecuencia, 50 Hz.
+En ngspice, la corriente de una fuente es positiva cuando entra por su terminal positivo; la corriente de la línea sale por el positivo de VA, y por eso se le cambia el signo.
+La función j multiplica por la unidad imaginaria, y con ella se arma el conjugado.
+Los dos productos son las potencias complejas por fase en cada extremo, y multiplicados por tres reproducen 108.16 menos j 7.81 y 101.68 menos j 29.41 MVA.
+Con fasores de pico y el factor un medio se obtiene lo mismo.
+:::
+
+# 11.7 Conservación de la potencia de ca
+
+::: {.notes}
+La potencia compleja se conserva en cualquier red, y con ella la activa y la reactiva; la aparente no.
+Lo usamos como verificación y lo aplicamos a un alimentador de media tensión con dos cargas y un banco de capacitores.
+:::
+
+## La potencia compleja se conserva
+
+$$
+\mathbf{S} = \mathbf{V}_{\text{rms}}(\mathbf{I}_1 + \mathbf{I}_2)^* = \mathbf{S}_1 + \mathbf{S}_2
+\quad\Rightarrow\quad
+\mathbf{S} = \mathbf{S}_1 + \mathbf{S}_2 + \cdots + \mathbf{S}_N
+$$
+
+- En paralelo lo da la LCK; en serie, la LTK: $P$ y $Q$ se suman.
+- La aparente **no**: $|\mathbf{S}_1 + \mathbf{S}_2| \le |\mathbf{S}_1| + |\mathbf{S}_2|$.
+- Ejemplo 11.14: 240 VA y 360 VA en paralelo dan 481.6 VA, no 600.
+- Ejemplo 11.13: línea y carga suman lo que entrega la fuente.
+
+::: {.ref}
+Sección 11.7, ecuaciones (11.52) a (11.56), figura 11.23, ejemplos 11.13 y 11.14, pp. 477–480.
+:::
+
+::: {.notes}
+Con dos cargas en paralelo la corriente de la fuente es la suma de las dos, y como el conjugado de una suma es la suma de los conjugados, la potencia compleja de la fuente es la suma de las de las cargas.
+En serie, la ley de tensiones hace el mismo trabajo.
+Repitiendo el argumento, con la convención pasiva en todos los elementos, la suma de las potencias complejas de todos los elementos de una red, fuentes incluidas, es cero.
+Separando parte real e imaginaria, se conservan la activa y la reactiva.
+La aparente no, salvo que todas las cargas tengan el mismo factor de potencia.
+Errata del libro: ejemplo 11.14, p. 480, dice It = (1.532 + j1.286) + (2.457 − j1.721) = 4 − j0.435 = 4.024∠−6.21° A y Ss = 482.88∠16.21° = 463 + j135 VA; debe decir 3.989 − j0.435 = 4.013∠−6.22° A y Ss = 481.6∠16.22° = 462.4 + j134.6 VA, porque 1.532 + 2.457 = 3.989; con la suma correcta, la comprobación coincide con el total calculado antes.
+:::
+
+## Ejemplo resuelto 5 (original): un alimentador de 13.2 kV
+
+| Elemento | Entre | Impedancia por fase |
+|:--|:--|:--|
+| Tramo 1 | S y B | $1.2 + j2.4\,\Omega$ |
+| Tramo 2 | B y C | $0.9 + j1.8\,\Omega$ |
+| Carga B | B y neutro | $60 + j30\,\Omega$ |
+| Carga C | C y neutro | $80 + j40\,\Omega$ |
+| Banco de capacitores | C y neutro | $-j250\,\Omega$ (12.73 µF) |
+
+: {tbl-colwidths="[36,28,36]"}
+
+- Datos supuestos; barra S a 7.621 kV eficaces de fase, 50 Hz.
+- Nodal: $\mathbf{V}_B = 7274\angle -2.53^\circ$ V, $\mathbf{V}_C = 7196\angle -3.50^\circ$ V.
+
+::: {.ref}
+Aplica la sección 11.7 y el análisis nodal del capítulo 10.
+:::
+
+::: {.notes}
+Es un ejemplo propio, con datos supuestos del orden de los de un alimentador rural de media tensión.
+Un alimentador radial de 13.2 kV sale de la barra S de una subestación, cuya tensión se mantiene en 7.621 kV eficaces de fase, y recorre dos tramos, con una carga en cada barra y un banco de capacitores en la barra C.
+Se piden las tensiones de barra, la potencia compleja de cada elemento y el balance.
+Las tensiones salen de la ley de corrientes en B y en C: la matriz del sistema es la matriz de admitancias de barra de B y C, y la barra S, de tensión conocida, pasa al segundo miembro.
+Resolviendo con NumPy, las barras quedan al 95.5 y al 94.4 por ciento de la tensión de la subestación.
+Las corrientes de los tramos son 178.2 y 72.32 amperes.
+Un análisis .ac en ngspice a 50 Hz da las mismas tensiones.
+:::
+
+## Ejemplo resuelto 5: el balance
+
+| Elemento | $P$ (kW) | $Q$ (kvar) | $\lvert\mathbf{S}\rvert$ (kVA) |
+|:--|--:|--:|--:|
+| Fuente (entrega) | 3798.4 | 1470.4 | 4073.1 |
+| Tramo 1, $3I^2\mathbf{Z}$ | 114.3 | 228.5 | 255.5 |
+| Carga B, $3V^2/\mathbf{Z}^*$ | 2116.7 | 1058.3 | 2366.5 |
+| Tramo 2 | 14.1 | 28.2 | 31.6 |
+| Carga C | 1553.3 | 776.7 | 1736.7 |
+| Banco en C | 0 | −621.3 | 621.3 |
+| Suma de lo absorbido | 3798.4 | 1470.4 | 5011.6 |
+
+: {tbl-colwidths="[40,20,20,20]"}
+
+- Pérdidas: 128.4 kW, el 3.4 %; la fuente trabaja con fp 0.933 atrasado.
+
+::: {.ref}
+Aplica la sección 11.7, ecuaciones (11.46) y (11.56).
+:::
+
+::: {.notes}
+Para los tramos, que llevan una corriente conocida, se usa tres veces I al cuadrado por la impedancia; para las cargas y el banco, conectados a una tensión conocida, tres veces V al cuadrado sobre la impedancia conjugada; para la fuente, tres veces su tensión por el conjugado de la corriente del tramo 1, que es lo que entrega.
+Las columnas P y Q cierran exactamente: lo que entrega la fuente es lo que absorben los cinco elementos.
+El banco absorbe una reactiva negativa, es decir, entrega 621.3 kvar en el lugar donde están las cargas.
+Las pérdidas de los dos tramos son el 3.4 por ciento de lo entregado.
+La columna de las potencias aparentes no cierra: suma 5011.6 kVA contra 4073.1 de la fuente.
+:::
+
+## Ejemplo resuelto 5: la aparente no se suma
+
+![](img/cap11/grafica-balance-alimentador.png){fig-alt="Gráfica propia en el plano P–Q, en kW y kvar: las potencias complejas de los elementos puestas una a continuación de otra. Carga B, 2366.5 kVA, y carga C, 1736.7 kVA, en la misma dirección; los dos tramos juntos, 287.1 kVA, con más pendiente; el banco, 621.3 kVA, vertical hacia abajo; la cadena termina en la punta de la flecha de la fuente, de 4073.1 kVA. Un rótulo compara la suma de los módulos, 5011.6 kVA, con el módulo de la fuente, 4073.1 kVA." width="100%" style="max-height: 60vh"}
+
+- Flujo de potencia: dadas $P$ y $Q$ de cada barra, buscar las tensiones.
+
+::: {.ref}
+Aplica la sección 11.7; gráfica propia.
+:::
+
+::: {.notes}
+La gráfica pone las potencias complejas de los elementos una a continuación de otra en el plano P–Q, como se suman los fasores.
+La cadena termina exactamente en la punta de la potencia de la fuente: eso es la conservación.
+Los largos de las flechas, en cambio, suman 5011.6 kVA, un 23 por ciento más que la fuente, porque el banco apunta hacia abajo y acorta la suma en lugar de alargarla.
+Así trabaja un programa de flujo de potencia, pero al revés: en la red real no se conocen las impedancias de las cargas sino su P y su Q, y se buscan las tensiones de barra que cierran el balance en cada barra.
+Como la potencia de una carga depende del cuadrado de la tensión, el problema deja de ser lineal y se resuelve por iteraciones, con Newton-Raphson en el curso; la ecuación que se itera es la conservación aplicada a cada barra.
+:::
+
+# 11.8 Corrección del factor de potencia
+
+::: {.notes}
+Primera aplicación de la conservación: un capacitor en paralelo provee en el lugar la reactiva que la carga necesita.
+Vemos el cálculo del libro y su efecto sobre la corriente, las pérdidas y la tensión de un alimentador industrial.
+:::
+
+## Un capacitor en paralelo
+
+:::: {.columns}
+::: {.column width="58%"}
+![](img/cap11/fig-11-27.png){fig-alt="Figura 11.27: a) una carga inductiva, dibujada como un resistor en serie con un inductor dentro de un recuadro a trazos, conectada a la tensión V y recorrida por la corriente IL; b) la misma carga con un capacitor C en paralelo; la corriente de entrada I se reparte en IL, por la carga, e IC, por el capacitor." width="100%"}
+:::
+::: {.column width="42%"}
+- La carga sigue igual: misma $\mathbf{V}$, misma $\mathbf{I}_L$, misma $P$.
+- $\mathbf{I} = \mathbf{I}_L + \mathbf{I}_C$: menor ángulo y **menor** módulo.
+- Menos corriente: menos pérdidas $I^2R$ y menos caída de tensión.
+:::
+::::
+
+::: {.ref}
+Sección 11.8, figuras 11.27 y 11.28, p. 481.
+:::
+
+::: {.notes}
+Casi todo lo que se conecta a la red es inductivo: motores, compresores, balastos.
+Lo que la carga necesita no se puede cambiar, pero sí de dónde lo obtiene.
+El libro define la corrección como el «proceso de incrementar el factor de potencia sin alterar la tensión o corriente de la carga original» — p. 481.
+Se conecta un capacitor en paralelo con la carga: la carga sigue recibiendo la misma tensión y tomando la misma corriente y la misma potencia.
+En el diagrama fasorial de la figura 11.28, la corriente del capacitor está adelantada 90 grados y se suma a la de la carga: la corriente total queda atrasada un ángulo menor y es más chica.
+Como las pérdidas de los conductores crecen con el cuadrado de la corriente, ganan la compañía y el usuario.
+:::
+
+## El cálculo del banco
+
+$$
+Q_C = Q_1 - Q_2 = P(\tan\theta_1 - \tan\theta_2),
+\qquad
+C = \frac{Q_C}{\omega V_{\text{rms}}^2}
+$$
+
+- Carga capacitiva: un inductor, $L = V_{\text{rms}}^2/(\omega Q_L)$; reactores en líneas largas.
+- $V_{\text{rms}}$ es la del capacitor: en estrella, la de fase; en delta, entre fases.
+- Tensión nominal del capacitor mayor que el **pico**: 200 V en la red de 120 V.
+- Ejemplo 11.15: 4 kW, fp 0.8 a 0.95, 120 V, 60 Hz: 1.685 kVAR, $C = 310.4\,\mu$F.
+
+::: {.ref}
+Sección 11.8, ecuaciones (11.57) a (11.61), figura 11.29, ejemplo 11.15, pp. 481–483.
+:::
+
+::: {.notes}
+En el triángulo de potencia de la carga, la reactiva es P por la tangente del ángulo del factor de potencia.
+Para llevar el factor de potencia a un valor mayor sin cambiar P, porque el capacitor no absorbe potencia promedio, la reactiva total debe bajar a P por la tangente del ángulo nuevo, y el capacitor aporta la diferencia.
+Un capacitor a la tensión eficaz V entrega omega C V al cuadrado, y de ahí sale la capacitancia.
+Si la carga fuera capacitiva, se corregiría con un inductor; en transmisión pasa con las líneas largas poco cargadas, que se compensan con reactores en derivación.
+En una instalación trifásica hay que usar la tensión que ve cada capacitor.
+En el ejemplo 11.15 la corrección pide 1.685 kVAR y 310.4 microfarads, y la corriente de línea baja de 41.7 a 35.1 A; el libro redondea a 310.5.
+:::
+
+## Ejemplo resuelto 6 (original): banco para una planta de 3 MW
+
+- Datos supuestos: 3 MW, fp 0.78 atrasado, 13.2 kV, 50 Hz; alimentador $1.5 + j3.0\,\Omega$ por fase.
+- Banco en estrella para fp 0.95; la tensión de la planta se mantiene.
+
+$$
+Q_C = 3\,(\tan 38.74^\circ - \tan 18.19^\circ) = 2.407 - 0.986 = 1.421\,\text{Mvar}
+$$
+
+$$
+C = \frac{Q_C/3}{\omega V_{\text{fase}}^2} = \frac{473.6 \times 10^3}{100\pi \cdot 7621^2} = 25.96\,\mu\text{F por fase}
+$$
+
+::: {.ref}
+Aplica la sección 11.8, ecuaciones (11.57) a (11.60).
+:::
+
+::: {.notes}
+Es un ejemplo propio, con datos supuestos.
+Una planta industrial consume 3 MW con factor de potencia 0.78 atrasado, conectada a una barra de 13.2 kV por un alimentador de 1.5 más j 3 ohms por fase.
+Se instalará en la barra de la planta un banco trifásico en estrella para llevar el factor de potencia a 0.95; suponemos que el regulador de la subestación mantiene la tensión de la planta en 13.2 kV.
+Los ángulos son 38.74 y 18.19 grados; la reactiva baja de 2.407 a 0.986 Mvar, y el banco aporta la diferencia.
+Cada uno de los tres capacitores aporta un tercio con la tensión de fase, 7.621 kV, y necesita 25.96 microfarads, con una reactancia de 122.6 ohms y 62.1 A eficaces.
+La potencia aparente de la planta baja de 3.846 a 3.158 MVA.
+:::
+
+## Ejemplo resuelto 6: corriente, pérdidas y tensión
+
+| | Antes (fp 0.78) | Después (fp 0.95) |
+|:--|:--|:--|
+| Corriente del alimentador | $168.2\angle -38.74^\circ$ A | $138.1\angle -18.19^\circ$ A |
+| Pérdidas, $3I^2R$ | 127.3 kW | 85.8 kW |
+| Reactiva en el alimentador, $3I^2X$ | 254.7 kvar | 171.7 kvar |
+| Tensión de envío, entre fases | 14.09 kV | 13.78 kV |
+| Caída de tensión | 6.8 % | 4.4 % |
+
+: {tbl-colwidths="[44,28,28]"}
+
+- Corriente: −17.9 %, en la proporción $0.78/0.95$.
+- Pérdidas: −32.6 %, en la proporción $(0.78/0.95)^2 = 0.674$.
+
+::: {.ref}
+Aplica la sección 11.8 y la LTK en el alimentador.
+:::
+
+::: {.notes}
+Con la tensión de fase de la planta como referencia, la corriente es el conjugado de la potencia compleja sobre tres veces la tensión de fase.
+Como P y la tensión no cambian, el módulo de la corriente es inversamente proporcional al factor de potencia, y las pérdidas, al cuadrado.
+La tensión de envío sale de la ley de tensiones en el alimentador: la de la planta más la impedancia por la corriente.
+La caída baja del 6.8 al 4.4 por ciento.
+La mejora de tensión es tan importante como la de pérdidas: buena parte de la caída la produce la corriente reactiva en la reactancia del alimentador, y el banco la elimina.
+Por eso, en la red, los bancos se usan también para sostener la tensión.
+En ngspice, con la planta como impedancia y la tensión de envío calculada, la tensión de la planta resulta 7621.02 V en los dos casos.
+:::
+
+## Ejemplo resuelto 6: ¿hasta fp 1?
+
+![](img/cap11/grafica-correccion-fp.png){fig-alt="Gráfica propia en dos paneles. A la izquierda, los triángulos de potencia de la planta: P = 3 MW sobre el eje horizontal; antes, Q1 = 2.407 Mvar y S1 = 3.846 MVA; después, Q2 = 0.986 Mvar y S2 = 3.158 MVA; una flecha vertical hacia abajo marca QC = 1.421 Mvar. A la derecha, en función del fp final entre 0.78 y 1, la potencia del banco necesaria crece de 0 a 2.407 Mvar, cada vez más rápido, y las pérdidas del alimentador bajan de 127.3 kW a 77.5 kW, cada vez más despacio, con el punto de fp 0.95 marcado: 1.421 Mvar y 85.8 kW." width="100%"}
+
+- De 0.95 a 1: 69 % más de banco para ahorrar 8.4 kW más (antes, 41.5 kW).
+
+::: {.ref}
+Aplica la sección 11.8; gráfica propia.
+:::
+
+::: {.notes}
+A la izquierda, los dos triángulos de potencia de la planta: la misma P, y una reactiva que baja de 2.407 a 0.986 Mvar gracias al banco.
+A la derecha, el costo y el beneficio en función del factor de potencia final.
+Para llegar a uno, el banco tendría que aportar toda la reactiva, 2.407 Mvar, y las pérdidas bajarían a 77.5 kW.
+Pasar de 0.95 a uno cuesta 0.986 Mvar más de capacitores para ahorrar 8.4 kW, contra los 41.5 kW que ahorra el primer tramo: los rendimientos decrecen, porque la tangente cae cada vez más rápido cerca de cero.
+Además, con poca carga, de noche por ejemplo, un banco fijo grande deja a la planta con factor de potencia adelantado y puede elevar la tensión.
+Por eso los bancos grandes se dividen en escalones, y las tarifas suelen pedir 0.9 o 0.95, no uno.
+:::
+
+# 11.9 Aplicaciones
+
+::: {.notes}
+Dos aplicaciones del libro: la medición de la potencia promedio con el wattímetro y el costo de la electricidad.
+Agregamos una factura con cargo por demanda y recargo por factor de potencia, y el banco que la corrige.
+:::
+
+## El wattímetro
+
+:::: {.columns}
+::: {.column width="45%"}
+![](img/cap11/fig-11-31.png){fig-alt="Figura 11.31: la corriente i llega por la izquierda, atraviesa la bobina de corriente, marcada con ± en su terminal de entrada, y sigue hacia la carga ZL, a la derecha, cuya tensión v tiene el + arriba; la bobina de tensión, con su terminal ± unido a la salida de la bobina de corriente, se conecta entre esa línea y el conductor inferior." width="100%"}
+:::
+::: {.column width="55%"}
+- Bobina de corriente en serie; bobina de tensión en paralelo.
+- Indica el promedio: $P = |\mathbf{V}_{\text{rms}}||\mathbf{I}_{\text{rms}}|\cos(\theta_v - \theta_i)$.
+- La corriente entra por el $\pm$ de la bobina de corriente.
+- Mide $\operatorname{Re}(\mathbf{V}_{\text{rms}}\mathbf{I}_{\text{rms}}^*)$ de lo que ve.
+:::
+::::
+
+::: {.ref}
+Sección 11.9.1, ecuaciones (11.62) y (11.63), figuras 11.30 y 11.31, pp. 483–484.
+:::
+
+::: {.notes}
+El wattímetro del libro, de tipo electromagnético, también llamado electrodinámico, tiene dos bobinas cuyos campos producen un par proporcional al producto de sus corrientes.
+La bobina de corriente, de impedancia casi nula, va en serie con la carga; la de tensión, de impedancia muy alta, va en paralelo.
+Idealmente no cambian lo que se mide.
+El sistema móvil tiene tanta inercia que no sigue las oscilaciones al doble de la frecuencia: se desvía según el promedio.
+Para leer valores positivos, la corriente entra por el terminal marcado más menos de la bobina de corriente, y el de la bobina de tensión va al conductor por el que pasa esa bobina; invertir una sola bobina invierte el signo.
+El instrumento no sabe qué es una carga: multiplica la corriente y la tensión que recibe.
+En el capítulo 12 esa propiedad da el método de los dos wattímetros.
+:::
+
+## Ejemplo resuelto 7 (ejemplo 11.16 del libro)
+
+:::: {.columns}
+::: {.column width="45%"}
+![](img/cap11/fig-11-32.png){fig-alt="Figura 11.32: fuente de 150∠0° V rms; en serie, un resistor de 12 Ω y un inductor de j10 Ω llevan la corriente a la bobina de corriente de un wattímetro; detrás está la carga, un resistor de 8 Ω en serie con un capacitor de −j6 Ω, hasta la línea inferior; la bobina de tensión del wattímetro se conecta entre la línea superior, a la salida de la bobina de corriente, y la línea inferior." width="100%"}
+:::
+::: {.column width="55%"}
+$$
+\mathbf{V}_L = 150\,\frac{8 - j6}{20 + j4} = 73.54\angle -48.18^\circ\,\text{V}
+$$
+
+$$
+\mathbf{S}_L = \frac{V_L^2}{\mathbf{Z}_L^*} = 432.7 - j324.5\,\text{VA}
+$$
+
+- Indica 432.7 W: la carga, no la fuente.
+:::
+::::
+
+::: {.ref}
+Sección 11.9.1, ejemplo 11.16, figura 11.32, pp. 484–485.
+:::
+
+::: {.notes}
+Se pide la indicación del wattímetro.
+Su bobina de corriente lleva la corriente de la impedancia de 8 menos j 6 ohms, y su bobina de tensión está sobre ella: indica la potencia promedio de esa impedancia, no la de la fuente.
+Con fasores eficaces, el divisor de tensión da la tensión de la carga, y la potencia compleja sale de V al cuadrado sobre la impedancia conjugada.
+Como verificación, la fuente entrega 1081.7 más j 216.3 VA, que se reparten entre la impedancia serie y la carga, y ngspice da la misma tensión.
+Errata del libro: ejemplo 11.16, p. 485, dice S = 150²(8 − j6)/(20² + 4²) = 423.7 − j324.6 VA; debe decir 432.7 − j324.5 VA, porque 22 500 × 8/416 = 432.7 y 22 500 × 6/416 = 324.5; los dígitos de la parte real están cambiados de lugar, y la línea siguiente del libro ya da la lectura correcta, 432.7 W.
+:::
+
+## El costo de la electricidad
+
+$$
+\text{Costo total} = \text{costo fijo} + \text{costo de energía}
+$$
+
+- Fijo: por kW (o kVA) de **demanda máxima**, en ventanas de 15 min, por ejemplo.
+- Energía: por kWh, a menudo en escalones de precio decreciente.
+- Recargo: un porcentaje por cada centésima de fp bajo la referencia.
+- Ejemplo 11.17: USD 19 500; ejemplo 11.18: USD 9406.80.
+
+::: {.ref}
+Sección 11.9.2, ecuación (11.64), ejemplos 11.17 y 11.18, pp. 486–488.
+:::
+
+::: {.notes}
+Una carga con factor de potencia bajo necesita más corriente para la misma potencia, y esa corriente ocupa capacidad de generadores, transformadores y líneas y produce pérdidas en ellos, aunque el medidor de energía no la registre.
+Por eso las tarifas de los usuarios grandes tienen dos partes.
+La fija cubre la capacidad instalada para atender al cliente, y se cobra por la demanda máxima del período; si se cobra en kVA, el factor de potencia también pesa ahí.
+La demanda máxima no es un pico instantáneo: es la mayor potencia promedio en una ventana de integración, para la que 15 minutos es un valor de referencia frecuente, así que un arranque de motor no la fija.
+La parte de energía se cobra por kWh.
+En el ejemplo 11.17 la fábrica paga demanda y energía en dos escalones; en el 11.18 la multa por factor de potencia es un medio por ciento del cargo de energía.
+:::
+
+## Ejemplo resuelto 8 (original): una factura
+
+- Datos supuestos: 1200 kW de demanda máxima, 420 MWh y 380 Mvarh en el mes.
+
+| Concepto | Precio |
+|:--|:--|
+| Cargo fijo | USD 250 por mes |
+| Demanda | USD 9.00 por kW de demanda máxima |
+| Energía, primeros 100 000 kWh | USD 0.075 por kWh |
+| Energía, resto | USD 0.062 por kWh |
+| Recargo por fp | 1 % de demanda y energía por centésima bajo 0.90 |
+
+: {tbl-colwidths="[38,62]"}
+
+$$
+\text{fp medio} = \frac{420}{\sqrt{420^2 + 380^2}} = 0.742
+$$
+
+::: {.ref}
+Aplica las secciones 11.5 y 11.9.2, ecuación (11.64).
+:::
+
+::: {.notes}
+Es un ejemplo propio: la tarifa, los consumos y los costos son datos supuestos, que no corresponden a ninguna compañía ni a ningún cuadro tarifario real.
+Una planta tuvo en el mes una demanda máxima de 1200 kW, consumió 420 MWh de energía activa y su medidor registró 380 Mvarh de energía reactiva.
+El recargo es de un uno por ciento de los cargos por demanda y energía por cada centésima completa en que el factor de potencia medio del mes quede por debajo de 0.90.
+Ese factor de potencia medio se calcula con las energías del mes, como el coseno de un triángulo de energía cuyos catetos son los kWh y los kvarh.
+Da 0.742, quince centésimas completas por debajo de la referencia.
+Se pide la factura y el banco de capacitores que llevaría el factor de potencia medio a 0.96.
+:::
+
+## Ejemplo resuelto 8: la factura y el banco
+
+| Concepto | Cálculo | Importe |
+|:--|:--|--:|
+| Cargo fijo | | USD 250.00 |
+| Demanda | $9.00 \times 1200$ | USD 10 800.00 |
+| Energía, primer escalón | $0.075 \times 100\,000$ | USD 7500.00 |
+| Energía, resto | $0.062 \times 320\,000$ | USD 19 840.00 |
+| Recargo por fp, 15 % | $0.15 \times 38\,140$ | USD 5721.00 |
+| Total | | USD 44 111.00 |
+
+: {tbl-colwidths="[36,36,28]"}
+
+- b\) fp 0.96: $W_Q = 122.5$ Mvarh; $257.5/600\,\text{h} = 0.429$ Mvar.
+- Banco de 450 kvar, USD 11 250: se paga en unos dos meses.
+
+::: {.ref}
+Aplica las secciones 11.8 y 11.9.2, ecuaciones (11.59) y (11.64).
+:::
+
+::: {.notes}
+Los cargos por demanda y energía suman 38 140 dólares, y el recargo del 15 por ciento sobre ellos es de 5721 dólares, el 13 por ciento de la factura total.
+Para un factor de potencia medio de 0.96 con la misma energía activa, la reactiva del mes debe bajar a 420 por la tangente del ángulo nuevo, 122.5 Mvarh: 257.5 Mvarh menos.
+Repartidos en las 600 horas de trabajo de la planta, un dato supuesto, son 0.429 Mvar, que es la fórmula de la sección 11.8 aplicada a la potencia media.
+Se elegiría un banco de 450 kvar en escalones, que a 25 dólares por kvar instalado cuesta 11 250 dólares y elimina el recargo: se paga en unos dos meses.
+Un script de Python que aplica la tarifa línea por línea da 44 111 dólares antes y 38 390 después.
+Si la demanda se cobrara en kVA, el factor de potencia pesaría también en ese cargo.
+:::
+
+# 11.10 Resumen
+
+::: {.notes}
+Juntamos en una tabla las fórmulas que se usan todos los días en redes de potencia y cerramos con los problemas recomendados de cada sección del libro.
+:::
+
+## Resumen
+
+| Idea | Fórmula |
+|:--|:--|
+| Potencia promedio | $P = V_{\text{rms}}I_{\text{rms}}\cos(\theta_v - \theta_i) = \tfrac{1}{2}V_mI_m\cos(\theta_v - \theta_i)$ |
+| Potencia compleja | $\mathbf{S} = \mathbf{V}_{\text{rms}}\mathbf{I}_{\text{rms}}^* = I_{\text{rms}}^2\mathbf{Z} = V_{\text{rms}}^2/\mathbf{Z}^* = P + jQ$ |
+| Aparente y fp | $S = \sqrt{P^2 + Q^2}$ (VA), $\text{fp} = P/S$; $Q > 0$: atrasado |
+| Valor eficaz | $X_{\text{rms}} = \sqrt{(1/T)\int_0^T x^2\,dt}$; distintas frecuencias en cuadratura |
+| Máxima transferencia | $\mathbf{Z}_L = \mathbf{Z}_{\text{Th}}^*$; sólo resistiva: $R_L = \lvert\mathbf{Z}_{\text{Th}}\rvert$ |
+| Línea sin resistencia | $P = V_AV_B\operatorname{sen}\delta/X$, $Q_A = (V_A^2 - V_AV_B\cos\delta)/X$ |
+| Conservación | $\sum\mathbf{S} = 0$: también $P$ y $Q$; la aparente no |
+| Corrección del fp | $Q_C = P(\tan\theta_1 - \tan\theta_2)$, $C = Q_C/(\omega V_{\text{rms}}^2)$ |
+
+: {tbl-colwidths="[26,74]"}
+
+::: {.ref}
+Sección 11.10, pp. 488–489.
+:::
+
+::: {.notes}
+La potencia instantánea oscila al doble de la frecuencia alrededor de la promedio, y los instrumentos, los medidores y las facturas sólo ven el promedio.
+Con fasores de pico las fórmulas llevan un medio; con eficaces, no: el resultado es el mismo si no se mezclan.
+De la potencia compleja se leen las cuatro magnitudes: la parte real es la activa, la imaginaria la reactiva, el módulo la aparente y el coseno del ángulo el factor de potencia.
+La compleja, la activa y la reactiva se conservan; la aparente no.
+El balance es la mejor verificación de un circuito resuelto y es la ecuación de un flujo de potencia.
+En una línea con X mucho mayor que R, la activa sigue a la diferencia de ángulos y la reactiva a la diferencia de módulos.
+La corrección del factor de potencia no cambia lo que consume la carga sino lo que transporta la red.
+:::
+
+## Para practicar
+
+| Sección | Para empezar | Todos |
+|:-------------------------------------------|:-------------------------|:-------------|
+| 11.2 Potencia instantánea y promedio | 11.1, 11.3, 11.4, 11.8 | 11.1 a 11.11 |
+| 11.3 Máxima transferencia | 11.12, 11.13, 11.17, 11.21 | 11.12 a 11.21 |
+| 11.4 Valor eficaz o rms | 11.22, 11.25, 11.36, 11.37 | 11.22 a 11.37 |
+| 11.5 y 11.6 Aparente, fp y compleja | 11.38, 11.41, 11.45, 11.53 | 11.38 a 11.53 |
+| 11.7 Conservación de la potencia de ca | 11.54, 11.55, 11.57, 11.60 | 11.54 a 11.68 |
+| 11.8 Corrección del factor de potencia | 11.70, 11.71, 11.72, 11.74 | 11.69 a 11.75 |
+| 11.9 Aplicaciones | 11.76, 11.80, 11.82, 11.84 | 11.76 a 11.85 |
+| Problemas de mayor extensión | 11.90, 11.92, 11.93, 11.94 | 11.86 a 11.97 |
+
+::: {.ref}
+Preguntas de repaso, p. 490; problemas, pp. 490–501.
+:::
+
+::: {.notes}
+La columna del medio propone un recorrido corto por sección; la de la derecha da los rangos completos.
+El único problema con asterisco es el 11.90: la reactiva que necesita un turbogenerador para tomar una carga adicional sin sobrecargarse.
+Los más cercanos a los ejemplos propios son el 11.37 y el 11.45, valores eficaces de componentes de distinta frecuencia; el 11.53 y el 11.71, balances de varias cargas; el 11.92 y el 11.94, capacitores en una planta y en una subestación; y el 11.84, una tarifa en kVA.
+Los problemas 11.39 y 11.40 son de corrección del factor de potencia.
+Errata del libro: preguntas de repaso, p. 490, las respuestas dicen «11.5e»; debe decir «11.5d», porque la magnitud que contiene toda la información de potencia de una carga es la potencia compleja (opción d), como dice el libro en la sección 11.6, y no la potencia promedio (opción e).
+Este capítulo todavía no tiene página de ejercicios resueltos; los ejemplos están desarrollados en los [apuntes](../apuntes/cap11-analisis-de-potencia-de-ca/).
+:::

@@ -1,0 +1,365 @@
+"""Gráficas del capítulo 17 a partir de los valores de los apuntes.
+
+Uso: uv run --frozen --group graficas python -X utf8 -I tools/graficas/cap17.py slides/img/cap17 docs/apuntes/img/cap17
+"""
+
+import math
+import pathlib
+import sys
+
+import matplotlib
+
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+
+AZUL = '#257de0'
+NARANJA = '#f47230'
+AGUA = '#00b894'
+VIOLETA = '#8e44ad'
+TEXTO = '#191919'
+TEXTO_2 = '#666666'
+GRILLA = '#e6e6e6'
+
+plt.rcParams.update(
+    {
+        'font.size': 20,
+        'axes.edgecolor': TEXTO_2,
+        'axes.labelcolor': TEXTO,
+        'xtick.color': TEXTO_2,
+        'ytick.color': TEXTO_2,
+        'axes.spines.top': False,
+        'axes.spines.right': False,
+        'axes.grid': True,
+        'grid.color': GRILLA,
+        'grid.linewidth': 0.8,
+        'legend.frameon': False,
+    }
+)
+
+# Red de 50 Hz de los ejemplos originales.
+W_RED = 2 * math.pi * 50
+T_RED = 0.02
+
+# Rectificador de seis pulsos ideal (dato supuesto): corriente continua de 100 A.
+I_D = 100.0
+
+# Corriente con armónicos del capítulo 11 (A eficaces, grados): fundamental, 3.a, 5.a y 7.a.
+I_CAP11 = {1: (100.0, -20.0), 3: (30.0, 40.0), 5: (20.0, -70.0), 7: (10.0, 15.0)}
+
+
+def guardar(fig, destinos, nombre):
+    """Guarda la figura en cada carpeta de salida y la cierra."""
+    for carpeta in destinos:
+        fig.savefig(carpeta / nombre, dpi=150)
+    plt.close(fig)
+
+
+def raiz(funcion, a, b, pasos=200):
+    """Busca por bisección una raíz de la función en [a, b] (los signos en los extremos deben ser opuestos)."""
+    fa = funcion(a)
+    for _ in range(pasos):
+        m = (a + b) / 2
+        fm = funcion(m)
+        if (fm < 0) == (fa < 0):
+            a, fa = m, fm
+        else:
+            b = m
+    return (a + b) / 2
+
+
+def anotar(ax, texto, xy, xytext, **kw):
+    """Rótulo con una línea fina hasta el punto."""
+    ax.annotate(
+        texto,
+        xy=xy,
+        xytext=xytext,
+        fontsize=kw.pop('fontsize', 17),
+        color=TEXTO,
+        arrowprops={'arrowstyle': '-', 'color': TEXTO_2, 'lw': 1},
+        **kw,
+    )
+
+
+def gibbs(destinos):
+    """Ejemplo 17.1 del libro: sumas parciales de la onda cuadrada de 0 a 1 con T = 2 s y el fenómeno de Gibbs."""
+
+    def suma(t, n_max):
+        return 0.5 + sum(2 / (n * math.pi) * np.sin(n * math.pi * t) for n in range(1, n_max + 1, 2))
+
+    def derivada(t, n_max):
+        return sum(2 * math.cos(n * math.pi * t) for n in range(1, n_max + 1, 2))
+
+    picos = {}
+    for n_max in (11, 51):
+        t_p = raiz(lambda t, n=n_max: derivada(t, n), 0.5 / (n_max + 1), 1.5 / (n_max + 1))
+        picos[n_max] = (t_p, float(suma(t_p, n_max)))
+    print(
+        'gibbs: '
+        + '; '.join(f'N = {n}: primer pico {v:.6f} en t = {t:.6f} s' for n, (t, v) in picos.items())
+        + f'; límite {0.5 + 0.5 * 1.1789797444721672:.6f}'
+    )
+
+    t = np.linspace(-0.5, 2.5, 6001)
+    cuadrada = np.where((t % 2) < 1, 1.0, 0.0)
+    fig, ax = plt.subplots(figsize=(12, 6.5))
+    ax.plot(t, cuadrada, color=TEXTO_2, lw=2.0, ls='--', label='f(t)')
+    for n_max, color, ancho in ((1, AGUA, 2.2), (5, NARANJA, 2.2), (11, AZUL, 2.6)):
+        ax.plot(t, suma(t, n_max), color=color, lw=ancho, label=f'hasta n = {n_max}')
+    t_11, v_11 = picos[11]
+    ax.plot([t_11], [v_11], 'o', color=AZUL, ms=8)
+    anotar(ax, f'{v_11:.4f} en t = {t_11:.4f} s', (t_11, v_11), (0.18, 1.25))
+    ax.set_xlim(-0.5, 2.5)
+    ax.set_ylim(-0.25, 1.35)
+    ax.set_xlabel('t (s)')
+    ax.set_ylabel('f(t) y sumas parciales')
+    ax.legend(loc='lower center', fontsize=16, ncol=4, bbox_to_anchor=(0.5, -0.02))
+    fig.tight_layout()
+    guardar(fig, destinos, 'grafica-gibbs.png')
+
+
+def coef_rectificador(n):
+    """Coeficiente an de la corriente de línea del puente de seis pulsos, con el origen en el centro del bloque."""
+    return 4 * I_D / (n * math.pi) * math.sin(n * math.pi / 2) * math.cos(n * math.pi / 6)
+
+
+def rectificador(destinos):
+    """Corriente de línea de un rectificador de seis pulsos ideal: forma de onda, suma parcial y espectro."""
+    ordenes = [n for n in range(1, 50) if abs(coef_rectificador(n)) > 1e-9]
+    i1 = abs(coef_rectificador(1)) / math.sqrt(2)
+    i_rms = math.sqrt(2 / 3) * I_D
+
+    def parcial(t, n_max=13):
+        return sum(coef_rectificador(n) * np.cos(n * W_RED * t) for n in ordenes if n <= n_max)
+
+    def derivada(t, n_max=13):
+        return sum(-coef_rectificador(n) * n * W_RED * math.sin(n * W_RED * t) for n in ordenes if n <= n_max)
+
+    t_p = raiz(derivada, 2.3e-3, 3.0e-3)
+    v_p = float(parcial(t_p))
+    thd = math.sqrt(i_rms**2 - i1**2) / i1
+    print(
+        f'rectificador: órdenes {ordenes[:8]}...; I1 = {i1:.3f} A ef., Irms = {i_rms:.3f} A, THD = {100 * thd:.2f} %; '
+        f'suma hasta 13: pico {v_p:.3f} A en t = {1e3 * t_p:.4f} ms, en t = 0: {float(parcial(0.0)):.3f} A'
+    )
+
+    t = np.linspace(-T_RED / 2, T_RED / 2, 8001)
+    th = W_RED * t
+    ideal = np.where(np.abs(th) < math.pi / 3, I_D, np.where(np.abs(th) > 2 * math.pi / 3, -I_D, 0.0))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6.5), gridspec_kw={'width_ratios': [1.15, 1]})
+    ax1.plot(1e3 * t, ideal, color=TEXTO_2, lw=2.0, ls='--', label='ideal')
+    ax1.plot(1e3 * t, parcial(t), color=AZUL, lw=2.6, label='hasta n = 13')
+    ax1.plot([1e3 * t_p], [v_p], 'o', color=AZUL, ms=8)
+    anotar(ax1, f'{v_p:.2f} A en {1e3 * t_p:.3f} ms', (1e3 * t_p, v_p), (2.5, 128))
+    ax1.set_xlim(-10, 10)
+    ax1.set_ylim(-140, 145)
+    ax1.set_xticks([-10, -6.667, -3.333, 0, 3.333, 6.667, 10])
+    ax1.set_xticklabels(['−10', '−6.67', '−3.33', '0', '3.33', '6.67', '10'], fontsize=15)
+    ax1.set_xlabel('t (ms)')
+    ax1.set_ylabel('$i_a$ (A)')
+    ax1.legend(loc='lower center', fontsize=16)
+
+    visibles = [n for n in ordenes if n <= 25]
+    relativo = [100 * abs(coef_rectificador(n) / coef_rectificador(1)) for n in visibles]
+    ax2.bar(visibles, relativo, width=0.9, color=AZUL)
+    for n, r in zip(visibles[1:3], relativo[1:3], strict=True):
+        ax2.text(n, r + 2, f'{r:.1f}', ha='center', fontsize=14, color=TEXTO)
+    ax2.set_xlim(0, 26)
+    ax2.set_ylim(0, 110)
+    ax2.set_xticks(visibles)
+    ax2.tick_params(axis='x', labelsize=14)
+    ax2.set_xlabel('orden armónico n')
+    ax2.set_ylabel('$I_n/I_1$ (%)')
+    ax2.set_title(f'THD = {100 * thd:.2f} % (todas las armónicas)', fontsize=17)
+    fig.tight_layout()
+    guardar(fig, destinos, 'grafica-rectificador.png')
+
+
+def neutro(destinos):
+    """Corrientes de fase con armónicos (datos del capítulo 11) en una carga trifásica equilibrada y la del neutro."""
+
+    def i_fase(t):
+        return sum(math.sqrt(2) * i * np.cos(n * W_RED * t + math.radians(ph)) for n, (i, ph) in I_CAP11.items())
+
+    t = np.linspace(0, T_RED, 40001)
+    ia, ib, ic = i_fase(t), i_fase(t - T_RED / 3), i_fase(t + T_RED / 3)
+    i_n = ia + ib + ic
+    # El neutro sólo lleva la tercera armónica: 3 * 30 * sqrt(2) de pico, exacto.
+    pico_n = 3 * I_CAP11[3][0] * math.sqrt(2)
+    t_n = (-math.radians(I_CAP11[3][1]) / (3 * W_RED)) % (T_RED / 3)
+    rms_fase = math.sqrt(sum(i**2 for i, _ in I_CAP11.values()))
+    print(
+        f'neutro: Irms fase = {rms_fase:.2f} A, Irms neutro = {3 * I_CAP11[3][0]:.2f} A, '
+        f'pico del neutro {pico_n:.3f} A en t = {1e3 * t_n:.4f} ms (comprobación {np.max(i_n):.3f} A)'
+    )
+    fig, ax = plt.subplots(figsize=(12, 6.5))
+    for curva, nombre, color in ((ia, '$i_a$', AZUL), (ib, '$i_b$', NARANJA), (ic, '$i_c$', AGUA)):
+        ax.plot(1e3 * t, curva, color=color, lw=1.8, label=nombre)
+    ax.plot(1e3 * t, i_n, color=TEXTO, lw=3.0, label='$i_n = i_a + i_b + i_c$')
+    ax.plot([1e3 * t_n], [pico_n], 'o', color=TEXTO, ms=8)
+    anotar(ax, f'{pico_n:.2f} A, a 150 Hz', (1e3 * t_n, pico_n), (5.5, 232))
+    ax.set_xlim(0, 20)
+    ax.set_ylim(-260, 260)
+    ax.set_xlabel('t (ms)')
+    ax.set_ylabel('corriente (A)')
+    ax.legend(loc='lower center', fontsize=16, ncol=4, bbox_to_anchor=(0.5, -0.02))
+    fig.tight_layout()
+    guardar(fig, destinos, 'grafica-neutro.png')
+
+
+def casquete(theta, alfa):
+    """Pulsos de coseno recortado de semiancho alfa, de pico 1, centrados en theta = 0 (mod 2 pi)."""
+    th = (theta + math.pi) % (2 * math.pi) - math.pi
+    return np.where(np.abs(th) < alfa, (np.cos(th) - math.cos(alfa)) / (1 - math.cos(alfa)), 0.0)
+
+
+def conexion(destinos):
+    """Corriente de conexión (pulsos de un solo signo) frente a la de magnetización simétrica: espectros."""
+    alfa = math.radians(60)
+    puntos = 1 << 14
+    th = 2 * math.pi * np.arange(puntos) / puntos
+    unipolar = casquete(th, alfa)
+    simetrica = casquete(th, alfa) - casquete(th - math.pi, alfa)
+    espectros = {}
+    for nombre, x in (('unipolar', unipolar), ('simetrica', simetrica)):
+        c = np.fft.fft(x) / puntos
+        espectros[nombre] = [abs(c[0]) / (2 * abs(c[1])) * 100] + [100 * abs(c[n]) / abs(c[1]) for n in range(1, 8)]
+    print(
+        'conexión (alfa = 60°): unipolar '
+        + ', '.join(f'{v:.2f}' for v in espectros['unipolar'])
+        + ' %; simétrica '
+        + ', '.join(f'{v:.2f}' for v in espectros['simetrica'])
+        + ' % (cd/A1, A1..A7 relativos a A1)'
+    )
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6.5), gridspec_kw={'width_ratios': [1.1, 1]})
+    t = np.linspace(0, 2 * T_RED, 4001)
+    ax1.plot(1e3 * t, casquete(W_RED * t, alfa), color=NARANJA, lw=2.6, label='conexión (un signo)')
+    ax1.plot(
+        1e3 * t,
+        casquete(W_RED * t, alfa) - casquete(W_RED * t - math.pi, alfa),
+        color=AZUL,
+        lw=2.0,
+        ls='--',
+        label='magnetización (simétrica)',
+    )
+    ax1.set_xlim(0, 40)
+    ax1.set_ylim(-1.25, 1.45)
+    ax1.set_xlabel('t (ms)')
+    ax1.set_ylabel('$i/I_p$')
+    ax1.legend(loc='upper center', fontsize=15, ncol=1)
+
+    ordenes = np.arange(0, 8)
+    ax2.bar(ordenes - 0.2, espectros['unipolar'], width=0.4, color=NARANJA, label='conexión')
+    ax2.bar(ordenes + 0.2, espectros['simetrica'], width=0.4, color=AZUL, label='magnetización')
+    for n in (0, 2, 3):
+        v = espectros['unipolar'][n]
+        ax2.text(n, v + 2, f'{v:.1f}', ha='center', fontsize=14, color=TEXTO)
+    ax2.set_xticks(ordenes)
+    ax2.set_xticklabels(['cd', '1', '2', '3', '4', '5', '6', '7'])
+    ax2.set_ylim(0, 112)
+    ax2.set_xlabel('orden armónico n')
+    ax2.set_ylabel('respecto de la fundamental (%)')
+    ax2.legend(loc='upper right', fontsize=15)
+    fig.tight_layout()
+    guardar(fig, destinos, 'grafica-conexion.png')
+
+
+def senc(destinos):
+    """Espectro de amplitud del tren de pulsos del libro (A = 10, tau = 2, T = 10): |cn| = 2 |senc(n pi / 5)|."""
+    n = np.arange(-15, 16)
+    cn = 2 * np.abs(np.sinc(n / 5))  # np.sinc(x) = sen(pi x) / (pi x)
+    x = np.linspace(-15.5, 15.5, 3001)
+    print('senc: |cn| para n = 0 a 10: ' + ', '.join(f'{v:.3f}' for v in cn[15:26]))
+
+    fig, ax = plt.subplots(figsize=(12, 6.5))
+    ax.plot(
+        x,
+        2 * np.abs(np.sinc(x / 5)),
+        color=TEXTO_2,
+        lw=1.8,
+        ls='--',
+        label='envolvente $2\\,|\\mathrm{senc}(n\\pi/5)|$',
+    )
+    ax.vlines(n, 0, cn, color=AZUL, lw=4)
+    ax.plot(n, cn, 'o', color=AZUL, ms=7, label='$|c_n|$')
+    ax.text(0, cn[15] + 0.08, f'{cn[15]:.2f}', ha='center', fontsize=14, color=TEXTO)
+    for k in (1, 2, 3, 4, 7, 9):
+        ax.text(k + 0.2, cn[k + 15] + 0.04, f'{cn[k + 15]:.2f}', ha='left', fontsize=14, color=TEXTO)
+    # La etiqueta de n = 6 va a la izquierda de su línea, para no tapar la de n = 7.
+    ax.text(5.8, cn[21] + 0.04, f'{cn[21]:.2f}', ha='right', fontsize=14, color=TEXTO)
+    for k in (-10, -5, 5, 10, 15):
+        ax.text(k, -0.2, 'cero', ha='center', fontsize=13, color=NARANJA)
+    ax.set_xlim(-15.8, 15.8)
+    ax.set_ylim(-0.3, 2.4)
+    ax.set_xticks(range(-15, 16, 5))
+    ax.set_xlabel('orden n (frecuencia $n\\omega_0$, $\\omega_0 = 0.2\\pi$ rad/s)')
+    ax.set_ylabel('$|c_n|$')
+    ax.legend(loc='upper right', fontsize=16)
+    fig.tight_layout()
+    guardar(fig, destinos, 'grafica-senc.png')
+
+
+def aliasing(destinos):
+    """DFT de la corriente ideal del rectificador con 27 muestras por período frente a los coeficientes exactos."""
+    muestras = 27
+
+    def onda(theta):
+        th = (theta + math.pi) % (2 * math.pi) - math.pi
+        return np.where(np.abs(th) < math.pi / 3, I_D, np.where(np.abs(th) > 2 * math.pi / 3, -I_D, 0.0))
+
+    # Primera muestra medio intervalo después del centro del bloque positivo; ninguna cae en un salto.
+    theta = 2 * math.pi * (np.arange(muestras) + 0.5) / muestras
+    c = np.fft.fft(onda(theta)) / muestras
+    ordenes = np.arange(0, 14)
+    dft = np.array([abs(c[0])] + [2 * abs(c[k]) for k in range(1, 14)])
+    exacto = np.array([0.0] + [abs(coef_rectificador(k)) for k in range(1, 14)])
+    print(
+        'aliasing (27 muestras): '
+        + ', '.join(f'n = {k}: {d:.2f} (exacto {e:.2f})' for k, d, e in zip(ordenes, dft, exacto, strict=True))
+        + ' A de pico'
+    )
+    # Con la primera muestra en el centro del bloque el aliasing da otros valores: el resultado depende de la fase.
+    c_centro = np.fft.fft(onda(2 * math.pi * np.arange(muestras) / muestras)) / muestras
+    print(
+        f'aliasing con la primera muestra en el centro: A5 = {2 * abs(c_centro[5]):.2f}, '
+        f'A13 = {2 * abs(c_centro[13]):.2f}, cd = {abs(c_centro[0]):.2f} A'
+    )
+
+    visibles = [k for k in ordenes if k != 1]
+    fig, ax = plt.subplots(figsize=(12, 6.5))
+    ax.bar(np.array(visibles) - 0.2, exacto[visibles], width=0.4, color=TEXTO_2, label='exacto')
+    ax.bar(np.array(visibles) + 0.2, dft[visibles], width=0.4, color=NARANJA, label='DFT con 27 muestras')
+    for k in (5, 7, 13):
+        ax.text(k - 0.02, exacto[k] + 0.5, f'{exacto[k]:.1f}', ha='right', fontsize=13, color=TEXTO_2)
+        ax.text(k + 0.02, dft[k] + 0.5, f'{dft[k]:.1f}', ha='left', fontsize=13, color=NARANJA)
+    ax.set_xticks(visibles)
+    ax.set_xticklabels(['cd'] + [str(k) for k in visibles[1:]])
+    ax.set_ylim(0, 26)
+    ax.set_xlabel('orden armónico n')
+    ax.set_ylabel('$A_n$ (A de pico)')
+    ax.set_title(
+        f'fundamental: {exacto[1]:.1f} A exacta, {dft[1]:.1f} A con 27 muestras\n'
+        'primera muestra medio intervalo después del centro del bloque positivo',
+        fontsize=16,
+    )
+    ax.legend(loc='upper left', fontsize=16)
+    fig.tight_layout()
+    guardar(fig, destinos, 'grafica-aliasing.png')
+
+
+def main():
+    """Dibuja las gráficas en cada carpeta de salida."""
+    destinos = [pathlib.Path(a) for a in sys.argv[1:]]
+    for carpeta in destinos:
+        carpeta.mkdir(parents=True, exist_ok=True)
+    gibbs(destinos)
+    rectificador(destinos)
+    neutro(destinos)
+    conexion(destinos)
+    senc(destinos)
+    aliasing(destinos)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,13 @@
+Ejemplo 10.1 - analisis nodal en ca (figura 10.1), omega = 4 rad/s
+* La fuente de 20 cos 4t V es el fasor 20 /0 grados. Vix (0 V) mide ix, la corriente del capacitor.
+V1 s 0 AC 20 0
+R1 s 1 10
+Vix 1 1c DC 0
+C1 1c 0 0.1
+L1 1 2 1
+* Fuente de corriente controlada 2 ix, de tierra hacia el nodo 2
+F1 0 2 Vix 2
+L2 2 0 0.5
+* f = omega / (2 pi) = 4 / (2 pi) Hz
+.ac lin 1 0.636619772 0.636619772
+.end

@@ -1,0 +1,12 @@
+Problema de practica 10.1 - analisis nodal en ca (figura 10.3), omega = 2 rad/s
+* 10 sen 2t A = 10 cos(2t - 90 grados): fasor 10 /-90 grados, de tierra hacia el nodo 1.
+I1 0 1 AC 10 -90
+R1 1 0 2
+C1 1 2 0.2
+L1 2 0 2
+R2 2 3 4
+* Fuente de tension controlada 3 vx, con vx = v(1)
+E1 3 0 1 0 3
+* f = omega / (2 pi) = 2 / (2 pi) Hz
+.ac lin 1 0.318309886 0.318309886
+.end

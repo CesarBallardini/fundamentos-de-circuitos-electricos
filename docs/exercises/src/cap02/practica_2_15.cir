@@ -1,0 +1,11 @@
+Problema de practica 2.15 - red puente (figura 2.54)
+* El terminal b es la referencia; la corriente i es -v1#branch.
+V1 a 0 DC 100
+R1 a t 13
+R2 t c 24
+R3 t r 10
+R4 c r 20
+R5 c 0 30
+R6 r 0 50
+.op
+.end

@@ -1,0 +1,16 @@
+Problema 4.78: Thevenin en a-b del modelo de transistor de la figura 4.118 (problema 4.52)
+* Copia "o": a-b abiertos, voc = v(ao). Copia "c": a-b en corto, isc = i(vcorto).
+* La fuente de 0 V Vio mide Io; la fuente F (20 Io) va del terminal a hacia la referencia b.
+V1o po 0 6
+R1o po qo 3k
+Vioo qo 0 0
+F1o ao 0 Vioo 20
+R2o ao 0 2k
+V1c pc 0 6
+R1c pc qc 3k
+Vioc qc 0 0
+F1c ac 0 Vioc 20
+R2c ac 0 2k
+Vcorto ac 0 0
+.op
+.end

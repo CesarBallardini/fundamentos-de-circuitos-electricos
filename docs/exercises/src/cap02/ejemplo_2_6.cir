@@ -1,0 +1,11 @@
+Ejemplo 2.6 - LTK con una fuente dependiente (figura 2.23)
+* Tierra en el extremo derecho del resistor de 6 ohm: el nodo o tiene la tension vo.
+V12 s o DC 12
+R4 s a 4
+* E1 = 2 vo, con su + a la izquierda (nodo a)
+E1 a b o 0 2
+* Fuente de 4 V con su + abajo (tierra) y su - arriba (nodo b)
+V4 0 b DC 4
+R6 o 0 6
+.op
+.end

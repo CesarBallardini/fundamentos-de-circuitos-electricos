@@ -1,0 +1,17 @@
+Problema 8.71: 13u(t) A y 6 ohm en a; 0.4 F de a a b; 20 ohm de b a tierra; 1 H y 6 ohm de b a 39u(t) V
+* Las funciones escalon son fuentes PWL que suben en 1 ns; antes todo esta en cero.
+* Cada medida se llama <senal>_<k> y la prueba la compara con senales_8_71()[<senal>] en el instante at=.
+I1 0 a PWL(0 0 1n 13)
+R6 a 0 6
+C1 a b 0.4
+R20 b 0 20
+L1 b c 1
+R6b c d 6
+V39 d 0 PWL(0 0 1n 39)
+.tran 1m 4 0 1m
+.meas tran v_1 find v(b) at=0.05
+.meas tran v_2 find v(b) at=0.2
+.meas tran v_3 find v(b) at=1
+.meas tran v_4 find v(b) at=2
+.meas tran v_5 find v(b) at=3.9
+.end

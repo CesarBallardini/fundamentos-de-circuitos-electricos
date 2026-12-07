@@ -1,0 +1,15 @@
+Problema 8.70: 24 V, 6 ohm y 2 H hasta el nodo a; 3 ohm y 0.4 F de a a tierra, todo descargado en t = 0
+* La tension del capacitor y la corriente del inductor parten de cero (IC= y uic).
+* Cada medida se llama <senal>_<k> y la prueba la compara con senales_8_70()[<senal>] en el instante at=.
+V1 s 0 24
+R6 s x 6
+L1 x a 2 IC=0
+R3 a 0 3
+C1 a 0 0.4 IC=0
+.tran 1m 4 0 1m uic
+.meas tran v_1 find v(a) at=0.25
+.meas tran v_2 find v(a) at=0.5
+.meas tran v_3 find v(a) at=1
+.meas tran v_4 find v(a) at=2
+.meas tran v_5 find v(a) at=3.9
+.end

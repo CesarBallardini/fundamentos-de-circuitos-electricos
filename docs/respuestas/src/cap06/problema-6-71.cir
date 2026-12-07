@@ -1,0 +1,20 @@
+Problema 6.71: integrador sumador vo = -integral de (v1 + 4 v2 + 10 v3), C = 2 uF
+* R1 = 500 kohm, R2 = 125 kohm, R3 = 50 kohm. Entradas de prueba de cd: 1 V, 0.5 V y 0.2 V,
+* cuya suma ponderada es 5 V, asi que vo = -5t.
+V1 a 0 1
+V2 b 0 0.5
+V3 c 0 0.2
+R1 a n 500k
+R2 b n 125k
+R3 c n 50k
+C1 n o 2u ic=0
+Ea o 0 0 n 1e6
+.control
+set numdgt=10
+tran 0.1m 0.2 0 0.1m uic
+meas tran vo1 find v(o) at=0.1
+meas tran vo2 find v(o) at=0.2
+print vo1 vo2
+.endc
+.op
+.end

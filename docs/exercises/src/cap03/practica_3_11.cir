@@ -1,0 +1,14 @@
+Problema de practica 3.11 - fuente de corriente controlada por corriente (figura 3.36)
+* Vs mide i1 (de L a R por el resistor de 4 ohm); Vi2 y Vi3 miden i2 e i3.
+V1 s 0 DC 10
+R1 L s 2
+R2 L n2 1
+Vi2 n2 0 DC 0
+Vs L Lx DC 0
+R3 Lx R 4
+I1 L R DC 2
+F1 R 0 Vs 1
+R4 R n3 2
+Vi3 n3 0 DC 0
+.op
+.end

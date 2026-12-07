@@ -1,0 +1,1241 @@
+---
+title: "Capítulo 4: Teoremas de circuitos"
+subtitle: "Fundamentos de circuitos eléctricos"
+---
+
+## Objetivos
+
+- Reconocer un circuito lineal y escalar respuestas por proporcionalidad.
+- Calcular por superposición, sin apagar nunca las fuentes dependientes.
+- Simplificar circuitos con transformaciones de fuente.
+- Obtener los equivalentes de Thevenin y de Norton por tres caminos.
+- Hallar la carga de máxima potencia y leer el equivalente de una barra.
+
+::: {.ref}
+Capítulo 4, secciones 4.1 a 4.11 (pp. 127–161).
+:::
+
+::: {.notes}
+El capítulo 3 dejó dos métodos que resuelven cualquier circuito lineal, pero siempre entero: si cambia un elemento, hay que plantear y resolver todo otra vez.
+Este capítulo saca provecho de una sola propiedad, la linealidad, para conseguir atajos.
+De ella salen la superposición, la transformación de fuentes y los teoremas de Thevenin y de Norton, que reemplazan todo un circuito, visto desde dos terminales, por una fuente y un resistor.
+Con ese equivalente se ve enseguida qué le pasa a una carga que cambia y cuánta potencia puede recibir como máximo.
+Para el curso de topología de redes estas ideas son centrales: el equivalente de Thevenin de una barra es lo que calcula un estudio de cortocircuito, y la superposición es la base de los factores de sensibilidad de las líneas.
+Cerramos con PSpice, el modelo de una fuente real y el puente de Wheatstone.
+:::
+
+# 4.1 Introducción
+
+::: {.notes}
+Una sección corta que cambia la estrategia: en lugar de resolver todo el circuito, se reemplaza la parte que no interesa por algo más simple que se comporte igual en los terminales que sí interesan.
+Primero, el mapa del capítulo.
+:::
+
+## Mapa del capítulo
+
+```{mermaid}
+%%{init: {"themeVariables": {"fontSize": "24px"}}}%%
+flowchart LR
+  L[Linealidad] --> S[Superposición]
+  L --> T[Transformación<br/>de fuentes]
+  S --> D[Derivación]
+  T --> TN[Thevenin<br/>y Norton]
+  D --> TN
+  TN --> P[Máxima<br/>potencia]
+  TN --> A[Aplicaciones]
+  TN --> R[Nivel de<br/>cortocircuito]
+  S --> F[Factores de<br/>sensibilidad]
+```
+
+- Todo el capítulo exige un circuito lineal.
+
+::: {.ref}
+Sección 4.1, p. 128.
+:::
+
+::: {.notes}
+El análisis nodal y el de lazo, también llamado análisis de mallas, trabajan sobre el circuito tal como está dibujado, y ésa es su virtud; su defecto es el costo, porque para conocer una sola rama hay que calcularlas todas.
+El diagrama muestra cómo se encadena el capítulo.
+De la linealidad salen dos herramientas: la superposición y la transformación de fuentes.
+Con ellas se llega a los equivalentes de Thevenin y de Norton, y la superposición sirve además para demostrarlos.
+De los equivalentes salen la máxima transferencia de potencia y las aplicaciones del final.
+Las dos cajas de la derecha son la lectura para redes de potencia que agregan los apuntes: el nivel de cortocircuito de una barra y los factores de sensibilidad de las líneas.
+Como todo depende de la linealidad, la primera sección precisa qué significa.
+:::
+
+# 4.2 Propiedad de linealidad
+
+::: {.notes}
+Antes de usar cualquier teorema hay que saber cuándo vale.
+Esta sección define la linealidad con sus dos propiedades, explica por qué la potencia queda afuera y muestra un primer atajo: suponer la respuesta y escalar.
+:::
+
+## Homogeneidad y aditividad
+
+- **Homogeneidad:** si la excitación se multiplica por $k$, la respuesta también.
+- **Aditividad:** la excitación $x_1 + x_2$ produce $y_1 + y_2$.
+- Juntas: $a\,x_1 + b\,x_2$ produce $a\,y_1 + b\,y_2$.
+
+$$
+v = iR
+\quad\Rightarrow\quad
+(i_1 + i_2)\,R = i_1 R + i_2 R = v_1 + v_2
+$$
+
+::: {.ref}
+Sección 4.2, ecuaciones (4.1) a (4.4), p. 128.
+:::
+
+::: {.notes}
+Un elemento es lineal cuando su relación entre causa y efecto cumple dos propiedades.
+La homogeneidad, o escalamiento, dice que escalar la entrada escala la salida por el mismo factor.
+«La propiedad aditiva establece que la respuesta a una suma de entradas es la suma de las respuestas a cada entrada aplicada por separado.» — p. 128.
+El resistor cumple las dos porque la ley de Ohm es una recta que pasa por el origen: si la corriente pasa a k por i, la tensión pasa a k por v, y la suma de dos corrientes da la suma de las dos tensiones.
+Conviene notar que la recta tiene que pasar por el origen: una relación como v igual a iR más una constante no es homogénea.
+Las dos propiedades se pueden resumir en una: la respuesta a una combinación lineal de entradas es la misma combinación de las respuestas.
+:::
+
+## Circuito lineal
+
+- Elementos lineales, fuentes independientes y dependientes lineales ($3v_x$, $0.5\,i_y$).
+- El análisis nodal o el de lazo dan $\mathbf{A}\,\mathbf{x} = \mathbf{b}$; las fuentes independientes sólo están en $\mathbf{b}$.
+- $\mathbf{x} = \mathbf{A}^{-1}\mathbf{b}$: cada respuesta es combinación lineal de esas fuentes.
+- Las dependientes están en $\mathbf{A}$: no son entradas y nunca se apagan.
+
+::: {.ref}
+Sección 4.2, pp. 128–129.
+:::
+
+::: {.notes}
+Un circuito lineal se arma sólo con elementos lineales, fuentes independientes y fuentes dependientes cuyo valor es una constante por una tensión o una corriente del circuito.
+El capítulo 3 da la razón de fondo: el análisis nodal o el de lazo producen un sistema en el que la matriz depende de los resistores y de las ganancias de las fuentes dependientes, y las fuentes independientes aparecen sólo en el lado derecho.
+La solución es lineal en ese lado derecho.
+El mismo argumento explica la regla que vamos a repetir todo el capítulo: una fuente dependiente no es una excitación, es parte de la matriz, y por eso no se apaga.
+Un caso útil: si no hay fuentes internas y se excita con una sola fuente, cualquier salida es K por esa fuente, y una medición alcanza para conocer K.
+Con fuentes internas la relación pasa a ser K por la fuente más una constante.
+:::
+
+## La potencia no es lineal
+
+$$
+R\,(i_1 + i_2)^2 = R\,i_1^2 + R\,i_2^2 + 2R\,i_1 i_2
+$$
+
+- El término cruzado $2R\,i_1 i_2$ no pertenece a ninguna de las dos fuentes.
+- Se superponen tensiones y corrientes; la potencia se calcula con el total.
+
+::: {.ref}
+Sección 4.2, p. 129.
+:::
+
+::: {.notes}
+La potencia de un resistor es i cuadrado por R, o v cuadrado sobre R: una función cuadrática, no lineal.
+Si dos fuentes producen por separado las corrientes i1 e i2, las potencias por separado son R por i1 al cuadrado y R por i2 al cuadrado; con las dos a la vez aparece además el doble producto.
+Ese término cruzado puede ser positivo o negativo según los sentidos de las dos corrientes, y no se le puede asignar a ninguna fuente.
+Por eso todos los teoremas del capítulo trabajan con tensiones y corrientes, y la potencia se calcula al final con la tensión o la corriente total.
+Lo vamos a comprobar con números en el ejemplo de los dos generadores.
+Errata del libro: la fórmula de la potencia, p. 129, dice p = i²R = v¹/R; debe decir v²/R, porque el párrafo argumenta justamente que la potencia es cuadrática.
+:::
+
+## Usar la proporcionalidad
+
+- Suponer una salida cómoda, por ejemplo $1\,\text{A}$ o $1\,\text{V}$.
+- Recorrer hacia la fuente con Ohm, LCK y LTK: sin sistemas de ecuaciones.
+- Escalar: salida real $=$ salida supuesta $\times$ fuente real $/$ fuente calculada.
+- Ejemplo 4.1: $v_s$ de 12 a 24 V lleva $I_o$ de $12/76$ a $24/76\,\text{A}$.
+
+::: {.ref}
+Sección 4.2, ejemplo 4.1, figura 4.2, p. 129.
+:::
+
+::: {.notes}
+La homogeneidad da un método práctico para escaleras con una sola fuente.
+En lugar de partir de la fuente y repartir corrientes hacia la carga, se supone un valor redondo para la salida y se recorre el circuito hacia atrás.
+Cada paso usa valores ya conocidos, así que no hay que resolver ningún sistema.
+Al llegar a la fuente se sabe qué valor de fuente produciría la salida supuesta, y como todo es proporcional, basta escalar.
+En el ejemplo 4.1 del libro hay una fuente controlada de 3 vx y se ve que duplicar la fuente de 12 a 24 V duplica la corriente: la fuente controlada no rompe la proporcionalidad porque es parte del circuito, no de la excitación.
+Errata del libro: (4.1.2), p. 129, dice −3vs − vs; debe decir −3vx − vs, porque sólo con la fuente controlada y vx = 2i1 se llega a la (4.1.3).
+Errata del libro: el ejemplo 4.1, p. 129, dice Io = 12/16 A para vs = 12 V; debe decir 12/76 A, o 0.158 A, porque la línea anterior da i2 = vs/76, y el resultado para 24 V, 24/76 A, está bien.
+:::
+
+## Ejemplo resuelto 1 (ejemplo 4.2 del libro)
+
+![](img/cap04/fig-4-04.png){fig-alt="Escalera del ejemplo 4.2: fuente de corriente de 15 A en serie con un resistor de 6 Ω hacia el nodo 2; del nodo 2 baja un resistor de 7 Ω; un resistor de 2 Ω une el nodo 2 con el nodo 1; del nodo 1 baja uno de 4 Ω; del nodo 1 sale un resistor de 3 Ω en serie con uno de 5 Ω que baja a tierra y lleva la corriente Io."}
+
+- Hallar $I_o$ suponiendo primero $I_o = 1\,\text{A}$ y escalando.
+
+::: {.ref}
+Sección 4.2, ejemplo 4.2, figura 4.4, p. 130.
+:::
+
+::: {.notes}
+Una fuente de 15 A alimenta una escalera que termina en un resistor de 5 Ω, y se busca la corriente de ese resistor.
+La propuesta del libro es suponer que vale 1 A, recorrer la escalera de derecha a izquierda y ver qué corriente de fuente haría falta para lograrlo.
+Antes de calcular, conviene mirar el resistor de 6 Ω: está en serie con la fuente de corriente, que fija la corriente de su rama sea cual sea ese resistor.
+Por eso no va a aparecer en la cuenta de Io, aunque sí en la potencia que entrega la fuente.
+Después del recorrido hacia atrás, que es lo que hace el libro, verificamos hacia adelante con divisores de corriente, un control que el libro no hace.
+:::
+
+## Ejemplo resuelto 1: solución
+
+- Rama derecha de $3 + 5 = 8\,\Omega$: $V_1 = 8\,\text{V}$, $I_1 = 2\,\text{A}$, $I_2 = 3\,\text{A}$.
+- $V_2 = 8 + 2 \cdot 3 = 14\,\text{V}$, $I_3 = 2\,\text{A}$, $I_4 = I_2 + I_3 = 5\,\text{A}$.
+
+$$
+I_o = \frac{15}{5} \cdot 1\,\text{A} = 3\,\text{A}
+$$
+
+- Hacia adelante: $2 + (4 \parallel 8) = 4.667\,\Omega$; a la derecha van 9 A y $I_o = 3\,\text{A}$.
+
+::: {.ref}
+Sección 4.2, ejemplo 4.2, figura 4.4, p. 130.
+:::
+
+::: {.notes}
+Con 1 A en la rama de 3 más 5 Ω, el nodo 1 queda a 8 V.
+Por el resistor de 4 Ω bajan 2 A, y la LCK en el nodo 1 pide 3 A por el resistor de 2 Ω, que cae 6 V: el nodo 2 queda a 14 V.
+Por el de 7 Ω bajan 2 A, así que la fuente tendría que dar 5 A.
+La real da 15 A, tres veces más, y la corriente buscada es 3 A.
+Para verificar hacia adelante: desde el nodo 2 hacia la derecha se ven 2 Ω más 4 en paralelo con 8, unos 4.667 Ω, en paralelo con los 7 Ω.
+El divisor manda 9 A hacia la derecha, y de ellos la rama de 8 Ω toma un tercio, 3 A.
+La potencia sí ve al resistor de 6 Ω: la fuente tiene 132 V en sus bornes y entrega 1980 W, lo mismo que absorben los resistores.
+:::
+
+# 4.3 Superposición
+
+::: {.notes}
+La superposición es la consecuencia directa de la linealidad cuando hay varias fuentes independientes.
+Vemos el principio, qué significa apagar una fuente, cuándo conviene usarla y un ejemplo con dos generadores que lleva a los factores de sensibilidad de una red.
+:::
+
+## El principio
+
+$$
+y = a_1 x_1 + a_2 x_2 + \dots + a_n x_n
+$$
+
+- $a_k x_k$ es la respuesta cuando la fuente $k$ actúa sola.
+- La respuesta total es la suma algebraica de esas contribuciones.
+- Vale para tensiones y corrientes de cualquier elemento del circuito lineal.
+
+::: {.ref}
+Sección 4.3, p. 130.
+:::
+
+::: {.notes}
+En un circuito lineal con varias fuentes independientes, cada tensión y cada corriente es una combinación lineal de los valores de esas fuentes.
+Cada término de la suma es lo que se obtiene cuando una fuente actúa y todas las demás valen cero.
+«El principio de superposición establece que la tensión entre los extremos (o la corriente a través) de un elemento en un circuito lineal es la suma algebraica de las tensiones (o corrientes) a través de ese elemento debido a que cada fuente independiente actúa sola.» — p. 130.
+La palabra algebraica importa: cada contribución lleva su signo según el sentido de referencia elegido, que tiene que ser el mismo en todos los circuitos parciales.
+Los coeficientes a sub k son propiedades del circuito, no de las fuentes: si cambia el valor de una fuente, cambia sólo su término.
+:::
+
+## Qué significa apagar una fuente
+
+| Fuente | Valor cero | Se reemplaza por |
+|:---------|:-------------|:--------------|
+| Tensión independiente | $v = 0$ con cualquier $i$ | cortocircuito |
+| Corriente independiente | $i = 0$ con cualquier $v$ | circuito abierto |
+| Dependiente | no se apaga | queda como está |
+
+- Fuente real: se anula sólo la parte ideal; su resistencia queda.
+
+::: {.ref}
+Sección 4.3, figuras 4.6 y 4.7, pp. 130–131.
+:::
+
+::: {.notes}
+Apagar una fuente es reemplazarla por el elemento que impone su valor cero.
+Una fuente de tensión nula fija tensión cero sea cual sea la corriente: es un cortocircuito.
+Una fuente de corriente nula fija corriente cero sea cual sea la tensión: es un circuito abierto.
+Las dependientes no se tocan, porque su valor lo decide el circuito y no una entrada externa.
+Si una fuente real tiene resistencia interna, esa resistencia queda en su lugar.
+La receta completa tiene tres pasos.
+Primero, dejar activa una sola fuente independiente y apagar las otras.
+Segundo, calcular la contribución de esa fuente con cualquier método de los capítulos 2 y 3, respetando el sentido de referencia.
+Tercero, repetir con cada fuente y sumar las contribuciones con su signo.
+:::
+
+## Cuándo conviene y errores típicos
+
+- A mano suele costar más que un nodal: un circuito por cada fuente.
+- Conviene si cada circuito parcial es un divisor, o si interesa cada contribución.
+- Ejemplos 4.3 a 4.5: $v = 2 + 8 = 10\,\text{V}$; $i_o = -8/17\,\text{A}$; $i = 2 - 1 + 1 = 2\,\text{A}$.
+- Errores: apagar la dependiente, cambiar el sentido de referencia, sumar potencias.
+
+::: {.ref}
+Sección 4.3, ejemplos 4.3 a 4.5, figuras 4.6 a 4.14, pp. 131–135.
+:::
+
+::: {.notes}
+Como método de cálculo a mano, la superposición suele ser más trabajo que un análisis nodal: con tres fuentes hay que resolver tres circuitos.
+Conviene cuando cada circuito parcial es tan simple que sale con un divisor, como en el ejemplo 4.3, donde la fuente de 6 V aporta 2 V y la de 3 A aporta 8 V.
+Conviene sobre todo cuando lo que interesa es la contribución de cada fuente: en el capítulo 10, con fuentes de distinta frecuencia, es obligatoria.
+Con fuentes dependientes sigue valiendo, pero cada circuito parcial las conserva: en el ejemplo 4.4, con una fuente controlada 5 io, las contribuciones son 52/17 A y menos 60/17 A.
+El ejemplo 4.5 combina tres fuentes.
+Los tres errores típicos son apagar la dependiente, olvidar que el sentido de referencia es el mismo en todos los circuitos parciales y sumar potencias.
+:::
+
+## Ejemplo resuelto 2 (original): dos generadores
+
+- G1 inyecta $I_1 = 10\,\text{A}$ en la barra 1; G2 inyecta $I_2 = 5\,\text{A}$ en la barra 2.
+- Líneas: 1-2 de 1 Ω, 1-3 de 2 Ω, 2-3 de 2 Ω.
+- Carga de 5 Ω en la barra 3, el único camino a la referencia.
+- Pedido: corriente de cada línea por superposición y pérdidas de la línea 1-3.
+
+::: {.ref}
+Aplica la sección 4.3.
+:::
+
+::: {.notes}
+Es un ejemplo propio con forma de red de cd (corriente directa, también llamada corriente continua): tres barras unidas por tres líneas, dos generadores modelados como fuentes de corriente y una carga en la barra 3.
+Como la carga es el único camino a la referencia, toda la corriente inyectada termina en la barra 3.
+Con G1 sola, sus 10 A van de la barra 1 a la 3 por dos caminos en paralelo: directo por la línea 1-3, de 2 Ω, o pasando por la barra 2, por 1 más 2 Ω.
+Con G2 sola, sus 5 A van de la barra 2 a la 3 directo, por 2 Ω, o pasando por la barra 1, por 3 Ω.
+Cada caso es un divisor de corriente entre dos ramas, y la carga no influye en el reparto porque las dos ramas terminan en la barra 3.
+Tomamos como sentidos de referencia 1 hacia 2, 1 hacia 3 y 2 hacia 3.
+:::
+
+## Ejemplo resuelto 2: solución
+
+| Línea | Sólo G1 (10 A) | Sólo G2 (5 A) | Total |
+|:------|:---------------|:--------------|:------|
+| 1-2 | $0.4 \cdot 10 = 4\,\text{A}$ | $-0.4 \cdot 5 = -2\,\text{A}$ | $2\,\text{A}$ |
+| 1-3 | $0.6 \cdot 10 = 6\,\text{A}$ | $0.4 \cdot 5 = 2\,\text{A}$ | $8\,\text{A}$ |
+| 2-3 | $0.4 \cdot 10 = 4\,\text{A}$ | $0.6 \cdot 5 = 3\,\text{A}$ | $7\,\text{A}$ |
+
+$$
+i_{13} = 0.6\,I_1 + 0.4\,I_2
+$$
+
+- Nodal: $v_1 = 91$, $v_2 = 89$, $v_3 = 75\,\text{V}$; las mismas corrientes.
+
+::: {.ref}
+Aplica la sección 4.3; verificación con el análisis nodal de la sección 3.6.
+:::
+
+::: {.notes}
+En cada divisor, el camino directo, de 2 Ω, se lleva la fracción 3 sobre 5, 0.6, y el camino de 3 Ω se lleva 0.4.
+Con G2 sola, el camino largo recorre la línea 1-2 de la barra 2 a la 1, contra el sentido de referencia: por eso esa contribución entra con signo menos.
+Sumando columna por columna salen 2, 8 y 7 A.
+La corriente de la línea 1-3 queda escrita para cualquier par de inyecciones: 0.6 por I1 más 0.4 por I2.
+Esos coeficientes son propiedades de la red, no del despacho.
+Para verificar, el análisis nodal por inspección da tensiones de 91, 89 y 75 V; las diferencias divididas por cada resistencia reproducen las tres corrientes.
+En la barra 3 llegan 15 A y la carga toma 75 sobre 5, también 15 A.
+Los generadores entregan 1355 W: 1125 W van a la carga y 230 W se pierden en las líneas.
+:::
+
+## Ejemplo resuelto 2: potencia y redespacho
+
+- Pérdidas en la línea 1-3: $72 + 8 = 80\,\text{W}$ sumando, pero $2 \cdot 8^2 = 128\,\text{W}$ reales.
+- La diferencia es el término cruzado: $2 \cdot 2 \cdot 6 \cdot 2 = 48\,\text{W}$.
+- Límite de 7.8 A: pasar 1 A de G1 a G2 baja $i_{13}$ en 0.2 A.
+- Los coeficientes son factores de distribución (PTDF): cambian con la topología.
+
+::: {.ref}
+Aplica las secciones 4.2 y 4.3.
+:::
+
+::: {.notes}
+Con G1 sola, la línea 1-3 llevaría 6 A y disiparía 72 W; con G2 sola, 2 A y 8 W.
+La suma da 80 W, pero la pérdida real, con 8 A, es 128 W: los 48 W que faltan son el término cruzado.
+Ahora la lectura para redes de potencia.
+Si la línea 1-3 tuviera un límite térmico de 7.8 A, habría que bajar su corriente 0.2 A sin cambiar la demanda.
+Cada amperio que pasa de G1 a G2 cambia la corriente de la línea en 0.4 menos 0.6, o sea menos 0.2 A, así que alcanza con mover 1 A: es un redespacho por congestión.
+En el flujo de carga de cd estos coeficientes se llaman factores de distribución de transferencia de potencia.
+Se calculan una vez con la matriz nodal y valen mientras no cambie la topología; abrir o cerrar una línea los cambia todos, y por eso la topología es una herramienta para aliviar congestiones.
+:::
+
+# 4.4 Transformación de fuentes
+
+::: {.notes}
+Segunda herramienta que sale de la linealidad: cambiar una fuente de tensión con un resistor en serie por una de corriente con el mismo resistor en paralelo, o al revés.
+Sirve para reducir escaleras paso a paso, y es el puente entre Thevenin y Norton.
+:::
+
+## Dos fuentes reales equivalentes
+
+![](img/cap04/fig-4-15.png){fig-alt="Transformación de fuentes: a la izquierda, fuente de tensión vs en serie con un resistor R entre los terminales a y b; a la derecha, fuente de corriente is que apunta hacia a, en paralelo con un resistor R; una flecha doble indica que son intercambiables." width="65%"}
+
+$$
+v_s = i_s R
+\qquad\text{o}\qquad
+i_s = \frac{v_s}{R}
+$$
+
+- Coinciden en vacío y en cortocircuito; como son rectas, coinciden siempre.
+
+::: {.ref}
+Sección 4.4, ecuación (4.5), figura 4.15, pp. 135–136.
+:::
+
+::: {.notes}
+Para que dos circuitos sean intercambiables en un par de terminales basta que impongan allí la misma ley entre tensión y corriente; por dentro pueden ser muy distintos.
+Para encontrar la condición basta comparar dos situaciones extremas.
+En circuito abierto, la versión serie da vs, porque no circula corriente por R, y la versión paralelo da is por R, porque toda la corriente de la fuente pasa por el resistor.
+En cortocircuito, la serie da vs sobre R y el paralelo da is, porque el resistor queda en paralelo con un corto y no toma nada.
+Las dos comparaciones llevan a la misma condición, la ecuación (4.5).
+Y como la característica de las dos es una recta, v igual a vs menos R por i, coincidir en dos puntos es coincidir en todos.
+:::
+
+## Reglas de uso
+
+- La flecha de $i_s$ apunta al terminal donde estaba el $+$ de $v_s$.
+- El resistor es el mismo: sólo pasa de serie a paralelo.
+- No se transforman fuentes ideales: $R = 0$ o $R \to \infty$.
+- Con fuentes dependientes, sin perder la variable de control.
+- Equivalentes hacia afuera: la potencia del resistor transformado cambia.
+
+::: {.ref}
+Sección 4.4, figuras 4.16 a 4.22, ejemplos 4.6 y 4.7, pp. 136–138.
+:::
+
+::: {.notes}
+La forma de tensión conviene para sumar resistores en serie; la de corriente, para combinar resistores y fuentes en paralelo.
+Una fuente ideal no se transforma, porque daría una fuente infinita.
+Con una fuente dependiente vale lo mismo, siempre que el resistor que se mueve no sea el que lleva la variable de control.
+En vacío la versión serie no disipa nada en R y la paralelo disipa is cuadrado por R: la transformación sirve para lo que pasa fuera de los terminales.
+En el ejemplo 4.6 la reducción termina en 2 A con 8 en paralelo con 2 Ω, y vo vale 3.2 V; en el 4.7 la fuente de 18 V queda como está y vx da 7.5 V.
+Errata del libro: el ejemplo 4.7, p. 138, dice «la fuente de tensión de 3 Ω»; debe decir 3 V, porque es la fuente de la figura 4.21b.
+Errata del libro: el recuadro siguiente, p. 138, dice «Problema de práctica 4.4»; debe decir 4.7, porque así lo nombra el pie de la figura 4.22.
+:::
+
+## Ejemplo resuelto 3 (original): planteo
+
+| Elemento | Entre nodos | Valor |
+|:-------------------|:-------------|:--------------|
+| Fuente de tensión con resistor en serie | 0 y $A$ ($+$ hacia $A$) | $36\,\text{V}$ y $6\,\Omega$ |
+| Resistor | $A$ y 0 | $12\,\Omega$ |
+| Resistor | $A$ y $B$ | $2\,\Omega$ |
+| Fuente de corriente | de 0 hacia $B$ | $3\,\text{A}$ |
+| Resistor (carga) | $B$ y 0 | $12\,\Omega$ |
+
+- Hallar $v_B$ reduciendo desde la izquierda hasta una sola fuente de corriente.
+
+::: {.ref}
+Aplica la sección 4.4, ecuación (4.5).
+:::
+
+::: {.notes}
+Es un ejemplo propio: una escalera de dos nodos, A y B, con una fuente de tensión real a la izquierda y una fuente de corriente que inyecta en B.
+La idea es reducir desde la izquierda alternando las dos formas según convenga.
+Cada vez que hay que sumar un resistor en serie, se pasa a la forma de tensión; cada vez que hay que combinar algo en paralelo, a la forma de corriente.
+Al final queda una sola fuente de corriente en paralelo con un solo resistor, y la tensión de B sale de la ley de Ohm.
+Antes de empezar conviene notar que la carga de 12 Ω no se toca: la reducción tiene que dejarla intacta si queremos su tensión, o absorberla al final en el último paralelo.
+:::
+
+## Ejemplo resuelto 3: reducción y verificación
+
+1. $36\,\text{V}$ con $6\,\Omega$ → $6\,\text{A} \parallel 6\,\Omega$; con los 12 Ω, $6\,\text{A} \parallel 4\,\Omega$.
+2. → $24\,\text{V}$ en serie con $4\,\Omega$; más los 2 Ω, $24\,\text{V}$ con $6\,\Omega$.
+3. → $4\,\text{A} \parallel 6\,\Omega$ en $B$; con 3 A y 12 Ω, $7\,\text{A} \parallel 4\,\Omega$.
+
+$$
+v_B = 7\,\text{A} \cdot 4\,\Omega = 28\,\text{V}
+$$
+
+- Nodal: $v_A = 26.67\,\text{V}$ y $v_B = 28\,\text{V}$; balance de 140 W.
+
+::: {.ref}
+Aplica la sección 4.4; verificación con el análisis nodal de la sección 3.2.
+:::
+
+::: {.notes}
+La fuente de 36 V con 6 Ω pasa a 6 A en paralelo con 6 Ω, que quedan en paralelo con los 12 Ω: 4 Ω.
+De vuelta a tensión, 24 V en serie con 4 Ω, y sumando los 2 Ω, 24 V con 6 Ω.
+Otra vez a corriente: 4 A en paralelo con 6 Ω, inyectados en B.
+En B se suman las dos fuentes, 7 A, y los dos resistores en paralelo, 6 con 12, dan 4 Ω.
+La verificación nodal da las mismas tensiones.
+En el circuito original la fuente de 36 V entrega 56 W y la de 3 A, 84 W; los resistores absorben 140 W.
+Las potencias de los pasos intermedios no sirven: en el paso 1, el resistor de 6 Ω en paralelo disiparía 118.5 W, no los 14.52 W reales.
+:::
+
+# 4.5 Teorema de Thevenin
+
+::: {.notes}
+Cuando interesa un solo elemento que cambia, la carga, conviene reemplazar todo lo demás por una fuente y un resistor.
+Vemos qué dice el teorema, las formas de calcular la resistencia de Thevenin y un ejemplo con una fuente controlada.
+:::
+
+## El equivalente de Thevenin
+
+:::: {.columns}
+::: {.column width="40%"}
+![](img/cap04/fig-4-23.png){fig-alt="Teorema de Thevenin: a) un circuito lineal de dos terminales a y b alimenta una carga con corriente I y tensión V; b) el mismo circuito reemplazado por una fuente VTh en serie con un resistor RTh, que alimenta la misma carga con la misma I y la misma V." width="100%"}
+:::
+::: {.column width="60%"}
+$$
+V_{\text{Th}} = v_{oc}
+\qquad
+R_{\text{Th}} = R_{\text{en}}
+$$
+
+- $v_{oc}$: tensión entre $a$ y $b$ sin la carga.
+- $R_{\text{en}}$: resistencia entre $a$ y $b$ con las fuentes independientes apagadas.
+- En los terminales: $v = V_{\text{Th}} - R_{\text{Th}}\,i$, una recta.
+:::
+::::
+
+::: {.ref}
+Sección 4.5, ecuaciones (4.6) y (4.7), figuras 4.23 y 4.24, p. 139.
+:::
+
+::: {.notes}
+«El teorema de Thevenin establece que un circuito lineal de dos terminales puede remplazarse por un circuito equivalente que consta de una fuente de tensión VTh en serie con un resistor RTh, donde VTh es la tensión de circuito abierto en las terminales y RTh es la entrada o resistencia equivalente en las terminales cuando las fuentes independientes se apagan.» — p. 139.
+Los dos valores salen de dos experimentos.
+Sin carga no cae nada en RTh, así que la tensión en los terminales es la de la fuente.
+Con la fuente apagada sólo queda RTh.
+Vista como relación entre tensión y corriente, con i saliendo por a hacia la carga, el equivalente es una recta: dos números alcanzan para describir cualquier circuito lineal de dos terminales.
+Errata del libro: las ecuaciones de la p. 139 dicen (4.6) dos veces; la segunda debe decir (4.7), porque la siguiente que numera el libro es la (4.8).
+:::
+
+## Cómo se calcula $R_{\text{Th}}$
+
+- Sólo fuentes independientes: apagarlas y reducir por serie, paralelo o Y-Δ.
+- Con dependientes: fuente de prueba, $R_{\text{Th}} = v_o/i_o$, con $v_o = 1\,\text{V}$ o $i_o = 1\,\text{A}$.
+- Tercer camino: $R_{\text{Th}} = v_{oc}/i_{sc}$, sin apagar nada.
+- Con dependientes puede salir negativa: ejemplo 4.10, $R_{\text{Th}} = -4\,\Omega$.
+
+::: {.ref}
+Sección 4.5, figura 4.25, ejemplos 4.8 a 4.10, pp. 140–144.
+:::
+
+::: {.notes}
+Con sólo fuentes independientes, al apagarlas queda una red de resistores, y su resistencia equivalente se obtiene como en el capítulo 2.
+Con fuentes dependientes no se puede reducir: las independientes se apagan, las dependientes quedan, y se conecta en los terminales una fuente de prueba.
+Si es de tensión, se calcula la corriente que entrega; si es de corriente, la tensión que aparece.
+La corriente se toma entrando por el terminal a, con convención pasiva vista desde el circuito.
+Como todo es lineal, el valor de prueba es arbitrario, y 1 V o 1 A ahorran una división.
+El tercer camino, tensión de vacío sobre corriente de cortocircuito, exige al menos una fuente independiente; lo vemos con Norton.
+Una resistencia negativa no es un error: la potencia la aporta la fuente dependiente, que en la realidad es un transistor o un amplificador con su propia alimentación.
+En el ejemplo 4.10 no hay fuentes independientes, así que VTh es cero.
+:::
+
+## Para qué sirve: la carga variable
+
+$$
+I_L = \frac{V_{\text{Th}}}{R_{\text{Th}} + R_L}
+\qquad
+V_L = \frac{R_L}{R_{\text{Th}} + R_L}\,V_{\text{Th}}
+$$
+
+- Cada valor nuevo de la carga cuesta una división.
+- Ejemplo 4.8: $30\,\text{V}$ y $4\,\Omega$; con 6, 16 y 36 Ω, 3, 1.5 y 0.75 A.
+- Con $R_L \gg R_{\text{Th}}$ la tensión casi no depende de la carga.
+
+::: {.ref}
+Sección 4.5, ecuaciones (4.8a) y (4.8b), figuras 4.26 a 4.29, ejemplo 4.8, pp. 140–141.
+:::
+
+::: {.notes}
+Con el equivalente, la carga queda en un divisor de tensión, y resolver el circuito para otra carga es una sola división.
+En el ejemplo 4.8 del libro la red vista desde la carga vale 30 V con 4 Ω, y las tres cargas salen de inmediato.
+Las fórmulas muestran también qué significa una resistencia de Thevenin chica: mientras la carga sea mucho mayor, la tensión casi no se mueve.
+Es la idea de fortaleza de una fuente o de una barra, que retomamos con Norton.
+La receta: separar la carga y marcar a y b; calcular la tensión de vacío; calcular RTh por el camino que convenga; reconectar la carga al equivalente; y comprobar con un valor de carga resolviendo el circuito completo.
+Errata del libro: el texto que presenta (4.8), p. 140, dice «la corriente VL a través de la carga»; debe decir IL, porque se trata de la corriente.
+:::
+
+## Ejemplo resuelto 4 (ejemplo 4.9 del libro)
+
+:::: {.columns}
+::: {.column width="45%"}
+![](img/cap04/fig-4-31.png){fig-alt="Circuito del ejemplo 4.9: fuente de 5 A que inyecta en el nodo de la izquierda; de ese nodo baja un resistor de 4 Ω con la tensión vx; un resistor de 2 Ω y, por encima, una fuente controlada 2vx con el terminal + a la derecha unen ese nodo con el nodo central; del nodo central baja un resistor de 6 Ω y sale otro de 2 Ω hacia el terminal a; b es la línea inferior." width="100%"}
+:::
+::: {.column width="55%"}
+- Equivalente de Thevenin en $a$-$b$.
+- $L$: nodo sobre $4\,\Omega$ ($v_x = v_L$); $M$: nodo sobre $6\,\Omega$.
+- Fuente controlada: $v_M - v_L = 2v_L$, así que $v_M = 3v_L$.
+- Supernodo $L$-$M$; camino $v_{oc}$ e $i_{sc}$.
+:::
+::::
+
+::: {.ref}
+Sección 4.5, ejemplo 4.9, figuras 4.31 a 4.33, pp. 142–143.
+:::
+
+::: {.notes}
+El libro resuelve por análisis de lazo dos veces, con una fuente de prueba de 1 V para RTh y con los terminales abiertos para VTh.
+Aquí usamos análisis nodal con un supernodo y el tercer camino, sin apagar la fuente de 5 A.
+La fuente controlada une L y M, con el más en M, así que M tiene el triple de tensión que L.
+El resistor interno de 2 Ω queda dentro del supernodo y no aparece en su LCK.
+Errata del libro: (4.9.1), p. 142, dice i1 = 3i2; debe decir i1 = −3i2, porque sale de −4i2 = i1 − i2.
+Errata del libro: (4.9.3), p. 142, dice +2; debe decir +1, porque la fuente de prueba vale 1 V.
+Errata del libro: la relación de vx, p. 143, dice 4(i1 + i2); debe decir 4(i1 − i2), porque con el signo más saldría i2 = 30 A y no 10/3 A.
+Los resultados finales del libro están bien.
+:::
+
+## Ejemplo resuelto 4: solución
+
+$$
+\text{abierto:}\quad 5 = \frac{v_L}{4} + \frac{3v_L}{6}
+\;\Rightarrow\; v_L = 6.667\,\text{V},\;\; v_{oc} = v_M = 20\,\text{V}
+$$
+
+$$
+\text{corto:}\quad 5 = \frac{v_L}{4} + \frac{3v_L}{6} + \frac{3v_L}{2}
+\;\Rightarrow\; v_M = 6.667\,\text{V},\;\; i_{sc} = 3.333\,\text{A}
+$$
+
+$$
+V_{\text{Th}} = 20\,\text{V}
+\qquad
+R_{\text{Th}} = \frac{v_{oc}}{i_{sc}} = \frac{20}{10/3} = 6\,\Omega
+$$
+
+- Prueba de 1 A en $a$, con la fuente de 5 A abierta: $v_a = 6\,\text{V}$.
+
+::: {.ref}
+Sección 4.5, ejemplo 4.9, figura 4.33, p. 143.
+:::
+
+::: {.notes}
+Con los terminales abiertos, al supernodo entran los 5 A y salen las corrientes de los resistores de 4 y de 6 Ω; por el de 2 Ω de salida no circula nada, así que la tensión de vacío es la del nodo M, 20 V.
+Con a unido a b, el resistor de salida lleva vM sobre 2, y la cuenta da 3.333 A.
+El cociente da 6 Ω, como en el libro.
+Para verificar con una fuente de prueba se abre la fuente de 5 A y se inyecta 1 A en a: ese amperio llega al supernodo, vM vale 4 V y el terminal a queda en 4 más 2, 6 V.
+Desde M la red se ve como 4 Ω, porque la fuente controlada triplica la tensión, y se suman los 2 Ω de salida.
+Con una carga de 6 Ω el equivalente predice 10 V en a, y el circuito completo da lo mismo.
+:::
+
+# 4.6 Teorema de Norton
+
+::: {.notes}
+Norton es el dual de Thevenin: el mismo circuito, visto como una fuente de corriente con un resistor en paralelo.
+Vemos cómo se relacionan los dos equivalentes y qué significan en una red de potencia: la corriente de cortocircuito y la fortaleza de una barra.
+:::
+
+## El equivalente de Norton
+
+$$
+R_N = R_{\text{Th}}
+\qquad
+I_N = i_{sc}
+\qquad
+I_N = \frac{V_{\text{Th}}}{R_{\text{Th}}}
+$$
+
+- Fuente de corriente $I_N$ en paralelo con $R_N$.
+- Sale de Thevenin con una transformación de fuente.
+- $i_{sc}$: corriente de $a$ a $b$ por un corto entre los terminales.
+
+::: {.ref}
+Sección 4.6, ecuaciones (4.9) a (4.11), figuras 4.37 y 4.38, pp. 145–146.
+:::
+
+::: {.notes}
+«El teorema de Norton establece que un circuito lineal de dos terminales puede remplazarse por un circuito equivalente que consta de una fuente de corriente IN en paralelo con un resistor RN, donde IN es la corriente de cortocircuito a través de las terminales y RN es la resistencia de entrada o resistencia equivalente en las terminales cuando las fuentes independientes están desactivadas.» — p. 145.
+No hace falta demostrarlo de nuevo: basta transformar la fuente del equivalente de Thevenin.
+Por eso la resistencia es la misma y la corriente es la tensión de Thevenin sobre la resistencia.
+La corriente de Norton tiene además su propio experimento: si se cortocircuitan los terminales del equivalente, el resistor en paralelo no toma nada y toda la corriente de la fuente pasa por el corto.
+En la recta de los terminales, VTh es el corte con el eje de tensión e IN el corte con el eje de corriente.
+:::
+
+## Tres cantidades, dos cálculos
+
+$$
+V_{\text{Th}} = v_{oc},
+\qquad
+I_N = i_{sc},
+\qquad
+R_{\text{Th}} = \frac{v_{oc}}{i_{sc}} = R_N
+$$
+
+- Se calculan las dos más baratas; la tercera sale de la ley de Ohm.
+- Sin fuentes independientes, $v_{oc} = i_{sc} = 0$: hace falta una fuente de prueba.
+- Con $R_{\text{Th}} = 0$ no hay Norton; con $R_{\text{Th}} \to \infty$, no hay Thevenin.
+- Ejemplo 4.11: $R_N = 4\,\Omega$, $I_N = 1\,\text{A}$; ejemplo 4.12: $R_N = 5\,\Omega$, $I_N = 7\,\text{A}$.
+
+::: {.ref}
+Sección 4.6, ecuaciones (4.12a) a (4.12c), ejemplos 4.11 y 4.12, figuras 4.39 a 4.45, pp. 146–148.
+:::
+
+::: {.notes}
+Las tres cantidades están ligadas por la ley de Ohm, así que se eligen las dos que cuesten menos.
+La tensión de vacío casi siempre hace falta.
+La corriente de cortocircuito conviene cuando el corto anula resistores y simplifica el circuito.
+La resistencia de entrada, con las fuentes apagadas, conviene cuando no hay fuentes dependientes.
+Si el circuito no tiene fuentes independientes, la tensión y la corriente son cero y el cociente no sirve: se usa una fuente de prueba, y el equivalente es sólo un resistor.
+Una fuente de tensión ideal en los terminales no tiene Norton, y una de corriente ideal no tiene Thevenin: son los casos en que no se puede transformar una fuente.
+En el ejemplo 4.11 los tres caminos coinciden y dan VTh de 4 V.
+En el 4.12, con la fuente de prueba la variable de control se anula, mientras que en el corto la fuente controlada aporta 5 A a la corriente de Norton.
+:::
+
+## Nivel de cortocircuito y fortaleza de una barra
+
+$$
+S_{cc} = V_{\text{Th}}\,I_N = \frac{V_{\text{Th}}^2}{R_{\text{Th}}}
+$$
+
+- Una falla en una barra es el experimento de Norton: $I_N$ es la corriente de cortocircuito.
+- $S_{cc}$ alta, $R_{\text{Th}}$ chica: barra fuerte, tensión firme ante la carga.
+- Caída relativa con una carga chica: aproximadamente $P_L/S_{cc}$.
+- Los interruptores de la barra deben poder cortar esa corriente.
+
+::: {.ref}
+Complemento de los apuntes; aplica la sección 4.6, ecuaciones (4.12a) a (4.12c).
+:::
+
+::: {.notes}
+En un estudio de cortocircuito se une una barra con la referencia y se calcula la corriente: es exactamente el experimento que define la corriente de Norton de la red vista desde esa barra.
+Con la tensión previa a la falla se define la potencia de cortocircuito; en cd es VTh por IN, y en ca trifásica, raíz de tres por la tensión de línea por la corriente.
+Un nivel de cortocircuito alto significa una resistencia de Thevenin chica: la barra es fuerte y su tensión cambia poco cuando cambia la carga.
+Para cargas chicas, RTh sobre la suma de RTh y RL se parece a RTh sobre RL, que es el cociente entre la potencia de la carga y la de cortocircuito.
+El mismo número tiene una cara incómoda: los interruptores de la barra tienen que ser capaces de cortar esa corriente de falla.
+:::
+
+## Ejemplo resuelto 5 (original): una barra de carga
+
+- Generador A: 250 V con 0.5 Ω, unido a la barra 3 por una línea de 0.5 Ω.
+- Generador B: 240 V con 1 Ω, unido a la barra 3 por una línea de 1 Ω.
+- Carga $R_L = 10\,\Omega$ en la barra 3.
+- Desde la barra 3: A con 1 Ω y B con 2 Ω, en paralelo.
+
+$$
+I_N = i_{sc} = \frac{250}{1} + \frac{240}{2} = 250 + 120 = 370\,\text{A}
+$$
+
+::: {.ref}
+Aplica las secciones 4.3 y 4.6.
+:::
+
+::: {.notes}
+Es un ejemplo propio: dos generadores de cd, cada uno con su resistencia interna, alimentan por dos líneas una barra de carga.
+Se piden los equivalentes de Thevenin y Norton en la barra 3, la potencia de cortocircuito, la tensión con la carga y qué cambia si se abre la línea 1-3.
+Vista desde la barra 3, cada generador con su línea es una fuente real: A con 1 Ω en total y B con 2 Ω.
+Las dos ramas quedan en paralelo entre la barra y la referencia.
+La corriente de Norton sale por superposición: con la barra en corto, cada rama descarga su fuente sobre el corto sin influir en la otra.
+A aporta 250 A y B, 120 A.
+Así se calcula en la práctica la contribución de cada generador a una falla.
+:::
+
+## Ejemplo resuelto 5: Thevenin y carga
+
+$$
+R_{\text{Th}} = 1 \parallel 2 = 0.6667\,\Omega,
+\qquad
+V_{\text{Th}} = I_N R_{\text{Th}} = 246.67\,\text{V}
+$$
+
+$$
+S_{cc} = 91.27\,\text{kW},
+\qquad
+V_3 = \frac{10}{10.667} \cdot 246.67 = 231.25\,\text{V},
+\qquad
+P_L = 5.348\,\text{kW}
+$$
+
+- Caída: 6.25 % de la tensión en vacío; la estimación $P_L/S_{cc}$ da 5.9 %.
+- Red completa: $v_3 = 231.25\,\text{V}$; A entrega 18.75 A y B 4.375 A.
+
+::: {.ref}
+Aplica la sección 4.6, ecuaciones (4.8) y (4.12a) a (4.12c).
+:::
+
+::: {.notes}
+Con las fuentes apagadas quedan 1 y 2 Ω en paralelo, dos tercios de ohm.
+La tensión de Thevenin es la corriente de Norton por esa resistencia, 246.67 V, entre las dos fuerzas electromotrices y más cerca de la del generador con menos resistencia.
+La potencia de cortocircuito es 246.67 por 370, unos 91 kW.
+Con la carga de 10 Ω, el divisor da 231.25 V, una corriente de 23.125 A y 5.35 kW en la carga.
+La caída respecto de la tensión en vacío es 6.25 %, y la estimación con el cociente de potencias da el orden correcto.
+Para verificar, el análisis nodal de las tres barras da 240.625, 235.625 y 231.25 V.
+Los dos generadores suman los 23.125 A de la carga, producen 5737.5 W, se pierden 389.8 W en las resistencias internas y las líneas, y la carga recibe 5347.7 W.
+:::
+
+## Ejemplo resuelto 5: abrir la línea 1-3
+
+$$
+R_{\text{Th}} = 2\,\Omega,
+\quad
+V_{\text{Th}} = 240\,\text{V},
+\quad
+I_N = 120\,\text{A},
+\quad
+S_{cc} = 28.8\,\text{kW}
+$$
+
+- La corriente de falla baja de 370 A a 120 A: al 32 %.
+- Con 10 Ω, $V_3 = 240 \cdot 10/12 = 200\,\text{V}$: 16.7 % bajo la tensión en vacío.
+- Abrir líneas limita las fallas a costa de una barra más débil.
+
+::: {.ref}
+Aplica la sección 4.6.
+:::
+
+::: {.notes}
+Al abrir la línea 1-3, el generador A queda desconectado de la barra 3, que sólo ve la rama de B: 240 V con 2 Ω.
+La corriente de falla baja de 370 A a 120 A, al 32 %, algo menos de un tercio, y la potencia de cortocircuito de 91 kW a 28.8 kW.
+Pero la barra se debilita: con la misma carga de 10 Ω la tensión cae a 200 V, contra 231 V con la red completa.
+Éstas son las dos caras que pesa una decisión de topología.
+Abrir líneas o separar barras es una forma real de limitar corrientes de cortocircuito que superan la capacidad de los interruptores.
+El costo es una red más débil, con peor tensión y menos caminos para la potencia.
+Un optimizador de topología tiene que evaluar los dos efectos a la vez.
+:::
+
+# 4.7 Derivación de los teoremas de Thevenin y Norton
+
+::: {.notes}
+La demostración de los dos teoremas usa sólo la superposición.
+Vale la pena seguirla porque dice exactamente qué hace falta para que valgan y por qué las fuentes dependientes no se apagan.
+:::
+
+## Thevenin: excitar con una corriente
+
+$$
+v = A_0 i + A_1 v_{s1} + A_2 v_{s2} + A_3 i_{s1} + A_4 i_{s2} = A_0 i + B_0
+$$
+
+- Terminales abiertos, $i = 0$: $B_0 = V_{\text{Th}}$.
+- Fuentes internas apagadas, $B_0 = 0$: $A_0 = R_{\text{Th}}$.
+
+$$
+v = R_{\text{Th}}\, i + V_{\text{Th}}
+$$
+
+::: {.ref}
+Sección 4.7, ecuaciones (4.13) a (4.17), figura 4.46, p. 149.
+:::
+
+::: {.notes}
+Se toma el circuito lineal, con sus fuentes independientes internas y las dependientes que tenga, y se le inyecta por el terminal a una corriente i desde una fuente externa.
+Por superposición, la tensión entre a y b es una combinación lineal de todas las fuentes independientes, incluida la externa.
+Los términos de las fuentes internas no cambian cuando cambia i, así que se agrupan en una constante B0.
+Quedan dos constantes, y cada una se identifica con un experimento.
+Con los terminales abiertos la corriente es cero y la tensión es B0: es la tensión de circuito abierto.
+Con las fuentes internas apagadas, B0 se anula y A0 es la resistencia de entrada.
+El resultado es la relación de una fuente VTh en serie con RTh cuando la corriente entra por el terminal más.
+Las fuentes dependientes no aparecen como términos propios: están dentro de los coeficientes, y apagarlas cambiaría A0.
+:::
+
+## Norton: excitar con una tensión
+
+$$
+i = C_0 v + D_0
+\quad\Rightarrow\quad
+i = \frac{v}{R_{\text{Th}}} - I_N
+$$
+
+- Corto, $v = 0$: $D_0 = -i_{sc} = -I_N$, porque $i_{sc}$ sale por $a$.
+- Sólo se usó superposición: la carga puede ser no lineal.
+- Thevenin y Norton: una misma recta $v$-$i$, despejada de dos formas.
+
+::: {.ref}
+Sección 4.7, ecuaciones (4.18) a (4.20), figura 4.47, pp. 149–150.
+:::
+
+::: {.notes}
+Si se aplica una tensión v en los terminales, la corriente que entra al circuito es, por superposición, una parte proporcional a v más una constante D0 que reúne todas las fuentes internas.
+En cortocircuito v vale cero; la corriente de cortocircuito se mide saliendo por a, así que D0 es menos IN.
+Con las fuentes internas apagadas, C0 es la inversa de RTh.
+Como sólo se usó la superposición, basta que sea lineal la parte reemplazada: la carga puede ser una lámpara, un diodo o un motor, y el punto de trabajo es el cruce de la recta con la curva de la carga.
+Errata del libro: la explicación de (4.18), p. 149, dice «y contiene las contribuciones» de las fuentes internas; debe decir «y D0 contiene», porque así impreso parece que C0v las incluye.
+Errata del libro: la derivación de Norton, p. 149, dice vo = 0 para el cortocircuito; debe decir v = 0, porque la tensión aplicada se llama v.
+Errata del libro: la p. 150 dice que la ecuación (4.19) se convierte en la (4.20); debe decir (4.18), porque es la que se transforma al reemplazar C0 y D0.
+:::
+
+# 4.8 Máxima transferencia de potencia
+
+::: {.notes}
+Con el equivalente de Thevenin, la pregunta de qué carga recibe más potencia tiene una sola variable.
+Vemos el resultado, la curva, el precio en rendimiento y por qué una red de potencia nunca trabaja en ese punto.
+:::
+
+## El problema
+
+:::: {.columns}
+::: {.column width="45%"}
+![](img/cap04/fig-4-49.png){fig-alt="Potencia entregada a la carga en función de RL: la curva sale de cero, crece hasta un máximo pmáx en RL = RTh y luego decrece lentamente hacia cero." width="100%"}
+:::
+::: {.column width="55%"}
+$$
+p = \left(\frac{V_{\text{Th}}}{R_{\text{Th}} + R_L}\right)^2 R_L
+$$
+
+- $R_L = 0$: máxima corriente, sin tensión.
+- $R_L \to \infty$: tensión, sin corriente.
+- En el medio hay un máximo.
+:::
+::::
+
+::: {.ref}
+Sección 4.8, ecuación (4.21), figuras 4.48 y 4.49, p. 150.
+:::
+
+::: {.notes}
+Dada una red lineal que alimenta una carga ajustable, ¿qué valor de la carga recibe más potencia?
+Con el equivalente de Thevenin, la potencia en la carga es la corriente al cuadrado por RL, y la corriente sale del divisor.
+Los dos extremos dan cero.
+Con la carga en corto circula la corriente máxima, pero la tensión en la carga es nula y no recibe nada.
+Con la carga abierta hay tensión, pero no corriente.
+Entre los dos tiene que haber un máximo, y la curva de la figura muestra que crece rápido, llega a un pico y baja despacio.
+«La máxima potencia se transfiere a la carga cuando la resistencia de la carga es igual a la resistencia de Thevenin vista desde la carga (RL = RTh).» — p. 150.
+:::
+
+## El resultado
+
+$$
+\frac{dp}{dR_L} = V_{\text{Th}}^2\,\frac{R_{\text{Th}} - R_L}{(R_{\text{Th}} + R_L)^3} = 0
+$$
+
+$$
+R_L = R_{\text{Th}}
+\qquad
+p_{\text{máx}} = \frac{V_{\text{Th}}^2}{4R_{\text{Th}}}
+$$
+
+- La derivada pasa de positiva a negativa: es un máximo.
+- Fuente y carga se igualan; (4.24) vale sólo en ese punto.
+
+::: {.ref}
+Sección 4.8, ecuaciones (4.22) a (4.24), p. 151.
+:::
+
+::: {.notes}
+Al derivar la potencia respecto de RL con la regla del cociente, el numerador queda RTh menos RL, y el denominador es siempre positivo.
+Por eso la derivada es positiva para cargas menores que RTh, negativa para cargas mayores y se anula cuando son iguales.
+Ese cambio de signo confirma que es un máximo sin calcular la derivada segunda.
+El libro dice que fuente y carga se igualan; en otros textos se habla de carga adaptada.
+Reemplazando RL por RTh en la fórmula de la potencia sale la potencia máxima, VTh al cuadrado sobre cuatro RTh.
+Ojo: esa fórmula vale sólo en el punto adaptado; para cualquier otra carga se vuelve a la (4.21).
+Errata del libro: la condición 0 = RTh − RL, p. 151, está numerada (4.42); debe decir (4.22), porque está entre la (4.21) y la (4.23).
+:::
+
+## La curva normalizada
+
+$$
+r = \frac{R_L}{R_{\text{Th}}}
+\qquad
+\frac{p}{p_{\text{máx}}} = \frac{4r}{(1 + r)^2}
+\qquad
+\eta = \frac{r}{1 + r}
+$$
+
+| $r$ | 0.25 | 0.5 | 1 | 2 | 4 | 10 | 100 |
+|:--------|:----|:----|:----|:----|:----|:----|:----|
+| $p/p_{\text{máx}}$ | 0.64 | 0.889 | 1 | 0.889 | 0.64 | 0.331 | 0.039 |
+| $\eta$ | 0.20 | 0.33 | 0.50 | 0.67 | 0.80 | 0.91 | 0.99 |
+
+- Máximo chato: con el doble o la mitad se pierde sólo 11 %.
+
+::: {.ref}
+Sección 4.8, ecuación (4.21) normalizada.
+:::
+
+::: {.notes}
+Conviene escribir la carga como múltiplo de RTh.
+La potencia relativa al máximo y el rendimiento del equivalente, que es la fracción de la potencia de la fuente VTh que llega a la carga, dependen sólo de ese cociente.
+La tabla deja tres lecturas.
+La potencia es la misma para r y para 1 sobre r, es decir, para RL y para RTh al cuadrado sobre RL; por eso el máximo es chato.
+En el punto de máxima potencia el rendimiento es del 50 %: la mitad de lo que produce la fuente equivalente se disipa en RTh.
+Y para lograr rendimientos altos hay que alejarse mucho del máximo, del lado de las cargas grandes: con diez veces RTh, el rendimiento pasa del 90 % y la potencia baja al 33 % del máximo.
+:::
+
+## Máxima potencia frente a rendimiento
+
+- Señales débiles (antena, sensor, parlante): conviene igualar la carga.
+- Red de potencia: la energía es el producto; se opera con $R_L \gg R_{\text{Th}}$.
+
+| Barra del ejemplo 5 | $P_L$ | $V_3$ | Rendimiento real |
+|:--------------------|:------|:------|:-----------|
+| $R_L = 10\,\Omega$ (operación normal) | 5.35 kW | 231.3 V | 93.2 % |
+| $R_L = R_{\text{Th}} = 0.667\,\Omega$ | 22.82 kW | 123.3 V | 50.0 % |
+
+::: {.ref}
+Sección 4.8, p. 150; aplica el ejemplo resuelto 5.
+:::
+
+::: {.notes}
+Igualar la carga conviene cuando la señal es débil y lo que importa es aprovecharla toda: una antena que entrega microvatios a un receptor, un sensor, un amplificador que alimenta un parlante.
+El 50 % de rendimiento no importa porque la energía en juego es mínima.
+En un sistema de potencia es al revés: perder la mitad sería inadmisible, y la red se opera con cargas muy grandes frente a su resistencia de Thevenin.
+Con la barra del ejemplo 5, la carga igualada recibe cuatro veces más potencia, pero con la tensión por el piso y los generadores disipando tanto como entregan.
+La analogía en ca es el límite de estabilidad en régimen permanente de una línea.
+Un detalle: el rendimiento del equivalente no es el de la red, porque el equivalente sólo vale en los terminales; en esta barra casi coinciden, 93.75 % contra 93.2 %, pero en el ejemplo siguiente no.
+:::
+
+## Ejemplo resuelto 6 (ejemplo 4.13 del libro)
+
+![](img/cap04/fig-4-50.png){fig-alt="Circuito del ejemplo 4.13: fuente de 12 V con un resistor de 6 Ω en serie; resistor de 12 Ω en derivación; resistor de 3 Ω en serie; fuente de 2 A en derivación que inyecta hacia arriba; resistor de 2 Ω en serie hasta el terminal a; carga RL entre a y b." width="70%"}
+
+- Hallar la $R_L$ de máxima potencia y esa potencia.
+- Thevenin con transformaciones de fuente sucesivas, de izquierda a derecha.
+
+::: {.ref}
+Sección 4.8, ejemplo 4.13, figuras 4.50 a 4.52, pp. 151–152.
+:::
+
+::: {.notes}
+Una escalera con dos fuentes alimenta una carga ajustable entre a y b: a la izquierda, 12 V con 6 Ω en serie; después, 12 Ω en derivación, 3 Ω en serie, una fuente de 2 A en derivación y 2 Ω en serie hasta el terminal.
+El libro obtiene la resistencia de Thevenin por serie y paralelo, con las fuentes apagadas, y la tensión por análisis de lazo.
+Aquí se obtienen las dos a la vez con transformaciones de fuente, como en el ejemplo resuelto 3, porque la escalera alterna justo elementos en serie y en derivación.
+Después verificamos resolviendo el circuito completo para varias cargas, y miramos el rendimiento real, que no coincide con el del equivalente.
+:::
+
+## Ejemplo resuelto 6: solución
+
+1. $12\,\text{V}$ con 6 Ω → $2\,\text{A} \parallel 6\,\Omega$; con los 12 Ω, $2\,\text{A} \parallel 4\,\Omega$.
+2. → $8\,\text{V}$ con 4 Ω; más 3 Ω, $8\,\text{V}$ con $7\,\Omega$.
+3. → $8/7\,\text{A} \parallel 7\,\Omega$; más 2 A, $22/7\,\text{A}$; → $22\,\text{V}$ con $7 + 2 = 9\,\Omega$.
+
+$$
+R_L = R_{\text{Th}} = 9\,\Omega
+\qquad
+p_{\text{máx}} = \frac{22^2}{4 \cdot 9} = 13.44\,\text{W}
+$$
+
+- Red completa con 3, 9 y 27 Ω: 10.08, 13.44 y 10.08 W.
+
+::: {.ref}
+Sección 4.8, ejemplo 4.13, figura 4.52, p. 152.
+:::
+
+::: {.notes}
+La reducción alterna las dos formas: corriente para combinar en paralelo, tensión para sumar en serie.
+Al final quedan 22 V en serie con 9 Ω, que coinciden con los valores del libro.
+La carga de máxima potencia es 9 Ω y recibe 13.44 W.
+Resolviendo por análisis nodal el circuito original con distintas cargas, el máximo está en 9 Ω, y las cargas de 3 y 27 Ω, recíprocas respecto de 9 porque 3 por 27 es 81, reciben lo mismo.
+Con los terminales en corto la corriente es 2.444 A, y 22 sobre 2.444 confirma los 9 Ω por el tercer camino.
+Con la carga de 9 Ω la fuente de 12 V entrega 1.78 W y la de 2 A, 26.89 W: de un total de 28.67 W la carga recibe 13.44 W.
+El rendimiento real es 46.9 %, no el 50 % del equivalente.
+:::
+
+# 4.9 Comprobación de teoremas de circuitos con PSpice
+
+::: {.notes}
+Un simulador no conoce los teoremas, pero permite hacer el experimento que los define: excitar los terminales con una fuente de prueba, barrer su valor y mirar la respuesta.
+El libro usa PSpice; aquí se muestra lo mismo con ngspice, que lee el mismo formato de texto.
+:::
+
+## Los equivalentes con un barrido de cd
+
+:::: {.columns}
+::: {.column width="45%"}
+```spice
+Thevenin del ejemplo 4.9
+I5  0 L DC 5
+R4  L 0 4
+R2i L M 2
+E1  M L L 0 2
+R6  M 0 6
+R2o M a 2
+Ip  0 a DC 0
+.dc Ip 0 1 0.5
+.print dc v(a)
+.end
+```
+:::
+::: {.column width="55%"}
+- `Ip` inyecta 0, 0.5 y 1 A en $a$: $v(a) = 20$, 23 y 26 V.
+- Ordenada $V_{\text{Th}} = 20\,\text{V}$; pendiente $R_{\text{Th}} = 6\,\Omega$.
+- Con `Vp a 0` barrida: $I_N = 10/3\,\text{A}$, pendiente $-1/6\,\text{S}$.
+- Barriendo $R_L$, la potencia es máxima en $R_{\text{Th}}$.
+:::
+::::
+
+::: {.ref}
+Sección 4.9, ejemplos 4.14 y 4.15, figuras 4.53 a 4.57, pp. 152–155; apéndice D.
+:::
+
+::: {.notes}
+Como la característica en los terminales es una recta, un barrido de cd la dibuja y de ella se leen los dos parámetros.
+Para Thevenin se conecta una fuente de corriente de prueba y se grafica la tensión: la ordenada al origen es VTh y la pendiente, RTh.
+El netlist es el circuito del ejemplo 4.9 con los nodos L y M de antes; la línea E1 es la fuente controlada, que impone vM menos vL igual a dos vL.
+Para Norton se usa una fuente de tensión de prueba: ngspice informa la corriente que entra por su más, que es la que sale del circuito, 3.333 A con 0 V y 3.167 A con 1 V.
+El ejemplo 4.14 del libro llega a lo mismo con PSpice, leyendo del gráfico 3.335 A y 0.17 S.
+En el 4.15, una fuente de 1 V con 1 kΩ entrega 250 μW a una carga de 1 kΩ y 222 μW a 500 Ω y a 2 kΩ.
+:::
+
+# 4.10 Aplicaciones
+
+::: {.notes}
+Dos aplicaciones de los equivalentes: describir una fuente real con dos números que se miden, y medir una resistencia desconocida con el puente de Wheatstone, equilibrado o no.
+Cerramos con un ejemplo de la sensibilidad de un puente.
+:::
+
+## Modelado de fuentes
+
+$$
+v_L = \frac{R_L}{R_s + R_L}\,v_s
+\qquad
+i_L = \frac{R_p}{R_p + R_L}\,i_s
+$$
+
+- Casi ideal si $R_s \ll R_L$ (tensión) o $R_p \gg R_L$ (corriente).
+- Medición: $v_s = v_{oc}$; $R_s = R_L$ cuando $v_L = v_{oc}/2$.
+- Más prudente: $R_s = (v_{oc} - v_L)/i_L$ con una carga moderada.
+- Ejemplo 4.16: 12.4 V en vacío y 12 V con 2 W dan $R_s = 2.4\,\Omega$.
+
+::: {.ref}
+Sección 4.10.1, ecuaciones (4.25) a (4.28), figuras 4.58 a 4.62, ejemplo 4.16, pp. 155–157.
+:::
+
+::: {.notes}
+Una batería o una fuente de laboratorio sólo se acercan a una fuente ideal, y la forma más simple de decir cuánto se apartan es su equivalente: una fuente ideal con una resistencia interna en serie, o una de corriente con una resistencia en paralelo.
+La tensión en los terminales baja cuando la carga pide más corriente: es el efecto de carga.
+Para medir el modelo, la tensión en vacío da la fuente; el libro propone ajustar la carga hasta tener la mitad de esa tensión, y en ese punto la carga es igual a la resistencia interna.
+Con una batería de auto de 12 V y 0.05 Ω eso serían 120 A: conviene medir con una carga moderada, porque dos mediciones alcanzan.
+En el ejemplo 4.16, la carga de 2 W a 12 V es de 72 Ω y toma un sexto de ampere.
+Errata del libro: el ejemplo 4.16, p. 157, dice que vL = 12 V al desconectar la carga; debe decir al conectarla, porque desconectada la tensión es la de vacío, 12.4 V.
+:::
+
+## Puente de Wheatstone equilibrado
+
+:::: {.columns}
+::: {.column width="45%"}
+![](img/cap04/fig-4-63.png){fig-alt="Puente de Wheatstone: fuente v que alimenta dos divisores en paralelo, el de la izquierda formado por R1 arriba y R2 ajustable abajo, el de la derecha por R3 arriba y Rx abajo; un galvanómetro une los puntos medios; v1 es la tensión de R2 y v2 la de Rx." width="100%"}
+:::
+::: {.column width="55%"}
+$$
+\frac{R_2}{R_1 + R_2}\,v = \frac{R_x}{R_3 + R_x}\,v
+\;\Rightarrow\;
+R_x = \frac{R_3}{R_1}\,R_2
+$$
+
+- No depende de $v$ ni del galvanómetro.
+- Ejemplo 4.17: $R_x = 0.4 \cdot 125 = 50\,\Omega$.
+:::
+::::
+
+::: {.ref}
+Sección 4.10.2, ecuaciones (4.29) y (4.30), figura 4.63, ejemplo 4.17, p. 158.
+:::
+
+::: {.notes}
+El puente mide una resistencia desconocida comparándola con resistencias conocidas, sin depender de la exactitud de un voltímetro.
+Son dos divisores de tensión alimentados por la misma fuente, unidos en sus puntos medios por un galvanómetro, que es un amperímetro muy sensible.
+Se ajusta R2 hasta que el galvanómetro marque cero.
+Sin corriente por el galvanómetro, cada divisor trabaja como si estuviera solo y las dos tensiones de los puntos medios son iguales.
+Igualando y simplificando queda R2 por R3 igual a R1 por Rx.
+Si R1 y R3 son iguales, la lectura de R2 en el equilibrio es directamente Rx.
+Errata del libro: (4.29), p. 158, dice vL en el primer miembro; debe decir v1, porque es la tensión de R2.
+:::
+
+## Puente desequilibrado
+
+$$
+R_{\text{Th}} = R_1 \parallel R_2 + R_3 \parallel R_x
+\qquad
+V_{\text{Th}} = v_1 - v_2
+$$
+
+$$
+I = \frac{V_{\text{Th}}}{R_{\text{Th}} + R_m}
+$$
+
+- Thevenin visto desde el galvanómetro, de resistencia $R_m$.
+- Ejemplo 4.18: $R_{\text{Th}} = 990\,\Omega$, $V_{\text{Th}} = -77\,\text{V}$, $I = -74.76\,\text{mA}$.
+
+::: {.ref}
+Sección 4.10.2, ecuación (4.31), figuras 4.64 a 4.66, ejemplo 4.18, pp. 158–160.
+:::
+
+::: {.notes}
+Si el puente no está equilibrado, la corriente del galvanómetro sale del equivalente de Thevenin visto desde sus terminales.
+Con la fuente apagada, es decir en corto, R1 en paralelo con R2 queda en serie con R3 en paralelo con Rx.
+La tensión de vacío es la diferencia entre las salidas de los dos divisores, cada uno trabajando solo.
+Con el equivalente, el galvanómetro es una carga más, y la corriente sale del divisor de siempre.
+En el ejemplo 4.18 del libro el puente se alimenta con 220 V, las ramas son de 3 kΩ con 1 kΩ y de 400 Ω con 600 Ω, y el galvanómetro tiene 40 Ω.
+Las salidas valen 55 V y 132 V, y la corriente resulta de unos 75 mA, con signo menos según el sentido elegido.
+:::
+
+## Ejemplo resuelto 7 (original): sensibilidad de un puente
+
+- $v = 10\,\text{V}$, $R_1 = R_3 = 1\,\text{k}\Omega$, $R_2 = 2\,\text{k}\Omega$, $R_m = 50\,\Omega$; $R_x$ pasa de 2 a 2.1 kΩ.
+
+$$
+V_{\text{Th}} = 6.667 - 6.774 = -0.1075\,\text{V}
+\qquad
+R_{\text{Th}} = 666.7 + 677.4 = 1344.1\,\Omega
+$$
+
+$$
+I = \frac{-0.1075}{1344.1 + 50} = -77.13\,\mu\text{A}
+$$
+
+- Con +0.1 %, +1 % y +10 %: −1.61, −15.9 y −148.4 μA.
+
+::: {.ref}
+Aplica la sección 4.10.2, ecuación (4.31).
+:::
+
+::: {.notes}
+Es un ejemplo propio: un puente equilibrado con Rx de 2 kΩ, cuya resistencia medida sube un 5 %.
+Se toma como positivo el terminal de v1, la unión de R1 y R2.
+v1 vale dos tercios de 10 V y v2, 2.1 sobre 3.1 de 10 V; restadas con más decimales dan menos 0.1075 V.
+El signo dice que la corriente va del lado de Rx al de R2: al aumentar Rx sube la tensión de su punto medio.
+El análisis nodal con el galvanómetro conectado da 6.71809 y 6.72194 V en los puntos medios y la misma corriente: el galvanómetro carga a los divisores, y eso es lo que tiene en cuenta RTh.
+Para desequilibrios chicos la corriente es casi proporcional, unos 1.6 μA por cada 0.1 %.
+Es el principio de los sensores con galgas extensométricas o termorresistencias.
+:::
+
+# 4.11 Resumen
+
+::: {.notes}
+Repasamos lo esencial del capítulo en dos diapositivas y cerramos con los problemas recomendados por sección, para practicar antes del capítulo 5.
+:::
+
+## Resumen (1 de 2)
+
+- Linealidad: toda respuesta es combinación lineal de las fuentes independientes.
+- Superposición: una fuente por vez; tensión → corto, corriente → abierto.
+- Las fuentes dependientes nunca se apagan; la potencia no se superpone.
+- Transformación: $v_s$ en serie con $R$ ↔ $i_s = v_s/R$ en paralelo con $R$.
+- Los equivalentes valen hacia afuera, no para la potencia interna.
+
+::: {.ref}
+Sección 4.11, puntos 1 a 4, p. 160.
+:::
+
+::: {.notes}
+Todo el capítulo sale de una sola propiedad: en un circuito lineal, cada tensión y cada corriente es una combinación lineal de las fuentes independientes.
+De ahí la superposición, que suma las respuestas a cada fuente sola, con las otras apagadas: las de tensión en corto y las de corriente abiertas.
+Las fuentes dependientes son parte del circuito, no excitaciones, y por eso nunca se apagan, ni en la superposición ni al calcular la resistencia de Thevenin.
+La potencia es cuadrática y no se superpone: se suman tensiones o corrientes y la potencia se calcula con el total.
+La transformación de fuentes cambia la forma de una fuente real sin cambiar lo que se ve desde sus terminales, y lo mismo vale para Thevenin y Norton: lo que pasa adentro puede ser distinto.
+:::
+
+## Resumen (2 de 2)
+
+- Thevenin: $V_{\text{Th}} = v_{oc}$, $R_{\text{Th}} = R_{\text{en}}$. Norton: $I_N = i_{sc}$, $R_N = R_{\text{Th}}$.
+- $R_{\text{Th}} = v_{oc}/i_{sc}$; con dependientes, fuente de prueba.
+- Máxima potencia: $R_L = R_{\text{Th}}$, $p_{\text{máx}} = V_{\text{Th}}^2/(4R_{\text{Th}})$, rendimiento 50 %.
+- Wheatstone: $R_x = R_2 R_3/R_1$; desequilibrado, Thevenin desde el galvanómetro.
+- Barra de una red: $I_N$ es su corriente de cortocircuito; $S_{cc} = V_{\text{Th}}^2/R_{\text{Th}}$.
+
+::: {.ref}
+Sección 4.11, puntos 5 a 9, pp. 160–161.
+:::
+
+::: {.notes}
+Un circuito lineal visto desde dos terminales es una recta en el plano tensión-corriente; Thevenin y Norton son dos maneras de escribirla, y la tensión de vacío, la corriente de cortocircuito y la resistencia de Thevenin son sus cortes con los ejes y su pendiente.
+Se calculan las dos que cuesten menos.
+La máxima transferencia de potencia se da con la carga igual a la resistencia de Thevenin, con un rendimiento del 50 %: conviene para señales débiles y se evita en las redes de potencia.
+El puente de Wheatstone mide resistencias por comparación, y desequilibrado se analiza con Thevenin.
+En una red de potencia, el equivalente de una barra mide su fortaleza, y la superposición da los factores de sensibilidad de las líneas.
+:::
+
+## Para practicar
+
+| Sección | Para empezar | Todos |
+|:----------------------------|:----------------------------------|:-------------|
+| 4.2 Linealidad | 4.1, 4.3, 4.5 | 4.1 a 4.7 |
+| 4.3 Superposición | 4.8, 4.10, 4.13, 4.15 | 4.8 a 4.19 |
+| 4.4 Transformación de fuentes | 4.20, 4.23, 4.27, 4.31 | 4.20 a 4.32 |
+| 4.5 y 4.6 Thevenin y Norton | 4.33, 4.36, 4.39, 4.44, 4.47, 4.52 | 4.33 a 4.65 |
+| 4.8 Máxima potencia | 4.66, 4.71, 4.73 | 4.66 a 4.75 |
+| 4.9 PSpice | 4.76, 4.79 | 4.76 a 4.81 |
+| 4.10 Aplicaciones | 4.82, 4.84, 4.86, 4.90 | 4.82 a 4.92 |
+| Mayor extensión | 4.93, 4.94 | 4.93 a 4.98 |
+
+::: {.ref}
+Preguntas de repaso, p. 161; problemas, pp. 162–173.
+:::
+
+::: {.notes}
+La columna del medio propone un recorrido corto que cubre cada tema; la de la derecha da los rangos completos.
+El problema 4.15 pide además la potencia de un resistor: es el mejor ejercicio para comprobar que la potencia no se superpone.
+Los problemas 4.82, 4.84 y 4.86 son la versión de laboratorio del modelo de una fuente real: obtener el equivalente a partir de mediciones.
+Los problemas con asterisco, 4.42, 4.55, 4.60, 4.61, 4.62, 4.68, 4.92, 4.95, 4.96 y 4.98, son los más difíciles.
+Las preguntas de repaso de la página 161 sirven como autoevaluación rápida antes de empezar.
+Este capítulo todavía no tiene página de ejercicios resueltos; los siete ejemplos de este mazo están desarrollados con más detalle en los apuntes.
+:::

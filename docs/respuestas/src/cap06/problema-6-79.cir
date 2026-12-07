@@ -1,0 +1,22 @@
+Problema 6.79: computadora analogica para y' + 4y = f(t), y(0) = 1 V
+* Integrador: f por 1 Mohm y su salida w por 250 kohm, C = 1 uF precargado para w(0) = -1 V; w = -y.
+* Inversor: y = -w. Funcion de prueba: f(t) = 2 + sen 3t.
+Vf f 0 SIN(2 1 0.477464829275686 0 0)
+R1 f n 1meg
+R2 w n 250k
+C1 n w 1u ic=1
+E1 w 0 0 n 1e6
+R3 w m 1meg
+R4 m y 1meg
+E2 y 0 0 m 1e6
+.control
+set numdgt=10
+tran 0.1m 2 0 0.1m uic
+meas tran y1 find v(y) at=0.25
+meas tran y2 find v(y) at=0.5
+meas tran y3 find v(y) at=1
+meas tran y4 find v(y) at=2
+print y1 y2 y3 y4
+.endc
+.op
+.end

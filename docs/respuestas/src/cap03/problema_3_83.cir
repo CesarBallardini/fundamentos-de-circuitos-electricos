@@ -1,0 +1,9 @@
+* Problema 3.83: red dada por su lista de elementos
+R1 1 2 20
+R2 2 0 50
+R3 2 3 70
+R4 3 0 30
+VS 1 0 20
+IS 2 0 2
+.op
+.end

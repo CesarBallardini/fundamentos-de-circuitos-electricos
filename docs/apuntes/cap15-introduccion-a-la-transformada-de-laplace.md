@@ -1,0 +1,1118 @@
+# Capítulo 15: Introducción a la transformada de Laplace
+
+Los capítulos 7 y 8 resolvían cada circuito con interruptores escribiendo su ecuación diferencial, proponiendo una respuesta natural más una forzada y ajustando las constantes con las condiciones iniciales.
+Los capítulos 9 a 11 evitaban la ecuación diferencial con los fasores, pero sólo para el régimen permanente senoidal: el transitorio quedaba afuera.
+La **transformada de Laplace** junta lo mejor de los dos caminos.
+Convierte la ecuación diferencial (o integrodiferencial) en una ecuación algebraica en una variable compleja $s$, mete las condiciones iniciales en esa misma ecuación y entrega, después de una transformación inversa, la respuesta completa: natural y forzada a la vez, con cualquier forma de excitación.
+Este capítulo es la parte matemática: la definición, las propiedades, la inversión por **fracciones parciales** y la **integral de convolución**; el capítulo 16 la aplica directamente a los circuitos.
+
+Para el curso de optimización de topología de redes, ésta es la herramienta de los transitorios de maniobra.
+Cada vez que el problema de optimización abre o cierra un interruptor, la red pasa por un transitorio antes de llegar al régimen que calcula el flujo de potencia: la componente de cd (también llamada corriente continua) de una corriente de cortocircuito, la corriente de conexión de un banco de capacitores, la tensión transitoria de restablecimiento que ve un interruptor al despejar una falla.
+Los apuntes de los capítulos [7](cap07-circuitos-de-primer-orden.md) y [8](cap08-circuitos-de-segundo-orden.md) ya resolvieron esos tres casos en el dominio del tiempo, con datos supuestos de una barra de 13.2 kV, y además el filtro *LC* que alimenta un convertidor desde un bus de cd de 800 V.
+Aquí se resuelven otra vez los cuatro en el dominio $s$, con los mismos datos, para ver que salen los mismos números y que el camino es más corto cuando la fuente es senoidal o el circuito tiene más de un elemento almacenador.
+Una idea atraviesa los cuatro ejemplos originales: **cada polo de la transformada es un término de la respuesta**; los polos sobre el eje $j\omega$ dan el régimen permanente de ca (lo que calculan los fasores), y los polos del semiplano izquierdo, el transitorio que se apaga.
+
+!!! note "Convenciones de estos apuntes"
+    Las funciones del tiempo son nulas para $t < 0$, como en el libro: $f(t)$ significa $f(t)\,u(t)$, y el factor $u(t)$ se escribe sólo cuando hace falta.
+    Las tensiones senoidales de los ejemplos originales se escriben con su valor de pico $V_m$ (no eficaz), porque los transitorios se leen en valores instantáneos.
+    Los ejemplos originales usan los datos supuestos de los capítulos 7 y 8: el del filtro, un bus de cd de 800 V; los otros tres, una barra de 13.2 kV, 50 Hz, con $V_m = \sqrt2 \cdot 13.2/\sqrt3 = 10.778\,\text{kV}$ de pico por fase.
+
+## Objetivos
+
+Al terminar el capítulo se puede:
+
+- obtener transformadas directamente de la integral que las define, y explicar qué es la región de convergencia y por qué el límite inferior es $0^-$;
+- usar las propiedades (linealidad, escalamiento, desplazamientos en el tiempo y en la frecuencia, derivación e integración, funciones periódicas) para obtener pares de transformadas sin integrar;
+- calcular el valor inicial y el valor final de una función desde su transformada, y reconocer en qué casos el teorema del valor final da un resultado falso;
+- invertir una función racional por fracciones parciales, con polos simples, repetidos o complejos, y comprobar los coeficientes con un segundo método;
+- calcular una integral de convolución en el tiempo (gráficamente o con escalones) y con la transformada, y saber cuándo conviene cada camino;
+- resolver ecuaciones diferenciales e integrodiferenciales lineales con condiciones iniciales;
+- resolver en el dominio $s$ los transitorios de maniobra de una red: la componente de cd de un cortocircuito, la conexión de un banco de capacitores y la tensión transitoria de restablecimiento de un interruptor.
+
+## 15.1 Introducción
+
+La transformada de Laplace es una idea conocida con otro nombre.
+Con los fasores, un circuito senoidal pasaba del dominio del tiempo a un dominio de frecuencia, se resolvía allí con álgebra compleja y la solución volvía al tiempo.
+La transformada de Laplace hace lo mismo con un dominio más amplio: la variable $s$ es una frecuencia compleja que admite, además de oscilación, crecimiento o decaimiento exponencial.
+
+El libro da tres razones para preferirla al análisis fasorial cuando hay un transitorio:
+
+- vale para una variedad mucho mayor de excitaciones (escalones, impulsos, rampas, exponenciales, senoides que empiezan en un instante dado), no sólo para senoides eternas;
+- las condiciones iniciales entran en la ecuación transformada en forma automática, a través de la propiedad de derivación;
+- la respuesta sale completa en una sola operación: la parte natural y la forzada aparecen juntas, cada una asociada con sus polos.
+
+```mermaid
+flowchart LR
+    A["Circuito en el tiempo<br/>ecuación integrodiferencial<br/>+ condiciones iniciales"] -->|"transformada<br/>(15.2, 15.3)"| B["Ecuación algebraica en s"]
+    B -->|"álgebra"| C["X(s) = N(s)/D(s)"]
+    C -->|"fracciones parciales<br/>(15.4)"| D["suma de términos<br/>de la tabla 15.2"]
+    D -->|"transformada inversa"| E["x(t) completa:<br/>natural + forzada"]
+    F["respuesta al impulso h(t)"] -->|"convolución (15.5)"| E
+```
+
+*Libro: sección 15.1, p. 676.*
+
+## 15.2 Definición de la transformada de Laplace
+
+### La integral
+
+La transformada de Laplace multiplica $f(t)$ por una exponencial compleja y la integra en todo $t \ge 0$:
+
+$$
+\mathcal{L}[f(t)] = F(s) = \int_{0^-}^{\infty} f(t)\,e^{-st}\,dt
+\tag{15.1}
+$$
+
+con la **frecuencia compleja**
+
+$$
+s = \sigma + j\omega
+\tag{15.2}
+$$
+
+Como el exponente $st$ no tiene dimensiones, $s$ se mide en $\text{s}^{-1}$, igual que una frecuencia angular.
+La integral es definida en $t$: el tiempo desaparece y el resultado depende sólo de $s$.
+El libro la resume así:
+
+> «La transformada de Laplace es una transformación integral de una función $f(t)$ del dominio temporal al dominio de la frecuencia complejo, lo que da por resultado $F(s)$.» (p. 677)
+
+Tres detalles de la definición tienen consecuencias prácticas:
+
+- **El límite inferior es $0^-$**, un instante justo antes de $t = 0$.
+  Así la integral incluye lo que pase exactamente en el origen: un impulso $\delta(t)$ o un salto de $f$.
+  Para una función ordinaria, sin impulsos en el origen, da lo mismo $0^-$ que $0$.
+  En los circuitos, $0^-$ es el instante anterior a la maniobra, el único en que las condiciones iniciales se conocen sin pensar (capítulo 8, sección 8.2).
+- **Es unilateral:** sólo mira $t \ge 0$.
+  Lo que la función hizo antes queda resumido en las condiciones iniciales.
+  Existe una versión **bilateral**, con la integral desde $-\infty$ (ecuación 15.3 del libro), que el libro no usa.
+- **La correspondencia es uno a uno** para funciones nulas en $t < 0$: cada $f(t)$ tiene una sola $F(s)$ y viceversa, lo que se escribe $f(t) \Leftrightarrow F(s)$ (ecuación 15.6).
+  Por eso se puede invertir con una tabla en lugar de integrar.
+
+### Región de convergencia
+
+La integral no converge para cualquier $s$.
+Como $|e^{-j\omega t}| = 1$, sólo la parte real de $s$ decide: hace falta que
+
+$$
+\int_{0^-}^{\infty} e^{-\sigma t}\,|f(t)|\,dt < \infty
+\tag{15.4}
+$$
+
+para algún $\sigma$ real.
+Si eso ocurre para $\sigma = \sigma_c$, ocurre para todo $\sigma > \sigma_c$: la **región de convergencia** es el semiplano a la derecha de una recta vertical (figura 15.1 del libro).
+Una exponencial creciente $e^{3t}$ tiene transformada, con $\sigma_c = 3$; la función $e^{t^2}$ no tiene, porque crece más rápido que cualquier exponencial.
+Todas las funciones de los circuitos tienen transformada, y el libro no vuelve a hablar de $\sigma_c$.
+
+![Figura 15.1: plano complejo con el eje σ horizontal y el eje jω vertical; una recta vertical en σc limita a la derecha una región sombreada, la región de convergencia; una recta de trazos en σ1, dentro de esa región, es el camino de integración de la transformada inversa.](img/cap15/fig-15-01.png)
+
+### La transformada inversa
+
+La vuelta al tiempo tiene también una fórmula integral, sobre una recta vertical $\sigma_1 > \sigma_c$ dentro de la región de convergencia:
+
+$$
+\mathcal{L}^{-1}[F(s)] = f(t) = \frac{1}{2\pi j}\int_{\sigma_1 - j\infty}^{\sigma_1 + j\infty} F(s)\,e^{st}\,ds
+\tag{15.5}
+$$
+
+Calcularla exige variable compleja (el teorema de los residuos), y el libro no la usa: invierte con fracciones parciales y una tabla.
+Conviene saber que existe, por dos razones.
+Explica de dónde salen los «residuos» de la sección 15.4: cada polo de $F(s)$ aporta a la integral un término $K e^{p t}$.
+Y es la base de los métodos numéricos de inversión, que evalúan $F(s)$ en puntos complejos y suman (en estos apuntes, el método de Talbot se usó para verificar los pares de la tabla 15.2).
+
+### Tres pares básicos y dos derivados
+
+El ejemplo 15.1 del libro calcula tres transformadas desde la definición:
+
+$$
+u(t) \Leftrightarrow \frac{1}{s},
+\qquad
+e^{-at}u(t) \Leftrightarrow \frac{1}{s + a},
+\qquad
+\delta(t) \Leftrightarrow 1
+$$
+
+La del escalón sale de integrar $e^{-st}$, que en $\infty$ se anula si $\sigma > 0$; la de la exponencial es la misma integral con $s + a$ en lugar de $s$, y converge para $\sigma > -a$; la del impulso es la propiedad de selección del capítulo 7 (el impulso «toma» el valor de $e^{-st}$ en $t = 0$, que es 1), y es la razón por la que el límite inferior tiene que ser $0^-$.
+
+El ejemplo 15.2 obtiene el seno escribiéndolo con exponenciales complejas (identidad de Euler) y aplicando el par de la exponencial con $a = \mp j\omega$:
+
+$$
+\text{sen}\,\omega t\,u(t) = \frac{e^{j\omega t} - e^{-j\omega t}}{2j}
+\;\Leftrightarrow\;
+\frac{1}{2j}\left(\frac{1}{s - j\omega} - \frac{1}{s + j\omega}\right) = \frac{\omega}{s^2 + \omega^2}
+$$
+
+Los problemas de práctica 15.1 y 15.2 agregan la rampa, $t\,u(t) \Leftrightarrow 1/s^2$, la exponencial creciente, $e^{at}u(t) \Leftrightarrow 1/(s - a)$, y el coseno, $\cos\omega t\,u(t) \Leftrightarrow s/(s^2 + \omega^2)$.
+
+!!! tip "Dónde están los polos"
+    Cada par básico tiene un **polo** (un valor de $s$ que anula el denominador) que dice cómo se comporta la función en el tiempo: el escalón tiene un polo en $s = 0$ (constante), la exponencial en $s = -a$ (decae si $a > 0$), el seno y el coseno en $s = \pm j\omega$ (oscilan sin apagarse).
+    Leer los polos antes de invertir es la manera más rápida de anticipar la forma de la respuesta, y es la base del teorema del valor final de la sección 15.3.
+
+*Libro: sección 15.2, ecuaciones (15.1)–(15.6), figuras 15.1 y 15.2, ejemplos 15.1 y 15.2, pp. 677–679.*
+
+## 15.3 Propiedades de la transformada de Laplace
+
+Las propiedades permiten armar pares nuevos a partir de los conocidos, sin volver a la integral (15.1).
+Todas se demuestran con la definición, casi siempre con un cambio de variable o una integración por partes; aquí se dan con la idea de la demostración y el uso típico en circuitos.
+
+### Linealidad
+
+$$
+\mathcal{L}[a_1f_1(t) + a_2f_2(t)] = a_1F_1(s) + a_2F_2(s)
+\tag{15.7}
+$$
+
+Es inmediata porque la integral es lineal.
+Con ella, el coseno sale de las dos exponenciales complejas: $\cos\omega t = \tfrac12(e^{j\omega t} + e^{-j\omega t}) \Leftrightarrow s/(s^2 + \omega^2)$, ecuación (15.9).
+En circuitos, la linealidad es la superposición: la transformada de una suma de fuentes es la suma de las transformadas.
+
+### Escalamiento
+
+$$
+\mathcal{L}[f(at)] = \frac{1}{a}\,F\!\left(\frac{s}{a}\right),
+\qquad a > 0
+\tag{15.12}
+$$
+
+Sale del cambio de variable $x = at$.
+Comprimir el tiempo (un $a > 1$) estira la escala de $s$: una señal más rápida tiene sus polos más lejos del origen.
+Por ejemplo, de $\text{sen}\,\omega t \Leftrightarrow \omega/(s^2 + \omega^2)$ se obtiene $\text{sen}\,2\omega t \Leftrightarrow 2\omega/(s^2 + 4\omega^2)$, que es lo mismo que reemplazar $\omega$ por $2\omega$ (ecuación 15.14).
+
+### Desplazamiento en el tiempo
+
+$$
+\mathcal{L}[f(t - a)\,u(t - a)] = e^{-as}\,F(s),
+\qquad a \ge 0
+\tag{15.17}
+$$
+
+Retrasar una función $a$ segundos multiplica su transformada por $e^{-as}$.
+El escalón $u(t - a)$ es imprescindible: la función retrasada tiene que valer cero antes de $t = a$.
+Un error típico es aplicar (15.17) a $f(t)\,u(t - a)$, que **no** es una función retrasada: hay que reescribirla primero como $f\big((t - a) + a\big)\,u(t - a)$ y desarrollar.
+Es la propiedad de los pulsos, las compuertas y las maniobras que ocurren en un instante distinto de cero.
+
+### Desplazamiento en frecuencia
+
+$$
+\mathcal{L}[e^{-at}f(t)] = F(s + a)
+\tag{15.19}
+$$
+
+Multiplicar por una exponencial en el tiempo corre la transformada en $s$: cada $s$ se reemplaza por $s + a$, y los polos se mueven $a$ hacia la izquierda.
+Aplicada al seno y al coseno da las senoides amortiguadas, que son las respuestas de los circuitos subamortiguados del capítulo 8:
+
+$$
+e^{-at}\cos\omega t \;\Leftrightarrow\; \frac{s + a}{(s + a)^2 + \omega^2},
+\qquad
+e^{-at}\,\text{sen}\,\omega t \;\Leftrightarrow\; \frac{\omega}{(s + a)^2 + \omega^2}
+\tag{15.21}
+$$
+
+Los polos están en $s = -a \pm j\omega$: la parte real da el amortiguamiento y la imaginaria, la frecuencia de oscilación.
+
+### Derivación en el tiempo
+
+Integrando por partes la definición aplicada a $df/dt$:
+
+$$
+\mathcal{L}\!\left[\frac{df}{dt}\right] = sF(s) - f(0^-)
+\tag{15.23}
+$$
+
+$$
+\mathcal{L}\!\left[\frac{d^2f}{dt^2}\right] = s^2F(s) - sf(0^-) - f'(0^-)
+\tag{15.24}
+$$
+
+y, en general, la derivada $n$-ésima se transforma en $s^nF(s)$ menos un término por cada condición inicial (ecuación 15.25).
+Ésta es la propiedad que hace útil la transformada: **derivar es multiplicar por $s$**, y las condiciones iniciales aparecen solas, evaluadas en $0^-$.
+En un inductor, $v = L\,di/dt$ se transforma en $V(s) = sLI(s) - Li(0^-)$: una impedancia $sL$ en serie con una fuente que representa la corriente inicial.
+Es la base de los circuitos equivalentes en $s$ del capítulo 16.
+
+Con ella el libro deduce el par del seno desde el del coseno: con $f = \cos\omega t$, entonces $f' = -\omega\,\text{sen}\,\omega t$, y $\mathcal{L}[\text{sen}\,\omega t] = -\tfrac{1}{\omega}\left[s \cdot \tfrac{s}{s^2 + \omega^2} - 1\right] = \tfrac{\omega}{s^2 + \omega^2}$.
+
+!!! warning "Errata del libro"
+    Sección 15.3, p. 680, dice «Utilizando la propiedad de escalamiento en la ecuación (15.2)»; debe decir ecuación **(15.12)**, porque (15.2) es la definición $s = \sigma + j\omega$ y la propiedad de escalamiento es (15.12).
+
+!!! warning "Errata del libro"
+    Sección 15.3, p. 682, dice que para pasar del coseno al seno se usa «la propiedad de escalamiento»; debe decir **linealidad**, porque, además de (15.23), lo único que se usa es sacar la constante $-1/\omega$ fuera de la transformada, sin ningún cambio de escala en el tiempo.
+
+### Integración en el tiempo
+
+$$
+\mathcal{L}\!\left[\int_0^t f(x)\,dx\right] = \frac{F(s)}{s}
+\tag{15.28}
+$$
+
+Integrar es dividir por $s$, el reverso de la derivación.
+Aplicada al escalón da la rampa, $t \Leftrightarrow 1/s^2$ (15.29); aplicada otra vez, $t^2 \Leftrightarrow 2/s^3$, y en general
+
+$$
+t^n \;\Leftrightarrow\; \frac{n!}{s^{n+1}}
+\tag{15.31}
+$$
+
+Si la integral empieza en $-\infty$ (la tensión de un capacitor que ya tenía carga, por ejemplo), aparece el valor acumulado hasta $0^-$:
+
+$$
+\mathcal{L}\!\left[\int_{-\infty}^t f(x)\,dx\right] = \frac{F(s)}{s} + \frac{f^{-1}(0^-)}{s},
+\qquad
+f^{-1}(0^-) = \int_{-\infty}^{0^-} f(x)\,dx
+\tag{15.32}
+$$
+
+En un capacitor, $v = v(0^-) + \tfrac1C\int_0^t i\,dx$ se transforma en $V(s) = I(s)/(sC) + v(0^-)/s$.
+
+### Derivación en frecuencia
+
+$$
+\mathcal{L}[t\,f(t)] = -\frac{dF(s)}{ds},
+\qquad
+\mathcal{L}[t^nf(t)] = (-1)^n\,\frac{d^nF(s)}{ds^n}
+\tag{15.33, 15.34}
+$$
+
+Multiplicar por $t$ en el tiempo es derivar en $s$ (con signo menos).
+De la exponencial sale $t\,e^{-at} \Leftrightarrow 1/(s + a)^2$ (15.35): un **polo doble** produce un factor $t$, como en el amortiguamiento crítico del capítulo 8.
+La tabla 15.1 del libro agrega la propiedad simétrica, la integración en frecuencia: $f(t)/t \Leftrightarrow \int_s^\infty F(u)\,du$.
+
+### Funciones periódicas
+
+Una función periódica de período $T$ es la suma de su primer período $f_1(t)$ repetido con retardos $T, 2T, 3T, \dots$ (ecuación 15.36).
+Con el desplazamiento en el tiempo, cada copia aporta $F_1(s)e^{-nTs}$, y la serie geométrica suma
+
+$$
+F(s) = \frac{F_1(s)}{1 - e^{-Ts}}
+\tag{15.40}
+$$
+
+con $F_1(s)$ calculada sobre un solo período (la función que vale $f$ entre 0 y $T$ y cero fuera).
+Basta transformar un período.
+
+!!! warning "Errata del libro"
+    Pie de la figura 15.4, p. 684, dice «Descomposición de la función periódica de la figura 15.2»; debe decir de la **figura 15.3**, porque la figura 15.2 muestra el escalón, la exponencial y el impulso del ejemplo 15.1, y la función periódica que se descompone es la de la figura 15.3.
+
+### Valores inicial y final
+
+Dos propiedades dan el comienzo y el final de $f(t)$ sin invertir.
+Ambas salen de (15.23), escrita como $sF(s) - f(0^-) = \int_{0^-}^\infty f'(t)\,e^{-st}\,dt$.
+
+Cuando $s \to \infty$, el factor $e^{-st}$ anula la integral (salvo un impulso en el origen), y queda el **teorema del valor inicial**:
+
+$$
+f(0^+) = \lim_{s \to \infty} sF(s)
+\tag{15.42}
+$$
+
+Cuando $s \to 0$, el factor $e^{-st}$ vale 1 y la integral de $f'$ es $f(\infty) - f(0^-)$, de donde sale el **teorema del valor final**:
+
+$$
+f(\infty) = \lim_{s \to 0} sF(s)
+\tag{15.44}
+$$
+
+(El libro escribe «teorema con valor inicial»; es el mismo teorema.)
+
+Los dos tienen condiciones de validez, y el segundo es el que se aplica mal con más frecuencia:
+
+- El valor final existe sólo si $f(t)$ se asienta.
+  Eso exige que **todos los polos de $sF(s)$ estén en el semiplano izquierdo**: dicho con los polos de $F(s)$, todos con parte real negativa, salvo a lo sumo un polo simple en $s = 0$, que el factor $s$ cancela.
+  Un par de polos sobre el eje $j\omega$ (una senoide que no se apaga) o un polo en el semiplano derecho (una exponencial que crece) invalidan el teorema, aunque el límite dé un número finito.
+- El valor inicial pide que $F(s)$ sea estrictamente propia (grado del numerador menor que el del denominador); si no lo es, $f$ tiene un impulso en el origen y $sF(s)$ no tiene límite.
+
+El libro lo muestra con tres funciones: $e^{-2t}\cos 10t$ da $f(0) = 1$ con (15.42); $e^{-2t}\,\text{sen}\,5t$ da $f(\infty) = 0$ con (15.44), que es correcto; y $\text{sen}\,t$, con polos en $\pm j$, da también $\lim sF(s) = 0$, que es **falso**: el seno oscila entre $-1$ y $1$ para siempre.
+
+!!! tip "Los dos teoremas como control"
+    Después de invertir una transformada, conviene comparar $f(0^+)$ y $f(\infty)$ de la expresión obtenida con los límites de $sF(s)$.
+    Detecta en segundos un signo cambiado en un coeficiente de fracciones parciales: así se encuentran las erratas de los ejemplos 15.9 y 15.10 del libro (sección 15.4).
+
+!!! warning "Errata del libro"
+    Sección 15.3, p. 686, dice «La tabla 5.1 proporciona una lista de propiedades»; debe decir **tabla 15.1**, porque la tabla de propiedades de la transformada de Laplace es la de la p. 687, numerada 15.1.
+
+### Las dos tablas
+
+La tabla 15.1 del libro reúne las propiedades y la tabla 15.2, los pares.
+Los pares que más se usan en circuitos:
+
+| $f(t)$, $t \ge 0$ | $F(s)$ | Polos |
+|:--|:--|:--|
+| $\delta(t)$ | $1$ | ninguno |
+| $u(t)$ | $1/s$ | $0$ |
+| $e^{-at}$ | $1/(s + a)$ | $-a$ |
+| $t^n$ | $n!/s^{n+1}$ | $0$, de orden $n + 1$ |
+| $t^ne^{-at}$ | $n!/(s + a)^{n+1}$ | $-a$, de orden $n + 1$ |
+| $\text{sen}\,\omega t$ | $\omega/(s^2 + \omega^2)$ | $\pm j\omega$ |
+| $\cos\omega t$ | $s/(s^2 + \omega^2)$ | $\pm j\omega$ |
+| $\text{sen}(\omega t + \theta)$ | $(s\,\text{sen}\,\theta + \omega\cos\theta)/(s^2 + \omega^2)$ | $\pm j\omega$ |
+| $\cos(\omega t + \theta)$ | $(s\cos\theta - \omega\,\text{sen}\,\theta)/(s^2 + \omega^2)$ | $\pm j\omega$ |
+| $e^{-at}\,\text{sen}\,\omega t$ | $\omega/((s + a)^2 + \omega^2)$ | $-a \pm j\omega$ |
+| $e^{-at}\cos\omega t$ | $(s + a)/((s + a)^2 + \omega^2)$ | $-a \pm j\omega$ |
+
+Los dos pares con fase salen de desarrollar $\text{sen}(\omega t + \theta) = \text{sen}\,\omega t\cos\theta + \cos\omega t\,\text{sen}\,\theta$ y aplicar linealidad.
+Son los que se necesitan para una fuente senoidal que se conecta en un ángulo cualquiera, como la falla del ejemplo de la sección 15.6.
+
+!!! warning "Errata del libro"
+    Tabla 15.2, p. 687, fila de $\text{sen}(\omega t + \theta)$, dice $F(s) = (s\,\text{sen}\,\theta + \cos\theta)/(s^2 + \omega^2)$; debe decir $(s\,\text{sen}\,\theta + \omega\cos\theta)/(s^2 + \omega^2)$, porque con $\theta = 0$ tiene que reducirse a $\omega/(s^2 + \omega^2)$, el par del seno, y la fórmula impresa da $1/(s^2 + \omega^2)$, que es la transformada de $\text{sen}(\omega t)/\omega$.
+    Sólo coinciden si $\omega = 1$; la fila del coseno, justo debajo, sí lleva su $\omega$.
+
+### Ejemplos del libro, resueltos en una línea
+
+- Ejemplo 15.3: por linealidad, $\delta(t) + 2u(t) - 3e^{-2t} \Leftrightarrow 1 + 2/s - 3/(s + 2) = (s^2 + s + 4)/[s(s + 2)]$.
+- Ejemplo 15.4: derivando dos veces $2/(s^2 + 4)$ respecto de $s$, $t^2\,\text{sen}\,2t \Leftrightarrow (12s^2 - 16)/(s^2 + 4)^3$; la primera derivada es $-4s/(s^2 + 4)^2$, y la segunda junta $-4(s^2 + 4) + 16s^2$ sobre $(s^2 + 4)^3$.
+- Ejemplo 15.5: la compuerta de altura 10 entre $t = 2$ y $t = 3$ es $10[u(t - 2) - u(t - 3)]$, y por desplazamiento en el tiempo $G(s) = 10(e^{-2s} - e^{-3s})/s$.
+- Ejemplo 15.6: el primer período del diente de sierra ($2t$ entre 0 y 1, cero entre 1 y 2) se escribe $2t\,u(t) - 2(t - 1)\,u(t - 1) - 2u(t - 1)$; su transformada es $F_1 = 2(1 - e^{-s} - se^{-s})/s^2$, y con (15.40) y $T = 2$, $F(s) = F_1(s)/(1 - e^{-2s})$.
+- Ejemplo 15.7: $H(s) = 20/[(s + 3)(s^2 + 8s + 25)]$ tiene polos en $-3$ y $-4 \pm j3$, todos a la izquierda; $sH(s)$ tiende a 0 cuando $s \to \infty$ (grado 3 contra 1) y vale 0 en $s = 0$, de modo que $h(0) = h(\infty) = 0$.
+  La inversión del ejemplo 15.11 lo confirma.
+
+Todos los pares de la tabla y los resultados de estos ejemplos se verificaron con una inversión numérica (Talbot) o, en los que tienen retardos, calculando numéricamente la integral (15.1) en varios valores reales de $s$.
+
+### Ejemplo: valores inicial y final en el filtro de un alimentador de cd
+
+Ejemplo original.
+Se retoma el filtro *LC* del [capítulo 8](cap08-circuitos-de-segundo-orden.md) (ejemplo de la sección 8.6), con sus datos supuestos: un convertidor toma energía de un bus de 800 V a través de un inductor $L = 1\,\text{mH}$, con un resistor de amortiguamiento $R_d = 0.5\,\Omega$ en paralelo, y un capacitor $C = 2\,\text{mF}$ a tierra del lado del convertidor.
+En $t = 0$ la carga pasa de 0 a 100 A.
+
+- a) Escribir en $s$ la corriente del inductor y la caída de tensión de la carga.
+- b) Calcular, sin invertir, los valores inicial y final y la pendiente inicial de la tensión.
+- c) Invertir la corriente y compararla con la del capítulo 8.
+- d) Repetir b) sin el resistor $R_d$, y ver qué dice el teorema del valor final de la corriente de cortocircuito de 50 Hz de la sección 15.6.
+
+*a) En $s$.*
+Antes del escalón no circula corriente y el capacitor está a 800 V; interesan los apartamientos respecto de ese estado.
+Sea $v = 800 - v_o$ la caída sobre el paralelo de $L$ y $R_d$.
+Con la fuente de 800 V reemplazada por un cortocircuito (sólo interesan las variaciones), el escalón de carga $100/s$ ve en paralelo $R_d$, $sL$ y $1/(sC)$:
+
+$$
+V(s) = \frac{I_o}{s}\cdot\frac{1}{\dfrac{1}{R_d} + \dfrac{1}{sL} + sC}
+= \frac{I_o/C}{s^2 + 2\alpha s + \omega_0^2},
+\qquad
+I_L(s) = \frac{V(s)}{sL} = \frac{I_o\,\omega_0^2}{s\left(s^2 + 2\alpha s + \omega_0^2\right)}
+$$
+
+con $I_o = 100\,\text{A}$, $I_o/C = 5 \times 10^4\,\text{V/s}$, $2\alpha = 1/(R_dC) = 1000\,\text{s}^{-1}$ y $\omega_0^2 = 1/(LC) = 5 \times 10^5\,\text{s}^{-2}$.
+
+*b) Sin invertir.*
+Los polos de $sI_L(s)$ y de $sV(s)$ son las raíces de $s^2 + 1000s + 5 \times 10^5$, $s = -500 \pm j500$: los dos en el semiplano izquierdo, así que el teorema del valor final vale.
+
+| Magnitud | Teorema | Resultado |
+|:--|:--|:--|
+| $i_L(0^+)$ | $\lim_{s\to\infty} sI_L(s)$ | 0 A (la corriente del inductor no salta) |
+| $v(0^+)$ | $\lim_{s\to\infty} sV(s)$ | 0 V (la tensión del capacitor no salta) |
+| $dv/dt\,(0^+)$ | $\lim_{s\to\infty} s\,[sV(s) - v(0^+)]$ | $I_o/C = 50\,\text{V/ms}$ |
+| $i_L(\infty)$ | $\lim_{s\to 0} sI_L(s)$ | $I_o\,\omega_0^2/\omega_0^2 = 100\,\text{A}$ |
+| $v(\infty)$ | $\lim_{s\to 0} sV(s)$ | 0 V: $v_o$ vuelve a 800 V |
+
+La pendiente inicial dice que en el primer instante el capacitor entrega solo los 100 A, y su tensión baja a razón de 50 V por milisegundo; el teorema del valor inicial aplicado a la derivada lo da sin calcular nada más.
+
+*c) La inversa.*
+Con el cuadrado completo, $s^2 + 1000s + 5 \times 10^5 = (s + 500)^2 + 500^2$.
+El coeficiente del polo en el origen es $sI_L(s)|_{s=0} = 100$, y el resto se obtiene igualando numeradores: $5 \times 10^7 = 100\,(s^2 + 1000s + 5 \times 10^5) + (Bs + C')\,s$ exige $B = -100$ y $C' = -10^5$.
+
+$$
+I_L(s) = \frac{100}{s} - \frac{100\,(s + 500)}{(s + 500)^2 + 500^2} - \frac{100 \cdot 500}{(s + 500)^2 + 500^2}
+$$
+
+$$
+i_L(t) = 100 - 100\,e^{-500t}\left(\cos 500t + \text{sen}\,500t\right)\,\text{A}
+$$
+
+Es la misma corriente del capítulo 8, obtenida allí con la forma general de la respuesta subamortiguada y dos condiciones iniciales; aquí las condiciones entraron solas, porque las variables de estado partían de cero.
+El máximo es 104.32 A a los 6.28 ms, y la tensión de la carga baja hasta 767.76 V a los 1.57 ms.
+
+*d) Cuando el teorema no se aplica.*
+Sin $R_d$, $\alpha = 0$ y
+
+$$
+I_L(s) = \frac{I_o\,\omega_0^2}{s\left(s^2 + \omega_0^2\right)} = \frac{100}{s} - \frac{100\,s}{s^2 + \omega_0^2},
+\qquad
+i_L(t) = 100\,(1 - \cos\omega_0 t)\,\text{A},
+\qquad
+\omega_0 = 707.1\,\text{rad/s}
+$$
+
+El límite $\lim_{s \to 0} sI_L(s)$ sigue dando 100 A, pero $sI_L(s)$ tiene polos en $\pm j\omega_0$ y la corriente no se asienta nunca: oscila entre 0 y 200 A a 112.5 Hz.
+Los 100 A son el **valor medio** de la oscilación, no un valor final.
+Lo mismo con la tensión: $V(s) = (I_o/C)/(s^2 + \omega_0^2)$ da $\lim sV = 0$, pero $v(t) = 70.71\,\text{sen}\,\omega_0 t$ V oscila sin apagarse.
+
+![Gráfica de la corriente del inductor durante 20 ms. Con Rd = 0.5 Ω sube desde cero, pasa apenas los 100 A y se asienta en 100 A; sin Rd oscila entre 0 y 200 A sin apagarse. Una línea de trazos marca los 100 A que da el límite de sI_L(s) cuando s tiende a cero en los dos casos.](img/cap15/grafica-valor-final.png)
+
+La corriente de cortocircuito de la sección 15.6 es el caso extremo: su transformada tiene polos en $\pm j\omega$ (la fuente de 50 Hz) y en $-1/\tau$; $\lim_{s \to 0} sI(s) = 0$, pero la corriente queda oscilando con 14.1 kA de amplitud.
+Lo único que el teorema calcula bien ahí es el valor final de la componente de cd (cero), aplicado sólo al término $k/(s + 1/\tau)$.
+
+*Verificación.*
+La inversión numérica (Talbot) de $I_L(s)$ y la integración directa del circuito coinciden con la fórmula de c) en todos los instantes probados; un análisis `.tran` en ngspice da 767.76 V a los 1.570 ms y 104.32 A a los 6.28 ms con $R_d$, y sin $R_d$ una corriente entre 0 y 200 A y una tensión mínima de 729.29 V.
+
+*Interpretación.*
+En un estudio de red, el teorema del valor final es el atajo que responde «¿a dónde llega?» después de una maniobra, y coincide con un cálculo de régimen (aquí, el de cd con el inductor en cortocircuito).
+Pero sólo responde si la red llega a algún lado.
+Con una fuente de ca o con un modo sin amortiguar, el régimen no es un número sino una oscilación, y lo que corresponde es leer los polos: los que están sobre el eje $j\omega$ dicen qué oscila para siempre y con qué frecuencia.
+
+*Libro: sección 15.3, ecuaciones (15.7)–(15.46), tablas 15.1 y 15.2, figuras 15.3–15.9, ejemplos 15.3–15.7, pp. 679–690.*
+
+## 15.4 Transformada inversa de Laplace
+
+### Funciones racionales, polos y ceros
+
+En los circuitos con elementos concentrados, todas las transformadas son cocientes de polinomios en $s$ con coeficientes reales:
+
+$$
+F(s) = \frac{N(s)}{D(s)}
+\tag{15.47}
+$$
+
+Las raíces de $N(s)$ son los **ceros** de $F$; las de $D(s)$, sus **polos**.
+Para invertir no se usa la integral (15.5) sino un procedimiento de dos pasos:
+
+1. descomponer $F(s)$ en una suma de fracciones simples (**expansión en fracciones parciales**);
+2. reconocer cada fracción en la tabla 15.2.
+
+La expansión supone que $F$ es **propia**: grado de $N$ menor que grado de $D$.
+Si no lo es, primero se divide, $F = Q(s) + R(s)/D(s)$; el cociente $Q(s)$ se invierte en impulsos y sus derivadas ($1 \Leftrightarrow \delta(t)$), como en el problema de práctica 15.8.
+Cómo se calculan los coeficientes depende de cómo son los polos: simples, repetidos o complejos.
+
+### 15.4.1 Polos simples
+
+Si los $n$ polos son reales y distintos, $D(s) = (s + p_1)(s + p_2)\cdots(s + p_n)$ y
+
+$$
+F(s) = \frac{k_1}{s + p_1} + \frac{k_2}{s + p_2} + \cdots + \frac{k_n}{s + p_n}
+\tag{15.49}
+$$
+
+Los coeficientes $k_i$ se llaman **residuos**.
+Para aislar uno se multiplica todo por su factor $(s + p_i)$ y se evalúa en el polo: todos los demás términos quedan multiplicados por cero.
+
+$$
+k_i = \left.(s + p_i)\,F(s)\right|_{s = -p_i}
+\tag{15.52}
+$$
+
+Es el **método del residuo**, que el libro llama también teorema de Heaviside.
+En la práctica se «tapa» el factor del polo en el denominador y se evalúa lo que queda.
+Cada término da una exponencial:
+
+$$
+f(t) = \left(k_1e^{-p_1t} + k_2e^{-p_2t} + \cdots + k_ne^{-p_nt}\right)u(t)
+\tag{15.53}
+$$
+
+### 15.4.2 Polos repetidos
+
+Un polo de orden $n$ en $s = -p$ exige $n$ términos, uno por cada potencia:
+
+$$
+F(s) = \frac{k_n}{(s + p)^n} + \frac{k_{n-1}}{(s + p)^{n-1}} + \cdots + \frac{k_1}{s + p} + F_1(s)
+\tag{15.54}
+$$
+
+donde $F_1$ reúne los demás polos.
+El coeficiente de la potencia más alta sale como antes, $k_n = (s + p)^nF(s)|_{s=-p}$ (15.55); los siguientes exigen derivar antes de evaluar:
+
+$$
+k_{n-m} = \frac{1}{m!}\,\frac{d^m}{ds^m}\left[(s + p)^nF(s)\right]_{s = -p},
+\qquad m = 1, 2, \dots, n - 1
+\tag{15.58}
+$$
+
+Cada potencia se invierte con
+
+$$
+\frac{1}{(s + a)^n} \;\Leftrightarrow\; \frac{t^{n-1}}{(n - 1)!}\,e^{-at}
+\tag{15.59}
+$$
+
+de modo que un polo doble da un término $t\,e^{-pt}$ y uno triple, $t^2e^{-pt}/2$ (ecuación 15.60).
+Las derivadas se complican rápido; en la práctica suele ser más cómodo obtener los coeficientes de menor orden con alguno de los métodos generales de más abajo.
+
+### 15.4.3 Polos complejos
+
+Los polos complejos de un polinomio real vienen siempre en pares conjugados.
+Se pueden tratar como polos simples, con residuos complejos, o evitar la aritmética compleja con el método que el libro llama del **cuadrado total**: se deja el factor cuadrático entero,
+
+$$
+F(s) = \frac{A_1s + A_2}{s^2 + as + b} + F_1(s)
+\tag{15.61}
+$$
+
+se completa el cuadrado, $s^2 + as + b = (s + \alpha)^2 + \beta^2$ (15.62), y se reescribe el numerador como $A_1(s + \alpha) + B_1\beta$ (15.63).
+Quedan los dos pares de las senoides amortiguadas:
+
+$$
+f(t) = \left(A_1e^{-\alpha t}\cos\beta t + B_1e^{-\alpha t}\,\text{sen}\,\beta t\right)u(t) + f_1(t)
+\tag{15.65}
+$$
+
+Los dos términos se pueden juntar en un solo coseno con fase, como en el capítulo 9.
+
+!!! tip "El residuo complejo: una sola cuenta por par de polos"
+    Si $s = -\alpha + j\beta$ es un polo simple con residuo $K = (s + \alpha - j\beta)F(s)|_{s=-\alpha+j\beta}$, el residuo del polo conjugado es $K^*$, y entre los dos dan
+
+    $$
+    Ke^{(-\alpha + j\beta)t} + K^*e^{(-\alpha - j\beta)t} = 2|K|\,e^{-\alpha t}\cos(\beta t + \angle K)
+    $$
+
+    Una sola evaluación compleja da la amplitud y la fase del término.
+    Cuando el par está sobre el eje $j\omega$ ($\alpha = 0$, $\beta = \omega$ de la fuente), ese término es el régimen permanente senoidal, y $2|K|\angle K$ es exactamente el fasor (de pico) que darían los métodos de los capítulos 9 y 10.
+
+### Métodos generales y controles
+
+Dos métodos sirven siempre, cualquiera sea el tipo de polo:
+
+- **método algebraico:** se iguala $F(s)$ a la expansión con coeficientes desconocidos, se multiplica por el denominador común y se igualan los coeficientes de cada potencia de $s$; queda un sistema lineal;
+- **valores particulares de $s$:** se evalúan los dos lados en tantos valores convenientes de $s$ como incógnitas haya (que no sean polos), y se resuelve el sistema.
+
+Lo más eficiente suele ser mezclar: residuos para los polos simples, y uno de estos dos métodos (o los teoremas del valor inicial y final) para los que faltan.
+Cuando todos los coeficientes ya están, conviene un **control independiente**: evaluar los dos lados en un valor de $s$ que no se haya usado, o comparar $f(0^+)$ con $\lim_{s\to\infty}sF(s)$.
+
+!!! note "Con software"
+    El libro menciona MATLAB, Mathcad y Maple.
+    En Python, `scipy.signal.residue(num, den)` devuelve residuos y polos (complejos incluidos) a partir de los coeficientes de los polinomios, y `scipy.signal.impulse` calcula la inversa numérica de una $F(s)$ racional; con ellos se verificaron todos los coeficientes de esta sección.
+
+### Ejemplos del libro, resueltos en una línea
+
+- Ejemplo 15.8: las fracciones ya están dadas; $3/s - 5/(s + 1) + 6/(s^2 + 4)$ se invierte término a término en $3 - 5e^{-t} + 3\,\text{sen}\,2t$ (el 6 es $3 \cdot 2$, con $\omega = 2$).
+- Ejemplo 15.9: $(s^2 + 12)/[s(s + 2)(s + 3)]$ tiene residuos $A = 12/6 = 2$, $B = 16/(-2) = -8$ y $C = 21/3 = 7$, así que $f(t) = 2 - 8e^{-2t} + 7e^{-3t}$; control: $f(0^+) = 2 - 8 + 7 = 1$, igual a $\lim_{s\to\infty}sF(s) = 1$.
+- Ejemplo 15.11: $20/[(s + 3)(s^2 + 8s + 25)]$ da $A = 20/10 = 2$ por residuo; con $s = 0$ y $s = 1$ salen $C = -10$ y $B = -2$, y con el cuadrado $(s + 4)^2 + 9$ queda $h(t) = 2e^{-3t} - 2e^{-4t}\cos 3t - \tfrac23e^{-4t}\,\text{sen}\,3t = 2e^{-3t} - 2.108\,e^{-4t}\cos(3t - 18.43^\circ)$, con $2.108 = \sqrt{2^2 + (2/3)^2}$; confirma $h(0) = 2 - 2 = 0$ del ejemplo 15.7.
+
+!!! warning "Errata del libro"
+    Ejemplo 15.9, p. 694, dice $f(t) = (2 - 8e^{-2t} - 7e^{-3t})\,u(t)$; debe decir $+7e^{-3t}$, porque el residuo del polo en $-3$ es $C = +7$, como calcula el propio libro por los dos métodos, y con el signo impreso la función empezaría en $f(0^+) = -13$ en lugar de $\lim_{s\to\infty}sF(s) = 1$.
+
+!!! warning "Errata del libro"
+    Ejemplo 15.11, p. 696, ecuación (15.11.4), primera línea, dice $20 = A(s^3 + 8s + 25) + (Bs + C)(s + 3)$; debe decir $A(s^2 + 8s + 25)$, porque al multiplicar $A/(s + 3)$ por $(s + 3)(s^2 + 8s + 25)$ queda el factor cuadrático, y con $s^3$ el lado derecho tendría grado 3 y no se podría igualar a la constante 20; la segunda línea de la ecuación ya lo escribe bien.
+
+### Ejemplo 15.10 del libro: un polo doble
+
+Se pide la inversa de
+
+$$
+V(s) = \frac{10s^2 + 4}{s(s + 1)(s + 2)^2} = \frac{A}{s} + \frac{B}{s + 1} + \frac{C}{(s + 2)^2} + \frac{D}{s + 2}
+$$
+
+*Los tres coeficientes fáciles.*
+Los polos simples y la potencia más alta del polo doble salen tapando su factor:
+
+$$
+A = \left.\frac{10s^2 + 4}{(s + 1)(s + 2)^2}\right|_{s=0} = \frac{4}{4} = 1,
+\qquad
+B = \left.\frac{10s^2 + 4}{s(s + 2)^2}\right|_{s=-1} = \frac{14}{-1} = -14,
+\qquad
+C = \left.\frac{10s^2 + 4}{s(s + 1)}\right|_{s=-2} = \frac{44}{2} = 22
+$$
+
+*El cuarto, sin derivar.*
+El libro obtiene $D$ con la derivada (15.56).
+Más corto es usar el valor inicial: $V(s)$ tiene grado 2 sobre grado 4, así que $v(0^+) = \lim_{s\to\infty}sV(s) = 0$.
+En la expansión, $v(0^+)$ es la suma de los coeficientes de los términos que no llevan $t$: $A + B + D = 0$, de donde $D = 14 - 1 = 13$.
+
+*Inversa.*
+
+$$
+v(t) = \left(1 - 14e^{-t} + 13e^{-2t} + 22t\,e^{-2t}\right)u(t)
+$$
+
+*Controles.*
+En $s = 1$, el lado izquierdo vale $14/(1 \cdot 2 \cdot 9) = 0.7778$ y el derecho $1 - 7 + 22/9 + 13/3 = 0.7778$.
+La derivada inicial también coincide: $\lim_{s\to\infty}s^2V(s) = 10$, y de la fórmula, $v'(0^+) = 14 - 26 + 22 = 10$.
+La inversión numérica de $V(s)$ reproduce $v(t)$ con un error del orden de $10^{-12}$.
+
+!!! warning "Errata del libro"
+    Ejemplo 15.10, p. 695, dice $v(t) = (1 + 14e^{-t} + 13e^{-2t} + 22te^{-2t})\,u(t)$; debe decir $-14e^{-t}$, porque el residuo del polo en $-1$ es $B = -14$, como figura en la expansión de la línea anterior, y con el signo impreso $v(0^+)$ valdría $1 + 14 + 13 = 28$ en lugar de $\lim_{s\to\infty}sV(s) = 0$.
+
+Los problemas de práctica 15.9 y 15.10 tienen las respuestas correctas, $e^{-t} + 3e^{-3t} - 4e^{-4t}$ y $2 - 3.25e^{-t} - 1.5te^{-t} + 2.25e^{-3t}$; la segunda es la inversa de la $G(s)$ del problema de práctica 15.7, y confirma sus valores inicial y final, 1 y 2.
+
+### Ejemplo: la conexión de un banco de capacitores, con polos complejos
+
+Ejemplo original.
+Se retoma la conexión del banco de 6 Mvar del [capítulo 8](cap08-circuitos-de-segundo-orden.md) (ejemplo de la sección 8.5), con sus datos supuestos: barra de 13.2 kV, 50 Hz, potencia de cortocircuito de 250 MVA con $X/R = 10$, de donde por fase $L_s = 2.2185\,\text{mH}$, $R_s = 0.0697\,\Omega$ y $C = 109.61\,\mu\text{F}$.
+El banco está descargado y el interruptor cierra cuando la tensión de fase pasa por su pico $V_m = 10.778\,\text{kV}$.
+
+- a) Con el modelo del capítulo 8 (la fuente reemplazada por un escalón de valor $V_m$), obtener $i(t)$ y la tensión del banco $v_C(t)$ por fracciones parciales.
+- b) Con la fuente real $V_m\cos\omega t$, obtener $i(t)$ en forma cerrada, y separar el régimen de 50 Hz del transitorio.
+- c) Comparar los picos de los dos modelos y explicar la diferencia.
+
+*a) Un par de polos complejos.*
+Con el banco y la inductancia descargados, el circuito serie da
+
+$$
+I(s) = \frac{V_m/s}{R_s + sL_s + \dfrac{1}{sC}} = \frac{V_m/L_s}{s^2 + 2\alpha s + \omega_0^2} = \frac{V_m/L_s}{(s + \alpha)^2 + \omega_d^2}
+$$
+
+con $\alpha = R_s/(2L_s) = 15.71\,\text{s}^{-1}$, $\omega_0 = 1/\sqrt{L_sC} = 2027.9\,\text{rad/s}$ (322.7 Hz) y $\omega_d = \sqrt{\omega_0^2 - \alpha^2} = 2027.8\,\text{rad/s}$.
+Ya está en la forma del seno amortiguado:
+
+$$
+i(t) = \frac{V_m}{\omega_dL_s}\,e^{-\alpha t}\,\text{sen}\,\omega_dt = 2395.7\,e^{-15.71t}\,\text{sen}\,2027.8t\ \text{A}
+$$
+
+La tensión del banco es $V_C(s) = I(s)/(sC)$, que suma un polo en el origen:
+
+$$
+V_C(s) = \frac{V_m\,\omega_0^2}{s\left[(s + \alpha)^2 + \omega_d^2\right]}
+= \frac{V_m}{s} - \frac{V_m\,(s + 2\alpha)}{(s + \alpha)^2 + \omega_d^2}
+$$
+
+El residuo en el origen, $V_m$, es el valor final; el numerador del término cuadrático sale de igualar coeficientes ($s^2$: $0 = V_m + A_1$; $s$: $0 = 2\alpha V_m + A_2$).
+Escribiendo $s + 2\alpha = (s + \alpha) + (\alpha/\omega_d)\,\omega_d$:
+
+$$
+v_C(t) = V_m\left[1 - e^{-\alpha t}\left(\cos\omega_dt + \frac{\alpha}{\omega_d}\,\text{sen}\,\omega_dt\right)\right]
+$$
+
+El pico de la corriente es 2367 A a los 0.771 ms, y el de la tensión, $1.976\,V_m = 21.30\,\text{kV}$ en $t = \pi/\omega_d = 1.549\,\text{ms}$: los valores del capítulo 8.
+
+*b) Con la fuente senoidal: dos pares de polos.*
+En el capítulo 8 este caso se resolvió sólo con una simulación.
+En $s$ no cuesta más que el anterior: la fuente $V_m\cos\omega t$ se transforma en $V_m s/(s^2 + \omega^2)$, y
+
+$$
+I(s) = \frac{V_m\,s}{s^2 + \omega^2}\cdot\frac{sC}{L_sCs^2 + R_sCs + 1}
+= \frac{(V_m/L_s)\,s^2}{\left(s^2 + \omega^2\right)\left[(s + \alpha)^2 + \omega_d^2\right]}
+$$
+
+Hay dos pares de polos complejos: $\pm j\omega = \pm j314.16$, puestos por la fuente, y $-\alpha \pm j\omega_d = -15.71 \pm j2027.8$, puestos por el circuito.
+Con el residuo complejo de la sección 15.4.3, una evaluación por par:
+
+| Par de polos | Residuo $K$ (polo de arriba) | Término $2\lvert K\rvert e^{-\alpha t}\cos(\beta t + \angle K)$ |
+|:--|:--|:--|
+| $\pm j314.16$ | $190.13\angle 89.86^\circ$ A | $380.26\cos(\omega t + 89.86^\circ)$ A |
+| $-15.71 \pm j2027.8$ | $1227.32\angle -90.02^\circ$ A | $2454.64\,e^{-15.71t}\cos(2027.8t - 90.02^\circ)$ A |
+
+El primer término es el régimen permanente: 380.26 A de pico, adelantados casi 90° respecto de la tensión, como corresponde a un capacitor.
+Coincide con el fasor $V_m/[R_s + j(\omega L_s - 1/(\omega C))] = 380.26\angle 89.86^\circ$ A de los capítulos 9 y 10: el residuo en $j\omega$ **es** el análisis fasorial.
+El segundo es el transitorio de 323 Hz, que se apaga con la constante de tiempo $1/\alpha = 64\,\text{ms}$.
+En $t = 0$ los dos cosenos valen casi cero y se cancelan exactamente, como debe ser para una corriente de inductor que parte de cero.
+
+![Gráfica de la corriente de conexión con la fuente senoidal durante 10 ms. Arriba, la corriente total arranca en cero y llega a 2.34 kA a los 0.76 ms, oscilando a 323 Hz. Abajo, sus dos términos: la oscilación de 323 Hz, de unos 2.45 kA de amplitud, que decae lentamente, y la corriente de régimen de 50 Hz, de 0.38 kA de pico.](img/cap15/grafica-banco-dos-pares.png)
+
+El primer pico de la corriente total es 2335 A a los 0.759 ms, y la tensión máxima del banco, obtenida igual con $V_C = I/(sC)$, es $1.909\,V_m = 20.58\,\text{kV}$ a los 1.514 ms: los valores de la simulación del capítulo 8.
+
+*c) Por qué difieren los dos modelos.*
+La amplitud del transitorio con la fuente real (2454.6 A) es mayor que la del modelo de cd (2395.7 A) en el factor
+
+$$
+\frac{1}{1 - \omega^2/\omega_0^2} = \frac{1}{1 - Q/S_{cc}} = \frac{1}{1 - 6/250} = 1.0246
+$$
+
+que aparece al evaluar el residuo en $-\alpha + j\omega_d$: respecto del modelo de cd, la transformada de la fuente está multiplicada por $s^2/(s^2 + \omega^2)$, y en ese polo ese factor vale $\omega_d^2/(\omega_d^2 - \omega^2) \approx 1.0246$.
+Es la misma elevación de tensión que produce un banco en su barra, citada en el capítulo 8; $\omega^2/\omega_0^2 = (\omega L_s)(\omega C) = Q/S_{cc}$.
+Aun así, el pico total es menor que en el modelo de cd, porque el término de 50 Hz, que arranca en cero y va hacia valores negativos, le resta 89 A a los 0.76 ms, y porque en 1.5 ms la tensión de la fuente ya bajó al 89 % de su pico.
+
+*Verificación.*
+Los residuos se calcularon con `scipy.signal.residue` y la suma de los cuatro términos coincide con la integración directa de la ecuación del circuito (diferencia menor que $10^{-9}$ A en los primeros 10 ms); la inversión numérica de $I(s)$ y $V_C(s)$ del modelo de cd coincide con las fórmulas de a).
+Un análisis `.tran` en ngspice da 2366.8 A y 21.296 kV con la fuente de cd, y 2335.4 A y 20.579 kV con la fuente coseno, en los mismos instantes.
+
+*Interpretación.*
+El dominio $s$ separa solo lo que en el tiempo aparece mezclado: cada par de polos es un fenómeno físico, con su frecuencia y su amortiguamiento.
+Los polos de la fuente dan lo que calcularía un flujo de potencia o un análisis fasorial; los del circuito, el transitorio de la maniobra, cuya frecuencia $f_0 = f\sqrt{S_{cc}/Q}$ depende de la potencia de cortocircuito de la barra, es decir, de la topología de la red en el instante de la maniobra.
+
+*Libro: sección 15.4, ecuaciones (15.47)–(15.65), ejemplos 15.8–15.11, pp. 690–697.*
+
+## 15.5 Integral de convolución
+
+### Respuesta al impulso y convolución
+
+Un circuito lineal e invariante en el tiempo queda caracterizado por completo por su **respuesta al impulso** $h(t)$: la salida cuando la entrada es $\delta(t)$ y el circuito parte del reposo.
+Cualquier entrada $x(t)$ se puede pensar como una sucesión de impulsos de área $x(\lambda)\,d\lambda$ aplicados en cada instante $\lambda$; cada uno produce una copia de $h$ retrasada y escalada, y la salida es la suma de todas:
+
+$$
+y(t) = \int_{-\infty}^{\infty} x(\lambda)\,h(t - \lambda)\,d\lambda = x(t) * h(t)
+\tag{15.66, 15.67}
+$$
+
+Es la **integral de convolución** (el libro la llama también integral de superposición, por esa interpretación).
+El orden no importa, $x * h = h * x$ (15.68), así que se puede «mover» cualquiera de las dos funciones.
+
+Con las dos hipótesis habituales en circuitos, los límites se acortan:
+
+- si la entrada empieza en $t = 0$ ($x = 0$ para $t < 0$), el límite inferior pasa a ser 0;
+- si el sistema es **causal** (no responde antes de ser excitado: $h(t) = 0$ para $t < 0$), el factor $h(t - \lambda)$ se anula para $\lambda > t$, y el límite superior pasa a ser $t$.
+
+$$
+y(t) = \int_0^t x(\lambda)\,h(t - \lambda)\,d\lambda
+\tag{15.70}
+$$
+
+!!! warning "Errata del libro"
+    Sección 15.5, p. 698, define la respuesta al impulso causal «es decir, $h(t) = 0$ para $t > 0$»; debe decir **para $t < 0$**, porque un sistema causal no puede responder antes del impulso, y es $h(t - \lambda) = 0$ para $t - \lambda < 0$ lo que el mismo párrafo usa a continuación; con $h = 0$ para $t > 0$ la respuesta al impulso sería nula después del impulso.
+
+Algunas propiedades que el libro lista y que ahorran cuentas: la convolución es conmutativa, distributiva respecto de la suma y asociativa; convolucionar con $\delta(t)$ deja la función igual, con $\delta(t - t_0)$ la retrasa $t_0$, y con $u(t)$ la integra desde $-\infty$ hasta $t$.
+
+### El teorema de convolución
+
+La razón por la que la convolución está en este capítulo:
+
+$$
+\mathcal{L}[f_1(t) * f_2(t)] = F_1(s)\,F_2(s)
+\tag{15.72}
+$$
+
+**Convolucionar en el tiempo es multiplicar en $s$.**
+La demostración escribe $F_2(s)e^{-s\lambda}$ como la transformada de $f_2(t - \lambda)u(t - \lambda)$ (desplazamiento en el tiempo), la reemplaza dentro de la integral de $F_1$ y cambia el orden de integración; el escalón retrasado recorta la integral interior a $0 \le \lambda \le t$.
+Con $Y(s) = H(s)X(s)$, la respuesta al impulso es la inversa de la función de transferencia $H(s)$, y la salida para cualquier entrada se obtiene multiplicando transformadas.
+
+!!! warning "Errata del libro"
+    Ecuaciones (15.75) a (15.77), p. 699, dicen $\int_{0^-}^\infty f_2(t - \lambda)u(t - \lambda)\,e^{-s\lambda}\,dt$ (y lo mismo dentro de las integrales dobles de (15.76) y (15.77)); debe decir $e^{-st}\,dt$, porque la integral es la transformada (15.1) en la variable $t$, y con $e^{-s\lambda}$, constante respecto de $t$, no sería una transformada de Laplace y el resultado (15.78) no se seguiría.
+
+El ejemplo del libro: con $x(t) = 4e^{-t}$ y $h(t) = 5e^{-2t}$, el producto $20/[(s + 1)(s + 2)]$ tiene residuos $20$ y $-20$, y $h * x = 20(e^{-t} - e^{-2t})$ (ecuación 15.79).
+Hacer la misma integral en el tiempo lleva más trabajo.
+
+¿Para qué sirve entonces la convolución en el tiempo?
+Para los casos en que el producto de transformadas es incómodo de invertir, o en que una de las funciones es un registro medido (una corriente de falla grabada por un registrador, por ejemplo) y no tiene transformada explícita: la convolución numérica de un registro con la respuesta al impulso de la red da la respuesta, sin ajustar ninguna fórmula.
+
+### El procedimiento gráfico
+
+Para calcular (15.70) a mano, el libro propone cuatro pasos:
+
+1. **voltear:** reflejar $h(\lambda)$ respecto del eje vertical, $h(-\lambda)$;
+2. **desplazar:** correrla $t$ hacia la derecha, $h(t - \lambda)$;
+3. **multiplicar:** formar el producto $x(\lambda)\,h(t - \lambda)$;
+4. **integrar:** el área de ese producto es $y(t)$ para ese $t$.
+
+El nombre viene del primer paso:
+
+> «El término convolución significa “voltear”.» (p. 697)
+
+Se repite para cada intervalo de $t$ en que cambia la forma de la superposición, y los resultados de intervalos vecinos tienen que empalmar sin saltos (si las dos funciones no tienen impulsos, la convolución es continua): es el control natural del método.
+Conviene voltear la función más simple; en el ejemplo 15.13 del libro, voltear el escalón en lugar de la rampa ahorra cuentas.
+
+### Ejemplos del libro, resueltos en una línea
+
+- Ejemplo 15.12: un pulso de altura 2 entre 0 y 1 convolucionado con un pulso de altura 1 entre 1 y 3 da un trapecio: cero hasta $t = 1$, sube con pendiente 2 hasta valer 2 en $t = 2$, se mantiene hasta $t = 3$ y baja hasta cero en $t = 4$; el soporte de una convolución va de la suma de los comienzos (0 + 1) a la suma de los finales (1 + 3).
+- Ejemplo 15.13: convolucionar con $u(t)$ es integrar; la rampa $g(t) = t$ entre 0 y 1 da $t^2/2$ hasta $t = 1$ y después el área total, $1/2$.
+- Problema de práctica 15.13: la respuesta es $3(1 - e^{-t})$ entre 0 y 1 y $3(e - 1)e^{-t}$ después.
+- Problema de práctica 15.14: con $H(s) = 2/(s + 2)$ y $V_s = 10/(s + 1)$, $v_o = 20(e^{-t} - e^{-2t})$ V, el mismo par de (15.79).
+
+!!! warning "Errata del libro"
+    Problema de práctica 15.13, p. 703, dice «Dadas $g(t)$ y $f(t)$ en la figura 15.34»; debe decir **figura 15.20**, porque la figura 15.34 es la del problema 15.22 y la del problema de práctica, en la misma página, está numerada 15.20.
+
+!!! warning "Errata del libro"
+    Problema de práctica 15.14, p. 705, dice «la señal que se muestra en la figura 15.15b)»; debe decir **figura 15.25b)**, porque la figura 15.15 es el resultado del problema de práctica 15.12 y no tiene inciso b), y la excitación $10e^{-t}$ está dibujada en la figura 15.25b).
+
+### Ejemplo 15.14 del libro: un pulso en un circuito *RL*
+
+Una fuente de corriente entrega un pulso de 1 A que dura 2 s a un resistor de 1 Ω en paralelo con un inductor de 1 H; se pide la corriente $i_o$ del inductor.
+
+![Figura 15.21: a) una fuente de corriente is(t), con la flecha hacia arriba, en paralelo con un resistor de 1 Ω y un inductor de 1 H; la corriente io baja por el inductor. b) La excitación is(t): un pulso de 1 A entre t = 0 y t = 2 s.](img/cap15/fig-15-21.png)
+
+*Respuesta al impulso.*
+El divisor de corriente en $s$ da $H(s) = I_o/I_s = R/(R + sL) = 1/(s + 1)$, de modo que $h(t) = e^{-t}u(t)$: la constante de tiempo es $L/R = 1\,\text{s}$.
+
+*Primero en $s$.*
+El pulso es $u(t) - u(t - 2)$, con transformada $(1 - e^{-2s})/s$.
+Entonces
+
+$$
+I_o(s) = \frac{1 - e^{-2s}}{s(s + 1)} = \left(1 - e^{-2s}\right)\left(\frac{1}{s} - \frac{1}{s + 1}\right)
+$$
+
+y, por desplazamiento en el tiempo,
+
+$$
+i_o(t) = \left(1 - e^{-t}\right)u(t) - \left(1 - e^{-(t-2)}\right)u(t - 2)
+$$
+
+Para $t > 2$ los dos términos se combinan: $e^{-(t-2)} - e^{-t} = (e^2 - 1)\,e^{-t}$.
+
+*Después por convolución.*
+Volteando el pulso (que es la función más simple) y corriéndolo $t$, la ventana de ancho 2 recorre $h(\lambda) = e^{-\lambda}$:
+
+- para $0 < t < 2$ la ventana cubre de 0 a $t$, e $i_o = \int_0^t e^{-\lambda}\,d\lambda = 1 - e^{-t}$;
+- para $t > 2$ cubre de $t - 2$ a $t$, e $i_o = \int_{t-2}^{t} e^{-\lambda}\,d\lambda = (e^2 - 1)\,e^{-t}$.
+
+Los dos caminos coinciden, y empalman en $t = 2$ con $i_o = 1 - e^{-2} = 0.8647\,\text{A}$.
+Es la carga y descarga de un inductor del capítulo 7: sube hacia 1 A con $\tau = 1\,\text{s}$ mientras dura el pulso, y cuando el pulso termina la corriente se descarga por el resistor (0.318 A en $t = 3$ s).
+La convolución numérica del pulso con $e^{-t}$ y la integración de $L\,di_o/dt = R(i_s - i_o)$ reproducen los mismos valores.
+
+!!! warning "Errata del libro"
+    Ejemplo 15.14, p. 705, ecuación (15.14.6), segunda línea, dice $(1 - e^{-t})[u(t - 2) - u(t)] - (1 - e^2e^{-t})\,u(t - 2)$; debe decir $(1 - e^{-t})\,u(t) - (1 - e^2e^{-t})\,u(t - 2)$, porque el primer término, (15.14.4), vale desde $t = 0$ para todo $t$, y con el corchete impreso daría $-(1 - e^{-t})$ entre 0 y 2 (una corriente negativa) y $e^2e^{-t} - 1$ después, en lugar del resultado de la tercera línea.
+
+!!! warning "Errata del libro"
+    Ecuación (15.14.8), p. 705, termina con «$t \ge 0$»; debe decir $t \ge 2$, porque esa integral se planteó para el intervalo en que la ventana va de $t - 2$ a $t$, como repite (15.14.9).
+
+### Ejemplo: la tensión transitoria de restablecimiento como convolución con una rampa
+
+Ejemplo original.
+Se retoma la tensión transitoria de restablecimiento (TTR) del [capítulo 8](cap08-circuitos-de-segundo-orden.md) (ejemplo de la sección 8.7), con sus datos supuestos: el interruptor de un alimentador de la barra de 13.2 kV ($L_s = 2.2185\,\text{mH}$ por fase) despeja una falla franca en sus bornes; del lado de la barra hay 20 nF a tierra y una resistencia de amortiguamiento de 1000 Ω.
+Allí se planteó el circuito con la fuente reemplazada por una de cd.
+Aquí se llega al mismo resultado por otro camino, que es el que se usa para redes complejas: la TTR se obtiene **convolucionando** la corriente que el interruptor deja de conducir con la respuesta al impulso de la barra.
+
+- a) Justificar por superposición que la TTR es la respuesta de la red pasiva a una corriente inyectada en los bornes del interruptor.
+- b) Calcular la respuesta al impulso $z(t)$ de la impedancia vista desde los bornes.
+- c) Aproximar la corriente interrumpida por una rampa y calcular la TTR como convolución, en el tiempo y en $s$.
+
+*a) Superposición.*
+Después del corte, el estado de la red es la suma de dos estados.
+El primero es el de antes del corte prolongado en el tiempo, como si el interruptor siguiera conduciendo la corriente de falla $i_f(t)$: en él la tensión entre los contactos es cero, porque la falla está en los bornes.
+El segundo es la red con la fuente apagada (la fuente de tensión en cortocircuito) a la que se le inyecta, en los bornes, una corriente $-i_f(t)$ que anula la del primer estado: la suma de los dos da corriente nula por el interruptor abierto, como debe ser.
+Por eso la tensión entre los contactos, la TTR, es la respuesta del segundo estado: $v(t) = z(t) * i_{\text{iny}}(t)$, con $z(t)$ la respuesta al impulso de la impedancia vista desde los bornes.
+Este razonamiento, llamado a veces método de inyección de corriente, no sale del libro; es la superposición del capítulo 4, con el interruptor reemplazado por una fuente de corriente que lleva la corriente que corresponde a cada estado.
+
+*b) La respuesta al impulso de la barra.*
+Con la fuente apagada, desde los bornes se ven $L_s$, $C$ y $R$ en paralelo:
+
+$$
+Z(s) = \frac{1}{\dfrac{1}{sL_s} + sC + \dfrac{1}{R}} = \frac{s/C}{s^2 + 2\alpha s + \omega_0^2},
+\qquad
+\alpha = \frac{1}{2RC} = 25\,000\,\text{s}^{-1},
+\qquad
+\omega_0 = \frac{1}{\sqrt{L_sC}} = 150\,126\,\text{rad/s}
+$$
+
+Escribiendo el numerador como $(s + \alpha) - \alpha$ y usando las senoides amortiguadas (15.21), con $\omega_d = 148\,030\,\text{rad/s}$:
+
+$$
+z(t) = \frac{1}{C}\,e^{-\alpha t}\left(\cos\omega_dt - \frac{\alpha}{\omega_d}\,\text{sen}\,\omega_dt\right)
+$$
+
+En $t = 0^+$ vale $1/C = 50\,\Omega/\mu\text{s}$: un impulso de corriente carga instantáneamente el capacitor, que después se descarga oscilando a través de $L_s$ y $R$.
+
+*c) La corriente interrumpida es una rampa.*
+La corriente de falla, limitada por $L_s$, tiene un pico $I_p = V_m/(\omega L_s) = 15\,464\,\text{A}$, y el interruptor la corta en un cero.
+Cerca de ese cero, $I_p\,\text{sen}\,\omega t \approx I_p\,\omega\,t$: una rampa de pendiente
+
+$$
+S = \omega I_p = \frac{V_m}{L_s} = 4.858\,\text{A}/\mu\text{s}
+$$
+
+En los 21 µs que tarda la TTR en llegar a su pico, $\omega t = 0.0067\,\text{rad}$, y el seno y la rampa difieren en menos de una parte en $10^5$.
+La TTR es entonces
+
+$$
+v(t) = \int_0^t z(\lambda)\,S\,(t - \lambda)\,d\lambda
+$$
+
+y la figura muestra los cuatro pasos para el instante del pico: $z(\lambda)$, la rampa volteada y desplazada, $S(t - \lambda)$, y su producto, cuya área neta es la TTR en ese instante.
+La parte negativa del producto, después de 9.5 µs (donde $z$ cambia de signo, $\tan\omega_dt = \omega_d/\alpha$), es la que limita el pico.
+
+![Gráfica en dos paneles. A la izquierda, para t = 21.2 µs, la respuesta al impulso z(λ) en ohm por microsegundo, que arranca en 50 y oscila amortiguada hacia valores negativos; la rampa volteada S(t − λ), que baja de 103 A a cero; y su producto sombreado, positivo hasta los 9.5 µs y negativo después. A la derecha, la tensión v(t) que resulta de la convolución durante 100 µs: arranca en cero con pendiente nula, llega a 17.12 kV a los 21.2 µs y oscila amortiguada alrededor de Vm = 10.78 kV.](img/cap15/grafica-ttr-convolucion.png)
+
+En $s$ la cuenta es una multiplicación: la rampa es $S/s^2$, y como $S/C = V_m/(L_sC) = V_m\,\omega_0^2$,
+
+$$
+V(s) = Z(s)\,\frac{S}{s^2} = \frac{V_m\,\omega_0^2}{s\left(s^2 + 2\alpha s + \omega_0^2\right)}
+$$
+
+Es la misma forma que $V_C(s)$ en la conexión del banco (sección 15.4), y se invierte igual:
+
+$$
+v(t) = V_m\left[1 - e^{-\alpha t}\left(\cos\omega_dt + \frac{\alpha}{\omega_d}\,\text{sen}\,\omega_dt\right)\right]
+$$
+
+El pico está en $t = \pi/\omega_d = 21.22\,\mu\text{s}$ y vale $1.588\,V_m = 17.12\,\text{kV}$, con una velocidad media de crecimiento de 0.81 kV/µs: el resultado del capítulo 8.
+
+*Verificación.*
+La convolución numérica de $z(t)$ con la rampa, con un paso de 1 ns y la regla del rectángulo, da 17.121 kV a los 21.22 µs, 0.015 % por encima del valor exacto por el error de discretización; con el seno completo en lugar de la rampa, el resultado cambia en menos de 1 V.
+La inversión numérica de $Z(s)$ coincide con $z(t)$.
+En ngspice, una fuente de corriente en rampa de 4.858 A/µs inyectada en el paralelo de $L_s$, $C$ y $R$ da un pico de 17.118 kV a los 21.22 µs, y el circuito con la fuente real $V_m\cos\omega t$ detrás de $L_s$, el del capítulo 8, da 17.118 kV en el mismo instante.
+
+*Interpretación.*
+El capítulo 8 obtuvo la TTR reemplazando la fuente por una de cd; aquí se obtuvo sin mirar la fuente, sólo con la impedancia de la barra y la pendiente de la corriente cortada.
+Ese segundo camino escala a redes grandes: la impedancia vista desde los bornes de un interruptor depende de qué líneas, cables y transformadores están conectados a la barra, es decir, de la topología, y cada cambio de topología cambia $z(t)$ y con ella la TTR que el interruptor debe soportar.
+El comienzo parabólico de la TTR, $v \approx St^2/(2C)$ en los primeros microsegundos, muestra además que la capacidad junto al interruptor es la que fija la pendiente inicial.
+
+*Libro: sección 15.5, ecuaciones (15.66)–(15.79), figuras 15.10–15.25, ejemplos 15.12–15.14, pp. 697–705.*
+
+## 15.6 Aplicación de las ecuaciones integrodiferenciales
+
+### El método
+
+El libro marca esta sección como opcional, pero es la que une todo lo anterior.
+Una ecuación integrodiferencial lineal con coeficientes constantes se resuelve en cuatro pasos:
+
+1. transformar cada término, con (15.23)–(15.25) para las derivadas y (15.28) para las integrales; las condiciones iniciales entran en este paso;
+2. despejar la incógnita: queda un cociente de polinomios;
+3. expandir en fracciones parciales;
+4. invertir con la tabla.
+
+Frente al método de los capítulos 7 y 8 (respuesta natural más forzada, y dos constantes ajustadas con las condiciones iniciales), la diferencia es de orden: aquí las condiciones iniciales se usan al principio, y no hace falta adivinar la forma de la respuesta forzada.
+Con una fuente senoidal eso ahorra bastante, como muestra el ejemplo del cortocircuito.
+
+### Ejemplos del libro, resueltos en una línea
+
+- Ejemplo 15.16: $y' + 5y + 6\int_0^t y\,d\tau = u(t)$ con $y(0) = 2$; multiplicando por $s$ la ecuación transformada, $Y(s)(s^2 + 5s + 6) = 2s + 1$, y $Y = -3/(s + 2) + 5/(s + 3)$, es decir $y = -3e^{-2t} + 5e^{-3t}$; control: $y(0) = -3 + 5 = 2$.
+- Problema de práctica 15.15: con $v(0) = v'(0) = 1$ y excitación $e^{-t}$, $V(s) = (s^2 + 6s + 6)/[(s + 1)(s + 2)^2]$, que da $e^{-t} + 2te^{-2t}$ (el residuo simple del polo doble resulta nulo).
+- Problema de práctica 15.16: $Y(s) = 2s/[(s + 1)(s + 2)(s + 3)]$ y $y = -e^{-t} + 4e^{-2t} - 3e^{-3t}$, que empieza en cero como pide $y(0) = 0$.
+
+### Ejemplo 15.15 del libro: una ecuación de segundo orden
+
+Resolver $v'' + 6v' + 8v = 2u(t)$ con $v(0) = 1$ y $v'(0) = -2$.
+
+*Transformada.*
+Con (15.24) y (15.23),
+
+$$
+\left[s^2V - s\,v(0) - v'(0)\right] + 6\left[sV - v(0)\right] + 8V = \frac{2}{s}
+$$
+
+Las condiciones iniciales aportan $s\,v(0) + v'(0) + 6v(0) = s + 4$, y queda
+
+$$
+(s^2 + 6s + 8)\,V(s) = s + 4 + \frac{2}{s}
+\quad\Longrightarrow\quad
+V(s) = \frac{s^2 + 4s + 2}{s(s + 2)(s + 4)}
+$$
+
+*Fracciones parciales.*
+Tres polos simples, tres residuos:
+
+$$
+\left.\frac{s^2 + 4s + 2}{(s + 2)(s + 4)}\right|_{s=0} = \frac{2}{8},
+\qquad
+\left.\frac{s^2 + 4s + 2}{s(s + 4)}\right|_{s=-2} = \frac{-2}{-4},
+\qquad
+\left.\frac{s^2 + 4s + 2}{s(s + 2)}\right|_{s=-4} = \frac{2}{8}
+$$
+
+$$
+v(t) = \left(\frac14 + \frac12\,e^{-2t} + \frac14\,e^{-4t}\right)u(t)
+$$
+
+*Tres controles independientes.*
+Las condiciones iniciales: $v(0) = \tfrac14 + \tfrac12 + \tfrac14 = 1$ y $v'(0) = -1 - 1 = -2$.
+El valor final: con los polos de $sV(s)$ en $-2$ y $-4$, el teorema vale y da $\lim_{s\to0}sV(s) = 2/8 = 1/4$, que es también el régimen de cd de la ecuación ($8v = 2$).
+La integración numérica de la ecuación coincide con la fórmula a $10^{-12}$.
+Los exponentes $-2$ y $-4$ son las raíces de $s^2 + 6s + 8$, la ecuación característica del capítulo 8: el denominador de la transformada siempre contiene los polos naturales del circuito, más los de la excitación.
+
+### Ejemplo: la componente de cd de una corriente de cortocircuito, en $s$
+
+Ejemplo original.
+Se retoma el cortocircuito del [capítulo 7](cap07-circuitos-de-primer-orden.md) (ejemplo de la sección 7.9), con sus datos supuestos: barra de 13.2 kV, 50 Hz, corriente de cortocircuito trifásico de 10 kA eficaces y constante de tiempo de la red $\tau = L/R = 45\,\text{ms}$.
+Por fase, $V_m = 10.778\,\text{kV}$, $|Z| = 0.7621\,\Omega$, $R = 0.05377\,\Omega$, $X = \omega L = 0.7602\,\Omega$ y $L = 2.4198\,\text{mH}$.
+La falla ocurre en el instante en que la tensión de la fase vale $V_m\,\text{sen}\,\alpha$; antes, la corriente de carga es despreciable frente a la de falla.
+
+- a) Resolver $L\,di/dt + Ri = V_m\,\text{sen}(\omega t + \alpha)$, con $i(0) = 0$, por fracciones parciales, para un ángulo $\alpha$ cualquiera.
+- b) Dar los números para $\alpha = 0$ y compararlos con los del capítulo 7.
+- c) Explicar con los polos por qué el ángulo de cierre decide la componente de cd.
+
+*a) Transformada y fracciones parciales.*
+Con la tabla 15.2 (con la $\omega$ que le falta en la fila del seno con fase),
+
+$$
+V(s) = V_m\,\frac{s\,\text{sen}\,\alpha + \omega\cos\alpha}{s^2 + \omega^2},
+\qquad
+(sL + R)\,I(s) - L\,i(0^-) = V(s)
+\quad\Longrightarrow\quad
+I(s) = \frac{V(s)}{L\,(s + a)},
+\qquad a = \frac{R}{L} = \frac{1}{\tau}
+$$
+
+$I(s)$ tiene tres polos: $-a$, del circuito, y $\pm j\omega$, de la fuente.
+
+$$
+I(s) = \frac{k}{s + a} + \frac{K}{s - j\omega} + \frac{K^*}{s + j\omega}
+$$
+
+El residuo del polo del circuito es la transformada de la fuente evaluada en ese polo:
+
+$$
+k = \left.(s + a)\,I(s)\right|_{s=-a} = \frac{V(-a)}{L} = \frac{V_m\,(\omega L\cos\alpha - R\,\text{sen}\,\alpha)}{R^2 + \omega^2L^2} = I_m\,\text{sen}(\theta - \alpha)
+$$
+
+con $I_m = V_m/\sqrt{R^2 + \omega^2L^2}$ y $\theta = \arctan(\omega L/R)$; el último paso usa $\omega L = |Z|\,\text{sen}\,\theta$ y $R = |Z|\cos\theta$.
+El residuo del polo $j\omega$ sale igual de corto, porque $(s\,\text{sen}\,\alpha + \omega\cos\alpha)/(2j\omega)$ evaluado en $s = j\omega$ es $e^{j\alpha}/(2j)$:
+
+$$
+K = \frac{V_m\,e^{j\alpha}}{2j\,(R + j\omega L)} = \frac{I_m}{2}\,e^{\,j(\alpha - \theta - 90^\circ)}
+$$
+
+que, con la regla del residuo complejo de la sección 15.4, da $2|K|\cos(\omega t + \angle K) = I_m\,\text{sen}(\omega t + \alpha - \theta)$.
+Sumando:
+
+$$
+i(t) = I_m\left[\text{sen}(\omega t + \alpha - \theta) + \text{sen}(\theta - \alpha)\,e^{-t/\tau}\right]
+$$
+
+la fórmula del capítulo 7, que allí necesitó proponer una forzada senoidal (tomada del capítulo 9) y ajustar la constante de la natural con $i(0) = 0$.
+Aquí no se propuso nada: la forzada salió del par de polos de la fuente, y su fase, del residuo, que es el fasor $\mathbf{V}/\mathbf{Z}$ dividido por $2j$.
+
+*b) Números para $\alpha = 0$.*
+
+| Magnitud | Valor |
+|:--|:--|
+| $a = 1/\tau$ | 22.22 $\text{s}^{-1}$ |
+| $I_m$, $\theta$ | 14.142 kA, 85.954° |
+| $k = I_m\,\text{sen}\,\theta$ (cd inicial) | 14.107 kA |
+| $K$ (polo $+j\omega$) | $-7053.4 - j498.9 = 7071.1\angle -175.95^\circ$ A |
+| Pico de $i(t)$ | 25.52 kA a los 9.59 ms ($\kappa = 1.804$) |
+| $i$ a los 50 ms (cd: 4.64 kA) | 18.75 kA |
+| $i$ a los 60 ms y a los 100 ms | $-10.39$ kA y $-12.58$ kA |
+
+Por el método algebraico (cuadrado total) se llega a lo mismo: el par $\pm j\omega$ da $(As + B)/(s^2 + \omega^2)$ con $A = -k = -14.107\,\text{kA}$ y $B/\omega = I_m\cos\theta = 997.9\,\text{A}$, es decir $-14.107\cos\omega t + 0.998\,\text{sen}\,\omega t$ kA $= I_m\,\text{sen}(\omega t - \theta)$.
+
+*c) El ángulo de cierre y los polos.*
+La componente de cd es el término del polo del circuito, y su amplitud $k = V(-a)/L$ depende de la fuente sólo a través de $V(-a)$:
+
+| Ángulo de la falla $\alpha$ | $k = I_m\,\text{sen}(\theta - \alpha)$ |
+|:--|:--|
+| $0^\circ$ (cruce por cero de la tensión) | 14.107 kA |
+| $30^\circ$ | 11.718 kA |
+| $\theta = 85.95^\circ$ | 0: la corriente arranca en régimen |
+| $\theta - 90^\circ = -4.05^\circ$ | 14.142 kA, el máximo posible, $I_m$ |
+
+![Gráfica de la corriente de cortocircuito durante 100 ms para dos ángulos de falla. Con α = 0 la corriente arranca en cero, llega a 25.52 kA a los 9.59 ms y se vuelve simétrica a medida que la componente de cd, dibujada a trazos desde 14.1 kA, decae con τ = 45 ms. Con α = θ la corriente es simétrica desde el primer instante, con 14.1 kA de amplitud.](img/cap15/grafica-cortocircuito-angulo.png)
+
+Si la transformada de la fuente tiene un **cero** justo en el polo del circuito ($V(-a) = 0$), el transitorio desaparece.
+Es la idea de las maniobras sincronizadas: un interruptor que elige el instante de cierre puede evitar la componente de cd de una conexión, o la corriente de conexión de un banco (cerrando con tensión nula entre contactos, como se comentó en el capítulo 8).
+
+*El teorema del valor final, otra vez.*
+$\lim_{s\to0}sI(s) = 0$, pero la corriente no tiende a cero: $I(s)$ tiene polos en $\pm j\omega$.
+Aplicado sólo al término $k/(s + a)$, el teorema dice, correctamente, que la componente de cd se extingue.
+
+*Verificación.*
+Los residuos de `scipy.signal.residue` coinciden con $k$ y $K$; la inversa numérica (`scipy.signal.impulse`) y la integración directa de la ecuación reproducen $i(t)$ con errores menores que $10^{-6}$ A en 120 ms, para todos los ángulos de la tabla.
+Un análisis `.tran` en ngspice del circuito *RL* con la fuente senoidal da el pico de 25.52 kA a los 9.59 ms y 18.75 kA, $-10.39$ kA y $-12.58$ kA a los 50, 60 y 100 ms.
+
+*Interpretación.*
+En un estudio de cortocircuito, la parte de ca es la que calcula el análisis fasorial de la red (los polos $\pm j\omega$), y la componente de cd es el residuo del polo $-R/L$ de la red vista desde la falla.
+En una red con varias ramas, cada constante de tiempo es un polo, y la componente de cd es una suma de exponenciales; las normas de cálculo de cortocircuito (la IEC 60909, por ejemplo, citada aquí sólo como referencia) la reemplazan por una sola $X/R$ equivalente, que es una forma de quedarse con el polo dominante.
+
+*Libro: sección 15.6, ejemplos 15.15 y 15.16, pp. 705–707.*
+
+## 15.7 Resumen
+
+| Idea | Fórmula | Libro |
+|:--|:--|:--|
+| Definición | $F(s) = \int_{0^-}^\infty f(t)e^{-st}\,dt$, $s = \sigma + j\omega$ | (15.1), (15.2) |
+| Linealidad | $a_1f_1 + a_2f_2 \Leftrightarrow a_1F_1 + a_2F_2$ | (15.7) |
+| Escalamiento | $f(at) \Leftrightarrow F(s/a)/a$ | (15.12) |
+| Desplazamiento en el tiempo | $f(t - a)u(t - a) \Leftrightarrow e^{-as}F(s)$ | (15.17) |
+| Desplazamiento en frecuencia | $e^{-at}f(t) \Leftrightarrow F(s + a)$ | (15.19) |
+| Derivación | $f' \Leftrightarrow sF - f(0^-)$; $f'' \Leftrightarrow s^2F - sf(0^-) - f'(0^-)$ | (15.23), (15.24) |
+| Integración | $\int_0^t f \Leftrightarrow F/s$ | (15.28) |
+| Derivación en frecuencia | $tf(t) \Leftrightarrow -dF/ds$ | (15.33) |
+| Función periódica | $F(s) = F_1(s)/(1 - e^{-Ts})$ | (15.40) |
+| Valor inicial | $f(0^+) = \lim_{s\to\infty}sF(s)$ | (15.42) |
+| Valor final | $f(\infty) = \lim_{s\to0}sF(s)$, sólo con los polos de $sF$ a la izquierda | (15.44) |
+| Polos simples | $k_i = (s + p_i)F(s)\rvert_{s=-p_i}$ | (15.52) |
+| Polo de orden $n$ | $k_{n-m} = \frac{1}{m!}\frac{d^m}{ds^m}[(s + p)^nF]_{s=-p}$; $1/(s + a)^n \Leftrightarrow t^{n-1}e^{-at}/(n - 1)!$ | (15.58), (15.59) |
+| Par complejo | $Ke^{pt} + K^*e^{p^*t} = 2\lvert K\rvert e^{-\alpha t}\cos(\beta t + \angle K)$ | (15.65) |
+| Convolución | $y = \int_0^t x(\lambda)h(t - \lambda)\,d\lambda$; $f_1 * f_2 \Leftrightarrow F_1F_2$ | (15.70), (15.72) |
+
+Ideas que conviene retener:
+
+- Derivar es multiplicar por $s$ e integrar es dividir por $s$, con las condiciones iniciales en $0^-$; por eso una ecuación integrodiferencial se vuelve algebraica.
+- Cada polo de la transformada es un término de la respuesta: polos reales, exponenciales; repetidos, exponenciales multiplicadas por potencias de $t$; complejos, senoides amortiguadas; sobre el eje $j\omega$, senoides permanentes.
+- Los polos de la excitación dan la respuesta forzada, y los del circuito, la natural; el residuo en $j\omega$ es el fasor de los capítulos 9 y 10.
+- El residuo del polo del circuito es la transformada de la fuente evaluada en ese polo: si se anula, no hay transitorio (maniobras sincronizadas).
+- El teorema del valor final sólo vale si $f$ se asienta; con polos en el eje $j\omega$ da el valor medio de una oscilación, y con polos a la derecha, un número sin sentido.
+- Después de invertir, los teoremas de los valores inicial y final son el control más rápido de los coeficientes.
+- La convolución con la respuesta al impulso da la salida para cualquier entrada, incluso un registro medido; en $s$ es un producto.
+- Los transitorios de maniobra de los capítulos 7 y 8 (cortocircuito, conexión de un banco, TTR) salen en $s$ con los mismos números, y con fuente senoidal sin esfuerzo adicional.
+
+## Para practicar
+
+Problemas del libro (pp. 709–714), con un recorrido corto sugerido y el rango completo de cada sección:
+
+| Sección | Para empezar | Todos |
+|:--|:--|:--|
+| 15.2 y 15.3 Definición y propiedades | 15.2, 15.7, 15.10, 15.19, 15.25, 15.26 | 15.1 a 15.26 |
+| 15.4 Transformada inversa | 15.27, 15.28, 15.30, 15.33, 15.40 | 15.27 a 15.40 |
+| 15.5 Integral de convolución | 15.42, 15.45, 15.46, 15.47 | 15.41 a 15.49 |
+| 15.6 Ecuaciones integrodiferenciales | 15.50, 15.51, 15.54, 15.58 | 15.50 a 15.60 |
+
+Los problemas marcados con asterisco, como de mayor complejidad, son el 15.39, el 15.41, el 15.49 y el 15.53.
+El capítulo no tiene problemas de mayor extensión.
+
+Los más cercanos a los temas de estos apuntes: el 15.2 (las transformadas de $\cos(\omega t + \theta)$ y $\text{sen}(\omega t + \theta)$, donde se puede comprobar la fila corregida de la tabla 15.2); el 15.24 a 15.26 (valores inicial y final; en los dos incisos del 15.26 hay polos en el semiplano derecho, un par complejo en $0.16 \pm j1.17$ en el a y uno real en $s = 2$ en el b, que invalidan el teorema del valor final); el 15.40 (un par complejo con el resultado escrito como coseno con fase, como el residuo complejo de la sección 15.4); el 15.47 (respuesta al impulso y respuesta al escalón de una función de transferencia); y el 15.50 (una ecuación de segundo orden con excitación senoidal, que deja un régimen permanente y un transitorio, como el ejemplo del cortocircuito).
+
+Las preguntas de repaso de las pp. 708–709 sirven como autoevaluación rápida.
+

@@ -1,0 +1,1282 @@
+---
+title: "Capítulo 10: Análisis senoidal en estado estable"
+subtitle: "Fundamentos de circuitos eléctricos"
+---
+
+## Objetivos
+
+- Resolver un circuito de ca en tres pasos: fasores, técnica de cd, vuelta al tiempo.
+- Escribir ecuaciones nodales y de lazo con impedancias complejas.
+- Superponer fuentes de frecuencias distintas sumando en el tiempo.
+- Transformar fuentes y obtener equivalentes de Thevenin y Norton en ca.
+- En una red: armar $\mathbf{Y}_{\text{bus}}$, modelar un generador y calcular el nivel de cortocircuito.
+
+::: {.ref}
+Capítulo 10, secciones 10.1 a 10.10 (pp. 414–441).
+:::
+
+::: {.notes}
+El capítulo 9 dejó el fasor y la impedancia, y comprobó que las leyes de Kirchhoff valen entre fasores.
+Este capítulo saca la consecuencia: todas las técnicas de los capítulos 3 y 4, el análisis nodal, el de lazo, la superposición, la transformación de fuentes y los equivalentes de Thevenin y Norton, sirven sin cambios en un circuito de ca en estado estable.
+La única diferencia es que los coeficientes y las incógnitas son números complejos.
+Para el curso de redes es el capítulo donde la teoría de circuitos se vuelve el modelo de la red: el análisis nodal en forma matricial es la matriz de admitancias de barra que usan los programas de flujo de potencia, de cortocircuito y de optimización de topología.
+Los ejemplos propios usan siempre la misma red de tres barras de 132 kV, con valores de pico como en el libro y en el capítulo 9.
+:::
+
+# 10.1 Introducción
+
+::: {.notes}
+Una sección corta que fija el método de todo el capítulo: pasar al dominio fasorial, resolver con una técnica conocida y volver al tiempo.
+Vemos también qué cambia respecto de cd y presentamos la red de tres barras que nos acompaña.
+:::
+
+## Mapa del capítulo
+
+```{mermaid}
+%%{init: {"themeVariables": {"fontSize": "24px"}}}%%
+flowchart LR
+  A["10.1<br/>Tres pasos"] --> B["10.2 y 10.3<br/>Nodos, lazos"]
+  B --> C["10.4 a 10.6<br/>Teoremas"]
+  C --> D["10.7 y 10.8<br/>AO, PSpice"]
+  D --> E["10.9<br/>Aplicaciones"]
+  B --> R["Red de<br/>tres barras"]
+  C --> R
+```
+
+- La red de tres barras recorre el capítulo: $\mathbf{Y}_{\text{bus}}$, armónicas, generador, cortocircuito.
+
+::: {.ref}
+Sección 10.1, p. 414.
+:::
+
+::: {.notes}
+El orden es el de los capítulos 3 y 4.
+Primero los dos métodos sistemáticos, nodos y lazos, que en ca dan sistemas de ecuaciones complejas.
+Después los teoremas: superposición, transformación de fuentes y equivalentes de Thevenin y Norton.
+Siguen los amplificadores operacionales con impedancias y la simulación con PSpice, que en este curso hacemos con ngspice, y el capítulo cierra con dos aplicaciones electrónicas: el multiplicador de capacitancia y el oscilador de puente de Wien.
+En paralelo, cada técnica se aplica a una misma red de tres barras de 132 kV, con datos supuestos.
+Así se ve que la matriz de admitancias de barra, la superposición de armónicas, el generador como inyección de corriente y el nivel de cortocircuito de una barra son el mismo análisis de circuitos del libro.
+:::
+
+## Tres pasos
+
+```{mermaid}
+%%{init: {"themeVariables": {"fontSize": "24px"}}}%%
+flowchart LR
+  A["1. Fasores e<br/>impedancias"] --> B["2. Nodos, lazos,<br/>teoremas"]
+  B --> C["3. Vuelta<br/>al tiempo"]
+```
+
+- Datos ya fasoriales (casi siempre en una red): el paso 1 sobra.
+- Da sólo el estado estable, y para una sola frecuencia.
+
+::: {.ref}
+Sección 10.1, p. 414.
+:::
+
+::: {.notes}
+«El análisis de circuitos de ca suele implicar tres pasos.» — p. 414.
+El primero reemplaza cada fuente senoidal por su fasor, siempre con referencia coseno como en el capítulo 9, y cada resistor, inductor y capacitor por su impedancia a la frecuencia de las fuentes.
+El segundo resuelve el circuito fasorial con cualquiera de las técnicas de cd.
+El tercero convierte cada fasor de resultado en un coseno con su módulo como amplitud y su ángulo como fase.
+Si el enunciado ya da impedancias y fasores, el primer paso no hace falta; en una red de potencia, además, el resultado que interesa suele ser el fasor mismo, así que tampoco se vuelve al tiempo.
+Dos advertencias valen para todo el capítulo: el método sólo da la respuesta de estado estable, sin condiciones iniciales, y un circuito fasorial vale para una sola frecuencia.
+:::
+
+## Qué cambia respecto de cd
+
+- Igual: Kirchhoff, Ohm, divisores, serie y paralelo, linealidad.
+- Cambia la aritmética: coeficientes e incógnitas complejos.
+- $n$ ecuaciones complejas equivalen a $2n$ ecuaciones reales.
+- A mano: rectangular para sumar, polar para multiplicar y dividir.
+- Más de dos incógnitas: forma matricial y computadora (NumPy, Octave).
+
+::: {.ref}
+Sección 10.1, p. 414.
+:::
+
+::: {.notes}
+No hay ninguna ley nueva: como las leyes de Kirchhoff valen para fasores y la impedancia cumple una ley de Ohm, todas las técnicas de cd se trasladan tal cual.
+Lo que cambia es el tipo de número.
+Un sistema de dos ecuaciones complejas son en realidad cuatro ecuaciones reales, una para la parte real y otra para la imaginaria de cada una, y por eso las cuentas a mano se alargan rápido.
+La regla práctica es sumar y restar en forma rectangular y multiplicar y dividir en forma polar, convirtiendo cuando haga falta.
+Con tres o más incógnitas conviene escribir el sistema en forma matricial y resolverlo con NumPy, Octave o MATLAB, que trabajan con complejos de manera nativa.
+Es exactamente lo que hacen los programas de redes, con sistemas de miles de barras.
+:::
+
+# 10.2 Análisis nodal
+
+::: {.notes}
+El análisis nodal con fasores es el método de los programas de redes.
+Escribimos la LCK con admitancias, armamos la matriz por inspección, repasamos los casos especiales y lo aplicamos a la red de tres barras.
+:::
+
+## La LCK con admitancias
+
+$$
+\sum_{m} \mathbf{Y}_{km}\,(\mathbf{V}_k - \mathbf{V}_m) + \mathbf{Y}_{k0}\,\mathbf{V}_k = \mathbf{I}_k
+$$
+
+- $\mathbf{Y}_{km} = 1/\mathbf{Z}_{km}$: admitancia de la rama entre los nodos $k$ y $m$.
+- $\mathbf{Y}_{k0}$: admitancia total entre el nodo $k$ y la referencia.
+- $\mathbf{I}_k$: corriente de las fuentes que **entra** al nodo $k$.
+
+::: {.ref}
+Sección 10.2, p. 414.
+:::
+
+::: {.notes}
+El procedimiento es el del capítulo 3.
+Se elige un nodo de referencia, se nombran las tensiones de los demás nodos y en cada uno se iguala a cero la suma de las corrientes que salen.
+Cada corriente es la diferencia de tensiones de los extremos de la rama dividida por su impedancia; con la admitancia, que es la inversa de la impedancia, la división se vuelve un producto.
+La ecuación del nodo k queda así: lo que sale hacia cada vecino, más lo que baja a la referencia, es igual a lo que inyectan las fuentes de corriente.
+La LCK vale para fasores, como se mostró en la sección 9.6, así que todo esto es legítimo.
+El error típico es el signo de la fuente: aquí I sub k es la corriente que entra al nodo, y por eso va del lado derecho con signo positivo.
+:::
+
+## La matriz de admitancias por inspección
+
+$$
+\mathbf{Y}\,\mathbf{V} = \mathbf{I}
+$$
+
+- $Y_{kk}$: suma de **todas** las admitancias conectadas al nodo $k$.
+- $Y_{km}$: **menos** la admitancia entre $k$ y $m$ (cero si no hay rama).
+- Sin fuentes dependientes es simétrica, pero compleja.
+- En una red: $\mathbf{Y}_{\text{bus}}$, casi toda ceros (dispersa).
+
+::: {.ref}
+Sección 10.2, p. 414; matriz de conductancias, sección 3.6.
+:::
+
+::: {.notes}
+Si el circuito sólo tiene fuentes de corriente independientes, las ecuaciones de todos los nodos se escriben de una vez en forma matricial, y la matriz se arma mirando el circuito, como la matriz de conductancias del capítulo 3.
+En la diagonal va la suma de todas las admitancias del nodo, incluidas las que bajan a la referencia; fuera de la diagonal, la admitancia de la rama entre los dos nodos con signo menos.
+El vector de la derecha tiene la corriente que las fuentes inyectan en cada nodo.
+En una red de potencia esta matriz se llama Y bus, la matriz de admitancias de barra.
+Su estructura copia la topología: una línea entre las barras k y m aparece en sólo cuatro elementos, y como cada barra se conecta con pocas otras, la matriz es casi toda ceros.
+:::
+
+## Fuentes de tensión y fuentes dependientes
+
+- Fuente a la referencia: fija la tensión del nodo, que deja de ser incógnita.
+- Fuente entre dos nodos: **supernodo**, más $\mathbf{V}_1 - \mathbf{V}_2 = \mathbf{V}_s$.
+- Fuente dependiente: su control en tensiones de nodo; la matriz pierde la simetría.
+- Fuente con $\mathbf{Z}_s$ en serie: $\mathbf{V}_s/\mathbf{Z}_s$ entra como inyección.
+- Ejemplos 10.1 y 10.2: resueltos en la página de ejercicios.
+
+::: {.ref}
+Sección 10.2, ejemplos 10.1 y 10.2, pp. 414–417.
+:::
+
+::: {.notes}
+Los casos especiales son los del capítulo 3.
+Una fuente de tensión entre un nodo y la referencia fija la tensión de ese nodo, y sus términos pasan al lado derecho de las ecuaciones vecinas.
+Una fuente entre dos nodos forma un supernodo: una sola LCK para la región que encierra a los dos nodos, más la ecuación de la fuente.
+Una fuente dependiente se escribe como independiente y después se expresa su variable de control con las tensiones de nodo; sus términos van a la matriz, que deja de ser simétrica.
+El último caso es el de la red: una fuente con impedancia en serie no necesita supernodo, porque su parte conocida pasa a la derecha como una corriente inyectada.
+Errata del libro: ejemplo 10.1, p. 415, dice V₂ = 13.91∠198.3° V; debe decir 13.91∠198.43° V, es decir 13.91∠−161.57° V, porque V₂ = −220/(15 − j5) tiene el ángulo de 15 − j5 (−18.43°) cambiado de signo y corrido 180° por el signo menos; I_x y la respuesta final no dependen de V₂ y son correctos.
+:::
+
+## Ejemplo resuelto 1 (original): la red de tres barras
+
+![](img/cap10/grafica-red-tres-barras.png){fig-alt="Gráfica propia: diagrama unifilar de la red de tres barras. Arriba, la barra 1 a la izquierda y la barra 3 a la derecha, unidas por la línea 1-3 de 120 km y 14.4 + j48 Ω. Abajo, al centro, la barra 2, unida a la 1 por la línea de 80 km y 9.6 + j32 Ω y a la 3 por la de 50 km y 6 + j20 Ω. En la barra 1, un generador de E_G = 112∠6° kV detrás de j25 Ω; en la barra 3, una red externa de E_R = 108∠0° kV detrás de j8 Ω; en la barra 2, una carga de 200 + j60 Ω y un banco de capacitores de j1 mS. Al pie: datos supuestos, 132 kV, 50 Hz, por fase, valores de pico." width="88%"}
+
+- Datos supuestos: 132 kV, 50 Hz, por fase, pico; líneas de $0.12 + j0.40\,\Omega/\text{km}$.
+
+::: {.ref}
+Aplica la sección 10.2; gráfica propia.
+:::
+
+::: {.notes}
+Es un ejemplo propio, con datos supuestos: valores del orden de los de una red de 132 kV, que no corresponden a ninguna red real.
+La red se representa por fase, en su estrella equivalente, con fasores de pico, y los ángulos se miden respecto de la fuerza electromotriz de la red externa.
+Las tres líneas usan el conductor del capítulo 9, con el modelo de línea corta: sólo una impedancia serie.
+El generador de la barra 1 y la red externa de la barra 3 son cada uno una fuente de tensión ideal detrás de una reactancia; la de la red externa es chica porque representa una red grande y fuerte.
+En la barra 2 hay una carga y un banco de capacitores.
+Se pide armar la matriz de admitancias de barra y el vector de inyecciones, resolver las tensiones de las tres barras y calcular las corrientes de las líneas, verificando la LCK en cada barra.
+:::
+
+## Ejemplo resuelto 1: la matriz y las inyecciones
+
+$$
+\mathbf{I}_1 = \frac{\mathbf{E}_G}{j25} = 4480\angle -84^\circ\,\text{A},
+\qquad
+\mathbf{I}_3 = \frac{\mathbf{E}_R}{j8} = 13\,500\angle -90^\circ\,\text{A},
+\qquad
+\mathbf{I}_2 = 0
+$$
+
+- $\mathbf{Y}_{\text{bus}}$, en mS:
+
+$$
+\begin{bmatrix}
+14.3349 - j87.7829 & -8.6009 + j28.6697 & -5.7339 + j19.1131 \\
+-8.6009 + j28.6697 & 26.9495 - j74.9174 & -13.7615 + j45.8716 \\
+-5.7339 + j19.1131 & -13.7615 + j45.8716 & 19.4954 - j189.9847
+\end{bmatrix}
+$$
+
+- $Y_{22} = \mathbf{y}_{12} + \mathbf{y}_{23} + 1/\mathbf{Z}_C + j1$ (mS): carga y banco en la diagonal.
+- Cuatro decimales: con tres, $\mathbf{V}_2$ saldría con $-2.85^\circ$ e $\mathbf{I}_{23}$ con 219.73 A.
+
+::: {.ref}
+Aplica la sección 10.2.
+:::
+
+::: {.notes}
+Primero las admitancias serie de las líneas: la de la línea 1-2, uno sobre 9.6 más j 32, es 8.6009 menos j 28.6697 milisiemens, y las otras dos salen igual.
+Las ramas a tierra son menos j 40 milisiemens del generador, menos j 125 de la red externa, 4.5872 menos j 1.3761 de la carga y más j 1 del banco.
+La parte conocida de la corriente del generador, E sub G sobre j 25, pasa a la derecha como una inyección de 4480 amperes con menos 84 grados; lo mismo con la red externa.
+Con las reglas de inspección sale la matriz, simétrica y con partes imaginarias dominantes, porque líneas y fuentes son casi puramente inductivas.
+Lleva cuatro decimales porque las corrientes de línea son diferencias de tensiones casi iguales.
+Se arma con las admitancias sin redondear: sumar las redondeadas puede cambiar en una unidad la última cifra.
+:::
+
+## Ejemplo resuelto 1: tensiones y corrientes
+
+$$
+\mathbf{V}_1 = 110.02\angle 1.50^\circ,
+\quad
+\mathbf{V}_2 = 106.27\angle -2.84^\circ,
+\quad
+\mathbf{V}_3 = 107.94\angle -0.56^\circ\,\text{kV}
+$$
+
+$$
+\mathbf{V} = (109.9778 + j2.8740,\ 106.1429 - j5.2738,\ 107.9378 - j1.0527)\,\text{kV}
+$$
+
+- Respecto de 107.78 kV de pico nominal: 102.1 %, 98.6 % y 100.2 %.
+- $\mathbf{I}_{12} = 269.54\angle -8.51^\circ$ A; $\mathbf{I}_{13} = 88.30\angle -10.75^\circ$ A.
+- $\mathbf{I}_{23} = 219.67\angle 173.66^\circ$ A: en realidad va de la barra 3 a la 2.
+- Corrientes desde la forma rectangular: con las polares, $\lvert\mathbf{I}_{23}\rvert$ daría 219.21 A.
+
+::: {.ref}
+Aplica la sección 10.2; ley de Ohm fasorial, sección 9.5.
+:::
+
+::: {.notes}
+Resolviendo el sistema salen las tres tensiones; con la matriz de cuatro decimales, sólo la cuarta cifra de V sub 1 rectangular cambia en una unidad.
+Respecto de 107.78 kV de pico nominal, con los módulos de la forma rectangular, la barra de la carga es la más baja y la del generador la más alta.
+Las corrientes de línea salen con la ley de Ohm, de la primera barra a la segunda, y con la forma rectangular, porque son diferencias de tensiones casi iguales: con las polares de dos decimales, I sub 12 daría 269.58 amperes.
+I sub 23, cerca de 180 grados, circula en realidad de la barra 3 a la 2.
+El generador entrega 357.79 amperes con menos 9.06 grados, la carga toma 508.96 con menos 19.54 y el banco 106.27 con 87.16.
+La red externa entrega 131.81 con menos 3.38, calculada sin redondear: E sub R menos V sub 3 es de apenas 1.05 kV, y con cuatro decimales daría 131.82.
+La LCK cierra en cada barra con residuo del orden de 10 a la menos 13 amperes.
+:::
+
+## Ejemplo resuelto 1: lo que hace un programa de redes
+
+- Flujo de potencia: cargas y generadores dados como potencias (capítulo 11).
+- Ecuaciones no lineales, resueltas por iteraciones; cada una usa $\mathbf{Y}_{\text{bus}}$.
+- Miles de barras: la dispersión de la matriz hace posible resolverlas.
+- Abrir la línea $k$-$m$ cambia sólo cuatro elementos:
+
+$$
+\Delta Y_{kk} = \Delta Y_{mm} = -\mathbf{y}_{km},
+\qquad
+\Delta Y_{km} = \Delta Y_{mk} = +\mathbf{y}_{km}
+$$
+
+::: {.ref}
+Aplica la sección 10.2.
+:::
+
+::: {.notes}
+Éste es el problema que resuelve un programa de redes, con dos diferencias.
+En un flujo de potencia las cargas y los generadores no se dan como impedancias y fuerzas electromotrices, sino como potencias, que veremos en el capítulo 11.
+Entonces las ecuaciones nodales dejan de ser lineales y se resuelven por iteraciones, pero cada iteración vuelve a usar la misma matriz de admitancias de barra.
+La segunda diferencia es el tamaño: las redes reales tienen miles de barras, y lo que hace posible resolverlas es que la matriz es casi toda ceros.
+Para la optimización de topología, la observación clave es la última viñeta.
+Abrir o cerrar una línea no obliga a rearmar la matriz: sólo cambian los dos elementos diagonales de sus barras y los dos que las vinculan, en más o menos la admitancia de la línea.
+Por ejemplo, abrir la línea 2-3 toca sólo Y sub 22, Y sub 33, Y sub 23 e Y sub 32.
+:::
+
+# 10.3 Análisis de lazo
+
+::: {.notes}
+El análisis de lazo es el dual del nodal: corrientes de lazo como incógnitas y la LTK en cada lazo.
+Vemos la matriz por inspección y por qué los programas de redes prefieren, de todos modos, el análisis nodal.
+:::
+
+## La LTK con impedancias
+
+$$
+\mathbf{Z}\,\mathbf{I} = \mathbf{V}
+$$
+
+- $Z_{kk}$: suma de las impedancias del lazo $k$.
+- $Z_{km}$: menos la impedancia compartida por los lazos $k$ y $m$ (sentido horario).
+- Fuente de corriente en un solo lazo: fija esa corriente; entre dos: **superlazo**.
+- Sólo sirve para circuitos planos.
+
+::: {.ref}
+Sección 10.3, p. 417.
+:::
+
+::: {.notes}
+También llamado análisis de mallas, usa como incógnitas las corrientes de lazo y como ecuaciones la LTK de cada lazo, que también vale para fasores.
+Con todas las corrientes en sentido horario y sólo fuentes de tensión, la matriz se arma por inspección: en la diagonal la suma de las impedancias del lazo, y fuera de ella la impedancia compartida con signo menos, porque los dos lazos la recorren en sentidos opuestos.
+El vector de la derecha suma las fuentes de cada lazo, positivas cuando empujan en el sentido del lazo.
+Una fuente de corriente propia de un lazo fija su corriente; una compartida por dos lazos forma un superlazo, que rodea la rama de la fuente.
+Las fuentes dependientes rompen la simetría, como en el nodal.
+El libro recuerda que el método «debe aplicarse a circuitos planares» (p. 417): los lazos son las ventanas de un dibujo sin cruces.
+:::
+
+## Nodos o lazos
+
+- Con $b$ ramas y $n$ nodos: $n - 1$ ecuaciones nodales, $b - n + 1$ de lazo.
+- Red de tres barras: $b = 7$, $n = 4$; 3 nodales frente a 4 de lazo.
+- Los programas de redes usan nodos: tensiones medibles, armado barra por barra.
+- Una red no tiene por qué ser plana; cada elemento a tierra suma un lazo.
+- Ejemplos 10.3 y 10.4: resueltos en la página de ejercicios.
+
+::: {.ref}
+Sección 10.3, ejemplos 10.3 y 10.4, pp. 417–421.
+:::
+
+::: {.notes}
+En un circuito chico, la elección depende de cuál da menos ecuaciones y cuál maneja mejor las fuentes presentes: el nodal conviene con fuentes de corriente y ramas en paralelo, el de lazo con fuentes de tensión y ramas en serie.
+La red de tres barras tiene siete ramas, las tres líneas, las dos fuentes con su reactancia, la carga y el banco, y cuatro nodos contando la tierra: tres ecuaciones nodales contra cuatro de lazo.
+Pero los programas de redes usan siempre el nodal por razones más fuertes: las tensiones de barra son lo que se mide y se controla, la matriz se arma barra por barra sin buscar lazos, las líneas se cruzan en el mapa sin tocarse, y cada generador, carga o banco agrega un lazo pero ningún nodo.
+Los ejemplos 10.3 y 10.4 del libro, con un superlazo, están resueltos con SPICE, Python y Octave en la página de ejercicios.
+:::
+
+# 10.4 Teorema de superposición
+
+::: {.notes}
+Con fuentes de una misma frecuencia, la superposición es una alternativa más.
+Con fuentes de frecuencias distintas es el único camino: un circuito fasorial por frecuencia y la suma en el tiempo.
+Es la base de los estudios de armónicas de una red.
+:::
+
+## Fuentes de una misma frecuencia
+
+- Respuesta total: suma de las respuestas a cada fuente sola.
+- Fuente de tensión apagada: corto; de corriente: abierto; dependientes: nunca.
+- Misma frecuencia: los fasores parciales se suman como fasores.
+- Ejemplo 10.5: rehace el 10.3 con el doble de trabajo.
+- Su valor: muestra **cuánto aporta cada fuente**.
+
+::: {.ref}
+Sección 10.4, ejemplo 10.5, p. 421.
+:::
+
+::: {.notes}
+Un circuito de ca con elementos lineales es lineal, así que la superposición vale como en cd.
+Se deja actuar una fuente por vez, con las demás apagadas: una fuente de tensión apagada es un cortocircuito y una de corriente, un circuito abierto; las dependientes nunca se apagan, porque dependen del circuito.
+Si todas las fuentes tienen la misma frecuencia, las respuestas parciales son fasores de esa frecuencia y se suman directamente.
+En el ejemplo 10.5 el libro resuelve el circuito del ejemplo 10.3: la fuente de j 20 volts sola da menos 2.353 más j 2.353 amperes, la de 5 amperes sola da menos 2.647 más j 1.176, y la suma, 6.12 amperes con ángulo de 144.78 grados, es la del ejemplo 10.3.
+Llega al mismo resultado con más trabajo, pero muestra cuánto aporta cada fuente, que es lo que interesa cuando una de ellas cambia.
+:::
+
+## Fuentes de frecuencias distintas
+
+- Un circuito fasorial **por frecuencia**: las reactancias cambian con $\omega$.
+- cd: $\omega = 0$, inductor en corto, capacitor abierto.
+- Cada respuesta se pasa al tiempo, y **recién ahí** se suman:
+
+$$
+v(t) = |\mathbf{V}_{(\omega_1)}|\cos(\omega_1 t + \theta_1) + |\mathbf{V}_{(\omega_2)}|\cos(\omega_2 t + \theta_2)
+$$
+
+- $\mathbf{V}_{(\omega_1)} + \mathbf{V}_{(\omega_2)}$ no representa ninguna senoide.
+
+::: {.ref}
+Sección 10.4, p. 421.
+:::
+
+::: {.notes}
+Aquí la superposición deja de ser una alternativa y pasa a ser el método.
+Las impedancias dependen de la frecuencia, así que no existe un único circuito fasorial: hay uno por cada frecuencia, con sus propias reactancias.
+Una fuente de cd es el caso de omega igual a cero, con el inductor en corto y el capacitor abierto.
+«Es incorrecto tratar de sumar las respuestas en el dominio fasorial o de frecuencia.» — p. 421.
+La razón es que un fasor es una abreviatura de la parte real de V por e a la j omega t, y el factor que se omite es distinto para cada frecuencia: sumar los fasores es sumar coeficientes de funciones distintas.
+Lo mismo vale para Thevenin y Norton: con varias frecuencias hay un equivalente para cada una.
+Y por eso un análisis de ca de una sola frecuencia en PSpice no resuelve de una vez un circuito con fuentes de frecuencias distintas.
+:::
+
+## Ejemplo resuelto 2 (ejemplo 10.6 del libro)
+
+![](img/cap10/fig-10-13.png){fig-alt="Figura 10.13: a la izquierda, fuente de 10 cos 2t V; de su borne superior sale un inductor de 2 H hacia un nodo del que baja una fuente de corriente de 2 sen 5t A con la flecha hacia arriba; de ese nodo, un resistor de 1 Ω, con v_o marcada con el más a la izquierda, lleva a otro nodo del que baja un capacitor de 0.1 F; de allí un resistor de 4 Ω llega al borne positivo de una fuente de cd de 5 V a la derecha." width="80%"}
+
+- $v_o = v_1 + v_2 + v_3$: un circuito por fuente; A y B, los extremos del resistor de 1 Ω.
+- cd: inductor en corto, capacitor abierto; 1 A de B hacia A: $v_1 = -1$ V.
+
+::: {.ref}
+Sección 10.4, ejemplo 10.6, figura 10.13, p. 422.
+:::
+
+::: {.notes}
+El ejemplo 10.6 del libro pide v sub o en un circuito con tres fuentes de frecuencias distintas: una tensión de 10 coseno de 2t, una corriente de 2 seno de 5t y una fuente de cd de 5 volts.
+Se escribe v sub o como suma de tres términos, uno por fuente.
+Llamamos A al nodo de la fuente de corriente, a la izquierda del resistor de 1 ohm, y B al del capacitor, a la derecha, de modo que v sub o es v sub A menos v sub B.
+Para la fuente de cd, omega es cero: el inductor une A con la fuente de 10 volts apagada, es decir con tierra, y el capacitor desaparece.
+La fuente de 5 volts queda sobre los resistores de 4 y 1 ohm en serie, y circula un ampere de B hacia A.
+El extremo B queda un volt por encima del A, así que v sub 1 es menos un volt.
+:::
+
+## Ejemplo resuelto 2: las componentes de 2 y 5 rad/s
+
+$$
+\omega = 2:\quad
+\mathbf{V}_2 = \frac{10}{1 + j4 + (-j5 \parallel 4)} = \frac{10}{3.439 + j2.049} = 2.498\angle -30.78^\circ\,\text{V}
+$$
+
+$$
+\omega = 5:\quad
+\mathbf{V}_A = -j2\,\bigl[j10 \parallel (1.8 - j1.6)\bigr] = 5.607\angle -119.54^\circ\,\text{V}
+$$
+
+$$
+\mathbf{V}_3 = \frac{\mathbf{V}_A}{1.8 - j1.6} = 2.328\angle -77.91^\circ\,\text{V}
+$$
+
+- La fuente en seno, en coseno: $2\angle -90^\circ = -j2$ A.
+
+::: {.ref}
+Sección 10.4, ejemplo 10.6, pp. 422–424.
+:::
+
+::: {.notes}
+Con omega igual a 2, el inductor es j 4 ohms y el capacitor menos j 5; la fuente de corriente se abre y la de 5 volts se pone en corto, así que el capacitor queda en paralelo con los 4 ohms.
+La corriente del lazo por el resistor de 1 ohm es la tensión v sub 2; el libro da menos 30.79 grados porque divide con el denominador ya redondeado.
+Con omega igual a 5, el inductor es j 10 ohms y queda a tierra, el capacitor es menos j 2 en paralelo con 4 ohms, y la fuente de corriente entra en coseno como menos j 2 amperes.
+Con la tensión del nodo A, un divisor da la parte del resistor de 1 ohm.
+Errata del libro: ejemplo 10.6, p. 424, dice V₃ = 2.328∠−80° V y v₃ = 2.33 sen(5t + 10°) V, también en la expresión final de v_o; debe decir 2.328∠−77.91° V y v₃ = 2.328 sen(5t + 12.09°) V, porque el numerador j10 · (−j2) = 20 es real y el ángulo del cociente es sólo el del denominador 1.8 + j8.4 cambiado de signo; el módulo es correcto.
+:::
+
+## Ejemplo resuelto 2: la suma en el tiempo
+
+$$
+v_o(t) = -1 + 2.498\cos(2t - 30.78^\circ) + 2.328\cos(5t - 77.91^\circ)\,\text{V}
+$$
+
+![](img/cap10/grafica-superposicion.png){fig-alt="Gráfica propia: las tres componentes de v_o y su suma durante un período común de 2π s. La componente de cd es una recta en −1 V; la de 2 rad/s, una senoide de 2.498 V de amplitud; la de 5 rad/s, una senoide de 2.328 V; la suma, una curva irregular que alcanza su máximo, 3.826 V, en t = 0.271 s y su mínimo, −5.423 V, en t = 4.714 s." width="80%"}
+
+::: {.ref}
+Sección 10.4, ejemplo 10.6, p. 424; gráfica propia.
+:::
+
+::: {.notes}
+Cada término se lleva al tiempo con su propia frecuencia y recién entonces se suma.
+El último término también se escribe 2.328 seno de 5t más 12.09 grados.
+Como 2 y 5 radianes por segundo tienen el período común de dos pi segundos, la suma es periódica con ese período.
+En él, v sub o va de un mínimo de menos 5.423 volts, a los 4.714 segundos, a un máximo de 3.826 volts, a los 0.271 segundos; los dos extremos se calcularon exactos, no leídos de la grilla.
+Sumar las amplitudes sólo da una cota: el máximo casi la toca, porque las dos senoides están casi en su cresta, pero el mínimo queda lejos de menos 5.826, porque nunca pasan juntas por su valle.
+Una simulación transitoria en ngspice, pasado el transitorio, coincide con esta expresión con un error de 3 microvolts; con el ángulo del libro, la diferencia llega a 0.085 volts.
+:::
+
+## Ejemplo resuelto 3 (original): aportes a la línea 1-2
+
+- Datos supuestos: la red del ejemplo 1; se apaga una fuerza electromotriz por vez.
+- La fuente apagada deja su reactancia a tierra; $\mathbf{Y}_{\text{bus}}$ no cambia.
+
+$$
+\mathbf{I}_{12}' = 938.92\angle -73.587^\circ\,\text{A},
+\qquad
+\mathbf{I}_{12}'' = 860.79\angle 89.915^\circ\,\text{A}
+$$
+
+$$
+\mathbf{I}_{12}' + \mathbf{I}_{12}'' = 269.54\angle -8.51^\circ\,\text{A}
+$$
+
+- Cada aporte es más de tres veces la corriente real, y casi opuestos.
+- Las partes no son flujos físicos: sólo la suma lo es.
+
+::: {.ref}
+Aplica la sección 10.4.
+:::
+
+::: {.notes}
+Es un ejemplo propio, con los datos supuestos de la red del ejemplo 1.
+Se separa la corriente de la línea 1-2 en el aporte del generador, I prima, y el de la red externa, I dos primas.
+Con la red externa apagada, su fuerza electromotriz queda en corto, pero su reactancia de j 8 ohms sigue conectada a tierra; sólo queda la inyección de la barra 1.
+Con el generador apagado, sólo la de la barra 3.
+La matriz es la misma en los dos casos, y la suma reproduce exactamente la corriente del ejemplo 1.
+Lo llamativo es el tamaño: cada aporte es más de tres veces la corriente real y los dos están casi en oposición; por eso sus ángulos llevan tres decimales, y con dos la suma daría 269.42 amperes.
+La explicación es que, al apagar una fuente, su barra queda unida a tierra por una reactancia chica, y la otra fuente alimenta ese casi cortocircuito.
+Las corrientes parciales son términos de una suma, no flujos que circulen por la línea.
+:::
+
+## Ejemplo resuelto 3: si cambia una fuente
+
+- La red externa gira $-3^\circ$: $\mathbf{E}_R = 108\angle -3^\circ$ kV.
+- Su aporte gira lo mismo; el del generador no cambia:
+
+$$
+\mathbf{I}_{12} = \mathbf{I}_{12}' + \mathbf{I}_{12}''\,e^{-j3^\circ} = 314.33\angle -7.52^\circ\,\text{A}
+$$
+
+- Sólo 3° de desfase suben un 16.6 % la corriente de la línea 1-2.
+- Resolver la red completa da el mismo número.
+
+::: {.ref}
+Aplica la sección 10.4.
+:::
+
+::: {.notes}
+Aquí la superposición muestra su valor.
+El aporte de la red externa es proporcional a su fuerza electromotriz: si ésta gira menos 3 grados, el aporte gira lo mismo, sin cambiar de módulo.
+El aporte del generador no depende de la red externa y queda igual.
+Basta multiplicar un término por e a la menos j 3 grados y volver a sumar.
+Un desfase de sólo 3 grados en la red externa aumenta un 16.6 % la corriente de la línea 1-2: el generador queda relativamente más adelantado y su potencia busca salida por esa línea.
+Resolver la red completa con la nueva fuerza electromotriz da el mismo fasor.
+Es la idea detrás de los factores de sensibilidad de los estudios de redes, que estiman sin resolver todo de nuevo cómo cambian los flujos cuando cambia una inyección.
+:::
+
+## Ejemplo resuelto 3: la quinta armónica
+
+- Dato supuesto: un rectificador en la barra 2 inyecta $i_h = 25\cos(5\omega t)$ A.
+- A 250 Hz no hay fuerzas electromotrices: son de 50 Hz.
+- Reactancias inductivas por 5, susceptancia del banco por 5, resistencias iguales.
+
+$$
+\mathbf{Y}_{\text{bus}}(5\omega)\,\mathbf{V} =
+\begin{bmatrix} 0 \\ 25 \\ 0 \end{bmatrix}\text{A}
+\;\Rightarrow\;
+\mathbf{Z}_{22}(5\omega) = 121.225\angle 76.20^\circ\,\Omega
+$$
+
+- $\mathbf{V}_{2(5)} = 3030.6\angle 76.20^\circ$ V, 2.85 %; sin el banco, 1900 V, 1.79 %.
+
+::: {.ref}
+Aplica la sección 10.4.
+:::
+
+::: {.notes}
+Una carga no lineal, como un rectificador, toma una corriente que no es senoidal; su parte de quinta armónica se modela como una fuente de corriente de 250 hertz que inyecta 25 amperes de pico en la barra 2, un valor supuesto.
+Las fuerzas electromotrices de los generadores son senoidales de 50 hertz, así que a 250 hertz están apagadas y la única fuente es la armónica.
+El circuito fasorial a 250 hertz tiene las mismas ramas, con cada reactancia inductiva multiplicada por 5 y la susceptancia del banco también por 5; las resistencias se suponen iguales.
+Resolviendo, la tensión de la barra 2 por cada ampere inyectado es la impedancia vista desde ella.
+La tensión armónica es el 2.85 % de los 106.27 kV de la fundamental.
+Sin el banco sería 1.79 %: el banco amplifica la armónica un 60 %.
+:::
+
+## Ejemplo resuelto 3: el barrido armónico
+
+:::: {.columns}
+::: {.column width="68%"}
+![](img/cap10/grafica-barrido-armonico.png){fig-alt="Gráfica propia: módulo de la impedancia vista desde la barra 2 en función del orden armónico h, entre 1 y 15, con el banco y sin él. Sin el banco, la curva crece casi en línea recta, de 18.2 Ω en h = 1 a 215.5 Ω en h = 15; con el banco parte de 18.5 Ω, tiene un pico de 1166.1 Ω en h = 8.28 (414.1 Hz) y cae después hasta 96.4 Ω en h = 15. En h = 5 se marcan 121.2 Ω con el banco y 76.0 Ω sin él." width="100%"}
+:::
+::: {.column width="32%"}
+- Banco y red inductiva: resonancia en paralelo.
+- Pico: $h = 8.28$, 1166.1 Ω.
+
+$$
+h \approx \frac{1}{\sqrt{X_{\text{red}}\,B}} = 7.32
+$$
+
+- $h = 7$: 353 Ω.
+:::
+::::
+
+::: {.ref}
+Aplica la sección 10.4; gráfica propia.
+:::
+
+::: {.notes}
+La razón de la amplificación se ve barriendo la frecuencia.
+El banco, en paralelo con la reactancia inductiva de la red, forma un circuito resonante en paralelo, cuya impedancia tiene un pico en el orden armónico 8.28, es decir 414.1 hertz, con 1166.1 ohms.
+Una estimación rápida usa la reactancia de la red sola vista desde la barra 2 a 50 hertz, 18.66 ohms sin la carga ni el banco, y la susceptancia del banco, un milisiemens: da 7.32, que es prácticamente la resonancia sin la carga, 7.321.
+La rama inductiva de la carga corre el pico hasta 8.28, y su resistencia lo amortigua: sin carga, el pico llegaría a casi 5000 ohms.
+A la quinta armónica la red todavía está por debajo de la resonancia, pero en la zona donde el banco ya agranda la impedancia; una séptima armónica vería 353 ohms.
+:::
+
+## Ejemplo resuelto 3: la tensión en el tiempo
+
+$$
+v_2(t) = 106.27\cos(\omega t - 2.84^\circ) + 3.031\cos(5\omega t + 76.20^\circ)\,\text{kV}
+$$
+
+- $\omega = 100\pi$ rad/s. Sumar los fasores daría $106.89\angle -1.25^\circ$ kV: sin sentido.
+- IEEE 519 (referencia): 1.5 % por armónica en 69–161 kV; se excede aun sin banco.
+- Un banco o una línea abierta mueven la resonancia: lo útil a 50 Hz puede dañar a 250 Hz.
+
+::: {.ref}
+Aplica la sección 10.4.
+:::
+
+::: {.notes}
+La tensión de la barra 2 es la fundamental más la quinta armónica, cada una con su frecuencia, sumadas en el tiempo como pide la sección.
+Sumar los dos fasores, con V sub 2 en forma rectangular, daría 106.89 kV con menos 1.25 grados, un número que no describe nada; con la forma polar de dos decimales, el ángulo saldría menos 1.24.
+Este cálculo, repetido para cada orden armónico, es un estudio de armónicas: un circuito fasorial por frecuencia y la suma en el tiempo.
+Como valor de referencia, la norma IEEE 519 recomienda que, en barras de entre 69 y 161 kV, cada tensión armónica individual no supere el 1.5 % de la fundamental: esta carga lo excede aun sin el banco, con 1.79 %, y el banco la lleva casi al doble del límite, 2.85 %.
+En ngspice, un barrido .ac de 50 a 750 hertz con un ampere inyectado encuentra el máximo en 414.1 hertz con 1166.1 ohms.
+Para la optimización de topología, la lección es que conectar un banco o abrir una línea cambia también la impedancia armónica de las barras.
+:::
+
+# 10.5 Transformación de fuentes
+
+::: {.notes}
+La transformación de fuentes de la sección 4.4, ahora con impedancias.
+Es la herramienta que convierte un generador, una fuerza electromotriz detrás de una reactancia, en una inyección de corriente en su barra.
+:::
+
+## Fuente de tensión o de corriente
+
+:::: {.columns}
+::: {.column width="58%"}
+![](img/cap10/fig-10-16.png){fig-alt="Figura 10.16: a la izquierda, una fuente de tensión Vs, con el más arriba, en serie con una impedancia Zs entre los terminales a y b, con la leyenda Vs = Zs Is; una flecha doble la vincula con el circuito de la derecha: una fuente de corriente Is, con la flecha hacia arriba, en paralelo con la impedancia Zs entre a y b, con la leyenda Is = Vs/Zs." width="100%"}
+:::
+::: {.column width="42%"}
+$$
+\mathbf{V}_s = \mathbf{Z}_s\,\mathbf{I}_s
+$$
+
+- Misma $\mathbf{Z}_s$, en serie o en paralelo.
+- Flecha hacia el borne positivo.
+- Equivalentes **sólo hacia afuera** de a-b.
+- Una fuente ideal no se transforma.
+:::
+::::
+
+::: {.ref}
+Sección 10.5, ecuación (10.1), figura 10.16, ejemplo 10.7, pp. 424–425.
+:::
+
+::: {.notes}
+Una fuente de tensión con una impedancia en serie y una fuente de corriente con la misma impedancia en paralelo son intercambiables si la tensión es la impedancia por la corriente.
+La flecha de la fuente de corriente apunta hacia el borne que era el positivo.
+Hay dos cuidados.
+La equivalencia vale sólo hacia afuera: un circuito conectado entre a y b ve la misma tensión y la misma corriente, pero lo que pasa adentro, la corriente por la impedancia y su potencia, es distinto.
+Y una fuente ideal no se transforma, porque daría una corriente o una tensión infinita.
+En el ejemplo 10.7 se reduce un circuito transformando de ida y de vuelta: 20 volts con menos 90 grados y 5 ohms pasan a menos j 4 amperes, se combinan paralelos, y el divisor final da V sub x igual a 5.519 volts con menos 27.98 grados, que el libro redondea a menos 28.
+:::
+
+## Ejemplo resuelto 4 (original): el generador como Norton
+
+- Datos supuestos (ejemplo 1): $\mathbf{E}_G = 112\angle 6^\circ$ kV detrás de $j25\,\Omega$.
+- En operación, $\mathbf{V}_1 = 110.02\angle 1.50^\circ = 109.9778 + j2.8740$ kV.
+
+$$
+\mathbf{I}_N = \frac{\mathbf{E}_G}{j25} = \frac{112\,000\angle 6^\circ}{25\angle 90^\circ} = 4480\angle -84^\circ\,\text{A},
+\quad
+\text{en paralelo con } j25\,\Omega
+$$
+
+- Es lo usado en $\mathbf{Y}_{\text{bus}}$: $-j40$ mS en $Y_{11}$ e $\mathbf{I}_N$ en $\mathbf{I}$.
+- $\mathbf{I}_N$: corriente del generador a un corto en sus bornes (3168 A eficaces).
+
+::: {.ref}
+Aplica la sección 10.5, ecuación (10.1).
+:::
+
+::: {.notes}
+Es un ejemplo propio con el generador de la red, con datos supuestos.
+Su reactancia de j 25 ohms reúne la del generador y la de su transformador elevador.
+Con la ecuación 10.1, la forma de Norton es una fuente de 4480 amperes con ángulo de menos 84 grados en paralelo con la misma reactancia, es decir una admitancia de menos j 40 milisiemens de la barra a tierra.
+Es exactamente lo que se hizo al armar la matriz del ejemplo 1: la admitancia en la diagonal de la barra 1 y la corriente en el vector de inyecciones.
+Su significado físico: si la barra 1 se uniera a tierra por un cortocircuito franco, toda la corriente de la fuente iría por el corto y nada por la reactancia en paralelo.
+Así que la corriente de Norton es la que el generador aporta a un cortocircuito en sus bornes: 4480 amperes de pico, 3168 eficaces.
+:::
+
+## Ejemplo resuelto 4: igual afuera, distinto adentro
+
+$$
+\text{Thevenin:}\quad
+\mathbf{I}_G = \frac{\mathbf{E}_G - \mathbf{V}_1}{j25} = 357.79\angle -9.06^\circ\,\text{A}
+$$
+
+$$
+\text{Norton:}\quad
+\mathbf{I}_G = \mathbf{I}_N - \frac{\mathbf{V}_1}{j25}
+$$
+
+- En A: $(468.288 - j4455.458) - (114.960 - j4399.112) = 353.328 - j56.346$.
+- La misma corriente; por la reactancia: 357.8 A en serie, 4400.6 A en paralelo.
+- Absorbe 4.8 Mvar o 726.2 Mvar; en bornes, $58.04 + j10.82$ MVA.
+- Ningún modelo describe el interior de la máquina.
+
+::: {.ref}
+Aplica la sección 10.5, ecuación (10.1).
+:::
+
+::: {.notes}
+En la forma de Thevenin, la corriente que entrega el generador a la barra es la diferencia de tensiones sobre la reactancia.
+En la de Norton, a la corriente de la fuente se le resta la que se desvía por la reactancia en paralelo, 4400.6 amperes con menos 88.50 grados: queda 353.328 menos j 56.346, la misma corriente.
+La resta va en forma rectangular, con V sub 1 rectangular, porque son dos corrientes doce veces más grandes que el resultado: en polares da 357.56 amperes.
+Adentro, en cambio, todo es distinto: con la potencia compleja del capítulo 11, un medio de V por I conjugada por fase con fasores de pico, la reactancia absorbe 4.8 megavares trifásicos en una forma y 726.2 en la otra, aunque en los bornes las dos entregan lo mismo.
+Ninguna de las dos formas dice nada confiable del interior de la máquina: son modelos de lo que ve la red.
+En ngspice, con la fuente de corriente y el inductor a tierra, las tensiones de las barras no cambian en ninguna cifra.
+Los programas de redes usan la forma de Norton porque no agrega nodos.
+:::
+
+# 10.6 Circuitos equivalentes de Thevenin y Norton
+
+::: {.notes}
+Los equivalentes de Thevenin y Norton del capítulo 4, con impedancias.
+Vemos cómo se calculan, dos ejemplos del libro y el equivalente de una barra de la red, que define su nivel de cortocircuito.
+:::
+
+## Los dos equivalentes
+
+:::: {.columns}
+::: {.column width="50%"}
+![](img/cap10/fig-10-20.png){fig-alt="Figura 10.20: un bloque rotulado «Circuito lineal» con terminales a y b, y una flecha hacia su equivalente: una fuente de tensión V_Th, con el más arriba, en serie con una impedancia Z_Th que llega al terminal a; el terminal b sale del borne negativo." width="100%"}
+:::
+::: {.column width="50%"}
+![](img/cap10/fig-10-21.png){fig-alt="Figura 10.21: el mismo bloque «Circuito lineal» con terminales a y b, y una flecha hacia su equivalente: una fuente de corriente I_N, con la flecha hacia arriba, en paralelo con una impedancia Z_N entre los terminales a y b." width="100%"}
+:::
+::::
+
+$$
+\mathbf{V}_{\text{Th}} = \mathbf{Z}_N\,\mathbf{I}_N,
+\qquad
+\mathbf{Z}_{\text{Th}} = \mathbf{Z}_N
+$$
+
+- $\mathbf{V}_{\text{Th}}$: tensión a circuito abierto; $\mathbf{I}_N$: corriente por un corto de a hacia b.
+- $\mathbf{Z}_{\text{Th}}$ es compleja, y el equivalente vale para **una** frecuencia.
+
+::: {.ref}
+Sección 10.6, ecuación (10.2), figuras 10.20 y 10.21, pp. 426–427.
+:::
+
+::: {.notes}
+«Los teoremas de Thevenin y Norton se aplican a los circuitos de ca de la misma manera que a los circuitos de cd.» — p. 426.
+Visto desde dos terminales, cualquier circuito lineal de ca a una frecuencia se comporta como una fuente de tensión en serie con una impedancia, o como una fuente de corriente en paralelo con una impedancia.
+Las dos formas son una transformación de fuentes una de la otra, y por eso las dos impedancias son iguales.
+La tensión de Thevenin es la que aparece entre a y b a circuito abierto, y la corriente de Norton, la que circula por un cortocircuito entre a y b.
+La novedad en ca es que la impedancia es compleja, inductiva o capacitiva, y que el equivalente vale para una sola frecuencia.
+Con fuentes de varias frecuencias hay un equivalente para cada una, y esos equivalentes no se funden en uno.
+:::
+
+## Tres caminos para la impedancia
+
+- Apagar las fuentes independientes y combinar impedancias (sin dependientes).
+- Fuente de prueba, dependientes activas: $\mathbf{Z}_{\text{Th}} = \mathbf{V}_{\text{prueba}}/\mathbf{I}_{\text{prueba}}$.
+- Si ya se tienen las dos: $\mathbf{Z}_{\text{Th}} = \mathbf{V}_{\text{Th}}/\mathbf{I}_N$.
+- Ejemplo 10.9: con $0.5\mathbf{I}_o$, $\mathbf{V}_{\text{Th}} = -j55$ V y $\mathbf{Z}_{\text{Th}} = 4 - j0.667\,\Omega$.
+
+::: {.ref}
+Sección 10.6, ejemplo 10.9, pp. 427–429.
+:::
+
+::: {.notes}
+Para la impedancia hay los tres caminos de cd.
+Si no hay fuentes dependientes, se apagan las independientes y se combinan las impedancias vistas desde a-b.
+Si hay dependientes, no se pueden apagar: se conecta una fuente de prueba entre a y b, con las independientes apagadas, y se divide su tensión por su corriente.
+Y si ya se tienen la tensión de circuito abierto y la corriente de cortocircuito, la impedancia es su cociente.
+En el ejemplo 10.9 hay una fuente dependiente de 0.5 I sub o, así que no se combinan impedancias: la LCK da I sub o igual a 10 amperes y la LTK, una tensión de Thevenin de menos j 55 volts.
+Con una fuente de prueba de 3 amperes, I sub o vale 2 amperes y la impedancia sale 4 menos j 0.667 ohms.
+El Norton equivalente es 13.56 amperes con ángulo de menos 80.54 grados.
+:::
+
+## Ejemplo resuelto 5 (ejemplo 10.8 del libro)
+
+:::: {.columns}
+::: {.column width="50%"}
+![](img/cap10/fig-10-22.png){fig-alt="Figura 10.22: una fuente de 120∠75° V a la izquierda, con su borne positivo unido al nodo d y el negativo al nodo f; entre d y f hay dos ramas en forma de rombo: por la izquierda, −j6 Ω de d a e y 8 Ω de e a f; por la derecha, 4 Ω de d a c y j12 Ω de c a f; el terminal a sale del nodo e y el b del nodo c." width="100%"}
+:::
+::: {.column width="50%"}
+- Fuente en corto: d y f, un solo nodo.
+
+$$
+\mathbf{Z}_{\text{Th}} = (-j6 \parallel 8) + (4 \parallel j12)
+$$
+
+$$
+= (2.88 - j3.84) + (3.6 + j1.2)
+$$
+
+$$
+= 6.48 - j2.64\,\Omega
+$$
+:::
+::::
+
+::: {.ref}
+Sección 10.6, ejemplo 10.8, figura 10.22, p. 426.
+:::
+
+::: {.notes}
+El ejemplo 10.8 del libro pide el equivalente de Thevenin entre a y b de un puente alimentado con 120 volts y ángulo de 75 grados.
+Para la impedancia, la fuente se pone en corto, y entonces los nodos d y f pasan a ser uno solo.
+Desde el terminal a, que es el nodo e, se ven menos j 6 ohms y 8 ohms en paralelo, porque los dos van de e al nodo d-f.
+Desde b, el nodo c, se ven 4 ohms y j 12 en paralelo.
+Los dos paralelos quedan en serie entre a y b.
+El dibujo engaña: parece un circuito con dos ramas en paralelo con la fuente, y lo es, pero visto desde a-b con la fuente apagada se reorganiza como dos paralelos en serie.
+Conviene redibujarlo antes de combinar.
+:::
+
+## Ejemplo resuelto 5: tensión de Thevenin
+
+$$
+\mathbf{V}_e = 120\angle 75^\circ\,\frac{8}{8 - j6} = 96\angle 111.87^\circ\,\text{V}
+$$
+
+$$
+\mathbf{V}_c = 120\angle 75^\circ\,\frac{j12}{4 + j12} = 113.84\angle 93.43^\circ\,\text{V}
+$$
+
+$$
+\mathbf{V}_{\text{Th}} = \mathbf{V}_e - \mathbf{V}_c = -28.94 - j24.55 = 37.95\angle -139.70^\circ\,\text{V}
+$$
+
+- Es el $37.95\angle 220.31^\circ$ V del libro, con el ángulo entre −180° y 180°.
+- Norton: $\mathbf{I}_N = \mathbf{V}_{\text{Th}}/\mathbf{Z}_{\text{Th}} = 5.423\angle -117.53^\circ$ A.
+
+::: {.ref}
+Sección 10.6, ejemplo 10.8, pp. 426–427.
+:::
+
+::: {.notes}
+Tomando f como referencia, cada rama del rombo es un divisor de la tensión de la fuente.
+La tensión de e es la parte que cae en el resistor de 8 ohms, y la de c la que cae en el inductor de j 12.
+La tensión de Thevenin es la diferencia.
+El libro llega al mismo número con una LTK por el lazo b-c-d-e-a-b; restar dos divisores es más directo.
+Su ángulo de 220.31 grados es el mismo que menos 139.70, y sin redondeos intermedios sale 220.30.
+Con la impedancia de la diapositiva anterior, la corriente de Norton es 5.423 amperes con ángulo de menos 117.53 grados.
+En ngspice, con omega igual a uno, menos j 6 ohms como un capacitor de un sexto de farad y j 12 como un inductor de 12 henrys, la tensión a circuito abierto y la corriente por un corto de a a b dan estos mismos fasores.
+:::
+
+## Ejemplo resuelto 6 (ejemplo 10.10 del libro)
+
+:::: {.columns}
+::: {.column width="55%"}
+![](img/cap10/fig-10-28.png){fig-alt="Figura 10.28: a la izquierda, una fuente de 40∠90° V con el más arriba; de su borne superior sube un resistor de 5 Ω hasta la línea superior y sale hacia la derecha una rama de 8 Ω y −j2 Ω en serie hasta un nodo central; de ese nodo sube una fuente de corriente de 3∠0° A con la flecha hacia la línea superior y baja una rama de 10 Ω y j4 Ω hasta la línea inferior; a la derecha, entre los terminales a (línea superior) y b (línea inferior), una rama de 20 Ω y j15 Ω en serie por la que baja la corriente I_o." width="100%"}
+:::
+::: {.column width="45%"}
+- $\mathbf{Z}_N = 5\,\Omega$: las ramas $8 - j2$ y $10 + j4$ no tocan a a.
+- a-b en corto: $j40/5 = j8$ A más los 3 A.
+
+$$
+\mathbf{I}_N = 3 + j8\,\text{A}
+$$
+
+$$
+\mathbf{I}_o = \frac{5\,\mathbf{I}_N}{25 + j15}
+$$
+
+$$
+= 1.465\angle 38.48^\circ\,\text{A}
+$$
+:::
+::::
+
+::: {.ref}
+Sección 10.6, ejemplo 10.10, figura 10.28, p. 429.
+:::
+
+::: {.notes}
+Se pide la corriente de la rama de 20 más j 15 ohms con el teorema de Norton.
+Con la fuente de tensión en corto y la de corriente abierta, las ramas de 8 menos j 2 y de 10 más j 4 forman un lazo cerrado sobre la línea inferior que no toca al terminal a: desde a-b sólo se ven los 5 ohms.
+El libro obtiene la corriente de Norton con tres corrientes de lazo y un superlazo.
+Mirando el circuito con a y b en corto sale más directa: el terminal a queda a potencial de tierra, el resistor de 5 ohms tiene aplicada la tensión de la fuente y le entrega al corto j 8 amperes, y la fuente de corriente le entrega sus 3 amperes; lo que circula por las otras ramas no llega al corto.
+Un divisor de corriente da I sub o, y ngspice con el circuito completo da lo mismo.
+:::
+
+## Ejemplo resuelto 7 (original): Thevenin de una barra
+
+- Datos supuestos: la red del ejemplo 1, vista entre la barra 2 y tierra.
+- $\mathbf{V}_{\text{Th}} = \mathbf{V}_2 = 106.27\angle -2.84^\circ$ kV, con carga y banco adentro.
+
+- $\mathbf{Z}_{\text{bus}} = \mathbf{Y}_{\text{bus}}^{-1}$, en Ω:
+
+$$
+\begin{bmatrix}
+1.6240 + j14.3340 & 0.8573 + j7.3742 & -0.2516 + j3.3595 \\
+0.8573 + j7.3742 & 5.1157 + j17.8007 & 0.3635 + j5.3990 \\
+-0.2516 + j3.3595 & 0.3635 + j5.3990 & 0.2776 + j6.8954
+\end{bmatrix}
+$$
+
+$$
+\mathbf{Z}_{\text{Th}} = Z_{22} = 5.1157 + j17.8007 = 18.52\angle 73.97^\circ\,\Omega
+$$
+
+::: {.ref}
+Aplica la sección 10.6, ecuación (10.2).
+:::
+
+::: {.notes}
+Es un ejemplo propio con la red del ejemplo 1 y sus datos supuestos.
+La tensión a circuito abierto entre la barra 2 y tierra es la tensión de operación de la barra, porque la carga y el banco son parte de la red que se reemplaza.
+Para la impedancia, las dos fuerzas electromotrices se apagan y sus reactancias quedan a tierra: la red pasiva que resulta es justamente la que describe la matriz de admitancias, y por eso convenía poner los generadores en forma de Norton.
+Si se inyecta un ampere en la barra 2, las tensiones de las tres barras son la segunda columna de la inversa de esa matriz, la matriz de impedancias de barra.
+Se calcula con la matriz de admitancias sin redondear: invertir la de cuatro decimales cambia en una unidad la cuarta cifra de Z sub 12 y de Z sub 22, sin efecto en lo que sigue.
+La tensión que aparece en la propia barra 2 por cada ampere inyectado es la impedancia vista desde ella: el elemento diagonal Z sub 22.
+:::
+
+## Ejemplo resuelto 7: nivel de cortocircuito
+
+$$
+\mathbf{I}_{cc} = \frac{\mathbf{V}_{\text{Th}}}{\mathbf{Z}_{\text{Th}}} = 1309.23 - j5586.58 = 5737.9\angle -76.81^\circ\,\text{A}
+$$
+
+- Cociente sin redondear: $106\,270\,\text{V}/18.52\,\Omega$ daría 5738.1 A.
+- 4057 A eficaces, atrasados casi 74° respecto de la tensión previa.
+- Es la corriente de Norton de la red vista desde la barra 2.
+
+$$
+S_{cc} = \sqrt{3}\,V_{\text{nom}}\,I_{cc} = \sqrt{3} \cdot 132\,\text{kV} \cdot 4.057\,\text{kA} = 927.6\,\text{MVA}
+$$
+
+::: {.ref}
+Aplica la sección 10.6, ecuación (10.2).
+:::
+
+::: {.notes}
+Un cortocircuito franco trifásico entre la barra 2 y tierra pone en corto los terminales del equivalente, y la corriente es la tensión de Thevenin dividida por la impedancia de Thevenin.
+El cociente se hace sin redondear: para la quinta cifra hacen falta siete en los datos, y con los valores redondeados saldría 5738.1.
+Son 5737.9 amperes de pico, 4057 eficaces, atrasados casi 74 grados respecto de la tensión previa, porque la red es casi puramente inductiva.
+Es, por definición, la corriente de Norton de la red vista desde esa barra.
+En la práctica se la expresa como potencia de cortocircuito: raíz de tres por la tensión nominal entre fases por la corriente eficaz, una definición convencional de los estudios de redes que da 927.6 megavoltamperes.
+En ngspice, una fuente de 0 volts entre la barra 2 y tierra mide la misma corriente.
+Los estudios convencionales simplifican: toman una tensión previa fija, la nominal por un factor, y suelen despreciar las cargas; aquí se incluyeron porque son parte de la red.
+:::
+
+## Ejemplo resuelto 7: una carga nueva
+
+- Dato supuesto: otra carga de $400 + j120\,\Omega$ en la barra 2.
+
+$$
+\mathbf{V}_2' = \mathbf{V}_{\text{Th}}\,\frac{400 + j120}{(400 + j120) + (5.1157 + j17.8007)} = \mathbf{V}_{\text{Th}} \cdot 0.97593\angle -2.087^\circ
+$$
+
+- Con $\mathbf{V}_{\text{Th}} = 106.274\angle -2.844^\circ$ kV: $\mathbf{V}_2' = 103.716\angle -4.931^\circ$ kV.
+- La tensión baja un 2.41 %; la carga toma $248.35\angle -21.63^\circ$ A.
+- Resolver la red con $1/(400 + j120)$ sumado a $Y_{22}$ da lo mismo.
+- El equivalente evita resolver la red por cada carga que se prueba.
+
+::: {.ref}
+Aplica la sección 10.6.
+:::
+
+::: {.notes}
+Con el equivalente, conectar una carga nueva en la barra 2 es un divisor de tensión entre la impedancia de Thevenin y la de la carga.
+La tensión de la barra baja de 106.274 a 103.716 kV, un 2.41 %, y su ángulo se atrasa dos grados más; hace falta la tensión de Thevenin con tres decimales, porque con 106.27 saldría 103.71.
+La carga nueva toma 248.35 amperes con menos 21.63 grados.
+Para comprobarlo, se suma la admitancia de la carga nueva al elemento Y sub 22 de la matriz y se resuelve la red completa: da el mismo fasor, y ngspice también, 103 716 volts con menos 4.931 grados.
+La ventaja del equivalente es que se calcula una sola vez: si hay que probar diez cargas distintas, son diez divisores y no diez sistemas.
+Cuanto mayor es la impedancia de Thevenin, más cae la tensión con cada carga: una barra con impedancia de Thevenin chica es una barra fuerte.
+:::
+
+## Ejemplo resuelto 7: abrir una línea
+
+| Red | $\mathbf{Z}_{\text{Th}}$ (Ω) | $\mathbf{V}_{\text{Th}}$ (kV) | $\lvert\mathbf{I}_{cc}\rvert$ eficaz (A) | $S_{cc}$ (MVA) |
+|:--|:--|:--|:--|:--|
+| Completa | $18.52\angle 73.97^\circ$ | $106.27\angle -2.84^\circ$ | 4057.3 | 927.6 |
+| Sin la 1-3 | $18.64\angle 74.01^\circ$ | $106.36\angle -2.72^\circ$ | 4035.3 | 922.6 |
+| Sin la 2-3 | $46.45\angle 65.77^\circ$ | $101.93\angle -7.65^\circ$ | 1551.7 | 354.8 |
+
+: {tbl-colwidths="[20,20,26,18,16]"}
+
+- Sin la 2-3: $S_{cc}$ cae a menos de la mitad, y la barra queda al 94.6 %.
+- Menos cortocircuito, pero una barra más débil.
+
+::: {.ref}
+Aplica la sección 10.6.
+:::
+
+::: {.notes}
+Para cada topología se quitan más o menos la admitancia de la línea de cuatro elementos de la matriz y se vuelve a invertir.
+Como antes, las corrientes salen sin redondear, y la potencia de cortocircuito, de la corriente de la tabla, que por eso lleva un decimal: con 4035 amperes, la red sin la 1-3 daría 922.5.
+Abrir la línea 1-3 casi no cambia nada en la barra 2, porque es un camino largo entre dos barras que ya tienen otros caminos.
+Abrir la 2-3, en cambio, separa la barra de la carga de la red externa, la fuente fuerte: la impedancia de Thevenin se multiplica por 2.5, la corriente de cortocircuito cae a menos de la mitad y la tensión de operación baja al 94.6 % de la nominal.
+En ngspice, sin esa línea, el corto mide 2194.5 amperes de pico.
+Es el compromiso de la optimización de topología: abrir una línea puede bajar la corriente de cortocircuito por debajo de la capacidad de los interruptores, pero debilita la barra.
+Por eso una topología candidata se evalúa con los dos criterios: flujos y tensiones en operación normal, y niveles de cortocircuito.
+:::
+
+# 10.7 Circuitos de ca con amplificadores operacionales
+
+::: {.notes}
+Los tres pasos valen también con amplificadores operacionales, mientras trabajen en su zona lineal.
+Con el modelo ideal del capítulo 5, lo único nuevo es que las resistencias pasan a ser impedancias.
+:::
+
+## Amplificadores operacionales con impedancias
+
+- Modelo ideal: no entra corriente; con retroalimentación negativa, $\mathbf{V}_+ = \mathbf{V}_-$.
+
+$$
+\mathbf{G} = \frac{\mathbf{V}_o}{\mathbf{V}_s} = -\frac{\mathbf{Z}_f}{\mathbf{Z}_i}
+$$
+
+- Ganancia compleja: módulo y desfase, los dos funciones de $\omega$.
+- Ejemplo 10.11: $v_o = 1.029\cos(1000t + 59.04^\circ)$ V.
+- Ejemplo 10.12: $\mathbf{G} = 0.434\angle 130.6^\circ$, no $180^\circ$.
+
+::: {.ref}
+Sección 10.7, ejemplos 10.11 y 10.12, pp. 431–432.
+:::
+
+::: {.notes}
+El análisis descansa en las dos propiedades de siempre del amplificador ideal, que no dependen de la frecuencia: por sus entradas no entra corriente y, con retroalimentación negativa, también llamada realimentación, la tensión entre ellas es nula.
+El inversor tiene ahora una ganancia fasorial, un número complejo: su módulo es la ganancia y su ángulo el desfase entre salida y entrada.
+En el ejemplo 10.11, a mil radianes por segundo los capacitores son menos j 5 y menos j 10 kiloohms; dos ecuaciones nodales dan una salida de 1.029 volts con 59.04 grados.
+En el ejemplo 10.12 la entrada es un RC serie y la retroalimentación un RC paralelo; a 200 radianes por segundo la ganancia es 0.434 con 130.6 grados: la salida es menos de la mitad de la entrada y no está invertida exactamente.
+Con capacitores, el amplificador se vuelve un filtro, tema del capítulo 14.
+ngspice reproduce los dos resultados.
+:::
+
+# 10.8 Análisis de ca con el uso de PSpice
+
+::: {.notes}
+Un simulador hace el paso 2 sin errores de aritmética.
+Vemos cómo se plantea un análisis de una sola frecuencia, simulamos la red de tres barras y revisamos dos listados del libro que tienen errores.
+:::
+
+## Una sola frecuencia en el simulador
+
+- Barrido de ca de un solo punto: frecuencia inicial = final = $\omega/2\pi$.
+- Cada fuente con amplitud y fase en coseno (`ACMAG`, `ACPHASE`).
+- Circuito dado con impedancias: $\omega = 1$ rad/s, $jX \to X$ H, $-jX \to 1/X$ F.
+- Varias frecuencias: una simulación por frecuencia.
+- El resultado se valida siempre por otro camino.
+
+::: {.ref}
+Sección 10.8, p. 433; apéndice D, sección D.5.
+:::
+
+::: {.notes}
+En PSpice el análisis de una sola frecuencia es un barrido de ca con un único punto, con la frecuencia inicial igual a la final; las fuentes llevan su amplitud y su fase en los atributos ACMAG y ACPHASE, y los resultados se piden con los seudocomponentes de impresión.
+En ngspice, que es lo que usan la página de ejercicios y estos ejemplos, lo mismo se escribe en texto, con la directiva .ac.
+Tres detalles prácticos: una fuente en seno se pasa antes a coseno; si el circuito viene con impedancias y sin frecuencia, se elige omega igual a uno, y entonces una reactancia de X ohms es una inductancia de X henrys; y en una fuente controlada por corriente, la corriente de control se mide con una fuente de 0 volts en la rama.
+El libro insiste, con razón, en validar siempre el resultado: una ecuación nodal, un balance de potencia o una parte resuelta a mano.
+:::
+
+## La red de tres barras en ngspice
+
+:::: {.columns}
+::: {.column width="60%"}
+```spice
+Red de tres barras, 50 Hz, fasores de pico (datos supuestos)
+VG g 0 AC 112k 6
+LG g 1 79.577m
+VR r 0 AC 108k 0
+LR r 3 25.465m
+R12 1 a 9.6
+L12 a 2 101.86m
+R13 1 b 14.4
+L13 b 3 152.79m
+R23 2 c 6
+L23 c 3 63.662m
+RC 2 d 200
+LC d 0 190.99m
+CB 2 0 3.1831u
+.ac lin 1 50 50
+```
+:::
+::: {.column width="40%"}
+- $L = X/\omega$ y $C = B/\omega$, con $\omega = 100\pi$.
+- $\mathbf{V}_1$: 110 015 V, 1.497°.
+- $\mathbf{V}_2$: 106 274 V, −2.844°.
+- $\mathbf{V}_3$: 107 943 V, −0.559°.
+- Las tensiones del ejemplo 1.
+:::
+::::
+
+::: {.ref}
+Aplica la sección 10.8; ejemplo 1 de la sección 10.2.
+:::
+
+::: {.notes}
+Es la red del ejemplo 1, con sus datos supuestos, escrita como netlist.
+La primera línea es el título, que SPICE no lee como elemento.
+Cada fuente es una fuente de tensión de ca con su amplitud de pico y su fase en grados, seguida de su reactancia como inductor: 25 ohms a 50 hertz son 79.577 milihenrys.
+Cada línea es un resistor en serie con un inductor, con un nodo intermedio; la carga es lo mismo hacia tierra, y el banco un capacitor de un milisiemens sobre omega, 3.1831 microfarads.
+El análisis .ac de un solo punto en 50 hertz da las tres tensiones de barra del ejemplo 1 en todas sus cifras, y la corriente de la línea 1-2, 266.578 menos j 39.870 amperes, es la misma.
+Para ver los resultados en la página de ejercicios basta la pestaña de resultados; en la consola, se agrega un bloque de control que imprime módulo y fase.
+:::
+
+## Ejemplos 10.13 y 10.14: validar el listado
+
+- 10.13: $8\operatorname{sen}(1000t + 50^\circ) \to 8\angle -40^\circ$ V; $\mathbf{V}_o = 1.550\angle -95.18^\circ$ V.
+- $\mathbf{I}_o = 3.264\angle -3.74^\circ$ mA: adelanta 90° a la tensión del capacitor.
+- 10.14, con $\omega = 1$: $\mathbf{V}_1 = 2.708\angle -56.73^\circ$ V, $\mathbf{V}_2 = 6.914\angle -80.70^\circ$ V.
+- Control con el nodo 1: $(1.45 + j1.25)\mathbf{V}_1 - (0.25 + j0.25)\mathbf{V}_2 = 3$.
+
+::: {.ref}
+Sección 10.8, ejemplos 10.13 y 10.14, pp. 433–437.
+:::
+
+::: {.notes}
+En el ejemplo 10.13 el capacitor es menos j 500 ohms y el inductor j 50; dos ecuaciones nodales y ngspice dan la salida del libro.
+Errata del libro: ejemplo 10.13, pp. 433–434, dice IP(V_PRINT3) = −3.743E+01 en el listado, e I_o = 3.264∠−37.43° mA e i_o = 3.264 cos(1000t − 37.43°) mA en el texto; debe decir −3.743E+00, I_o = 3.264∠−3.74° mA e i_o = 3.264 cos(1000t − 3.74°) mA, porque I_o es la corriente del capacitor de 2 µF, que adelanta 90° a su tensión de 1.632∠−93.74° V.
+Errata del libro: ejemplo 10.14, p. 436, dice que del listado se obtiene V₂ = 6.911∠−80.72° V; debe decir 6.914∠−80.70° V, y el listado no lo contiene, porque su VM(3) es el nodo interno entre R2 y L1 de la rama 2 + j2 Ω que une los nodos 1 y 2, a 4.468∠−102.65° V.
+El valor impreso pasa el control porque la ecuación del nodo 1 es poco sensible a V₂: conviene controlar con todas las incógnitas.
+:::
+
+# 10.9 Aplicaciones
+
+::: {.notes}
+Dos aplicaciones electrónicas con amplificadores operacionales: un circuito que hace ver grande a un capacitor chico, y un oscilador que convierte cd en una senoide de frecuencia elegida.
+:::
+
+## 10.9.1 Multiplicador de capacitancia
+
+:::: {.columns}
+::: {.column width="55%"}
+![](img/cap10/fig-10-41.png){fig-alt="Figura 10.41: la entrada, con tensión Vi y corriente Ii, va a la entrada no inversora (nodo 1) de un primer amplificador A1 conectado como seguidor; su salida, a tensión Vi, pasa por R1 hasta la entrada inversora (nodo 2, a 0 V) de un segundo amplificador A2, cuya entrada no inversora va a tierra y cuya retroalimentación es R2; la salida Vo de A2 vuelve al nodo 1 a través del capacitor C." width="100%"}
+:::
+::: {.column width="45%"}
+$$
+\mathbf{I}_i = j\omega C\,(\mathbf{V}_i - \mathbf{V}_o)
+$$
+
+$$
+\mathbf{V}_o = -\frac{R_2}{R_1}\,\mathbf{V}_i
+$$
+
+$$
+C_{\text{eq}} = \left(1 + \frac{R_2}{R_1}\right)C
+$$
+
+- Ejemplo 10.15: $(1 + 100) \cdot 1\,\text{nF} = 101$ nF.
+:::
+::::
+
+::: {.ref}
+Sección 10.9.1, ecuaciones (10.3) a (10.7), figura 10.41, ejemplo 10.15, pp. 437–438.
+:::
+
+::: {.notes}
+En un circuito integrado un capacitor grande ocupa mucha superficie; este circuito hace que uno chico se vea, desde la entrada, como uno mucho mayor.
+El primer amplificador es un seguidor: copia la tensión de entrada sin tomar corriente.
+El segundo es un inversor de ganancia menos R sub 2 sobre R sub 1.
+Toda la corriente de entrada pasa por el capacitor, que tiene la entrada de un lado y la salida invertida del otro.
+Reemplazando, el cociente entre corriente y tensión de entrada es el de un capacitor multiplicado por uno más R sub 2 sobre R sub 1.
+La intuición: el capacitor ve la tensión de entrada más su copia invertida y amplificada, y conduce más corriente.
+El precio es el margen de tensión: para no saturar el inversor, la entrada debe ser chica.
+En ngspice, el ejemplo 10.15 da 100.99 nanofarads.
+:::
+
+## 10.9.2 Osciladores: criterios de Barkhausen
+
+- Oscilador: convierte cd en una senoide sostenida, sin señal externa.
+- Ganancia del lazo de al menos 1: el amplificador repone las pérdidas.
+- Desfase total del lazo de 0° o un múltiplo de 360°.
+- Juntas: ganancia del lazo $= 1\angle 0^\circ$, en general a una sola frecuencia.
+- La red da 50 Hz fijos; la electrónica necesita otras frecuencias.
+
+::: {.ref}
+Sección 10.9.2, p. 439.
+:::
+
+::: {.notes}
+«Un oscilador es un circuito que produce una forma de onda de ca como salida cuando se le alimenta con una entrada de cd.» — p. 439.
+La única fuente externa es la alimentación de cd.
+Aunque la red pública ya entrega ca, su frecuencia es fija, y la electrónica y las comunicaciones necesitan frecuencias propias, desde fracciones de hertz hasta gigahertz.
+Para que la oscilación se sostenga, el lazo formado por el amplificador y su red de retroalimentación debe cumplir dos condiciones.
+La ganancia total del lazo debe ser al menos uno, para que el amplificador reponga lo que pierde la red.
+Y el desfase total debe ser cero, o un múltiplo de 360 grados, para que la señal que vuelve refuerce a la que salió.
+Las dos son una sola igualdad compleja, y como la red depende de la frecuencia, se cumplen a una sola: la frecuencia de oscilación.
+:::
+
+## Oscilador de puente de Wien
+
+:::: {.columns}
+::: {.column width="45%"}
+![](img/cap10/fig-10-42.png){fig-alt="Figura 10.42: amplificador operacional con Rf de la salida a la entrada inversora y Rg de la entrada inversora a tierra (retroalimentación negativa, que controla la ganancia); de la salida vo, un resistor R1 en serie con un capacitor C1 llega a la entrada no inversora, y de ese nodo, con tensión v2, bajan a tierra R2 y C2 en paralelo (retroalimentación positiva, que crea la oscilación)." width="100%"}
+:::
+::: {.column width="55%"}
+$$
+\frac{\mathbf{V}_2}{\mathbf{V}_o} = \frac{\mathbf{Z}_p}{\mathbf{Z}_s + \mathbf{Z}_p}
+$$
+
+$$
+\omega_o = \frac{1}{\sqrt{R_1R_2C_1C_2}}
+$$
+
+- $R$ y $C$ iguales: $f_o = 1/(2\pi RC)$, $\mathbf{V}_2/\mathbf{V}_o = 1/3$.
+- Ganancia 3: $R_f = 2R_g$.
+- Ejemplo 10.16: 100 kHz con 10 kΩ y 159.2 pF.
+:::
+::::
+
+::: {.ref}
+Sección 10.9.2, ecuaciones (10.8) a (10.17), figura 10.42, ejemplo 10.16, pp. 439–441.
+:::
+
+::: {.notes}
+El oscilador de puente de Wien, uno de los más usados por debajo de un megahertz, es un amplificador no inversor con dos retroalimentaciones.
+La negativa, con R sub f y R sub g, fija la ganancia; la positiva es un divisor entre una rama RC serie y una RC paralelo.
+El no inversor no desfasa, así que la condición de fase pide que el cociente del divisor sea real: eso fija la frecuencia de oscilación.
+Con resistores y capacitores iguales, a esa frecuencia la red entrega un tercio de la salida, en fase, y la condición de ganancia pide un amplificador de ganancia 3.
+En la práctica se usa una ganancia apenas mayor para que la oscilación arranque, con algún elemento no lineal que la limite.
+En el ejemplo 10.16, RC vale 1.592 microsegundos; con 10 kiloohms, el capacitor es 159.2 picofarads, que el libro redondea a 159.
+:::
+
+# 10.10 Resumen
+
+::: {.notes}
+Repasamos lo esencial del capítulo: primero las técnicas, después lo que cada una significa en la red de tres barras.
+Cerramos con los problemas recomendados por sección y la página de ejercicios.
+:::
+
+## Resumen (1 de 2)
+
+- Todo método de cd sirve en ca: impedancias en lugar de resistencias, complejos en lugar de reales.
+- Nodos: $\mathbf{Y}\mathbf{V} = \mathbf{I}$; lazos: $\mathbf{Z}\mathbf{I} = \mathbf{V}$; las dos matrices, por inspección.
+- Varias frecuencias: un circuito por frecuencia y suma en el tiempo.
+- Transformación y equivalentes: válidos hacia afuera y para una frecuencia.
+- Un simulador resuelve la aritmética; su resultado se valida siempre.
+
+::: {.ref}
+Sección 10.10, p. 441.
+:::
+
+::: {.notes}
+En estado estable senoidal no hay técnica nueva: se cambian resistencias por impedancias y números reales por complejos, y el razonamiento de cd sigue igual.
+Las matrices nodal y de lazo se arman por inspección, y sólo las fuentes dependientes rompen su simetría.
+El cuidado nuevo es la frecuencia: un circuito fasorial vale para una; con varias, se superpone, se resuelve un circuito por frecuencia y se suma en el tiempo, nunca entre fasores, y hay un equivalente de Thevenin distinto para cada frecuencia.
+La transformación de fuentes y los equivalentes describen sólo lo que se ve desde los terminales; lo que pasa adentro de cada modelo no representa el interior real.
+Y un simulador resuelve la aritmética sin errores, pero dos ejemplos del libro muestran que un listado mal leído también engaña: se valida siempre, aunque sea con una ecuación nodal.
+:::
+
+## Resumen (2 de 2): la red de tres barras
+
+| En la red | Herramienta | En el ejemplo |
+|:--|:--|:--|
+| $\mathbf{Y}_{\text{bus}}\mathbf{V} = \mathbf{I}$ | análisis nodal | $\mathbf{V}_2 = 106.27\angle -2.84^\circ$ kV |
+| Generador como inyección | transformación de fuentes | $4480\angle -84^\circ$ A con $j25\,\Omega$ |
+| Abrir o cerrar una línea | inspección | cuatro elementos, $\pm\mathbf{y}_{km}$ |
+| Aportes de cada fuente | superposición | términos, no flujos físicos |
+| Armónicas | un circuito por frecuencia | 3.03 kV de quinta en la barra 2 |
+| Equivalente de una barra | $\mathbf{Z}_{\text{Th}} = Z_{kk}$ de $\mathbf{Z}_{\text{bus}}$ | $S_{cc} = 927.6$ MVA; 354.8 sin la 2-3 |
+
+: {tbl-colwidths="[30,30,40]"}
+
+::: {.ref}
+Ejemplos propios de las secciones 10.2 a 10.6.
+:::
+
+::: {.notes}
+La tabla resume el puente entre el capítulo y el curso.
+El análisis nodal con fasores es la ecuación de la matriz de admitancias de barra, la que usan los programas de flujo de potencia, de cortocircuito y de optimización de topología.
+Los generadores entran en forma de Norton, con su admitancia en la diagonal y su corriente en el vector de inyecciones.
+Abrir o cerrar una línea cambia sólo cuatro elementos de la matriz, que es lo que hace manejable explorar topologías.
+La superposición separa aportes, pero las partes no circulan por la red; sí sirve para estimar cómo cambian los flujos cuando cambia una fuente.
+Las armónicas se estudian con una matriz por frecuencia, y un banco puede llevar una resonancia cerca de una armónica presente.
+Y la diagonal de la matriz de impedancias da el equivalente de Thevenin y el nivel de cortocircuito de cada barra, con el compromiso que mostró la línea 2-3.
+:::
+
+## Para practicar
+
+| Sección | Para empezar | Todos |
+|:----------------------------------------|:-------------------------|:-------------|
+| 10.2 Análisis nodal | 10.1, 10.7, 10.14, 10.17, 10.21 | 10.1 a 10.23 |
+| 10.3 Análisis de lazo | 10.24, 10.26, 10.34, 10.37 | 10.24 a 10.39 |
+| 10.4 Superposición | 10.40, 10.41, 10.45 | 10.40 a 10.48 |
+| 10.5 Transformación de fuentes | 10.49, 10.52, 10.54 | 10.49 a 10.54 |
+| 10.6 Thevenin y Norton | 10.55, 10.57, 10.66, 10.68 | 10.55 a 10.68 |
+| 10.7 Amplificadores operacionales | 10.69, 10.73, 10.75 | 10.69 a 10.80 |
+| 10.8 PSpice | 10.81, 10.82, 10.87 | 10.81 a 10.88 |
+| 10.9 Aplicaciones | 10.89, 10.90, 10.93 | 10.89 a 10.96 |
+
+::: {.ref}
+Problemas, pp. 443–455; ejemplos 10.1 a 10.4 resueltos en la [página de ejercicios](../exercises/sadiku-cap10/).
+:::
+
+::: {.notes}
+La columna del medio propone un recorrido corto que cubre cada tema; la de la derecha da los rangos completos.
+Ningún problema del capítulo está marcado como difícil, y no hay grupo de problemas de mayor extensión.
+Varios piden resolver con otro método un circuito ya resuelto y sirven de verificación cruzada: el 10.33 repite el 10.15 con lazos, el 10.34 y el 10.35 resuelven con lazos el ejemplo 10.10 y su problema de práctica, y el 10.54 repite el 10.7 con transformación de fuentes.
+El 10.41 y el 10.45 tienen fuentes de dos frecuencias, como el ejemplo 10.6.
+Los ejemplos 10.1 a 10.4 y sus problemas de práctica están resueltos en la página de ejercicios, con netlists para simular en el navegador y programas en Python y Octave; los ejemplos de la red de tres barras están desarrollados en los apuntes del capítulo.
+:::

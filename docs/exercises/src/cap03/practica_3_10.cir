@@ -1,0 +1,10 @@
+Problema de practica 3.10 - tensiones de nodo (figura 3.33)
+I1 1 2 DC 2
+R1 1 0 30
+R2 1 0 60
+R3 2 0 50
+R4 2 0 25
+R5 2 3 100
+V1 3 0 DC 200
+.op
+.end

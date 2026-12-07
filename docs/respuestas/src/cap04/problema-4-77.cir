@@ -1,0 +1,29 @@
+Problema 4.77: Thevenin de la figura 4.111 (problema 4.44) en a-b y en b-c
+* Copia "o": terminales abiertos, vab = v(ao) - v(bo), vbc = v(bo).
+* Copia "x": a-b en corto, isc = i(vcab). Copia "y": b-c en corto, isc = i(vcbc).
+* El terminal c es la referencia.
+V1o po no 24
+R1o po mo 3
+R2o mo ao 1
+R3o mo bo 4
+R4o bo 0 5
+I1o 0 bo 2
+R5o no 0 2
+V1x px nx 24
+R1x px mx 3
+R2x mx ax 1
+R3x mx bx 4
+R4x bx 0 5
+I1x 0 bx 2
+R5x nx 0 2
+Vcab ax bx 0
+V1y py ny 24
+R1y py my 3
+R2y my ay 1
+R3y my by 4
+R4y by 0 5
+I1y 0 by 2
+R5y ny 0 2
+Vcbc by 0 0
+.op
+.end

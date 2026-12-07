@@ -1,0 +1,9 @@
+Ejemplo 2.12 - serie, paralelo y divisores (figura 2.42a)
+* Vio (0 V) mide io, la corriente que baja por el resistor de 3 ohm.
+V1 s 0 DC 12
+R1 s a 4
+R2 a 0 6
+R3 a n 3
+Vio n 0 DC 0
+.op
+.end

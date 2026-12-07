@@ -1,0 +1,13 @@
+* Problema 3.79: circuito del 3.28, referencia en el nodo central
+Rcd c d 10
+Rc c 0 5
+Rcb c b 4
+Rd d 0 20
+Rb b 0 8
+Ra a 0 16
+Rdp d p 4
+V30 a p 30
+Rbq b q 8
+V45 q a 45
+.op
+.end

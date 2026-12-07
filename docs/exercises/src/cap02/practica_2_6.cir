@@ -1,0 +1,10 @@
+Problema de practica 2.6 - LTK con una fuente dependiente (figura 2.24)
+* Tierra en el extremo derecho del resistor de 5 ohm: el nodo o tiene la tension vo.
+* vx es la tension del nodo s menos la del nodo x.
+V35 s o DC 35
+R10 s x 10
+* E1 = 2 vx, con su + arriba (nodo x)
+E1 x 0 s x 2
+R5 o 0 5
+.op
+.end

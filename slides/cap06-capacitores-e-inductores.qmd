@@ -1,0 +1,1250 @@
+---
+title: "Capítulo 6: Capacitores e inductores"
+subtitle: "Fundamentos de circuitos eléctricos"
+---
+
+## Objetivos
+
+- Escribir $i$-$v$ del capacitor y del inductor, en forma derivada e integral.
+- Calcular la energía almacenada y aplicar las dos reglas de continuidad.
+- Reemplazarlos en cd por un circuito abierto o un cortocircuito.
+- Combinarlos en serie y en paralelo y repartir tensiones y corrientes.
+- Analizar integradores, diferenciadores y una computadora analógica con AO.
+
+::: {.ref}
+Capítulo 6, secciones 6.1 a 6.7 (pp. 216–240).
+:::
+
+::: {.notes}
+Hasta ahora todos los elementos relacionaban tensión y corriente en el mismo instante.
+Este capítulo agrega los dos elementos pasivos que faltan, el capacitor y el inductor, que relacionan una variable con la velocidad de cambio de la otra.
+Por eso guardan energía y tienen memoria: lo que hacen hoy depende de su historia.
+Vamos a ver sus relaciones de tensión y corriente, su energía, las reglas de continuidad, su comportamiento en cd y cómo se combinan.
+Al final, con un capacitor en un amplificador operacional se arman integradores y diferenciadores, y con integradores, una computadora analógica.
+En la red de potencia están en todas partes: una línea es a la vez inductor y capacitor, los transformadores y reactores son inductores y los bancos de compensación son capacitores.
+Y cuando la topología cambia, la energía guardada en esos elementos fija las sobretensiones y las corrientes de conexión.
+:::
+
+# 6.1 Introducción
+
+::: {.notes}
+Una sección breve que presenta a los elementos de almacenamiento y el recorrido del capítulo.
+Las leyes de Kirchhoff y los métodos de los capítulos 3 y 4 siguen valiendo; sólo cambia la relación entre tensión y corriente dentro de cada elemento.
+:::
+
+## Mapa del capítulo
+
+```{mermaid}
+%%{init: {"themeVariables": {"fontSize": "24px"}}}%%
+flowchart LR
+  C["Capacitor<br/>i = C dv/dt"] --> CS["Serie y<br/>paralelo"]
+  L["Inductor<br/>v = L di/dt"] --> LS["Serie y<br/>paralelo"]
+  C --> E["Energía,<br/>continuidad, cd"]
+  L --> E
+  CS --> A["Integrador,<br/>diferenciador,<br/>computadora"]
+  E --> T["Caps. 7 y 8:<br/>transitorios"]
+```
+
+- Dualidad: tensión ↔ corriente, capacitancia ↔ inductancia.
+
+::: {.ref}
+Sección 6.1, p. 216.
+:::
+
+::: {.notes}
+El resistor convierte energía eléctrica en calor y no la devuelve.
+El capacitor y el inductor ideales, en cambio, no convierten nada: toman energía, la guardan en un campo, eléctrico en un caso y magnético en el otro, y la devuelven más tarde.
+De ahí el nombre de elementos de almacenamiento.
+El diagrama muestra el recorrido: cada elemento con su relación de tensión y corriente, sus combinaciones en serie y en paralelo, las propiedades comunes de energía, continuidad y comportamiento en cd, y las aplicaciones con amplificadores operacionales.
+Las propiedades de continuidad son las que vamos a usar en los capítulos 7 y 8 para estudiar la respuesta transitoria.
+Conviene tener presente la dualidad desde el principio: casi todo lo que se diga del capacitor vale para el inductor intercambiando tensión con corriente y capacitancia con inductancia.
+:::
+
+# 6.2 Capacitores
+
+::: {.notes}
+Empezamos por el capacitor: qué es la capacitancia, cómo se relacionan su tensión y su corriente, cuánta energía guarda y qué propiedades lo distinguen.
+Cerramos con un ejemplo propio, una unidad de un banco de compensación conectada a una red de 50 Hz.
+:::
+
+## Carga y capacitancia
+
+- Dos conductores separados por un aislante, el **dieléctrico**.
+- La fuente lleva carga de una placa a la otra: $+q$ y $-q$.
+- $C$ depende de la geometría y del material, no de $v$ ni de $q$.
+
+$$
+q = C\,v
+\qquad\qquad
+C = \frac{\varepsilon A}{d}
+$$
+
+- $1\,\text{F} = 1\,\text{C/V}$; más $C$ con más área, menos separación o mayor $\varepsilon$.
+
+::: {.ref}
+Sección 6.2, ecuaciones (6.1) y (6.2), figuras 6.1 a 6.3, pp. 216–217.
+:::
+
+::: {.notes}
+Al conectar un capacitor a una fuente, la fuente traslada carga de una placa a la otra, y la carga acumulada crece en proporción a la tensión.
+«La capacitancia es la proporción entre la carga en una placa de un capacitor y la diferencia de tensión entre las dos placas, medida en farads (F).» — p. 216.
+Para placas paralelas, la capacitancia es la permitividad por el área dividida por la separación.
+La fórmula es exacta sólo para placas planas, pero indica las tres maneras de aumentar cualquier capacitancia.
+Acercar las placas tiene un precio: el campo en el dieléctrico crece y el aislante se perfora antes, así que a igual tamaño más capacitancia suele significar menos tensión nominal.
+Por eso en alta tensión los bancos se arman con muchas unidades en serie.
+Un farad es enorme: 1 F a 12 V guarda 12 C, la carga que 1 A transporta en 12 segundos.
+Los valores comerciales van de picofarads a miles de microfarads.
+:::
+
+## Relación entre tensión y corriente
+
+$$
+i = C\,\frac{dv}{dt}
+\qquad\qquad
+v(t) = \frac{1}{C}\int_{t_0}^{t} i(\tau)\,d\tau + v(t_0)
+$$
+
+- Convención pasiva: $i$ entra por el terminal $+$ de $v$.
+- Sólo circula corriente mientras la tensión cambia.
+- $v(t_0) = q(t_0)/C$ resume toda la historia: es la memoria.
+
+::: {.ref}
+Sección 6.2, ecuaciones (6.3) a (6.6), figuras 6.4 a 6.6, p. 218.
+:::
+
+::: {.notes}
+La corriente es la variación de la carga; derivando q igual a C por v, con C constante, se obtiene la relación de la izquierda.
+Vale con la convención pasiva de signos; si la referencia de la corriente se toma al revés aparece un signo menos, y ése es el error más común del capítulo.
+La lectura física es directa: una tensión constante, por grande que sea, no produce corriente, y una tensión que cambia rápido produce mucha.
+Un capacitor que cumple esta relación con C constante es lineal; el libro supone siempre capacitores lineales.
+Integrando se obtiene la tensión a partir de la corriente.
+La integral desde menos infinito se parte en dos: lo que pasó antes de t0 queda resumido en la tensión inicial.
+Para conocer la tensión de hoy no alcanza con la corriente de hoy, hace falta la tensión inicial; olvidarla al integrar es otro error típico.
+:::
+
+## Potencia y energía
+
+$$
+p = v\,i = C\,v\,\frac{dv}{dt}
+$$
+
+$$
+w = \frac{1}{2}\,C\,v^2 = \frac{q^2}{2C}
+$$
+
+- $p > 0$ mientras $|v|$ crece; $p < 0$ mientras decrece.
+- La energía depende sólo de la tensión de ese instante.
+
+::: {.ref}
+Sección 6.2, ecuaciones (6.7) a (6.10), p. 219.
+:::
+
+::: {.notes}
+La potencia que recibe el capacitor es tensión por corriente.
+Mientras el valor absoluto de la tensión crece, la potencia es positiva y el capacitor se carga; mientras decrece, es negativa y la energía vuelve al circuito.
+Integrando la potencia desde un instante en que el capacitor estaba descargado, la integral en el tiempo se convierte en una integral en la tensión, y queda un medio de C por v al cuadrado.
+Con q igual a C por v se obtiene la forma equivalente en función de la carga.
+Lo importante es que la energía no depende del camino: con la misma tensión final, el capacitor ideal guarda lo mismo, sin pérdidas en el proceso.
+Errata del libro: (6.9), p. 219, dice w = 1/2 = Cv²; debe decir w = (1/2)Cv², porque el signo igual del medio sobra, como muestra el último término de (6.8).
+:::
+
+## Propiedades y capacitor real
+
+:::: {.columns}
+::: {.column width="40%"}
+![](img/cap06/fig-6-08.png){fig-alt="Modelo de un capacitor real: una capacitancia ideal con una resistencia de fuga conectada en paralelo entre los mismos dos terminales." width="100%"}
+:::
+::: {.column width="60%"}
+- En cd es un **circuito abierto**.
+- Su **tensión no puede saltar**; la corriente sí.
+- El ideal no disipa: devuelve todo lo que toma.
+- El real tiene una **resistencia de fuga** en paralelo, de hasta 100 MΩ.
+:::
+::::
+
+::: {.ref}
+Sección 6.2, figuras 6.7 y 6.8, p. 219.
+:::
+
+::: {.notes}
+Si la tensión no cambia, la corriente es nula.
+«Un capacitor es un circuito abierto para la cd.» — p. 219.
+Eso vale después de que la tensión dejó de cambiar; mientras se carga, la corriente existe.
+La segunda propiedad es la que más vamos a usar: un salto de tensión en un tiempo nulo exigiría una corriente infinita, o entregar energía en un instante.
+En los capítulos 7 y 8 esta regla da las condiciones iniciales después de una maniobra.
+El capacitor real pierde un poco porque el dieléctrico no es un aislante perfecto: el modelo agrega una resistencia en paralelo, muy grande, que casi siempre se desprecia.
+Por ella un capacitor desconectado se descarga solo, lentamente.
+En los capacitores de potencia el fabricante agrega a propósito resistores de descarga, mucho menores que la fuga natural, para que una unidad desconectada no quede cargada a tensión peligrosa.
+:::
+
+## Ejemplos 6.1 a 6.5 del libro
+
+- 6.1: $3\,\text{pF}$ a $20\,\text{V}$: $q = 60\,\text{pC}$ y $w = 600\,\text{pJ}$.
+- 6.2: $v = 10\cos 6000t\,\text{V}$ en $5\,\mu\text{F}$: $i = -0.3\,\text{sen}\,6000t\,\text{A}$.
+- 6.3: $i = 6e^{-3000t}\,\text{mA}$ en $2\,\mu\text{F}$, desde $0\,\text{V}$: $v = 1 - e^{-3000t}\,\text{V}$.
+- 6.4: rampas de $\pm 50\,\text{V/s}$ en $200\,\mu\text{F}$: corriente cuadrada de $\pm 10\,\text{mA}$.
+- 6.5: en cd, $4\,\text{V}$ y $8\,\text{V}$ en $2$ y $4\,\text{mF}$: $16$ y $128\,\text{mJ}$.
+
+::: {.ref}
+Sección 6.2, ejemplos 6.1 a 6.5, figuras 6.9 a 6.13, pp. 220–222.
+:::
+
+::: {.notes}
+Los cinco ejemplos del libro aplican de a una las relaciones anteriores.
+El primero usa q igual a Cv y la energía.
+En el segundo, derivar un coseno lo adelanta un cuarto de período: la corriente es máxima cuando la tensión pasa por cero.
+En el tercero, la tensión tiende a 1 V, que es la carga total, 2 microcoulombs, dividida por la capacitancia.
+El cuarto muestra que la corriente sigue la pendiente de la tensión y no su valor: una tensión triangular da una corriente cuadrada.
+En el quinto, en cd se abren los capacitores y el circuito resistivo que queda da las tensiones; con ellas salen las energías.
+Errata del libro: la solución del ejemplo 6.1, p. 220, dice a = 3 × 10⁻¹² × 20 = 60 pC; debe decir q = …, porque es la carga de (6.1), no una variable nueva.
+:::
+
+## Ejemplo resuelto 1 (original): un banco a 50 Hz
+
+- Unidad de $5\,\mu\text{F}$ entre fase y neutro de una red de 13.2 kV, 50 Hz.
+- $V_m = \sqrt{2} \cdot 13.2/\sqrt{3} = 10.778\,\text{kV}$ y $\omega = 314.16\,\text{rad/s}$.
+- Pedido: carga máxima, corriente, energía y potencia.
+
+$$
+q_{\max} = C\,V_m = 5 \times 10^{-6} \cdot 10\,778 = 53.9\,\text{mC}
+$$
+
+$$
+i = C\,\frac{dv}{dt} = -\omega C V_m\,\text{sen}\,\omega t,
+\qquad
+I_m = 16.93\,\text{A}
+$$
+
+::: {.ref}
+Aplica la sección 6.2, ecuaciones (6.1) y (6.4).
+:::
+
+::: {.notes}
+Es un ejemplo propio con una unidad de un banco de compensación.
+La tensión de fase eficaz es 13.2 kV dividido raíz de 3, 7.621 kV, y su pico, 10.778 kV; la tensión es V sub m por coseno de omega t.
+La carga oscila entre más y menos 53.9 milicoulombs.
+Derivando la tensión, la corriente es un seno con el signo cambiado, de pico omega C V sub m: 16.93 A, unos 11.97 A eficaces.
+La corriente es máxima cuando la tensión pasa por cero y nula cuando la tensión está en su pico: está desplazada un cuarto de período, 5 ms.
+Es el mismo desfase del ejemplo 6.2 del libro, ahora con valores de una red real.
+Una derivada numérica de la tensión, multiplicada por C, reproduce ese pico.
+:::
+
+## Ejemplo resuelto 1: energía y potencia
+
+$$
+w = \tfrac{1}{2} C V_m^2 \cos^2\omega t,
+\qquad
+W_{\max} = 290.4\,\text{J}
+$$
+
+$$
+p = v\,i = -\tfrac{1}{2}\,\omega C V_m^2\,\text{sen}\,2\omega t,
+\qquad
+p_{\max} = \omega\,W_{\max} = 91.23\,\text{kW}
+$$
+
+- La potencia oscila a 100 Hz y su valor medio es **cero**.
+- $\omega C V_{\text{ef}}^2 \approx 91\,\text{kvar}$: la potencia reactiva del capítulo 11.
+
+::: {.ref}
+Aplica la sección 6.2, ecuaciones (6.7) y (6.9).
+:::
+
+::: {.notes}
+La energía va de 0 a 290.4 J y vuelve a cero dos veces por ciclo, cien veces por segundo, con un valor medio de 145.2 J.
+El producto de tensión y corriente da un seno al doble de la frecuencia de la red, y su integral en un ciclo es exactamente cero: la unidad toma 290 J en un cuarto de ciclo y los devuelve en el siguiente.
+El pico de esa potencia coincide con omega C por la tensión eficaz al cuadrado, el número que el fabricante pone en la chapa como potencia de la unidad, 91 kvar.
+Es la potencia reactiva del capítulo 11, y aquí se ve su origen.
+La energía no se consume, pero las líneas tienen que transportar esos 12 A de ida y vuelta.
+Una consecuencia práctica: si la unidad se desconecta cuando la corriente pasa por cero, la tensión está en su pico y el capacitor queda con 10.8 kV y 290 J; de ahí los resistores de descarga.
+:::
+
+# 6.3 Capacitores en serie y en paralelo
+
+::: {.notes}
+Como con los resistores, una red de capacitores se reduce a uno equivalente, pero las reglas se invierten.
+Vemos el paralelo, la serie, cómo se reparte la tensión en serie, un ejemplo del libro y un banco de capacitores con unidades fuera de servicio.
+:::
+
+## En paralelo: se suman
+
+$$
+i = i_1 + i_2 + \cdots + i_N = \left(\sum_{k=1}^{N} C_k\right)\frac{dv}{dt}
+$$
+
+$$
+C_{\text{eq}} = C_1 + C_2 + \cdots + C_N
+$$
+
+- Todos comparten la tensión $v$: es como agrandar el área de las placas.
+- Se combinan como las **conductancias**: $i = Gv$, $i = C\,dv/dt$.
+
+::: {.ref}
+Sección 6.3, ecuaciones (6.11) a (6.13), figura 6.14, p. 223.
+:::
+
+::: {.notes}
+Los capacitores en paralelo tienen la misma tensión.
+La LCK en el nodo superior suma sus corrientes, y cada una es su capacitancia por la misma derivada de la tensión.
+Sacando la derivada como factor común aparece la suma de las capacitancias, que hace el papel de una capacitancia única.
+Físicamente, conectar capacitores en paralelo es como unir sus placas en una sola de mayor área, y el área aumenta la capacitancia.
+Una regla para no confundirse: los capacitores se combinan como las conductancias, no como las resistencias.
+En ambos casos la corriente es proporcional a la constante del elemento: la conductancia multiplica a la tensión y la capacitancia, a su derivada.
+Las conductancias en paralelo se suman, y lo mismo pasa con las capacitancias.
+:::
+
+## En serie: se suman las inversas
+
+$$
+v(t) = \left(\sum_{k=1}^{N}\frac{1}{C_k}\right)\int_{t_0}^{t} i\,d\tau + \sum_{k=1}^{N} v_k(t_0)
+$$
+
+$$
+\frac{1}{C_{\text{eq}}} = \frac{1}{C_1} + \cdots + \frac{1}{C_N}
+\qquad\qquad
+C_{\text{eq}} = \frac{C_1 C_2}{C_1 + C_2}
+$$
+
+- Misma corriente, y por lo tanto la **misma carga** desde la conexión.
+- El equivalente es menor que el menor de los capacitores.
+
+::: {.ref}
+Sección 6.3, ecuaciones (6.14) a (6.17), figura 6.15, pp. 223–224.
+:::
+
+::: {.notes}
+Capacitores en serie llevan la misma corriente, así que desde que se conectaron reciben la misma carga.
+La LTK suma sus tensiones, y cada tensión es la integral de esa corriente dividida por su capacitancia, más su tensión inicial.
+Agrupando, la integral queda multiplicada por la suma de las inversas, y las tensiones iniciales se suman y dan la tensión inicial del equivalente.
+Para dos capacitores, el producto sobre la suma, igual que dos resistores en paralelo.
+El resultado siempre es menor que el menor de los capacitores, como si se alejaran las placas.
+Con la regla de las conductancias: conductancias en serie se combinan con las inversas, y las capacitancias también.
+En el ejemplo 6.6 del libro la red se reduce en tres pasos: 20 y 5 µF en serie dan 4 µF; con 6 y 20 µF en paralelo suman 30 µF; en serie con 60 µF quedan 20 µF.
+:::
+
+## Cómo se reparte la tensión en serie
+
+$$
+v_k = \frac{q}{C_k} = \frac{C_{\text{eq}}}{C_k}\,v
+$$
+
+- Proporción **inversa** a $C$: el más chico toma la mayor tensión.
+- Al revés que el divisor resistivo: no cambiar $R$ por $C$.
+- Con carga inicial, se suma la tensión inicial de cada uno.
+- En cd sostenida manda la fuga: resistores de ecualización.
+
+::: {.ref}
+Sección 6.3, ecuaciones (6.1) y (6.16), pp. 223–224; problema 6.25, p. 244.
+:::
+
+::: {.notes}
+Si los capacitores en serie arrancaron descargados, todos tienen la misma carga, que es la del equivalente, C equivalente por v.
+La tensión de cada uno es esa carga dividida por su capacitancia, y el reparto queda en proporción inversa a la capacitancia.
+Es al revés que en el divisor resistivo, donde el resistor más grande se lleva más tensión; aplicar la fórmula del divisor de resistores con capacitancias es un error frecuente.
+Hay dos salvedades.
+Si alguno tenía carga inicial, su tensión inicial se suma a lo que da la fórmula.
+Y en cd sostenida, después de mucho tiempo, la tensión se reparte según las resistencias de fuga de cada capacitor, no según las capacitancias.
+Por eso los capacitores en serie de alta tensión llevan resistores de ecualización en paralelo, que fijan ese reparto.
+El problema 6.25 pide demostrar esta regla.
+:::
+
+## Ejemplo resuelto 2 (ejemplo 6.7 del libro)
+
+![](img/cap06/fig-6-18.png){fig-alt="Ejemplo 6.7: fuente de 30 V en serie con capacitores de 20 mF (tensión v1) y 30 mF (tensión v2), y luego dos capacitores en paralelo de 40 mF y 20 mF con tensión v3." width="55%"}
+
+- Hallar $v_1$, $v_2$ y $v_3$, con todos los capacitores descargados al empezar.
+- El paralelo vale $40 + 20 = 60\,\text{mF}$: tres bloques en serie con la misma carga.
+
+::: {.ref}
+Sección 6.3, ejemplo 6.7, figura 6.18, p. 225.
+:::
+
+::: {.notes}
+Una fuente de 30 V alimenta en serie un capacitor de 20 mF, otro de 30 mF y el paralelo de 40 mF con 20 mF.
+Se piden las tres tensiones.
+El paralelo se reemplaza primero por un capacitor de 60 mF; ese bloque queda en serie con los otros dos.
+Como los tres arrancaron descargados y llevan siempre la misma corriente, en todo momento tienen la misma carga.
+El camino es entonces calcular el equivalente total, obtener la carga que entrega la fuente y dividir esa carga por cada capacitancia.
+Antes de calcular conviene anticipar el resultado: el bloque más chico, el de 20 mF, debe llevarse la mayor tensión, y el paralelo, que es el más grande, la menor.
+Después verificamos con la energía y con un planteo nodal, dos controles que el libro no hace.
+:::
+
+## Ejemplo resuelto 2: solución
+
+$$
+\frac{1}{C_{\text{eq}}} = \frac{1}{20} + \frac{1}{30} + \frac{1}{60} = \frac{6}{60}\ \text{mF}^{-1}
+\;\Rightarrow\;
+C_{\text{eq}} = 10\,\text{mF}
+$$
+
+$$
+q = 10 \times 10^{-3} \cdot 30 = 0.3\,\text{C}
+$$
+
+$$
+v_1 = \frac{0.3}{0.02} = 15\,\text{V}
+\qquad
+v_2 = \frac{0.3}{0.03} = 10\,\text{V}
+\qquad
+v_3 = \frac{0.3}{0.06} = 5\,\text{V}
+$$
+
+- $15 + 10 + 5 = 30\,\text{V}$; en el paralelo, 0.2 C y 0.1 C.
+
+::: {.ref}
+Sección 6.3, ejemplo 6.7, figura 6.19, p. 225.
+:::
+
+::: {.notes}
+Las inversas de 20, 30 y 60 mF suman un décimo, así que el equivalente vale 10 mF.
+La fuente de 30 V le entrega una carga de 0.3 C, y ésa es la carga de cada uno de los tres bloques en serie.
+Dividiendo, 15 V en el de 20 mF, 10 V en el de 30 mF y 5 V en el paralelo, tal como anticipamos: la tensión es inversa a la capacitancia.
+Las tres tensiones suman los 30 V de la fuente, como exige la LTK.
+Dentro del paralelo, en cambio, la tensión es la misma y lo que se reparte es la carga, en proporción a la capacitancia: 0.2 C en el de 40 mF y 0.1 C en el de 20 mF, que suman los 0.3 C del bloque.
+El libro llega a lo mismo planteando la LTK con las cargas.
+:::
+
+## Ejemplo resuelto 2: verificaciones
+
+$$
+\tfrac{1}{2}C_{\text{eq}}v^2 = 4.5\,\text{J}
+= 2.25 + 1.5 + 0.5 + 0.25
+$$
+
+$$
+\begin{bmatrix} 50 & -30 \\ -30 & 90 \end{bmatrix}
+\begin{bmatrix} v_a \\ v_b \end{bmatrix}
+=
+\begin{bmatrix} 20 \cdot 30 \\ 0 \end{bmatrix}
+\;\Rightarrow\;
+v_a = 15\,\text{V},\; v_b = 5\,\text{V}
+$$
+
+- Carga neta nula en cada nodo aislado; capacitancias en mF.
+
+::: {.ref}
+Aplica la sección 6.3 y el análisis nodal de la sección 3.2.
+:::
+
+::: {.notes}
+La primera verificación usa la energía.
+La energía que quedó guardada tiene que ser la del equivalente, un medio por 0.01 F por 30 al cuadrado, 4.5 J.
+Sumando capacitor por capacitor, 2.25 J en el de 20 mF, 1.5 J en el de 30 mF, 0.5 J en el de 40 mF y 0.25 J en el otro de 20 mF: otra vez 4.5 J.
+La segunda verificación es nodal.
+Llamamos va al nodo entre los capacitores de 20 y 30 mF, y vb al nodo superior del paralelo.
+Como arrancaron descargados, la carga neta de cada nodo aislado es cero; escribiendo cada carga como C por la diferencia de tensión, se obtiene un sistema con la forma del análisis nodal, con capacitancias en lugar de conductancias.
+Resulta va igual a 15 V y vb igual a 5 V, de donde v1 es 15 V, v2 es 10 V y v3 es 5 V.
+:::
+
+## Ejemplo resuelto 3 (original): un banco de 33 kV
+
+- Banco en estrella, 33 kV: por fase, grupos A y B en serie.
+- Cada grupo: cuatro unidades de $5\,\mu\text{F}$ en paralelo, con fusible propio.
+- Normal: grupos de $20\,\mu\text{F}$, fase de $10\,\mu\text{F}$.
+- $19.05\,\text{kV}$ por fase: $9.53\,\text{kV}$ en cada grupo.
+- Pedido: tensiones con una y con dos unidades fuera en A.
+
+::: {.ref}
+Aplica la sección 6.3.
+:::
+
+::: {.notes}
+Es un ejemplo propio con un banco de compensación conectado en estrella a una red de 33 kV.
+Cada fase tiene dos grupos en serie, y cada grupo, cuatro unidades de 5 µF en paralelo.
+Cada unidad tiene un fusible: si se perfora, el fusible la saca del grupo y el banco sigue en servicio con una unidad menos.
+En servicio normal cada grupo vale 20 µF y la fase, 20 por 20 sobre 40, 10 µF.
+La tensión de fase es 33 kV dividido raíz de 3, 19.05 kV eficaces, y como los grupos son iguales, cada uno recibe la mitad.
+El reparto vale en cada instante, y por lo tanto también para los valores eficaces, porque la misma corriente carga a los dos grupos desde cero.
+La pregunta es qué pasa con las unidades sanas cuando el grupo A pierde una o dos.
+:::
+
+## Ejemplo resuelto 3: unidades fuera de servicio
+
+$$
+v_A = 19.05 \cdot \frac{20}{15 + 20} = 10.89\,\text{kV}
+$$
+
+| Caso | $C_A$ (µF) | $v_A$ (kV) | $v_B$ (kV) | Sobretensión en A | Fase (µF) |
+|:-----|:-----|:-----|:-----|:-----|:-----|
+| Normal | 20 | 9.53 | 9.53 | 0 % | 10 |
+| Una fuera | 15 | 10.89 | 8.17 | 14.3 % | 8.57 |
+| Dos fuera | 10 | 12.70 | 6.35 | 33 % | 6.67 |
+
+: {tbl-colwidths="[18,14,14,14,24,16]"}
+
+- La falla sobrecarga a las vecinas: protección de **desbalance**.
+
+::: {.ref}
+Aplica la sección 6.3.
+:::
+
+::: {.notes}
+Con una unidad fuera, A baja a 15 µF y B sigue con 20 µF; el reparto inverso le da a A la fracción 20 sobre 35 de la tensión de fase.
+Las tres unidades que quedan en A trabajan a 1.143 veces su tensión normal, un 14.3 % de sobretensión permanente, y la capacitancia de la fase cae en la misma proporción.
+Con dos fuera, la sobretensión llega al 33 %.
+En cada caso la carga de A coincide con la de B: 15 µF por 10.89 kV y 20 µF por 8.17 kV dan 0.163 C.
+Desde afuera la falla casi no se nota, pero las vecinas pueden fallar en cascada.
+Por eso los bancos grandes tienen protección de desbalance, que compara dos mitades que deberían ser iguales y da alarma o dispara antes de que las sanas superen su límite, del orden del 10 %, un valor típico de las normas, no del libro.
+Con 12 unidades por grupo, perder una deja a las otras 11 con sólo un 4.3 % de sobretensión.
+:::
+
+# 6.4 Inductores
+
+::: {.notes}
+El inductor es el dual del capacitor: guarda energía en un campo magnético y se opone a los cambios de corriente.
+Vemos su relación de tensión y corriente, su energía, sus propiedades, dos ejemplos del libro y la bobina de un contactor de subestación.
+:::
+
+## El inductor y la inductancia
+
+- Conductor arrollado: el flujo concatenado es $\lambda = L\,i$, dual de $q = Cv$.
+- Si $i$ cambia, $\lambda$ cambia y aparece $v = d\lambda/dt$ (Faraday).
+
+$$
+v = L\,\frac{di}{dt}
+\qquad\qquad
+L = \frac{N^2 \mu A}{\ell}
+$$
+
+- $1\,\text{H} = 1\,\text{V·s/A}$; el libro supone inductores **lineales**.
+
+::: {.ref}
+Sección 6.4, ecuaciones (6.18) y (6.19), figuras 6.21 y 6.22, p. 226.
+:::
+
+::: {.notes}
+La corriente de una bobina crea un campo magnético, y el flujo que abraza a sus espiras es proporcional a la corriente.
+Cuando la corriente cambia, el flujo cambia y, por la ley de Faraday, aparece una tensión en los terminales.
+«La inductancia es la propiedad por la cual un inductor presenta oposición al cambio de la corriente que fluye por él, medida en henrys (H).» — p. 226.
+Para un solenoide, la inductancia crece con el cuadrado del número de espiras: duplicarlas la cuadruplica.
+Un núcleo de hierro multiplica la permeabilidad por cientos o miles, pero sólo hasta que se satura; con corrientes grandes la inductancia deja de ser constante, como en la corriente de conexión de un transformador.
+Todo conductor tiene inductancia: una línea aérea tiene del orden de 1 mH por kilómetro, un valor típico que no viene del libro.
+Bobina y reactor se usan como sinónimos; el libro dice también «reactancia», pero ese nombre lo reservamos para omega por L, del capítulo 9.
+:::
+
+## Forma integral y energía
+
+$$
+i(t) = \frac{1}{L}\int_{t_0}^{t} v(\tau)\,d\tau + i(t_0)
+$$
+
+$$
+p = v\,i = L\,i\,\frac{di}{dt}
+\qquad\qquad
+w = \frac{1}{2}\,L\,i^2
+$$
+
+- $i(t_0)$ es la memoria del inductor, como $v(t_0)$ en el capacitor.
+- La energía está en el campo magnético y depende sólo de $i$.
+
+::: {.ref}
+Sección 6.4, ecuaciones (6.20) a (6.24), pp. 227–228.
+:::
+
+::: {.notes}
+Integrando la relación derivada se obtiene la corriente a partir de la tensión.
+Como en el capacitor, la integral desde menos infinito se parte en dos y lo anterior a t0 queda resumido en la corriente inicial.
+Se toma la corriente en menos infinito igual a cero: todo inductor estuvo alguna vez desconectado.
+La potencia es tensión por corriente, L por i por la derivada de i.
+Integrándola, la integral en el tiempo pasa a ser una integral en la corriente, y queda un medio de L por i al cuadrado.
+La energía se guarda en el campo magnético y, como en el capacitor, no depende del camino: con la misma corriente final, el inductor ideal guarda lo mismo.
+El paralelo con el capacitor es exacto: tensión por corriente, capacitancia por inductancia.
+:::
+
+## Propiedades e inductor real
+
+:::: {.columns}
+::: {.column width="40%"}
+![](img/cap06/fig-6-26.png){fig-alt="Modelo de un inductor real: la inductancia L en serie con la resistencia de devanado Rw, y una capacitancia Cw, dibujada con línea de trazos, en paralelo con el conjunto." width="100%"}
+:::
+::: {.column width="60%"}
+- En cd es un **cortocircuito**.
+- Su **corriente no puede saltar**; la tensión sí.
+- El ideal no disipa: devuelve todo lo que toma.
+- El real: $R_w$ en serie y $C_w$ en paralelo.
+:::
+::::
+
+::: {.ref}
+Sección 6.4, figuras 6.25 y 6.26, p. 228.
+:::
+
+::: {.notes}
+Las cuatro propiedades son duales de las del capacitor.
+Con corriente constante, la tensión es nula sea cual sea el valor de esa corriente: en cd el inductor es un cortocircuito.
+Un salto de corriente exigiría una tensión infinita, así que la corriente del inductor es continua; la tensión, en cambio, puede cambiar de golpe.
+El ideal toma energía mientras el valor absoluto de la corriente crece y la devuelve mientras decrece.
+El real está hecho de alambre, que tiene una resistencia de devanado en serie, y las espiras vecinas forman una pequeña capacitancia en paralelo con el conjunto.
+La resistencia hace que el inductor real también disipe; la capacitancia sólo importa a frecuencias altas.
+En los ejemplos vamos a usar el modelo con la resistencia y sin la capacitancia.
+:::
+
+## Capacitor e inductor: duales
+
+| | Capacitor | Inductor |
+|:--|:--|:--|
+| Variable que no salta | tensión $v$ | corriente $i$ |
+| En cd | circuito abierto | cortocircuito |
+| Energía | $\tfrac{1}{2}Cv^2$ | $\tfrac{1}{2}Li^2$ |
+| Modelo real | fuga en paralelo | $R_w$ en serie, $C_w$ en paralelo |
+
+: {tbl-colwidths="[34,30,36]"}
+
+- Cortocircuito en cd: $v_L = 0$, no $i_L = 0$.
+- Circuito abierto en cd: $i_C = 0$, pero $v_C$ puede ser grande.
+
+::: {.ref}
+Sección 6.4, pp. 219 y 228.
+:::
+
+::: {.notes}
+La tabla junta las propiedades de los dos elementos para que se vea la dualidad.
+La variable que no salta es la que define la energía: la tensión en el capacitor y la corriente en el inductor.
+Por eso esas dos variables son las que se usan como condiciones iniciales en los capítulos 7 y 8.
+Hay un error típico con los equivalentes de cd.
+Que el inductor sea un cortocircuito no quiere decir que su corriente sea cero, sino que su tensión lo es; la corriente es la que fije el resto del circuito, y puede ser grande.
+Del mismo modo, el capacitor abierto en cd no lleva corriente, pero puede tener una tensión grande y mucha energía guardada.
+El ejemplo 6.10 del libro, que viene enseguida, muestra los dos casos a la vez.
+:::
+
+## Ejemplos 6.8 y 6.9 del libro
+
+- 6.8: $i = 10te^{-5t}\,\text{A}$ en $0.1\,\text{H}$: $v = e^{-5t}(1 - 5t)\,\text{V}$.
+- Energía: $w = 5t^2e^{-10t}\,\text{J}$; $v = 0$ en $t = 0.2\,\text{s}$, el máximo de $i$.
+- 6.9: $v = 30t^2\,\text{V}$ en $5\,\text{H}$, desde $i(0) = 0$: $i = 2t^3\,\text{A}$.
+- En $t = 5\,\text{s}$: $w = \tfrac{1}{2} \cdot 5 \cdot 250^2 = 156.25\,\text{kJ}$.
+
+::: {.ref}
+Sección 6.4, ejemplos 6.8 y 6.9, pp. 228–229.
+:::
+
+::: {.notes}
+En el ejemplo 6.8 la derivada sale con la regla del producto; la tensión cambia de signo cuando la corriente pasa por su máximo, porque ahí su derivada es nula.
+En el 6.9 se integra la tensión desde una corriente nula; integrar la potencia, 60 t a la quinta, entre 0 y 5 s da la misma energía.
+Errata del libro: el enunciado del ejemplo 6.9, p. 229, dice «Suponga i(v) > 0»; debe decir i(0) = 0, porque la solución suma una corriente inicial nula.
+Errata del libro: la verificación del ejemplo 6.9, p. 229, dice (1/2)Li(0); debe decir (1/2)Li²(0), porque es la energía inicial, que también vale cero.
+Errata del libro: la respuesta del problema de práctica 6.9, p. 229, dice 320 J; debe decir 324 J, porque i(4) = −18 A y (1/2)·2·18² = 324 J.
+:::
+
+## Ejemplo resuelto 4 (ejemplo 6.10 del libro)
+
+:::: {.columns}
+::: {.column width="40%"}
+![](img/cap06/fig-6-27.png){fig-alt="Ejemplo 6.10: a) fuente de 12 V, resistor de 1 Ω con corriente i, nodo del que bajan 4 Ω en serie con un capacitor de 1 F (tensión vC) y sale un resistor de 5 Ω hacia un inductor de 2 H con corriente iL; b) el mismo circuito en cd, con el capacitor abierto y el inductor en cortocircuito." width="100%"}
+:::
+::: {.column width="60%"}
+- En cd: $i$, $v_C$, $i_L$ y las energías de $C$ y $L$.
+- Capacitor abierto: por el de $4\,\Omega$ no circula nada.
+- Inductor en corto: queda un solo lazo.
+:::
+::::
+
+::: {.ref}
+Sección 6.4, ejemplo 6.10, figura 6.27, p. 230.
+:::
+
+::: {.notes}
+Una fuente de 12 V alimenta, a través de 1 Ω, un nodo del que baja una rama de 4 Ω con un capacitor de 1 F y sale otra de 5 Ω con un inductor de 2 H.
+Se piden, en régimen de cd, la corriente de la fuente, la tensión del capacitor, la corriente del inductor y las dos energías.
+En cd el capacitor se abre y el inductor se reemplaza por un tramo de conductor, como en la parte b de la figura.
+La rama del capacitor queda sin corriente, así que el resistor de 4 Ω no tiene caída: la tensión del capacitor es la del nodo central.
+Es un detalle que conviene mirar antes de calcular, porque un resistor en serie con un capacitor abierto no influye en el resultado.
+:::
+
+## Ejemplo resuelto 4: solución
+
+$$
+i = i_L = \frac{12}{1 + 5} = 2\,\text{A}
+\qquad
+v_C = 5 \cdot 2 = 10\,\text{V}
+$$
+
+$$
+w_C = \tfrac{1}{2}(1)(10^2) = 50\,\text{J}
+\qquad
+w_L = \tfrac{1}{2}(2)(2^2) = 4\,\text{J}
+$$
+
+- Balance: la fuente da 24 W; $1 \cdot 2^2 + 5 \cdot 2^2 = 24\,\text{W}$.
+- ngspice `.op` sobre el circuito original: 10 V y 2 A.
+
+::: {.ref}
+Sección 6.4, ejemplo 6.10, figura 6.27, p. 230.
+:::
+
+::: {.notes}
+Queda un único lazo con la fuente, el resistor de 1 Ω y el de 5 Ω en serie, así que circulan 2 A, que son a la vez la corriente de la fuente y la del inductor.
+El nodo central está a 12 menos 2 V, o sea 10 V, que es la caída en el resistor de 5 Ω y también la tensión del capacitor.
+Con esos valores, el capacitor guarda 50 J y el inductor 4 J.
+Para verificar, la fuente entrega 24 W y los dos resistores disipan 4 más 20 W; el capacitor y el inductor no toman potencia en cd.
+Un análisis de punto de operación en ngspice, sobre el circuito original sin abrir ni cortocircuitar nada a mano, da los mismos 10 V y 2 A: el simulador aplica solo los equivalentes de cd.
+:::
+
+## Ejemplo resuelto 5 (original): la bobina de un contactor
+
+- Batería de 110 V cd; bobina con $L = 1.5\,\text{H}$ y $R_w = 220\,\Omega$.
+- a\) Régimen de cd: $I_0 = 110/220 = 0.5\,\text{A}$, $W_0 = 0.1875\,\text{J}$.
+- b\) Al conectar, $i(0^+) = 0$ y los 110 V quedan sobre $L$:
+
+$$
+\frac{di}{dt}\Big|_{0^+} = \frac{110\,\text{V}}{1.5\,\text{H}} = 73.3\,\text{A/s}
+$$
+
+- Constante de tiempo $L/R_w = 6.8\,\text{ms}$: tema del capítulo 7.
+
+::: {.ref}
+Aplica la sección 6.4 y el modelo de la figura 6.26.
+:::
+
+::: {.notes}
+Es un ejemplo propio: la bobina de un contactor de subestación, alimentada por la batería de servicios auxiliares, modelada con su inductancia y su resistencia de devanado.
+En régimen de cd la inductancia es un cortocircuito y sólo limita la resistencia: medio ampere y 0.1875 J guardados.
+Al conectar, la corriente vale cero justo antes y no puede saltar, así que justo después también es cero; no cae nada en la resistencia y toda la tensión queda sobre la inductancia.
+La corriente arranca creciendo a 73.3 A por segundo; a ese ritmo llegaría a 0.5 A en 6.8 ms.
+En realidad crece cada vez más despacio, porque la resistencia se va quedando con parte de la tensión: a los 5 ms va por 0.26 A y no por los 0.37 A de la rampa.
+Esa curva exponencial es el tema del capítulo 7.
+:::
+
+## Ejemplo resuelto 5: el corte y el diodo
+
+- c\) El contacto corta $0.5\,\text{A}$ en $50\,\mu\text{s}$:
+
+$$
+v_L \approx L\,\frac{\Delta i}{\Delta t} = 1.5 \cdot \frac{0.5}{50 \times 10^{-6}} = 15\,\text{kV}
+$$
+
+- Arco entre contactos o aislación perforada; con 1 ms, 750 V.
+- **Diodo de rueda libre** en paralelo: la corriente sigue por el diodo.
+- Tensión limitada a menos de 1 V; los 0.1875 J se disipan en $R_w$.
+
+::: {.ref}
+Aplica la sección 6.4.
+:::
+
+::: {.notes}
+Si el contacto lleva la corriente a cero en 50 microsegundos, la tensión media sobre la inductancia durante el corte es de unos 15 kV, con el signo que trata de mantener la corriente.
+Ninguna instalación de 110 V soporta eso: salta un arco entre los contactos, que es por donde se descarga la energía, o se perfora la aislación del cableado o de la electrónica vecina.
+Cuanto más rápido es el corte, peor.
+La solución es un diodo conectado en paralelo con la bobina, en inversa respecto de la batería, que no conduce en servicio normal.
+Al abrir el contacto, la corriente encuentra un camino por el diodo y sigue circulando por el lazo bobina-diodo mientras la resistencia disipa la energía.
+La integral de R por i al cuadrado en ese lazo da justo los 0.1875 J iniciales.
+El precio es que el contactor tarda más en soltar.
+:::
+
+# 6.5 Inductores en serie y en paralelo
+
+::: {.notes}
+Los inductores se combinan exactamente como los resistores, sin ninguna inversión.
+Vemos las fórmulas, cómo se reparten los cambios de corriente en paralelo, la tabla que resume los tres elementos pasivos y un ejemplo con corrientes iniciales.
+:::
+
+## Serie y paralelo de inductores
+
+$$
+L_{\text{eq}} = L_1 + L_2 + \cdots + L_N
+\qquad
+\frac{1}{L_{\text{eq}}} = \frac{1}{L_1} + \cdots + \frac{1}{L_N}
+$$
+
+$$
+i(t) = \left(\sum_{k=1}^{N}\frac{1}{L_k}\right)\int_{t_0}^{t} v\,d\tau + \sum_{k=1}^{N} i_k(t_0)
+$$
+
+- Igual que los resistores; dos en paralelo: $L_1 L_2/(L_1 + L_2)$.
+- Las corrientes iniciales se suman y dan la del equivalente.
+
+::: {.ref}
+Sección 6.5, ecuaciones (6.25) a (6.31), figuras 6.29 y 6.30, pp. 230–231.
+:::
+
+::: {.notes}
+En serie, los inductores llevan la misma corriente y la LTK suma sus tensiones; cada una es su inductancia por la misma derivada, y queda la suma de las inductancias.
+En paralelo comparten la tensión y la LCK suma sus corrientes, cada una con su integral y su corriente inicial.
+Agrupando, la integral queda multiplicada por la suma de las inversas, y las corrientes iniciales se suman.
+Es el dual exacto de los capacitores en serie.
+Para dos inductores en paralelo vale el producto sobre la suma.
+Las conversiones delta-estrella del capítulo 2 sirven también para redes hechas sólo de capacitores o sólo de inductores.
+En el ejemplo 6.11 del libro, 10, 12 y 20 H en serie suman 42 H; en paralelo con 7 H dan 6 H, y con 4 y 8 H en serie el total es 18 H.
+:::
+
+## Cómo se reparte la corriente en paralelo
+
+$$
+\Delta i_k = i_k(t) - i_k(t_0) = \frac{1}{L_k}\int_{t_0}^{t} v\,d\tau
+$$
+
+- Los **cambios** se reparten en proporción inversa a $L$, como en resistores.
+- Las corrientes totales no: cada una arrastra su valor inicial.
+- Líneas en paralelo: un aumento de transferencia se reparte inverso a $\omega L$.
+
+::: {.ref}
+Sección 6.5, ecuación (6.29), p. 231.
+:::
+
+::: {.notes}
+De la ecuación de los inductores en paralelo sale que lo que cambia la corriente de cada uno desde t0 es la misma integral de la tensión dividida por su inductancia.
+Los cambios se reparten entonces en proporción inversa a la inductancia, como en un divisor de corriente resistivo.
+Las corrientes totales no siguen esa regla, porque cada una arrastra su valor inicial; el ejemplo 6.12 lo muestra con números.
+La regla tiene un eco directo en la red de potencia.
+Cuando dos líneas unen las mismas barras, un aumento de la transferencia se reparte entre ellas en proporción inversa a sus reactancias, que en régimen senoidal son omega por L.
+Es lo que hacen los factores de distribución del flujo de potencia de cd, y explica por qué abrir o cerrar una línea redistribuye los flujos de toda la red.
+El problema 6.59 pide demostrar la regla de reparto.
+:::
+
+## Tabla 6.1: los tres elementos pasivos
+
+| Relación | Resistor | Capacitor | Inductor |
+|:--------------|:------------------------|:------------------------------|:------------------------------|
+| $v$ según $i$ | $v = iR$ | $v = \frac{1}{C}\int_{t_0}^{t} i\,d\tau + v(t_0)$ | $v = L\,di/dt$ |
+| $i$ según $v$ | $i = v/R$ | $i = C\,dv/dt$ | $i = \frac{1}{L}\int_{t_0}^{t} v\,d\tau + i(t_0)$ |
+| $p$, $w$ | $p = i^2R$ | $w = \tfrac{1}{2}Cv^2$ | $w = \tfrac{1}{2}Li^2$ |
+| Serie | $R_1 + R_2$ | $C_1C_2/(C_1 + C_2)$ | $L_1 + L_2$ |
+| Paralelo | $R_1R_2/(R_1 + R_2)$ | $C_1 + C_2$ | $L_1L_2/(L_1 + L_2)$ |
+| En cd | igual | circuito abierto | cortocircuito |
+| No salta | (nada) | $v$ | $i$ |
+
+::: {.ref}
+Sección 6.5, tabla 6.1, p. 232.
+:::
+
+::: {.notes}
+La tabla del libro reúne las relaciones de los tres elementos pasivos, siempre con la convención pasiva de signos.
+Vale la pena leerla por columnas y por filas.
+Por columnas, el resistor es algebraico, mientras que el capacitor y el inductor relacionan una variable con la derivada o la integral de la otra.
+Por filas, se ve la dualidad: lo que en el capacitor es tensión, en el inductor es corriente, y las fórmulas de serie y paralelo se intercambian.
+Los inductores se combinan como los resistores, y los capacitores, como las conductancias.
+Las dos últimas filas son las que más se usan en los capítulos 7 y 8: los equivalentes de cd dan el estado final de un circuito, y las variables que no saltan dan su estado inicial después de una maniobra.
+:::
+
+## Ejemplo resuelto 6 (ejemplo 6.12 del libro)
+
+![](img/cap06/fig-6-33.png){fig-alt="Ejemplo 6.12: la corriente i entra por un inductor de 2 H con tensión v1 y se divide entre un inductor de 4 H (corriente i1) y uno de 12 H (corriente i2), en paralelo, con tensión v2; la tensión total en los terminales es v." width="55%"}
+
+- $i(t) = 4(2 - e^{-10t})\,\text{mA}$, $i_2(0) = -1\,\text{mA}$.
+- a\) $i(0) = 4\,\text{mA}$ e $i_1(0) = 4 - (-1) = 5\,\text{mA}$.
+
+::: {.ref}
+Sección 6.5, ejemplo 6.12, figura 6.33, p. 233.
+:::
+
+::: {.notes}
+Un inductor de 2 H alimenta el paralelo de 4 H con 12 H.
+Se conoce la corriente total y la corriente inicial de la rama de 12 H, que es negativa; se piden la corriente inicial de la otra rama, las tres tensiones y las corrientes de las dos ramas.
+La corriente total en cero vale 4 por 2 menos 1, o sea 4 mA, y la LCK da 5 mA para la rama de 4 H.
+Las dos corrientes del paralelo tienen sentidos opuestos: hay 1 mA que da vueltas por el lazo formado por los dos inductores sin pasar por los terminales.
+Es posible porque ese lazo no tiene resistencia que la disipe.
+Para las tensiones conviene reducir primero el paralelo; para las corrientes de rama, integrar la tensión del paralelo con la corriente inicial de cada una.
+:::
+
+## Ejemplo resuelto 6: tensiones y corrientes
+
+$$
+L_{\text{eq}} = 2 + \frac{4 \cdot 12}{16} = 5\,\text{H}
+\qquad
+\frac{di}{dt} = 40e^{-10t}\,\text{mA/s}
+$$
+
+$$
+v = 200e^{-10t}
+\qquad
+v_1 = 80e^{-10t}
+\qquad
+v_2 = 120e^{-10t}\ \text{(mV)}
+$$
+
+$$
+i_1 = 5 + \frac{12(1 - e^{-10t})}{4} = 8 - 3e^{-10t}
+\qquad
+i_2 = -1 + \frac{12(1 - e^{-10t})}{12} = -e^{-10t}
+$$
+
+- Cambios de 3 y 1 mA: proporción 12 a 4, inversa a $L$.
+
+::: {.ref}
+Sección 6.5, ejemplo 6.12, figura 6.33, p. 233.
+:::
+
+::: {.notes}
+El paralelo equivale a 3 H, y con los 2 H en serie el total es 5 H.
+La derivada de la corriente total es 40 por e a la menos 10 t miliamperes por segundo; multiplicada por 5, 2 y 3 H da las tres tensiones, que suman como exige la LTK.
+La integral de la tensión del paralelo entre 0 y t es 12 por uno menos la exponencial.
+Dividida por cada inductancia y sumada a cada corriente inicial, da las dos corrientes de rama, en miliamperes.
+Su suma es 8 menos 4 por la exponencial, que es la corriente total.
+Desde t igual a cero, la rama de 4 H cambia 3 mA y la de 12 H, 1 mA: los cambios están en proporción inversa a las inductancias.
+Los valores finales, 8 mA y 0, no lo están, porque cada rama arrastra su corriente inicial.
+:::
+
+## Ejemplo resuelto 6: verificación por energía
+
+$$
+w(0) = \tfrac{1}{2}(2)(4^2) + \tfrac{1}{2}(4)(5^2) + \tfrac{1}{2}(12)(1^2) = 72\,\mu\text{J}
+$$
+
+$$
+w(\infty) = \tfrac{1}{2}(2)(8^2) + \tfrac{1}{2}(4)(8^2) + 0 = 192\,\mu\text{J}
+$$
+
+$$
+\int_0^\infty v\,i\,dt = 160 - 40 = 120\,\mu\text{J} = w(\infty) - w(0)
+$$
+
+- Los inductores ideales no pierden nada.
+
+::: {.ref}
+Aplica la sección 6.4, ecuación (6.24), al ejemplo 6.12.
+:::
+
+::: {.notes}
+Una verificación que el libro no hace: la energía que entra por los terminales tiene que coincidir con lo que aumenta la energía guardada.
+Con miliamperes al cuadrado por henrys, la energía sale en microjoules.
+En t igual a cero hay 72 µJ repartidos en los tres inductores; cuando t tiende a infinito, 192 µJ, porque la rama de 12 H queda sin corriente.
+La integral de tensión por corriente en los terminales, de 0 a infinito, da 160 menos 40, 120 µJ, exactamente la diferencia.
+Errata del libro: la respuesta c) del problema de práctica 6.12, p. 233, dice v1 = −36e⁻²ᵗ, v2 = −7.2e⁻²ᵗ y v = −28.8e⁻²ᵗ V; debe decir v1 = −7.2e⁻²ᵗ, v2 = −28.8e⁻²ᵗ y v = −36e⁻²ᵗ V, porque en la figura 6.34 v1 es la tensión del paralelo de 3 y 6 H y v2 la del inductor de 8 H: los valores están bien, pero permutados.
+:::
+
+# 6.6 Aplicaciones
+
+::: {.notes}
+Después de los elementos, sus usos.
+El libro presenta tres circuitos con capacitores y amplificadores operacionales: el integrador, el diferenciador y la computadora analógica.
+Agregamos el integrador de una bobina de Rogowski, que se usa para medir corrientes de falla.
+:::
+
+## Para qué sirven
+
+- **Guardan energía**: entregan por un rato una corriente o una tensión grande.
+- **Se oponen a los cambios bruscos**: suavizan tensiones y apagan chispas.
+- **Dependen de la frecuencia**: base de los filtros y de los capítulos 9 a 14.
+- Capacitores en circuitos integrados; inductores, sólo discretos.
+
+::: {.ref}
+Sección 6.6, p. 233.
+:::
+
+::: {.notes}
+Los capacitores se fabrican sin problema dentro de un circuito integrado; los inductores de valor apreciable no, porque son grandes, pesados y caros.
+Por eso la electrónica de señal prefiere los capacitores, y los inductores quedan para donde no tienen reemplazo: relés, motores, transformadores, fuentes de alimentación y reactores de la red.
+Tres propiedades explican casi todos sus usos.
+Al guardar energía pueden entregarla de golpe, como en el flash de una cámara o el capacitor de arranque de un motor.
+Al oponerse a los cambios bruscos suavizan tensiones pulsantes y apagan chispas, como el diodo del contactor.
+Y al depender de la frecuencia dejan pasar unas señales y frenan otras.
+En cd interesan las dos primeras; la tercera es la que importa en ca, a partir del capítulo 9.
+:::
+
+## Integrador
+
+:::: {.columns}
+::: {.column width="40%"}
+![](img/cap06/fig-6-35b.png){fig-alt="Integrador de la figura 6.35b: el resistor de entrada R lleva la corriente iR al nodo a, la entrada inversora, y el capacitor C, conectado entre el nodo a y la salida, lleva la corriente iC; la entrada no inversora está a tierra." width="100%"}
+:::
+::: {.column width="60%"}
+- El inversor con $C$ en lugar de $R_f$; el nodo $a$ es tierra virtual.
+
+$$
+i_R = i_C
+\;\Rightarrow\;
+\frac{v_i}{R} = -C\,\frac{dv_o}{dt}
+$$
+
+$$
+v_o(t) = -\frac{1}{RC}\int_0^t v_i(\tau)\,d\tau + v_o(0)
+$$
+
+- $RC$ fija la escala: con $1\,\text{s}$, 1 V de entrada da $-1\,\text{V/s}$.
+:::
+::::
+
+::: {.ref}
+Sección 6.6.1, ecuaciones (6.32) a (6.35), figura 6.35, pp. 234–235.
+:::
+
+::: {.notes}
+El integrador es el amplificador inversor del capítulo 5 con un capacitor en el lugar del resistor de retroalimentación.
+Como el nodo a está a tierra virtual, la corriente de entrada es la tensión de entrada sobre R, y la tensión del capacitor, medida del nodo a hacia la salida, es menos la tensión de salida.
+No entra corriente al amplificador, así que toda la corriente del resistor pasa por el capacitor.
+Integrando entre 0 y t queda la salida como una integral de la entrada con el signo cambiado, más la salida inicial.
+Con el capacitor descargado al empezar, la salida inicial es cero y queda la ecuación (6.35).
+El producto RC tiene unidades de tiempo y fija la escala de la integración.
+Si se necesita el signo positivo, se agrega un inversor a la salida.
+:::
+
+## Integrador sumador y deriva
+
+$$
+v_o = -\frac{1}{C}\int_0^t \left(\frac{v_1}{R_1} + \frac{v_2}{R_2} + \cdots\right)d\tau
+$$
+
+- Ej. 6.13: $v_o = -0.833\,\text{sen}\,2t - 1.25t^2\,\text{mV}$.
+- Una tensión continua en la entrada se integra sin límite: **saturación**.
+- Remedio: $R_f$ grande en paralelo con $C$, y descargar $C$ antes de empezar.
+
+::: {.ref}
+Sección 6.6.1, ejemplo 6.13, figura 6.36, p. 235.
+:::
+
+::: {.notes}
+Con varias entradas, cada una con su resistor, las corrientes se suman en la tierra virtual y el circuito integra la suma ponderada: es el integrador sumador.
+En el ejemplo 6.13 del libro las entradas son 10 coseno de 2t milivolts por 3 MΩ y 0.5 t milivolts por 100 kΩ, con 2 µF; los factores son un sexto y 5 por segundo, y la salida tiene un término senoidal y uno parabólico.
+El integrador real tiene un problema serio.
+Cualquier tensión continua en la entrada, aunque sean los pocos milivolts de desplazamiento del propio amplificador, se integra sin límite y la salida termina saturada.
+Por eso se pone un resistor grande en paralelo con el capacitor: en cd el circuito pasa a ser un inversor de ganancia finita, mientras que a las frecuencias de trabajo el capacitor domina y el circuito sigue integrando.
+Además se descarga el capacitor con un interruptor antes de empezar.
+:::
+
+## Ejemplo resuelto 7 (original): bobina de Rogowski
+
+- Bobina sin hierro: $v = M\,di/dt$, con $M = 1\,\mu\text{H}$; no se satura.
+- Corriente de 1 kA eficaces, 50 Hz: $I_m = 1414\,\text{A}$.
+- Integrador con $R = 40\,\text{k}\Omega$, $C = 100\,\text{nF}$: $RC = 4\,\text{ms}$.
+
+$$
+v_o(t) = -\frac{1}{RC}\int_0^t M\,\frac{di}{d\tau}\,d\tau = -\frac{M}{RC}\,i(t)
+$$
+
+- a\) Escala de $0.25\,\text{V/kA}$: 0.354 V nominal, 10 V con 40 kA de pico.
+
+::: {.ref}
+Aplica la sección 6.6.1, ecuación (6.35).
+:::
+
+::: {.notes}
+Es un ejemplo propio.
+Una bobina de Rogowski rodea al conductor y entrega una tensión proporcional a la derivada de su corriente; la constante es una inductancia mutua, tema del capítulo 13.
+Como no tiene hierro no se satura, y por eso sirve para medir corrientes de falla; a cambio necesita un integrador.
+A corriente nominal la bobina entrega 0.444 V de pico.
+El integrador deshace la derivada: como la corriente inicial es cero, la salida es la corriente multiplicada por M sobre RC, con el signo cambiado.
+Ese factor vale 0.25 mV por ampere, así que la salida tiene 0.354 V de pico a corriente nominal y 10 V con una falla de 40 kA de pico, dentro del rango de un amplificador alimentado con más y menos 15 V.
+La cadena reproduce cualquier forma de corriente, incluida la componente de cd de una falla.
+:::
+
+## Ejemplo resuelto 7: deriva y resistor $R_f$
+
+- b\) Desplazamiento de 1 mV: 25 nA constantes por $R$ cargan a $C$.
+
+$$
+\frac{dv_o}{dt} = \frac{1\,\text{mV}}{RC} = 0.25\,\text{V/s}
+\;\Rightarrow\;
+12\,\text{V en unos } 48\,\text{s}
+$$
+
+- c\) Con $R_f = 10\,\text{M}\Omega$: en cd, $1\,\text{mV} \cdot (1 + R_f/R) = 0.251\,\text{V}$ fijos.
+- A 50 Hz, $\omega R_f C = 314$: amplitud a 5 ppm de la ideal, desfase de 0.18°.
+
+::: {.ref}
+Aplica la sección 6.6.1.
+:::
+
+::: {.notes}
+El desplazamiento del amplificador equivale a una fuente de 1 mV en serie con la entrada no inversora.
+La entrada inversora queda a 1 mV, y por el resistor de entrada circula una corriente constante de 25 nA que va a parar al capacitor.
+La salida sube a un cuarto de volt por segundo y llega a la saturación en menos de un minuto, aunque no circule corriente por el conductor: un integrador ideal no sirve para medir en forma permanente.
+Con el resistor de 10 MΩ en paralelo, en cd el capacitor se abre y queda un amplificador no inversor para el desplazamiento: la salida se estaciona en 0.251 V, un error fijo en lugar de una rampa.
+A 50 Hz el capacitor conduce 314 veces más que ese resistor, que casi no se nota.
+Una solución numérica en Python y una simulación en ngspice dan los mismos 0.3535 V de pico en régimen.
+:::
+
+## Diferenciador
+
+:::: {.columns}
+::: {.column width="40%"}
+![](img/cap06/fig-6-37.png){fig-alt="Diferenciador: la señal vi entra por un capacitor C hasta el nodo a, la entrada inversora; un resistor R va del nodo a a la salida; la entrada no inversora está a tierra." width="100%"}
+:::
+::: {.column width="60%"}
+$$
+i_R = i_C
+\;\Rightarrow\;
+v_o = -RC\,\frac{dv_i}{dt}
+$$
+
+- $C$ a la entrada y $R$ en la retroalimentación.
+- Ej. 6.14: $RC = 1\,\text{ms}$; triangular de $\pm 2000\,\text{V/s}$ da cuadrada de $\mp 2\,\text{V}$.
+:::
+::::
+
+::: {.ref}
+Sección 6.6.2, ecuaciones (6.36) y (6.37), figura 6.37, ejemplo 6.14, pp. 235–236.
+:::
+
+::: {.notes}
+El diferenciador hace el cambio simétrico: el capacitor va a la entrada del inversor y el resistor queda en la retroalimentación.
+Con el nodo a a tierra virtual, por el capacitor entra C por la derivada de la entrada, y esa corriente sale por el resistor hacia la salida.
+Igualando, la salida es menos RC por la derivada de la entrada.
+En el ejemplo 6.14 del libro, con 5 kΩ y 0.2 µF, la entrada es triangular: sube de 0 a 4 V en 2 ms y baja en otros 2 ms.
+La salida es una onda cuadrada de menos 2 V mientras la entrada sube y más 2 V mientras baja, como en el ejemplo 6.4 del capacitor solo.
+Errata del libro: la figura 6.38b), p. 236, rotula el eje vertical vo (V); debe decir vi (V), porque es la forma de onda de la entrada del ejemplo 6.14, y la salida es la de la figura 6.39.
+:::
+
+## El diferenciador amplifica el ruido
+
+$$
+\frac{d}{dt}\,A\,\text{sen}\,\omega t = \omega A\cos\omega t
+$$
+
+- La salida de cada componente crece en proporción a su frecuencia.
+- $RC = 1\,\text{ms}$, 1 V a 50 Hz con 10 mV a 5 kHz:
+- diferenciador: 0.314 V de señal y 0.314 V de ruido (100 %);
+- integrador: 3.18 V de señal y 0.32 mV de ruido (0.01 %).
+
+::: {.ref}
+Sección 6.6.2, p. 236.
+:::
+
+::: {.notes}
+El libro advierte que el diferenciador casi no se usa porque es inestable y amplifica el ruido; la cuenta muestra por qué.
+Derivar un seno de amplitud A da un coseno de amplitud omega por A: cada componente de la entrada sale multiplicada por su propia frecuencia.
+Tomemos una señal de 1 V a 50 Hz con un 1 % de ruido a 5 kHz.
+El diferenciador con RC de 1 ms entrega 0.314 V de señal y otros 0.314 V de ruido: el ruido pasó del 1 % al 100 %.
+El integrador hace lo contrario, divide por la frecuencia: con la misma entrada y el mismo RC, la señal sale con 3.18 V y el ruido con 0.32 mV, un 0.01 %.
+Ésa es la razón de que la computadora analógica que viene use sólo integradores y nunca diferenciadores.
+:::
+
+## Computadora analógica
+
+$$
+a\,\frac{d^2x}{dt^2} + b\,\frac{dx}{dt} + c\,x = f(t)
+\;\Rightarrow\;
+\frac{d^2x}{dt^2} = \frac{f(t)}{a} - \frac{b}{a}\,\frac{dx}{dt} - \frac{c}{a}\,x
+$$
+
+1. Despejar la derivada de mayor orden.
+2. Integrarla dos veces para obtener $dx/dt$ y $x$; corregir signos con inversores.
+3. Realimentar $x$, $dx/dt$ y $f(t)$ con sus pesos al primer integrador.
+4. Cargar los capacitores con las condiciones iniciales.
+
+::: {.ref}
+Sección 6.6.3, ecuaciones (6.38) y (6.39), p. 237.
+:::
+
+::: {.notes}
+La idea es armar un circuito cuyas tensiones obedezcan la misma ecuación diferencial que se quiere resolver: las tensiones de los nodos son la solución y sus derivadas.
+Los bloques son integradores, con o sin suma, sumadores e inversores.
+Se despeja la derivada de mayor orden y se supone que está disponible en algún nodo; integrándola dos veces se obtienen la derivada primera y la función.
+Cada integrador cambia el signo, y los inversores lo corrigen donde haga falta.
+Después se cierra el lazo llevando esas tensiones, con los pesos de la ecuación, a la entrada del primer integrador.
+Las condiciones iniciales se cargan en los capacitores antes de arrancar.
+R y C se eligen pensando en la amplitud de cada variable, para que ninguna salida se acerque a la alimentación; si hace falta, las variables se escalan.
+En potencia tuvo un pariente, el analizador de redes, un modelo a escala de la red hecho con R, L y C.
+:::
+
+## Ejemplo resuelto 8 (ejemplo 6.15 del libro)
+
+![](img/cap06/fig-6-40c.png){fig-alt="Figura 6.40c: integrador sumador con entradas de 1 MΩ desde la fuente senoidal y desde vo, y de 0.5 MΩ desde dvo/dt, capacitor de 1 µF y batería de 1 V con interruptor; su salida dvo/dt pasa por 1 MΩ a un integrador de 1 µF con batería de 4 V, y luego por un inversor de 1 MΩ y 1 MΩ que entrega vo, realimentada a la entrada del primero."}
+
+- $v_o'' + 2v_o' + v_o = 10\,\text{sen}\,4t$, con $v_o(0) = -4\,\text{V}$ y $v_o'(0) = 1\,\text{V/s}$.
+- Sumador → $v_o'$; integrador → $-v_o$; inversor → $v_o$. La fuente vale $-10\,\text{sen}\,4t$.
+
+::: {.ref}
+Sección 6.6.3, ejemplo 6.15, figura 6.40, pp. 237–240.
+:::
+
+::: {.notes}
+Se pide un circuito que resuelva una ecuación de segundo orden con forzante 10 seno de 4t y condiciones iniciales de menos 4 V y 1 V por segundo.
+Despejando, la derivada segunda es el forzante menos dos veces la derivada menos la función.
+El primer integrador es sumador: recibe menos 10 seno de 4t y v sub o por 1 MΩ, y la derivada por 0.5 MΩ, con 1 µF, y entrega la derivada.
+El segundo entrega menos v sub o, y un inversor la devuelve con el signo correcto para realimentarla.
+Cada condición inicial se carga con una batería que se desconecta en t igual a cero.
+Errata del libro: la figura 6.40c), p. 239, dice «10 sen (4t)» con el + arriba; debe decir −10 sen 4t, como en la figura 6.40a), porque con la otra polaridad el circuito resuelve la ecuación con el forzante cambiado de signo (en t = 1 s daría −4.12 V en lugar de −1.03 V).
+Errata del libro: la figura 6.40c), p. 239, dice «1 V 1 µF» junto al capacitor del primer integrador; debe decir sólo 1 µF, porque el 1 V es la batería de arriba.
+:::
+
+## Ejemplo resuelto 8: verificación
+
+$$
+v_o(t) = (-3.723 - 0.647\,t)\,e^{-t} - 0.519\,\text{sen}\,4t - 0.277\cos 4t\ \text{V}
+$$
+
+| $t$ (s) | 0.5 | 1 | 2 | 5 |
+|:--|:--|:--|:--|:--|
+| Solución exacta (V) | −2.811 | −1.034 | −1.152 | −0.634 |
+| ngspice (V) | −2.8112 | −1.0340 | −1.1522 | −0.6337 |
+
+: {tbl-colwidths="[32,17,17,17,17]"}
+
+- Régimen: amplitud $10/17 = 0.588\,\text{V}$; ninguna salida pasa de 4.2 V.
+
+::: {.ref}
+Aplica la sección 6.6.3 al ejemplo 6.15.
+:::
+
+::: {.notes}
+El libro valida el circuito recorriéndolo de la salida hacia la entrada; es un buen hábito, pero no detecta un error de signo en una fuente.
+Aquí resolvemos la ecuación en forma exacta.
+La ecuación característica tiene una raíz doble en menos 1, así que la parte transitoria es una recta por e a la menos t.
+La solución particular tiene coeficientes menos 150 y menos 80 sobre 289.
+Con las condiciones iniciales queda la expresión de arriba, que coincide en cuatro instantes con una simulación en ngspice del circuito, con la fuente de la parte a).
+El transitorio se extingue en unos 5 a 10 s y queda una oscilación de 0.588 V.
+Las salidas de los tres amplificadores, la derivada, menos v sub o y v sub o, no pasan de 4.2 V; la derivada segunda llega a 10.5 V, pero no es la tensión de ningún nodo.
+Errata del libro: la solución del ejemplo 6.15, p. 238, dice «integrando dvo(0)/dt» y (6.15.3) termina en «+ v(0)»; debe decir dvo/dt y vo(0), porque se integra la derivada en cada instante y la constante es la condición inicial de la salida.
+:::
+
+# 6.7 Resumen
+
+::: {.notes}
+Repasamos lo esencial del capítulo en dos diapositivas y cerramos con los problemas recomendados por sección, para practicar antes del capítulo 7, donde estos elementos se combinan con resistores.
+:::
+
+## Resumen (1 de 2)
+
+- $i = C\,dv/dt$, $v = L\,di/dt$: derivadas, y por eso memoria.
+- Energía: $\tfrac{1}{2}Cv^2$ y $\tfrac{1}{2}Li^2$; el ideal no disipa.
+- No saltan $v_C$ ni $i_L$: son las variables de estado.
+- En cd, el capacitor se abre y el inductor se cortocircuita.
+- En ca toman y devuelven energía: potencia media nula, potencia reactiva.
+
+::: {.ref}
+Sección 6.7, puntos 1, 2, 4, 5 y 7, pp. 240–241.
+:::
+
+::: {.notes}
+El capacitor y el inductor relacionan una variable con la derivada de la otra; por eso tienen memoria, y su análisis exige condiciones iniciales.
+Guardan energía, un medio de C v al cuadrado y un medio de L i al cuadrado, y los ideales no la disipan.
+La tensión del capacitor y la corriente del inductor no pueden saltar; su valor resume la historia del circuito, y son las variables que fijan las condiciones iniciales después de una maniobra.
+En cd el capacitor es un circuito abierto y el inductor un cortocircuito, y la energía guardada se calcula con el circuito resistivo que queda.
+En régimen periódico los elementos ideales toman y devuelven energía, con potencia media nula: de ahí nace la potencia reactiva, como vimos con la unidad del banco a 50 Hz.
+:::
+
+## Resumen (2 de 2)
+
+- Capacitores: como conductancias. Inductores: como resistores.
+- Serie de $C$: tensión inversa a $C$. Paralelo de $L$: cambios inversos a $L$.
+- Cortar la corriente de un inductor: $L\,\Delta i/\Delta t$; darle un camino.
+- Integrador: $v_o = -\frac{1}{RC}\int v_i\,dt$; necesita $R_f$ para no saturarse.
+- Diferenciador: $v_o = -RC\,dv_i/dt$; amplifica el ruido.
+
+::: {.ref}
+Sección 6.7, puntos 3, 6 y 8, p. 241.
+:::
+
+::: {.notes}
+Los capacitores se combinan como las conductancias y los inductores como los resistores.
+En capacitores en serie la tensión se reparte en proporción inversa a la capacitancia, al revés que en los resistores, y eso explica la protección de desbalance de los bancos.
+En inductores en paralelo los cambios de corriente se reparten en proporción inversa a la inductancia, como en las líneas en paralelo de una red.
+Cortar de golpe la corriente de un inductor produce una sobretensión que puede ser enorme; hay que darle un camino, sea un diodo, un arco o un descargador.
+El integrador con amplificador operacional necesita un resistor en paralelo para no derivar a saturación, y el diferenciador amplifica el ruido en proporción a la frecuencia.
+Con integradores se arma una computadora analógica que resuelve ecuaciones diferenciales.
+:::
+
+## Para practicar
+
+| Sección | Para empezar | Todos |
+|:----------------------------------------|:-------------------------|:-------------|
+| 6.2 Capacitores | 6.1, 6.5, 6.9, 6.13 | 6.1 a 6.13 |
+| 6.3 Capacitores en serie y en paralelo | 6.14, 6.25, 6.26, 6.32 | 6.14 a 6.33 |
+| 6.4 Inductores | 6.34, 6.39, 6.42, 6.46 | 6.34 a 6.48 |
+| 6.5 Inductores en serie y en paralelo | 6.50, 6.53, 6.59, 6.62 | 6.49 a 6.66 |
+| 6.6 Aplicaciones | 6.67, 6.68, 6.74, 6.78 | 6.67 a 6.82 |
+| Mayor extensión | 6.83, 6.86 | 6.83 a 6.86 |
+
+::: {.ref}
+Preguntas de repaso, pp. 241–242; problemas, pp. 242–252.
+:::
+
+::: {.notes}
+La columna del medio propone un recorrido corto que cubre cada tema; la de la derecha da los rangos completos.
+El 6.25 pide demostrar el reparto de tensión entre capacitores en serie, y el 6.59, su versión para inductores.
+El 6.83 es el diseño de un banco serie-paralelo con unidades de tensión limitada, de la familia del banco de 33 kV.
+El 6.68 pide el tiempo de saturación de un integrador con entrada constante, como la deriva del integrador de Rogowski.
+Los problemas de computadora analógica, del 6.78 al 6.81, se pueden verificar simulando el circuito en ngspice.
+Los problemas con asterisco, 6.28, 6.44, 6.57 y 6.77, son los más difíciles.
+Este capítulo todavía no tiene página de ejercicios resueltos; los ocho ejemplos del mazo están desarrollados con más detalle en los apuntes.
+:::

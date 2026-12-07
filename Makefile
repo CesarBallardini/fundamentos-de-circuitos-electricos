@@ -1,0 +1,88 @@
+.DEFAULT_GOAL := help
+
+PDF ?= fundamentos-de-circuitos-electricos-3ed-sadiku.pdf
+PDF_UNICODE := book/work/sadiku-unicode.pdf
+NGSPICE_IMAGE ?= fundamentos/ngspice-cli
+QUARTO_IMAGE ?= fundamentos/quarto
+PLAYWRIGHT_IMAGE ?= fundamentos/playwright
+# Rutas para los contenedores: en Windows (Git Bash) Docker necesita la forma C:/...
+HOST_DIR := $(shell cygpath -m "$(CURDIR)" 2>/dev/null || echo "$(CURDIR)")
+DOCKER_RUN := MSYS_NO_PATHCONV=1 docker run --rm
+
+.PHONY: help install lint format test docs docs-serve precommit book-unicode book-extract book-check \
+        ngspice-image wasm clean quarto-image playwright-image slides slides-serve slides-pptx slides-check
+
+help: ## Muestra la lista de objetivos
+	@grep -E '^[a-zA-Z0-9_-]+:.*## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*## "}; {printf "\033[36m%-16s\033[0m %s\n", $$1, $$2}'
+
+install: ## Sincroniza el entorno desde el lockfile e instala los hooks de git
+	uv sync --all-groups --frozen
+	uv run --frozen python -m pre_commit install
+
+lint: ## Verifica formato y reglas de estilo sin modificar archivos
+	uv run --frozen ruff check .
+	uv run --frozen ruff format --check .
+
+format: ## Corrige formato y reglas de estilo
+	uv run --frozen ruff format .
+	uv run --frozen ruff check --fix .
+
+test: ngspice-image ## Corre las pruebas: herramientas y ejercicios (Python, Octave y ngspice)
+	uv run --frozen pytest
+	@find docs tools tests -name __pycache__ -prune -exec rm -rf {} +
+
+docs: ## Construye el sitio (--strict: toda advertencia es un error)
+	@find docs -name __pycache__ -prune -exec rm -rf {} +
+	uv run --frozen mkdocs build --strict
+
+docs-serve: ## Sirve el sitio con recarga en vivo en http://127.0.0.1:8000/
+	@find docs -name __pycache__ -prune -exec rm -rf {} +
+	uv run --frozen mkdocs serve
+
+precommit: ## Corre todos los hooks de pre-commit sobre todos los archivos
+	uv run --frozen python -m pre_commit run --all-files
+
+book-unicode: $(PDF_UNICODE) ## Agrega mapas /ToUnicode a las fuentes matemáticas del PDF
+
+$(PDF_UNICODE): $(PDF) tools/fix_pdf_unicode.py
+	@mkdir -p $(@D)
+	uv run --frozen python -I tools/fix_pdf_unicode.py $(PDF) $@
+
+book-extract: $(PDF_UNICODE) ## Etapa 1: páginas, texto y figuras por capítulo (KEYS="cap03 cap10" limita las claves)
+	uv run --frozen python -I tools/extract_pages.py $(PDF_UNICODE) book/work docs/libro $(KEYS)
+
+book-check: ## Verifica fórmulas KaTeX e imágenes del libro, los ejercicios y las diapositivas
+	tools/check_markdown.sh $$(find docs/libro docs/exercises docs/apuntes -name '*.md' 2>/dev/null | sort) $$(find slides -maxdepth 1 -name '*.qmd' | sort)
+
+ngspice-image: ## Construye la imagen de ngspice de línea de comandos que usan las pruebas
+	@docker image inspect $(NGSPICE_IMAGE) >/dev/null 2>&1 || docker build -t $(NGSPICE_IMAGE) tools/ngspice-cli
+
+wasm: ## Compila ngspice a WebAssembly (Docker) y copia ngspice.js y ngspice.wasm a docs/assets/js/ngspice/
+	wasm-build/build.sh
+
+quarto-image: ## Construye la imagen de Quarto (con navegador para los diagramas del .pptx)
+	@docker image inspect $(QUARTO_IMAGE) >/dev/null 2>&1 || docker build -t $(QUARTO_IMAGE) tools/quarto
+
+playwright-image: ## Construye la imagen de Playwright (Linux) que verifica las diapositivas
+	@docker image inspect $(PLAYWRIGHT_IMAGE) >/dev/null 2>&1 || docker build -t $(PLAYWRIGHT_IMAGE) tools/playwright
+
+slides: quarto-image ## Genera las diapositivas HTML (reveal.js) en slides/_site
+	$(DOCKER_RUN) -v "$(HOST_DIR)/slides:/slides" -w /slides $(QUARTO_IMAGE) quarto render
+
+slides-serve: quarto-image ## Sirve las diapositivas con recarga en vivo en http://127.0.0.1:4200/
+	$(DOCKER_RUN) -it -p 127.0.0.1:4200:4200 -v "$(HOST_DIR)/slides:/slides" -w /slides $(QUARTO_IMAGE) \
+	  quarto preview --host 0.0.0.0 --port 4200 --no-browser
+
+slides-pptx: quarto-image ## Genera un .pptx por capítulo en slides/_pptx (para LibreOffice Impress)
+	$(DOCKER_RUN) -v "$(HOST_DIR)/slides:/slides" -w /slides $(QUARTO_IMAGE) \
+	  sh -c 'for f in cap*.qmd ap*.qmd; do [ -e "$$f" ] || continue; quarto render "$$f" --to pptx --output-dir _pptx || exit 1; done'
+
+slides-check: playwright-image ## Verifica las diapositivas HTML en teléfono, tableta y portátil (capturas en slides/_capturas)
+	@mkdir -p slides/_capturas
+	$(DOCKER_RUN) --init --ipc=host -v "$(HOST_DIR)/slides/_site:/site:ro" \
+	  -v "$(HOST_DIR)/tools/check_slides.mjs:/opt/check/check_slides.mjs:ro" -v "$(HOST_DIR)/slides/_capturas:/out" \
+	  -w /opt/check $(PLAYWRIGHT_IMAGE) node check_slides.mjs /site /out
+
+clean: ## Borra el sitio construido, las diapositivas generadas y las cachés
+	rm -rf site/ .pytest_cache/ .ruff_cache/ .cache/ slides/_site/ slides/_pptx/ slides/_capturas/ slides/.quarto/
+	find docs tools tests -name __pycache__ -prune -exec rm -rf {} +

@@ -1,0 +1,30 @@
+name: build
+
+# Construcción estricta del sitio en cada PR y push a main: un enlace roto o una página fuera del nav fallan aquí.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup-python
+        with:
+          sync-args: "--group doc --frozen"
+
+      - name: Construir el sitio
+        run: uv run --frozen mkdocs build --strict -d ./site

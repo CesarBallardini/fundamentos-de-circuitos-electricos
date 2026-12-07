@@ -1,0 +1,23 @@
+Problema 8.72: llave de dos vias que pasa el capacitor de 100 uF de la rama de 10 V a la carga RL
+* La llave son dos interruptores controlados por tension: el contacto 1 se abre y el 2 se cierra en t = 1 ns.
+* El punto de operacion inicial de .tran da v = 10 V en el capacitor y corriente nula en el inductor.
+* Cada medida se llama <senal>_<k> y la prueba la compara con senales_8_72()[<senal>] en el instante at=.
+V1 s 0 10
+R4k s A 4k
+S1 A c ka 0 llave
+Vka ka 0 PWL(0 1 1n 0)
+S2 B c kb 0 llave
+Vkb kb 0 PWL(0 0 1n 1)
+C1 c 0 100u
+Vm B B2 0
+R2k B2 0 2k
+R1k B x 1k
+L1 x 0 100m
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.tran 10u 0.2 0 10u
+.meas tran i_1 find i(Vm) at=0.0005
+.meas tran i_2 find i(Vm) at=0.01
+.meas tran i_3 find i(Vm) at=0.05
+.meas tran i_4 find i(Vm) at=0.1
+.meas tran i_5 find i(Vm) at=0.199
+.end

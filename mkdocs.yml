@@ -1,0 +1,155 @@
+# =============================================================================================================
+# Configuración autónoma de demostración: simulador ngspice (WebAssembly) embebido en páginas de MkDocs.
+#
+# Qué fusionar en el mkdocs.yml del sitio destino (power-grid-topology-optimization-course):
+#
+#   1. markdown_extensions:
+#      - pymdownx.tabbed con alternate_style: true (no lo tiene);
+#      - en pymdownx.superfences.custom_fences, la entrada "spice" (junto a la de mermaid que ya tiene).
+#      Las demás extensiones usadas aquí (admonition, attr_list, md_in_html, tables, toc, pymdownx.details,
+#      pymdownx.highlight, pymdownx.arithmatex generic, pymdownx.snippets) ya están.
+#   2. theme.features: agregar content.tabs.link (pestañas sincronizadas entre bloques). content.code.copy
+#      ya está.
+#   3. extra_javascript: agregar la entrada en forma de objeto
+#        - path: assets/js/spice-embed.js
+#          type: module
+#      Para KaTeX en lugar de MathJax: reemplazar javascripts/mathjax.js y la URL de MathJax por las tres
+#      entradas de KaTeX de abajo (katex.min.js, auto-render.min.js, javascripts/katex.js) y agregar
+#      katex.min.css a extra_css.
+#   4. extra_css: agregar assets/stylesheets/spice-embed.css.
+#   5. Copiar los archivos: docs/assets/js/spice-embed.js, docs/assets/js/ngspice/ (ngspice.js, ngspice.wasm,
+#      spice-core.js, spice-worker.js, spice-client.js), docs/assets/stylesheets/spice-embed.css y, si se
+#      adopta KaTeX, docs/javascripts/katex.js.
+#
+# No hace falta navigation.instant: spice-embed.js funciona con document$ (si existe) y con cargas normales.
+# Las demás claves de este archivo (site_name, palette, nav, not_in_nav) son propias de esta demostración.
+# =============================================================================================================
+
+site_name: Fundamentos de circuitos eléctricos — simulador SPICE
+site_description: >-
+  Demostración de ngspice compilado a WebAssembly, ejecutado en el navegador dentro de páginas de
+  Material for MkDocs.
+site_author: Cesar Ballardini
+
+# Toda advertencia es un error.
+strict: true
+
+theme:
+  name: material
+  language: es
+  features:
+    - content.tabs.link
+    - content.code.copy
+    - navigation.top
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Cambiar a modo oscuro
+    - scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Cambiar a modo claro
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.snippets:
+      base_path:
+        - .
+      check_paths: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+        # ```spice queda como texto sin resaltar (<pre class="language-spice"><code>): Pygments tiene un
+        # lexer "spice", pero es de otro lenguaje de programación y no de netlists. spice-embed.js lo
+        # reemplaza por el widget.
+        - name: spice
+          class: language-spice
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra_javascript:
+  # KaTeX con versión fija: subir las tres URL (y la del CSS) juntas.
+  - https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js
+  - https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js
+  - javascripts/katex.js
+  - path: assets/js/spice-embed.js
+    type: module
+
+extra_css:
+  - https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css
+  - assets/stylesheets/spice-embed.css
+
+# docs/libro/ contiene el libro convertido (capítulos capNN-*.md e img/). Sus páginas pueden quedar fuera de
+# la navegación sin que el build falle; para listarlas, agregar sus entradas debajo de index.md en nav.
+# El arnés de pruebas de los ejercicios no se publica: sólo las soluciones (.py, .m, .cir).
+exclude_docs: |
+  conftest.py
+  test_*.py
+  _tmp_*
+
+not_in_nav: |
+  /libro/
+
+nav:
+  - Inicio: index.md
+  - Apuntes:
+      - "Capítulo 1: Conceptos básicos": apuntes/cap01-conceptos-basicos.md
+      - "Capítulo 2: Leyes básicas": apuntes/cap02-leyes-basicas.md
+      - "Capítulo 3: Métodos de análisis": apuntes/cap03-metodos-de-analisis.md
+      - "Capítulo 4: Teoremas de circuitos": apuntes/cap04-teoremas-de-circuitos.md
+      - "Capítulo 5: Amplificadores operacionales": apuntes/cap05-amplificadores-operacionales.md
+      - "Capítulo 6: Capacitores e inductores": apuntes/cap06-capacitores-e-inductores.md
+      - "Capítulo 7: Circuitos de primer orden": apuntes/cap07-circuitos-de-primer-orden.md
+      - "Capítulo 8: Circuitos de segundo orden": apuntes/cap08-circuitos-de-segundo-orden.md
+      - "Capítulo 9: Senoides y fasores": apuntes/cap09-senoides-y-fasores.md
+      - "Capítulo 10: Análisis senoidal en estado estable": apuntes/cap10-analisis-senoidal-en-estado-estable.md
+      - "Capítulo 11: Análisis de potencia de ca": apuntes/cap11-analisis-de-potencia-de-ca.md
+      - "Capítulo 12: Circuitos trifásicos": apuntes/cap12-circuitos-trifasicos.md
+      - "Capítulo 13: Circuitos magnéticamente acoplados": apuntes/cap13-circuitos-magneticamente-acoplados.md
+      - "Capítulo 14: Respuestas en frecuencia": apuntes/cap14-respuestas-en-frecuencia.md
+      - "Capítulo 15: Introducción a la transformada de Laplace": apuntes/cap15-introduccion-a-la-transformada-de-laplace.md
+      - "Capítulo 16: Aplicaciones de la transformada de Laplace": apuntes/cap16-aplicaciones-de-la-transformada-de-laplace.md
+      - "Capítulo 17: Las series de Fourier": apuntes/cap17-las-series-de-fourier.md
+      - "Capítulo 18: Transformada de Fourier": apuntes/cap18-transformada-de-fourier.md
+      - "Capítulo 19: Redes de dos puertos": apuntes/cap19-redes-de-dos-puertos.md
+      - "Apéndice A: Ecuaciones simultáneas e inversión de matrices": apuntes/apA-ecuaciones-simultaneas-e-inversion-de-matrices.md
+      - "Apéndice B: Números complejos": apuntes/apB-numeros-complejos.md
+  - Respuestas:
+      - "Capítulo 1: Conceptos básicos": respuestas/cap01-conceptos-basicos.md
+      - "Capítulo 2: Leyes básicas": respuestas/cap02-leyes-basicas.md
+      - "Capítulo 3: Métodos de análisis": respuestas/cap03-metodos-de-analisis.md
+      - "Capítulo 4: Teoremas de circuitos": respuestas/cap04-teoremas-de-circuitos.md
+      - "Capítulo 5: Amplificadores operacionales": respuestas/cap05-amplificadores-operacionales.md
+      - "Capítulo 6: Capacitores e inductores": respuestas/cap06-capacitores-e-inductores.md
+      - "Capítulo 7: Circuitos de primer orden": respuestas/cap07-circuitos-de-primer-orden.md
+      - "Capítulo 8: Circuitos de segundo orden": respuestas/cap08-circuitos-de-segundo-orden.md
+      - "Capítulo 9: Senoides y fasores": respuestas/cap09-senoides-y-fasores.md
+      - "Capítulo 10: Análisis senoidal en estado estable": respuestas/cap10-analisis-senoidal-en-estado-estable.md
+      - "Capítulo 11: Análisis de potencia de ca": respuestas/cap11-analisis-de-potencia-de-ca.md
+      - "Capítulo 12: Circuitos trifásicos": respuestas/cap12-circuitos-trifasicos.md
+      - "Capítulo 13: Circuitos magnéticamente acoplados": respuestas/cap13-circuitos-magneticamente-acoplados.md
+      - "Capítulo 14: Respuestas en frecuencia": respuestas/cap14-respuestas-en-frecuencia.md
+      - "Capítulo 15: Introducción a la transformada de Laplace": respuestas/cap15-introduccion-a-la-transformada-de-laplace.md
+      - "Capítulo 16: Aplicaciones de la transformada de Laplace": respuestas/cap16-aplicaciones-de-la-transformada-de-laplace.md
+      - "Capítulo 17: Las series de Fourier": respuestas/cap17-las-series-de-fourier.md
+      - "Capítulo 18: Transformada de Fourier": respuestas/cap18-transformada-de-fourier.md
+      - "Capítulo 19: Redes de dos puertos": respuestas/cap19-redes-de-dos-puertos.md
+  - Ejercicios resueltos:
+      - "Capítulo 1: Conceptos básicos": exercises/sadiku-cap01.md
+      - "Capítulo 2: Leyes básicas": exercises/sadiku-cap02.md
+      - "Capítulo 3: Métodos de análisis": exercises/sadiku-cap03.md
+      - "Capítulo 10: Análisis senoidal en estado estable": exercises/sadiku-cap10.md

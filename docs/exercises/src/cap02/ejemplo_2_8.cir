@@ -1,0 +1,10 @@
+Ejemplo 2.8 - ley de Ohm y leyes de Kirchhoff (figura 2.27)
+* Vi2 y Vi3 (0 V) miden i2 e i3, las corrientes que bajan por 3 y 6 ohm.
+V1 s 0 DC 30
+R1 s a 8
+R2 a n2 3
+Vi2 n2 0 DC 0
+R3 a n3 6
+Vi3 n3 0 DC 0
+.op
+.end

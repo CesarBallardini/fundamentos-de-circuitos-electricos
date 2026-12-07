@@ -1,0 +1,15 @@
+/*-- scss:defaults --*/
+$presentation-font-size-root: 32px;
+$presentation-h2-font-size: 1.4em;
+$link-color: #1565c0;
+
+/*-- scss:rules --*/
+.reveal .ref {
+  font-size: 0.6em;
+  color: #666;
+}
+.reveal figure img,
+.reveal p img {
+  max-height: 55vh;
+  object-fit: contain;
+}

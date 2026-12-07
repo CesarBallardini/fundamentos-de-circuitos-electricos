@@ -1,0 +1,44 @@
+# Proyecto Quarto de las diapositivas: un archivo capNN-<tema>.qmd por capítulo (y apX-<tema>.qmd por apéndice).
+# make slides       -> HTML reveal.js en slides/_site (portátil, tableta y teléfono)
+# make slides-pptx  -> .pptx para LibreOffice Impress, con las notas del presentador
+project:
+  type: default
+  output-dir: _site
+  render:
+    - "cap*.qmd"
+    - "ap*.qmd"
+    - "index.qmd"
+  resources:
+    - "img/"
+
+lang: es
+format:
+  revealjs:
+    # Diagramas dibujados al renderizar: en el navegador, Mermaid mide las etiquetas antes de que cargue la fuente
+    # y en tableta y teléfono el texto se sale de las cajas.
+    mermaid-format: png
+    theme: [default, estilo.scss]
+    # KaTeX con la misma versión fija que el sitio (mkdocs.yml): subirlas juntas.
+    html-math-method:
+      method: katex
+      url: https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/
+    slide-number: c/t
+    show-slide-number: all
+    hash: true
+    transition: none
+    width: 1280
+    height: 720
+    margin: 0.06
+    # Las figuras no se estiran para llenar la diapositiva: con el estiramiento, una figura sola desaparecía en la
+    # vista de desplazamiento del teléfono. El tamaño lo limita estilo.scss.
+    auto-stretch: false
+    # reveal.js pasa solo a la vista de desplazamiento en pantallas de menos de 435 px (teléfonos);
+    # activate: true la forzaría en todas.
+    scroll-view:
+      activate: false
+      layout: full
+    menu:
+      side: left
+    chalkboard: false
+    preview-links: false
+    footer: "Fundamentos de circuitos eléctricos"

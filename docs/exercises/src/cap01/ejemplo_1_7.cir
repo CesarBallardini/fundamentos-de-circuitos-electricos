@@ -1,0 +1,11 @@
+Ejemplo 1.7 - potencia de cada elemento (figura 1.15)
+* Los elementos 2 y 3 se modelan con resistores R = v/i: 12 V / 5 A y 8 V / 6 A.
+* VI (0 V) mide la corriente I que controla la fuente F1 = 0.2 I.
+V1 a 0 DC 20
+VI a a2 DC 0
+R2 a2 b 2.4
+R3 b 0 1.333333333333333
+* F1 empuja 0.2 I de tierra al nodo b
+F1 0 b VI 0.2
+.op
+.end

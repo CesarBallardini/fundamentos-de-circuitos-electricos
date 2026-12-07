@@ -1,0 +1,11 @@
+Ejemplo 1.10 - corriente por el resistor de 8 ohm (figura 1.20)
+* Vi (0 V) mide la corriente que baja por el resistor de 8 ohm.
+V5 a 0 DC 5
+R2 a 1 2
+R8 1 m 8
+Vi m 0 DC 0
+R4 1 b 4
+* Fuente de 3 V con su + abajo (tierra) y su - en el nodo b
+V3 0 b DC 3
+.op
+.end

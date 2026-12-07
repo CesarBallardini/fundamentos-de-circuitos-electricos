@@ -1,0 +1,19 @@
+name: Instalar uv
+description: Instala una versión fija del gestor de paquetes uv.
+
+# La versión de uv está fija y no flota: uv resuelve e instala desde uv.lock, así que una actualización sorpresa en
+# CI podría cambiar lo instalado sin ningún commit. Se sube a propósito, junto con la local (`uv --version`).
+
+inputs:
+  uv-version:
+    description: Versión de uv a instalar.
+    required: false
+    default: "0.13.7"
+
+runs:
+  using: composite
+  steps:
+    - name: Instalar uv
+      uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+      with:
+        version: ${{ inputs.uv-version }}

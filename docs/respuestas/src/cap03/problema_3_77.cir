@@ -1,0 +1,10 @@
+* Problema 3.77: figura 3.119
+I5 0 1 5
+R2 1 0 2
+R5 1 2 5
+R1 2 0 1
+I2 2 0 2
+* 2ix con ix = v1/2: fuente de corriente de V1 a V2 de 1 S por v1
+Gx 1 2 1 0 1
+.op
+.end

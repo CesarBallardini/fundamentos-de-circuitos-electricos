@@ -1,0 +1,16 @@
+Problema 5.77: amplificador de diferencia excitado por un puente (problema 5.48) con un modelo lineal del LM324
+* Puente: entrada l, vertices t (arriba) y b (abajo); modelo Ri = 2 Mohm, A = 1e5, Ro = 50 ohm.
+Vs l 0 5m
+R1 l t 10k
+R2 t 0 30k
+R3 l b 40k
+R4 b 0 60k
+R5 t n 20k
+R6 n o 80k
+R7 b p 20k
+R8 p 0 80k
+Ri p n 2meg
+Ea x 0 p n 1e5
+Ro x o 50
+.op
+.end

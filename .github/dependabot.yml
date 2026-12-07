@@ -1,0 +1,74 @@
+version: 2
+
+updates:
+  # Un PR semanal por ecosistema: los controles de CI corren una vez sobre todo el lote.
+  # cooldown retiene una versión 10 días antes de proponerla, para que una publicación rota o comprometida se
+  # retire antes de llegar aquí.
+  # commit-message da a cada PR de Dependabot un título de Conventional Commits ("build(deps): bump ...",
+  # "ci(deps): bump ..."). Sin esto Dependabot titula "Bump the all group ...", que validate_pr_title.yaml rechaza.
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build"
+      include: "scope"
+    groups:
+      all:
+        patterns:
+          - "*"
+    cooldown:
+      default-days: 10
+
+  - package-ecosystem: "npm"
+    directory: "/tools"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build"
+      include: "scope"
+    groups:
+      all:
+        patterns:
+          - "*"
+    cooldown:
+      default-days: 10
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    groups:
+      all:
+        patterns:
+          - "*"
+    cooldown:
+      default-days: 10
+
+  # Las acciones compuestas de .github/actions/ también fijan `uses:` por SHA: Dependabot no las encuentra sólo
+  # desde la carpeta de workflows.
+  - package-ecosystem: "github-actions"
+    directory: "/.github/actions/install-uv"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    cooldown:
+      default-days: 10
+
+  # Versiones de los hooks de pre-commit (este ecosistema no admite cooldown).
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build"
+      include: "scope"
+    groups:
+      all:
+        patterns:
+          - "*"
