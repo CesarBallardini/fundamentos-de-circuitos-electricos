@@ -1,21 +1,20 @@
 # Fundamentos de circuitos eléctricos
 
-Material de estudio previo al curso *Power Grid Topology Optimization*, sobre el libro de Alexander y Sadiku,
-*Fundamentos de circuitos eléctricos*, 3.ª edición en español. Cubre los capítulos 1 a 19 y los apéndices A y B.
+Este sitio ayuda a estudiar circuitos eléctricos con el libro de Alexander y Sadiku, *Fundamentos de circuitos
+eléctricos*, 3.ª edición en español. Acompaña la lectura de cada capítulo con un resumen, diapositivas para repasar,
+la solución de los problemas y ejemplos que se pueden simular. Cubre los capítulos 1 a 19 y los apéndices A y B, y
+sirve de preparación para el curso *Power Grid Topology Optimization*.
 
 ## Qué hay en este sitio
 
-- **[Apuntes](apuntes/cap01-conceptos-basicos.md)**: un resumen propio de cada capítulo y apéndice, con las
-  fórmulas, las figuras del libro y ejemplos resueltos, la mitad de ellos originales y orientados a redes de
-  potencia.
-- **[Diapositivas](https://cesarballardini.github.io/fundamentos-de-circuitos-electricos/diapositivas/)**: un mazo
-  por capítulo para teléfono, tableta y portátil, con notas del presentador (tecla <kbd>S</kbd>).
-- **[Respuestas](respuestas/cap01-conceptos-basicos.md)**: todos los problemas de fin de capítulo, pares e impares,
-  resueltos y verificados con pruebas en Python, muchas de ellas en ngspice.
-- **[Ejercicios resueltos](exercises/sadiku-cap01.md)**: los ejemplos de los capítulos 1, 2, 3 y 10 en SPICE,
-  Python y Octave, con el simulador en la página.
-- **[Simulador SPICE](simulador.md)**: ngspice compilado a WebAssembly, que corre en el navegador; cualquier bloque
-  `spice` de una página se puede editar y simular.
+| Sección | Para qué sirve |
+|:--|:--|
+| **[Apuntes](apuntes/cap01-conceptos-basicos.md)** | Un resumen de cada capítulo y apéndice para leer junto al libro: las ideas, las fórmulas y las figuras, con ejemplos resueltos, la mitad de ellos aplicados a redes de potencia. |
+| **[Diapositivas](https://cesarballardini.github.io/fundamentos-de-circuitos-electricos/diapositivas/)** | Un mazo por capítulo para repasar o exponer, en el teléfono, la tableta o la portátil, con notas del presentador (tecla <kbd>S</kbd>). |
+| **[Respuestas](respuestas/cap01-conceptos-basicos.md)** | La solución paso a paso de todos los problemas de fin de capítulo, pares e impares, verificada con pruebas en Python y muchas veces en ngspice. |
+| **[Ejercicios resueltos](exercises/sadiku-cap01.md)** | Ejemplos de los capítulos 1, 2, 3 y 10 resueltos en SPICE, Python y Octave; los circuitos se simulan en la misma página. |
+
+El [Simulador SPICE](simulador.md) muestra cómo editar y simular en el navegador cualquier circuito de las páginas.
 
 ## Convenciones
 
