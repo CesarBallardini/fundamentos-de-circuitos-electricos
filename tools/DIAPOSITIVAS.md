@@ -189,6 +189,9 @@ tools/check_markdown.sh slides/capNN-<tema>.qmd
 ```
 
 - El render no muestra advertencias, `check_slides.mjs` da `ok` en los tres tamaños y `check_markdown.sh` da `OK`.
+  En cada pull request, el job `diapositivas` del workflow `build` corre `make slides-check` sobre todos los mazos;
+  un mazo que falla no se publica. Si una verificación falla porque no se descargó algo externo (KaTeX del CDN),
+  `check_slides.mjs` la repite hasta tres veces antes de darla por fallida.
 - Mirar las capturas: ninguna diapositiva se desborda en el portátil o la tableta, las figuras se leen y en el
   teléfono nada queda cortado.
 - `check_slides.mjs` también verifica la extensión de las notas (20–60 palabras en títulos de sección, 60–200 en

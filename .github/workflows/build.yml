@@ -2,6 +2,7 @@ name: build
 
 # Construcción estricta del sitio en cada PR y push a main: un enlace roto o una página fuera del nav fallan aquí.
 # Las diapositivas se generan con la misma imagen de Quarto que `make slides` y van al sitio en diapositivas/.
+# El job diapositivas las revisa en un navegador en tres tamaños (make slides-check); un mazo que falla no se publica.
 # En un push a main, además, el sitio construido se publica en GitHub Pages.
 
 on:
@@ -43,15 +44,49 @@ jobs:
       - name: Agregar las diapositivas al sitio
         run: cp -r slides/_site site/diapositivas
 
+      - name: Guardar las diapositivas para su verificación
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: diapositivas
+          path: slides/_site
+          retention-days: 1
+
       - name: Subir el sitio para Pages
         if: github.event_name == 'push'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: ./site
 
+  diapositivas:
+    needs: build
+    runs-on: ubuntu-latest
+    # Medido: los 21 mazos en tres tamaños llevan unos 7.5 min en local, con la imagen de Playwright ya hecha.
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Traer las diapositivas generadas
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: diapositivas
+          path: slides/_site
+
+      - name: Verificar las diapositivas en teléfono, tableta y portátil
+        run: make slides-check
+
+      - name: Guardar las capturas si algo falló
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: capturas-diapositivas
+          path: slides/_capturas
+          retention-days: 7
+
   deploy:
     if: github.event_name == 'push'
-    needs: build
+    needs: [build, diapositivas]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
