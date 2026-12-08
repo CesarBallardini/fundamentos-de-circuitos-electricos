@@ -1,6 +1,6 @@
 # Fundamentos de circuitos eléctricos
 
-[![sitio](https://img.shields.io/website?url=https%3A%2F%2Fcesarballardini.github.io%2Ffundamentos-de-circuitos-electricos%2F&label=sitio&up_message=en%20l%C3%ADnea&down_message=ca%C3%ADdo)](https://cesarballardini.github.io/fundamentos-de-circuitos-electricos/)
+[![sitio](https://img.shields.io/github/deployments/CesarBallardini/fundamentos-de-circuitos-electricos/github-pages?label=sitio)](https://cesarballardini.github.io/fundamentos-de-circuitos-electricos/)
 [![build](https://github.com/CesarBallardini/fundamentos-de-circuitos-electricos/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/CesarBallardini/fundamentos-de-circuitos-electricos/actions/workflows/build.yml?query=branch%3Amain)
 [![test](https://github.com/CesarBallardini/fundamentos-de-circuitos-electricos/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/CesarBallardini/fundamentos-de-circuitos-electricos/actions/workflows/test.yml?query=branch%3Amain)
 [![check](https://github.com/CesarBallardini/fundamentos-de-circuitos-electricos/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/CesarBallardini/fundamentos-de-circuitos-electricos/actions/workflows/check.yml?query=branch%3Amain)
