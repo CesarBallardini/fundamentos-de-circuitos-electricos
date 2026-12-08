@@ -3,7 +3,7 @@ name = "fundamentos-de-circuitos-electricos"
 # Requerido por la tabla [project]: no se construye ni se distribuye nada. La versión real es la etiqueta de git
 # (commitizen, version_provider = "scm").
 version = "0.0.0"
-description = "Libro de estudio previo al curso Power Grid Topology Optimization: Alexander y Sadiku en Markdown, ejercicios en Python, Octave y SPICE, y ngspice en el navegador."
+description = "Material de estudio previo al curso Power Grid Topology Optimization sobre Alexander y Sadiku: apuntes, diapositivas, respuestas verificadas en Python y ngspice, y ngspice en el navegador."
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = []
