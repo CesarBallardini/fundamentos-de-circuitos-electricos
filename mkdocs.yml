@@ -22,13 +22,13 @@
 #      adopta KaTeX, docs/javascripts/katex.js.
 #
 # No hace falta navigation.instant: spice-embed.js funciona con document$ (si existe) y con cargas normales.
-# Las demás claves de este archivo (site_name, palette, nav, not_in_nav) son propias de esta demostración.
+# Las demás claves de este archivo (site_name, palette, nav, not_in_nav) son propias de este sitio.
 # =============================================================================================================
 
-site_name: Fundamentos de circuitos eléctricos — simulador SPICE
+site_name: Fundamentos de circuitos eléctricos
 site_description: >-
-  Demostración de ngspice compilado a WebAssembly, ejecutado en el navegador dentro de páginas de
-  Material for MkDocs.
+  Apuntes, diapositivas y respuestas verificadas de Alexander y Sadiku, Fundamentos de circuitos eléctricos,
+  con ngspice en el navegador.
 site_author: Cesar Ballardini
 
 # Toda advertencia es un error.
@@ -155,3 +155,4 @@ nav:
       - "Capítulo 2: Leyes básicas": exercises/sadiku-cap02.md
       - "Capítulo 3: Métodos de análisis": exercises/sadiku-cap03.md
       - "Capítulo 10: Análisis senoidal en estado estable": exercises/sadiku-cap10.md
+  - Simulador SPICE: simulador.md

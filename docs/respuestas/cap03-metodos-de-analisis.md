@@ -38,7 +38,7 @@ Las magnitudes van en unidades del SI.
 | 3.27 | v1 = 0.8977 V; v2 = 0.375 V; v3 = 1.352 V | LCK en v1, v2 y v3 con io = 4v2; sistema 3×3. |
 | 3.28 | va = −5.278 V; vb = 10.28 V; vc = 0.6944 V; vd = −21.87 V | LCK en a, b, c y d (cada fuente en serie con su resistor); sistema 4×4. |
 | 3.29 | V1 = −0.7708 V; V2 = 1.209 V; V3 = 2.309 V; V4 = 0.7076 V | LCK en los cuatro nodos; G·v = i de 4×4. |
-| 3.30 | vo = 480 V; Io = 3 A | LTK en el lazo 40 Ω–120 V: Io = 120/40; LCK en vo: vo = 80·2Io. *Nota: Los dos conductores verticales cruzan las líneas horizontales de n1 y de vo; se toman como cruces sin conexión, la única lectura que respeta todas las líneas sin anular vo. Si fueran uniones, n1 y vo quedarían en cortocircuito con tierra (vo = 0) e Io seguiría valiendo 3 A.* |
+| 3.30 | vo = 480 V; Io = 3 A | LTK en el lazo 40 Ω–120 V: Io = 120/40; LCK en vo: vo = 80·2Io. *Nota: Los dos conductores verticales cruzan las líneas horizontales de n1 y de vo sin punto ni salto. El libro dibuja un salto en los cruces sin unión (figura 3.77), así que por su convención serían uniones; pero entonces n1 y vo quedarían en cortocircuito con tierra (vo = 0) e Io seguiría valiendo 3 A. Se toman como cruces sin conexión, la única lectura en que vo no se anula.* |
 | 3.31 | v1 = 4.97 V; v2 = 4.848 V; v3 = −0.1212 V | Supernodo v1–v2 con v2 − v1 = 4Io = v3 y LCK en v3; vo = v1 − v3. |
 | 3.32 | v1 = 2 V; v2 = 12 V; v3 = −8 V | Las tres fuentes de tensión fijan los nodos: v2 = 12, v1 = v2 − 10, v3 = v2 − 20. |
 

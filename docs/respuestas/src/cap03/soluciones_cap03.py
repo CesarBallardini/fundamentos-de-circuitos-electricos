@@ -545,9 +545,10 @@ def problema_3_30():
         'vo [V]': v['vo'],
         'Io [A]': -v['P'] / 40,
         'metodo': 'LTK en el lazo 40 Ω–120 V: Io = 120/40; LCK en vo: vo = 80·2Io.',
-        'nota': 'Los dos conductores verticales cruzan las líneas horizontales de n1 y de vo; se toman como cruces '
-        'sin conexión, la única lectura que respeta todas las líneas sin anular vo. Si fueran uniones, n1 y vo '
-        'quedarían en cortocircuito con tierra (vo = 0) e Io seguiría valiendo 3 A.',
+        'nota': 'Los dos conductores verticales cruzan las líneas horizontales de n1 y de vo sin punto ni salto. '
+        'El libro dibuja un salto en los cruces sin unión (figura 3.77), así que por su convención serían uniones; '
+        'pero entonces n1 y vo quedarían en cortocircuito con tierra (vo = 0) e Io seguiría valiendo 3 A. Se toman '
+        'como cruces sin conexión, la única lectura en que vo no se anula.',
     }
 
 
