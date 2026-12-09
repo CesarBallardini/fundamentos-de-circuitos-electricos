@@ -1,4 +1,8 @@
-"""Gráficas del capítulo 13 a partir de los valores de los apuntes.
+"""Gráficas y esquemas propios del capítulo 13 a partir de los valores de los apuntes.
+
+Gráficas (matplotlib): energía del ejemplo 13.3, ahorro del autotransformador, desfase Y-Δ y corriente circulante.
+Esquemas (schemdraw, estilo común de esquemas.py): los circuitos de los ejemplos originales (alimentador visto desde
+132 kV, el mismo en por unidad, autotransformador de 132/66 kV, banco Y-Δ y dos bancos en paralelo).
 
 Uso: uv run --frozen --group graficas python -X utf8 -I tools/graficas/cap13.py slides/img/cap13 docs/apuntes/img/cap13
 """
@@ -13,6 +17,11 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+
+# python -I no agrega la carpeta del script a sys.path; el estilo común de los esquemas vive junto a este archivo.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from esquemas import corriente, dibujo, elm, nodo, secundario  # noqa: E402
+from esquemas import guardar as guardar_esquema  # noqa: E402
 
 AZUL = '#257de0'
 AZUL_OSCURO = '#1a4f8f'
@@ -229,8 +238,246 @@ def corriente_circulante(destinos):
     guardar(fig, destinos, 'grafica-corriente-circulante.png')
 
 
+NODO = {'color': AZUL, 'fontsize': 22}
+# Radio de los puntos de polaridad de los devanados, más chicos que los de un nodo.
+RADIO_PUNTO = 0.11
+# Escala del símbolo de transformador de schemdraw (1.6 unidades de alto sin escalar).
+ESCALA_TRAFO = 1.5
+
+
+def tension(x, y_mas, y_menos, nombre, lado='right', dx=0.45):
+    """Una tensión rotulada con su + arriba (y_mas), su − abajo (y_menos) y su nombre al medio, en azul."""
+    signo = 1 if lado == 'right' else -1
+    xt = x + signo * dx
+    elm.Label().at((xt, y_mas)).label('+', color=AZUL, fontsize=22)
+    elm.Label().at((xt, y_menos)).label('−', color=AZUL, fontsize=22)
+    ha = 'left' if lado == 'right' else 'right'
+    elm.Label().at((xt - signo * 0.2, (y_mas + y_menos) / 2)).label(nombre, color=AZUL, fontsize=22, halign=ha)
+
+
+def transformador(x, y_abajo, alto, punto_primario='arriba', punto_secundario='arriba'):
+    """Un transformador con núcleo entre las líneas y = y_abajo y y = y_abajo + alto, con el primario en x.
+
+    Los terminales del símbolo se unen con conductores verticales a las dos líneas; los puntos de polaridad, chicos,
+    van del lado de afuera de cada devanado. Devuelve el elemento, con los anclajes p1, p2 (primario) y s1, s2.
+    """
+    alto_trafo = 1.6 * ESCALA_TRAFO
+    y0 = y_abajo + (alto - alto_trafo) / 2
+    t = elm.Transformer(t1=4, t2=4, core=True).scale(ESCALA_TRAFO).at((x, y0)).anchor('p2')
+    for terminal in (t.p1, t.s1):
+        elm.Line().up().at(terminal).toy(y_abajo + alto)
+    for terminal in (t.p2, t.s2):
+        elm.Line().down().at(terminal).toy(y_abajo)
+    margen = 0.32
+    y_p = t.p1[1] - 0.25 if punto_primario == 'arriba' else t.p2[1] + 0.25
+    y_s = t.s1[1] - 0.25 if punto_secundario == 'arriba' else t.s2[1] + 0.25
+    elm.Dot(radius=RADIO_PUNTO).at((t.p1[0] - margen, y_p))
+    elm.Dot(radius=RADIO_PUNTO).at((t.s1[0] + margen, y_s))
+    return t
+
+
+def esquema_alimentador(destinos):
+    """Ejemplo original de la sección 13.5: por fase, barra de 132 kV, transformador ideal 1:n, alimentador y carga."""
+    alto = 4.5
+    xt = 5.0
+    with dibujo() as d:
+        elm.Line().up().at((0, 0)).length((alto - 3) / 2)
+        elm.SourceV().up().label('$\\mathbf{V}_1 =$\n76.21∠0° kV', loc='top', ofst=0.25)
+        elm.Line().up().toy(alto)
+        nodo((0, alto), 'barra de 132 kV', loc='top', ofst=(0, 0.1), fontsize=NODO['fontsize'])
+        elm.Line().right().tox(xt)
+        corriente(d, (1.6, alto), 'right', '$\\mathbf{I}_1$', loc='bot')
+        t = transformador(xt, 0, alto)
+        elm.Label().at((xt + 0.5, alto + 0.45)).label('$1 : n$', fontsize=20)
+        secundario(xt + 0.5, -0.6, 'ideal, $n = 0.1$')
+        elm.Line().right().at((t.s1[0], alto)).length(1.4)
+        corriente(d, (t.s1[0] + 0.3, alto), 'right', '$\\mathbf{I}_2$', loc='bot')
+        elm.ResistorIEC().right().label('$\\mathbf{Z}_a = 0.4 + j0.8$ Ω', loc='top')
+        xc = t.s1[0] + 1.4 + 3 + 1.2
+        elm.Line().right().tox(xc)
+        secundario(t.s1[0] + 1.4 + 1.5, alto - 0.75, 'alimentador')
+        elm.Line().down().at((xc, alto)).length((alto - 3) / 2)
+        carga = elm.ResistorIEC().down().label('$\\mathbf{Z}_c =$\n$10.454 + j5.063$ Ω', loc='bot', ofst=0.35)
+        elm.Line().down().toy(0)
+        tension(xc, carga.start[1] - 0.2, carga.end[1] + 0.2, '$\\mathbf{V}_c$', lado='left', dx=0.75)
+        secundario(xc + 1.0, carga.center[1] - 1.1, 'carga')
+        elm.Line().left().tox(t.s2[0])
+        elm.Line().left().at((t.p2[0], 0)).tox(0)
+        secundario(xt + 0.5, -1.2, 'por fase; datos supuestos')
+    guardar_esquema(d, destinos, 'esquema-alimentador-132kv')
+
+
+def esquema_por_unidad(destinos):
+    """Ejemplo original de la sección 13.5: el mismo circuito en por unidad, con z_T y sin transformador ideal."""
+    alto = 4.5
+    with dibujo() as d:
+        elm.Line().up().at((0, 0)).length((alto - 3) / 2)
+        elm.SourceV().up().label('$v = 1\\angle 0°$', loc='top', ofst=0.25)
+        elm.Line().up().toy(alto)
+        nodo((0, alto), 'barra de\n132 kV', loc='left', ofst=(-0.1, 0.3), fontsize=NODO['fontsize'])
+        elm.Line().right().length(2.2)
+        corriente(d, (0.4, alto), 'right', '$i$', loc='bot')
+        trafo = elm.ResistorIEC().right().label('$z_T =$\n$0.0045 + j0.0999$', loc='top')
+        secundario(trafo.center[0], alto - 0.75, 'transformador')
+        elm.Line().right().length(2.2)
+        bornes = (trafo.end[0] + 2.2, alto)
+        nodo(bornes, 'bornes de\n13.2 kV', loc='bot', ofst=(0, -0.15), fontsize=NODO['fontsize'])
+        elm.Line().right().length(2.2)
+        alimentador = elm.ResistorIEC().right().label('$z_a =$\n$0.0918 + j0.1837$', loc='top')
+        secundario(alimentador.center[0], alto - 0.75, 'alimentador')
+        elm.Line().right().length(1.5)
+        xc = alimentador.end[0] + 1.5
+        elm.Line().down().length((alto - 3) / 2)
+        carga = elm.ResistorIEC().down().label('$z_c =$\n$2.400 + j1.162$', loc='bot', ofst=0.35)
+        elm.Line().down().toy(0)
+        tension(xc, carga.start[1] - 0.2, carga.end[1] + 0.2, '$v_c$', lado='left', dx=0.75)
+        secundario(xc + 1.0, carga.center[1] - 1.1, 'carga')
+        elm.Line().left().tox(0)
+        secundario(bornes[0], -0.6, 'por unidad: $S_b = 40$ MVA, bases de 132 y 13.2 kV; datos supuestos')
+    guardar_esquema(d, destinos, 'esquema-alimentador-por-unidad')
+
+
+def esquema_autotransformador(destinos):
+    """Ejemplo original de la sección 13.6: una fase del banco de autotransformadores de 132/66 kV y 150 MVA."""
+    with dibujo() as d:
+        auto = elm.Transformer(t1=8, t2=0, core=True).reverse().scale(ESCALA_TRAFO).at((6, 0)).anchor('p2')
+        x, y_h, y_x = auto.p1[0], auto.p1[1], auto.tapP4[1]
+        # Lado de 132 kV: el terminal H, arriba, llega desde la izquierda.
+        elm.Line().up().at(auto.p1).length(1.2)
+        elm.Line().left().length(5)
+        elm.Dot(open=True)
+        nodo((x, y_h + 1.2), 'H', loc='top', ofst=(0, 0.05), fontsize=NODO['fontsize'])
+        secundario(x - 5, y_h + 1.95, 'red de 132 kV')
+        corriente(d, (x - 4.0, y_h + 1.2), 'right', '$I_H = 656.1$ A', loc='bot')
+        # Lado de 66 kV: la toma X sale hacia la derecha.
+        elm.Line().right().at(auto.tapP4).length(6)
+        elm.Dot(open=True)
+        nodo(auto.tapP4, 'X', loc='top', ofst=(0.35, 0.05), fontsize=NODO['fontsize'])
+        secundario(x + 6, y_x + 0.75, 'red de 66 kV')
+        corriente(d, (x + 3.4, y_x), 'right', '$I_L = 1312.2$ A', loc='bot')
+        # Neutro a tierra; la corriente del devanado común sube hacia la toma.
+        elm.Line().down().at(auto.p2).length(1.2)
+        elm.Ground()
+        corriente(d, (x, -1.1), 'up', '$I_L - I_H = 656.1$ A', loc='bot')
+        # Puntos de polaridad en el extremo superior de cada parte del devanado.
+        elm.Dot(radius=RADIO_PUNTO).at((x + 0.32, y_h - 0.25))
+        elm.Dot(radius=RADIO_PUNTO).at((x + 0.32, y_x - 0.25))
+        tension(x + 0.4, y_h - 0.3, y_x + 0.4, '38.11 kV', dx=1.0)
+        tension(x + 0.4, y_x - 0.7, auto.p2[1] + 0.3, '38.11 kV', dx=1.0)
+        secundario(x - 3.3, (y_h + y_x) / 2, 'devanado serie')
+        secundario(x - 3.3, (y_x + auto.p2[1]) / 2, 'devanado común')
+        secundario(x, -2.4, 'una fase del banco en estrella; ideal; datos supuestos')
+    guardar_esquema(d, destinos, 'esquema-autotransformador-132-66kv')
+
+
+def unidad(x, y0, punto_secundario='arriba'):
+    """Una unidad monofásica del banco: transformador con núcleo, primario en x, terminal p2 a la altura y0."""
+    t = elm.Transformer(t1=4, t2=4, core=True).scale(ESCALA_TRAFO).at((x, y0)).anchor('p2')
+    elm.Dot(radius=RADIO_PUNTO).at((t.p1[0] - 0.32, t.p1[1] - 0.25))
+    y_s = t.s1[1] - 0.25 if punto_secundario == 'arriba' else t.s2[1] + 0.25
+    elm.Dot(radius=RADIO_PUNTO).at((t.s1[0] + 0.32, y_s))
+    return t
+
+
+def esquema_banco_yd(destinos):
+    """Ejemplo original de la sección 13.7: banco Yd1 de tres monofásicos, primarios en Y y secundarios en Δ."""
+    paso = 3.2
+    xt, x_neutro, x_term = 4.5, 0.5, 2.5
+    with dibujo() as d:
+        # Margen extra: la nota de la carga, abajo a la derecha, es lo que fija el borde derecho del dibujo.
+        d.config(margin=0.5)
+        unidades = [unidad(xt, 2 * paso - k * paso) for k in range(3)]
+        # Primarios en estrella: cada uno entre su fase y el neutro común, a tierra.
+        for fase, t in zip('ABC', unidades, strict=True):
+            elm.Line().left().at(t.p1).tox(x_term)
+            elm.Dot(open=True).label(fase, loc='top', **NODO)
+            elm.Line().left().at(t.p2).tox(x_neutro)
+        elm.Line().down().at((x_neutro, unidades[0].p2[1])).toy(unidades[2].p2[1])
+        for t in unidades[:2]:
+            elm.Dot().at((x_neutro, t.p2[1]))
+        elm.Line().down().at((x_neutro, unidades[2].p2[1])).length(0.6)
+        elm.Ground()
+        nodo((x_neutro, unidades[2].p2[1]), 'N', loc='left', ofst=(-0.1, 0.2), fontsize=NODO['fontsize'])
+        corriente(d, (x_term + 0.3, unidades[0].p1[1]), 'right', '$\\mathbf{I}_A$', loc='bot', largo=0.7)
+        # Secundarios en delta: A entre a y b, B entre b y c, C entre c y a (el punto en el primer terminal).
+        xs = unidades[0].s1[0]
+        x_salida, x_retorno = xs + 3.5, xs + 5.0
+        for t_arriba, t_abajo in zip(unidades[:2], unidades[1:], strict=True):
+            elm.Line().down().at(t_arriba.s2).to(t_abajo.s1)
+        y_tope = unidades[0].s1[1] + 0.7
+        y_piso = unidades[2].s2[1] - 0.7
+        elm.Line().down().at(unidades[2].s2).toy(y_piso)
+        elm.Line().right().tox(x_retorno)
+        elm.Line().up().toy(y_tope)
+        elm.Line().left().tox(xs)
+        elm.Line().down().toy(unidades[0].s1[1])
+        nodos = {
+            'a': unidades[0].s1,
+            'b': (xs, (unidades[0].s2[1] + unidades[1].s1[1]) / 2),
+            'c': (xs, (unidades[1].s2[1] + unidades[2].s1[1]) / 2),
+        }
+        for nombre, punto in nodos.items():
+            elm.Dot(color=AZUL).at(punto)
+            elm.Line().right().at(punto).tox(x_salida)
+            elm.Dot(open=True).label(nombre, loc='right', **NODO)
+        corriente(d, (xs + 1.2, nodos['a'][1]), 'right', '$\\mathbf{I}_a$', loc='bot', largo=0.7)
+        elm.Label().at((xt + 0.75, y_tope + 0.15)).label('$1 : n$', fontsize=22)
+        # El esquema es casi cuadrado: aun en su propia diapositiva se ve a menos de la mitad de su tamaño, así que
+        # sus textos secundarios van a 20 pt para leerse con unos 18 px en el portátil.
+        secundario(x_term - 0.6, y_tope + 0.9, '132 kV, $\\mathbf{V}_{AN} = 76.21\\angle 0°$ kV', fontsize=20)
+        secundario(x_salida - 2.8, y_piso - 0.6, '13.2 kV, a la carga de 30 MW', fontsize=20)
+        secundario(xt + 0.75, y_piso - 1.35, '$n = \\sqrt{3}/10$; ideales; datos supuestos', fontsize=20)
+    guardar_esquema(d, destinos, 'esquema-banco-yd1')
+
+
+def esquema_bancos_paralelo(destinos):
+    """Ejemplo original de la sección 13.7: Yd1 y Yy0 en paralelo, por fase y en por unidad, en vacío."""
+    y_1, y_2 = 6.0, 1.6
+    x_bus, x_t, x_der = 1.5, 7.5, 11.5
+    with dibujo() as d:
+        elm.Line().up().at((0, y_2 - 0.5)).length(0.5)
+        elm.SourceV().up().label('$v = 1\\angle 0°$', loc='top', ofst=0.25)
+        elm.Line().up().toy(y_1)
+        elm.Line().right().tox(x_bus)
+        elm.Ground().at((0, y_2 - 0.5))
+        elm.Line().down().at((x_bus, y_1)).toy(y_2)
+        nodo((x_bus, y_1), 'barra de\n132 kV', loc='top', ofst=(0, 0.1), fontsize=NODO['fontsize'])
+        elm.Dot().at((x_bus, y_2))
+        elm.Line().up().at((x_der, y_2)).toy(y_1)
+        nodo((x_der, y_1), 'barra de\n13.2 kV', loc='right', ofst=(0.1, 0.35), fontsize=NODO['fontsize'])
+        elm.Dot().at((x_der, y_2))
+        secundario(x_der + 1.35, y_1 - 0.95, '(en vacío)')
+        ramas = ((y_1, 'Yd1: $1 : 1\\angle{-30°}$', 'right'), (y_2, 'Yy0: $1 : 1$', 'left'))
+        for y, rotulo, sentido in ramas:
+            elm.Line().right().at((x_bus, y)).length(1.6)
+            elm.ResistorIEC().right().label('$z = j0.1$', loc='top')
+            elm.Line().right().tox(x_t)
+            t = elm.Transformer(t1=4, t2=4, core=True).scale(ESCALA_TRAFO).at((x_t, y)).anchor('p1')
+            elm.Dot(radius=RADIO_PUNTO).at((t.p1[0] - 0.32, t.p1[1] - 0.25))
+            elm.Dot(radius=RADIO_PUNTO).at((t.s1[0] + 0.32, t.s1[1] - 0.25))
+            elm.Ground().at(t.p2)
+            elm.Ground().at(t.s2)
+            elm.Line().right().at(t.s1).tox(x_der)
+            elm.Label().at(((t.p1[0] + t.s1[0]) / 2, y + 0.55)).label(rotulo, fontsize=20)
+            inicio = x_bus + 0.2 if sentido == 'right' else x_bus + 1.0
+            corriente(d, (inicio, y), sentido, '$i_{\\mathrm{circ}}$', loc='bot')
+        secundario((x_bus + x_der) / 2, y_2 - 3.6, 'por unidad; $u_k = 10$ % por banco (datos supuestos)')
+    guardar_esquema(d, destinos, 'esquema-bancos-paralelo')
+
+
+def esquemas(destinos):
+    """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
+    with matplotlib.rc_context():
+        matplotlib.rcdefaults()
+        esquema_alimentador(destinos)
+        esquema_por_unidad(destinos)
+        esquema_autotransformador(destinos)
+        esquema_banco_yd(destinos)
+        esquema_bancos_paralelo(destinos)
+
+
 def main():
-    """Dibuja las gráficas en cada carpeta de salida."""
+    """Dibuja las gráficas y los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:
         carpeta.mkdir(parents=True, exist_ok=True)
@@ -238,6 +485,7 @@ def main():
     ahorro_autotransformador(destinos)
     desfase_yd(destinos)
     corriente_circulante(destinos)
+    esquemas(destinos)
 
 
 if __name__ == '__main__':

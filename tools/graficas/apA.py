@@ -1,6 +1,11 @@
-"""Gráfica del apéndice A (ecuaciones simultáneas) a partir de la tabla de la grilla dispersa de los apuntes.
+"""Gráfica y esquemas propios del apéndice A (ecuaciones simultáneas).
 
-Uso: .venv/Scripts/python -I -X utf8 tools/graficas/apA.py slides/img/apA docs/apuntes/img/apA
+Gráfica (matplotlib, a partir de la tabla de la grilla dispersa de los apuntes): números guardados según las barras.
+Esquema (schemdraw, estilo común de esquemas.py): la red de tres barras del capítulo 10 con la fuente alfa del
+ejemplo de rango uno, dibujada con la misma función red_por_fase. El circuito por fase sin cambios no se copia: los
+apuntes y el mazo usan img/cap10/esquema-red-tres-barras.png.
+
+Uso: uv run --frozen --group graficas python -X utf8 -I tools/graficas/apA.py slides/img/apA docs/apuntes/img/apA
 """
 
 import pathlib
@@ -10,6 +15,14 @@ import matplotlib
 
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
+
+# python -I no agrega la carpeta del script a sys.path; el estilo común y la red del capítulo 10 viven junto a este
+# archivo. Importar cap10 cambia rcParams, pero la actualización de abajo fija las mismas claves con los valores de
+# este apéndice, así que la gráfica no cambia.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import esquemas  # noqa: E402
+from cap10 import red_por_fase  # noqa: E402
+from esquemas import elm  # noqa: E402
 
 AZUL = '#257de0'
 NARANJA = '#f47230'
@@ -90,12 +103,41 @@ def almacenamiento(destinos):
     guardar(fig, destinos, 'grafica-almacenamiento.png')
 
 
+def esquema_compensacion_linea(destinos):
+    """Ejemplo original de rango uno: la red completa con la fuente alfa entre las barras 3 y 2.
+
+    La fuente inyecta alfa en la barra 2 y la saca de la barra 3, en paralelo con la línea 2-3, que sigue
+    conectada: con el alfa correcto, las tensiones son las de la red sin la línea. Se dibuja por encima de la línea
+    2-3, debajo de la 1-3, entre los tramos de conductor de las barras 2 (x de 8 a 9.5) y 3 (x de 16.5 a 18) que
+    deja red_por_fase.
+    """
+    x_barra_2, x_barra_3, altura = 8.4, 17.2, 1.6
+    with esquemas.dibujo() as d:
+        red_por_fase(1)
+        elm.Dot().at((x_barra_3, 0))
+        elm.Line().up().at((x_barra_3, 0)).toy(altura)
+        elm.Line().left().tox(14.3)
+        elm.SourceI().left().label('$\\alpha$', loc='top', fontsize=24)
+        elm.Line().left().tox(x_barra_2)
+        elm.Line().down().toy(0)
+        elm.Dot().at((x_barra_2, 0))
+    esquemas.guardar(d, destinos, 'esquema-compensacion-linea-2-3')
+
+
+def esquemas_propios(destinos):
+    """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de la gráfica."""
+    with matplotlib.rc_context():
+        matplotlib.rcdefaults()
+        esquema_compensacion_linea(destinos)
+
+
 def main():
-    """Dibuja la gráfica en cada carpeta pasada como argumento."""
+    """Dibuja la gráfica y los esquemas en cada carpeta pasada como argumento."""
     destinos = [pathlib.Path(carpeta) for carpeta in sys.argv[1:]]
     for carpeta in destinos:
         carpeta.mkdir(parents=True, exist_ok=True)
     almacenamiento(destinos)
+    esquemas_propios(destinos)
 
 
 if __name__ == '__main__':

@@ -1,4 +1,4 @@
-"""Gráficas del capítulo 17 a partir de los valores de los apuntes.
+"""Gráficas y esquemas del capítulo 17 a partir de los valores de los apuntes.
 
 Uso: uv run --frozen --group graficas python -X utf8 -I tools/graficas/cap17.py slides/img/cap17 docs/apuntes/img/cap17
 """
@@ -12,6 +12,11 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+
+# python -I no agrega la carpeta del script a sys.path; el estilo común de los esquemas vive junto a este archivo.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import esquemas  # noqa: E402
+from esquemas import NOTA, elm, nodo, secundario  # noqa: E402
 
 AZUL = '#257de0'
 NARANJA = '#f47230'
@@ -348,8 +353,123 @@ def aliasing(destinos):
     guardar(fig, destinos, 'grafica-aliasing.png')
 
 
+def conductor_con_saltos(x_0, x_1, y, cruces, medio=0.3):
+    """Un conductor horizontal de x_0 a x_1 que salta, sin conectarse, los conductores verticales de cruces."""
+    x = x_0
+    for x_c in cruces:
+        elm.Line().at((x, y)).to((x_c - medio, y))
+        elm.Arc2(k=1.1).at((x_c - medio, y)).to((x_c + medio, y))
+        x = x_c + medio
+    elm.Line().at((x, y)).to((x_1, y))
+
+
+def esquema_rectificador(destinos):
+    """Ejemplo A (sección 17.3): puente trifásico de seis diodos con una carga de cd de corriente constante."""
+    with esquemas.dibujo() as d:
+        y_p, y_n = 4.0, -4.0
+        ramas = {'a': (5.0, 1.0), 'b': (8.5, 0.0), 'c': (12.0, -1.0)}
+        x_r = 17.5
+        for fase, (x, y_m) in ramas.items():
+            # Diodo superior: cátodo a la barra positiva; inferior: ánodo a la negativa.
+            elm.Diode().up().at((x, 2.0)).to((x, y_p))
+            elm.Diode().up().at((x, y_n)).to((x, -2.0))
+            elm.Line().at((x, -2.0)).to((x, 2.0))
+            elm.Dot().at((x, y_m))
+            cruces = [xr for xr, _ in ramas.values() if xr < x]
+            conductor_con_saltos(0.0, x, y_m, cruces)
+            nodo((0.0, y_m), f'${fase}$', loc='left', ofst=None, fontsize=22, abierto=True)
+        esquemas.corriente(d, (1.2, 1.0), 'right', '$i_a$')
+        elm.Line().at((5.0, y_p)).to((x_r, y_p))
+        elm.Line().at((5.0, y_n)).to((x_r, y_n))
+        esquemas.corriente(d, (12.8, y_p), 'right', '$I_d$')
+        elm.Inductor().down().at((x_r, y_p)).to((x_r, 0.5)).label('$L_d$', loc='bot')
+        elm.Resistor().down().at((x_r, 0.5)).to((x_r, -2.5)).label('carga', loc='top', **NOTA)
+        elm.Line().at((x_r, -2.5)).to((x_r, y_n))
+        elm.Gap().down().at((14.8, y_p - 0.6)).to((14.8, y_n + 0.6)).label(('+', '$V_d$', '−'), color=AZUL)
+        secundario(1.6, 3.2, 'red de 380 V')
+        secundario(1.6, 2.4, '50 Hz')
+        secundario(8.5, y_n - 1.0, 'datos supuestos: $I_d$ = 100 A constante ($L_d$ muy grande)')
+    esquemas.guardar(d, destinos, 'esquema-rectificador')
+
+
+def esquema_neutro(destinos):
+    """Ejemplo B (sección 17.4): fuente en estrella de cuatro hilos y tres cargas electrónicas iguales."""
+    filas = {'a': 5.2, 'b': 2.6, 'c': 0.0}
+    with esquemas.dibujo() as d:
+        # Fuente: tres fuentes horizontales con el − en el neutro n de la izquierda.
+        elm.Line().at((0, filas['a'])).to((0, filas['c']))
+        x_t, x_1 = 6.0, 12.0
+        x_n = x_1 + 6.0
+        for fase, y in filas.items():
+            elm.Line().right().at((0, y)).length(1.5)
+            elm.SourceV().right().label(f'$v_{fase}$', loc='bot', ofst=0.25)
+            elm.Line().right().tox(x_t)
+            nodo((x_t, y), f'${fase}$', loc='top', ofst=None, fontsize=22)
+            elm.Line().right().at((x_t, y)).tox(x_1)
+            esquemas.corriente(d, (x_t + 1.5, y), 'right', f'$i_{fase}$')
+            # Carga electrónica: una fuente de corriente con las armónicas del ejemplo, de la línea al neutro N.
+            elm.Line().right().at((x_1, y)).length(1.0)
+            elm.SourceI().right()
+            elm.Line().right().tox(x_n)
+        nodo((0, filas['b']), '$n$', loc='left', ofst=None, fontsize=22)
+        elm.Line().at((x_n, filas['a'])).to((x_n, filas['c']))
+        nodo((x_n, filas['b']), '$N$', loc='right', ofst=None, fontsize=22)
+        # Neutro: de N a n por debajo de la fila c; lleva la suma de las tres corrientes de fase.
+        y_0 = filas['c'] - 2.1
+        elm.Line().at((0, filas['c'])).to((0, y_0))
+        elm.Line().right().tox(x_n)
+        elm.Line().up().toy(filas['c'])
+        elm.Dot().at((0, filas['c']))
+        elm.Dot().at((x_n, filas['c']))
+        esquemas.corriente(d, (x_t + 3.0, y_0), 'left', '$i_n = i_a + i_b + i_c$', loc='bot')
+        secundario(3.0, filas['a'] + 1.6, 'red de 230/400 V, 50 Hz')
+        secundario(x_1 + 3.0, filas['a'] + 1.6, 'cargas electrónicas iguales')
+        secundario(x_1 + 3.0, filas['a'] + 0.9, '(datos supuestos)')
+        secundario(x_t + 3.0, y_0 + 0.6, 'neutro')
+    esquemas.guardar(d, destinos, 'esquema-neutro')
+
+
+def esquema_capacitor(destinos):
+    """Ejemplo C (sección 17.5): barra con tensión de 50, 250 y 350 Hz, carga RL y capacitor en paralelo."""
+    with esquemas.dibujo() as d:
+        alto = 6.6
+        # La tensión de la barra como tres fuentes en serie, una por armónica, con el + arriba.
+        elm.SourceV().up().at((0, 0)).length(2.2).label('$v_1$: 230 V, 50 Hz', loc='top', ofst=0.25)
+        elm.SourceV().up().length(2.2).label('$v_5$: 11.5 V, 250 Hz', loc='top', ofst=0.25)
+        elm.SourceV().up().length(2.2).label('$v_7$: 8.05 V, 350 Hz', loc='top', ofst=0.25)
+        x_c, x_l = 5.0, 9.5
+        elm.Line().right().at((0, alto)).tox(x_l)
+        esquemas.corriente(d, (1.2, alto), 'right', '$i$')
+        esquemas.corriente(d, (x_c + 1.6, alto), 'right', '$i_{RL}$')
+        elm.Dot().at((x_c, alto))
+        elm.Line().down().at((x_c, alto)).length(1.8)
+        esquemas.corriente(d, (x_c, alto - 0.3), 'down', '$i_C$', loc='bot')
+        elm.Capacitor().down().length(3.0).label('150 µF', loc='bot')
+        elm.Line().down().toy(0)
+        elm.Line().down().at((x_l, alto)).length(0.6)
+        elm.Resistor().down().length(2.4).label('10 Ω', loc='bot')
+        elm.Inductor().down().length(2.4).label('20 mH', loc='bot')
+        elm.Line().down().toy(0)
+        elm.Line().left().at((x_l, 0)).tox(0)
+        elm.Dot().at((x_c, 0))
+        elm.Gap().down().at((x_c - 2.3, alto - 0.8)).to((x_c - 2.3, 0.8)).label(('+', '$v$', '−'), color=AZUL)
+        secundario(x_l - 0.2, alto + 1.0, 'carga $RL$')
+        secundario(x_c, alto + 1.0, 'capacitor')
+        secundario(-3.2, -0.8, 'barra (datos supuestos)')
+    esquemas.guardar(d, destinos, 'esquema-capacitor')
+
+
+def esquemas_propios(destinos):
+    """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
+    with matplotlib.rc_context():
+        matplotlib.rcdefaults()
+        esquema_rectificador(destinos)
+        esquema_neutro(destinos)
+        esquema_capacitor(destinos)
+
+
 def main():
-    """Dibuja las gráficas en cada carpeta de salida."""
+    """Dibuja las gráficas y los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:
         carpeta.mkdir(parents=True, exist_ok=True)
@@ -359,6 +479,7 @@ def main():
     conexion(destinos)
     senc(destinos)
     aliasing(destinos)
+    esquemas_propios(destinos)
 
 
 if __name__ == '__main__':

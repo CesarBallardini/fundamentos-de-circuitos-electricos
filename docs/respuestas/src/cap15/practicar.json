@@ -1,0 +1,78 @@
+{
+ "15.2": {
+  "pagina": 709,
+  "tema": "transformada de un coseno y un seno con fase"
+ },
+ "15.7": {
+  "pagina": 709,
+  "tema": "transformadas de combinaciones de rampas, exponenciales y senoides"
+ },
+ "15.10": {
+  "pagina": 709,
+  "tema": "transformada de una derivada por dos caminos que coinciden"
+ },
+ "15.19": {
+  "pagina": 710,
+  "tema": "transformada de un tren de impulsos como serie geométrica"
+ },
+ "15.25": {
+  "pagina": 711,
+  "tema": "valores inicial y final, comprobados con la función en el tiempo"
+ },
+ "15.26": {
+  "pagina": 711,
+  "tema": "valores inicial y final, revisando antes dónde caen los polos"
+ },
+ "15.27": {
+  "pagina": 711,
+  "tema": "transformadas inversas con polos simples, repetidos y un impulso"
+ },
+ "15.28": {
+  "pagina": 711,
+  "tema": "transformadas inversas con un par de polos complejos"
+ },
+ "15.30": {
+  "pagina": 711,
+  "tema": "transformadas inversas con pares complejos y polos dobles"
+ },
+ "15.33": {
+  "pagina": 712,
+  "tema": "transformadas inversas con cancelación de un factor y un retardo"
+ },
+ "15.40": {
+  "pagina": 712,
+  "tema": "transformada inversa con un polo real y un par complejo"
+ },
+ "15.42": {
+  "pagina": 712,
+  "tema": "convolución de dos pulsos rectangulares iguales"
+ },
+ "15.45": {
+  "pagina": 713,
+  "tema": "convolución de una respuesta al impulso con impulso y exponencial"
+ },
+ "15.46": {
+  "pagina": 713,
+  "tema": "convoluciones de varias funciones por producto de transformadas"
+ },
+ "15.47": {
+  "pagina": 713,
+  "tema": "respuesta al impulso y al escalón de una función de transferencia"
+ },
+ "15.50": {
+  "pagina": 713,
+  "tema": "ecuación diferencial con entrada senoidal: régimen permanente y transitorio"
+ },
+ "15.51": {
+  "pagina": 713,
+  "tema": "ecuación diferencial de segundo orden con condiciones iniciales"
+ },
+ "15.54": {
+  "pagina": 713,
+  "tema": "ecuación diferencial con entrada exponencial y raíces complejas"
+ },
+ "15.58": {
+  "pagina": 714,
+  "tema": "ecuación integrodiferencial resuelta con la transformada de Laplace"
+ }
+}

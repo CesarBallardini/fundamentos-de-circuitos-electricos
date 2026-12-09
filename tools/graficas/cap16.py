@@ -1,4 +1,10 @@
-"""Gráficas del capítulo 16 a partir de las fórmulas de los apuntes.
+"""Gráficas y esquemas propios del capítulo 16.
+
+Gráficas (matplotlib, a partir de las fórmulas de los apuntes): superposición del ejemplo 16.4, carga atrapada,
+alimentador en variables de estado, polos del regulador y compensación serie.
+Esquemas (schemdraw, estilo común de esquemas.py): los circuitos de los ejemplos originales (banco reconectado con
+carga atrapada, en s; tramo de alimentador con banco, carga y perturbación; línea con compensación serie en falla)
+y el diagrama de bloques del lazo de regulación de tensión (schemdraw.dsp).
 
 Uso: uv run --frozen --group graficas python -X utf8 -I tools/graficas/cap16.py slides/img/cap16 docs/apuntes/img/cap16
 """
@@ -13,6 +19,12 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from scipy import optimize, signal  # noqa: E402
+
+# python -I no agrega la carpeta del script a sys.path; el estilo común de los esquemas vive junto a este archivo.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import esquemas  # noqa: E402
+from esquemas import elm, nodo, secundario  # noqa: E402
+from schemdraw import dsp  # noqa: E402
 
 AZUL = '#257de0'
 NARANJA = '#f47230'
@@ -323,8 +335,163 @@ def compensacion_serie(destinos):
     guardar(fig, destinos, 'grafica-compensacion-serie.png')
 
 
+def tension(x, arriba, abajo, rotulo):
+    """La tensión entre dos alturas de la vertical x: + arriba, − abajo y el rótulo al medio, en azul."""
+    for y, signo in ((arriba, '+'), (abajo, '−')):
+        elm.Label().at((x, y)).label(signo, color=esquemas.AZUL, fontsize=22)
+    elm.Label().at((x + 0.3, (arriba + abajo) / 2)).label(rotulo, color=esquemas.AZUL, halign='left')
+
+
+def esquema_carga_atrapada(destinos):
+    """El ejemplo original de la sección 16.3, inciso a): el banco reconectado, en s, con la carga atrapada v0/s."""
+    ancho, alto = 10, 7
+    with esquemas.dibujo() as d:
+        elm.Line().up().at((0, 0)).length((alto - 3) / 2)
+        elm.SourceV().up().label('$E(s)$', loc='top', ofst=0.3)
+        elm.Line().up().toy(alto)
+        elm.Line().right().length(1.2)
+        esquemas.corriente(d, (0.3, alto), 'right', '$I(s)$')
+        elm.Resistor().right().label('$R_s$', loc='top').label('0.0697 Ω', loc='bot')
+        elm.Line().right().length(0.8)
+        elm.Inductor().right().label('$sL_s$', loc='top').label('2.2185 mH', loc='bot')
+        elm.Line().right().tox(ancho)
+        elm.Line().down().length(0.5)
+        capacitor = elm.Capacitor().down().label('$\\dfrac{1}{sC}$', loc='top')
+        fuente = elm.SourceV().down().reverse().label('$\\dfrac{v_0}{s}$', loc='top', ofst=0.2)
+        elm.Line().down().toy(0)
+        elm.Line().left().tox(0)
+        tension(ancho + 0.8, capacitor.start[1] - 0.3, fuente.end[1] + 0.2, '$V_C(s)$')
+        secundario(ancho - 3.0, capacitor.center[1], '$C = 109.61$ µF')
+        secundario(-1.6, alto / 2 - 1.4, 'red, por fase')
+        secundario(ancho / 2, -0.7, 'banco con $v_0 = v_C(0^-) = -V_m$ (datos supuestos)')
+    esquemas.guardar(d, destinos, 'esquema-carga-atrapada')
+
+
+def esquema_alimentador(destinos):
+    """El ejemplo original de la sección 16.5: tramo R-L, banco C, carga Rc y la corriente de perturbación id."""
+    xc, xr, xi, alto = 9, 13, 17, 6
+    with esquemas.dibujo() as d:
+        elm.Line().up().at((0, 0)).length((alto - 3) / 2)
+        elm.SourceSin().up().label('$v_s$', loc='top', ofst=0.3).label(('−', '', '+'), loc='bot', color=esquemas.AZUL)
+        elm.Line().up().toy(alto)
+        elm.Line().right().length(1.2)
+        esquemas.corriente(d, (0.3, alto), 'right', '$i$')
+        elm.Resistor().right().label('$R$', loc='top').label('2.4 Ω', loc='bot')
+        elm.Line().right().length(0.8)
+        elm.Inductor().right().label('$L$', loc='top').label('9.677 mH', loc='bot')
+        elm.Line().right().tox(xi)
+        secundario(4.3, alto + 1.4, 'tramo de 8 km')
+        nodo((xc, alto), '')
+        elm.Line().down().at((xc, alto)).length((alto - 3) / 2)
+        elm.Capacitor().down().label(('+', '$v$', '−'), loc='top', color=esquemas.AZUL).label('$C$', loc='bot')
+        elm.Line().down().toy(0)
+        elm.Dot()
+        elm.Line().down().at((xr, alto)).length((alto - 3) / 2)
+        elm.Resistor().down().label('$R_c$', loc='bot')
+        elm.Line().down().toy(0)
+        elm.Dot()
+        elm.Dot().at((xr, alto))
+        elm.Line().down().at((xi, alto)).length((alto - 3) / 2)
+        elm.SourceI().down().label('$i_d$', loc='bot')
+        elm.Line().down().toy(0)
+        elm.Line().left().tox(0)
+        secundario(-1.8, alto / 2 - 1.4, 'subestación')
+        secundario(xc, -0.7, 'banco: 21.92 µF')
+        secundario(xr, -1.3, 'carga: 58.08 Ω')
+        secundario(xi, -0.7, 'perturbación')
+        secundario(xr, alto + 1.4, 'final del tramo (datos supuestos)')
+    esquemas.guardar(d, destinos, 'esquema-alimentador-estado')
+
+
+def esquema_compensacion_serie(destinos):
+    """El ejemplo original de la sección 16.6: lazo de falla de la línea con compensación serie, por fase."""
+    ancho, alto = 15, 6
+    with esquemas.dibujo() as d:
+        elm.Line().up().at((0, 0)).length((alto - 3) / 2)
+        elm.SourceSin().up().label('$v = V_m\\,\\mathrm{sen}\\,\\omega t$', loc='top', ofst=0.3).label(
+            ('−', '', '+'), loc='bot', color=esquemas.AZUL
+        )
+        elm.Line().up().toy(alto)
+        elm.Line().right().length(1.2)
+        esquemas.corriente(d, (0.3, alto), 'right', '$i$')
+        elm.Resistor().right().label('$R$', loc='top').label('11.7 Ω', loc='bot')
+        elm.Line().right().length(1)
+        elm.Inductor().right().label('$L$', loc='top').label('0.662085 H', loc='bot')
+        elm.Line().right().length(1.5)
+        capacitor = elm.Capacitor().right().label('$C = 49.7359$ µF', loc='top')
+        capacitor.label(('+', '$v_C$', '−'), loc='bot', color=esquemas.AZUL)
+        elm.Line().right().tox(ancho)
+        elm.Line().down().length((alto - 3) / 2)
+        elm.Switch(action='close').down().label('$t = 0$', loc='bot')
+        elm.Line().down().toy(0)
+        elm.Line().left().tox(0)
+        secundario(4.4, alto + 1.5, 'generador, transformador y línea')
+        secundario(capacitor.center[0], alto + 1.5, 'capacitor serie')
+        secundario(ancho - 1.2, alto / 2 - 0.1, 'falla')
+        secundario(-1.9, alto / 2 - 1.5, '$V_m = 408.248$ kV')
+        secundario(ancho / 2, -0.7, 'por fase, referido a 500 kV (datos supuestos)')
+    esquemas.guardar(d, destinos, 'esquema-compensacion-serie')
+
+
+def esquema_lazo_regulacion(destinos):
+    """El ejemplo original de la sección 16.6.1: diagrama de bloques del lazo de regulación de tensión, en s."""
+    senal = {'color': esquemas.AZUL, 'loc': 'top'}
+    etapas = [
+        ('$K$', 1.4, 'controlador'),
+        (f'$\\dfrac{{1}}{{1 + {TAU_A:g}s}}$', 2.6, 'amplificador'),
+        (f'$\\dfrac{{1}}{{1 + {TAU_E:g}s}}$', 2.6, 'excitatriz'),
+        ('$\\dfrac{1}{1 + s}$', 2.6, 'campo del generador'),
+    ]
+    flechas = ['', '$V_A(s)$', '$V_E(s)$']
+    with esquemas.dibujo() as d:
+        dsp.Arrow().right().at((0, 0)).length(3)
+        elm.Label().at((1.1, 0.55)).label('$V_{\\mathrm{ref}}(s)$', color=esquemas.AZUL)
+        secundario(1.1, -0.55, 'referencia')
+        # El Σ de dsp.SumSigma queda chico y corrido al agrandar el círculo: el mismo sumador, con el Σ como rótulo.
+        suma = dsp.Circle(radius=0.6).anchor('W').label('$\\Sigma$', fontsize=26)
+        elm.Label().at((suma.W[0] - 0.3, 0.5)).label('+', fontsize=26)
+        elm.Label().at((suma.S[0] - 0.5, suma.S[1] - 0.4)).label('−', fontsize=26)
+        dsp.Arrow().right().at(suma.E).length(1.8).label('$E(s)$', **senal)
+        bloques = []
+        for (funcion, ancho, nombre), flecha in zip(etapas, [*flechas, None], strict=True):
+            bloque = dsp.Box(w=ancho, h=1.8).anchor('W').label(funcion)
+            secundario(bloque.center[0], -1.35, nombre)
+            bloques.append(bloque)
+            if flecha is not None:
+                dsp.Arrow().right().at(bloque.E).length(2 if flecha else 1).label(flecha, **senal)
+        dsp.Line().right().at(bloques[-1].E).length(1.6)
+        salida = dsp.Dot()
+        dsp.Arrow().right().length(2).label('$V_G(s)$', **senal)
+        secundario(salida.center[0] + 1, -0.55, 'salida')
+        dsp.Line().down().at(salida.center).toy(-2.6)
+        dsp.Line().left().tox(suma.S[0])
+        dsp.Arrow().up().to(suma.S)
+        medio = (suma.S[0] + salida.center[0]) / 2
+        secundario(medio, -3.2, 'realimentación: medición ideal, ganancia 1')
+        secundario(medio, -4.0, 'datos supuestos: $\\tau_A$ = 0.1 s, $\\tau_E$ = 0.4 s, $\\tau_G$ = 1 s')
+        for primero, ultimo, grupo in ((0, 1, 'regulador'), (2, 3, 'planta')):
+            izquierda, derecha = bloques[primero].W[0], bloques[ultimo].E[0]
+            gris = {'color': esquemas.TEXTO_2, 'lw': 1.5}
+            dsp.Line(**gris).at((izquierda, 1.2)).up().length(0.3)
+            dsp.Line(**gris).right().tox(derecha)
+            dsp.Line(**gris).down().length(0.3)
+            secundario((izquierda + derecha) / 2, 2.0, grupo)
+        secundario(suma.center[0], 2.0, 'sumador')
+    esquemas.guardar(d, destinos, 'esquema-lazo-regulacion')
+
+
+def esquemas_propios(destinos):
+    """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
+    with matplotlib.rc_context():
+        matplotlib.rcdefaults()
+        esquema_carga_atrapada(destinos)
+        esquema_alimentador(destinos)
+        esquema_compensacion_serie(destinos)
+        esquema_lazo_regulacion(destinos)
+
+
 def main():
-    """Genera las cinco gráficas en cada carpeta indicada en la línea de comandos."""
+    """Genera las cinco gráficas y los esquemas en cada carpeta indicada en la línea de comandos."""
     destinos = [pathlib.Path(carpeta) for carpeta in sys.argv[1:]]
     for carpeta in destinos:
         carpeta.mkdir(parents=True, exist_ok=True)
@@ -333,6 +500,7 @@ def main():
     alimentador_estado(destinos)
     polos_regulador(destinos)
     compensacion_serie(destinos)
+    esquemas_propios(destinos)
 
 
 if __name__ == '__main__':

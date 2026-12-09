@@ -643,6 +643,24 @@ def test_6_65_balance_de_energia():
     assert r['a) w 5 H [J]'] + r['a) w 20 H [J]'] - final == pytest.approx(caja, rel=1e-6)
 
 
+def test_6_65_textos_de_las_corrientes():
+    """Cada texto «a ± b×10^{-n}e^{-200t}» da en t = 0 y en t → ∞ lo mismo que corrientes_6_65."""
+    r = s.problema_6_65()
+    patron = r'^\$(-?[\d.]+)([+-])([\d.]+)\\times 10\^\{(-\d+)\}e\^\{-200t\}\$$'
+    al_inicio = [float(i) for i in s.corrientes_6_65(0.0)]
+    al_final = [float(i) for i in s.corrientes_6_65(1e3)]
+    esperados = {
+        'c) i1(t) [A]': (al_inicio[0], al_final[0]),
+        'c) i2(t) [A]': (al_inicio[1], al_final[1]),
+        'd) i(t) [A]': (sum(al_inicio), sum(al_final)),
+    }
+    for clave, (inicial, final) in esperados.items():
+        constante, signo, mantisa, exponente = re.match(patron, r[clave]).groups()
+        coeficiente = float(f'{signo}{mantisa}e{exponente}')
+        assert float(constante) + coeficiente == pytest.approx(inicial, abs=1e-12), clave
+        assert float(constante) == pytest.approx(final, abs=1e-12), clave
+
+
 def test_6_63_spice(spice, tmp_path):
     instantes = (1.0, 2.5, 3.5, 5.0)
     i1 = lambda t: s.corrientes_6_63(t)[0] + s.corrientes_6_63(t)[1]  # noqa: E731

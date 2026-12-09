@@ -573,7 +573,7 @@ def test_parseval_18_52_a_18_55():
     assert energia_tiempo(lambda t: 4 * math.exp(-t), 0, 60) == aprox(s.problema_18_54()['W [J]'])
     assert energia_frecuencia(lambda w: 16 / (1 + w**2)) == aprox(s.problema_18_54()['W [J]'])
     par = s.pares_18_55()['']
-    assert energia_tiempo(par.f, 2, 70) == aprox(s.problema_18_55()['W [J]'])
+    assert energia_tiempo(par.f, 0, 70) == aprox(s.problema_18_55()['W [J]'])
     assert energia_frecuencia(lambda w: abs(par.F(w)) ** 2) == aprox(s.problema_18_55()['W [J]'])
 
 

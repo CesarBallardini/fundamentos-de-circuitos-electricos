@@ -1,0 +1,94 @@
+{
+ "2.1": {
+  "pagina": 67,
+  "tema": "ley de Ohm para la corriente de un resistor de 5 kΩ"
+ },
+ "2.2": {
+  "pagina": 67,
+  "tema": "resistencia en caliente de una bombilla a partir de sus valores nominales"
+ },
+ "2.3": {
+  "pagina": 67,
+  "tema": "radio de una barra de silicio a partir de su resistencia"
+ },
+ "2.5": {
+  "pagina": 67,
+  "tema": "contar nodos, ramas y lazos independientes en el grafo de una red"
+ },
+ "2.7": {
+  "pagina": 68,
+  "tema": "contar ramas y nodos de un circuito con varias fuentes"
+ },
+ "2.8": {
+  "pagina": 68,
+  "tema": "corrientes de rama aplicando la LCK nodo por nodo"
+ },
+ "2.11": {
+  "pagina": 68,
+  "tema": "dos tensiones desconocidas aplicando la LTK en cada malla"
+ },
+ "2.14": {
+  "pagina": 68,
+  "tema": "tensiones de rama recorriendo lazos con la LTK"
+ },
+ "2.19": {
+  "pagina": 69,
+  "tema": "corriente de una malla y balance de potencia de sus fuentes"
+ },
+ "2.21": {
+  "pagina": 69,
+  "tema": "LTK en una malla con una fuente dependiente de tensión"
+ },
+ "2.30": {
+  "pagina": 70,
+  "tema": "resistencia equivalente reduciendo serie y paralelo desde el extremo"
+ },
+ "2.34": {
+  "pagina": 71,
+  "tema": "resistencia vista por la fuente y potencia total disipada"
+ },
+ "2.40": {
+  "pagina": 72,
+  "tema": "red en escalera, resistencia equivalente y corriente de la fuente"
+ },
+ "2.44": {
+  "pagina": 72,
+  "tema": "resistencia equivalente con un conductor que pone resistores en paralelo"
+ },
+ "2.48": {
+  "pagina": 73,
+  "tema": "conversión de dos redes en estrella a sus deltas equivalentes"
+ },
+ "2.49": {
+  "pagina": 73,
+  "tema": "conversión de dos redes en delta a sus estrellas equivalentes"
+ },
+ "2.51": {
+  "pagina": 74,
+  "tema": "resistencia equivalente con un puente equilibrado y con delta-estrella"
+ },
+ "2.55": {
+  "pagina": 74,
+  "tema": "corriente de la fuente tras convertir una delta en estrella"
+ },
+ "2.59": {
+  "pagina": 75,
+  "tema": "corriente de tres bombillas en serie por balance de potencia"
+ },
+ "2.63": {
+  "pagina": 75,
+  "tema": "resistencia en derivación para ampliar la escala de un amperímetro"
+ },
+ "2.65": {
+  "pagina": 76,
+  "tema": "resistencia en serie para convertir un medidor en voltímetro"
+ },
+ "2.69": {
+  "pagina": 76,
+  "tema": "efecto de carga de un voltímetro real sobre un divisor"
+ },
+ "2.76": {
+  "pagina": 78,
+  "tema": "Rab de un divisor octadireccional, como el tetradireccional del problema 2.75"
+ }
+}

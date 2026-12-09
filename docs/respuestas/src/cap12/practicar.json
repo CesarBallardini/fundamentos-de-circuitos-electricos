@@ -1,0 +1,118 @@
+{
+ "12.1": {
+  "pagina": 544,
+  "tema": "tensiones de fase desde una tensión de línea, en las dos secuencias"
+ },
+ "12.5": {
+  "pagina": 544,
+  "tema": "tensiones línea-línea en el tiempo a partir de las de fase"
+ },
+ "12.8": {
+  "pagina": 544,
+  "tema": "corrientes de línea y tensiones de la carga con impedancia de línea"
+ },
+ "12.9": {
+  "pagina": 544,
+  "tema": "corrientes de un sistema Y-Y de cuatro conductores y neutro nulo"
+ },
+ "12.11": {
+  "pagina": 545,
+  "tema": "tensión y corriente de línea de un sistema Y-Δ balanceado"
+ },
+ "12.13": {
+  "pagina": 545,
+  "tema": "corriente de línea y potencia de un Y-Δ con equivalente por fase"
+ },
+ "12.16": {
+  "pagina": 546,
+  "tema": "corrientes de línea desde una corriente de fase de la delta"
+ },
+ "12.19": {
+  "pagina": 546,
+  "tema": "corrientes de fase y de línea en un circuito Δ-Δ"
+ },
+ "12.24": {
+  "pagina": 547,
+  "tema": "fuente en delta con carga en delta e impedancia de línea"
+ },
+ "12.25": {
+  "pagina": 547,
+  "tema": "corrientes de línea con la estrella equivalente de una fuente en delta"
+ },
+ "12.27": {
+  "pagina": 548,
+  "tema": "tensión de línea en una carga en Y con fuente en Δ"
+ },
+ "12.29": {
+  "pagina": 548,
+  "tema": "potencia compleja de una carga en delta, sin la de la línea"
+ },
+ "12.31": {
+  "pagina": 548,
+  "tema": "impedancia por fase, corriente y capacitor de corrección en delta"
+ },
+ "12.36": {
+  "pagina": 548,
+  "tema": "potencia de la fuente y pérdidas de una línea de transmisión"
+ },
+ "12.45": {
+  "pagina": 549,
+  "tema": "corriente de línea y tensión del generador para una carga dada"
+ },
+ "12.47": {
+  "pagina": 549,
+  "tema": "potencia total y factor de potencia de tres cargas en paralelo"
+ },
+ "12.51": {
+  "pagina": 549,
+  "tema": "carga Δ desbalanceada: corrientes de fase y LCK en los vértices"
+ },
+ "12.52": {
+  "pagina": 550,
+  "tema": "corrientes de una estrella desbalanceada y la corriente del neutro"
+ },
+ "12.54": {
+  "pagina": 550,
+  "tema": "corrientes y potencia de una carga en Y desbalanceada sin neutro"
+ },
+ "12.58": {
+  "pagina": 550,
+  "tema": "el circuito del problema 12.10 simulado en ngspice (el libro pide PSpice)"
+ },
+ "12.61": {
+  "pagina": 551,
+  "tema": "corriente de línea y tensión de fase con un equivalente por fase"
+ },
+ "12.63": {
+  "pagina": 551,
+  "tema": "sistema trifásico desbalanceado resuelto por nodos y simulado en ngspice"
+ },
+ "12.66": {
+  "pagina": 551,
+  "tema": "lecturas de tres wattímetros en una carga resistiva en estrella"
+ },
+ "12.68": {
+  "pagina": 551,
+  "tema": "potencia aparente, fp y valores de fase de un alternador en Y"
+ },
+ "12.71": {
+  "pagina": 552,
+  "tema": "método de los dos wattímetros en una carga desbalanceada"
+ },
+ "12.75": {
+  "pagina": 553,
+  "tema": "corriente por el cuerpo humano con una batería y con la red"
+ },
+ "12.79": {
+  "pagina": 553,
+  "tema": "motor de inducción como carga en Y con impedancia de línea"
+ },
+ "12.82": {
+  "pagina": 553,
+  "tema": "tensión de la fuente que alimenta dos cargas por una línea"
+ },
+ "12.86": {
+  "pagina": 554,
+  "tema": "corrientes de un sistema monofásico de tres conductores"
+ }
+}

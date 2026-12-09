@@ -1,0 +1,43 @@
+{
+  "rectangulos": {
+    "19.75": [
+      [
+        920,
+        74.3,
+        272.0,
+        265.9,
+        358.0
+      ]
+    ],
+    "19.106": [
+      [
+        924,
+        122.1,
+        645.0,
+        259.2,
+        712.9
+      ]
+    ],
+    "19.135": [
+      [
+        929,
+        134.6,
+        346.5,
+        263.5,
+        442.7
+      ],
+      [
+        929,
+        383.9,
+        285.2,
+        511.0,
+        378.0
+      ]
+    ]
+  },
+  "notas": {
+    "19.75": "Las ecuaciones de ZTh y VTh del enunciado de 19.14, justo encima, se toman por rótulos (como en 10.131).",
+    "19.106": "Lo mismo con las ecuaciones de los parámetros h del enunciado de 19.52.",
+    "19.135": "La parte a) está en la otra columna, debajo del enunciado de 19.99, a la altura del pie; el recortador sólo toma la b)."
+  }
+}

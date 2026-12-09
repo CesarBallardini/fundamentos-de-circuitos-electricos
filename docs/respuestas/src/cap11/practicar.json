@@ -1,0 +1,130 @@
+{
+ "11.1": {
+  "pagina": 490,
+  "tema": "potencia instantánea y promedio a partir de v(t) e i(t)"
+ },
+ "11.3": {
+  "pagina": 490,
+  "tema": "potencia promedio de un resistor en paralelo con un capacitor"
+ },
+ "11.4": {
+  "pagina": 490,
+  "tema": "potencia promedio de cada resistor y conservación de la potencia"
+ },
+ "11.8": {
+  "pagina": 491,
+  "tema": "potencia de un resistor con análisis nodal en fasores"
+ },
+ "11.12": {
+  "pagina": 491,
+  "tema": "impedancia de carga para máxima transferencia de potencia promedio"
+ },
+ "11.13": {
+  "pagina": 492,
+  "tema": "máxima potencia promedio disponible de una fuente con su ZTh"
+ },
+ "11.17": {
+  "pagina": 492,
+  "tema": "carga conjugada y máxima potencia con el equivalente de Thevenin"
+ },
+ "11.21": {
+  "pagina": 493,
+  "tema": "carga puramente resistiva para máxima potencia, R = |ZTh|"
+ },
+ "11.22": {
+  "pagina": 493,
+  "tema": "valor rms de una senoide rectificada de onda completa"
+ },
+ "11.25": {
+  "pagina": 493,
+  "tema": "valor rms de una forma de onda por tramos constantes"
+ },
+ "11.36": {
+  "pagina": 494,
+  "tema": "valor rms de sumas de constantes y senoides"
+ },
+ "11.37": {
+  "pagina": 494,
+  "tema": "rms de tres corrientes de frecuencias distintas sumadas en cuadratura"
+ },
+ "11.38": {
+  "pagina": 494,
+  "tema": "potencia promedio, reactiva y factor de potencia de un sistema"
+ },
+ "11.41": {
+  "pagina": 495,
+  "tema": "factor de potencia adelantado o atrasado según el ángulo de Z"
+ },
+ "11.45": {
+  "pagina": 495,
+  "tema": "rms y potencia promedio de señales con partes de cd y ca"
+ },
+ "11.53": {
+  "pagina": 496,
+  "tema": "potencia compleja de tres cargas y la corriente total"
+ },
+ "11.54": {
+  "pagina": 496,
+  "tema": "potencia compleja de cada elemento y su suma nula"
+ },
+ "11.55": {
+  "pagina": 496,
+  "tema": "potencia compleja de cinco elementos con análisis nodal"
+ },
+ "11.57": {
+  "pagina": 496,
+  "tema": "potencias entregadas por una fuente dependiente de corriente"
+ },
+ "11.60": {
+  "pagina": 497,
+  "tema": "tensión de entrada y factor de potencia a partir de dos cargas"
+ },
+ "11.70": {
+  "pagina": 498,
+  "tema": "capacitor en paralelo que lleva el factor de potencia a uno"
+ },
+ "11.71": {
+  "pagina": 498,
+  "tema": "impedancia equivalente y fp de tres cargas en paralelo"
+ },
+ "11.72": {
+  "pagina": 498,
+  "tema": "fp de la segunda carga y capacitor de corrección a 0.9"
+ },
+ "11.74": {
+  "pagina": 499,
+  "tema": "factor de potencia de dos cargas y capacitor de corrección"
+ },
+ "11.76": {
+  "pagina": 499,
+  "tema": "lectura de un wattímetro con Re(V·I∗), que resulta negativa"
+ },
+ "11.80": {
+  "pagina": 499,
+  "tema": "corriente de carga y lectura de un wattímetro en ca"
+ },
+ "11.82": {
+  "pagina": 500,
+  "tema": "potencia aparente de un calentador y un motor y su corrección"
+ },
+ "11.84": {
+  "pagina": 500,
+  "tema": "costo anual de energía con cargo por demanda máxima"
+ },
+ "11.90": {
+  "pagina": 500,
+  "tema": "capacitores para que un turbogenerador tome una carga adicional"
+ },
+ "11.92": {
+  "pagina": 500,
+  "tema": "potencia compleja, fp y corriente de una planta industrial"
+ },
+ "11.93": {
+  "pagina": 501,
+  "tema": "potencias y fp de una fábrica con cuatro cargas, motor síncrono incluido"
+ },
+ "11.94": {
+  "pagina": 501,
+  "tema": "costo de capacitores frente al ahorro al corregir una subestación"
+ }
+}

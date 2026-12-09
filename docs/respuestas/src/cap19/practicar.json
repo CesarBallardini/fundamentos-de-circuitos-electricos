@@ -1,0 +1,134 @@
+{
+ "19.1": {
+  "pagina": 890,
+  "tema": "parámetros z de una red resistiva recíproca"
+ },
+ "19.3": {
+  "pagina": 891,
+  "tema": "parámetros z de una red T con impedancias complejas"
+ },
+ "19.4": {
+  "pagina": 891,
+  "tema": "parámetros z de una red de ca por análisis nodal"
+ },
+ "19.6": {
+  "pagina": 891,
+  "tema": "parámetros z de una red no recíproca con fuente controlada"
+ },
+ "19.13": {
+  "pagina": 891,
+  "tema": "potencia en una carga usando las ecuaciones de parámetros z"
+ },
+ "19.18": {
+  "pagina": 892,
+  "tema": "parámetros y de una red recíproca por análisis nodal"
+ },
+ "19.20": {
+  "pagina": 892,
+  "tema": "parámetros y de una red no recíproca con fuente controlada"
+ },
+ "19.22": {
+  "pagina": 893,
+  "tema": "parámetros y con una fuente que depende de la tensión de salida"
+ },
+ "19.24": {
+  "pagina": 893,
+  "tema": "red resistiva en π que realiza unos parámetros y dados"
+ },
+ "19.28": {
+  "pagina": 893,
+  "tema": "potencia en un resistor con parámetros y, verificada por análisis directo"
+ },
+ "19.30": {
+  "pagina": 893,
+  "tema": "parámetros h de dos redes recíprocas sencillas"
+ },
+ "19.31": {
+  "pagina": 894,
+  "tema": "parámetros híbridos de una red con transformador ideal"
+ },
+ "19.34": {
+  "pagina": 894,
+  "tema": "parámetros h y g de una red no recíproca"
+ },
+ "19.38": {
+  "pagina": 894,
+  "tema": "impedancias de entrada y de salida desde los parámetros h"
+ },
+ "19.42": {
+  "pagina": 895,
+  "tema": "circuito equivalente de un dispositivo dado por sus parámetros h"
+ },
+ "19.43": {
+  "pagina": 895,
+  "tema": "parámetros de transmisión de una impedancia serie y una admitancia en derivación"
+ },
+ "19.44": {
+  "pagina": 895,
+  "tema": "parámetros de transmisión de una red de ca recíproca"
+ },
+ "19.45": {
+  "pagina": 895,
+  "tema": "parámetros ABCD de una red de ca en escalera"
+ },
+ "19.48": {
+  "pagina": 895,
+  "tema": "impedancia de entrada con la salida en corto y abierta"
+ },
+ "19.53": {
+  "pagina": 896,
+  "tema": "parámetros z expresados en función de los de transmisión"
+ },
+ "19.54": {
+  "pagina": 896,
+  "tema": "parámetros de transmisión deducidos de los parámetros y"
+ },
+ "19.58": {
+  "pagina": 896,
+  "tema": "pasar de parámetros h a parámetros y y de transmisión"
+ },
+ "19.60": {
+  "pagina": 897,
+  "tema": "diseño de una red T que realiza unos parámetros z de ca"
+ },
+ "19.65": {
+  "pagina": 897,
+  "tema": "parámetros y de dos redes en serie que no cumplen la condición de puerto"
+ },
+ "19.67": {
+  "pagina": 897,
+  "tema": "tres redes iguales en paralelo y su matriz de transmisión"
+ },
+ "19.73": {
+  "pagina": 898,
+  "tema": "tres redes iguales en cascada y sus parámetros z"
+ },
+ "19.76": {
+  "pagina": 899,
+  "tema": "parámetros z de una red simétrica simulados en ngspice"
+ },
+ "19.80": {
+  "pagina": 899,
+  "tema": "el circuito del problema 19.7, con parámetros z simulados en ngspice"
+ },
+ "19.84": {
+  "pagina": 899,
+  "tema": "parámetros de transmisión de una red no recíproca con ngspice"
+ },
+ "19.89": {
+  "pagina": 900,
+  "tema": "ganancia de tensión de un transistor en emisor común con parámetros h"
+ },
+ "19.91": {
+  "pagina": 900,
+  "tema": "ganancias e impedancias de un amplificador con transistor"
+ },
+ "19.95": {
+  "pagina": 900,
+  "tema": "síntesis de una red en escalera LC a partir de y22"
+ },
+ "19.99": {
+  "pagina": 901,
+  "tema": "conversiones estrella-delta deducidas igualando parámetros z"
+ }
+}

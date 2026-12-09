@@ -1,6 +1,10 @@
-"""Gráficas del capítulo 9 a partir de los valores de los apuntes.
+"""Gráficas y esquemas propios del capítulo 9.
 
-Uso: uv run --frozen python -I tools/graficas/cap09.py slides/img/cap09 docs/apuntes/img/cap09
+Gráficas (matplotlib, a partir de los valores de los apuntes): fasor giratorio, dos barras, banco y desfasador.
+Esquemas (schemdraw, estilo común de esquemas.py): el inductor del ejemplo 9.8 y los circuitos de los ejemplos
+originales (dos barras, línea de 80 km, banco de capacitores y transformador desfasador).
+
+Uso: uv run --frozen --group graficas python -X utf8 -I tools/graficas/cap09.py slides/img/cap09 docs/apuntes/img/cap09
 """
 
 import cmath
@@ -14,6 +18,11 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.patches import Arc, FancyArrowPatch  # noqa: E402
+
+# python -I no agrega la carpeta del script a sys.path; el estilo común de los esquemas vive junto a este archivo.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import esquemas  # noqa: E402
+from esquemas import elm, nodo, secundario  # noqa: E402
 
 AZUL = '#257de0'
 NARANJA = '#f47230'
@@ -303,8 +312,169 @@ def desfasador(destinos):
     guardar(fig, destinos, 'grafica-desfasador.png')
 
 
+MAS_MENOS = ('+', '', '−')
+MENOS_MAS = ('−', '', '+')
+
+
+def fuente_ca(x, abajo, arriba, rotulo, fasorial=True):
+    """Una fuente de ca vertical de abajo hacia arriba, con el + arriba y su rótulo a la izquierda.
+
+    En el dominio fasorial es el círculo con + y − del libro; en el temporal, el círculo con la senoide y los signos
+    en azul. Los conductores completan el tramo entre abajo y arriba.
+    """
+    elm.Line().up().at((x, abajo)).length((arriba - abajo - 3) / 2)
+    if fasorial:
+        fuente = elm.SourceV().up().label(rotulo, loc='top', ofst=0.3)
+    else:
+        fuente = elm.SourceSin().up().label(rotulo, loc='top', ofst=0.3).label(MENOS_MAS, loc='bot', color=AZUL)
+    elm.Line().up().toy(arriba)
+    return fuente
+
+
+def esquema_inductor(destinos):
+    """El ejemplo 9.8 del libro, que no tiene figura: 12 cos(60t + 45°) V aplicada a un inductor de 0.1 H."""
+    x1, alto = 5, 5
+    with esquemas.dibujo() as d:
+        fuente_ca(0, 0, alto, '$12\\cos(60t + 45^\\circ)$ V', fasorial=False)
+        elm.Line().right().tox(x1)
+        esquemas.corriente(d, (0.6, alto), 'right')
+        elm.Line().down().length(1)
+        elm.Inductor().down().label('$L = 0.1$ H', loc='bot', ofst=0.3).label(
+            ('+', '$v$', '−'), loc='top', color=AZUL, ofst=0.3
+        )
+        elm.Line().down().toy(0)
+        elm.Line().left().tox(0)
+    esquemas.guardar(d, destinos, 'esquema-inductor')
+
+
+def esquema_dos_barras(destinos):
+    """El ejemplo original de la sección 9.3: las barras A y B en los extremos de una línea, medidas por PMU."""
+    xb, alto = 8, 6
+    with esquemas.dibujo() as d:
+        elm.Line().right().at((0, 0)).tox(xb)
+        elm.Ground().at((xb / 2, 0))
+        fuente_ca(0, 0, alto, '$v_A = V_{mA}\\cos\\omega t$', fasorial=False)
+        nodo((0, alto), 'A')
+        elm.Line().right().length(1)
+        elm.ResistorIEC().right().length(6).label(('+', '$v_A - v_B$', '−'), loc='top', color=AZUL)
+        elm.Line().right().tox(xb)
+        nodo((xb, alto), 'B')
+        secundario(xb / 2, alto - 0.9, 'línea')
+        elm.Line().down().at((xb, alto)).length(1.5)
+        elm.SourceSin().down().label(
+            '$v_B = 105.2\\,\\mathrm{sen}(\\omega t + 78^\\circ)$ kV', loc='bot', ofst=0.3
+        ).label(MAS_MENOS, loc='top', color=AZUL)
+        elm.Line().down().toy(0)
+        secundario(-2.4, alto / 2 - 1.3, 'barra A: 132 kV')
+        secundario(-2.4, alto / 2 - 1.9, 'entre fases, 50 Hz')
+        secundario(xb + 2.2, alto / 2 - 1.3, 'barra B: medida')
+        secundario(xb + 2.2, alto / 2 - 1.9, 'por una PMU')
+    esquemas.guardar(d, destinos, 'esquema-dos-barras')
+
+
+def esquema_linea(destinos):
+    """El ejemplo original de la sección 9.5: la línea corta de 80 km entre las barras A y B, como R y L en serie."""
+    xb, alto = 11, 6
+    with esquemas.dibujo() as d:
+        elm.Line().right().at((0, 0)).tox(xb)
+        elm.Ground().at((xb / 2, 0))
+        fuente_ca(0, 0, alto, '$\\mathbf{V}_A = 107.78\\angle 0^\\circ$ kV')
+        nodo((0, alto), 'A')
+        elm.Line().right().length(1.5)
+        esquemas.corriente(d, (0.4, alto), 'right', '$\\mathbf{I}$')
+        elm.Resistor().right().label('$R = 9.6$ Ω', loc='bot').label(MAS_MENOS, loc='top', color=AZUL)
+        elm.Line().right().length(1)
+        elm.Inductor().right().label('$jX = j32$ Ω', loc='bot').label(MAS_MENOS, loc='top', color=AZUL)
+        elm.Line().right().tox(xb)
+        nodo((xb, alto), 'B')
+        secundario(xb / 2, alto + 1.5, 'línea de 132 kV y 80 km (modelo de línea corta)')
+        elm.Line().down().at((xb, alto)).length(1.5)
+        elm.SourceV().down().reverse().label('$\\mathbf{V}_B = 105.2\\angle -12^\\circ$ kV', loc='bot', ofst=0.3)
+        elm.Line().down().toy(0)
+    esquemas.guardar(d, destinos, 'esquema-linea')
+
+
+def esquema_banco(destinos):
+    """El ejemplo original de la sección 9.7: carga de 40 + j30 Ω por fase con un banco de capacitores en la barra."""
+    xn, xc, xr, alto = 5, 8, 12, 7.5
+    with esquemas.dibujo() as d:
+        elm.Line().right().at((0, 0)).tox(xr)
+        elm.Ground().at((xn, 0))
+        fuente_ca(0, 0, alto, '$\\mathbf{V} = V_m\\angle 0^\\circ$')
+        elm.Line().right().tox(xr)
+        esquemas.corriente(d, (1.2, alto), 'right', '$\\mathbf{I}_{\\mathrm{alim}}$')
+        secundario(2.3, alto - 0.8, 'alimentador')
+        nodo((xn, alto), 'barra')
+        # Banco: un capacitor por fase.
+        elm.Line().down().at((xc, alto)).length(2.25)
+        elm.Capacitor().down().label('$C$', loc='bot')
+        elm.Line().down().toy(0)
+        esquemas.corriente(d, (xc, alto - 0.3), 'down', '$\\mathbf{I}_{\\mathrm{banco}}$', loc='bot')
+        secundario(xc - 1.3, alto / 2, 'banco')
+        # Carga: 40 Ω en serie con j30 Ω.
+        elm.Line().down().at((xr, alto)).length(1.5)
+        esquemas.corriente(d, (xr, alto - 0.3), 'down', '$\\mathbf{I}_{\\mathrm{carga}}$', loc='bot')
+        elm.Resistor().down().label('40 Ω', loc='bot')
+        elm.Inductor().down().label('$j30$ Ω', loc='bot')
+        elm.Line().down().toy(0)
+        secundario(xr - 1.3, alto / 2, 'carga')
+        elm.Dot().at((xc, alto))
+        elm.Dot().at((xc, 0))
+        secundario(-2.2, alto / 2 - 1.3, 'barra de 13.2 kV')
+        secundario(-2.2, alto / 2 - 1.9, '50 Hz, por fase')
+    esquemas.guardar(d, destinos, 'esquema-banco')
+
+
+def esquema_desfasador(destinos):
+    """El ejemplo original de la sección 9.8: dos líneas en paralelo de A a B y un desfasador ideal en la línea 2."""
+    xr, xb, y1, y2 = 5, 14, 5, 9.5
+    with esquemas.dibujo() as d:
+        elm.Line().right().at((0, 0)).tox(xb)
+        elm.Ground().at((xb / 2, 0))
+        fuente_ca(0, 0, y1, '$\\mathbf{V}_A = 107.78\\angle 0^\\circ$ kV')
+        nodo((0, y1), 'A', loc='left', ofst=(-0.2, 0))
+        # Línea 1, directa de A a B.
+        elm.Line().right().at((0, y1)).tox(xr)
+        esquemas.corriente(d, (1.5, y1), 'right', '$\\mathbf{I}_1$')
+        elm.Resistor().right().label('9.6 Ω')
+        elm.Line().right().length(0.5)
+        elm.Inductor().right().label('$j32$ Ω')
+        elm.Line().right().tox(xb)
+        secundario((xr + xb) / 2, y1 - 0.9, 'línea 1, 80 km, límite 550 A')
+        # Línea 2, por arriba, con el desfasador al comienzo: inserta en serie la tensión (e^{jα} − 1)V_A, con el +
+        # del lado de la línea.
+        elm.Line().up().at((0, y1)).length(0.5)
+        elm.SourceControlledV().up().label('$(e^{j\\alpha} - 1)\\,\\mathbf{V}_A$', loc='top', ofst=0.3)
+        elm.Line().up().toy(y2)
+        elm.Line().right().tox(xr)
+        esquemas.corriente(d, (1.5, y2), 'right', '$\\mathbf{I}_2$')
+        elm.Resistor().right().label('14.4 Ω')
+        elm.Line().right().length(0.5)
+        elm.Inductor().right().label('$j48$ Ω')
+        elm.Line().right().tox(xb)
+        elm.Line().down().toy(y1)
+        secundario((xr + xb) / 2, y2 - 0.9, 'línea 2, 120 km')
+        secundario(-2.6, y1 + 3.4, 'desfasador ideal')
+        nodo((xb, y1), 'B', loc='right', ofst=(0.2, 0))
+        elm.Line().down().at((xb, y1)).length(1.5)
+        elm.SourceI().down().label('$\\mathbf{I}_L = 1000\\angle -10^\\circ$ A', loc='bot', ofst=0.3)
+        elm.Line().down().toy(0)
+    esquemas.guardar(d, destinos, 'esquema-desfasador')
+
+
+def esquemas_propios(destinos):
+    """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
+    with matplotlib.rc_context():
+        matplotlib.rcdefaults()
+        esquema_inductor(destinos)
+        esquema_dos_barras(destinos)
+        esquema_linea(destinos)
+        esquema_banco(destinos)
+        esquema_desfasador(destinos)
+
+
 def main():
-    """Dibuja las gráficas en cada carpeta de salida."""
+    """Dibuja las gráficas y los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:
         carpeta.mkdir(parents=True, exist_ok=True)
@@ -312,6 +482,7 @@ def main():
     dos_barras(destinos)
     banco(destinos)
     desfasador(destinos)
+    esquemas_propios(destinos)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,114 @@
+{
+ "7.1": {
+  "pagina": 301,
+  "tema": "resistencia, capacitancia y constante de tiempo a partir de v e i"
+ },
+ "7.4": {
+  "pagina": 302,
+  "tema": "descarga de un capacitor después de mover un interruptor"
+ },
+ "7.7": {
+  "pagina": 302,
+  "tema": "paso de un divisor de tensión a otro, con τ = (20 kΩ ∥ 30 kΩ)C"
+ },
+ "7.10": {
+  "pagina": 302,
+  "tema": "descarga RC e instante en que la tensión cae a un tercio"
+ },
+ "7.11": {
+  "pagina": 302,
+  "tema": "corriente inicial del inductor y su descarga en un circuito RL"
+ },
+ "7.14": {
+  "pagina": 303,
+  "tema": "constante de tiempo L/R con la resistencia vista desde el inductor"
+ },
+ "7.17": {
+  "pagina": 303,
+  "tema": "circuito RL sin fuente con una tensión de salida en un resistor"
+ },
+ "7.21": {
+  "pagina": 304,
+  "tema": "resistencia que fija la energía almacenada en el inductor en cd"
+ },
+ "7.24": {
+  "pagina": 304,
+  "tema": "escribir señales por tramos con escalones y rampas"
+ },
+ "7.26": {
+  "pagina": 304,
+  "tema": "formas de onda de una figura expresadas con escalones y rampas"
+ },
+ "7.30": {
+  "pagina": 305,
+  "tema": "integrales con impulsos por la propiedad de selección"
+ },
+ "7.35": {
+  "pagina": 305,
+  "tema": "ecuaciones diferenciales homogéneas de primer orden con condición inicial"
+ },
+ "7.39": {
+  "pagina": 305,
+  "tema": "respuesta escalón de un capacitor en dos circuitos con interruptor"
+ },
+ "7.42": {
+  "pagina": 306,
+  "tema": "carga y descarga del mismo circuito RC según el interruptor"
+ },
+ "7.45": {
+  "pagina": 306,
+  "tema": "respuesta escalón RC con el equivalente de Thevenin visto por el capacitor"
+ },
+ "7.49": {
+  "pagina": 307,
+  "tema": "pulso de corriente aplicado a un circuito RC, carga y descarga"
+ },
+ "7.51": {
+  "pagina": 307,
+  "tema": "deducir la respuesta escalón RL con la LTK e integrando"
+ },
+ "7.53": {
+  "pagina": 307,
+  "tema": "corriente del inductor antes y después de la maniobra en dos circuitos"
+ },
+ "7.58": {
+  "pagina": 308,
+  "tema": "el circuito del problema 7.17 con condición inicial y escalón de tensión"
+ },
+ "7.61": {
+  "pagina": 308,
+  "tema": "salto de corriente de 5 A a 10 A en un RL"
+ },
+ "7.66": {
+  "pagina": 309,
+  "tema": "integrador con pérdidas: amplificador operacional con RC de retroalimentación"
+ },
+ "7.71": {
+  "pagina": 309,
+  "tema": "carga RC desde la salida de un amplificador operacional"
+ },
+ "7.76": {
+  "pagina": 310,
+  "tema": "el pulso del problema 7.49 simulado en ngspice (el libro pide PSpice)"
+ },
+ "7.80": {
+  "pagina": 310,
+  "tema": "valores inicial, final y constante de tiempo con interruptor y simulación"
+ },
+ "7.82": {
+  "pagina": 311,
+  "tema": "elegir el resistor que da una constante de tiempo pedida"
+ },
+ "7.85": {
+  "pagina": 311,
+  "tema": "oscilador de relajación con una lámpara de neón"
+ },
+ "7.87": {
+  "pagina": 311,
+  "tema": "resistencia de descarga en paralelo con la bobina de un motor"
+ },
+ "7.88": {
+  "pagina": 311,
+  "tema": "condiciones para que un RC actúe como diferenciador o integrador"
+ }
+}

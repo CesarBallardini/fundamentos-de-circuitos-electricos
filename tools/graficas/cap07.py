@@ -1,6 +1,10 @@
-"""Gráficas del capítulo 7 a partir de las fórmulas de los apuntes.
+"""Gráficas y esquemas propios del capítulo 7.
 
-Uso: uv run --frozen python -I tools/graficas/cap07.py slides/img/cap07 docs/apuntes/img/cap07
+Gráficas (matplotlib, a partir de las fórmulas de los apuntes): ejemplo 7.11 y corriente de cortocircuito.
+Esquemas (schemdraw, estilo común de esquemas.py): resistor de descarga, precarga del enlace de cd, bobina de disparo
+y la red vista desde una falla.
+
+Uso: uv run --frozen --group graficas python -X utf8 -I tools/graficas/cap07.py slides/img/cap07 docs/apuntes/img/cap07
 """
 
 import math
@@ -13,11 +17,11 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-AZUL = '#257de0'
-NARANJA = '#f47230'
+# python -I no agrega la carpeta del script a sys.path; el estilo común de los esquemas vive junto a este archivo.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from esquemas import AZUL, NARANJA, NOTA, TEXTO, TEXTO_2, corriente, dibujo, elm, guardar, nodo, secundario  # noqa: E402
+
 AGUA = '#00b894'
-TEXTO = '#191919'
-TEXTO_2 = '#666666'
 GRILLA = '#e6e6e6'
 
 plt.rcParams.update(
@@ -152,13 +156,140 @@ def cortocircuito(destinos):
     plt.close(fig)
 
 
+def esquema_resistor_descarga(destinos):
+    """El ejemplo original de la sección 7.2: la unidad de 5 µF, con su resistor de descarga, se separa de la red."""
+    x1, x2, alto = 7, 11, 6
+    with dibujo() as d:
+        elm.Line().up().at((0, 0)).length(1.5)
+        red = elm.SourceSin().up().label('$v_{red}$', loc='top').label(('−', '', '+'), loc='bot')
+        secundario(red.center[0] - 2.1, red.center[1] - 0.9, 'red de 13.2 kV')
+        secundario(red.center[0] - 2.1, red.center[1] - 1.5, '50 Hz')
+        elm.Line().up().toy(alto)
+        nodo((0, alto), 'fase', loc='top', ofst=(0, 0.1))
+        elm.Line().right().at((0, alto)).length(1.5)
+        elm.Switch(action='open').right().label('$t = 0$', loc='top')
+        elm.Line().right().tox(x2)
+        secundario((1.5 + 4.5) / 2, alto - 0.8, 'interruptor')
+
+        elm.Line().down().at((x1, alto)).length(1.5)
+        elm.Capacitor().down().label('$C = 5$ µF', loc='top').label(('+', '$v$', '−'), loc='bot', color=AZUL)
+        elm.Line().down().toy(0)
+        elm.Line().down().at((x2, alto)).length(1.5)
+        elm.Resistor().down().label('$R$', loc='bot')
+        elm.Line().down().toy(0)
+        elm.Line().left().at((x2, 0)).tox(0)
+        elm.Dot().at((x1, alto))
+        elm.Dot().at((x1, 0))
+        nodo((0, 0), 'neutro', loc='bot', ofst=(0, -0.1))
+
+        secundario((x1 + x2) / 2, -0.8, 'unidad de capacitor')
+        secundario(x2 + 1.6, alto / 2 - 0.9, 'resistor de')
+        secundario(x2 + 1.6, alto / 2 - 1.5, 'descarga')
+        secundario(x1 - 2.0, alto / 2 - 1.2, '$v(0) = 10.778$ kV')
+    guardar(d, destinos, 'esquema-resistor-descarga')
+
+
+def esquema_precarga(destinos):
+    """El ejemplo original de la sección 7.5: batería de 800 V, resistor de precarga con contactor y enlace de cd."""
+    xa, xb, xc, alto = 2, 7, 10, 5
+    with dibujo() as d:
+        elm.Line().up().at((0, 0)).length(1)
+        bat = elm.Battery().up().reverse().label('800 V', loc='top').label(('−', '', '+'), loc='bot')
+        secundario(bat.center[0] - 1.9, bat.center[1] - 1.0, 'batería')
+        elm.Line().up().toy(alto)
+        elm.Line().right().tox(xa)
+        corriente(d, (0.4, alto), 'right')
+        elm.Line().right().length(1)
+        elm.Resistor().right().label('$R = 20$ Ω', loc='bot')
+        elm.Line().right().tox(xb)
+        elm.Line().right().tox(xc)
+
+        # Contactor en paralelo con el resistor: lo pone en cortocircuito al 95 %.
+        arriba = alto + 2
+        elm.Line().up().at((xa, alto)).toy(arriba)
+        elm.Line().right().length(1)
+        elm.Switch(action='close').right().label('contactor', loc='top', **NOTA)
+        elm.Line().right().tox(xb)
+        elm.Line().down().toy(alto)
+        secundario((xa + xb) / 2, arriba - 0.7, 'cierra al 95 %')
+        elm.Dot().at((xa, alto))
+        elm.Dot().at((xb, alto))
+
+        elm.Line().down().at((xc, alto)).length(1)
+        elm.Capacitor().down().label('$C = 10$ mF', loc='top').label(('+', '$v$', '−'), loc='bot', color=AZUL)
+        elm.Line().down().toy(0)
+        elm.Line().left().tox(0)
+        secundario(xc - 2.6, alto / 2 - 1.1, 'enlace de cd')
+    guardar(d, destinos, 'esquema-precarga')
+
+
+def esquema_bobina_disparo(destinos):
+    """El ejemplo original de la sección 7.6: batería de 110 V, contacto del relé y bobina de 22 Ω y 0.11 H."""
+    xb, alto = 7, 7
+    with dibujo() as d:
+        elm.Line().up().at((0, 0)).length(2)
+        elm.Battery().up().reverse().label('110 V', loc='top').label(('−', '', '+'), loc='bot')
+        elm.Line().up().toy(alto)
+        elm.Line().right().length(1)
+        elm.Switch(action='close').right().label('$t = 0$', loc='top')
+        elm.Line().right().tox(xb)
+        secundario(2.5, alto - 0.8, 'contacto del relé')
+        corriente(d, (xb - 1.6, alto), 'right')
+        elm.Line().down().at((xb, alto)).length(0.5)
+        r = elm.Resistor().down().label('$R = 22$ Ω', loc='bot')
+        elm.Inductor().down().label('$L = 0.11$ H', loc='bot')
+        elm.Line().down().toy(0)
+        elm.Line().left().tox(0)
+        secundario(xb - 2.0, r.end[1] + 0.3, 'bobina de')
+        secundario(xb - 2.0, r.end[1] - 0.3, 'disparo')
+        secundario(xb - 2.0, r.end[1] - 1.1, 'libera con 3 A')
+    guardar(d, destinos, 'esquema-bobina-disparo')
+
+
+def esquema_cortocircuito(destinos):
+    """El ejemplo original de la sección 7.9: la red vista desde la falla, fuente senoidal con R y L en serie."""
+    alto = 6
+    xf = 12
+    with dibujo() as d:
+        elm.Line().up().at((0, 0)).length(1.5)
+        elm.SourceSin().up().label('$V_m$ sen$(\\omega t + \\alpha)$', loc='top').label(('−', '', '+'), loc='bot')
+        elm.Line().up().toy(alto)
+        elm.Line().right().length(1)
+        elm.Resistor().right().label('$R = 0.0538$ Ω')
+        elm.Line().right().length(1)
+        elm.Inductor().right().label('$L = 2.42$ mH')
+        elm.Line().right().tox(xf)
+        corriente(d, (xf - 2.0, alto), 'right')
+        secundario(5.0, alto - 1.0, 'red vista desde la barra')
+        secundario(5.0, alto - 1.6, '13.2 kV, 50 Hz')
+        nodo((xf, alto), 'barra', loc='top', ofst=(0, 0.1))
+        elm.Line().down().at((xf, alto)).length(1.5)
+        elm.Switch(action='close').down().label('$t = 0$', loc='bot')
+        elm.Line().down().toy(0)
+        secundario(xf + 1.1, alto / 2 - 0.9, 'falla')
+        elm.Line().left().tox(0)
+        nodo((0, 0), 'neutro', loc='bot', ofst=(0, -0.1))
+    guardar(d, destinos, 'esquema-cortocircuito')
+
+
+def esquemas(destinos):
+    """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
+    with matplotlib.rc_context():
+        matplotlib.rcdefaults()
+        esquema_resistor_descarga(destinos)
+        esquema_precarga(destinos)
+        esquema_bobina_disparo(destinos)
+        esquema_cortocircuito(destinos)
+
+
 def main():
-    """Dibuja las gráficas en cada carpeta de salida."""
+    """Dibuja las gráficas y los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:
         carpeta.mkdir(parents=True, exist_ok=True)
     ejemplo_7_11(destinos)
     cortocircuito(destinos)
+    esquemas(destinos)
 
 
 if __name__ == '__main__':

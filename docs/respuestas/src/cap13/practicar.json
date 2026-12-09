@@ -1,0 +1,118 @@
+{
+ "13.3": {
+  "pagina": 599,
+  "tema": "inductancias propias y mutua desde dos conexiones en serie"
+ },
+ "13.7": {
+  "pagina": 599,
+  "tema": "análisis de lazo con bobinas acopladas y la convención de puntos"
+ },
+ "13.9": {
+  "pagina": 599,
+  "tema": "tensión en una red acoplada con una fuente de corriente"
+ },
+ "13.11": {
+  "pagina": 600,
+  "tema": "análisis de mallas con inductancia mutua a una frecuencia dada"
+ },
+ "13.20": {
+  "pagina": 601,
+  "tema": "corrientes de un circuito acoplado y su energía en un instante"
+ },
+ "13.21": {
+  "pagina": 601,
+  "tema": "corrientes de dos mallas acopladas y potencia en un resistor"
+ },
+ "13.23": {
+  "pagina": 601,
+  "tema": "corrientes en el tiempo y energía almacenada en bobinas acopladas"
+ },
+ "13.25": {
+  "pagina": 602,
+  "tema": "impedancia de entrada con un secundario abierto y acoplado"
+ },
+ "13.29": {
+  "pagina": 602,
+  "tema": "coeficiente de acoplamiento que fija la potencia de un resistor"
+ },
+ "13.30": {
+  "pagina": 602,
+  "tema": "impedancia de entrada por impedancia reflejada y por el equivalente T"
+ },
+ "13.31": {
+  "pagina": 602,
+  "tema": "circuitos equivalentes T y Π de un transformador lineal"
+ },
+ "13.33": {
+  "pagina": 603,
+  "tema": "impedancia de entrada de un transformador de núcleo de aire"
+ },
+ "13.36": {
+  "pagina": 603,
+  "tema": "relaciones de tensión y corriente de cuatro transformadores ideales según sus puntos"
+ },
+ "13.37": {
+  "pagina": 603,
+  "tema": "razón de vueltas y corrientes de un transformador elevador ideal"
+ },
+ "13.39": {
+  "pagina": 603,
+  "tema": "corrientes con la carga reflejada al primario de un ideal"
+ },
+ "13.40": {
+  "pagina": 604,
+  "tema": "potencia en una carga reflejada a través de un transformador ideal"
+ },
+ "13.54": {
+  "pagina": 606,
+  "tema": "transformador que adapta un amplificador a una carga de 8 Ω"
+ },
+ "13.66": {
+  "pagina": 608,
+  "tema": "corriente primaria de un autotransformador elevador ideal"
+ },
+ "13.67": {
+  "pagina": 608,
+  "tema": "tensión y corrientes de un autotransformador reductor con toma"
+ },
+ "13.72": {
+  "pagina": 608,
+  "tema": "banco Δ-Y de tres transformadores monofásicos: corrientes y tensiones"
+ },
+ "13.75": {
+  "pagina": 609,
+  "tema": "razón de vueltas y corrientes de línea de un banco Δ-Y reductor"
+ },
+ "13.78": {
+  "pagina": 610,
+  "tema": "corrientes de malla con inductancia mutua simuladas en ngspice"
+ },
+ "13.81": {
+  "pagina": 610,
+  "tema": "tres corrientes de un circuito con dos acoplamientos simulado en ngspice"
+ },
+ "13.85": {
+  "pagina": 611,
+  "tema": "número de vueltas para adaptar un amplificador a un altavoz"
+ },
+ "13.89": {
+  "pagina": 611,
+  "tema": "razón de vueltas y corrientes nominales de un transformador de potencia"
+ },
+ "13.91": {
+  "pagina": 611,
+  "tema": "capacidad nominal y corriente secundaria de un transformador de distribución"
+ },
+ "13.92": {
+  "pagina": 611,
+  "tema": "tensión, corrientes y potencia de un transformador de distribución con carga"
+ },
+ "13.93": {
+  "pagina": 611,
+  "tema": "conectar un transformador de cuatro devanados para 110 V o 220 V"
+ },
+ "13.95": {
+  "pagina": 611,
+  "tema": "razón de vueltas y corriente primaria al alimentar diez focos"
+ }
+}

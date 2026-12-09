@@ -100,7 +100,7 @@ El libro resuelve la ambigüedad con cuatro casos, uno por cuadrante, escritos c
 
 La regla práctica es más corta: se calcula el ángulo de referencia con los valores absolutos y se mira en qué cuadrante cae el punto.
 Los programas lo hacen solos con la función de dos argumentos `atan2(y, x)` (en Python, `cmath.phase(z)` o `numpy.angle(z)`), que devuelve el ángulo entre $-180^\circ$ y $180^\circ$.
-Un ángulo y ese mismo ángulo más o menos 360° son el mismo complejo: el cuarto cuadrante se puede escribir con $360^\circ - \alpha$, como el libro, o con $-\alpha$, que es lo habitual para los fasores (una tensión «atrasada 12°» se escribe $\angle -12^\circ$, no $\angle 348^\circ$).
+Un ángulo y ese mismo ángulo más o menos 360° son el mismo complejo: el cuarto cuadrante se puede escribir con $360^\circ - \alpha$, como el libro, o con $-\alpha$, que es lo habitual para los fasores (una tensión «atrasada 12°» se escribe $\angle{-12^\circ}$, no $\angle 348^\circ$).
 
 ### Forma exponencial
 
@@ -135,9 +135,9 @@ Los cuatro tienen la misma magnitud, $r = \sqrt{6^2 + 8^2} = 10$, y el mismo án
 | Número | Cuadrante | Polar | Exponencial |
 |:--|:--|:--|:--|
 | $z_1 = 6 + j8$ | primero | $10\angle 53.13^\circ$ | $10e^{j53.13^\circ}$ |
-| $z_2 = 6 - j8$ | cuarto | $10\angle 306.87^\circ = 10\angle -53.13^\circ$ | $10e^{-j53.13^\circ}$ |
+| $z_2 = 6 - j8$ | cuarto | $10\angle 306.87^\circ = 10\angle{-53.13^\circ}$ | $10e^{-j53.13^\circ}$ |
 | $z_3 = -6 + j8$ | segundo | $10\angle 126.87^\circ$ | $10e^{j126.87^\circ}$ |
-| $z_4 = -6 - j8$ | tercero | $10\angle 233.13^\circ = 10\angle -126.87^\circ$ | $10e^{j233.13^\circ}$ |
+| $z_4 = -6 - j8$ | tercero | $10\angle 233.13^\circ = 10\angle{-126.87^\circ}$ | $10e^{j233.13^\circ}$ |
 
 ![Figura B.2: plano complejo con ejes graduados de −8 a 8; cuatro segmentos desde el origen llegan a z1 = 6 + j8 (primer cuadrante), z2 = 6 − j8 (cuarto), z3 = −6 + j8 (segundo) y z4 = −6 − j8 (tercero), con sus magnitudes r1 a r4 y sus ángulos θ1 a θ4 medidos desde el semieje real positivo; θ2 está marcado en sentido horario.](img/apB/fig-B-2.png)
 
@@ -146,7 +146,7 @@ El camino inverso, (B.5b), devuelve cada número: por ejemplo, $10\cos 126.87^\c
 En Python, `cmath.polar(-6 + 8j)` da $(10, 2.2143\,\text{rad})$, es decir $126.87^\circ$; para $z_4$ da $-126.87^\circ$, la forma equivalente del tercer cuadrante.
 El error que el ejemplo quiere evitar: con la calculadora, $\tan^{-1}(8/(-6)) = -53.13^\circ$ pondría a $z_3$ en el cuarto cuadrante, que es el lugar de $z_2$.
 
-El ejemplo B.2 del libro hace el camino inverso, de polar o exponencial a rectangular, con (B.6): por ejemplo, $12\angle -60^\circ = 6 - j10.39$ y $20e^{-j\pi/3} = 10 - j17.32$ (el ángulo puede estar en radianes).
+El ejemplo B.2 del libro (p. A-11) hace el camino inverso, de polar o exponencial a rectangular, con (B.6): $12\angle{-60^\circ} = 6 - j10.39$, $8e^{j10^\circ} = 7.878 + j1.389$ y $20e^{-j\pi/3} = 10 - j17.32$ (el ángulo puede estar en radianes).
 Su inciso con magnitud negativa, $-50\angle 285^\circ = -12.94 + j48.30$, muestra que un signo menos delante equivale a sumar 180° al ángulo: es el mismo número que $50\angle 105^\circ$.
 
 *Libro: sección B.1, ecuaciones (B.1)–(B.9), ejemplos B.1–B.2, figuras B.1–B.2, pp. A-9–A-11.*
@@ -168,7 +168,7 @@ En forma polar, dos complejos son iguales si tienen la misma magnitud y ángulos
 El **conjugado complejo** cambia el signo de la parte imaginaria, y con ella el del ángulo:
 
 $$
-z^* = x - jy = r\angle -\theta = re^{-j\theta}
+z^* = x - jy = r\angle{-\theta} = re^{-j\theta}
 \tag{B.11}
 $$
 
@@ -256,7 +256,7 @@ $$
 \mathbf{y}_{12} = \frac{1}{9.6 + j32} = \frac{9.6 - j32}{9.6^2 + 32^2} = \frac{9.6 - j32}{1116.16}\,\text{S} = 8.6009 - j28.6697\,\text{mS}
 $$
 
-y en polar es todavía más directo: $1/(33.409\angle 73.30^\circ) = 29.932\angle -73.30^\circ$ mS.
+y en polar es todavía más directo: $1/(33.409\angle 73.30^\circ) = 29.932\angle{-73.30^\circ}$ mS.
 Dos lecturas para las redes.
 Primero, la conductancia de la línea no es $1/R$: $1/9.6\,\Omega$ serían 104 mS, y la conductancia real es $R/(R^2 + X^2) = 8.6$ mS, porque la reactancia también limita la corriente.
 Segundo, el conjugado del denominador deja la parte imaginaria con el signo opuesto al de la reactancia, $-X/(R^2 + X^2)$: una línea inductiva tiene susceptancia negativa.
@@ -267,9 +267,9 @@ Cómo se resuelve el sistema $\mathbf{Y}_{\text{bus}}\mathbf{V} = \mathbf{I}$ co
 
 ### Ejemplo B.4 del libro: formas mezcladas
 
-Se evalúan dos expresiones:
+Se evalúan dos expresiones (pp. A-13–A-14):
 
-- a) $\dfrac{(2 + j5)(8e^{j10^\circ})}{2 + j4 + 2\angle -40^\circ}$;
+- a) $\dfrac{(2 + j5)(8e^{j10^\circ})}{2 + j4 + 2\angle{-40^\circ}}$;
 - b) $\dfrac{j(3 - j4)^*}{(-1 + j6)(2 + j)^2}$.
 
 *Planteo.*
@@ -277,7 +277,7 @@ El libro resuelve a) en polar y b) en rectangular; aquí se sigue el mismo camin
 
 *a) Solución en polar.*
 El numerador es un producto: $2 + j5 = 5.3852\angle 68.20^\circ$, y por $8\angle 10^\circ$ da $43.082\angle 78.20^\circ$.
-El denominador es una suma, así que pasa por rectangular: $2\angle -40^\circ = 1.5321 - j1.2856$, y $2 + j4 + 1.5321 - j1.2856 = 3.5321 + j2.7144 = 4.4546\angle 37.54^\circ$.
+El denominador es una suma, así que pasa por rectangular: $2\angle{-40^\circ} = 1.5321 - j1.2856$, y $2 + j4 + 1.5321 - j1.2856 = 3.5321 + j2.7144 = 4.4546\angle 37.54^\circ$.
 El cociente:
 
 $$
@@ -299,14 +299,14 @@ $$
 $$
 
 *b) Verificación en polar.*
-$-4 + j3 = 5\angle 143.13^\circ$ y $-27 + j14 = 30.414\angle 152.59^\circ$; el cociente es $0.1644\angle -9.46^\circ$, que en rectangular es $0.1622 - j0.0270$.
+$-4 + j3 = 5\angle 143.13^\circ$ y $-27 + j14 = 30.414\angle 152.59^\circ$; el cociente es $0.1644\angle{-9.46^\circ}$, que en rectangular es $0.1622 - j0.0270$.
 `cmath` da los mismos dos resultados.
 
 *Interpretación.*
 En a) la mitad del trabajo se fue en convertir: el producto fue trivial en polar, pero la suma del denominador obligó a pasar por rectangular.
 En b) todos los datos estaban en rectangular y los productos fueron cortos; las conversiones habrían costado más que la cuenta.
 
-El ejemplo B.3 del libro practica lo mismo con $A = 2 + j5$ y $B = 4 - j6$: $A^*(A + B) = (2 - j5)(6 - j) = 7 - j32$ y $(A + B)/(A - B) = (6 - j)/(-2 + j11) = -0.184 - j0.512$.
+El ejemplo B.3 del libro (pp. A-12–A-13) practica lo mismo con $A = 2 + j5$ y $B = 4 - j6$: $A^*(A + B) = (2 - j5)(6 - j) = 7 - j32$ y $(A + B)/(A - B) = (6 - j)/(-2 + j11) = -0.184 - j0.512$.
 
 !!! warning "Errata del libro"
     Errata del libro: ejemplo B.3, p. A-13, dice $A - B = (2 - 4) + j5 - -6) = -2 + j11$; debe decir $A - B = (2 - 4) + j(5 - (-6)) = -2 + j11$, porque falta el paréntesis que abre la parte imaginaria.
@@ -322,18 +322,20 @@ En el último, $2CD = -62 + j106$ y $C + D = 5 + j8$, y $538/89 = 6.0449$: en la
 ### Ejemplo: la potencia compleja de una barra y el signo de $Q$
 
 Ejemplo original, sobre la red de tres barras del capítulo 10, con sus datos supuestos: fasores de pico por fase, 50 Hz.
-La barra 2 quedó en $\mathbf{V}_2 = 106.274\angle -2.844^\circ$ kV (el $106.27\angle -2.84^\circ$ kV del capítulo 10 con una cifra más, la que da allí ngspice, para que los resultados de abajo se reproduzcan), y de ella cuelgan la carga $\mathbf{Z}_C = 200 + j60\,\Omega$ y el banco de capacitores $\mathbf{Y}_B = j1$ mS.
+La barra 2 quedó en $\mathbf{V}_2 = 106.274\angle{-2.844^\circ}$ kV (el $106.27\angle{-2.84^\circ}$ kV del capítulo 10 con una cifra más, la que da allí ngspice, para que los resultados de abajo se reproduzcan), y de ella cuelgan la carga $\mathbf{Z}_C = 200 + j60\,\Omega$ y el banco de capacitores $\mathbf{Y}_B = j1$ mS.
 
 - a) Calcular la potencia compleja que absorbe la carga.
 - b) Mostrar qué se obtiene si el conjugado se pone en la tensión, o si se omite.
 - c) Calcular la potencia del banco y la potencia neta que la barra toma de la red.
 
+![Esquema propio: la barra 2 de la red de tres barras del capítulo 10. Por la izquierda llegan desde el resto de la red el conductor superior, con la corriente I_C + I_B hacia la derecha, y el conductor inferior, que es la tierra; entre esos dos bornes abiertos está la tensión V2, con el + arriba. Del nodo 2 bajan en paralelo la carga, 200 Ω y j60 Ω en serie, con la corriente I_C hacia abajo, y el banco de capacitores de j1 mS, con la corriente I_B hacia abajo.](img/apB/esquema-potencia-barra-2.png)
+
 *a) La carga.*
-La corriente es un cociente, cómodo en polar: $\mathbf{I}_C = \mathbf{V}_2/\mathbf{Z}_C = 106.274\angle -2.844^\circ\,\text{kV}/208.806\angle 16.699^\circ\,\Omega = 508.96\angle -19.543^\circ$ A.
+La corriente es un cociente, cómodo en polar: $\mathbf{I}_C = \mathbf{V}_2/\mathbf{Z}_C = 106.274\angle{-2.844^\circ}\,\text{kV}/208.806\angle 16.699^\circ\,\Omega = 508.96\angle{-19.543^\circ}$ A.
 Con fasores de pico la potencia compleja lleva el factor $\tfrac12$ (con fasores eficaces sería $\mathbf{S} = \mathbf{V}\mathbf{I}^*$, sin él), y el conjugado de la corriente cambia el signo de su ángulo:
 
 $$
-\mathbf{S}_C = \tfrac12\mathbf{V}_2\mathbf{I}_C^* = \tfrac12(106.274\angle -2.844^\circ)(508.96\angle 19.543^\circ) = 27.045\angle 16.699^\circ\,\text{MVA}
+\mathbf{S}_C = \tfrac12\mathbf{V}_2\mathbf{I}_C^* = \tfrac12(106.274\angle{-2.844^\circ})(508.96\angle 19.543^\circ) = 27.045\angle 16.699^\circ\,\text{MVA}
 $$
 
 es decir, $\mathbf{S}_C = 25.904 + j7.771$ MVA por fase, $77.71 + j23.31$ MVA en las tres fases.
@@ -461,9 +463,9 @@ En la fórmula de las raíces el término $2\pi k/n$ está en radianes; si $\the
 !!! warning "Errata del libro"
     Errata del libro: identidades útiles, p. A-15, dice $(\;e^{(\alpha + j\omega)t}) = \operatorname{Im}(e^{\alpha t}e^{j\omega t})$, sin el operador del primer miembro; debe decir $\operatorname{Im}(e^{(\alpha + j\omega)t}) = \operatorname{Im}(e^{\alpha t}e^{j\omega t})$, porque es la parte imaginaria la que da $e^{\alpha t}\operatorname{sen}\omega t$.
 
-El ejemplo B.5 del libro aplica la potencia y la raíz a $A = 6 + j8 = 10\angle 53.13^\circ$: $\sqrt{A} = 3.162\angle 26.57^\circ$ y $A^4 = 10^4\angle 212.52^\circ$.
+El ejemplo B.5 del libro (p. A-15) aplica la potencia y la raíz a $A = 6 + j8 = 10\angle 53.13^\circ$: $\sqrt{A} = 3.162\angle 26.57^\circ$ y $A^4 = 10^4\angle 212.52^\circ$.
 El libro escribe $26.56^\circ$: la mitad del $53.13^\circ$ impreso es $26.565^\circ$, que admite los dos redondeos, y el ángulo exacto, $26.5651^\circ$, redondea a $26.57^\circ$; no es una errata.
-Como control en rectangular, $A^2 = -28 + j96$ y $A^4 = (A^2)^2 = -8432 - j5376$, que es $10\,000\angle -147.48^\circ$, el mismo ángulo que $212.52^\circ$.
+Como control en rectangular, $A^2 = -28 + j96$ y $A^4 = (A^2)^2 = -8432 - j5376$, que es $10\,000\angle{-147.48^\circ}$, el mismo ángulo que $212.52^\circ$.
 
 ### De la fórmula de Euler a los fasores
 
@@ -477,7 +479,7 @@ $$
 
 Ésa es la definición de fasor del capítulo 9: $\mathbf{V}$ guarda la amplitud y la fase, y $e^{j\omega t}$, común a todas las tensiones y corrientes de un circuito de una sola frecuencia, se sobreentiende.
 Derivar respecto del tiempo multiplica la exponencial por $j\omega$ (la nota de la p. A-10, $dz/d\theta = jz$, con $\theta = \omega t$), y por eso en el dominio fasorial un inductor es $j\omega L$ y un capacitor $1/(j\omega C)$.
-Por ejemplo, la tensión de la barra B del capítulo 9, $\mathbf{V}_B = 105.2\angle -12^\circ$ kV a 50 Hz, tiene derivada de fasor $j\omega\mathbf{V}_B = 33.05\angle 78^\circ$ MV/s: la misma amplitud multiplicada por $\omega = 314.16$ rad/s y adelantada 90°.
+Por ejemplo, la tensión de la barra B del capítulo 9, $\mathbf{V}_B = 105.2\angle{-12^\circ}$ kV a 50 Hz, tiene derivada de fasor $j\omega\mathbf{V}_B = 33.05\angle 78^\circ$ MV/s: la misma amplitud multiplicada por $\omega = 314.16$ rad/s y adelantada 90°.
 La exponencial con $\alpha \neq 0$ de la tabla anterior es la senoide amortiguada, y $s = \alpha + j\omega$ es la frecuencia compleja que el libro usa más adelante con la transformada de Laplace.
 
 ### Ejemplo: el operador $a$ y la tensión de línea
@@ -508,7 +510,7 @@ Multiplicar por $a^2$ atrasa 120°, y por $a$ adelanta 120°, así que la secuen
 $$
 \mathbf{V}_{an} = 76.21\angle 0^\circ,
 \qquad
-\mathbf{V}_{bn} = a^2\mathbf{V}_{an} = 76.21\angle -120^\circ,
+\mathbf{V}_{bn} = a^2\mathbf{V}_{an} = 76.21\angle{-120^\circ},
 \qquad
 \mathbf{V}_{cn} = a\mathbf{V}_{an} = 76.21\angle 120^\circ\,\text{kV}
 $$
@@ -521,7 +523,7 @@ $$
 $$
 
 Es la relación del capítulo 12: la tensión de línea es $\sqrt3$ veces la de fase y la adelanta 30°.
-Del mismo modo, $\mathbf{V}_{bc} = a^2\mathbf{V}_{ab} = 132.0\angle -90^\circ$ y $\mathbf{V}_{ca} = a\mathbf{V}_{ab} = 132.0\angle 150^\circ$ kV.
+Del mismo modo, $\mathbf{V}_{bc} = a^2\mathbf{V}_{ab} = 132.0\angle{-90^\circ}$ y $\mathbf{V}_{ca} = a\mathbf{V}_{ab} = 132.0\angle 150^\circ$ kV.
 
 *c) Componentes simétricas de un desbalance chico.*
 Con $\mathbf{V}_{bn} = 0.97\,a^2\mathbf{V}_{an}$, las fórmulas de Fortescue del capítulo 12 dan, usando $a^3 = 1$ y $1 + a + a^2 = 0$ para simplificar:
@@ -535,7 +537,7 @@ $$
 $$
 
 $$
-\mathbf{V}_2 = \tfrac13(\mathbf{V}_{an} + a^2\mathbf{V}_{bn} + a\mathbf{V}_{cn}) = -0.01\,a\mathbf{V}_{an} = 0.762\angle -60^\circ\,\text{kV}
+\mathbf{V}_2 = \tfrac13(\mathbf{V}_{an} + a^2\mathbf{V}_{bn} + a\mathbf{V}_{cn}) = -0.01\,a\mathbf{V}_{an} = 0.762\angle{-60^\circ}\,\text{kV}
 $$
 
 Por ejemplo, en $\mathbf{V}_1$: $a\mathbf{V}_{bn} = 0.97\,a^3\mathbf{V}_{an} = 0.97\,\mathbf{V}_{an}$ y $a^2\mathbf{V}_{cn} = a^3\mathbf{V}_{an} = \mathbf{V}_{an}$, así que la suma es $2.97\,\mathbf{V}_{an}$.
@@ -568,8 +570,10 @@ Y en dos barras con ángulos distintos, la caída de tensión es casi perpendicu
 ### Ejemplo: la caída de tensión entre dos barras
 
 Ejemplo original, sobre la red de tres barras del capítulo 10 (datos supuestos allí; fasores de pico por fase).
-Las tensiones de las barras 2 y 3 son $\mathbf{V}_2 = 106.27\angle -2.84^\circ$ y $\mathbf{V}_3 = 107.94\angle -0.56^\circ$ kV, y la línea que las une tiene $\mathbf{y}_{23} = 13.7615 - j45.8716$ mS.
+Las tensiones de las barras 2 y 3 son $\mathbf{V}_2 = 106.27\angle{-2.84^\circ}$ y $\mathbf{V}_3 = 107.94\angle{-0.56^\circ}$ kV, y la línea que las une tiene $\mathbf{y}_{23} = 13.7615 - j45.8716$ mS.
 Se pide la caída $\mathbf{V}_2 - \mathbf{V}_3$ y la corriente $\mathbf{I}_{23} = \mathbf{y}_{23}(\mathbf{V}_2 - \mathbf{V}_3)$, calculadas a partir de valores redondeados en polar y en rectangular, y compararlas con el valor sin redondear.
+
+![Esquema propio: la línea 2-3 de la red de tres barras del capítulo 10, de 50 km, con 6 Ω y j20 Ω en serie entre los nodos 2 y 3, e y23 = 13.7615 − j45.8716 mS. La corriente I23 va del nodo 2 al nodo 3, y la caída V2 − V3 sobre la línea tiene el + del lado del nodo 2. Debajo de cada nodo, un borne de tierra y la tensión de la barra con el + arriba: V2 = 106.27∠−2.84° kV y V3 = 107.94∠−0.56° kV.](img/apB/esquema-linea-2-3.png)
 
 *Planteo.*
 La resta exige pasar a rectangular, con (B.6); lo que cambia de un caso a otro es con cuántas cifras se escribieron los datos.
@@ -579,11 +583,11 @@ El valor de referencia sale de resolver la red con NumPy, sin redondear nada.
 
 | Datos | $\mathbf{V}_2 - \mathbf{V}_3$ (kV) | Error relativo | $\mathbf{I}_{23}$ (A) |
 |:--|:--|:--|:--|
-| Sin redondear | $-1.7949 - j4.2211 = 4.5869\angle -113.04^\circ$ | — | $219.67\angle 173.66^\circ$ |
-| Polar, ángulo con 0.01°: $106.27\angle -2.84^\circ$, $107.94\angle -0.56^\circ$ | $4.5772\angle -113.09^\circ$ | 0.23 % | $219.21\angle 173.61^\circ$ |
-| Polar, ángulo con 0.1°: $106.3\angle -2.8^\circ$, $107.9\angle -0.6^\circ$ | $4.4123\angle -112.96^\circ$ | 3.81 % | $211.31\angle 173.74^\circ$ |
-| Rectangular con 0.1 kV: $106.1 - j5.3$, $107.9 - j1.1$ | $4.5695\angle -113.20^\circ$ | 0.47 % | $218.84\angle 173.50^\circ$ |
-| Rectangular con 0.001 kV: $106.143 - j5.274$, $107.938 - j1.053$ | $4.5868\angle -113.04^\circ$ | menos de 0.01 % | $219.67\angle 173.66^\circ$ |
+| Sin redondear | $-1.7949 - j4.2211 = 4.5869\angle{-113.04^\circ}$ | — | $219.67\angle 173.66^\circ$ |
+| Polar, ángulo con 0.01°: $106.27\angle{-2.84^\circ}$, $107.94\angle{-0.56^\circ}$ | $4.5772\angle{-113.09^\circ}$ | 0.23 % | $219.21\angle 173.61^\circ$ |
+| Polar, ángulo con 0.1°: $106.3\angle{-2.8^\circ}$, $107.9\angle{-0.6^\circ}$ | $4.4123\angle{-112.96^\circ}$ | 3.81 % | $211.31\angle 173.74^\circ$ |
+| Rectangular con 0.1 kV: $106.1 - j5.3$, $107.9 - j1.1$ | $4.5695\angle{-113.20^\circ}$ | 0.47 % | $218.84\angle 173.50^\circ$ |
+| Rectangular con 0.001 kV: $106.143 - j5.274$, $107.938 - j1.053$ | $4.5868\angle{-113.04^\circ}$ | menos de 0.01 % | $219.67\angle 173.66^\circ$ |
 
 El error relativo es el del complejo, $|\Delta\mathbf{V}_{\text{aprox}} - \Delta\mathbf{V}|/|\Delta\mathbf{V}|$.
 La primera fila es la diferencia de las tensiones en rectangular con cuatro decimales del capítulo 10 ($106.1429 - j5.2738$ y $107.9378 - j1.0527$ kV), que se apartan de la solución exacta menos de 0.0001 kV.
@@ -594,7 +598,7 @@ Separando las dos fuentes de error del caso polar con una décima: con las magni
 El culpable principal es el ángulo.
 Y si además se redondean a tres decimales el seno y el coseno de la conversión (B.6), el caso polar con 0.01°, que daba 0.23 %, pasa a 0.50 %.
 
-Como contraste, el producto con los mismos datos de cuatro cifras sale bien: la potencia de la carga del ejemplo de la sección B.2, calculada con $106.3\angle -2.8^\circ$ kV y $509.0\angle -19.5^\circ$ A, da $25.912 + j7.774$ MVA, un 0.03 % del valor exacto.
+Como contraste, el producto con los mismos datos de cuatro cifras sale bien: la potencia de la carga del ejemplo de la sección B.2, calculada con $106.3\angle{-2.8^\circ}$ kV y $509.0\angle{-19.5^\circ}$ A, da $25.912 + j7.774$ MVA, un 0.03 % del valor exacto.
 
 ![Gráfica propia en dos paneles. A la izquierda, los fasores V2 = 106.27∠−2.84° kV y V3 = 107.94∠−0.56° kV desde el origen, casi superpuestos, y entre sus puntas la flecha corta de la caída V2 − V3, de 4.587 kV. A la derecha, barras horizontales con el error relativo del resultado: resta en polar con ángulos a 0.01°, 0.23 %; resta en polar con ángulos a 0.1°, 3.81 %; resta en rectangular con 0.1 kV, 0.47 %; producto V I* en polar con ángulos a 0.1°, 0.03 %.](img/apB/grafica-redondeo-caida.png)
 
@@ -616,7 +620,7 @@ Reglas prácticas: guardar los valores intermedios con todas sus cifras, hacer l
 | Tres formas | $z = x + jy = r\angle\theta = re^{j\theta}$ | (B.1), (B.4), (B.8), (B.9) |
 | Conversiones | $r = \sqrt{x^2 + y^2}$, $\theta = \tan^{-1}(y/x)$ con el cuadrante corregido; $x = r\cos\theta$, $y = r\operatorname{sen}\theta$ | (B.5)–(B.7) |
 | Potencias de $j$ | $j^2 = -1$, $1/j = -j$, se repiten cada cuatro; multiplicar por $j$ gira 90° | (B.3) |
-| Conjugado | $z^* = x - jy = r\angle -\theta$; $zz^* = r^2$ | (B.11) |
+| Conjugado | $z^* = x - jy = r\angle{-\theta}$; $zz^* = r^2$ | (B.11) |
 | Suma y resta | en rectangular, parte por parte | (B.12), (B.13) |
 | Producto y cociente | en polar: magnitudes multiplicadas o divididas, ángulos sumados o restados; en rectangular, racionalizar con $z_2^*$ | (B.14)–(B.18) |
 | Fórmula de Euler | $e^{j\theta} = \cos\theta + j\operatorname{sen}\theta$; $\cos\theta = \tfrac12(e^{j\theta} + e^{-j\theta})$, $\operatorname{sen}\theta = \tfrac{1}{2j}(e^{j\theta} - e^{-j\theta})$ | (B.23)–(B.27) |
@@ -644,7 +648,7 @@ El apéndice no tiene problemas al final; sus ejercicios son los cinco problemas
 | Práctica B.1, p. A-11 | cuatro números a polar y exponencial | uno por cuadrante, como el ejemplo B.1; respuestas $5\angle 306.9^\circ$, $13\angle 67.38^\circ$, $9.487\angle 251.6^\circ$, $7.071\angle 171.9^\circ$ |
 | Práctica B.2, p. A-11 | cuatro números a rectangular | incluye una magnitud negativa, $-8\angle 210^\circ = 6.928 + j4$ |
 | Práctica B.3, p. A-13 | operaciones con conjugados | el inciso b) es $D^2/C^*$ y la respuesta de c) es $6.045 + j11.53$ (ver las erratas de la sección B.2) |
-| Práctica B.4, p. A-14 | dos fracciones en formas mezcladas | la respuesta de b), $2.759\angle -287.6^\circ$, es el mismo número que $2.759\angle 72.4^\circ$ |
+| Práctica B.4, p. A-14 | dos fracciones en formas mezcladas | la respuesta de b), $2.759\angle{-287.6^\circ}$, es el mismo número que $2.759\angle 72.4^\circ$ |
 | Práctica B.5, p. A-15 | tres raíces cúbicas y el logaritmo | el logaritmo usa el ángulo $306.87^\circ = 5.356$ rad; con $-53.13^\circ$ queda $1.609 - j0.927 + j2n\pi$, que es lo mismo |
 
 Conviene resolver cada uno a mano en la forma que convenga y comprobarlo con `cmath` o NumPy, cuidando el cuadrante de cada ángulo.

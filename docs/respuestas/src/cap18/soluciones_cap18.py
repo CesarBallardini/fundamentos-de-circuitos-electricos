@@ -1377,18 +1377,19 @@ def problema_18_54():
 
 
 def pares_18_55():
-    """Exponencial retardada 2 s, de amplitud 5."""
-    f = tramos((2, INF, lambda t: 5 * math.exp(-(t - 2))))
-    return {'': Par(f, lambda w: 5 * np.exp(-2j * w) / (1 + 1j * w), [2, INF], decae=1.0)}
+    """Exponencial de amplitud 5e² que empieza en el origen."""
+    f = tramos((0, INF, lambda t: 5 * math.exp(-(t - 2))))
+    return {'': Par(f, lambda w: 5 * E**2 / (1 + 1j * w), [0, INF], decae=1.0)}
 
 
 def problema_18_55():
-    """Señal f = 5e^(−(t − 2))u(t − 2); F(ω) y energía total (en 1 Ω)."""
+    """Señal f = 5e^(−(t − 2))u(t) = 5e²·e^(−t)u(t); F(ω) y energía total (en 1 Ω)."""
     return {
-        'F(ω)': r'$\dfrac{5e^{-j2\omega}}{1 + j\omega}$',
-        'W [J]': 12.5,
-        'metodo': 'Corrimiento de 2 s; el retardo no cambia |F|² = 25/(1 + ω²), y W = (1/π) ∫ 25/(1 + ω²) dω '
-        'de 0 a ∞ = 12.5.',
+        'F(ω)': r'$\dfrac{5e^{2}}{1 + j\omega}$',
+        'W [J]': 25 * E**4 / 2,
+        'metodo': 'La señal es 5e² e^(−t)u(t), una exponencial que empieza en t = 0 (el escalón no está corrido); '
+        '|F|² = 25e⁴/(1 + ω²) y W = (1/π) ∫ 25e⁴/(1 + ω²) dω de 0 a ∞ = 25e⁴/2.',
+        'nota': 'El escalón es u(t): la exponencial ya vale 5e² en el origen. Con u(t − 2) la energía sería 12.5 J.',
     }
 
 

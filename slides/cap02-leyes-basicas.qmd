@@ -7,7 +7,7 @@ subtitle: "Fundamentos de circuitos eléctricos"
 
 - Relacionar tensión, corriente y potencia en un resistor con la ley de Ohm.
 - Reconocer ramas, nodos, lazos y elementos en serie o en paralelo.
-- Plantear las leyes de Kirchhoff (LCK y LTK) con signos coherentes.
+- Plantear las leyes de Kirchhoff de corrientes (LCK) y de tensiones (LTK) con signos coherentes.
 - Reducir redes resistivas y usar los divisores de tensión y de corriente.
 - Pasar de delta a estrella y al revés, y diseñar medidores de cd simples.
 
@@ -112,6 +112,26 @@ No es que la física cambie: es que elegimos las referencias de otra manera y la
 Al resolver, una corriente negativa sólo indica que circula en sentido contrario a la flecha dibujada.
 :::
 
+## La convención pasiva en un esquema
+
+![](img/cap02/esquema-convencion-pasiva.png){fig-alt="Tres esquemas de un resistor R con su tensión v, el + arriba y el − abajo. a) La corriente i entra por el +: v = iR. b) La corriente i entra por el −: v = −iR. c) Una batería Vs con el + arriba alimenta al resistor: i sale del + de la batería y entra al resistor por su +, así que v = Vs e i = Vs/R." width="100%" style="max-height: 48vh"}
+
+- Con la batería, $i$ entra al resistor por su $+$: el resistor absorbe $p = V_s^2/R$ y la batería la entrega.
+
+::: {.ref}
+Sección 2.2, ecuación (2.3), p. 31.
+:::
+
+::: {.notes}
+Miremos la convención en un dibujo.
+En el esquema a, la flecha de la corriente entra al resistor por el terminal marcado con más: vale v igual a i por R.
+En el b, el resistor es el mismo, pero la flecha entra por el menos, y la ley lleva un signo menos.
+El esquema c agrega una batería con su terminal positivo arriba.
+La corriente sale de la batería por el más, recorre el conductor de arriba y entra al resistor por su más.
+Entonces la tensión del resistor es la de la batería, y la corriente vale Vs sobre R.
+El resistor absorbe la potencia Vs al cuadrado sobre R, y la batería, por la que la corriente sale por el más, es la que la entrega.
+:::
+
 ## Cortocircuito y circuito abierto
 
 | Caso | Resistencia | Tensión | Corriente |
@@ -182,17 +202,81 @@ Dos observaciones importantes: la potencia depende del cuadrado de la corriente 
 En otras palabras, el resistor sólo puede transformar energía eléctrica en calor; nunca devuelve energía al circuito.
 :::
 
+## Ejemplo 2.1 del libro: la resistencia de una plancha
+
+- Una plancha toma $2\,\text{A}$ de una línea de $120\,\text{V}$.
+- No hay circuito que analizar: se despeja la ley de Ohm.
+
+$$
+R = \frac{v}{i} = \frac{120}{2} = 60\,\Omega
+$$
+
+::: {.ref}
+Sección 2.2, ejemplo 2.1, ecuación (2.4), p. 34.
+:::
+
+::: {.notes}
+El primer ejemplo del libro es una aplicación directa de la ley de Ohm, sin ningún circuito que analizar.
+Eléctricamente, una plancha es un resistor: convierte en calor toda la energía que recibe.
+Si con 120 voltios toma 2 amperes, su resistencia es el cociente, 60 ohms.
+Conviene acostumbrarse a comprobar las unidades: voltios divididos por amperes dan ohms.
+Con los mismos datos salen la potencia, 120 por 2, 240 watts, y la conductancia, un sesentavo de siemens, unos 16.7 milisiemens.
+Un detalle práctico: la resistencia de un elemento calefactor cambia con la temperatura, así que este valor es el de la plancha caliente, funcionando, y no el que mediría un óhmetro con la plancha fría.
+:::
+
+## Ejemplo 2.2 del libro: corriente, conductancia y potencia
+
+:::: {.columns}
+::: {.column width="50%"}
+![](img/cap02/fig-2-08.png){fig-alt="Figura 2.8 del libro: una fuente de 30 V, con el + arriba, conectada a un resistor de 5 kΩ; la corriente i baja por el resistor, cuya tensión v tiene el + arriba." width="100%" style="max-height: 50vh"}
+:::
+::: {.column width="50%"}
+- El resistor tiene los $30\,\text{V}$ de la fuente.
+- $i = 30/5000 = 6\,\text{mA}$, $G = 0.2\,\text{mS}$.
+- $p = vi = i^2 R = v^2 G = 180\,\text{mW}$.
+:::
+::::
+
+::: {.ref}
+Sección 2.2, ejemplo 2.2, figura 2.8, p. 34.
+:::
+
+::: {.notes}
+La fuente y el resistor están conectados al mismo par de nodos, así que la tensión del resistor es la de la fuente, 30 voltios.
+Además la corriente i entra al resistor por el terminal marcado más, de modo que se cumple la convención pasiva y la ley de Ohm se escribe sin signo menos.
+La corriente es 30 sobre 5000, 6 miliamperes, y la conductancia es la inversa de 5 kilohms, 0.2 milisiemens.
+La potencia se puede calcular de tres formas: tensión por corriente, corriente al cuadrado por resistencia, o tensión al cuadrado por conductancia.
+Las tres dan 180 milivatios, y conviene hacerlo al menos una vez para convencerse de que son la misma cuenta escrita de otra manera.
+Un cuidado típico con kilohms y miliamperes: si se trabaja en kilohms, la corriente sale directamente en miliamperes.
+:::
+
+## Ejemplo 2.3 del libro: una fuente que varía en el tiempo
+
+- Fuente $v = 20 \operatorname{sen} \pi t\,\text{V}$ sobre un resistor de $5\,\text{k}\Omega$; el libro no dibuja el circuito.
+- $i = v/R = 4 \operatorname{sen} \pi t\,\text{mA}$.
+- $p = vi = 80 \operatorname{sen}^2 \pi t\,\text{mW}$: entre 0 y 80 mW, promedio 40 mW.
+
+::: {.ref}
+Sección 2.2, ejemplo 2.3, p. 35.
+:::
+
+::: {.notes}
+La ley de Ohm no exige que la tensión sea constante: vale en cada instante.
+Con una fuente senoidal de 20 voltios de pico sobre 5 kilohms, la corriente es otra senoide, en fase con la tensión, de 4 miliamperes de pico.
+La potencia instantánea es el producto de las dos, 80 milivatios por seno al cuadrado.
+Como el seno al cuadrado nunca es negativo, el resistor absorbe energía todo el tiempo, aun cuando la tensión y la corriente son negativas: las dos cambian de signo a la vez.
+La potencia oscila entre cero y 80 milivatios, al doble de la frecuencia de la fuente, y su valor medio es la mitad del pico, 40 milivatios, porque el promedio del seno al cuadrado es un medio.
+Esta idea reaparece en el capítulo 11, con la potencia promedio y el valor eficaz.
+El circuito es el mismo de la figura 2.8, con otra fuente.
+:::
+
 ## Ejemplo resuelto 1: un calentador y su cable
 
 Ejemplo original.
 
-| Dato | Valor |
-|:--|:--|
-| Calentador | $1500\,\text{W}$ a $220\,\text{V}$ |
-| Alargue de cobre | 2 conductores de $25\,\text{m}$, sección $1.5\,\text{mm}^2$ |
+![](img/cap02/esquema-calentador-cable.png){fig-alt="Lazo con la fuente de 220 V, con el + arriba; la corriente i sale por el + y recorre el conductor de ida del alargue, un resistor Rc/2 de 25 m, llega al calentador R, de 1500 W a 220 V, y vuelve por el conductor de vuelta, otro Rc/2 de 25 m. Los conductores son de cobre de 1.5 mm²." width="100%" style="max-height: 48vh"}
 
-- Hallar $R$, $i$ y $G$ del calentador.
-- Hallar la resistencia del alargue, su caída de tensión y la potencia que pierde.
+- Hallar $R$, $i$ y $G$ del calentador, y la resistencia $R_c$ del alargue, su caída y su pérdida.
 
 ::: {.ref}
 Aplica la sección 2.2, ecuaciones (2.1), (2.3), (2.7) y (2.10).
@@ -202,6 +286,7 @@ Aplica la sección 2.2, ecuaciones (2.1), (2.3), (2.7) y (2.10).
 Este ejemplo junta la fórmula de la resistividad con la ley de Ohm y la potencia.
 El calentador se modela como un resistor que, conectado a 220 voltios, disipa 1500 watts.
 Lo conectamos con un alargue de 25 metros: la corriente va por un conductor y vuelve por el otro, así que el largo total de cobre recorrido es de 50 metros.
+Por eso el esquema dibuja cada conductor como un resistor de R_c sobre 2: R_c es la resistencia de los dos juntos.
 Antes de calcular conviene estimar: un calentador es una carga grande para una instalación doméstica, así que esperamos varios amperes.
 El cable tiene una resistencia chica, de menos de un ohm, pero con varios amperes eso significa algunos voltios de caída y algunos watts de calor en el cable.
 Para el cálculo del cable supondremos que la corriente es la del calentador solo; al final de la solución discutimos qué tan buena es esa aproximación.
@@ -322,6 +407,32 @@ Pensemos en dos elementos unidos por un nodo al que no llega ningún otro cable:
 Dos elementos están en paralelo cuando sus dos terminales caen en los mismos dos nodos, y entonces la tensión entre sus extremos es la misma.
 El último caso es el que más confunde: los resistores de 5 y 2 ohm comparten el nodo b, pero a ese nodo también llegan el resistor de 3 ohm y la fuente de corriente, así que no están en serie; y tampoco comparten el segundo nodo, así que no están en paralelo.
 La pregunta útil es siempre: ¿qué más está conectado a ese nodo?
+:::
+
+## Ejemplo 2.4 del libro: ramas, nodos, serie y paralelo
+
+:::: {.columns}
+::: {.column width="50%"}
+![](img/cap02/fig-2-12.png){fig-alt="Figura 2.12 del libro: a la izquierda una fuente de 10 V con el + arriba; arriba un resistor de 5 Ω; en el medio baja un resistor de 6 Ω y a la derecha una fuente de corriente de 2 A que inyecta hacia arriba; un conductor inferior une las tres ramas." width="100%" style="max-height: 36vh"}
+:::
+::: {.column width="50%"}
+![](img/cap02/fig-2-13.png){fig-alt="Figura 2.13 del libro: el mismo circuito con sus tres nodos marcados: el 1 en el terminal + de la fuente, el 2 en un óvalo que reúne los extremos superiores del resistor de 6 Ω y de la fuente de 2 A, y el 3 en un óvalo que abarca toda la línea inferior." width="100%" style="max-height: 36vh"}
+:::
+::::
+
+- $b = 4$ ramas, $n = 3$ nodos, $l = 4 - 3 + 1 = 2$ lazos independientes.
+- Serie: 10 V y 5 Ω (nodo 1). Paralelo: 6 Ω y 2 A (nodos 2 y 3).
+
+::: {.ref}
+Sección 2.3, ejemplo 2.4, figuras 2.12 y 2.13, p. 36.
+:::
+
+::: {.notes}
+El circuito tiene cuatro elementos, así que tiene cuatro ramas: la fuente de 10 voltios, el resistor de 5 ohm, el de 6 ohm y la fuente de corriente de 2 amperes.
+La figura de la derecha marca los nodos: el 1 entre la fuente y el resistor de 5 ohm, el 2 que reúne los extremos de arriba del resistor de 6 ohm y de la fuente de corriente, y el 3, toda la línea de abajo.
+Al nodo 1 sólo llegan la fuente de 10 voltios y el resistor de 5 ohm, así que están en serie y llevan la misma corriente.
+El resistor de 6 ohm y la fuente de 2 amperes van los dos del nodo 2 al nodo 3: están en paralelo y tienen la misma tensión.
+Con la ecuación 2.12, cuatro ramas y tres nodos dan dos lazos independientes, que son las dos ventanas del dibujo.
 :::
 
 # 2.4 Leyes de Kirchhoff
@@ -462,6 +573,26 @@ Conviene usar la convención pasiva en los resistores, para que la ley de Ohm qu
 Luego se escriben las relaciones: la ley de Ohm en cada resistor, la LCK en todos los nodos menos uno, porque el último no aporta información nueva, y la LTK en los lazos independientes.
 Así se obtienen tantas ecuaciones como incógnitas.
 Al final conviene comprobar que la potencia entregada por las fuentes es igual a la absorbida por el resto: si no coincide, hay un error de signo.
+:::
+
+## Ejemplo 2.5 del libro: un solo lazo
+
+![](img/cap02/fig-2-21.png){fig-alt="Figura 2.21 del libro. a) Lazo con una fuente de 20 V con el + arriba, un resistor de 2 Ω arriba con su tensión v1 (+ a la izquierda) y un resistor de 3 Ω a la derecha con su tensión v2 (− arriba, + abajo). b) El mismo lazo con la corriente i en sentido horario." width="100%" style="max-height: 46vh"}
+
+- $v_1 = 2i$, $v_2 = -3i$; LTK: $-20 + v_1 - v_2 = 0 \Rightarrow i = 4\,\text{A}$, $v_1 = 8\,\text{V}$, $v_2 = -12\,\text{V}$.
+
+::: {.ref}
+Sección 2.4, ejemplo 2.5, figura 2.21, p. 40.
+:::
+
+::: {.notes}
+Es el caso más simple del procedimiento: un solo lazo, así que una sola corriente desconocida.
+En la parte b de la figura se elige la corriente i en sentido horario.
+El resistor de 2 ohm tiene su más a la izquierda, por donde entra i, así que v1 es 2 por i.
+En el de 3 ohm la corriente entra por el menos, así que v2 es menos 3 por i: el signo sale de las referencias, no de la física.
+Recorriendo el lazo en sentido horario desde la fuente: menos 20, más v1, menos v2, igual a cero.
+Reemplazando queda 5i igual a 20, i vale 4 amperes, v1 vale 8 voltios y v2 menos 12.
+El signo negativo de v2 sólo dice que la polaridad real es la opuesta a la dibujada.
 Errata del libro: en el ejemplo 2.5, página 40, después de menos 20 más 2i más 3i igual a cero se lee 5i igual a 0; debe decir 5i igual a 20, que es lo que da i igual a 4 amperes.
 :::
 
@@ -518,12 +649,7 @@ El balance cierra: 30 por 3 da 90 watts entregados, y los resistores absorben 72
 
 Ejemplo original. Un solo lazo, recorrido en sentido horario:
 
-| Elemento | Valor | Polaridad respecto de $i$ |
-|:--|:--|:--|
-| Fuente independiente | $18\,\text{V}$ | $i$ sale por su terminal $+$ |
-| Resistor $R_1$ | $2\,\Omega$ | convención pasiva |
-| Fuente dependiente (FTCC) | $4\,i$ (V) | $i$ entra por su terminal $+$ |
-| Resistor $R_2$ | $3\,\Omega$ | convención pasiva |
+![](img/cap02/esquema-lazo-fuente-dependiente.png){fig-alt="Lazo rectangular recorrido en sentido horario por la corriente i. A la izquierda, la fuente de 18 V con el + arriba; arriba, R1 = 2 Ω con el + a la izquierda; a la derecha, la fuente controlada 4i (V), un rombo con el + arriba; abajo, R2 = 3 Ω con el + a la derecha." style="max-height: 46vh"}
 
 - Hallar $i$, la tensión de cada elemento y comprobar el balance de potencia.
 
@@ -534,7 +660,7 @@ Aplica la sección 2.4, ecuación (2.19); comparar con el ejemplo 2.6 del libro.
 ::: {.notes}
 Este circuito tiene cuatro elementos en un único lazo, así que todos llevan la misma corriente i.
 La novedad es una fuente de tensión controlada por corriente, que vimos en el capítulo 1: su tensión vale 4 voltios por cada ampere que circula por el lazo, con el terminal positivo del lado por donde entra la corriente.
-La tabla reemplaza al dibujo: indica, para cada elemento, cómo está orientado respecto de la corriente.
+El dibujo marca, para cada elemento, su polaridad respecto de la corriente; el rombo es el símbolo de una fuente controlada.
 La fuente independiente empuja la corriente en sentido horario, porque la corriente sale por su terminal positivo.
 La fuente dependiente, en cambio, se opone, porque la corriente entra por su terminal positivo.
 Antes de resolver, una pregunta para el grupo: ¿la fuente dependiente entrega o absorbe potencia?
@@ -562,6 +688,51 @@ Con eso, los resistores tienen 4 y 6 voltios y la fuente dependiente 8 voltios.
 En el balance, la fuente dependiente absorbe 8 voltios por 2 amperes, 16 watts, como anticipamos.
 Una observación útil: una fuente controlada por la propia corriente que la atraviesa, orientada así, se comporta igual que un resistor de 4 ohm.
 El error típico es cambiar el signo de 4i, lo que daría 18 sobre 1, es decir 18 amperes.
+:::
+
+## Ejemplo 2.6 del libro: LTK con una fuente controlada por tensión
+
+![](img/cap02/fig-2-23.png){fig-alt="Figura 2.23 del libro. a) Lazo con la fuente de 12 V a la izquierda (+ arriba), arriba el resistor de 4 Ω con la corriente i hacia la derecha y la fuente controlada 2vo (+ a la izquierda), a la derecha la fuente de 4 V (− arriba, + abajo) y abajo el resistor de 6 Ω con vo (+ a la izquierda). b) El mismo lazo con la corriente de lazo i en sentido horario." width="100%" style="max-height: 44vh"}
+
+- LTK: $-12 + 4i + 2v_o - 4 + 6i = 0$, con $v_o = -6i$.
+- $i = -8\,\text{A}$ (circula al revés) y $v_o = 48\,\text{V}$.
+
+::: {.ref}
+Sección 2.4, ejemplo 2.6, figura 2.23, p. 41.
+:::
+
+::: {.notes}
+A diferencia del ejemplo resuelto 3, aquí la fuente controlada depende de una tensión, la del resistor de 6 ohm.
+Se recorre el lazo en sentido horario, en el sentido de i: se entra por el menos de la fuente de 12 voltios y de la de 4, y por el más del resistor de 4 ohm y de la fuente controlada.
+En el resistor de 6 ohm la corriente entra por el terminal menos de v_o, así que la ley de Ohm lleva signo: v_o es menos 6 i.
+Reemplazando queda menos 16 menos 2 i igual a cero, de donde i vale menos 8 amperes: la corriente real circula en sentido antihorario, y v_o vale 48 voltios.
+El balance cierra con un dato curioso: la fuente controlada entrega 768 watts y todos los demás elementos absorben, incluso las dos fuentes independientes.
+:::
+
+## Ejemplo 2.7 del libro: LCK con una fuente controlada por corriente
+
+:::: {.columns}
+::: {.column width="55%"}
+![](img/cap02/fig-2-25.png){fig-alt="Figura 2.25 del libro: entre el nodo a, arriba, y el conductor inferior, tres ramas en paralelo: a la izquierda la fuente de corriente controlada 0.5io, en el centro el resistor de 4 Ω con la corriente io hacia abajo y la tensión vo (+ arriba), y a la derecha la fuente de 3 A; las dos fuentes inyectan hacia arriba." width="100%" style="max-height: 50vh"}
+:::
+::: {.column width="45%"}
+- LCK en $a$: $3 + 0.5i_o = i_o$.
+- $i_o = 6\,\text{A}$, $v_o = 4 i_o = 24\,\text{V}$.
+- El resistor absorbe $144\,\text{W}$; cada fuente entrega $72\,\text{W}$.
+:::
+::::
+
+::: {.ref}
+Sección 2.4, ejemplo 2.7, figura 2.25, p. 42.
+:::
+
+::: {.notes}
+Es el caso dual del anterior: un solo par de nodos, así que todas las ramas tienen la misma tensión v_o, y la ecuación útil es una LCK.
+Las dos fuentes de corriente inyectan hacia el nodo a; una es independiente, de 3 amperes, y la otra es controlada y vale la mitad de la corriente del resistor.
+Lo que entra al nodo es 3 más 0.5 i_o, y lo que sale es i_o por el resistor; igualando, la mitad de i_o vale 3, así que i_o es 6 amperes.
+La tensión es 4 por 6, 24 voltios.
+Las dos fuentes inyectan 3 amperes cada una, así que cada una entrega 72 watts, y entre las dos alimentan los 144 watts del resistor.
+El error típico es tratar la fuente controlada como si fuera un dato: su valor se conoce recién al resolver.
 :::
 
 # 2.5 Resistores en serie y división de tensión
@@ -769,16 +940,104 @@ Finalmente, desde los terminales se ven en serie el de 4, el de 2.4 y el de 8 oh
 Control de razonabilidad: el resultado debe superar los 12 ohm de los dos resistores que están siempre en el camino, y lo hace.
 :::
 
+## Ejemplo 2.10 del libro: $R_{ab}$ con resistores que se cruzan
+
+![](img/cap02/fig-2-37.png){fig-alt="Figura 2.37 del libro: del terminal a sale un resistor de 10 Ω hasta el nodo c; de c, 1 Ω hasta el nodo d, y de d, 1 Ω y luego 5 Ω que bajan a la línea inferior b; de c baja un resistor de 3 Ω a b y de d uno de 4 Ω a b; en diagonal, 6 Ω une c con el extremo derecho de la línea b y 12 Ω une el extremo izquierdo de la línea b con d, cruzándose sin conexión. Toda la línea inferior es el nodo b." width="100%" style="max-height: 40vh"}
+
+- Entre $c$ y $b$: $3 \parallel 6 = 2\,\Omega$. Entre $d$ y $b$: $12 \parallel 4 \parallel (1 + 5) = 2\,\Omega$.
+- $(1 + 2) \parallel 2 = 1.2\,\Omega$, y $R_{ab} = 10 + 1.2 = 11.2\,\Omega$.
+
+::: {.ref}
+Sección 2.6, ejemplo 2.10, figuras 2.37 y 2.38, p. 48.
+:::
+
+::: {.notes}
+La dificultad de este circuito está en el dibujo, no en las cuentas.
+Los dos resistores en diagonal se cruzan sin tocarse: el libro marca el cruce con un pequeño puente.
+El de 6 ohm va de c a la línea de abajo, y el de 12 ohm, de la línea de abajo a d.
+Toda la línea de abajo es un solo nodo, b, aunque aparezca rotulada en tres lugares.
+Con eso, entre c y b quedan el de 3 y el de 6 ohm en paralelo, 2 ohm; y entre d y b, el de 12, el de 4 y la rama de 1 más 5 ohm, también 2 ohm en total.
+Desde c, el camino por d suma 1 más 2, 3 ohm, que en paralelo con los 2 ohm directos da 1.2 ohm, y con los 10 ohm de la entrada resultan 11.2 ohm.
+Una inyección de un ampere resuelta por nodos da lo mismo.
+:::
+
+## Ejemplo 2.11 del libro: conductancia equivalente
+
+![](img/cap02/fig-2-40.png){fig-alt="Figura 2.40 del libro, con sus tres partes una al lado de la otra. a) Entre dos terminales, un resistor de 6 S; un resistor de 5 S en serie lleva a 8 S y 12 S en paralelo. b) El circuito reducido: 6 S y, en serie con 5 S, 20 S. c) El circuito a) con los valores en ohms: 1/6, 1/5, 1/8 y 1/12 Ω." width="100%"}
+
+- En siemens: $8 + 12 = 20\,\text{S}$; con $5\,\text{S}$ en serie, $\frac{20 \cdot 5}{25} = 4\,\text{S}$; con $6\,\text{S}$, $G_{\text{eq}} = 10\,\text{S}$.
+- En ohms (parte c): $R_{\text{eq}} = 0.1\,\Omega$, el mismo resultado.
+
+::: {.ref}
+Sección 2.6, ejemplo 2.11, figura 2.40, pp. 49–50.
+:::
+
+::: {.notes}
+Este ejemplo practica las reglas de las conductancias, que son las de las resistencias al revés.
+Los resistores de 8 y 12 siemens están en paralelo, así que sus conductancias se suman: 20 siemens.
+Ese equivalente queda en serie con el de 5 siemens, y dos conductancias en serie se combinan como producto sobre suma: 100 sobre 25, 4 siemens.
+Por último, esos 4 siemens están en paralelo con los 6 de la entrada, y la conductancia equivalente es 10 siemens.
+La parte c de la figura es el mismo circuito con cada valor convertido a ohms, un sexto, un quinto, un octavo y un doceavo; reduciendo con las reglas de las resistencias se llega a un décimo de ohm, que es lo mismo.
+La forma con conductancias es la que usa el análisis nodal del capítulo 3.
+:::
+
+## Ejemplo 2.12 del libro: reducir y volver
+
+:::: {.columns}
+::: {.column width="42%"}
+![](img/cap02/fig-2-42.png){fig-alt="Figura 2.42 del libro. a) Fuente de 12 V (+ arriba) con la corriente i hacia la derecha por un resistor de 4 Ω hasta el nodo a; de a bajan al nodo b un resistor de 6 Ω y uno de 3 Ω, éste con la tensión vo (+ arriba) y la corriente io. b) El mismo circuito con el paralelo reemplazado por 2 Ω." width="100%" style="max-height: 62vh"}
+:::
+::: {.column width="58%"}
+- $6 \parallel 3 = 2\,\Omega$; $i = \frac{12}{4 + 2} = 2\,\text{A}$.
+- Divisor de tensión: $v_o = \frac{2}{6} \cdot 12 = 4\,\text{V}$.
+- $i_o = \frac{4}{3} = 1.333\,\text{A}$ (divisor: $\frac{6}{9} \cdot 2$).
+- En el de $3\,\Omega$: $p = v_o i_o = 5.333\,\text{W}$.
+:::
+::::
+
+::: {.ref}
+Sección 2.6, ejemplo 2.12, figura 2.42, p. 50.
+:::
+
+::: {.notes}
+Es el método completo de la sección en un circuito chico: reducir, calcular la corriente de la fuente y volver con divisores.
+Los resistores de 6 y 3 ohm están entre los nodos a y b, así que se reemplazan por 2 ohm; la tensión v_o no cambia con ese reemplazo, porque es justamente la tensión entre a y b.
+En el circuito reducido, la fuente ve 6 ohm y entrega 2 amperes, y v_o sale de un divisor de tensión: dos sextos de 12, 4 voltios.
+Para volver al circuito original hay dos caminos: la ley de Ohm en el de 3 ohm, 4 sobre 3, o un divisor de corriente con los 2 amperes, seis novenos de 2; los dos dan 1.333 amperes.
+La potencia del resistor de 3 ohm es 4 por cuatro tercios, 5.333 watts.
+:::
+
+## Ejemplo 2.13 del libro: divisor de corriente y balance
+
+:::: {.columns}
+::: {.column width="42%"}
+![](img/cap02/fig-2-44.png){fig-alt="Figura 2.44 del libro. a) Fuente de corriente de 30 mA que inyecta hacia arriba, en paralelo con un resistor de 9 kΩ, con la tensión vo (+ arriba), y con una rama formada por 6 kΩ arriba y 12 kΩ a la derecha. b) El mismo circuito con la rama reducida a 18 kΩ; io sale de la fuente, i1 baja por el de 9 kΩ e i2 va hacia el de 18 kΩ." width="100%" style="max-height: 62vh"}
+:::
+::: {.column width="58%"}
+- $6 + 12 = 18\,\text{k}\Omega$ en paralelo con $9\,\text{k}\Omega$.
+- $i_1 = \frac{18}{27} \cdot 30 = 20\,\text{mA}$, $i_2 = 10\,\text{mA}$.
+- $v_o = 9 \cdot 20 = 180\,\text{V}$; la fuente entrega $5.4\,\text{W}$.
+- Se absorben $1.2 + 0.6 + 3.6 = 5.4\,\text{W}$.
+:::
+::::
+
+::: {.ref}
+Sección 2.6, ejemplo 2.13, figura 2.44, p. 51.
+:::
+
+::: {.notes}
+Una fuente de corriente de 30 miliamperes alimenta dos ramas en paralelo: un resistor de 9 kilohms y otra rama con 6 y 12 kilohms en serie, que suman 18.
+El divisor de corriente reparte los 30 miliamperes al revés de las resistencias: la rama de 9 kilohms, la mitad de la otra, lleva el doble, 20 miliamperes, y la de 18 kilohms, 10.
+La tensión es 9 kilohms por 20 miliamperes, 180 voltios, y la fuente entrega 180 por 30 miliamperes, 5.4 watts.
+Los resistores absorben 1.2 watts el de 12, 0.6 el de 6 y 3.6 el de 9 kilohms: el balance cierra.
+Errata del libro: ejemplo 2.13, pp. 51 y 52, dice «resistores de 6 y 12 Ω» y «resistor de 6 Ω»; debe decir 6 y 12 kΩ y 6 kΩ, porque así están en la figura 2.44 y sólo así la suma da 18 kΩ.
+:::
+
 ## Ejemplo resuelto 5: una red en escalera
 
-Ejemplo original. Fuente de $30\,\text{V}$ entre el nodo 1 ($+$) y tierra.
+Ejemplo original.
 
-| Resistor | Valor | Entre |
-|:--|:--|:--|
-| $R_1$ | $4\,\Omega$ | nodo 1 y nodo $a$ |
-| $R_2$ | $12\,\Omega$ | nodo $a$ y tierra |
-| $R_3$ | $2\,\Omega$ | nodo $a$ y nodo $b$ |
-| $R_4$ | $4\,\Omega$ | nodo $b$ y tierra |
+![](img/cap02/esquema-red-escalera.png){fig-alt="Red en escalera: la fuente de 30 V, con el + arriba, va de tierra al nodo 1; R1 = 4 Ω une el nodo 1 con el nodo a, R3 = 2 Ω une a con b, y R2 = 12 Ω y R4 = 4 Ω bajan de a y de b a tierra. La corriente i sale de la fuente hacia R1; en a, i_R2 baja por R2 e i_R3 sigue hacia R3." width="100%" style="max-height: 46vh"}
 
 - Hallar la corriente $i$ de la fuente, $v_a$, $v_b$ y las corrientes de $R_2$ y $R_3$.
 
@@ -788,7 +1047,7 @@ Aplica las secciones 2.5 y 2.6, ecuaciones (2.29), (2.31), (2.37) y (2.43).
 
 ::: {.notes}
 Esta red en escalera es la estructura típica donde los divisores lucen: cada peldaño es un resistor hacia tierra y cada tramo es un resistor en serie.
-Conviene dibujarla a partir de la tabla: la fuente a la izquierda, R1 horizontal hasta el nodo a, R2 bajando desde a, R3 horizontal hasta el nodo b y R4 bajando desde b.
+En el esquema, la fuente de 30 voltios está a la izquierda con el más hacia el nodo 1, R1 va horizontal hasta el nodo a, R2 baja desde a, R3 sigue horizontal hasta el nodo b y R4 baja desde b; el conductor de abajo es tierra.
 La estrategia es reducir primero, desde el extremo más lejano, hasta tener un solo resistor visto por la fuente; con eso sale la corriente total.
 Después se vuelve hacia atrás, abriendo los equivalentes, y se usan los divisores para obtener las tensiones y corrientes internas sin plantear ningún sistema de ecuaciones.
 Este ir y volver es el patrón que vamos a repetir muchas veces en el curso.
@@ -914,6 +1173,27 @@ Por ejemplo, R1 sale del vértice a, donde llegan Rb y Rc.
 Una consecuencia práctica: cada rama de la estrella es más chica que cualquiera de los dos lados de la delta que llegan a su vértice.
 :::
 
+## Ejemplo 2.14 del libro: de delta a estrella
+
+![](img/cap02/fig-2-50.png){fig-alt="Figura 2.50 del libro. a) Delta con Rc = 25 Ω arriba entre los terminales a y b, Rb = 10 Ω a la izquierda entre a y c, y Ra = 15 Ω a la derecha entre b y c. b) La estrella equivalente sobre el mismo triángulo punteado: R1 = 5 Ω hacia a, R2 = 7.5 Ω hacia b y R3 = 3 Ω hacia c." width="100%" style="max-height: 44vh"}
+
+- $R_a + R_b + R_c = 15 + 10 + 25 = 50\,\Omega$.
+- $R_1 = \frac{10 \cdot 25}{50} = 5\,\Omega$, $R_2 = \frac{25 \cdot 15}{50} = 7.5\,\Omega$, $R_3 = \frac{15 \cdot 10}{50} = 3\,\Omega$.
+
+::: {.ref}
+Sección 2.7, ejemplo 2.14, figura 2.50, p. 55.
+:::
+
+::: {.notes}
+Es la aplicación directa de las fórmulas de la diapositiva anterior.
+La suma de los tres lados de la delta es 50 ohm y es el denominador común.
+Para cada rama de la estrella miramos su vértice: la rama R1 sale del vértice a, donde llegan los lados de 10 y 25 ohm, así que vale 250 sobre 50, 5 ohm.
+La rama R2 sale de b, donde llegan los lados de 25 y 15 ohm: 7.5 ohm.
+La rama R3 sale de c, donde llegan los de 15 y 10 ohm: 3 ohm.
+Como control, las tres ramas de la estrella son menores que los lados que llegan a su vértice, y la estrella completa suma 15.5 ohm, bastante menos que la delta.
+Se puede comprobar cualquier par de terminales: entre a y b, la estrella da 12.5 ohm, y la delta, 25 en paralelo con 25, también 12.5.
+:::
+
 ## De estrella a delta
 
 $$
@@ -946,13 +1226,16 @@ Transformar no agrega ni quita nada; sólo cambia la forma de una parte de la re
 
 ## Ejemplo resuelto 6: un puente
 
-Ejemplo original. Fuente de $100\,\text{V}$ entre $a$ ($+$) y $b$; hallar $R_{ab}$, la corriente $i$ de la fuente y la corriente en $R_{cd}$.
-
-| Resistor | $R_{ac}$ | $R_{ad}$ | $R_{cd}$ | $R_{cb}$ | $R_{db}$ |
-|:--|:--:|:--:|:--:|:--:|:--:|
-| Valor | $20\,\Omega$ | $50\,\Omega$ | $30\,\Omega$ | $14\,\Omega$ | $5\,\Omega$ |
-
+:::: {.columns}
+::: {.column width="64%"}
+![](img/cap02/esquema-puente-delta.png){fig-alt="Puente en forma de rombo: a arriba, c a la izquierda, d a la derecha y b abajo. Rac = 20 Ω, Rad = 50 Ω, Rcb = 14 Ω y Rdb = 5 Ω forman los lados; Rcd = 30 Ω cruza de c a d, con la corriente i_cd de c hacia d. La fuente de 100 V tiene el + hacia a; la corriente i sale por el + hacia a." width="100%" style="max-height: 60vh"}
+:::
+::: {.column width="36%"}
+- Ejemplo original.
+- Hallar $R_{ab}$, la corriente $i$ de la fuente y la corriente $i_{cd}$ en $R_{cd}$.
 - La delta es el triángulo $a$, $c$, $d$; la estrella equivalente tiene nodo central $n$.
+:::
+::::
 
 ::: {.ref}
 Aplica la sección 2.7, ecuaciones (2.49) a (2.51); comparar con el ejemplo 2.15 del libro.
@@ -960,7 +1243,7 @@ Aplica la sección 2.7, ecuaciones (2.49) a (2.51); comparar con el ejemplo 2.15
 
 ::: {.notes}
 El circuito tiene la forma del puente de la figura 2.46 sin el resistor R1: desde el nodo a salen dos resistores hacia los nodos c y d, entre c y d hay un resistor que cruza, y desde c y d otros dos resistores bajan al nodo b.
-La notación de dos subíndices indica directamente entre qué nodos está cada resistor, lo que evita dibujar.
+En el esquema, la fuente de 100 voltios tiene el más hacia a, y la notación de dos subíndices indica entre qué nodos está cada resistor.
 Ningún par está en serie ni en paralelo, así que transformamos.
 Elegimos la delta formada por los resistores de 20, 50 y 30 ohm, que conectan los nodos a, c y d.
 Al reemplazarla por una estrella, los nodos a, c y d siguen existiendo, y aparece un nodo central nuevo, n.
@@ -1020,6 +1303,33 @@ El control final suma las corrientes que salen de a por los resistores originale
 El error típico es buscar la corriente de R_cd en una rama de la estrella.
 :::
 
+## Ejemplo 2.15 del libro: dos estrellas y una delta
+
+:::: {.columns}
+::: {.column width="45%"}
+![](img/cap02/fig-2-52.png){fig-alt="Figura 2.52 del libro: la fuente de 120 V (+ arriba) entre los terminales a y b, con la corriente i entrando por a. De a bajan 12.5 Ω hasta el nodo c, 10 Ω hasta el nodo n y, a la derecha, 30 Ω directamente hasta b; un resistor de 5 Ω une c con n; de c bajan 15 Ω y de n 20 Ω hasta b." width="100%" style="max-height: 60vh"}
+:::
+::: {.column width="55%"}
+- Estrella en $n$ (10, 20, 5 Ω) a delta: 35, 17.5 y 70 Ω.
+- Pares en paralelo: $21$, $7.292$ y $10.5\,\Omega$.
+- $R_{ab} = (7.292 + 10.5) \parallel 21 = 9.632\,\Omega$.
+- $i = 120/9.632 = 12.46\,\text{A}$.
+:::
+::::
+
+::: {.ref}
+Sección 2.7, ejemplo 2.15, figuras 2.52 y 2.53, p. 56.
+:::
+
+::: {.notes}
+Sin la fuente, la red tiene dos estrellas, centradas en n y en c, y varias deltas; basta transformar una sola de ellas.
+El libro elige la estrella de 10, 20 y 5 ohm centrada en n.
+La suma de los productos de a pares es 350, y cada lado de la delta es 350 dividido por la rama opuesta: 35 ohm entre b y c, 17.5 entre a y c, y 70 entre a y b.
+Cada lado nuevo queda en paralelo con un resistor que ya estaba: 70 con 30 da 21, 12.5 con 17.5 da 7.292, y 15 con 35 da 10.5.
+Lo que queda es un camino de a a b por c, de 17.792 ohm, en paralelo con 21 ohm: 9.632 ohm, y la fuente entrega 12.46 amperes.
+El libro lo comprueba con la transformación contraria, de la delta c, a, n a una estrella, y obtiene lo mismo salvo el redondeo.
+:::
+
 # 2.8 Aplicaciones
 
 ::: {.notes}
@@ -1046,8 +1356,80 @@ Con N lámparas iguales hay dos maneras de conectarlas.
 En paralelo, cada una recibe toda la tensión de la línea y su funcionamiento no depende de las demás; así está cableada una casa.
 En serie, la tensión se divide en partes iguales: por ejemplo, 20 lámparas en serie sobre 220 voltios reciben 11 voltios cada una, lo que permite usar lámparas chicas y baratas, como en las guirnaldas navideñas.
 El costo es la confiabilidad: si un filamento se corta, el circuito queda abierto y se apagan todas, y encontrar la defectuosa obliga a probarlas una por una.
-El ejemplo 2.16 del libro combina las dos ideas con tres lámparas y una batería, y usa el balance de potencia para obtener la corriente total sin conocer las resistencias.
-Los apuntes agregan un caso con la resistencia del cable: diez lámparas al final de un alimentador de 1 ohm.
+La diapositiva siguiente, el ejemplo 2.16 del libro, combina las dos ideas con tres lámparas y una batería.
+Después, el ejemplo resuelto 7 agrega la resistencia del cable: diez lámparas al final de un alimentador de 1 ohm.
+:::
+
+## Ejemplo 2.16 del libro: tres lámparas y una batería
+
+![](img/cap02/fig-2-56.png){fig-alt="Figura 2.56 del libro. a) Una batería de 9 V con una lámpara de 20 W en paralelo y, en otra rama, una de 15 W en serie con una de 10 W. b) El modelo resistivo: la corriente total I sale de la batería; I1 va hacia R1, la lámpara de 20 W, con la tensión V1; I2 baja por R2 y R3 en serie, con las tensiones V2 y V3 (+ arriba en cada uno)." width="100%" style="max-height: 44vh"}
+
+- Balance: $I = (20 + 15 + 10)/9 = 5\,\text{A}$; $I_1 = 20/9 = 2.222\,\text{A}$, $I_2 = 2.778\,\text{A}$.
+- $R = p/I^2$: $R_1 = 4.05\,\Omega$, $R_2 = 1.944\,\Omega$, $R_3 = 1.296\,\Omega$.
+
+::: {.ref}
+Sección 2.8.1, ejemplo 2.16, figura 2.56, p. 59.
+:::
+
+::: {.notes}
+Lo interesante es el orden del razonamiento: no se conoce ninguna resistencia, pero sí las potencias.
+Como toda la potencia que absorben las lámparas sale de la batería, la corriente total es 45 watts sobre 9 voltios, 5 amperes.
+La lámpara de 20 watts está sola sobre los 9 voltios, así que toma 20 novenos, 2.222 amperes; la LCK deja 2.778 amperes para la rama de las otras dos, que están en serie.
+Recién entonces se obtienen las resistencias, con potencia sobre corriente al cuadrado.
+Las dos lámparas en serie se reparten los 9 voltios en 5.4 y 3.6.
+Errata del libro: ejemplo 2.16, p. 60, calcula R2 y R3 con 2.777 A y da 1.945 Ω y 1.297 Ω; debe usarse I2 = 25/9 = 2.778 A, que da 1.944 Ω y 1.296 Ω.
+:::
+
+## Ejemplo resuelto 7: caída de tensión en un alimentador
+
+Ejemplo original.
+
+![](img/cap02/esquema-alimentador.png){fig-alt="La fuente de 220 V, con el + arriba, alimenta por un resistor de 1 Ω, el alimentador de ida y vuelta, a diez lámparas de 100 W y 220 V en paralelo; se dibujan tres resistores R_L y puntos suspensivos por las demás. La corriente I sale por el + de la fuente; la tensión V_L de las lámparas tiene el + arriba." width="100%" style="max-height: 46vh"}
+
+- Hallar $V_L$, la potencia de cada lámpara y la pérdida en el alimentador; comparar con las lámparas en serie.
+
+::: {.ref}
+Aplica las secciones 2.5, 2.6 y 2.8.1.
+:::
+
+::: {.notes}
+Este ejemplo junta la iluminación con el divisor de tensión.
+Diez lámparas de 100 watts para 220 voltios se conectan en paralelo al final de un alimentador; el resistor de 1 ohm representa los dos conductores, la ida y la vuelta, juntos.
+Cada lámpara se toma como un resistor lineal con su valor nominal: 220 al cuadrado sobre 100, que da 484 ohm.
+Diez iguales en paralelo equivalen a 48.4 ohm, y ese equivalente queda en serie con el alimentador.
+Antes de calcular conviene estimar: el alimentador es unas cincuenta veces más chico que la carga, así que se lleva alrededor del 2 por ciento de la tensión.
+Después vamos a ver qué pasaría si las mismas lámparas se conectaran en serie.
+:::
+
+## Ejemplo resuelto 7: solución
+
+$$
+R_L = \frac{220^2}{100} = 484\,\Omega,
+\qquad
+\frac{R_L}{10} = 48.4\,\Omega
+$$
+
+$$
+I = \frac{220}{48.4 + 1} = 4.453\,\text{A},
+\qquad
+V_L = \frac{48.4}{49.4}\,220 = 215.55\,\text{V}
+$$
+
+- Cada lámpara: $V_L^2/R_L = 95.99\,\text{W}$; alimentador: $I^2 \cdot 1 = 19.83\,\text{W}$ (caída de $4.45\,\text{V}$, 2.02 %).
+- En serie: $4841\,\Omega$, $45.45\,\text{mA}$, $22.0\,\text{V}$ y $1.0\,\text{W}$ por lámpara: casi no encienden.
+
+::: {.ref}
+Aplica las secciones 2.5, 2.6 y 2.8.1.
+:::
+
+::: {.notes}
+La corriente total sale de dividir la tensión de la fuente por la resistencia total, 49.4 ohm: unos 4.45 amperes.
+Las lámparas reciben la tensión de un divisor: 48.4 sobre 49.4 de 220, es decir 215.55 voltios; los 4.45 que faltan quedan en el alimentador, el 2 por ciento.
+Como la potencia depende del cuadrado de la tensión, cada lámpara entrega unos 96 watts, un 4 por ciento menos que su valor nominal.
+El balance cierra: diez lámparas suman 959.92 watts, el alimentador pierde 19.83 y la fuente entrega 220 por 4.453, 979.76 watts.
+Con las diez lámparas en serie la resistencia total sube a 4841 ohm, la corriente baja a 45 miliamperes y cada lámpara recibe 22 voltios: prácticamente no encienden.
+Las guirnaldas en serie usan lámparas fabricadas para la tensión de línea dividida por su número.
+Una advertencia sobre el modelo: el filamento es no lineal, y en frío su resistencia es mucho menor, así que el caso en serie es sólo aproximado.
 :::
 
 ## Medidores de cd: el punto de partida
@@ -1074,7 +1456,7 @@ Sobre la conexión: para leer una tensión, las puntas se apoyan en los dos extr
 ## Voltímetro: resistor multiplicador
 
 ::: {style="text-align: center;"}
-![](img/cap02/fig-2-60.png){fig-alt="a) Voltímetro de una escala: resistor multiplicador Rn en serie con el medidor Rm. b) Voltímetro de varias escalas con R1, R2 y R3 elegidos por un interruptor."}
+![](img/cap02/fig-2-60-ab.png){fig-alt="a) Voltímetro de una escala: resistor multiplicador Rn en serie con el medidor Rm. b) Voltímetro de varias escalas con R1, R2 y R3 elegidos por un interruptor."}
 :::
 
 $$
@@ -1093,6 +1475,25 @@ El cociente entre la resistencia total y la tensión de plena escala es la inver
 Cuanto mayor es la sensibilidad, menos corriente toma el voltímetro del circuito y menos altera lo que mide.
 En el voltímetro de varias escalas, un interruptor elige el multiplicador de cada rango.
 Aquí la corriente de plena escala del instrumento, I_fs, es la misma del mecanismo, porque toda pasa por él.
+:::
+
+## Ejemplo 2.17 del libro: un voltímetro de cuatro rangos
+
+![](img/cap02/fig-2-60b.png){fig-alt="Figura 2.60 b) del libro: voltímetro de escala múltiple. Desde la sonda +, tres multiplicadores R1, R2 y R3 en paralelo llegan a los contactos de 1 V, 10 V y 100 V de un interruptor; el interruptor elige uno y lo conecta en serie con el medidor Rm, recorrido por Im, que vuelve a la sonda −." width="100%" style="max-height: 44vh"}
+
+- Mecanismo de $100\,\mu\text{A}$ y $2\,\text{k}\Omega$; $R_n = V_{fs}/I_{fs} - R_m$.
+- 0–1 V: $8\,\text{k}\Omega$; 0–5 V: $48\,\text{k}\Omega$; 0–50 V: $498\,\text{k}\Omega$; 0–100 V: $998\,\text{k}\Omega$.
+
+::: {.ref}
+Sección 2.8.2, ejemplo 2.17, figura 2.60, ecuación (2.60), p. 64.
+:::
+
+::: {.notes}
+El libro diseña un voltímetro con cuatro rangos, de 1, 5, 50 y 100 voltios, a partir de un mecanismo de 100 microamperes y 2 kilohms.
+La parte b de la figura 2.60, ampliada aquí, dibuja tres multiplicadores y un selector; el diseño del ejemplo usa otros rangos y agrega un cuarto, pero el arreglo es el mismo.
+Para cada rango, la resistencia total tiene que ser la tensión de plena escala sobre 100 microamperes, es decir 10 kilohms por cada volt, y al total se le resta la resistencia del mecanismo.
+Así salen 8, 48, 498 y 998 kilohms.
+La sensibilidad, 10 kilohms por volt, es la misma en los cuatro rangos, porque depende sólo de la corriente de plena escala del mecanismo; este voltímetro carga más al circuito que el de 50 microamperes de la diapositiva anterior, que tenía 20 kilohms por volt.
 :::
 
 ## Amperímetro: resistor en derivación
@@ -1232,3 +1633,129 @@ En aplicaciones, el 2.63 y el 2.65 son diseños de amperímetro y voltímetro, y
 Las diez preguntas de repaso de la página 66 sirven como autoevaluación rápida antes de empezar.
 La página de ejercicios resueltos desarrolla varios de estos problemas paso a paso.
 :::
+
+<!-- practicar:inicio -->
+
+## Para practicar: las figuras (1 de 5)
+
+::: {style="text-align: center"}
+[[2.5]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 2.69 del libro, del problema 2.5.](img/cap02/fig-2-69.png){width="272" style="max-height: none; margin: 0"}](../respuestas/cap02-leyes-basicas/#p2-5){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[2.7]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 2.71 del libro, del problema 2.7.](img/cap02/fig-2-71.png){width="319" style="max-height: none; margin: 0"}](../respuestas/cap02-leyes-basicas/#p2-7){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+
+[Sin figura: [2.1](../respuestas/cap02-leyes-basicas/#p2-1), [2.2](../respuestas/cap02-leyes-basicas/#p2-2) y [2.3](../respuestas/cap02-leyes-basicas/#p2-3).]{style="font-size: 0.8em"}
+:::
+
+::: {.ref}
+Problemas 2.1 a 2.7, pp. 67–68.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «2.2 Ley de Ohm» y «2.3 Nodos, ramas y lazos».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+2.1: ley de Ohm para la corriente de un resistor de 5 kΩ.
+2.2: resistencia en caliente de una bombilla a partir de sus valores nominales.
+2.3: radio de una barra de silicio a partir de su resistencia.
+2.5: contar nodos, ramas y lazos independientes en el grafo de una red.
+2.7: contar ramas y nodos de un circuito con varias fuentes.
+Los problemas de la línea «Sin figura» no citan una figura propia; también enlazan con su respuesta.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+## Para practicar: las figuras (2 de 5)
+
+::: {style="text-align: center"}
+[[2.8]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 2.72 del libro, del problema 2.8.](img/cap02/fig-2-72.png){width="204" style="max-height: none; margin: 0"}](../respuestas/cap02-leyes-basicas/#p2-8){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[2.11]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 2.75 del libro, del problema 2.11.](img/cap02/fig-2-75.png){width="306" style="max-height: none; margin: 0"}](../respuestas/cap02-leyes-basicas/#p2-11){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[2.14]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 2.78 del libro, del problema 2.14.](img/cap02/fig-2-78.png){width="330" style="max-height: none; margin: 0"}](../respuestas/cap02-leyes-basicas/#p2-14){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[2.19]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 2.83 del libro, del problema 2.19.](img/cap02/fig-2-83.png){width="199" style="max-height: none; margin: 0"}](../respuestas/cap02-leyes-basicas/#p2-19){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[2.21]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 2.85 del libro, del problema 2.21.](img/cap02/fig-2-85.png){width="317" style="max-height: none; margin: 0"}](../respuestas/cap02-leyes-basicas/#p2-21){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+:::
+
+::: {.ref}
+Problemas 2.8 a 2.21, pp. 68–69.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «2.4 Leyes de Kirchhoff».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+2.8: corrientes de rama aplicando la LCK nodo por nodo.
+2.11: dos tensiones desconocidas aplicando la LTK en cada malla.
+2.14: tensiones de rama recorriendo lazos con la LTK.
+2.19: corriente de una malla y balance de potencia de sus fuentes.
+2.21: LTK en una malla con una fuente dependiente de tensión.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+## Para practicar: las figuras (3 de 5)
+
+::: {style="text-align: center"}
+[[2.30]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 2.94 del libro, del problema 2.30.](img/cap02/fig-2-94.png){width="196" style="max-height: none; margin: 0"}](../respuestas/cap02-leyes-basicas/#p2-30){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[2.34]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 2.98 del libro, del problema 2.34.](img/cap02/fig-2-98.png){width="341" style="max-height: none; margin: 0"}](../respuestas/cap02-leyes-basicas/#p2-34){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[2.40]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 2.104 del libro, del problema 2.40.](img/cap02/fig-2-104.png){width="328" style="max-height: none; margin: 0"}](../respuestas/cap02-leyes-basicas/#p2-40){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[2.44]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 2.108 del libro, del problema 2.44.](img/cap02/fig-2-108.png){width="311" style="max-height: none; margin: 0"}](../respuestas/cap02-leyes-basicas/#p2-44){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[2.48]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 2.112 del libro, del problema 2.48.](img/cap02/fig-2-112.png){width="404" style="max-height: none; margin: 0"}](../respuestas/cap02-leyes-basicas/#p2-48){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[2.49]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 2.113 del libro, del problema 2.49.](img/cap02/fig-2-113.png){width="399" style="max-height: none; margin: 0"}](../respuestas/cap02-leyes-basicas/#p2-49){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+:::
+
+::: {.ref}
+Problemas 2.30 a 2.49, pp. 70–73.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «2.5 y 2.6 Serie y paralelo» y «2.7 Estrella-delta».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+2.30: resistencia equivalente reduciendo serie y paralelo desde el extremo.
+2.34: resistencia vista por la fuente y potencia total disipada.
+2.40: red en escalera, resistencia equivalente y corriente de la fuente.
+2.44: resistencia equivalente con un conductor que pone resistores en paralelo.
+2.48: conversión de dos redes en estrella a sus deltas equivalentes.
+2.49: conversión de dos redes en delta a sus estrellas equivalentes.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+## Para practicar: las figuras (4 de 5)
+
+::: {style="text-align: center"}
+[[2.51]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 2.115 del libro, del problema 2.51.](img/cap02/fig-2-115.png){width="316" style="max-height: none; margin: 0"}](../respuestas/cap02-leyes-basicas/#p2-51){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[2.55]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 2.119 del libro, del problema 2.55.](img/cap02/fig-2-119.png){width="231" style="max-height: none; margin: 0"}](../respuestas/cap02-leyes-basicas/#p2-55){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[2.59]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 2.123 del libro, del problema 2.59.](img/cap02/fig-2-123.png){width="289" style="max-height: none; margin: 0"}](../respuestas/cap02-leyes-basicas/#p2-59){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+
+[Sin figura: [2.63](../respuestas/cap02-leyes-basicas/#p2-63) y [2.65](../respuestas/cap02-leyes-basicas/#p2-65).]{style="font-size: 0.8em"}
+:::
+
+::: {.ref}
+Problemas 2.51 a 2.65, pp. 74–76.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «2.7 Estrella-delta» y «2.8 Aplicaciones».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+2.51: resistencia equivalente con un puente equilibrado y con delta-estrella.
+2.55: corriente de la fuente tras convertir una delta en estrella.
+2.59: corriente de tres bombillas en serie por balance de potencia.
+2.63: resistencia en derivación para ampliar la escala de un amperímetro.
+2.65: resistencia en serie para convertir un medidor en voltímetro.
+Los problemas de la línea «Sin figura» no citan una figura propia; también enlazan con su respuesta.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+## Para practicar: las figuras (5 de 5)
+
+::: {style="text-align: center"}
+[[2.69]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 2.129 del libro, del problema 2.69.](img/cap02/fig-2-129.png){width="327" style="max-height: none; margin: 0"}](../respuestas/cap02-leyes-basicas/#p2-69){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[2.76]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 2.136 del libro, del problema 2.76.](img/cap02/fig-2-136.png){width="402" style="max-height: none; margin: 0"}](../respuestas/cap02-leyes-basicas/#p2-76){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+:::
+
+::: {.ref}
+Problemas 2.69 a 2.76, pp. 76–78.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «2.8 Aplicaciones» y «Mayor extensión».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+2.69: efecto de carga de un voltímetro real sobre un divisor.
+2.76: Rab de un divisor octadireccional, como el tetradireccional del problema 2.75.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+<!-- practicar:fin -->

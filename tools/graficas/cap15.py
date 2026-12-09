@@ -1,4 +1,9 @@
-"""Gráficas del capítulo 15 a partir de las fórmulas de los apuntes.
+"""Gráficas y esquemas propios del capítulo 15.
+
+Gráficas (matplotlib, a partir de las fórmulas de los apuntes): valor final, banco con dos pares de polos, TTR como
+convolución y cortocircuito según el ángulo de la falla.
+Esquemas (schemdraw, estilo común de esquemas.py): los circuitos de los cuatro ejemplos originales (filtro LC,
+conexión del banco, TTR con la red real y con la corriente inyectada, cortocircuito).
 
 Uso: uv run --frozen --group graficas python -X utf8 -I tools/graficas/cap15.py slides/img/cap15 docs/apuntes/img/cap15
 """
@@ -13,6 +18,12 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from scipy import optimize, signal  # noqa: E402
+
+# python -I no agrega la carpeta del script a sys.path; el estilo común de los esquemas vive junto a este archivo.
+# Se importa como módulo porque este script ya define sus propios colores y su guardar() para las gráficas.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import esquemas  # noqa: E402
+from esquemas import elm, nodo_suelto, secundario  # noqa: E402
 
 AZUL = '#257de0'
 NARANJA = '#f47230'
@@ -259,8 +270,188 @@ def cortocircuito_angulo(destinos):
     guardar(fig, destinos, 'grafica-cortocircuito-angulo.png')
 
 
+def esquema_filtro_lc(destinos):
+    """Ejemplo A: bus de 800 V, L con R_d en paralelo, C y la carga de 100 A (fuente de corriente)."""
+    xa, xs, xo, xc = 0, 3, 11, 15
+    alto, arriba = 4.5, 7
+    with esquemas.dibujo() as d:
+        elm.Line().right().at((xa, 0)).tox(xc)
+        elm.Ground().at((6, 0))
+
+        # Bus de 800 V con el + arriba, hasta el nodo s.
+        elm.Line().up().at((xa, 0)).length(0.75)
+        elm.SourceV().up().label('800 V', loc='top')
+        elm.Line().up().toy(alto)
+        elm.Line().right().tox(xs)
+
+        # Paralelo de L (arriba) y R_d (abajo) entre s y o; v es la caída sobre el paralelo.
+        elm.Line().right().at((xs, alto)).length((xo - xs - 3) / 2)
+        elm.Resistor().right().label('$R_d = 0.5$ Ω').label(('+', '$v$', '−'), loc='bot', color=AZUL)
+        elm.Line().right().tox(xo)
+        elm.Line().up().at((xs, alto)).toy(arriba)
+        elm.Line().right().length((xo - xs - 3) / 2)
+        elm.Inductor().right().label('$L = 1$ mH')
+        elm.Line().right().tox(xo)
+        elm.Line().down().toy(alto)
+        esquemas.corriente(d, (xs + 0.1, arriba), 'right', '$i_L$')
+
+        # Capacitor (v_o con el + arriba) y la carga, que toma 100 A desde t = 0.
+        elm.Line().down().at((xo, alto)).length(0.75)
+        elm.Capacitor().down().label('$C = 2$ mF', loc='bot').label(('+', '$v_o$', '−'), loc='top', color=AZUL)
+        elm.Line().down().toy(0)
+        elm.Line().right().at((xo, alto)).tox(xc)
+        elm.Line().down().length(0.75)
+        elm.SourceI().down().label('$100\\,u(t)$ A', loc='bot')
+        elm.Line().down().toy(0)
+
+        nodo_suelto(xs, alto, '$s$', ofst=(-0.45, 0.5))
+        nodo_suelto(xo, alto, '$o$', ofst=(0.45, 0.5))
+        secundario(xa, -1.3, 'bus de cd')
+        secundario(xc, -1.3, 'convertidor (carga)')
+    esquemas.guardar(d, destinos, 'esquema-filtro-lc')
+
+
+def esquema_conexion_banco(destinos):
+    """Ejemplo B: la red como fuente v_s detrás de R_s y L_s, y el banco descargado que se conecta en t = 0."""
+    x0, x1, alto = 0, 18, 4.5
+    with esquemas.dibujo() as d:
+        elm.Line().right().at((x0, 0)).tox(x1)
+        elm.Ground().at(((x0 + x1) / 2, 0))
+
+        # Red: fuente v_s con el + arriba, y su impedancia de cortocircuito.
+        elm.Line().up().at((x0, 0)).length(0.75)
+        elm.SourceSin().up().label('$v_s$', loc='top').label(('−', '', '+'), loc='bot')
+        elm.Line().up().toy(alto)
+        elm.Line().right().length(2.5)
+        elm.Resistor().right().label('$R_s = 0.0697$ Ω')
+        elm.Line().right().length(2)
+        elm.Inductor().right().label('$L_s = 2.2185$ mH')
+        elm.Line().right().length(0.5)
+        elm.Switch(action='close').right().label('$t = 0$')
+        elm.Line().right().tox(x1)
+
+        # Banco descargado, con el + arriba.
+        elm.Line().down().length(0.75)
+        elm.Capacitor().down().label('$C = 109.61$ µF', loc='bot').label(('+', '$v_C$', '−'), loc='top', color=AZUL)
+        elm.Line().down().toy(0)
+
+        esquemas.corriente(d, (x0 + 0.3, alto), 'right')
+        secundario(x0 + 2.2, -1.0, 'a) $v_s = V_m$ (escalón)')
+        secundario(x0 + 2.2, -1.6, 'b) $v_s = V_m \\cos \\omega t$')
+        secundario(x1, -1.3, 'banco: $v_C(0) = 0$')
+    esquemas.guardar(d, destinos, 'esquema-conexion-banco')
+
+
+def esquema_ttr_red(destinos):
+    """Ejemplo C, la red real: fuente V_m cos ωt, L_s, C y R en la barra, y el interruptor que abre la falla."""
+    xa, xb, xr, xf = 0, 9, 13.5, 20
+    alto = 4.5
+    with esquemas.dibujo() as d:
+        elm.Line().right().at((xa, 0)).tox(xf)
+        elm.Ground().at(((xa + xb) / 2, 0))
+
+        # Red: fuente senoidal con el + arriba y su inductancia, hasta la barra.
+        elm.Line().up().at((xa, 0)).length(0.75)
+        elm.SourceSin().up().label('$V_m \\cos \\omega t$', loc='top').label(('−', '', '+'), loc='bot')
+        elm.Line().up().toy(alto)
+        elm.Line().right().length(1.5)
+        elm.Inductor().right().label('$L_s = 2.2185$ mH')
+        elm.Line().right().tox(xb)
+
+        # Capacidad y amortiguamiento de la barra, a tierra.
+        elm.Line().down().at((xb, alto)).length(0.75)
+        elm.Capacitor().down().label('$C = 20$ nF', loc='bot')
+        elm.Line().down().toy(0)
+        elm.Line().right().at((xb, alto)).tox(xr)
+        elm.Line().down().length(0.75)
+        elm.Resistor().down().label('$R = 1000$ Ω', loc='bot')
+        elm.Line().down().toy(0)
+
+        # Interruptor que abre en t = 0, con la TTR entre sus contactos, y la falla franca en sus bornes.
+        elm.Line().right().at((xr, alto)).length(0.75)
+        elm.Switch(action='open').right().label('$t = 0$', loc='bot').label(('+', '$v$', '−'), loc='top', color=AZUL)
+        elm.Line().right().tox(xf)
+        elm.Line().down().toy(0)
+        esquemas.corriente(d, (xf - 1.9, alto), 'right', '$i_f$')
+
+        nodo_suelto(xb, alto, 'barra')
+        secundario(xa, -1.3, 'red de 13.2 kV')
+        secundario(xf + 0.9, alto / 2, 'falla')
+    esquemas.guardar(d, destinos, 'esquema-ttr-red')
+
+
+def esquema_ttr_inyeccion(destinos):
+    """Ejemplo C, estado 2: fuente apagada; L_s, C y R en paralelo, y la corriente inyectada en los bornes."""
+    xl, xc, xr, xi = 0, 4.5, 9.5, 15
+    alto = 4.5
+    with esquemas.dibujo() as d:
+        elm.Line().right().at((xl, 0)).tox(xi)
+        elm.Ground().at(((xc + xr) / 2, 0))
+        elm.Line().right().at((xl, alto)).tox(xi)
+
+        # La red con la fuente en cortocircuito: queda L_s de la barra a tierra.
+        elm.Line().down().at((xl, alto)).length(0.75)
+        elm.Inductor().down().label('$L_s = 2.2185$ mH', loc='top')
+        elm.Line().down().toy(0)
+        elm.Line().down().at((xc, alto)).length(0.75)
+        elm.Capacitor().down().label('$C = 20$ nF', loc='bot')
+        elm.Line().down().toy(0)
+        elm.Line().down().at((xr, alto)).length(0.75)
+        elm.Resistor().down().label('$R = 1000$ Ω', loc='bot')
+        elm.Line().down().toy(0)
+
+        # La corriente inyectada en los bornes del interruptor, hacia la barra, y la tensión que produce.
+        elm.Line().down().at((xi, alto)).length(0.75)
+        elm.SourceI().down().reverse().label('$i_{\\mathrm{iny}}$', loc='bot').label(
+            ('+', '$v$', '−'), loc='top', color=AZUL
+        )
+        elm.Line().down().toy(0)
+
+        nodo_suelto(xr + 2.5, alto, 'bornes')
+        secundario(xl, -1.3, 'fuente apagada')
+        secundario((xl + xr) / 2, alto + 1.5, '$Z(s)$ vista desde los bornes')
+        secundario(xi, -1.3, 'rampa $S\\,t$')
+    esquemas.guardar(d, destinos, 'esquema-ttr-inyeccion')
+
+
+def esquema_cortocircuito(destinos):
+    """Ejemplo D: la red vista desde la falla, fuente V_m sen(ωt + α) con R y L en serie, y la falla en t = 0."""
+    alto, xf = 6, 14
+    with esquemas.dibujo() as d:
+        elm.Line().up().at((0, 0)).length(1.5)
+        elm.SourceSin().up().label('$V_m$ sen$(\\omega t + \\alpha)$', loc='top').label(('−', '', '+'), loc='bot')
+        elm.Line().up().toy(alto)
+        elm.Line().right().length(1)
+        elm.Resistor().right().label('$R = 0.05377$ Ω')
+        elm.Line().right().length(2.5)
+        elm.Inductor().right().label('$L = 2.4198$ mH')
+        elm.Line().right().tox(xf)
+        esquemas.corriente(d, (xf - 2.0, alto), 'right')
+        secundario(7.0, alto - 1.0, 'red vista desde la barra')
+        secundario(7.0, alto - 1.6, '13.2 kV, 50 Hz, $\\tau = L/R = 45$ ms')
+        nodo_suelto(xf, alto, 'barra')
+        elm.Line().down().at((xf, alto)).length(1.5)
+        elm.Switch(action='close').down().label('$t = 0$', loc='bot')
+        elm.Line().down().toy(0)
+        secundario(xf + 1.1, alto / 2 - 0.9, 'falla')
+        elm.Line().left().tox(0)
+        secundario(7.0, 1.0, '$i(0) = 0$')
+    esquemas.guardar(d, destinos, 'esquema-cortocircuito')
+
+
+def esquemas_propios(destinos):
+    """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
+    with matplotlib.rc_context():
+        matplotlib.rcdefaults()
+        esquema_filtro_lc(destinos)
+        esquema_conexion_banco(destinos)
+        esquema_ttr_red(destinos)
+        esquema_ttr_inyeccion(destinos)
+        esquema_cortocircuito(destinos)
+
+
 def main():
-    """Genera las cuatro gráficas en cada carpeta indicada en la línea de comandos."""
+    """Genera las cuatro gráficas y los cinco esquemas en cada carpeta indicada en la línea de comandos."""
     destinos = [pathlib.Path(carpeta) for carpeta in sys.argv[1:]]
     for carpeta in destinos:
         carpeta.mkdir(parents=True, exist_ok=True)
@@ -268,6 +459,7 @@ def main():
     banco_dos_pares(destinos)
     ttr_convolucion(destinos)
     cortocircuito_angulo(destinos)
+    esquemas_propios(destinos)
 
 
 if __name__ == '__main__':

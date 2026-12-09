@@ -174,6 +174,27 @@ La receta que más errores evita es escribir primero la tensión de cada bobina,
 En el ejemplo 13.1 del libro, con j omega M igual a j3 ohms, las ecuaciones dan I 2 igual a 2.910 amperes a 14.04 grados e I 1 igual a 13.02 amperes a menos 49.40 grados.
 :::
 
+## Ejemplo 13.1 del libro: dos lazos con una mutua
+
+![](img/cap13/fig-13-09.png){fig-alt="Figura 13.9: fuente de 12∠0° V con el + arriba; arriba, un capacitor de −j4 Ω hasta la bobina de j5 Ω, que baja con el punto arriba. A la derecha, la bobina de j6 Ω, con el punto arriba, cierra el lazo 2 con un resistor de 12 Ω. Mutua j3 Ω; corrientes de lazo I1 e I2 en sentido horario." width="100%" style="max-height: 46vh"}
+
+- $j\mathbf{I}_1 - j3\mathbf{I}_2 = 12$ y $-j3\mathbf{I}_1 + (12 + j6)\mathbf{I}_2 = 0$.
+- $\mathbf{I}_1 = 13.02\angle{-49.40^\circ}$ A, $\mathbf{I}_2 = 2.910\angle 14.04^\circ$ A.
+
+::: {.ref}
+Ejemplo 13.1 del libro, figura 13.9, p. 561.
+:::
+
+::: {.notes}
+Se piden las dos corrientes de lazo.
+I 1, horaria, baja por la bobina de j5 ohms y entra por su punto; I 2, también horaria, sube por la de j6 ohms y sale por su punto.
+Una entra y la otra sale: el término mutuo, menos j3, lleva signo menos en las dos ecuaciones.
+En el lazo 1, el capacitor y la bobina suman menos j4 más j5, es decir j1; en el lazo 2, la bobina y el resistor suman 12 más j6.
+La segunda ecuación da I 1 igual a 2 menos j4 por I 2, y reemplazando en la primera, I 2 es 12 sobre 4 menos j: 2.910 amperes a 14.04 grados.
+I 1 resulta 13.02 amperes a menos 49.40 grados.
+El balance cierra: la fuente entrega 101.6 watts, los mismos que disipa el resistor de 12 ohms.
+:::
+
 ## Ejemplo 13.2 del libro: planteo
 
 :::: {.columns}
@@ -298,6 +319,26 @@ En un transformador de potencia k es casi uno, pero no exactamente: el poco fluj
 Esa reactancia es la u k de placa que usamos en la sección 13.5.
 :::
 
+## Ejemplo 13.3 del libro: el circuito
+
+![](img/cap13/fig-13-16.png){fig-alt="Figura 13.16: fuente v con el + arriba y resistor de 10 Ω arriba hasta la bobina de 5 H, que baja con el punto arriba. A la derecha, la bobina de 4 H, con el punto abajo, cierra el lazo 2 con un capacitor de 1/16 F. Mutua de 2.5 H." width="100%" style="max-height: 46vh"}
+
+- $\omega = 4$ rad/s: $j20$, $j16$, $j\omega M = j10$ y $-j4\,\Omega$; $k = 0.559$.
+- Las dos corrientes horarias entran por los puntos: la mutua va con $+$.
+
+::: {.ref}
+Ejemplo 13.3 del libro, figuras 13.16 y 13.17, p. 566.
+:::
+
+::: {.notes}
+Una fuente de 60 coseno de 4 t más 30 grados alimenta un primario de 5 henrys a través de un resistor de 10 ohms; el secundario, de 4 henrys, cierra su lazo con un capacitor de un dieciseisavo de faradio.
+La mutua es de 2.5 henrys, así que k vale 2.5 sobre raíz de 20, 0.559: acoplamiento estrecho.
+Con omega igual a 4, las reactancias son j20 y j16, la mutua j10 y el capacitor menos j4.
+Hay que mirar los puntos: el del primario está arriba y el del secundario abajo.
+La corriente horaria del lazo 2 sube por la bobina de 4 henrys y entra por su punto, igual que I 1 en el primario, así que la mutua entra con signo más en las dos ecuaciones de lazo.
+La diapositiva siguiente las resuelve y muestra la energía.
+:::
+
 ## Ejemplo 13.3 del libro: energía en un instante
 
 :::: {.columns}
@@ -407,6 +448,63 @@ Para la Π se igualan las matrices de admitancias; L B es como L A con L 1 en lu
 En el ejemplo 13.5 del libro, con 10, 4 y 2 henrys, la T tiene 8, 2 y 2 henrys y la Π, 18, 4.5 y 18.
 En máquinas eléctricas se usa la misma T después de referir el secundario al primario: las ramas serie son las inductancias de dispersión y la rama común, muy grande, la de magnetización.
 Si se desprecia la magnetización queda sólo una impedancia serie: el modelo de red.
+:::
+
+## Ejemplo 13.4 del libro: impedancia reflejada
+
+![](img/cap13/fig-13-24.png){fig-alt="Figura 13.24: fuente de 50∠60° V con el + arriba, impedancia Z1 y bobina primaria de j20 Ω con el punto arriba; a la derecha, bobina secundaria de j40 Ω con el punto arriba, impedancia Z2 y carga ZL. Mutua j5 Ω; corrientes de lazo I1 e I2 en sentido horario." width="100%" style="max-height: 46vh"}
+
+- $\mathbf{Z}_R = 5^2/(110 + j140) = 0.0868 - j0.1104\,\Omega$.
+- $\mathbf{Z}_{\text{ent}} = 100.14\angle{-53.13^\circ}\,\Omega$; $\mathbf{I}_1 = 0.499\angle 113.13^\circ$ A.
+
+::: {.ref}
+Ejemplo 13.4 del libro, figura 13.24, pp. 570–571.
+:::
+
+::: {.notes}
+Los datos son Z 1 igual a 60 menos j100, Z 2 igual a 30 más j40 y la carga, 80 más j60 ohms; las reactancias propias valen j20 y j40, y omega M, 5 ohms.
+La impedancia total del secundario es j40 más Z 2 más Z L: 110 más j140 ohms, inductiva.
+Reflejada al primario, omega M al cuadrado sobre esa impedancia da 0.0868 menos j0.1104 ohms: el ángulo se invierte y aparece una reactancia negativa, la ley de Lenz.
+Los puntos no importan, porque M está al cuadrado.
+Sumando la impedancia propia del primario, 60 menos j80, la fuente ve 100.14 ohms a menos 53.13 grados, y la corriente es 0.499 amperes a 113.13 grados.
+Con un acoplamiento tan débil, k de 0.18, el secundario casi no se nota desde el primario.
+:::
+
+## Ejemplo 13.5 del libro: la red T de un transformador
+
+![](img/cap13/fig-13-26.png){fig-alt="Figura 13.26: a) transformador lineal con el primario de 10 H entre a y b y el secundario de 4 H entre c y d, los dos con el punto arriba, y mutua de 2 H; I1 entra por a e I2 por c. b) Su red T: 8 H entre a y el nodo central, 2 H entre el nodo central y c, y 2 H del nodo central a la línea b-d." width="100%" style="max-height: 46vh"}
+
+- T: $L_a = 10 - 2 = 8$ H, $L_b = 4 - 2 = 2$ H, $L_c = 2$ H.
+- Π (problema de práctica 13.5): $L_A = 18$ H, $L_B = 4.5$ H, $L_C = 18$ H.
+
+::: {.ref}
+Ejemplo 13.5 del libro, figura 13.26, p. 571.
+:::
+
+::: {.notes}
+El transformador lineal tiene 10 henrys en el primario, 4 en el secundario y una mutua de 2.
+Las dos corrientes entran por los terminales con punto, a y c, como en la figura 13.21, así que las fórmulas se aplican sin cambiar el signo de M.
+Las ramas serie son L 1 menos M y L 2 menos M, 8 y 2 henrys, y la rama común vale M, 2 henrys.
+Para la red Π el numerador común es L 1 L 2 menos M al cuadrado, 36 henrys al cuadrado; dividido por L 2 menos M, por L 1 menos M y por M da 18, 4.5 y 18 henrys.
+Las dos redes equivalentes no tienen acoplamiento: se resuelven como cualquier circuito, sin pensar en los puntos.
+:::
+
+## Ejemplo 13.6 del libro: la T con $-M$
+
+![](img/cap13/fig-13-27.png){fig-alt="Figura 13.27: fuente rotulada 60∠90° V (es de 6∠90° V, ver la errata en las notas), resistor de 4 Ω y bobina de j8 Ω con el punto arriba; a la derecha, bobina de j5 Ω con el punto abajo y resistor de 10 Ω con la tensión Vo, + arriba. Mutua j1 Ω; I1 en sentido horario e I2 en sentido antihorario." width="100%" style="max-height: 46vh"}
+
+- Punto del secundario abajo: $-M$; la T tiene $j9$, $j6$ y $-j1\,\Omega$.
+- $\mathbf{I}_2 = j6/(100 - j) = 0.0600\angle 90.57^\circ$ A; $\mathbf{V}_o = 0.600\angle{-89.43^\circ}$ V.
+
+::: {.ref}
+Ejemplo 13.6 del libro, figuras 13.27 a 13.29, pp. 572–573.
+:::
+
+::: {.notes}
+Es el circuito del problema de práctica 13.1, con la corriente del secundario dibujada en sentido antihorario para que las dos corrientes entren a las bobinas como en la figura 13.21.
+Aun así, el punto del secundario está abajo, y hay que usar menos M: la T queda con j9 y j6 en las ramas serie y menos j1 en la común, una inductancia negativa que no se construye pero sirve para calcular.
+Las ecuaciones de lazo dan I 1 igual a 5 menos j10 por I 2, e I 2 igual a j6 sobre 100 menos j.
+El libro aproxima 100 menos j por 100 y da 0.6 voltios a menos 90 grados; la cuenta exacta da 0.600 a menos 89.43.
 Errata del libro: figura 13.27, p. 572, dice que la fuente es de 60∠90° V; debe decir 6∠90° V, porque el ejemplo 13.6 dice que el circuito es el del problema de práctica 13.1 (figura 13.10, con fuente de 6∠90° V) y la solución escribe la fuente como j6.
 :::
 
@@ -593,6 +691,26 @@ Si hay otra conexión entre los dos lados, como en el ejemplo 13.9, no se puede 
 Y si un punto cambia de extremo, la fuente reflejada cambia de signo; las impedancias no.
 :::
 
+## Ejemplo 13.7 del libro: datos de placa
+
+- Ideal de 2 400/120 V y 9.6 kVA, con 50 vueltas en el secundario.
+- $n = 120/2400 = 0.05$; $N_1 = 50/0.05 = 1000$ vueltas.
+- $I_1 = 9600/2400 = 4$ A; $I_2 = 9600/120 = 80$ A $= I_1/n$.
+- Sin circuito: sólo las relaciones del transformador ideal.
+
+::: {.ref}
+Ejemplo 13.7 del libro, p. 578.
+:::
+
+::: {.notes}
+Un transformador ideal de placa 2400 a 120 voltios y 9.6 kilovoltamperes tiene 50 vueltas en el secundario.
+Es reductor, porque la tensión del secundario es la menor.
+La relación de vueltas es la de tensiones, 120 sobre 2400, 0.05, y el primario tiene 50 dividido 0.05, mil vueltas.
+La potencia aparente nominal es la misma de los dos lados, porque el ideal no se queda con nada: la corriente nominal del primario es 9600 sobre 2400, 4 amperes, y la del secundario, 9600 sobre 120, 80 amperes.
+Las corrientes van en la relación inversa de las tensiones: 4 dividido 0.05 también da 80.
+Este ejemplo no tiene circuito: es una cuenta con los datos de placa.
+:::
+
 ## Ejemplo 13.8 del libro: los signos
 
 ![](img/cap13/fig-13-37.png){fig-alt="Figura 13.37: fuente de 120∠0° V rms; 4 Ω y −j6 Ω en serie hasta el terminal superior del primario de un transformador ideal 1:2. El punto del primario está abajo y el del secundario arriba. V1 y V2 con el + arriba; I1 entra por arriba al primario; I2 sale por arriba del secundario hacia una carga de 20 Ω con la tensión Vo."}
@@ -699,6 +817,24 @@ Con las relaciones del transformador quedan dos ecuaciones en V 2 e I 2, y menos
 El primario absorbe 29.09 watts y el secundario los entrega: el transformador no se queda con nada.
 Errata del libro: ejemplo 13.9, p. 580, dice que la LTK del lazo 2 es −V₂ + (10 + 30)I₂ + 30I₂ = 0, o sea −30I₁ + 40I₂ + V₂ = 0 (13.9.2), con I₂ = 2I₁ (13.9.4) y −55I₁ − 2V₂ = 120 (13.9.5); debe decir −V₂ + (10 + 30)I₂ − 30I₁ = 0, es decir −30I₁ + 40I₂ − V₂ = 0, con I₂ = −2I₁ y −55I₂ − 2V₂ = 120, porque el término compartido con el lazo 1 lleva I₁, el lazo sube por V₂ y las dos corrientes entran por los puntos.
 Desde (13.9.6) el libro usa los signos correctos y su resultado, 5.3 W, es correcto; con las ecuaciones tal como están impresas se obtendría I₂ = 2.67 A.
+:::
+
+## Ejemplo propio: una carga vista desde 132 kV, el circuito
+
+![](img/cap13/esquema-alimentador-132kv.png){fig-alt="Esquema propio, por fase: la barra de 132 kV es una fuente de 76.21∠0° kV, con el + arriba, conectada al primario de un transformador ideal 1:n con n = 0.1 y los puntos arriba; I1 va de la barra al primario. Del secundario sale I2 por el alimentador, Za = 0.4 + j0.8 Ω, hasta la carga Zc = 10.454 + j5.063 Ω, con la tensión Vc, + arriba." width="100%" style="max-height: 46vh"}
+
+- **Datos supuestos:** barra de 132 kV, Y-Y ideal de 132/13.2 kV, alimentador y carga, por fase.
+
+::: {.ref}
+Aplica la sección 13.5; ejemplo propio, esquema propio.
+:::
+
+::: {.notes}
+Éste es el equivalente por fase del ejemplo propio, con datos supuestos.
+La barra de 132 kV se representa con una fuente de 76.21 kilovoltios de fase, a cero grados.
+El transformador estrella-estrella, supuesto ideal, queda como un ideal uno a n con n igual a 0.1 y los dos puntos arriba, así que V 2 es n V 1 e I 2 es I 1 sobre n, sin signos menos.
+Del secundario sale el alimentador, de 0.4 más j0.8 ohms, que termina en la carga de impedancia constante, de 10.454 más j5.063 ohms: la que a 13.2 kV tomaría 15 megavoltamperes con factor de potencia 0.9.
+Las preguntas son qué ve la barra de 132 kV, cuánto valen las corrientes de los dos lados y a qué tensión queda la carga.
 :::
 
 ## Ejemplo propio: una carga vista desde 132 kV
@@ -881,6 +1017,24 @@ Multiplicando, la impedancia en ohms referida a cada lado difiere en un factor c
 En el ensayo de cortocircuito desde 132 kV harían falta 13.2 kilovoltios entre fases para que circulen los 174.95 amperes nominales de ese lado: el 10 por ciento de la tensión nominal.
 :::
 
+## Ejemplo propio: el circuito en por unidad
+
+![](img/cap13/esquema-alimentador-por-unidad.png){fig-alt="Esquema propio, en por unidad: un solo lazo con la fuente v = 1∠0°, con el + arriba, en la barra de 132 kV; la corriente i recorre en serie zT = 0.0045 + j0.0999 del transformador, el nodo de los bornes de 13.2 kV, el alimentador, za = 0.0918 + j0.1837, y la carga, zc = 2.400 + j1.162, con la tensión vc, + arriba." width="100%" style="max-height: 46vh"}
+
+- Con $S_b = 40$ MVA y bases de 132 y 13.2 kV, el ideal desaparece: queda un lazo.
+
+::: {.ref}
+Más allá del libro; ejemplo propio, datos supuestos, esquema propio.
+:::
+
+::: {.notes}
+Con los datos supuestos, el transformador de 40 megavoltamperes y u k del 10 por ciento agrega su impedancia serie, que en su propia base es 0.0045 más j0.0999 por unidad.
+Si las tensiones base de los dos lados están en la relación del transformador, 132 y 13.2 kilovoltios, el ideal se convierte en un cable y el circuito por fase es un solo lazo.
+El alimentador y la carga, divididos por la impedancia base de 13.2 kV, 4.356 ohms, valen 0.0918 más j0.1837 y 2.400 más j1.162.
+El nodo entre z T y z a son los bornes de 13.2 kV del transformador; ahí la tensión queda a 0.9817 por unidad.
+La diapositiva siguiente resuelve el lazo y compara con el transformador ideal.
+:::
+
 ## Ejemplo propio: el alimentador en por unidad
 
 $$
@@ -982,7 +1136,70 @@ En el reductor, el devanado serie lleva la corriente de entrada con la diferenci
 Un transformador de dos devanados maneja toda la potencia en cada devanado; el autotransformador, sólo la fracción uno menos V L sobre V H.
 En el ejemplo 13.10 del libro, un transformador de 48 voltamperes conectado como autotransformador de 252 a 240 voltios transfiere 1008.
 En el 13.11, el elevador da 300 voltios y 7.2 más j5.4 kilovoltamperes en la carga.
+Los dos ejemplos tienen su diapositiva a continuación.
+:::
+
+## Ejemplo 13.10 del libro: dos devanados como autotransformador
+
+![](img/cap13/fig-13-43.png){fig-alt="Figura 13.43: a) transformador de dos devanados: 240 V y 0.2 A en el primario, 12 V en el secundario, cuya corriente está rotulada 4.2 A (es de 4 A, ver la errata en las notas). b) Los mismos devanados en serie como autotransformador: entran 4.2 A por la toma a 240 V; 0.2 A bajan por el devanado de 240 V y 4 A suben por el de 12 V hacia la salida de 252 V." width="100%" style="max-height: 46vh"}
+
+- Cada devanado conserva su tensión y su corriente: 240 V con 0.2 A, 12 V con 4 A.
+- 48 VA con dos devanados; 1008 VA como autotransformador de 252/240 V: 21 veces.
+
+::: {.ref}
+Ejemplo 13.10 del libro, figura 13.43, p. 582.
+:::
+
+::: {.notes}
+Un transformador de 240 a 12 voltios y 48 voltamperes se reconecta con sus dos devanados en serie.
+Cada devanado conserva su tensión y su corriente nominales: 240 voltios y 0.2 amperes el de alta, 12 voltios y 4 amperes el de baja.
+Pero ahora la entrada es de 240 voltios por la toma, con 4.2 amperes, y la salida es de 252 voltios, con 4 amperes: la potencia transferida es 1008 voltamperes, 21 veces la del transformador original.
+Es la fórmula de la diapositiva anterior al revés: los devanados manejan sólo 1 menos 240 sobre 252 de la potencia pasante, 48 de 1008.
+Errata del libro: figura 13.43a, p. 582, dice que la corriente del secundario del transformador de dos devanados es de 4.2 A; debe decir 4 A, porque ese devanado es de 12 V y 48 VA (48/12 = 4 A) y la solución escribe S₂ = 4(12) = 48 VA.
+:::
+
+## Ejemplo 13.11 del libro: un autotransformador elevador
+
+![](img/cap13/fig-13-44.png){fig-alt="Figura 13.44: autotransformador elevador. La fuente de 120∠30° V rms, con el + arriba, va entre la toma y la línea inferior, con I1 entrando por la toma; Io sube por la parte inferior del devanado. El devanado completo alimenta la carga ZL, con V2, + arriba, e I2 saliendo por el extremo superior. Puntos arriba y en la toma; los rótulos de vueltas están invertidos (ver la errata en las notas)." width="100%" style="max-height: 46vh"}
+
+- $\mathbf{V}_2 = (200/80)\,120\angle 30^\circ = 300\angle 30^\circ$ V; $\mathbf{I}_2 = 30\angle{-6.87^\circ}$ A.
+- $\mathbf{I}_1 = 75\angle{-6.87^\circ}$ A; $\mathbf{I}_o = 45\angle 173.13^\circ$ A; carga: $7.2 + j5.4$ kVA.
+
+::: {.ref}
+Ejemplo 13.11 del libro, figura 13.44, p. 583.
+:::
+
+::: {.notes}
+El elevador recibe 120 voltios a 30 grados en la toma, sobre 80 vueltas, y entrega la tensión del devanado completo, de 200 vueltas, a una carga de 8 más j6 ohms.
+La tensión sube en la relación 200 sobre 80, 2.5, hasta 300 voltios, y la carga toma 30 amperes, atrasados 36.87 grados respecto de su tensión.
+La corriente de la fuente es 2.5 veces mayor, 75 amperes, y la ley de corrientes en la toma da la del tramo común: 30 menos 75, 45 amperes contra la flecha.
+La carga recibe 7.2 más j5.4 kilovoltamperes, lo mismo que entrega la fuente.
 Errata del libro: figura 13.44, p. 583, rotula con «80 vueltas» la parte del devanado que está sobre la toma y con «120 vueltas» la de abajo, donde se conecta la fuente; debe decir 120 vueltas arriba y 80 abajo, porque la solución del ejemplo 13.11 toma N₁ = 80 como la parte de la fuente, igual que la figura 13.42b.
+:::
+
+## Ejemplo propio: una fase del autotransformador
+
+:::: {.columns}
+::: {.column width="58%"}
+![](img/cap13/esquema-autotransformador-132-66kv.png){fig-alt="Esquema propio de una fase: un solo devanado con núcleo, con el terminal H arriba, la toma X al medio y el extremo inferior en el neutro a tierra. IH = 656.1 A llega desde la red de 132 kV a H; IL = 1312.2 A sale por X hacia la red de 66 kV; IL − IH = 656.1 A sube por el devanado común. Las dos partes tienen 38.11 kV, con el + arriba y el punto en su extremo superior." style="max-height: 60vh"}
+:::
+::: {.column width="42%"}
+- **Datos supuestos:** 132/66 kV, 150 MVA pasantes, banco en estrella, ideal.
+- La toma X parte el devanado en dos mitades de 38.11 kV.
+- Por el devanado común sube $I_L - I_H$.
+:::
+::::
+
+::: {.ref}
+Aplica la sección 13.6, figura 13.42a; ejemplo propio, esquema propio.
+:::
+
+::: {.notes}
+Es una fase del banco del ejemplo propio, con datos supuestos.
+El devanado tiene un solo núcleo: el terminal H va a la red de 132 kV, la toma X a la de 66 kV y el extremo inferior al neutro, que está a tierra.
+La parte entre H y X es el devanado serie, y la de abajo, el común.
+Con una relación dos a uno, las dos partes tienen la misma tensión, 38.11 kilovoltios, y como la tensión por vuelta es la misma en todo el devanado, también el mismo número de vueltas.
+Las flechas muestran el reparto de corrientes que calcula la diapositiva siguiente: la línea de 132 kV trae 656.1 amperes, la de 66 kV se lleva el doble, y la diferencia sube por el devanado común.
 :::
 
 ## Ejemplo propio: autotransformador de 132/66 kV
@@ -1069,8 +1286,62 @@ Sección 13.7, ecuaciones (13.69) a (13.72), figuras 13.46 a 13.50, ejemplo 13.1
 n relaciona un devanado del primario con el correspondiente del secundario; lo que cambia entre conexiones es la tensión de cada devanado: de fase en la estrella, de línea en la delta.
 En Y-Δ cada primario recibe V L p sobre raíz de tres, y el secundario, en delta, entrega n veces eso como tensión de línea.
 La Δ-Δ admite la delta abierta: sin una unidad, las otras dos siguen entregando tensiones trifásicas.
-En el ejemplo 13.12 del libro, un banco Y-Δ con n igual a 5 alimenta 42 kVA a 240 V: 101.0 amperes de línea en baja, 291.7 en alta, 14 kVA por unidad.
+El ejemplo 13.12 del libro, en la diapositiva siguiente, aplica la conexión Y-Δ a un banco de tres unidades.
+:::
+
+## Ejemplo 13.12 del libro: un banco Y-Δ de 42 kVA
+
+![](img/cap13/fig-13-50.png){fig-alt="Figura 13.50: banco de tres transformadores monofásicos 1:5. Los primarios reciben las fases a, b y c y tienen el otro extremo unido en un neutro a tierra; los secundarios, en delta, alimentan las líneas A, B y C de una carga trifásica de 42 kVA, con 240 V entre A y B." width="100%" style="max-height: 46vh"}
+
+- $I_{Ls} = 42\,000/(\sqrt3 \cdot 240) = 101.0$ A; $I_{Lp} = 5 \times 101.0/\sqrt3 = 291.7$ A.
+- $V_{Lp} = \sqrt3 \times 240/5 = 83.14$ V; cada unidad, 14 kVA.
+
+::: {.ref}
+Ejemplo 13.12 del libro, figura 13.50, pp. 585–586.
+:::
+
+::: {.notes}
+Tres transformadores monofásicos uno a cinco forman un banco: los primarios en estrella, con el neutro a tierra, y los secundarios en delta, que alimentan una carga trifásica de 42 kilovoltamperes con 240 voltios entre líneas.
+La corriente de línea del secundario es 42 000 sobre raíz de tres por 240, 101.0 amperes.
+Con la fórmula de la conexión Y-Δ, la corriente de línea del primario es n veces esa corriente sobre raíz de tres, 291.7 amperes, y la tensión de línea del primario, raíz de tres por 240 sobre 5, 83.14 voltios.
+Cada unidad lleva un tercio de la potencia, 14 kilovoltamperes.
 Errata del libro: ejemplo 13.12, p. 586, dice que en el «lado primario» la conexión es en delta, con corriente de fase I_Lp/√3 = 58.39 Δ (la «Δ» está en lugar de la unidad «A») y S = 240 × 58.34 = 14 kVA; debe decir lado secundario, con corriente de fase I_Ls/√3 = 101.0/√3 = 58.3 A y S = 240 × 58.3 = 14.0 kVA, porque la delta de 240 V es el secundario (el propio libro lo dice en el inciso a) e I_Lp/√3 = 168.4 A.
+:::
+
+## Ejemplo propio: el banco Y-Δ de 132/13.2 kV
+
+- **Datos supuestos:** tres monofásicos ideales; primarios en Y, neutro a tierra.
+- Delta: A entre a y b, B entre b y c, C entre c y a.
+- El punto, en el primer terminal de cada devanado.
+- Carga resistiva balanceada de 30 MW.
+
+::: {.ref}
+Más allá del libro; aplica la sección 13.7, figura 13.48; ejemplo propio.
+:::
+
+::: {.notes}
+Un ejemplo propio, con datos supuestos, que lleva la conexión Y-Δ de la sección 13.7 a una subestación: tres transformadores monofásicos ideales bajan la red de 132 kilovoltios a 13.2.
+Los primarios van en estrella, cada uno entre su fase y el neutro común, que está a tierra.
+Los secundarios forman la delta: el devanado de la fase A entre a y b, el de la B entre b y c, y el de la C entre c y a.
+El punto marca el primer terminal de cada devanado, el que se nombra primero.
+La carga es resistiva y balanceada, de 30 megawatts.
+La diapositiva siguiente muestra el banco dibujado unidad por unidad, y la otra, el desfase que deja este cableado.
+:::
+
+## Ejemplo propio: el banco Y-Δ, unidad por unidad
+
+![](img/cap13/esquema-banco-yd1.png){fig-alt="Esquema propio del banco: tres transformadores 1:n apilados. Cada primario va del terminal de su fase, A, B o C, con el punto, a un neutro común N a tierra; IA entra por A. Los secundarios forman la delta: el de la fase A va de a, con el punto, a b; el de la B, de b a c; el de la C, de c a a, por un conductor que rodea el banco. Los terminales a, b y c van a la carga de 30 MW; Ia sale por a." style="max-height: 64vh"}
+
+::: {.ref}
+Más allá del libro; aplica la sección 13.7, figura 13.48; ejemplo propio, esquema propio.
+:::
+
+::: {.notes}
+El banco del ejemplo propio, con datos supuestos, dibujado unidad por unidad.
+Cada primario va de su fase al neutro común, que está a tierra, y recibe la tensión de fase de la red de 132 kV, 76.21 kilovoltios, con V A N a cero grados.
+Los secundarios forman la delta: el devanado de la fase A va de a, con el punto, a b; el de la B, de b a c; y el de la C, de c a a, por el conductor que rodea el banco.
+Los tres terminales a, b y c llevan a la carga de 30 megawatts.
+Ese orden del cableado es el que decide el desfase: con él, V a b es n V A N, en fase con la tensión de fase del primario y no con su tensión de línea, como muestra la diapositiva siguiente.
 :::
 
 ## Ejemplo propio: el desfase de un banco Y-Δ
@@ -1119,6 +1390,25 @@ El primario lleva n veces esa corriente, 131.2 amperes en fase con V A N: las co
 ngspice, con tres ideales y un microohm en serie con cada devanado de la delta, da los mismos valores.
 Las normas designan cada conexión con la mayúscula del lado de alta, la minúscula del de baja y un número horario que cuenta el atraso de la baja en múltiplos de 30 grados; los de distribución suelen ser Dyn11.
 En secuencia negativa el desfase cambia de signo, algo que importa en las fallas desbalanceadas.
+:::
+
+## Ejemplo propio: dos bancos en paralelo, por fase
+
+![](img/cap13/esquema-bancos-paralelo.png){fig-alt="Esquema propio, por fase y en por unidad: la barra de 132 kV, con una fuente v = 1∠0°, + arriba, se une con la barra de 13.2 kV, en vacío, por dos ramas en paralelo. Arriba, el banco Yd1: z = j0.1 en serie con un ideal 1 : 1∠−30°. Abajo, el Yy0: z = j0.1 en serie con un ideal 1 : 1. Puntos arriba y terminales inferiores a tierra. La corriente circulante va hacia la derecha por la rama de arriba y vuelve por la de abajo." width="100%" style="max-height: 50vh"}
+
+- Cada banco: $z = j0.1$ en serie con un ideal $1 : t$; el Yd1 con $t = 1\angle{-30^\circ}$.
+
+::: {.ref}
+Más allá del libro; ejemplo propio, datos supuestos, esquema propio.
+:::
+
+::: {.notes}
+Para ver qué pasa al conectar el banco Yd1 en paralelo con uno estrella-estrella, conviene el equivalente por fase en por unidad.
+Cada banco es su impedancia de cortocircuito, j0.1 con el dato supuesto de u k del 10 por ciento, en serie con un transformador ideal.
+En el estrella-estrella la relación es uno a uno; en el Yd1 es uno a uno con un giro de menos 30 grados, la relación compleja de la sección 13.5.
+Las dos ramas unen las mismas barras y forman un lazo cerrado.
+Aun sin carga, con la barra de 13.2 kV en vacío, las dos ramas imponen tensiones distintas en el mismo nodo, y por el lazo circula una corriente que va por una rama y vuelve por la otra.
+La diapositiva siguiente calcula cuánto vale.
 :::
 
 ## Ejemplo propio: un Yd1 en paralelo con un Yy0
@@ -1269,6 +1559,25 @@ Los I₁ = 0.4654∠−70.25° A e I₃ = 0.1095∠17.15° A del libro no salen 
 Los valores de la diapositiva salen de la figura.
 :::
 
+## Ejemplo 13.14 del libro: un ideal que no se puede reflejar
+
+![](img/cap13/fig-13-56.png){fig-alt="Figura 13.56: fuente de 120∠30° V con el + arriba; un resistor de 80 Ω y un capacitor de −j40 Ω hasta el primario de un transformador ideal 4:1, con el punto del primario arriba y el del secundario abajo; V1 y V2 con el + arriba. Los terminales inferiores de los devanados están unidos y bajan por 20 Ω a la línea inferior. Del terminal superior del secundario bajan 6 Ω y j10 Ω en serie." width="100%" style="max-height: 46vh"}
+
+- Punto del secundario abajo: $\mathbf{V}_2 = -\mathbf{V}_1/4$; las dos corrientes entran: $\mathbf{I}_2 = -4\mathbf{I}_1$.
+- $\mathbf{V}_1 = 91.09\angle 37.81^\circ$ V, $\mathbf{V}_2 = 22.77\angle{-142.19^\circ}$ V.
+
+::: {.ref}
+Ejemplo 13.14 del libro, figuras 13.56 a 13.58, pp. 589–591.
+:::
+
+::: {.notes}
+El circuito tiene un transformador ideal cuatro a uno con los terminales inferiores unidos y conectados a tierra por 20 ohms, como el del ejemplo 13.9: no se puede reflejar, y hay que plantear lazos o nodos con las relaciones del ideal como ecuaciones adicionales.
+El punto del primario está arriba y el del secundario abajo, con las dos tensiones medidas con el más arriba: V 2 es menos un cuarto de V 1.
+Con las corrientes de lazo horarias, las dos entran por los puntos, e I 2 es menos cuatro I 1.
+Las ecuaciones de lazo dan V 1 igual a 91.09 voltios a 37.81 grados y V 2, 22.77 voltios a menos 142.19 grados; el subcircuito ideal de ngspice da lo mismo.
+El PSpice del libro da 91.12 voltios a 37.92 grados, porque su transformador casi ideal tiene k igual a 0.99999 e inductancias finitas.
+:::
+
 # 13.9 Aplicaciones
 
 ::: {.notes}
@@ -1300,7 +1609,44 @@ El transformador separa un rectificador de la red, evita que la polarización de
 En el ejemplo 13.15, por superposición, la cd no induce nada y la ca llega dividida por tres.
 Para máxima transferencia, el transformador hace que la fuente vea la carga dividida por n al cuadrado; en el ejemplo 13.16, la potencia en el altavoz pasa de 288 a 1302 microwatts por volt al cuadrado.
 Las redes de potencia no trabajan adaptadas: disiparían tanto como entregan.
+:::
+
+## Ejemplo 13.15 del libro: la cd no pasa
+
+![](img/cap13/fig-13-62.png){fig-alt="Figura 13.62: en el primario, una fuente de 120 V de ca, con el + arriba, en serie con una batería de 12 V de cd, con el + arriba, y un resistor Rs, alimentan un transformador 3:1 con núcleo; el secundario alimenta una carga RL = 5 kΩ." width="100%" style="max-height: 46vh"}
+
+- Superposición: con la fuente de cd sola, el flujo no varía y $v_{L1} = 0$.
+- Con la de ca: $\mathbf{V}_2 = 120/3 = 40$ V de ca en la carga.
+
+::: {.ref}
+Ejemplo 13.15 del libro, figuras 13.62 y 13.63, p. 593.
+:::
+
+::: {.notes}
+En el primario de un transformador tres a uno hay dos fuentes en serie, 12 voltios de cd y 120 voltios de ca, con un resistor R s; el secundario alimenta una carga de 5 kiloohms.
+Por superposición se analiza cada fuente sola.
+Con la de cd, la corriente del primario es constante una vez establecida, el flujo no varía y no se induce ninguna tensión: la carga no recibe nada.
+Con la de ca, el libro toma los 120 voltios sobre el primario, sin caída en R s, y el ideal los divide por tres: la carga recibe 40 voltios de ca.
+El transformador deja pasar la componente alterna y bloquea la continua.
 Errata del libro: pie de la figura de la p. 593, dice «Figura 13.93»; debe decir «Figura 13.63», porque es la figura que cita el texto del ejemplo 13.15 (la 13.93 es la del problema 13.24).
+:::
+
+## Ejemplo 13.16 del libro: acoplar un altavoz
+
+![](img/cap13/fig-13-65.png){fig-alt="Figura 13.65: un bloque circuito amplificador alimenta el primario de un transformador ideal 1:n con núcleo, y el secundario alimenta un altavoz." width="100%" style="max-height: 46vh"}
+
+- $n^2 = 12/192 = 1/16$: $n = 0.25$, un reductor.
+- Por volt² de $V_{\text{Th}}$: 288 µW sin transformador; 1302 µW con él.
+
+::: {.ref}
+Ejemplo 13.16 del libro, figuras 13.65 y 13.66, p. 594.
+:::
+
+::: {.notes}
+Un amplificador de audio con impedancia de Thevenin de 192 ohms alimenta un altavoz de 12 ohms a través de un transformador ideal uno a n.
+Para máxima transferencia, la carga reflejada al primario, 12 sobre n al cuadrado, tiene que igualar los 192 ohms: n al cuadrado es un dieciseisavo y n vale 0.25, un reductor, porque la fuente tiene más resistencia que la carga.
+Sin transformador, el altavoz recibe 12 por V Th al cuadrado sobre 204 al cuadrado: 288 microwatts por cada volt al cuadrado de la tensión de Thevenin.
+Con el transformador, la potencia es V Th al cuadrado sobre cuatro veces 192: 1302 microwatts, el máximo posible y más de cuatro veces lo anterior.
 :::
 
 ## Distribución de potencia
@@ -1309,7 +1655,6 @@ Errata del libro: pie de la figura de la p. 593, dice «Figura 13.93»; debe dec
 - Diez veces más tensión: corriente diez veces menor, pérdidas $I^2R$ cien veces menores.
 - 100 kVA: 100 A a 1000 V, 10 A a 10 000 V.
 - Usuarios: 120/240 V en los Estados Unidos; 220/380 V en la Argentina.
-- Ejemplo 13.17: 2 400/240 V, 16 150 W de carga: $I_1 = 6.729$ A.
 
 ::: {.ref}
 Sección 13.9.3, figuras 13.67 y 13.68, ejemplo 13.17, pp. 595–596.
@@ -1320,8 +1665,26 @@ La energía se genera, se transmite y se distribuye.
 Los generadores producen a tensiones del orden de 18 kilovoltios, el valor que da el libro; transformadores trifásicos elevadores las llevan a la tensión de transmisión, y en las subestaciones transformadores reductores las bajan por etapas hasta la de distribución y la de los usuarios.
 La razón es la de la sección 13.5: con la misma potencia, más tensión significa menos corriente, y las pérdidas bajan con el cuadrado.
 La cd no admite un cambio de nivel tan simple, y por eso las redes se construyeron en ca.
-En el ejemplo 13.17, un transformador de 2400 a 240 voltios con 72 vueltas en el secundario tiene 720 en el primario; con ocho lámparas, una cocina y un televisor, la carga es de 16 150 watts y la corriente del primario, 6.729 amperes.
+El último eslabón es el transformador de distribución del ejemplo 13.17, en la diapositiva siguiente.
 Cada transformador de esta cadena es una rama del modelo de red.
+:::
+
+## Ejemplo 13.17 del libro: un transformador de distribución
+
+![](img/cap13/fig-13-68.png){fig-alt="Figura 13.68: transformador de distribución con 2 400 V en el primario, por el que entra Ip, y un secundario con toma central a tierra, de 120 V por mitad. El televisor va entre el conductor superior y el central, las ocho lámparas entre el central y el inferior, y la cocina (estufa en el libro) entre los dos extremos, a 240 V." width="100%" style="max-height: 46vh"}
+
+- $N_p = 72 \times 2400/240 = 720$ vueltas.
+- Carga: $8 \times 100 + 350 + 15\,000 = 16\,150$ W; $I_p = 16\,150/2400 = 6.729$ A.
+
+::: {.ref}
+Ejemplo 13.17 del libro, figura 13.68, p. 596.
+:::
+
+::: {.notes}
+Un transformador de distribución de 2400 a 240 voltios alimenta una casa.
+El secundario tiene una toma central a tierra: entrega 120 voltios entre cada extremo y el centro, y 240 entre los extremos; el televisor y las lámparas van a 120 y la cocina, a 240.
+Con 72 vueltas en el secundario, el primario tiene 72 por la relación de tensiones, 720 vueltas; la posición de los puntos no importa, porque sólo se piden módulos.
+La carga es de ocho lámparas de 100 watts, un televisor de 350 y una cocina de 15 kilowatts, en total 16 150 watts; con cargas resistivas la potencia aparente es la misma, y la corriente del primario es 16 150 sobre 2400, 6.729 amperes.
 :::
 
 # 13.10 Resumen
@@ -1382,3 +1745,138 @@ Entre los difíciles, el 13.32, dos transformadores lineales en cascada, y el 13
 Los problemas de PSpice se resuelven en ngspice con las líneas K y el subcircuito ideal.
 Este capítulo todavía no tiene página de ejercicios resueltos; los ejemplos están desarrollados en los [apuntes](../apuntes/cap13-circuitos-magneticamente-acoplados/).
 :::
+
+<!-- practicar:inicio -->
+
+## Para practicar: las figuras (1 de 5)
+
+::: {style="text-align: center"}
+[[13.7]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 13.76 del libro, del problema 13.7.](img/cap13/fig-13-76.png){width="357" style="max-height: none; margin: 0"}](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-7){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[13.9]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 13.78 del libro, del problema 13.9.](img/cap13/fig-13-78.png){width="406" style="max-height: none; margin: 0"}](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-9){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[13.11]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 13.80 del libro, del problema 13.11.](img/cap13/fig-13-80.png){width="366" style="max-height: none; margin: 0"}](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-11){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[13.20]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 13.89 del libro, del problema 13.20.](img/cap13/fig-13-89.png){width="402" style="max-height: none; margin: 0"}](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-20){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+
+[Sin figura: [13.3](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-3).]{style="font-size: 0.8em"}
+:::
+
+::: {.ref}
+Problemas 13.3 a 13.20, pp. 599–601.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «13.2 Inductancia mutua» y «13.3 Energía en un circuito acoplado».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+13.3: inductancias propias y mutua desde dos conexiones en serie.
+13.7: análisis de lazo con bobinas acopladas y la convención de puntos.
+13.9: tensión en una red acoplada con una fuente de corriente.
+13.11: análisis de mallas con inductancia mutua a una frecuencia dada.
+13.20: corrientes de un circuito acoplado y su energía en un instante.
+Los problemas de la línea «Sin figura» no citan una figura propia; también enlazan con su respuesta.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+## Para practicar: las figuras (2 de 5)
+
+::: {style="text-align: center"}
+[[13.21]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 13.90 del libro, del problema 13.21.](img/cap13/fig-13-90.png){width="348" style="max-height: none; margin: 0"}](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-21){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[13.23]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 13.92 del libro, del problema 13.23.](img/cap13/fig-13-92.png){width="283" style="max-height: none; margin: 0"}](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-23){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[13.25]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 13.94 del libro, del problema 13.25.](img/cap13/fig-13-94.png){width="400" style="max-height: none; margin: 0"}](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-25){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[13.29]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 13.98 del libro, del problema 13.29.](img/cap13/fig-13-98.png){width="404" style="max-height: none; margin: 0"}](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-29){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[13.30]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 13.99 del libro, del problema 13.30.](img/cap13/fig-13-99.png){width="370" style="max-height: none; margin: 0"}](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-30){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+:::
+
+::: {.ref}
+Problemas 13.21 a 13.30, pp. 601–602.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «13.3 Energía en un circuito acoplado» y «13.4 Transformadores lineales».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+13.21: corrientes de dos mallas acopladas y potencia en un resistor.
+13.23: corrientes en el tiempo y energía almacenada en bobinas acopladas.
+13.25: impedancia de entrada con un secundario abierto y acoplado.
+13.29: coeficiente de acoplamiento que fija la potencia de un resistor.
+13.30: impedancia de entrada por impedancia reflejada y por el equivalente T.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+## Para practicar: las figuras (3 de 5)
+
+::: {style="text-align: center"}
+[[13.31]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 13.100 del libro, del problema 13.31.](img/cap13/fig-13-100.png){width="175" style="max-height: none; margin: 0"}](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-31){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[13.33]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 13.102 del libro, del problema 13.33.](img/cap13/fig-13-102.png){width="320" style="max-height: none; margin: 0"}](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-33){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[13.36]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 13.32 del libro, del problema 13.36.](img/cap13/fig-13-32.png){width="117" style="max-height: none; margin: 0"} ![Figura 13.105 del libro, del problema 13.36.](img/cap13/fig-13-105.png){width="253" style="max-height: none; margin: 0"}](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-36){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+:::
+
+::: {.ref}
+Problemas 13.31 a 13.36, pp. 602–603.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «13.4 Transformadores lineales» y «13.5 Transformadores ideales».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+13.31: circuitos equivalentes T y Π de un transformador lineal.
+13.33: impedancia de entrada de un transformador de núcleo de aire.
+13.36: relaciones de tensión y corriente de cuatro transformadores ideales según sus puntos.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+## Para practicar: las figuras (4 de 5)
+
+::: {style="text-align: center"}
+[[13.54]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 13.119 del libro, del problema 13.54.](img/cap13/fig-13-119.png){width="257" style="max-height: none; margin: 0"}](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-54){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[13.75]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 13.137 del libro, del problema 13.75.](img/cap13/fig-13-137.png){width="382" style="max-height: none; margin: 0"}](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-75){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+
+[Sin figura: [13.37](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-37), [13.39](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-39), [13.40](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-40), [13.66](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-66), [13.67](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-67) y [13.72](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-72).]{style="font-size: 0.8em"}
+:::
+
+::: {.ref}
+Problemas 13.37 a 13.75, pp. 603–609.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «13.5 Transformadores ideales» y «13.6 y 13.7 Autotransformadores y trifásicos».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+13.37: razón de vueltas y corrientes de un transformador elevador ideal.
+13.39: corrientes con la carga reflejada al primario de un ideal.
+13.40: potencia en una carga reflejada a través de un transformador ideal.
+13.54: transformador que adapta un amplificador a una carga de 8 Ω.
+13.66: corriente primaria de un autotransformador elevador ideal.
+13.67: tensión y corrientes de un autotransformador reductor con toma.
+13.72: banco Δ-Y de tres transformadores monofásicos: corrientes y tensiones.
+13.75: razón de vueltas y corrientes de línea de un banco Δ-Y reductor.
+Los problemas de la línea «Sin figura» no citan una figura propia; también enlazan con su respuesta.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+## Para practicar: las figuras (5 de 5)
+
+::: {style="text-align: center"}
+[[13.78]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 13.140 del libro, del problema 13.78.](img/cap13/fig-13-140.png){width="382" style="max-height: none; margin: 0"}](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-78){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[13.81]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 13.142 del libro, del problema 13.81.](img/cap13/fig-13-142.png){width="405" style="max-height: none; margin: 0"}](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-81){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[13.93]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 13.146 del libro, del problema 13.93.](img/cap13/fig-13-146.png){width="295" style="max-height: none; margin: 0"}](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-93){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[13.95]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 13.147 del libro, del problema 13.95.](img/cap13/fig-13-147.png){width="340" style="max-height: none; margin: 0"}](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-95){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+
+[Sin figura: [13.85](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-85), [13.89](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-89), [13.91](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-91) y [13.92](../respuestas/cap13-circuitos-magneticamente-acoplados/#p13-92).]{style="font-size: 0.8em"}
+:::
+
+::: {.ref}
+Problemas 13.78 a 13.95, pp. 610–611.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «13.8 Análisis con PSpice», «13.9 Aplicaciones» y «mayor extensión».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+13.78: corrientes de malla con inductancia mutua simuladas en ngspice.
+13.81: tres corrientes de un circuito con dos acoplamientos simulado en ngspice.
+13.85: número de vueltas para adaptar un amplificador a un altavoz.
+13.89: razón de vueltas y corrientes nominales de un transformador de potencia.
+13.91: capacidad nominal y corriente secundaria de un transformador de distribución.
+13.92: tensión, corrientes y potencia de un transformador de distribución con carga.
+13.93: conectar un transformador de cuatro devanados para 110 V o 220 V.
+13.95: razón de vueltas y corriente primaria al alimentar diez focos.
+Los problemas de la línea «Sin figura» no citan una figura propia; también enlazan con su respuesta.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+<!-- practicar:fin -->

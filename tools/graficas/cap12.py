@@ -1,4 +1,9 @@
-"""Gráficas del capítulo 12 a partir de los valores de los apuntes (fasores eficaces).
+"""Gráficas y esquemas propios del capítulo 12 a partir de los valores de los apuntes (fasores eficaces).
+
+Gráficas (matplotlib): fasores de fase y de línea, potencia instantánea, neutro cortado y componentes simétricas.
+Esquemas (schemdraw, estilo común de esquemas.py): los circuitos de los ejemplos originales (alimentador de 13.2 kV,
+banco de capacitores, carga de cuatro hilos, dos wattímetros) y los de los ejemplos 12.3, 12.4 y 12.5 del libro, que
+el libro no dibuja.
 
 Uso: uv run --frozen --group graficas python -X utf8 -I tools/graficas/cap12.py slides/img/cap12 docs/apuntes/img/cap12
 """
@@ -14,6 +19,12 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.patches import Arc, FancyArrowPatch  # noqa: E402
+from schemdraw.segments import SegmentText  # noqa: E402
+
+# python -I no agrega la carpeta del script a sys.path; el estilo común de los esquemas vive junto a este archivo.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import esquemas  # noqa: E402
+from esquemas import NOTA, elm, nodo, secundario  # noqa: E402
 
 AZUL = '#257de0'
 NARANJA = '#f47230'
@@ -277,8 +288,391 @@ def componentes_simetricas(destinos):
     guardar(fig, destinos, 'grafica-componentes-simetricas.png')
 
 
+# Esquemas de circuitos (schemdraw). Las tres fases se dibujan en filas: a arriba, b en el medio, c abajo.
+
+MAS_MENOS = ('+', '', '−')
+
+
+class Wattimetro(elm.Source):
+    """Wattímetro: el círculo de los instrumentos de schemdraw (como MeterA o MeterV) con la letra W.
+
+    El círculo va en serie con la línea (bobina de corriente); la bobina de tensión se dibuja como un conductor que
+    sale del círculo hacia la línea de referencia.
+    """
+
+    def __init__(self, **kwargs):
+        """El círculo de la fuente de schemdraw, sin signos, con la W en el centro."""
+        super().__init__(**kwargs)
+        self.segments.append(SegmentText((0.5, 0), 'W', fontsize=18))
+
+
+def esquema_alimentador(destinos):
+    """El ejemplo original de la sección 12.3: equivalente por fase del alimentador de 13.2 kV y la planta."""
+    xa, alto = 13, 7
+    with esquemas.dibujo() as d:
+        # Fuente de fase de la barra, con el + arriba.
+        elm.Line().up().at((0, 0)).length(2)
+        elm.SourceV().up().label('$\\mathbf{V}_{an} = 7621.0\\angle 0^\\circ$ V', loc='top', ofst=0.3)
+        elm.Line().up().toy(alto)
+        nodo((0, alto), 'a')
+        secundario(-3.1, 1.2, 'barra de 13.2 kV')
+        secundario(-3.1, 0.6, '50 Hz, por fase')
+        # Línea de 8 km: R y X en serie.
+        elm.Line().right().length(1.5)
+        esquemas.corriente(d, (0.5, alto), 'right', '$\\mathbf{I}_a$')
+        elm.Resistor().right().label('2.40 Ω')
+        elm.Line().right().length(1)
+        elm.Inductor().right().label('$j3.04$ Ω')
+        elm.Line().right().tox(xa)
+        secundario(5.5, alto + 1.5, 'línea de 8 km (datos supuestos)')
+        nodo((xa, alto), 'A')
+        # Planta: impedancia constante en estrella, por fase.
+        elm.Line().down().at((xa, alto)).length(0.5)
+        elm.Resistor().down().label('52.27 Ω', loc='bot')
+        elm.Inductor().down().label('$j25.32$ Ω', loc='bot')
+        elm.Line().down().toy(0)
+        elm.Label().at((xa - 1.2, alto - 1.3)).label('+', color=AZUL)
+        elm.Label().at((xa - 1.4, alto / 2)).label('$\\mathbf{V}_{AN}$', color=AZUL)
+        elm.Label().at((xa - 1.2, 1.3)).label('−', color=AZUL)
+        secundario(xa + 3.4, alto / 2 + 0.3, 'planta: 3 MVA')
+        secundario(xa + 3.4, alto / 2 - 0.3, 'fp 0.9 a 13.2 kV')
+        # Retorno por el neutro (ficticio en el equivalente por fase).
+        elm.Line().left().tox(0)
+        nodo((0, 0), 'n', loc='bot', ofst=(0, -0.1))
+        nodo((xa, 0), 'N', loc='bot', ofst=(0, -0.1))
+        secundario(xa / 2, -0.7, 'neutro (retorno del equivalente por fase)')
+    esquemas.guardar(d, destinos, 'esquema-alimentador')
+
+
+FILAS = {'a': 12, 'b': 6, 'c': 0}
+
+
+def rama(desde, sentido, resistencia, reactancia, reactivo=elm.Inductor, loc='bot', largo=6):
+    """Una impedancia R + jX como resistor y bobina (o capacitor) en serie, con un tramo de conductor a cada lado."""
+    tramo = (largo - 4) / 2
+    getattr(elm.Line(), sentido)().at(desde).length(tramo)
+    getattr(elm.Resistor(), sentido)().length(2).label(resistencia, loc=loc)
+    getattr(reactivo(), sentido)().length(2).label(reactancia, loc=loc)
+    getattr(elm.Line(), sentido)().length(tramo)
+
+
+def fuente_estrella(rotulos, x_n=0):
+    """Tres fuentes horizontales con el − en el neutro común n (a la izquierda) y el + en a, b, c.
+
+    Devuelve la abscisa de los terminales a, b y c.
+    """
+    y_a, y_c = FILAS['a'], FILAS['c']
+    elm.Line().down().at((x_n, y_a)).toy(y_c)
+    for fase, rotulo in zip('abc', rotulos, strict=True):
+        y = FILAS[fase]
+        elm.Line().right().at((x_n, y)).length(2)
+        elm.SourceV().right().label(rotulo, loc='bot', ofst=0.25)
+    nodo((x_n, FILAS['b']), 'n', loc='left', ofst=(-0.15, 0))
+    return x_n + 5
+
+
+def fuente_delta(rotulos, x_s=4, x_izq=0):
+    """Tres fuentes en delta dibujadas en escalera: Vab entre a y b, Vbc entre b y c, Vca por la izquierda.
+
+    Cada fuente tiene el + en el primer terminal de su nombre (Vab: + en a). rotulos son los de Vab, Vbc y Vca.
+    Devuelve la abscisa de los terminales a, b y c.
+    """
+    y_a, y_b, y_c = FILAS['a'], FILAS['b'], FILAS['c']
+    for abajo, rotulo in ((y_b, rotulos[0]), (y_c, rotulos[1])):
+        elm.Line().up().at((x_s, abajo)).length(1.5)
+        elm.SourceV().up().label(rotulo, loc='bot', ofst=0.3)
+        elm.Line().up().length(1.5)
+    elm.Line().left().at((x_s, y_a)).tox(x_izq)
+    elm.Line().down().length(1.5)
+    elm.SourceV().down().label(rotulos[2], loc='top', ofst=0.3)
+    elm.Line().down().toy(y_c)
+    elm.Line().right().tox(x_s)
+    for fase in 'abc':
+        nodo((x_s, FILAS[fase]), fase, loc='top', ofst=(-0.35, 0.05))
+    return x_s
+
+
+def carga_delta(x_1, x_2, resistencia, reactancia, reactivo=elm.Inductor):
+    """Una delta balanceada en escalera: AB y BC en la vertical x_1, CA en la vertical x_2 (la línea b termina en B).
+
+    Las flechas de las corrientes de fase van de A a B, de B a C y de C a A.
+    """
+    y_a, y_b, y_c = FILAS['a'], FILAS['b'], FILAS['c']
+    elm.Line().right().at((x_1, y_a)).tox(x_2)
+    elm.Line().right().at((x_1, y_c)).tox(x_2)
+    for arriba in (y_a, y_b):
+        rama((x_1, arriba), 'down', resistencia, reactancia, reactivo)
+    rama((x_2, y_c), 'up', resistencia, reactancia, reactivo, loc='top', largo=y_a - y_c)
+    nodo((x_1, y_a), 'A')
+    nodo((x_1, y_b), 'B', loc='left', ofst=(-0.15, 0.35))
+    nodo((x_1, y_c), 'C', loc='bot', ofst=(0, -0.1))
+
+
+def esquema_ejemplo_12_3(destinos):
+    """Ejemplo 12.3 del libro (sin figura): fuente en estrella de 100 V a 10° y delta de 8 + j4 Ω por rama."""
+    with esquemas.dibujo() as d:
+        x_t = fuente_estrella(
+            (
+                '$\\mathbf{V}_{an} = 100\\angle 10^\\circ$ V',
+                '$\\mathbf{V}_{bn} = 100\\angle{-110^\\circ}$ V',
+                '$\\mathbf{V}_{cn} = 100\\angle 130^\\circ$ V',
+            )
+        )
+        for fase in 'abc':
+            nodo((x_t, FILAS[fase]), fase)
+        x_1, x_2 = 13, 18
+        for fase in 'abc':
+            y = FILAS[fase]
+            elm.Line().right().at((x_t, y)).tox(x_1)
+            esquemas.corriente(d, (x_t + 2.5, y), 'right', f'$\\mathbf{{I}}_{fase}$')
+        carga_delta(x_1, x_2, '8 Ω', '$j4$ Ω')
+        esquemas.corriente(d, (x_1, FILAS['a'] - 0.1), 'down', '$\\mathbf{I}_{AB}$', loc='top')
+        esquemas.corriente(d, (x_1, FILAS['b'] - 0.1), 'down', '$\\mathbf{I}_{BC}$', loc='top')
+        esquemas.corriente(d, (x_2, FILAS['c'] + 0.1), 'up', '$\\mathbf{I}_{CA}$', loc='top')
+        secundario((x_1 + x_2) / 2, FILAS['a'] + 1.6, 'carga en delta, balanceada')
+        secundario(1.5, FILAS['a'] + 1.6, 'secuencia abc')
+    esquemas.guardar(d, destinos, 'esquema-ejemplo-12-3')
+
+
+def esquema_ejemplo_12_4(destinos):
+    """Ejemplo 12.4 del libro (sin figura): fuente en delta de 330 V y delta de 20 − j15 Ω por rama."""
+    with esquemas.dibujo() as d:
+        x_t = fuente_delta(
+            (
+                '$\\mathbf{V}_{ab} = 330\\angle 0^\\circ$ V',
+                '$\\mathbf{V}_{bc} = 330\\angle{-120^\\circ}$ V',
+                '$\\mathbf{V}_{ca} = 330\\angle 120^\\circ$ V',
+            )
+        )
+        x_1, x_2 = x_t + 11, x_t + 16
+        for fase in 'abc':
+            y = FILAS[fase]
+            elm.Line().right().at((x_t, y)).tox(x_1)
+            esquemas.corriente(d, (x_1 - 3, y), 'right', f'$\\mathbf{{I}}_{fase}$')
+        carga_delta(x_1, x_2, '20 Ω', '$-j15$ Ω', reactivo=elm.Capacitor)
+        esquemas.corriente(d, (x_1, FILAS['a'] - 0.1), 'down', '$\\mathbf{I}_{AB}$', loc='top')
+        esquemas.corriente(d, (x_1, FILAS['b'] - 0.1), 'down', '$\\mathbf{I}_{BC}$', loc='top')
+        esquemas.corriente(d, (x_2, FILAS['c'] + 0.1), 'up', '$\\mathbf{I}_{CA}$', loc='top')
+        secundario((x_1 + x_2) / 2, FILAS['a'] + 1.6, 'carga en delta, balanceada')
+        secundario(x_t / 2, FILAS['a'] + 1.6, 'fuente en delta, secuencia abc')
+    esquemas.guardar(d, destinos, 'esquema-ejemplo-12-4')
+
+
+def esquema_ejemplo_12_5(destinos):
+    """Ejemplo 12.5 del libro (sin figura): fuente en delta de 210 V y estrella de 40 + j25 Ω por fase."""
+    with esquemas.dibujo() as d:
+        x_t = fuente_delta(
+            (
+                '$\\mathbf{V}_{ab} = 210\\angle 0^\\circ$ V',
+                '$\\mathbf{V}_{bc} = 210\\angle{-120^\\circ}$ V',
+                '$\\mathbf{V}_{ca} = 210\\angle 120^\\circ$ V',
+            )
+        )
+        x_1 = x_t + 9
+        x_n = x_1 + 6
+        for fase in 'abc':
+            y = FILAS[fase]
+            elm.Line().right().at((x_t, y)).tox(x_1)
+            esquemas.corriente(d, (x_1 - 3, y), 'right', f'$\\mathbf{{I}}_{fase}$')
+            nodo((x_1, y), fase.upper())
+            rama((x_1, y), 'right', '40 Ω', '$j25$ Ω', loc='top')
+        elm.Line().down().at((x_n, FILAS['a'])).toy(FILAS['c'])
+        nodo((x_n, FILAS['b']), 'N', loc='right', ofst=(0.15, 0))
+        secundario((x_1 + x_n) / 2, FILAS['a'] + 1.6, 'carga en estrella, balanceada')
+        secundario(x_t / 2, FILAS['a'] + 1.6, 'fuente en delta, secuencia abc')
+    esquemas.guardar(d, destinos, 'esquema-ejemplo-12-5')
+
+
+def esquema_banco_por_fase(destinos):
+    """El ejemplo original de la sección 12.7, por fase: la planta como R y L, y el banco en estrella como C_Y."""
+    xc, xp, alto = 8, 16, 8
+    with esquemas.dibujo() as d:
+        elm.Line().up().at((0, 0)).length(2.5)
+        elm.SourceV().up().label('$\\mathbf{V}_{an} = 219.4\\angle 0^\\circ$ V', loc='top', ofst=0.3)
+        elm.Line().up().toy(alto)
+        secundario(-3.0, 1.2, 'barra de 220/380 V')
+        secundario(-3.0, 0.6, '50 Hz, por fase')
+        elm.Line().right().tox(xp)
+        esquemas.corriente(d, (1.2, alto), 'right', '$\\mathbf{I}_L$')
+        nodo((xc, alto), 'A')
+        # Banco en estrella: un capacitor por fase, entre la línea y el neutro.
+        elm.Line().down().at((xc, alto)).length(2)
+        elm.Capacitor().down().label('$C_Y = 1829$ µF', loc='bot')
+        elm.Line().down().toy(0)
+        esquemas.corriente(d, (xc, alto - 0.3), 'down', '$\\mathbf{I}_C$', loc='bot')
+        secundario(xc - 1.6, alto / 2, 'banco')
+        # Planta: 150 kW con fp 0.75, como impedancia en estrella.
+        elm.Line().down().at((xp, alto)).length(1)
+        esquemas.corriente(d, (xp, alto - 0.1), 'down', '$\\mathbf{I}_P$', loc='bot')
+        elm.Resistor().down().label('0.5415 Ω', loc='bot')
+        elm.Inductor().down().label('$j0.4776$ Ω', loc='bot')
+        elm.Line().down().toy(0)
+        secundario(xp - 1.8, alto / 2 + 0.6, 'planta')
+        secundario(xp - 1.8, alto / 2, '150 kW')
+        secundario(xp - 1.8, alto / 2 - 0.6, 'fp 0.75')
+        elm.Line().left().tox(0)
+        elm.Dot().at((xc, 0))
+        nodo((xc, 0), 'N', loc='bot', ofst=(0, -0.1))
+        secundario(xp / 2, alto + 1.5, 'datos supuestos')
+    esquemas.guardar(d, destinos, 'esquema-banco-por-fase')
+
+
+def esquema_banco_conexiones(destinos):
+    """El ejemplo original de la sección 12.7: el banco de 82.98 kvar en delta y en estrella sobre las líneas."""
+    with esquemas.dibujo() as d:
+        # En delta: C_ab y C_bc en la vertical x_1, C_ca en la vertical x_2 (la línea b termina en B).
+        x_1, x_2 = 4, 9
+        y_a, y_b, y_c = FILAS['a'], FILAS['b'], FILAS['c']
+        for fase in 'abc':
+            elm.Line().right().at((0, FILAS[fase])).tox(x_1)
+            nodo((0, FILAS[fase]), fase, loc='left', ofst=(-0.15, 0))
+        elm.Line().right().at((x_1, y_a)).tox(x_2)
+        elm.Line().right().at((x_1, y_c)).tox(x_2)
+        for arriba in (y_a, y_b):
+            elm.Line().down().at((x_1, arriba)).length(1.5)
+            elm.Capacitor().down().label('609.8 µF', loc='bot')
+            elm.Line().down().length(1.5)
+        elm.Line().up().at((x_2, y_c)).length(4.5)
+        elm.Capacitor().up().label('609.8 µF', loc='top')
+        elm.Line().up().toy(y_a)
+        for fase in 'abc':
+            elm.Dot().at((x_1, FILAS[fase]))
+        secundario(x_2 / 2, y_a + 1.6, 'en delta: 380 V por capacitor')
+        # En estrella: un capacitor de cada línea al neutro del banco.
+        x_0 = x_2 + 5
+        x_n = x_0 + 7
+        for fase in 'abc':
+            y = FILAS[fase]
+            nodo((x_0, y), fase, loc='left', ofst=(-0.15, 0))
+            elm.Line().right().at((x_0, y)).length(2)
+            elm.Capacitor().right().label('1829 µF')
+            elm.Line().right().tox(x_n)
+        elm.Line().down().at((x_n, y_a)).toy(y_c)
+        nodo((x_n, y_b), 'N', loc='right', ofst=(0.15, 0))
+        secundario((x_0 + x_n) / 2, y_a + 1.6, 'en estrella: 219.4 V por capacitor')
+    esquemas.guardar(d, destinos, 'esquema-banco-conexiones')
+
+
+def separar_filas(paso):
+    """Fija la separación vertical entre las filas de las fases a, b y c (6 para las ramas R + jX en vertical)."""
+    FILAS.update(a=2 * paso, b=paso, c=0)
+
+
+def carga_estrella_cuatro_hilos(x_1, x_n):
+    """Las tres cargas monofásicas del tablero de 220/380 V, de cada línea al neutro N de la carga."""
+    for fase, potencia in zip('abc', ('4.4 kW', '2.2 kW', '3.3 kVA, fp 0.8'), strict=True):
+        y = FILAS[fase]
+        nodo((x_1, y), fase.upper())
+        elm.Line().right().at((x_1, y)).length(1)
+        if fase == 'c':
+            elm.Resistor().right().label('11.73 Ω')
+            elm.Inductor().right().label('$j8.80$ Ω')
+        else:
+            elm.Resistor().right().label('11 Ω' if fase == 'a' else '22 Ω')
+        elm.Line().right().tox(x_n)
+        secundario(x_1 + (4 if fase == 'c' else 2.5), y - 0.8, potencia)
+    elm.Line().down().at((x_n, FILAS['a'])).toy(FILAS['c'])
+    nodo((x_n, FILAS['b']), 'N', loc='right', ofst=(0.15, 0))
+
+
+def fuente_tablero():
+    """La fuente en estrella de 220/380 V de los ejemplos de cuatro hilos; devuelve la abscisa de a, b y c."""
+    x_t = fuente_estrella(
+        (
+            '$220\\angle 0^\\circ$ V',
+            '$220\\angle{-120^\\circ}$ V',
+            '$220\\angle 120^\\circ$ V',
+        )
+    )
+    for fase in 'abc':
+        nodo((x_t, FILAS[fase]), fase)
+    return x_t
+
+
+def esquema_cuatro_hilos(destinos):
+    """El ejemplo original de la sección 12.8: carga desbalanceada de cuatro hilos, con un corte en el neutro."""
+    separar_filas(4.5)
+    with esquemas.dibujo() as d:
+        x_t = fuente_tablero()
+        x_1 = x_t + 6
+        x_n = x_1 + 8
+        for fase in 'abc':
+            y = FILAS[fase]
+            elm.Line().right().at((x_t, y)).tox(x_1)
+            esquemas.corriente(d, (x_t + 2, y), 'right', f'$\\mathbf{{I}}_{fase}$')
+        carga_estrella_cuatro_hilos(x_1, x_n)
+        # Neutro: de N a n por debajo de la fila c, con el corte que estudia la segunda parte del ejemplo.
+        y_0 = FILAS['c'] - 2.5
+        elm.Line().down().at((0, FILAS['c'])).toy(y_0)
+        elm.Line().right().tox(x_t + 1)
+        elm.Switch().right().label('corte', loc='top', **NOTA)
+        elm.Line().right().tox(x_n)
+        elm.Line().up().toy(FILAS['c'])
+        esquemas.corriente(d, (x_n - 1.5, y_0), 'left', '$\\mathbf{I}_a + \\mathbf{I}_b + \\mathbf{I}_c$', loc='bot')
+        secundario((x_t + x_n) / 2 + 2, y_0 + 0.6, 'neutro')
+        secundario(2.5, FILAS['a'] + 1.6, 'tablero de 220/380 V, 50 Hz')
+        secundario((x_1 + x_n) / 2, FILAS['a'] + 1.6, 'cargas monofásicas (datos supuestos)')
+    separar_filas(6)
+    esquemas.guardar(d, destinos, 'esquema-cuatro-hilos')
+
+
+def wattimetro(punto, hacia_b, rotulo):
+    """Un wattímetro en serie con la línea que pasa por punto; su bobina de tensión baja (o sube) hasta la línea b.
+
+    Los ± marcan la entrada de la bobina de corriente (a la izquierda) y el extremo de la bobina de tensión que va a
+    la misma línea.
+    """
+    x, y = punto
+    signo = -1 if hacia_b == 'down' else 1
+    medidor = Wattimetro().right().at((x - 1.5, y)).label(rotulo, loc='top' if signo < 0 else 'bot', ofst=0.15)
+    borde = (medidor.center[0], medidor.center[1] + signo * 0.5)
+    elm.Line().at(borde).to((borde[0], FILAS['b']))
+    elm.Dot().at((borde[0], FILAS['b']))
+    elm.Label().at((medidor.start[0] + 0.3, y - signo * 0.45)).label('±', fontsize=18)
+    elm.Label().at((borde[0] + 0.4, borde[1] + signo * 0.4)).label('±', fontsize=18)
+
+
+def esquema_dos_wattimetros(destinos):
+    """El ejemplo original de la sección 12.10.1: W1 en la línea a y W2 en la c, con las bobinas de tensión a b."""
+    separar_filas(4.5)
+    with esquemas.dibujo() as d:
+        x_t = fuente_tablero()
+        x_w = x_t + 3
+        x_1 = x_w + 5
+        x_n = x_1 + 8
+        for fase in 'abc':
+            y = FILAS[fase]
+            elm.Line().right().at((x_t, y)).tox(x_1)
+            esquemas.corriente(d, (x_w + 1.4, y), 'right', f'$\\mathbf{{I}}_{fase}$')
+        wattimetro((x_w, FILAS['a']), 'down', '$W_1$')
+        wattimetro((x_w, FILAS['c']), 'up', '$W_2$')
+        carga_estrella_cuatro_hilos(x_1, x_n)
+        y_0 = FILAS['c'] - 2.5
+        elm.Line(ls='--').down().at((0, FILAS['c'])).toy(y_0)
+        elm.Line(ls='--').right().tox(x_n)
+        elm.Line(ls='--').up().toy(FILAS['c'])
+        secundario((x_t + x_n) / 2, y_0 - 0.7, 'neutro: sólo en la carga de cuatro hilos')
+        secundario((x_1 + x_n) / 2, FILAS['a'] + 1.6, 'carga de cuatro hilos de la sección 12.8')
+    separar_filas(6)
+    esquemas.guardar(d, destinos, 'esquema-dos-wattimetros')
+
+
+def esquemas_propios(destinos):
+    """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
+    with matplotlib.rc_context():
+        matplotlib.rcdefaults()
+        esquema_alimentador(destinos)
+        esquema_ejemplo_12_3(destinos)
+        esquema_ejemplo_12_4(destinos)
+        esquema_ejemplo_12_5(destinos)
+        esquema_banco_por_fase(destinos)
+        esquema_banco_conexiones(destinos)
+        esquema_cuatro_hilos(destinos)
+        esquema_dos_wattimetros(destinos)
+
+
 def main():
-    """Dibuja las cuatro gráficas en cada carpeta pasada como argumento."""
+    """Dibuja las cuatro gráficas y los esquemas en cada carpeta pasada como argumento."""
     destinos = [pathlib.Path(carpeta) for carpeta in sys.argv[1:]]
     for carpeta in destinos:
         carpeta.mkdir(parents=True, exist_ok=True)
@@ -286,6 +680,7 @@ def main():
     potencia_instantanea(destinos)
     neutro_cortado(destinos)
     componentes_simetricas(destinos)
+    esquemas_propios(destinos)
 
 
 if __name__ == '__main__':

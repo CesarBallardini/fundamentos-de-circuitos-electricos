@@ -131,6 +131,8 @@ nav:
   # El workflow build genera las diapositivas en el sitio publicado; en local, make slides-serve.
   - Diapositivas: https://cesarballardini.github.io/fundamentos-de-circuitos-electricos/diapositivas/
   - Respuestas:
+      - "Erratas probables de los enunciados": respuestas/erratas-de-enunciados.md
+      - "Erratas del apéndice G": respuestas/erratas-del-apendice-g.md
       - "Capítulo 1: Conceptos básicos": respuestas/cap01-conceptos-basicos.md
       - "Capítulo 2: Leyes básicas": respuestas/cap02-leyes-basicas.md
       - "Capítulo 3: Métodos de análisis": respuestas/cap03-metodos-de-analisis.md

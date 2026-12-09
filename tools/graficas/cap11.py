@@ -1,4 +1,9 @@
-"""Gráficas del capítulo 11 a partir de los valores de los apuntes.
+"""Gráficas y esquemas propios del capítulo 11.
+
+Gráficas (matplotlib, a partir de los valores de los apuntes): potencia instantánea, armónicos, corrección del fp,
+flujo entre dos barras y balance del alimentador.
+Esquemas (schemdraw, estilo común de esquemas.py): los ejemplos 11.2, 11.9 y 11.15 del libro, que no tienen figura, y
+los circuitos de los ejemplos originales (dos barras, alimentador con dos cargas y banco de capacitores de una planta).
 
 Uso: uv run --frozen --group graficas python -X utf8 -I tools/graficas/cap11.py slides/img/cap11 docs/apuntes/img/cap11
 """
@@ -13,6 +18,11 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.patches import FancyArrowPatch  # noqa: E402
+
+# python -I no agrega la carpeta del script a sys.path; el estilo común de los esquemas vive junto a este archivo.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import esquemas  # noqa: E402
+from esquemas import NOTA, elm, nodo, secundario  # noqa: E402
 
 AZUL = '#257de0'
 AZUL_OSCURO = '#1a4f8f'
@@ -449,8 +459,185 @@ def balance_alimentador(destinos):
     guardar(fig, destinos, 'grafica-balance-alimentador.png')
 
 
+MAS_MENOS = ('+', '', '−')
+
+
+def fuente_fasorial(x, abajo, arriba, rotulo):
+    """Una fuente de tensión fasorial vertical (círculo con + y −, el + arriba), con el rótulo a la izquierda."""
+    elm.Line().up().at((x, abajo)).length((arriba - abajo - 3) / 2)
+    fuente = elm.SourceV().up().label(rotulo, loc='top', ofst=0.3)
+    elm.Line().up().toy(arriba)
+    return fuente
+
+
+def rama_rl(x, arriba, abajo, r, x_l, loc='bot', previo=0.5):
+    """Una rama vertical con un resistor y un inductor en serie, de arriba hacia abajo, con conductor hasta abajo."""
+    elm.Line().down().at((x, arriba)).length(previo)
+    elm.Resistor().down().label(r, loc=loc)
+    elm.Inductor().down().label(x_l, loc=loc)
+    elm.Line().down().toy(abajo)
+
+
+def esquema_ejemplo_11_2(destinos):
+    """El ejemplo 11.2 del libro, sin figura: 120∠0° V aplicados a Z = 30 − j70 Ω (resistor y capacitor en serie)."""
+    ancho, alto = 6, 5
+    with esquemas.dibujo() as d:
+        fuente_fasorial(0, 0, alto, '$\\mathbf{V} = 120\\angle 0^\\circ$ V')
+        elm.Line().right().length(1)
+        esquemas.corriente(d, (0.3, alto), 'right', '$\\mathbf{I}$')
+        elm.Resistor().right().label('30 Ω')
+        elm.Line().right().tox(ancho)
+        elm.Line().down().length(1)
+        elm.Capacitor().down().label('$-j70$ Ω', loc='bot')
+        elm.Line().down().toy(0)
+        elm.Line().left().tox(0)
+        secundario(ancho / 2, alto / 2 - 0.3, '$\\mathbf{Z} = 30 - j70$ Ω')
+    esquemas.guardar(d, destinos, 'esquema-ejemplo-11-2')
+
+
+def esquema_ejemplo_11_9(destinos):
+    """El ejemplo 11.9 del libro, sin figura: la carga en serie que resulta, 25.98 Ω y 212.2 µF, con v e i dadas."""
+    ancho, alto = 8, 8
+    with esquemas.dibujo() as d:
+        elm.Line().up().at((0, 0)).length(2.5)
+        elm.SourceSin().up().label('$v = 120\\cos(100\\pi t - 20^\\circ)$ V', loc='top', ofst=0.3).label(
+            ('−', '', '+'), loc='bot', color=esquemas.AZUL
+        )
+        elm.Line().up().toy(alto)
+        elm.Line().right().tox(ancho)
+        esquemas.corriente(d, (0.6, alto), 'right', '$i = 4\\cos(100\\pi t + 10^\\circ)$ A', largo=1.2)
+        elm.Line().down().length(0.5)
+        carga_r = elm.Resistor().down().label('$R = 25.98$ Ω', loc='bot')
+        elm.Capacitor().down().label('$C = 212.2$ µF', loc='bot')
+        elm.Line().down().toy(0)
+        elm.Line().left().tox(0)
+        secundario(carga_r.center[0] - 2.1, carga_r.end[1], 'carga en serie')
+    esquemas.guardar(d, destinos, 'esquema-ejemplo-11-9')
+
+
+def esquema_ejemplo_11_15(destinos):
+    """El ejemplo 11.15 del libro, sin figura: carga de 4 kW con fp 0.8 atrasado y el capacitor en paralelo."""
+    xc, xl, alto = 5, 10, 7
+    with esquemas.dibujo() as d:
+        fuente_fasorial(0, 0, alto, '120 V rms, 60 Hz')
+        elm.Line().right().tox(xl)
+        esquemas.corriente(d, (0.8, alto), 'right', '$\\mathbf{I}$')
+        elm.Dot().at((xc, alto))
+        elm.Line().down().at((xc, alto)).length(1)
+        esquemas.corriente(d, (xc, alto - 0.1), 'down', '$\\mathbf{I}_C$', loc='bot', largo=0.7)
+        elm.Capacitor().down().label('$C = 310.4$ µF', loc='bot')
+        elm.Line().down().toy(0)
+        elm.Dot()
+        esquemas.corriente(d, (xl, alto - 0.1), 'down', '$\\mathbf{I}_L$', loc='bot', largo=0.7)
+        rama_rl(xl, alto, 0, '$R$', '$jX_L$', previo=1)
+        elm.Line().left().at((xl, 0)).tox(0)
+        secundario(xl + 2.4, alto - 3.6, 'carga: 4 kW,')
+        secundario(xl + 2.4, alto - 4.2, 'fp 0.8 atrasado')
+    esquemas.guardar(d, destinos, 'esquema-ejemplo-11-15')
+
+
+def esquema_dos_barras(destinos):
+    """El ejemplo original de la sección 11.6: la línea entre las barras A y B, por fase y en valores eficaces."""
+    xb, alto = 11, 6
+    with esquemas.dibujo() as d:
+        elm.Line().right().at((0, 0)).tox(xb)
+        elm.Ground().at((xb / 2, 0))
+        fuente_fasorial(0, 0, alto, '$\\mathbf{V}_A = 76.210\\angle 0^\\circ$ kV')
+        nodo((0, alto), 'A')
+        elm.Line().right().length(1.5)
+        esquemas.corriente(d, (0.4, alto), 'right', '$\\mathbf{I}$')
+        elm.Resistor().right().label('$R = 9.6$ Ω', loc='bot')
+        elm.Line().right().length(1)
+        elm.Inductor().right().label('$jX = j32$ Ω', loc='bot')
+        elm.Line().right().tox(xb)
+        nodo((xb, alto), 'B')
+        secundario(xb / 2, alto + 1.5, 'línea de 132 kV y 80 km, por fase (datos supuestos)')
+        secundario(2.6, alto + 0.6, '$\\mathbf{S}_A \\rightarrow$')
+        secundario(xb - 1.5, alto + 0.6, '$\\rightarrow \\mathbf{S}_B$')
+        elm.Line().down().at((xb, alto)).length(1.5)
+        elm.SourceV().down().reverse().label('$\\mathbf{V}_B = 74.388\\angle{-12^\\circ}$ kV', loc='bot', ofst=0.3)
+        elm.Line().down().toy(0)
+    esquemas.guardar(d, destinos, 'esquema-dos-barras')
+
+
+def esquema_alimentador(destinos):
+    """El ejemplo original de la sección 11.7: alimentador radial de dos tramos, dos cargas y un banco, por fase."""
+    xb, xc, xk, alto = 8, 16, 20, 8
+    with esquemas.dibujo() as d:
+        elm.Line().right().at((0, 0)).tox(xk)
+        elm.Ground().at((xb / 2, 0))
+        secundario(xb / 2 + 1.4, -0.5, 'neutro')
+        fuente_fasorial(0, 0, alto, '$\\mathbf{V}_S = 7.621\\angle 0^\\circ$ kV')
+        nodo((0, alto), 'S')
+        elm.Line().right().length(1.5)
+        esquemas.corriente(d, (0.5, alto), 'right', '$\\mathbf{I}_1$')
+        elm.Resistor().right().label('1.2 Ω')
+        elm.Inductor().right().label('$j2.4$ Ω')
+        elm.Line().right().tox(xb)
+        secundario(xb / 2, alto + 1.5, 'tramo 1')
+        nodo((xb, alto), 'B')
+        elm.Line().right().length(0.6)
+        elm.Resistor().right().label('0.9 Ω')
+        elm.Inductor().right().label('$j1.8$ Ω')
+        elm.Line().right().tox(xk)
+        secundario((xb + xc) / 2, alto + 1.5, 'tramo 2')
+        nodo((xc, alto), 'C')
+        rama_rl(xb, alto, 0, '60 Ω', '$j30$ Ω')
+        secundario(xb + 2.3, 2.2, 'carga B')
+        rama_rl(xc, alto, 0, '80 Ω', '$j40$ Ω')
+        secundario(xc + 2.3, 2.2, 'carga C')
+        elm.Dot().at((xc, 0))
+        elm.Line().down().at((xk, alto)).length(2.5)
+        elm.Capacitor().down().label('$-j250$ Ω', loc='bot')
+        elm.Line().down().toy(0)
+        secundario(xk + 1.8, 2.2, 'banco')
+        elm.Dot().at((xb, 0))
+    esquemas.guardar(d, destinos, 'esquema-alimentador')
+
+
+def esquema_banco_planta(destinos):
+    """El ejemplo original de la sección 11.8: planta de 3 MW con fp 0.78, alimentador y banco, por fase."""
+    xp, xc, alto = 10, 14, 7
+    with esquemas.dibujo() as d:
+        elm.Line().right().at((0, 0)).tox(xc)
+        elm.Ground().at((xp / 2, 0))
+        fuente_fasorial(0, 0, alto, '$\\mathbf{V}_S$')
+        secundario(-2.2, alto / 2 - 1.4, 'subestación')
+        elm.Line().right().length(1.2)
+        esquemas.corriente(d, (0.3, alto), 'right', '$\\mathbf{I}$')
+        elm.Resistor().right().label('1.5 Ω')
+        elm.Inductor().right().label('$j3.0$ Ω')
+        elm.Line().right().tox(xc)
+        secundario(4.2, alto - 1.0, 'alimentador')
+        nodo((xp, alto), 'P')
+        secundario((xp + xc) / 2 - 0.5, alto + 2.0, 'barra de la planta: $7.621\\angle 0^\\circ$ kV de fase')
+        secundario((xp + xc) / 2 - 0.5, alto + 1.4, '(13.2 kV entre fases)')
+        # Banco: un capacitor por fase, con su interruptor (antes abierto, después cerrado).
+        elm.Line().down().at((xp, alto)).length(0.5)
+        elm.Switch().down().label('banco', loc='top', **NOTA)
+        elm.Capacitor().down().label('$C = 25.96$ µF', loc='top')
+        elm.Line().down().toy(0)
+        elm.Dot()
+        rama_rl(xc, alto, 0, '$R$', '$jX$')
+        secundario(xc + 2.3, 1.6, 'planta: 3 MW,')
+        secundario(xc + 2.3, 1.0, 'fp 0.78 atrasado')
+    esquemas.guardar(d, destinos, 'esquema-banco-planta')
+
+
+def esquemas_propios(destinos):
+    """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
+    with matplotlib.rc_context():
+        matplotlib.rcdefaults()
+        esquema_ejemplo_11_2(destinos)
+        esquema_ejemplo_11_9(destinos)
+        esquema_ejemplo_11_15(destinos)
+        esquema_dos_barras(destinos)
+        esquema_alimentador(destinos)
+        esquema_banco_planta(destinos)
+
+
 def main():
-    """Dibuja las gráficas en cada carpeta de salida."""
+    """Dibuja las gráficas y los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:
         carpeta.mkdir(parents=True, exist_ok=True)
@@ -459,6 +646,7 @@ def main():
     correccion_fp(destinos)
     flujo_dos_barras(destinos)
     balance_alimentador(destinos)
+    esquemas_propios(destinos)
 
 
 if __name__ == '__main__':

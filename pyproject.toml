@@ -37,6 +37,7 @@ exercises = [
 # Gráficas propias de apuntes y diapositivas (tools/graficas/capNN.py).
 graficas = [
     "matplotlib>=3.10",
+    "schemdraw>=0.23",
 ]
 
 [tool.commitizen]

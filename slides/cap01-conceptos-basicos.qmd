@@ -210,7 +210,7 @@ Si el resultado sale negativo, no hay error; simplemente la corriente real circu
 
 ## Corriente directa y alterna
 
-![](img/cap01/fig-1-04.png){fig-alt="Dos gráficos de corriente en función del tiempo: a) una recta horizontal constante I; b) una senoide i."}
+![](img/cap01/fig-1-04-lado.png){fig-alt="Dos gráficos de corriente en función del tiempo: a) una recta horizontal constante I; b) una senoide i."}
 
 - **cd**: valor constante en el tiempo; se escribe con mayúscula, $I$.
 - **ca**: varía en forma senoidal; se escribe con minúscula, $i$.
@@ -278,6 +278,72 @@ Para el inciso c se divide la carga, pasada a coulombs, por la magnitud de la ca
 Son unos dieciséis mil billones de cargas, aunque se trate de apenas 2.5 milicoulombs.
 :::
 
+## Ejemplo 1.1 del libro: la carga de 4600 electrones
+
+$$
+Q = 4600 \times \left(-1.602\times10^{-19}\,\text{C}\right) = -7.369\times10^{-16}\,\text{C}
+$$
+
+- Menos de un femtocoulomb: el coulomb es una unidad enorme.
+- El signo es negativo porque cada electrón aporta $-|e|$.
+
+::: {.ref}
+Sección 1.3, ejemplo 1.1, p. 8.
+:::
+
+::: {.notes}
+Es el ejemplo más corto del libro y sirve para fijar el orden de magnitud del coulomb.
+Cada electrón lleva una carga de menos 1.602 por diez a la menos 19 coulombs, de modo que basta multiplicar por la cantidad de electrones.
+El resultado, unos menos 7.4 por diez a la menos 16 coulombs, es menos de un femtocoulomb: miles de electrones no alcanzan para una carga que se pueda medir con instrumentos comunes.
+El signo negativo no es un detalle: la carga de un grupo de electrones es negativa, y cuando esos electrones se mueven, la corriente convencional apunta al revés.
+En sentido inverso, para reunir un coulomb hacen falta unos 6.24 por diez a la 18 electrones, como se vio en la diapositiva de la carga eléctrica.
+:::
+
+## Ejemplo 1.2 del libro: de la carga a la corriente
+
+- Dato: $q = 5t\operatorname{sen}(4\pi t)$ mC; se pide $i$ en $t = 0.5$ s.
+
+$$
+i = \frac{dq}{dt} = 5\operatorname{sen}(4\pi t) + 20\pi t\cos(4\pi t)\ \text{mA}
+$$
+
+- En $t = 0.5$ s, $\operatorname{sen}2\pi = 0$ y $\cos 2\pi = 1$: $i = 10\pi \approx 31.42\,\text{mA}$.
+
+::: {.ref}
+Sección 1.3, ejemplo 1.2, ecuación (1.1), p. 8.
+:::
+
+::: {.notes}
+Aquí la carga es el producto de dos funciones del tiempo, una rampa y una senoide, así que la derivada pide la regla del producto.
+El primer término sale de derivar 5t y dejar el seno; el segundo, de dejar 5t y derivar el seno, que aporta el factor 4π y cambia el seno por un coseno.
+Las unidades se arrastran solas: milicoulombs por segundo son miliamperes.
+En t igual a 0.5 s el argumento vale 2π, el seno se anula y el coseno vale uno, así que sólo queda 20π por 0.5, es decir 10π, unos 31.4 mA.
+Si se olvida la regla del producto y se deriva sólo la rampa, en este instante saldría cero, un resultado que debería llamar la atención.
+:::
+
+## Ejemplo 1.3 del libro: de la corriente a la carga
+
+- Dato: $i = 3t^2 - t$ A; se pide la carga que entra entre 1 s y 2 s.
+
+$$
+Q = \int_{1}^{2} \left(3t^2 - t\right) dt = \left[t^3 - \frac{t^2}{2}\right]_{1}^{2} = 5.5\,\text{C}
+$$
+
+- En 2 s la primitiva vale $8 - 2 = 6$; en 1 s, $1 - 0.5 = 0.5$.
+
+::: {.ref}
+Sección 1.3, ejemplo 1.3, ecuación (1.2), p. 9.
+:::
+
+::: {.notes}
+Es el camino inverso del ejemplo anterior: el dato es la corriente y se pide la carga que pasa en un intervalo, así que se integra.
+Como el intervalo está dado, de uno a dos segundos, la integral es definida y no hace falta conocer ninguna carga inicial.
+La primitiva de 3t² menos t es t³ menos t²/2; evaluada en 2 da 6, y en 1 da un medio.
+La diferencia es 5.5 C.
+Conviene compararlo con el ejemplo 1 de la clase: allí se derivaba una carga y aquí se integra una corriente, las dos caras de la misma definición.
+Gráficamente, 5.5 C es el área bajo la curva de la corriente entre 1 y 2 segundos; como la corriente es positiva en todo el intervalo, no hay áreas negativas que descontar.
+:::
+
 # 1.4 Tensión
 
 ::: {.notes}
@@ -335,6 +401,30 @@ En la figura a, con el más en a y 9 V, el punto a está nueve volts por encima 
 En la figura b, la referencia está invertida y el valor es negativo, de modo que se describe exactamente la misma situación física.
 El subíndice doble v sub ab se lee como la tensión de a respecto de b; intercambiar los subíndices cambia el signo.
 Este manejo de referencias vuelve a aparecer en cada ecuación de Kirchhoff, así que conviene practicarlo desde ahora.
+:::
+
+## Ejemplo 1.4 del libro: la tensión de una lámpara
+
+- 2 A constantes durante 10 s; la lámpara convierte 2.3 kJ en luz y calor.
+
+$$
+\Delta q = 2 \times 10 = 20\,\text{C}
+\qquad
+v = \frac{\Delta w}{\Delta q} = \frac{2300}{20} = 115\,\text{V}
+$$
+
+- Cada coulomb que atraviesa la lámpara le entrega 115 J.
+
+::: {.ref}
+Sección 1.5, ejemplo 1.4, p. 12; aplica la ecuación (1.3).
+:::
+
+::: {.notes}
+El libro pone este ejemplo en la sección de potencia y energía, pero lo que aplica es la definición de tensión como energía por unidad de carga.
+Primero se calcula cuánta carga atravesó la lámpara: con una corriente constante, la carga es la corriente por el tiempo, 2 A durante 10 s, 20 C.
+Después se divide la energía convertida en luz y calor, 2300 J, por esa carga: cada coulomb entrega 115 J, y eso es exactamente lo que significa una tensión de 115 V.
+Se puede verificar por otro camino: la potencia media es 2300 J en 10 s, 230 W, y dividida por 2 A da otra vez 115 V.
+Ese segundo camino adelanta la relación p igual a v por i de la sección siguiente.
 :::
 
 # 1.5 Potencia y energía
@@ -491,7 +581,98 @@ En el primer cuarto de período la potencia es positiva y el elemento absorbe; e
 La integral sobre medio segundo da cinco sobre pi, cerca de 1.6 joules, y sobre el período completo da cero.
 Un elemento así no consume energía en promedio: la almacena y la devuelve.
 Es el comportamiento de un inductor o un capacitor, que se estudian en el capítulo 6; de hecho, estos datos corresponden a un inductor de unos 0.8 H.
-Un resistor, en cambio, siempre tiene potencia positiva.
+Un resistor, en cambio, siempre tiene potencia positiva, como muestra el ejemplo siguiente.
+:::
+
+## Ejemplo 3 (original): un resistor en la red de 50 Hz
+
+Un calefactor conectado a la red, con la tensión y la corriente del esquema; $i$ entra por su $+$.
+
+![](img/cap01/esquema-calefactor-red.png){fig-alt="Lazo con dos elementos: a la izquierda, la red de 50 Hz como fuente senoidal v = 300 cos(100πt) V con el + arriba; a la derecha, el calefactor como un resistor con su tensión v, + arriba. La corriente i = 4 cos(100πt) A va por el conductor superior hacia el calefactor y entra por su +." style="max-height: 46vh"}
+
+- Hallar $p(t)$, la energía de un período, la potencia media y la energía en 3 h de uso.
+
+::: {.ref}
+Aplica la sección 1.5, ecuaciones (1.7) y (1.9).
+:::
+
+::: {.notes}
+Es el caso opuesto al ejemplo 2: la red domiciliaria alimenta un calefactor, que es un resistor.
+En el esquema, la fuente senoidal representa la red, con el positivo arriba, y la corriente sale por ese terminal y entra al calefactor por su positivo; por eso la potencia absorbida por el calefactor es directamente v por i.
+Tensión y corriente son dos cosenos de la misma frecuencia y sin desfase: suben y bajan juntos, así que su producto no puede ser negativo.
+Conviene recordar que el período de una señal de 50 Hz es de 20 milisegundos, porque la energía de un período se integra en ese intervalo.
+Antes de calcular, se puede preguntar a la clase si la potencia media será el pico, la mitad o cero.
+:::
+
+## Ejemplo 3: solución
+
+$$
+p = v\,i = 1200\cos^2(100\pi t) = 600 + 600\cos(200\pi t)\ \text{W}
+$$
+
+- Oscila entre 0 y 1200 W, al doble de la frecuencia de la red.
+
+. . .
+
+$$
+w_T = \int_{0}^{0.02} p\,dt = 600 \times 0.02 = 12\,\text{J}
+\qquad
+P = \frac{w_T}{T} = 600\,\text{W}
+$$
+
+- En 3 h: $600\,\text{W} \times 3\,\text{h} = 1.8\,\text{kWh} = 6.48\,\text{MJ}$.
+
+::: {.ref}
+Sección 1.5, ecuaciones (1.7) y (1.9).
+:::
+
+::: {.notes}
+La identidad del coseno al cuadrado convierte la potencia en un valor constante de 600 W más una oscilación de 600 W al doble de la frecuencia de la red, 100 Hz.
+La potencia nunca es negativa: vale cero cuando tensión y corriente pasan por cero, y 1200 W en los picos.
+Al integrar sobre un período, el término oscilante da cero y queda sólo el constante: 600 W por 20 milisegundos, 12 joules.
+La potencia media, energía por período dividida por el período, es 600 W, la mitad del pico; el capítulo 11 formaliza esa relación con los valores eficaces.
+En tres horas el calefactor consume 1.8 kWh, lo que se cobra en la factura.
+:::
+
+## Ejemplo 1.5 del libro: misma corriente, dos leyes
+
+- $i = 5\cos(60\pi t)$ A entra por el $+$; en $t = 3$ ms el ángulo es $0.18\pi$ (32.4°).
+- **a)** $v = 3i$: $p = 75\cos^2(60\pi t)$ W; en 3 ms, $p \approx 53.47\,\text{W}$.
+- **b)** $v = 3\,di/dt$: $p = -2250\pi\operatorname{sen}(120\pi t)$ W; en 3 ms, $p \approx -6.396\,\text{kW}$.
+
+::: {.ref}
+Sección 1.5, ejemplo 1.5, ecuación (1.7), pp. 12–13.
+:::
+
+::: {.notes}
+El mismo dato de corriente con dos leyes distintas para el elemento muestra por qué importa cuál es.
+En el caso a la tensión es proporcional a la corriente, como en un resistor de 3 Ω: la potencia es 3i², nunca negativa, y en 3 ms vale 53.47 W (el libro redondea la última cifra y escribe 53.48 W).
+En el caso b la tensión es proporcional a la derivada de la corriente, como en un inductor de 3 H: al derivar el coseno aparece un seno, y el producto de seno por coseno es un seno de frecuencia doble.
+En 3 ms esa potencia vale unos menos 6.4 kW: el elemento devuelve energía, como el del ejemplo 2.
+Ojo con la calculadora: 0.18π está en radianes.
+Errata del libro: el ejemplo 1.5, p. 13, dice p = vᵢ en el caso a), con i como subíndice; debe decir p = vi, porque es el producto de la tensión por la corriente.
+:::
+
+## Ejemplo 1.6 del libro: la energía de una lámpara
+
+$$
+w = p\,\Delta t = 100\,\text{W} \times 7200\,\text{s} = 720\,\text{kJ}
+$$
+
+- En unidades de factura: $100\,\text{W} \times 2\,\text{h} = 200\,\text{Wh} = 0.2\,\text{kWh}$.
+- Es la misma energía: $1\,\text{Wh} = 3600\,\text{J}$.
+
+::: {.ref}
+Sección 1.5, ejemplo 1.6, ecuación (1.9), p. 13.
+:::
+
+::: {.notes}
+Es el cálculo de energía más directo: con potencia constante, la integral de la potencia se reduce a potencia por tiempo.
+Lo único que hay que cuidar son las unidades.
+Si las dos horas se pasan a segundos, 7200 s, la energía queda en joules: 720 000 J, o 720 kJ.
+Si se dejan en horas, la energía queda en watts-hora: 200 Wh, o 0.2 kWh, que es como la cuenta el medidor de la casa.
+Las dos cifras son la misma energía, porque un watt-hora son 3600 joules.
+Para dar una escala, la batería de teléfono de la diapositiva de conservación y energía guarda unos 15 Wh, menos de una décima parte de lo que esta lámpara consume en dos horas.
 :::
 
 # 1.6 Elementos de circuito
@@ -651,16 +832,11 @@ Las dos fuentes entregan en total 108 W y los dos elementos pasivos absorben 108
 El balance cerrado confirma que no hubo errores de signo.
 :::
 
-## Ejemplo 3 (original): una fuente que absorbe
+## Ejemplo 4 (original): una fuente que absorbe
 
 Cuatro elementos entre los nodos $a$ y $b$, todos con $v_{ab} = 10\,\text{V}$ ($+$ en $a$).
 
-| | Elemento | Corriente en el terminal $a$ |
-|---|---|---|
-| 1 | fuente de corriente independiente | 6 A, saliendo del elemento |
-| 2 | resistor | $i_x = 4\,\text{A}$, entrando al elemento |
-| 3 | FCCC de valor $0.5\,i_x$ | saliendo del elemento |
-| 4 | fuente de tensión de 10 V, $+$ en $a$ | desconocida |
+![](img/cap01/esquema-fuente-que-absorbe.png){fig-alt="Cuatro ramas en paralelo entre el nodo a, arriba, y el nodo b, abajo: 1, fuente de corriente de 6 A con la flecha hacia a; 2, resistor con v_ab, + en a, y la corriente i_x = 4 A que baja desde a; 3, fuente de corriente controlada 0.5 i_x con la flecha hacia a; 4, fuente de tensión de 10 V con el + en a." style="max-height: 46vh"}
 
 - Hallar la potencia de cada elemento, y la corriente y el estado de la fuente 4.
 
@@ -671,13 +847,14 @@ Aplica las secciones 1.5 y 1.6, ecuación (1.8); comparar con el problema 1.17.
 ::: {.notes}
 Este circuito tiene cuatro elementos en paralelo: todos comparten los mismos dos nodos, así que todos tienen la misma tensión de 10 V, con el positivo en a.
 Eso simplifica el cálculo, porque en cada elemento sólo hay que mirar el sentido de la corriente respecto del nodo a.
+En el esquema, las flechas de las dos fuentes de corriente apuntan hacia a, así que sus corrientes salen por el terminal positivo; la corriente del resistor, i x, baja desde a y entra por su positivo.
 El elemento 3 es una fuente de corriente controlada por la corriente del resistor, así que primero hay que calcular su valor.
 De la fuente de tensión no se conoce la corriente, como pasa siempre con una fuente de tensión ideal.
 La pregunta clave es cómo encontrarla sin leyes de Kirchhoff, que todavía no se vieron.
 La respuesta está en la conservación de la potencia.
 :::
 
-## Ejemplo 3: solución
+## Ejemplo 4: solución
 
 - $p_1 = -10(6) = -60\,\text{W}$: entrega.
 - $p_2 = 10(4) = 40\,\text{W}$: absorbe.
@@ -713,12 +890,13 @@ La segunda es la factura de electricidad, donde la energía en kilowatts-hora se
 La sección está marcada en el libro como opcional.
 :::
 
-## Tubo de rayos catódicos
+## Tubo de rayos catódicos (ejemplo 1.8 del libro)
 
 ![](img/cap01/fig-1-18.png){fig-alt="Esquema simplificado de un tubo de rayos catódicos: el haz de electrones avanza hacia la pantalla, la corriente i apunta en sentido contrario y una fuente Vo acelera el haz."}
 
 - Corriente del haz: $i = e\,dn/dt$; potencia que le entrega la fuente: $p = V_o\,i$.
 - Con $5\times10^{14}$ electrones/s y 20 kV: $|i| \approx 80.1\,\mu\text{A}$ y $p \approx 1.60\,\text{W}$.
+- Ejemplo 1.8, al revés: $10^{15}$ electrones/s y 4 W piden $V_o = 4 / (1.6\times10^{-4}) = 25\,\text{kV}$.
 
 ::: {.ref}
 Sección 1.7.1, figuras 1.17 y 1.18, ejemplo 1.8, pp. 17–18.
@@ -726,11 +904,11 @@ Sección 1.7.1, figuras 1.17 y 1.18, ejemplo 1.8, pp. 17–18.
 
 ::: {.notes}
 En un tubo de rayos catódicos, un cañón emite electrones que una tensión elevada acelera hacia una pantalla fluorescente; placas de deflexión mueven el punto de impacto para formar la imagen.
-Hoy las pantallas usan otras tecnologías, pero el ejemplo sirve para aplicar la definición de corriente a algo que no es un cable.
+El ejemplo sirve para aplicar la definición de corriente a algo que no es un cable.
 Como cada electrón lleva carga negativa, la corriente tiene sentido opuesto al movimiento del haz, y por eso la flecha i apunta hacia el cañón.
 El cálculo de la diapositiva usa valores propios: cinco por diez a la catorce electrones por segundo dan unos 80 microamperes, y multiplicados por 20 kV dan 1.6 W.
-El ejemplo 1.8 del libro hace el camino inverso: parte de la potencia y halla la tensión necesaria.
-Errata del libro: en esa solución se lee que el electrón fluye en sentido opuesto al flujo de electrones; debe decir que la corriente circula en sentido opuesto al de los electrones.
+El ejemplo 1.8 del libro hace el camino inverso: parte de la potencia y halla la tensión necesaria; diez a la quince electrones por segundo son 160 microamperes, y para llegar a 4 W hacen falta 25 kV.
+Errata del libro: el ejemplo 1.8, p. 18, dice que el electrón fluye en dirección opuesta al flujo de electrones; debe decir que la corriente circula en sentido opuesto al movimiento de los electrones, porque eso indica el signo negativo de i y eso muestra la figura 1.18.
 :::
 
 ## Factura de electricidad
@@ -755,7 +933,7 @@ Hay otros cargos, como los de demanda o de factor de potencia, que el libro deja
 La tabla 1.3 muestra consumos mensuales típicos: el calentador de agua, con unos 500 kWh, supera ampliamente al resto de los aparatos.
 :::
 
-## Ejemplo 4 (original): tarifa por bloques
+## Ejemplo 5 (original): tarifa por bloques
 
 Cargo fijo USD 8.50; primeros 150 kWh a USD 0.14; siguientes 250 kWh a USD 0.11; el resto a USD 0.08. Consumo del mes: 520 kWh.
 
@@ -779,7 +957,31 @@ Un error común es aplicar a todo el consumo el precio del último bloque.
 El costo medio incluye el cargo fijo y resulta de casi 12.8 centavos por kWh.
 El costo marginal, lo que cuesta un kWh adicional, es en cambio de 8 centavos.
 Esta distinción entre costo medio y costo marginal reaparece en la operación de redes eléctricas, donde el despacho de generación se decide con costos marginales.
-Errata del libro: el ejemplo 1.9 escribe los precios como 0.16/kWh centavos de dólar, cuando son 0.16 dólares, o 16 centavos, por kWh; y su costo medio, 72/700, da 10.3 centavos redondeado, no 10.2.
+:::
+
+## Ejemplo 1.9 del libro: una factura de 700 kWh
+
+| Concepto | kWh | Precio (USD/kWh) | Importe (USD) |
+|---|---|---|---|
+| Cargo fijo | — | — | 12.00 |
+| Bloque 1 | 100 | 0.16 | 16.00 |
+| Bloque 2 | 200 | 0.10 | 20.00 |
+| Bloque 3 | 400 | 0.06 | 24.00 |
+| **Total** | **700** | | **72.00** |
+
+- Costo medio: 72 / 700 ≈ 0.103 USD/kWh; el kWh siguiente cuesta 0.06 USD.
+
+::: {.ref}
+Sección 1.7.2, ejemplo 1.9, p. 19.
+:::
+
+::: {.notes}
+Es la misma cuenta del ejemplo 5, con otra tarifa: un cargo fijo de 12 dólares y tres bloques de 16, 10 y 6 centavos por kWh.
+Los 700 kWh se reparten en orden: 100 al primer bloque, 200 al segundo y los 400 restantes al tercero.
+Los bloques importan 16, 20 y 24 dólares; con el cargo fijo, la factura es de 72 dólares.
+El costo medio es de unos 10.3 centavos por kWh, mientras que un kWh adicional cuesta sólo 6.
+Errata del libro: el ejemplo 1.9, p. 19, dice «0.16/kWh centavos de dólar» (y lo mismo con 0.10 y 0.06); debe decir 0.16 dólares, o 16 centavos, por kWh, porque con 16 centavos por kWh los primeros 100 kWh importan los 16 dólares que da el libro.
+Errata del libro: el ejemplo 1.9, p. 19, dice que el costo promedio es de 10.2 centavos/kWh; debe decir 10.3 centavos/kWh, porque 72/700 = 0.1029 dólares por kWh.
 :::
 
 # 1.8 Solución de problemas
@@ -924,3 +1126,97 @@ Entre los problemas, una selección mínima que cubre todo el capítulo es: 1.2 
 Los problemas de la sección 1.7 son en su mayoría cálculos de energía y facturación, útiles para ganar soltura con watts, horas y kilowatts-hora.
 El enlace lleva a la página de ejercicios resueltos del capítulo, donde se desarrollan algunos de estos problemas paso a paso.
 :::
+
+<!-- practicar:inicio -->
+
+## Para practicar: las figuras (1 de 3)
+
+::: {style="text-align: center"}
+[[1.6]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 1.23 del libro, del problema 1.6.](img/cap01/fig-1-23.png){width="309" style="max-height: none; margin: 0"}](../respuestas/cap01-conceptos-basicos/#p1-6){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[1.9]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 1.26 del libro, del problema 1.9.](img/cap01/fig-1-26.png){width="284" style="max-height: none; margin: 0"}](../respuestas/cap01-conceptos-basicos/#p1-9){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+
+[Sin figura: [1.1](../respuestas/cap01-conceptos-basicos/#p1-1), [1.2](../respuestas/cap01-conceptos-basicos/#p1-2), [1.3](../respuestas/cap01-conceptos-basicos/#p1-3), [1.5](../respuestas/cap01-conceptos-basicos/#p1-5) y [1.10](../respuestas/cap01-conceptos-basicos/#p1-10).]{style="font-size: 0.8em"}
+:::
+
+::: {.ref}
+Problemas 1.1 a 1.10, pp. 24–25.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «1.3 Carga y corriente» y «1.4 y 1.5 Tensión, potencia y energía».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+1.1: carga total de una cantidad dada de electrones.
+1.2: corriente como derivada de varias expresiones de la carga.
+1.3: carga como integral de la corriente con su valor inicial.
+1.5: carga transferida integrando una corriente que crece con el tiempo.
+1.6: corriente a partir de la pendiente de una carga por tramos.
+1.9: carga como área bajo una corriente dada por tramos.
+1.10: carga que deposita un rayo de corriente constante.
+Los problemas de la línea «Sin figura» no citan una figura propia; también enlazan con su respuesta.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+## Para practicar: las figuras (2 de 3)
+
+::: {style="text-align: center"}
+[[1.16]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 1.27 del libro, del problema 1.16.](img/cap01/fig-1-27.png){width="226" style="max-height: none; margin: 0"}](../respuestas/cap01-conceptos-basicos/#p1-16){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[1.17]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 1.28 del libro, del problema 1.17.](img/cap01/fig-1-28.png){width="229" style="max-height: none; margin: 0"}](../respuestas/cap01-conceptos-basicos/#p1-17){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[1.18]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 1.29 del libro, del problema 1.18.](img/cap01/fig-1-29.png){width="396" style="max-height: none; margin: 0"}](../respuestas/cap01-conceptos-basicos/#p1-18){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+
+[Sin figura: [1.11](../respuestas/cap01-conceptos-basicos/#p1-11), [1.12](../respuestas/cap01-conceptos-basicos/#p1-12), [1.13](../respuestas/cap01-conceptos-basicos/#p1-13), [1.14](../respuestas/cap01-conceptos-basicos/#p1-14) y [1.15](../respuestas/cap01-conceptos-basicos/#p1-15).]{style="font-size: 0.8em"}
+:::
+
+::: {.ref}
+Problemas 1.11 a 1.18, pp. 25–26.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «1.4 y 1.5 Tensión, potencia y energía» y «1.6 Elementos de circuito».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+1.11: carga y energía que entrega una batería de linterna.
+1.12: carga por tramos a partir de una corriente por tramos.
+1.13: potencia y energía con una carga senoidal en el tiempo.
+1.14: carga transferida y potencia con tensión y corriente dadas.
+1.15: carga, potencia y energía cuando la tensión es proporcional a di/dt.
+1.16: potencia y energía por tramos a partir de dos gráficas.
+1.17: conservación de la potencia en un circuito de cinco elementos.
+1.18: potencia absorbida por cada elemento con la convención pasiva.
+Los problemas de la línea «Sin figura» no citan una figura propia; también enlazan con su respuesta.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+## Para practicar: las figuras (3 de 3)
+
+::: {style="text-align: center"}
+[[1.19]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 1.30 del libro, del problema 1.19.](img/cap01/fig-1-30.png){width="341" style="max-height: none; margin: 0"}](../respuestas/cap01-conceptos-basicos/#p1-19){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[1.20]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 1.31 del libro, del problema 1.20.](img/cap01/fig-1-31.png){width="347" style="max-height: none; margin: 0"}](../respuestas/cap01-conceptos-basicos/#p1-20){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[1.34]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 1.32 del libro, del problema 1.34.](img/cap01/fig-1-32.png){width="385" style="max-height: none; margin: 0"}](../respuestas/cap01-conceptos-basicos/#p1-34){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[1.35]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 1.33 del libro, del problema 1.35.](img/cap01/fig-1-33.png){width="376" style="max-height: none; margin: 0"}](../respuestas/cap01-conceptos-basicos/#p1-35){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+
+[Sin figura: [1.21](../respuestas/cap01-conceptos-basicos/#p1-21), [1.23](../respuestas/cap01-conceptos-basicos/#p1-23), [1.26](../respuestas/cap01-conceptos-basicos/#p1-26), [1.27](../respuestas/cap01-conceptos-basicos/#p1-27), [1.30](../respuestas/cap01-conceptos-basicos/#p1-30), [1.31](../respuestas/cap01-conceptos-basicos/#p1-31), [1.36](../respuestas/cap01-conceptos-basicos/#p1-36) y [1.38](../respuestas/cap01-conceptos-basicos/#p1-38).]{style="font-size: 0.8em"}
+:::
+
+::: {.ref}
+Problemas 1.19 a 1.38, pp. 26–27.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «1.6 Elementos de circuito», «1.7 Aplicaciones» y «mayor extensión».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+1.19: una corriente desconocida a partir del balance en un nodo.
+1.20: una tensión desconocida a partir del balance en un lazo.
+1.21: corriente, carga y electrones de una bombilla durante un día.
+1.23: energía y costo mensual de un calentador eléctrico.
+1.26: corriente, potencia y energía de una batería según sus ampere-horas.
+1.27: carga, energía y costo de cargar una batería de automóvil.
+1.30: factura eléctrica con una tarifa escalonada por consumo.
+1.31: costo anual de una computadora y una bombilla encendidas cada día.
+1.34: energía diaria y potencia media de un hogar a partir de una gráfica.
+1.35: energía de una planta industrial sumando escalones de potencia.
+1.36: corriente y duración de una batería de plomo-ácido de 160 Ah.
+1.38: energía que entrega un motor de 10 hp en media hora.
+Los problemas de la línea «Sin figura» no citan una figura propia; también enlazan con su respuesta.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+<!-- practicar:fin -->

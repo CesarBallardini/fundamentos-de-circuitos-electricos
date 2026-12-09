@@ -148,11 +148,39 @@ En Python, cmath punto polar ya devuelve el ángulo correcto.
 El ejemplo B.2 del libro hace el camino inverso, de polar a rectangular, con el coseno y el seno.
 :::
 
+## Ejemplo B.2 del libro: de polar a rectangular
+
+| Dato | Rectangular |
+|:--|:--|
+| $12\angle{-60^\circ}$ | $6 - j10.39$ |
+| $-50\angle 285^\circ$ | $-12.94 + j48.30$ |
+| $8e^{j10^\circ}$ | $7.878 + j1.389$ |
+| $20e^{-j\pi/3}$ | $10 - j17.32$ |
+
+: {tbl-colwidths="[50,50]"}
+
+- $x = r\cos\theta$, $y = r\operatorname{sen}\theta$; el ángulo puede venir en radianes.
+- Un signo menos suma 180°: $-50\angle 285^\circ = 50\angle 105^\circ$.
+
+::: {.ref}
+Sección B.1, ejemplo B.2, ecuación (B.6), p. A-11.
+:::
+
+::: {.notes}
+El camino inverso del ejemplo anterior: cuatro números dados en forma polar o exponencial se pasan a rectangular con la ecuación B.6, la parte real es la magnitud por el coseno del ángulo y la imaginaria, la magnitud por el seno.
+Acá no hay que pensar en cuadrantes: el seno y el coseno ya traen el signo correcto.
+12 con menos 60 grados da 6 menos j 10.39; menos 60 grados es lo mismo que 300.
+8 e a la j 10 grados da 7.878 más j 1.389.
+En el último el ángulo viene en radianes, menos pi sobre 3, que son menos 60 grados: 10 menos j 17.32.
+El caso interesante es la magnitud negativa: menos 50 con 285 grados da menos 12.94 más j 48.30.
+Un signo menos delante equivale a girar media vuelta, así que es el mismo número que 50 con 105 grados, en el segundo cuadrante.
+:::
+
 # B.2 Operaciones matemáticas
 
 ::: {.notes}
 Las operaciones, y qué forma conviene para cada una.
-Vemos el conjugado, la suma y la resta, el producto y el cociente, la admitancia de una línea como aplicación, el ejemplo B.4 del libro y un ejemplo propio sobre la potencia compleja de una barra.
+Vemos el conjugado, la suma y la resta, el producto y el cociente, la admitancia de una línea como aplicación, los ejemplos B.3 y B.4 del libro y un ejemplo propio sobre la potencia compleja de una barra.
 :::
 
 ## Conjugado, suma y resta
@@ -239,6 +267,40 @@ La matriz de admitancias de barra se arma sumando y restando estas admitancias, 
 Si se desprecia la resistencia, cada admitancia queda imaginaria pura, la aproximación del flujo de potencia de cd que usan las formulaciones de optimización de topología.
 :::
 
+## Ejemplo B.3 del libro: conjugado, suma y cociente
+
+$$
+A = 2 + j5,
+\qquad
+B = 4 - j6
+$$
+
+- a\) $A^*(A + B) = (2 - j5)(6 - j) = 7 - j32$.
+
+$$
+\frac{A + B}{A - B}
+=
+\frac{6 - j}{-2 + j11}
+=
+\frac{-23 - j64}{125}
+$$
+
+- b\) Racionalizando con $-2 - j11$: $-0.184 - j0.512$.
+
+::: {.ref}
+Sección B.2, ejemplo B.3, pp. A-12–A-13.
+:::
+
+::: {.notes}
+Con dos números en rectangular, A igual a 2 más j 5 y B igual a 4 menos j 6, todo se hace sin convertir.
+En a, el conjugado de A cambia el signo de su parte imaginaria, 2 menos j 5, y la suma de A y B es 6 menos j.
+El producto de los dos binomios, con j al cuadrado igual a menos 1, da 7 menos j 32.
+En b, la diferencia es menos 2 más j 11.
+El cociente se racionaliza multiplicando arriba y abajo por el conjugado del denominador, menos 2 menos j 11: abajo queda 4 más 121, 125, un número real, y arriba menos 23 menos j 64.
+Dividiendo, menos 0.184 menos j 0.512.
+Errata del libro: ejemplo B.3, p. A-13, dice A − B = (2 − 4) + j5 − −6) = −2 + j11; debe decir A − B = (2 − 4) + j(5 − (−6)) = −2 + j11, porque falta el paréntesis que abre la parte imaginaria.
+:::
+
 ## Ejemplo resuelto 2 (ejemplo B.4 del libro)
 
 $$
@@ -269,16 +331,42 @@ El libro, con el denominador redondeado a tres decimales, da 9.672; con una cifr
 En rectangular, con el conjugado del denominador, sale 7.337 más j 6.301, el mismo número.
 En b todo está en rectangular: el conjugado de 3 menos j 4, por j, da menos 4 más j 3, y el denominador, menos 27 más j 14; se racionaliza con su conjugado.
 La lección: en a la mitad del trabajo fue convertir; en b, convertir habría costado más que la cuenta.
-El ejemplo B.3 practica lo mismo con dos números A y B.
-Errata del libro: ejemplo B.3, p. A-13, dice A − B = (2 − 4) + j5 − −6) = −2 + j11; debe decir A − B = (2 − 4) + j(5 − (−6)) = −2 + j11, porque falta el paréntesis que abre la parte imaginaria.
+:::
+
+## Ejemplo resuelto 3: dónde está la barra 2
+
+![](img/cap10/grafica-red-tres-barras.png){fig-alt="Gráfica propia del capítulo 10: diagrama unifilar de la red de tres barras. Arriba, la barra 1 a la izquierda y la barra 3 a la derecha, unidas por la línea 1-3 de 120 km y 14.4 + j48 Ω. Abajo, al centro, la barra 2, unida a la 1 por la línea de 80 km y 9.6 + j32 Ω y a la 3 por la de 50 km y 6 + j20 Ω. En la barra 1, un generador de E_G = 112∠6° kV detrás de j25 Ω; en la barra 3, una red externa de E_R = 108∠0° kV detrás de j8 Ω; en la barra 2, una carga de 200 + j60 Ω y un banco de capacitores de j1 mS. Al pie: datos supuestos, 132 kV, 50 Hz, por fase, valores de pico." width="100%" style="max-height: 52vh"}
+
+- Datos supuestos: la barra 2, de carga, recibe las líneas desde 1 y 3 y alimenta la carga y el banco.
+
+::: {.ref}
+Red de la sección 10.2 (capítulo 10); gráfica propia del capítulo 10.
+:::
+
+::: {.notes}
+Antes de calcular, ubicamos la barra del ejemplo en la red de tres barras del capítulo 10, con sus datos supuestos: 132 kilovolts, 50 hertz, fasores de pico por fase.
+La barra 1 tiene el generador, detrás de su reactancia de j 25 ohms, y la barra 3 se conecta a una red externa fuerte, detrás de j 8 ohms.
+La barra 2, abajo al centro, no tiene generación: le llegan la línea de 80 kilómetros desde la barra 1 y la de 50 kilómetros desde la barra 3.
+De ella cuelgan la carga de 200 más j 60 ohms y el banco de capacitores de j 1 milisiemens.
+La tensión de esta barra sale de resolver la red completa en el capítulo 10; en el ejemplo la tomamos como dato y miramos sólo lo que pasa en la barra, que es lo que muestra el esquema de la diapositiva siguiente.
 :::
 
 ## Ejemplo resuelto 3 (original): la potencia de una barra
 
-![](img/cap10/grafica-red-tres-barras.png){fig-alt="Gráfica propia: diagrama unifilar de la red de tres barras. Arriba, la barra 1 a la izquierda y la barra 3 a la derecha, unidas por la línea 1-3 de 120 km y 14.4 + j48 Ω. Abajo, al centro, la barra 2, unida a la 1 por la línea de 80 km y 9.6 + j32 Ω y a la 3 por la de 50 km y 6 + j20 Ω. En la barra 1, un generador de E_G = 112∠6° kV detrás de j25 Ω; en la barra 3, una red externa de E_R = 108∠0° kV detrás de j8 Ω; en la barra 2, una carga de 200 + j60 Ω y un banco de capacitores de j1 mS. Al pie: datos supuestos, 132 kV, 50 Hz, por fase, valores de pico." style="max-height: 46vh"}
+:::: {.columns}
 
-- Datos supuestos (capítulo 10): $\mathbf{V}_2 = 106.274\angle{-2.844^\circ}$ kV, de pico por fase.
-- $\mathbf{I}_C = \mathbf{V}_2/\mathbf{Z}_C = 508.96\angle{-19.543^\circ}$ A; ¿dónde va el conjugado?
+::: {.column width="56%"}
+![](img/apB/esquema-potencia-barra-2.png){fig-alt="Esquema propio: la barra 2 de la red de tres barras del capítulo 10. Por la izquierda llegan desde el resto de la red el conductor superior, con la corriente I_C + I_B hacia la derecha, y el conductor inferior, que es la tierra; entre esos dos bornes abiertos está la tensión V2, con el + arriba. Del nodo 2 bajan en paralelo la carga, 200 Ω y j60 Ω en serie, con la corriente I_C hacia abajo, y el banco de capacitores de j1 mS, con la corriente I_B hacia abajo." style="max-height: 62vh"}
+:::
+
+::: {.column width="44%"}
+- Datos supuestos (capítulo 10), de pico por fase: $\mathbf{V}_2 = 106.274\angle{-2.844^\circ}$ kV.
+- $\mathbf{Z}_C = 208.806\angle 16.699^\circ\,\Omega$.
+- $\mathbf{I}_C = \mathbf{V}_2/\mathbf{Z}_C = 508.96\angle{-19.543^\circ}$ A.
+- ¿Dónde va el conjugado en $\mathbf{S}$?
+:::
+
+::::
 
 ::: {.ref}
 Aplica las ecuaciones (B.11) y (B.14); red de la sección 10.2 y potencia compleja del capítulo 11.
@@ -288,6 +376,7 @@ Aplica las ecuaciones (B.11) y (B.14); red de la sección 10.2 y potencia comple
 Ejemplo propio, sobre la red de tres barras del capítulo 10, con sus datos supuestos: fasores de pico por fase, 50 hertz.
 La barra 2 quedó en 106.274 kilovolts con menos 2.844 grados: el valor del capítulo 10 con la cifra más que da ngspice, para que los resultados se reproduzcan.
 De ella cuelgan la carga de 200 más j 60 ohms y el banco de capacitores de j 1 milisiemens.
+El esquema muestra sólo la barra 2: el resto de la red llega por los bornes de la izquierda, y las corrientes de la carga y del banco bajan por sus ramas.
 Se pide la potencia compleja de la carga, qué pasa si el conjugado se pone en la tensión o se omite, y la potencia del banco y de la barra.
 La corriente de la carga es un cociente, cómodo en polar: la impedancia es 208.806 con 16.699 grados, y la corriente sale de 508.96 amperios con menos 19.543 grados.
 Como los fasores son de pico, la potencia compleja lleva un factor un medio; con fasores eficaces sería V por I conjugada, sin él.
@@ -391,6 +480,36 @@ El logaritmo tiene infinitos valores, que difieren en j 2 k pi.
 Errata del libro: identidades útiles, p. A-15, dice ( e^((α + jω)t)) = Im(e^(αt) e^(jωt)), sin el operador del primer miembro; debe decir Im(e^((α + jω)t)) = Im(e^(αt) e^(jωt)), porque es la parte imaginaria la que da e^(αt) sen ωt.
 :::
 
+## Ejemplo B.5 del libro: raíz cuadrada y cuarta potencia
+
+$$
+A = 6 + j8 = 10\angle 53.13^\circ
+$$
+
+$$
+\sqrt{A} = \sqrt{10}\angle\frac{53.13^\circ}{2} = 3.162\angle 26.57^\circ
+$$
+
+$$
+A^4 = 10^4\angle 212.52^\circ = -8432 - j5376
+$$
+
+- La otra raíz cuadrada es la opuesta, $3.162\angle 206.57^\circ$.
+
+::: {.ref}
+Sección B.3, ejemplo B.5, p. A-15.
+:::
+
+::: {.notes}
+El ejemplo aplica las identidades de potencias y raíces al mismo 6 más j 8 del ejemplo B.1.
+Primero se pasa a polar: magnitud 10 y ángulo 53.13 grados.
+La raíz cuadrada toma la raíz de la magnitud, 3.162, y la mitad del ángulo, 26.57 grados.
+El libro escribe 26.56: la mitad del 53.13 impreso es 26.565, que admite los dos redondeos, y el ángulo exacto redondea a 26.57; no es una errata.
+Como hay dos raíces cuadradas, la otra es la opuesta, con 180 grados más.
+La cuarta potencia eleva la magnitud a la cuarta, 10 000, y multiplica el ángulo por 4, 212.52 grados.
+Un control en rectangular: A al cuadrado es menos 28 más j 96, y su cuadrado da menos 8432 menos j 5376, el mismo número.
+:::
+
 ## Ejemplo resuelto 4 (original): el operador $a$
 
 ![](img/apB/grafica-operador-a.png){fig-alt="Gráfica propia en dos paneles. A la izquierda, el círculo unitario con tres flechas desde el origen: 1 sobre el eje real, a = 1∠120° y a² = 1∠240°. A la derecha, las mismas tres flechas puestas punta con cola, 1, luego más a y luego más a², que forman un triángulo equilátero y vuelven al origen: 1 + a + a² = 0." style="max-height: 50vh"}
@@ -451,6 +570,24 @@ Vemos que el producto lo tolera y la resta de fasores casi iguales lo amplifica,
 
 ## Ejemplo resuelto 5 (original): la caída entre dos barras
 
+![](img/apB/esquema-linea-2-3.png){fig-alt="Esquema propio: la línea 2-3 de la red de tres barras del capítulo 10, de 50 km, con 6 Ω y j20 Ω en serie entre los nodos 2 y 3, e y23 = 13.7615 − j45.8716 mS. La corriente I23 va del nodo 2 al nodo 3, y la caída V2 − V3 sobre la línea tiene el + del lado del nodo 2. Debajo de cada nodo, un borne de tierra y la tensión de la barra con el + arriba: V2 = 106.27∠−2.84° kV y V3 = 107.94∠−0.56° kV." style="max-height: 50vh"}
+
+- Datos supuestos: con $\mathbf{V}_2$ y $\mathbf{V}_3$ redondeados, ¿cuánto se equivocan la caída y $\mathbf{I}_{23} = \mathbf{y}_{23}(\mathbf{V}_2 - \mathbf{V}_3)$?
+
+::: {.ref}
+Complemento; línea 2-3 de la red de la sección 10.2 (capítulo 10).
+:::
+
+::: {.notes}
+Ejemplo propio, sobre la red de tres barras del capítulo 10, con sus datos supuestos y fasores de pico por fase.
+El esquema aísla la línea que une las barras 2 y 3: 50 kilómetros, 6 ohms en serie con j 20 ohms, que dan la admitancia 13.7615 menos j 45.8716 milisiemens.
+Las tensiones de las dos barras, medidas respecto de tierra, son 106.27 kilovolts con menos 2.84 grados y 107.94 con menos 0.56.
+La corriente de la línea es la admitancia por la caída, la diferencia de las dos tensiones.
+Se pide esa caída y esa corriente calculadas con valores redondeados, en polar y en rectangular, y compararlas con la solución exacta de la red.
+:::
+
+## Ejemplo resuelto 5: producto y resta
+
 ![](img/apB/grafica-redondeo-caida.png){fig-alt="Gráfica propia en dos paneles. A la izquierda, los fasores V2 = 106.27∠−2.84° kV y V3 = 107.94∠−0.56° kV desde el origen, casi superpuestos, y entre sus puntas la flecha corta de la caída V2 − V3, de 4.587 kV. A la derecha, barras horizontales con el error relativo del resultado: resta en polar con ángulos a 0.01°, 0.23 %; resta en polar con ángulos a 0.1°, 3.81 %; resta en rectangular con 0.1 kV, 0.47 %; producto V I* en polar con ángulos a 0.1°, 0.03 %." style="max-height: 50vh"}
 
 - Datos supuestos (capítulo 10): $\mathbf{V}_2 = 106.27\angle{-2.84^\circ}$ y $\mathbf{V}_3 = 107.94\angle{-0.56^\circ}$ kV.
@@ -461,8 +598,7 @@ Complemento; aplica las ecuaciones (B.6), (B.13) y (B.14) a la red de la secció
 :::
 
 ::: {.notes}
-Ejemplo propio, sobre la red de tres barras del capítulo 10, con sus datos supuestos y fasores de pico por fase.
-Se pide la caída entre las barras 2 y 3 y la corriente de la línea que las une, calculadas con valores redondeados, y compararlas con la solución exacta.
+A la izquierda, los dos fasores casi superpuestos, y entre sus puntas la caída, una flecha corta.
 En un producto en polar, los errores relativos de las magnitudes se suman, y los de los ángulos también: con datos de cuatro cifras, el resultado sale con unas pocas partes en mil.
 En una resta se suman los errores absolutos, y el relativo es ese error dividido por la diferencia, que aquí es chica.
 La forma polar agrega un problema: redondear el ángulo a la décima de grado mueve la punta de un fasor de 106 kilovolts hasta 0.093 kilovolts, en dirección perpendicular, que es justamente la dirección de la caída.

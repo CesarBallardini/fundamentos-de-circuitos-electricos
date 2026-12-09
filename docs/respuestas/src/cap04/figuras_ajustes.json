@@ -1,0 +1,14 @@
+{
+ "problemas": {
+  "4.28": ["4.96"],
+  "4.40": ["4.107"],
+  "4.46": ["4.113"],
+  "4.56": ["4.122"]
+ },
+ "notas": {
+  "4.28": "El pie de la figura 4.84 dice «Para los problemas 4.16 y 4.28», pero el enunciado de 4.28 usa la figura 4.96, cuyo pie también lo nombra.",
+  "4.40": "El pie de la figura 4.95 nombra 4.40; el enunciado usa la figura 4.107, cuyo pie también lo nombra.",
+  "4.46": "El pie de la figura 4.101 nombra 4.46; el enunciado usa la figura 4.113, cuyo pie también lo nombra.",
+  "4.56": "El pie de la figura 4.83 nombra 4.56; el enunciado usa la figura 4.122, cuyo pie también lo nombra."
+ }
+}
