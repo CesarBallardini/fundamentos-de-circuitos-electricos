@@ -37,15 +37,37 @@ El mazo **resume y explica** el capítulo con palabras propias. No es una copia 
 2. **Objetivos** del capítulo (qué se va a poder hacer al terminar), en una diapositiva.
 3. Las secciones del capítulo, en el orden del libro. Una sección de nivel 1 (`# 2.3 Nodos, ramas y lazos`) abre cada
    sección del libro; dentro, una diapositiva (`## Título`) por idea.
-4. **Ejemplos resueltos**: entre 3 y 6 por capítulo (si los apuntes tienen más, se incluyen todos sólo si entran en
-   45 diapositivas de contenido; si no, los que faltan se mencionan en las notas con un enlace a los apuntes), junto a la sección que aplican. Un ejemplo largo ocupa varias
-   diapositivas (enunciado y figura, planteo, solución, verificación).
+4. **Ejemplos resueltos**: todos los ejemplos de los apuntes, cada uno con su dibujo (esquema propio o recorte del
+   libro), junto a la sección que aplican. Un ejemplo largo ocupa varias diapositivas (enunciado y figura, planteo,
+   solución, verificación); un ejemplo del libro que los apuntes resumen en una frase ocupa una diapositiva con su
+   figura y el resultado. El mazo busca completitud: se agregan las diapositivas que hagan falta, sin tope.
+   **Todos los ejemplos del libro** tienen diapositiva, titulada «Ejemplo N.M del libro: <tema>» (o, si la
+   diapositiva trata otra cosa y el ejemplo es su aplicación, «<tema> (ejemplo N.M del libro)»), con la figura si
+   tiene circuito, el resultado, la referencia con página y notas de 60–200 palabras.
+   **No se quita ninguna figura:** un esquema nuevo se agrega junto a la figura que ya estaba, en otra diapositiva si
+   no entran juntos; nunca la reemplaza. Un esquema que sólo se lee achicado pasa a su propia diapositiva (figura y
+   una viñeta) y el cálculo a la siguiente.
 5. **Aplicaciones** (las del libro, resumidas) y **Resumen** del capítulo: una o dos diapositivas con lo esencial.
-6. Una diapositiva final **Para practicar**: los números de problemas del libro recomendados por sección y, si
+6. Una diapositiva **Para practicar**: los números de problemas del libro recomendados por sección y, si
    existe, el enlace a la página de ejercicios resueltos (`../exercises/sadiku-capNN/`).
+   La siguen las diapositivas **Para practicar: las figuras (k de n)**, que escribe `tools/practicar.py`
+   (`uv run --frozen python -I -X utf8 tools/practicar.py capNN`; sin capítulo, todos los que tienen página de
+   respuestas): cada problema de la columna «Para empezar» (o de la tabla de los apuntes, si el mazo no la tiene)
+   con su número y su figura, todo enlazado a su fila de las respuestas (`../respuestas/capNN-<tema>/#pN-M`); los que
+   no tienen figura, en una línea «Sin figura»; una diapositiva en la que ninguno tiene figura se titula «Para
+   practicar: sin figura (k de n)». Las figuras salen de `docs/respuestas/src/capNN/figuras.json`; si
+   `slides/img/capNN/fig-N-MM.png` falta, se copia de `docs/respuestas/img/capNN/` (esas figuras tienen su otro lado
+   en las respuestas, no en los apuntes). Se dibujan a 0.65 de su tamaño (letra de 14 px en el portátil) y en cada
+   diapositiva entran las que caben: ocho problemas con figura y doce en total como máximo. La referencia y las notas salen de
+   `docs/respuestas/src/capNN/practicar.json` (`{"4.10": {"pagina": 163, "tema": "…"}}`): la página impresa donde
+   empieza el enunciado y una frase propia sobre lo que practica el problema; `tools/practicar.py --paginas capNN`
+   agrega los problemas que faltan, con la página leída de `book/work/capNN/pages/` y el tema vacío, para
+   completarlo a mano. El bloque va entre `<!-- practicar:inicio -->` y `<!-- practicar:fin -->`: no se edita a
+   mano; se cambia el JSON o la tabla y se corre de nuevo, que reemplaza el bloque. El mismo script enlaza los
+   números de «Para empezar» de los apuntes con sus respuestas.
 
-Un capítulo típico tiene entre 25 y 45 diapositivas de contenido, sin contar la portada ni las de título de
-sección (`# 2.3 …`); Objetivos, el mapa del capítulo, el resumen y «Para practicar» sí cuentan. Las de título de sección llevan notas breves (20 a 60 palabras): qué viene y por qué.
+No hay tope de diapositivas: la cantidad la fija el contenido (decisión del dueño, diciembre de 2026). Cada
+diapositiva sigue respetando los límites de cuerpo y de figura de abajo; si algo no entra, va a una diapositiva más. Las de título de sección llevan notas breves (20 a 60 palabras): qué viene y por qué.
 
 ## Cada diapositiva
 
@@ -98,9 +120,16 @@ típico (los signos de las corrientes que salen) y cómo conecta con lo que sigu
 - Un diagrama mermaid LR con rótulos en las flechas queda con letra muy chica: tres o cuatro cajas, sin rótulos en
   las flechas.
 - Bloques de código (una netlist): hasta unas 15 líneas, en una columna de 55 % o más.
-- Gráficas propias (formas de onda, barridos): las dibuja `tools/graficas/capNN.py` con matplotlib (grupo `graficas`
-  de `pyproject.toml`) y se guardan como `grafica-<tema>.png` en `slides/img/capNN/` y `docs/apuntes/img/capNN/`;
+- Gráficas y esquemas propios (formas de onda, barridos, un circuito que el libro no dibuja): los dibuja
+  `tools/graficas/capNN.py` (grupo `graficas` de `pyproject.toml`) y se guardan en `slides/img/capNN/` y
+  `docs/apuntes/img/capNN/`: las gráficas de matplotlib como `grafica-<tema>.png`; los esquemas, con los símbolos
+  de schemdraw y el estilo de `tools/graficas/esquemas.py`, como `esquema-<tema>.png`;
   `fig-N-MM` queda para las figuras del libro.
+  Los ayudantes comunes (`secundario`, `nodo`, `nodo_suelto`, `tierra`, `lazo`, `ohm`, `linea`, `NOTA`) se importan
+  de `esquemas.py`, no se copian al script (ver `tools/APUNTES.md`).
+  Los rótulos de un esquema se leen en el portátil con al menos unos 18 px, medidos en la captura: si la diapositiva
+  achica un esquema ancho, se agranda la letra (`secundario(…, fontsize=20)`), se recorta el margen en blanco o el
+  esquema pasa a su propia diapositiva.
   Los picos y cruces que el script imprime o rotula se calculan exactos (raíz de la derivada, bisección), no se leen de
   la grilla de muestreo, para que coincidan con el texto.
   Ruff sólo sobre el script propio (`uv run --frozen ruff format tools/graficas/capNN.py` y `ruff check` igual): otros
@@ -113,8 +142,9 @@ típico (los signos de las corrientes que salen) y cómo conecta con lo que sigu
 - Un código en línea largo dentro de una viñeta no se corta y puede pasar el borde derecho: se acorta.
 - Una gráfica de un solo panel en una columna del 64 % queda limitada por el alto máximo, no por el ancho: conviene
   una figura más cuadrada (unos 1.35:1) que una de 16:9.
-- En KaTeX, `\angle{-2.84^\circ}` deja el signo pegado; `\angle -2.84^\circ` lo separa como una resta. Lo mismo pasa
-  en el mathtext de matplotlib, en los rótulos de las gráficas.
+- Ángulos negativos con llaves: `\angle{-2.84^\circ}`, `\angle{-\theta}`, en apuntes, mazos y ejercicios. KaTeX
+  toma `\angle -2.84^\circ` como una resta y separa el signo («∠ − 2.84°»). En los rótulos de las gráficas
+  (mathtext de matplotlib) pasa lo mismo.
 - Una gráfica de dos paneles para todo el ancho se dibuja de unos 11–13 × 5.4 pulgadas con letra de 18: con 13–15
   pulgadas de ancho las marcas quedan de unos 10 px en el portátil.
 - Si no hay página de ejercicios del capítulo, «Para practicar» cita los problemas del libro y la página de
@@ -168,7 +198,8 @@ típico (los signos de las corrientes que salen) y cómo conecta con lo que sigu
   La letra por omisión es chica para una diapositiva: empezar el diagrama con
   `%%{init: {"themeVariables": {"fontSize": "24px"}}}%%`, usar rótulos cortos (los largos se cortan dentro de
   las cajas) y preferir `flowchart TB` para cadenas largas.
-- Los circuitos de los ejemplos originales se describen con texto y fórmulas, o con una tabla de elementos y nodos.
+- Los circuitos de los ejemplos originales llevan su esquema propio (schemdraw) y se describen además con texto y
+  fórmulas, o con una tabla de elementos y nodos.
 
 ## Verificación
 
@@ -218,12 +249,16 @@ tools/check_markdown.sh slides/capNN-<tema>.qmd
   qué dice el libro, qué debería decir y por qué. En las notas, con la forma fija «Errata del libro: (2.17), p. 38,
   dice …; debe decir …, porque …».
   La matemática va en KaTeX en los apuntes y en Unicode en las notas; una errata por línea, nunca dos juntas.
+- **Última cifra:** un valor del libro que difiere del recalculado sólo en la última cifra, por redondeo, no es una
+  errata: se escribe el valor recalculado y una nota entre paréntesis, «53.47 W (el libro redondea la última cifra y
+  escribe 53.48 W)», igual en los apuntes y en las notas.
 - **Retoque de recortes:** si la barra gris del margen o un ícono del libro se superpone a la figura y un rectángulo
   no la evita, se puede pintar de blanco con PIL; nunca se modifica el contenido del circuito.
 - **Rótulos que faltan en el PDF** (pasa: «2» en lugar de «p₂»): se pueden restituir redibujándolos en la misma
   posición, con el valor tomado del texto del libro, y se dice en una línea junto a la figura (o en las notas).
 - **Figuras en los dos lados:** toda figura que usan las diapositivas está también en `docs/apuntes/img/capNN/`, con el
-  mismo nombre y el mismo contenido.
+  mismo nombre y el mismo contenido (byte a byte). Si el mazo necesita otra composición (paneles lado a lado, a y b
+  juntos), la suya lleva otro nombre (`fig-1-04-lado.png`, `fig-2-60-ab.png`), también en las dos carpetas.
 - **Bordes de los recortes:** mirar el borde inferior de cada recorte; no deben quedar restos del pie «Figura x.y».
 - **Enlaces a otras páginas MkDocs** desde los apuntes: al archivo `.md` (`../exercises/sadiku-cap02.md`). Desde las
   diapositivas, a la URL publicada del sitio (`../exercises/sadiku-cap02/`).

@@ -1,0 +1,22 @@
+{
+  "problemas": {
+    "18.9": [
+      "18.34"
+    ]
+  },
+  "rectangulos": {
+    "18.35": [
+      [
+        870,
+        302.8,
+        426.0,
+        526.2,
+        504.1
+      ]
+    ]
+  },
+  "notas": {
+    "18.9": "El pie de la figura 18.54 dice «Para el problema 18.9»; la cita el enunciado de 18.59. 18.9 usa sólo la 18.34.",
+    "18.35": "El «ML» de 18.10 queda a 6 pt del rótulo x(t), que está hecho de rellenos: se agrupan y no se reconoce como ícono. El recorte empieza debajo del ícono."
+  }
+}

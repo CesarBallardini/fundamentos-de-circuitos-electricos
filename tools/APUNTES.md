@@ -18,7 +18,8 @@ Las mismas reglas de originalidad de `tools/DIAPOSITIVAS.md`, sin excepciones:
 - Citas textuales: como en las notas del presentador, sólo frases cortas (una o dos oraciones), entre « », con la
   página, y como máximo una o dos por sección del libro.
 - Los ejemplos tomados del libro se citan («Ejemplo 2.5 del libro»), con el enunciado resumido en una línea con otras
-  palabras, y se resuelven de nuevo con razonamiento propio. Al menos la mitad de los ejemplos son originales.
+  palabras, y se resuelven de nuevo con razonamiento propio. Al menos la mitad de los ejemplos desarrollados (los
+  `###`) son originales; los demás ejemplos del libro van resumidos (ítem 4 de «Estructura de la página»).
 - `docs/libro/` contiene transcripciones del libro: **no** se usan como fuente de texto. La fuente son las páginas
   escaneadas (`book/work/capNN/pages/pNNNN.png`) y su texto (`pNNNN.txt`), para entender y verificar.
 
@@ -29,15 +30,21 @@ Las mismas reglas de originalidad de `tools/DIAPOSITIVAS.md`, sin excepciones:
 2. `## Objetivos`: lista de lo que se puede hacer al terminar.
 3. Una sección `## N.M <título>` por cada sección del libro, en su orden, con subsecciones `###` por idea. Cada sección
    explica el concepto, da las fórmulas, la intuición física, los casos particulares y los errores típicos.
-4. Ejemplos resueltos, entre 4 y 8 por capítulo, junto a la sección que aplican, como
+4. Ejemplos resueltos junto a la sección que aplican, como
    `### Ejemplo: <tema>` (original) o `### Ejemplo 2.5 del libro: <tema>`, con enunciado, planteo, solución paso a
    paso y verificación (por ejemplo, el balance de potencia). Cada número se verifica con un cálculo en Python.
+   **Todos los ejemplos del libro** están en los apuntes, con su página: los que no se desarrollan, en un párrafo o
+   un ítem «Ejemplo 2.5 del libro (pp. 40–41)» con el resultado en pocas líneas y, si tiene circuito, el recorte de
+   su figura. Nombrarlo sólo en la línea *Libro:* no alcanza.
    Al resolver de nuevo un ejemplo del libro conviene verificarlo de otra forma que el libro (un balance de
    potencia, otro método), lo que además deja claro que la solución es propia.
    Si las diapositivas del capítulo ya existen, se reutilizan sus ejemplos originales con los mismos valores.
 5. `## Resumen`: lo esencial en una lista o una tabla de fórmulas.
 6. `## Para practicar`: los números de los problemas del libro recomendados por sección y, si existe, el enlace a la
    página de ejercicios resueltos (`../exercises/sadiku-capNN.md`).
+   Los números de la columna «Para empezar» de su tabla enlazan con la fila de cada problema en la página de
+   respuestas (`[4.10](../respuestas/cap04-teoremas-de-circuitos.md#p4-10)`); los escribe `tools/practicar.py capNN`
+   (ver el ítem 6 de `tools/DIAPOSITIVAS.md`), que deja como están los números ya enlazados.
 
 Cada sección termina con una línea de referencia en cursiva: *Libro: sección 2.4, ecuaciones (2.13)–(2.17), figuras
 2.16–2.20.*
@@ -65,7 +72,10 @@ Cada sección termina con una línea de referencia en cursiva: *Libro: sección 
   rectángulo exacto a 200 ppp (puntos PDF = píxeles × 72 / 150 en las páginas de `book/work/capNN/pages/`). Los
   recortes automáticos de `docs/libro/img/capNN/pNNNN-K.png` pueden servir de punto de partida, pero suelen incluir el
   pie «Figura x.y» o cortar rótulos: comprobar cada recorte mirándolo.
-- Los circuitos de los ejemplos originales se describen con texto, fórmulas o una tabla de elementos y nodos.
+- Los circuitos de los ejemplos originales llevan un esquema propio dibujado con schemdraw (ver «Gráficas y esquemas
+  propios»), además de la descripción con texto, fórmulas o una tabla de elementos y nodos.
+- **No se quita ninguna figura:** un esquema nuevo se agrega junto a la figura que ya estaba (en el mazo, en otra
+  diapositiva si no entran juntos); nunca la reemplaza.
 
 ## Verificación
 
@@ -88,6 +98,11 @@ tools/check_markdown.sh docs/apuntes/capNN-<tema>.md   # fórmulas KaTeX e imág
   La matemática va en KaTeX en los apuntes y en Unicode en las notas; una errata por línea, nunca dos juntas.
   La admonición tiene sólo la frase de la errata, igual a la línea de las notas; toda explicación extra va fuera de
   la admonición. Con matemática en línea simple, un script puede comparar las dos copias.
+- **Última cifra:** un valor del libro que difiere del recalculado sólo en la última cifra, por redondeo, no es una
+  errata: se escribe el valor recalculado y una nota entre paréntesis, «≈ 53.47 W (el libro redondea la última cifra y
+  escribe 53.48 W)», igual en los apuntes y en las notas.
+- **Ángulos negativos con llaves:** `\angle{-2.84^\circ}`, `\angle{-\theta}`, en apuntes, mazos y ejercicios; KaTeX
+  toma `\angle -2.84^\circ` como una resta y separa el signo («∠ − 2.84°»).
 - **Cifras de los datos intermedios:** un ejemplo que imprime una matriz (o un ángulo) y después resultados calculados
   con ella la imprime con cifras suficientes para que esos resultados se reproduzcan; para una matriz de admitancia
   de una red, cuatro decimales como mínimo.
@@ -96,7 +111,8 @@ tools/check_markdown.sh docs/apuntes/capNN-<tema>.md   # fórmulas KaTeX e imág
 - **Rótulos que faltan en el PDF** (pasa: «2» en lugar de «p₂»): se pueden restituir redibujándolos en la misma
   posición, con el valor tomado del texto del libro, y se dice en una línea junto a la figura (o en las notas).
 - **Figuras en los dos lados:** toda figura que usan las diapositivas está también en `docs/apuntes/img/capNN/`, con el
-  mismo nombre y el mismo contenido.
+  mismo nombre y el mismo contenido (byte a byte). Si el mazo necesita otra composición (paneles lado a lado, a y b
+  juntos), la suya lleva otro nombre (`fig-1-04-lado.png`, `fig-2-60-ab.png`), también en las dos carpetas.
 - **Bordes de los recortes:** mirar el borde inferior de cada recorte; no deben quedar restos del pie «Figura x.y».
 - **Enlaces a otras páginas MkDocs** desde los apuntes: al archivo `.md` (`../exercises/sadiku-cap02.md`). Desde las
   diapositivas, a la URL publicada del sitio (`../exercises/sadiku-cap02/`).
@@ -105,8 +121,18 @@ tools/check_markdown.sh docs/apuntes/capNN-<tema>.md   # fórmulas KaTeX e imág
   `tools/check_markdown.sh` señala las filas terminadas en una sola barra.
 - **Incisos a), b), c):** cada uno en su propio renglón de lista (`- a) …`); sin el guion, MkDocs los junta en un
   solo párrafo.
-- **Gráficas propias:** `tools/graficas/capNN.py` (matplotlib), guardadas como `grafica-<tema>.png` en las dos carpetas
-  de imágenes; el script se corre con
+- **Gráficas y esquemas propios:** `tools/graficas/capNN.py`, guardados en las dos carpetas de imágenes: las gráficas
+  (matplotlib) como `grafica-<tema>.png` y los esquemas de circuitos como `esquema-<tema>.png`. Los esquemas usan
+  los símbolos normalizados de schemdraw con el estilo común de `tools/graficas/esquemas.py` (`dibujo`, `corriente`,
+  `guardar`; ejemplo en `tools/graficas/cap02.py`), nunca líneas dibujadas a mano. Cada ejemplo con un circuito lleva
+  su esquema: la figura del libro si la hay, o uno propio.
+  Los ayudantes que sirven a más de un capítulo viven en `esquemas.py` y se importan, no se copian: `secundario`
+  (texto gris), `nodo`, `nodo_suelto`, `tierra`, `lazo`, `ohm`, `linea` y `NOTA`; una variante se pide con sus
+  parámetros (`nodo(p, '$a$', loc='bot', fontsize=22)`, `functools.partial(secundario, fontsize=20)`). Al mover un
+  ayudante se corren todos los scripts antes y después y los PNG tienen que salir idénticos (sha256).
+  Los rótulos de un esquema se leen en el portátil (1366×768) con al menos unos 18 px: un esquema ancho, que la
+  diapositiva achica, pide letra más grande, menos margen en blanco (`d.config(margin=…)`, rótulos sin LaTeX de
+  más) o una diapositiva propia; se mide en la captura. El script se corre con
   `uv run --frozen --group graficas python -X utf8 -I tools/graficas/capNN.py slides/img/capNN docs/apuntes/img/capNN`
   (`-X utf8` para que Windows imprima Ω y °; `-I` ignora `PYTHONIOENCODING`).
   Ruff sólo sobre el script propio (`uv run --frozen ruff format tools/graficas/capNN.py` y `ruff check` igual): otros

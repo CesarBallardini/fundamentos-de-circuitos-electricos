@@ -1,0 +1,106 @@
+{
+ "9.1": {
+  "pagina": 403,
+  "tema": "amplitud, periodo, frecuencia y valor instantáneo de una senoide"
+ },
+ "9.3": {
+  "pagina": 403,
+  "tema": "expresar senos y cosenos negativos como cosenos con fase"
+ },
+ "9.5": {
+  "pagina": 403,
+  "tema": "desfase entre dos senoides llevadas a la misma forma"
+ },
+ "9.8": {
+  "pagina": 404,
+  "tema": "operaciones con complejos en forma polar y rectangular"
+ },
+ "9.11": {
+  "pagina": 404,
+  "tema": "fasores de señales seno y coseno con signo negativo"
+ },
+ "9.16": {
+  "pagina": 404,
+  "tema": "fasores de senoides, incluida una suma de seno y coseno"
+ },
+ "9.19": {
+  "pagina": 404,
+  "tema": "sumar senoides de igual frecuencia con fasores"
+ },
+ "9.24": {
+  "pagina": 405,
+  "tema": "ecuaciones integrodiferenciales en estado estable con fasores"
+ },
+ "9.28": {
+  "pagina": 405,
+  "tema": "corriente de un resistor con fuente senoidal, en fase con la tensión"
+ },
+ "9.30": {
+  "pagina": 405,
+  "tema": "corrientes de un resistor y un capacitor en paralelo"
+ },
+ "9.33": {
+  "pagina": 405,
+  "tema": "tensión de un inductor a partir de lecturas de voltímetro en cuadratura"
+ },
+ "9.35": {
+  "pagina": 405,
+  "tema": "corriente de un circuito serie con su impedancia total"
+ },
+ "9.37": {
+  "pagina": 406,
+  "tema": "admitancia de ramas en paralelo sumando admitancias"
+ },
+ "9.40": {
+  "pagina": 406,
+  "tema": "corriente de un circuito RLC a tres frecuencias distintas"
+ },
+ "9.45": {
+  "pagina": 407,
+  "tema": "dos divisores de corriente con fasores"
+ },
+ "9.56": {
+  "pagina": 408,
+  "tema": "impedancia de entrada con elementos serie y paralelo"
+ },
+ "9.58": {
+  "pagina": 408,
+  "tema": "impedancia equivalente de dos ramas en paralelo a 10 krad/s"
+ },
+ "9.61": {
+  "pagina": 408,
+  "tema": "cuatro impedancias en paralelo dibujadas de otro modo"
+ },
+ "9.62": {
+  "pagina": 408,
+  "tema": "impedancia de entrada con una fuente dependiente y una corriente de prueba"
+ },
+ "9.74": {
+  "pagina": 410,
+  "tema": "diseño de una red RL que adelanta la fase 90°"
+ },
+ "9.79": {
+  "pagina": 410,
+  "tema": "desfase de una escalera de impedancias recorrida desde la salida"
+ },
+ "9.81": {
+  "pagina": 410,
+  "tema": "puente de ca equilibrado para medir una resistencia y un capacitor"
+ },
+ "9.84": {
+  "pagina": 411,
+  "tema": "puente de Maxwell para medir la inductancia de una bobina"
+ },
+ "9.89": {
+  "pagina": 411,
+  "tema": "inductancia que vuelve resistiva una carga a 50 kHz"
+ },
+ "9.92": {
+  "pagina": 412,
+  "tema": "impedancia característica y constante de propagación de una línea"
+ },
+ "9.93": {
+  "pagina": 412,
+  "tema": "corriente de carga de un sistema de transmisión modelado en serie"
+ }
+}

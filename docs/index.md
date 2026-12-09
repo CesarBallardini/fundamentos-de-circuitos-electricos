@@ -24,4 +24,5 @@ El [Simulador SPICE](simulador.md) muestra cómo editar y simular en el navegado
   real.
 - En las respuestas, los fasores son valores pico hasta el capítulo 10 y las secciones 11.2 y 11.3, y eficaces
   desde la sección 11.4, como en el libro.
-- Cuando el enunciado de un problema es ambiguo o parece errado, la respuesta dice qué lectura usó.
+- Cuando el enunciado de un problema es ambiguo o parece errado, la respuesta dice qué lectura usó; las
+  [erratas probables de los enunciados](respuestas/erratas-de-enunciados.md) están reunidas en una página.

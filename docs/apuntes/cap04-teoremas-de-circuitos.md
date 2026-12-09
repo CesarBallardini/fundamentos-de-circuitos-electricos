@@ -108,7 +108,9 @@ En lugar de partir de la fuente y repartir corrientes hacia la carga, se **supon
 Como todo es proporcional, la salida real es la supuesta multiplicada por el cociente entre la fuente real y la calculada.
 El recorrido hacia atrás no exige resolver ningún sistema: cada paso usa valores ya conocidos.
 
-En el ejemplo 4.1 del libro el circuito tiene una fuente controlada $3v_x$ y se comprueba que, al duplicar la fuente de 12 V a 24 V, la corriente pedida pasa de $12/76$ a $24/76\,\text{A}$; la fuente controlada no rompe la proporcionalidad porque forma parte del circuito, no de la excitación.
+En el ejemplo 4.1 del libro (p. 129) el circuito tiene una fuente controlada $3v_x$ y se comprueba que, al duplicar la fuente de 12 V a 24 V, la corriente pedida pasa de $12/76$ a $24/76\,\text{A}$; la fuente controlada no rompe la proporcionalidad porque forma parte del circuito, no de la excitación.
+
+![Circuito del ejemplo 4.1: dos mallas con corrientes i1 e i2 en sentido horario. A la izquierda baja un resistor de 6 Ω; arriba, un resistor de 2 Ω con la tensión vx (+ a la izquierda) y uno de 8 Ω; en la rama central, un resistor de 4 Ω en serie con la fuente vs (+ arriba); en la rama derecha la corriente Io baja por un resistor de 4 Ω y por la fuente controlada 3vx, con el + abajo.](img/cap04/fig-4-02.png)
 
 !!! warning "Errata del libro"
     En el ejemplo 4.1 (p. 129) hay dos errores de imprenta; el resultado para 24 V ($24/76\,\text{A}$) está bien.
@@ -120,7 +122,7 @@ En el ejemplo 4.1 del libro el circuito tiene una fuente controlada $3v_x$ y se 
 
 ### Ejemplo 4.2 del libro: escalera resuelta hacia atrás
 
-Una escalera alimentada por una fuente de 15 A termina en un resistor de 5 Ω; se pide la corriente $I_o$ de ese resistor suponiendo primero $I_o = 1\,\text{A}$.
+En el ejemplo 4.2 (p. 130), una escalera alimentada por una fuente de 15 A termina en un resistor de 5 Ω; se pide la corriente $I_o$ de ese resistor suponiendo primero $I_o = 1\,\text{A}$.
 
 ![Escalera del ejemplo 4.2: fuente de corriente Is = 15 A en serie con un resistor de 6 Ω hacia el nodo 2 (tensión V2); del nodo 2 baja un resistor de 7 Ω; un resistor de 2 Ω une el nodo 2 con el nodo 1 (tensión V1); del nodo 1 baja uno de 4 Ω; del nodo 1 sale un resistor de 3 Ω en serie con uno de 5 Ω que baja a tierra y lleva la corriente Io.](img/cap04/fig-4-04.png)
 
@@ -193,8 +195,16 @@ Ese segundo caso es el más importante en la práctica:
 - en un diseño, saber qué fuente provoca qué parte de una tensión dice dónde actuar.
 
 Con fuentes dependientes la superposición sigue valiendo, pero cada circuito parcial conserva la fuente dependiente, así que no siempre se simplifica mucho.
-En el ejemplo 4.4 del libro, con una fuente de 4 A, una de 20 V y una controlada $5i_o$, las dos contribuciones son $52/17\,\text{A}$ y $-60/17\,\text{A}$, y la corriente pedida es $i_o = -8/17 = -0.4706\,\text{A}$.
-El 4.3 suma $2\,\text{V}$ de una fuente de 6 V y $8\,\text{V}$ de una de 3 A, ambas con divisores; el 4.5 combina tres fuentes, $i = 2 - 1 + 1 = 2\,\text{A}$.
+En el ejemplo 4.4 del libro (pp. 132–133), con una fuente de 4 A, una de 20 V y una controlada $5i_o$, las dos contribuciones son $52/17\,\text{A}$ y $-60/17\,\text{A}$, y la corriente pedida es $i_o = -8/17 = -0.4706\,\text{A}$.
+
+![Circuito del ejemplo 4.4: a la izquierda, una fuente de corriente de 4 A que inyecta hacia arriba; arriba, un resistor de 2 Ω hasta la rama derecha, que baja por un resistor de 4 Ω; en el centro, una rama con 3 Ω arriba y 5 Ω abajo, por la que baja io; del punto medio de esa rama, un resistor de 1 Ω y la fuente controlada 5io (+ a la izquierda) llegan a la rama derecha; abajo, la fuente de 20 V (+ a la izquierda) entre la rama central y la derecha.](img/cap04/fig-4-09.png)
+
+En el ejemplo 4.3 (p. 131) cada contribución sale de un divisor: la fuente de 6 V aporta $2\,\text{V}$ y la de 3 A, $8\,\text{V}$, así que $v = 2 + 8 = 10\,\text{V}$.
+El 4.5 (pp. 134–135) combina tres fuentes: la de 12 V aporta $2\,\text{A}$, la de 24 V $-1\,\text{A}$ y la de 3 A $1\,\text{A}$, e $i = 2 - 1 + 1 = 2\,\text{A}$.
+
+![Circuito del ejemplo 4.3: una fuente de 6 V (+ arriba) en serie con un resistor de 8 Ω llega a un nodo del que bajan un resistor de 4 Ω, con la tensión v (+ arriba), y una fuente de corriente de 3 A que inyecta hacia arriba.](img/cap04/fig-4-06.png)
+
+![Circuito del ejemplo 4.5: arriba, una fuente de 24 V (+ a la izquierda) en serie con un resistor de 8 Ω; debajo, dos resistores de 4 Ω unen la rama izquierda con un nodo central y éste con la rama derecha; del nodo central baja un resistor de 3 Ω con la corriente i hacia abajo; a la izquierda, la fuente de 12 V (+ arriba); a la derecha, una fuente de 3 A que inyecta hacia arriba.](img/cap04/fig-4-12.png)
 
 !!! warning "Errores típicos"
     - Apagar también la fuente dependiente. Su valor depende de lo que pasa en el circuito, no de una entrada externa: si se la apaga, el resultado es otro circuito.
@@ -214,6 +224,8 @@ Una red de cd tiene tres barras unidas por tres líneas y una carga en la barra 
 | Línea 1-3 | 1 y 3 | $2\,\Omega$ |
 | Línea 2-3 | 2 y 3 | $2\,\Omega$ |
 | Carga | 3 y 0 | $5\,\Omega$ |
+
+![Esquema de la red de tres barras con dos generadores. Las barras 1, 2 y 3 están en fila: una línea de 1 Ω une 1 con 2, una de 2 Ω une 2 con 3 y otra de 2 Ω une 1 con 3 por un conductor superior. Las corrientes de referencia i12, i23 e i13 van hacia la derecha: de 1 a 2, de 2 a 3 y de 1 a 3. Desde el conductor inferior, la referencia 0 (tierra), la fuente de corriente G1 inyecta I1 = 10 A hacia la barra 1 y la fuente G2 inyecta I2 = 5 A hacia la barra 2; la carga de 5 Ω va de la barra 3 a la referencia.](img/cap04/esquema-dos-generadores.png)
 
 Se pide la corriente de cada línea por superposición, la parte de cada generador en la línea 1-3, y comprobar que las pérdidas de esa línea no se superponen.
 
@@ -315,8 +327,13 @@ La transformación sirve para reducir paso a paso un circuito en escalera, alter
 - resistores en **serie** se suman fácilmente con la forma de **tensión**;
 - resistores en **paralelo** y fuentes de corriente en paralelo se combinan fácilmente con la forma de **corriente** (las conductancias se suman y las corrientes también).
 
-Una fuente de tensión sin resistor en serie no se puede transformar y queda como está; es lo que pasa con la fuente de 18 V en el ejemplo 4.7 del libro, donde la transformación se combina con una fuente controlada $0.25v_x$ y da $v_x = 7.5\,\text{V}$.
-En el ejemplo 4.6 la reducción termina en una fuente de 2 A con $8\,\Omega \parallel 2\,\Omega$, y $v_o = 3.2\,\text{V}$.
+Una fuente de tensión sin resistor en serie no se puede transformar y queda como está; es lo que pasa con la fuente de 18 V en el ejemplo 4.7 del libro (p. 138), donde la transformación se combina con una fuente controlada $0.25v_x$ y da $v_x = 7.5\,\text{V}$.
+
+![Circuito del ejemplo 4.7: una fuente de 6 V (+ arriba) en serie con un resistor de 2 Ω llega a un nodo del que baja otro resistor de 2 Ω, con la tensión vx (+ arriba); entre ese nodo y el de la fuente de 18 V (+ arriba), a la derecha, están en paralelo una fuente controlada de corriente 0.25vx, que apunta hacia el nodo de vx, y por encima un resistor de 4 Ω.](img/cap04/fig-4-20.png)
+
+En el ejemplo 4.6 (p. 137) la reducción termina en una fuente de 2 A con $8\,\Omega \parallel 2\,\Omega$, y $v_o = 3.2\,\text{V}$.
+
+![Circuito del ejemplo 4.6: a la izquierda, un resistor de 4 Ω y una fuente de 3 A que apunta hacia abajo, en paralelo; un resistor de 2 Ω los une con un nodo del que baja un resistor de 8 Ω con la tensión vo (+ arriba); un resistor de 3 Ω llega a la fuente de 12 V (+ arriba), a la derecha.](img/cap04/fig-4-17.png)
 
 !!! warning "Errata del libro"
     En la resolución del ejemplo 4.7 (p. 138) se menciona el lazo que contiene «la fuente de tensión de 3 Ω»: es la fuente de **3 V** de la figura 4.21b.
@@ -334,6 +351,8 @@ Se busca la tensión $v_B$ del circuito:
 | Resistor | $A$ y $B$ | $2\,\Omega$ |
 | Fuente de corriente | de 0 hacia $B$ | $3\,\text{A}$ |
 | Resistor (carga) | $B$ y 0 | $12\,\Omega$ |
+
+![Esquema de la escalera. A la izquierda, la fuente de 36 V con el + arriba sube desde el conductor inferior, la referencia 0, y un resistor de 6 Ω la une con el nodo A; de A baja un resistor de 12 Ω a la referencia; un resistor de 2 Ω une A con el nodo B; de la referencia sube hacia B una fuente de corriente de 3 A, y a la derecha la carga de 12 Ω baja de B a la referencia, con su tensión vB, el + arriba.](img/cap04/esquema-escalera.png)
 
 *Planteo.*
 Se reduce desde la izquierda hasta dejar una sola fuente de corriente en paralelo con la carga.
@@ -434,8 +453,10 @@ No exige apagar nada; se detalla en la sección 4.6.
 !!! note "Resistencia de Thevenin negativa"
     Con fuentes dependientes, $R_{\text{Th}}$ puede salir negativa: la corriente entra por el terminal $+$ y, sin embargo, el circuito entrega potencia.
     No es una contradicción: la potencia la aporta la fuente dependiente, que en un circuito real es un dispositivo activo (un transistor, un amplificador operacional) con su propia alimentación.
-    En el ejemplo 4.10 del libro una fuente controlada $2i_x$ en paralelo con 4 Ω y 2 Ω da $R_{\text{Th}} = -4\,\Omega$; como no hay fuentes independientes, $V_{\text{Th}} = 0$.
+    En el ejemplo 4.10 del libro (pp. 143–144) una fuente controlada $2i_x$ en paralelo con 4 Ω y 2 Ω da $R_{\text{Th}} = -4\,\Omega$; como no hay fuentes independientes, $V_{\text{Th}} = 0$.
     El libro lo comprueba conectando una fuente de 10 V con 9 Ω: tanto el circuito original como el equivalente dan $i = -2\,\text{A}$.
+
+    ![Circuito del ejemplo 4.10, figura 4.35a: una fuente controlada de corriente 2ix, con la flecha hacia abajo, un resistor de 4 Ω y uno de 2 Ω en paralelo entre el conductor de arriba, que llega al terminal a, y el de abajo, que llega a b; ix sube por el resistor de 2 Ω.](img/cap04/fig-4-35.png)
 
 ### Para qué sirve: la carga variable
 
@@ -452,7 +473,9 @@ V_L = R_L I_L = \frac{R_L}{R_{\text{Th}} + R_L}\, V_{\text{Th}}
 $$
 
 Cada nuevo valor de la carga cuesta una división.
-En el ejemplo 4.8 del libro la red que ve la carga tiene $V_{\text{Th}} = 30\,\text{V}$ y $R_{\text{Th}} = 4\,\Omega$, y las corrientes para 6, 16 y 36 Ω salen de inmediato: 3 A, 1.5 A y 0.75 A.
+En el ejemplo 4.8 del libro (pp. 140–141) la red que ve la carga tiene $V_{\text{Th}} = 30\,\text{V}$ y $R_{\text{Th}} = 4\,\Omega$, y las corrientes para 6, 16 y 36 Ω salen de inmediato: 3 A, 1.5 A y 0.75 A.
+
+![Circuito del ejemplo 4.8: una fuente de 32 V (+ arriba) con un resistor de 4 Ω en serie; en derivación, un resistor de 12 Ω y una fuente de corriente de 2 A que inyecta hacia arriba; un resistor de 1 Ω llega al terminal a, y la carga variable RL va de a a b.](img/cap04/fig-4-27.png)
 
 !!! warning "Errata del libro"
     Al presentar (4.8) (p. 140) el libro habla de «la corriente $V_L$ a través de la carga»; es la corriente $I_L$.
@@ -469,7 +492,7 @@ Es la idea de **fortaleza** de una fuente o de una barra, que se retoma en la se
 
 ### Ejemplo 4.9 del libro: Thevenin con una fuente controlada
 
-Se busca el equivalente de Thevenin en $a$-$b$ de un circuito con una fuente de 5 A y una fuente de tensión controlada $2v_x$, donde $v_x$ es la tensión del resistor de 4 Ω.
+En el ejemplo 4.9 (pp. 142–143) se busca el equivalente de Thevenin en $a$-$b$ de un circuito con una fuente de 5 A y una fuente de tensión controlada $2v_x$, donde $v_x$ es la tensión del resistor de 4 Ω.
 
 ![Circuito del ejemplo 4.9: fuente de 5 A que inyecta en un nodo superior izquierdo; de ese nodo bajan a tierra un resistor de 4 Ω (tensión vx, + arriba); un resistor de 2 Ω y, por encima, una fuente controlada 2vx (terminal − a la izquierda, + a la derecha) unen ese nodo con un nodo central; del nodo central baja un resistor de 6 Ω y sale otro de 2 Ω hacia el terminal a; b es la línea inferior.](img/cap04/fig-4-31.png)
 
@@ -597,8 +620,13 @@ Dos situaciones límite:
 - si el circuito no tiene fuentes independientes, $v_{oc} = i_{sc} = 0$ y el cociente no sirve: $R_{\text{Th}}$ se obtiene con una fuente de prueba y los equivalentes son sólo un resistor;
 - si $R_{\text{Th}} = 0$ (una fuente de tensión ideal entre los terminales) no existe el equivalente de Norton, y si $R_{\text{Th}} \to \infty$ (una fuente de corriente ideal) no existe el de Thevenin; son los mismos casos en que no se puede transformar una fuente.
 
-En el ejemplo 4.11 del libro se usan los tres caminos sobre el mismo circuito y coinciden: $R_N = 4\,\Omega$, $I_N = 1\,\text{A}$ y $V_{\text{Th}} = 4\,\text{V}$.
-En el 4.12 hay una fuente controlada $2i_x$; con la fuente de prueba, la variable de control se anula ($i_x = 0$) y queda $R_N = 5\,\Omega$, mientras que con los terminales en corto la fuente controlada aporta $2i_x = 5\,\text{A}$ a la corriente de cortocircuito, $I_N = 7\,\text{A}$.
+En el ejemplo 4.11 del libro (pp. 146–147) se usan los tres caminos sobre el mismo circuito y coinciden: $R_N = 4\,\Omega$, $I_N = 1\,\text{A}$ y $V_{\text{Th}} = 4\,\text{V}$.
+
+![Circuito del ejemplo 4.11: a la izquierda, una fuente de corriente de 2 A que inyecta hacia arriba; arriba, un resistor de 8 Ω hacia el terminal a y abajo otro de 8 Ω hacia b; entre los dos conductores, una rama con un resistor de 4 Ω en serie con una fuente de 12 V (+ arriba) y, más a la derecha, un resistor de 5 Ω.](img/cap04/fig-4-39.png)
+
+En el 4.12 (p. 148) hay una fuente controlada $2i_x$; con la fuente de prueba, la variable de control se anula ($i_x = 0$) y queda $R_N = 5\,\Omega$, mientras que con los terminales en corto la fuente controlada aporta $2i_x = 5\,\text{A}$ a la corriente de cortocircuito, $I_N = 7\,\text{A}$.
+
+![Circuito del ejemplo 4.12: un resistor de 4 Ω, por el que baja ix, en paralelo con una fuente de 10 V (+ arriba); desde el nodo de arriba, un resistor de 5 Ω llega al terminal a, y por encima la fuente controlada de corriente 2ix lleva corriente del mismo nodo hacia a; b es el conductor de abajo.](img/cap04/fig-4-43.png)
 
 ### En una red de potencia: nivel de cortocircuito y fortaleza
 
@@ -626,6 +654,8 @@ Dos generadores de cd alimentan una barra de carga, la 3:
 | Línea 1-3 | 1 y 3 | $0.5\,\Omega$ |
 | Línea 2-3 | 2 y 3 | $1\,\Omega$ |
 | Carga | 3 y 0 | $R_L = 10\,\Omega$ |
+
+![Esquema de la barra de carga. A la izquierda, el generador A: una fuente de 250 V con el + arriba, que sube desde el conductor inferior, la referencia 0, y su resistencia interna de 0.5 Ω hasta la barra 1; la línea 1-3, de 0.5 Ω, llega a la barra 3. A la derecha, el generador B: una fuente de 240 V con el + arriba y su resistencia interna de 1 Ω hasta la barra 2; la línea 2-3, de 1 Ω, llega a la barra 3. De la barra 3 baja la carga RL = 10 Ω a la referencia.](img/cap04/esquema-barra-de-carga.png)
 
 Se piden los equivalentes de Thevenin y Norton en la barra 3, la potencia de cortocircuito, la tensión con la carga y qué cambia si se abre la línea 1-3.
 
@@ -862,7 +892,7 @@ La analogía en ca es el **límite de estabilidad en régimen permanente** de un
 
 ### Ejemplo 4.13 del libro: carga óptima de una escalera con dos fuentes
 
-Una fuente de 12 V con 6 Ω en serie, un resistor de 12 Ω en derivación, 3 Ω en serie, una fuente de 2 A en derivación y 2 Ω en serie alimentan una carga $R_L$; se pide la carga de máxima potencia y esa potencia.
+Una fuente de 12 V con 6 Ω en serie, un resistor de 12 Ω en derivación, 3 Ω en serie, una fuente de 2 A en derivación y 2 Ω en serie alimentan una carga $R_L$; el ejemplo 4.13 (pp. 151–152) pide la carga de máxima potencia y esa potencia.
 
 ![Circuito del ejemplo 4.13: fuente de 12 V con un resistor de 6 Ω en serie; resistor de 12 Ω en derivación; resistor de 3 Ω en serie; fuente de 2 A en derivación que inyecta hacia arriba; resistor de 2 Ω en serie hasta el terminal a; carga RL entre a y b.](img/cap04/fig-4-50.png)
 
@@ -935,11 +965,13 @@ Ip  0 a DC 0
 La fuente `Ip 0 a` inyecta su corriente en el nodo $a$.
 El resultado es $v(a) = 20$, $23$ y $26\,\text{V}$ para 0, 0.5 y 1 A: ordenada $20\,\text{V}$, pendiente $6\,\Omega$.
 Reemplazando `Ip` por `Vp a 0 DC 0` y barriendo `Vp` de 0 a 1 V, ngspice informa la corriente que entra al terminal $+$ de la fuente de prueba, que es la que sale del circuito: $3.333\,\text{A}$ con 0 V y $3.167\,\text{A}$ con 1 V, es decir, $I_N = 10/3\,\text{A}$ y una pendiente de $-1/6\,\text{S}$.
-Es el mismo resultado que el libro obtiene en el ejemplo 4.14 (allí, $I_N = 3.335\,\text{A}$ y $G_N = 0.17\,\text{S}$, leídos del gráfico).
+Es el mismo resultado que el libro obtiene en el ejemplo 4.14 (pp. 153–154; allí, $I_N = 3.335\,\text{A}$ y $G_N = 0.17\,\text{S}$, leídos del gráfico).
 
 Para la máxima potencia, ngspice puede barrer directamente el valor de un resistor (`.dc RL 500 2000 500`), sin el parámetro global que pide PSpice.
 La potencia se obtiene cómodamente con una fuente de 0 V en serie con la carga, que hace de amperímetro: con `Vm 2 3 DC 0` delante de la carga `RL 3 0`, basta `.print dc v(3)*i(Vm)`.
-En el ejemplo 4.15 del libro (1 V con 1 kΩ) da 222 μW con 500 Ω y con 2 kΩ, y 250 μW con 1 kΩ: el máximo y la simetría $R_L \leftrightarrow R_{\text{Th}}^2/R_L$ de la sección 4.8.
+En el ejemplo 4.15 del libro (pp. 154–155; 1 V con 1 kΩ) da 222 μW con 500 Ω y con 2 kΩ, y 250 μW con 1 kΩ: el máximo y la simetría $R_L \leftrightarrow R_{\text{Th}}^2/R_L$ de la sección 4.8.
+
+![Circuito del ejemplo 4.15: una fuente de 1 V (+ arriba) en serie con un resistor de 1 kΩ y una carga variable RL.](img/cap04/fig-4-55.png)
 
 *Libro: sección 4.9, figuras 4.53–4.57, ejemplos 4.14–4.15, pp. 152–155; apéndice D.*
 
@@ -981,7 +1013,9 @@ R_s = R_L \quad \text{(cuando } v_L = v_{oc}/2\text{)}
 \tag{4.28}
 $$
 
-En el ejemplo 4.16 del libro una fuente da 12.4 V en vacío y 12 V cuando alimenta una carga que consume 2 W; de ahí $R_L = 72\,\Omega$, $i_L = 1/6\,\text{A}$ y $R_s = 0.4/(1/6) = 2.4\,\Omega$, y con 8 Ω la tensión sería $12.4 \cdot 8/10.4 = 9.538\,\text{V}$.
+En el ejemplo 4.16 del libro (p. 157) una fuente da 12.4 V en vacío y 12 V cuando alimenta una carga que consume 2 W; de ahí $R_L = 72\,\Omega$, $i_L = 1/6\,\text{A}$ y $R_s = 0.4/(1/6) = 2.4\,\Omega$, y con 8 Ω la tensión sería $12.4 \cdot 8/10.4 = 9.538\,\text{V}$.
+
+![Figura 4.62 del ejemplo 4.16: a) dentro de un recuadro de trazos, la fuente vs (+ arriba) en serie con Rs; en los terminales, la tensión vL (+ arriba) sobre la carga RL, recorrida por iL; b) el mismo modelo con 12.4 V y 2.4 Ω, que alimenta una carga de 8 Ω con la tensión v.](img/cap04/fig-4-62.png)
 Ese ejemplo muestra el método general, que no exige llegar a la mitad: **dos mediciones con cargas conocidas** alcanzan, porque la característica es una recta.
 
 !!! warning "La medición a media tensión no siempre es prudente"
@@ -1018,7 +1052,7 @@ $$
 
 El resultado no depende de $v$ ni de la resistencia del galvanómetro: sólo de la relación entre resistencias conocidas.
 Con $R_1 = R_3$, la lectura de $R_2$ en el equilibrio es directamente $R_x$.
-En el ejemplo 4.17 del libro, $R_1 = 500\,\Omega$, $R_3 = 200\,\Omega$ y el equilibrio con $R_2 = 125\,\Omega$ dan $R_x = 50\,\Omega$.
+En el ejemplo 4.17 del libro (p. 158), sobre la misma figura 4.63, $R_1 = 500\,\Omega$, $R_3 = 200\,\Omega$ y el equilibrio con $R_2 = 125\,\Omega$ dan $R_x = 50\,\Omega$.
 
 !!! warning "Errata del libro"
     En (4.29), p. 158, el primer miembro aparece como $v_L$; es $v_1$, la tensión de $R_2$.
@@ -1037,7 +1071,9 @@ I = \frac{V_{\text{Th}}}{R_{\text{Th}} + R_m}
 $$
 
 con $R_m$ la resistencia del galvanómetro.
-En el ejemplo 4.18 del libro (220 V, ramas de 3 kΩ con 1 kΩ y de 400 Ω con 600 Ω, galvanómetro de 40 Ω) resultan $R_{\text{Th}} = 990\,\Omega$, $V_{\text{Th}} = 55 - 132 = -77\,\text{V}$ e $I = -74.76\,\text{mA}$.
+En el ejemplo 4.18 del libro (pp. 159–160; 220 V, ramas de 3 kΩ con 1 kΩ y de 400 Ω con 600 Ω, galvanómetro de 40 Ω) resultan $R_{\text{Th}} = 990\,\Omega$, $V_{\text{Th}} = 55 - 132 = -77\,\text{V}$ e $I = -74.76\,\text{mA}$.
+
+![Circuito del ejemplo 4.18: una fuente de 220 V (+ arriba) alimenta dos ramas; la izquierda tiene 3 kΩ arriba y 1 kΩ abajo, unidos en el punto a; la derecha, 400 Ω arriba y 600 Ω abajo, unidos en el punto b; entre a y b, un resistor de 40 Ω en serie con el galvanómetro G.](img/cap04/fig-4-64.png)
 
 ### Ejemplo: sensibilidad de un puente casi equilibrado
 
@@ -1045,6 +1081,8 @@ Ejemplo original.
 Un puente se alimenta con $v = 10\,\text{V}$ y tiene $R_1 = R_3 = 1\,\text{k}\Omega$ y $R_2 = 2\,\text{k}\Omega$, así que está equilibrado con $R_x = 2\,\text{k}\Omega$.
 La resistencia medida sube a $R_x = 2.1\,\text{k}\Omega$ (un 5 % más) y el galvanómetro tiene $R_m = 50\,\Omega$.
 Se pide la corriente del galvanómetro y cómo depende del desequilibrio.
+
+![Esquema del puente. A la izquierda, la fuente v = 10 V con el + arriba alimenta dos ramas en paralelo: la izquierda, R1 = 1 kΩ arriba y R2 = 2 kΩ abajo, unidos en el punto P; la derecha, R3 = 1 kΩ arriba y Rx = 2.1 kΩ abajo, unidos en el punto Q. El galvanómetro, una resistencia Rm = 50 Ω, une P con Q, y su corriente I va de P hacia Q. v1 es la tensión de R2 y v2 la de Rx, las dos con el + arriba.](img/cap04/esquema-puente-sensibilidad.png)
 
 *Planteo.*
 Thevenin desde los terminales del galvanómetro, con el terminal de $v_1$ (unión de $R_1$ y $R_2$) como positivo.
@@ -1117,14 +1155,14 @@ Problemas del libro (pp. 162–173), con un recorrido corto sugerido y el rango 
 
 | Sección | Para empezar | Todos |
 |:--|:--|:--|
-| 4.2 Linealidad | 4.1, 4.3, 4.5 | 4.1 a 4.7 |
-| 4.3 Superposición | 4.8, 4.10, 4.13, 4.15 | 4.8 a 4.19 |
-| 4.4 Transformación de fuentes | 4.20, 4.23, 4.27, 4.31 | 4.20 a 4.32 |
-| 4.5 y 4.6 Thevenin y Norton | 4.33, 4.36, 4.39, 4.44, 4.47, 4.52 | 4.33 a 4.65 |
-| 4.8 Máxima transferencia de potencia | 4.66, 4.71, 4.73 | 4.66 a 4.75 |
-| 4.9 PSpice | 4.76, 4.79 | 4.76 a 4.81 |
-| 4.10 Aplicaciones | 4.82, 4.84, 4.86, 4.90 | 4.82 a 4.92 |
-| Problemas de mayor extensión | 4.93, 4.94 | 4.93 a 4.98 |
+| 4.2 Linealidad | [4.1](../respuestas/cap04-teoremas-de-circuitos.md#p4-1), [4.3](../respuestas/cap04-teoremas-de-circuitos.md#p4-3), [4.5](../respuestas/cap04-teoremas-de-circuitos.md#p4-5) | 4.1 a 4.7 |
+| 4.3 Superposición | [4.8](../respuestas/cap04-teoremas-de-circuitos.md#p4-8), [4.10](../respuestas/cap04-teoremas-de-circuitos.md#p4-10), [4.13](../respuestas/cap04-teoremas-de-circuitos.md#p4-13), [4.15](../respuestas/cap04-teoremas-de-circuitos.md#p4-15) | 4.8 a 4.19 |
+| 4.4 Transformación de fuentes | [4.20](../respuestas/cap04-teoremas-de-circuitos.md#p4-20), [4.23](../respuestas/cap04-teoremas-de-circuitos.md#p4-23), [4.27](../respuestas/cap04-teoremas-de-circuitos.md#p4-27), [4.31](../respuestas/cap04-teoremas-de-circuitos.md#p4-31) | 4.20 a 4.32 |
+| 4.5 y 4.6 Thevenin y Norton | [4.33](../respuestas/cap04-teoremas-de-circuitos.md#p4-33), [4.36](../respuestas/cap04-teoremas-de-circuitos.md#p4-36), [4.39](../respuestas/cap04-teoremas-de-circuitos.md#p4-39), [4.44](../respuestas/cap04-teoremas-de-circuitos.md#p4-44), [4.47](../respuestas/cap04-teoremas-de-circuitos.md#p4-47), [4.52](../respuestas/cap04-teoremas-de-circuitos.md#p4-52) | 4.33 a 4.65 |
+| 4.8 Máxima transferencia de potencia | [4.66](../respuestas/cap04-teoremas-de-circuitos.md#p4-66), [4.71](../respuestas/cap04-teoremas-de-circuitos.md#p4-71), [4.73](../respuestas/cap04-teoremas-de-circuitos.md#p4-73) | 4.66 a 4.75 |
+| 4.9 PSpice | [4.76](../respuestas/cap04-teoremas-de-circuitos.md#p4-76), [4.79](../respuestas/cap04-teoremas-de-circuitos.md#p4-79) | 4.76 a 4.81 |
+| 4.10 Aplicaciones | [4.82](../respuestas/cap04-teoremas-de-circuitos.md#p4-82), [4.84](../respuestas/cap04-teoremas-de-circuitos.md#p4-84), [4.86](../respuestas/cap04-teoremas-de-circuitos.md#p4-86), [4.90](../respuestas/cap04-teoremas-de-circuitos.md#p4-90) | 4.82 a 4.92 |
+| Problemas de mayor extensión | [4.93](../respuestas/cap04-teoremas-de-circuitos.md#p4-93), [4.94](../respuestas/cap04-teoremas-de-circuitos.md#p4-94) | 4.93 a 4.98 |
 
 El problema 4.15 pide además la potencia de un resistor: es el mejor ejercicio para comprobar que la potencia no se superpone.
 Los problemas 4.82, 4.84 y 4.86 son la versión de laboratorio de la sección 4.10.1: obtener el equivalente de una fuente a partir de mediciones.

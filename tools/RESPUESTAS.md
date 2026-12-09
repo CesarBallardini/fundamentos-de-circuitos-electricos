@@ -3,6 +3,7 @@
 Cuarto paso de cada capítulo, después de apuntes, diapositivas y revisión: se resuelven **todos** los problemas de
 fin de capítulo del libro (pares e impares, incluidos los «Problemas de mayor extensión») y se publica la lista de
 respuestas. Las respuestas salen de nuestras propias soluciones, nunca del apéndice G del libro. Todo en español.
+Recién con el capítulo resuelto se comparan sus respuestas con las del apéndice G (véase la regla abajo).
 
 ## Archivos
 
@@ -17,12 +18,25 @@ respuestas. Las respuestas salen de nuestras propias soluciones, nunca del apén
 - `docs/respuestas/capNN-<tema>.md`: la página de respuestas, **generada** desde el módulo con
   `tools/generar_respuestas.py` (no se edita a mano): una tabla por sección con el número de problema, la respuesta
   (valores con unidades, 4 cifras significativas, fasores en forma polar) y el método en una línea.
+- `docs/respuestas/src/capNN/figuras.json` y `docs/respuestas/img/capNN/fig-N-MM.png`: las figuras del libro que usa
+  cada problema, recortadas sin el pie por `tools/recortar_figuras_problemas.py capNN` (necesita `book/`, que no se
+  versiona). Si el JSON existe, el generador pone debajo del número de cada problema la miniatura de su figura,
+  enlazada a la imagen completa. Un problema sin figura propia cuyo enunciado empieza «Resuelva el problema X» o
+  «Repita el problema X» (o «el problema anterior») hereda la figura de X. Lo que el recorte automático no resuelve se corrige en
+  `src/capNN/figuras_ajustes.json` (formato en el docstring del script), nunca editando el PNG o el JSON generado.
+  Cada recorte se mira antes de publicarlo: sin restos del pie, sin rótulos cortados, sin texto del enunciado.
 
 ## Reglas
 
 - **Sin enunciados del libro**: la página cita sólo los números de problema y la sección. El docstring describe el
   circuito con datos y palabras propias, lo justo para que la solución se entienda.
-- **No se usa el apéndice G** ni ninguna respuesta impresa del libro, ni para escribir ni para comparar.
+- **No se usa el apéndice G** ni ninguna respuesta impresa del libro para resolver: ni para escribir ni para
+  comparar mientras se resuelve. Con el capítulo terminado, sus respuestas se comparan con el apéndice G. Ante una
+  diferencia se rehace el planteo desde el enunciado y la figura: si aparece un error propio, se corrige la
+  solución (nunca se ajusta para que dé lo impreso); si la lectura del enunciado admite la respuesta del apéndice,
+  la función devuelve también ese valor, con su clave y la explicación en la `'nota'`. Los errores del apéndice y
+  las respuestas impresas que siguen otra lectura se anotan en `docs/respuestas/erratas-del-apendice-g.md`; las
+  notas de las soluciones no citan el apéndice.
 - Problemas que no tienen una respuesta numérica (diseño, «explique», «dibuje», elegir componentes): la función
   devuelve una respuesta posible verificada (por ejemplo, un diseño que cumple la especificación, comprobado en el
   test) y la `'nota'` aclara que hay otras respuestas válidas. Las preguntas puramente conceptuales llevan una
@@ -73,6 +87,7 @@ respuestas. Las respuestas salen de nuestras propias soluciones, nunca del apén
 
 ```sh
 uv run --frozen pytest -q docs/respuestas/src/capNN
+uv run --frozen python -I -X utf8 tools/recortar_figuras_problemas.py capNN   # figuras de los problemas
 uv run --frozen python -I tools/generar_respuestas.py capNN     # regenera docs/respuestas/capNN-<tema>.md
 tools/check_markdown.sh docs/respuestas/capNN-<tema>.md
 uv run --frozen ruff format docs/respuestas/src/capNN

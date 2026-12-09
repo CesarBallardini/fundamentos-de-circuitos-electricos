@@ -91,7 +91,7 @@ Definimos qué es un conjunto balanceado de tensiones, las dos secuencias de fas
 
 $$
 \begin{aligned}
-\mathbf{V}_{an} &= V_p\angle 0^\circ, & \mathbf{V}_{bn} &= V_p\angle -120^\circ \\
+\mathbf{V}_{an} &= V_p\angle 0^\circ, & \mathbf{V}_{bn} &= V_p\angle{-120^\circ} \\
 \mathbf{V}_{cn} &= V_p\angle +120^\circ
 \end{aligned}
 $$
@@ -138,6 +138,35 @@ La transformación estrella-delta del capítulo 9, aplicada a tres impedancias i
 Esa relación es la que permite llevar cualquier sistema balanceado a uno estrella-estrella.
 En la práctica predominan las fuentes en estrella, con el neutro accesible, y las cargas en delta, porque en la delta se agrega o se quita una carga entre dos líneas sin llegar a un neutro.
 Las fuentes en delta son raras: si las tres tensiones no suman exactamente cero, circula una corriente por el lazo de la propia fuente.
+:::
+
+## Ejemplo 12.1 del libro: ¿qué secuencia es?
+
+- Senoides de 200 V de pico con fases 10°, −230° y −110°:
+
+$$
+\mathbf{V}_{an} = 200\angle 10^\circ,
+\quad
+\mathbf{V}_{bn} = 200\angle 130^\circ,
+\quad
+\mathbf{V}_{cn} = 200\angle{-110^\circ}
+$$
+
+- $\mathbf{V}_{an}$ adelanta 120° a $\mathbf{V}_{cn}$, y ésta 120° a $\mathbf{V}_{bn}$.
+- El orden de los máximos es $a$, $c$, $b$: secuencia **acb**.
+
+::: {.ref}
+Sección 12.2, ejemplo 12.1, p. 508.
+:::
+
+::: {.notes}
+El ejemplo 12.1 del libro da tres senoides de 200 voltios con fases de 10, menos 230 y menos 110 grados, y pregunta su secuencia.
+No hay circuito: es una cuenta con ángulos.
+El primer paso es llevar los tres ángulos al mismo intervalo: menos 230 grados es lo mismo que 130 grados.
+Ordenados de mayor a menor, 130, 10 y menos 110, cada uno está 120 grados detrás del anterior, así que el conjunto es balanceado.
+Para leer la secuencia conviene preguntarse quién sigue a la fase a: la tensión que adelanta 120 grados a V a n es V b n, y la que la atrasa 120 grados es V c n.
+Entonces, después de a llega al máximo c, y después b: la secuencia es a c b, la negativa.
+Un error frecuente es leer los ángulos sin normalizarlos y concluir otra cosa.
 :::
 
 # 12.3 Conexión estrella-estrella balanceada
@@ -234,7 +263,7 @@ También muestra que las tensiones de línea no dependen de dónde esté el neut
 $$
 \mathbf{I}_a = \frac{\mathbf{V}_{an}}{\mathbf{Z}_Y},
 \qquad
-\mathbf{I}_b = \mathbf{I}_a\angle -120^\circ
+\mathbf{I}_b = \mathbf{I}_a\angle{-120^\circ}
 $$
 
 - Tres corrientes iguales a 120°: suman cero, y $\mathbf{I}_n = 0$, $\mathbf{V}_{nN} = 0$.
@@ -310,10 +339,10 @@ $$
 $$
 
 $$
-\mathbf{I}_a = \frac{110\angle 0^\circ}{16.155\angle 21.80^\circ} = 6.809\angle -21.80^\circ\,\text{A}
+\mathbf{I}_a = \frac{110\angle 0^\circ}{16.155\angle 21.80^\circ} = 6.809\angle{-21.80^\circ}\,\text{A}
 $$
 
-- $\mathbf{I}_b = 6.809\angle -141.80^\circ$ A, $\mathbf{I}_c = 6.809\angle 98.20^\circ$ A.
+- $\mathbf{I}_b = 6.809\angle{-141.80^\circ}$ A, $\mathbf{I}_c = 6.809\angle 98.20^\circ$ A.
 - En la carga: $\mathbf{V}_{AN} = 87.20\angle 16.86^\circ$ V; de línea, 151.0 V y no 190.5 V.
 
 ::: {.ref}
@@ -355,14 +384,33 @@ Para la carga, cada fase toma un tercio de la potencia con la tensión de fase; 
 El ángulo es el arco coseno de 0.9, 25.84 grados.
 :::
 
+## Ejemplo resuelto 2: el circuito por fase
+
+![](img/cap12/esquema-alimentador.png){fig-alt="Esquema propio del equivalente por fase: la fuente Van de 7621.0∠0° V, con el + arriba, representa la barra de 13.2 kV y 50 Hz entre el terminal a y el neutro n; la corriente Ia recorre hacia la derecha la línea de 8 km, un resistor de 2.40 Ω en serie con una bobina de j3.04 Ω (datos supuestos), hasta el terminal A de la planta; la planta, de 3 MVA con fp 0.9 a 13.2 kV, es un resistor de 52.27 Ω en serie con una bobina de j25.32 Ω entre A y su neutro N, con la tensión VAN marcada + arriba y − abajo; un conductor inferior une N con n, el retorno del equivalente por fase." width="100%" style="max-height: 50vh"}
+
+- Fase $a$ sola: barra, línea y planta en serie; el neutro es el retorno ficticio.
+
+::: {.ref}
+Aplica la sección 12.3, ecuación (12.18), figura 12.12; ejemplo propio, esquema propio.
+:::
+
+::: {.notes}
+El esquema es el equivalente por fase del alimentador, el mismo circuito que resuelve un flujo de potencia con una sola barra y una sola carga.
+A la izquierda, la fuente representa la barra de la subestación con su tensión de fase, 7621 voltios, que tomamos como referencia.
+La línea de 8 kilómetros queda como un resistor de 2.40 ohms en serie con una reactancia de 3.04 ohms.
+La planta, que tomaría 3 megavoltamperes con factor de potencia 0.9 a la tensión nominal, es un resistor de 52.27 ohms en serie con una reactancia de 25.32 ohms.
+El conductor de abajo es el neutro: en el sistema real puede no existir, pero con las tres fases balanceadas los dos neutros quedan al mismo potencial y el retorno del equivalente no lleva error.
+Todos los valores de la línea y de la planta son datos supuestos.
+:::
+
 ## Ejemplo resuelto 2: corriente y tensión en la planta
 
 $$
-\mathbf{I}_a = \frac{7621.0\angle 0^\circ}{61.59\angle 27.41^\circ} = 123.74\angle -27.41^\circ\,\text{A}
+\mathbf{I}_a = \frac{7621.0\angle 0^\circ}{61.59\angle 27.41^\circ} = 123.74\angle{-27.41^\circ}\,\text{A}
 $$
 
 $$
-\mathbf{V}_{AN} = \mathbf{I}_a\mathbf{Z}_Y = 7186.9\angle -1.57^\circ\,\text{V}
+\mathbf{V}_{AN} = \mathbf{I}_a\mathbf{Z}_Y = 7186.9\angle{-1.57^\circ}\,\text{V}
 $$
 
 - De línea en la planta: $\sqrt3 \cdot 7186.9 = 12\,448$ V.
@@ -433,7 +481,7 @@ $$
 $$
 
 $$
-\mathbf{I}_a = \sqrt3\,\mathbf{I}_{AB}\angle -30^\circ
+\mathbf{I}_a = \sqrt3\,\mathbf{I}_{AB}\angle{-30^\circ}
 $$
 :::
 ::::
@@ -453,6 +501,32 @@ Así salen las corrientes de línea; las de fase de la delta se recuperan dividi
 Si hay impedancia de línea, éste es el único camino sencillo, porque la tensión sobre la delta ya no es la de la fuente.
 :::
 
+## Ejemplo resuelto 3 (ejemplo 12.3 del libro): el circuito
+
+:::: {.columns}
+::: {.column width="64%"}
+![](img/cap12/esquema-ejemplo-12-3.png){fig-alt="Esquema propio del ejemplo 12.3: a la izquierda, tres fuentes con el − en el neutro común n y el + en los terminales a, b y c: Van = 100∠10° V, Vbn = 100∠−110° V y Vcn = 100∠130° V; las líneas a, b y c, con las corrientes Ia, Ib e Ic hacia la derecha, llegan a los vértices A, B y C de una delta dibujada en escalera: la rama AB (8 Ω en serie con j4 Ω) baja de A a B con la corriente IAB, la rama BC baja de B a C con IBC, y la rama CA sube por la derecha de C a A con ICA; las tres ramas son iguales." style="max-height: 64vh"}
+:::
+::: {.column width="36%"}
+- Fuente Y, abc, sin impedancia de línea.
+- Delta de $8 + j4\,\Omega$ por rama.
+- Se piden $\mathbf{I}_{AB}$, $\mathbf{I}_{BC}$, $\mathbf{I}_{CA}$ e $\mathbf{I}_a$, $\mathbf{I}_b$, $\mathbf{I}_c$.
+:::
+::::
+
+::: {.ref}
+Sección 12.4, ejemplo 12.3, p. 513; esquema propio (el libro no lo dibuja).
+:::
+
+::: {.notes}
+El libro enuncia este ejemplo sin figura; el esquema es propio.
+Las tres fuentes de la estrella tienen el negativo en el neutro n y el positivo en los terminales a, b y c, con 100 voltios eficaces a 10, menos 110 y 130 grados.
+La delta está dibujada en escalera, como el libro dibuja la de la figura 12.27: las ramas AB y BC en una misma vertical y la rama CA por la derecha.
+Así se ve que cada rama está entre dos líneas sin que ningún conductor cruce a otro.
+Cada rama es un resistor de 8 ohms en serie con una reactancia inductiva de 4 ohms.
+Las flechas marcan los sentidos de referencia: las corrientes de línea van de la fuente a la carga, y las de fase, de A a B, de B a C y de C a A.
+:::
+
 ## Ejemplo resuelto 3 (ejemplo 12.3 del libro): por la delta
 
 - Fuente Y, abc, $\mathbf{V}_{an} = 100\angle 10^\circ$ V; delta de $8 + j4 = 8.944\angle 26.57^\circ\,\Omega$.
@@ -466,10 +540,10 @@ $$
 $$
 
 $$
-\mathbf{I}_a = \sqrt3\,\mathbf{I}_{AB}\angle -30^\circ = 33.54\angle -16.57^\circ\,\text{A}
+\mathbf{I}_a = \sqrt3\,\mathbf{I}_{AB}\angle{-30^\circ} = 33.54\angle{-16.57^\circ}\,\text{A}
 $$
 
-- $\mathbf{I}_{BC} = 19.36\angle -106.57^\circ$, $\mathbf{I}_{CA} = 19.36\angle 133.43^\circ$ A; $\mathbf{I}_b$, $\mathbf{I}_c$ girando.
+- $\mathbf{I}_{BC} = 19.36\angle{-106.57^\circ}$, $\mathbf{I}_{CA} = 19.36\angle 133.43^\circ$ A; $\mathbf{I}_b$, $\mathbf{I}_c$ girando.
 
 ::: {.ref}
 Sección 12.4, ejemplo 12.3, p. 513.
@@ -487,7 +561,7 @@ Conviene observar que cada paso es una multiplicación por raíz de tres con un 
 ## Ejemplo resuelto 3: por fase, y verificación
 
 $$
-\mathbf{I}_a = \frac{100\angle 10^\circ}{2.981\angle 26.57^\circ} = 33.54\angle -16.57^\circ\,\text{A}
+\mathbf{I}_a = \frac{100\angle 10^\circ}{2.981\angle 26.57^\circ} = 33.54\angle{-16.57^\circ}\,\text{A}
 $$
 
 $$
@@ -555,6 +629,25 @@ En el ejemplo 12.4 del libro una delta capacitiva de 20 menos j 15 ohms con 330 
 Errata del libro: (12.29), p. 515, dice V_ca = ∠+120°; debe decir V_ca = V_p∠+120°, porque las tres tensiones de una fuente balanceada tienen el mismo módulo V_p; falta el módulo, el ángulo es correcto.
 :::
 
+## Ejemplo 12.4 del libro: Δ-Δ con carga capacitiva
+
+![](img/cap12/esquema-ejemplo-12-4.png){fig-alt="Esquema propio del ejemplo 12.4: una fuente en delta dibujada en escalera, con Vab = 330∠0° V entre a y b (+ en a), Vbc = 330∠−120° V entre b y c (+ en b) y Vca = 330∠120° V por la izquierda entre c y a (+ en c); las líneas a, b y c, con Ia, Ib e Ic hacia la derecha, llegan a los vértices A, B y C de una delta de tres ramas iguales de 20 Ω en serie con un capacitor de −j15 Ω: AB baja de A a B con IAB, BC baja de B a C con IBC y CA sube por la derecha de C a A con ICA." style="max-height: 60vh"}
+
+- $\mathbf{I}_{AB} = 330\angle 0^\circ/25\angle{-36.87^\circ} = 13.2\angle 36.87^\circ$ A; $\mathbf{I}_a = 22.86\angle 6.87^\circ$ A.
+
+::: {.ref}
+Sección 12.5, ejemplo 12.4, p. 515; esquema propio (el libro no lo dibuja).
+:::
+
+::: {.notes}
+El libro enuncia este ejemplo sin figura; el esquema es propio, con la fuente en delta dibujada en escalera como la de la figura 12.30.
+Cada fuente tiene el positivo en el primer terminal de su nombre: V a b, de 330 voltios a cero grados, con el positivo en a.
+Sin impedancia de línea, cada rama de la carga, 20 ohms en serie con menos j 15, es decir 25 ohms con menos 36.87 grados, recibe la tensión de la fuente conectada entre los mismos dos conductores.
+La corriente de la rama AB es 13.2 amperes adelantada 36.87 grados, porque la carga es capacitiva; las de BC y CA están a menos 83.13 y a 156.87 grados.
+Cada corriente de línea es raíz de tres veces la de fase, atrasada 30 grados: 22.86 amperes con 6.87 grados en la línea a, menos 113.13 en la b y 126.87 en la c.
+En ngspice, la delta de fuentes necesita 1 microohm en serie y tres resistencias de 1 megaohm a tierra.
+:::
+
 # 12.6 Conexión delta-estrella balanceada
 
 ::: {.notes}
@@ -570,11 +663,11 @@ Aprendemos a reemplazar la fuente en delta por una estrella equivalente, el paso
 :::
 ::: {.column width="45%"}
 $$
-\mathbf{V}_{an} = \frac{V_p}{\sqrt3}\angle -30^\circ
+\mathbf{V}_{an} = \frac{V_p}{\sqrt3}\angle{-30^\circ}
 $$
 
 $$
-\mathbf{I}_a = \frac{(V_p/\sqrt3)\angle -30^\circ}{\mathbf{Z}_Y}
+\mathbf{I}_a = \frac{(V_p/\sqrt3)\angle{-30^\circ}}{\mathbf{Z}_Y}
 $$
 
 - Impedancia interna: $\mathbf{Z}_s \to \mathbf{Z}_s/3$.
@@ -589,9 +682,8 @@ Sección 12.6, ecuaciones (12.34) a (12.40), figuras 12.18 a 12.20, pp. 516–51
 ::: {.notes}
 La estrella equivalente tiene las mismas tensiones de línea que la delta: cada tensión de fase equivalente es la de línea dividida por raíz de tres y atrasada 30 grados.
 Su neutro no existe en la fuente real, pero el de una carga en estrella balanceada queda a su mismo potencial.
-El ejemplo 12.5 del libro da 2.570 amperes con una estrella de 40 más j 25 ohms y 210 voltios de línea.
+El ejemplo 12.5 del libro, más adelante, da 2.570 amperes con una estrella de 40 más j 25 ohms y 210 voltios de línea.
 Errata del libro: paso anterior a (12.35), p. 516, dice Z_Y(I_a + I_b) = V_ab; debe decir Z_Y(I_a − I_b) = V_ab, porque así se agrupan los términos +Z_Y I_a − Z_Y I_b de la LTK que lo precede, y es lo que usa (12.35).
-Errata del libro: ejemplo 12.5, p. 519, dice I_a = 121.2∠−30°/47.12∠32° e I_b = 2.57∠−178° A; debe decir 47.17∠32°, el módulo de 40 + j25 que el mismo ejemplo calcula antes, e I_b = 2.57∠178° A, porque I_a∠−120° = 2.57∠−182°; la respuesta del problema de práctica 12.5 tiene el mismo error de signo (−173.66° por 173.66°).
 :::
 
 ## Las cuatro conexiones, por fase
@@ -605,7 +697,7 @@ Errata del libro: ejemplo 12.5, p. 519, dice I_a = 121.2∠−30°/47.12∠32° 
 
 : {tbl-colwidths="[18,42,40]"}
 
-- Fuente en Δ: $\mathbf{V}_{an} = (\mathbf{V}_{ab}/\sqrt3)\angle -30^\circ$.
+- Fuente en Δ: $\mathbf{V}_{an} = (\mathbf{V}_{ab}/\sqrt3)\angle{-30^\circ}$.
 - No mezclar ángulos referidos a $\mathbf{V}_{ab}$ y a $\mathbf{V}_{an}$.
 
 ::: {.ref}
@@ -618,6 +710,24 @@ La última columna muestra que, con la fuente en estrella equivalente y la carga
 El error más común del capítulo es mezclar un ángulo medido respecto de una tensión de línea con otro medido respecto de una de fase.
 El mismo giro de 30 grados aparece entre los dos lados de un transformador delta-estrella.
 Errata del libro: sección 12.10, p. 535, dice que hay fabricantes que preparan un mismo motor para 220 V en delta y para 440 V en estrella; debe decir en estrella para 380 V, porque cada bobina debe quedar con la misma tensión y al pasar de delta a estrella la tensión de línea admisible se multiplica por √3 (220√3 = 381 V), no por 2; una razón 1:2 entre las dos tensiones de un motor corresponde a otra reconexión, con las mitades de cada bobina en serie o en paralelo.
+:::
+
+## Ejemplo 12.5 del libro: Δ-Y con $\mathbf{V}_{ab}$ de referencia
+
+![](img/cap12/esquema-ejemplo-12-5.png){fig-alt="Esquema propio del ejemplo 12.5: una fuente en delta dibujada en escalera, con Vab = 210∠0° V entre a y b (+ en a), Vbc = 210∠−120° V entre b y c (+ en b) y Vca = 210∠120° V por la izquierda entre c y a (+ en c); las líneas a, b y c, con Ia, Ib e Ic hacia la derecha, llegan a los terminales A, B y C de una estrella balanceada: cada fase es un resistor de 40 Ω en serie con una bobina de j25 Ω que termina en el neutro común N." style="max-height: 54vh"}
+
+- $\mathbf{I}_a = 121.24\angle{-30^\circ}/47.17\angle 32.01^\circ = 2.570\angle{-62.0^\circ}$ A.
+
+::: {.ref}
+Sección 12.6, ejemplo 12.5, p. 519; esquema propio (el libro no lo dibuja).
+:::
+
+::: {.notes}
+El libro enuncia este ejemplo sin figura; el esquema es propio.
+Una fuente en delta de 210 voltios, con V a b de referencia, alimenta una estrella de 40 más j 25 ohms por fase, 47.17 ohms con 32.01 grados.
+La fuente se reemplaza por su estrella equivalente: 210 dividido raíz de tres, 121.24 voltios, atrasados 30 grados.
+La corriente de la línea a es esa tensión sobre la impedancia de fase, 2.570 amperes con menos 62 grados; las otras dos están a 178 y a 58 grados.
+Errata del libro: ejemplo 12.5, p. 519, dice I_a = 121.2∠−30°/47.12∠32° e I_b = 2.57∠−178° A; debe decir 47.17∠32°, el módulo de 40 + j25 que el mismo ejemplo calcula antes, e I_b = 2.57∠178° A, porque I_a∠−120° = 2.57∠−182°; la respuesta del problema de práctica 12.5 tiene el mismo error de signo (−173.66° por 173.66°).
 :::
 
 # 12.7 Potencia en un sistema balanceado
@@ -680,8 +790,8 @@ Sección 12.7, ecuaciones (12.46) a (12.53), ejemplos 12.6 a 12.8, pp. 520–524
 Cada fase aporta un tercio de la potencia; el total se escribe con magnitudes de línea, que son las que se miden.
 En estrella y en delta, tres veces V p por I p es raíz de tres veces V L por I L.
 El ángulo theta es siempre el de la impedancia de carga, entre tensión de fase y corriente de fase.
-Errata del libro: ejemplo 12.6, p. 522, dice «−2 087 Ω» y S_L = (1 392 = j1 113) VA; debe decir −2 087 W y (1 392 + j1 113) VA, porque es una potencia activa y un número complejo cuya parte imaginaria es la reactiva de 1 113 var.
-Errata del libro: ejemplo 12.8, p. 524, dice que cada corriente de línea se atrasa 53.13° (y 36.87°) de la tensión de línea; debe decir de la tensión de fase V_an, porque θ es el ángulo de la impedancia y respecto de V_ab el atraso es θ + 30°. En la p. 525, C = 13 800/[(2π60)(240 000)] debe llevar (240 000)², porque Q = ωCV² y los 635.5 pF del libro salen con el cuadrado.
+Entre la tensión de línea V a b y la corriente I a, en cambio, hay theta más 30 grados, y confundir los dos ángulos es un error frecuente, que el propio libro comete en el ejemplo 12.8.
+Los ejemplos 12.6 a 12.8 del libro aplican estas fórmulas, cada uno en su diapositiva.
 :::
 
 ## Menos conductor para la misma potencia
@@ -710,6 +820,85 @@ Con dos conductores de un lado y tres del otro, el monofásico usa cuatro tercio
 Errata del libro: (12.56), p. 521, dice P_pérdida/V_pérdida = 2R/R′; debe decir P_pérdida/P′_pérdida, porque se comparan las pérdidas de (12.54) y (12.55); ninguna tensión interviene, y (12.57) ya escribe el cociente correcto.
 :::
 
+## Ejemplo 12.6 del libro: el balance del ejemplo 12.2
+
+:::: {.columns}
+::: {.column width="55%"}
+![](img/cap12/fig-12-13.png){fig-alt="Figura 12.13, el circuito del ejemplo 12.6: fuente en estrella con 110∠0° V en la fase a, 110∠−120° V en la b y 110∠−240° V en la c; cada terminal pasa por una impedancia de línea de 5 − j2 Ω hasta A, B y C, y cada uno de éstos llega por una impedancia de carga de 10 + j8 Ω a un nodo común; no hay conductor de neutro."}
+:::
+::: {.column width="45%"}
+- Con $\mathbf{I}_a = 6.809\angle{-21.80^\circ}$ A:
+- Fuente: $3\mathbf{V}_{an}\mathbf{I}_a^* = 2086.2 + j834.5$ VA.
+- Carga: $3|\mathbf{I}_a|^2(10 + j8) = 1390.8 + j1112.6$ VA.
+- Línea: $3|\mathbf{I}_a|^2(5 - j2) = 695.4 - j278.2$ VA.
+:::
+::::
+
+::: {.ref}
+Sección 12.7, ejemplo 12.6, figura 12.13, p. 522.
+:::
+
+::: {.notes}
+El ejemplo 12.6 del libro hace el balance de potencia del circuito del ejemplo 12.2, con la corriente de línea ya calculada.
+La fuente entrega tres veces la tensión de fase por la corriente conjugada: 2086.2 watts y 834.5 vars; el libro la escribe con signo menos, como potencia absorbida por la fuente.
+La carga absorbe 1390.8 watts y 1112.6 vars, y la línea 695.4 watts; la suma coincide con lo entregado.
+La línea, capacitiva, entrega 278.2 vars en lugar de absorberlos.
+Errata del libro: ejemplo 12.6, p. 522, dice «−2 087 Ω» y S_L = (1 392 = j1 113) VA; debe decir −2 087 W y (1 392 + j1 113) VA, porque es una potencia activa y un número complejo cuya parte imaginaria es la reactiva de 1 113 var.
+:::
+
+## Ejemplo 12.7 del libro: el factor de potencia de un motor
+
+- Motor trifásico (una estrella balanceada): 5.6 kW con 220 V y 18.2 A de línea.
+
+$$
+S = \sqrt3\,V_LI_L = \sqrt3(220)(18.2) = 6935.1\,\text{VA}
+$$
+
+$$
+\text{fp} = \frac{P}{S} = \frac{5600}{6935.1} = 0.8075
+$$
+
+- No hace falta circuito: sólo magnitudes de línea.
+
+::: {.ref}
+Sección 12.7, ejemplo 12.7, p. 523.
+:::
+
+::: {.notes}
+El ejemplo 12.7 del libro no tiene circuito: un motor trifásico, que se puede tratar como una carga en estrella balanceada, toma 5.6 kilowatts con 220 voltios y 18.2 amperes de línea.
+La potencia aparente se calcula con las magnitudes de línea, que son las que se miden: raíz de tres por 220 por 18.2, 6935.1 voltamperes.
+El factor de potencia es el cociente entre la activa y la aparente, 0.8075.
+El dato no dice si es inductivo o capacitivo; en un motor de inducción es atrasado.
+La misma cuenta vale si el motor está conectado en delta: raíz de tres por V L por I L es la potencia aparente de cualquier carga balanceada.
+:::
+
+## Ejemplo 12.8 del libro: dos cargas y un banco en delta
+
+:::: {.columns}
+::: {.column width="34%"}
+![](img/cap12/fig-12-22.png){fig-alt="Figura 12.22 del ejemplo 12.8, en dos partes. a) Tres conductores horizontales de los que se derivan, con puntos de conexión, dos cajas de carga balanceada (el libro rotula «Carga balanceada 1» las dos; la de la derecha es la carga 2). b) Las dos cargas reunidas en una caja «Carga combinada», y a la derecha tres capacitores C en delta: uno entre el conductor superior y el del medio, otro entre el del medio y el inferior, y el tercero entre el superior y el inferior." style="max-height: 64vh"}
+:::
+::: {.column width="66%"}
+- 240 kV, 60 Hz: 30 kW con fp 0.6 y 45 kvar con fp 0.8.
+- $\mathbf{S} = 90 + j85 = 123.8\angle 43.36^\circ$ kVA, fp 0.727.
+- $I_L = 297.8$ mA; $\mathbf{I}_a = 297.8\angle{-43.36^\circ}$ mA.
+- Para fp 0.9: $Q_C = 41.41$ kvar, 13.80 kvar por capacitor.
+- En delta, a 240 kV: $C = 635.7$ pF.
+:::
+::::
+
+::: {.ref}
+Sección 12.7, ejemplo 12.8, figura 12.22, pp. 523–525.
+:::
+
+::: {.notes}
+Las dos cargas, ambas atrasadas, suman 90 kilowatts y 85 kilovars; la corriente de línea es de apenas 297.8 miliamperes, porque son cargas muy pequeñas para 240 kilovoltios.
+El ángulo de la corriente se mide respecto de la tensión de fase V a n.
+El banco, en delta, tiene cada capacitor a la tensión de línea; con 13.80 kilovars por capacitor sale 635.7 picofaradios.
+Errata del libro: ejemplo 12.8, p. 524, dice que cada corriente de línea se atrasa 53.13° (y 36.87°) de la tensión de línea; debe decir de la tensión de fase V_an, porque θ es el ángulo de la impedancia y respecto de V_ab el atraso es θ + 30°. En la p. 525, C = 13 800/[(2π60)(240 000)] debe llevar (240 000)², porque Q = ωCV² y los 635.5 pF del libro salen con el cuadrado.
+Errata del libro: Figura 12.22a, p. 524, dice «Carga balanceada 1» en la caja de la derecha; debe decir «Carga balanceada 2», porque el ejemplo 12.8 tiene dos cargas distintas, la de 30 kW con fp 0.6 y la de 45 kvar con fp 0.8.
+:::
+
 ## Ejemplo resuelto 4 (original): banco de capacitores
 
 - Datos supuestos: planta de 150 kW, fp 0.75 inductivo, en 220/380 V, 50 Hz.
@@ -735,6 +924,43 @@ La potencia reactiva a compensar se calcula como en el capítulo 11, con potenci
 Con factor de potencia 0.75 el ángulo es 41.41 grados y la reactiva es 132.29 kilovars; con 0.95, 18.19 grados y 49.30 kilovars.
 El banco debe entregar la diferencia, 82.98 kilovars, un tercio en cada rama.
 La clave de las dos conexiones posibles es que la potencia de un capacitor depende del cuadrado de la tensión que tiene aplicada, y esa tensión no es la misma en delta que en estrella.
+:::
+
+## Ejemplo resuelto 4: el circuito por fase
+
+![](img/cap12/esquema-banco-por-fase.png){fig-alt="Esquema propio del equivalente por fase del banco: la fuente Van de 219.4∠0° V, con el + arriba, representa la barra de 220/380 V y 50 Hz; la corriente de línea IL llega al nodo A, donde se divide entre el banco, un capacitor CY de 1829 µF que lleva la corriente IC hacia el neutro N, y la planta de 150 kW con fp 0.75, un resistor de 0.5415 Ω en serie con una bobina de j0.4776 Ω que lleva la corriente IP; un conductor inferior cierra el circuito por el neutro (datos supuestos)." width="100%" style="max-height: 50vh"}
+
+- $\mathbf{I}_L = \mathbf{I}_P + \mathbf{I}_C$: el banco en paralelo con la planta, en bornes.
+
+::: {.ref}
+Aplica las secciones 12.3 y 12.7; ejemplo propio, esquema propio.
+:::
+
+::: {.notes}
+El equivalente por fase del ejemplo tiene la tensión de fase de la barra, 219.4 voltios, que tomamos como referencia.
+La planta de 150 kilowatts con factor de potencia 0.75 queda como una impedancia en estrella: 0.5415 ohms en serie con una reactancia de 0.4776 ohms, que toma 303.87 amperes.
+El banco, visto por fase, es un capacitor entre la línea y el neutro, el de la conexión en estrella, de 1829 microfaradios.
+Si el banco está en delta, el equivalente por fase es el mismo capacitor, porque la delta se reemplaza por su estrella equivalente.
+La corriente de línea es la suma de la de la planta y la del banco; el banco no cambia la corriente de la planta, sólo la que viene por la línea.
+Son datos supuestos de un ejemplo propio.
+:::
+
+## Ejemplo resuelto 4: las dos conexiones del banco
+
+![](img/cap12/esquema-banco-conexiones.png){fig-alt="Esquema propio de las dos conexiones del banco. A la izquierda, en delta: de los terminales a, b y c salen tres conductores; un capacitor de 609.8 µF une a con b, otro une b con c, y el tercero une c con a por la derecha, de modo que cada uno queda entre dos líneas, a 380 V. A la derecha, en estrella: de cada terminal a, b y c sale un capacitor de 1829 µF hasta el neutro común N del banco, y cada uno queda a 219.4 V." style="max-height: 60vh"}
+
+- Delta: cada capacitor entre dos líneas; estrella: entre una línea y el neutro $N$.
+
+::: {.ref}
+Aplica las secciones 12.2 y 12.7, ecuación (12.8); ejemplo propio, esquema propio.
+:::
+
+::: {.notes}
+A la izquierda, el banco en delta: cada capacitor está entre dos líneas y soporta la tensión de línea, 380 voltios.
+La delta está dibujada en escalera, como la de la figura 12.22 del libro: dos capacitores en una vertical y el tercero por la derecha, para que ningún conductor cruce a otro.
+A la derecha, el banco en estrella: cada capacitor va de una línea al neutro del banco, que no hace falta conectar al de la red, y soporta la tensión de fase, 219.4 voltios.
+Los valores de la figura son los que calcula la diapositiva siguiente: la estrella necesita el triple de capacitancia para dar la misma potencia reactiva.
+Son datos supuestos de un ejemplo propio.
 :::
 
 ## Ejemplo resuelto 4: en delta o en estrella
@@ -765,7 +991,7 @@ Son datos supuestos de un ejemplo propio.
 ## Ejemplo resuelto 4: la línea y el modelo de la red
 
 - Corriente de línea: de 303.87 A a 239.90 A; pérdidas del alimentador × 0.623.
-- Por fase: $303.87\angle -41.41^\circ + j126.08 = 239.90\angle -18.19^\circ$ A.
+- Por fase: $303.87\angle{-41.41^\circ} + j126.08 = 239.90\angle{-18.19^\circ}$ A.
 - En el flujo de potencia, el banco es una susceptancia en la barra:
 
 $$
@@ -823,6 +1049,32 @@ Con la carga balanceada, el numerador es la admitancia por la suma de las tensio
 En el ejemplo 12.9 del libro, con neutro, la corriente de neutro es de 10.06 amperes.
 :::
 
+## Ejemplo 12.9 del libro: estrella desbalanceada con neutro
+
+:::: {.columns}
+::: {.column width="50%"}
+![](img/cap12/fig-12-23.png){fig-alt="Figura 12.23, la carga del ejemplo 12.9: cuatro terminales a la izquierda, por los que entran Ia, In, Ib e Ic; la impedancia ZA baja del terminal A al neutro N, ZB va de N al terminal B y ZC de N al terminal C; el conductor de neutro, con In, llega a N; las flechas VAN, VBN y VCN marcan las tensiones de fase de la carga; las fuentes no se dibujan."}
+:::
+::: {.column width="50%"}
+- 100 V, acb; $\mathbf{Z}_A = 15$, $\mathbf{Z}_B = 10 + j5$, $\mathbf{Z}_C = 6 - j8\,\Omega$.
+- $\mathbf{I}_a = 6.667\angle 0^\circ$, $\mathbf{I}_b = 8.944\angle 93.43^\circ$ A.
+- $\mathbf{I}_c = 10\angle{-66.87^\circ}$ A.
+- $\mathbf{I}_n = 10.06\angle 178.47^\circ$ A.
+:::
+::::
+
+::: {.ref}
+Sección 12.8, ejemplo 12.9, figura 12.23, p. 526.
+:::
+
+::: {.notes}
+La figura 12.23 muestra la carga sola: las fuentes, balanceadas, no se dibujan.
+En el ejemplo 12.9 del libro las tensiones de fase son de 100 voltios en secuencia negativa: V B N está a 120 grados y V C N a menos 120.
+Con neutro, cada impedancia tiene su tensión de fase y la ley de Ohm da las tres corrientes: 6.667, 8.944 y 10 amperes.
+No suman cero, y la ley de corrientes en N da la del neutro, 10.06 amperes con 178.47 grados, dirigida hacia la carga, como la dibuja la figura.
+Si se quitara el neutro, el de la carga se correría 47.80 voltios con menos 12.48 grados respecto del de la fuente, por la fórmula de Millman.
+:::
+
 ## Ejemplo resuelto 5 (ejemplo 12.10 del libro)
 
 :::: {.columns}
@@ -852,10 +1104,10 @@ El resultado tiene que coincidir con el de mallas, y es una buena verificación 
 ## Ejemplo resuelto 5: corrimiento y potencias
 
 $$
-\mathbf{V}_{Nn} = \frac{-16.392 - j40.392}{0.1 - j0.1} = 308.24\angle -67.09^\circ\,\text{V}
+\mathbf{V}_{Nn} = \frac{-16.392 - j40.392}{0.1 - j0.1} = 308.24\angle{-67.09^\circ}\,\text{V}
 $$
 
-- $\mathbf{I}_a = 56.78\angle 0^\circ$, $\mathbf{I}_b = 25.46\angle 135^\circ$, $\mathbf{I}_c = 42.76\angle -155.10^\circ$ A.
+- $\mathbf{I}_a = 56.78\angle 0^\circ$, $\mathbf{I}_b = 25.46\angle 135^\circ$, $\mathbf{I}_c = 42.76\angle{-155.10^\circ}$ A.
 - Carga: $\mathbf{S}_L = 6480 - j2160$ VA; las fuentes entregan lo mismo.
 - La fuente $b$ **absorbe** 790.6 W; las ramas quedan a 284, 255 y 428 V.
 
@@ -877,7 +1129,7 @@ Errata del libro: ejemplo 12.10, p. 528, dice S_c = −V_bn I_c*; debe decir S_c
 
 - Datos supuestos: 220/380 V, 50 Hz; fase-neutro: 4.4 kW en $a$, 2.2 kW en $b$, 3.3 kVA con fp 0.8 en $c$.
 - $\mathbf{Z}_A = 11\,\Omega$, $\mathbf{Z}_B = 22\,\Omega$, $\mathbf{Z}_C = 14.67\angle 36.87^\circ\,\Omega$.
-- $\mathbf{I}_a = 20\angle 0^\circ$, $\mathbf{I}_b = 10\angle -120^\circ$, $\mathbf{I}_c = 15\angle 83.13^\circ$ A.
+- $\mathbf{I}_a = 20\angle 0^\circ$, $\mathbf{I}_b = 10\angle{-120^\circ}$, $\mathbf{I}_c = 15\angle 83.13^\circ$ A.
 
 $$
 \mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c = 17.91\angle 20.36^\circ\,\text{A}
@@ -897,6 +1149,24 @@ La suma no es cero: 17.91 amperes vuelven al tablero por el neutro, del mismo or
 Por eso el neutro de baja tensión no puede tratarse como un conductor auxiliar de menor sección.
 La potencia total es la suma de las tres: 9240 watts y 1980 vars.
 Hasta aquí, nada grave: cada carga funciona con su tensión nominal.
+:::
+
+## Ejemplo resuelto 6: el circuito y el corte del neutro
+
+![](img/cap12/esquema-cuatro-hilos.png){fig-alt="Esquema propio de la carga de cuatro hilos: a la izquierda, tres fuentes con el − en el neutro n del tablero y el + en a, b y c, de 220∠0°, 220∠−120° y 220∠120° V; las líneas, con Ia, Ib e Ic hacia la derecha, llegan a las cargas A, B y C, que terminan en el neutro común N: en la fase a un resistor de 11 Ω (4.4 kW), en la b uno de 22 Ω (2.2 kW) y en la c un resistor de 11.73 Ω en serie con una bobina de j8.80 Ω (3.3 kVA con fp 0.8); un conductor inferior, el neutro, vuelve de N a n con la corriente Ia + Ib + Ic y tiene un interruptor abierto rotulado «corte», que representa la segunda parte del ejemplo (datos supuestos)." style="max-height: 60vh"}
+
+- Neutro cerrado: cada carga tiene 220 V; abierto: $N$ se corre respecto de $n$.
+
+::: {.ref}
+Aplica la sección 12.8, ecuaciones (12.59) y (12.60); ejemplo propio, esquema propio.
+:::
+
+::: {.notes}
+El esquema muestra el tablero de 220/380 voltios como tres fuentes en estrella con el neutro n, y las tres cargas monofásicas, cada una entre su fase y el neutro N de la carga.
+La fase a tiene 11 ohms, la b 22 ohms y la c 11.73 ohms en serie con una reactancia de 8.80 ohms: son las impedancias que toman 4.4 kilowatts, 2.2 kilowatts y 3.3 kilovoltamperes con 220 voltios.
+El conductor de abajo es el neutro, por el que vuelve la suma de las tres corrientes.
+El interruptor rotulado corte representa la segunda parte del ejemplo: con él cerrado, n y N son el mismo nodo; abierto, el sistema queda de tres conductores y N se corre.
+Son datos supuestos.
 :::
 
 ## Ejemplo resuelto 6: el neutro cortado
@@ -1037,7 +1307,7 @@ $$
 $$
 
 - La fuente es de secuencia positiva pura: sólo $\mathbf{I}_1$ lleva potencia.
-- Neutro cortado: $\mathbf{I}_0 = 0$, $\mathbf{I}_1 = 14.474\angle -13.65^\circ$, $\mathbf{I}_2 = 1.531\angle -136.11^\circ$ A.
+- Neutro cortado: $\mathbf{I}_0 = 0$, $\mathbf{I}_1 = 14.474\angle{-13.65^\circ}$, $\mathbf{I}_2 = 1.531\angle{-136.11^\circ}$ A.
 - En las cargas: $\mathbf{V}_1 = 220\angle 0^\circ$, $\mathbf{V}_2 = 0$, $\mathbf{V}_0 = -\mathbf{V}_{Nn}$.
 - El corrimiento es secuencia cero pura: no aparece entre líneas.
 
@@ -1062,6 +1332,32 @@ Un circuito trifásico se simula como cualquier circuito de ca de una sola frecu
 Lo hacemos en ngspice con el ejemplo 12.11 del libro, y vemos dos trampas de las netlists trifásicas.
 :::
 
+## Ejemplo resuelto 8 (ejemplo 12.11 del libro): el circuito
+
+:::: {.columns}
+::: {.column width="64%"}
+![](img/cap12/fig-12-27.png){fig-alt="Figura 12.27 del ejemplo 12.11: tres fuentes de 100∠0°, 100∠−120° y 100∠120° V con el − en el neutro n y el + hacia los terminales a, b y c; cada línea tiene un resistor de 1 Ω hasta A, B y C; la delta está dibujada en escalera: 100 Ω en serie con 0.2 H de A a B, lo mismo de B a C, y la tercera rama, 100 Ω en serie con 0.2 H, une A con C por la derecha."}
+:::
+::: {.column width="36%"}
+- Y-Δ balanceado, 60 Hz.
+- Líneas de 1 Ω; delta de 100 Ω y 0.2 H.
+- Se piden $\mathbf{I}_{aA}$, $\mathbf{V}_{AB}$ e $\mathbf{I}_{AC}$.
+:::
+::::
+
+::: {.ref}
+Sección 12.9, ejemplo 12.11, figura 12.27, p. 529.
+:::
+
+::: {.notes}
+El ejemplo 12.11 del libro simula en PSpice un sistema estrella-delta balanceado a 60 hertz.
+Las fuentes son de 100 voltios a 0, menos 120 y 120 grados, con el negativo en el neutro.
+Cada línea tiene un resistor de 1 ohm, y cada rama de la delta, 100 ohms en serie con 0.2 henrys, que a 60 hertz son 75.40 ohms de reactancia.
+La delta está dibujada en escalera: la rama de A a C va por la derecha, sin cruzar la línea b.
+Se piden la corriente de la línea a, la tensión entre A y B y la corriente de la rama que va de A a C.
+Como el sistema está balanceado, también se puede resolver a mano por fase, y lo usamos para verificar la simulación.
+:::
+
 ## Ejemplo resuelto 8 (ejemplo 12.11 del libro): ngspice
 
 :::: {.columns}
@@ -1084,9 +1380,9 @@ LAC m3 xc 0.2
 ```
 :::
 ::: {.column width="42%"}
-- $-$`i(va)`: $\mathbf{I}_{aA} = 2.350\angle -36.20^\circ$ A.
+- $-$`i(va)`: $\mathbf{I}_{aA} = 2.350\angle{-36.20^\circ}$ A.
 - `v(xa,xb)`: $\mathbf{V}_{AB} = 169.94\angle 30.81^\circ$ V.
-- `i(lac)`: $\mathbf{I}_{AC} = 1.357\angle -66.20^\circ$ A.
+- `i(lac)`: $\mathbf{I}_{AC} = 1.357\angle{-66.20^\circ}$ A.
 - Nodos `xa`, `xb`, `xc`: para SPICE, `A` y `a` son el mismo nodo.
 :::
 ::::
@@ -1100,6 +1396,31 @@ Fuentes de 100 voltios en estrella, líneas de 1 ohm y una delta de 100 ohms en 
 La corriente de una fuente se mide entrando por su borne positivo; por eso la de línea es menos i de V a.
 Los resultados coinciden con el libro y con el cálculo por fase, 2.350 amperes con menos 36.20 grados.
 Una fuente en delta necesita 1 microohm en serie con cada fuente y tres resistencias de 1 megaohm a tierra.
+Por fase, la delta de 100 más j 75.40 ohms vale un tercio en estrella; sumada a la línea da 34.33 más j 25.13 ohms, y 100 voltios divididos por esa impedancia confirman la corriente de línea.
+:::
+
+## Ejemplo 12.12 del libro: Δ-Δ desbalanceado en ngspice
+
+:::: {.columns}
+::: {.column width="62%"}
+![](img/cap12/fig-12-30.png){fig-alt="Figura 12.30 del ejemplo 12.12: una fuente en delta dibujada en escalera, con 208∠10° V entre a y b (+ arriba), 208∠−110° V entre b y c (+ arriba) y 208∠130° V por la izquierda entre c y a (+ abajo); cada línea tiene 2 Ω en serie con j5 Ω hasta A, B y C; la carga es una delta desbalanceada con 50 Ω de A a B, j30 Ω de B a C y un capacitor de −j40 Ω que une A con C por la derecha."}
+:::
+::: {.column width="38%"}
+- $\mathbf{I}_{bB} = 9.106\angle 168.48^\circ$ A.
+- $\mathbf{I}_{BC} = 5.500\angle 172.47^\circ$ A.
+- $\mathbf{I}_{ab} = 5.959\angle{-177.18^\circ}$ A.
+- $\mathbf{I}_{ab}$ depende de las impedancias internas.
+:::
+::::
+
+::: {.ref}
+Sección 12.9, ejemplo 12.12, figura 12.30, pp. 530–534.
+:::
+
+::: {.notes}
+La fuente en delta lleva 1 microohm en serie con cada fuente y tres resistencias de 1 megaohm a tierra; con eso, ngspice da las corrientes del libro.
+Las de línea y de carga no dependen de cómo se reparta la corriente dentro de la fuente, pero la de la fuente sí: con fuentes ideales cualquier corriente que circule por el lazo cumple la ley de tensiones.
+Con impedancias internas iguales, la corriente de la fuente ab es un tercio de I b B menos I a A.
 Errata del libro: ejemplo 12.12, p. 532, dice I_ab = 5.595∠−177.2° A; debe decir 5.959∠−177.2° A, porque es el valor de la salida de PSpice impresa arriba (IM = 5.959) y el que confirma la comprobación por mallas de la p. 534 (5.958 A); además, en la p. 533 el texto anuncia I_bB cuando calcula I_ab.
 :::
 
@@ -1173,6 +1494,82 @@ Con carga resistiva las lecturas son iguales; si el factor de potencia es menor 
 Errata del libro: (12.68), p. 537, dice P₁ − P₂ = V_L I_L[cos(θ + 30°) + cos(θ − 30°)] = V_L I_L 2 sen 30° sen θ; debe decir cos(θ + 30°) − cos(θ − 30°) y −V_L I_L 2 sen 30° sen θ, porque se resta P₂ y sólo así se llega a P₂ − P₁ = V_L I_L sen θ; además, «V₁I_L» debe ser V_L I_L.
 :::
 
+## Ejemplo 12.13 del libro: tres wattímetros con neutro
+
+:::: {.columns}
+::: {.column width="60%"}
+![](img/cap12/fig-12-36.png){fig-alt="Figura 12.36 del ejemplo 12.13: la carga del ejemplo 12.9 (15 Ω de A a N; 10 Ω en serie con j5 Ω de N a B; 6 Ω en serie con −j8 Ω de N a C) alimentada por cuatro terminales con Ia, In, Ib e Ic; el wattímetro W1 está en la línea a, W2 en la b y W3 en la c, y las bobinas de tensión de los tres van al conductor de neutro, de modo que miden VAN, VBN y VCN."}
+:::
+::: {.column width="40%"}
+- Carga del ejemplo 12.9, común en el neutro.
+- $P_1 = 666.7$ W, $P_2 = 800$ W, $P_3 = 600$ W.
+- $P_T = 2066.7$ W, la potencia de los tres resistores.
+:::
+::::
+
+::: {.ref}
+Sección 12.10.1, ejemplo 12.13, figura 12.36, pp. 537–538.
+:::
+
+::: {.notes}
+El ejemplo 12.13 del libro mide con tres wattímetros la carga desbalanceada del ejemplo 12.9, que tiene neutro.
+Cada wattímetro lleva la corriente de una línea y su bobina de tensión va de esa línea al neutro, así que lee la parte real de la tensión de fase por la corriente conjugada.
+W1 lee 666.7 watts, W2 100 por 8.944 por el coseno de 26.57 grados, 800 watts, y W3 100 por 10 por el coseno de 53.13 grados, 600 watts.
+La suma, 2066.7 watts, es la potencia de los tres resistores, que se comprueba con la corriente al cuadrado por la resistencia de cada fase.
+Con neutro, éste es el método correcto; dos wattímetros fallarían.
+:::
+
+## Ejemplo 12.14 del libro: de las lecturas a la carga
+
+- Carga en delta, 220 V de línea: $P_1 = 1560$ W, $P_2 = 2100$ W.
+
+$$
+P_T = 3660\,\text{W},
+\qquad
+Q_T = \sqrt3(2100 - 1560) = 935.3\,\text{var}
+$$
+
+- $\theta = \tan^{-1}(935.3/3660) = 14.34^\circ$: fp 0.969 atrasado.
+- Por fase: 1220 W, 311.8 var; $I_p = 5.724$ A, $\mathbf{Z}_p = 38.44\angle 14.34^\circ\,\Omega$.
+
+::: {.ref}
+Sección 12.10.1, ejemplo 12.14, pp. 538–539.
+:::
+
+::: {.notes}
+El ejemplo 12.14 del libro no tiene circuito: da las dos lecturas de un montaje de dos wattímetros sobre una carga balanceada en delta, con 220 voltios de línea, y pide reconstruir la carga.
+La suma de las lecturas es la potencia activa total, 3660 watts, 1220 por fase.
+La diferencia por raíz de tres es la reactiva total, 935.3 vars; el cociente da un ángulo de 14.34 grados y un factor de potencia de 0.969, atrasado porque P 2 es mayor que P 1.
+En la delta cada rama tiene la tensión de línea, y su corriente es 1220 sobre 220 por 0.969, 5.724 amperes; la impedancia de fase es 38.44 ohms.
+Errata del libro: ejemplo 12.14, p. 538, da las lecturas como «P₁ = 1 560 Ω y P₂ = 2 100 Ω»; debe decir 1 560 W y 2 100 W, porque un wattímetro mide potencia; en la p. 539 el inciso de la impedancia se rotula c) por segunda vez y debe ser d), y el problema 12.70 repite el defecto de unidades («P₁ = 1200 Ω»).
+:::
+
+## Ejemplo 12.15 del libro: las dos lecturas de una estrella
+
+:::: {.columns}
+::: {.column width="55%"}
+![](img/cap12/fig-12-35.png){fig-alt="Carga en estrella balanceada de tres impedancias ZY alimentada por las líneas a, b y c; el wattímetro W1 lleva la corriente Ia de la línea a y su bobina de tensión mide Vab; el W2 lleva la corriente Ic de la línea c y su bobina de tensión mide Vcb; la línea b, con la corriente Ib, es la común."}
+:::
+::: {.column width="45%"}
+- $\mathbf{Z}_Y = 8 + j6 = 10\angle 36.87^\circ\,\Omega$, 208 V: $I_L = 12.01$ A.
+- $P_1 = 208(12.01)\cos 66.87^\circ = 981.2$ W.
+- $P_2 = 208(12.01)\cos 6.87^\circ = 2479.9$ W.
+- $P_T = 3461.1$ W, $Q_T = 2595.8$ var.
+:::
+::::
+
+::: {.ref}
+Sección 12.10.1, ejemplo 12.15, figura 12.35, p. 540.
+:::
+
+::: {.notes}
+El ejemplo 12.15 del libro usa la disposición de la figura 12.35 con una estrella de 8 más j 6 ohms por fase y 208 voltios de línea.
+La tensión de fase es 120.09 voltios y la corriente de línea, 12.01 amperes; el ángulo de la impedancia es 36.87 grados.
+W1 ve theta más 30 grados entre su tensión y su corriente, 66.87, y lee 981.2 watts; W2 ve theta menos 30, 6.87 grados, y lee 2479.9 watts.
+La suma, 3461.1 watts, y la diferencia por raíz de tres, 2595.8 vars, coinciden con tres veces la corriente al cuadrado por 8 y por 6 ohms.
+El libro redondea la corriente a 12 amperes y obtiene 980.48 y 2478.1 watts.
+:::
+
 ## Ejemplo resuelto 9 (original): dos wattímetros en la planta
 
 - Planta sin banco: $V_LI_L = 115.47$ kVA, $\theta = 41.41^\circ$.
@@ -1197,7 +1594,25 @@ Sin el banco, la tensión de línea por la corriente de línea es 115.47 kilovol
 La suma es 150 kilowatts; la diferencia por raíz de tres, 132.29 kilovars, y el factor de potencia, 0.75.
 Con el banco, las lecturas se acercan: la suma no cambia, porque el banco no consume activa, y la reactiva baja a 49.30.
 Un motor en vacío de 12 kilowatts con factor de potencia 0.3, también con datos supuestos, da una lectura negativa, que no es un error.
-Errata del libro: ejemplo 12.14, p. 538, da las lecturas como «P₁ = 1 560 Ω y P₂ = 2 100 Ω»; debe decir 1 560 W y 2 100 W, porque un wattímetro mide potencia; en la p. 539 el inciso de la impedancia se rotula c) por segunda vez y debe ser d), y el problema 12.70 repite el defecto de unidades («P₁ = 1200 Ω»).
+:::
+
+## Ejemplo resuelto 9: el circuito de medición
+
+![](img/cap12/esquema-dos-wattimetros.png){fig-alt="Esquema propio de los dos wattímetros: a la izquierda, tres fuentes de 220∠0°, 220∠−120° y 220∠120° V con el − en el neutro n y el + en a, b y c; el wattímetro W1, un círculo con la letra W, está en serie con la línea a y el W2 con la línea c, cada uno con la marca ± en la entrada de su bobina de corriente; sus bobinas de tensión salen del instrumento, con la marca ± de ese lado, y llegan juntas a la línea b, que no tiene instrumento; las líneas, con Ia, Ib e Ic, alimentan la carga de cuatro hilos de la sección 12.8 (11 Ω en la fase a, 22 Ω en la b, 11.73 Ω en serie con j8.80 Ω en la c, unidas en N); un neutro a trazos une N con n, presente sólo en el caso de cuatro hilos. La planta se mide con la misma disposición, sin neutro." style="max-height: 60vh"}
+
+- W1 en la línea $a$, W2 en la $c$; las bobinas de tensión, a la línea $b$.
+
+::: {.ref}
+Aplica la sección 12.10.1, figura 12.34; ejemplo propio, esquema propio.
+:::
+
+::: {.notes}
+Éste es el montaje de dos wattímetros de la figura 12.34, dibujado con la carga de cuatro hilos del ejemplo 6.
+Cada wattímetro es un círculo con la letra W en serie con su línea: por él pasa la corriente de la línea a o de la c.
+Su bobina de tensión sale del instrumento y va a la línea b, la común; las marcas más o menos indican los terminales que deben quedar del mismo lado.
+El neutro está dibujado a trazos porque sólo existe en la carga de cuatro hilos; la planta del ejemplo 4 se mide con la misma disposición, sin neutro.
+Con el neutro, parte de la corriente vuelve por un camino que los wattímetros no ven, y la suma de las dos lecturas deja de ser la potencia: es lo que muestra la diapositiva siguiente.
+Son datos supuestos.
 :::
 
 ## Ejemplo resuelto 9: con neutro, dos no alcanzan
@@ -1314,3 +1729,137 @@ Los más cercanos a los ejemplos propios son el 12.36 y el 12.82, una línea con
 Errata del libro: pregunta de repaso 12.1, p. 543, dice V_AN = 220∠−100° V y V_BN = 220∠−140° V; debe decir V_BN = 220∠140° V (= −220°), porque con −140° las dos tensiones están a 40° y no forman parte de un conjunto balanceado; con 140°, V_AN adelanta 120° a V_BN y vale la respuesta abc de la p. 544.
 Este capítulo todavía no tiene página de ejercicios resueltos; los ejemplos están desarrollados en los [apuntes](../apuntes/cap12-circuitos-trifasicos/).
 :::
+
+<!-- practicar:inicio -->
+
+## Para practicar: las figuras (1 de 5)
+
+::: {style="text-align: center"}
+[[12.11]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 12.44 del libro, del problema 12.11.](img/cap12/fig-12-44.png){width="268" style="max-height: none; margin: 0"}](../respuestas/cap12-circuitos-trifasicos/#p12-11){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[12.13]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 12.46 del libro, del problema 12.13.](img/cap12/fig-12-46.png){width="367" style="max-height: none; margin: 0"}](../respuestas/cap12-circuitos-trifasicos/#p12-13){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+
+[Sin figura: [12.1](../respuestas/cap12-circuitos-trifasicos/#p12-1), [12.5](../respuestas/cap12-circuitos-trifasicos/#p12-5), [12.8](../respuestas/cap12-circuitos-trifasicos/#p12-8) y [12.9](../respuestas/cap12-circuitos-trifasicos/#p12-9).]{style="font-size: 0.8em"}
+:::
+
+::: {.ref}
+Problemas 12.1 a 12.13, pp. 544–545.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «12.2 y 12.3 Tensiones balanceadas, Y-Y» y «12.4 Conexión estrella-delta balanceada».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+12.1: tensiones de fase desde una tensión de línea, en las dos secuencias.
+12.5: tensiones línea-línea en el tiempo a partir de las de fase.
+12.8: corrientes de línea y tensiones de la carga con impedancia de línea.
+12.9: corrientes de un sistema Y-Y de cuatro conductores y neutro nulo.
+12.11: tensión y corriente de línea de un sistema Y-Δ balanceado.
+12.13: corriente de línea y potencia de un Y-Δ con equivalente por fase.
+Los problemas de la línea «Sin figura» no citan una figura propia; también enlazan con su respuesta.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+## Para practicar: las figuras (2 de 5)
+
+::: {style="text-align: center"}
+[[12.19]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 12.50 del libro, del problema 12.19.](img/cap12/fig-12-50.png){width="404" style="max-height: none; margin: 0"}](../respuestas/cap12-circuitos-trifasicos/#p12-19){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[12.25]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 12.54 del libro, del problema 12.25.](img/cap12/fig-12-54.png){width="405" style="max-height: none; margin: 0"}](../respuestas/cap12-circuitos-trifasicos/#p12-25){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+
+[Sin figura: [12.16](../respuestas/cap12-circuitos-trifasicos/#p12-16), [12.24](../respuestas/cap12-circuitos-trifasicos/#p12-24), [12.27](../respuestas/cap12-circuitos-trifasicos/#p12-27), [12.29](../respuestas/cap12-circuitos-trifasicos/#p12-29) y [12.31](../respuestas/cap12-circuitos-trifasicos/#p12-31).]{style="font-size: 0.8em"}
+:::
+
+::: {.ref}
+Problemas 12.16 a 12.31, pp. 546–548.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «12.4 Conexión estrella-delta balanceada», «12.5 y 12.6 Fuente en delta» y «12.7 Potencia en un sistema balanceado».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+12.16: corrientes de línea desde una corriente de fase de la delta.
+12.19: corrientes de fase y de línea en un circuito Δ-Δ.
+12.24: fuente en delta con carga en delta e impedancia de línea.
+12.25: corrientes de línea con la estrella equivalente de una fuente en delta.
+12.27: tensión de línea en una carga en Y con fuente en Δ.
+12.29: potencia compleja de una carga en delta, sin la de la línea.
+12.31: impedancia por fase, corriente y capacitor de corrección en delta.
+Los problemas de la línea «Sin figura» no citan una figura propia; también enlazan con su respuesta.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+## Para practicar: las figuras (3 de 5)
+
+::: {style="text-align: center"}
+[[12.51]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 12.60 del libro, del problema 12.51.](img/cap12/fig-12-60.png){width="438" style="max-height: none; margin: 0"}](../respuestas/cap12-circuitos-trifasicos/#p12-51){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[12.58]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 12.43 del libro, del problema 12.58.](img/cap12/fig-12-43.png){width="406" style="max-height: none; margin: 0"}](../respuestas/cap12-circuitos-trifasicos/#p12-58){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+
+[Sin figura: [12.36](../respuestas/cap12-circuitos-trifasicos/#p12-36), [12.45](../respuestas/cap12-circuitos-trifasicos/#p12-45), [12.47](../respuestas/cap12-circuitos-trifasicos/#p12-47), [12.52](../respuestas/cap12-circuitos-trifasicos/#p12-52) y [12.54](../respuestas/cap12-circuitos-trifasicos/#p12-54).]{style="font-size: 0.8em"}
+:::
+
+::: {.ref}
+Problemas 12.36 a 12.58, pp. 548–550.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «12.7 Potencia en un sistema balanceado», «12.8 Sistemas trifásicos desbalanceados» y «12.9 PSpice para circuitos trifásicos».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+12.36: potencia de la fuente y pérdidas de una línea de transmisión.
+12.45: corriente de línea y tensión del generador para una carga dada.
+12.47: potencia total y factor de potencia de tres cargas en paralelo.
+12.51: carga Δ desbalanceada: corrientes de fase y LCK en los vértices.
+12.52: corrientes de una estrella desbalanceada y la corriente del neutro.
+12.54: corrientes y potencia de una carga en Y desbalanceada sin neutro.
+12.58: el circuito del problema 12.10 simulado en ngspice (el libro pide PSpice).
+Los problemas de la línea «Sin figura» no citan una figura propia; también enlazan con su respuesta.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+## Para practicar: las figuras (4 de 5)
+
+::: {style="text-align: center"}
+[[12.61]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 12.67 del libro, del problema 12.61.](img/cap12/fig-12-67.png){width="401" style="max-height: none; margin: 0"}](../respuestas/cap12-circuitos-trifasicos/#p12-61){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[12.63]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 12.69 del libro, del problema 12.63.](img/cap12/fig-12-69.png){width="387" style="max-height: none; margin: 0"}](../respuestas/cap12-circuitos-trifasicos/#p12-63){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[12.66]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 12.71 del libro, del problema 12.66.](img/cap12/fig-12-71.png){width="280" style="max-height: none; margin: 0"}](../respuestas/cap12-circuitos-trifasicos/#p12-66){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+
+[Sin figura: [12.68](../respuestas/cap12-circuitos-trifasicos/#p12-68).]{style="font-size: 0.8em"}
+:::
+
+::: {.ref}
+Problemas 12.61 a 12.68, p. 551.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «12.9 PSpice para circuitos trifásicos» y «12.10 Aplicaciones».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+12.61: corriente de línea y tensión de fase con un equivalente por fase.
+12.63: sistema trifásico desbalanceado resuelto por nodos y simulado en ngspice.
+12.66: lecturas de tres wattímetros en una carga resistiva en estrella.
+12.68: potencia aparente, fp y valores de fase de un alternador en Y.
+Los problemas de la línea «Sin figura» no citan una figura propia; también enlazan con su respuesta.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+## Para practicar: las figuras (5 de 5)
+
+::: {style="text-align: center"}
+[[12.71]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 12.73 del libro, del problema 12.71.](img/cap12/fig-12-73.png){width="244" style="max-height: none; margin: 0"}](../respuestas/cap12-circuitos-trifasicos/#p12-71){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[12.86]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 12.77 del libro, del problema 12.86.](img/cap12/fig-12-77.png){width="294" style="max-height: none; margin: 0"}](../respuestas/cap12-circuitos-trifasicos/#p12-86){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+
+[Sin figura: [12.75](../respuestas/cap12-circuitos-trifasicos/#p12-75), [12.79](../respuestas/cap12-circuitos-trifasicos/#p12-79) y [12.82](../respuestas/cap12-circuitos-trifasicos/#p12-82).]{style="font-size: 0.8em"}
+:::
+
+::: {.ref}
+Problemas 12.71 a 12.86, pp. 552–554.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «12.10 Aplicaciones» y «mayor extensión».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+12.71: método de los dos wattímetros en una carga desbalanceada.
+12.75: corriente por el cuerpo humano con una batería y con la red.
+12.79: motor de inducción como carga en Y con impedancia de línea.
+12.82: tensión de la fuente que alimenta dos cargas por una línea.
+12.86: corrientes de un sistema monofásico de tres conductores.
+Los problemas de la línea «Sin figura» no citan una figura propia; también enlazan con su respuesta.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+<!-- practicar:fin -->

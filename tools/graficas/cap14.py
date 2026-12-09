@@ -1,4 +1,10 @@
-"""Gráficas del capítulo 14 a partir de los valores de los apuntes.
+"""Gráficas y esquemas propios del capítulo 14.
+
+Gráficas (matplotlib, a partir de los valores de los apuntes): diagramas de Bode, resonancia en serie, pasabanda
+activo, filtro sintonizado y barridos de frecuencia de la red de tres barras.
+Esquemas (schemdraw, estilo común de esquemas.py): los ejemplos 14.11, 14.12 y 14.18 del libro, que no tienen figura
+propia, y los circuitos de los ejemplos originales (filtro antialiasing, banco y filtro en la barra 2, filtro
+escalado).
 
 Uso: uv run --frozen --group graficas python -X utf8 -I tools/graficas/cap14.py slides/img/cap14 docs/apuntes/img/cap14
 """
@@ -12,6 +18,11 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+
+# python -I no agrega la carpeta del script a sys.path; el estilo común de los esquemas vive junto a este archivo.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import esquemas  # noqa: E402
+from esquemas import NOTA, elm, nodo, secundario  # noqa: E402
 
 AZUL = '#257de0'
 NARANJA = '#f47230'
@@ -436,8 +447,212 @@ def bode_antialiasing(destinos):
     guardar(fig, destinos, 'grafica-bode-antialiasing.png')
 
 
+def fuente_tension(alto, rotulo):
+    """Fuente de tensión vertical en x = 0, de 0 a alto, con el + arriba y el rótulo a la izquierda."""
+    elm.Line().up().at((0, 0)).length((alto - 3) / 2)
+    elm.SourceV().up().label(rotulo, loc='top', ofst=0.3)
+    elm.Line().up().toy(alto)
+
+
+def salida(x, alto, rotulo='$v_o$'):
+    """Bornes de salida en x, con la tensión rotulada entre ellos (+ arriba, − abajo)."""
+    elm.Dot(open=True).at((x, alto))
+    elm.Dot(open=True).at((x, 0))
+    elm.Gap().down().at((x, alto)).toy(0).label(('+', rotulo, '−'), loc='bot', color=esquemas.AZUL)
+
+
+def esquema_antialiasing(destinos):
+    """Ejemplo original de la sección 14.4: el Butterworth de segundo orden como RLC en serie, salida en C."""
+    xc, xs, alto = 9.9, 11.9, 6
+    with esquemas.dibujo() as d:
+        fuente_tension(alto, '$v_i$')
+        elm.Line().right().length(0.5)
+        elm.Resistor().right().label('$R = 562.70$ Ω')
+        elm.Line().right().length(1.6)
+        elm.Inductor().right().label('$L = 158.31$ mH')
+        elm.Line().right().tox(xs)
+        elm.Line().down().at((xc, alto)).length(1.5)
+        elm.Capacitor().down().label('$C = 1$ µF', loc='top')
+        elm.Line().down().toy(0)
+        elm.Line().left().at((xs, 0)).tox(0)
+        elm.Dot().at((xc, alto))
+        elm.Dot().at((xc, 0))
+        salida(xs, alto)
+        secundario(xs / 2, -0.9, 'Butterworth de 2.º orden, $f_c$ = 400 Hz (datos supuestos)')
+    esquemas.guardar(d, destinos, 'esquema-antialiasing')
+
+
+def rama_vertical(x, alto, elementos, previo=1.0, largo=3):
+    """Una rama de la barra (y = alto) a tierra (y = 0) con elementos en serie [(clase, rótulo)], de arriba abajo.
+
+    largo es el de cada símbolo con sus terminales: 2 en lugar de 3 achica los esquemas de varias ramas altas, para
+    que entren en una diapositiva sin bajar la letra.
+    """
+    y = alto - previo
+    elm.Line().down().at((x, alto)).toy(y)
+    # Cada símbolo arranca en x: el extremo de algunos queda corrido una fracción y el siguiente saldría torcido.
+    for clase, rotulo in elementos:
+        y = clase().down().at((x, y)).length(largo).label(rotulo, loc='top').end[1]
+    elm.Line().down().at((x, y)).toy(0)
+
+
+def equivalente_barra_2(compensacion, fuente, nombre_comp, nota_comp):
+    """La barra 2 a la armónica h: la carga no lineal (fuente de corriente), la red, la carga y la compensación."""
+    xr, xq, xc = 0, 6, 12
+    ancho = 20 if len(compensacion) == 1 else 21.5
+    alto = 2 * max(2, len(compensacion)) + 1.5
+    elm.Line().right().at((0, alto)).tox(ancho)
+    elm.Line().right().at((0, 0)).tox(ancho)
+    nodo((xc, alto), '2')
+    elm.Ground().at((ancho / 2 + 1.5, 0))
+    # Carga no lineal: fuente de corriente que inyecta en la barra, a la izquierda.
+    elm.Line().up().at((xr, 0)).length((alto - 3) / 2)
+    elm.SourceI().up().label(fuente, loc='top', ofst=0.3)
+    elm.Line().up().toy(alto)
+    secundario(xr - 2.0, alto / 2 - 1.2, 'carga no lineal')
+    # La red vista desde la barra 2 (líneas, generador y red externa), la carga lineal y el banco o el filtro.
+    previo = (alto - 4) / 2
+    rama_vertical(xq, alto, [(elm.Resistor, '$R_{red}$'), (elm.Inductor, '$jhX_{red}$')], previo=previo, largo=2)
+    rama_vertical(xc, alto, [(elm.Resistor, '200 Ω'), (elm.Inductor, '$j60h$ Ω')], previo=previo, largo=2)
+    rama_vertical(ancho, alto, compensacion, previo=(alto - 2 * len(compensacion)) / 2, largo=2)
+    for x, texto in ((xq, 'red'), (xc, 'carga'), (ancho, nombre_comp)):
+        secundario(x + 1.6, alto / 2, texto)
+    for x in (xq, xc):
+        elm.Dot().at((x, alto))
+        elm.Dot().at((x, 0))
+    secundario(ancho / 2, -1.5, nota_comp)
+
+
+def esquema_banco_red(destinos):
+    """Ejemplo original de la sección 14.6: la barra 2 con el banco de 1 mS, a la armónica h."""
+    with esquemas.dibujo() as d:
+        equivalente_barra_2(
+            [(elm.Capacitor, '$-j1000/h$ Ω')],
+            '$\\mathbf{I}_h$',
+            'banco',
+            'a 50 Hz: $R_{red} + jX_{red}$ = 3.7406 + j18.6619 Ω (datos supuestos, por fase)',
+        )
+    esquemas.guardar(d, destinos, 'esquema-banco-red')
+
+
+def esquema_filtro_quinta(destinos):
+    """Ejemplo original de la sección 14.7: la barra 2 con el filtro sintonizado en 4.7 en lugar del banco."""
+    with esquemas.dibujo() as d:
+        equivalente_barra_2(
+            [(elm.Resistor, '5.5714 Ω'), (elm.Inductor, '$j47.416h$ Ω'), (elm.Capacitor, '$-j1047.416/h$ Ω')],
+            '$\\mathbf{I}_5$',
+            'filtro',
+            'filtro sintonizado en $h$ = 4.7 con $Q$ = 40 (datos supuestos, por fase)',
+        )
+    esquemas.guardar(d, destinos, 'esquema-filtro-quinta')
+
+
+def esquema_filtro_escalado(destinos):
+    """Ejemplo original de la sección 14.9: el filtro de quinta y sus tres versiones escaladas, una rama por caso."""
+    casos = [
+        ('132 kV, 50 Hz', '5.5714 Ω', '150.93 mH', '3.0390 µF'),
+        ('132 kV, 60 Hz', '5.5714 Ω', '125.77 mH', '2.5325 µF'),
+        ('13.2 kV, 50 Hz', '0.055714 Ω', '1.5093 mH', '303.90 µF'),
+        ('13.2 kV, 60 Hz', '0.055714 Ω', '1.2577 mH', '253.25 µF'),
+    ]
+    paso, alto = 7, 7.5
+    with esquemas.dibujo() as d:
+        for k, (titulo, resistencia, inductancia, capacidad) in enumerate(casos):
+            x = k * paso
+            elm.Dot(open=True).at((x, alto)).label(titulo, loc='top', **NOTA)
+            rama_vertical(
+                x,
+                alto,
+                [(elm.Resistor, resistencia), (elm.Inductor, inductancia), (elm.Capacitor, capacidad)],
+                previo=0.5,
+                largo=2,
+            )
+            elm.Ground().at((x, 0))
+        secundario(1.5 * paso, -1.6, 'todas: sintonía en $h$ = 4.7, $Q$ = 40 y 17.424 Mvar (datos supuestos)')
+    esquemas.guardar(d, destinos, 'esquema-filtro-escalado')
+
+
+def esquema_ejemplo_14_11(destinos):
+    """El ejemplo 14.11 del libro: rechazabanda RLC en serie para 200 Hz, salida en L y C (figura 14.37)."""
+    xc, xs, alto = 6, 9, 8
+    with esquemas.dibujo() as d:
+        fuente_tension(alto, '$v_i$')
+        elm.Line().right().length(1)
+        elm.Resistor().right().label('$R = 150$ Ω')
+        elm.Line().right().tox(xs)
+        rama_vertical(xc, alto, [(elm.Inductor, '$L = 0.2387$ H'), (elm.Capacitor, '$C = 2.653$ µF')], previo=0.5)
+        elm.Line().left().at((xs, 0)).tox(0)
+        elm.Dot().at((xc, alto))
+        elm.Dot().at((xc, 0))
+        salida(xs, alto)
+        secundario(xs / 2, -0.9, 'rechaza 200 Hz, $B$ = 100 Hz')
+    esquemas.guardar(d, destinos, 'esquema-ejemplo-14-11')
+
+
+def esquema_ejemplo_14_12(destinos):
+    """El ejemplo 14.12 del libro: pasabajas activo de ganancia 4 y corte en 500 Hz (figura 14.42)."""
+    with esquemas.dibujo() as d:
+        op = elm.Opamp(leads=True).right().at((6, 0)).anchor('in1')
+        entrada = (op.in1[0] - 0.6, op.in1[1])
+        elm.Line().left().at(op.in1).tox(entrada[0])
+        elm.Resistor().left().label('$R_i = 400$ Ω')
+        elm.Line().left().length(0.5)
+        elm.Dot(open=True).label('$v_i$', loc='left', color=esquemas.AZUL)
+        elm.Line().left().at(op.in2).length(0.5)
+        elm.Line().down().length(0.8)
+        elm.Ground()
+        sale = (op.out[0] + 0.6, op.out[1])
+        # Retroalimentación: Rf por arriba y Cf más arriba, en paralelo entre la entrada inversora y la salida.
+        elm.Line().up().at(entrada).length(2)
+        elm.Resistor().right().tox(sale[0]).label('$R_f = 1.6$ kΩ')
+        elm.Line().down().toy(sale[1])
+        elm.Line().up().at((entrada[0], entrada[1] + 2)).length(2.2)
+        elm.Capacitor().right().tox(sale[0]).label('$C_f = 0.2$ µF')
+        elm.Line().down().length(2.2)
+        elm.Dot().at((entrada[0], entrada[1] + 2))
+        elm.Dot().at((sale[0], entrada[1] + 2))
+        elm.Dot().at(entrada)
+        elm.Line().right().at(op.out).tox(sale[0] + 1.2)
+        elm.Dot(open=True).label('$v_o$', loc='right', color=esquemas.AZUL)
+        elm.Dot().at(sale)
+        secundario(op.center[0], op.in2[1] - 2.4, 'ganancia de cd −4, corte en 497 Hz')
+    esquemas.guardar(d, destinos, 'esquema-ejemplo-14-12')
+
+
+def esquema_ejemplo_14_18(destinos):
+    """El ejemplo 14.18 del libro: pasabanda RLC en serie BP2, de 697 a 852 Hz, salida en R (figura 14.35)."""
+    xs, alto = 12, 6
+    with esquemas.dibujo() as d:
+        fuente_tension(alto, '$v_i$')
+        elm.Line().right().length(0.5)
+        elm.Inductor().right().label('$L = 0.616$ H')
+        elm.Line().right().length(1.6)
+        elm.Capacitor().right().label('$C = 69.36$ nF')
+        elm.Line().right().tox(xs)
+        rama_vertical(xs - 2, alto, [(elm.Resistor, '$R = 600$ Ω')], previo=1.5)
+        elm.Line().left().at((xs, 0)).tox(0)
+        elm.Dot().at((xs - 2, alto))
+        elm.Dot().at((xs - 2, 0))
+        salida(xs, alto)
+        secundario(xs / 2, -0.9, 'BP2: centro en 770 Hz, de 697 a 852 Hz')
+    esquemas.guardar(d, destinos, 'esquema-ejemplo-14-18')
+
+
+def esquemas_propios(destinos):
+    """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
+    with matplotlib.rc_context():
+        matplotlib.rcdefaults()
+        esquema_antialiasing(destinos)
+        esquema_banco_red(destinos)
+        esquema_filtro_quinta(destinos)
+        esquema_filtro_escalado(destinos)
+        esquema_ejemplo_14_11(destinos)
+        esquema_ejemplo_14_12(destinos)
+        esquema_ejemplo_14_18(destinos)
+
+
 def main():
-    """Dibuja las gráficas en cada carpeta de salida."""
+    """Dibuja las gráficas y los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:
         carpeta.mkdir(parents=True, exist_ok=True)
@@ -448,6 +663,7 @@ def main():
     resonancia_banco_red(destinos)
     barrido_banco_filtro(destinos)
     bode_antialiasing(destinos)
+    esquemas_propios(destinos)
 
 
 if __name__ == '__main__':

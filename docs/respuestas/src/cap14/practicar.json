@@ -1,0 +1,122 @@
+{
+ "14.1": {
+  "pagina": 665,
+  "tema": "función de transferencia de un circuito RC en términos de ω0"
+ },
+ "14.3": {
+  "pagina": 665,
+  "tema": "H(s) de una red con capacitores por análisis nodal en s"
+ },
+ "14.6": {
+  "pagina": 665,
+  "tema": "transferencia de corriente Io/Is por análisis nodal en s"
+ },
+ "14.7": {
+  "pagina": 665,
+  "tema": "pasar de decibeles a magnitud de la ganancia"
+ },
+ "14.10": {
+  "pagina": 666,
+  "tema": "Bode de magnitud y fase con un polo en el origen"
+ },
+ "14.12": {
+  "pagina": 666,
+  "tema": "Bode de una función con un cero, un polo real y un polo en el origen"
+ },
+ "14.16": {
+  "pagina": 666,
+  "tema": "Bode con un polo cuadrático poco amortiguado"
+ },
+ "14.22": {
+  "pagina": 666,
+  "tema": "deducir H(ω) a partir de un diagrama de Bode de magnitud"
+ },
+ "14.25": {
+  "pagina": 667,
+  "tema": "impedancia de un RLC en serie alrededor de la resonancia"
+ },
+ "14.26": {
+  "pagina": 667,
+  "tema": "ω0, Q y ancho de banda de una bobina real en serie"
+ },
+ "14.28": {
+  "pagina": 667,
+  "tema": "diseño de un RLC en serie con ω0 y ancho de banda dados"
+ },
+ "14.32": {
+  "pagina": 667,
+  "tema": "frecuencia de resonancia, Q y ancho de banda de un RLC en paralelo"
+ },
+ "14.35": {
+  "pagina": 667,
+  "tema": "resonancia y ancho de banda de un RLC en paralelo de Q alto"
+ },
+ "14.39": {
+  "pagina": 667,
+  "tema": "resonancia de un circuito tanque con bobina de resistencia en serie"
+ },
+ "14.40": {
+  "pagina": 667,
+  "tema": "diseño de un resonante en paralelo desde sus frecuencias de media potencia"
+ },
+ "14.47": {
+  "pagina": 668,
+  "tema": "un circuito LR en serie como filtro pasabajas y su frecuencia de esquina"
+ },
+ "14.53": {
+  "pagina": 669,
+  "tema": "diseño de un pasabanda RLC en serie con dos frecuencias de corte"
+ },
+ "14.55": {
+  "pagina": 669,
+  "tema": "banda de paso y factor de calidad de un pasabanda RLC en serie"
+ },
+ "14.58": {
+  "pagina": 669,
+  "tema": "frecuencia central y de media potencia de un rechazabanda RLC"
+ },
+ "14.60": {
+  "pagina": 669,
+  "tema": "función de transferencia de un pasaaltas con ganancia y corte dados"
+ },
+ "14.63": {
+  "pagina": 669,
+  "tema": "diseño de un pasaaltas activo de primer orden con amplificador inversor"
+ },
+ "14.67": {
+  "pagina": 670,
+  "tema": "diseño de un pasabajas activo con ganancia y esquina dadas"
+ },
+ "14.75": {
+  "pagina": 671,
+  "tema": "escalamiento en magnitud y en frecuencia de un circuito RLC"
+ },
+ "14.84": {
+  "pagina": 671,
+  "tema": "respuesta en frecuencia de un pasaaltas, con barrido de ca en ngspice"
+ },
+ "14.90": {
+  "pagina": 672,
+  "tema": "respuesta en frecuencia del circuito de la figura 14.40, simulada en ngspice"
+ },
+ "14.93": {
+  "pagina": 672,
+  "tema": "un desfasador de módulo unitario y fase variable con la frecuencia"
+ },
+ "14.95": {
+  "pagina": 672,
+  "tema": "rango de sintonía y Q de un circuito de antena en serie"
+ },
+ "14.98": {
+  "pagina": 673,
+  "tema": "frecuencia de resonancia a partir de Q y de las frecuencias de media potencia"
+ },
+ "14.99": {
+  "pagina": 673,
+  "tema": "resonancia y ancho de banda desde reactancias medidas a 2 MHz"
+ },
+ "14.100": {
+  "pagina": 673,
+  "tema": "resistencia de un pasabajas RC para una esquina de 20 kHz"
+ }
+}

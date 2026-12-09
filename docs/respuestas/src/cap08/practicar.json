@@ -1,0 +1,118 @@
+{
+ "8.1": {
+  "pagina": 358,
+  "tema": "valores iniciales, derivadas y valores finales al abrir un interruptor"
+ },
+ "8.3": {
+  "pagina": 359,
+  "tema": "valores en 0+ con LCK y continuidad de vC e iL"
+ },
+ "8.5": {
+  "pagina": 359,
+  "tema": "derivadas iniciales a partir de corrientes y tensiones en 0+"
+ },
+ "8.7": {
+  "pagina": 359,
+  "tema": "tipo de amortiguamiento de un RLC en serie comparando α y ω0"
+ },
+ "8.10": {
+  "pagina": 359,
+  "tema": "resolver la ecuación diferencial de una red RLC con sus condiciones iniciales"
+ },
+ "8.13": {
+  "pagina": 359,
+  "tema": "resistencia que deja un RLC en serie críticamente amortiguado"
+ },
+ "8.16": {
+  "pagina": 360,
+  "tema": "respuesta críticamente amortiguada de un RLC en serie sin fuente"
+ },
+ "8.22": {
+  "pagina": 361,
+  "tema": "L y C de un RLC en paralelo desde su ecuación característica"
+ },
+ "8.23": {
+  "pagina": 361,
+  "tema": "capacitancia que da un factor de amortiguamiento pedido en paralelo"
+ },
+ "8.24": {
+  "pagina": 361,
+  "tema": "respuesta subamortiguada de un RLC en paralelo tras un conmutador"
+ },
+ "8.26": {
+  "pagina": 361,
+  "tema": "identificar α y ω0 de la ecuación de una respuesta escalón"
+ },
+ "8.30": {
+  "pagina": 361,
+  "tema": "deducir C y el tipo de amortiguamiento desde una respuesta escalón"
+ },
+ "8.33": {
+  "pagina": 362,
+  "tema": "respuesta escalón de un RLC en serie con el equivalente de Thevenin"
+ },
+ "8.39": {
+  "pagina": 362,
+  "tema": "RLC en serie con fuentes a ambos lados, sin energía inicial"
+ },
+ "8.45": {
+  "pagina": 363,
+  "tema": "respuesta escalón subamortiguada de un RLC en paralelo"
+ },
+ "8.47": {
+  "pagina": 363,
+  "tema": "respuesta críticamente amortiguada al cerrar un interruptor en paralelo"
+ },
+ "8.50": {
+  "pagina": 364,
+  "tema": "respuesta escalón de un RLC en paralelo con el equivalente de Norton"
+ },
+ "8.53": {
+  "pagina": 364,
+  "tema": "plantear la ecuación diferencial de un circuito general de segundo orden"
+ },
+ "8.55": {
+  "pagina": 364,
+  "tema": "circuito con dos capacitores y una fuente dependiente, con una raíz nula"
+ },
+ "8.58": {
+  "pagina": 364,
+  "tema": "valores en 0+ y respuesta natural después de mover un interruptor"
+ },
+ "8.63": {
+  "pagina": 365,
+  "tema": "ecuación diferencial de un integrador con amplificador operacional y un inductor"
+ },
+ "8.68": {
+  "pagina": 366,
+  "tema": "respuesta escalón críticamente amortiguada simulada en ngspice (el libro pide PSpice)"
+ },
+ "8.70": {
+  "pagina": 366,
+  "tema": "respuesta escalón subamortiguada simulada en ngspice (el libro pide PSpice)"
+ },
+ "8.74": {
+  "pagina": 366,
+  "tema": "comprobar un par dual y resolverlo por nodos y mallas"
+ },
+ "8.75": {
+  "pagina": 366,
+  "tema": "obtener el circuito dual reemplazando cada elemento por su dual"
+ },
+ "8.78": {
+  "pagina": 367,
+  "tema": "primer pico de tensión en el activador de una bolsa de aire"
+ },
+ "8.79": {
+  "pagina": 367,
+  "tema": "capacitor que deja una carga RL en paralelo críticamente amortiguada"
+ },
+ "8.80": {
+  "pagina": 367,
+  "tema": "L y C de un RLC en serie con dos constantes de tiempo"
+ },
+ "8.81": {
+  "pagina": 367,
+  "tema": "RLC en paralelo con frecuencia amortiguada y envolvente dadas"
+ }
+}

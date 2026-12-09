@@ -203,9 +203,11 @@ def problema_5_7():
                 ('AO', '0', 'n', 'o', 1e5, 1e5, 100.0)])  # fmt: skip
     return {
         'vd [µV]': v['n'] * 1e6,
+        'vd = v2 − v1 [µV]': -v['n'] * 1e6,
         'vo [mV]': v['o'] * 1e3,
         'metodo': 'Modelo con Ri, Ro y A·vd: LCK en la entrada inversora y en la salida.',
-        'nota': 'vd se da con la polaridad de la figura (+ en la entrada inversora), opuesta a la del modelo.',
+        'nota': 'vd se da con la polaridad de la figura (+ en la entrada inversora), opuesta a la del modelo; con la '
+        'definición del capítulo, vd = v2 − v1 (no inversora menos inversora), tiene el signo opuesto.',
     }
 
 
@@ -714,13 +716,16 @@ def problema_5_49():
     """Diseño de un amplificador de diferencia de ganancia 2 con 10 kΩ de resistencia de entrada en modo común."""
     r1, r2 = 10e3 / 3, 20e3 / 3
     v = _diferencial(1.0, 1.0, r1, r2, r1, r2)
+    r1_otra = 10e3
     return {
         'R1 = R3 [kΩ]': r1 * 1e-3,
         'R2 = R4 [kΩ]': r2 * 1e-3,
         'Rent en modo común [kΩ]': 1.0 / ((1.0 - v['n']) / r1) * 1e-3,
+        'con R1 = 10 kΩ: R1 = R3 [kΩ]': r1_otra * 1e-3,
+        'con R1 = 10 kΩ: R2 = R4 [kΩ]': 2 * r1_otra * 1e-3,
         'metodo': 'Ganancia R2/R1 = 2; con v1 = v2 cada entrada ve R1 + R2 = 10 kΩ.',
-        'nota': 'Se toma la resistencia que ve cada fuente cuando las dos entradas valen lo mismo; otra lectura '
-        '(R1 = 10 kΩ) también es válida.',
+        'nota': 'Se toma la resistencia que ve cada fuente cuando las dos entradas valen lo mismo. Si se lee como la '
+        'resistencia R1 de cada entrada, R1 = R3 = 10 kΩ y R2 = R4 = 20 kΩ, con la misma ganancia.',
     }
 
 
@@ -1133,7 +1138,8 @@ def problema_5_79():
         'vo [V]': v['o'],
         'metodo': 'vX = vp1 = 5/3 V; LCK en X da vY = 2 V; el inversor de salida da vo = −vY/0.4.',
         'nota': 'El lazo pasa por dos inversiones y llega a la entrada inversora: la realimentación total es '
-        'positiva, así que el punto hallado es inestable en un circuito real. '
+        'positiva, así que el punto hallado es inestable en un circuito real: un amplificador real se va a la '
+        'saturación negativa, cerca de −15 V con alimentación de ±15 V. '
         f'{NOTA_PSPICE.format("problema-5-79.cir")}',
     }
 

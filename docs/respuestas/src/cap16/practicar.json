@@ -1,0 +1,82 @@
+{
+ "16.1": {
+  "pagina": 747,
+  "tema": "corriente de un circuito RLC en serie con el circuito transformado"
+ },
+ "16.3": {
+  "pagina": 747,
+  "tema": "respuesta a un escalón más un impulso por superposición en s"
+ },
+ "16.19": {
+  "pagina": 749,
+  "tema": "circuito con fuente dependiente y condiciones iniciales como fuentes"
+ },
+ "16.23": {
+  "pagina": 750,
+  "tema": "RLC en paralelo con condiciones iniciales y polos complejos"
+ },
+ "16.24": {
+  "pagina": 750,
+  "tema": "circuito LC sin pérdidas después de mover un interruptor"
+ },
+ "16.30": {
+  "pagina": 750,
+  "tema": "salida de un sistema con polo doble, que incluye un impulso"
+ },
+ "16.31": {
+  "pagina": 751,
+  "tema": "función de transferencia a partir de la respuesta al escalón"
+ },
+ "16.33": {
+  "pagina": 751,
+  "tema": "función de transferencia desde una respuesta al escalón con tres términos"
+ },
+ "16.40": {
+  "pagina": 751,
+  "tema": "respuestas al impulso y al escalón de un circuito RL"
+ },
+ "16.42": {
+  "pagina": 752,
+  "tema": "respuesta al impulso de una función con un polo doble"
+ },
+ "16.43": {
+  "pagina": 752,
+  "tema": "ecuaciones de estado del circuito RLC del problema 16.1"
+ },
+ "16.45": {
+  "pagina": 752,
+  "tema": "ecuaciones de estado de un circuito con dos fuentes de entrada"
+ },
+ "16.48": {
+  "pagina": 752,
+  "tema": "ecuaciones de estado de una ecuación diferencial de segundo orden"
+ },
+ "16.51": {
+  "pagina": 752,
+  "tema": "salida de un sistema dado por sus ecuaciones de estado"
+ },
+ "16.52": {
+  "pagina": 752,
+  "tema": "dos salidas de un sistema de estado con término directo D"
+ },
+ "16.53": {
+  "pagina": 752,
+  "tema": "estabilidad de un RLC en paralelo por la ubicación de sus polos"
+ },
+ "16.54": {
+  "pagina": 752,
+  "tema": "respuesta al impulso y estabilidad de dos sistemas en cascada"
+ },
+ "16.55": {
+  "pagina": 753,
+  "tema": "estabilidad de dos integradores con amplificador operacional en cascada"
+ },
+ "16.56": {
+  "pagina": 753,
+  "tema": "diseño de un circuito RLC para una función de transferencia dada"
+ },
+ "16.61": {
+  "pagina": 754,
+  "tema": "admitancia de entrada desde su polo, su cero y su valor en ∞"
+ }
+}

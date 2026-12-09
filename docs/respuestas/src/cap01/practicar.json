@@ -1,0 +1,110 @@
+{
+ "1.1": {
+  "pagina": 24,
+  "tema": "carga total de una cantidad dada de electrones"
+ },
+ "1.2": {
+  "pagina": 24,
+  "tema": "corriente como derivada de varias expresiones de la carga"
+ },
+ "1.3": {
+  "pagina": 24,
+  "tema": "carga como integral de la corriente con su valor inicial"
+ },
+ "1.5": {
+  "pagina": 24,
+  "tema": "carga transferida integrando una corriente que crece con el tiempo"
+ },
+ "1.6": {
+  "pagina": 24,
+  "tema": "corriente a partir de la pendiente de una carga por tramos"
+ },
+ "1.9": {
+  "pagina": 25,
+  "tema": "carga como área bajo una corriente dada por tramos"
+ },
+ "1.10": {
+  "pagina": 25,
+  "tema": "carga que deposita un rayo de corriente constante"
+ },
+ "1.11": {
+  "pagina": 25,
+  "tema": "carga y energía que entrega una batería de linterna"
+ },
+ "1.12": {
+  "pagina": 25,
+  "tema": "carga por tramos a partir de una corriente por tramos"
+ },
+ "1.13": {
+  "pagina": 25,
+  "tema": "potencia y energía con una carga senoidal en el tiempo"
+ },
+ "1.14": {
+  "pagina": 25,
+  "tema": "carga transferida y potencia con tensión y corriente dadas"
+ },
+ "1.15": {
+  "pagina": 25,
+  "tema": "carga, potencia y energía cuando la tensión es proporcional a di/dt"
+ },
+ "1.16": {
+  "pagina": 25,
+  "tema": "potencia y energía por tramos a partir de dos gráficas"
+ },
+ "1.17": {
+  "pagina": 25,
+  "tema": "conservación de la potencia en un circuito de cinco elementos"
+ },
+ "1.18": {
+  "pagina": 26,
+  "tema": "potencia absorbida por cada elemento con la convención pasiva"
+ },
+ "1.19": {
+  "pagina": 26,
+  "tema": "una corriente desconocida a partir del balance en un nodo"
+ },
+ "1.20": {
+  "pagina": 26,
+  "tema": "una tensión desconocida a partir del balance en un lazo"
+ },
+ "1.21": {
+  "pagina": 26,
+  "tema": "corriente, carga y electrones de una bombilla durante un día"
+ },
+ "1.23": {
+  "pagina": 26,
+  "tema": "energía y costo mensual de un calentador eléctrico"
+ },
+ "1.26": {
+  "pagina": 26,
+  "tema": "corriente, potencia y energía de una batería según sus ampere-horas"
+ },
+ "1.27": {
+  "pagina": 26,
+  "tema": "carga, energía y costo de cargar una batería de automóvil"
+ },
+ "1.30": {
+  "pagina": 27,
+  "tema": "factura eléctrica con una tarifa escalonada por consumo"
+ },
+ "1.31": {
+  "pagina": 27,
+  "tema": "costo anual de una computadora y una bombilla encendidas cada día"
+ },
+ "1.34": {
+  "pagina": 27,
+  "tema": "energía diaria y potencia media de un hogar a partir de una gráfica"
+ },
+ "1.35": {
+  "pagina": 27,
+  "tema": "energía de una planta industrial sumando escalones de potencia"
+ },
+ "1.36": {
+  "pagina": 27,
+  "tema": "corriente y duración de una batería de plomo-ácido de 160 Ah"
+ },
+ "1.38": {
+  "pagina": 27,
+  "tema": "energía que entrega un motor de 10 hp en media hora"
+ }
+}

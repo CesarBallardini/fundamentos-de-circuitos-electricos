@@ -1,0 +1,10 @@
+{
+  "problemas": {
+    "14.71": [
+      "14.79"
+    ]
+  },
+  "notas": {
+    "14.71": "El enunciado cita la figura 14.76, un diagrama de Bode (la de 14.24); la respuesta supone la 14.79, el tanque de 40 mH, 50 Ω y 1 µF, la que tiene una bobina y un capacitor."
+  }
+}

@@ -204,17 +204,20 @@ porque $C = \sqrt{9 + 16} = 5$ y $\theta = \tan^{-1}(-4/3) = -53.1^\circ$.
 El arcotangente devuelve ángulos entre $-90^\circ$ y $90^\circ$: si $A < 0$, el ángulo correcto es el que da la calculadora más 180°, y el dibujo muestra en qué cuadrante cae.
 
 !!! tip "El método gráfico es un adelanto de los fasores"
-    La identidad (9.11) dice que $A\cos\omega t + B\operatorname{sen}\omega t$ es la parte real de $(A - jB)\,e^{j\omega t}$, y $C\angle -\theta$ es el número complejo $A - jB$ en forma polar.
+    La identidad (9.11) dice que $A\cos\omega t + B\operatorname{sen}\omega t$ es la parte real de $(A - jB)\,e^{j\omega t}$, y $C\angle{-\theta}$ es el número complejo $A - jB$ en forma polar.
     Los ejes de la figura 9.3, con el seno hacia abajo, son el plano complejo con el eje imaginario dado vuelta: por eso el libro advierte que no hay que confundirlos con los ejes de los números complejos de la sección siguiente.
     Con fasores se hace la misma cuenta sin dibujos ni ejes invertidos (ejemplo 9.6 del libro).
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 9.1: en $12\cos(50t + 10^\circ)$ se leen $V_m = 12\,\text{V}$, $\phi = 10^\circ$ y $\omega = 50\,\text{rad/s}$, de donde $T = 2\pi/50 = 0.1257\,\text{s}$ y $f = 1/T = 7.958\,\text{Hz}$.
-- Ejemplo 9.2: se comparan $v_1 = -10\cos(\omega t + 50^\circ)$ y $v_2 = 12\operatorname{sen}(\omega t - 10^\circ)$.
-  En coseno con amplitud positiva, $v_1 = 10\cos(\omega t - 130^\circ)$ (se sumó 180° para absorber el signo) y $v_2 = 12\cos(\omega t - 100^\circ)$ (se restaron 90° para pasar de seno a coseno).
+- Ejemplo 9.1 (p. 375): en $12\cos(50t + 10^\circ)$ se leen $V_m = 12\,\text{V}$, $\phi = 10^\circ$ y $\omega = 50\,\text{rad/s}$, de donde $T = 2\pi/50 = 0.1257\,\text{s}$ y $f = 1/T = 7.958\,\text{Hz}$.
+- Ejemplo 9.2 (pp. 375–376): se comparan $v_1 = -10\cos(\omega t + 50^\circ)$ y $v_2 = 12\operatorname{sen}(\omega t - 10^\circ)$.
+  En coseno con amplitud positiva, $v_1 = 10\cos(\omega t - 130^\circ)$ (se restaron 180° para absorber el signo) y $v_2 = 12\cos(\omega t - 100^\circ)$ (se restaron 90° para pasar de seno a coseno).
   Las fases son $-130^\circ$ y $-100^\circ$: **$v_2$ adelanta a $v_1$ en 30°**.
-  Con fasores es una línea: $\mathbf{V}_2/\mathbf{V}_1 = (12\angle -100^\circ)/(10\angle -130^\circ) = 1.2\angle 30^\circ$, y el ángulo del cociente es el adelanto de $v_2$ sobre $v_1$.
+  Con fasores es una línea: $\mathbf{V}_2/\mathbf{V}_1 = (12\angle{-100^\circ})/(10\angle{-130^\circ}) = 1.2\angle 30^\circ$, y el ángulo del cociente es el adelanto de $v_2$ sobre $v_1$.
+  El libro lo resuelve también con el método gráfico (figura 9.5): $v_1$ es $-\cos\omega t$ girado $+50^\circ$ y $v_2$ es $\operatorname{sen}\omega t$ girado $-10^\circ$; entre las dos flechas quedan $90^\circ - 50^\circ - 10^\circ = 30^\circ$, y la de $v_2$ está más adelante en el sentido antihorario.
+
+![Figura 9.5: ejes del método gráfico, con cos ωt hacia la derecha y sen ωt hacia abajo; la flecha v1 está 50° por debajo del semieje horizontal izquierdo, el de −cos ωt, y la flecha v2, 10° a la izquierda del eje sen ωt; entre ambas hay 30°.](img/cap09/fig-9-05.png)
 
 *Libro: sección 9.2, ecuaciones (9.1)–(9.13), figuras 9.1–9.5, ejemplos 9.1 y 9.2, pp. 371–376.*
 
@@ -281,9 +284,9 @@ Con $z_1 = x_1 + jy_1 = r_1\angle\phi_1$ y $z_2 = x_2 + jy_2 = r_2\angle\phi_2$:
 | Resta | $z_1 - z_2 = (x_1 - x_2) + j(y_1 - y_2)$ | (9.18b) |
 | Producto | $z_1 z_2 = r_1 r_2\angle(\phi_1 + \phi_2)$ | (9.18c) |
 | Cociente | $\dfrac{z_1}{z_2} = \dfrac{r_1}{r_2}\angle(\phi_1 - \phi_2)$ | (9.18d) |
-| Inverso | $\dfrac{1}{z} = \dfrac{1}{r}\angle -\phi$ | (9.18e) |
+| Inverso | $\dfrac{1}{z} = \dfrac{1}{r}\angle{-\phi}$ | (9.18e) |
 | Raíz cuadrada | $\sqrt{z} = \sqrt{r}\angle(\phi/2)$ | (9.18f) |
-| Conjugado | $z^* = x - jy = r\angle -\phi = re^{-j\phi}$ | (9.18g) |
+| Conjugado | $z^* = x - jy = r\angle{-\phi} = re^{-j\phi}$ | (9.18g) |
 | Inverso de $j$ | $\dfrac{1}{j} = -j$ | (9.18h) |
 
 Dos hechos que se usan todo el tiempo: multiplicar por $j = 1\angle 90^\circ$ gira 90° en sentido antihorario sin cambiar el módulo, y multiplicar por $-j$ gira 90° en sentido horario.
@@ -435,6 +438,8 @@ En la barra B, al otro extremo de una línea, una unidad de medición fasorial (
 - c) Calcular $v_B$ en $t = 2\,\text{ms}$ con el fasor y con la expresión original.
 - d) Calcular el fasor de $v_A - v_B$, la tensión que queda aplicada a la línea, y compararlo con la diferencia de las amplitudes.
 
+![Esquema propio: a la izquierda, la fuente de la barra A, v_A = V_mA cos ωt, con el + arriba, entre tierra y el nodo A; a la derecha, la fuente de la barra B, v_B = 105.2 sen(ωt + 78°) kV, medida por una PMU, con el + arriba, entre tierra y el nodo B. Entre A y B, la línea, dibujada como una impedancia, con la tensión v_A − v_B: el + del lado de A y el − del lado de B. La barra A es de 132 kV entre fases, 50 Hz.](img/cap09/esquema-dos-barras.png)
+
 *a) Fasores.*
 $\omega = 2\pi \cdot 50 = 314.16\,\text{rad/s}$ y $T = 1/50 = 20\,\text{ms}$.
 La tensión de fase eficaz es $132/\sqrt{3} = 76.21\,\text{kV}$, y su amplitud,
@@ -450,7 +455,7 @@ La tensión de B está en seno; se pasa a coseno restando 90°:
 $$
 v_B = 105.2\operatorname{sen}(\omega t + 78^\circ) = 105.2\cos(\omega t - 12^\circ)\,\text{kV}
 \qquad\Rightarrow\qquad
-\mathbf{V}_B = 105.2\angle -12^\circ\,\text{kV}
+\mathbf{V}_B = 105.2\angle{-12^\circ}\,\text{kV}
 $$
 
 *b) Adelanto.*
@@ -494,13 +499,13 @@ Las PMU existen precisamente para medir esos ángulos en tiempo real, y lo que m
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 9.3: $40\angle 50^\circ + 20\angle -30^\circ = (25.71 + j30.64) + (17.32 - j10) = 43.03 + j20.64 = 47.73\angle 25.63^\circ$, cuya raíz es $6.91\angle 12.81^\circ$ (se saca la raíz del módulo y se divide el ángulo por dos).
-  En la parte b), $(3 - j5)^* = 3 + j5$, el denominador es $(2 + j4)(3 + j5) = -14 + j22 = 26.08\angle 122.47^\circ$, el numerador $10\angle -30^\circ + 3 - j4 = 11.66 - j9 = 14.73\angle -37.66^\circ$, y el cociente, $0.565\angle -160.13^\circ$.
-- Ejemplo 9.4: $6\cos(50t - 40^\circ)$ A ya está en coseno, $\mathbf{I} = 6\angle -40^\circ$ A; $-4\operatorname{sen}(30t + 50^\circ)$ V requiere absorber el signo y pasar a coseno: $-\operatorname{sen}x = \cos(x + 90^\circ)$, así que $\mathbf{V} = 4\angle 140^\circ$ V.
-- Ejemplo 9.5: $-3 + j4 = 5\angle 126.87^\circ$ (segundo cuadrante), $i = 5\cos(\omega t + 126.87^\circ)$ A; y $j8e^{-j20^\circ} = (1\angle 90^\circ)(8\angle -20^\circ) = 8\angle 70^\circ$, $v = 8\cos(\omega t + 70^\circ)$ V.
-- Ejemplo 9.6: $4\cos(\omega t + 30^\circ) + 5\operatorname{sen}(\omega t - 20^\circ)$ es la suma de fasores $4\angle 30^\circ + 5\angle -110^\circ = 1.754 - j2.698 = 3.218\angle -56.97^\circ$, o sea $3.218\cos(\omega t - 56.97^\circ)$ A.
+- Ejemplo 9.3 (pp. 381–382): $40\angle 50^\circ + 20\angle{-30^\circ} = (25.71 + j30.64) + (17.32 - j10) = 43.03 + j20.64 = 47.72\angle 25.63^\circ$, cuya raíz es $6.91\angle 12.81^\circ$ (se saca la raíz del módulo y se divide el ángulo por dos).
+  En la parte b), $(3 - j5)^* = 3 + j5$, el denominador es $(2 + j4)(3 + j5) = -14 + j22 = 26.08\angle 122.47^\circ$, el numerador $10\angle{-30^\circ} + 3 - j4 = 11.66 - j9 = 14.73\angle{-37.66^\circ}$, y el cociente, $0.565\angle{-160.13^\circ}$.
+- Ejemplo 9.4 (p. 382): $6\cos(50t - 40^\circ)$ A ya está en coseno, $\mathbf{I} = 6\angle{-40^\circ}$ A; $-4\operatorname{sen}(30t + 50^\circ)$ V requiere absorber el signo y pasar a coseno: $-\operatorname{sen}x = \cos(x + 90^\circ)$, así que $\mathbf{V} = 4\angle 140^\circ$ V.
+- Ejemplo 9.5 (p. 383): $-3 + j4 = 5\angle 126.87^\circ$ (segundo cuadrante), $i = 5\cos(\omega t + 126.87^\circ)$ A; y $j8e^{-j20^\circ} = (1\angle 90^\circ)(8\angle{-20^\circ}) = 8\angle 70^\circ$, $v = 8\cos(\omega t + 70^\circ)$ V.
+- Ejemplo 9.6 (pp. 383–384): $4\cos(\omega t + 30^\circ) + 5\operatorname{sen}(\omega t - 20^\circ)$ es la suma de fasores $4\angle 30^\circ + 5\angle{-110^\circ} = 1.754 - j2.698 = 3.218\angle{-56.97^\circ}$, o sea $3.218\cos(\omega t - 56.97^\circ)$ A.
   Muestreada en el tiempo, la suma de las dos funciones originales coincide con este coseno hasta el redondeo de la máquina.
-- Ejemplo 9.7: en $4i + 8\int i\,dt - 3\,di/dt = 50\cos(2t + 75^\circ)$ se reemplaza la integral por $\mathbf{I}/(j2) = -j4\mathbf{I}$ y la derivada por $j2\mathbf{I}$: $\mathbf{I}(4 - j4 - j6) = 50\angle 75^\circ$, $\mathbf{I} = 50\angle 75^\circ/10.77\angle -68.2^\circ = 4.642\angle 143.2^\circ$ A, $i = 4.642\cos(2t + 143.2^\circ)$ A.
+- Ejemplo 9.7 (p. 384): en $4i + 8\int i\,dt - 3\,di/dt = 50\cos(2t + 75^\circ)$ se reemplaza la integral por $\mathbf{I}/(j2)$, de modo que $8\int i\,dt$ pasa a $-j4\mathbf{I}$, y la derivada por $j2\mathbf{I}$: $\mathbf{I}(4 - j4 - j6) = 50\angle 75^\circ$, $\mathbf{I} = 50\angle 75^\circ/10.77\angle{-68.2^\circ} = 4.642\angle 143.2^\circ$ A, $i = 4.642\cos(2t + 143.2^\circ)$ A.
   Sustituida en la ecuación original, esta $i(t)$ la cumple en todo instante; es sólo la solución de estado estable.
 
 *Libro: sección 9.3, ecuaciones (9.14)–(9.28), figuras 9.6–9.8, tabla 9.1, ejemplos 9.3–9.7, pp. 376–384.*
@@ -599,7 +604,11 @@ Un reactor ideal en derivación conectado a una barra toma una corriente $\mathb
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 9.8: $12\cos(60t + 45^\circ)$ V sobre un inductor de 0.1 H; $j\omega L = j6\,\Omega$ e $\mathbf{I} = 12\angle 45^\circ/6\angle 90^\circ = 2\angle -45^\circ$ A, es decir $i = 2\cos(60t - 45^\circ)$ A, atrasada 90° respecto de la tensión.
+- Ejemplo 9.8 (p. 386): $12\cos(60t + 45^\circ)$ V sobre un inductor de 0.1 H; $j\omega L = j6\,\Omega$ e $\mathbf{I} = 12\angle 45^\circ/6\angle 90^\circ = 2\angle{-45^\circ}$ A, es decir $i = 2\cos(60t - 45^\circ)$ A, atrasada 90° respecto de la tensión.
+
+El ejemplo 9.8 no tiene figura en el libro; éste es su circuito:
+
+![Esquema propio: una fuente senoidal de 12 cos(60t + 45°) V, con el + arriba, conectada a un inductor de 0.1 H; la tensión v del inductor tiene el + arriba, y la corriente i sale por el + de la fuente y entra al inductor por arriba.](img/cap09/esquema-inductor.png)
 
 *Libro: sección 9.4, ecuaciones (9.29)–(9.37), figuras 9.9–9.14, tabla 9.2, ejemplo 9.8, pp. 385–386.*
 
@@ -744,7 +753,7 @@ La admitancia es la magnitud natural para todo lo que está **en paralelo** (sec
 
 ### Ejemplo 9.9 del libro: un circuito *RC* serie
 
-Una fuente $v_s = 10\cos 4t$ V alimenta un resistor de 5 Ω en serie con un capacitor de 0.1 F; se piden la corriente $i(t)$ y la tensión $v(t)$ del capacitor.
+En el ejemplo 9.9 del libro (p. 389), una fuente $v_s = 10\cos 4t$ V alimenta un resistor de 5 Ω en serie con un capacitor de 0.1 F; se piden la corriente $i(t)$ y la tensión $v(t)$ del capacitor.
 
 ![Figura 9.16: fuente vs = 10 cos 4t a la izquierda; la corriente i circula hacia la derecha por un resistor de 5 Ω y vuelve por un capacitor de 0.1 F, cuya tensión v tiene el más arriba.](img/cap09/fig-9-16.png)
 
@@ -753,7 +762,7 @@ Con $\omega = 4\,\text{rad/s}$, el capacitor tiene impedancia $1/(j4 \cdot 0.1) 
 El circuito es un solo lazo con impedancia total
 
 $$
-\mathbf{Z} = 5 - j2.5\,\Omega = 5.590\angle -26.57^\circ\,\Omega
+\mathbf{Z} = 5 - j2.5\,\Omega = 5.590\angle{-26.57^\circ}\,\Omega
 $$
 
 capacitiva: la corriente adelantará a la fuente 26.57°.
@@ -761,13 +770,13 @@ capacitiva: la corriente adelantará a la fuente 26.57°.
 *Solución.*
 
 $$
-\mathbf{I} = \frac{10\angle 0^\circ}{5.590\angle -26.57^\circ} = 1.789\angle 26.57^\circ\,\text{A} = 1.6 + j0.8\,\text{A}
+\mathbf{I} = \frac{10\angle 0^\circ}{5.590\angle{-26.57^\circ}} = 1.789\angle 26.57^\circ\,\text{A} = 1.6 + j0.8\,\text{A}
 $$
 
 El libro obtiene luego la tensión del capacitor multiplicando $\mathbf{I}$ por $\mathbf{Z}_C$; aquí se usa el divisor de tensión (9.61) de la sección 9.7, que la da sin pasar por la corriente:
 
 $$
-\mathbf{V} = \frac{-j2.5}{5 - j2.5}\cdot 10\angle 0^\circ = \frac{2.5\angle -90^\circ}{5.590\angle -26.57^\circ}\cdot 10 = 4.472\angle -63.43^\circ\,\text{V}
+\mathbf{V} = \frac{-j2.5}{5 - j2.5}\cdot 10\angle 0^\circ = \frac{2.5\angle{-90^\circ}}{5.590\angle{-26.57^\circ}}\cdot 10 = 4.472\angle{-63.43^\circ}\,\text{V}
 $$
 
 $$
@@ -791,7 +800,9 @@ La línea es lo bastante corta como para representarla sólo con su impedancia s
 
 - a) Calcular la impedancia serie por fase en forma rectangular y polar, la inductancia por kilómetro y total, y la relación $X/R$.
 - b) Calcular la admitancia serie $\mathbf{Y} = G + jB$ y comparar $G$ con $1/R$.
-- c) Con las tensiones de barra del ejemplo de la sección 9.3, $\mathbf{V}_A = 107.78\angle 0^\circ$ kV y $\mathbf{V}_B = 105.2\angle -12^\circ$ kV, calcular la corriente de la línea y las caídas de tensión en su resistencia y en su reactancia.
+- c) Con las tensiones de barra del ejemplo de la sección 9.3, $\mathbf{V}_A = 107.78\angle 0^\circ$ kV y $\mathbf{V}_B = 105.2\angle{-12^\circ}$ kV, calcular la corriente de la línea y las caídas de tensión en su resistencia y en su reactancia.
+
+![Esquema propio: la fuente V_A = 107.78∠0° kV, con el + arriba, entre tierra y el nodo A; de A a B, la línea de 132 kV y 80 km como un resistor R = 9.6 Ω en serie con un inductor jX = j32 Ω, cada uno con su + a la izquierda; la corriente I circula de A hacia B; la fuente V_B = 105.2∠−12° kV, con el + arriba, entre tierra y el nodo B.](img/cap09/esquema-linea.png)
 
 *a) Impedancia.*
 Los parámetros por kilómetro se multiplican por la longitud, porque 80 tramos de 1 km están en serie (9.59):
@@ -1011,13 +1022,19 @@ Este caso equilibrado es el de casi todas las cargas y bancos trifásicos del ca
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 9.10: a 50 rad/s, el capacitor de 2 mF es $-j10\,\Omega$, la rama de 3 Ω con 10 mF es $3 - j2\,\Omega$ y la de 0.2 H con 8 Ω es $8 + j10\,\Omega$; las dos últimas en paralelo dan $(3 - j2)(8 + j10)/(11 + j8) = 3.22 - j1.07\,\Omega$, y con el capacitor en serie, $\mathbf{Z}_{\text{ent}} = 3.22 - j11.07\,\Omega$.
-- Ejemplo 9.11: a 4 rad/s, el capacitor de 10 mF ($-j25\,\Omega$) en paralelo con el inductor de 5 H ($j20\,\Omega$) da $(-j25)(j20)/(-j5) = j100\,\Omega$: la combinación es inductiva porque domina la rama de menor impedancia.
-  El divisor con el resistor de 60 Ω da $\mathbf{V}_o = j100/(60 + j100) \cdot 20\angle -15^\circ = 17.15\angle 15.96^\circ$ V.
+- Ejemplo 9.10 (p. 393): a 50 rad/s, el capacitor de 2 mF es $-j10\,\Omega$, la rama de 3 Ω con 10 mF es $3 - j2\,\Omega$ y la de 0.2 H con 8 Ω es $8 + j10\,\Omega$; las dos últimas en paralelo dan $(3 - j2)(8 + j10)/(11 + j8) = 3.22 - j1.07\,\Omega$, y con el capacitor en serie, $\mathbf{Z}_{\text{ent}} = 3.22 - j11.07\,\Omega$.
+- Ejemplo 9.11 (p. 394): a 4 rad/s, el capacitor de 10 mF ($-j25\,\Omega$) en paralelo con el inductor de 5 H ($j20\,\Omega$) da $(-j25)(j20)/(-j5) = j100\,\Omega$: la combinación es inductiva porque domina la rama de menor impedancia.
+  El divisor con el resistor de 60 Ω da $\mathbf{V}_o = j100/(60 + j100) \cdot 20\angle{-15^\circ} = 17.15\angle 15.96^\circ$ V.
+
+El circuito del ejemplo 9.10 es el de la figura 9.23, y el del ejemplo 9.11, el de la figura 9.25:
+
+![Figura 9.23: entre los terminales de entrada, por donde se mide Z_ent, un capacitor de 2 mF en serie; después, en derivación, la rama de un resistor de 3 Ω en serie con un capacitor de 10 mF, y en paralelo con ella la rama de un inductor de 0.2 H en serie con un resistor de 8 Ω.](img/cap09/fig-9-23.png)
+
+![Figura 9.25: la fuente 20 cos(4t − 15°), con el + arriba, alimenta por un resistor de 60 Ω en serie un capacitor de 10 mF y un inductor de 5 H en paralelo; la salida v_o se toma sobre el inductor, con el + arriba.](img/cap09/fig-9-25.png)
 
 ### Ejemplo 9.12 del libro: una delta dentro de la red
 
-Una fuente de $50\angle 0^\circ$ V alimenta, a través de 12 Ω, una red de tres nodos $a$, $b$, $c$: entre $a$ y $b$ hay $j4\,\Omega$, entre $a$ y $c$ la serie de 2 Ω y $-j4\,\Omega$, entre $b$ y $c$ 8 Ω; del nodo $b$ a tierra hay $-j3\,\Omega$, y del nodo $c$ a tierra, $j6\,\Omega$ en serie con 8 Ω.
+En el ejemplo 9.12 del libro (p. 395), una fuente de $50\angle 0^\circ$ V alimenta, a través de 12 Ω, una red de tres nodos $a$, $b$, $c$: entre $a$ y $b$ hay $j4\,\Omega$, entre $a$ y $c$ la serie de 2 Ω y $-j4\,\Omega$, entre $b$ y $c$ 8 Ω; del nodo $b$ a tierra hay $-j3\,\Omega$, y del nodo $c$ a tierra, $j6\,\Omega$ en serie con 8 Ω.
 Se pide la corriente $\mathbf{I}$ de la fuente.
 
 ![Figura 9.28: la fuente de 50∠0° V con un resistor de 12 Ω en serie llega al nodo a; de a salen j4 Ω hacia el nodo b y, por arriba, 2 Ω en serie con −j4 Ω hacia el nodo c; entre b y c hay 8 Ω; de b a la línea inferior baja un capacitor de −j3 Ω y de c bajan j6 Ω y 8 Ω en serie; la corriente I sale de la fuente hacia el resistor de 12 Ω.](img/cap09/fig-9-28.png)
@@ -1051,7 +1068,7 @@ $$
 $$
 
 $$
-\mathbf{I} = \frac{50\angle 0^\circ}{13.64\angle 4.20^\circ} = 3.666\angle -4.20^\circ\,\text{A}
+\mathbf{I} = \frac{50\angle 0^\circ}{13.64\angle 4.20^\circ} = 3.666\angle{-4.20^\circ}\,\text{A}
 $$
 
 El libro redondea el paralelo a $j0.2$ y la impedancia a $13.6 + j1\,\Omega$, y da el ángulo como 4.204°; sin redondear es 4.199°.
@@ -1062,12 +1079,12 @@ Sin convertir nada, las ecuaciones de nodo en $a$, $b$ y $c$ (la del nodo $a$ co
 $$
 \mathbf{V}_a = 6.926\angle 27.71^\circ\,\text{V},
 \qquad
-\mathbf{V}_b = 10.93\angle -95.29^\circ\,\text{V},
+\mathbf{V}_b = 10.93\angle{-95.29^\circ}\,\text{V},
 \qquad
 \mathbf{V}_c = 0.729\angle 105.32^\circ\,\text{V}
 $$
 
-e $\mathbf{I} = (50 - \mathbf{V}_a)/12 = 3.666\angle -4.20^\circ$ A, lo mismo.
+e $\mathbf{I} = (50 - \mathbf{V}_a)/12 = 3.666\angle{-4.20^\circ}$ A, lo mismo.
 La potencia compleja que entrega la fuente, $\tfrac{1}{2}\mathbf{V}\mathbf{I}^* = 91.39 + j6.71$ VA, coincide con la suma de las que absorben las seis impedancias (capítulo 11).
 En ngspice, con el truco de $\omega = 1\,\text{rad/s}$ de la página de ejercicios del capítulo 10 ($j4\,\Omega \to 4$ H, $-j4\,\Omega \to 0.25$ F, $-j3\,\Omega \to 1/3$ F, $j6\,\Omega \to 6$ H), el análisis `.ac` a $f = 1/2\pi$ Hz da la misma corriente y las mismas tensiones de nodo.
 
@@ -1085,6 +1102,8 @@ Se quiere instalar en la misma barra un banco de capacitores en estrella que hag
 - a) Calcular la admitancia de la carga y la capacitancia por fase del banco.
 - b) Calcular los fasores de corriente de la carga, del banco y del alimentador, tomando como referencia la tensión de fase.
 - c) Calcular en cuánto se reducen la corriente del alimentador y sus pérdidas.
+
+![Esquema propio, por fase: la fuente V = V_m∠0°, la tensión de fase de la barra de 13.2 kV y 50 Hz, con el + arriba, entrega por el alimentador la corriente I_alim hacia la barra; de la barra bajan a tierra el banco, un capacitor C recorrido por I_banco, y la carga, un resistor de 40 Ω en serie con un inductor de j30 Ω, recorrida por I_carga.](img/cap09/esquema-banco.png)
 
 *a) Admitancia y capacitancia.*
 Con (9.50),
@@ -1108,7 +1127,7 @@ y entonces $\mathbf{Y}_{\text{eq}} = 0.016\,\text{S}$, es decir, $\mathbf{Z}_{\t
 La tensión de fase tiene amplitud $V_m = \sqrt{2}\cdot 13.2/\sqrt{3} = 10.778\,\text{kV}$; con ella como referencia,
 
 $$
-\mathbf{I}_{\text{carga}} = 10\,778\,(0.016 - j0.012) = 172.4 - j129.3\,\text{A} = 215.6\angle -36.87^\circ\,\text{A}
+\mathbf{I}_{\text{carga}} = 10\,778\,(0.016 - j0.012) = 172.4 - j129.3\,\text{A} = 215.6\angle{-36.87^\circ}\,\text{A}
 $$
 
 $$
@@ -1129,7 +1148,7 @@ La corriente del alimentador baja de 215.6 A a 172.4 A, un 20 %.
 Las pérdidas en el alimentador son proporcionales al cuadrado de la corriente: pasan a ser el $0.8^2 = 64\,\%$ de las que había, un 36 % menos.
 
 *Verificación.*
-Con el divisor de corriente (9.66) aplicado a la corriente del alimentador, $172.4 \cdot \mathbf{Z}_{\text{banco}}/(\mathbf{Z}_{\text{carga}} + \mathbf{Z}_{\text{banco}})$ devuelve $215.6\angle -36.87^\circ$ A para la carga, y el complemento, $129.3\angle 90^\circ$ A para el banco.
+Con el divisor de corriente (9.66) aplicado a la corriente del alimentador, $172.4 \cdot \mathbf{Z}_{\text{banco}}/(\mathbf{Z}_{\text{carga}} + \mathbf{Z}_{\text{banco}})$ devuelve $215.6\angle{-36.87^\circ}$ A para la carga, y el complemento, $129.3\angle 90^\circ$ A para el banco.
 Un análisis `.ac` a 50 Hz en ngspice (fuente de 10 777.75 V, carga de 40 Ω en serie con 95.49 mH, capacitor de 38.197 µF) da $172.444 - j129.333$ A en la carga, $j129.333$ A en el banco y 172.444 A, con parte imaginaria nula, en la fuente.
 Las corrientes de las ramas suman 344.9 A en módulo y la del alimentador es 172.4 A: la LCK vale para fasores, no para módulos.
 
@@ -1170,12 +1189,16 @@ En los dos casos el desfase depende de $R$, $C$ **y la frecuencia**, y cuanto m�
 Por eso una sola etapa sirve para desfases moderados, y para más de unos 60° se conectan etapas en cascada.
 Los desfases de las etapas se suman sólo aproximadamente, porque cada etapa carga a la anterior; con un amplificador operacional de separador entre etapas la suma es exacta.
 
-- Ejemplo 9.13: dos etapas iguales de $R = |X_C| = 20\,\Omega$ (salida sobre el resistor) dan $\mathbf{V}_o = \tfrac{1}{3}\angle 90^\circ\,\mathbf{V}_i$.
+- Ejemplo 9.13 (p. 397): dos etapas iguales de $R = |X_C| = 20\,\Omega$ (salida sobre el resistor) dan $\mathbf{V}_o = \tfrac{1}{3}\angle 90^\circ\,\mathbf{V}_i$.
   La primera etapa, cargada por la segunda, entrega $\mathbf{V}_1 = (\sqrt{2}/3)\angle 45^\circ\,\mathbf{V}_i$: conserva los 45° de una etapa aislada pero su módulo baja de $1/\sqrt{2} = 0.707$ a $0.471$, y la salida es un tercio de la entrada en lugar de la mitad que darían dos etapas separadas.
+
+El circuito del ejemplo 9.13 es el de la figura 9.33:
+
+![Figura 9.33: entre los terminales de entrada, con V_i y el + arriba, un capacitor de −j20 Ω en serie hasta el nodo V_1, un resistor de 20 Ω de V_1 a la línea inferior, otro capacitor de −j20 Ω en serie y un resistor de 20 Ω en derivación, sobre el que se toma la salida V_o, con el + arriba; una flecha marca la impedancia Z vista desde V_1 hacia la derecha.](img/cap09/fig-9-33.png)
 
 ### Ejemplo 9.14 del libro: un desfasador *RL* de dos etapas
 
-El circuito de la figura 9.35a) tiene dos etapas *RL* en cascada: 150 Ω en serie y 10 mH en derivación, luego 100 Ω en serie y 5 mH en derivación, con la salida sobre el último inductor; se pide el desfase a 2 kHz.
+El circuito del ejemplo 9.14 del libro (p. 398), el de la figura 9.35a), tiene dos etapas *RL* en cascada: 150 Ω en serie y 10 mH en derivación, luego 100 Ω en serie y 5 mH en derivación, con la salida sobre el último inductor; se pide el desfase a 2 kHz.
 
 ![Figura 9.35: a) entrada a la izquierda, resistor de 150 Ω en serie, inductor de 10 mH a tierra, resistor de 100 Ω en serie e inductor de 5 mH a tierra, sobre el que se toma la salida; b) el mismo circuito en el dominio fasorial, con j125.7 Ω y j62.83 Ω en lugar de los inductores, el nodo intermedio V1, la entrada Vi, la salida Vo, y una flecha que indica la impedancia Z vista desde el nodo V1 hacia la derecha.](img/cap09/fig-9-35.png)
 
@@ -1220,7 +1243,7 @@ En una red de transmisión el desfasador no es un circuito *RC*: es un **transfo
 Idealizado, es la multiplicación por $e^{j\alpha}$: $\mathbf{V}_{\text{sal}} = \mathbf{V}_{\text{ent}}\,e^{j\alpha}$.
 
 La barra A ($\mathbf{V}_A = 107.78\angle 0^\circ$ kV, fuente ideal) alimenta la barra B por dos líneas en paralelo con el conductor del ejemplo de la sección 9.5: la línea 1, de 80 km, con $\mathbf{Z}_1 = 9.6 + j32\,\Omega$, y la línea 2, de 120 km, con $\mathbf{Z}_2 = 14.4 + j48\,\Omega$.
-En B se consume una corriente de $\mathbf{I}_L = 1000\angle -10^\circ$ A (de pico).
+En B se consume una corriente de $\mathbf{I}_L = 1000\angle{-10^\circ}$ A (de pico).
 El límite térmico de la línea 1 es de 550 A de pico.
 Al comienzo de la línea 2 hay un transformador desfasador ideal.
 
@@ -1229,18 +1252,22 @@ Al comienzo de la línea 2 hay un transformador desfasador ideal.
 - c) Calcular las corrientes y la tensión de B con $\alpha = 4^\circ$ y decir si la línea 1 queda dentro de su límite.
 - d) ¿Con qué ángulo las dos líneas llevan corrientes de igual módulo?
 
+![Esquema propio: la fuente V_A = 107.78∠0° kV, con el + arriba, entre tierra y el nodo A. De A a B van dos líneas en paralelo: la línea 1, de 80 km y límite de 550 A, un resistor de 9.6 Ω en serie con un inductor de j32 Ω, recorrida por I_1 de A hacia B; y la línea 2, de 120 km, que empieza en el desfasador ideal, dibujado como una fuente controlada (rombo) de (e^{jα} − 1) V_A con el + del lado de la línea, y sigue con un resistor de 14.4 Ω en serie con un inductor de j48 Ω, recorrida por I_2 de A hacia B. En B, una fuente de corriente I_L = 1000∠−10° A saca el consumo hacia tierra.](img/cap09/esquema-desfasador.png)
+
+El esquema dibuja el desfasador ideal como lo que hace en el circuito: una fuente de tensión en serie, controlada por $\mathbf{V}_A$, que suma $(e^{j\alpha} - 1)\,\mathbf{V}_A$ a la tensión de A, de modo que la línea 2 arranca en $\mathbf{V}_A e^{j\alpha}$.
+
 *a) Sin desfase.*
 Las dos líneas están en paralelo entre A y B, y el divisor de corriente (9.66) da
 
 $$
-\mathbf{I}_1 = \frac{\mathbf{Z}_2}{\mathbf{Z}_1 + \mathbf{Z}_2}\,\mathbf{I}_L = 0.6\,\mathbf{I}_L = 600\angle -10^\circ\,\text{A},
+\mathbf{I}_1 = \frac{\mathbf{Z}_2}{\mathbf{Z}_1 + \mathbf{Z}_2}\,\mathbf{I}_L = 0.6\,\mathbf{I}_L = 600\angle{-10^\circ}\,\text{A},
 \qquad
-\mathbf{I}_2 = 0.4\,\mathbf{I}_L = 400\angle -10^\circ\,\text{A}
+\mathbf{I}_2 = 0.4\,\mathbf{I}_L = 400\angle{-10^\circ}\,\text{A}
 $$
 
 El factor es real porque las dos líneas tienen el mismo ángulo de impedancia ($\mathbf{Z}_2 = 1.5\,\mathbf{Z}_1$).
 La línea más corta se lleva el 60 % y está sobrecargada: 600 A frente a 550 A.
-La tensión de B es $\mathbf{V}_B = \mathbf{V}_A - \mathbf{Z}_1\mathbf{I}_1 = 100.38\angle -10.28^\circ$ kV.
+La tensión de B es $\mathbf{V}_B = \mathbf{V}_A - \mathbf{Z}_1\mathbf{I}_1 = 100.38\angle{-10.28^\circ}$ kV.
 
 *b) Con desfase.*
 La línea 2 arranca ahora en $\mathbf{V}_A e^{j\alpha}$.
@@ -1273,13 +1300,13 @@ $$
 $$
 
 $$
-\mathbf{I}_1 = 600\angle -10^\circ - 90.07\angle 18.70^\circ = 522.8\angle -14.75^\circ\,\text{A},
+\mathbf{I}_1 = 600\angle{-10^\circ} - 90.07\angle 18.70^\circ = 522.8\angle{-14.75^\circ}\,\text{A},
 \qquad
-\mathbf{I}_2 = 400\angle -10^\circ + 90.07\angle 18.70^\circ = 481.0\angle -4.84^\circ\,\text{A}
+\mathbf{I}_2 = 400\angle{-10^\circ} + 90.07\angle 18.70^\circ = 481.0\angle{-4.84^\circ}\,\text{A}
 $$
 
 La línea 1 baja a 522.8 A y queda dentro del límite; la línea 2 sube a 481.0 A.
-La barra B queda en $\mathbf{V}_B = \mathbf{V}_A - \mathbf{Z}_1\mathbf{I}_1 = 99.79\angle -8.59^\circ$ kV.
+La barra B queda en $\mathbf{V}_B = \mathbf{V}_A - \mathbf{Z}_1\mathbf{I}_1 = 99.79\angle{-8.59^\circ}$ kV.
 Los módulos suman 1003.7 A, algo más que los 1000 A del consumo, porque las dos corrientes ya no están en fase: la corriente de circulación aumenta un poco las pérdidas totales.
 Con $\alpha = 2^\circ$ la línea 1 lleva 560.5 A (todavía sobrecargada), y con $\alpha = -2^\circ$, 640.9 A: el signo del ángulo decide hacia qué línea se empuja la corriente.
 El ángulo mínimo que deja la línea 1 en su límite sale de $|\mathbf{I}_1(\alpha)| = 550\,\text{A}$, resuelta por bisección en Python: $\alpha = 2.55^\circ$.
@@ -1291,7 +1318,7 @@ Resolviendo $|\mathbf{I}_1(\alpha)| = |\mathbf{I}_2(\alpha)|$ de la misma manera
 
 *Verificación.*
 Como $\mathbf{V}_A$ es una fuente ideal, el desfasador ideal equivale a alimentar la línea 2 con otra fuente ideal de $107.78\angle\alpha$ kV.
-Un análisis `.ac` a 50 Hz en ngspice con las dos fuentes, las dos líneas como resistor en serie con inductor y una fuente de corriente de $1000\angle -10^\circ$ A en B da, con $\alpha = 4^\circ$, $\mathbf{I}_1 = 505.57 - j133.07$ A, $\mathbf{I}_2 = 479.24 - j40.58$ A y $\mathbf{V}_B = 98.666 - j14.901$ kV, los valores de c) en forma rectangular; con $\alpha = 0$, 600 A y 400 A a $-10^\circ$.
+Un análisis `.ac` a 50 Hz en ngspice con las dos fuentes, las dos líneas como resistor en serie con inductor y una fuente de corriente de $1000\angle{-10^\circ}$ A en B da, con $\alpha = 4^\circ$, $\mathbf{I}_1 = 505.57 - j133.07$ A, $\mathbf{I}_2 = 479.24 - j40.58$ A y $\mathbf{V}_B = 98.666 - j14.901$ kV, los valores de c) en forma rectangular; con $\alpha = 0$, 600 A y 400 A a $-10^\circ$.
 
 *Interpretación.*
 El desfasador de la red hace lo mismo que el circuito *RC* de esta sección (correr una fase) pero sin atenuar: su ganancia es $1\angle\alpha$.
@@ -1345,14 +1372,14 @@ Los puentes reales tienen que equilibrar también la resistencia de la bobina o 
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 9.15 (p. 400): un puente con $\mathbf{Z}_1 = 1\,\text{k}\Omega$, $\mathbf{Z}_2 = 4.2\,\text{k}\Omega$ y $\mathbf{Z}_3$ = 1.5 MΩ en paralelo con 12 pF se equilibra a 2 kHz.
+- Ejemplo 9.15 (pp. 400–401): un puente con $\mathbf{Z}_1 = 1\,\text{k}\Omega$, $\mathbf{Z}_2 = 4.2\,\text{k}\Omega$ y $\mathbf{Z}_3$ = 1.5 MΩ en paralelo con 12 pF se equilibra a 2 kHz.
   Con $\omega R_3C_3 = 0.2262$, $\mathbf{Z}_3 = 1.427 - j0.3228\,\text{M}\Omega$ y $\mathbf{Z}_x = 4.2\,\mathbf{Z}_3 = 5.993 - j1.356\,\text{M}\Omega$.
   Como serie, son 5.993 MΩ con un capacitor de $1/(\omega \cdot 1.356\,\text{M}\Omega) = 58.69\,\text{pF}$; como paralelo, $R_p = |\mathbf{Z}_x|^2/R_x = 6.30\,\text{M}\Omega$ y $C_p = 2.857\,\text{pF}$.
   El paralelo se obtiene también sin cuentas: si $\mathbf{Z}_x = 4.2\,\mathbf{Z}_3$ y $\mathbf{Z}_3$ es un *RC* paralelo, $\mathbf{Z}_x$ es el *RC* paralelo de $4.2 \cdot 1.5 = 6.3\,\text{M}\Omega$ y $12/4.2 = 2.857\,\text{pF}$.
   En ngspice, con 10 V a 2 kHz y el puente dispuesto como en la figura 9.37, los dos puntos medios quedan a $10 \cdot 4.2/5.2 = 8.0769$ V con ángulo nulo, tanto con la incógnita en serie como en paralelo: el puente está equilibrado.
   El listado de PSpice del libro (p. 401) muestra en cambio 9.993 V con $-0.0086^\circ$ en los dos puntos.
   No es una errata: el libro simuló otra disposición de las mismas cuatro impedancias, con $\mathbf{Z}_1$ sobre $\mathbf{Z}_3$ en una rama y $\mathbf{Z}_2$ sobre $\mathbf{Z}_x$ en la otra, que también queda equilibrada porque su condición es la misma, $\mathbf{Z}_2\mathbf{Z}_3 = \mathbf{Z}_1\mathbf{Z}_x$.
-  En ella, $10\,\mathbf{Z}_3/(\mathbf{Z}_1 + \mathbf{Z}_3) = 9.993\angle -0.0086^\circ$ V, y ngspice da los mismos números que el listado (9.9933 V y $-8.634 \times 10^{-3}$ grados).
+  En ella, $10\,\mathbf{Z}_3/(\mathbf{Z}_1 + \mathbf{Z}_3) = 9.993\angle{-0.0086^\circ}$ V, y ngspice da los mismos números que el listado (9.9933 V y $-8.634 \times 10^{-3}$ grados).
   Es también la disposición que tiene en mente el comentario del libro sobre el tamaño de las impedancias: las de arriba son de kΩ y las de abajo de MΩ, una diferencia demasiado grande para un puente real, cuyas impedancias deben ser del mismo orden.
 
 !!! warning "Errata del libro"
@@ -1400,13 +1427,13 @@ Problemas del libro (pp. 403–412), con un recorrido corto sugerido y el rango 
 
 | Sección | Para empezar | Todos |
 |:--|:--|:--|
-| 9.2 Senoides | 9.1, 9.3, 9.5 | 9.1 a 9.6 |
-| 9.3 Fasores | 9.8, 9.11, 9.16, 9.19, 9.24 | 9.7 a 9.27 |
-| 9.4 Relaciones fasoriales de elementos de circuitos | 9.28, 9.30, 9.33 | 9.28 a 9.34 |
-| 9.5 Impedancia y admitancia (incluye 9.6) | 9.35, 9.37, 9.40, 9.45 | 9.35 a 9.55 |
-| 9.7 Combinaciones de impedancias | 9.56, 9.58, 9.61, 9.62 | 9.56 a 9.73 |
-| 9.8 Aplicaciones | 9.74, 9.79, 9.81, 9.84 | 9.74 a 9.85 |
-| Problemas de mayor extensión | 9.89, 9.92, 9.93 | 9.86 a 9.93 |
+| 9.2 Senoides | [9.1](../respuestas/cap09-senoides-y-fasores.md#p9-1), [9.3](../respuestas/cap09-senoides-y-fasores.md#p9-3), [9.5](../respuestas/cap09-senoides-y-fasores.md#p9-5) | 9.1 a 9.6 |
+| 9.3 Fasores | [9.8](../respuestas/cap09-senoides-y-fasores.md#p9-8), [9.11](../respuestas/cap09-senoides-y-fasores.md#p9-11), [9.16](../respuestas/cap09-senoides-y-fasores.md#p9-16), [9.19](../respuestas/cap09-senoides-y-fasores.md#p9-19), [9.24](../respuestas/cap09-senoides-y-fasores.md#p9-24) | 9.7 a 9.27 |
+| 9.4 Relaciones fasoriales de elementos de circuitos | [9.28](../respuestas/cap09-senoides-y-fasores.md#p9-28), [9.30](../respuestas/cap09-senoides-y-fasores.md#p9-30), [9.33](../respuestas/cap09-senoides-y-fasores.md#p9-33) | 9.28 a 9.34 |
+| 9.5 Impedancia y admitancia (incluye 9.6) | [9.35](../respuestas/cap09-senoides-y-fasores.md#p9-35), [9.37](../respuestas/cap09-senoides-y-fasores.md#p9-37), [9.40](../respuestas/cap09-senoides-y-fasores.md#p9-40), [9.45](../respuestas/cap09-senoides-y-fasores.md#p9-45) | 9.35 a 9.55 |
+| 9.7 Combinaciones de impedancias | [9.56](../respuestas/cap09-senoides-y-fasores.md#p9-56), [9.58](../respuestas/cap09-senoides-y-fasores.md#p9-58), [9.61](../respuestas/cap09-senoides-y-fasores.md#p9-61), [9.62](../respuestas/cap09-senoides-y-fasores.md#p9-62) | 9.56 a 9.73 |
+| 9.8 Aplicaciones | [9.74](../respuestas/cap09-senoides-y-fasores.md#p9-74), [9.79](../respuestas/cap09-senoides-y-fasores.md#p9-79), [9.81](../respuestas/cap09-senoides-y-fasores.md#p9-81), [9.84](../respuestas/cap09-senoides-y-fasores.md#p9-84) | 9.74 a 9.85 |
+| Problemas de mayor extensión | [9.89](../respuestas/cap09-senoides-y-fasores.md#p9-89), [9.92](../respuestas/cap09-senoides-y-fasores.md#p9-92), [9.93](../respuestas/cap09-senoides-y-fasores.md#p9-93) | 9.86 a 9.93 |
 
 El libro no tiene un grupo de problemas propio para la sección 9.6; las leyes de Kirchhoff con fasores se practican en los de las secciones 9.5 y 9.7.
 El único problema marcado con asterisco, como difícil, es el 9.55: hallar una impedancia desconocida a partir de una tensión de salida dada.

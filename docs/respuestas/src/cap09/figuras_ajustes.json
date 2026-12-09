@@ -1,0 +1,16 @@
+{
+ "rectangulos": {
+  "9.37": [
+   [
+    427,
+    410.0,
+    71.8,
+    565.4,
+    185.0
+   ]
+  ]
+ },
+ "notas": {
+  "9.37": "La figura 9.37 es del texto del capítulo (sección 9.8, página 427 del PDF), no de los problemas: está al margen, junto al cuerpo, y el recorte automático, que la busca en la franja de su columna, no la encuentra. La cita el problema 9.81."
+ }
+}

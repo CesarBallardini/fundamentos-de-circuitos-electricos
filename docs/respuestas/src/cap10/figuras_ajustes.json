@@ -1,0 +1,22 @@
+{
+ "problemas": {
+  "10.21": [
+   "10.70"
+  ]
+ },
+ "rectangulos": {
+  "10.131": [
+   [
+    482,
+    58.2,
+    643.4,
+    271.3,
+    712.2
+   ]
+  ]
+ },
+ "notas": {
+  "10.21": "El final del enunciado de 10.18 («... en el circuito de la figura 10.67, abajo.») queda, en orden de lectura, después de 10.21: la cita de 10.67 es de 10.18, cuyo pie también lo nombra.",
+  "10.131": "Encima de la figura 10.131 termina una ecuación del texto (L_eq = R1 R3 R4 C / R2): el denominador «R2» es un renglón corto y el recorte automático lo toma por un rótulo. El rectángulo empieza en los rótulos de la figura."
+ }
+}

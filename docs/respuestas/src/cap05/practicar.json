@@ -1,0 +1,118 @@
+{
+ "5.2": {
+  "pagina": 202,
+  "tema": "tensión de salida con la ganancia de lazo abierto"
+ },
+ "5.5": {
+  "pagina": 202,
+  "tema": "ganancia de un seguidor con el modelo no ideal"
+ },
+ "5.7": {
+  "pagina": 202,
+  "tema": "tensión diferencial y de salida con el modelo no ideal"
+ },
+ "5.8": {
+  "pagina": 202,
+  "tema": "dos circuitos con amplificador ideal y corriente nula en las entradas"
+ },
+ "5.10": {
+  "pagina": 203,
+  "tema": "ganancia de un amplificador no inversor con un resistor sin corriente"
+ },
+ "5.13": {
+  "pagina": 203,
+  "tema": "tensión y corriente de salida de un no inversor con divisor"
+ },
+ "5.15": {
+  "pagina": 203,
+  "tema": "transresistencia vo/is de un inversor con red en T"
+ },
+ "5.17": {
+  "pagina": 204,
+  "tema": "ganancia de un inversor según la posición de un interruptor"
+ },
+ "5.22": {
+  "pagina": 204,
+  "tema": "diseño de un amplificador inversor de ganancia −15"
+ },
+ "5.25": {
+  "pagina": 205,
+  "tema": "seguidor de tensión que alimenta un divisor"
+ },
+ "5.28": {
+  "pagina": 205,
+  "tema": "corriente de carga de un amplificador no inversor"
+ },
+ "5.30": {
+  "pagina": 205,
+  "tema": "seguidor que aísla un divisor y potencia en un resistor"
+ },
+ "5.35": {
+  "pagina": 206,
+  "tema": "diseño de un amplificador no inversor de ganancia 10"
+ },
+ "5.37": {
+  "pagina": 206,
+  "tema": "salida de un sumador inversor con tres entradas"
+ },
+ "5.39": {
+  "pagina": 206,
+  "tema": "entrada que hace falta para una salida dada de un sumador"
+ },
+ "5.41": {
+  "pagina": 207,
+  "tema": "diseño de un promediador de cuatro entradas con un sumador"
+ },
+ "5.47": {
+  "pagina": 207,
+  "tema": "salida de un amplificador diferencial con dos entradas dadas"
+ },
+ "5.48": {
+  "pagina": 207,
+  "tema": "amplificador de diferencia cargando un puente resistivo"
+ },
+ "5.49": {
+  "pagina": 207,
+  "tema": "diseño de un amplificador de diferencia de ganancia 2"
+ },
+ "5.54": {
+  "pagina": 208,
+  "tema": "ganancia de dos etapas con retroalimentación entre ellas"
+ },
+ "5.57": {
+  "pagina": 209,
+  "tema": "salida de tres etapas en cascada con dos entradas"
+ },
+ "5.61": {
+  "pagina": 209,
+  "tema": "salida de dos etapas inversoras en cascada"
+ },
+ "5.75": {
+  "pagina": 211,
+  "tema": "el ejemplo 5.11 con el modelo lineal de un LM324"
+ },
+ "5.78": {
+  "pagina": 211,
+  "tema": "tensión de salida de dos etapas, simulado en ngspice"
+ },
+ "5.82": {
+  "pagina": 212,
+  "tema": "peso de cada bit de un convertidor digital-analógico de cinco bits"
+ },
+ "5.86": {
+  "pagina": 212,
+  "tema": "salida de un amplificador de instrumentación de ganancia 200"
+ },
+ "5.87": {
+  "pagina": 212,
+  "tema": "expresión de un amplificador de instrumentación con dos amplificadores"
+ },
+ "5.89": {
+  "pagina": 213,
+  "tema": "diseño de vo = 12vs − 10 con dos amplificadores y una batería"
+ },
+ "5.91": {
+  "pagina": 213,
+  "tema": "ganancia de un amplificador de corriente no inversor"
+ }
+}

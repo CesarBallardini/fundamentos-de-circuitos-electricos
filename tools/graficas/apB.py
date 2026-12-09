@@ -1,6 +1,10 @@
-"""Gráficas del apéndice B (números complejos) a partir de los valores de los apuntes.
+"""Gráficas y esquemas propios del apéndice B (números complejos) a partir de los valores de los apuntes.
 
-Uso: .venv/Scripts/python -I -X utf8 tools/graficas/apB.py slides/img/apB docs/apuntes/img/apB
+Gráficas (matplotlib): el operador a y el error de redondeo en la caída entre dos barras.
+Esquemas (schemdraw, estilo común de esquemas.py): la barra 2 y la línea 2-3 de la red de tres barras del capítulo 10,
+dibujadas con los mismos símbolos y rótulos que su circuito por fase (red_por_fase de cap10.py).
+
+Uso: uv run --frozen --group graficas python -X utf8 -I tools/graficas/apB.py slides/img/apB docs/apuntes/img/apB
 """
 
 import cmath
@@ -14,6 +18,11 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.patches import FancyArrowPatch  # noqa: E402
+
+# python -I no agrega la carpeta del script a sys.path; el estilo común de los esquemas vive junto a este archivo.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import esquemas  # noqa: E402
+from esquemas import elm, nodo, ohm, secundario  # noqa: E402
 
 AZUL = '#257de0'
 NARANJA = '#f47230'
@@ -201,13 +210,92 @@ def redondeo_caida(destinos):
     guardar(fig, destinos, 'grafica-redondeo-caida.png')
 
 
+def tension(x, alto, rotulo, loc):
+    """La tensión de una barra respecto de la tierra: bornes abiertos en (x, alto) y (x, 0), con + arriba.
+
+    loc = 'top' pone los rótulos a la izquierda del tramo vertical; 'bot', a la derecha.
+    """
+    elm.Dot(open=True).at((x, 0))
+    elm.Gap().down().at((x, alto)).toy(0).label(('+', rotulo, '−'), loc=loc, color=AZUL, ofst=0.2)
+    elm.Line().down().at((x, 0)).length(0.6)
+    elm.Ground()
+
+
+def esquema_potencia_barra(destinos):
+    """Ejemplo original de la sección B.2: la barra 2 con la carga y el banco, la corriente de cada uno y V2."""
+    alto, x0, xc, xb = 7.5, 0, 5, 9
+    with esquemas.dibujo() as d:
+        # Bornes hacia el resto de la red, con la tensión de la barra.
+        elm.Dot(open=True).at((x0, alto))
+        elm.Line().right().at((x0, alto)).tox(xb)
+        elm.Line().right().at((x0, 0)).tox(xb)
+        elm.Dot(open=True).at((x0, 0))
+        elm.Gap().down().at((x0, alto)).toy(0).label(('+', '$\\mathbf{V}_2$', '−'), loc='bot', color=AZUL, ofst=0.2)
+        secundario(x0 - 0.3, alto + 1.4, 'del resto de la red')
+        esquemas.corriente(d, (x0 + 0.7, alto), 'right', '$\\mathbf{I}_C + \\mathbf{I}_B$')
+        # Carga (200 Ω y j60 Ω en serie) y banco de capacitores, con los rótulos de red_por_fase.
+        elm.Line().down().at((xc, alto)).length(1.2)
+        elm.Resistor().down().label(ohm(ZC.real), loc='bot', ofst=0.2)
+        elm.Inductor().down().label(ohm(ZC.imag, True), loc='bot', ofst=0.3)
+        elm.Line().down().toy(0)
+        esquemas.corriente(d, (xc, alto - 0.2), 'down', '$\\mathbf{I}_C$', loc='top')
+        elm.Line().down().at((xb, alto)).length(2.2)
+        elm.Capacitor().down().label('$j1$ mS', loc='bot', ofst=0.4)
+        elm.Line().down().toy(0)
+        esquemas.corriente(d, (xb, alto - 0.2), 'down', '$\\mathbf{I}_B$', loc='top')
+        elm.Dot().at((xc, alto))
+        elm.Dot().at((xc, 0))
+        elm.Ground().at((3, 0))
+        secundario(xc - 1.6, 3.7, 'carga')
+        secundario(xb + 1.9, 2.9, 'banco')
+        nodo((xc, alto), '2', ofst=(0, 0.15))
+    esquemas.guardar(d, destinos, 'esquema-potencia-barra-2')
+
+
+def esquema_linea_2_3(destinos):
+    """Ejemplo original del complemento: la línea 2-3, con las tensiones de sus barras, la caída y la corriente."""
+    alto, x2, x3 = 4, 0, 10
+    with esquemas.dibujo() as d:
+        elm.Line().right().at((x2, alto)).length(1.5)
+        # Línea corta, R y jX en serie, como linea() de cap10.py.
+        elm.Line().right().length(0.5)
+        elm.Resistor().right().label(ohm(Z23.real))
+        elm.Line().right().length(0.5)
+        elm.Inductor().right().label(ohm(Z23.imag, True))
+        elm.Line().right().tox(x3)
+        esquemas.corriente(d, (x2 + 0.4, alto), 'right', '$\\mathbf{I}_{23}$')
+        elm.Gap().right().at((x2 + 1.5, alto)).tox(x3 - 1.5).label(
+            ('+', '$\\mathbf{V}_2 - \\mathbf{V}_3$', '−'), loc='bot', color=AZUL, ofst=0.4
+        )
+        tension(x2, alto, '$\\mathbf{V}_2$', 'top')
+        tension(x3, alto, '$\\mathbf{V}_3$', 'bot')
+        nodo((x2, alto), '2', ofst=(0, 0.15))
+        nodo((x3, alto), '3', ofst=(0, 0.15))
+        secundario(x3 / 2, alto + 1.9, 'línea 2-3, 50 km: $\\mathbf{y}_{23} = 13.7615 - j45.8716$ mS')
+        secundario(
+            x3 / 2,
+            -2.0,
+            '$\\mathbf{V}_2 = 106.27\\angle{-2.84^\\circ}$ kV,  $\\mathbf{V}_3 = 107.94\\angle{-0.56^\\circ}$ kV',
+        )
+    esquemas.guardar(d, destinos, 'esquema-linea-2-3')
+
+
+def esquemas_propios(destinos):
+    """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
+    with matplotlib.rc_context():
+        matplotlib.rcdefaults()
+        esquema_potencia_barra(destinos)
+        esquema_linea_2_3(destinos)
+
+
 def main():
-    """Dibuja las gráficas en cada carpeta pasada como argumento."""
+    """Dibuja las gráficas y los esquemas en cada carpeta pasada como argumento."""
     destinos = [pathlib.Path(carpeta) for carpeta in sys.argv[1:]]
     for carpeta in destinos:
         carpeta.mkdir(parents=True, exist_ok=True)
     operador_a(destinos)
     redondeo_caida(destinos)
+    esquemas_propios(destinos)
 
 
 if __name__ == '__main__':

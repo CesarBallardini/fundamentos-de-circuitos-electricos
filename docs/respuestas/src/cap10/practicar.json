@@ -1,0 +1,114 @@
+{
+ "10.1": {
+  "pagina": 443,
+  "tema": "análisis nodal con fasores en un circuito de un solo nodo"
+ },
+ "10.7": {
+  "pagina": 443,
+  "tema": "análisis nodal con una fuente de tensión y una de corriente"
+ },
+ "10.14": {
+  "pagina": 444,
+  "tema": "tensiones de dos nodos con la matriz de admitancias"
+ },
+ "10.17": {
+  "pagina": 444,
+  "tema": "análisis nodal en un puente de impedancias"
+ },
+ "10.21": {
+  "pagina": 445,
+  "tema": "Vo/Vi de dos redes RLC en ω = 0, ω → ∞ y la resonancia"
+ },
+ "10.24": {
+  "pagina": 445,
+  "tema": "análisis de lazo del circuito del problema 10.2"
+ },
+ "10.26": {
+  "pagina": 446,
+  "tema": "análisis de lazo de un circuito dado en el dominio del tiempo"
+ },
+ "10.34": {
+  "pagina": 447,
+  "tema": "supermalla con una fuente de corriente compartida"
+ },
+ "10.37": {
+  "pagina": 447,
+  "tema": "corrientes de tres cables por análisis de mallas"
+ },
+ "10.40": {
+  "pagina": 447,
+  "tema": "superposición de una fuente de cd y una de ca"
+ },
+ "10.41": {
+  "pagina": 447,
+  "tema": "superposición de dos frecuencias en un circuito RC"
+ },
+ "10.45": {
+  "pagina": 448,
+  "tema": "superposición de dos fuentes de distinta frecuencia"
+ },
+ "10.49": {
+  "pagina": 448,
+  "tema": "transformación de fuentes con fasores"
+ },
+ "10.52": {
+  "pagina": 449,
+  "tema": "varias transformaciones de fuentes seguidas"
+ },
+ "10.54": {
+  "pagina": 449,
+  "tema": "el problema 10.7 resuelto por transformación de fuentes"
+ },
+ "10.55": {
+  "pagina": 449,
+  "tema": "Thevenin y Norton de dos circuitos de ca"
+ },
+ "10.57": {
+  "pagina": 449,
+  "tema": "Thevenin y Norton de una red de tres impedancias"
+ },
+ "10.66": {
+  "pagina": 450,
+  "tema": "Thevenin y Norton con una fuente dependiente y una fuente de prueba"
+ },
+ "10.68": {
+  "pagina": 451,
+  "tema": "Thevenin de dos partes unidas sólo por fuentes controladas"
+ },
+ "10.69": {
+  "pagina": 451,
+  "tema": "el diferenciador con amplificador operacional, en fasores"
+ },
+ "10.73": {
+  "pagina": 451,
+  "tema": "impedancia de entrada de un circuito con amplificador operacional"
+ },
+ "10.75": {
+  "pagina": 452,
+  "tema": "ganancia y desfase de un filtro con amplificador operacional"
+ },
+ "10.81": {
+  "pagina": 453,
+  "tema": "análisis de ca en una sola frecuencia con simulación"
+ },
+ "10.82": {
+  "pagina": 453,
+  "tema": "el problema 10.19 simulado en ngspice"
+ },
+ "10.87": {
+  "pagina": 454,
+  "tema": "tensiones de tres nodos con una simulación de ca"
+ },
+ "10.89": {
+  "pagina": 454,
+  "tema": "inductancia simulada con amplificadores operacionales"
+ },
+ "10.90": {
+  "pagina": 454,
+  "tema": "frecuencia de desfase cero del puente de Wien"
+ },
+ "10.93": {
+  "pagina": 455,
+  "tema": "frecuencia de oscilación del oscilador Colpitts"
+ }
+}

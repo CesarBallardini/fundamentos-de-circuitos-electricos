@@ -189,9 +189,15 @@ $$
 El resultado coincide con $q(0.2) - q(0) = 4(1 - e^{-1})$ mC, como debe ser: integrar la derivada devuelve la diferencia de la función original.
 Integrando hasta $t \to \infty$ se obtiene 4 mC, el valor final de $q(t)$.
 
-Los ejemplos 1.2 y 1.3 del libro practican los mismos dos caminos con otras funciones.
+### Ejemplos 1.1 a 1.3 del libro
 
-*Libro: sección 1.3, ecuaciones (1.1) y (1.2), figuras 1.3–1.5.*
+Los tres primeros ejemplos del libro aplican las definiciones de esta sección con otros números; ninguno tiene figura.
+
+- **Ejemplo 1.1 (p. 8): la carga de 4600 electrones.** Cada electrón aporta $-1.602\times10^{-19}$ C, así que entre todos suman $4600 \times (-1.602\times10^{-19}) = -7.369\times10^{-16}\ \text{C}$, menos de un femtocoulomb.
+- **Ejemplo 1.2 (p. 8): de la carga a la corriente.** Con $q = 5t\operatorname{sen}(4\pi t)$ mC, la regla del producto da $i = 5\operatorname{sen}(4\pi t) + 20\pi t\cos(4\pi t)$ mA. En $t = 0.5$ s el seno vale 0 y el coseno 1, de modo que $i = 10\pi \approx 31.42\ \text{mA}$.
+- **Ejemplo 1.3 (p. 9): de la corriente a la carga.** Con $i = 3t^2 - t$ A, la carga que entra entre 1 s y 2 s es $\left[t^3 - t^2/2\right]_1^2 = 6 - 0.5 = 5.5\ \text{C}$.
+
+*Libro: sección 1.3, ecuaciones (1.1) y (1.2), figuras 1.3–1.5, ejemplos 1.1–1.3.*
 
 ## 1.4 Tensión
 
@@ -231,7 +237,13 @@ Recorriendo de $a$ hacia $b$ hay una **caída** de 9 V; recorriendo de $b$ hacia
 Cuando una tensión o una corriente se usa para llevar información (audio, datos, una medición) se la llama señal.
 Se mantiene la misma convención de notación que para la corriente: $V$ para una tensión constante (la de una batería) y $v$ para una que varía con el tiempo (la de un generador de ca).
 
-*Libro: sección 1.4, ecuaciones (1.3) y (1.4), figuras 1.6 y 1.7.*
+### Ejemplo 1.4 del libro: la tensión de una lámpara
+
+Una fuente hace circular 2 A constantes durante 10 s por una lámpara, que convierte 2.3 kJ en luz y calor; se pide la tensión de la lámpara (p. 12).
+El libro lo ubica en la sección 1.5, pero lo que aplica es la definición (1.3).
+Por la lámpara pasan $\Delta q = 2 \times 10 = 20\ \text{C}$, y cada coulomb entrega $\Delta w / \Delta q = 2300 / 20 = 115\ \text{J}$: la tensión es de 115 V.
+
+*Libro: sección 1.4, ecuaciones (1.3) y (1.4), figuras 1.6 y 1.7; ejemplo 1.4 (sección 1.5).*
 
 ## 1.5 Potencia y energía
 
@@ -361,13 +373,15 @@ $$
 **Interpretación.**
 Durante medio segundo el elemento acumula 1.59 J y durante el medio segundo siguiente los devuelve: en un período completo no consume nada.
 Así se comportan los inductores y los capacitores (capítulo 6); un resistor, en cambio, nunca tiene potencia negativa, como muestra el ejemplo siguiente.
-El ejemplo 1.5 del libro compara justamente un elemento con $v$ proporcional a $i$ y otro con $v$ proporcional a $di/dt$.
+El ejemplo 1.5 del libro, más abajo, compara justamente un elemento con $v$ proporcional a $i$ y otro con $v$ proporcional a $di/dt$.
 
 ### Ejemplo: un resistor en la red de 50 Hz
 
 **Enunciado.**
 Un calefactor se conecta a la red; su tensión es $v = 300\cos(100\pi t)\ \text{V}$ y la corriente que entra por su terminal $+$ es $i = 4\cos(100\pi t)\ \text{A}$.
 Hallar $p(t)$, la energía que absorbe en un período, su potencia media y la energía que consume en 3 h de uso.
+
+![Lazo con dos elementos. A la izquierda, la red de 50 Hz como fuente senoidal de tensión v = 300 cos(100πt) V, con el + arriba; a la derecha, el calefactor como un resistor con su tensión v, el + arriba y el − abajo. La corriente i = 4 cos(100πt) A circula por el conductor superior desde la fuente hacia el calefactor y entra por su terminal +.](img/cap01/esquema-calefactor-red.png)
 
 **Planteo.**
 Tensión y corriente están en fase (suben y bajan juntas), de modo que su producto nunca es negativo.
@@ -397,7 +411,23 @@ $$
 $p(t) \ge 0$ en todo instante: el elemento siempre absorbe, como corresponde a un resistor.
 El valor medio, 600 W, es la mitad del pico de 1200 W; esta relación entre valor medio y valor máximo se formaliza en el capítulo 11 con los valores eficaces.
 
-*Libro: sección 1.5, ecuaciones (1.5)–(1.9), figuras 1.8–1.10.*
+### Ejemplo 1.5 del libro: la misma corriente con dos leyes
+
+Por un elemento entra $i = 5\cos(60\pi t)$ A por el terminal $+$, y se pide la potencia en $t = 3$ ms para dos leyes distintas del elemento (pp. 12–13).
+En ese instante el ángulo vale $60\pi \times 0.003 = 0.18\pi$, es decir, 32.4°.
+
+- **a) $v = 3i$**, un resistor de 3 Ω: $p = 3i^2 = 75\cos^2(60\pi t)$ W, que en $t = 3$ ms vale $75\cos^2(0.18\pi) \approx 53.47\ \text{W}$ (el libro redondea la última cifra y escribe 53.48 W), positiva como en todo resistor.
+- **b) $v = 3\,di/dt$**, un inductor de 3 H (capítulo 6): $v = -900\pi\operatorname{sen}(60\pi t)$ V y $p = -4500\pi\operatorname{sen}(60\pi t)\cos(60\pi t) = -2250\pi\operatorname{sen}(120\pi t)$ W, que en $t = 3$ ms vale $-2250\pi\operatorname{sen}(0.36\pi) \approx -6.396\ \text{kW}$: en ese instante el elemento devuelve energía, como el del ejemplo «una potencia que cambia de signo».
+
+!!! warning "Errata del libro"
+    El ejemplo 1.5, p. 13, dice $p = v_i$ en el caso a), con $i$ como subíndice; debe decir $p = vi$, porque es el producto de la tensión por la corriente.
+
+### Ejemplo 1.6 del libro: la energía de una lámpara
+
+Una lámpara de 100 W encendida 2 h consume $w = p\,\Delta t = 100 \times 7200 = 720\,000\ \text{J} = 720\ \text{kJ}$; sin pasar a segundos, $100\ \text{W} \times 2\ \text{h} = 200\ \text{Wh} = 0.2\ \text{kWh}$ (p. 13).
+Las dos cifras son la misma energía, porque 1 Wh son 3600 J.
+
+*Libro: sección 1.5, ecuaciones (1.5)–(1.9), figuras 1.8–1.10, ejemplos 1.5 y 1.6.*
 
 ## 1.6 Elementos de circuito
 
@@ -456,7 +486,7 @@ Que el control sea una corriente no convierte a la fuente en una fuente de corri
 ### Ejemplo 1.7 del libro: balance de potencia con una fuente controlada
 
 **Enunciado (resumido).**
-En el circuito de la figura 1.15 se conocen todas las tensiones y corrientes; hay que hallar la potencia de cada uno de sus cuatro elementos y decir cuáles entregan.
+En el circuito de la figura 1.15 se conocen todas las tensiones y corrientes; hay que hallar la potencia de cada uno de sus cuatro elementos y decir cuáles entregan (pp. 16–17).
 
 ![Circuito con una fuente de tensión de 20 V (p1), un elemento superior con 12 V (+ a la izquierda) recorrido por I = 5 A hacia la derecha (p2), un elemento vertical con 8 V (+ arriba) por el que bajan 6 A (p3) y una fuente de corriente dependiente de valor 0.2I con flecha hacia arriba (p4).](img/cap01/fig-1-15.png)
 
@@ -496,6 +526,8 @@ Cuatro elementos están conectados entre los mismos dos nodos $a$ y $b$, de modo
 | 3 | FCCC de valor $0.5\,i_x$ | sale del elemento por $a$ |
 | 4 | fuente de tensión independiente de 10 V, $+$ en $a$ | desconocida |
 
+![Cuatro ramas verticales en paralelo entre el conductor superior, nodo a, y el inferior, nodo b. De izquierda a derecha: 1, fuente de corriente independiente de 6 A con la flecha hacia a; 2, resistor con la tensión v_ab, el + en a, y la corriente i_x = 4 A que baja desde a; 3, fuente de corriente controlada (rombo) de valor 0.5 i_x con la flecha hacia a; 4, fuente de tensión de 10 V con el + en a.](img/cap01/esquema-fuente-que-absorbe.png)
+
 Hallar la potencia de cada elemento y la corriente de la fuente de tensión, y decir si esa fuente entrega o absorbe.
 
 **Planteo.**
@@ -521,7 +553,7 @@ La potencia es positiva, así que la fuente de 10 V absorbe 40 W; su corriente e
 Adelantando la ley de corrientes de Kirchhoff: al nodo $a$ llegan $6 + 2 = 8\ \text{A}$ desde las dos fuentes de corriente, y salen $4 + 4 = 8\ \text{A}$ hacia el resistor y la fuente de tensión.
 La fuente de tensión se comporta como una batería en carga: es un elemento activo que, en este circuito, recibe energía.
 
-*Libro: sección 1.6, figuras 1.11–1.15, ejemplo 1.7.*
+*Libro: sección 1.6, figuras 1.11–1.15, ejemplo 1.7 (p. 16).*
 
 ## 1.7 Aplicaciones
 
@@ -541,11 +573,10 @@ $$
 |i| = 5\times10^{14} \times 1.602\times10^{-19} \approx 8.01\times10^{-5}\ \text{A} = 80.1\ \mu\text{A}, \qquad p = 20\,000 \times 8.01\times10^{-5} \approx 1.60\ \text{W}
 $$
 
-El ejemplo 1.8 del libro hace la cuenta al revés: parte de la potencia del haz y obtiene la tensión necesaria.
+El ejemplo 1.8 del libro (p. 18) hace la cuenta al revés: parte de la potencia del haz y obtiene la tensión necesaria: con $10^{15}$ electrones por segundo, $|i| = 0.16\ \text{mA}$, y para 4 W hacen falta $V_o = 4/(1.6\times10^{-4}) = 25\ \text{kV}$.
 
 !!! warning "Errata del libro"
-    En la solución del ejemplo 1.8 (p. 18) el libro explica el signo negativo de $i$ diciendo que el electrón fluye en sentido opuesto al flujo de electrones.
-    Debería decir que la **corriente** circula en sentido opuesto al movimiento de los electrones, que es lo que muestra la figura 1.18.
+    El ejemplo 1.8, p. 18, dice que el electrón fluye en dirección opuesta al flujo de electrones; debe decir que la corriente circula en sentido opuesto al movimiento de los electrones, porque eso indica el signo negativo de $i$ y eso muestra la figura 1.18.
 
 ### Factura de electricidad
 
@@ -584,13 +615,18 @@ Los kWh de los tres bloques suman $150 + 250 + 120 = 520$.
     El costo medio reparte todo el importe entre todos los kWh; el costo marginal es lo que cuesta un kWh más.
     La distinción reaparece en la operación de sistemas de potencia, donde el despacho de generación y los precios de la energía se deciden con costos marginales.
 
-El ejemplo 1.9 del libro resuelve el mismo tipo de cuenta con otra tarifa.
+### Ejemplo 1.9 del libro: una factura de 700 kWh
+
+Una casa consume 700 kWh en un mes con un cargo fijo de USD 12.00, los primeros 100 kWh a 16 centavos, los 200 siguientes a 10 centavos y lo que pasa de 300 kWh a 6 centavos (p. 19).
+Los bloques reciben 100, 200 y 400 kWh e importan $16 + 20 + 24 = 60$ USD; con el cargo fijo la factura es de USD 72.00, y el costo medio, $72/700 \approx 0.103$ USD/kWh, unos 10.3 centavos, mientras que un kWh más costaría 6 centavos.
 
 !!! warning "Errata del libro"
-    En la solución del ejemplo 1.9 (p. 19) los precios aparecen como «0.16/kWh centavos de dólar»: son USD 0.16/kWh, es decir, 16 centavos por kWh (y lo mismo con 0.10 y 0.06).
-    El costo medio que da el libro, 10.2 centavos/kWh, es 72/700 = 0.1029 USD/kWh truncado; redondeado es 10.3 centavos/kWh.
+    El ejemplo 1.9, p. 19, dice «0.16/kWh centavos de dólar» (y lo mismo con 0.10 y 0.06); debe decir 0.16 dólares, o 16 centavos, por kWh, porque con 16 centavos por kWh los primeros 100 kWh importan los 16 dólares que da el libro.
 
-*Libro: sección 1.7, figuras 1.17 y 1.18, tabla 1.3, ejemplos 1.8 y 1.9.*
+!!! warning "Errata del libro"
+    El ejemplo 1.9, p. 19, dice que el costo promedio es de 10.2 centavos/kWh; debe decir 10.3 centavos/kWh, porque $72/700 = 0.1029$ dólares por kWh.
+
+*Libro: sección 1.7, figuras 1.17 y 1.18, tabla 1.3, ejemplos 1.8 (p. 18) y 1.9 (p. 19).*
 
 ## 1.8 Solución de problemas
 
@@ -670,7 +706,7 @@ Las fuentes entregan $7.5 + 3.75 = 11.25\ \text{W}$ y los resistores absorben $4
 Resultado: $i_{8\Omega} = i_2 = 0.25\ \text{A}$, en el sentido de la flecha dibujada, de arriba hacia abajo.
 El signo negativo de $i_1$ dice que, por el resistor de 2 Ω, la corriente real va de la fuente de 5 V hacia el nodo central, al revés de la flecha dibujada.
 
-*Libro: sección 1.8, figuras 1.19–1.21, ejemplo 1.10.*
+*Libro: sección 1.8, figuras 1.19–1.21, ejemplo 1.10 (pp. 21–22).*
 
 ## Resumen
 
@@ -695,10 +731,10 @@ Problemas del libro recomendados (pp. 24–27):
 
 | Sección | Problemas |
 |---|---|
-| 1.3 Carga y corriente | 1.1, 1.2, 1.3, 1.5, 1.6, 1.9 |
-| 1.4 y 1.5 Tensión, potencia y energía | 1.10, 1.11, 1.12, 1.13, 1.14, 1.15, 1.16 |
-| 1.6 Elementos de circuito | 1.17, 1.18, 1.19, 1.20 |
-| 1.7 Aplicaciones | 1.21, 1.23, 1.26, 1.27, 1.30, 1.31 |
-| Problemas de mayor extensión | 1.34, 1.35, 1.36, 1.38 |
+| 1.3 Carga y corriente | [1.1](../respuestas/cap01-conceptos-basicos.md#p1-1), [1.2](../respuestas/cap01-conceptos-basicos.md#p1-2), [1.3](../respuestas/cap01-conceptos-basicos.md#p1-3), [1.5](../respuestas/cap01-conceptos-basicos.md#p1-5), [1.6](../respuestas/cap01-conceptos-basicos.md#p1-6), [1.9](../respuestas/cap01-conceptos-basicos.md#p1-9) |
+| 1.4 y 1.5 Tensión, potencia y energía | [1.10](../respuestas/cap01-conceptos-basicos.md#p1-10), [1.11](../respuestas/cap01-conceptos-basicos.md#p1-11), [1.12](../respuestas/cap01-conceptos-basicos.md#p1-12), [1.13](../respuestas/cap01-conceptos-basicos.md#p1-13), [1.14](../respuestas/cap01-conceptos-basicos.md#p1-14), [1.15](../respuestas/cap01-conceptos-basicos.md#p1-15), [1.16](../respuestas/cap01-conceptos-basicos.md#p1-16) |
+| 1.6 Elementos de circuito | [1.17](../respuestas/cap01-conceptos-basicos.md#p1-17), [1.18](../respuestas/cap01-conceptos-basicos.md#p1-18), [1.19](../respuestas/cap01-conceptos-basicos.md#p1-19), [1.20](../respuestas/cap01-conceptos-basicos.md#p1-20) |
+| 1.7 Aplicaciones | [1.21](../respuestas/cap01-conceptos-basicos.md#p1-21), [1.23](../respuestas/cap01-conceptos-basicos.md#p1-23), [1.26](../respuestas/cap01-conceptos-basicos.md#p1-26), [1.27](../respuestas/cap01-conceptos-basicos.md#p1-27), [1.30](../respuestas/cap01-conceptos-basicos.md#p1-30), [1.31](../respuestas/cap01-conceptos-basicos.md#p1-31) |
+| Problemas de mayor extensión | [1.34](../respuestas/cap01-conceptos-basicos.md#p1-34), [1.35](../respuestas/cap01-conceptos-basicos.md#p1-35), [1.36](../respuestas/cap01-conceptos-basicos.md#p1-36), [1.38](../respuestas/cap01-conceptos-basicos.md#p1-38) |
 
 Ejercicios resueltos del capítulo: [Sadiku, capítulo 1](../exercises/sadiku-cap01.md).

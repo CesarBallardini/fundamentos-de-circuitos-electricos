@@ -156,9 +156,18 @@ Esas redes tienen parámetros $y$ y, sobre todo, parámetros de transmisión; po
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 19.1: la red es una T de 20 Ω y 30 Ω en serie y 40 Ω en la rama común; abriendo cada puerto, $\mathbf{z}_{11} = 20 + 40 = 60\,\Omega$, $\mathbf{z}_{22} = 30 + 40 = 70\,\Omega$ y $\mathbf{z}_{12} = \mathbf{z}_{21} = 40\,\Omega$, que es leer la figura 19.5a) al revés.
+**Ejemplo 19.1 del libro (p. 853).**
+La red es una T de 20 Ω y 30 Ω en serie y 40 Ω en la rama común; abriendo cada puerto, $\mathbf{z}_{11} = 20 + 40 = 60\,\Omega$, $\mathbf{z}_{22} = 30 + 40 = 70\,\Omega$ y $\mathbf{z}_{12} = \mathbf{z}_{21} = 40\,\Omega$, que es leer la figura 19.5a) al revés.
+
+![Figura 19.7: red T entre dos puertos: un resistor de 20 Ω en la rama superior desde el puerto 1 y otro de 30 Ω hasta el puerto 2; desde la unión de los dos, un resistor de 40 Ω baja a la línea inferior común.](img/cap19/fig-19-07.png)
+
 - Problema de práctica 19.1: la T con 8 Ω en serie del lado 1 y 6 Ω en la rama común da $\mathbf{z}_{11} = 14\,\Omega$ y los otros tres iguales a 6 Ω.
-- Ejemplo 19.2: con $\mathbf{z}_{12} = j20\,\Omega$ y $\mathbf{z}_{21} = j30\,\Omega$ la red no es recíproca; con 100 V en el puerto 1 y 10 Ω en el puerto 2 ($\mathbf{V}_2 = -10\mathbf{I}_2$), las dos ecuaciones de (19.1) dan $\mathbf{I}_1 = 2\angle 0^\circ$ A e $\mathbf{I}_2 = 1\angle -90^\circ$ A.
+
+**Ejemplo 19.2 del libro (p. 854).**
+Con $\mathbf{z}_{12} = j20\,\Omega$ y $\mathbf{z}_{21} = j30\,\Omega$ la red no es recíproca; con 100 V en el puerto 1 y 10 Ω en el puerto 2 ($\mathbf{V}_2 = -10\mathbf{I}_2$), las dos ecuaciones de (19.1) dan $\mathbf{I}_1 = 2\angle 0^\circ$ A e $\mathbf{I}_2 = 1\angle{-90^\circ}$ A.
+
+![Figura 19.10: una red de dos puertos dibujada como una caja con z11 = 40 Ω, z12 = j20 Ω, z21 = j30 Ω y z22 = 50 Ω. En el puerto 1, una fuente de 100∠0° V con el + arriba, la tensión V1 y la corriente I1 que entra a la caja por el borne de arriba; en el puerto 2, un resistor de 10 Ω, la tensión V2 con el + arriba y la corriente I2 que entra a la caja por el borne de arriba.](img/cap19/fig-19-10.png)
+
 - Problema de práctica 19.2: la fuente de $2\angle 30^\circ$ V tiene 2 Ω en serie y el puerto 2 está en cortocircuito; con $\mathbf{V}_2 = 0$ la segunda ecuación da $\mathbf{I}_2 = j0.5\,\mathbf{I}_1$, y la primera, $\mathbf{I}_1 = 200\angle 30^\circ$ mA e $\mathbf{I}_2 = 100\angle 120^\circ$ mA.
 
 *Libro: sección 19.2, ecuaciones (19.1)–(19.7), figuras 19.2–19.11, ejemplos 19.1 y 19.2, pp. 850–854.*
@@ -216,12 +225,16 @@ Si la red no es recíproca, (19.8) se dibuja como en la figura 19.13b), con una 
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 19.3: la red ya es una π, de 4 Ω, 2 Ω y 8 Ω; leyendo la figura 19.13a), $\mathbf{y}_{12} = \mathbf{y}_{21} = -1/2 = -0.5$ S, $\mathbf{y}_{11} = 1/4 + 0.5 = 0.75$ S e $\mathbf{y}_{22} = 1/8 + 0.5 = 0.625$ S.
+**Ejemplo 19.3 del libro (p. 856).**
+La red ya es una π, de 4 Ω, 2 Ω y 8 Ω; leyendo la figura 19.13a), $\mathbf{y}_{12} = \mathbf{y}_{21} = -1/2 = -0.5$ S, $\mathbf{y}_{11} = 1/4 + 0.5 = 0.75$ S e $\mathbf{y}_{22} = 1/8 + 0.5 = 0.625$ S.
+
+![Figura 19.14: red π entre dos puertos: un resistor de 4 Ω del borne superior del puerto 1 a la línea inferior, un resistor de 2 Ω en la rama superior entre los dos puertos y un resistor de 8 Ω del borne superior del puerto 2 a la línea inferior.](img/cap19/fig-19-14.png)
+
 - Problema de práctica 19.3: la T de 2 Ω y 6 Ω en serie y 4 Ω común tiene $[\mathbf{z}] = [6,\ 4;\ 4,\ 10]\,\Omega$, y su inversa da $\mathbf{y}_{11} = 0.2273$ S, $\mathbf{y}_{12} = \mathbf{y}_{21} = -0.0909$ S e $\mathbf{y}_{22} = 0.1364$ S.
 
 ### Ejemplo 19.4 del libro: una red con una fuente dependiente
 
-Se buscan los parámetros $y$ que describen la figura 19.17: desde el puerto 1, un resistor de 8 Ω llega a un nodo interno $o$, que tiene 2 Ω a tierra y 4 Ω hasta el puerto 2; en paralelo con el de 4 Ω, una fuente de corriente controlada lleva $2\mathbf{I}_1$ del nodo $o$ al puerto 2.
+Se buscan los parámetros $y$ que describen la figura 19.17 (p. 857): desde el puerto 1, un resistor de 8 Ω llega a un nodo interno $o$, que tiene 2 Ω a tierra y 4 Ω hasta el puerto 2; en paralelo con el de 4 Ω, una fuente de corriente controlada lleva $2\mathbf{I}_1$ del nodo $o$ al puerto 2.
 
 ![Figura 19.17: a la izquierda el puerto 1, con la corriente i que entra; un resistor de 8 Ω hasta un nodo, de donde baja un resistor de 2 Ω a la línea inferior; del nodo sale un resistor de 4 Ω hasta el puerto 2, y en paralelo con él, por arriba, una fuente de corriente controlada 2i con la flecha hacia el puerto 2.](img/cap19/fig-19-17.png)
 
@@ -301,6 +314,10 @@ Valores de pico, 50 Hz.
 
 ![Gráfica propia del capítulo 10: diagrama unifilar de la red de tres barras. Arriba, la barra 1 a la izquierda y la barra 3 a la derecha, unidas por la línea 1-3 de 120 km y 14.4 + j48 Ω. Abajo, al centro, la barra 2, unida a la 1 por la línea de 80 km y 9.6 + j32 Ω y a la 3 por la de 50 km y 6 + j20 Ω. En la barra 1, un generador de E_G = 112∠6° kV detrás de j25 Ω; en la barra 3, una red externa de E_R = 108∠0° kV detrás de j8 Ω; en la barra 2, una carga de 200 + j60 Ω y un banco de capacitores de j1 mS.](img/cap10/grafica-red-tres-barras.png)
 
+Con las fuerzas electromotrices apagadas, la red vista desde sus barras es una red de tres puertos, cada uno entre una barra y la tierra:
+
+![Esquema propio: la red de tres barras por fase, dibujada como en el capítulo 10, con las fuerzas electromotrices en cortocircuito. La barra 1 tiene la reactancia del generador, j25 Ω, a la tierra (nodo 0); la barra 3, la de la red externa, j8 Ω; la barra 2, la carga de 200 Ω en serie con j60 Ω y el banco de j1 mS. Las líneas 1-2 (9.6 Ω y j32 Ω), 2-3 (6 Ω y j20 Ω) y 1-3 (14.4 Ω y j48 Ω, por arriba) unen las barras. Cada barra tiene un par de bornes abiertos respecto del nodo 0, que forman los puertos 1, 2 y 3: la tensión V1, V2 o V3, con el + en el borne de la barra, y la corriente I1, I2 o I3 que entra a la red por ese borne.](img/cap19/esquema-red-tres-puertos.png)
+
 - a) Obtener la primera columna de los parámetros $y$ de la red de tres puertos con la definición: 1 V en la barra 1 y las barras 2 y 3 en cortocircuito.
 - b) Armar la matriz completa sumando las siete ramas, y comprobar que es la $\mathbf{Y}_{\text{bus}}$ del capítulo 10.
 - c) Con las inyecciones de las dos fuentes, recuperar las tensiones de barra, y relacionar $\mathbf{Z}_{\text{bus}}$ con los parámetros $z$.
@@ -339,7 +356,7 @@ La matriz se sumó con las admitancias de rama sin redondear; sumando las de arr
 Es simétrica: la red de tres puertos es recíproca.
 
 *c) Tensiones y parámetros $z$.*
-Con las fuentes convertidas en inyecciones de Norton, $\mathbf{I} = (4480\angle -84^\circ,\ 0,\ 13\,500\angle -90^\circ)$ A, la solución de $\mathbf{Y}_{\text{bus}}\mathbf{V} = \mathbf{I}$ es $\mathbf{V}_1 = 110.02\angle 1.50^\circ$ kV, $\mathbf{V}_2 = 106.27\angle -2.84^\circ$ kV y $\mathbf{V}_3 = 107.94\angle -0.56^\circ$ kV, las del capítulo 10.
+Con las fuentes convertidas en inyecciones de Norton, $\mathbf{I} = (4480\angle{-84^\circ},\ 0,\ 13\,500\angle{-90^\circ})$ A, la solución de $\mathbf{Y}_{\text{bus}}\mathbf{V} = \mathbf{I}$ es $\mathbf{V}_1 = 110.02\angle 1.50^\circ$ kV, $\mathbf{V}_2 = 106.27\angle{-2.84^\circ}$ kV y $\mathbf{V}_3 = 107.94\angle{-0.56^\circ}$ kV, las del capítulo 10.
 En forma rectangular, $\mathbf{V} = (109.9778 + j2.8740,\ 106.1429 - j5.2738,\ 107.9378 - j1.0527)$ kV, también como en el capítulo 10: salen de la matriz sin redondear, y con la impresa sólo cambia en una unidad la cuarta cifra decimal de $\mathbf{V}_1$.
 Las corrientes de línea de la sección 19.7 son diferencias de estas tensiones casi iguales, y para reproducirlas hace falta esta forma; con las polares de dos decimales, la de la línea 1-3 saldría 88.5 A en lugar de 88.3 A.
 La inversa es la matriz de parámetros $z$ de la red de tres puertos; su elemento $(2, 2)$, $5.1157 + j17.8007\,\Omega$ (con la matriz impresa, $j17.8008$), es la impedancia de entrada en circuito abierto de la barra 2, es decir, la impedancia de Thevenin que el capítulo 10 usó para el cortocircuito.
@@ -422,10 +439,23 @@ El modelo de la figura 19.21 tiene un equivalente de Norton en la entrada y uno 
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 19.5: la red es una T de 2 Ω y 3 Ω en serie con 6 Ω en la rama común; con la salida en corto, $\mathbf{h}_{11} = 2 + 3 \parallel 6 = 4\,\Omega$ y el divisor de corriente da $\mathbf{h}_{21} = -2/3$; con la entrada abierta, $\mathbf{h}_{12} = 6/9 = 2/3$ y $\mathbf{h}_{22} = 1/9$ S. Se cumple $\mathbf{h}_{12} = -\mathbf{h}_{21}$.
-- Ejemplo 19.6: con $\mathbf{h}_{11} = 1\,\text{k}\Omega$, $\mathbf{h}_{12} = -2$, $\mathbf{h}_{21} = 10$ y $\mathbf{h}_{22} = 200\,\mu$S, y una fuente de 60 V con 40 Ω en la entrada, el equivalente de Thevenin de la salida es $\mathbf{Z}_{\text{Th}} = (\mathbf{h}_{11} + 40)/(\Delta_h + 40\,\mathbf{h}_{22}) = 1040/20.208 = 51.46\,\Omega$ y $\mathbf{V}_{\text{Th}} = -29.69$ V.
+**Ejemplo 19.5 del libro (p. 860).**
+La red es una T de 2 Ω y 3 Ω en serie con 6 Ω en la rama común; con la salida en corto, $\mathbf{h}_{11} = 2 + 3 \parallel 6 = 4\,\Omega$ y el divisor de corriente da $\mathbf{h}_{21} = -2/3$; con la entrada abierta, $\mathbf{h}_{12} = 6/9 = 2/3$ y $\mathbf{h}_{22} = 1/9$ S.
+Se cumple $\mathbf{h}_{12} = -\mathbf{h}_{21}$.
+
+![Figura 19.22: red T entre dos puertos: un resistor de 2 Ω en la rama superior desde el puerto 1 y otro de 3 Ω hasta el puerto 2; desde la unión, un resistor de 6 Ω baja a la línea inferior común.](img/cap19/fig-19-22.png)
+
+**Ejemplo 19.6 del libro (p. 861).**
+Con $\mathbf{h}_{11} = 1\,\text{k}\Omega$, $\mathbf{h}_{12} = -2$, $\mathbf{h}_{21} = 10$ y $\mathbf{h}_{22} = 200\,\mu$S, y una fuente de 60 V con 40 Ω en la entrada, el equivalente de Thevenin de la salida es $\mathbf{Z}_{\text{Th}} = (\mathbf{h}_{11} + 40)/(\Delta_h + 40\,\mathbf{h}_{22}) = 1040/20.208 = 51.46\,\Omega$ y $\mathbf{V}_{\text{Th}} = -29.69$ V.
+
+![Figura 19.25: una fuente de 60 V, con el + arriba, en serie con un resistor de 40 Ω alimenta el puerto 1 de una red de dos puertos dibujada como una caja con h11 = 1 kΩ, h12 = −2, h21 = 10 y h22 = 200 µS; el puerto 2 queda abierto, con sus dos bornes a la derecha.](img/cap19/fig-19-25.png)
+
 - Problema de práctica 19.6: la impedancia de entrada con una carga $Z_L$ es $\mathbf{h}_{11} - \mathbf{h}_{12}\mathbf{h}_{21}Z_L/(1 + \mathbf{h}_{22}Z_L)$; con 50 kΩ da $2000 - 333.3 = 1666.7\,\Omega$.
-- Ejemplo 19.7: con impedancias en $s$, la salida abierta da $\mathbf{g}_{11} = \mathbf{g}_{21} = 1/(s + 1)$, y la entrada en corto, $\mathbf{g}_{12} = -1/(s + 1)$ y $\mathbf{g}_{22} = (s^2 + s + 1)/[s(s + 1)]$; la red es recíproca y lo muestra $\mathbf{g}_{12} = -\mathbf{g}_{21}$.
+
+**Ejemplo 19.7 del libro (p. 862).**
+Con impedancias en $s$, la salida abierta da $\mathbf{g}_{11} = \mathbf{g}_{21} = 1/(s + 1)$, y la entrada en corto, $\mathbf{g}_{12} = -1/(s + 1)$ y $\mathbf{g}_{22} = (s^2 + s + 1)/[s(s + 1)]$; la red es recíproca y lo muestra $\mathbf{g}_{12} = -\mathbf{g}_{21}$.
+
+![Figura 19.28: red T entre dos puertos: una inductancia de 1 H en la rama superior desde el puerto 1 y un capacitor de 1 F hasta el puerto 2; desde la unión, un resistor de 1 Ω baja a la línea inferior común.](img/cap19/fig-19-28.png)
 
 *Libro: sección 19.4, ecuaciones (19.14)–(19.21), figuras 19.20–19.30, ejemplos 19.5–19.7, pp. 858–863.*
 
@@ -537,9 +567,18 @@ $$
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 19.8: con la salida abierta, $\mathbf{V}_1 = 30\mathbf{I}_1$ y $\mathbf{V}_2 = 17\mathbf{I}_1$ dan $\mathbf{A} = 1.765$ y $\mathbf{C} = 0.0588$ S; con la salida en corto, $\mathbf{B} = 15.29\,\Omega$ y $\mathbf{D} = 1.176$. La fuente controlada se nota en $\Delta_T = 1.176 \ne 1$.
+**Ejemplo 19.8 del libro (p. 865).**
+Con la salida abierta, $\mathbf{V}_1 = 30\mathbf{I}_1$ y $\mathbf{V}_2 = 17\mathbf{I}_1$ dan $\mathbf{A} = 1.765$ y $\mathbf{C} = 0.0588$ S; con la salida en corto, $\mathbf{B} = 15.29\,\Omega$ y $\mathbf{D} = 1.176$.
+La fuente controlada se nota en $\Delta_T = 1.176 \ne 1$.
+
+![Figura 19.32: red de dos puertos con un resistor de 10 Ω en la rama superior desde el puerto 1, por el que entra I1; desde el extremo derecho del resistor, uno de 20 Ω baja a la línea inferior, y en la rama superior sigue una fuente de tensión controlada 3I1, con el + a la izquierda, hasta el puerto 2, por el que entra I2.](img/cap19/fig-19-32.png)
+
 - Problema de práctica 19.8: la T de 2 Ω y 6 Ω en serie y 4 Ω común es serie·derivación·serie, y el producto da $\mathbf{A} = 1.5$, $\mathbf{B} = 11\,\Omega$, $\mathbf{C} = 0.25$ S y $\mathbf{D} = 2.5$, con $\Delta_T = 3.75 - 2.75 = 1$.
-- Ejemplo 19.9: con $[\mathbf{T}] = [4,\ 20\,\Omega;\ 0.1\,\text{S},\ 2]$ y una fuente de 50 V con 10 Ω, las fórmulas de Thevenin de arriba dan $\mathbf{Z}_{\text{Th}} = (2 \cdot 10 + 20)/(0.1 \cdot 10 + 4) = 8\,\Omega$ y $\mathbf{V}_{\text{Th}} = 50/5 = 10$ V; la carga de 8 Ω recibe la potencia máxima, $10^2/(4 \cdot 8) = 3.125$ W, como en el libro.
+
+**Ejemplo 19.9 del libro (p. 866).**
+Con $[\mathbf{T}] = [4,\ 20\,\Omega;\ 0.1\,\text{S},\ 2]$ y una fuente de 50 V con 10 Ω, las fórmulas de Thevenin de arriba dan $\mathbf{Z}_{\text{Th}} = (2 \cdot 10 + 20)/(0.1 \cdot 10 + 4) = 8\,\Omega$ y $\mathbf{V}_{\text{Th}} = 50/5 = 10$ V; la carga de 8 Ω recibe la potencia máxima, $10^2/(4 \cdot 8) = 3.125$ W, como en el libro.
+
+![Figura 19.34: una fuente de 50 V, con el + arriba, en serie con un resistor de 10 Ω alimenta el puerto 1 de una red de dos puertos dibujada como una caja rotulada [T]; en el puerto 2, un resistor variable RL.](img/cap19/fig-19-34.png)
 
 ### Ejemplo: la línea 1-3 con el modelo π nominal
 
@@ -547,6 +586,8 @@ Ejemplo original.
 La línea 1-3 de la red del capítulo 10 tiene 120 km de un conductor de $0.12 + j0.40\,\Omega/\text{km}$; el capítulo 10 la trató como línea corta, sólo con su impedancia serie.
 Aquí se le agrega la capacitancia entre conductores y tierra con una susceptancia de $2.8\,\mu\text{S/km}$ (dato supuesto, del orden de la de una línea aérea de 132 kV a 50 Hz), repartida mitad en cada extremo.
 Valores eficaces, por fase.
+
+![Esquema propio: la línea 1-3 con el modelo π nominal, encerrada en un rectángulo de trazos. A la izquierda, los bornes del emisor, con la tensión VS (+ arriba) y la corriente IS que entra; adentro, un capacitor de j168 µS a la línea inferior, un resistor de 14.4 Ω y una inductancia de j48 Ω en serie por arriba, y otro capacitor de j168 µS a la línea inferior; a la derecha, los bornes del receptor, con la tensión VR (+ arriba) y la corriente IR = −I2 que sale hacia la carga. Al pie: línea 1-3, 120 km, por fase, datos supuestos.](img/cap19/esquema-linea-pi.png)
 
 - a) Calcular los parámetros *ABCD* y comprobar la reciprocidad y la simetría.
 - b) Con 132 kV entre fases en el receptor y una carga de 40 MW con factor de potencia 0.95 inductivo (datos supuestos), calcular la tensión y la corriente del emisor, las pérdidas y el rendimiento.
@@ -581,7 +622,7 @@ La tensión de fase del receptor es $\mathbf{V}_R = 132/\sqrt3 = 76.21\angle 0^\
 La carga toma $Q = 40\tan(\cos^{-1}0.95) = 13.147$ Mvar, y la corriente que sale de la línea hacia ella es
 
 $$
-\mathbf{I}_R = -\mathbf{I}_2 = \left(\frac{\mathbf{S}_R}{3\mathbf{V}_R}\right)^* = \frac{(40 - j13.147) \times 10^6}{3 \cdot 76\,210} = 184.163\angle -18.195^\circ\,\text{A}
+\mathbf{I}_R = -\mathbf{I}_2 = \left(\frac{\mathbf{S}_R}{3\mathbf{V}_R}\right)^* = \frac{(40 - j13.147) \times 10^6}{3 \cdot 76\,210} = 184.163\angle{-18.195^\circ}\,\text{A}
 $$
 
 Una sola multiplicación por $[\mathbf{T}]$ da el emisor:
@@ -592,7 +633,7 @@ $$
 [\mathbf{T}]
 \begin{bmatrix} \mathbf{V}_R \\ \mathbf{I}_R \end{bmatrix}
 =
-\begin{bmatrix} 81.246\angle 5.477^\circ\,\text{kV} \\ 176.42\angle -10.158^\circ\,\text{A} \end{bmatrix}
+\begin{bmatrix} 81.246\angle 5.477^\circ\,\text{kV} \\ 176.42\angle{-10.158^\circ}\,\text{A} \end{bmatrix}
 $$
 
 El emisor debe estar a $\sqrt3 \cdot 81.246 = 140.72$ kV entre fases, 6.6 % por encima del receptor, y adelantado 5.48°.
@@ -702,9 +743,19 @@ La reciprocidad se escribe distinto en cada conjunto, pero es la misma propiedad
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 19.10: con $[\mathbf{T}] = [10,\ 1.5\,\Omega;\ 2\,\text{S},\ 4]$, $\Delta_T = 40 - 3 = 37$, y la tabla da $[\mathbf{z}] = [5,\ 18.5;\ 0.5,\ 2]\,\Omega$ y $[\mathbf{g}] = [0.2\,\text{S},\ -3.7;\ 0.1,\ 0.15\,\Omega]$. Como $\Delta_T \ne 1$, la red no es recíproca, y se ve en $\mathbf{z}_{12} = 18.5 \ne \mathbf{z}_{21} = 0.5$. Pasando de $[\mathbf{T}]$ a cada uno de los otros cinco conjuntos y de vuelta a $[\mathbf{T}]$, la diferencia es menor que $10^{-15}$.
+**Ejemplo 19.10 del libro (p. 870).**
+Con $[\mathbf{T}] = [10,\ 1.5\,\Omega;\ 2\,\text{S},\ 4]$, $\Delta_T = 40 - 3 = 37$, y la tabla da $[\mathbf{z}] = [5,\ 18.5;\ 0.5,\ 2]\,\Omega$ y $[\mathbf{g}] = [0.2\,\text{S},\ -3.7;\ 0.1,\ 0.15\,\Omega]$.
+Como $\Delta_T \ne 1$, la red no es recíproca, y se ve en $\mathbf{z}_{12} = 18.5 \ne \mathbf{z}_{21} = 0.5$.
+Pasando de $[\mathbf{T}]$ a cada uno de los otros cinco conjuntos y de vuelta a $[\mathbf{T}]$, la diferencia es menor que $10^{-15}$.
+
 - Problema de práctica 19.10: $[\mathbf{z}] = [6,\ 4;\ 4,\ 6]\,\Omega$ tiene $\Delta_z = 20$, y da $[\mathbf{y}] = [0.3,\ -0.2;\ -0.2,\ 0.3]$ S y $[\mathbf{T}] = [1.5,\ 5\,\Omega;\ 0.25\,\text{S},\ 1.5]$, con $\Delta_T = 2.25 - 1.25 = 1$.
-- Ejemplo 19.11: en el amplificador no inversor de la figura 19.37 no entra corriente por la entrada, así que $\mathbf{y}_{11} = \mathbf{y}_{12} = 0$; la salida da $\mathbf{y}_{21} = -(R_1 + R_2)/(R_1R_3)$ e $\mathbf{y}_{22} = 1/R_3$. Como $\Delta_y = 0$, $[\mathbf{y}]$ no se puede invertir y la red no tiene parámetros $z$. El problema de práctica 19.11 es el caso dual: tiene $z$ pero no $y$.
+
+**Ejemplo 19.11 del libro (p. 870).**
+En el amplificador no inversor de la figura 19.37 no entra corriente por la entrada, así que $\mathbf{y}_{11} = \mathbf{y}_{12} = 0$; la salida da $\mathbf{y}_{21} = -(R_1 + R_2)/(R_1R_3)$ e $\mathbf{y}_{22} = 1/R_3$.
+Como $\Delta_y = 0$, $[\mathbf{y}]$ no se puede invertir y la red no tiene parámetros $z$.
+El problema de práctica 19.11 es el caso dual: tiene $z$ pero no $y$.
+
+![Figura 19.37: amplificador operacional no inversor visto como red de dos puertos. El puerto 1 (V1, con la corriente I1 que entra) va a la entrada +; la salida del amplificador pasa por un resistor R3 hasta el puerto 2 (V2, con I2 que entra); la entrada − se une a la salida por R2 y a tierra por R1, y por ambos circula la corriente Io hacia abajo. La línea inferior común está a tierra.](img/cap19/fig-19-37.png)
 
 ### Más allá del libro: la reducción de Kron
 
@@ -763,8 +814,8 @@ La matriz sigue siendo simétrica.
 El elemento fuera de la diagonal pasó de $-5.7339 + j19.1131$ mS (sólo la línea 1-3) a $-9.972 + j36.612$ mS: las barras 1 y 3 ahora están unidas también por el camino que pasaba por la barra 2.
 
 *b) Tensiones.*
-Resolviendo $\mathbf{Y}_{\text{red}}\,(\mathbf{V}_1, \mathbf{V}_3) = (4480\angle -84^\circ,\ 13\,500\angle -90^\circ)$ A se obtienen $\mathbf{V}_1 = 110.02\angle 1.50^\circ$ kV y $\mathbf{V}_3 = 107.94\angle -0.56^\circ$ kV, las mismas que con la red completa.
-La barra eliminada se recupera con la fila que se usó para eliminarla, $\mathbf{V}_2 = -(\mathbf{Y}_{21}\mathbf{V}_1 + \mathbf{Y}_{23}\mathbf{V}_3)/\mathbf{Y}_{22} = 106.27\angle -2.84^\circ$ kV.
+Resolviendo $\mathbf{Y}_{\text{red}}\,(\mathbf{V}_1, \mathbf{V}_3) = (4480\angle{-84^\circ},\ 13\,500\angle{-90^\circ})$ A se obtienen $\mathbf{V}_1 = 110.02\angle 1.50^\circ$ kV y $\mathbf{V}_3 = 107.94\angle{-0.56^\circ}$ kV, las mismas que con la red completa.
+La barra eliminada se recupera con la fila que se usó para eliminarla, $\mathbf{V}_2 = -(\mathbf{Y}_{21}\mathbf{V}_1 + \mathbf{Y}_{23}\mathbf{V}_3)/\mathbf{Y}_{22} = 106.27\angle{-2.84^\circ}$ kV.
 
 *c) Equivalente π.*
 Con la figura 19.13a), la admitancia de la rama serie es $-(\mathbf{Y}_{\text{red}})_{13}$ y las de las ramas a tierra son las sumas de cada fila:
@@ -774,6 +825,8 @@ Con la figura 19.13a), la admitancia de la rama serie es $-(\mathbf{Y}_{\text{re
 | Serie, entre 1 y 3 | $9.972 - j36.612$ mS, o $6.93 + j25.43\,\Omega$ | una «línea equivalente» 1-3 |
 | De 1 a tierra | $1.714 - j40.234$ mS | el generador ($-j40$ mS) más $1.714 - j0.234$ mS |
 | De 3 a tierra | $2.743 - j125.374$ mS | la red externa ($-j125$ mS) más $2.743 - j0.374$ mS |
+
+![Esquema propio: el equivalente π de la red reducida. Entre la barra 1 y la barra 3, una rama serie de 6.93 Ω y j25.43 Ω (la línea equivalente 1-3); de la barra 1 a tierra, una admitancia de 1.714 − j40.234 mS, y de la barra 3 a tierra, una de 2.743 − j125.374 mS. En los bornes, el puerto 1 (V1, I1 que entra) y el puerto de la barra 3 (V3, I3 que entra). Al pie: barra 2 eliminada, valores de pico, datos supuestos.](img/cap19/esquema-kron-pi.png)
 
 La línea equivalente se parece al paralelo de los dos caminos entre 1 y 3, la línea directa y la serie 1-2-3, que valdría $7.49 + j24.96\,\Omega$; la diferencia, y las dos pequeñas admitancias que aparecen en los extremos, son la carga y el banco de la barra 2, que la reducción reparte entre las barras que quedan.
 
@@ -846,14 +899,23 @@ La solución habitual, en ese caso, es intercalar un transformador ideal 1:1 en 
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 19.12: el bloque de $[\mathbf{z}_a] = [12,\ 8;\ 8,\ 20]\,\Omega$ está en serie con un resistor de 10 Ω común a los dos puertos, cuyo $[\mathbf{z}_b]$ tiene los cuatro elementos iguales a 10 Ω; la suma es $[22,\ 18;\ 18,\ 30]\,\Omega$, y con 5 Ω en la fuente y 20 Ω de carga, $\mathbf{V}_2/\mathbf{V}_s = 0.3509$.
-- Problema de práctica 19.12: las dos T en serie suman $[\mathbf{z}] = [70 + j25,\ 70;\ 70,\ 70 - j10]\,\Omega$, y con 5 Ω y 40 Ω en los extremos, $\mathbf{V}_2/\mathbf{V}_s = 0.6799\angle -29.05^\circ$.
-- Ejemplo 19.13: las dos redes en paralelo son redes π, con admitancias serie de $j4$ S y 4 S; leyendo cada una en la figura 19.13a), la suma da $[\mathbf{y}] = [6 + j2,\ -4 - j4;\ -4 - j4,\ 7 - j2]$ S.
+**Ejemplo 19.12 del libro (p. 874).**
+El bloque de $[\mathbf{z}_a] = [12,\ 8;\ 8,\ 20]\,\Omega$ está en serie con un resistor de 10 Ω común a los dos puertos, cuyo $[\mathbf{z}_b]$ tiene los cuatro elementos iguales a 10 Ω; la suma es $[22,\ 18;\ 18,\ 30]\,\Omega$, y con 5 Ω en la fuente y 20 Ω de carga, $\mathbf{V}_2/\mathbf{V}_s = 0.3509$.
+
+![Figura 19.42: una fuente Vs, con el + arriba, y un resistor de 5 Ω alimentan el puerto 1 de una caja con z11 = 12 Ω, z12 = 8 Ω, z21 = 8 Ω y z22 = 20 Ω; el puerto 2 está cargado con 20 Ω. Los bornes inferiores de los dos puertos de la caja están unidos entre sí y llegan a la línea inferior a través de un resistor de 10 Ω común. I1 entra por el borne superior del puerto 1 e I2 por el del puerto 2; V1 y V2, con el + arriba, se miden entre los bornes superiores y la línea inferior.](img/cap19/fig-19-42.png)
+
+- Problema de práctica 19.12: las dos T en serie suman $[\mathbf{z}] = [70 + j25,\ 70;\ 70,\ 70 - j10]\,\Omega$, y con 5 Ω y 40 Ω en los extremos, $\mathbf{V}_2/\mathbf{V}_s = 0.6799\angle{-29.05^\circ}$.
+
+**Ejemplo 19.13 del libro (p. 875).**
+Las dos redes en paralelo son redes π, con admitancias serie de $j4$ S y 4 S; leyendo cada una en la figura 19.13a), la suma da $[\mathbf{y}] = [6 + j2,\ -4 - j4;\ -4 - j4,\ 7 - j2]$ S.
+
+![Figura 19.44: dos redes π conectadas en paralelo entre los mismos dos puertos. La de arriba tiene j4 S en la rama serie y 2 S y 3 S en las ramas a la línea inferior; la de abajo tiene 4 S en la rama serie e inductancias de −j2 S y −j6 S en las ramas a la línea inferior.](img/cap19/fig-19-44.png)
+
 - Problema de práctica 19.13: la T de admitancias $-j5$, $1$ y $j5$ S en paralelo con la π de $2$, $-j10$ y $2$ S suma $[27 - j15,\ -25 + j10;\ -25 + j10,\ 27 - j5]$ S.
 
 ### Ejemplo 19.14 del libro: dos redes T en cascada
 
-Se piden los parámetros de transmisión de la escalera de la figura 19.46: 4 Ω en serie, 1 Ω en derivación, 8 Ω en serie, 2 Ω en derivación y 6 Ω en serie.
+Se piden los parámetros de transmisión de la escalera de la figura 19.46 (p. 876): 4 Ω en serie, 1 Ω en derivación, 8 Ω en serie, 2 Ω en derivación y 6 Ω en serie.
 
 ![Figura 19.46: red en escalera entre dos puertos: un resistor de 4 Ω en la rama superior, uno de 1 Ω a la línea inferior, otro de 8 Ω en la rama superior, uno de 2 Ω a la línea inferior y uno de 6 Ω en la rama superior hasta el puerto 2.](img/cap19/fig-19-46.png)
 
@@ -910,6 +972,8 @@ Ejemplo original, con los datos supuestos del capítulo 13: una subestación red
 La carga es la del capítulo 13, $11.616\angle 25.84^\circ\,\Omega$, con un decimal más que allí: con $10.454 + j5.063\,\Omega$ la corriente de la carga saldría 606.48 A y la potencia 11.999 MW, y ya no coincidirían con las de ese capítulo.
 Valores eficaces, por fase.
 
+![Esquema propio, por fase: a la izquierda, los bornes de la barra de 132 kV, con la tensión V1 (+ arriba) y la corriente I1 que entra. Un rectángulo de trazos rotulado «transformador, [T_tr]» encierra la impedancia Z_T = 1.960 + j43.52 Ω en serie y un transformador ideal 1 : n con n = 0.1 y los puntos de polaridad arriba. Otro rectángulo, «alimentador, [T_a]», encierra la impedancia Z_a = 0.4 + j0.8 Ω. A la salida, los bornes del puerto 2, con la tensión V2 (+ arriba) y la corriente −I2 que sale hacia la carga Z_c = 10.4544 + j5.0633 Ω. Al pie: datos supuestos del capítulo 13.](img/cap19/esquema-transformador-alimentador.png)
+
 - a) Escribir la matriz de transmisión del transformador y la del conjunto transformador y alimentador.
 - b) Calcular la tensión de la carga y las corrientes de los dos niveles, y compararlas con el capítulo 13.
 - c) Ver qué pasa si se multiplican las matrices en el orden equivocado.
@@ -942,11 +1006,11 @@ Como $\mathbf{C} = 0$ (no hay ninguna rama en derivación), este conjunto no tie
 Con $\mathbf{V}_1 = 132/\sqrt3 = 76.21\angle 0^\circ$ kV y $\mathbf{V}_2 = -\mathbf{Z}_c\mathbf{I}_2$, la primera fila de (19.22) da
 
 $$
-\mathbf{V}_2 = \frac{\mathbf{V}_1}{\mathbf{A} + \mathbf{B}/\mathbf{Z}_c} = 7044.6\angle -4.24^\circ\,\text{V}
+\mathbf{V}_2 = \frac{\mathbf{V}_1}{\mathbf{A} + \mathbf{B}/\mathbf{Z}_c} = 7044.6\angle{-4.24^\circ}\,\text{V}
 \quad (12.20\,\text{kV entre fases})
 $$
 
-La corriente de la carga es $\mathbf{V}_2/\mathbf{Z}_c = 606.46\angle -30.08^\circ$ A, y la segunda fila da la de 132 kV, $\mathbf{I}_1 = \mathbf{D}(-\mathbf{I}_2) = 60.65\angle -30.08^\circ$ A: diez veces menor, como manda el transformador ideal.
+La corriente de la carga es $\mathbf{V}_2/\mathbf{Z}_c = 606.46\angle{-30.08^\circ}$ A, y la segunda fila da la de 132 kV, $\mathbf{I}_1 = \mathbf{D}(-\mathbf{I}_2) = 60.65\angle{-30.08^\circ}$ A: diez veces menor, como manda el transformador ideal.
 La potencia que entrega la barra de 132 kV es $3\mathbf{V}_1\mathbf{I}_1^* = 11.998 + j6.950$ MVA, y en bornes de 13.2 kV del transformador, que se obtienen aplicando sólo la matriz del alimentador a la carga, hay 7481.8 V por fase (12.96 kV entre fases).
 Son los números del capítulo 13, resueltos allí en por unidad, ahora con dos productos de matrices.
 
@@ -1030,7 +1094,7 @@ Con las mismas inyecciones, $(\mathbf{Y}_{\text{bus}} + \Delta\mathbf{Y})\,\math
 $$
 \mathbf{V}_1' = 108.63\angle 0.07^\circ\,\text{kV},
 \qquad
-\mathbf{V}_2' = 101.93\angle -7.65^\circ\,\text{kV},
+\mathbf{V}_2' = 101.93\angle{-7.65^\circ}\,\text{kV},
 \qquad
 \mathbf{V}_3' = 108.08\angle 0.02^\circ\,\text{kV}
 $$
@@ -1059,11 +1123,11 @@ El módulo del denominador lleva cinco cifras porque divide: con 0.2991, $\Delta
 Los cambios de tensión, calculados sin redondear $\Delta\mathbf{I}$, son
 
 $$
-\Delta\mathbf{V} = (\mathbf{Z}\mathbf{a})\,\Delta\mathbf{I} = (3.059\angle -116.15^\circ,\ 9.754\angle -121.67^\circ,\ 1.101\angle 82.58^\circ)\,\text{kV}
+\Delta\mathbf{V} = (\mathbf{Z}\mathbf{a})\,\Delta\mathbf{I} = (3.059\angle{-116.15^\circ},\ 9.754\angle{-121.67^\circ},\ 1.101\angle 82.58^\circ)\,\text{kV}
 $$
 
 Sumados a las tensiones de la red completa, dan las de b).
-El producto $\mathbf{y}_{23}\,\mathbf{a}^T\mathbf{Z}\mathbf{a} = 0.70\angle -1.86^\circ$ compara la impedancia de Thevenin entre las barras 2 y 3 con la de la propia línea: el resto de la red, en paralelo con ella, ofrece entre esas barras un camino de $49.0\angle 67.07^\circ\,\Omega$, 2.35 veces la impedancia de la línea.
+El producto $\mathbf{y}_{23}\,\mathbf{a}^T\mathbf{Z}\mathbf{a} = 0.70\angle{-1.86^\circ}$ compara la impedancia de Thevenin entre las barras 2 y 3 con la de la propia línea: el resto de la red, en paralelo con ella, ofrece entre esas barras un camino de $49.0\angle 67.07^\circ\,\Omega$, 2.35 veces la impedancia de la línea.
 La línea es el camino principal, y la corriente que hay que «inyectar» para anularla es 3.34 veces la que llevaba.
 
 *d) Corrientes.*
@@ -1113,7 +1177,12 @@ Todos los ensayos de estos apuntes se hicieron con ngspice; el libro usa los pse
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 19.15: en la red resistiva de la figura 19.49, con una fuente controlada $4\mathbf{i}_x$, un análisis de cd con 1 A en la entrada y la salida en corto da $\mathbf{h}_{11} = 10\,\Omega$ y $\mathbf{h}_{21} = -0.5$; con 1 V en la salida y la entrada abierta, $\mathbf{h}_{12} = 0.8333$ y $\mathbf{h}_{22} = 0.1833$ S. La fuente controlada rompe la reciprocidad: $\mathbf{h}_{12} \ne -\mathbf{h}_{21}$. Los dos ensayos, repetidos en ngspice, dan esos cuatro números.
+**Ejemplo 19.15 del libro (p. 877).**
+En la red resistiva de la figura 19.49, con una fuente controlada $4\mathbf{i}_x$, un análisis de cd con 1 A en la entrada y la salida en corto da $\mathbf{h}_{11} = 10\,\Omega$ y $\mathbf{h}_{21} = -0.5$; con 1 V en la salida y la entrada abierta, $\mathbf{h}_{12} = 0.8333$ y $\mathbf{h}_{22} = 0.1833$ S.
+La fuente controlada rompe la reciprocidad: $\mathbf{h}_{12} \ne -\mathbf{h}_{21}$.
+Los dos ensayos, repetidos en ngspice, dan esos cuatro números.
+
+![Figura 19.49: desde el puerto 1, un resistor de 5 Ω hasta un nodo del que baja un resistor de 10 Ω a la línea inferior, con la corriente ix hacia abajo; del nodo sigue un resistor de 6 Ω y una fuente de tensión controlada 4ix, con el + a la izquierda, hasta el puerto 2, que tiene otro resistor de 10 Ω a la línea inferior.](img/cap19/fig-19-49.png)
 
 !!! warning "Errata del libro"
     Pie de la figura 19.49, p. 877, dice «Para el problema de práctica 19.15»; debe decir ejemplo 19.15, porque es el circuito que resuelve ese ejemplo y el problema de práctica 19.15 tiene su propia figura, la 19.51.
@@ -1123,7 +1192,7 @@ Todos los ensayos de estos apuntes se hicieron con ngspice; el libro usa los pse
 
 ### Ejemplo 19.16 del libro: parámetros $z$ con un análisis de ca
 
-Hay que obtener, a $\omega = 10^6$ rad/s, los parámetros $z$ que describen la figura 19.52.
+Hay que obtener, a $\omega = 10^6$ rad/s, los parámetros $z$ que describen la figura 19.52 (p. 878).
 
 ![Figura 19.52: en el puerto 1, un resistor de 8 kΩ con la tensión vx y un capacitor de 4 nF, ambos a la línea inferior; una inductancia de 2 µH en la rama superior; en el puerto 2, una fuente de corriente controlada vx/20 dirigida hacia abajo y un resistor de 2 kΩ, ambos a la línea inferior.](img/cap19/fig-19-52.png)
 
@@ -1155,13 +1224,13 @@ El segundo ensayo cambia la primera línea por `I2 0 2 dc 0 ac 1`.
 *Solución.*
 
 $$
-\mathbf{z}_{11} = 19.69\angle -4.46^\circ\,\Omega,
+\mathbf{z}_{11} = 19.69\angle{-4.46^\circ}\,\Omega,
 \qquad
-\mathbf{z}_{21} = 19.79\angle -10.23^\circ\,\Omega,
+\mathbf{z}_{21} = 19.79\angle{-10.23^\circ}\,\Omega,
 \qquad
-\mathbf{z}_{12} = 19.69\angle -4.52^\circ\,\Omega,
+\mathbf{z}_{12} = 19.69\angle{-4.52^\circ}\,\Omega,
 \qquad
-\mathbf{z}_{22} = 19.54\angle -4.50^\circ\,\Omega
+\mathbf{z}_{22} = 19.54\angle{-4.50^\circ}\,\Omega
 $$
 
 $\mathbf{z}_{12} \ne \mathbf{z}_{21}$: la fuente controlada hace a la red no recíproca.
@@ -1176,7 +1245,7 @@ j0.5 + 0.05 & -j0.5 + 1/2000
 \end{bmatrix}\text{S}
 $$
 
-Su inversa es $[\mathbf{z}]$, y sus elementos coinciden con ngspice en las seis cifras que imprime: $19.6933\angle -4.461^\circ$, $19.7915\angle -10.229^\circ$, $19.6933\angle -4.518^\circ$ y $19.5357\angle -4.504^\circ\,\Omega$.
+Su inversa es $[\mathbf{z}]$, y sus elementos coinciden con ngspice en las seis cifras que imprime: $19.6933\angle{-4.461^\circ}$, $19.7915\angle{-10.229^\circ}$, $19.6933\angle{-4.518^\circ}$ y $19.5357\angle{-4.504^\circ}\,\Omega$.
 
 Los valores que imprime el libro son otros: los cuatro tienen el ángulo desplazado unos 180°, y los módulos difieren en la tercera cifra.
 Las dos diferencias se reproducen exactamente con ngspice: la de ángulo, invirtiendo la fuente de 1 A (que entonces **saca** corriente del puerto); la de módulo, simulando a 151.9 kHz, la frecuencia que el libro escribió en el cuadro del análisis.
@@ -1186,10 +1255,10 @@ Con los dos cambios, ngspice da $19.6986\angle 175.742^\circ$, $19.7881\angle 17
     Ejemplo 19.16, p. 879, dice que se teclea «0.1519MEG» como frecuencia inicial y final del barrido; debe decir 0.15915MEG, porque $10^6/2\pi = 159\,155$ Hz, como el mismo ejemplo escribe en la p. 878.
 
 !!! warning "Errata del libro"
-    Ejemplo 19.16, p. 879, dice $\mathbf{z}_{11} = 19.70\angle 175.7^\circ\,\Omega$ y $\mathbf{z}_{21} = 19.79\angle 170.2^\circ\,\Omega$; debe decir $\mathbf{z}_{11} = 19.69\angle -4.46^\circ\,\Omega$ y $\mathbf{z}_{21} = 19.79\angle -10.23^\circ\,\Omega$, porque los valores impresos corresponden a la fuente de 1 A conectada al revés y a la frecuencia equivocada de 151.9 kHz.
+    Ejemplo 19.16, p. 879, dice $\mathbf{z}_{11} = 19.70\angle 175.7^\circ\,\Omega$ y $\mathbf{z}_{21} = 19.79\angle 170.2^\circ\,\Omega$; debe decir $\mathbf{z}_{11} = 19.69\angle{-4.46^\circ}\,\Omega$ y $\mathbf{z}_{21} = 19.79\angle{-10.23^\circ}\,\Omega$, porque los valores impresos corresponden a la fuente de 1 A conectada al revés y a la frecuencia equivocada de 151.9 kHz.
 
 !!! warning "Errata del libro"
-    Ejemplo 19.16, p. 880, dice $\mathbf{z}_{12} = 19.70\angle 175.7^\circ\,\Omega$ y $\mathbf{z}_{22} = 19.56\angle 175.7^\circ\,\Omega$; debe decir $\mathbf{z}_{12} = 19.69\angle -4.52^\circ\,\Omega$ y $\mathbf{z}_{22} = 19.54\angle -4.50^\circ\,\Omega$, por las mismas dos causas que los de la p. 879.
+    Ejemplo 19.16, p. 880, dice $\mathbf{z}_{12} = 19.70\angle 175.7^\circ\,\Omega$ y $\mathbf{z}_{22} = 19.56\angle 175.7^\circ\,\Omega$; debe decir $\mathbf{z}_{12} = 19.69\angle{-4.52^\circ}\,\Omega$ y $\mathbf{z}_{22} = 19.54\angle{-4.50^\circ}\,\Omega$, por las mismas dos causas que los de la p. 879.
 
 *Interpretación.*
 Un $\mathbf{z}_{11}$ de $19.7\angle 175.7^\circ\,\Omega$ tendría parte real negativa: la red entregaría potencia por el puerto 1 aun sin fuentes externas.
@@ -1197,11 +1266,11 @@ No es imposible en una red con una fuente controlada, pero aquí basta un vistaz
 La lección práctica es la de la tabla de ensayos: antes de leer un número del simulador, comprobar hacia dónde mira la fuente y en qué sentido se mide la corriente.
 
 El problema de práctica 19.16 (figura 19.54, a 60 Hz) tiene el mismo giro de 180° en su respuesta.
-Su $\mathbf{z}_{22}$ se calcula a mano: con el puerto 1 abierto la corriente $\mathbf{i}_x$ es nula, la fuente controlada queda en 0 V, y desde el puerto 2 se ven el resistor de 8 Ω y el capacitor de 10 mF en paralelo, $0.2651\angle -88.10^\circ\,\Omega$.
-Los dos ensayos en ngspice, con la fuente de 1 A inyectando en el puerto, dan además $\mathbf{z}_{11} = 3.987\angle -4.55^\circ\,\Omega$, $\mathbf{z}_{21} = 0.0175\angle 177.35^\circ\,\Omega$ y $\mathbf{z}_{12} = 0$.
+Su $\mathbf{z}_{22}$ se calcula a mano: con el puerto 1 abierto la corriente $\mathbf{i}_x$ es nula, la fuente controlada queda en 0 V, y desde el puerto 2 se ven el resistor de 8 Ω y el capacitor de 10 mF en paralelo, $0.2651\angle{-88.10^\circ}\,\Omega$.
+Los dos ensayos en ngspice, con la fuente de 1 A inyectando en el puerto, dan además $\mathbf{z}_{11} = 3.987\angle{-4.55^\circ}\,\Omega$, $\mathbf{z}_{21} = 0.0175\angle 177.35^\circ\,\Omega$ y $\mathbf{z}_{12} = 0$.
 
 !!! warning "Errata del libro"
-    Respuesta del problema de práctica 19.16, p. 880, dice $\mathbf{z}_{11} = 3.987\angle 175.5^\circ\,\Omega$, $\mathbf{z}_{21} = 0.0175\angle -2.65^\circ\,\Omega$ y $\mathbf{z}_{22} = 0.2651\angle 91.9^\circ\,\Omega$; debe decir $3.987\angle -4.55^\circ$, $0.0175\angle 177.35^\circ$ y $0.2651\angle -88.10^\circ\,\Omega$, porque $\mathbf{z}_{22}$ es la impedancia de 8 Ω en paralelo con 10 mF, que no puede tener parte real negativa, y los otros dos tienen el mismo giro de 180°.
+    Respuesta del problema de práctica 19.16, p. 880, dice $\mathbf{z}_{11} = 3.987\angle 175.5^\circ\,\Omega$, $\mathbf{z}_{21} = 0.0175\angle{-2.65^\circ}\,\Omega$ y $\mathbf{z}_{22} = 0.2651\angle 91.9^\circ\,\Omega$; debe decir $3.987\angle{-4.55^\circ}$, $0.0175\angle 177.35^\circ$ y $0.2651\angle{-88.10^\circ}\,\Omega$, porque $\mathbf{z}_{22}$ es la impedancia de 8 Ω en paralelo con 10 mF, que no puede tener parte real negativa, y los otros dos tienen el mismo giro de 180°.
 
 *Libro: sección 19.8, figuras 19.49–19.54, ejemplos 19.15 y 19.16, pp. 877–880.*
 
@@ -1248,7 +1317,12 @@ En vacío ($\mathbf{Z}_L \to \infty$), la primera da $1/\mathbf{A}$: el efecto F
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 19.17: con $h_{ie} = 1\,\text{k}\Omega$, $h_{re} = 2.5 \times 10^{-4}$, $h_{fe} = 50$, $h_{oe} = 20\,\mu$S, $R_s = 0.8\,\text{k}\Omega$ y $R_L = 1.2\,\text{k}\Omega$, las fórmulas dan $A_v = -59.46$, $A_i = 48.83$, $\mathbf{Z}_{\text{ent}} = 985.4\,\Omega$ y $\mathbf{Z}_{\text{sal}} = 1800/0.0235 = 76.6\,\text{k}\Omega$. La ganancia del circuito, desde la fuente, es $\mathbf{V}_o/\mathbf{V}_s = A_v\,\mathbf{Z}_{\text{ent}}/(R_s + \mathbf{Z}_{\text{ent}}) = -32.82$, y con 3.2 mV en la fuente, $\mathbf{V}_o = -105.02$ mV. Resolviendo de una vez las tres ecuaciones del circuito equivalente completo (la malla de entrada, (19.68b) y la carga) se obtiene la misma tensión de salida.
+**Ejemplo 19.17 del libro (p. 883).**
+Con $h_{ie} = 1\,\text{k}\Omega$, $h_{re} = 2.5 \times 10^{-4}$, $h_{fe} = 50$, $h_{oe} = 20\,\mu$S, $R_s = 0.8\,\text{k}\Omega$ y $R_L = 1.2\,\text{k}\Omega$, las fórmulas dan $A_v = -59.46$, $A_i = 48.83$, $\mathbf{Z}_{\text{ent}} = 985.4\,\Omega$ y $\mathbf{Z}_{\text{sal}} = 1800/0.0235 = 76.6\,\text{k}\Omega$.
+La ganancia del circuito, desde la fuente, es $\mathbf{V}_o/\mathbf{V}_s = A_v\,\mathbf{Z}_{\text{ent}}/(R_s + \mathbf{Z}_{\text{ent}}) = -32.82$, y con 3.2 mV en la fuente, $\mathbf{V}_o = -105.02$ mV.
+Resolviendo de una vez las tres ecuaciones del circuito equivalente completo (la malla de entrada, (19.68b) y la carga) se obtiene la misma tensión de salida.
+
+![Figura 19.59: amplificador de emisor común: una fuente de 3.2∠0° mV, con el + arriba, en serie con un resistor de 0.8 kΩ llega a la base del transistor; el colector va a una carga de 1.2 kΩ sobre la que se mide Vo, con el + arriba; el emisor y la línea inferior están a tierra.](img/cap19/fig-19-59.png)
 
 !!! warning "Errata del libro"
     Ejemplo 19.17, p. 884, dice $\mathbf{V}_o = -105.09\angle 0^\circ$ mV (y lo repite en la p. 885); debe decir $-105.02$ mV, porque es la ganancia del circuito, $-32.82$, por los 3.2 mV de la fuente.
@@ -1275,7 +1349,9 @@ Después se arma $\mathbf{y}_{22}$, la admitancia que se ve desde la salida con 
 
 ![Figura 19.63a): red en escalera con una inductancia L1 en la rama superior desde el puerto 1, un capacitor C2 a la línea inferior y otra inductancia L3 en la rama superior hasta el puerto 2, cargado con un resistor de 1 Ω; V1 a la entrada y V2 sobre la carga.](img/cap19/fig-19-63.png)
 
-- Ejemplo 19.18: para el Butterworth de tercer orden $\mathbf{H}(s) = 1/(s^3 + 2s^2 + 2s + 1)$ con carga de 1 Ω, el denominador se separa en $(s^3 + 2s) + (2s^2 + 1)$ y, dividiendo por la parte impar, $\mathbf{y}_{21} = -1/(s^3 + 2s)$ e $\mathbf{y}_{22} = (2s^2 + 1)/(s^3 + 2s)$. La inversa de $\mathbf{y}_{22}$ da, por división larga, $0.5s + 1.5s/(2s^2 + 1)$: $L_3 = 0.5$ H; la inversa del resto, $1.333s + 1/(1.5s)$: $C_2 = 1.333$ F y $L_1 = 1.5$ H.
+**Ejemplo 19.18 del libro (p. 887).**
+Para el Butterworth de tercer orden $\mathbf{H}(s) = 1/(s^3 + 2s^2 + 2s + 1)$ con carga de 1 Ω, el denominador se separa en $(s^3 + 2s) + (2s^2 + 1)$ y, dividiendo por la parte impar, $\mathbf{y}_{21} = -1/(s^3 + 2s)$ e $\mathbf{y}_{22} = (2s^2 + 1)/(s^3 + 2s)$.
+La inversa de $\mathbf{y}_{22}$ da, por división larga, $0.5s + 1.5s/(2s^2 + 1)$: $L_3 = 0.5$ H; la inversa del resto, $1.333s + 1/(1.5s)$: $C_2 = 1.333$ F y $L_1 = 1.5$ H.
 
 !!! warning "Errata del libro"
     Ejemplo 19.18, p. 888, dice «Comparando las ecuaciones (19.19.1) y (19.19.2)»; debe decir (19.18.1) y (19.18.2), porque son las dos expresiones de $\mathbf{H}(s)$ que el ejemplo acaba de numerar y no existen ecuaciones 19.19.x.
@@ -1335,15 +1411,15 @@ Problemas del libro (pp. 890–901), con un recorrido corto sugerido y el rango 
 
 | Sección | Para empezar | Todos |
 |:--|:--|:--|
-| 19.2 Parámetros de impedancia | 19.1, 19.3, 19.4, 19.6, 19.13 | 19.1 a 19.16 |
-| 19.3 Parámetros de admitancia | 19.18, 19.20, 19.22, 19.24, 19.28 | 19.17 a 19.29 |
-| 19.4 Parámetros híbridos | 19.30, 19.31, 19.34, 19.38, 19.42 | 19.30 a 19.42 |
-| 19.5 Parámetros de transmisión | 19.43, 19.44, 19.45, 19.48 | 19.43 a 19.51 |
-| 19.6 Relaciones entre parámetros | 19.53, 19.54, 19.58, 19.60 | 19.52 a 19.64 |
-| 19.7 Interconexión de redes | 19.65, 19.67, 19.73 | 19.65 a 19.75 |
-| 19.8 Cálculo de los parámetros de dos puertos utilizando PSpice | 19.76, 19.80, 19.84 | 19.76 a 19.87 |
-| 19.9 Aplicaciones | 19.89, 19.91, 19.95, 19.96 | 19.88 a 19.98 |
-| Problemas de mayor extensión | 19.99 | 19.99 |
+| 19.2 Parámetros de impedancia | [19.1](../respuestas/cap19-redes-de-dos-puertos.md#p19-1), [19.3](../respuestas/cap19-redes-de-dos-puertos.md#p19-3), [19.4](../respuestas/cap19-redes-de-dos-puertos.md#p19-4), [19.6](../respuestas/cap19-redes-de-dos-puertos.md#p19-6), [19.13](../respuestas/cap19-redes-de-dos-puertos.md#p19-13) | 19.1 a 19.16 |
+| 19.3 Parámetros de admitancia | [19.18](../respuestas/cap19-redes-de-dos-puertos.md#p19-18), [19.20](../respuestas/cap19-redes-de-dos-puertos.md#p19-20), [19.22](../respuestas/cap19-redes-de-dos-puertos.md#p19-22), [19.24](../respuestas/cap19-redes-de-dos-puertos.md#p19-24), [19.28](../respuestas/cap19-redes-de-dos-puertos.md#p19-28) | 19.17 a 19.29 |
+| 19.4 Parámetros híbridos | [19.30](../respuestas/cap19-redes-de-dos-puertos.md#p19-30), [19.31](../respuestas/cap19-redes-de-dos-puertos.md#p19-31), [19.34](../respuestas/cap19-redes-de-dos-puertos.md#p19-34), [19.38](../respuestas/cap19-redes-de-dos-puertos.md#p19-38), [19.42](../respuestas/cap19-redes-de-dos-puertos.md#p19-42) | 19.30 a 19.42 |
+| 19.5 Parámetros de transmisión | [19.43](../respuestas/cap19-redes-de-dos-puertos.md#p19-43), [19.44](../respuestas/cap19-redes-de-dos-puertos.md#p19-44), [19.45](../respuestas/cap19-redes-de-dos-puertos.md#p19-45), [19.48](../respuestas/cap19-redes-de-dos-puertos.md#p19-48) | 19.43 a 19.51 |
+| 19.6 Relaciones entre parámetros | [19.53](../respuestas/cap19-redes-de-dos-puertos.md#p19-53), [19.54](../respuestas/cap19-redes-de-dos-puertos.md#p19-54), [19.58](../respuestas/cap19-redes-de-dos-puertos.md#p19-58), [19.60](../respuestas/cap19-redes-de-dos-puertos.md#p19-60) | 19.52 a 19.64 |
+| 19.7 Interconexión de redes | [19.65](../respuestas/cap19-redes-de-dos-puertos.md#p19-65), [19.67](../respuestas/cap19-redes-de-dos-puertos.md#p19-67), [19.73](../respuestas/cap19-redes-de-dos-puertos.md#p19-73) | 19.65 a 19.75 |
+| 19.8 Cálculo de los parámetros de dos puertos utilizando PSpice | [19.76](../respuestas/cap19-redes-de-dos-puertos.md#p19-76), [19.80](../respuestas/cap19-redes-de-dos-puertos.md#p19-80), [19.84](../respuestas/cap19-redes-de-dos-puertos.md#p19-84) | 19.76 a 19.87 |
+| 19.9 Aplicaciones | [19.89](../respuestas/cap19-redes-de-dos-puertos.md#p19-89), [19.91](../respuestas/cap19-redes-de-dos-puertos.md#p19-91), [19.95](../respuestas/cap19-redes-de-dos-puertos.md#p19-95), [19.96](../respuestas/cap19-redes-de-dos-puertos.md#p19-96) | 19.88 a 19.98 |
+| Problemas de mayor extensión | [19.99](../respuestas/cap19-redes-de-dos-puertos.md#p19-99) | 19.99 |
 
 Los problemas marcados con asterisco, como de mayor complejidad, son el 19.2, el 19.17, el 19.69, el 19.70, el 19.71, el 19.72, el 19.74, el 19.75, el 19.92 y el 19.93.
 

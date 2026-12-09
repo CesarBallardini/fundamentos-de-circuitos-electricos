@@ -60,7 +60,7 @@ Errata del libro: (A.2), p. A, dice que el vector de la derecha empieza b₂, b�
 
 ::: {.notes}
 La regla de Cramer escribe cada incógnita como un cociente de determinantes.
-Vemos la regla, cómo se calculan los determinantes por cofactores, cuánto cuesta, y el ejemplo A.2 del libro, de tres ecuaciones.
+Vemos la regla, cómo se calculan los determinantes por cofactores, cuánto cuesta, y los ejemplos A.1 y A.2 del libro, de dos y tres ecuaciones.
 :::
 
 ## La regla de Cramer
@@ -74,7 +74,7 @@ $$
 - $\Delta = 0$ en un circuito: LCK repetida en la referencia, o un tramo sin camino a ella.
 
 ::: {.ref}
-Sección A.1, ecuaciones (A.5), (A.6) y (A.12), pp. A–A-2; ejemplo A.1, p. A-2.
+Sección A.1, ecuaciones (A.5), (A.6) y (A.12), pp. A–A-2.
 :::
 
 ::: {.notes}
@@ -84,7 +84,7 @@ Si delta vale cero, alguna ecuación es combinación de las otras y el sistema t
 En un circuito eso tiene un significado físico preciso.
 O se escribió la LCK también en el nodo de referencia, y la suma de todas las ecuaciones de nodo da cero igual a cero, o una parte del circuito no tiene ningún camino hacia la referencia y su tensión queda indefinida.
 Por eso un determinante nulo no es un problema numérico sino un error de planteo, y conviene buscarlo en el circuito antes que en la aritmética.
-El ejemplo A.1 del libro es el caso de 2 por 2: delta vale 11, delta sub 1, 22 y delta sub 2, menos 33, así que x sub 1 es 2 y x sub 2, menos 3.
+El ejemplo A.1 del libro, dos diapositivas más adelante, aplica la regla al caso más chico, de 2 por 2.
 :::
 
 ## Determinantes por cofactores
@@ -113,6 +113,33 @@ El libro justifica estas cuentas a mano así: «En cualquier caso, es importante
 Con n factorial productos, y n más uno determinantes, Cramer sirve para 2 o 3 incógnitas o para despejar una fórmula cerrada, no para un programa.
 Errata del libro: (A.7), p. A-1, dice que el último término es (−1)¹⁺ⁿ aₗₙ Mₗₙ, con la letra «l»; debe decir (−1)¹⁺ⁿ a₁ₙ M₁ₙ, porque el desarrollo recorre el primer renglón.
 Errata del libro: (A.8), p. A-1, dice que el último término es (−1)ⁿ⁺¹ aₗₙ Mₗₙ; debe decir (−1)ⁿ⁺¹ aₙ₁ Mₙ₁, porque el desarrollo por la primera columna termina en el renglón n de esa columna.
+:::
+
+## Ejemplo A.1 del libro: Cramer con dos incógnitas
+
+$$
+\begin{bmatrix} 4 & -3 \\ -3 & 5 \end{bmatrix}
+\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}
+=
+\begin{bmatrix} 17 \\ -21 \end{bmatrix}
+$$
+
+- $\Delta = 4 \cdot 5 - (-3)(-3) = 11$.
+- $\Delta_1 = 17 \cdot 5 - (-3)(-21) = 22$; $\Delta_2 = 4(-21) - 17(-3) = -33$.
+- $x_1 = 22/11 = 2$, $x_2 = -33/11 = -3$.
+- Control: $4(2) - 3(-3) = 17$ y $-3(2) + 5(-3) = -21$.
+
+::: {.ref}
+Sección A.1, ejemplo A.1, ecuación (A.9), pp. A-2–A-3.
+:::
+
+::: {.notes}
+Es el caso más chico de la regla: dos ecuaciones con dos incógnitas, sin un circuito detrás.
+Primero se escribe el sistema en forma matricial.
+El determinante de la matriz, con la regla de 2 por 2, es 4 por 5 menos el producto de los dos menos 3, o sea 11.
+Para delta sub 1 se cambia la primera columna por el vector 17, menos 21, y da 22; para delta sub 2 se cambia la segunda columna, y da menos 33.
+Los cocientes dan x sub 1 igual a 2 y x sub 2 igual a menos 3.
+El control más barato es reemplazar en las dos ecuaciones: 8 más 9 da 17, y menos 6 menos 15 da menos 21.
 :::
 
 ## Ejemplo resuelto 1 (ejemplo A.2 del libro)
@@ -148,7 +175,7 @@ El valor que da el libro, 3500 sobre 125 igual a 28, es correcto.
 
 ::: {.notes}
 El segundo método del libro: multiplicar por la inversa.
-Vemos la fórmula de la adjunta, la regla corta de 2 por 2, el ejemplo A.4 de 3 por 3 y el significado de la inversa en una red, la matriz de impedancias de barra.
+Vemos la fórmula de la adjunta, la regla corta de 2 por 2 con el ejemplo A.3, el ejemplo A.4 de 3 por 3 y el significado de la inversa en una red, la matriz de impedancias de barra.
 :::
 
 ## La inversa con la adjunta
@@ -175,9 +202,36 @@ Si A tiene inversa, multiplicar por ella a la izquierda deja la incógnita sola.
 La inversa conviene cuando hay que resolver con la misma matriz y muchos lados derechos: se calcula una vez y cada solución es un producto.
 Por qué funciona la adjunta: un renglón de A por los cofactores de ese mismo renglón da el determinante, y por los de otro renglón da cero, porque es el determinante de una matriz con dos renglones iguales.
 El error típico es olvidar la transpuesta.
-En 2 por 2 queda la regla corta: intercambiar la diagonal, cambiar el signo del resto y dividir por el determinante, como en el ejemplo A.3 del libro.
+En 2 por 2 queda la regla corta: intercambiar la diagonal, cambiar el signo del resto y dividir por el determinante; el ejemplo A.3 del libro, en la diapositiva siguiente, la aplica.
 En una red, el elemento Z sub kj es la tensión en la barra k por cada amperio inyectado en la barra j.
 Errata del libro: (A.18), p. A-5, dice c₁₁ = (−1)² = |⋯|; debe decir c₁₁ = (−1)²|⋯|, sin el segundo signo igual, porque el cofactor es el producto del signo por el menor; con el signo igual, c₁₁ y el menor valdrían 1.
+:::
+
+## Ejemplo A.3 del libro: inversa de 2 × 2
+
+$$
+\begin{bmatrix} 2 & 10 \\ -1 & 3 \end{bmatrix}\mathbf{X}
+=
+\begin{bmatrix} 2 \\ 7 \end{bmatrix},
+\qquad
+\mathbf{A}^{-1} = \frac{1}{16}\begin{bmatrix} 3 & -10 \\ 1 & 2 \end{bmatrix}
+$$
+
+- $\lvert\mathbf{A}\rvert = 2 \cdot 3 - 10(-1) = 16$.
+- $\mathbf{X} = \mathbf{A}^{-1}\mathbf{B} = \frac{1}{16}(6 - 70,\ 2 + 14) = (-4,\ 1)$.
+- Control: $2(-4) + 10(1) = 2$ y $-(-4) + 3(1) = 7$.
+
+::: {.ref}
+Sección A.2, ejemplo A.3, ecuación (A.23), pp. A-6–A-7.
+:::
+
+::: {.notes}
+Dos ecuaciones, ahora resueltas con la inversa en lugar de Cramer.
+El determinante es 2 por 3 menos 10 por menos 1, es decir 16.
+Con la regla corta de 2 por 2 se intercambian el 2 y el 3 de la diagonal, se cambia el signo del 10 y del menos 1, y se divide todo por 16.
+Multiplicando esa inversa por el vector 2, 7 queda un dieciseisavo de menos 64 y 16: x sub 1 vale menos 4 y x sub 2 vale 1.
+Reemplazando en las dos ecuaciones se recuperan el 2 y el 7.
+Con una sola B, la inversa no ahorra nada frente a Cramer; conviene cuando hay muchos lados derechos.
 :::
 
 ## Ejemplo resuelto 2 (ejemplo A.4 del libro)
@@ -299,22 +353,40 @@ La inversa, en cambio, es llena: en una red conexa una inyección cambia la tens
 Con 40 000 barras, la LU densa pediría unas 2 por 10 a la 13 multiplicaciones, y la dispersa unas 2.5 por 10 a la 8; cada sustitución posterior cuesta unas 70 veces menos que factorizar.
 :::
 
-## Ejemplo resuelto 3 (original): tres barras, tres métodos
+## Ejemplo resuelto 3: la red
 
-![](img/cap10/grafica-red-tres-barras.png){fig-alt="Gráfica propia: diagrama unifilar de la red de tres barras. Arriba, la barra 1 a la izquierda y la barra 3 a la derecha, unidas por la línea 1-3 de 120 km y 14.4 + j48 Ω. Abajo, al centro, la barra 2, unida a la 1 por la línea de 80 km y 9.6 + j32 Ω y a la 3 por la de 50 km y 6 + j20 Ω. En la barra 1, un generador de E_G = 112∠6° kV detrás de j25 Ω; en la barra 3, una red externa de E_R = 108∠0° kV detrás de j8 Ω; en la barra 2, una carga de 200 + j60 Ω y un banco de capacitores de j1 mS. Al pie: datos supuestos, 132 kV, 50 Hz, por fase, valores de pico." width="70%"}
+![](img/cap10/grafica-red-tres-barras.png){fig-alt="Gráfica propia: diagrama unifilar de la red de tres barras. Arriba, la barra 1 a la izquierda y la barra 3 a la derecha, unidas por la línea 1-3 de 120 km y 14.4 + j48 Ω. Abajo, al centro, la barra 2, unida a la 1 por la línea de 80 km y 9.6 + j32 Ω y a la 3 por la de 50 km y 6 + j20 Ω. En la barra 1, un generador de E_G = 112∠6° kV detrás de j25 Ω; en la barra 3, una red externa de E_R = 108∠0° kV detrás de j8 Ω; en la barra 2, una carga de 200 + j60 Ω y un banco de capacitores de j1 mS. Al pie: datos supuestos, 132 kV, 50 Hz, por fase, valores de pico." width="100%" style="max-height: 60vh"}
 
-- Datos supuestos (capítulo 10); $\mathbf{Y}_{\text{bus}}$ en mS e $\mathbf{I}$ en A dan $\mathbf{V}$ en kV.
-- $\mathbf{I} = (468.29 - j4455.46,\ 0,\ -j13\,500)$ A; se resuelve por Cramer, inversa y LU.
+- Datos supuestos (capítulo 10): 132 kV, 50 Hz, por fase, valores de pico.
 
 ::: {.ref}
-Aplica las secciones A.1 y A.2; red de la sección 10.2 (capítulo 10).
+Red de la sección 10.2 (capítulo 10); gráfica propia.
+:::
+
+::: {.notes}
+Antes de resolverla, miramos la red del ejemplo como la dibuja un ingeniero de redes: un diagrama unifilar, con datos supuestos tomados del capítulo 10.
+Son tres barras de 132 kV a 50 Hz unidas por tres líneas de 80, 50 y 120 kilómetros, cada una con su impedancia serie.
+En la barra 1 hay un generador detrás de su reactancia, en la barra 3 una red externa más fuerte, con una reactancia menor, y en la barra 2 una carga con un banco de capacitores.
+Los valores son por fase y de pico.
+En la diapositiva siguiente la misma red aparece como circuito por fase, que es el que da las ecuaciones nodales a resolver.
+:::
+
+## Ejemplo resuelto 3 (original): tres barras, tres métodos
+
+![](img/cap10/esquema-red-tres-barras.png){fig-alt="Esquema propio: circuito por fase de la red de tres barras (datos supuestos). Los nodos 1, 2 y 3 están en una fila; la línea 1-2 (9.6 Ω y j32 Ω en serie) une 1 con 2, la línea 2-3 (6 Ω y j20 Ω) une 2 con 3 y la línea 1-3 (14.4 Ω y j48 Ω) pasa por arriba de 1 a 3. Del nodo 1 baja a la tierra el generador: la reactancia j25 Ω y la fuente E_G = 112∠6° kV con el + arriba; del nodo 3, la red externa: j8 Ω y la fuente E_R = 108∠0° kV con el + arriba. Del nodo 2 bajan en paralelo la carga, 200 Ω y j60 Ω en serie, y el banco de capacitores de j1 mS. La tierra común es el nodo 0." width="100%" style="max-height: 60vh"}
+
+- $\mathbf{I} = (468.29 - j4455.46,\ 0,\ -j13\,500)$ A; $\mathbf{Y}_{\text{bus}}$ en mS: $\mathbf{V}$ en kV.
+
+::: {.ref}
+Aplica las secciones A.1 y A.2; red de la sección 10.2, datos supuestos; esquema propio.
 :::
 
 ::: {.notes}
 Es un ejemplo propio, sobre la red de tres barras de 132 kV del capítulo 10, con sus datos supuestos: tres líneas, un generador en la barra 1, una red externa en la barra 3, y una carga y un banco de capacitores en la barra 2.
-La matriz de admitancias de barra y el vector de inyecciones son los de allí: el generador y la red externa entran como corrientes inyectadas, y la barra 2 no inyecta nada.
+El dibujo es el circuito por fase de allí.
+Pasando las ramas del generador y de la red externa a su forma de Norton, sus admitancias se suman a la diagonal de la matriz de admitancias de barra y aparecen las corrientes inyectadas, E sub G sobre j 25 y E sub R sobre j 8; la barra 2 no inyecta nada.
 Con las admitancias en milisiemens y las corrientes en amperios, las tensiones salen directamente en kilovolts.
-Se pide resolver el mismo sistema complejo de 3 por 3 por los tres métodos, comprobar que dan lo mismo y, sobre todo, ver qué deja hecho cada uno, que es lo que importa cuando la red crece.
+Se pide resolver el mismo sistema complejo de 3 por 3 por Cramer, por la inversa y por LU, comprobar que dan lo mismo y, sobre todo, ver qué deja hecho cada uno, que es lo que importa cuando la red crece.
 :::
 
 ## Ejemplo resuelto 3: Cramer e inversa
@@ -420,6 +492,24 @@ El costo es el de dos sustituciones y n multiplicaciones: en un análisis de con
 
 ## Ejemplo resuelto 4 (original): abrir la línea 2-3
 
+![](img/apA/esquema-compensacion-linea-2-3.png){fig-alt="Esquema propio: el mismo circuito por fase de la red de tres barras (datos supuestos), con la línea 2-3 todavía conectada y, en paralelo con ella, una fuente de corriente α entre el conductor de la barra 3 y el de la barra 2, tendida por encima de la línea 2-3 y por debajo de la 1-3, con la flecha hacia la barra 2: inyecta α en la barra 2 y la saca de la barra 3. El resto no cambia: la línea 1-2 (9.6 Ω y j32 Ω), la 2-3 (6 Ω y j20 Ω), la 1-3 (14.4 Ω y j48 Ω), el generador (j25 Ω y E_G = 112∠6° kV, + arriba) en el nodo 1, la red externa (j8 Ω y E_R = 108∠0° kV, + arriba) en el nodo 3, y la carga (200 Ω y j60 Ω) y el banco de j1 mS en el nodo 2; la tierra común es el nodo 0." width="100%" style="max-height: 60vh"}
+
+- Con $\alpha = y_{23}(\mathbf{V}_2' - \mathbf{V}_3')$, las tensiones son las de la red sin la línea.
+
+::: {.ref}
+Complemento; red de la sección 10.2, datos supuestos; esquema propio.
+:::
+
+::: {.notes}
+Ejemplo propio, sobre la red del capítulo 10 con sus datos supuestos, ya factorizada en el ejemplo anterior.
+Se abre la línea 2-3 y se piden las tensiones nuevas sin factorizar de nuevo.
+El dibujo muestra la idea: la línea sigue en su lugar y en paralelo con ella se agrega una fuente de corriente alfa, que inyecta en la barra 2 y saca de la barra 3.
+Si alfa es justamente la corriente que la línea saca de la barra 2 con las tensiones nuevas, la fuente la devuelve y entre las dos no pasa nada de una barra a la otra: es como si la línea no estuviera.
+La matriz sigue siendo la de la red completa, y su factorización sirve tal cual; sólo cambia el vector de inyecciones, con alfa como única incógnita extra.
+:::
+
+## Ejemplo resuelto 4: el escalar $\alpha$
+
 - Red del ejemplo 3 (datos supuestos), ya factorizada; $\mathbf{e} = (0,\ 1,\ -1)$.
 
 $$
@@ -437,8 +527,7 @@ Complemento; aplica el ejemplo 3 y la sección 10.6 (Thevenin de una barra).
 :::
 
 ::: {.notes}
-Ejemplo propio, sobre la red del capítulo 10 con sus datos supuestos, ya factorizada en el ejemplo anterior.
-Se abre la línea 2-3 y se piden las tensiones nuevas sin factorizar de nuevo.
+Seguimos con los datos supuestos del capítulo 10.
 Con los L y U ya hechos, dos sustituciones dan z igual a 1.1090 más j 4.0147, 4.7522 más j 12.4018 y 0.0859 menos j 1.4964 ohms.
 La diferencia entre la segunda y la tercera componente es la impedancia vista entre las barras 2 y 3 con la línea conectada.
 La línea llevaba 219.67 amperios de la barra 2 a la 3 con 173.66 grados, es decir, en realidad de la 3 a la 2.

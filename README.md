@@ -22,7 +22,7 @@ Material de estudio previo al curso *Power Grid Topology Optimization*, sobre el
 - **Diapositivas** (`slides/`): un mazo por capítulo en Quarto reveal.js, para teléfono, tableta y portátil, con notas
   del presentador; también se exportan a `.pptx`.
 - **Respuestas** (`docs/respuestas/`): todos los problemas de fin de capítulo, pares e impares, resueltos en Python y
-  verificados con pruebas, muchas de ellas en ngspice.
+  verificados con pruebas, muchas de ellas en ngspice, y una página con las erratas probables de los enunciados.
 - **Ejercicios** (`docs/exercises/`): ejemplos de los capítulos 1, 2, 3 y 10 en SPICE, Python y Octave.
 - **Simulador**: ngspice compilado a WebAssembly corre los bloques `spice` dentro de las páginas del sitio.
 - **Libro** (`docs/libro/`): los capítulos convertidos a Markdown; se publican fuera de la navegación.

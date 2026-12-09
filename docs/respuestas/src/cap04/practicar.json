@@ -1,0 +1,114 @@
+{
+ "4.1": {
+  "pagina": 162,
+  "tema": "linealidad, la corriente crece en proporción a la fuente"
+ },
+ "4.3": {
+  "pagina": 162,
+  "tema": "linealidad con una fuente de 1 V y resistencias escaladas"
+ },
+ "4.5": {
+  "pagina": 162,
+  "tema": "suponer vo = 1 V y escalar con el valor real de la fuente"
+ },
+ "4.8": {
+  "pagina": 162,
+  "tema": "superposición de dos fuentes de tensión"
+ },
+ "4.10": {
+  "pagina": 163,
+  "tema": "superposición con una fuente dependiente que queda activa"
+ },
+ "4.13": {
+  "pagina": 163,
+  "tema": "superposición de tres fuentes, dos de ellas de corriente"
+ },
+ "4.15": {
+  "pagina": 163,
+  "tema": "superposición de la corriente; la potencia no se superpone"
+ },
+ "4.20": {
+  "pagina": 164,
+  "tema": "reducir un circuito a una sola fuente con su resistor"
+ },
+ "4.23": {
+  "pagina": 164,
+  "tema": "corriente y potencia de un resistor por transformación de fuentes"
+ },
+ "4.27": {
+  "pagina": 165,
+  "tema": "transformación de fuentes hasta dejar un lazo único"
+ },
+ "4.31": {
+  "pagina": 165,
+  "tema": "transformación de fuentes y LCK en un nodo"
+ },
+ "4.33": {
+  "pagina": 166,
+  "tema": "equivalente de Thevenin de dos circuitos sencillos"
+ },
+ "4.36": {
+  "pagina": 166,
+  "tema": "Thevenin visto desde un resistor para hallar su corriente"
+ },
+ "4.39": {
+  "pagina": 166,
+  "tema": "Thevenin con análisis nodal y una fuente de corriente"
+ },
+ "4.44": {
+  "pagina": 167,
+  "tema": "Thevenin del mismo circuito desde dos pares de terminales"
+ },
+ "4.47": {
+  "pagina": 167,
+  "tema": "Thevenin y Norton con una fuente dependiente"
+ },
+ "4.52": {
+  "pagina": 168,
+  "tema": "Thevenin del modelo de un transistor"
+ },
+ "4.66": {
+  "pagina": 170,
+  "tema": "máxima potencia transferida a un resistor variable"
+ },
+ "4.71": {
+  "pagina": 170,
+  "tema": "resistor de carga que absorbe la máxima potencia"
+ },
+ "4.73": {
+  "pagina": 171,
+  "tema": "máxima potencia con el equivalente de dos divisores de tensión"
+ },
+ "4.76": {
+  "pagina": 171,
+  "tema": "Thevenin del circuito del problema 4.34, simulado en ngspice (el libro pide PSpice)"
+ },
+ "4.79": {
+  "pagina": 171,
+  "tema": "equivalente de Thevenin de un circuito simulado en ngspice"
+ },
+ "4.82": {
+  "pagina": 171,
+  "tema": "modelo de una batería a partir de su corriente de cortocircuito"
+ },
+ "4.84": {
+  "pagina": 171,
+  "tema": "resistencia interna de una batería, con y sin carga"
+ },
+ "4.86": {
+  "pagina": 171,
+  "tema": "equivalente de una caja negra a partir de mediciones"
+ },
+ "4.90": {
+  "pagina": 172,
+  "tema": "puente de Wheatstone en equilibrio con un sensor de presión"
+ },
+ "4.93": {
+  "pagina": 173,
+  "tema": "amplificador de emisor común con transformación de fuentes"
+ },
+ "4.94": {
+  "pagina": 173,
+  "tema": "diseño de un atenuador que conserva la resistencia de salida"
+ }
+}

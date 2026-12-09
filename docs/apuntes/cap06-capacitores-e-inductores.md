@@ -171,15 +171,22 @@ En los capacitores de potencia el fabricante agrega a propósito resistores de d
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 6.1: un capacitor de 3 pF a 20 V tiene $q = 3 \times 10^{-12} \cdot 20 = 60\,\text{pC}$ y $w = \tfrac{1}{2} \cdot 3 \times 10^{-12} \cdot 20^2 = 600\,\text{pJ}$.
-- Ejemplo 6.2: con $v = 10\cos 6000t$ V sobre 5 µF, la corriente es $i = -5 \times 10^{-6} \cdot 6000 \cdot 10\,\text{sen}\,6000t = -0.3\,\text{sen}\,6000t$ A: derivar un coseno lo adelanta un cuarto de período, y la corriente es máxima cuando la tensión pasa por cero.
-- Ejemplo 6.3: una corriente $6e^{-3000t}$ mA en 2 µF, desde $v(0) = 0$, da $v = 1 - e^{-3000t}$ V; la tensión tiende a 1 V, que es la carga total $\int_0^\infty i\,dt = 2\,\mu\text{C}$ dividida por $C$.
-- Ejemplo 6.4: una tensión triangular con pendientes de $\pm 50$ V/s aplicada a 200 µF produce una corriente cuadrada de $\pm 10$ mA (figuras 6.9 y 6.10): la corriente sigue la pendiente, no el valor.
-- Ejemplo 6.5: en cd se abren los capacitores y el circuito resistivo que queda da 4 V y 8 V sobre los capacitores de 2 mF y 4 mF, con 16 mJ y 128 mJ.
+- Ejemplo 6.1 (p. 220): un capacitor de 3 pF a 20 V tiene $q = 3 \times 10^{-12} \cdot 20 = 60\,\text{pC}$ y $w = \tfrac{1}{2} \cdot 3 \times 10^{-12} \cdot 20^2 = 600\,\text{pJ}$.
+- Ejemplo 6.2 (p. 220): con $v = 10\cos 6000t$ V sobre 5 µF, la corriente es $i = -5 \times 10^{-6} \cdot 6000 \cdot 10\,\text{sen}\,6000t = -0.3\,\text{sen}\,6000t$ A: derivar un coseno lo adelanta un cuarto de período, y la corriente es máxima cuando la tensión pasa por cero.
+- Ejemplo 6.3 (pp. 220–221): una corriente $6e^{-3000t}$ mA en 2 µF, desde $v(0) = 0$, da $v = 1 - e^{-3000t}$ V; la tensión tiende a 1 V, que es la carga total $\int_0^\infty i\,dt = 2\,\mu\text{C}$ dividida por $C$.
+- Ejemplo 6.4 (p. 221): una tensión triangular con pendientes de $\pm 50$ V/s aplicada a 200 µF produce una corriente cuadrada de $\pm 10$ mA (figuras 6.9 y 6.10): la corriente sigue la pendiente, no el valor.
+  Cada tramo de la tensión es una recta, así que $i = C\,dv/dt = 200 \times 10^{-6} \cdot (\pm 50) = \pm 10\,\text{mA}$ es constante en el tramo y salta donde cambia la pendiente (en 1, 3 y 4 s); la corriente es nula fuera del intervalo de 0 a 4 s.
+
+![Figura 6.9 del ejemplo 6.4: tensión v(t) en función de t, triangular: sube en línea recta de 0 a 50 V entre t = 0 y 1, baja a −50 V en t = 3 cruzando el cero en t = 2, y vuelve a 0 en t = 4.](img/cap06/fig-6-09.png)
+
+![Figura 6.10 del ejemplo 6.4: corriente i en mA en función de t, rectangular: 10 mA entre 0 y 1, −10 mA entre 1 y 3, 10 mA entre 3 y 4, y cero después.](img/cap06/fig-6-10.png)
+
+- Ejemplo 6.5 (p. 222): en cd se abren los capacitores y el circuito resistivo que queda da 4 V y 8 V sobre los capacitores de 2 mF y 4 mF, con 16 mJ y 128 mJ.
+
+![Figura 6.12 del ejemplo 6.5: a) a la izquierda, una fuente de corriente de 6 mA que inyecta hacia arriba y un resistor de 3 kΩ, los dos entre el nodo izquierdo y el conductor inferior; un resistor de 2 kΩ, con un capacitor de 2 mF en paralelo, lleva al nodo derecho, del que bajan una rama de 5 kΩ en serie con un capacitor de 4 mF y un resistor de 4 kΩ; b) el mismo circuito en cd, con los capacitores abiertos: v1 en los terminales del capacitor de 2 mF (el + a la izquierda) y v2 en los del capacitor de 4 mF, debajo del resistor de 5 kΩ (el + arriba), con la corriente i que sale del resistor de 2 kΩ hacia el de 4 kΩ.](img/cap06/fig-6-12.png)
 
 !!! warning "Errata del libro"
-    En la solución del ejemplo 6.1 (p. 220) la carga aparece como «$a = 3 \times 10^{-12} \times 20 = 60\,\text{pC}$».
-    Debe decir $q = \ldots$: es la carga de (6.1), no una variable nueva.
+    La solución del ejemplo 6.1, p. 220, dice $a = 3 \times 10^{-12} \times 20 = 60$ pC; debe decir $q = \ldots$, porque es la carga de (6.1), no una variable nueva.
 
 ### Ejemplo: una unidad de un banco de capacitores a 50 Hz
 
@@ -187,6 +194,8 @@ Ejemplo original.
 Una unidad de capacitor de 5 µF de un banco de compensación está conectada entre fase y neutro de una red de 13.2 kV, 50 Hz.
 La tensión de fase eficaz es $13.2/\sqrt{3} = 7.621\,\text{kV}$ y su valor de pico, $V_m = 7.621\sqrt{2} = 10.778\,\text{kV}$, de modo que $v(t) = V_m\cos\omega t$ con $\omega = 2\pi \cdot 50 = 314.16\,\text{rad/s}$.
 Calcular la carga máxima, la corriente, la energía almacenada y la potencia instantánea.
+
+![Esquema de la unidad del banco: a la izquierda, la red de 13.2 kV y 50 Hz como fuente senoidal v = Vm cos ωt, con el + arriba, entre el nodo neutro (abajo) y el nodo fase (arriba); a la derecha, el capacitor C = 5 µF entre fase y neutro, con su tensión v (el + arriba); la corriente i sale de la fase y entra al capacitor por su +.](img/cap06/esquema-unidad-banco.png)
 
 *Carga.*
 De (6.1), la carga oscila entre $\pm C V_m = \pm 5 \times 10^{-6} \cdot 10\,778 = \pm 53.9\,\text{mC}$.
@@ -312,11 +321,13 @@ Dos salvedades:
 - en cd sostenida, la corriente de fuga de la figura 6.8 termina mandando: después de mucho tiempo la tensión se reparte según las resistencias de fuga, no según las capacitancias.
   Por eso los capacitores en serie de alta tensión llevan resistores de ecualización en paralelo.
 
-En el ejemplo 6.6 del libro, la red se reduce en tres pasos: 20 µF en serie con 5 µF dan 4 µF; en paralelo con 6 µF y 20 µF suman 30 µF; en serie con 60 µF quedan 20 µF.
+En el ejemplo 6.6 del libro (p. 224), la red se reduce en tres pasos: 20 µF en serie con 5 µF dan 4 µF; en paralelo con 6 µF y 20 µF suman 30 µF; en serie con 60 µF quedan 20 µF.
+
+![Figura 6.16 del ejemplo 6.6: entre los terminales a (arriba) y b (abajo), un capacitor de 60 µF en serie lleva a un nodo del que bajan un capacitor de 20 µF y uno de 6 µF; del nodo del de 6 µF sale hacia la izquierda un capacitor de 5 µF en serie con otro de 20 µF que cierra contra el conductor inferior; la flecha Ceq indica la capacitancia vista desde a y b.](img/cap06/fig-6-16.png)
 
 ### Ejemplo 6.7 del libro: tensiones en una red serie-paralelo
 
-Una fuente de 30 V alimenta, en serie, un capacitor de 20 mF, uno de 30 mF y el paralelo de 40 mF con 20 mF; se piden las tres tensiones, con todos los capacitores inicialmente descargados.
+Una fuente de 30 V alimenta, en serie, un capacitor de 20 mF, uno de 30 mF y el paralelo de 40 mF con 20 mF; se piden las tres tensiones, con todos los capacitores inicialmente descargados (p. 225).
 
 ![Ejemplo 6.7: fuente de 30 V en serie con capacitores de 20 mF (tensión v1) y 30 mF (tensión v2), y luego dos capacitores en paralelo de 40 mF y 20 mF con tensión v3.](img/cap06/fig-6-18.png)
 
@@ -375,6 +386,8 @@ Ejemplo original.
 Cada fase de un banco de compensación conectado en estrella a una red de 33 kV tiene dos grupos en serie, A y B, y cada grupo, cuatro unidades de 5 µF en paralelo.
 Cada unidad tiene su fusible: si una falla, su fusible la saca del grupo.
 Calcular la tensión sobre cada grupo y la capacitancia de la fase en servicio normal, con una unidad fuera en el grupo A y con dos.
+
+![Esquema de una fase del banco: del nodo fase, a la izquierda, al nodo neutro, a la derecha, el grupo A y el grupo B en serie; cada grupo tiene cuatro ramas en paralelo, y cada rama es un fusible en serie con una unidad de 5 µF; vA es la tensión del grupo A y vB la del grupo B, las dos con el + del lado de la fase.](img/cap06/esquema-banco-desbalance.png)
 
 *Servicio normal.*
 Cada grupo vale $4 \cdot 5 = 20\,\mu\text{F}$ y la fase, $20 \cdot 20 / 40 = 10\,\mu\text{F}$.
@@ -505,22 +518,24 @@ La energía se guarda en el campo magnético y depende sólo de la corriente de 
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 6.8: con $i = 10te^{-5t}$ A en 0.1 H, la regla del producto da $v = 0.1(10e^{-5t} - 50te^{-5t}) = e^{-5t}(1 - 5t)$ V y la energía es $\tfrac{1}{2}(0.1)(10te^{-5t})^2 = 5t^2e^{-10t}$ J.
+- Ejemplo 6.8 (pp. 228–229): con $i = 10te^{-5t}$ A en 0.1 H, la regla del producto da $v = 0.1(10e^{-5t} - 50te^{-5t}) = e^{-5t}(1 - 5t)$ V y la energía es $\tfrac{1}{2}(0.1)(10te^{-5t})^2 = 5t^2e^{-10t}$ J.
   La tensión cambia de signo en $t = 0.2\,\text{s}$, que es justo cuando la corriente pasa por su máximo.
-- Ejemplo 6.9: con $v = 30t^2$ V en 5 H desde corriente nula, $i = \tfrac{1}{5}\int_0^t 30\tau^2\,d\tau = 2t^3$ A, y a los 5 s la energía es $\tfrac{1}{2} \cdot 5 \cdot 250^2 = 156.25\,\text{kJ}$; integrar la potencia $p = vi = 60t^5$ entre 0 y 5 s da lo mismo.
+- Ejemplo 6.9 (p. 229): con $v = 30t^2$ V en 5 H desde corriente nula, $i = \tfrac{1}{5}\int_0^t 30\tau^2\,d\tau = 2t^3$ A, y a los 5 s la energía es $\tfrac{1}{2} \cdot 5 \cdot 250^2 = 156.25\,\text{kJ}$; integrar la potencia $p = vi = 60t^5$ entre 0 y 5 s da lo mismo.
 
 !!! warning "Errata del libro"
-    En el ejemplo 6.9 (p. 229) el enunciado pide «Suponga $i(v) > 0$».
-    Debe decir $i(0) = 0$: la solución suma una corriente inicial nula.
-    En la misma página, la verificación escribe $\tfrac{1}{2}Li(0)$; debe ser $\tfrac{1}{2}Li^2(0)$, que también vale cero.
+    El enunciado del ejemplo 6.9, p. 229, dice «Suponga $i(v) > 0$»; debe decir $i(0) = 0$, porque la solución suma una corriente inicial nula.
 
 !!! warning "Errata del libro"
-    La respuesta del problema de práctica 6.9 (p. 229) da 320 J.
-    Con $i(4) = 2 + \tfrac{1}{2}\int_0^4 10(1 - t)\,dt = -18\,\text{A}$, la energía es $\tfrac{1}{2} \cdot 2 \cdot 18^2 = 324\,\text{J}$.
+    La verificación del ejemplo 6.9, p. 229, dice $(1/2)Li(0)$; debe decir $(1/2)Li^2(0)$, porque es la energía inicial, que también vale cero.
+
+!!! warning "Errata del libro"
+    La respuesta del problema de práctica 6.9, p. 229, dice 320 J; debe decir 324 J, porque $i(4) = -18$ A y $(1/2) \cdot 2 \cdot 18^2 = 324$ J.
+
+La corriente del problema de práctica sale de $i(4) = 2 + \tfrac{1}{2}\int_0^4 10(1 - t)\,dt = 2 + 5(4 - 8) = -18\,\text{A}$.
 
 ### Ejemplo 6.10 del libro: energía almacenada en cd
 
-Un circuito con fuente de 12 V tiene un resistor de 1 Ω en serie, luego una rama de 4 Ω en serie con 1 F hacia tierra y otra de 5 Ω en serie con 2 H; se piden, en cd, la corriente de la fuente, $v_C$, $i_L$ y las dos energías.
+Un circuito con fuente de 12 V tiene un resistor de 1 Ω en serie, luego una rama de 4 Ω en serie con 1 F hacia tierra y otra de 5 Ω en serie con 2 H; se piden, en cd, la corriente de la fuente, $v_C$, $i_L$ y las dos energías (p. 230).
 
 ![Ejemplo 6.10: a) fuente de 12 V, resistor de 1 Ω con corriente i, nodo del que bajan 4 Ω en serie con un capacitor de 1 F (tensión vC) y sale un resistor de 5 Ω hacia un inductor de 2 H con corriente iL; b) el mismo circuito en cd, con el capacitor abierto y el inductor en cortocircuito.](img/cap06/fig-6-27.png)
 
@@ -555,6 +570,8 @@ La bobina de un contactor de una subestación, alimentada por la batería de 110
 - a) Calcular la corriente y la energía en régimen de cd.
 - b) Calcular la velocidad de crecimiento de la corriente en el instante de conectarla.
 - c) Estimar la tensión que aparece si el contacto que la alimenta corta la corriente en 50 µs, y explicar para qué sirve un diodo en paralelo con la bobina.
+
+![Esquema del contactor: la batería de 110 V, con el + arriba, alimenta a través de un contacto la bobina, dibujada como Rw = 220 Ω en serie con L = 1.5 H, recorrida por la corriente i de arriba hacia abajo; entre el contacto y la bobina, un diodo de rueda libre en paralelo con ella, con el cátodo hacia el + de la batería, de modo que no conduce mientras el contacto está cerrado.](img/cap06/esquema-bobina-contactor.png)
 
 *a) Régimen de cd.*
 La inductancia es un cortocircuito y sólo limita $R_w$:
@@ -673,11 +690,13 @@ La tabla 6.1 del libro reúne las relaciones de los tres elementos pasivos (conv
 | En cd | igual | circuito abierto | cortocircuito |
 | No puede saltar | (nada) | $v$ | $i$ |
 
-En el ejemplo 6.11 del libro, los inductores de 10, 12 y 20 H en serie suman 42 H; en paralelo con 7 H dan $7 \cdot 42/49 = 6\,\text{H}$, y con los 4 H y 8 H en serie el total es 18 H.
+En el ejemplo 6.11 del libro (p. 232), los inductores de 10, 12 y 20 H en serie suman 42 H; en paralelo con 7 H dan $7 \cdot 42/49 = 6\,\text{H}$, y con los 4 H y 8 H en serie el total es 18 H.
+
+![Figura 6.31 del ejemplo 6.11: desde los dos terminales de la izquierda, por donde se mira Leq, un inductor de 4 H en el conductor superior y uno de 8 H en el inferior llegan a un inductor vertical de 7 H; a su derecha, un inductor de 20 H arriba, uno de 12 H vertical y uno de 10 H abajo forman una rama en serie en paralelo con el de 7 H.](img/cap06/fig-6-31.png)
 
 ### Ejemplo 6.12 del libro: inductores con corrientes iniciales
 
-Un inductor de 2 H alimenta el paralelo de 4 H y 12 H; la corriente total es $i(t) = 4(2 - e^{-10t})$ mA y la del inductor de 12 H arranca en $i_2(0) = -1\,\text{mA}$.
+Un inductor de 2 H alimenta el paralelo de 4 H y 12 H; la corriente total es $i(t) = 4(2 - e^{-10t})$ mA y la del inductor de 12 H arranca en $i_2(0) = -1\,\text{mA}$ (p. 233).
 Se piden $i_1(0)$, las tres tensiones y las corrientes de las dos ramas.
 
 ![Ejemplo 6.12: la corriente i entra por un inductor de 2 H con tensión v1 y se divide entre un inductor de 4 H (corriente i1) y uno de 12 H (corriente i2), en paralelo, con tensión v2; la tensión total en los terminales es v.](img/cap06/fig-6-33.png)
@@ -774,7 +793,9 @@ $$
 $RC$ tiene unidades de tiempo y fija la escala: con $RC = 1\,\text{s}$, una entrada constante de 1 V hace bajar la salida a razón de 1 V por segundo.
 La salida es una integral con el signo cambiado; si hace falta el signo positivo, se agrega un inversor.
 Con varias entradas, cada una con su resistor, se obtiene un **integrador sumador**: $v_o = -\frac{1}{C}\int\left(\frac{v_1}{R_1} + \frac{v_2}{R_2} + \cdots\right)dt$.
-En el ejemplo 6.13 del libro, con $v_1 = 10\cos 2t$ mV por 3 MΩ, $v_2 = 0.5t$ mV por 100 kΩ y 2 µF, los factores son $1/(R_1C) = 1/6\,\text{s}^{-1}$ y $1/(R_2C) = 5\,\text{s}^{-1}$, y la salida es $v_o = -0.833\,\text{sen}\,2t - 1.25t^2$ mV.
+En el ejemplo 6.13 del libro (p. 235), con $v_1 = 10\cos 2t$ mV por 3 MΩ, $v_2 = 0.5t$ mV por 100 kΩ y 2 µF, los factores son $1/(R_1C) = 1/6\,\text{s}^{-1}$ y $1/(R_2C) = 5\,\text{s}^{-1}$, y la salida es $v_o = -0.833\,\text{sen}\,2t - 1.25t^2$ mV.
+
+![Figura 6.36 del ejemplo 6.13: la entrada v1 pasa por un resistor de 3 MΩ y la entrada v2 por uno de 100 kΩ; los dos se unen en la entrada inversora del amplificador operacional, y un capacitor de 2 µF va de esa entrada a la salida vo; la entrada no inversora está a tierra.](img/cap06/fig-6-36.png)
 
 !!! warning "El integrador real se va a saturación"
     Cualquier tensión continua en la entrada, aunque sea la tensión de desplazamiento de unos milivoltios del propio amplificador, se integra sin límite y la salida termina en la saturación.
@@ -794,6 +815,8 @@ Se usa el integrador de la figura 6.35b) con $R = 40\,\text{k}\Omega$ y $C = 100
 - a) Calcular la tensión de la bobina y la salida del integrador a corriente nominal y con una falla de 40 kA de pico.
 - b) El amplificador tiene una tensión de desplazamiento de 1 mV. ¿Cuánto tarda la salida en saturarse?
 - c) Analizar el efecto de un resistor $R_f = 10\,\text{M}\Omega$ en paralelo con el capacitor.
+
+![Esquema del integrador de Rogowski: la bobina, dibujada como una fuente v = M di/dt con el + arriba y el − a tierra, alimenta el resistor R = 40 kΩ que llega al nodo a, la entrada inversora del amplificador operacional; el capacitor C = 100 nF va del nodo a a la salida vo, y por encima, en línea de trazos porque sólo se agrega en la parte c), el resistor Rf = 10 MΩ en paralelo con él; la entrada no inversora está a tierra.](img/cap06/esquema-integrador-rogowski.png)
 
 *a) Escala de la medición.*
 La bobina entrega $v = M\omega I_m\cos\omega t$, de pico $10^{-6} \cdot 314.16 \cdot 1414 = 0.444\,\text{V}$.
@@ -845,11 +868,18 @@ v_o = -RC\,\frac{dv_i}{dt}
 \tag{6.37}
 $$
 
-En el ejemplo 6.14 del libro, con $RC = 5\,\text{k}\Omega \cdot 0.2\,\mu\text{F} = 1\,\text{ms}$, una entrada triangular que sube de 0 a 4 V en 2 ms y baja en otros 2 ms (pendientes de $\pm 2000\,\text{V/s}$) da una salida cuadrada de $\mp 2\,\text{V}$: $-2$ V mientras la entrada sube y $+2$ V mientras baja.
+En el ejemplo 6.14 del libro (p. 236), con $RC = 5\,\text{k}\Omega \cdot 0.2\,\mu\text{F} = 1\,\text{ms}$, una entrada triangular que sube de 0 a 4 V en 2 ms y baja en otros 2 ms (pendientes de $\pm 2000\,\text{V/s}$) da una salida cuadrada de $\mp 2\,\text{V}$: $-2$ V mientras la entrada sube y $+2$ V mientras baja.
+
+![Figura 6.38a del ejemplo 6.14: la fuente vi, con el + arriba, alimenta un capacitor de 0.2 µF que llega a la entrada inversora del amplificador operacional; un resistor de 5 kΩ va de esa entrada a la salida; la entrada no inversora está a tierra y la salida vo se mide sobre un resistor de carga, con el + arriba.](img/cap06/fig-6-38a.png)
+
+La entrada es la onda triangular de la figura 6.38b), que se repite cada 4 ms, y la salida es la onda cuadrada de la figura 6.39, que salta de $-2$ a $+2$ V en cada vértice de la entrada (2, 4, 6 y 8 ms).
+
+![Figura 6.38b del ejemplo 6.14: tensión de entrada en V en función de t en ms, triangular: sube de 0 a 4 V entre 0 y 2 ms, baja a 0 en 4 ms, y repite el ciclo hasta 8 ms; el eje vertical está rotulado vo (V), una errata del libro.](img/cap06/fig-6-38b.png)
+
+![Figura 6.39 del ejemplo 6.14: tensión de salida vo en V en función de t en ms, cuadrada: −2 V entre 0 y 2 ms, 2 V entre 2 y 4 ms, −2 V entre 4 y 6 ms y 2 V entre 6 y 8 ms.](img/cap06/fig-6-39.png)
 
 !!! warning "Errata del libro"
-    En la figura 6.38b) (p. 236), que es la forma de onda de la entrada del ejemplo 6.14, el eje vertical está rotulado $v_o$ (V).
-    Debe decir $v_i$ (V): la salida es la onda cuadrada de la figura 6.39.
+    La figura 6.38b), p. 236, rotula el eje vertical $v_o$ (V); debe decir $v_i$ (V), porque es la forma de onda de la entrada del ejemplo 6.14, y la salida es la de la figura 6.39.
 
 El libro advierte que el diferenciador casi no se usa porque amplifica el ruido.
 La cuenta lo muestra: derivar $A\,\text{sen}\,\omega t$ da $\omega A\cos\omega t$, de modo que la salida de cada componente crece en proporción a su frecuencia.
@@ -896,7 +926,7 @@ En la ingeniería de potencia tuvieron un pariente cercano, el **analizador de r
 
 ### Ejemplo 6.15 del libro: una computadora analógica de segundo orden
 
-Se pide un circuito que resuelva
+Se pide (pp. 237–240) un circuito que resuelva
 
 $$
 \frac{d^2v_o}{dt^2} + 2\,\frac{dv_o}{dt} + v_o = 10\,\text{sen}\,4t,
@@ -1002,12 +1032,12 @@ Problemas del libro (pp. 242–252), con un recorrido corto sugerido y el rango 
 
 | Sección | Para empezar | Todos |
 |:--|:--|:--|
-| 6.2 Capacitores | 6.1, 6.5, 6.9, 6.13 | 6.1 a 6.13 |
-| 6.3 Capacitores en serie y en paralelo | 6.14, 6.25, 6.26, 6.32 | 6.14 a 6.33 |
-| 6.4 Inductores | 6.34, 6.39, 6.42, 6.46 | 6.34 a 6.48 |
-| 6.5 Inductores en serie y en paralelo | 6.50, 6.53, 6.59, 6.62 | 6.49 a 6.66 |
-| 6.6 Aplicaciones | 6.67, 6.68, 6.74, 6.78 | 6.67 a 6.82 |
-| Problemas de mayor extensión | 6.83, 6.86 | 6.83 a 6.86 |
+| 6.2 Capacitores | [6.1](../respuestas/cap06-capacitores-e-inductores.md#p6-1), [6.5](../respuestas/cap06-capacitores-e-inductores.md#p6-5), [6.9](../respuestas/cap06-capacitores-e-inductores.md#p6-9), [6.13](../respuestas/cap06-capacitores-e-inductores.md#p6-13) | 6.1 a 6.13 |
+| 6.3 Capacitores en serie y en paralelo | [6.14](../respuestas/cap06-capacitores-e-inductores.md#p6-14), [6.25](../respuestas/cap06-capacitores-e-inductores.md#p6-25), [6.26](../respuestas/cap06-capacitores-e-inductores.md#p6-26), [6.32](../respuestas/cap06-capacitores-e-inductores.md#p6-32) | 6.14 a 6.33 |
+| 6.4 Inductores | [6.34](../respuestas/cap06-capacitores-e-inductores.md#p6-34), [6.39](../respuestas/cap06-capacitores-e-inductores.md#p6-39), [6.42](../respuestas/cap06-capacitores-e-inductores.md#p6-42), [6.46](../respuestas/cap06-capacitores-e-inductores.md#p6-46) | 6.34 a 6.48 |
+| 6.5 Inductores en serie y en paralelo | [6.50](../respuestas/cap06-capacitores-e-inductores.md#p6-50), [6.53](../respuestas/cap06-capacitores-e-inductores.md#p6-53), [6.59](../respuestas/cap06-capacitores-e-inductores.md#p6-59), [6.62](../respuestas/cap06-capacitores-e-inductores.md#p6-62) | 6.49 a 6.66 |
+| 6.6 Aplicaciones | [6.67](../respuestas/cap06-capacitores-e-inductores.md#p6-67), [6.68](../respuestas/cap06-capacitores-e-inductores.md#p6-68), [6.74](../respuestas/cap06-capacitores-e-inductores.md#p6-74), [6.78](../respuestas/cap06-capacitores-e-inductores.md#p6-78) | 6.67 a 6.82 |
+| Problemas de mayor extensión | [6.83](../respuestas/cap06-capacitores-e-inductores.md#p6-83), [6.86](../respuestas/cap06-capacitores-e-inductores.md#p6-86) | 6.83 a 6.86 |
 
 El problema 6.25 pide demostrar la regla de reparto de tensión entre capacitores en serie de la sección 6.3, y el 6.59, su versión para inductores.
 El 6.83 es un problema de diseño de un banco serie-paralelo con unidades de tensión nominal limitada, de la misma familia que el ejemplo del banco de 33 kV.

@@ -121,7 +121,7 @@ Y es la base de los métodos numéricos de inversión, que evalúan $F(s)$ en pu
 
 ### Tres pares básicos y dos derivados
 
-El ejemplo 15.1 del libro calcula tres transformadas desde la definición:
+El ejemplo 15.1 del libro (p. 678) calcula tres transformadas desde la definición:
 
 $$
 u(t) \Leftrightarrow \frac{1}{s},
@@ -133,7 +133,7 @@ $$
 
 La del escalón sale de integrar $e^{-st}$, que en $\infty$ se anula si $\sigma > 0$; la de la exponencial es la misma integral con $s + a$ en lugar de $s$, y converge para $\sigma > -a$; la del impulso es la propiedad de selección del capítulo 7 (el impulso «toma» el valor de $e^{-st}$ en $t = 0$, que es 1), y es la razón por la que el límite inferior tiene que ser $0^-$.
 
-El ejemplo 15.2 obtiene el seno escribiéndolo con exponenciales complejas (identidad de Euler) y aplicando el par de la exponencial con $a = \mp j\omega$:
+El ejemplo 15.2 (p. 679) obtiene el seno escribiéndolo con exponenciales complejas (identidad de Euler) y aplicando el par de la exponencial con $a = \mp j\omega$:
 
 $$
 \text{sen}\,\omega t\,u(t) = \frac{e^{j\omega t} - e^{-j\omega t}}{2j}
@@ -356,11 +356,17 @@ Son los que se necesitan para una fuente senoidal que se conecta en un ángulo c
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 15.3: por linealidad, $\delta(t) + 2u(t) - 3e^{-2t} \Leftrightarrow 1 + 2/s - 3/(s + 2) = (s^2 + s + 4)/[s(s + 2)]$.
-- Ejemplo 15.4: derivando dos veces $2/(s^2 + 4)$ respecto de $s$, $t^2\,\text{sen}\,2t \Leftrightarrow (12s^2 - 16)/(s^2 + 4)^3$; la primera derivada es $-4s/(s^2 + 4)^2$, y la segunda junta $-4(s^2 + 4) + 16s^2$ sobre $(s^2 + 4)^3$.
-- Ejemplo 15.5: la compuerta de altura 10 entre $t = 2$ y $t = 3$ es $10[u(t - 2) - u(t - 3)]$, y por desplazamiento en el tiempo $G(s) = 10(e^{-2s} - e^{-3s})/s$.
-- Ejemplo 15.6: el primer período del diente de sierra ($2t$ entre 0 y 1, cero entre 1 y 2) se escribe $2t\,u(t) - 2(t - 1)\,u(t - 1) - 2u(t - 1)$; su transformada es $F_1 = 2(1 - e^{-s} - se^{-s})/s^2$, y con (15.40) y $T = 2$, $F(s) = F_1(s)/(1 - e^{-2s})$.
-- Ejemplo 15.7: $H(s) = 20/[(s + 3)(s^2 + 8s + 25)]$ tiene polos en $-3$ y $-4 \pm j3$, todos a la izquierda; $sH(s)$ tiende a 0 cuando $s \to \infty$ (grado 3 contra 1) y vale 0 en $s = 0$, de modo que $h(0) = h(\infty) = 0$.
+- Ejemplo 15.3 (p. 687): por linealidad, $\delta(t) + 2u(t) - 3e^{-2t} \Leftrightarrow 1 + 2/s - 3/(s + 2) = (s^2 + s + 4)/[s(s + 2)]$.
+- Ejemplo 15.4 (p. 688): derivando dos veces $2/(s^2 + 4)$ respecto de $s$, $t^2\,\text{sen}\,2t \Leftrightarrow (12s^2 - 16)/(s^2 + 4)^3$; la primera derivada es $-4s/(s^2 + 4)^2$, y la segunda junta $-4(s^2 + 4) + 16s^2$ sobre $(s^2 + 4)^3$.
+- Ejemplo 15.5 (p. 688): la compuerta de altura 10 entre $t = 2$ y $t = 3$ es $10[u(t - 2) - u(t - 3)]$, y por desplazamiento en el tiempo $G(s) = 10(e^{-2s} - e^{-3s})/s$.
+
+    ![Figura 15.5: la función compuerta g(t), que vale 10 entre t = 2 y t = 3 y cero fuera de ese intervalo.](img/cap15/fig-15-05.png)
+
+- Ejemplo 15.6 (p. 689): el primer período del diente de sierra ($2t$ entre 0 y 1, cero entre 1 y 2) se escribe $2t\,u(t) - 2(t - 1)\,u(t - 1) - 2u(t - 1)$; su transformada es $F_1 = 2(1 - e^{-s} - se^{-s})/s^2$, y con (15.40) y $T = 2$, $F(s) = F_1(s)/(1 - e^{-2s})$.
+
+    ![Figura 15.7: la función periódica f(t), un diente de sierra de período 2 que sube con pendiente 2 desde 0 hasta 2 entre t = 0 y t = 1, cae a cero y queda en cero hasta t = 2; se repite entre 2 y 3 y entre 4 y 5.](img/cap15/fig-15-07.png)
+
+- Ejemplo 15.7 (p. 689): $H(s) = 20/[(s + 3)(s^2 + 8s + 25)]$ tiene polos en $-3$ y $-4 \pm j3$, todos a la izquierda; $sH(s)$ tiende a 0 cuando $s \to \infty$ (grado 3 contra 1) y vale 0 en $s = 0$, de modo que $h(0) = h(\infty) = 0$.
   La inversión del ejemplo 15.11 lo confirma.
 
 Todos los pares de la tabla y los resultados de estos ejemplos se verificaron con una inversión numérica (Talbot) o, en los que tienen retardos, calculando numéricamente la integral (15.1) en varios valores reales de $s$.
@@ -375,6 +381,8 @@ En $t = 0$ la carga pasa de 0 a 100 A.
 - b) Calcular, sin invertir, los valores inicial y final y la pendiente inicial de la tensión.
 - c) Invertir la corriente y compararla con la del capítulo 8.
 - d) Repetir b) sin el resistor $R_d$, y ver qué dice el teorema del valor final de la corriente de cortocircuito de 50 Hz de la sección 15.6.
+
+![Esquema propio del ejemplo: a la izquierda, el bus de 800 V, una fuente de tensión con el + arriba, llega al nodo s; entre s y el nodo o hay dos ramas en paralelo, arriba el inductor L = 1 mH, recorrido por la corriente iL de s hacia o, y abajo el resistor Rd = 0.5 Ω, sobre el que se marca la caída v con el + del lado de s. Del nodo o bajan a tierra el capacitor C = 2 mF, con la tensión vo y el + arriba, y la carga del convertidor, una fuente de corriente de 100 u(t) A con la flecha hacia abajo.](img/cap15/esquema-filtro-lc.png)
 
 *a) En $s$.*
 Antes del escalón no circula corriente y el capacitor está a 800 V; interesan los apartamientos respecto de ese estado.
@@ -569,9 +577,9 @@ Cuando todos los coeficientes ya están, conviene un **control independiente**: 
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 15.8: las fracciones ya están dadas; $3/s - 5/(s + 1) + 6/(s^2 + 4)$ se invierte término a término en $3 - 5e^{-t} + 3\,\text{sen}\,2t$ (el 6 es $3 \cdot 2$, con $\omega = 2$).
-- Ejemplo 15.9: $(s^2 + 12)/[s(s + 2)(s + 3)]$ tiene residuos $A = 12/6 = 2$, $B = 16/(-2) = -8$ y $C = 21/3 = 7$, así que $f(t) = 2 - 8e^{-2t} + 7e^{-3t}$; control: $f(0^+) = 2 - 8 + 7 = 1$, igual a $\lim_{s\to\infty}sF(s) = 1$.
-- Ejemplo 15.11: $20/[(s + 3)(s^2 + 8s + 25)]$ da $A = 20/10 = 2$ por residuo; con $s = 0$ y $s = 1$ salen $C = -10$ y $B = -2$, y con el cuadrado $(s + 4)^2 + 9$ queda $h(t) = 2e^{-3t} - 2e^{-4t}\cos 3t - \tfrac23e^{-4t}\,\text{sen}\,3t = 2e^{-3t} - 2.108\,e^{-4t}\cos(3t - 18.43^\circ)$, con $2.108 = \sqrt{2^2 + (2/3)^2}$; confirma $h(0) = 2 - 2 = 0$ del ejemplo 15.7.
+- Ejemplo 15.8 (p. 693): las fracciones ya están dadas; $3/s - 5/(s + 1) + 6/(s^2 + 4)$ se invierte término a término en $3 - 5e^{-t} + 3\,\text{sen}\,2t$ (el 6 es $3 \cdot 2$, con $\omega = 2$).
+- Ejemplo 15.9 (p. 693): $(s^2 + 12)/[s(s + 2)(s + 3)]$ tiene residuos $A = 12/6 = 2$, $B = 16/(-2) = -8$ y $C = 21/3 = 7$, así que $f(t) = 2 - 8e^{-2t} + 7e^{-3t}$; control: $f(0^+) = 2 - 8 + 7 = 1$, igual a $\lim_{s\to\infty}sF(s) = 1$.
+- Ejemplo 15.11 (p. 695): $20/[(s + 3)(s^2 + 8s + 25)]$ da $A = 20/10 = 2$ por residuo; con $s = 0$ y $s = 1$ salen $C = -10$ y $B = -2$, y con el cuadrado $(s + 4)^2 + 9$ queda $h(t) = 2e^{-3t} - 2e^{-4t}\cos 3t - \tfrac23e^{-4t}\,\text{sen}\,3t = 2e^{-3t} - 2.108\,e^{-4t}\cos(3t - 18.43^\circ)$, con $2.108 = \sqrt{2^2 + (2/3)^2}$; confirma $h(0) = 2 - 2 = 0$ del ejemplo 15.7.
 
 !!! warning "Errata del libro"
     Ejemplo 15.9, p. 694, dice $f(t) = (2 - 8e^{-2t} - 7e^{-3t})\,u(t)$; debe decir $+7e^{-3t}$, porque el residuo del polo en $-3$ es $C = +7$, como calcula el propio libro por los dos métodos, y con el signo impreso la función empezaría en $f(0^+) = -13$ en lugar de $\lim_{s\to\infty}sF(s) = 1$.
@@ -581,7 +589,7 @@ Cuando todos los coeficientes ya están, conviene un **control independiente**: 
 
 ### Ejemplo 15.10 del libro: un polo doble
 
-Se pide la inversa de
+Se pide (pp. 694–695) la inversa de
 
 $$
 V(s) = \frac{10s^2 + 4}{s(s + 1)(s + 2)^2} = \frac{A}{s} + \frac{B}{s + 1} + \frac{C}{(s + 2)^2} + \frac{D}{s + 2}
@@ -629,6 +637,8 @@ El banco está descargado y el interruptor cierra cuando la tensión de fase pas
 - b) Con la fuente real $V_m\cos\omega t$, obtener $i(t)$ en forma cerrada, y separar el régimen de 50 Hz del transitorio.
 - c) Comparar los picos de los dos modelos y explicar la diferencia.
 
+![Esquema propio del ejemplo, por fase: la fuente vs de la red, con el + arriba, entrega la corriente i a través de Rs = 0.0697 Ω, Ls = 2.2185 mH y un interruptor que cierra en t = 0, hasta el banco, un capacitor C = 109.61 µF a tierra con la tensión vC y el + arriba, descargado, vC(0) = 0. Al pie, los dos modelos de la fuente: a) vs = Vm, un escalón; b) vs = Vm cos ωt.](img/cap15/esquema-conexion-banco.png)
+
 *a) Un par de polos complejos.*
 Con el banco y la inductancia descargados, el circuito serie da
 
@@ -674,7 +684,7 @@ Con el residuo complejo de la sección 15.4.3, una evaluación por par:
 | Par de polos | Residuo $K$ (polo de arriba) | Término $2\lvert K\rvert e^{-\alpha t}\cos(\beta t + \angle K)$ |
 |:--|:--|:--|
 | $\pm j314.16$ | $190.13\angle 89.86^\circ$ A | $380.26\cos(\omega t + 89.86^\circ)$ A |
-| $-15.71 \pm j2027.8$ | $1227.32\angle -90.02^\circ$ A | $2454.64\,e^{-15.71t}\cos(2027.8t - 90.02^\circ)$ A |
+| $-15.71 \pm j2027.8$ | $1227.32\angle{-90.02^\circ}$ A | $2454.64\,e^{-15.71t}\cos(2027.8t - 90.02^\circ)$ A |
 
 El primer término es el régimen permanente: 380.26 A de pico, adelantados casi 90° respecto de la tensión, como corresponde a un capacitor.
 Coincide con el fasor $V_m/[R_s + j(\omega L_s - 1/(\omega C))] = 380.26\angle 89.86^\circ$ A de los capítulos 9 y 10: el residuo en $j\omega$ **es** el análisis fasorial.
@@ -776,8 +786,14 @@ Conviene voltear la función más simple; en el ejemplo 15.13 del libro, voltear
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 15.12: un pulso de altura 2 entre 0 y 1 convolucionado con un pulso de altura 1 entre 1 y 3 da un trapecio: cero hasta $t = 1$, sube con pendiente 2 hasta valer 2 en $t = 2$, se mantiene hasta $t = 3$ y baja hasta cero en $t = 4$; el soporte de una convolución va de la suma de los comienzos (0 + 1) a la suma de los finales (1 + 3).
-- Ejemplo 15.13: convolucionar con $u(t)$ es integrar; la rampa $g(t) = t$ entre 0 y 1 da $t^2/2$ hasta $t = 1$ y después el área total, $1/2$.
+- Ejemplo 15.12 (p. 700): un pulso de altura 2 entre 0 y 1 convolucionado con un pulso de altura 1 entre 1 y 3 da un trapecio: cero hasta $t = 1$, sube con pendiente 2 hasta valer 2 en $t = 2$, se mantiene hasta $t = 3$ y baja hasta cero en $t = 4$; el soporte de una convolución va de la suma de los comienzos (0 + 1) a la suma de los finales (1 + 3).
+
+    ![Figura 15.10: las dos señales del ejemplo 15.12; x1(t) vale 2 entre t = 0 y t = 1, y x2(t) vale 1 entre t = 1 y t = 3; las dos son nulas fuera de esos intervalos.](img/cap15/fig-15-10.png)
+
+- Ejemplo 15.13 (p. 702): convolucionar con $u(t)$ es integrar; la rampa $g(t) = t$ entre 0 y 1 da $t^2/2$ hasta $t = 1$ y después el área total, $1/2$.
+
+    ![Figura 15.16: arriba, g(t), una rampa que sube de 0 a 1 entre t = 0 y t = 1 y cae a cero; abajo, el escalón unitario u(t).](img/cap15/fig-15-16.png)
+
 - Problema de práctica 15.13: la respuesta es $3(1 - e^{-t})$ entre 0 y 1 y $3(e - 1)e^{-t}$ después.
 - Problema de práctica 15.14: con $H(s) = 2/(s + 2)$ y $V_s = 10/(s + 1)$, $v_o = 20(e^{-t} - e^{-2t})$ V, el mismo par de (15.79).
 
@@ -789,7 +805,7 @@ Conviene voltear la función más simple; en el ejemplo 15.13 del libro, voltear
 
 ### Ejemplo 15.14 del libro: un pulso en un circuito *RL*
 
-Una fuente de corriente entrega un pulso de 1 A que dura 2 s a un resistor de 1 Ω en paralelo con un inductor de 1 H; se pide la corriente $i_o$ del inductor.
+Una fuente de corriente entrega un pulso de 1 A que dura 2 s a un resistor de 1 Ω en paralelo con un inductor de 1 H; se pide la corriente $i_o$ del inductor (pp. 703–705).
 
 ![Figura 15.21: a) una fuente de corriente is(t), con la flecha hacia arriba, en paralelo con un resistor de 1 Ω y un inductor de 1 H; la corriente io baja por el inductor. b) La excitación is(t): un pulso de 1 A entre t = 0 y t = 2 s.](img/cap15/fig-15-21.png)
 
@@ -839,12 +855,16 @@ Aquí se llega al mismo resultado por otro camino, que es el que se usa para red
 - b) Calcular la respuesta al impulso $z(t)$ de la impedancia vista desde los bornes.
 - c) Aproximar la corriente interrumpida por una rampa y calcular la TTR como convolución, en el tiempo y en $s$.
 
+![Esquema propio del ejemplo, la red real por fase: la fuente Vm cos ωt, con el + arriba, alimenta la barra a través de Ls = 2.2185 mH; de la barra bajan a tierra el capacitor C = 20 nF y el resistor R = 1000 Ω; a la derecha, el interruptor que abre en t = 0 lleva la corriente de falla if hacia la falla franca en sus bornes, y entre sus contactos se marca la TTR v, con el + del lado de la barra.](img/cap15/esquema-ttr-red.png)
+
 *a) Superposición.*
 Después del corte, el estado de la red es la suma de dos estados.
 El primero es el de antes del corte prolongado en el tiempo, como si el interruptor siguiera conduciendo la corriente de falla $i_f(t)$: en él la tensión entre los contactos es cero, porque la falla está en los bornes.
 El segundo es la red con la fuente apagada (la fuente de tensión en cortocircuito) a la que se le inyecta, en los bornes, una corriente $-i_f(t)$ que anula la del primer estado: la suma de los dos da corriente nula por el interruptor abierto, como debe ser.
 Por eso la tensión entre los contactos, la TTR, es la respuesta del segundo estado: $v(t) = z(t) * i_{\text{iny}}(t)$, con $z(t)$ la respuesta al impulso de la impedancia vista desde los bornes.
 Este razonamiento, llamado a veces método de inyección de corriente, no sale del libro; es la superposición del capítulo 4, con el interruptor reemplazado por una fuente de corriente que lleva la corriente que corresponde a cada estado.
+
+![Esquema propio del segundo estado: con la fuente apagada, Ls = 2.2185 mH queda de la barra a tierra, en paralelo con C = 20 nF y R = 1000 Ω; en los bornes, una fuente de corriente iiny con la flecha hacia arriba inyecta la rampa S t, y la tensión v que produce, con el + arriba, es la TTR. Z(s) es la impedancia de ese paralelo vista desde los bornes.](img/cap15/esquema-ttr-inyeccion.png)
 
 *b) La respuesta al impulso de la barra.*
 Con la fuente apagada, desde los bornes se ven $L_s$, $C$ y $R$ en paralelo:
@@ -928,13 +948,13 @@ Con una fuente senoidal eso ahorra bastante, como muestra el ejemplo del cortoci
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 15.16: $y' + 5y + 6\int_0^t y\,d\tau = u(t)$ con $y(0) = 2$; multiplicando por $s$ la ecuación transformada, $Y(s)(s^2 + 5s + 6) = 2s + 1$, y $Y = -3/(s + 2) + 5/(s + 3)$, es decir $y = -3e^{-2t} + 5e^{-3t}$; control: $y(0) = -3 + 5 = 2$.
+- Ejemplo 15.16 (p. 707): $y' + 5y + 6\int_0^t y\,d\tau = u(t)$ con $y(0) = 2$; multiplicando por $s$ la ecuación transformada, $Y(s)(s^2 + 5s + 6) = 2s + 1$, y $Y = -3/(s + 2) + 5/(s + 3)$, es decir $y = -3e^{-2t} + 5e^{-3t}$; control: $y(0) = -3 + 5 = 2$.
 - Problema de práctica 15.15: con $v(0) = v'(0) = 1$ y excitación $e^{-t}$, $V(s) = (s^2 + 6s + 6)/[(s + 1)(s + 2)^2]$, que da $e^{-t} + 2te^{-2t}$ (el residuo simple del polo doble resulta nulo).
 - Problema de práctica 15.16: $Y(s) = 2s/[(s + 1)(s + 2)(s + 3)]$ y $y = -e^{-t} + 4e^{-2t} - 3e^{-3t}$, que empieza en cero como pide $y(0) = 0$.
 
 ### Ejemplo 15.15 del libro: una ecuación de segundo orden
 
-Resolver $v'' + 6v' + 8v = 2u(t)$ con $v(0) = 1$ y $v'(0) = -2$.
+Resolver $v'' + 6v' + 8v = 2u(t)$ con $v(0) = 1$ y $v'(0) = -2$ (pp. 706–707).
 
 *Transformada.*
 Con (15.24) y (15.23),
@@ -982,6 +1002,8 @@ La falla ocurre en el instante en que la tensión de la fase vale $V_m\,\text{se
 - a) Resolver $L\,di/dt + Ri = V_m\,\text{sen}(\omega t + \alpha)$, con $i(0) = 0$, por fracciones parciales, para un ángulo $\alpha$ cualquiera.
 - b) Dar los números para $\alpha = 0$ y compararlos con los del capítulo 7.
 - c) Explicar con los polos por qué el ángulo de cierre decide la componente de cd.
+
+![Esquema propio del ejemplo, por fase: la red vista desde la barra, una fuente Vm sen(ωt + α) con el + arriba en serie con R = 0.05377 Ω y L = 2.4198 mH (13.2 kV, 50 Hz, τ = L/R = 45 ms), lleva la corriente i hacia la barra; de la barra a la línea inferior, un interruptor que cierra en t = 0 representa la falla franca; antes de la falla, i(0) = 0.](img/cap15/esquema-cortocircuito.png)
 
 *a) Transformada y fracciones parciales.*
 Con la tabla 15.2 (con la $\omega$ que le falta en la fila del seno con fase),
@@ -1031,7 +1053,7 @@ Aquí no se propuso nada: la forzada salió del par de polos de la fuente, y su 
 | $a = 1/\tau$ | 22.22 $\text{s}^{-1}$ |
 | $I_m$, $\theta$ | 14.142 kA, 85.954° |
 | $k = I_m\,\text{sen}\,\theta$ (cd inicial) | 14.107 kA |
-| $K$ (polo $+j\omega$) | $-7053.4 - j498.9 = 7071.1\angle -175.95^\circ$ A |
+| $K$ (polo $+j\omega$) | $-7053.4 - j498.9 = 7071.1\angle{-175.95^\circ}$ A |
 | Pico de $i(t)$ | 25.52 kA a los 9.59 ms ($\kappa = 1.804$) |
 | $i$ a los 50 ms (cd: 4.64 kA) | 18.75 kA |
 | $i$ a los 60 ms y a los 100 ms | $-10.39$ kA y $-12.58$ kA |
@@ -1104,10 +1126,10 @@ Problemas del libro (pp. 709–714), con un recorrido corto sugerido y el rango 
 
 | Sección | Para empezar | Todos |
 |:--|:--|:--|
-| 15.2 y 15.3 Definición y propiedades | 15.2, 15.7, 15.10, 15.19, 15.25, 15.26 | 15.1 a 15.26 |
-| 15.4 Transformada inversa | 15.27, 15.28, 15.30, 15.33, 15.40 | 15.27 a 15.40 |
-| 15.5 Integral de convolución | 15.42, 15.45, 15.46, 15.47 | 15.41 a 15.49 |
-| 15.6 Ecuaciones integrodiferenciales | 15.50, 15.51, 15.54, 15.58 | 15.50 a 15.60 |
+| 15.2 y 15.3 Definición y propiedades | [15.2](../respuestas/cap15-introduccion-a-la-transformada-de-laplace.md#p15-2), [15.7](../respuestas/cap15-introduccion-a-la-transformada-de-laplace.md#p15-7), [15.10](../respuestas/cap15-introduccion-a-la-transformada-de-laplace.md#p15-10), [15.19](../respuestas/cap15-introduccion-a-la-transformada-de-laplace.md#p15-19), [15.25](../respuestas/cap15-introduccion-a-la-transformada-de-laplace.md#p15-25), [15.26](../respuestas/cap15-introduccion-a-la-transformada-de-laplace.md#p15-26) | 15.1 a 15.26 |
+| 15.4 Transformada inversa | [15.27](../respuestas/cap15-introduccion-a-la-transformada-de-laplace.md#p15-27), [15.28](../respuestas/cap15-introduccion-a-la-transformada-de-laplace.md#p15-28), [15.30](../respuestas/cap15-introduccion-a-la-transformada-de-laplace.md#p15-30), [15.33](../respuestas/cap15-introduccion-a-la-transformada-de-laplace.md#p15-33), [15.40](../respuestas/cap15-introduccion-a-la-transformada-de-laplace.md#p15-40) | 15.27 a 15.40 |
+| 15.5 Integral de convolución | [15.42](../respuestas/cap15-introduccion-a-la-transformada-de-laplace.md#p15-42), [15.45](../respuestas/cap15-introduccion-a-la-transformada-de-laplace.md#p15-45), [15.46](../respuestas/cap15-introduccion-a-la-transformada-de-laplace.md#p15-46), [15.47](../respuestas/cap15-introduccion-a-la-transformada-de-laplace.md#p15-47) | 15.41 a 15.49 |
+| 15.6 Ecuaciones integrodiferenciales | [15.50](../respuestas/cap15-introduccion-a-la-transformada-de-laplace.md#p15-50), [15.51](../respuestas/cap15-introduccion-a-la-transformada-de-laplace.md#p15-51), [15.54](../respuestas/cap15-introduccion-a-la-transformada-de-laplace.md#p15-54), [15.58](../respuestas/cap15-introduccion-a-la-transformada-de-laplace.md#p15-58) | 15.50 a 15.60 |
 
 Los problemas marcados con asterisco, como de mayor complejidad, son el 15.39, el 15.41, el 15.49 y el 15.53.
 El capítulo no tiene problemas de mayor extensión.

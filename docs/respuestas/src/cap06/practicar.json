@@ -1,0 +1,90 @@
+{
+ "6.1": {
+  "pagina": 242,
+  "tema": "corriente y potencia de un capacitor con i = C dv/dt"
+ },
+ "6.5": {
+  "pagina": 242,
+  "tema": "forma de onda de la corriente a partir de una tensión por tramos"
+ },
+ "6.9": {
+  "pagina": 243,
+  "tema": "tensión y potencia de un capacitor integrando su corriente"
+ },
+ "6.13": {
+  "pagina": 243,
+  "tema": "tensiones de dos capacitores en cd, tratados como circuitos abiertos"
+ },
+ "6.14": {
+  "pagina": 243,
+  "tema": "capacitancia equivalente de dos ramas serie puestas en paralelo"
+ },
+ "6.25": {
+  "pagina": 244,
+  "tema": "división de tensión y de corriente entre dos capacitores"
+ },
+ "6.26": {
+  "pagina": 245,
+  "tema": "capacitancia total, carga y energía de tres capacitores en paralelo"
+ },
+ "6.32": {
+  "pagina": 245,
+  "tema": "tensiones de capacitores con valores iniciales y una corriente exponencial"
+ },
+ "6.34": {
+  "pagina": 246,
+  "tema": "tensión y potencia de un inductor con v = L di/dt"
+ },
+ "6.39": {
+  "pagina": 246,
+  "tema": "corriente de un inductor integrando su tensión desde i(0)"
+ },
+ "6.42": {
+  "pagina": 246,
+  "tema": "corriente de un inductor ante pulsos de tensión"
+ },
+ "6.46": {
+  "pagina": 246,
+  "tema": "tensión del capacitor, corriente del inductor y energía en cd"
+ },
+ "6.50": {
+  "pagina": 247,
+  "tema": "inductancia equivalente de dos ramas serie puestas en paralelo"
+ },
+ "6.53": {
+  "pagina": 247,
+  "tema": "inductancia equivalente reduciendo serie y paralelo en una red"
+ },
+ "6.59": {
+  "pagina": 248,
+  "tema": "división de tensión y de corriente entre dos inductores"
+ },
+ "6.62": {
+  "pagina": 249,
+  "tema": "corrientes de inductores en paralelo con una condición inicial"
+ },
+ "6.67": {
+  "pagina": 249,
+  "tema": "salida de un integrador con amplificador ante una entrada senoidal"
+ },
+ "6.68": {
+  "pagina": 250,
+  "tema": "tiempo hasta la saturación de un integrador con entrada de cd"
+ },
+ "6.74": {
+  "pagina": 250,
+  "tema": "salida de un diferenciador ante una onda triangular"
+ },
+ "6.78": {
+  "pagina": 251,
+  "tema": "computadora analógica que resuelve una ecuación diferencial de segundo orden"
+ },
+ "6.83": {
+  "pagina": 251,
+  "tema": "banco de capacitores de 40 μF y 600 V con unidades de 300 V"
+ },
+ "6.86": {
+  "pagina": 252,
+  "tema": "tensión de un motor modelado como resistor e inductor en serie"
+ }
+}

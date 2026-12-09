@@ -1,0 +1,118 @@
+{
+ "17.1": {
+  "pagina": 798,
+  "tema": "decidir si una suma de senoides es periódica y hallar su período"
+ },
+ "17.3": {
+  "pagina": 798,
+  "tema": "coeficientes de Fourier y espectros de una onda escalonada"
+ },
+ "17.6": {
+  "pagina": 799,
+  "tema": "serie trigonométrica de una onda con dos niveles por tramos"
+ },
+ "17.9": {
+  "pagina": 799,
+  "tema": "coeficientes de una onda coseno rectificada, que es par"
+ },
+ "17.17": {
+  "pagina": 800,
+  "tema": "clasificar funciones en pares, impares o ninguna de las dos"
+ },
+ "17.18": {
+  "pagina": 800,
+  "tema": "frecuencia fundamental y tipo de simetría de tres ondas"
+ },
+ "17.21": {
+  "pagina": 800,
+  "tema": "serie de Fourier de una onda triangular par"
+ },
+ "17.29": {
+  "pagina": 802,
+  "tema": "serie de un diente de sierra con simetría de media onda"
+ },
+ "17.32": {
+  "pagina": 802,
+  "tema": "corriente armónica por armónica con un divisor de corriente"
+ },
+ "17.33": {
+  "pagina": 802,
+  "tema": "salida de un filtro RLC con entrada dada por su serie"
+ },
+ "17.38": {
+  "pagina": 803,
+  "tema": "respuesta de un circuito RL a una onda cuadrada"
+ },
+ "17.41": {
+  "pagina": 804,
+  "tema": "rectificada de onda completa a través de un filtro pasabajas"
+ },
+ "17.43": {
+  "pagina": 804,
+  "tema": "valor rms y potencia promedio con varias frecuencias"
+ },
+ "17.44": {
+  "pagina": 804,
+  "tema": "potencia promedio armónica por armónica entre tensión y corriente"
+ },
+ "17.47": {
+  "pagina": 804,
+  "tema": "porcentaje de la potencia que aporta la componente de cd"
+ },
+ "17.49": {
+  "pagina": 805,
+  "tema": "valor rms exacto frente al de unas pocas armónicas"
+ },
+ "17.50": {
+  "pagina": 805,
+  "tema": "serie exponencial de Fourier de una rampa periódica"
+ },
+ "17.54": {
+  "pagina": 805,
+  "tema": "serie exponencial de una onda escalonada por tramos"
+ },
+ "17.55": {
+  "pagina": 805,
+  "tema": "serie exponencial de la senoide rectificada de media onda"
+ },
+ "17.61": {
+  "pagina": 806,
+  "tema": "serie trigonométrica y valor rms a partir de los espectros"
+ },
+ "17.66": {
+  "pagina": 806,
+  "tema": "coeficientes de Fourier de una onda calculados con ngspice"
+ },
+ "17.69": {
+  "pagina": 806,
+  "tema": "coeficientes de Fourier de una onda triangular con ngspice"
+ },
+ "17.71": {
+  "pagina": 806,
+  "tema": "el circuito del problema 17.39, resuelto con ngspice"
+ },
+ "17.73": {
+  "pagina": 807,
+  "tema": "potencia de una señal con tres componentes espectrales"
+ },
+ "17.74": {
+  "pagina": 807,
+  "tema": "corriente con cd y dos armónicas: forma amplitud-fase y potencia"
+ },
+ "17.75": {
+  "pagina": 807,
+  "tema": "diseño de un filtro RC que deja pasar la cd de un tren de pulsos"
+ },
+ "17.78": {
+  "pagina": 807,
+  "tema": "potencia de tres armónicas eficaces y cd que se agrega"
+ },
+ "17.81": {
+  "pagina": 807,
+  "tema": "potencia de la rectificada de onda completa y peso de cada armónica"
+ },
+ "17.82": {
+  "pagina": 807,
+  "tema": "potencia promedio desde los coeficientes complejos de Fourier"
+ }
+}

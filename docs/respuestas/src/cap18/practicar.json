@@ -1,0 +1,66 @@
+{
+ "18.10": {
+  "pagina": 842,
+  "tema": "transformada de Fourier de una exponencial causal y de un pulso exponencial par"
+ },
+ "18.17": {
+  "pagina": 843,
+  "tema": "transformada de un coseno y un seno que arrancan con un escalón"
+ },
+ "18.25": {
+  "pagina": 843,
+  "tema": "transformadas inversas con señales anticausales y bilaterales"
+ },
+ "18.30": {
+  "pagina": 844,
+  "tema": "respuesta al impulso de un sistema a partir de su entrada y salida"
+ },
+ "18.43": {
+  "pagina": 845,
+  "tema": "tensión de un circuito RC con fuente exponencial por Fourier"
+ },
+ "18.45": {
+  "pagina": 845,
+  "tema": "corriente con Thevenin y transformada de Fourier"
+ },
+ "18.47": {
+  "pagina": 846,
+  "tema": "tensión de un circuito con una fuente de corriente exponencial"
+ },
+ "18.54": {
+  "pagina": 846,
+  "tema": "energía total de una señal exponencial por los dos dominios"
+ },
+ "18.56": {
+  "pagina": 846,
+  "tema": "energía de una señal y fracción contenida en una banda"
+ },
+ "18.57": {
+  "pagina": 846,
+  "tema": "energía en un resistor y porcentaje dentro de una banda"
+ },
+ "18.58": {
+  "pagina": 846,
+  "tema": "portadora y bandas laterales de una señal de AM"
+ },
+ "18.62": {
+  "pagina": 847,
+  "tema": "rango de las bandas laterales de una voz modulada en AM"
+ },
+ "18.65": {
+  "pagina": 847,
+  "tema": "tasa de Nyquist para muestrear una señal de voz"
+ },
+ "18.66": {
+  "pagina": 847,
+  "tema": "máximo período de muestreo de una señal de TV"
+ },
+ "18.68": {
+  "pagina": 847,
+  "tema": "porcentaje de la energía de una tensión dentro de una banda"
+ },
+ "18.69": {
+  "pagina": 847,
+  "tema": "fracción de la energía que deja pasar un filtro ideal"
+ }
+}

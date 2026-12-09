@@ -121,8 +121,9 @@ $$
 El libro los obtiene con una regla gráfica (más conocida como regla de Sarrus): se copian los dos primeros renglones debajo de la matriz y se multiplican las tres diagonales que bajan hacia la derecha (con signo $+$) y las tres que bajan hacia la izquierda (con signo $-$).
 Sólo vale para 3 × 3; para 4 × 4 hay 24 productos, no 8.
 
-El ejemplo A.1 del libro aplica (A.9) al caso más chico, un sistema de 2 × 2: $\Delta = 11$, $\Delta_1 = 22$ y $\Delta_2 = -33$, es decir $x_1 = 2$ y $x_2 = -3$.
-Se comprueba en las dos ecuaciones: $4(2) - 3(-3) = 17$ y $-3(2) + 5(-3) = -21$.
+- **Ejemplo A.1 del libro** (pp. A-2–A-3): aplica (A.9) al caso más chico, el sistema de 2 × 2 $4x_1 - 3x_2 = 17$, $-3x_1 + 5x_2 = -21$.
+  Los tres determinantes son $\Delta = 4 \cdot 5 - (-3)(-3) = 11$, $\Delta_1 = 17 \cdot 5 - (-3)(-21) = 22$ y $\Delta_2 = 4(-21) - 17(-3) = -33$, es decir $x_1 = 2$ y $x_2 = -3$.
+  Se comprueba en las dos ecuaciones: $4(2) - 3(-3) = 17$ y $-3(2) + 5(-3) = -21$.
 
 El libro justifica el apéndice con una frase que vale también para estos apuntes: «En cualquier caso, es importante conocer las bases matemáticas de aquellas calculadoras y paquetes de software» (p. A-2).
 
@@ -136,7 +137,7 @@ Aun calculando cada determinante de la forma eficiente (por eliminación, secci�
 
 ### Ejemplo A.2 del libro: tres ecuaciones con un solo término independiente
 
-Se resuelve el sistema
+Se resuelve el sistema (pp. A-3–A-4)
 
 $$
 \begin{bmatrix} 25 & -5 & -20 \\ -5 & 10 & -4 \\ -5 & -4 & 9 \end{bmatrix}
@@ -247,7 +248,9 @@ $$
 $$
 
 Para 3 × 3 hay que calcular los nueve cofactores, cada uno un determinante de 2 × 2 con su signo (ecuación (A.26) del libro), transponer y dividir por $\lvert\mathbf{A}\rvert = a_{11}c_{11} + a_{12}c_{12} + a_{13}c_{13}$ (A.27).
-El libro aplica la regla de 2 × 2 en el ejemplo A.3 ($2x_1 + 10x_2 = 2$, $-x_1 + 3x_2 = 7$, con $\lvert\mathbf{A}\rvert = 16$ y solución $x_1 = -4$, $x_2 = 1$).
+- **Ejemplo A.3 del libro** (pp. A-6–A-7): aplica la regla de 2 × 2 al sistema $2x_1 + 10x_2 = 2$, $-x_1 + 3x_2 = 7$.
+  Con $\lvert\mathbf{A}\rvert = 2 \cdot 3 - 10(-1) = 16$, la inversa es $\frac{1}{16}\begin{bmatrix} 3 & -10 \\ 1 & 2 \end{bmatrix}$, y su producto por $\mathbf{B} = (2, 7)$ da $\frac{1}{16}(-64,\ 16)$, es decir $x_1 = -4$ y $x_2 = 1$.
+  Se comprueba en las dos ecuaciones: $2(-4) + 10(1) = 2$ y $-(-4) + 3(1) = 7$.
 
 ### Ejemplo A.4 del libro: inversa de 3 × 3 por cofactores
 
@@ -393,6 +396,10 @@ Una vez factorizada la matriz, cada resolución con un $\mathbf{B}$ nuevo cuesta
 Ejemplo original.
 Se resuelve la red de tres barras de 132 kV de los apuntes del [capítulo 10](cap10-analisis-senoidal-en-estado-estable.md) (datos supuestos allí: tres líneas, un generador en la barra 1, una red externa en la barra 3, una carga y un banco de capacitores en la barra 2) por los tres métodos, para comprobar que dan lo mismo y ver qué hace cada uno.
 
+![Esquema propio: circuito por fase de la red de tres barras (datos supuestos). Los nodos 1, 2 y 3 están en una fila; la línea 1-2 (9.6 Ω y j32 Ω en serie) une 1 con 2, la línea 2-3 (6 Ω y j20 Ω) une 2 con 3 y la línea 1-3 (14.4 Ω y j48 Ω) pasa por arriba de 1 a 3. Del nodo 1 baja a la tierra el generador: la reactancia j25 Ω y la fuente E_G = 112∠6° kV con el + arriba; del nodo 3, la red externa: j8 Ω y la fuente E_R = 108∠0° kV con el + arriba. Del nodo 2 bajan en paralelo la carga, 200 Ω y j60 Ω en serie, y el banco de capacitores de j1 mS. La tierra común es el nodo 0.](img/cap10/esquema-red-tres-barras.png)
+
+Las ramas del generador y de la red externa, pasadas a su forma de Norton como en el capítulo 10, dan las inyecciones $\mathbf{I}_1 = \mathbf{E}_G/j25$ e $\mathbf{I}_3 = \mathbf{E}_R/j8$, y sus admitancias, $1/j25$ y $1/j8$, se suman a la diagonal de $\mathbf{Y}_{\text{bus}}$; la barra 2 no inyecta nada.
+
 *Planteo.*
 Con las admitancias en mS y las corrientes en A, las tensiones salen en kV.
 La matriz y el vector de inyecciones son los del capítulo 10, con los cuatro decimales con que ese capítulo imprime la matriz:
@@ -433,9 +440,9 @@ $$
 $$
 \mathbf{V}_1 = 110.02\angle 1.50^\circ\,\text{kV},
 \qquad
-\mathbf{V}_2 = 106.27\angle -2.84^\circ\,\text{kV},
+\mathbf{V}_2 = 106.27\angle{-2.84^\circ}\,\text{kV},
 \qquad
-\mathbf{V}_3 = 107.94\angle -0.56^\circ\,\text{kV}
+\mathbf{V}_3 = 107.94\angle{-0.56^\circ}\,\text{kV}
 $$
 
 Por ejemplo, $\mathbf{V}_1 = \Delta_1/\Delta$: el módulo es $9.8659 \times 10^{7}/8.9677 \times 10^{5} = 110.02$ y el ángulo $122.2337^\circ - 120.7368^\circ = 1.50^\circ$.
@@ -454,7 +461,7 @@ $$
 $$
 
 y como $\mathbf{I}_2 = 0$ sólo hacen falta sus columnas 1 y 3.
-Por ejemplo, $\mathbf{V}_1 = Z_{11}\mathbf{I}_1 + Z_{13}\mathbf{I}_3 = 64.63\angle -0.46^\circ + 45.48\angle 4.28^\circ = 110.02\angle 1.50^\circ$ kV: el generador aporta algo más de la mitad de la tensión de su barra y la red externa el resto.
+Por ejemplo, $\mathbf{V}_1 = Z_{11}\mathbf{I}_1 + Z_{13}\mathbf{I}_3 = 64.63\angle{-0.46^\circ} + 45.48\angle 4.28^\circ = 110.02\angle 1.50^\circ$ kV: el generador aporta algo más de la mitad de la tensión de su barra y la red externa el resto.
 
 *c) Factorización LU.*
 La diagonal de $\mathbf{Y}_{\text{bus}}$ domina en cada renglón, así que la eliminación no necesita pivoteo.
@@ -555,6 +562,11 @@ En un análisis de contingencias, que abre una a una todas las líneas de la red
 Ejemplo original, sobre la red de tres barras del capítulo 10 (datos supuestos allí) ya factorizada en el ejemplo anterior.
 Se abre la línea 2-3, de admitancia $y_{23} = 13.7615 - j45.8716$ mS; se pide la tensión nueva de cada barra sin factorizar de nuevo, y comprobarla contra la red resuelta desde cero.
 
+![Esquema propio: el mismo circuito por fase de la red de tres barras (datos supuestos), con la línea 2-3 todavía conectada y, en paralelo con ella, una fuente de corriente α entre el conductor de la barra 3 y el de la barra 2, tendida por encima de la línea 2-3 y por debajo de la 1-3, con la flecha hacia la barra 2: inyecta α en la barra 2 y la saca de la barra 3. El resto no cambia: la línea 1-2 (9.6 Ω y j32 Ω), la 2-3 (6 Ω y j20 Ω), la 1-3 (14.4 Ω y j48 Ω), el generador (j25 Ω y E_G = 112∠6° kV, + arriba) en el nodo 1, la red externa (j8 Ω y E_R = 108∠0° kV, + arriba) en el nodo 3, y la carga (200 Ω y j60 Ω) y el banco de j1 mS en el nodo 2; la tierra común es el nodo 0.](img/apA/esquema-compensacion-linea-2-3.png)
+
+El dibujo es la idea de la sección anterior: la red completa, con la línea 2-3 en su lugar y una fuente $\alpha$ que inyecta en la barra 2 y saca de la barra 3, tiene las mismas tensiones que la red sin esa línea cuando $\alpha$ vale $y_{23}(\mathbf{V}_2' - \mathbf{V}_3')$.
+Ésa es la corriente que la línea saca de la barra 2 con las tensiones nuevas; la fuente la devuelve, y entre las dos no pasa nada de la barra 2 a la 3, como si la línea no estuviera.
+
 *Planteo.*
 Aquí $\mathbf{e} = (0, 1, -1)$.
 Se necesita $\mathbf{z} = \mathbf{Y}^{-1}\mathbf{e}$, que sale de dos sustituciones con los $\mathbf{L}$ y $\mathbf{U}$ del ejemplo anterior, y las tensiones $\mathbf{V}$ de la red completa.
@@ -580,19 +592,19 @@ $$
 \alpha = \frac{219.67\angle 173.66^\circ}{0.29912\angle 4.37^\circ} = 734.39\angle 169.29^\circ\,\text{A}
 $$
 
-Las correcciones $\alpha\,\mathbf{z}$, calculadas sin redondear $\alpha$, son $3.059\angle -116.15^\circ$, $9.754\angle -121.67^\circ$ y $1.101\angle 82.58^\circ$ kV, y sumadas a $\mathbf{V}$:
+Las correcciones $\alpha\,\mathbf{z}$, calculadas sin redondear $\alpha$, son $3.059\angle{-116.15^\circ}$, $9.754\angle{-121.67^\circ}$ y $1.101\angle 82.58^\circ$ kV, y sumadas a $\mathbf{V}$:
 
 $$
 \mathbf{V}_1' = 108.63\angle 0.07^\circ\,\text{kV},
 \qquad
-\mathbf{V}_2' = 101.93\angle -7.65^\circ\,\text{kV},
+\mathbf{V}_2' = 101.93\angle{-7.65^\circ}\,\text{kV},
 \qquad
 \mathbf{V}_3' = 108.08\angle 0.02^\circ\,\text{kV}
 $$
 
 *Verificación.*
 Resolviendo desde cero la red con $\pm y_{23}$ quitada de los cuatro elementos de $\mathbf{Y}_{\text{bus}}$ se obtienen los mismos fasores (con NumPy, `numpy.linalg.solve` y la actualización difieren en unos $3 \times 10^{-14}$ kV), y $\mathbf{V}_2'$ coincide con la tensión de la barra 2 sin la línea 2-3 de la tabla del capítulo 10.
-Lo mismo con la línea 1-3: la actualización da $\mathbf{V}_2' = 106.36\angle -2.72^\circ$ kV, también como en esa tabla.
+Lo mismo con la línea 1-3: la actualización da $\mathbf{V}_2' = 106.36\angle{-2.72^\circ}$ kV, también como en esa tabla.
 Y la $\mathbf{Z}_{\text{bus}}$ actualizada con la fórmula de Sherman–Morrison coincide con la inversa de la matriz nueva.
 
 *Interpretación.*

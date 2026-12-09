@@ -76,7 +76,7 @@ $$
 \begin{bmatrix} 0 \\ 0 \\ 0 \\ 20 \end{bmatrix}
 $$
 
-**Resultado:** $\mathbf{V}_1 = 18.97\angle 18.43^\circ$ V, $\mathbf{V}_2 = 13.91\angle -161.57^\circ$ V e
+**Resultado:** $\mathbf{V}_1 = 18.97\angle 18.43^\circ$ V, $\mathbf{V}_2 = 13.91\angle{-161.57^\circ}$ V e
 $\mathbf{I}_x = 7.59\angle 108.43^\circ$ A, es decir $i_x(t) = 7.59\cos(4t + 108.4^\circ)$ A (como en el libro).
 El libro da $\mathbf{V}_2 = 13.91\angle 198.3^\circ$ V; el ángulo es $198.43^\circ$, que es el mismo $-161.57^\circ$ de arriba
 (errata señalada en los apuntes del capítulo 10).
@@ -108,7 +108,7 @@ En SPICE, la fuente de 0 V `Vix` en serie con el capacitor mide $\mathbf{I}_x$, 
 ![Circuito del problema de práctica 10.1: fuente de corriente de 10 sen 2t A, 2 Ω, capacitor de 0.2 F, bobina de 2 H, 4 Ω y fuente dependiente de tensión 3v_x.](../libro/img/cap10/fig-10-03.png)
 
 **Planteo.** Con $\omega = 2$ rad/s: $0.2$ F $\to -j2.5\ \Omega$ y $2$ H $\to j4\ \Omega$. La fuente
-$10\operatorname{sen} 2t = 10\cos(2t - 90^\circ)$ es el fasor $10\angle -90^\circ = -j10$ A. La fuente dependiente
+$10\operatorname{sen} 2t = 10\cos(2t - 90^\circ)$ es el fasor $10\angle{-90^\circ} = -j10$ A. La fuente dependiente
 $3v_x$, con $v_x = v_1$, fija el nodo 3 y aporta la fila $\mathbf{V}_3 - 3\mathbf{V}_1 = 0$. Incógnitas
 $\mathbf{V}_1$, $\mathbf{V}_2$, $\mathbf{V}_3$ e $\mathbf{I}_E$:
 
@@ -124,7 +124,7 @@ $$
 \begin{bmatrix} -j10 \\ 0 \\ 0 \\ 0 \end{bmatrix}
 $$
 
-**Resultado:** $\mathbf{V}_1 = 11.33\angle -29.98^\circ$ V y $\mathbf{V}_2 = 33.02\angle -32.87^\circ$ V en referencia
+**Resultado:** $\mathbf{V}_1 = 11.33\angle{-29.98^\circ}$ V y $\mathbf{V}_2 = 33.02\angle{-32.87^\circ}$ V en referencia
 coseno; de vuelta a seno, $v_1(t) = 11.33\operatorname{sen}(2t + 60.02^\circ)$ V y
 $v_2(t) = 33.02\operatorname{sen}(2t + 57.13^\circ)$ V. El libro da $60.01^\circ$ y $57.12^\circ$: la diferencia es
 de redondeo.
@@ -171,7 +171,7 @@ $$
 \begin{bmatrix} 3 \\ 0 \\ 10\angle 45^\circ \end{bmatrix}
 $$
 
-**Resultado:** $\mathbf{V}_1 = 25.78\angle -70.48^\circ$ V y $\mathbf{V}_2 = 31.41\angle -87.18^\circ$ V (como en el
+**Resultado:** $\mathbf{V}_1 = 25.78\angle{-70.48^\circ}$ V y $\mathbf{V}_2 = 31.41\angle{-87.18^\circ}$ V (como en el
 libro).
 
 === "SPICE (Interactivo)"
@@ -259,7 +259,7 @@ j2 & 4 - j4 & j2 \\
 \begin{bmatrix} 0 \\ -j20 \\ 5 \end{bmatrix}
 $$
 
-**Resultado:** $\mathbf{I}_1 = 3.590\angle 55.01^\circ$ A, $\mathbf{I}_2 = 6.120\angle -35.22^\circ$ A e
+**Resultado:** $\mathbf{I}_1 = 3.590\angle 55.01^\circ$ A, $\mathbf{I}_2 = 6.120\angle{-35.22^\circ}$ A e
 $\mathbf{I}_o = 6.12\angle 144.78^\circ$ A (como en el libro). Para el balance de potencia hace falta la tensión sobre
 la fuente de corriente, que se obtiene de las tensiones de nodo reconstruidas a partir de las corrientes de lazo.
 

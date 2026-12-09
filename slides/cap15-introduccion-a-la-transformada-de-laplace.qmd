@@ -148,6 +148,58 @@ Los problemas de práctica agregan la rampa, uno sobre s cuadrado, y el coseno, 
 Lo importante es dónde están los polos, los valores de s que anulan el denominador: dicen cómo se comporta la función en el tiempo sin invertir nada.
 :::
 
+## Ejemplo 15.1 del libro: tres pares desde la definición
+
+$$
+\int_{0^-}^{\infty} e^{-st}\,dt = \frac{1}{s},
+\qquad
+\int_{0^-}^{\infty} e^{-(s + a)t}\,dt = \frac{1}{s + a}
+$$
+
+$$
+\int_{0^-}^{\infty} \delta(t)\,e^{-st}\,dt = e^{0} = 1
+$$
+
+- Convergen si $\sigma > 0$ y si $\sigma > -a$; la del impulso, para todo $s$.
+
+::: {.ref}
+Sección 15.2, ejemplo 15.1, figura 15.2, p. 678.
+:::
+
+::: {.notes}
+El ejemplo 15.1 del libro aplica la definición a las tres funciones más simples.
+Para el escalón, la integral de e a la menos s t entre cero e infinito vale uno sobre s, siempre que la parte real de s sea positiva, para que la exponencial se anule en infinito.
+La exponencial e a la menos a t sólo cambia s por s más a, y converge si sigma es mayor que menos a.
+El impulso usa la propiedad de selección del capítulo 7: toma el valor de e a la menos s t en el origen, que es uno.
+Por eso el límite inferior es cero menos; con cero más, el impulso quedaría afuera de la integral.
+La figura 15.2 del libro dibuja las tres funciones; no hace falta para seguir las cuentas.
+:::
+
+## Ejemplo 15.2 del libro: el seno con la identidad de Euler
+
+$$
+\text{sen}\,\omega t = \frac{e^{j\omega t} - e^{-j\omega t}}{2j}
+$$
+
+$$
+\Leftrightarrow\;
+\frac{1}{2j}\left(\frac{1}{s - j\omega} - \frac{1}{s + j\omega}\right) = \frac{\omega}{s^2 + \omega^2}
+$$
+
+- Dos polos conjugados, $\pm j\omega$: una oscilación que no se apaga.
+
+::: {.ref}
+Sección 15.2, ejemplo 15.2, p. 679.
+:::
+
+::: {.notes}
+En el ejemplo 15.2 el libro evita integrar por partes.
+Por la identidad de Euler, el seno es la diferencia de dos exponenciales complejas dividida por dos j, y cada una es el par del ejemplo anterior con a igual a menos j omega y a más j omega.
+Por linealidad, la transformada es la misma diferencia de fracciones, dividida por dos j.
+Sobre el denominador común, s cuadrado más omega cuadrado, el numerador es dos j omega, y queda omega sobre s cuadrado más omega cuadrado.
+El mismo camino, con la suma en lugar de la resta y dividiendo por dos, da el coseno, s sobre s cuadrado más omega cuadrado, que el libro deja como problema de práctica.
+:::
+
 # 15.3 Propiedades de la transformada de Laplace
 
 ::: {.notes}
@@ -319,7 +371,152 @@ Errata del libro: tabla 15.2, p. 687, fila de sen(ωt + θ), dice F(s) = (s sen 
 Errata del libro: sección 15.3, p. 686, dice «La tabla 5.1 proporciona una lista de propiedades»; debe decir tabla 15.1, porque la tabla de propiedades de la transformada de Laplace es la de la p. 687, numerada 15.1.
 :::
 
-## Ejemplo A (original): el filtro *LC*, planteo
+## Ejemplo 15.3 del libro: linealidad
+
+$$
+\delta(t) + 2u(t) - 3e^{-2t}
+\;\Leftrightarrow\;
+1 + \frac{2}{s} - \frac{3}{s + 2} = \frac{s^2 + s + 4}{s(s + 2)}
+$$
+
+- Término a término, con los pares del ejemplo 15.1.
+- Grado 2 sobre grado 2: la constante 1 que queda al dividir es el impulso.
+
+::: {.ref}
+Sección 15.3, ejemplo 15.3, p. 687.
+:::
+
+::: {.notes}
+El ejemplo 15.3 del libro pide la transformada de un impulso, más dos escalones, menos tres exponenciales.
+La linealidad deja transformar término a término con los pares del ejemplo 15.1: uno, dos sobre s y menos tres sobre s más dos.
+Sobre el denominador común, s por s más dos, el numerador es s cuadrado más dos s, más dos s más cuatro, menos tres s: s cuadrado más s más cuatro.
+El resultado no es estrictamente propio, porque numerador y denominador tienen el mismo grado.
+Al dividirlos sale la constante uno, que es el impulso.
+Por eso el teorema del valor inicial no se aplica directamente a esta función: el límite de s F de s diverge.
+:::
+
+## Ejemplo 15.4 del libro: derivación en frecuencia
+
+- $t^2f(t) \Leftrightarrow (-1)^2\,F''(s)$, con $F(s) = 2/(s^2 + 4)$, el par de $\text{sen}\,2t$.
+
+$$
+\frac{d}{ds}\,\frac{2}{s^2 + 4} = \frac{-4s}{(s^2 + 4)^2}
+$$
+
+$$
+t^2\,\text{sen}\,2t \;\Leftrightarrow\; \frac{d^2}{ds^2}\,\frac{2}{s^2 + 4} = \frac{12s^2 - 16}{(s^2 + 4)^3}
+$$
+
+::: {.ref}
+Sección 15.3, ejemplo 15.4, p. 688.
+:::
+
+::: {.notes}
+El ejemplo 15.4 del libro multiplica un seno por t cuadrado.
+La propiedad de derivación en frecuencia dice que multiplicar por t en el tiempo es derivar respecto de s y cambiar el signo; multiplicar por t cuadrado es derivar dos veces, y los dos signos se cancelan.
+Se parte del par del seno con omega igual a dos: dos sobre s cuadrado más cuatro.
+La primera derivada es menos cuatro s sobre el cuadrado del denominador.
+Para la segunda conviene sacar factor común s cuadrado más cuatro: el numerador queda menos cuatro por s cuadrado más cuatro, más dieciséis s cuadrado, es decir doce s cuadrado menos dieciséis, sobre el denominador al cubo.
+Un control: la transformada tiene polos triples en más y menos dos j, como corresponde a t cuadrado por un seno.
+:::
+
+## Ejemplo 15.5 del libro: la función compuerta
+
+:::: {.columns}
+::: {.column width="48%"}
+![](img/cap15/fig-15-05.png){fig-alt="Figura 15.5: la función compuerta g(t), que vale 10 entre t = 2 y t = 3 y cero fuera de ese intervalo." width="100%"}
+:::
+::: {.column width="52%"}
+$$
+g(t) = 10\,[u(t - 2) - u(t - 3)]
+$$
+
+$$
+G(s) = \frac{10\,(e^{-2s} - e^{-3s})}{s}
+$$
+:::
+::::
+
+- Cada escalón retardado $t_0$ suma el factor $e^{-t_0s}$; con $s \to 0$, $G \to 10$, el área.
+
+::: {.ref}
+Sección 15.3, ejemplo 15.5, figura 15.5, p. 688.
+:::
+
+::: {.notes}
+El ejemplo 15.5 del libro transforma una compuerta: una señal que vale diez entre t igual a dos y t igual a tres, y cero fuera de ese intervalo.
+La compuerta se arma con dos escalones de altura diez: uno que se enciende en t igual a dos y otro, restado, que la apaga en t igual a tres.
+Por la propiedad de desplazamiento en el tiempo, cada escalón retardado t cero tiene la transformada del escalón multiplicada por e a la menos t cero s.
+Queda diez por la diferencia de las dos exponenciales, sobre s.
+Un control: cuando s tiende a cero, la expresión tiende a diez, que es el área de la compuerta, diez por un segundo, como debe ser, porque G de cero es la integral de g.
+:::
+
+## Ejemplo 15.6 del libro: una función periódica
+
+![](img/cap15/fig-15-07.png){fig-alt="Figura 15.7: la función periódica f(t), un diente de sierra de período 2 que sube con pendiente 2 desde 0 hasta 2 entre t = 0 y t = 1, cae a cero y queda en cero hasta t = 2; se repite entre 2 y 3 y entre 4 y 5." width="55%" style="max-height: 40vh"}
+
+$$
+F_1(s) = \frac{2\,(1 - e^{-s} - se^{-s})}{s^2},
+\qquad
+F(s) = \frac{F_1(s)}{1 - e^{-2s}}
+$$
+
+- Primer período: $f_1 = 2t\,u(t) - 2(t - 1)\,u(t - 1) - 2u(t - 1)$; $T = 2$.
+
+::: {.ref}
+Sección 15.3, ejemplo 15.6, figura 15.7, ecuación (15.40), p. 689.
+:::
+
+::: {.notes}
+El ejemplo 15.6 del libro transforma un diente de sierra de período dos: sube con pendiente dos desde cero hasta dos durante el primer segundo, cae a cero y vale cero durante el segundo.
+Por la propiedad de las funciones periódicas basta transformar el primer período y dividir por uno menos e a la menos T s.
+El primer período es dos t entre cero y uno.
+Para escribirlo con escalones se resta la rampa que arranca en t igual a uno, que deja la función constante en dos, y se resta además un escalón de altura dos, que la lleva a cero en ese instante.
+Con el desplazamiento en el tiempo, la transformada del primer período es dos por uno menos e a la menos s menos s por e a la menos s, sobre s cuadrado.
+:::
+
+## Ejemplo 15.7 del libro: valores inicial y final
+
+$$
+H(s) = \frac{20}{(s + 3)(s^2 + 8s + 25)}
+$$
+
+- Polos en $-3$ y $-4 \pm j3$, todos a la izquierda: el valor final vale.
+- $h(0^+) = \lim_{s\to\infty} sH(s) = 0$: grado 1 sobre grado 3.
+- $h(\infty) = \lim_{s\to 0} sH(s) = 0$; la inversa del ejemplo 15.11 lo confirma.
+
+::: {.ref}
+Sección 15.3, ejemplo 15.7, p. 689.
+:::
+
+::: {.notes}
+El ejemplo 15.7 del libro pide los valores inicial y final de una función sin invertirla.
+Antes de usar el teorema del valor final hay que mirar los polos: uno real en menos tres y un par complejo en menos cuatro más y menos j tres, que sale de completar el cuadrado de s cuadrado más ocho s más 25.
+Están todos en el semiplano izquierdo, así que el teorema vale.
+Multiplicando por s, el numerador queda de grado uno y el denominador de grado tres: el límite en infinito es cero.
+En s igual a cero, el factor s anula todo: también cero.
+La inversión del ejemplo 15.11, más adelante, lo confirma: la respuesta arranca en dos menos dos, cero, y se apaga.
+:::
+
+## Ejemplo A (original): el circuito
+
+![](img/cap15/esquema-filtro-lc.png){fig-alt="Esquema propio del ejemplo: a la izquierda, el bus de 800 V, una fuente de tensión con el + arriba, llega al nodo s; entre s y el nodo o hay dos ramas en paralelo, arriba el inductor L = 1 mH, recorrido por la corriente iL de s hacia o, y abajo el resistor Rd = 0.5 Ω, sobre el que se marca la caída v con el + del lado de s. Del nodo o bajan a tierra el capacitor C = 2 mF, con la tensión vo y el + arriba, y la carga del convertidor, una fuente de corriente de 100 u(t) A con la flecha hacia abajo." width="100%" style="max-height: 60vh"}
+
+- **Datos supuestos.** En $s$, con el bus en cortocircuito, $100/s$ ve $R_d$, $sL$ y $1/(sC)$ en paralelo.
+
+::: {.ref}
+Aplica la sección 15.3; ejemplo propio con los datos del capítulo 8 (sección 8.6); esquema propio.
+:::
+
+::: {.notes}
+El esquema es el del filtro del capítulo 8, con sus datos supuestos.
+A la izquierda, el bus de cd de 800 voltios llega al nodo s.
+Entre s y o están en paralelo el inductor de un milihenrio, recorrido por i L, y el resistor de amortiguamiento de medio ohm; sobre ese paralelo se mide la caída v, con el más del lado del bus.
+Del nodo o bajan a tierra el capacitor de dos milifaradios, cuya tensión es v o, y la carga del convertidor, dibujada como una fuente de corriente que pasa de cero a 100 amperes en t igual a cero.
+Como sólo interesan las variaciones, la fuente de 800 voltios se reemplaza por un cortocircuito: el escalón de corriente ve en paralelo R d, s L y uno sobre s C, y la caída v es ese escalón por la impedancia del paralelo.
+:::
+
+## Ejemplo A: el filtro *LC*, planteo
 
 - **Datos supuestos:** bus de 800 V; $L = 1$ mH con $R_d = 0.5\,\Omega$ en paralelo; $C = 2$ mF.
 - En $t = 0$ la carga pasa de 0 a 100 A; interesan las variaciones.
@@ -490,6 +687,52 @@ El control con el valor inicial es inmediato: dos menos ocho más siete es uno, 
 Errata del libro: ejemplo 15.9, p. 694, dice f(t) = (2 − 8e⁻²ᵗ − 7e⁻³ᵗ)u(t); debe decir +7e⁻³ᵗ, porque el residuo del polo en −3 es C = +7, como calcula el propio libro por los dos métodos, y con el signo impreso la función empezaría en f(0⁺) = −13 en lugar de lím₍ₛ→∞₎ sF(s) = 1.
 :::
 
+## Ejemplo 15.8 del libro: las fracciones ya dadas
+
+$$
+F(s) = \frac{3}{s} - \frac{5}{s + 1} + \frac{6}{s^2 + 4}
+$$
+
+$$
+f(t) = \left(3 - 5e^{-t} + 3\,\text{sen}\,2t\right)u(t)
+$$
+
+- Cada término es un par de la tabla; el 6 es $3 \cdot 2$, con $\omega = 2$.
+- Control: $f(0^+) = 3 - 5 = -2 = \lim_{s\to\infty} sF(s)$.
+
+::: {.ref}
+Sección 15.4, ejemplo 15.8, p. 693.
+:::
+
+::: {.notes}
+El ejemplo 15.8 del libro es la inversión más simple: la función ya viene descompuesta en fracciones, y cada término es un par de la tabla.
+Tres sobre s es un escalón de altura tres; cinco sobre s más uno, una exponencial que decae con una constante de tiempo de un segundo.
+El último término es el único que pide cuidado: el par del seno lleva omega en el numerador, y con omega igual a dos el seis se escribe tres por dos, lo que da tres por el seno de dos t.
+Un control con el valor inicial: f de cero más es tres menos cinco más cero, menos dos, y el límite de s F de s cuando s tiende a infinito también es menos dos.
+El valor final no se puede usar: el seno pone polos sobre el eje j omega.
+:::
+
+## Ejemplo 15.9 del libro: tres polos simples
+
+$$
+F(s) = \frac{s^2 + 12}{s(s + 2)(s + 3)} = \frac{2}{s} - \frac{8}{s + 2} + \frac{7}{s + 3}
+$$
+
+- Residuos: $12/6 = 2$; $16/(-2) = -8$; $21/3 = 7$.
+- $f(t) = (2 - 8e^{-2t} + 7e^{-3t})\,u(t)$; $f(0^+) = 1$ y $f(\infty) = 2$.
+
+::: {.ref}
+Sección 15.4.1, ejemplo 15.9, pp. 693–694.
+:::
+
+::: {.notes}
+El ejemplo 15.9 del libro tiene tres polos simples, en cero, menos dos y menos tres, y el numerador es de grado menor que el denominador, así que no hace falta dividir.
+Cada residuo sale tapando su factor: en s igual a cero queda doce sobre seis, dos; en menos dos, dieciséis sobre menos dos, menos ocho; en menos tres, veintiuno sobre tres, siete.
+El libro llega a los mismos coeficientes también por el método algebraico, igualando numeradores.
+Los dos teoremas controlan el resultado: el valor inicial es dos menos ocho más siete, uno, igual al límite de s F de s, y el valor final es dos, igual al límite en s igual a cero.
+El resultado final impreso en el libro tiene cambiado el signo del último término: es la errata señalada en las notas de «Polos simples: el residuo».
+:::
+
 ## Polos repetidos
 
 $$
@@ -596,6 +839,32 @@ Los dos últimos términos se juntan en 2.108 por e a la menos 4 t por el coseno
 Errata del libro: ejemplo 15.11, p. 696, ecuación (15.11.4), primera línea, dice 20 = A(s³ + 8s + 25) + (Bs + C)(s + 3); debe decir A(s² + 8s + 25), porque al multiplicar A/(s + 3) por (s + 3)(s² + 8s + 25) queda el factor cuadrático, y con s³ el lado derecho tendría grado 3 y no se podría igualar a la constante 20; la segunda línea de la ecuación ya lo escribe bien.
 :::
 
+## Ejemplo 15.11 del libro: un polo real y un par complejo
+
+$$
+H(s) = \frac{2}{s + 3} - \frac{2(s + 4) + \tfrac23 \cdot 3}{(s + 4)^2 + 9}
+$$
+
+$$
+h(t) = 2e^{-3t} - 2.108\,e^{-4t}\cos(3t - 18.43^\circ)
+$$
+
+- $2.108 = \sqrt{2^2 + (2/3)^2}$ y $18.43^\circ = \arctan\tfrac13$.
+- $h(0) = 2 - 2 = 0$ y $h(\infty) = 0$: los valores del ejemplo 15.7.
+
+::: {.ref}
+Sección 15.4.3, ejemplo 15.11, pp. 695–696.
+:::
+
+::: {.notes}
+El ejemplo 15.11 del libro invierte la misma función del ejemplo 15.7.
+El polo real en menos tres da su coeficiente por residuo: 20 sobre 10, dos.
+Para el par complejo, en lugar de aritmética compleja, se igualan numeradores: con s igual a cero y s igual a uno salen los coeficientes del factor cuadrático, menos dos y menos diez.
+Completando el cuadrado, s cuadrado más ocho s más 25 es s más cuatro al cuadrado más nueve, y el numerador dos s más diez se reescribe como dos por s más cuatro, más dos tercios por tres.
+Quedan un coseno y un seno amortiguados, que se juntan en un solo coseno de amplitud 2.108 y fase de menos 18.43 grados.
+La respuesta arranca en cero y vuelve a cero, como anticipó el ejemplo 15.7.
+:::
+
 ## El residuo complejo es un fasor
 
 $$
@@ -620,7 +889,27 @@ Cuando el par está sobre el eje j omega, con alfa igual a cero y beta igual a l
 El residuo en j omega es el análisis fasorial.
 :::
 
-## Ejemplo B (original): banco, un par de polos
+## Ejemplo B (original): el circuito
+
+![](img/cap15/esquema-conexion-banco.png){fig-alt="Esquema propio del ejemplo, por fase: la fuente vs de la red, con el + arriba, entrega la corriente i a través de Rs = 0.0697 Ω, Ls = 2.2185 mH y un interruptor que cierra en t = 0, hasta el banco, un capacitor C = 109.61 µF a tierra con la tensión vC y el + arriba, descargado, vC(0) = 0. Al pie, los dos modelos de la fuente: a) vs = Vm, un escalón; b) vs = Vm cos ωt." width="100%" style="max-height: 55vh"}
+
+- **Datos supuestos**, por fase; cierra cuando $v_s$ pasa por su pico, $V_m = 10.778$ kV.
+
+::: {.ref}
+Aplica la sección 15.4.3; ejemplo propio con los datos del capítulo 8 (sección 8.5); esquema propio.
+:::
+
+::: {.notes}
+Es el equivalente por fase de la conexión del banco, con los datos supuestos del capítulo 8.
+La red se ve desde la barra como una fuente v s detrás de su impedancia de cortocircuito: 0.0697 ohms en serie con 2.2185 milihenrios.
+El interruptor cierra en t igual a cero y conecta el banco, un capacitor de 109.61 microfaradios por fase, descargado.
+La corriente i sale de la fuente y carga el banco, cuya tensión es v C.
+El ejemplo usa dos modelos de la fuente.
+En el inciso a, el del capítulo 8: un escalón de valor V m, porque el cierre ocurre en el pico de la tensión.
+En el inciso b, la fuente real, V m por el coseno de omega t, que vale V m en t igual a cero y agrega el par de polos de 50 hertz.
+:::
+
+## Ejemplo B: banco, un par de polos
 
 - **Datos supuestos:** 13.2 kV, 50 Hz, 250 MVA con $X/R = 10$; banco de 6 Mvar descargado.
 - Por fase: $L_s = 2.2185$ mH, $R_s = 0.0697\,\Omega$, $C = 109.61\,\mu$F; cierra en $V_m$.
@@ -812,6 +1101,73 @@ Errata del libro: problema de práctica 15.13, p. 703, dice «Dadas g(t) y f(t) 
 Errata del libro: problema de práctica 15.14, p. 705, dice «la señal que se muestra en la figura 15.15b)»; debe decir figura 15.25b), porque la figura 15.15 es el resultado del problema de práctica 15.12 y no tiene inciso b), y la excitación 10e⁻ᵗ está dibujada en la figura 15.25b).
 :::
 
+## Ejemplo 15.12 del libro: dos pulsos
+
+:::: {.columns}
+::: {.column width="56%"}
+![](img/cap15/fig-15-10.png){fig-alt="Figura 15.10: las dos señales del ejemplo 15.12; x1(t) vale 2 entre t = 0 y t = 1, y x2(t) vale 1 entre t = 1 y t = 3; las dos son nulas fuera de esos intervalos." width="100%"}
+:::
+::: {.column width="44%"}
+$$
+y(t) = \begin{cases}
+0, & t \le 1 \\
+2(t - 1), & 1 \le t \le 2 \\
+2, & 2 \le t \le 3 \\
+2(4 - t), & 3 \le t \le 4 \\
+0, & t \ge 4
+\end{cases}
+$$
+:::
+::::
+
+- Un trapecio de 1 a 4: suma de los comienzos y de los finales.
+
+::: {.ref}
+Sección 15.5, ejemplo 15.12, figuras 15.10 a 15.13, pp. 700–701.
+:::
+
+::: {.notes}
+El ejemplo 15.12 del libro convoluciona dos pulsos: x uno vale dos durante el primer segundo, y x dos vale uno entre t igual a uno y t igual a tres.
+El libro voltea el pulso corto y lo desliza sobre el largo.
+Mientras no se tocan, antes de t igual a uno, el producto es cero.
+Entre uno y dos el pulso volteado entra en el largo y el área crece linealmente, con pendiente dos.
+Entre dos y tres el pulso corto queda entero adentro y el área es constante, dos por uno.
+Entre tres y cuatro sale, y el área baja hasta cero.
+Dos controles rápidos: el soporte va de la suma de los comienzos a la suma de los finales, y el área del trapecio, cuatro, es el producto de las áreas de los pulsos, dos por dos.
+:::
+
+## Ejemplo 15.13 del libro: convolución con un escalón
+
+:::: {.columns}
+::: {.column width="38%"}
+![](img/cap15/fig-15-16.png){fig-alt="Figura 15.16: arriba, g(t), una rampa que sube de 0 a 1 entre t = 0 y t = 1 y cae a cero; abajo, el escalón unitario u(t)." width="100%" style="max-height: 60vh"}
+:::
+::: {.column width="62%"}
+$$
+y(t) = \int_0^t g(\lambda)\,d\lambda =
+\begin{cases}
+t^2/2, & 0 \le t \le 1 \\
+1/2, & t \ge 1
+\end{cases}
+$$
+
+- Convolucionar con $u(t)$ es integrar: $Y(s) = G(s)/s$.
+- Conviene voltear el escalón, la función más simple.
+:::
+::::
+
+::: {.ref}
+Sección 15.5, ejemplo 15.13, figuras 15.16 a 15.19, pp. 702–703.
+:::
+
+::: {.notes}
+El ejemplo 15.13 del libro convoluciona una rampa corta, que sube de cero a uno durante el primer segundo y cae a cero, con el escalón unitario.
+El libro lo resuelve dos veces, volteando primero la rampa y después el escalón, y muestra que el segundo camino es más corto.
+Volteado y desplazado, el escalón vale uno desde menos infinito hasta t, así que la integral del producto es simplemente el área de g hasta el instante t.
+Hasta t igual a uno esa área es t cuadrado sobre dos; después ya no crece y queda en un medio, el área total del triángulo.
+Es una propiedad general: convolucionar con un escalón es integrar, y en s equivale a dividir por s.
+:::
+
 ## Ejemplo 15.14 del libro: por desplazamiento
 
 :::: {.columns}
@@ -877,7 +1233,26 @@ Errata del libro: ejemplo 15.14, p. 705, ecuación (15.14.6), segunda línea, di
 Errata del libro: ecuación (15.14.8), p. 705, termina con «t ≥ 0»; debe decir t ≥ 2, porque esa integral se planteó para el intervalo en que la ventana va de t − 2 a t, como repite (15.14.9).
 :::
 
-## Ejemplo C (original): la TTR por superposición
+## Ejemplo C (original): la red real
+
+![](img/cap15/esquema-ttr-red.png){fig-alt="Esquema propio del ejemplo, la red real por fase: la fuente Vm cos ωt, con el + arriba, alimenta la barra a través de Ls = 2.2185 mH; de la barra bajan a tierra el capacitor C = 20 nF y el resistor R = 1000 Ω; a la derecha, el interruptor que abre en t = 0 lleva la corriente de falla if hacia la falla franca en sus bornes, y entre sus contactos se marca la TTR v, con el + del lado de la barra." width="100%" style="max-height: 55vh"}
+
+- **Datos supuestos**; $v$ es la TTR entre los contactos; $i_f$ se corta en un cero.
+
+::: {.ref}
+Aplica la sección 15.5; ejemplo propio con los datos del capítulo 8 (sección 8.7); esquema propio.
+:::
+
+::: {.notes}
+La red real, por fase y con los datos supuestos del capítulo 8.
+La fuente de 13.2 kilovoltios, escrita como V m por el coseno de omega t, alimenta la barra a través de la inductancia de cortocircuito, 2.2185 milihenrios.
+En la barra hay una capacidad de 20 nanofaradios y una resistencia de amortiguamiento de 1000 ohms, las dos a tierra.
+El interruptor del alimentador lleva la corriente de falla i f hacia una falla franca en sus bornes y abre en t igual a cero, cuando esa corriente pasa por cero.
+Como la red es casi puramente inductiva, en ese instante la tensión de la fuente está en su pico.
+La tensión v entre los contactos, con el más del lado de la barra, es la tensión transitoria de restablecimiento que el ejemplo calcula.
+:::
+
+## Ejemplo C: la TTR por superposición
 
 - **Datos supuestos:** barra de 13.2 kV, $L_s = 2.2185$ mH; del lado de la barra, $C = 20$ nF y $R = 1000\,\Omega$.
 - El interruptor despeja una falla franca en sus bornes.
@@ -897,6 +1272,25 @@ En el primero el interruptor sigue conduciendo la corriente de falla, y como la 
 En el segundo la fuente está apagada y se inyecta en los bornes la corriente opuesta, que anula la del primero: la suma da corriente nula por el interruptor abierto.
 Por eso la TTR es la respuesta del segundo estado, la convolución de la corriente inyectada con la respuesta al impulso de la impedancia vista desde los bornes.
 Este método de inyección de corriente no está en el libro: es la superposición del capítulo 4.
+:::
+
+## Ejemplo C: el estado 2, inyección en los bornes
+
+![](img/cap15/esquema-ttr-inyeccion.png){fig-alt="Esquema propio del segundo estado: con la fuente apagada, Ls = 2.2185 mH queda de la barra a tierra, en paralelo con C = 20 nF y R = 1000 Ω; en los bornes, una fuente de corriente iiny con la flecha hacia arriba inyecta la rampa S t, y la tensión v que produce, con el + arriba, es la TTR. Z(s) es la impedancia de ese paralelo vista desde los bornes." width="100%" style="max-height: 55vh"}
+
+- $v(t) = z(t) * i_{\text{iny}}(t)$, con $i_{\text{iny}} \approx S\,t$ y $Z(s)$ el paralelo de $L_s$, $C$ y $R$.
+
+::: {.ref}
+Aplica la sección 15.5 y la superposición del capítulo 4; ejemplo propio, datos supuestos; esquema propio.
+:::
+
+::: {.notes}
+Éste es el segundo estado de la superposición, el único que produce tensión entre los contactos, con los mismos datos supuestos.
+La fuente está apagada, es decir, en cortocircuito, y entonces la inductancia de la red queda conectada entre la barra y tierra, en paralelo con la capacidad y la resistencia de la barra.
+En los bornes del interruptor se inyecta la corriente que anula la de falla.
+Cerca del cero en que se corta, la corriente de falla es casi una rampa de pendiente S, igual a V m sobre L s, 4.858 amperes por microsegundo.
+La tensión v sobre el paralelo, con el más arriba, es la TTR.
+Como en este estado la red parte descargada, v es la convolución de la corriente inyectada con la respuesta al impulso z de la impedancia vista desde los bornes, que calcula la diapositiva siguiente.
 :::
 
 ## Ejemplo C: la respuesta al impulso de la barra
@@ -1065,7 +1459,54 @@ En el ejemplo 15.16 del libro, una ecuación integrodiferencial, la integral se 
 La forma de la respuesta no se propuso: salió de los polos.
 :::
 
-## Ejemplo D (original): el cortocircuito en $s$
+## Ejemplo 15.16 del libro: una ecuación integrodiferencial
+
+$$
+y' + 5y + 6\int_0^t y\,d\tau = u(t),
+\qquad y(0) = 2
+$$
+
+$$
+sY - 2 + 5Y + 6Y/s = 1/s
+\;\Longrightarrow\;
+Y = \frac{2s + 1}{(s + 2)(s + 3)}
+$$
+
+- $Y = -3/(s + 2) + 5/(s + 3)$: $y(t) = (-3e^{-2t} + 5e^{-3t})\,u(t)$.
+- Control: $y(0) = -3 + 5 = 2$.
+
+::: {.ref}
+Sección 15.6, ejemplo 15.16, p. 707.
+:::
+
+::: {.notes}
+El ejemplo 15.16 del libro tiene una derivada y una integral de la misma incógnita.
+Se transforma cada término: la derivada da s Y menos la condición inicial, dos; la integral desde cero da Y sobre s; y el escalón, uno sobre s.
+Multiplicando toda la ecuación por s desaparecen las fracciones: Y por s cuadrado más cinco s más seis es igual a dos s más uno.
+El denominador se factoriza en s más dos por s más tres, y los residuos salen tapando cada factor: en menos dos, menos tres sobre uno; en menos tres, menos cinco sobre menos uno, cinco.
+El control con la condición inicial cierra: menos tres más cinco es dos.
+No hizo falta derivar la ecuación para eliminar la integral, que es lo que pediría el camino en el tiempo.
+:::
+
+## Ejemplo D (original): el circuito
+
+![](img/cap15/esquema-cortocircuito.png){fig-alt="Esquema propio del ejemplo, por fase: la red vista desde la barra, una fuente Vm sen(ωt + α) con el + arriba en serie con R = 0.05377 Ω y L = 2.4198 mH (13.2 kV, 50 Hz, τ = L/R = 45 ms), lleva la corriente i hacia la barra; de la barra a la línea inferior, un interruptor que cierra en t = 0 representa la falla franca; antes de la falla, i(0) = 0." width="100%" style="max-height: 55vh"}
+
+- **Datos supuestos**; la falla cierra en $t = 0$, con la tensión en $V_m\,\text{sen}\,\alpha$.
+
+::: {.ref}
+Aplica la sección 15.6; ejemplo propio con los datos del capítulo 7 (sección 7.9); esquema propio.
+:::
+
+::: {.notes}
+El circuito es la red vista desde la barra en falla, por fase y con los datos supuestos del capítulo 7.
+La fuente de 13.2 kilovoltios y 50 hertz se escribe V m por el seno de omega t más alfa, para que alfa sea el ángulo de la tensión en el instante de la falla.
+Detrás está la impedancia de cortocircuito: una resistencia de 0.05377 ohms en serie con una inductancia de 2.4198 milihenrios, cuyo cociente da la constante de tiempo de 45 milisegundos.
+La falla franca es el interruptor que cierra en t igual a cero entre la barra y el neutro.
+Antes de la falla la corriente de carga es despreciable frente a la de falla, así que el inductor parte de cero, y en s no aparece ningún término de condición inicial.
+:::
+
+## Ejemplo D: el cortocircuito en $s$
 
 - **Datos supuestos:** 13.2 kV, 50 Hz, 10 kA eficaces de falla, $\tau = L/R = 45$ ms.
 - Por fase: $V_m = 10.778$ kV, $R = 0.05377\,\Omega$, $L = 2.4198$ mH.
@@ -1259,3 +1700,63 @@ Los marcados como más difíciles son el 15.39, el 15.41, el 15.49 y el 15.53; e
 Los más cercanos a estos temas: el 15.2, las transformadas del seno y el coseno con fase, donde se comprueba la fila corregida de la tabla; del 15.24 al 15.26, valores inicial y final, con polos en el semiplano derecho en los dos incisos del 15.26; el 15.40, un par complejo escrito como coseno con fase; el 15.47, respuestas al impulso y al escalón; y el 15.50, una ecuación con excitación senoidal, como el cortocircuito.
 Este capítulo todavía no tiene página de ejercicios resueltos; los ejemplos están desarrollados en los [apuntes](../apuntes/cap15-introduccion-a-la-transformada-de-laplace/).
 :::
+
+<!-- practicar:inicio -->
+
+## Para practicar: las figuras (1 de 2)
+
+::: {style="text-align: center"}
+[[15.19]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 15.31 del libro, del problema 15.19.](img/cap15/fig-15-31.png){width="198" style="max-height: none; margin: 0"}](../respuestas/cap15-introduccion-a-la-transformada-de-laplace/#p15-19){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+
+[Sin figura: [15.2](../respuestas/cap15-introduccion-a-la-transformada-de-laplace/#p15-2), [15.7](../respuestas/cap15-introduccion-a-la-transformada-de-laplace/#p15-7), [15.10](../respuestas/cap15-introduccion-a-la-transformada-de-laplace/#p15-10), [15.25](../respuestas/cap15-introduccion-a-la-transformada-de-laplace/#p15-25), [15.26](../respuestas/cap15-introduccion-a-la-transformada-de-laplace/#p15-26), [15.27](../respuestas/cap15-introduccion-a-la-transformada-de-laplace/#p15-27), [15.28](../respuestas/cap15-introduccion-a-la-transformada-de-laplace/#p15-28) y [15.30](../respuestas/cap15-introduccion-a-la-transformada-de-laplace/#p15-30).]{style="font-size: 0.8em"}
+:::
+
+::: {.ref}
+Problemas 15.2 a 15.30, pp. 709–711.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «15.2 y 15.3 Definición y propiedades» y «15.4 Transformada inversa».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+15.2: transformada de un coseno y un seno con fase.
+15.7: transformadas de combinaciones de rampas, exponenciales y senoides.
+15.10: transformada de una derivada por dos caminos que coinciden.
+15.19: transformada de un tren de impulsos como serie geométrica.
+15.25: valores inicial y final, comprobados con la función en el tiempo.
+15.26: valores inicial y final, revisando antes dónde caen los polos.
+15.27: transformadas inversas con polos simples, repetidos y un impulso.
+15.28: transformadas inversas con un par de polos complejos.
+15.30: transformadas inversas con pares complejos y polos dobles.
+Los problemas de la línea «Sin figura» no citan una figura propia; también enlazan con su respuesta.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+## Para practicar: sin figura (2 de 2)
+
+::: {style="text-align: center"}
+
+[Sin figura: [15.33](../respuestas/cap15-introduccion-a-la-transformada-de-laplace/#p15-33), [15.40](../respuestas/cap15-introduccion-a-la-transformada-de-laplace/#p15-40), [15.42](../respuestas/cap15-introduccion-a-la-transformada-de-laplace/#p15-42), [15.45](../respuestas/cap15-introduccion-a-la-transformada-de-laplace/#p15-45), [15.46](../respuestas/cap15-introduccion-a-la-transformada-de-laplace/#p15-46), [15.47](../respuestas/cap15-introduccion-a-la-transformada-de-laplace/#p15-47), [15.50](../respuestas/cap15-introduccion-a-la-transformada-de-laplace/#p15-50), [15.51](../respuestas/cap15-introduccion-a-la-transformada-de-laplace/#p15-51), [15.54](../respuestas/cap15-introduccion-a-la-transformada-de-laplace/#p15-54) y [15.58](../respuestas/cap15-introduccion-a-la-transformada-de-laplace/#p15-58).]{style="font-size: 0.8em"}
+:::
+
+::: {.ref}
+Problemas 15.33 a 15.58, pp. 712–714.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «15.4 Transformada inversa», «15.5 Integral de convolución» y «15.6 Ecuaciones integrodiferenciales».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+15.33: transformadas inversas con cancelación de un factor y un retardo.
+15.40: transformada inversa con un polo real y un par complejo.
+15.42: convolución de dos pulsos rectangulares iguales.
+15.45: convolución de una respuesta al impulso con impulso y exponencial.
+15.46: convoluciones de varias funciones por producto de transformadas.
+15.47: respuesta al impulso y al escalón de una función de transferencia.
+15.50: ecuación diferencial con entrada senoidal: régimen permanente y transitorio.
+15.51: ecuación diferencial de segundo orden con condiciones iniciales.
+15.54: ecuación diferencial con entrada exponencial y raíces complejas.
+15.58: ecuación integrodiferencial resuelta con la transformada de Laplace.
+Los problemas de la línea «Sin figura» no citan una figura propia; también enlazan con su respuesta.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+<!-- practicar:fin -->

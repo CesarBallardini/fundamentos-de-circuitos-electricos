@@ -1123,7 +1123,7 @@ def problema_6_65():
         'a) w 20 H [J]': w2,
         'b) w caja [mJ]': caja * 1e3,
         'c) i1(t) [A]': '$3.99995+5\\times 10^{-5}e^{-200t}$',
-        'c) i2(t) [A]': '$-2.0000125-1.25\\times 10^{-5}e^{-200t}$',
+        'c) i2(t) [A]': '$-2.0000125+1.25\\times 10^{-5}e^{-200t}$',
         'd) i(t) [A]': '$1.9999375+6.25\\times 10^{-5}e^{-200t}$',
         'metodo': 'w = Li²/2; i(t) = i(0) − (1/L)∫₀ᵗ v dτ en cada reactor; energía a la caja = ∫₀^∞ v·i dt.',
         'nota': 'La caja recibe sólo unos 0.5 mJ de los 80 J almacenados: la tensión es de milivolts.',
@@ -1160,8 +1160,10 @@ def problema_6_67():
     """
     return {
         'vo(t) [mV]': r'$-100(1-\cos 50t)$',
+        'vo(t) con vo(0) = 100 mV [mV]': r'$100\cos 50t$',
         'metodo': 'vo = −(1/RC)∫₀ᵗ vi dτ, con 1/RC = 500 s⁻¹.',
-        'nota': 'Con vo(0) = 0 aparece el término constante −100 mV; la parte alterna es 100 cos 50t mV.',
+        'nota': 'El enunciado no da vo(0). Con vo(0) = 0 aparece el término constante −100 mV; si el capacitor '
+        'arranca con vo(0) = 100 mV, queda sólo la parte alterna, 100 cos 50t mV.',
     }
 
 

@@ -186,13 +186,18 @@ En una impedancia general $\mathbf{Z} = R + jX$, sólo la parte resistiva absorb
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 11.1: con $v = 120\cos(377t + 45^\circ)$ V e $i = 10\cos(377t - 10^\circ)$ A, (11.5) da $p(t) = 600\cos 55^\circ + 600\cos(754t + 35^\circ) = 344.1 + 600\cos(754t + 35^\circ)$ W, y $P = 344.1$ W es el término constante (es el caso de la gráfica anterior; el libro redondea $600\cos 55^\circ = 344.15$ a 344.2 W).
-- Ejemplo 11.2: $120\angle 0^\circ$ V sobre $30 - j70\,\Omega$ ($76.16\angle -66.80^\circ\,\Omega$) hace circular $1.576\angle 66.80^\circ$ A; $P = \tfrac{1}{2}(120)(1.576)\cos(-66.80^\circ) = 37.24$ W, que coincide con $\tfrac{1}{2}|\mathbf{I}|^2R = \tfrac{1}{2}(1.576)^2(30)$.
-- Ejemplo 11.3: $5\angle 30^\circ$ V sobre $4\,\Omega$ en serie con $-j2\,\Omega$ dan $\mathbf{I} = 1.118\angle 56.57^\circ$ A; la fuente entrega $\tfrac{1}{2}(5)(1.118)\cos(-26.57^\circ) = 2.5$ W y el resistor absorbe $\tfrac{1}{2}(1.118)^2(4) = 2.5$ W: el capacitor no se queda con nada.
+- Ejemplo 11.1 (p. 461): con $v = 120\cos(377t + 45^\circ)$ V e $i = 10\cos(377t - 10^\circ)$ A, (11.5) da $p(t) = 600\cos 55^\circ + 600\cos(754t + 35^\circ) = 344.1 + 600\cos(754t + 35^\circ)$ W, y $P = 344.1$ W es el término constante (es el caso de la gráfica anterior; el libro redondea $600\cos 55^\circ = 344.15$ a 344.2 W).
+- Ejemplo 11.2 (p. 461): $120\angle 0^\circ$ V sobre $30 - j70\,\Omega$ ($76.16\angle{-66.80^\circ}\,\Omega$) hace circular $1.576\angle 66.80^\circ$ A; $P = \tfrac{1}{2}(120)(1.576)\cos(-66.80^\circ) = 37.24$ W, que coincide con $\tfrac{1}{2}|\mathbf{I}|^2R = \tfrac{1}{2}(1.576)^2(30)$.
+
+![Esquema propio del ejemplo 11.2, que el libro no dibuja: la fuente fasorial V = 120∠0° V, con el + arriba, alimenta la impedancia Z = 30 − j70 Ω, dibujada como un resistor de 30 Ω en la línea superior seguido de un capacitor de −j70 Ω que baja a la línea inferior; la corriente I sale por el + de la fuente.](img/cap11/esquema-ejemplo-11-2.png)
+
+- Ejemplo 11.3 (p. 462): $5\angle 30^\circ$ V sobre $4\,\Omega$ en serie con $-j2\,\Omega$ dan $\mathbf{I} = 1.118\angle 56.57^\circ$ A; la fuente entrega $\tfrac{1}{2}(5)(1.118)\cos(-26.57^\circ) = 2.5$ W y el resistor absorbe $\tfrac{1}{2}(1.118)^2(4) = 2.5$ W: el capacitor no se queda con nada.
+
+![Figura 11.3: fuente de 5∠30° V a la izquierda, con el + arriba; la corriente I sale por la línea superior hacia la derecha, atraviesa un resistor de 4 Ω y baja por un capacitor de −j2 Ω hasta la línea inferior.](img/cap11/fig-11-03.png)
 
 ### Ejemplo 11.4 del libro: la potencia de cada elemento
 
-Se pide la potencia promedio de cada fuente y de cada elemento pasivo del circuito de la figura 11.5; el libro lo resuelve por lazos, y aquí se resuelve por nodos, con la potencia compleja de cada elemento como adelanto de la sección 11.7.
+Se pide la potencia promedio de cada fuente y de cada elemento pasivo del circuito de la figura 11.5 (p. 463); el libro lo resuelve por lazos, y aquí se resuelve por nodos, con la potencia compleja de cada elemento como adelanto de la sección 11.7.
 
 ![Figura 11.5: a) fuente de corriente de 4∠0° A (elemento 1) hacia arriba a la izquierda; resistor de 20 Ω (elemento 2) arriba hacia el nodo central; inductor de j10 Ω (elemento 3) del nodo central a la línea inferior; capacitor de −j5 Ω (elemento 4) arriba hacia la derecha; fuente de tensión de 60∠30° V (elemento 5) a la derecha, con el + arriba. b) el mismo circuito con la tensión V1 sobre la fuente de corriente, V2 sobre el resistor y las corrientes de lazo I1 e I2, ambas en sentido horario.](img/cap11/fig-11-05.png)
 
@@ -215,7 +220,7 @@ $$
 La corriente del inductor (hacia abajo), la del capacitor (de izquierda a derecha, que entra a la fuente de tensión por su $+$) y la tensión de la fuente de corriente ($+$ arriba) son
 
 $$
-\mathbf{I}_L = \frac{\mathbf{V}_a}{j10} = 2 - j10.39 = 10.58\angle -79.11^\circ\,\text{A},
+\mathbf{I}_L = \frac{\mathbf{V}_a}{j10} = 2 - j10.39 = 10.58\angle{-79.11^\circ}\,\text{A},
 \qquad
 \mathbf{I}_C = \frac{\mathbf{V}_a - \mathbf{V}_s}{-j5} = 2 + j10.39 = 10.58\angle 79.11^\circ\,\text{A}
 $$
@@ -246,7 +251,7 @@ La columna $Q$, que el libro no calcula, también suma cero: es la conservación
 Un análisis `.ac` en ngspice con $\omega = 1$ rad/s ($L = 10$ H, $C = 0.2$ F) da $\mathbf{V}_1 = 183.92 + j20$ V, $\mathbf{V}_a = 103.92 + j20$ V y una corriente de $2 + j10.39$ A entrando por el $+$ de la fuente de tensión, los mismos valores.
 
 !!! warning "Errata del libro"
-    Ejemplo 11.4, p. 464, dice que la tensión del inductor es $j10(\mathbf{I}_1 - \mathbf{I}_2) = 10.58\angle -79.1^\circ + 90^\circ$; debe decir $105.8\angle 10.9^\circ$ V, porque el módulo de la corriente, 10.58 A, se multiplica por los 10 Ω de la reactancia; la línea siguiente del libro ya usa 105.8 V, así que $P_3 = 0$ no cambia.
+    Ejemplo 11.4, p. 464, dice que la tensión del inductor es $j10(\mathbf{I}_1 - \mathbf{I}_2) = 10.58\angle{-79.1^\circ} + 90^\circ$; debe decir $105.8\angle 10.9^\circ$ V, porque el módulo de la corriente, 10.58 A, se multiplica por los 10 Ω de la reactancia; la línea siguiente del libro ya usa 105.8 V, así que $P_3 = 0$ no cambia.
 
 *Libro: sección 11.2, ecuaciones (11.1)–(11.12), figuras 11.1–11.6, ejemplos 11.1–11.4, pp. 458–464.*
 
@@ -326,7 +331,7 @@ La resistencia óptima es el **módulo** de la impedancia de Thevenin, no su par
 
 ### Ejemplo 11.5 del libro: la carga que extrae la máxima potencia
 
-Se busca la impedancia de carga que toma la máxima potencia promedio del circuito de la figura 11.8, y esa potencia.
+Se busca la impedancia de carga que toma la máxima potencia promedio del circuito de la figura 11.8, y esa potencia (p. 466).
 
 ![Figura 11.8: fuente de 10∠0° V a la izquierda; resistor serie de 4 Ω hacia un nodo del que baja una rama de 8 Ω en serie con −j6 Ω; desde ese nodo, un inductor de j5 Ω en serie lleva a la carga ZL, a la derecha.](img/cap11/fig-11-08.png)
 
@@ -340,7 +345,7 @@ $$
 Sin carga no circula corriente por el inductor, y la tensión de Thevenin es la de la rama de 8 Ω y $-j6\,\Omega$, por divisor de tensión:
 
 $$
-\mathbf{V}_{\text{Th}} = 10\,\frac{8 - j6}{12 - j6} = 7.333 - j1.333 = 7.454\angle -10.30^\circ\,\text{V}
+\mathbf{V}_{\text{Th}} = 10\,\frac{8 - j6}{12 - j6} = 7.333 - j1.333 = 7.454\angle{-10.30^\circ}\,\text{V}
 $$
 
 *Carga y potencia.*
@@ -364,7 +369,9 @@ La corriente de la fuente con la carga adaptada resulta $1.553\angle 0^\circ$ A:
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 11.6: carga sólo resistiva en el circuito de la figura 11.11; $\mathbf{Z}_{\text{Th}} = (40 - j30) \parallel j20 = 9.412 + j22.35\,\Omega$ y $\mathbf{V}_{\text{Th}} = 72.76\angle 134.0^\circ$ V; por (11.21), $R_L = |\mathbf{Z}_{\text{Th}}| = 24.25\,\Omega$, la corriente es $72.76\angle 134.0^\circ/(33.66 + j22.35) = 1.80\angle 100.4^\circ$ A y $P = \tfrac{1}{2}(1.80)^2(24.25) = 39.3$ W.
+- Ejemplo 11.6 (p. 467): carga sólo resistiva en el circuito de la figura 11.11; $\mathbf{Z}_{\text{Th}} = (40 - j30) \parallel j20 = 9.412 + j22.35\,\Omega$ y $\mathbf{V}_{\text{Th}} = 72.76\angle 134.0^\circ$ V; por (11.21), $R_L = |\mathbf{Z}_{\text{Th}}| = 24.25\,\Omega$, la corriente es $72.76\angle 134.0^\circ/(33.66 + j22.35) = 1.80\angle 100.4^\circ$ A y $P = \tfrac{1}{2}(1.80)^2(24.25) = 39.3$ W.
+
+![Figura 11.11: fuente de 150∠30° V a la izquierda, con el + arriba; en la línea superior, un resistor de 40 Ω y un capacitor de −j30 Ω en serie llevan a un nodo del que bajan, en paralelo, un inductor de j20 Ω y la carga resistiva RL, a la derecha.](img/cap11/fig-11-11.png)
 
 *Libro: sección 11.3, ecuaciones (11.13)–(11.21), figuras 11.7–11.12, ejemplos 11.5 y 11.6, pp. 464–467.*
 
@@ -477,8 +484,13 @@ Con componentes de la **misma** frecuencia no: primero se suman los fasores y de
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 11.7: la onda de la figura 11.14 sube como $5t$ de 0 a 10 A en $0 < t < 2$ s y vale $-10$ A en $2 < t < 4$ s; $I_{\text{rms}}^2 = \tfrac{1}{4}\bigl[\int_0^2 25t^2\,dt + \int_2^4 100\,dt\bigr] = \tfrac{1}{4}(66.67 + 200) = 66.67\,\text{A}^2$, $I_{\text{rms}} = 8.165$ A, y en 2 Ω disipa $66.67 \cdot 2 = 133.3$ W.
-- Ejemplo 11.8: una senoide de 10 V de pico rectificada en media onda tiene la mitad de la energía de la senoide completa en cada período, así que $V_{\text{rms}}^2 = \tfrac{1}{2}(10^2/2) = 25\,\text{V}^2$, $V_{\text{rms}} = 5$ V (no $10/\sqrt{2}$), y en 10 Ω disipa 2.5 W.
+- Ejemplo 11.7 (p. 469): la onda de la figura 11.14 sube como $5t$ de 0 a 10 A en $0 < t < 2$ s y vale $-10$ A en $2 < t < 4$ s; $I_{\text{rms}}^2 = \tfrac{1}{4}\bigl[\int_0^2 25t^2\,dt + \int_2^4 100\,dt\bigr] = \tfrac{1}{4}(66.67 + 200) = 66.67\,\text{A}^2$, $I_{\text{rms}} = 8.165$ A, y en 2 Ω disipa $66.67 \cdot 2 = 133.3$ W.
+
+![Figura 11.14: la corriente i(t) en función de t, de período 4 s: sube en línea recta de 0 a 10 A entre t = 0 y t = 2 s, salta a −10 A y se queda ahí hasta t = 4 s, y se repite (rampas de 4 a 6 y de 8 a 10 s).](img/cap11/fig-11-14.png)
+
+- Ejemplo 11.8 (p. 470): una senoide de 10 V de pico rectificada en media onda tiene la mitad de la energía de la senoide completa en cada período, así que $V_{\text{rms}}^2 = \tfrac{1}{2}(10^2/2) = 25\,\text{V}^2$, $V_{\text{rms}} = 5$ V (no $10/\sqrt{2}$), y en 10 Ω disipa 2.5 W.
+
+![Figura 11.16: la tensión v(t) rectificada en media onda: arcos de senoide de 10 V de pico entre 0 y π y entre 2π y 3π, y cero en los semiperíodos intermedios.](img/cap11/fig-11-16.png)
 
 ### Ejemplo: el valor eficaz de una corriente con armónicos
 
@@ -631,8 +643,13 @@ El factor de potencia va de 0 a 1:
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 11.9: con $v = 120\cos(100\pi t - 20^\circ)$ V e $i = 4\cos(100\pi t + 10^\circ)$ A, $S = (120/\sqrt{2})(4/\sqrt{2}) = 240$ VA y fp $= \cos(-30^\circ) = 0.866$ adelantado; la impedancia es $30\angle -30^\circ = 25.98 - j15\,\Omega$, que en serie es un resistor de 25.98 Ω y un capacitor de $1/(15 \cdot 100\pi) = 212.2\,\mu$F.
-- Ejemplo 11.10: la fuente de 30 V eficaces ve $\mathbf{Z} = 6 + 4 \parallel (-j2) = 6.8 - j1.6 = 6.986\angle -13.24^\circ\,\Omega$, fp $= 0.9734$ adelantado; $I_{\text{rms}} = 30/6.986 = 4.294$ A y $P = I_{\text{rms}}^2 \cdot 6.8 = 125.4$ W (el libro redondea $|\mathbf{Z}|$ a 7 Ω y obtiene 4.286 A y 125 W).
+- Ejemplo 11.9 (p. 472): con $v = 120\cos(100\pi t - 20^\circ)$ V e $i = 4\cos(100\pi t + 10^\circ)$ A, $S = (120/\sqrt{2})(4/\sqrt{2}) = 240$ VA y fp $= \cos(-30^\circ) = 0.866$ adelantado; la impedancia es $30\angle{-30^\circ} = 25.98 - j15\,\Omega$, que en serie es un resistor de 25.98 Ω y un capacitor de $1/(15 \cdot 100\pi) = 212.2\,\mu$F.
+
+![Esquema propio del ejemplo 11.9, que el libro no dibuja: la fuente v = 120 cos(100πt − 20°) V, con el + arriba, alimenta la carga en serie que resulta del ejemplo, un resistor R = 25.98 Ω y un capacitor C = 212.2 µF que bajan por la derecha; la corriente i = 4 cos(100πt + 10°) A sale por el + de la fuente.](img/cap11/esquema-ejemplo-11-9.png)
+
+- Ejemplo 11.10 (p. 472): la fuente de 30 V eficaces ve $\mathbf{Z} = 6 + 4 \parallel (-j2) = 6.8 - j1.6 = 6.986\angle{-13.24^\circ}\,\Omega$, fp $= 0.9734$ adelantado; $I_{\text{rms}} = 30/6.986 = 4.294$ A y $P = I_{\text{rms}}^2 \cdot 6.8 = 125.4$ W (el libro redondea $|\mathbf{Z}|$ a 7 Ω y obtiene 4.286 A y 125 W).
+
+![Figura 11.18: fuente de 30∠0° V rms a la izquierda, con el + arriba; un resistor de 6 Ω en la línea superior lleva a un nodo del que bajan, en paralelo, un capacitor de −j2 Ω y un resistor de 4 Ω.](img/cap11/fig-11-18.png)
 
 *Libro: sección 11.5, ecuaciones (11.32)–(11.39), figuras 11.18 y 11.19, ejemplos 11.9 y 11.10, pp. 470–473.*
 
@@ -760,8 +777,8 @@ Las gráficas del ejemplo de la sección 11.8 dibujan dos triángulos de potenci
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 11.11: con $v = 60\cos(\omega t - 10^\circ)$ V e $i = 1.5\cos(\omega t + 50^\circ)$ A, $\mathbf{S} = (60/\sqrt{2})\angle -10^\circ \cdot (1.5/\sqrt{2})\angle -50^\circ = 45\angle -60^\circ = 22.5 - j38.97$ VA: $S = 45$ VA, $P = 22.5$ W, $Q = -38.97$ VAR, fp $= 0.5$ adelantado (porque $Q < 0$) y $\mathbf{Z} = 60\angle -10^\circ/1.5\angle 50^\circ = 40\angle -60^\circ\,\Omega$, capacitiva.
-- Ejemplo 11.12: una carga de 12 kVA con fp 0.856 atrasado a 120 V eficaces tiene $\theta = \cos^{-1}0.856 = 31.13^\circ$, $P = 12 \cdot 0.856 = 10.27$ kW, $Q = 12\operatorname{sen}31.13^\circ = 6.204$ kVAR; de (11.41), $\mathbf{I}_{\text{rms}} = (\mathbf{S}/\mathbf{V}_{\text{rms}})^* = 100\angle -31.13^\circ$ A, cuyo pico es $100\sqrt{2} = 141.4$ A, y $\mathbf{Z} = 120/100\angle -31.13^\circ = 1.2\angle 31.13^\circ\,\Omega$, inductiva.
+- Ejemplo 11.11 (p. 475): con $v = 60\cos(\omega t - 10^\circ)$ V e $i = 1.5\cos(\omega t + 50^\circ)$ A, $\mathbf{S} = (60/\sqrt{2})\angle{-10^\circ} \cdot (1.5/\sqrt{2})\angle{-50^\circ} = 45\angle{-60^\circ} = 22.5 - j38.97$ VA: $S = 45$ VA, $P = 22.5$ W, $Q = -38.97$ VAR, fp $= 0.5$ adelantado (porque $Q < 0$) y $\mathbf{Z} = 60\angle{-10^\circ}/1.5\angle 50^\circ = 40\angle{-60^\circ}\,\Omega$, capacitiva.
+- Ejemplo 11.12 (p. 476): una carga de 12 kVA con fp 0.856 atrasado a 120 V eficaces tiene $\theta = \cos^{-1}0.856 = 31.13^\circ$, $P = 12 \cdot 0.856 = 10.27$ kW, $Q = 12\operatorname{sen}31.13^\circ = 6.204$ kVAR; de (11.41), $\mathbf{I}_{\text{rms}} = (\mathbf{S}/\mathbf{V}_{\text{rms}})^* = 100\angle{-31.13^\circ}$ A, cuyo pico es $100\sqrt{2} = 141.4$ A, y $\mathbf{Z} = 120/100\angle{-31.13^\circ} = 1.2\angle 31.13^\circ\,\Omega$, inductiva.
 
 !!! warning "Errata del libro"
     Ejemplo 11.12, p. 477, dice «$O = S\operatorname{sen}\theta = 12\,000 \times 0.517 = 6.204$ kVA»; debe decir $Q = S\operatorname{sen}\theta = 6.204$ kVAR, porque es la potencia reactiva, que se mide en VAR; la línea siguiente del libro ya escribe $\mathbf{S} = 10.272 + j6.204$ kVA, con la letra correcta.
@@ -776,11 +793,13 @@ En valores eficaces por fase,
 $$
 \mathbf{V}_A = \frac{132}{\sqrt{3}}\angle 0^\circ = 76.210\angle 0^\circ\,\text{kV},
 \qquad
-\mathbf{V}_B = \frac{105.2}{\sqrt{2}}\angle -12^\circ = 74.388\angle -12^\circ\,\text{kV}
+\mathbf{V}_B = \frac{105.2}{\sqrt{2}}\angle{-12^\circ} = 74.388\angle{-12^\circ}\,\text{kV}
 $$
 
-(en el capítulo 9 eran $107.78\angle 0^\circ$ y $105.2\angle -12^\circ$ kV de pico; $74.388\sqrt{3} = 128.84$ kV).
+(en el capítulo 9 eran $107.78\angle 0^\circ$ y $105.2\angle{-12^\circ}$ kV de pico; $74.388\sqrt{3} = 128.84$ kV).
 Conviene usar $V_B$ con cuatro o cinco cifras: la potencia reactiva de este ejemplo es la diferencia de dos números grandes, y redondear la tensión de B a 128.8 kV cambia $Q_A$ de $-7.81$ a $-7.64$ Mvar.
+
+![Esquema propio del ejemplo, por fase y en valores eficaces: a la izquierda la fuente VA = 76.210∠0° kV de la barra A y a la derecha la fuente VB = 74.388∠−12° kV de la barra B, las dos con el + arriba y unidas abajo por el neutro; entre las barras, la línea de 132 kV y 80 km, un resistor R = 9.6 Ω en serie con un inductor jX = j32 Ω, recorrida por la corriente I de A hacia B; SA sale de A y SB llega a B (datos supuestos).](img/cap11/esquema-dos-barras.png)
 
 - a) Calcular la corriente eficaz de la línea.
 - b) Calcular la potencia compleja trifásica que sale de A hacia la línea, la que llega a B y las pérdidas de la línea.
@@ -798,11 +817,11 @@ Es la corriente de 670.8 A de pico del capítulo 9, dividida por $\sqrt{2}$.
 Con (11.41) en cada extremo, por fase, y multiplicando por tres:
 
 $$
-\mathbf{S}_A = 3\,\mathbf{V}_A\mathbf{I}^* = 3\,(76.210\angle 0^\circ)(474.3\angle -4.13^\circ) = 108.16 - j7.81\,\text{MVA}
+\mathbf{S}_A = 3\,\mathbf{V}_A\mathbf{I}^* = 3\,(76.210\angle 0^\circ)(474.3\angle{-4.13^\circ}) = 108.16 - j7.81\,\text{MVA}
 $$
 
 $$
-\mathbf{S}_B = 3\,\mathbf{V}_B\mathbf{I}^* = 3\,(74.388\angle -12^\circ)(474.3\angle -4.13^\circ) = 101.68 - j29.41\,\text{MVA}
+\mathbf{S}_B = 3\,\mathbf{V}_B\mathbf{I}^* = 3\,(74.388\angle{-12^\circ})(474.3\angle{-4.13^\circ}) = 101.68 - j29.41\,\text{MVA}
 $$
 
 $\mathbf{S}_A$ es lo que A inyecta en la línea; $\mathbf{S}_B$, lo que la línea entrega a B.
@@ -820,7 +839,7 @@ La potencia activa va de A a B, y la reactiva, de B hacia A: entran 29.41 Mvar p
 
 *Verificación.*
 Un análisis `.ac` a 50 Hz en ngspice, con dos fuentes de tensión eficaz (76 210.2 V a 0° y 74 387.6 V a −12°), un resistor de 9.6 Ω y un inductor de 101.859 mH, da por fase $\mathbf{V}_A\mathbf{I}^* = 36.052 - j2.604$ MVA y $\mathbf{V}_B\mathbf{I}^* = 33.893 - j9.802$ MVA, un tercio de los valores anteriores.
-Con fasores de pico, $\tfrac{1}{2}(107.78\angle 0^\circ)(670.8\angle -4.13^\circ)$ da el mismo 36.05 MW por fase: la fórmula (11.40) y la (11.41) no difieren.
+Con fasores de pico, $\tfrac{1}{2}(107.78\angle 0^\circ)(670.8\angle{-4.13^\circ})$ da el mismo 36.05 MW por fase: la fórmula (11.40) y la (11.41) no difieren.
 
 *c) La línea sin resistencia.*
 Con $R = 0$, $\mathbf{Z} = jX$, y tensiones entre fases $\mathbf{V}_A = V_A\angle\delta$ y $\mathbf{V}_B = V_B\angle 0^\circ$ (con tensiones entre fases, $3(V/\sqrt{3})^2 = V^2$ y no hace falta el factor 3):
@@ -896,11 +915,16 @@ Una carga inductiva y una capacitiva en paralelo pueden tener potencias aparente
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 11.13: una fuente de 220 V eficaces alimenta, por una línea de $4 + j2\,\Omega$, una carga de $15 - j10\,\Omega$; la impedancia total es $19 - j8 = 20.62\angle -22.83^\circ\,\Omega$ y $\mathbf{I} = 10.67\angle 22.83^\circ$ A; con (11.46), la línea absorbe $|\mathbf{I}|^2(4 + j2) = 455.5 + j227.8$ VA, la carga $|\mathbf{I}|^2(15 - j10) = 1708 - j1139$ VA, y la suma es lo que entrega la fuente, $220\,\mathbf{I}^* = 2164 - j911$ VA.
-- Ejemplo 11.14: con $120\angle 10^\circ$ V eficaces sobre $\mathbf{Z}_1 = 60\angle -30^\circ\,\Omega$ y $\mathbf{Z}_2 = 40\angle 45^\circ\,\Omega$ en paralelo, (11.46) da $\mathbf{S}_1 = 120^2/\mathbf{Z}_1^* = 207.8 - j120$ VA y $\mathbf{S}_2 = 254.6 + j254.6$ VA; el total es $462.4 + j134.6$ VA: $|\mathbf{S}| = 481.6$ VA (no $240 + 360 = 600$), $P = 462.4$ W, $Q = 134.6$ VAR y fp $= 0.960$ atrasado.
+- Ejemplo 11.13 (p. 478): una fuente de 220 V eficaces alimenta, por una línea de $4 + j2\,\Omega$, una carga de $15 - j10\,\Omega$; la impedancia total es $19 - j8 = 20.62\angle{-22.83^\circ}\,\Omega$ y $\mathbf{I} = 10.67\angle 22.83^\circ$ A; con (11.46), la línea absorbe $|\mathbf{I}|^2(4 + j2) = 455.5 + j227.8$ VA, la carga $|\mathbf{I}|^2(15 - j10) = 1708 - j1139$ VA, y la suma es lo que entrega la fuente, $220\,\mathbf{I}^* = 2164 - j911$ VA.
+
+![Figura 11.24: fuente de 220∠0° V rms a la izquierda, con el + arriba (la fuente); la corriente I recorre la línea, un resistor de 4 Ω y un inductor de j2 Ω en la ida, y llega a la carga, un resistor de 15 Ω en serie con un capacitor de −j10 Ω, a la derecha; flechas al pie marcan los tramos fuente, línea y carga.](img/cap11/fig-11-24.png)
+
+- Ejemplo 11.14 (p. 480): con $120\angle 10^\circ$ V eficaces sobre $\mathbf{Z}_1 = 60\angle{-30^\circ}\,\Omega$ y $\mathbf{Z}_2 = 40\angle 45^\circ\,\Omega$ en paralelo, (11.46) da $\mathbf{S}_1 = 120^2/\mathbf{Z}_1^* = 207.8 - j120$ VA y $\mathbf{S}_2 = 254.6 + j254.6$ VA; el total es $462.4 + j134.6$ VA: $|\mathbf{S}| = 481.6$ VA (no $240 + 360 = 600$), $P = 462.4$ W, $Q = 134.6$ VAR y fp $= 0.960$ atrasado.
+
+![Figura 11.26: fuente de 120∠10° V rms a la izquierda, con el + arriba; la corriente It sale por la línea superior y se reparte en I1, que baja por la impedancia Z1, e I2, que baja por Z2, conectadas en paralelo.](img/cap11/fig-11-26.png)
 
 !!! warning "Errata del libro"
-    Ejemplo 11.14, p. 480, dice $\mathbf{I}_t = (1.532 + j1.286) + (2.457 - j1.721) = 4 - j0.435 = 4.024\angle -6.21^\circ$ A y $\mathbf{S}_s = 482.88\angle 16.21^\circ = 463 + j135$ VA; debe decir $3.989 - j0.435 = 4.013\angle -6.22^\circ$ A y $\mathbf{S}_s = 481.6\angle 16.22^\circ = 462.4 + j134.6$ VA, porque $1.532 + 2.457 = 3.989$; con la suma correcta, la comprobación coincide con el total calculado antes.
+    Ejemplo 11.14, p. 480, dice $\mathbf{I}_t = (1.532 + j1.286) + (2.457 - j1.721) = 4 - j0.435 = 4.024\angle{-6.21^\circ}$ A y $\mathbf{S}_s = 482.88\angle 16.21^\circ = 463 + j135$ VA; debe decir $3.989 - j0.435 = 4.013\angle{-6.22^\circ}$ A y $\mathbf{S}_s = 481.6\angle 16.22^\circ = 462.4 + j134.6$ VA, porque $1.532 + 2.457 = 3.989$; con la suma correcta, la comprobación coincide con el total calculado antes.
 
 ### Ejemplo: el balance de potencia de un alimentador con varias cargas
 
@@ -915,6 +939,8 @@ En el equivalente por fase:
 | Carga B | B y neutro | $60 + j30\,\Omega$ |
 | Carga C | C y neutro | $80 + j40\,\Omega$ |
 | Banco de capacitores | C y neutro | $-j250\,\Omega$ (12.73 µF) |
+
+![Esquema propio del alimentador, por fase: la fuente VS = 7.621∠0° kV de la barra S, con el + arriba, entrega I1 al tramo 1 (1.2 Ω y j2.4 Ω en serie) hasta la barra B, de la que baja la carga B (60 Ω y j30 Ω en serie); el tramo 2 (0.9 Ω y j1.8 Ω) sigue hasta la barra C, de la que bajan la carga C (80 Ω y j40 Ω) y el banco de −j250 Ω; todas las ramas cierran por el neutro, abajo.](img/cap11/esquema-alimentador.png)
 
 - a) Calcular las tensiones de las barras B y C.
 - b) Calcular la potencia compleja trifásica de cada elemento y comprobar el balance.
@@ -943,13 +969,13 @@ La matriz es la $\mathbf{Y}_{\text{bus}}$ de las barras B y C (la barra S, de te
 Resolviendo (NumPy),
 
 $$
-\mathbf{V}_B = 7274\angle -2.53^\circ\,\text{V},
+\mathbf{V}_B = 7274\angle{-2.53^\circ}\,\text{V},
 \qquad
-\mathbf{V}_C = 7196\angle -3.50^\circ\,\text{V}
+\mathbf{V}_C = 7196\angle{-3.50^\circ}\,\text{V}
 $$
 
 el 95.5 % y el 94.4 % de la tensión de la subestación.
-Las corrientes de los tramos son $\mathbf{I}_1 = (\mathbf{V}_S - \mathbf{V}_B)/\mathbf{Z}_1 = 178.2\angle -21.16^\circ$ A y $\mathbf{I}_2 = (\mathbf{V}_B - \mathbf{V}_C)/\mathbf{Z}_2 = 72.32\angle -9.21^\circ$ A.
+Las corrientes de los tramos son $\mathbf{I}_1 = (\mathbf{V}_S - \mathbf{V}_B)/\mathbf{Z}_1 = 178.2\angle{-21.16^\circ}$ A y $\mathbf{I}_2 = (\mathbf{V}_B - \mathbf{V}_C)/\mathbf{Z}_2 = 72.32\angle{-9.21^\circ}$ A.
 
 *b) Potencias.*
 Para los tramos, que llevan una corriente conocida, $3I^2\mathbf{Z}$; para las cargas y el banco, conectados a una tensión conocida, $3V^2/\mathbf{Z}^*$; para la fuente, $3\,\mathbf{V}_S\mathbf{I}_1^*$, que es lo que **entrega**:
@@ -1047,7 +1073,9 @@ En las redes de transmisión ocurre: una línea larga con poca carga se comporta
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 11.15: una carga de 4 kW con fp 0.8 atrasado a 120 V eficaces y 60 Hz tiene $Q_1 = 4\tan 36.87^\circ = 3$ kVAR; para fp 0.95, $Q_2 = 4\tan 18.19^\circ = 1.315$ kVAR, $Q_C = 1.685$ kVAR y $C = 1685/(2\pi \cdot 60 \cdot 120^2) = 310.4\,\mu$F (el libro da 310.5 µF).
+- Ejemplo 11.15 (p. 482): una carga de 4 kW con fp 0.8 atrasado a 120 V eficaces y 60 Hz tiene $Q_1 = 4\tan 36.87^\circ = 3$ kVAR; para fp 0.95, $Q_2 = 4\tan 18.19^\circ = 1.315$ kVAR, $Q_C = 1.685$ kVAR y $C = 1685/(2\pi \cdot 60 \cdot 120^2) = 310.4\,\mu$F (el libro da 310.5 µF).
+
+![Esquema propio del ejemplo 11.15, que el libro no dibuja: la fuente de 120 V rms y 60 Hz, con el + arriba, entrega la corriente I; de la línea superior bajan, en paralelo, el capacitor C = 310.4 µF, con la corriente IC, y la carga de 4 kW con fp 0.8 atrasado, dibujada como un resistor R en serie con un inductor jXL, con la corriente IL.](img/cap11/esquema-ejemplo-11-15.png)
   Otra forma de verlo: la admitancia de la carga es $P/V^2 - jQ_1/V^2 = 0.2778 - j0.2083$ S y la final debe ser $0.2778 - j0.0913$ S; la diferencia de susceptancias, $0.1170$ S, es $\omega C$ y da la misma capacitancia.
   La corriente de línea baja de 41.7 A a 35.1 A.
 
@@ -1056,6 +1084,8 @@ En las redes de transmisión ocurre: una línea larga con poca carga se comporta
 Ejemplo original, con datos supuestos: la potencia de la planta, su factor de potencia y la impedancia del alimentador se eligieron para el ejemplo.
 Una planta industrial consume 3 MW con fp 0.78 atrasado; está conectada a una barra de 13.2 kV, 50 Hz, por un alimentador de $1.5 + j3.0\,\Omega$ por fase.
 Se instalará en la barra de la planta un banco trifásico de capacitores en estrella para llevar el fp a 0.95; se supone que la tensión en la planta se mantiene en 13.2 kV en los dos casos (el regulador de la subestación ajusta la tensión de envío).
+
+![Esquema propio del ejemplo, por fase: la fuente VS de la subestación, con el + arriba, entrega la corriente I al alimentador (1.5 Ω y j3.0 Ω en serie), que llega a la barra P de la planta, a 7.621∠0° kV de fase (13.2 kV entre fases); de la barra bajan el banco, un capacitor de 25.96 µF con su interruptor, y la planta de 3 MW con fp 0.78 atrasado, dibujada como un resistor R en serie con un inductor jX.](img/cap11/esquema-banco-planta.png)
 
 - a) Calcular la potencia reactiva del banco y la capacitancia por fase.
 - b) Calcular la corriente del alimentador y sus pérdidas, antes y después.
@@ -1087,7 +1117,7 @@ Con la tensión de fase como referencia, $\mathbf{I} = (\mathbf{S}/3\mathbf{V}_{
 
 | | Antes (fp 0.78) | Después (fp 0.95) |
 |:--|:--|:--|
-| Corriente del alimentador | $168.2\angle -38.74^\circ$ A | $138.1\angle -18.19^\circ$ A |
+| Corriente del alimentador | $168.2\angle{-38.74^\circ}$ A | $138.1\angle{-18.19^\circ}$ A |
 | Pérdidas, $3I^2R$ | 127.3 kW | 85.8 kW |
 | Reactiva en el alimentador, $3I^2X$ | 254.7 kvar | 171.7 kvar |
 
@@ -1113,7 +1143,7 @@ Pasar de 0.95 a 1 cuesta 0.986 Mvar más de capacitores, un 69 % más de banco, 
 Además, con la carga reducida (de noche, por ejemplo) un banco fijo grande deja a la planta con fp adelantado y puede elevar la tensión; por eso los bancos grandes se dividen en escalones que se conectan según la carga, y las tarifas suelen premiar un fp de 0.9 a 0.95 y no exigir 1.
 
 *Verificación.*
-En ngspice, a 50 Hz, con la planta representada por la impedancia que consume 1 MW y 802.3 kvar por fase a 7621 V ($35.34\,\Omega$ en serie con 90.24 mH), el alimentador y una fuente de la tensión de envío calculada, la tensión en la planta resulta $7621.02\angle 0^\circ$ V en los dos casos, y la corriente de la fuente, $131.22 - j105.27$ A antes ($168.2\angle -38.74^\circ$ A) y $131.22 - j43.13$ A después ($138.1\angle -18.19^\circ$ A), con el capacitor de 25.956 µF.
+En ngspice, a 50 Hz, con la planta representada por la impedancia que consume 1 MW y 802.3 kvar por fase a 7621 V ($35.34\,\Omega$ en serie con 90.24 mH), el alimentador y una fuente de la tensión de envío calculada, la tensión en la planta resulta $7621.02\angle 0^\circ$ V en los dos casos, y la corriente de la fuente, $131.22 - j105.27$ A antes ($168.2\angle{-38.74^\circ}$ A) y $131.22 - j43.13$ A después ($138.1\angle{-18.19^\circ}$ A), con el capacitor de 25.956 µF.
 Con 4000 horas anuales equivalentes a plena carga (dato supuesto), los 41.5 kW de pérdidas evitados son unos 166 MWh por año.
 
 *Libro: sección 11.8, ecuaciones (11.57)–(11.61), figuras 11.27–11.29, ejemplo 11.15, pp. 481–483.*
@@ -1163,7 +1193,7 @@ Para $Q$ existe el **varímetro** («varmetro» en el libro), conectado como el 
 
 ### Ejemplo 11.16 del libro: la lectura de un wattímetro
 
-Se pide la indicación del wattímetro del circuito de la figura 11.32.
+Se pide la indicación del wattímetro del circuito de la figura 11.32 (p. 484).
 
 ![Figura 11.32: fuente de 150∠0° V rms; en serie, un resistor de 12 Ω y un inductor de j10 Ω llevan la corriente a la bobina de corriente de un wattímetro; detrás está la carga, un resistor de 8 Ω en serie con un capacitor de −j6 Ω, hasta la línea inferior; la bobina de tensión del wattímetro se conecta entre la línea superior, a la salida de la bobina de corriente, y la línea inferior.](img/cap11/fig-11-32.png)
 
@@ -1174,19 +1204,19 @@ La bobina de corriente lleva la corriente de la carga $8 - j6\,\Omega$ y la bobi
 Por divisor de tensión, con fasores eficaces,
 
 $$
-\mathbf{V}_L = 150\,\frac{8 - j6}{(12 + j10) + (8 - j6)} = 150\,\frac{8 - j6}{20 + j4} = 49.04 - j54.81 = 73.54\angle -48.18^\circ\,\text{V}
+\mathbf{V}_L = 150\,\frac{8 - j6}{(12 + j10) + (8 - j6)} = 150\,\frac{8 - j6}{20 + j4} = 49.04 - j54.81 = 73.54\angle{-48.18^\circ}\,\text{V}
 $$
 
 y por (11.46),
 
 $$
-\mathbf{S}_L = \frac{V_L^2}{\mathbf{Z}_L^*} = \frac{73.54^2}{8 + j6} = 540.9\angle -36.87^\circ = 432.7 - j324.5\,\text{VA}
+\mathbf{S}_L = \frac{V_L^2}{\mathbf{Z}_L^*} = \frac{73.54^2}{8 + j6} = 540.9\angle{-36.87^\circ} = 432.7 - j324.5\,\text{VA}
 $$
 
 El wattímetro indica $P = 432.7$ W.
 
 *Verificación.*
-La corriente es $150/(20 + j4) = 7.354\angle -11.31^\circ$ A; la fuente entrega $150\,\mathbf{I}^* = 1081.7 + j216.3$ VA, que se reparten en $|\mathbf{I}|^2(12 + j10) = 649.0 + j540.9$ VA en la impedancia serie y $432.7 - j324.5$ VA en la carga.
+La corriente es $150/(20 + j4) = 7.354\angle{-11.31^\circ}$ A; la fuente entrega $150\,\mathbf{I}^* = 1081.7 + j216.3$ VA, que se reparten en $|\mathbf{I}|^2(12 + j10) = 649.0 + j540.9$ VA en la impedancia serie y $432.7 - j324.5$ VA en la carga.
 En ngspice ($\omega = 1$ rad/s, $L = 10$ H, $C = 1/6$ F) la tensión de la carga es $49.04 - j54.81$ V y $\operatorname{Re}(\mathbf{V}_L\mathbf{I}^*) = 432.69$ W.
 
 !!! warning "Errata del libro"
@@ -1213,8 +1243,8 @@ La demanda máxima no es un pico instantáneo: los medidores la registran como l
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Ejemplo 11.17: una fábrica con 200 MWh mensuales y 1600 kW de demanda máxima, con USD 5.00 por kW de demanda y energía a 8 centavos/kWh los primeros 50 000 kWh y 5 centavos el resto, paga $5 \cdot 1600 + 0.08 \cdot 50\,000 + 0.05 \cdot 150\,000 = 8000 + 4000 + 7500 = 19\,500$ dólares.
-- Ejemplo 11.18: una carga de 300 kW que funciona 520 h al mes consume 156 000 kWh; con fp 0.8, cinco centésimas por debajo de 0.85, la multa de 0.1 % por centésima es un 0.5 % del cargo de energía, equivalente a 780 kWh, y a 6 centavos/kWh la cuenta es $0.06 \cdot 156\,780 = 9406.80$ dólares.
+- Ejemplo 11.17 (p. 487): una fábrica con 200 MWh mensuales y 1600 kW de demanda máxima, con USD 5.00 por kW de demanda y energía a 8 centavos/kWh los primeros 50 000 kWh y 5 centavos el resto, paga $5 \cdot 1600 + 0.08 \cdot 50\,000 + 0.05 \cdot 150\,000 = 8000 + 4000 + 7500 = 19\,500$ dólares.
+- Ejemplo 11.18 (p. 488): una carga de 300 kW que funciona 520 h al mes consume 156 000 kWh; con fp 0.8, cinco centésimas por debajo de 0.85, la multa de 0.1 % por centésima es un 0.5 % del cargo de energía, equivalente a 780 kWh, y a 6 centavos/kWh la cuenta es $0.06 \cdot 156\,780 = 9406.80$ dólares.
 
 ### Ejemplo: una factura con cargo por demanda y recargo por factor de potencia
 
@@ -1313,15 +1343,15 @@ Problemas del libro (pp. 490–501), con un recorrido corto sugerido y el rango 
 
 | Sección | Para empezar | Todos |
 |:--|:--|:--|
-| 11.2 Potencia instantánea y promedio | 11.1, 11.3, 11.4, 11.8 | 11.1 a 11.11 |
-| 11.3 Máxima transferencia de potencia promedio | 11.12, 11.13, 11.17, 11.21 | 11.12 a 11.21 |
-| 11.4 Valor eficaz o rms | 11.22, 11.25, 11.36, 11.37 | 11.22 a 11.37 |
-| 11.5 Potencia aparente y factor de potencia | 11.38, 11.40, 11.41 | 11.38 a 11.41 |
-| 11.6 Potencia compleja | 11.42, 11.45, 11.47, 11.53 | 11.42 a 11.53 |
-| 11.7 Conservación de la potencia de ca | 11.54, 11.55, 11.57, 11.60 | 11.54 a 11.68 |
-| 11.8 Corrección del factor de potencia | 11.70, 11.71, 11.72, 11.74 | 11.69 a 11.75 |
-| 11.9 Aplicaciones | 11.76, 11.80, 11.82, 11.84 | 11.76 a 11.85 |
-| Problemas de mayor extensión | 11.90, 11.92, 11.93, 11.94 | 11.86 a 11.97 |
+| 11.2 Potencia instantánea y promedio | [11.1](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-1), [11.3](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-3), [11.4](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-4), [11.8](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-8) | 11.1 a 11.11 |
+| 11.3 Máxima transferencia de potencia promedio | [11.12](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-12), [11.13](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-13), [11.17](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-17), [11.21](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-21) | 11.12 a 11.21 |
+| 11.4 Valor eficaz o rms | [11.22](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-22), [11.25](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-25), [11.36](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-36), [11.37](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-37) | 11.22 a 11.37 |
+| 11.5 Potencia aparente y factor de potencia | [11.38](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-38), [11.40](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-40), [11.41](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-41) | 11.38 a 11.41 |
+| 11.6 Potencia compleja | [11.42](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-42), [11.45](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-45), [11.47](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-47), [11.53](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-53) | 11.42 a 11.53 |
+| 11.7 Conservación de la potencia de ca | [11.54](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-54), [11.55](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-55), [11.57](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-57), [11.60](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-60) | 11.54 a 11.68 |
+| 11.8 Corrección del factor de potencia | [11.70](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-70), [11.71](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-71), [11.72](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-72), [11.74](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-74) | 11.69 a 11.75 |
+| 11.9 Aplicaciones | [11.76](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-76), [11.80](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-80), [11.82](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-82), [11.84](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-84) | 11.76 a 11.85 |
+| Problemas de mayor extensión | [11.90](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-90), [11.92](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-92), [11.93](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-93), [11.94](../respuestas/cap11-analisis-de-potencia-de-ca.md#p11-94) | 11.86 a 11.97 |
 
 El único problema marcado con asterisco, como difícil, es el 11.90: cuánta potencia reactiva de capacitores necesita un turbogenerador de 2000 kW con fp 0.85 para tomar una carga adicional de 300 kW con fp 0.8 sin sobrecargarse.
 Es, en pequeño, un problema de capacidad en kVA como los de las secciones 11.5 y 11.8.

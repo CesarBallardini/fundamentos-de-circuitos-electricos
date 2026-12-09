@@ -12,10 +12,15 @@ Lee docs/respuestas/src/capNN/soluciones_capNN.py, que define:
   llevan la unidad en el nombre, entre corchetes: 'i_o [A]'.
 
 y escribe docs/respuestas/<ARCHIVO>.md con una tabla por sección.
+
+Si existe docs/respuestas/src/capNN/figuras.json ({"2.4": ["2.68"], …}, lo escribe
+tools/recortar_figuras_problemas.py), la celda del número de cada problema lleva debajo la miniatura de cada figura
+del libro que usa, enlazada a la imagen completa de docs/respuestas/img/capNN/.
 """
 
 import cmath
 import importlib.util
+import json
 import math
 import pathlib
 import re
@@ -23,6 +28,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RESERVADAS = ('metodo', 'nota')
+MINIATURA_PX = 160  # ancho de la miniatura de una figura en la celda del problema
 
 
 def menos(texto):
@@ -86,8 +92,52 @@ def respuesta(resultado):
     return '; '.join(partes)
 
 
-def pagina(modulo, clave):
-    """El Markdown completo de la página de respuestas."""
+def imagen_de_figura(clave, figura):
+    """Ruta de la imagen de una figura del libro, relativa a docs/respuestas/: img/cap02/fig-2-68.png."""
+    return f'img/{clave}/fig-{figura.replace(".", "-")}.png'
+
+
+def ancla(numero):
+    """El id de la fila de un problema: «2.4» da «p2-4»."""
+    return 'p' + numero.replace('.', '-')
+
+
+def problema(clave, numero, figuras):
+    """Celda del número de problema: el ancla, el número y, debajo, la miniatura enlazada de cada figura que usa.
+
+    El ancla (id="p2-4" para el problema 2.4) permite enlazar a la fila: cap02-leyes-basicas.md#p2-4.
+    """
+    partes = [f'<span id="{ancla(numero)}"></span>{numero}']
+    for figura in figuras.get(numero, []):
+        ruta = imagen_de_figura(clave, figura)
+        # El tema limita las imágenes a max-width: 100 %, y en una tabla eso deja la columna (y la miniatura)
+        # mucho más angosta que el ancho pedido; sin ese límite la columna respeta el ancho de la miniatura.
+        # La miniatura es la imagen completa achicada: loading="lazy" la baja recién cuando se acerca a la vista.
+        atributos = f'width="{MINIATURA_PX}" style="max-width: none" loading="lazy"'
+        partes.append(f'[![Figura {figura} del libro]({ruta}){{ {atributos} }}]({ruta})')
+    return '<br>'.join(partes)
+
+
+def figuras_del_capitulo(clave):
+    """{problema: [figuras]} de src/<clave>/figuras.json, o {} si el capítulo no lo tiene.
+
+    Falla si falta la imagen de alguna figura, para no publicar una miniatura rota.
+    """
+    ruta = ROOT / 'docs' / 'respuestas' / 'src' / clave / 'figuras.json'
+    if not ruta.exists():
+        return {}
+    figuras = json.loads(ruta.read_text(encoding='utf-8'))
+    for lista in figuras.values():
+        for figura in lista:
+            imagen = ROOT / 'docs' / 'respuestas' / imagen_de_figura(clave, figura)
+            if not imagen.exists():
+                raise FileNotFoundError(f'{imagen}: falta la imagen de la figura {figura}')
+    return figuras
+
+
+def pagina(modulo, clave, figuras=None):
+    """El Markdown completo de la página de respuestas; `figuras` da las figuras del libro de cada problema."""
+    figuras = figuras or {}
     numero = int(clave[3:]) if clave.startswith('cap') else clave
     lineas = [
         f'# Respuestas del capítulo {numero}: {modulo.TITULO}',
@@ -113,7 +163,8 @@ def pagina(modulo, clave):
             metodo = resultado.get('metodo', '')
             if resultado.get('nota'):
                 metodo = f'{metodo} *Nota: {resultado["nota"]}*'
-            cuerpo.append(f'| {numero}.{n} | {celda(respuesta(resultado))} | {celda(metodo)} |')
+            numero_de_problema = problema(clave, f'{numero}.{n}', figuras)
+            cuerpo.append(f'| {numero_de_problema} | {celda(respuesta(resultado))} | {celda(metodo)} |')
         cuerpo.append('')
     unidades = 'Las magnitudes van en unidades del SI'
     lineas.append(f'{unidades} y los fasores en forma polar (módulo∠ángulo).' if hay_fasores else f'{unidades}.')
@@ -140,7 +191,8 @@ def main(clave):
     """Escribe la página de respuestas del capítulo."""
     modulo = cargar(clave)
     salida = ROOT / 'docs' / 'respuestas' / f'{modulo.ARCHIVO}.md'
-    salida.write_text(pagina(modulo, clave), encoding='utf-8')
+    # Siempre LF, como en el repositorio: en Windows write_text escribiría CRLF y la página saldría cambiada.
+    salida.write_text(pagina(modulo, clave, figuras_del_capitulo(clave)), encoding='utf-8', newline='\n')
     print(salida.relative_to(ROOT))
 
 

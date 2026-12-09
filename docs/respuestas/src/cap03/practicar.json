@@ -1,0 +1,102 @@
+{
+ "3.1": {
+  "pagina": 114,
+  "tema": "análisis nodal con un solo nodo libre y tres fuentes"
+ },
+ "3.5": {
+  "pagina": 115,
+  "tema": "análisis nodal de un nodo para hallar una tensión de salida"
+ },
+ "3.6": {
+  "pagina": 115,
+  "tema": "supernodo entre dos nodos unidos por una fuente de tensión"
+ },
+ "3.8": {
+  "pagina": 115,
+  "tema": "análisis nodal de dos nodos con una fuente dependiente"
+ },
+ "3.11": {
+  "pagina": 115,
+  "tema": "análisis nodal y potencia disipada en cada resistor"
+ },
+ "3.15": {
+  "pagina": 116,
+  "tema": "supernodo en un circuito con conductancias y potencias disipadas"
+ },
+ "3.19": {
+  "pagina": 116,
+  "tema": "análisis nodal de tres nodos con un sistema 3 × 3"
+ },
+ "3.22": {
+  "pagina": 117,
+  "tema": "análisis nodal de dos nodos con una fuente controlada por tensión"
+ },
+ "3.33": {
+  "pagina": 119,
+  "tema": "reconocer circuitos planos redibujándolos sin cruces"
+ },
+ "3.35": {
+  "pagina": 119,
+  "tema": "el circuito del problema 3.5, ahora con análisis de lazo"
+ },
+ "3.36": {
+  "pagina": 119,
+  "tema": "el circuito del problema 3.6, ahora con análisis de lazo"
+ },
+ "3.37": {
+  "pagina": 119,
+  "tema": "el circuito del problema 3.8, ahora con análisis de lazo"
+ },
+ "3.40": {
+  "pagina": 120,
+  "tema": "análisis de lazo en una red puente de tres lazos"
+ },
+ "3.45": {
+  "pagina": 120,
+  "tema": "superlazo formado por una fuente de corriente compartida"
+ },
+ "3.52": {
+  "pagina": 121,
+  "tema": "superlazo con una fuente dependiente en el circuito"
+ },
+ "3.67": {
+  "pagina": 123,
+  "tema": "ecuaciones nodales por inspección con una fuente dependiente"
+ },
+ "3.70": {
+  "pagina": 124,
+  "tema": "ecuaciones nodales por inspección y una fuente controlada por corriente"
+ },
+ "3.72": {
+  "pagina": 124,
+  "tema": "ecuaciones de lazo por inspección en un circuito de cuatro lazos"
+ },
+ "3.75": {
+  "pagina": 124,
+  "tema": "el circuito del problema 3.58, simulado en ngspice"
+ },
+ "3.77": {
+  "pagina": 125,
+  "tema": "tensiones de dos nodos con una fuente dependiente, simulado en ngspice"
+ },
+ "3.80": {
+  "pagina": 125,
+  "tema": "cuatro tensiones nodales con una fuente dependiente, simulado en ngspice"
+ },
+ "3.84": {
+  "pagina": 125,
+  "tema": "modelo de un transistor con dos fuentes dependientes acopladas"
+ },
+ "3.86": {
+  "pagina": 125,
+  "tema": "ganancia de un transistor simplificado con LTK de entrada y salida"
+ },
+ "3.89": {
+  "pagina": 126,
+  "tema": "corriente de base y tensión colector-emisor de un transistor"
+ },
+ "3.93": {
+  "pagina": 126,
+  "tema": "el ejemplo 3.11 rehecho a mano con análisis nodal"
+ }
+}

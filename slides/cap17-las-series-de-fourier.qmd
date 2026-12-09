@@ -150,7 +150,7 @@ f(t) = \frac12 + \frac{2}{\pi}\sum_{n\ \text{impar}}\frac{1}{n}\,\text{sen}\,n\p
 $$
 
 - $T = 2$ s, $\omega_0 = \pi$ rad/s; $a_0 = 1/2$, $a_n = 0$, $b_n = 2/(n\pi)$ si $n$ es impar.
-- Fasores $\tfrac{2}{n\pi}\angle -90^\circ$: el espectro decae como $1/n$.
+- Fasores $\tfrac{2}{n\pi}\angle{-90^\circ}$: el espectro decae como $1/n$.
 
 ::: {.ref}
 Sección 17.2, ejemplo 17.1, figuras 17.1 y 17.4, pp. 760–761.
@@ -190,6 +190,29 @@ Es el fenómeno de Gibbs.
 Los picos se calcularon con la raíz exacta de la derivada de cada suma: 1.0907 con N igual a 11 y 1.0896 con 51, y el límite es un medio más seno integral de pi sobre pi, 1.0895, un sobrepaso de 8.95 por ciento del salto.
 Un instrumento que reconstruye una forma de onda con pocas armónicas muestra este sobrepaso aunque la señal real no lo tenga.
 Errata del libro: p. 762, dice que el sobretiro aparece cerca de las discontinuidades «(x = 0, 1, 2, …)»; debe decir t = 0, 1, 2, …, porque la variable de la figura 17.3 es el tiempo y no hay ninguna x en el ejemplo.
+:::
+
+## Ejemplo 17.2 del libro: la rampa
+
+![](img/cap17/fig-17-07.png){fig-alt="Figura 17.7: rampa f(t) que sube de 0 a 1 entre t = 0 y t = 1, vale 0 entre 1 y 2 y se repite con período 2; se muestran los dientes que empiezan en −2, 0 y 2." width="100%" style="max-height: 36vh"}
+
+- $f = t$ en $0 < t < 1$ y 0 en $1 < t < 2$: $T = 2$ s, $\omega_0 = \pi$ rad/s.
+- $a_0 = 1/4$, $a_n = [(-1)^n - 1]/(n^2\pi^2)$, $b_n = (-1)^{n+1}/(n\pi)$.
+- $n$ par: fasor $j/(n\pi)$, fase 90°; $n$ impar: tercer cuadrante.
+- $A_1 = 0.3773$, $\phi_1 = 237.52^\circ$; $\phi_3 = 258.0^\circ$, $\phi_5 = 262.7^\circ$.
+
+::: {.ref}
+Ejemplo 17.2 del libro, figuras 17.7 y 17.8, pp. 763–764.
+:::
+
+::: {.notes}
+La rampa sube de cero a uno en el primer segundo y vale cero en el segundo, con período de dos segundos.
+El promedio es el área del triángulo, un medio, dividida por el período: un cuarto.
+Integrando por partes, a n vale menos uno a la n menos uno, sobre n cuadrado pi cuadrado: cero para n par y menos dos sobre n cuadrado pi cuadrado para n impar.
+b n vale menos uno a la n más uno, sobre n pi.
+Para n par el fasor a n menos j b n es j sobre n pi, con fase de noventa grados.
+Para n impar las dos partes son negativas y el fasor cae en el tercer cuadrante: la fundamental tiene amplitud 0.3773 y fase 180 más el arco tangente de pi medios, 237.52 grados; la tercera, 258.0, y la quinta, 262.7.
+La integración numérica da los mismos coeficientes.
 :::
 
 # 17.3 Consideraciones de simetría
@@ -270,10 +293,68 @@ Sección 17.3, tabla 17.2, ejemplos 17.3 a 17.5, pp. 769–774.
 ::: {.notes}
 La tabla 17.2 del libro tiene las tres primeras filas; la cuarta combina dos simetrías.
 Una función par y de media onda tiene simetría de cuarto de onda, y alcanza con integrar un cuarto de período con el factor ocho sobre T; el libro no la nombra, pero es la que usa el ejemplo del rectificador.
-Los ejemplos del libro se resuelven en una línea.
-En el 17.3 la onda es impar pero no de media onda, así que tiene senos de orden par: b uno y b dos valen dos sobre pi, y b cuatro es cero.
-En el 17.4, el coseno rectificado de media onda es par: a cero vale uno sobre pi, a uno un medio y a dos, 0.2122; vuelve en el ejemplo de la corriente de conexión.
-En el 17.5, la triangular impar y de media onda tiene b uno igual a 0.8106 y b tres, menos 0.0901.
+Los ejemplos 17.3 a 17.5 del libro, que siguen, aplican cada fila.
+En el 17.3 la onda es impar pero no de media onda, así que tiene senos de orden par.
+En el 17.5, la triangular es impar y de media onda: sólo senos impares.
+:::
+
+## Ejemplo 17.3 del libro: impar, sin media onda
+
+![](img/cap17/fig-17-13.png){fig-alt="Figura 17.13: onda f(t) de período 4 que vale 1 entre 0 y 1, −1 entre −1 y 0, y 0 en el resto del período; se muestran los pulsos entre t = −5 y t = 5." width="100%" style="max-height: 34vh"}
+
+- Impar, $T = 4$, $\omega_0 = \pi/2$: sólo senos, $b_n = \tfrac{2}{n\pi}\left(1 - \cos\tfrac{n\pi}{2}\right)$.
+- $b_1 = b_2 = 2/\pi$, $b_3 = 2/(3\pi)$, $b_4 = 0$: hay armónicas pares.
+
+::: {.ref}
+Ejemplo 17.3 del libro, figura 17.13, p. 771.
+:::
+
+::: {.notes}
+La onda vale uno en el primer segundo, menos uno en el segundo anterior al origen y cero en el resto de un período de cuatro segundos.
+Es impar, así que no tiene cd ni cosenos, y b n se calcula con cuatro sobre T por la integral en medio período.
+Sólo el primer segundo aporta: b n es dos sobre n pi por uno menos el coseno de n pi medios.
+Para n igual a 1 y a 2 da dos sobre pi; para 3, dos sobre tres pi; para 4, cero, y la secuencia se repite con amplitudes que decaen como uno sobre n.
+La onda no tiene simetría de media onda: medio período después del pulso positivo no viene uno negativo, sino cero.
+Por eso aparecen armónicas pares, que la simetría de media onda habría anulado.
+:::
+
+## Ejemplo 17.4 del libro: coseno rectificado de media onda
+
+![](img/cap17/fig-17-15.png){fig-alt="Figura 17.15: coseno rectificado de media onda f(t) de período 4: un arco de coseno de altura 1 entre t = −1 y t = 1, centrado en 0, y 0 entre 1 y 3; se muestran los arcos centrados en −4, 0 y 4." width="100%" style="max-height: 40vh"}
+
+- Par, $T = 4$: $a_0 = 1/\pi$, $a_1 = 1/2$, impares mayores que 1 nulas.
+- $n$ par: $a_n = -2(-1)^{n/2}/[\pi(n^2 - 1)]$; $a_2 = 0.2122$, $a_4 = -0.0424$.
+
+::: {.ref}
+Ejemplo 17.4 del libro, figura 17.15, p. 772.
+:::
+
+::: {.notes}
+Es el semiciclo positivo de un coseno de período cuatro, con cero en el semiciclo negativo, tal como sale de un rectificador de media onda.
+Con el origen en el centro del arco la onda es par: sólo cd y cosenos.
+El promedio es uno sobre pi, y la fundamental, un medio: la mitad del coseno original.
+Las demás impares se anulan, y las pares valen menos dos por menos uno a la n medios, sobre pi por n cuadrado menos uno: la segunda, 0.2122, y la cuarta, menos 0.0424.
+Es la fila de media onda de la tabla 17.3 con el origen corrido un cuarto de período.
+La misma onda reaparece en el ejemplo propio de la corriente de conexión de un transformador, donde su segunda armónica es el 42 por ciento de la fundamental.
+:::
+
+## Ejemplo 17.5 del libro: triangular impar y de media onda
+
+![](img/cap17/fig-17-17.png){fig-alt="Figura 17.17: onda triangular f(t) de período 4 que vale t entre −1 y 1 y baja de 1 a −1 entre t = 1 y t = 3; picos de 1 en t = 1 y de −1 en t = −1 y t = 3." width="100%" style="max-height: 42vh"}
+
+- $T = 4$, $f = t$ en $-1 < t < 1$: impar y de media onda.
+- $b_n = \tfrac{8}{n^2\pi^2}(-1)^{(n-1)/2}$, $n$ impar: $b_1 = 0.8106$, $b_3 = -0.0901$, $b_5 = 0.0324$.
+
+::: {.ref}
+Ejemplo 17.5 del libro, figura 17.17, p. 773.
+:::
+
+::: {.notes}
+La triangular sube de menos uno a uno entre t igual a menos uno y uno, y baja de nuevo hasta t igual a tres.
+Es impar, así que sólo tiene senos, y también de media onda, así que sólo armónicas impares.
+Las dos simetrías juntas permiten integrar un cuarto de período, de cero a uno, con el factor ocho sobre T.
+El resultado es ocho sobre n cuadrado pi cuadrado, con signos alternados: 0.8106 para la fundamental, menos 0.0901 para la tercera y 0.0324 para la quinta.
+Los coeficientes decaen como uno sobre n cuadrado porque la onda no tiene saltos, sólo quiebres: es mucho más parecida a una senoide que la onda cuadrada.
 :::
 
 ## Las series de las ondas más comunes
@@ -320,6 +401,25 @@ En cada instante conducen dos diodos: el superior de la fase con la tensión má
 Así, cada fase lleva más I d durante el tercio de período en que su tensión es la mayor, nada durante un sexto, menos I d durante el tercio en que es la menor, y otra vez nada.
 Con el origen en el centro del bloque positivo, la onda es par, así que b n es cero, y de media onda, así que no hay cd ni armónicas pares.
 Las dos simetrías juntas permiten integrar sólo un cuarto de período.
+:::
+
+## Ejemplo A: el puente de seis pulsos
+
+![](img/cap17/esquema-rectificador.png){fig-alt="Esquema propio: las líneas a, b y c de la red de 380 V, 50 Hz llegan al punto medio de tres ramas verticales de dos diodos cada una; las líneas b y c saltan, sin conectarse, las ramas que cruzan. En cada rama el diodo superior tiene el cátodo hacia la barra positiva y el inferior el ánodo hacia la barra negativa. Entre las barras, la tensión Vd con el + arriba, y a la derecha la carga: una inductancia Ld en serie con un resistor rotulado carga. La corriente ia entra por la línea a y la corriente Id circula por la barra positiva hacia la carga; datos supuestos: Id = 100 A constante." style="max-height: 60vh"}
+
+- Conducen dos diodos: el de arriba en la fase más alta, el de abajo en la más baja.
+
+::: {.ref}
+Aplica la sección 17.3; ejemplo propio, datos supuestos; esquema propio.
+:::
+
+::: {.notes}
+El esquema muestra el puente con los datos supuestos.
+Cada fase llega al punto medio de una rama de dos diodos; las líneas b y c pasan por encima de las ramas que cruzan, sin conectarse.
+Los diodos de arriba tienen el cátodo en la barra positiva, así que conduce el de la fase con la tensión más alta; los de abajo tienen el ánodo en la barra negativa, y conduce el de la fase más baja.
+La inductancia de la carga es tan grande que la corriente I d no cambia: cien amperes.
+Por eso la corriente de la línea a es más I d mientras conduce su diodo de arriba, menos I d mientras conduce el de abajo, y cero cuando no conduce ninguno de los dos.
+La tensión V d es la que se usa en el ejemplo D para el balance de potencia.
 :::
 
 ## Ejemplo A: la serie
@@ -429,7 +529,7 @@ Las armónicas impares pasan casi enteras.
 ## Ejemplo 17.6: la serie de la salida
 
 $$
-\mathbf{V}_o = \frac{4}{\sqrt{25 + 4n^2\pi^2}}\angle -\tan^{-1}\frac{2n\pi}{5},
+\mathbf{V}_o = \frac{4}{\sqrt{25 + 4n^2\pi^2}}\angle{-\tan^{-1}\frac{2n\pi}{5}},
 \qquad n\ \text{impar}
 $$
 
@@ -489,28 +589,46 @@ Las fases salen referidas al seno, como explica la sección 17.7: hay que restar
 El atraso respecto de la fórmula crece de 0.009 grados en la fundamental a 0.063 en la séptima, ciento ochenta grados por n sobre veinte mil; no cambia al achicar el paso y se reduce a la mitad al duplicar la grilla de .four: es el atraso de la interpolación, no del circuito.
 :::
 
-## Más casos del libro, en una línea
+## Problema de práctica 17.6: un pasabajas
 
-- Problema 17.6: diente de sierra en un *RC* pasabajas, cada armónica por $1/(1 + j4n\pi)$.
+- Diente de sierra en un *RC* pasabajas, cada armónica por $1/(1 + j4n\pi)$.
 - La cd pasa entera; la fundamental queda en el 7.9 %.
-- Ejemplo 17.7: $\mathbf{I}_o = \mathbf{V}/(4 + j4n)$, y el ángulo de la fuente se cancela.
-- $i_o = 0.25 - 0.25\cos t + 0.1\cos 2t - 0.05\cos 3t + \cdots$ A.
 
 ::: {.ref}
-Sección 17.4, problema de práctica 17.6 y ejemplo 17.7, pp. 776–778.
+Sección 17.4, problema de práctica 17.6, p. 776.
 :::
 
 ::: {.notes}
-Los dos casos repiten el procedimiento: cada armónica de la fuente se multiplica por la función de transferencia evaluada en su frecuencia.
-En el pasabajas la cd pasa entera y las armónicas casi no pasan; en el ejemplo 17.7 la corriente del inductor queda como una serie de cosenos sin fase.
+El problema de práctica repite el procedimiento del ejemplo 17.6 con otra fuente y otro filtro.
+El diente de sierra del problema 17.2 alimenta un resistor de dos ohms en serie con un capacitor de un faradio, y la salida es la tensión del capacitor.
+La función de transferencia es uno sobre uno más j cuatro n pi: cada armónica de la fuente se multiplica por ese número, evaluado en su frecuencia.
+En el pasabajas la cd pasa entera y las armónicas casi no pasan: la fundamental queda en el 7.9 por ciento de su valor de entrada, y las siguientes, todavía menos.
+:::
+
+## Ejemplo 17.7 del libro: la corriente del inductor
+
+![](img/cap17/fig-17-23.png){fig-alt="Figura 17.23: fuente v(t) con el + arriba; arriba, un resistor de 4 Ω con la corriente i(t) hacia la derecha hasta un nodo del que baja un inductor de 2 H con la corriente io(t) hacia abajo; a la derecha del nodo, dos resistores de 2 Ω en serie, uno arriba y otro bajando, cierran el circuito con la línea inferior." width="100%" style="max-height: 40vh"}
+
+- $v = 1 + \sum \tfrac{2(-1)^n}{1 + n^2}(\cos nt - n\,\text{sen}\,nt)$ V; los dos de 2 Ω suman 4 Ω.
+- $\mathbf{I}_o = \mathbf{V}/(4 + j4n)$: el ángulo $\tan^{-1}n$ de la fuente se cancela.
+- $i_o = 0.25 - 0.25\cos t + 0.1\cos 2t - 0.05\cos 3t + 0.0294\cos 4t - \cdots$ A.
+
+::: {.ref}
+Ejemplo 17.7 del libro, figura 17.23, pp. 776–777.
+:::
+
+::: {.notes}
+Los dos resistores de dos ohms en serie quedan en paralelo con el inductor de dos henrys.
+Con un divisor de tensión y la ley de Ohm, la corriente del inductor es la armónica de la fuente dividida por cuatro más j cuatro n.
+Cada armónica de la fuente, escrita como un solo coseno, vale dos por menos uno a la n sobre raíz de uno más n cuadrado, con ángulo arco tangente de n; el mismo ángulo tiene cuatro más j cuatro n, y se cancela.
+Queda una serie de cosenos sin fase: un cuarto de cd, menos un cuarto de fundamental, 0.1 de segunda, menos 0.05 de tercera.
 Errata del libro: ejemplo 17.7, p. 777, el desarrollo de v(t) dice +0.8944 cos(2t + 63.45°) − 0.6345 cos(3t + 71.56°) − 0.4851 cos(4t + 78.7°); debe decir +0.8944 cos(2t + 63.43°) − 0.6325 cos(3t + 71.57°) + 0.4851 cos(4t + 75.96°), porque la fórmula del mismo ejemplo, 2(−1)ⁿ/√(1 + n²) con ángulo tan⁻¹n, da 63.43° para n = 2, −0.6325 y 71.57° para n = 3, y +0.4851 y 75.96° para n = 4; los 78.7° son tan⁻¹5.
-El ejemplo 17.9 (p. 781) copia los mismos valores; su resultado no cambia a la precisión impresa (1.649 V con los valores corregidos).
 :::
 
 ## Ejemplo B (original): las terceras armónicas en el neutro
 
 - **Datos supuestos** (capítulo 11): 230/400 V, 50 Hz, cuatro hilos, tres cargas iguales.
-- Fase $a$, en A ef.: $\mathbf{I}_1 = 100\angle -20^\circ$, $\mathbf{I}_3 = 30\angle 40^\circ$, $\mathbf{I}_5 = 20\angle -70^\circ$, $\mathbf{I}_7 = 10\angle 15^\circ$.
+- Fase $a$, en A ef.: $\mathbf{I}_1 = 100\angle{-20^\circ}$, $\mathbf{I}_3 = 30\angle 40^\circ$, $\mathbf{I}_5 = 20\angle{-70^\circ}$, $\mathbf{I}_7 = 10\angle 15^\circ$.
 
 | Orden $n$ | Atraso de la fase $b$ | Equivale a | Secuencia |
 |:--|:--|:--|:--|
@@ -528,6 +646,25 @@ Atrasar una señal un tercio de período atrasa su fundamental 120 grados, pero 
 Así, las de orden seis k más uno forman un sistema de secuencia positiva; las de seis k menos uno, de secuencia negativa; y las múltiplos de tres quedan las tres en fase, de secuencia cero.
 Es la clasificación de las componentes simétricas del capítulo 12, que aquí sale de la serie sin ningún desbalance.
 La quinta produce en un motor un campo que gira al revés; las triples no producen campo giratorio, pero calientan.
+:::
+
+## Ejemplo B: el circuito
+
+![](img/cap17/esquema-neutro.png){fig-alt="Esquema propio: a la izquierda, la red de 230/400 V, 50 Hz como tres fuentes va, vb y vc con el − en el neutro n y el + hacia las líneas a, b y c. Por cada línea circula hacia la derecha su corriente ia, ib o ic hasta una carga electrónica, dibujada como una fuente de corriente, que la devuelve al neutro N de las cargas. El neutro vuelve de N a n por debajo y lleva, hacia la izquierda, la corriente in = ia + ib + ic. Cargas iguales, datos supuestos." style="max-height: 60vh"}
+
+- Cada carga electrónica es una fuente de corriente con las armónicas dadas.
+
+::: {.ref}
+Aplica la sección 17.4; ejemplo propio con los datos supuestos del capítulo 11; esquema propio.
+:::
+
+::: {.notes}
+El esquema muestra la alimentación de cuatro hilos con los datos supuestos.
+La red es una fuente en estrella de 230 voltios por fase, con su neutro n a la izquierda.
+Cada carga electrónica se dibuja como una fuente de corriente: impone la corriente con sus armónicas, sea cual sea la tensión, que es como se las representa en un estudio de armónicas.
+Las tres cargas son iguales y están conectadas entre su línea y el neutro N.
+El neutro devuelve a la fuente la suma de las tres corrientes de fase.
+Con cargas lineales y equilibradas esa suma sería cero; aquí no lo es, y la diapositiva siguiente calcula cuánto vale.
 :::
 
 ## Ejemplo B: la corriente del neutro
@@ -629,7 +766,30 @@ Al elevar la serie al cuadrado y promediar, los productos cruzados se anulan por
 El libro lo resume así: «el teorema de Parseval establece que la potencia promedio en una señal periódica es la suma de la potencia promedio en su componente de cd y las potencias promedio en sus armónicas» — p. 779.
 Los valores eficaces no se suman; se suman sus cuadrados.
 Parseval funciona en los dos sentidos: con la forma de onda, el valor eficaz sale integrando en el tiempo; con las armónicas medidas, sumando cuadrados.
-En el ejemplo 17.9 la suma converge despacio porque la función salta y sus coeficientes decaen como uno sobre n: con diez armónicas da 1.722 voltios y con cien, 1.770.
+En el ejemplo 17.9, que sigue, cuatro armónicas no alcanzan para el valor exacto.
+:::
+
+## Ejemplo 17.9 del libro: el valor rms de la fuente del 17.7
+
+- Tensión de la figura 17.23: cd de 1 V y $A_n = 2/\sqrt{1 + n^2}$.
+
+$$
+V_\text{rms} \approx \sqrt{1 + \tfrac12(2 + 0.8 + 0.4 + 0.2353)} = 1.649\ \text{V}
+$$
+
+- Exacto: $v = \pi e^t/\text{senh}\,\pi$ en $-\pi < t < \pi$, $\sqrt{\pi\coth\pi} = 1.776$ V.
+- Con 10 armónicas, 1.722 V; con 100, 1.770 V: los $A_n$ decaen como $1/n$.
+
+::: {.ref}
+Ejemplo 17.9 del libro, p. 781; sin figura propia: la fuente es la del ejemplo 17.7.
+:::
+
+::: {.notes}
+El ejemplo estima el valor eficaz de la tensión de la fuente del ejemplo 17.7 con Parseval, usando la cd y las cuatro primeras armónicas.
+Las amplitudes son dos sobre raíz de uno más n cuadrado: sus cuadrados valen 2, 0.8, 0.4 y 0.2353, y con la cd de un voltio la raíz da 1.649 voltios.
+La función de la que sale esa serie es pi por e a la t sobre el seno hiperbólico de pi, entre menos pi y pi, y su valor eficaz exacto, integrando en el tiempo, es la raíz de pi por la cotangente hiperbólica de pi: 1.776 voltios.
+La estimación queda corta porque la función salta en más y menos pi y sus coeficientes decaen como uno sobre n: con diez armónicas da 1.722 y con cien, 1.770.
+El ejemplo copia los valores con la errata del 17.7, pero su resultado no cambia a la precisión impresa.
 :::
 
 ## THD y factor de potencia
@@ -659,7 +819,23 @@ El primero se corrige con capacitores; el segundo no, porque un capacitor no can
 Las normas de calidad de potencia, como referencia la IEEE 519 y la serie IEC 61000, limitan la THD de tensión y las corrientes armónicas; los límites se toman de la edición vigente.
 :::
 
-## Ejemplo 17.8 del libro: tres componentes
+## Ejemplo 17.8 del libro: el circuito
+
+![](img/cap17/fig-17-26.png){fig-alt="Figura 17.26: fuente de corriente i(t) con la flecha hacia arriba, en paralelo con un resistor de 10 Ω, con la tensión v(t) positiva arriba, y con un capacitor de 2 F." width="100%" style="max-height: 46vh"}
+
+- $i(t) = 2 + 10\cos(t + 10^\circ) + 6\cos(3t + 35^\circ)$ A: se pide la potencia promedio.
+
+::: {.ref}
+Ejemplo 17.8 del libro, figura 17.26, p. 780.
+:::
+
+::: {.notes}
+Una fuente de corriente periódica, con una componente de cd de dos amperes, una fundamental de diez amperes a un radián por segundo y una tercera armónica de seis amperes, alimenta un resistor de diez ohms en paralelo con un capacitor de dos faradios.
+La tensión v se toma sobre el paralelo, positiva arriba, con la corriente de la fuente entrando por arriba: es la convención pasiva para la carga, así que el producto de v por i es la potencia que el circuito recibe.
+Como la fuente tiene tres frecuencias, se resuelve un circuito fasorial por cada una y se suman las potencias.
+:::
+
+## Ejemplo 17.8: tres componentes
 
 - $i = 2 + 10\cos(t + 10^\circ) + 6\cos(3t + 35^\circ)$ A en 10 Ω en paralelo con 2 F.
 
@@ -668,8 +844,8 @@ $$
 $$
 
 - Cd: $V_{dc} = 10 \cdot 2 = 20$ V, con el capacitor abierto.
-- $\omega = 1$ rad/s: $\mathbf{V}_1 = 4.994\angle -77.14^\circ$ V.
-- $\omega = 3$ rad/s: $\mathbf{V}_3 = 0.9999\angle -54.05^\circ$ V.
+- $\omega = 1$ rad/s: $\mathbf{V}_1 = 4.994\angle{-77.14^\circ}$ V.
+- $\omega = 3$ rad/s: $\mathbf{V}_3 = 0.9999\angle{-54.05^\circ}$ V.
 
 ::: {.ref}
 Sección 17.5, ejemplo 17.8, figura 17.26, p. 780.
@@ -733,6 +909,24 @@ La potencia de cada armónica es V h por I h por el coseno del ángulo de la imp
 En el capacitor, en cambio, la corriente de quinta y de séptima es una cuarta parte de la fundamental.
 :::
 
+## Ejemplo C: el circuito
+
+![](img/cap17/esquema-capacitor.png){fig-alt="Esquema propio: la barra, a la izquierda, como tres fuentes en serie con el + arriba: v1 de 230 V a 50 Hz abajo, v5 de 11.5 V a 250 Hz y v7 de 8.05 V a 350 Hz arriba; la suma es la tensión v de la barra, positiva arriba. La corriente i sale por arriba hacia la derecha y se divide: iC baja por el capacitor de 150 µF e iRL sigue hasta la carga RL, un resistor de 10 Ω en serie con un inductor de 20 mH. Datos supuestos." style="max-height: 56vh"}
+
+- Tres fuentes en serie: un circuito por armónica, como en la simulación.
+
+::: {.ref}
+Aplica las secciones 17.4 y 17.5; ejemplo propio, datos supuestos; esquema propio.
+:::
+
+::: {.notes}
+El esquema muestra el ejemplo con los datos supuestos.
+La tensión de la barra, que impone la red, se dibuja como tres fuentes en serie, una por armónica, en valores eficaces: 230 voltios a 50 hertz, 11.5 a 250 y 8.05 a 350.
+Así se la representa también en la simulación con ngspice, y así se ve que el problema se parte en tres circuitos fasoriales, uno por frecuencia.
+La corriente de la barra se divide entre el capacitor de 150 microfaradios y la carga, un resistor de diez ohms en serie con un inductor de 20 milihenrys.
+Para la fundamental el capacitor compensa parte de la reactiva de la carga; para las armónicas, su reactancia es chica y toma mucha corriente.
+:::
+
 ## Ejemplo C: potencias y corrientes
 
 - $P = 3792.70 + 1.22 + 0.32 = 3794.24$ W $= R\,I_{RL}^2$, con $I_{RL} = 19.4788$ A.
@@ -777,6 +971,24 @@ La corriente vale más o menos I d durante dos tercios del período y cero el re
 Con la fundamental de 77.97 amperes, la THD es la raíz de pi cuadrado sobre nueve menos uno: 31.08 por ciento.
 Un instrumento que suma los cuadrados de las armónicas hasta la 25 da 29.04 por ciento, y hasta la 49, 30.02.
 Las armónicas que faltan son chicas, pero son muchas, porque decaen sólo como uno sobre n: la cola desde la 51 hasta el infinito aporta la diferencia.
+:::
+
+## Ejemplo D: el lado de cd del puente
+
+![](img/cap17/esquema-rectificador.png){fig-alt="Esquema propio del ejemplo A: las líneas a, b y c de la red de 380 V, 50 Hz llegan al punto medio de tres ramas de dos diodos; las líneas b y c saltan, sin conectarse, las ramas que cruzan. Entre las barras de cd, la tensión Vd con el + arriba, y a la derecha la carga, una inductancia Ld en serie con un resistor; la corriente Id = 100 A circula por la barra positiva y la corriente ia entra por la línea a." style="max-height: 60vh"}
+
+- $V_d = \tfrac{3\sqrt2}{\pi}V_L = 513.18$ V; $V_dI_d = 51.32$ kW, lo mismo que entra por la ca.
+
+::: {.ref}
+Aplica la sección 17.5; ejemplo propio, datos supuestos; el esquema del ejemplo A.
+:::
+
+::: {.notes}
+Es el mismo puente del ejemplo A, ahora mirado del lado de cd.
+La tensión entre las barras es, en cada instante, la tensión de línea más alta, y su valor medio es tres raíz de dos sobre pi por la tensión de línea: con 380 voltios, 513.18.
+Como la corriente de la carga es constante, la potencia de cd es V d por I d: 51.32 kilowatts.
+Del lado de ca, sólo la fundamental de la corriente entrega potencia, porque la tensión de la red se supone senoidal: raíz de tres por 380 por 77.97 amperes da también 51.32 kilowatts.
+Las dos potencias coinciden porque el puente ideal no pierde nada; las armónicas de corriente no llevan potencia, pero sí aumentan el valor eficaz.
 :::
 
 ## Ejemplo D: potencia, factor de potencia y pérdidas
@@ -844,19 +1056,58 @@ Para una función real, c de menos n es el conjugado de c n: el módulo es par e
 Parseval se escribe como la suma de los módulos al cuadrado de todos los c n, y el gráfico de esos cuadrados es el espectro de potencia.
 :::
 
-## Más casos del libro, en una línea
+## Ejemplo 17.10 del libro: la exponencial
 
-- Ejemplo 17.10: $f = e^t$ en $0 < t < 2\pi$: $c_n = 85.07/(1 - jn)$.
-- Problema 17.10: la onda del ejemplo 17.1: $c_0 = 1/2$, $c_n = -j/(n\pi)$ si $n$ es impar.
-- Ejemplo 17.11: el diente de sierra de la figura 17.9: $c_n = j/(2n\pi)$.
-- Su fase vale $+90^\circ$ para $n > 0$ y $-90^\circ$ para $n < 0$: impar en $n$.
+![](img/cap17/fig-17-30a.png){fig-alt="Figura 17.30a: espectro de amplitud |cn| del ejemplo 17.10 para n de −5 a 5: líneas verticales bajo una envolvente a trazos, de 85 en n = 0, 60.1 en n = ±1, 38 en ±2, 26.9 en ±3, 20.6 en ±4 y 16.7 en ±5." width="100%" style="max-height: 40vh"}
+
+- $f = e^t$ en $0 < t < 2\pi$, con $T = 2\pi$ y $\omega_0 = 1$ rad/s.
+- $c_n = (e^{2\pi} - 1)/[2\pi(1 - jn)] = 85.07/(1 - jn)$, $\theta_n = \tan^{-1}n$.
+- $|c_n| = 85.07/\sqrt{1 + n^2}$: 85.07, 60.15, 38.04, 26.90, 20.63 para $n = 0$ a 4.
 
 ::: {.ref}
-Sección 17.6, ejemplos 17.10 y 17.11, problemas de práctica 17.10 y 17.11, figura 17.32, pp. 784–787.
+Ejemplo 17.10 del libro, figura 17.30, pp. 784–785.
 :::
 
 ::: {.notes}
-Los tres casos se resuelven con una integral o con la relación dos c n igual a a n menos j b n.
+La función es la exponencial e a la t en un período de dos pi, repetida; salta de e a la dos pi, unos 535, a uno en cada múltiplo de dos pi.
+Con omega cero igual a uno, la integral de e a la t por e a la menos j n t es directa: c n vale e a la dos pi menos uno, sobre dos pi por uno menos j n.
+El numerador es 85.07, así que el módulo es 85.07 sobre raíz de uno más n cuadrado, y la fase, el arco tangente de n.
+La figura muestra el espectro de amplitud, simétrico en n porque la señal es real.
+Como la función salta, los módulos decaen como uno sobre n.
+La integración numérica de c dos da 17.013 más j 34.027, lo mismo que 85.07 sobre uno menos j dos.
+:::
+
+## Ejemplo 17.11 del libro: el diente de sierra
+
+![](img/cap17/fig-17-09.png){fig-alt="Figura 17.9: diente de sierra f(t) que sube de 0 a 1 en cada intervalo de un segundo y cae a 0 en cada entero; se muestran los dientes entre t = −2 y t = 3." width="100%" style="max-height: 36vh"}
+
+- $f = t$ en $0 < t < 1$, $T = 1$, $\omega_0 = 2\pi$ rad/s: $c_0 = 1/2$.
+- $c_n = j/(2n\pi)$, es decir $-jb_n/2$ con $b_n = -1/(n\pi)$: $|c_n| = 1/(2|n|\pi)$.
+- Fase $+90^\circ$ para $n > 0$ y $-90^\circ$ para $n < 0$.
+
+::: {.ref}
+Ejemplo 17.11 del libro, figuras 17.9 y 17.31, pp. 785–786.
+:::
+
+::: {.notes}
+El diente de sierra del problema de práctica 17.2 sube de cero a uno en cada segundo.
+La integral de t por la exponencial compleja se hace por partes, y como e a la menos j dos n pi vale uno, queda c n igual a j sobre dos n pi; c cero es el promedio, un medio.
+Es lo mismo que sale de la serie trigonométrica, con c n igual a a n menos j b n sobre dos.
+El módulo decae como uno sobre n, y la fase es de noventa grados para n positivo y de menos noventa para n negativo, porque en una señal real el espectro de fase es impar.
+Errata del libro: ejemplo 17.11, p. 786, la (17.11.6) dice θₙ = 90° para todo n ≠ 0, y la figura 17.31b) dibuja +90° también en las frecuencias negativas; debe decir θₙ = 90° para n > 0 y θₙ = −90° para n < 0, porque cₙ = j/(2nπ) cambia de signo con n (en una señal real, c₋ₙ es el conjugado de cₙ).
+:::
+
+## Problemas de práctica 17.10 y 17.11
+
+- Problema 17.10: la onda del ejemplo 17.1: $c_0 = 1/2$, $c_n = -j/(n\pi)$ si $n$ es impar.
+- Problema 17.11: la triangular del ejemplo 17.5, con $T = 4$: $c_n = -jb_n/2$, sólo $n$ impar.
+
+::: {.ref}
+Sección 17.6, problemas de práctica 17.10 y 17.11, figura 17.32, p. 787.
+:::
+
+::: {.notes}
+Los dos se resuelven con la relación dos c n igual a a n menos j b n.
 Errata del libro: problema de práctica 17.11, p. 787, pide la serie de la triangular de la figura 17.17 y da como respuesta cₙ = −j(−1)ⁿ/(nπ) para todo n ≠ 0, con e^(jnπt); debe decir cₙ = −j·4(−1)^((n−1)/2)/(n²π²) para n impar (y 0 para n par) con e^(jnπt/2), porque esa onda tiene T = 4, simetría de media onda y los bₙ del ejemplo 17.5, así que |c₁| = 4/π² = 0.405 y c₂ = 0, mientras que la respuesta impresa da |c₁| = 0.318 y |c₂| = 0.159.
 Errata del libro: figura 17.32, p. 787, las líneas de n = ±4 dicen 0.8; debe decir 0.08, porque 1/(4π) = 0.0796.
 Errata del libro: figura 17.32b), p. 787, dibuja la misma fase en n y en −n (−90° en ±1 y ±3, +90° en ±2 y ±4); debe decir fases opuestas en n y en −n, porque el espectro de fase de toda señal real es impar, ya que c₋ₙ = cₙ*.
@@ -1009,7 +1260,32 @@ Errata del libro: problema de práctica 17.12, p. 791, en la tabla, la component
 Errata del libro: problema de práctica 17.13, p. 792, en la tabla, la componente normalizada de la armónica 4 dice 6.946E−02; debe decir 6.946E−03, porque 1.010E−06/1.455E−04 = 6.94E−03.
 :::
 
-## Ejemplo 17.12 del libro: los coeficientes de la onda cuadrada
+## Ejemplo 17.12 del libro: el circuito en PSpice
+
+:::: {.columns}
+::: {.column width="38%"}
+![](img/cap17/fig-17-36.png){fig-alt="Figura 17.36: esquema de PSpice: fuente de pulsos V3 con el + arriba, con los atributos V1=0, V2=1, TD=0, TF=1u, TR=1u, PW=1 y PER=2, entre la tierra 0 y el nodo 1; un resistor R1 de 1 Ω del nodo 1 a tierra y un marcador de tensión V en el nodo 1." width="100%" style="max-height: 56vh"}
+:::
+::: {.column width="62%"}
+- La onda del ejemplo 17.1: fuente de pulsos de 0 a 1 V, ancho 1 s, período 2 s.
+- Sobre 1 Ω: la tensión del nodo 1 es la de la fuente.
+- Transitorio de 12 s con paso de 10 ms y análisis de Fourier a 0.5 Hz.
+:::
+::::
+
+::: {.ref}
+Ejemplo 17.12 del libro, figura 17.36, p. 789.
+:::
+
+::: {.notes}
+El ejemplo usa PSpice para obtener los coeficientes de la onda cuadrada del ejemplo 17.1.
+La fuente V3 es una fuente de pulsos que vale cero o un voltio, con flancos muy cortos, un segundo de ancho y dos de período, y alimenta un resistor de un ohm.
+El resistor sólo está para que el circuito tenga una carga: la tensión del nodo 1, que marca el indicador de tensión, es la de la fuente.
+Como no hay elementos que almacenen energía, no hay transitorio que esperar.
+El análisis transitorio dura doce segundos, seis períodos, con un paso de diez milisegundos, y el análisis de Fourier toma el último período con la fundamental de 0.5 hertz.
+:::
+
+## Ejemplo 17.12: los coeficientes de la onda cuadrada
 
 | Cálculo | cd (V) | $A_1$ (V) | $A_3$ (V) | $A_5$ (V) | Pares (V) | $\psi_n$ |
 |:--|:--|:--|:--|:--|:--|:--|
@@ -1103,7 +1379,6 @@ Por eso un analizador de calidad de energía filtra antes de muestrear y muestre
 
 - Pasabajas con $\omega_c \ll \omega_0$: sólo la cd, como en una fuente de alimentación.
 - Pasabanda en $\omega_0$ con $B \ll \omega_0$: sólo la fundamental.
-- Ejemplo 17.14: corte en 10 rad/s: $y = \tfrac12 - \tfrac1\pi\,\text{sen}\,2\pi t$.
 - En la red el filtro va en derivación: desvía la armónica de la red.
 - Capítulo 14: la quinta en la barra bajó de 2.85 % a 0.48 %.
 
@@ -1115,10 +1390,29 @@ Sección 17.8, figuras 17.43 y 17.44, ejemplo 17.14, pp. 793–796.
 Conocer el espectro de la entrada permite elegir un filtro que deje pasar lo que interesa.
 Un pasabajas con corte muy por debajo de la fundamental conserva sólo el valor promedio: es el filtro de salida de una fuente de alimentación.
 Un pasabanda angosto centrado en la fundamental saca una senoide de una onda cuadrada.
-En el ejemplo 17.14 el diente de sierra pasa por un pasabajas ideal: la segunda armónica, a 12.57 radianes por segundo, ya queda afuera.
+El ejemplo 17.14, en la diapositiva siguiente, aplica el pasabajas ideal a un diente de sierra.
 En una red el filtro se usa al revés: va en derivación en la barra donde se inyecta la armónica y le ofrece un camino de baja impedancia.
 El filtro sintonizado del capítulo 14 bajó la impedancia de la barra a 250 hertz de 121.23 a 20.55 ohms.
 El diseño consiste en que el filtro gane en las armónicas seis k más o menos uno sin crear una resonancia paralela en otra.
+:::
+
+## Ejemplo 17.14 del libro: un pasabajas ideal
+
+![](img/cap17/fig-17-45.png){fig-alt="Figura 17.45: a) diente de sierra x(t) que sube de 0 a 1 en cada segundo, entre t = −1 y t = 3; b) módulo |H| del pasabajas ideal, 1 entre ω = 0 y ω = 10 rad/s y 0 después." width="100%" style="max-height: 40vh"}
+
+- El diente de sierra de la figura 17.9: $\omega_0 = 2\pi$ rad/s; corte en 10 rad/s.
+- Pasan la cd y la fundamental ($2\omega_0 = 12.57 > 10$): $y(t) = \tfrac12 - \tfrac1\pi\,\text{sen}\,2\pi t$.
+
+::: {.ref}
+Ejemplo 17.14 del libro, figura 17.45, pp. 795–796.
+:::
+
+::: {.notes}
+La entrada es el diente de sierra del problema de práctica 17.2: período de un segundo, fundamental de dos pi radianes por segundo, y serie un medio menos uno sobre pi por la suma de los senos de n omega cero t sobre n.
+El filtro ideal deja pasar sin cambios todo lo que está por debajo de diez radianes por segundo y elimina el resto.
+La cd pasa; la fundamental, a 6.28 radianes por segundo, también; la segunda, a 12.57, ya queda afuera, igual que todas las siguientes.
+La salida es un medio menos uno sobre pi por el seno de dos pi t: una senoide montada sobre la cd.
+Un filtro real tendría una transición gradual y dejaría pasar algo de la segunda armónica.
 :::
 
 # 17.9 Resumen
@@ -1184,3 +1478,135 @@ Los más cercanos a los ejemplos propios: el 17.13, sin simetría de media onda,
 Los ejemplos están desarrollados en los [apuntes](../apuntes/cap17-las-series-de-fourier/).
 Errata del libro: respuestas de las preguntas de repaso, p. 798, dice «17.10c»; debe decir 17.10b, porque la opción c) es «espectrógramo» y el instrumento que muestra el espectro de una señal es el analizador de espectro, la opción b).
 :::
+
+<!-- practicar:inicio -->
+
+## Para practicar: las figuras (1 de 5)
+
+::: {style="text-align: center"}
+[[17.3]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 17.47 del libro, del problema 17.3.](img/cap17/fig-17-47.png){width="281" style="max-height: none; margin: 0"}](../respuestas/cap17-las-series-de-fourier/#p17-3){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[17.9]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 17.52 del libro, del problema 17.9.](img/cap17/fig-17-52.png){width="260" style="max-height: none; margin: 0"}](../respuestas/cap17-las-series-de-fourier/#p17-9){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+
+[Sin figura: [17.1](../respuestas/cap17-las-series-de-fourier/#p17-1), [17.6](../respuestas/cap17-las-series-de-fourier/#p17-6) y [17.17](../respuestas/cap17-las-series-de-fourier/#p17-17).]{style="font-size: 0.8em"}
+:::
+
+::: {.ref}
+Problemas 17.1 a 17.17, pp. 798–800.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «17.2 Serie trigonométrica» y «17.3 Simetría».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+17.1: decidir si una suma de senoides es periódica y hallar su período.
+17.3: coeficientes de Fourier y espectros de una onda escalonada.
+17.6: serie trigonométrica de una onda con dos niveles por tramos.
+17.9: coeficientes de una onda coseno rectificada, que es par.
+17.17: clasificar funciones en pares, impares o ninguna de las dos.
+Los problemas de la línea «Sin figura» no citan una figura propia; también enlazan con su respuesta.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+## Para practicar: las figuras (2 de 5)
+
+::: {style="text-align: center"}
+[[17.18]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 17.56 del libro, del problema 17.18.](img/cap17/fig-17-56.png){width="255" style="max-height: none; margin: 0"}](../respuestas/cap17-las-series-de-fourier/#p17-18){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[17.21]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 17.59 del libro, del problema 17.21.](img/cap17/fig-17-59.png){width="280" style="max-height: none; margin: 0"}](../respuestas/cap17-las-series-de-fourier/#p17-21){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[17.29]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 17.67 del libro, del problema 17.29.](img/cap17/fig-17-67.png){width="285" style="max-height: none; margin: 0"}](../respuestas/cap17-las-series-de-fourier/#p17-29){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[17.32]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 17.68 del libro, del problema 17.32.](img/cap17/fig-17-68.png){width="221" style="max-height: none; margin: 0"}](../respuestas/cap17-las-series-de-fourier/#p17-32){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+:::
+
+::: {.ref}
+Problemas 17.18 a 17.32, pp. 800–802.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «17.3 Simetría» y «17.4 Circuitos».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+17.18: frecuencia fundamental y tipo de simetría de tres ondas.
+17.21: serie de Fourier de una onda triangular par.
+17.29: serie de un diente de sierra con simetría de media onda.
+17.32: corriente armónica por armónica con un divisor de corriente.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+## Para practicar: las figuras (3 de 5)
+
+::: {style="text-align: center"}
+[[17.33]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 17.69 del libro, del problema 17.33.](img/cap17/fig-17-69.png){width="241" style="max-height: none; margin: 0"}](../respuestas/cap17-las-series-de-fourier/#p17-33){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[17.38]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 17.74 del libro, del problema 17.38.](img/cap17/fig-17-74.png){width="200" style="max-height: none; margin: 0"}](../respuestas/cap17-las-series-de-fourier/#p17-38){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[17.41]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 17.77 del libro, del problema 17.41.](img/cap17/fig-17-77.png){width="260" style="max-height: none; margin: 0"}](../respuestas/cap17-las-series-de-fourier/#p17-41){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[17.47]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 17.79 del libro, del problema 17.47.](img/cap17/fig-17-79.png){width="253" style="max-height: none; margin: 0"}](../respuestas/cap17-las-series-de-fourier/#p17-47){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+
+[Sin figura: [17.43](../respuestas/cap17-las-series-de-fourier/#p17-43), [17.44](../respuestas/cap17-las-series-de-fourier/#p17-44), [17.49](../respuestas/cap17-las-series-de-fourier/#p17-49) y [17.50](../respuestas/cap17-las-series-de-fourier/#p17-50).]{style="font-size: 0.8em"}
+:::
+
+::: {.ref}
+Problemas 17.33 a 17.50, pp. 802–805.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «17.4 Circuitos», «17.5 Potencia y rms» y «17.6 Serie exponencial».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+17.33: salida de un filtro RLC con entrada dada por su serie.
+17.38: respuesta de un circuito RL a una onda cuadrada.
+17.41: rectificada de onda completa a través de un filtro pasabajas.
+17.43: valor rms y potencia promedio con varias frecuencias.
+17.44: potencia promedio armónica por armónica entre tensión y corriente.
+17.47: porcentaje de la potencia que aporta la componente de cd.
+17.49: valor rms exacto frente al de unas pocas armónicas.
+17.50: serie exponencial de Fourier de una rampa periódica.
+Los problemas de la línea «Sin figura» no citan una figura propia; también enlazan con su respuesta.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+## Para practicar: las figuras (4 de 5)
+
+::: {style="text-align: center"}
+[[17.54]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 17.81 del libro, del problema 17.54.](img/cap17/fig-17-81.png){width="365" style="max-height: none; margin: 0"}](../respuestas/cap17-las-series-de-fourier/#p17-54){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[17.55]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 17.82 del libro, del problema 17.55.](img/cap17/fig-17-82.png){width="278" style="max-height: none; margin: 0"}](../respuestas/cap17-las-series-de-fourier/#p17-55){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[17.61]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 17.84 del libro, del problema 17.61.](img/cap17/fig-17-84.png){width="232" style="max-height: none; margin: 0"}](../respuestas/cap17-las-series-de-fourier/#p17-61){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+:::
+
+::: {.ref}
+Problemas 17.54 a 17.61, pp. 805–806.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «17.6 Serie exponencial».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+17.54: serie exponencial de una onda escalonada por tramos.
+17.55: serie exponencial de la senoide rectificada de media onda.
+17.61: serie trigonométrica y valor rms a partir de los espectros.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+## Para practicar: las figuras (5 de 5)
+
+::: {style="text-align: center"}
+[[17.66]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 17.48 del libro, del problema 17.66.](img/cap17/fig-17-48.png){width="279" style="max-height: none; margin: 0"}](../respuestas/cap17-las-series-de-fourier/#p17-66){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+[[17.69]{style="display: block; font-size: 0.7em; font-weight: bold; line-height: 1.5"}![Figura 17.55 del libro, del problema 17.69.](img/cap17/fig-17-55.png){width="280" style="max-height: none; margin: 0"}](../respuestas/cap17-las-series-de-fourier/#p17-69){style="display: inline-block; vertical-align: top; margin: 0 18px 14px"}
+
+[Sin figura: [17.71](../respuestas/cap17-las-series-de-fourier/#p17-71), [17.73](../respuestas/cap17-las-series-de-fourier/#p17-73), [17.74](../respuestas/cap17-las-series-de-fourier/#p17-74), [17.75](../respuestas/cap17-las-series-de-fourier/#p17-75), [17.78](../respuestas/cap17-las-series-de-fourier/#p17-78), [17.81](../respuestas/cap17-las-series-de-fourier/#p17-81) y [17.82](../respuestas/cap17-las-series-de-fourier/#p17-82).]{style="font-size: 0.8em"}
+:::
+
+::: {.ref}
+Problemas 17.66 a 17.82, pp. 806–807.
+:::
+
+::: {.notes}
+Este grupo reúne problemas de «17.7 PSpice», «17.8 Aplicaciones» y «Mayor extensión».
+Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
+17.66: coeficientes de Fourier de una onda calculados con ngspice.
+17.69: coeficientes de Fourier de una onda triangular con ngspice.
+17.71: el circuito del problema 17.39, resuelto con ngspice.
+17.73: potencia de una señal con tres componentes espectrales.
+17.74: corriente con cd y dos armónicas: forma amplitud-fase y potencia.
+17.75: diseño de un filtro RC que deja pasar la cd de un tren de pulsos.
+17.78: potencia de tres armónicas eficaces y cd que se agrega.
+17.81: potencia de la rectificada de onda completa y peso de cada armónica.
+17.82: potencia promedio desde los coeficientes complejos de Fourier.
+Los problemas de la línea «Sin figura» no citan una figura propia; también enlazan con su respuesta.
+Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
+:::
+
+<!-- practicar:fin -->
