@@ -244,10 +244,14 @@ def problema_17_1():
         'e) T [s]': 10.0,
         'f)': 'periódica con cualquier T: una constante no tiene período fundamental',
         'g)': 'no es periódica',
+        'si se exige un período fundamental: f)': 'no es periódica',
         'metodo': 'Una suma de senoides es periódica si sus frecuencias son múltiplos enteros de una ω0 (su máximo '
         'común divisor) y entonces T = 2π/ω0: a) ω0 = π; b) 1 y 2π no tienen razón racional; c) sen 3t cos 4t = '
         '(sen 7t − sen t)/2, ω0 = 1; d) cos² t = (1 + cos 2t)/2, ω0 = 2; e) 0.4π y 0.6π, ω0 = 0.2π; g) la '
         'exponencial decrece siempre.',
+        'nota': 'El enunciado admite dos lecturas para f), la constante 10. Si ser periódica sólo exige f(t + T) = '
+        'f(t) para algún T > 0, la constante lo cumple con cualquier T y es periódica. Si además se exige un período '
+        'fundamental, el menor T > 0 que lo cumple, no es periódica, porque ningún T es el mínimo.',
     }
 
 
