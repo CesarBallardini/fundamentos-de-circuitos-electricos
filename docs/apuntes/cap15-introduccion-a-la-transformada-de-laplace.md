@@ -352,7 +352,8 @@ Son los que se necesitan para una fuente senoidal que se conecta en un ángulo c
 
 !!! warning "Errata del libro"
     Tabla 15.2, p. 687, fila de $\text{sen}(\omega t + \theta)$, dice $F(s) = (s\,\text{sen}\,\theta + \cos\theta)/(s^2 + \omega^2)$; debe decir $(s\,\text{sen}\,\theta + \omega\cos\theta)/(s^2 + \omega^2)$, porque con $\theta = 0$ tiene que reducirse a $\omega/(s^2 + \omega^2)$, el par del seno, y la fórmula impresa da $1/(s^2 + \omega^2)$, que es la transformada de $\text{sen}(\omega t)/\omega$.
-    Sólo coinciden si $\omega = 1$; la fila del coseno, justo debajo, sí lleva su $\omega$.
+
+Sólo coinciden si $\omega = 1$; la fila del coseno, justo debajo, sí lleva su $\omega$.
 
 ### Ejemplos del libro, resueltos en una línea
 

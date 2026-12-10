@@ -1258,7 +1258,7 @@ Con los dos cambios, ngspice da $19.6986\angle 175.742^\circ$, $19.7881\angle 17
     Ejemplo 19.16, p. 879, dice $\mathbf{z}_{11} = 19.70\angle 175.7^\circ\,\Omega$ y $\mathbf{z}_{21} = 19.79\angle 170.2^\circ\,\Omega$; debe decir $\mathbf{z}_{11} = 19.69\angle{-4.46^\circ}\,\Omega$ y $\mathbf{z}_{21} = 19.79\angle{-10.23^\circ}\,\Omega$, porque los valores impresos corresponden a la fuente de 1 A conectada al revés y a la frecuencia equivocada de 151.9 kHz.
 
 !!! warning "Errata del libro"
-    Ejemplo 19.16, p. 880, dice $\mathbf{z}_{12} = 19.70\angle 175.7^\circ\,\Omega$ y $\mathbf{z}_{22} = 19.56\angle 175.7^\circ\,\Omega$; debe decir $\mathbf{z}_{12} = 19.69\angle{-4.52^\circ}\,\Omega$ y $\mathbf{z}_{22} = 19.54\angle{-4.50^\circ}\,\Omega$, por las mismas dos causas que los de la p. 879.
+    Ejemplo 19.16, p. 880, dice $\mathbf{z}_{12} = 19.70\angle 175.7^\circ\,\Omega$ y $\mathbf{z}_{22} = 19.56\angle 175.7^\circ\,\Omega$; debe decir $\mathbf{z}_{12} = 19.69\angle{-4.52^\circ}\,\Omega$ y $\mathbf{z}_{22} = 19.54\angle{-4.50^\circ}\,\Omega$, porque tienen las mismas dos causas que los de la p. 879.
 
 *Interpretación.*
 Un $\mathbf{z}_{11}$ de $19.7\angle 175.7^\circ\,\Omega$ tendría parte real negativa: la red entregaría potencia por el puerto 1 aun sin fuentes externas.
@@ -1331,7 +1331,7 @@ Resolviendo de una vez las tres ecuaciones del circuito equivalente completo (la
     Ejemplo 19.17, p. 885, dice «Impedancia de entrada del circuito = 0.032/1.7927 × 10⁻⁶»; debe decir 0.0032/1.7927 × 10⁻⁶, porque la fuente es de 3.2 mV y con 0.032 V el cociente daría 17 850 Ω, no los 1785 Ω que se escriben a continuación.
 
 !!! warning "Errata del libro"
-    Ejemplo 19.17, p. 885, dice «Los cálculos producen 72.6 kΩ» y usa ese valor en el paralelo con la carga; debe decir 76.6 kΩ, la impedancia de salida calculada en la misma página, y el paralelo con 1.2 kΩ es entonces 1181.5 Ω.
+    Ejemplo 19.17, p. 885, dice «Los cálculos producen 72.6 kΩ» y usa ese valor en el paralelo con la carga; debe decir 76.6 kΩ, porque es la impedancia de salida calculada en la misma página, y el paralelo con 1.2 kΩ es entonces 1181.5 Ω.
 
 ### 19.9.2 Síntesis de redes en escalera
 

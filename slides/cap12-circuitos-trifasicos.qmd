@@ -895,7 +895,8 @@ Sección 12.7, ejemplo 12.8, figura 12.22, pp. 523–525.
 Las dos cargas, ambas atrasadas, suman 90 kilowatts y 85 kilovars; la corriente de línea es de apenas 297.8 miliamperes, porque son cargas muy pequeñas para 240 kilovoltios.
 El ángulo de la corriente se mide respecto de la tensión de fase V a n.
 El banco, en delta, tiene cada capacitor a la tensión de línea; con 13.80 kilovars por capacitor sale 635.7 picofaradios.
-Errata del libro: ejemplo 12.8, p. 524, dice que cada corriente de línea se atrasa 53.13° (y 36.87°) de la tensión de línea; debe decir de la tensión de fase V_an, porque θ es el ángulo de la impedancia y respecto de V_ab el atraso es θ + 30°. En la p. 525, C = 13 800/[(2π60)(240 000)] debe llevar (240 000)², porque Q = ωCV² y los 635.5 pF del libro salen con el cuadrado.
+Errata del libro: ejemplo 12.8, p. 524, dice que cada corriente de línea se atrasa 53.13° (y 36.87°) de la tensión de línea; debe decir de la tensión de fase Vₐₙ, porque θ es el ángulo de la impedancia y respecto de V_ab el atraso es θ + 30°.
+Errata del libro: ejemplo 12.8, p. 525, dice C = 13 800/[(2π60)(240 000)]; debe decir (240 000)² en el denominador, porque Q = ωCV² y los 635.5 pF del libro salen con el cuadrado.
 Errata del libro: Figura 12.22a, p. 524, dice «Carga balanceada 1» en la caja de la derecha; debe decir «Carga balanceada 2», porque el ejemplo 12.8 tiene dos cargas distintas, la de 30 kW con fp 0.6 y la de 45 kvar con fp 0.8.
 :::
 
@@ -1491,7 +1492,8 @@ Sección 12.10.1, ecuaciones (12.63) a (12.71), figura 12.35, pp. 536–537.
 Con carga balanceada y secuencia positiva, entre la tensión de línea de W1 y su corriente hay theta más 30 grados, y en W2, theta menos 30 grados.
 La suma de las lecturas es raíz de tres por V L por I L por coseno de theta, la potencia activa; la diferencia, por raíz de tres, es la reactiva, y su cociente da la tangente de theta.
 Con carga resistiva las lecturas son iguales; si el factor de potencia es menor que 0.5, la lectura de W1 es negativa.
-Errata del libro: (12.68), p. 537, dice P₁ − P₂ = V_L I_L[cos(θ + 30°) + cos(θ − 30°)] = V_L I_L 2 sen 30° sen θ; debe decir cos(θ + 30°) − cos(θ − 30°) y −V_L I_L 2 sen 30° sen θ, porque se resta P₂ y sólo así se llega a P₂ − P₁ = V_L I_L sen θ; además, «V₁I_L» debe ser V_L I_L.
+Errata del libro: (12.68), p. 537, dice P₁ − P₂ = V_L I_L[cos(θ + 30°) + cos(θ − 30°)] = V_L I_L 2 sen 30° sen θ; debe decir cos(θ + 30°) − cos(θ − 30°) y −V_L I_L 2 sen 30° sen θ, porque se resta P₂ y sólo así se llega a P₂ − P₁ = V_L I_L sen θ.
+Errata del libro: (12.68), p. 537, dice «V₁I_L» en el segundo renglón; debe decir V_L I_L, porque es el producto de la tensión y la corriente de línea, como en el primero.
 :::
 
 ## Ejemplo 12.13 del libro: tres wattímetros con neutro
@@ -1541,7 +1543,9 @@ El ejemplo 12.14 del libro no tiene circuito: da las dos lecturas de un montaje 
 La suma de las lecturas es la potencia activa total, 3660 watts, 1220 por fase.
 La diferencia por raíz de tres es la reactiva total, 935.3 vars; el cociente da un ángulo de 14.34 grados y un factor de potencia de 0.969, atrasado porque P 2 es mayor que P 1.
 En la delta cada rama tiene la tensión de línea, y su corriente es 1220 sobre 220 por 0.969, 5.724 amperes; la impedancia de fase es 38.44 ohms.
-Errata del libro: ejemplo 12.14, p. 538, da las lecturas como «P₁ = 1 560 Ω y P₂ = 2 100 Ω»; debe decir 1 560 W y 2 100 W, porque un wattímetro mide potencia; en la p. 539 el inciso de la impedancia se rotula c) por segunda vez y debe ser d), y el problema 12.70 repite el defecto de unidades («P₁ = 1200 Ω»).
+Errata del libro: ejemplo 12.14, p. 538, dice «P₁ = 1 560 Ω y P₂ = 2 100 Ω»; debe decir 1 560 W y 2 100 W, porque un wattímetro mide potencia.
+Errata del libro: ejemplo 12.14, p. 539, dice c) en el inciso de la impedancia de fase; debe decir d), porque la c) ya rotula el del ángulo de potencia.
+Errata del libro: problema 12.70, p. 552, dice «P₁ = 1200 Ω»; debe decir 1200 W, porque un wattímetro mide potencia.
 :::
 
 ## Ejemplo 12.15 del libro: las dos lecturas de una estrella

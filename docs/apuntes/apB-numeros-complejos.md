@@ -84,7 +84,7 @@ z = x + jy = r\angle\theta = r\cos\theta + jr\operatorname{sen}\theta
 $$
 
 !!! warning "Errata del libro"
-    Errata del libro: p. A-9, dice que la forma polar usa la magnitud $r$ y «el ángulo $f$»; debe decir «el ángulo $\theta$», porque es el ángulo de la figura B.1 y de las ecuaciones (B.4)–(B.6).
+    p. A-9, dice que la forma polar usa la magnitud $r$ y «el ángulo $f$»; debe decir «el ángulo $\theta$», porque es el ángulo de la figura B.1 y de las ecuaciones (B.4)–(B.6).
 
 ### El cuadrante del ángulo
 
@@ -206,10 +206,10 @@ En forma polar no hay atajo: para sumar $r_1\angle\theta_1 + r_2\angle\theta_2$ 
 Por eso la LCK y la LTK, que son sumas de fasores, se trabajan en rectangular.
 
 !!! warning "Errata del libro"
-    Errata del libro: (B.12), p. A-12, dice $z_1 = z_2 = (x_1 + x_2) + jy_1 + y_2$; debe decir $z_1 + z_2 = (x_1 + x_2) + j(y_1 + y_2)$, porque es la suma y la parte imaginaria completa va multiplicada por $j$.
+    (B.12), p. A-12, dice $z_1 = z_2 = (x_1 + x_2) + jy_1 + y_2$; debe decir $z_1 + z_2 = (x_1 + x_2) + j(y_1 + y_2)$, porque es la suma y la parte imaginaria completa va multiplicada por $j$.
 
 !!! warning "Errata del libro"
-    Errata del libro: (B.13), p. A-12, dice $z_1 = z_2 = (x_1 + x_2) + j(y_1 + y_2)$; debe decir $z_1 - z_2 = (x_1 - x_2) + j(y_1 - y_2)$, porque es la diferencia: las partes reales y las imaginarias se restan.
+    (B.13), p. A-12, dice $z_1 = z_2 = (x_1 + x_2) + j(y_1 + y_2)$; debe decir $z_1 - z_2 = (x_1 - x_2) + j(y_1 - y_2)$, porque es la diferencia: las partes reales y las imaginarias se restan.
 
 ### Producto y cociente
 
@@ -245,7 +245,7 @@ La razón es la cuenta de operaciones: en polar, un producto es una multiplicaci
 Cuando los datos vienen en formas mezcladas, pasar de una forma a la otra también cuesta (una raíz y un arco tangente, o un seno y un coseno), y conviene elegir la forma según la operación que domina; el complemento del final muestra que esa elección también importa para el redondeo.
 
 !!! warning "Errata del libro"
-    Errata del libro: (B.14), p. A-12, dice $z_1z_2 = r_1r_2\,/\theta_1 + \theta_2$, con una barra suelta; debe decir $z_1z_2 = r_1r_2\angle(\theta_1 + \theta_2)$, porque el ángulo del producto es la suma de los dos ángulos y no una división.
+    (B.14), p. A-12, dice $z_1z_2 = r_1r_2\,/\theta_1 + \theta_2$, con una barra suelta; debe decir $z_1z_2 = r_1r_2\angle(\theta_1 + \theta_2)$, porque el ángulo del producto es la suma de los dos ángulos y no una división.
 
 ### Aplicación: la admitancia de una línea y la matriz $\mathbf{Y}_{\text{bus}}$
 
@@ -309,13 +309,13 @@ En b) todos los datos estaban en rectangular y los productos fueron cortos; las 
 El ejemplo B.3 del libro (pp. A-12–A-13) practica lo mismo con $A = 2 + j5$ y $B = 4 - j6$: $A^*(A + B) = (2 - j5)(6 - j) = 7 - j32$ y $(A + B)/(A - B) = (6 - j)/(-2 + j11) = -0.184 - j0.512$.
 
 !!! warning "Errata del libro"
-    Errata del libro: ejemplo B.3, p. A-13, dice $A - B = (2 - 4) + j5 - -6) = -2 + j11$; debe decir $A - B = (2 - 4) + j(5 - (-6)) = -2 + j11$, porque falta el paréntesis que abre la parte imaginaria.
+    ejemplo B.3, p. A-13, dice $A - B = (2 - 4) + j5 - -6) = -2 + j11$; debe decir $A - B = (2 - 4) + j(5 - (-6)) = -2 + j11$, porque falta el paréntesis que abre la parte imaginaria.
 
 !!! warning "Errata del libro"
-    Errata del libro: problema de práctica B.3, p. A-13, dice que el inciso b) es $D2/C^*$; debe decir $D^2/C^*$, porque la respuesta impresa, $-5.19 + j6.776$, es la del cuadrado.
+    problema de práctica B.3, p. A-13, dice que el inciso b) es $D2/C^*$; debe decir $D^2/C^*$, porque la respuesta impresa, $-5.19 + j6.776$, es la del cuadrado.
 
 !!! warning "Errata del libro"
-    Errata del libro: problema de práctica B.3, p. A-13, da para el inciso c) la respuesta $6.054 + j11.53$; debe decir $6.045 + j11.53$, porque $2CD/(C + D) = (538 + j1026)/89$.
+    problema de práctica B.3, p. A-13, da para el inciso c) la respuesta $6.054 + j11.53$; debe decir $6.045 + j11.53$, porque $2CD/(C + D) = (538 + j1026)/89$.
 
 En el último, $2CD = -62 + j106$ y $C + D = 5 + j8$, y $538/89 = 6.0449$: en la respuesta impresa están intercambiadas las dos últimas cifras de la parte real.
 
@@ -442,7 +442,7 @@ $$
 Un coseno es la suma de dos flechas que giran en sentidos opuestos, conjugadas entre sí, cuya suma queda siempre sobre el eje real.
 
 !!! warning "Errata del libro"
-    Errata del libro: p. A-15, dice que (B.27) sale de restar la ecuación (B.24) de la (B.23); debe decir la ecuación (B.25), porque es la que contiene $e^{-j\theta}$.
+    p. A-15, dice que (B.27) sale de restar la ecuación (B.24) de la (B.23); debe decir la ecuación (B.25), porque es la que contiene $e^{-j\theta}$.
 
 ### Identidades útiles
 
@@ -461,7 +461,7 @@ El libro cierra el apéndice con una lista de identidades para $z = x + jy = r\a
 En la fórmula de las raíces el término $2\pi k/n$ está en radianes; si $\theta$ se da en grados, se suma $360^\circ k/n$, como hace la respuesta del problema de práctica B.5.
 
 !!! warning "Errata del libro"
-    Errata del libro: identidades útiles, p. A-15, dice $(\;e^{(\alpha + j\omega)t}) = \operatorname{Im}(e^{\alpha t}e^{j\omega t})$, sin el operador del primer miembro; debe decir $\operatorname{Im}(e^{(\alpha + j\omega)t}) = \operatorname{Im}(e^{\alpha t}e^{j\omega t})$, porque es la parte imaginaria la que da $e^{\alpha t}\operatorname{sen}\omega t$.
+    identidades útiles, p. A-15, dice $(\;e^{(\alpha + j\omega)t}) = \operatorname{Im}(e^{\alpha t}e^{j\omega t})$, sin el operador del primer miembro; debe decir $\operatorname{Im}(e^{(\alpha + j\omega)t}) = \operatorname{Im}(e^{\alpha t}e^{j\omega t})$, porque es la parte imaginaria la que da $e^{\alpha t}\operatorname{sen}\omega t$.
 
 El ejemplo B.5 del libro (p. A-15) aplica la potencia y la raíz a $A = 6 + j8 = 10\angle 53.13^\circ$: $\sqrt{A} = 3.162\angle 26.57^\circ$ y $A^4 = 10^4\angle 212.52^\circ$.
 El libro escribe $26.56^\circ$: la mitad del $53.13^\circ$ impreso es $26.565^\circ$, que admite los dos redondeos, y el ángulo exacto, $26.5651^\circ$, redondea a $26.57^\circ$; no es una errata.

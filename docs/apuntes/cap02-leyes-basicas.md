@@ -331,8 +331,7 @@ $$
 Para el nodo de la figura 2.16, con $i_1$, $i_3$, $i_4$ entrando e $i_2$, $i_5$ saliendo, queda $i_1 - i_2 + i_3 + i_4 - i_5 = 0$, es decir $i_1 + i_3 + i_4 = i_2 + i_5$.
 
 !!! warning "Errata del libro"
-    La ecuación (2.17) (p. 38) está impresa como $i_1 + i_3 + i_4 = i_2 + i_3$.
-    Debe decir $i_1 + i_3 + i_4 = i_2 + i_5$: las corrientes que salen del nodo son $i_2$ e $i_5$, e $i_3$ ya figura en el lado de las que entran.
+    (2.17), p. 38, dice $i_1 + i_3 + i_4 = i_2 + i_3$; debe decir $i_1 + i_3 + i_4 = i_2 + i_5$, porque las corrientes que salen del nodo son $i_2$ e $i_5$, e $i_3$ ya figura en el lado de las que entran.
 
 **Frontera cerrada.**
 La LCK vale para cualquier superficie cerrada que corte al circuito, no sólo para un punto: la corriente neta que atraviesa la frontera es cero.
@@ -470,12 +469,10 @@ Con la ley de Ohm, $v_1 = 2i$ y $v_2 = -3i$ (la corriente entra a $3\,\Omega$ po
 ![Figura 2.21 del libro. a) Lazo con una fuente de 20 V con el + arriba, un resistor de 2 Ω arriba con su tensión v1 (+ a la izquierda) y un resistor de 3 Ω a la derecha con su tensión v2 (− arriba, + abajo). b) El mismo lazo con la corriente i en sentido horario.](img/cap02/fig-2-21.png)
 
 !!! warning "Errata del libro"
-    En el ejemplo 2.5 (p. 40), después de $-20 + 2i + 3i = 0$, el libro escribe $5i = 0$ y concluye $i = 4\,\text{A}$.
-    Debe decir $5i = 20$: el término de la fuente pasa al otro lado con signo positivo, y sólo así resulta $i = 4\,\text{A}$.
+    Ejemplo 2.5, p. 40, dice $5i = 0$ después de $-20 + 2i + 3i = 0$; debe decir $5i = 20$, porque el término de la fuente pasa al otro lado con signo positivo, y sólo así resulta $i = 4\,\text{A}$.
 
 !!! warning "Errata del libro"
-    En el ejemplo 2.8 (p. 43) los resultados aparecen como $v_2 = 6\,\text{A}$ y $v_3 = 6\,\text{A}$.
-    Deben ser $v_2 = 6\,\text{V}$ y $v_3 = 6\,\text{V}$: son tensiones, $3 \cdot 2$ y $6 \cdot 1$ en ohms por amperes.
+    Ejemplo 2.8, p. 43, dice $v_2 = 6\,\text{A}$ y $v_3 = 6\,\text{A}$; debe decir $v_2 = 6\,\text{V}$ y $v_3 = 6\,\text{V}$, porque son tensiones, $3 \cdot 2$ y $6 \cdot 1$ en ohms por amperes.
 
 *Libro: sección 2.4, ecuaciones (2.13)–(2.23), figuras 2.16–2.28, ejemplos 2.5–2.8, pp. 37–43.*
 
@@ -539,8 +536,7 @@ En la figura 2.31 los dos resistores comparten la tensión $v$.
 La LCK en el nodo $a$ dice que $i = i_1 + i_2 = v/R_1 + v/R_2$.
 
 !!! warning "Errata del libro"
-    La ecuación (2.34) (p. 45) está impresa como $i_1 = i_1 + i_2$.
-    Debe decir $i = i_1 + i_2$: es la LCK en el nodo $a$, donde entra la corriente total $i$ y salen $i_1$ e $i_2$.
+    (2.34), p. 45, dice $i_1 = i_1 + i_2$; debe decir $i = i_1 + i_2$, porque es la LCK en el nodo $a$, donde entra la corriente total $i$ y salen $i_1$ e $i_2$.
 
 Igualando con $i = v/R_{\text{eq}}$:
 
@@ -680,8 +676,7 @@ La fuente entrega $180 \cdot 0.03 = 5.4\,\text{W}$ y los resistores absorben $1.
 ![Figura 2.44 del libro. a) Fuente de corriente de 30 mA que inyecta hacia arriba, en paralelo con un resistor de 9 kΩ, con la tensión vo (+ arriba), y con una rama formada por 6 kΩ arriba y 12 kΩ a la derecha. b) El mismo circuito con la rama reducida a 18 kΩ; io sale de la fuente, i1 baja por el de 9 kΩ e i2 va hacia el de 18 kΩ.](img/cap02/fig-2-44.png)
 
 !!! warning "Errata del libro"
-    En el ejemplo 2.13 se lee «los resistores de 6 y 12 Ω» (p. 51) y «el resistor de 6 Ω» (p. 52).
-    Deben decir 6 y 12 kΩ, y 6 kΩ: así están en la figura 2.44, y sólo con kiloohms la suma da los 18 kΩ y la potencia los 0.6 W que el propio libro calcula.
+    Ejemplo 2.13, pp. 51 y 52, dice «los resistores de 6 y 12 Ω» y «el resistor de 6 Ω»; debe decir 6 y 12 kΩ, y 6 kΩ, porque así están en la figura 2.44, y sólo con kiloohms la suma da los 18 kΩ y la potencia los 0.6 W que el propio libro calcula.
 
 ### Ejemplo: una red en escalera
 
@@ -910,8 +905,7 @@ Con $R = p/I^2$: $R_1 = 4.05\,\Omega$, $R_2 = 1.944\,\Omega$ (15 W) y $R_3 = 1.2
 ![Figura 2.56 del libro. a) Una batería de 9 V con una lámpara de 20 W en paralelo y, en otra rama, una de 15 W en serie con una de 10 W. b) El modelo resistivo: la corriente total I sale de la batería; I1 va hacia R1, la lámpara de 20 W, con la tensión V1; I2 baja por R2 y R3 en serie, con las tensiones V2 y V3 (+ arriba en cada uno).](img/cap02/fig-2-56.png)
 
 !!! warning "Errata del libro"
-    En el ejemplo 2.16 (p. 60) $R_2$ y $R_3$ se calculan con $2.777\,\text{A}$ y dan $1.945\,\Omega$ y $1.297\,\Omega$.
-    Debe usarse $I_2 = 25/9 = 2.778\,\text{A}$, el valor que el libro obtuvo dos líneas antes: resultan $R_2 = 1.944\,\Omega$ y $R_3 = 1.296\,\Omega$, que con $9\,\text{V}$ dan otra vez $2.778\,\text{A}$.
+    Ejemplo 2.16, p. 60, dice $R_2 = 1.945\,\Omega$ y $R_3 = 1.297\,\Omega$, calculados con $2.777\,\text{A}$; debe decir $R_2 = 1.944\,\Omega$ y $R_3 = 1.296\,\Omega$, porque la corriente es $I_2 = 25/9 = 2.778\,\text{A}$, el valor que el libro obtuvo dos líneas antes, y con esos resistores $9\,\text{V}$ dan otra vez $2.778\,\text{A}$.
 
 En una instalación real además hay que contar la resistencia de los cables, que en los ejemplos anteriores se supuso nula.
 
@@ -1017,9 +1011,13 @@ $$
 Para un rango de $0$ a $1\,\text{A}$: $R_n = (50\times10^{-6} \cdot 2000)/(1 - 50\times10^{-6}) = 0.1000\,\Omega$, y el amperímetro completo presenta $0.1\,\Omega$ al circuito.
 
 !!! warning "Errata del libro"
-    En la p. 62 el divisor aparece como $I_m = \frac{R_n}{R_n - R_m}\,I_{fs}$ y la (2.61) como $R_m = \frac{I_m}{I_{fs} - I_m}\,I_m$.
-    Deben decir $I_m = \frac{R_n}{R_n + R_m}\,I_{fs}$ y $R_n = \frac{I_m R_m}{I_{fs} - I_m}$: en un divisor de corriente el denominador es la suma de las dos resistencias, y lo que se despeja es $R_n$, el resistor que se diseña, porque $R_m$ es un dato del mecanismo.
-    El mismo párrafo llama $R_m$ al resistor en derivación; es $R_n$.
+    P. 62, dice que el resistor en paralelo con el mecanismo tiene «resistencia $R_m$»; debe decir $R_n$, porque $R_m$ es la resistencia del mecanismo.
+
+!!! warning "Errata del libro"
+    P. 62, el divisor de corriente dice $I_m = \frac{R_n}{R_n - R_m}\,I_{fs}$; debe decir $I_m = \frac{R_n}{R_n + R_m}\,I_{fs}$, porque en un divisor de corriente el denominador es la suma de las dos resistencias.
+
+!!! warning "Errata del libro"
+    (2.61), p. 62, dice $R_m = \frac{I_m}{I_{fs} - I_m}\,I_m$; debe decir $R_n = \frac{I_m R_m}{I_{fs} - I_m}$, porque lo que se despeja es $R_n$, el resistor que se diseña, y $R_m$ es un dato del mecanismo.
 
 **Medición de resistencia.**
 La forma indirecta es medir $V$ con un voltímetro y $I$ con un amperímetro y calcular $R_x = V/I$ (ecuación 2.62).

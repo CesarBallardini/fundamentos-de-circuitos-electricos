@@ -134,7 +134,7 @@ Si dos fuentes producen por separado las corrientes i1 e i2, las potencias por s
 Ese término cruzado puede ser positivo o negativo según los sentidos de las dos corrientes, y no se le puede asignar a ninguna fuente.
 Por eso todos los teoremas del capítulo trabajan con tensiones y corrientes, y la potencia se calcula al final con la tensión o la corriente total.
 Lo vamos a comprobar con números en el ejemplo de los dos generadores.
-Errata del libro: la fórmula de la potencia, p. 129, dice p = i²R = v¹/R; debe decir v²/R, porque el párrafo argumenta justamente que la potencia es cuadrática.
+Errata del libro: fórmula de la potencia, p. 129, dice p = i² R = v¹/R; debe decir v²/R, porque el argumento del párrafo es justamente que la potencia es cuadrática.
 :::
 
 ## Usar la proporcionalidad
@@ -154,8 +154,8 @@ En lugar de partir de la fuente y repartir corrientes hacia la carga, se supone 
 Cada paso usa valores ya conocidos, así que no hay que resolver ningún sistema.
 Al llegar a la fuente se sabe qué valor de fuente produciría la salida supuesta, y como todo es proporcional, basta escalar.
 En el ejemplo 4.1 del libro hay una fuente controlada de 3 vx y se ve que duplicar la fuente de 12 a 24 V duplica la corriente: la fuente controlada no rompe la proporcionalidad porque es parte del circuito, no de la excitación.
-Errata del libro: (4.1.2), p. 129, dice −3vs − vs; debe decir −3vx − vs, porque sólo con la fuente controlada y vx = 2i1 se llega a la (4.1.3).
-Errata del libro: el ejemplo 4.1, p. 129, dice Io = 12/16 A para vs = 12 V; debe decir 12/76 A, o 0.158 A, porque la línea anterior da i2 = vs/76, y el resultado para 24 V, 24/76 A, está bien.
+Errata del libro: (4.1.2), p. 129, dice −4i₁ + 16i₂ − 3vₛ − vₛ = 0; debe decir −3vₓ, el valor de la fuente controlada, porque sólo así, con vₓ = 2i₁, se llega a la (4.1.3), −10i₁ + 16i₂ − vₛ = 0.
+Errata del libro: ejemplo 4.1, p. 129, dice Iₒ = 12/16 A para vₛ = 12 V; debe decir 12/76 A = 0.158 A, porque la línea anterior da i₂ = vₛ/76.
 :::
 
 ## Ejemplo 4.1 del libro: proporcionalidad con una fuente controlada
@@ -474,8 +474,8 @@ Una fuente ideal no se transforma, porque daría una fuente infinita.
 Con una fuente dependiente vale lo mismo, siempre que el resistor que se mueve no sea el que lleva la variable de control.
 En vacío la versión serie no disipa nada en R y la paralelo disipa is cuadrado por R: la transformación sirve para lo que pasa fuera de los terminales.
 En el ejemplo 4.6 la reducción termina en 2 A con 8 en paralelo con 2 Ω, y vo vale 3.2 V; en el 4.7 la fuente de 18 V queda como está y vx da 7.5 V.
-Errata del libro: el ejemplo 4.7, p. 138, dice «la fuente de tensión de 3 Ω»; debe decir 3 V, porque es la fuente de la figura 4.21b.
-Errata del libro: el recuadro siguiente, p. 138, dice «Problema de práctica 4.4»; debe decir 4.7, porque así lo nombra el pie de la figura 4.22.
+Errata del libro: ejemplo 4.7, p. 138, dice «la fuente de tensión de 3 Ω»; debe decir 3 V, porque es la fuente de 3 V de la figura 4.21b.
+Errata del libro: p. 138, el recuadro del problema de práctica que sigue al ejemplo 4.7 dice «Problema de práctica 4.4»; debe decir 4.7, porque así lo numera el pie de la figura 4.22.
 :::
 
 ## Ejemplo 4.6 del libro: reducción por transformaciones
@@ -600,7 +600,7 @@ Los dos valores salen de dos experimentos.
 Sin carga no cae nada en RTh, así que la tensión en los terminales es la de la fuente.
 Con la fuente apagada sólo queda RTh.
 Vista como relación entre tensión y corriente, con i saliendo por a hacia la carga, el equivalente es una recta: dos números alcanzan para describir cualquier circuito lineal de dos terminales.
-Errata del libro: las ecuaciones de la p. 139 dicen (4.6) dos veces; la segunda debe decir (4.7), porque la siguiente que numera el libro es la (4.8).
+Errata del libro: p. 139, dice (4.6) en las dos ecuaciones; la segunda, R_Th = Rₑₙ, debe decir (4.7), porque la siguiente que numera el libro es la (4.8).
 :::
 
 ## Cómo se calcula $R_{\text{Th}}$
@@ -647,7 +647,7 @@ En el ejemplo 4.8 del libro la red vista desde la carga vale 30 V con 4 Ω, y la
 Las fórmulas muestran también qué significa una resistencia de Thevenin chica: mientras la carga sea mucho mayor, la tensión casi no se mueve.
 Es la idea de fortaleza de una fuente o de una barra, que retomamos con Norton.
 La receta: separar la carga y marcar a y b; calcular la tensión de vacío; calcular RTh por el camino que convenga; reconectar la carga al equivalente; y comprobar con un valor de carga resolviendo el circuito completo.
-Errata del libro: el texto que presenta (4.8), p. 140, dice «la corriente VL a través de la carga»; debe decir IL, porque se trata de la corriente.
+Errata del libro: texto que presenta (4.8), p. 140, dice «la corriente V_L a través de la carga»; debe decir I_L, porque se trata de una corriente.
 :::
 
 ## Ejemplo 4.8 del libro: una carga que cambia
@@ -692,9 +692,9 @@ El libro resuelve por análisis de lazo dos veces, con una fuente de prueba de 1
 Aquí usamos análisis nodal con un supernodo y el tercer camino, sin apagar la fuente de 5 A.
 La fuente controlada une L y M, con el más en M, así que M tiene el triple de tensión que L.
 El resistor interno de 2 Ω queda dentro del supernodo y no aparece en su LCK.
-Errata del libro: (4.9.1), p. 142, dice i1 = 3i2; debe decir i1 = −3i2, porque sale de −4i2 = i1 − i2.
-Errata del libro: (4.9.3), p. 142, dice +2; debe decir +1, porque la fuente de prueba vale 1 V.
-Errata del libro: la relación de vx, p. 143, dice 4(i1 + i2); debe decir 4(i1 − i2), porque con el signo más saldría i2 = 30 A y no 10/3 A.
+Errata del libro: (4.9.1), p. 142, dice i₁ = 3i₂; debe decir i₁ = −3i₂, porque sale de −4i₂ = vₓ = i₁ − i₂.
+Errata del libro: (4.9.3), p. 142, dice 6(i₃ − i₂) + 2i₃ + 2 = 0; debe decir 6(i₃ − i₂) + 2i₃ + 1 = 0, porque la fuente de prueba vale 1 V.
+Errata del libro: p. 143, dice vₓ = 4(i₁ + i₂) para la tensión del resistor de 4 Ω; debe decir vₓ = 4(i₁ − i₂), porque con el signo más resultaría i₂ = 30 A en lugar de 10/3 A.
 Los resultados finales del libro están bien.
 :::
 
@@ -1015,9 +1015,9 @@ Si se aplica una tensión v en los terminales, la corriente que entra al circuit
 En cortocircuito v vale cero; la corriente de cortocircuito se mide saliendo por a, así que D0 es menos IN.
 Con las fuentes internas apagadas, C0 es la inversa de RTh.
 Como sólo se usó la superposición, basta que sea lineal la parte reemplazada: la carga puede ser una lámpara, un diodo o un motor, y el punto de trabajo es el cruce de la recta con la curva de la carga.
-Errata del libro: la explicación de (4.18), p. 149, dice «y contiene las contribuciones» de las fuentes internas; debe decir «y D0 contiene», porque así impreso parece que C0v las incluye.
-Errata del libro: la derivación de Norton, p. 149, dice vo = 0 para el cortocircuito; debe decir v = 0, porque la tensión aplicada se llama v.
-Errata del libro: la p. 150 dice que la ecuación (4.19) se convierte en la (4.20); debe decir (4.18), porque es la que se transforma al reemplazar C0 y D0.
+Errata del libro: p. 149, al explicar (4.18), dice «y contiene las contribuciones» de las fuentes internas; debe decir «y D₀ contiene», porque así impreso parece que C₀ v incluye también las fuentes internas.
+Errata del libro: p. 149, última línea, dice «vₒ = 0» para el cortocircuito; debe decir v = 0, porque la tensión aplicada se llama v.
+Errata del libro: p. 150, dice que «la ecuación (4.19) se convierte en» la (4.20); debe decir (4.18), porque es la que se transforma al reemplazar C₀ y D₀.
 :::
 
 # 4.8 Máxima transferencia de potencia
@@ -1084,7 +1084,7 @@ Ese cambio de signo confirma que es un máximo sin calcular la derivada segunda.
 El libro dice que fuente y carga se igualan; en otros textos se habla de carga adaptada.
 Reemplazando RL por RTh en la fórmula de la potencia sale la potencia máxima, VTh al cuadrado sobre cuatro RTh.
 Ojo: esa fórmula vale sólo en el punto adaptado; para cualquier otra carga se vuelve a la (4.21).
-Errata del libro: la condición 0 = RTh − RL, p. 151, está numerada (4.42); debe decir (4.22), porque está entre la (4.21) y la (4.23).
+Errata del libro: p. 151, dice (4.42) como número de la condición 0 = R_Th − R_L; debe decir (4.22), porque está entre la (4.21) y la (4.23).
 :::
 
 ## La curva normalizada
@@ -1300,7 +1300,7 @@ La tensión en los terminales baja cuando la carga pide más corriente: es el ef
 Para medir el modelo, la tensión en vacío da la fuente; el libro propone ajustar la carga hasta tener la mitad de esa tensión, y en ese punto la carga es igual a la resistencia interna.
 Con una batería de auto de 12 V y 0.05 Ω eso serían 120 A: conviene medir con una carga moderada, porque dos mediciones alcanzan.
 En el ejemplo 4.16, la carga de 2 W a 12 V es de 72 Ω y toma un sexto de ampere.
-Errata del libro: el ejemplo 4.16, p. 157, dice que vL = 12 V al desconectar la carga; debe decir al conectarla, porque desconectada la tensión es la de vacío, 12.4 V.
+Errata del libro: ejemplo 4.16, p. 157, dice «al desconectar la carga, como se muestra en la figura 4.62a), v_L = 12 V»; debe decir al conectarla, porque la figura y los números corresponden a la carga conectada, y desconectada la tensión es la de vacío, 12.4 V.
 :::
 
 ## Ejemplo 4.16 del libro: el modelo de una fuente
@@ -1358,7 +1358,7 @@ Se ajusta R2 hasta que el galvanómetro marque cero.
 Sin corriente por el galvanómetro, cada divisor trabaja como si estuviera solo y las dos tensiones de los puntos medios son iguales.
 Igualando y simplificando queda R2 por R3 igual a R1 por Rx.
 Si R1 y R3 son iguales, la lectura de R2 en el equilibrio es directamente Rx.
-Errata del libro: (4.29), p. 158, dice vL en el primer miembro; debe decir v1, porque es la tensión de R2.
+Errata del libro: (4.29), p. 158, dice v_L en el primer miembro; debe decir v₁, porque es la tensión de R₂.
 :::
 
 ## Ejemplo 4.17 del libro: medir con el puente equilibrado

@@ -1650,7 +1650,7 @@ Como control, a un millón de radianes por segundo la inductancia vale j 2 ohms 
 Un z 11 con ángulo de 175 grados tendría parte real negativa, y desde el puerto 1 se ve casi un resistor de 20 ohms.
 Los valores del libro se reproducen invirtiendo la fuente y simulando a 151.9 kilohertz.
 Errata del libro: ejemplo 19.16, p. 879, dice z₁₁ = 19.70∠175.7° Ω y z₂₁ = 19.79∠170.2° Ω; debe decir z₁₁ = 19.69∠−4.46° Ω y z₂₁ = 19.79∠−10.23° Ω, porque los valores impresos corresponden a la fuente de 1 A conectada al revés y a la frecuencia equivocada de 151.9 kHz.
-Errata del libro: ejemplo 19.16, p. 880, dice z₁₂ = 19.70∠175.7° Ω y z₂₂ = 19.56∠175.7° Ω; debe decir z₁₂ = 19.69∠−4.52° Ω y z₂₂ = 19.54∠−4.50° Ω, por las mismas dos causas que los de la p. 879.
+Errata del libro: ejemplo 19.16, p. 880, dice z₁₂ = 19.70∠175.7° Ω y z₂₂ = 19.56∠175.7° Ω; debe decir z₁₂ = 19.69∠−4.52° Ω y z₂₂ = 19.54∠−4.50° Ω, porque tienen las mismas dos causas que los de la p. 879.
 :::
 
 # 19.9 Aplicaciones
@@ -1692,7 +1692,7 @@ En el ejemplo 19.17 la ganancia desde la fuente es menos 32.82.
 Con parámetros ABCD, la ganancia en vacío de una línea es uno sobre A: el efecto Ferranti.
 Errata del libro: ejemplo 19.17, p. 884, dice V_o = −105.09∠0° mV (y lo repite en la p. 885); debe decir −105.02 mV, porque es la ganancia del circuito, −32.82, por los 3.2 mV de la fuente.
 Errata del libro: ejemplo 19.17, p. 885, dice «Impedancia de entrada del circuito = 0.032/1.7927 × 10⁻⁶»; debe decir 0.0032/1.7927 × 10⁻⁶, porque la fuente es de 3.2 mV y con 0.032 V el cociente daría 17 850 Ω, no los 1785 Ω que se escriben a continuación.
-Errata del libro: ejemplo 19.17, p. 885, dice «Los cálculos producen 72.6 kΩ» y usa ese valor en el paralelo con la carga; debe decir 76.6 kΩ, la impedancia de salida calculada en la misma página, y el paralelo con 1.2 kΩ es entonces 1181.5 Ω.
+Errata del libro: ejemplo 19.17, p. 885, dice «Los cálculos producen 72.6 kΩ» y usa ese valor en el paralelo con la carga; debe decir 76.6 kΩ, porque es la impedancia de salida calculada en la misma página, y el paralelo con 1.2 kΩ es entonces 1181.5 Ω.
 :::
 
 ## Ejemplo 19.17 del libro: amplificador de emisor común

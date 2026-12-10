@@ -174,8 +174,9 @@ El libro llega al mismo valor derivando una LCK y una LTK y resolviendo el siste
 La corriente del resistor de 2 Ω cambia a razón de $\tfrac{1}{2} \cdot \tfrac{2}{3} = \tfrac{1}{3}\,\text{A/s}$.
 
 !!! warning "Errata del libro"
-    Al final del inciso b) del ejemplo 8.2 (p. 319), el libro calcula de más $di_R(0^+)/dt$ y escribe «$v_R = 5i_R$», con lo que obtiene $\tfrac{1}{5} \cdot \tfrac{2}{3} = \tfrac{2}{15}\,\text{A/s}$.
-    Debe decir $v_R = 2i_R$ y $di_R(0^+)/dt = \tfrac{1}{2} \cdot \tfrac{2}{3} = \tfrac{1}{3}\,\text{A/s}$, porque $v_R$ es la tensión del resistor de 2 Ω (figura 8.5).
+    Ejemplo 8.2, p. 319, dice «$v_R = 5i_R$» y obtiene $di_R(0^+)/dt = \tfrac{1}{5} \cdot \tfrac{2}{3} = \tfrac{2}{15}\,\text{A/s}$; debe decir $v_R = 2i_R$ y $\tfrac{1}{2} \cdot \tfrac{2}{3} = \tfrac{1}{3}\,\text{A/s}$, porque $v_R$ es la tensión del resistor de 2 Ω (figura 8.5).
+
+Es un cálculo de más, al final del inciso b): el ejemplo no pide esa derivada.
 
 *Valores finales.*
 Con el inductor otra vez en cortocircuito, $v_b = 0$ y el capacitor vuelve a $-20\,\text{V}$; el divisor de corriente da $i_L(\infty) = 3 \cdot 2/6 = 1\,\text{A}$ y $v_R(\infty) = 2 \cdot 2 = 4\,\text{V}$.
@@ -478,8 +479,7 @@ Con el capacitor abierto, la rama de 3 Ω no lleva corriente y toda la de la fue
 La tensión del capacitor es la de la rama del inductor, $v(0) = 6 \cdot 1 = 6\,\text{V}$, porque el resistor de 3 Ω no tiene caída.
 
 !!! warning "Errata del libro"
-    En la solución del ejemplo 8.4 (p. 324), el libro dice que para $t < 0$ el inductor actúa «como circuito derivado».
-    Debe decir **como cortocircuito**: en régimen de cd la tensión de un inductor es nula, y la figura 8.11a) del propio libro lo dibuja reemplazado por un cable.
+    Ejemplo 8.4, p. 324, dice que para $t < 0$ el inductor actúa «como circuito derivado»; debe decir **como cortocircuito**, porque en régimen de cd su tensión es nula, como dibuja la figura 8.11a).
 
 *Después de la maniobra.*
 Queda un solo lazo: el capacitor, los resistores de 3 Ω y 6 Ω (en serie, $R = 9\,\Omega$) y el inductor.
@@ -707,8 +707,7 @@ Es la corriente inicial del capacitor dividida por $C$: en $t = 0$ el capacitor 
 Conocida $v(t)$, las demás variables salen de ella: $i_R = v/R$, $i_C = C\,dv/dt$ y la corriente del inductor por la LCK.
 
 !!! warning "Errata del libro"
-    En el último párrafo de la sección 8.4 (p. 327), el libro dice «la tensión del capacitor es $v_C = C\,dv/dt$».
-    Debe decir que **la corriente** del capacitor es $i_C = C\,dv/dt$: en el circuito en paralelo la tensión del capacitor es la propia $v$, y lo que se obtiene derivándola es la corriente.
+    Sección 8.4, p. 327, dice «la tensión del capacitor es $v_C = C\,dv/dt$»; debe decir que **la corriente** del capacitor es $i_C = C\,dv/dt$, porque en el circuito en paralelo la tensión del capacitor es la propia $v$, y derivándola se obtiene la corriente.
 
 ### Serie frente a paralelo
 
@@ -872,8 +871,7 @@ En el ejemplo 8.7 (pp. 333–336), la fuente de 24 V alimenta por $R$ un inducto
 La figura 8.20 del libro superpone las tres tensiones: la crítica es la que se acerca más rápido a 24 V sin pasarse.
 
 !!! warning "Errata del libro"
-    En la figura 8.20 (p. 336), la escala del eje vertical dice 0, 5, 10, 15, 20, **35**, 30, 35, 40.
-    El rótulo entre 20 y 30 debe ser 25: la escala es uniforme, de 5 en 5.
+    Figura 8.20, p. 336, dice 0, 5, 10, 15, 20, **35**, 30, 35, 40 en el eje vertical; debe decir 25 entre 20 y 30, porque la escala es uniforme, de 5 en 5.
 
 ### Ejemplo: corriente de conexión de un banco de capacitores
 
@@ -1376,10 +1374,15 @@ con $v(3) = 2.147\,\text{V}$ y $v(4) = 0.790\,\text{V}$.
 (El coeficiente $-0.75$ del segundo tramo es exacto: el término $0.75e^{-9t}$ del primero ya se había extinguido en $t = 2$ y el escalón de bajada lo vuelve a crear con el signo opuesto.)
 
 !!! warning "Errata del libro"
-    En la solución del ejemplo 8.12 (pp. 346–347) hay tres errores.
-    El paso 4 dice «se trata de un circuito *RLC* en paralelo»; debe decir **en serie**: después del equivalente de Thevenin, el resistor de 30 Ω, el inductor y el capacitor forman un solo lazo, y las raíces $-1$ y $-9$ salen de $\alpha = R/(2L)$.
-    En la comprobación, el libro escribe «$0 = 9A_2 - A_2 + 6$»; con $A_1 = -9A_2$ debe ser $0 = -9A_2 + A_2 + 6$, que es lo que da $A_2 = 0.75$.
-    Y escribe $v(1) = -2.483 + 0.0001 + 6 = -3.552\,\text{V}$; la suma da $v(1) = +3.517\,\text{V}$, que es lo que muestra la gráfica de la figura 8.37.
+    Ejemplo 8.12, p. 346, dice en el paso 4 «se trata de un circuito *RLC* en paralelo»; debe decir **en serie**, porque tras el Thevenin el resistor de 30 Ω, el inductor y el capacitor forman un solo lazo.
+
+!!! warning "Errata del libro"
+    Ejemplo 8.12, p. 347, dice «$0 = 9A_2 - A_2 + 6$»; debe decir $0 = -9A_2 + A_2 + 6$, porque $A_1 = -9A_2$.
+
+!!! warning "Errata del libro"
+    Ejemplo 8.12, p. 347, dice $v(1) = -3.552\,\text{V}$; debe decir $v(1) = 3.517\,\text{V}$, porque es lo que da la suma $-2.483 + 0.0001 + 6$ y lo que muestra la figura 8.37.
+
+Con la conexión en serie, las raíces $-1$ y $-9$ salen de $\alpha = R/(2L)$, y con el signo corregido la comprobación da $A_2 = 0.75$.
 
 *Con el simulador.*
 Este archivo reproduce el circuito con el pulso descrito por tramos:
@@ -1505,8 +1508,7 @@ El libro toma el pico donde el seno vale 1, en $t_0 = \pi/(2 \cdot 11\,180) = 14
 El máximo exacto de $e^{-\alpha t}\,\text{sen}\,\omega_d t$ está un poco antes, donde $\tan\omega_d t = \omega_d/\alpha$, a los 138.5 µs, y vale prácticamente lo mismo ($-259.2\,\text{V}$).
 
 !!! warning "Errata del libro"
-    En la ecuación (8.16.5) (p. 354), la respuesta natural está escrita $i_t(t) = e^{-\alpha}(A\cos\omega_d t + B\,\text{sen}\,\omega_d t)$.
-    Debe decir $e^{-\alpha t}$: la envolvente depende del tiempo, como se usa en (8.16.7).
+    (8.16.5), p. 354, dice $i_t(t) = e^{-\alpha}(A\cos\omega_d t + B\,\text{sen}\,\omega_d t)$; debe decir $e^{-\alpha t}$, porque la envolvente depende del tiempo, como se usa en (8.16.7).
 
 Los 259 V están lejos de los 6000 a 10 000 V que necesita la bujía; la bobina de encendido es en realidad un transformador (capítulo 13) que multiplica esa tensión.
 El mecanismo es el de la sección 8.3: al abrir el interruptor, la energía magnética de la bobina ($\tfrac{1}{2} \cdot 0.008 \cdot 3^2 = 36\,\text{mJ}$) pasa al capacitor, y la corriente $i$ y la tensión $v_L$ oscilan a 1.78 kHz.
@@ -1547,8 +1549,7 @@ Un suavizador mejor (menos retrasado) tendría una frecuencia natural más cerca
 | Corriente máxima de una oscilación | $\le V/Z_0$, $Z_0 = \sqrt{L/C}$ | 8.3, 8.5 |
 
 !!! warning "Errata del libro"
-    En el punto 2 del resumen (p. 357), la frecuencia natural no amortiguada aparece como «$\omega_0 = 1/0\sqrt{LC}$».
-    Debe decir $\omega_0 = 1/\sqrt{LC}$, como en (8.11) y (8.32); el «0» es un resto de tipografía.
+    Resumen, p. 357, punto 2, dice «$\omega_0 = 1/0\sqrt{LC}$»; debe decir $\omega_0 = 1/\sqrt{LC}$, como en (8.11) y (8.32), porque el «0» es un resto de tipografía.
 
 Ideas que conviene retener:
 

@@ -366,7 +366,7 @@ Un elemento en paralelo con la fuente queda dentro de la superficie y no aparece
 Si hay varias fuentes de tensión encadenadas, el supernodo abarca todos sus nodos, y si la fuente es controlada, la restricción se escribe igual, con la variable de control expresada en tensiones de nodo.
 La variante de la última viñeta escribe la LCK en cada nodo de la fuente con su corriente como incógnita; al sumar las dos ecuaciones esa corriente se cancela y queda la del supernodo.
 Es lo que hacen los simuladores, y así está resuelto el ejemplo 3.3 en la página de ejercicios: v1 igual a menos 7.333 V y v2 igual a menos 5.333 V.
-Errata del libro: (3.3.2), p. 90, dice menos v1 menos 2 más v2 igual a 7; debe decir igual a cero, porque ese lazo sólo contiene la fuente de 2 V y las dos tensiones de nodo.
+Errata del libro: (3.3.2), p. 90, dice −v₁ − 2 + v₂ = 7; debe decir −v₁ − 2 + v₂ = 0, porque ese lazo sólo contiene la fuente de 2 V y las dos tensiones de nodo, y la suma de tensiones en un lazo es cero.
 :::
 
 ## Ejemplo 3.3 del libro: un supernodo
@@ -445,7 +445,7 @@ La corriente del resistor de 3 Ω aparece en los dos lados y se cancela, así qu
 En el supernodo de los nodos 3 y 4 entra la corriente del resistor de 3 Ω y salen las de los resistores de 6, 4 y 1 Ω; despejando, v4 sobre 2 es menos 10 tercios menos tres cuartos de v1.
 Se verifica con la LTK que no se usó: menos 2 v1 menos v2 más v3 más 2 v4 da 20.
 El balance también cierra: la fuente de 20 V entrega 755.6 W, la controlada 15 644 W y la de 10 A 66.7 W, y los resistores absorben 16 467 W.
-Errata del libro: ejemplo 3.4, p. 92, dice v2 igual a v1; debe decir v2 igual a v1 menos 20, porque la ecuación (3.4.3) fija esa diferencia en los 20 V de la fuente.
+Errata del libro: ejemplo 3.4, p. 92, dice v₂ = v₁ «con base en la ecuación (3.4.3)»; debe decir v₂ = v₁ − 20, porque (3.4.3) es v₁ − v₂ = 20, la tensión de la fuente de 20 V.
 :::
 
 # 3.4 Análisis de lazo
@@ -868,7 +868,8 @@ La regla dual se aplica a circuitos planos con resistores y fuentes de tensión 
 Una fuente atravesada de menos a más suma en el lado derecho; atravesada de más a menos, resta.
 La exigencia de que todas las corrientes sean horarias no es un capricho: si un lazo se recorre al revés, el término compartido con un vecino horario cambia de signo y la regla simple deja de valer.
 El libro aplica las dos reglas a un circuito de cuatro nodos, con una matriz de conductancias de cuatro por cuatro, en el ejemplo 3.8, y a uno de cinco lazos en el ejemplo 3.9.
-Errata del libro: (3.24), p. 101, dice que el circuito de la figura 3.26b tiene dos nodos no de referencia con ecuaciones de nodo; debe decir dos lazos con ecuaciones de lazo, porque (3.24) es la LTK de los lazos de la figura 3.17.
+Errata del libro: (3.24), p. 101, dice que el circuito de la figura 3.26b tiene «dos nodos no de referencia» y habla de «ecuaciones de nodo»; debe decir dos lazos y ecuaciones de lazo, porque (3.24) es la LTK de los dos lazos de la figura 3.17, escrita con las corrientes de lazo.
+Errata del libro: (3.24), p. 101, dice v₁ y −v₂ en el lado derecho; debe decir V₁ y −V₂, porque son las fuentes de la figura, como en (3.15).
 :::
 
 ## Ejemplo 3.8 del libro: G por inspección
@@ -1125,7 +1126,7 @@ El nodal es más general: sirve para circuitos no planos y es fácil de programa
 Por eso lo usan los simuladores y los programas de redes de potencia.
 El de lazo exige encontrar las ventanas del dibujo, algo trivial a mano y engorroso para una computadora.
 Con amplificadores operacionales, que llegan en el capítulo 5, las condiciones del amplificador son sobre nodos, y el nodal resulta natural.
-Errata del libro: sección 3.7, p. 105, dice que para circuitos con transistores no hay otro método que el análisis de lazo; debe decir que sirven los dos, porque con el transistor reemplazado por su modelo el ejemplo 3.13 se resuelve también por análisis nodal.
+Errata del libro: sección 3.7, p. 105, dice que para circuitos con transistores no hay otro método que el análisis de lazo; debe decir que sirven los dos métodos, porque el propio ejemplo 3.13 del libro resuelve un circuito con transistor también por análisis nodal.
 El ejemplo de la sección 3.9 de este mazo lo hace por los dos métodos.
 :::
 
@@ -1266,7 +1267,7 @@ El simulador devuelve las mismas tensiones que se calcularon por inspección.
 El ejemplo 3.10 del libro calcula con PSpice las tensiones de un circuito de tres nodos con una fuente de 120 V y una de 3 A, y obtiene 81.29 V y 89.03 V.
 El 3.11 tiene una fuente de tensión controlada por tensión y mide tres corrientes con IPROBE: 1.333 A, 1.333 A y 2.667 A.
 Los dos, con sus problemas de práctica, están resueltos en ngspice, Python y Octave en la página de ejercicios, donde el netlist se puede editar y simular.
-Errata del libro: problema de práctica 3.10, p. 106, dice V1 igual a 240 V; debe decir menos 40 V, porque la fuente de 2 A saca su corriente del nodo 1 por los resistores de 30 Ω y 60 Ω a tierra.
+Errata del libro: problema de práctica 3.10, p. 106, dice V₁ = 240 V; debe decir V₁ = −40 V, porque la fuente de 2 A saca su corriente del nodo 1 por los resistores de 30 Ω y 60 Ω a tierra: V₁/30 + V₁/60 = −2.
 :::
 
 ## Ejemplo 3.10 del libro: tensiones con PSpice

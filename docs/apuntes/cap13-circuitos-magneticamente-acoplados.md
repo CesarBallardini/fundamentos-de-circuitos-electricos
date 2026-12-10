@@ -715,7 +715,8 @@ ngspice, con el transformador ideal de fuentes controladas, da $\mathbf{I}_1 = 0
 
 !!! warning "Errata del libro"
     Ejemplo 13.9, p. 580, dice que la LTK del lazo 2 es $-\mathbf{V}_2 + (10 + 30)\mathbf{I}_2 + 30\mathbf{I}_2 = 0$, o sea $-30\mathbf{I}_1 + 40\mathbf{I}_2 + \mathbf{V}_2 = 0$ (13.9.2), con $\mathbf{I}_2 = 2\mathbf{I}_1$ (13.9.4) y $-55\mathbf{I}_1 - 2\mathbf{V}_2 = 120$ (13.9.5); debe decir $-\mathbf{V}_2 + (10 + 30)\mathbf{I}_2 - 30\mathbf{I}_1 = 0$, es decir $-30\mathbf{I}_1 + 40\mathbf{I}_2 - \mathbf{V}_2 = 0$, con $\mathbf{I}_2 = -2\mathbf{I}_1$ y $-55\mathbf{I}_2 - 2\mathbf{V}_2 = 120$, porque el término compartido con el lazo 1 lleva $\mathbf{I}_1$, el lazo sube por $\mathbf{V}_2$ y las dos corrientes entran por los puntos.
-    Desde (13.9.6) el libro usa los signos correctos y su resultado, 5.3 W, es correcto; con las ecuaciones tal como están impresas se obtendría $\mathbf{I}_2 = 2.67$ A.
+
+Desde (13.9.6) el libro usa los signos correctos y su resultado, 5.3 W, es correcto; con las ecuaciones tal como están impresas se obtendría $\mathbf{I}_2 = 2.67$ A.
 
 ### Ejemplo: la carga de un alimentador vista desde 132 kV
 
@@ -990,7 +991,8 @@ Con $N_1 = 80$ vueltas entre la toma y la línea común, $N_2 = 120$ por encima 
 
 !!! warning "Errata del libro"
     Figura 13.44, p. 583, rotula con «80 vueltas» la parte del devanado que está sobre la toma y con «120 vueltas» la de abajo, donde se conecta la fuente; debe decir 120 vueltas arriba y 80 abajo, porque la solución del ejemplo 13.11 toma $N_1 = 80$ como la parte de la fuente, igual que la figura 13.42b.
-    Con los rótulos tal como están impresos, los resultados serían $\mathbf{V}_2 = 200\angle 30^\circ$ V, $\mathbf{I}_2 = 20\angle{-6.87^\circ}$ A, $\mathbf{I}_1 = 33.3\angle{-6.87^\circ}$ A, $\mathbf{I}_o = 13.3\angle 173.13^\circ$ A y 4 kVA en la carga.
+
+Con los rótulos tal como están impresos, los resultados serían $\mathbf{V}_2 = 200\angle 30^\circ$ V, $\mathbf{I}_2 = 20\angle{-6.87^\circ}$ A, $\mathbf{I}_1 = 33.3\angle{-6.87^\circ}$ A, $\mathbf{I}_o = 13.3\angle 173.13^\circ$ A y 4 kVA en la carga.
 
 ### Ejemplo: un autotransformador entre 132 y 66 kV
 

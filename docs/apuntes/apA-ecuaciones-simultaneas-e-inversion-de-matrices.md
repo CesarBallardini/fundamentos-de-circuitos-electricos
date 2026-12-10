@@ -48,7 +48,7 @@ En un circuito, cada renglón es una ecuación de nodo o de lazo, $\mathbf{A}$ e
 El libro enumera cinco caminos para resolverlo: sustitución, eliminación gaussiana, regla de Cramer, inversión de matrices y análisis numérico; desarrolla sólo el tercero y el cuarto.
 
 !!! warning "Errata del libro"
-    Errata del libro: (A.2), p. A, dice que el vector de la derecha empieza $b_2, b_2$; debe decir $b_1, b_2$, porque el primer renglón de (A.1) tiene término independiente $b_1$.
+    (A.2), p. A, dice que el vector de la derecha empieza $b_2, b_2$; debe decir $b_1, b_2$, porque el primer renglón de (A.1) tiene término independiente $b_1$.
 
 *Libro: apéndice A, introducción, ecuaciones (A.1)–(A.4), p. A.*
 
@@ -91,10 +91,10 @@ Los signos se alternan en damero, $(-1)^{i+j}$; el menor con su signo es el **co
 Conviene desarrollar por el renglón o la columna con más ceros: cada cero ahorra un determinante entero.
 
 !!! warning "Errata del libro"
-    Errata del libro: (A.7), p. A-1, dice que el último término es $(-1)^{1+n}a_{\text{ln}}M_{\text{ln}}$, con la letra «l»; debe decir $(-1)^{1+n}a_{1n}M_{1n}$, porque el desarrollo recorre el primer renglón.
+    (A.7), p. A-1, dice que el último término es $(-1)^{1+n}a_{\text{ln}}M_{\text{ln}}$, con la letra «l»; debe decir $(-1)^{1+n}a_{1n}M_{1n}$, porque el desarrollo recorre el primer renglón.
 
 !!! warning "Errata del libro"
-    Errata del libro: (A.8), p. A-1, dice que el último término es $(-1)^{n+1}a_{\text{ln}}M_{\text{ln}}$; debe decir $(-1)^{n+1}a_{n1}M_{n1}$, porque el desarrollo por la primera columna termina en el renglón $n$ de esa columna.
+    (A.8), p. A-1, dice que el último término es $(-1)^{n+1}a_{\text{ln}}M_{\text{ln}}$; debe decir $(-1)^{n+1}a_{n1}M_{n1}$, porque el desarrollo por la primera columna termina en el renglón $n$ de esa columna.
 
 ### Los casos de 2 × 2 y 3 × 3
 
@@ -187,12 +187,12 @@ Con un solo término independiente no nulo, la solución es ese término multipl
 En una red es la situación de inyectar corriente en una sola barra: las tensiones que aparecen son una columna de la matriz de impedancias de barra, como en el cálculo del equivalente de Thevenin de una barra del [capítulo 10](cap10-analisis-senoidal-en-estado-estable.md).
 
 !!! warning "Errata del libro"
-    Errata del libro: ejemplo A.2, p. A-4, dice $x_3 = \Delta_2/\Delta$; debe decir $x_3 = \Delta_3/\Delta$, porque la tercera incógnita usa la matriz con $\mathbf{B}$ en la tercera columna.
+    ejemplo A.2, p. A-4, dice $x_3 = \Delta_2/\Delta$; debe decir $x_3 = \Delta_3/\Delta$, porque la tercera incógnita usa la matriz con $\mathbf{B}$ en la tercera columna.
 
 El valor numérico que da el libro, $3500/125 = 28$, es el correcto: sólo el subíndice está mal.
 
 !!! warning "Errata del libro"
-    Errata del libro: problema de práctica A.2, p. A-4, dice que la respuesta es $x_1 = x_3 = 3$, $x_2 = 2$; debe decir $x_1 = -7/11$, $x_2 = -2/3$, $x_3 = -37/33$, porque la respuesta impresa no cumple la tercera ecuación: $-2(3) + 3(2) - 6(3) = -18 \neq 6$.
+    problema de práctica A.2, p. A-4, dice que la respuesta es $x_1 = x_3 = 3$, $x_2 = 2$; debe decir $x_1 = -7/11$, $x_2 = -2/3$, $x_3 = -37/33$, porque la respuesta impresa no cumple la tercera ecuación: $-2(3) + 3(2) - 6(3) = -18 \neq 6$.
 
 Con los datos impresos, $\Delta = -99$, $\Delta_1 = 63$, $\Delta_2 = 66$ y $\Delta_3 = 111$.
 La respuesta del libro sí resulta si la tercera ecuación es $-2x_1 - 3x_2 + 6x_3 = 6$ ($\Delta = 39$).
@@ -238,7 +238,7 @@ $$
 Por qué funciona: el producto de un renglón de $\mathbf{A}$ por los cofactores de ese mismo renglón es el determinante, y por los cofactores de otro renglón es cero (es el determinante de una matriz con dos renglones iguales); así, $\mathbf{A}\,\mathbf{C}^{T} = \lvert\mathbf{A}\rvert\,\mathbf{I}$.
 
 !!! warning "Errata del libro"
-    Errata del libro: (A.18), p. A-5, dice $c_{11} = (-1)^2 = \lvert\cdots\rvert$; debe decir $c_{11} = (-1)^2\lvert\cdots\rvert$, sin el segundo signo igual, porque el cofactor es el producto del signo por el menor; con el signo igual, $c_{11}$ y el menor valdrían 1.
+    (A.18), p. A-5, dice $c_{11} = (-1)^2 = \lvert\cdots\rvert$; debe decir $c_{11} = (-1)^2\lvert\cdots\rvert$, sin el segundo signo igual, porque el cofactor es el producto del signo por el menor; con el signo igual, $c_{11}$ y el menor valdrían 1.
 
 Para 2 × 2 la fórmula se reduce a una regla fácil de recordar: se intercambian los elementos de la diagonal, se cambia el signo de los otros dos y se divide por el determinante:
 
@@ -290,7 +290,7 @@ $$
 $$
 
 !!! warning "Errata del libro"
-    Errata del libro: ejemplo A.4, p. A-8, dice $\lvert\mathbf{A}\rvert = -1(2) + 2(5-5) = -12$; debe decir $-1(2) + 2(-5) = -12$, porque $c_{22} = -5$; la expresión impresa vale $-2$.
+    ejemplo A.4, p. A-8, dice $\lvert\mathbf{A}\rvert = -1(2) + 2(5-5) = -12$; debe decir $-1(2) + 2(-5) = -12$, porque $c_{22} = -5$; la expresión impresa vale $-2$.
 
 *Verificación por eliminación.*
 Se trabaja sobre la matriz ampliada $[\mathbf{A} \mid \mathbf{B}]$.
