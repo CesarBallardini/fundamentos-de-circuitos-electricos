@@ -1085,6 +1085,16 @@ def problema_12_52():
 
 
 Z_53 = (100j, 60.0, 80.0)
+Z_53_RESISTIVA = (100.0, 60.0, 80.0)
+
+
+def _estrella_flotante_53(impedancias):
+    """Corrientes de línea, potencia compleja y VNn de la estrella sin neutro de 12.53 con esas impedancias."""
+    v = terna(fasor(240, 0))
+    vnn = millman(v, impedancias)
+    corrientes = tuple((vf - vnn) / z for vf, z in zip(v, impedancias, strict=True))
+    s = sum(abs(i) ** 2 * z for i, z in zip(corrientes, impedancias, strict=True))
+    return corrientes, s, vnn
 
 
 def problema_12_53():
@@ -1093,10 +1103,9 @@ def problema_12_53():
     Planteo: Millman da la tensión del neutro de la carga, VNn = Σ(V/Z)/Σ(1/Z); Ia = (Van − VNn)/ZA, etc.;
     sólo las resistencias absorben potencia.
     """
-    v = terna(fasor(240, 0))
-    vnn = millman(v, Z_53)
-    ia, ib, ic = ((vf - vnn) / z for vf, z in zip(v, Z_53, strict=True))
-    s = sum(abs(i) ** 2 * z for i, z in zip((ia, ib, ic), Z_53, strict=True))
+    (ia, ib, ic), s, vnn = _estrella_flotante_53(Z_53)
+    (ra, rb, rc), sr, _ = _estrella_flotante_53(Z_53_RESISTIVA)
+    otra = 'con 100 Ω resistivo: '
     return {
         'a) Ia [A]': ia,
         'a) Ib [A]': ib,
@@ -1104,9 +1113,14 @@ def problema_12_53():
         'b) P [W]': s.real,
         'b) S [VA]': s,
         'VNn [V]': vnn,
+        otra + 'a) Ia [A]': ra,
+        otra + 'a) Ib [A]': rb,
+        otra + 'a) Ic [A]': rc,
+        otra + 'b) P [W]': sr.real,
         'metodo': 'Valores rms. Millman para el neutro flotante de la carga; S = Σ|I|²·Z.',
-        'nota': 'La rama de la fase a está dibujada como una bobina rotulada 100 Ω: se toma como una reactancia '
-        'inductiva j100 Ω.',
+        'nota': 'La rama de la fase a está dibujada como una bobina pero rotulada 100 Ω, sin j, así que admite dos '
+        'lecturas. La respuesta principal sigue el símbolo y la toma como una reactancia inductiva j100 Ω; los '
+        'valores marcados «con 100 Ω resistivo» siguen el rótulo y la toman como un resistor de 100 Ω.',
     }
 
 

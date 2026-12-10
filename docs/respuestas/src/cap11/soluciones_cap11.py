@@ -892,6 +892,17 @@ def problema_11_41():
 NOTA_EFICAZ = 'El fasor sin rótulo se toma eficaz, como hace el libro desde la sección 11.4; si fuera de pico, '
 NOTA_EFICAZ += 'las potencias serían la mitad.'
 
+_DOS_LECTURAS = (
+    'El enunciado no dice si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas. La respuesta '
+    'principal lo toma eficaz, como hace el libro desde la sección 11.4 (S = VI∗); los valores marcados «con fasor de '
+    'pico» lo toman de pico (S = ½VI∗), '
+)
+NOTA_PICO_POTENCIAS = _DOS_LECTURAS + 'y entonces las potencias son la mitad.'
+NOTA_PICO_CORRIENTE = (
+    _DOS_LECTURAS + 'y como las cargas fijan las mismas potencias, la corriente es el doble: I = (2S/V)∗.'
+)
+PICO_ = 'con fasor de pico: '
+
 
 def carga(p=None, q=None, s=None, factor=None, tipo='atrasado'):
     """Potencia compleja de una carga dada por dos de P, |Q|, |S| y fp (Q > 0 si es atrasada o inductiva)."""
@@ -1086,6 +1097,7 @@ def problema_11_51():
     """16∠45° V a–0, 2 Ω a–b, rama −j5 + 10 Ω b–0 y rama j6 + 8 Ω b–0."""
     sol = resolver(_red_11_51())
     s = -sol.potencia('Vs', RMS)
+    pico = -sol.potencia('Vs', PICO)
     factor, tipo = fp(s)
     return {
         'a) fp': factor,
@@ -1094,8 +1106,12 @@ def problema_11_51():
         'c) Q [VAR]': s.imag,
         'd) |S| [VA]': abs(s),
         'e) S [VA]': s,
+        PICO_ + 'b) P [W]': pico.real,
+        PICO_ + 'c) Q [VAR]': pico.imag,
+        PICO_ + 'd) |S| [VA]': abs(pico),
+        PICO_ + 'e) S [VA]': pico,
         'metodo': 'Z = 2 + (10 − j5) ∥ (8 + j6); S = Vrms²/Z∗ = Vs Is∗.',
-        'nota': NOTA_EFICAZ,
+        'nota': NOTA_PICO_POTENCIAS,
     }
 
 
@@ -1133,10 +1149,11 @@ def problema_11_53():
     return {
         'S total [VA]': s,
         'a) I rms [A]': (s / fasor(120, 30)).conjugate(),
+        PICO_ + 'a) I [A]': (2 * s / fasor(120, 30)).conjugate(),
         'b) fp': factor,
         'fp es': tipo,
         'metodo': 'S = SA + SB + SC; I = (S/V)∗.',
-        'nota': NOTA_EFICAZ,
+        'nota': NOTA_PICO_CORRIENTE,
     }
 
 
@@ -1224,12 +1241,16 @@ def problema_11_57():
     """24∠0° V a–0, 4 Ω a–b, 1 Ω b–0 (Vo), −j1 Ω b–c, j2 Ω c–0, 2 Ω c–d, fuente 2Vo 0→d."""
     s = resolver(_red_11_57())
     entregada = -s.potencia('Gd', RMS)
+    pico = -s.potencia('Gd', PICO)
     return {
         'P entregada [W]': entregada.real,
         'Q entregada [VAR]': entregada.imag,
         'S entregada [VA]': entregada,
+        PICO_ + 'P entregada [W]': pico.real,
+        PICO_ + 'Q entregada [VAR]': pico.imag,
+        PICO_ + 'S entregada [VA]': pico,
         'metodo': 'Nodal en b, c y d; S entregada por la fuente controlada = Vd·(2Vo)∗.',
-        'nota': NOTA_EFICAZ,
+        'nota': NOTA_PICO_POTENCIAS,
     }
 
 
@@ -1278,8 +1299,10 @@ def problema_11_59():
     return {
         'Q inductor [VAR]': s.potencia('Zl', RMS).imag,
         'Q capacitor [VAR]': s.potencia('Zc', RMS).imag,
+        PICO_ + 'Q inductor [VAR]': s.potencia('Zl', PICO).imag,
+        PICO_ + 'Q capacitor [VAR]': s.potencia('Zc', PICO).imag,
         'metodo': 'Nodal en b con fasores eficaces; Q = Irms²X del inductor, −Vrms²/|X| del capacitor.',
-        'nota': NOTA_EFICAZ,
+        'nota': NOTA_PICO_POTENCIAS,
     }
 
 
@@ -1308,9 +1331,10 @@ def problema_11_61():
     s = sum(_cargas_11_61())
     return {
         'Io rms [A]': (s / 100j).conjugate(),
+        PICO_ + 'Io [A]': (2 * s / 100j).conjugate(),
         'S total [VA]': s,
         'metodo': 'La potencia compleja se conserva sea cual sea la conexión: S = Σ Sk; Io = (S/V)∗.',
-        'nota': NOTA_EFICAZ,
+        'nota': NOTA_PICO_CORRIENTE,
     }
 
 
@@ -1346,8 +1370,9 @@ def problema_11_63():
     s = sum(_cargas_11_63())
     return {
         'Io rms [A]': (s / 220).conjugate(),
+        PICO_ + 'Io [A]': (2 * s / 220).conjugate(),
         'metodo': 'S = Σ Sk (la tercera: P = Q/tan θ = 15 kW); Io = (S/V)∗.',
-        'nota': NOTA_EFICAZ,
+        'nota': NOTA_PICO_CORRIENTE,
     }
 
 

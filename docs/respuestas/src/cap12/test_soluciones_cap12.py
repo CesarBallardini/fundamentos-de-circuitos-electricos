@@ -715,6 +715,18 @@ def test_12_53_y_12_57_neutro_flotante(spice, tmp_path, n, vp, z, claves):
         assert st == aprox(r['b) S [VA]']) and st.real == aprox(r['b) P [W]'])
 
 
+def test_12_53_con_100_ohm_resistivo():
+    """Leída como resistor, las corrientes suman cero, dejan el mismo neutro en las tres fases y P = Σ|I|²R."""
+    r = s.problema_12_53()
+    corrientes = [r[f'con 100 Ω resistivo: a) I{x} [A]'] for x in 'abc']
+    resistencias = (100, 60, 80)
+    assert sum(corrientes) == aprox(0, abs=1e-9)
+    neutros = [v - i * z for v, i, z in zip(terna(240), corrientes, resistencias, strict=True)]
+    assert neutros[1] == aprox(neutros[0]) and neutros[2] == aprox(neutros[0])
+    potencia = sum(abs(i) ** 2 * z for i, z in zip(corrientes, resistencias, strict=True))
+    assert r['con 100 Ω resistivo: b) P [W]'] == aprox(potencia)
+
+
 def test_12_55_y_12_56(spice, tmp_path):
     v = ac(
         spice, tmp_path, 'p1255', [*estrella(ang(240 / R3, -30)), *lineas_delta(0), *carga_delta(25j, ang(30, 30), 40)]
