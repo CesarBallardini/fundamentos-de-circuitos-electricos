@@ -98,8 +98,7 @@ El término cruzado $2R\,i_1 i_2$ es el que impide sumar potencias: puede ser po
 Por eso los teoremas del capítulo se aplican a tensiones y corrientes; la potencia se calcula al final, con la tensión o la corriente total.
 
 !!! warning "Errata del libro"
-    En la p. 129 la potencia aparece como $p = i^2 R = v^1/R$.
-    Debe decir $v^2/R$: el argumento del párrafo es justamente que la potencia es cuadrática.
+    Fórmula de la potencia, p. 129, dice $p = i^2 R = v^1/R$; debe decir $v^2/R$, porque el argumento del párrafo es justamente que la potencia es cuadrática.
 
 ### Usar la proporcionalidad
 
@@ -113,12 +112,12 @@ En el ejemplo 4.1 del libro (p. 129) el circuito tiene una fuente controlada $3v
 ![Circuito del ejemplo 4.1: dos mallas con corrientes i1 e i2 en sentido horario. A la izquierda baja un resistor de 6 Ω; arriba, un resistor de 2 Ω con la tensión vx (+ a la izquierda) y uno de 8 Ω; en la rama central, un resistor de 4 Ω en serie con la fuente vs (+ arriba); en la rama derecha la corriente Io baja por un resistor de 4 Ω y por la fuente controlada 3vx, con el + abajo.](img/cap04/fig-4-02.png)
 
 !!! warning "Errata del libro"
-    En el ejemplo 4.1 (p. 129) hay dos errores de imprenta; el resultado para 24 V ($24/76\,\text{A}$) está bien.
+    (4.1.2), p. 129, dice $-4i_1 + 16i_2 - 3v_s - v_s = 0$; debe decir $-3v_x$, el valor de la fuente controlada, porque sólo así, con $v_x = 2i_1$, se llega a la (4.1.3), $-10i_1 + 16i_2 - v_s = 0$.
 
-    - (4.1.2): el libro escribe $-4i_1 + 16i_2 - 3v_s - v_s = 0$.
-      Debe decir $-3v_x$, el valor de la fuente controlada: sólo así, con $v_x = 2i_1$, se llega a la (4.1.3), $-10i_1 + 16i_2 - v_s = 0$.
-    - Para $v_s = 12\,\text{V}$ el libro escribe $I_o = 12/16\,\text{A}$.
-      Debe decir $12/76\,\text{A} = 0.158\,\text{A}$: la línea anterior da $i_2 = v_s/76$.
+!!! warning "Errata del libro"
+    Ejemplo 4.1, p. 129, dice $I_o = 12/16\,\text{A}$ para $v_s = 12\,\text{V}$; debe decir $12/76\,\text{A} = 0.158\,\text{A}$, porque la línea anterior da $i_2 = v_s/76$.
+
+El resultado del ejemplo 4.1 para 24 V, $24/76\,\text{A}$, está bien.
 
 ### Ejemplo 4.2 del libro: escalera resuelta hacia atrás
 
@@ -336,8 +335,10 @@ En el ejemplo 4.6 (p. 137) la reducción termina en una fuente de 2 A con $8\,\O
 ![Circuito del ejemplo 4.6: a la izquierda, un resistor de 4 Ω y una fuente de 3 A que apunta hacia abajo, en paralelo; un resistor de 2 Ω los une con un nodo del que baja un resistor de 8 Ω con la tensión vo (+ arriba); un resistor de 3 Ω llega a la fuente de 12 V (+ arriba), a la derecha.](img/cap04/fig-4-17.png)
 
 !!! warning "Errata del libro"
-    En la resolución del ejemplo 4.7 (p. 138) se menciona el lazo que contiene «la fuente de tensión de 3 Ω»: es la fuente de **3 V** de la figura 4.21b.
-    En la misma página, el recuadro del problema de práctica que sigue dice «Problema de práctica 4.4»; es el **4.7** (el pie de la figura 4.22 lo confirma).
+    Ejemplo 4.7, p. 138, dice «la fuente de tensión de 3 Ω»; debe decir **3 V**, porque es la fuente de 3 V de la figura 4.21b.
+
+!!! warning "Errata del libro"
+    P. 138, el recuadro del problema de práctica que sigue al ejemplo 4.7 dice «Problema de práctica 4.4»; debe decir **4.7**, porque así lo numera el pie de la figura 4.22.
 
 ### Ejemplo: reducción de una escalera
 
@@ -415,8 +416,7 @@ $$
 - $R_{\text{Th}}$ es la **resistencia de entrada** entre $a$ y $b$ con las fuentes independientes apagadas: en el equivalente, apagar la fuente deja sólo $R_{\text{Th}}$.
 
 !!! warning "Errata del libro"
-    En la p. 139 las dos ecuaciones llevan el número (4.6).
-    La segunda, $R_{\text{Th}} = R_{\text{en}}$, es la (4.7); la siguiente que numera el libro es la (4.8).
+    P. 139, dice (4.6) en las dos ecuaciones; la segunda, $R_{\text{Th}} = R_{\text{en}}$, debe decir (4.7), porque la siguiente que numera el libro es la (4.8).
 
 Visto como relación entre tensión y corriente, con $i$ saliendo del terminal $a$ hacia la carga, el equivalente es una recta:
 
@@ -478,7 +478,7 @@ En el ejemplo 4.8 del libro (pp. 140–141) la red que ve la carga tiene $V_{\te
 ![Circuito del ejemplo 4.8: una fuente de 32 V (+ arriba) con un resistor de 4 Ω en serie; en derivación, un resistor de 12 Ω y una fuente de corriente de 2 A que inyecta hacia arriba; un resistor de 1 Ω llega al terminal a, y la carga variable RL va de a a b.](img/cap04/fig-4-27.png)
 
 !!! warning "Errata del libro"
-    Al presentar (4.8) (p. 140) el libro habla de «la corriente $V_L$ a través de la carga»; es la corriente $I_L$.
+    Texto que presenta (4.8), p. 140, dice «la corriente $V_L$ a través de la carga»; debe decir $I_L$, porque se trata de una corriente.
 
 Las fórmulas (4.8) muestran también qué significa que $R_{\text{Th}}$ sea chica: la tensión en la carga casi no depende de la carga mientras $R_L \gg R_{\text{Th}}$.
 Es la idea de **fortaleza** de una fuente o de una barra, que se retoma en la sección 4.6.
@@ -551,12 +551,16 @@ Resolviendo el circuito completo: $v_L = 4.444\,\text{V}$, $v_M = 13.33\,\text{V
 Balance: la fuente de 5 A entrega $22.22\,\text{W}$; la fuente controlada, que lleva $8.333\,\text{A}$ de $L$ a $M$ y eleva la tensión $8.889\,\text{V}$, entrega $74.07\,\text{W}$; los cinco resistores absorben $4.94 + 39.51 + 29.63 + 5.56 + 16.67 = 96.30\,\text{W}$.
 
 !!! warning "Errata del libro"
-    En la resolución por análisis de lazo del ejemplo 4.9 hay tres errores de imprenta; los resultados finales ($R_{\text{Th}} = 6\,\Omega$, $V_{\text{Th}} = 20\,\text{V}$) están bien.
+    (4.9.1), p. 142, dice $i_1 = 3i_2$; debe decir $i_1 = -3i_2$, porque sale de $-4i_2 = v_x = i_1 - i_2$.
 
-    - (4.9.1), p. 142: de $-4i_2 = v_x = i_1 - i_2$ sale $i_1 = -3i_2$, no $i_1 = 3i_2$.
-    - (4.9.3), p. 142: la fuente de prueba vale 1 V, así que la ecuación es $6(i_3 - i_2) + 2i_3 + 1 = 0$, no $+2$.
-      Con las dos correcciones, $i_1 = 1/6$, $i_2 = -1/18$ e $i_3 = -1/6\,\text{A}$, el valor que da el libro; con las ecuaciones tal como están impresas saldría $i_3 = -1\,\text{A}$.
-    - p. 143: la tensión del resistor de 4 Ω es $v_x = 4(i_1 - i_2)$, no $4(i_1 + i_2)$; con el signo más resultaría $i_2 = 30\,\text{A}$ en lugar de $10/3\,\text{A}$.
+!!! warning "Errata del libro"
+    (4.9.3), p. 142, dice $6(i_3 - i_2) + 2i_3 + 2 = 0$; debe decir $6(i_3 - i_2) + 2i_3 + 1 = 0$, porque la fuente de prueba vale 1 V.
+
+!!! warning "Errata del libro"
+    P. 143, dice $v_x = 4(i_1 + i_2)$ para la tensión del resistor de 4 Ω; debe decir $v_x = 4(i_1 - i_2)$, porque con el signo más resultaría $i_2 = 30\,\text{A}$ en lugar de $10/3\,\text{A}$.
+
+Con las dos primeras correcciones, $i_1 = 1/6$, $i_2 = -1/18$ e $i_3 = -1/6\,\text{A}$, el valor que da el libro; con las ecuaciones tal como están impresas saldría $i_3 = -1\,\text{A}$.
+Los resultados finales del ejemplo 4.9, $R_{\text{Th}} = 6\,\Omega$ y $V_{\text{Th}} = 20\,\text{V}$, están bien.
 
 *Libro: sección 4.5, ecuaciones (4.6)–(4.8), figuras 4.23–4.36, ejemplos 4.8–4.10, pp. 139–145.*
 
@@ -778,14 +782,13 @@ $$
 la relación de una fuente de corriente $I_N$ en paralelo con $R_{\text{Th}}$.
 
 !!! warning "Errata del libro"
-    En la derivación del equivalente de Norton hay tres descuidos de imprenta.
+    P. 149, al explicar (4.18), dice «y contiene las contribuciones» de las fuentes internas; debe decir «y $D_0$ contiene», porque así impreso parece que $C_0 v$ incluye también las fuentes internas.
 
-    - p. 149, al explicar (4.18): falta $D_0$ en «… debida a la fuente de tensión externa $v$ y contiene las contribuciones … internas».
-      Debe decir «y $D_0$ contiene»: tal como está impreso, parece que $C_0 v$ incluye también las fuentes internas.
-    - p. 149, última línea: el libro escribe «$v_o = 0$» para el cortocircuito.
-      La tensión aplicada se llama $v$, así que es $v = 0$.
-    - p. 150: dice que «la ecuación (4.19) se convierte en» la (4.20).
-      La que se transforma, al reemplazar $C_0$ y $D_0$, es la (4.18).
+!!! warning "Errata del libro"
+    P. 149, última línea, dice «$v_o = 0$» para el cortocircuito; debe decir $v = 0$, porque la tensión aplicada se llama $v$.
+
+!!! warning "Errata del libro"
+    P. 150, dice que «la ecuación (4.19) se convierte en» la (4.20); debe decir (4.18), porque es la que se transforma al reemplazar $C_0$ y $D_0$.
 
 ### Qué enseña la derivación
 
@@ -845,7 +848,7 @@ $$
 La fórmula (4.24) vale sólo en el punto adaptado; para otra carga se vuelve a (4.21).
 
 !!! warning "Errata del libro"
-    En la p. 151 la condición $0 = R_{\text{Th}} - R_L$ aparece numerada (4.42); es la (4.22), entre la (4.21) y la (4.23).
+    P. 151, dice (4.42) como número de la condición $0 = R_{\text{Th}} - R_L$; debe decir (4.22), porque está entre la (4.21) y la (4.23).
 
 ### La curva normalizada
 
@@ -1024,8 +1027,7 @@ Ese ejemplo muestra el método general, que no exige llegar a la mitad: **dos me
     Con baterías, fuentes de laboratorio o la red, se mide con una carga moderada y se calcula $R_s = (v_{oc} - v_L)/i_L$.
 
 !!! warning "Errata del libro"
-    En el ejemplo 4.16 (p. 157) se lee «al desconectar la carga, como se muestra en la figura 4.62a), $v_L = 12\,\text{V}$».
-    La figura y los números corresponden a la carga **conectada**; desconectada, la tensión es la de vacío, 12.4 V.
+    Ejemplo 4.16, p. 157, dice «al desconectar la carga, como se muestra en la figura 4.62a), $v_L = 12\,\text{V}$»; debe decir al **conectarla**, porque la figura y los números corresponden a la carga conectada, y desconectada la tensión es la de vacío, 12.4 V.
 
 ### 4.10.2 Medición de la resistencia
 
@@ -1055,7 +1057,7 @@ Con $R_1 = R_3$, la lectura de $R_2$ en el equilibrio es directamente $R_x$.
 En el ejemplo 4.17 del libro (p. 158), sobre la misma figura 4.63, $R_1 = 500\,\Omega$, $R_3 = 200\,\Omega$ y el equilibrio con $R_2 = 125\,\Omega$ dan $R_x = 50\,\Omega$.
 
 !!! warning "Errata del libro"
-    En (4.29), p. 158, el primer miembro aparece como $v_L$; es $v_1$, la tensión de $R_2$.
+    (4.29), p. 158, dice $v_L$ en el primer miembro; debe decir $v_1$, porque es la tensión de $R_2$.
 
 **Puente desequilibrado.**
 Si el puente no está en equilibrio, la corriente del galvanómetro sale del equivalente de Thevenin visto desde sus terminales.

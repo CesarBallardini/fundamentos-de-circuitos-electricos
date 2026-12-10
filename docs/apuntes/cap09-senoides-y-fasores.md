@@ -1177,8 +1177,9 @@ $$
 $$
 
 !!! warning "Errata del libro"
-    La ecuación (9.70), p. 396, dice $\theta = \tan^{-1}(X_C/R)$ con $X_C = -1/(\omega C)$; debe decir $\theta = \tan^{-1}(-X_C/R) = \tan^{-1}\bigl(1/(\omega RC)\bigr)$, porque con $X_C$ negativo la fórmula impresa da un ángulo negativo, mientras que el texto, con razón, afirma que la corriente adelanta un ángulo $0 < \theta < 90^\circ$.
-    La fórmula impresa es correcta sólo si se entiende $X_C$ como el valor absoluto de la reactancia.
+    (9.70), p. 396, dice $\theta = \tan^{-1}(X_C/R)$ con $X_C = -1/(\omega C)$; debe decir $\theta = \tan^{-1}(-X_C/R) = \tan^{-1}\bigl(1/(\omega RC)\bigr)$, porque con $X_C$ negativo la fórmula impresa da un ángulo negativo, mientras que el texto, con razón, afirma que la corriente adelanta un ángulo $0 < \theta < 90^\circ$.
+
+La fórmula impresa es correcta sólo si se entiende $X_C$ como el valor absoluto de la reactancia.
 
 Las dos salidas se obtienen con el divisor de tensión:
 

@@ -243,9 +243,9 @@ Propiedades que conviene fijar:
 ![Circuito del ejemplo 3.3: fuente de 2 A que inyecta en el nodo v1 y fuente de 7 A que saca corriente del nodo v2 hacia tierra; resistores de 2 Ω de v1 a tierra y de 4 Ω de v2 a tierra; fuente de 2 V entre v1 y v2 con el terminal + en v2, y un resistor de 10 Ω en paralelo con ella por arriba.](img/cap03/fig-3-09.png)
 
 !!! warning "Errata del libro"
-    En el ejemplo 3.3, ecuación (3.3.2), p. 90, la LTK del lazo de la figura 3.10b dice $-v_1 - 2 + v_2 = 7$.
-    Debe decir $-v_1 - 2 + v_2 = 0$, porque ese lazo sólo contiene la fuente de 2 V y las dos tensiones de nodo, y la suma de tensiones alrededor de un lazo es cero.
-    La conclusión que el libro saca de esa línea, $v_2 = v_1 + 2$, ya corresponde a la ecuación correcta.
+    (3.3.2), p. 90, dice $-v_1 - 2 + v_2 = 7$; debe decir $-v_1 - 2 + v_2 = 0$, porque ese lazo sólo contiene la fuente de 2 V y las dos tensiones de nodo, y la suma de tensiones en un lazo es cero.
+
+La conclusión que el libro saca de esa línea, $v_2 = v_1 + 2$, ya corresponde a la ecuación correcta.
 
 ### Ejemplo 3.4 del libro: dos supernodos y una fuente controlada
 
@@ -292,9 +292,9 @@ Balance de potencia, resolviendo además las corrientes de las fuentes de tensi�
 Las potencias son grandes porque la fuente controlada tiene ganancia 3 sobre una tensión de 73 V.
 
 !!! warning "Errata del libro"
-    En la resolución del ejemplo 3.4 (p. 92) se lee «con base en la ecuación (3.4.3), $v_2 = v_1$».
-    Debe decir $v_2 = v_1 - 20$, porque la ecuación (3.4.3) es $v_1 - v_2 = 20$, la tensión de la fuente de 20 V.
-    Las ecuaciones (3.4.6) y (3.4.7) que siguen ya están calculadas con la sustitución correcta.
+    Ejemplo 3.4, p. 92, dice $v_2 = v_1$ «con base en la ecuación (3.4.3)»; debe decir $v_2 = v_1 - 20$, porque (3.4.3) es $v_1 - v_2 = 20$, la tensión de la fuente de 20 V.
+
+Las ecuaciones (3.4.6) y (3.4.7) que siguen ya están calculadas con la sustitución correcta.
 
 *Libro: sección 3.3, ecuaciones (3.10)–(3.12), figuras 3.7–3.14, ejemplos 3.3–3.4, pp. 88–93.*
 
@@ -649,9 +649,10 @@ $$
 de donde (cálculo propio) $i_1 = 0.3829\,\text{A}$, $i_2 = 0.2110\,\text{A}$, $i_3 = -0.4878\,\text{A}$, $i_4 = -0.7184\,\text{A}$ e $i_5 = -1.986\,\text{A}$.
 
 !!! warning "Errata del libro"
-    Al presentar la ecuación (3.24) (p. 101), el libro dice que el circuito de la figura 3.26b tiene «dos nodos no de referencia» y habla de «ecuaciones de nodo».
-    Debe decir dos lazos y ecuaciones de lazo, porque (3.24) es la LTK de los dos lazos de la figura 3.17, escrita con las corrientes de lazo.
-    En la misma ecuación el lado derecho aparece en minúsculas, $v_1$ y $-v_2$: son las fuentes $V_1$ y $-V_2$ de la figura, como en (3.15).
+    (3.24), p. 101, dice que el circuito de la figura 3.26b tiene «dos nodos no de referencia» y habla de «ecuaciones de nodo»; debe decir dos lazos y ecuaciones de lazo, porque (3.24) es la LTK de los dos lazos de la figura 3.17, escrita con las corrientes de lazo.
+
+!!! warning "Errata del libro"
+    (3.24), p. 101, dice $v_1$ y $-v_2$ en el lado derecho; debe decir $V_1$ y $-V_2$, porque son las fuentes de la figura, como en (3.15).
 
 ### De la matriz de conductancias a la matriz de admitancias de barra
 
@@ -780,9 +781,10 @@ Hay además razones de alcance:
 Saber los dos sirve también para comprobar: resolver por un método y verificar por el otro es la mejor defensa contra un error de signo.
 
 !!! warning "Errata del libro"
-    En esta sección (p. 105) el libro dice que, para circuitos con transistores, no hay otro método que el análisis de lazo.
-    Debe decir que sirven los dos métodos, porque el propio ejemplo 3.13 del libro resuelve un circuito con transistor también por análisis nodal, y el ejemplo de la sección 3.9 de estos apuntes muestra que con el modelo del transistor el nodal es incluso muy directo.
-    Lo que sí hace falta, con cualquiera de los dos, es reemplazar antes el transistor por su modelo con fuente controlada (p. 109).
+    Sección 3.7, p. 105, dice que para circuitos con transistores no hay otro método que el análisis de lazo; debe decir que sirven los dos métodos, porque el propio ejemplo 3.13 del libro resuelve un circuito con transistor también por análisis nodal.
+
+El ejemplo de la sección 3.9 de estos apuntes muestra que, con el modelo del transistor, el nodal es incluso muy directo.
+Lo que sí hace falta, con cualquiera de los dos, es reemplazar antes el transistor por su modelo con fuente controlada (p. 109).
 
 ### Ejemplo: el mismo circuito por los dos métodos
 
@@ -880,9 +882,9 @@ El ejemplo 3.10 del libro (pp. 105–106) calcula con PSpice las tensiones de un
 Los dos, con sus problemas de práctica, están resueltos en ngspice, Python y Octave en la página de [ejercicios resueltos del capítulo](../exercises/sadiku-cap03.md), donde además el netlist se puede editar y simular en el navegador.
 
 !!! warning "Errata del libro"
-    La respuesta del problema de práctica 3.10 (p. 106) dice $V_1 = 240\,\text{V}$.
-    Debe decir $V_1 = -40\,\text{V}$, porque la fuente de 2 A saca su corriente del nodo 1 por los resistores de 30 Ω y 60 Ω a tierra: $V_1/30 + V_1/60 = -2$.
-    Todo indica que el signo menos se imprimió como un 2; $V_2$ y $V_3$ están bien (ver la página de ejercicios).
+    Problema de práctica 3.10, p. 106, dice $V_1 = 240\,\text{V}$; debe decir $V_1 = -40\,\text{V}$, porque la fuente de 2 A saca su corriente del nodo 1 por los resistores de 30 Ω y 60 Ω a tierra: $V_1/30 + V_1/60 = -2$.
+
+Todo indica que el signo menos se imprimió como un 2; $V_2$ y $V_3$ están bien (ver la página de ejercicios).
 
 *Libro: sección 3.8, figuras 3.31–3.36, ejemplos 3.10–3.11, pp. 105–107; apéndice D.*
 

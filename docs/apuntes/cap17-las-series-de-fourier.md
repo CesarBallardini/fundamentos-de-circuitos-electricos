@@ -265,7 +265,7 @@ $$
 Es una **serie de senos de Fourier**, sin cd.
 
 !!! warning "Errata del libro"
-    P. 767, dice que en la demostración de (17.28) la función es impar, «por lo que $f(t) = -f(t)$»; debe decir $f(-t) = -f(t)$, que es la definición (17.26); la igualdad impresa sólo la cumple la función nula.
+    P. 767, dice que en la demostración de (17.28) la función es impar, «por lo que $f(t) = -f(t)$»; debe decir $f(-t) = -f(t)$, porque esa es la definición (17.26), y la igualdad impresa sólo la cumple la función nula.
 
 ### Partes par e impar
 

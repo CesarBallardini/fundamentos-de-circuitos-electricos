@@ -146,8 +146,7 @@ $$
 La energía depende sólo de la tensión en ese instante, no del camino por el que se llegó a ella: el capacitor ideal no pierde nada en el proceso.
 
 !!! warning "Errata del libro"
-    La ecuación (6.9) (p. 219) aparece como $w = \frac{1}{2} = Cv^2$.
-    Debe decir $w = \frac{1}{2}Cv^2$: el signo igual del medio sobra, como muestra el último término de (6.8).
+    (6.9), p. 219, dice $w = \frac{1}{2} = Cv^2$; debe decir $w = \frac{1}{2}\,Cv^2$, porque el signo igual del medio sobra, como muestra el último término de (6.8).
 
 ### Cuatro propiedades
 
@@ -735,8 +734,9 @@ La energía que entra por los terminales es $\int_0^\infty v\,i\,dt = \int_0^\in
 Los inductores ideales no pierden nada.
 
 !!! warning "Errata del libro"
-    La respuesta c) del problema de práctica 6.12 (p. 233) da, en el orden $v_1$, $v_2$, $v$, los valores $-36e^{-2t}$, $-7.2e^{-2t}$ y $-28.8e^{-2t}$ V.
-    En la figura 6.34, $v_1$ es la tensión del paralelo de 3 H y 6 H y $v_2$ la del inductor de 8 H, así que $v_1 = 6\,di_1/dt = -7.2e^{-2t}$ V, $v_2 = 8\,di/dt = -28.8e^{-2t}$ V y $v = v_1 + v_2 = -36e^{-2t}$ V: los tres valores son correctos, pero están permutados.
+    Problema de práctica 6.12, p. 233, la respuesta c) dice $v_1 = -36e^{-2t}$, $v_2 = -7.2e^{-2t}$ y $v = -28.8e^{-2t}$ V; debe decir $v_1 = -7.2e^{-2t}$, $v_2 = -28.8e^{-2t}$ y $v = -36e^{-2t}$ V, porque en la figura 6.34 $v_1$ es la tensión del paralelo de 3 H y 6 H y $v_2$ la del inductor de 8 H: los valores están bien, pero permutados.
+
+En efecto, $v_1 = 6\,di_1/dt = -7.2e^{-2t}$ V, $v_2 = 8\,di/dt = -28.8e^{-2t}$ V y $v = v_1 + v_2 = -36e^{-2t}$ V.
 
 *Libro: sección 6.5, ecuaciones (6.25)–(6.31), tabla 6.1, figuras 6.29–6.34, ejemplos 6.11 y 6.12, pp. 230–233.*
 
@@ -952,14 +952,18 @@ En $t = 0$ las baterías se desconectan y la integración arranca.
 ![Figura 6.40: a) integrador sumador con entradas −10 sen(4t), vo y dvo/dt por resistores de 1 MΩ, 1 MΩ y 0.5 MΩ, capacitor de 1 µF y batería de 1 V con interruptor para la condición inicial; salida dvo/dt; b) integrador de 1 MΩ y 1 µF con batería de 4 V que da −vo, seguido de un inversor de 1 MΩ y 1 MΩ que da vo; c) los dos circuitos conectados, con la salida vo y dvo/dt realimentadas a la entrada del primero.](img/cap06/fig-6-40.png)
 
 !!! warning "Errata del libro"
-    En la figura 6.40c) (p. 239) la fuente de entrada está rotulada «10 sen (4t)» con el $+$ arriba, mientras que en la figura 6.40a) la misma entrada es $-10\,\text{sen}\,4t$.
-    El valor correcto es el de a): con $+10\,\text{sen}\,4t$ el circuito resolvería la ecuación con el término forzante cambiado de signo.
-    La simulación lo confirma: con la fuente de c) la salida en $t = 1\,\text{s}$ es $-4.12$ V en lugar de $-1.03$ V.
-    En la misma figura sobra un rótulo «1 V» junto al capacitor de 1 µF del primer integrador.
+    Figura 6.40c), p. 239, dice «10 sen (4t)» con el $+$ arriba; debe decir $-10\,\text{sen}\,4t$, como en la figura 6.40a), porque con $+10\,\text{sen}\,4t$ el circuito resolvería la ecuación con el término forzante cambiado de signo.
 
 !!! warning "Errata del libro"
-    En la solución del ejemplo 6.15 (p. 238) el texto dice que $v_o$ se obtiene «integrando $dv_o(0)/dt$», y la ecuación (6.15.3) termina en «$+\,v(0)$».
-    Debe decir $dv_o/dt$, la derivada en cada instante (la derivada en $t = 0$ es una constante), y $v_o(0)$, la condición inicial de la salida.
+    Figura 6.40c), p. 239, dice «1 V» junto al capacitor de 1 µF del primer integrador; debe decir sólo 1 µF, porque el 1 V es la batería de arriba.
+
+La simulación lo confirma: con la fuente de c) la salida en $t = 1\,\text{s}$ es $-4.12$ V en lugar de $-1.03$ V.
+
+!!! warning "Errata del libro"
+    Ejemplo 6.15, p. 238, dice que $v_o$ se obtiene «integrando $dv_o(0)/dt$»; debe decir $dv_o/dt$, porque se integra la derivada en cada instante, y la de $t = 0$ es una constante.
+
+!!! warning "Errata del libro"
+    (6.15.3), p. 238, dice «$+\,v(0)$» al final; debe decir $+\,v_o(0)$, porque la constante es la condición inicial de la salida.
 
 *Verificación por la solución exacta.*
 La ecuación característica, $s^2 + 2s + 1 = (s + 1)^2$, tiene una raíz doble en $-1$; la solución particular para la entrada $10\,\text{sen}\,4t$ es $A\,\text{sen}\,4t + B\cos 4t$, y sustituyendo,

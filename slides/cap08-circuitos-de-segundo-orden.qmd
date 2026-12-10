@@ -167,7 +167,7 @@ Para v sub R conviene escribir la LCK del nodo a con v sub b cualquiera; sale v 
 El libro llega al mismo valor resolviendo un sistema de dos ecuaciones derivadas.
 Al final el inductor vuelve a cortocircuitar el nodo b y el divisor de corriente le da 1 A.
 Una simulación en ngspice confirma las tres pendientes, y muestra que el circuito es subamortiguado: v sub R arranca en 4 V, se aleja y vuelve oscilando.
-Errata del libro: ejemplo 8.2, p. 319, dice «vR = 5iR» y obtiene diR/dt = 2/15 A/s; debe decir vR = 2iR y 1/3 A/s, porque vR es la tensión del resistor de 2 Ω.
+Errata del libro: ejemplo 8.2, p. 319, dice «v_R = 5i_R» y obtiene di_R(0⁺)/dt = 1/5 · 2/3 = 2/15 A/s; debe decir v_R = 2i_R y 1/2 · 2/3 = 1/3 A/s, porque v_R es la tensión del resistor de 2 Ω (figura 8.5).
 :::
 
 # 8.3 Circuito RLC en serie sin fuente
@@ -340,10 +340,10 @@ Sección 8.3, ejemplo 8.4, figuras 8.10 y 8.11, pp. 324–325.
 Antes de abrir, el capacitor está abierto y la rama de 3 Ω no lleva corriente; el inductor es un cortocircuito, y toda la corriente de la fuente, 1 A, pasa por los 6 Ω y el inductor.
 La tensión del capacitor es la de la rama del inductor, 6 V, porque el resistor de 3 Ω no tiene caída.
 Al abrir, la fuente y su resistor de 4 Ω quedan afuera, y lo que queda es un solo lazo: el capacitor, los dos resistores en serie y el inductor.
-La corriente i sale por el borne positivo del capacitor, así que el capacitor la impulsa.
+La corriente i sale por el borne positivo del capacitor, que la impulsa.
 En vez de usar la fórmula de la derivada con su signo, conviene escribir la LTK en cero más: L por di/dt es la tensión del capacitor menos la caída en los 9 Ω, 6 menos 9, menos 3 V.
 La corriente arranca en 1 A y empieza a bajar a razón de 6 A/s.
-Errata del libro: ejemplo 8.4, p. 324, dice que el inductor actúa «como circuito derivado»; debe decir como cortocircuito, porque en régimen de cd su tensión es nula, como dibuja la figura 8.11a).
+Errata del libro: ejemplo 8.4, p. 324, dice que para t < 0 el inductor actúa «como circuito derivado»; debe decir como cortocircuito, porque en régimen de cd su tensión es nula, como dibuja la figura 8.11a).
 :::
 
 ## Ejemplo resuelto 2: solución
@@ -550,7 +550,7 @@ Las tres formas son las de la sección 8.3, escritas para v, con omega d igual a
 Las condiciones de cada caso también se pueden escribir con los elementos: sobreamortiguado si L es mayor que 4 R al cuadrado C, crítico si es igual, subamortiguado si es menor.
 La derivada inicial sale de evaluar la LCK en t igual a cero: la corriente del capacitor tiene que cubrir la del resistor, V sub cero sobre R, y la del inductor, I sub cero, con el signo cambiado.
 Conocida v, las demás variables salen de ella.
-Errata del libro: sección 8.4, p. 327, dice «la tensión del capacitor es vC = C dv/dt»; debe decir que la corriente del capacitor es iC = C dv/dt, porque en el circuito en paralelo la tensión del capacitor es la propia v y derivándola se obtiene la corriente.
+Errata del libro: sección 8.4, p. 327, dice «la tensión del capacitor es v_C = C dv/dt»; debe decir que la corriente del capacitor es i_C = C dv/dt, porque en el circuito en paralelo la tensión del capacitor es la propia v, y derivándola se obtiene la corriente.
 :::
 
 ## Serie frente a paralelo
@@ -764,7 +764,7 @@ La derivada inicial es i(0) sobre 0.25 F, y el valor final, 24 V.
 Con 5 Ω, las raíces son menos 1 y menos 4, y la corriente es cuatro tercios de 4 e a la menos t menos e a la menos 4t.
 Con 4 Ω el caso es crítico, y con 1 Ω, subamortiguado: la tensión llega a 38.99 V a los 0.94 s.
 La figura 8.20 superpone las tres curvas: la crítica es la que se acerca más rápido a 24 V sin pasarse.
-Errata del libro: figura 8.20, p. 336, el eje vertical dice 0, 5, 10, 15, 20, 35, 30, 35, 40; el rótulo entre 20 y 30 debe ser 25, porque la escala va de 5 en 5.
+Errata del libro: figura 8.20, p. 336, dice 0, 5, 10, 15, 20, 35, 30, 35, 40 en el eje vertical; debe decir 25 entre 20 y 30, porque la escala es uniforme, de 5 en 5.
 :::
 
 ## Ejemplo resuelto 4 (original): conexión de un banco
@@ -1348,13 +1348,13 @@ Sección 8.9, ejemplo 8.12, figuras 8.35 a 8.37, pp. 346–348.
 :::
 
 ::: {.notes}
-La fuente con los dos resistores de 60 Ω es, vista desde el inductor, un Thevenin de la mitad de la tensión detrás de 30 Ω, y queda un *RLC* en serie sobreamortiguado.
-En el primer tramo se parte del reposo hacia 6 V; las dos condiciones dan A2 igual a 0.75 y A1 igual a menos 6.75.
-A los 2 s el pulso termina y el circuito sigue sin fuente, desde 5.086 V y 33.83 mA.
-El coeficiente menos 0.75 del segundo tramo es exacto: el escalón de bajada vuelve a crear con signo opuesto el término rápido, que ya se había extinguido.
-Errata del libro: ejemplo 8.12, p. 346, dice «se trata de un circuito *RLC* en paralelo»; debe decir en serie, porque tras el Thevenin la resistencia, el inductor y el capacitor forman un solo lazo.
-Errata del libro: ejemplo 8.12, p. 347, dice «0 = 9A2 − A2 + 6»; debe decir 0 = −9A2 + A2 + 6, porque A1 = −9A2.
-Errata del libro: ejemplo 8.12, p. 347, dice v(1) = −3.552 V; debe decir 3.517 V, porque es lo que da la suma y lo que muestra la figura 8.37.
+Vista desde el inductor, la fuente con sus dos resistores de 60 Ω es un Thevenin de media tensión detrás de 30 Ω: queda un *RLC* serie sobreamortiguado.
+El primer tramo parte del reposo hacia 6 V; las condiciones dan A2 igual a 0.75 y A1 igual a menos 6.75.
+A los 2 s termina el pulso y el circuito sigue libre, desde 5.086 V y 33.83 mA.
+El coeficiente menos 0.75 del segundo tramo es exacto: el escalón de bajada recrea, con signo opuesto, el término rápido ya extinguido.
+Errata del libro: ejemplo 8.12, p. 346, dice en el paso 4 «se trata de un circuito *RLC* en paralelo»; debe decir en serie, porque tras el Thevenin el resistor de 30 Ω, el inductor y el capacitor forman un solo lazo.
+Errata del libro: ejemplo 8.12, p. 347, dice «0 = 9A₂ − A₂ + 6»; debe decir 0 = −9A₂ + A₂ + 6, porque A₁ = −9A₂.
+Errata del libro: ejemplo 8.12, p. 347, dice v(1) = −3.552 V; debe decir v(1) = 3.517 V, porque es lo que da la suma −2.483 + 0.0001 + 6 y lo que muestra la figura 8.37.
 :::
 
 ## Ejemplo resuelto 8: con ngspice
@@ -1565,7 +1565,7 @@ Al abrir, la LTK deja cero volts sobre la bobina, así que la corriente arranca 
 Las condiciones dan A igual a 3 y B igual a 0.0671, y la tensión de la bobina es un seno amortiguado de 268 V de amplitud.
 El libro toma el pico en el primer máximo del seno; el máximo exacto está un poco antes, a los 138.5 µs, y vale lo mismo.
 La bujía necesita miles de volts: la bobina es en realidad un transformador, tema del capítulo 13.
-Errata del libro: (8.16.5), p. 354, dice it(t) = e^−α (A cos ωd t + B sen ωd t); debe decir e^−αt, porque la envolvente depende del tiempo, como se usa en (8.16.7).
+Errata del libro: (8.16.5), p. 354, dice iₜ(t) = e^(−α)(A cos ω_d t + B sen ω_d t); debe decir e^(−αt), porque la envolvente depende del tiempo, como se usa en (8.16.7).
 :::
 
 ## 8.11.2 Circuitos suavizadores
@@ -1641,7 +1641,7 @@ Las fórmulas que conviene tener a mano.
 Las dos primeras filas dan los tres datos de todo problema; las cuatro siguientes, el carácter de la respuesta; la de la respuesta escalón, cómo se arma la solución con fuentes de cd; y la última, el pico de un escalón que parte del reposo, que es la base de los ejemplos de la red.
 Alfa frente a omega cero decide el caso: mayor, sobreamortiguado; igual, crítico; menor, subamortiguado, con omega d igual a la raíz de omega cero al cuadrado menos alfa al cuadrado.
 La forma de la transitoria es la misma en el serie y en el paralelo, y las constantes se ajustan siempre en la respuesta completa.
-Errata del libro: resumen, p. 357, punto 2, dice ω0 = 1/0√LC; debe decir ω0 = 1/√LC, como en (8.11) y (8.32), porque el «0» es un resto de tipografía.
+Errata del libro: resumen, p. 357, punto 2, dice «ω₀ = 1/0√(LC)»; debe decir ω₀ = 1/√(LC), como en (8.11) y (8.32), porque el «0» es un resto de tipografía.
 :::
 
 ## Resumen (2 de 2)

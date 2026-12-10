@@ -1373,7 +1373,7 @@ Sección 7.9.1, ejemplo 7.19, figura 7.73, p. 294.
 ::: {.notes}
 Con 1.5 megaohms fijos y hasta 2.5 variables, y el capacitor de 0.1 microfarad, la constante de tiempo va de 0.15 a 0.4 segundos.
 Con la mayor y el capacitor descargado, la tensión sube hacia 110 V, y la lámpara enciende por primera vez cuando llega a 70 V: despejando, t sub cero es 0.4 por el logaritmo de 110 sobre 40, 0.405 segundos.
-Errata del libro: ejemplo 7.19, p. 294, dice «En este ejemplo, esta condición no se satisface»; debe decir que sí se satisface, porque 70 V es menor que los 110 V finales, y si no se cumpliera la lámpara no encendería nunca.
+Errata del libro: ejemplo 7.19, p. 294, dice que la condición v(t₀) < v(∞) «no se satisface» en este ejemplo; debe decir que sí se satisface, porque v(t₀) = 70 V es menor que v(∞) = 110 V, y si no se cumpliera la tensión no llegaría nunca al umbral y la lámpara no encendería ni una vez.
 :::
 
 ## 7.9.2 Flash fotográfico

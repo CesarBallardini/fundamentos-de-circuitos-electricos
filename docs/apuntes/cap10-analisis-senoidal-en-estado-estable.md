@@ -362,7 +362,9 @@ $$
 El último término también se escribe $2.328\operatorname{sen}(5t + 12.09^\circ)$ V.
 
 !!! warning "Errata del libro"
-    Ejemplo 10.6, p. 424, dice $\mathbf{V}_3 = \dfrac{j10}{1.8 + j8.4}(-j2) = 2.328\angle{-80^\circ}$ V y $v_3 = 2.33\operatorname{sen}(5t + 10^\circ)$ V, también en la expresión final de $v_o$; debe decir $2.328\angle{-77.91^\circ}$ V y $v_3 = 2.328\operatorname{sen}(5t + 12.09^\circ)$ V, porque el numerador $j10 \cdot (-j2) = 20$ es real y el ángulo del cociente es sólo el del denominador $1.8 + j8.4$ cambiado de signo, $-\tan^{-1}(8.4/1.8) = -77.91^\circ$.
+    Ejemplo 10.6, p. 424, dice $\mathbf{V}_3 = 2.328\angle{-80^\circ}$ V y $v_3 = 2.33\operatorname{sen}(5t + 10^\circ)$ V, también en la expresión final de $v_o$; debe decir $2.328\angle{-77.91^\circ}$ V y $v_3 = 2.328\operatorname{sen}(5t + 12.09^\circ)$ V, porque el numerador $j10 \cdot (-j2) = 20$ es real y el ángulo del cociente es sólo el del denominador $1.8 + j8.4$ cambiado de signo, $-\tan^{-1}(8.4/1.8) = -77.91^\circ$.
+
+El cociente del libro es $\mathbf{V}_3 = \dfrac{j10}{1.8 + j8.4}(-j2)$; su módulo, 2.328, está bien.
 
 El módulo impreso es correcto.
 

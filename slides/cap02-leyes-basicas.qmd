@@ -471,7 +471,7 @@ Sección 2.4, ecuaciones (2.13), (2.16) y (2.17), figura 2.16, pp. 37–38.
 La razón física es la conservación de la carga: un nodo es un punto ideal que no puede almacenar carga, así que la carga que llega por unidad de tiempo tiene que irse a la misma velocidad.
 Para escribirla se elige una convención, por ejemplo positivas las corrientes que entran y negativas las que salen, y se respeta en todo el nodo.
 En la figura entran i1, i3 e i4 y salen i2 e i5; reordenando, queda i1 más i3 más i4 igual a i2 más i5.
-Errata del libro: la ecuación (2.17), en la página 38, dice i1 más i3 más i4 igual a i2 más i3; debe decir i2 más i5, porque las que salen del nodo son i2 e i5.
+Errata del libro: (2.17), p. 38, dice i₁ + i₃ + i₄ = i₂ + i₃; debe decir i₁ + i₃ + i₄ = i₂ + i₅, porque las corrientes que salen del nodo son i₂ e i₅, e i₃ ya figura en el lado de las que entran.
 Las flechas son referencias; si una corriente resulta negativa, simplemente circula al revés.
 :::
 
@@ -593,7 +593,7 @@ En el de 3 ohm la corriente entra por el menos, así que v2 es menos 3 por i: el
 Recorriendo el lazo en sentido horario desde la fuente: menos 20, más v1, menos v2, igual a cero.
 Reemplazando queda 5i igual a 20, i vale 4 amperes, v1 vale 8 voltios y v2 menos 12.
 El signo negativo de v2 sólo dice que la polaridad real es la opuesta a la dibujada.
-Errata del libro: en el ejemplo 2.5, página 40, después de menos 20 más 2i más 3i igual a cero se lee 5i igual a 0; debe decir 5i igual a 20, que es lo que da i igual a 4 amperes.
+Errata del libro: ejemplo 2.5, p. 40, dice 5i = 0 después de −20 + 2i + 3i = 0; debe decir 5i = 20, porque el término de la fuente pasa al otro lado con signo positivo, y sólo así resulta i = 4 A.
 :::
 
 ## Ejemplo resuelto 2 (ejemplo 2.8 del libro)
@@ -641,7 +641,7 @@ La LTK del lazo 1 nos da la tensión del resistor de 8 ohm: lo que sobra de los 
 Con la ley de Ohm, cada corriente queda escrita en función de v_a, y la LCK en el nodo a dice que la corriente que llega por el resistor de 8 ohm se reparte entre los otros dos.
 Multiplicando por 8 se despeja v_a igual a 6 voltios.
 Con ese valor salen todas las demás magnitudes.
-Errata del libro: en la página 43 los resultados dicen v2 igual a 6 A y v3 igual a 6 A; deben ser 6 V, porque son tensiones.
+Errata del libro: ejemplo 2.8, p. 43, dice v₂ = 6 A y v₃ = 6 A; debe decir v₂ = 6 V y v₃ = 6 V, porque son tensiones, 3 · 2 y 6 · 1 en ohms por amperes.
 El balance cierra: 30 por 3 da 90 watts entregados, y los resistores absorben 72, 12 y 6 watts.
 :::
 
@@ -832,7 +832,7 @@ Para dos resistores, la fórmula producto sobre suma es muy práctica, pero hay 
 Un control rápido: el resultado siempre es menor que el resistor más chico, porque cada rama nueva agrega un camino más para la corriente.
 Por ejemplo, cuatro resistores de 100 ohm en paralelo dan 25 ohm.
 El símbolo de dos barras verticales se usa para abreviar una combinación en paralelo.
-Errata del libro: la ecuación (2.34), en la página 45, dice i1 igual a i1 más i2; debe decir i igual a i1 más i2, la LCK en el nodo a.
+Errata del libro: (2.34), p. 45, dice i₁ = i₁ + i₂; debe decir i = i₁ + i₂, porque es la LCK en el nodo a, donde entra la corriente total i y salen i₁ e i₂.
 :::
 
 ## Conductancias: la misma idea, al revés
@@ -1030,7 +1030,7 @@ Una fuente de corriente de 30 miliamperes alimenta dos ramas en paralelo: un res
 El divisor de corriente reparte los 30 miliamperes al revés de las resistencias: la rama de 9 kilohms, la mitad de la otra, lleva el doble, 20 miliamperes, y la de 18 kilohms, 10.
 La tensión es 9 kilohms por 20 miliamperes, 180 voltios, y la fuente entrega 180 por 30 miliamperes, 5.4 watts.
 Los resistores absorben 1.2 watts el de 12, 0.6 el de 6 y 3.6 el de 9 kilohms: el balance cierra.
-Errata del libro: ejemplo 2.13, pp. 51 y 52, dice «resistores de 6 y 12 Ω» y «resistor de 6 Ω»; debe decir 6 y 12 kΩ y 6 kΩ, porque así están en la figura 2.44 y sólo así la suma da 18 kΩ.
+Errata del libro: ejemplo 2.13, pp. 51 y 52, dice «los resistores de 6 y 12 Ω» y «el resistor de 6 Ω»; debe decir 6 y 12 kΩ, y 6 kΩ, porque así están en la figura 2.44, y sólo con kiloohms la suma da los 18 kΩ y la potencia los 0.6 W que el propio libro calcula.
 :::
 
 ## Ejemplo resuelto 5: una red en escalera
@@ -1377,7 +1377,7 @@ Como toda la potencia que absorben las lámparas sale de la batería, la corrien
 La lámpara de 20 watts está sola sobre los 9 voltios, así que toma 20 novenos, 2.222 amperes; la LCK deja 2.778 amperes para la rama de las otras dos, que están en serie.
 Recién entonces se obtienen las resistencias, con potencia sobre corriente al cuadrado.
 Las dos lámparas en serie se reparten los 9 voltios en 5.4 y 3.6.
-Errata del libro: ejemplo 2.16, p. 60, calcula R2 y R3 con 2.777 A y da 1.945 Ω y 1.297 Ω; debe usarse I2 = 25/9 = 2.778 A, que da 1.944 Ω y 1.296 Ω.
+Errata del libro: ejemplo 2.16, p. 60, dice R₂ = 1.945 Ω y R₃ = 1.297 Ω, calculados con 2.777 A; debe decir R₂ = 1.944 Ω y R₃ = 1.296 Ω, porque la corriente es I₂ = 25/9 = 2.778 A, el valor que el libro obtuvo dos líneas antes, y con esos resistores 9 V dan otra vez 2.778 A.
 :::
 
 ## Ejemplo resuelto 7: caída de tensión en un alimentador
@@ -1519,12 +1519,13 @@ Sección 2.8.2, ecuación (2.61), figura 2.61, pp. 62–63.
 :::
 
 ::: {.notes}
-Para medir corrientes mayores que la de plena escala del mecanismo, se conecta en paralelo con él un resistor de valor bajo, llamado en derivación o shunt.
-La corriente medida se reparte entre las dos ramas según el divisor de corriente, y el resistor se elige para que, con la corriente máxima del rango, por el mecanismo pase justo su corriente de plena escala.
-Despejando del divisor se obtiene la fórmula.
-Errata del libro: en la página 62 el divisor tiene R_n menos R_m en el denominador y la ecuación (2.61) despeja R_m; debe ser R_n más R_m, como en todo divisor de corriente, y se despeja R_n, el resistor que se diseña.
+Para medir corrientes mayores que la de plena escala del mecanismo, se le conecta en paralelo un resistor de valor bajo, en derivación o shunt.
+La corriente se reparte entre las dos ramas, y el resistor se elige para que, con la corriente máxima del rango, pase por el mecanismo justo su plena escala.
+Errata del libro: p. 62, dice que el resistor en paralelo con el mecanismo tiene «resistencia Rₘ»; debe decir Rₙ, porque Rₘ es la resistencia del mecanismo.
+Errata del libro: p. 62, el divisor de corriente dice Iₘ = Rₙ/(Rₙ − Rₘ) I_fs; debe decir Iₘ = Rₙ/(Rₙ + Rₘ) I_fs, porque en un divisor de corriente el denominador es la suma de las dos resistencias.
+Errata del libro: (2.61), p. 62, dice Rₘ = Iₘ/(I_fs − Iₘ) Iₘ; debe decir Rₙ = (Iₘ Rₘ)/(I_fs − Iₘ), porque lo que se despeja es Rₙ, el resistor que se diseña, y Rₘ es un dato del mecanismo.
 Con el mecanismo de 50 microamperes y 2 kilohms, un rango de 0 a 1 ampere requiere un shunt de unos 0.1 ohm.
-El amperímetro resultante tiene una resistencia muy baja, que es lo deseable porque va en serie y no debe agregar caída de tensión.
+El amperímetro tiene una resistencia muy baja, como conviene a un instrumento en serie.
 :::
 
 ## Medir resistencia: óhmetro

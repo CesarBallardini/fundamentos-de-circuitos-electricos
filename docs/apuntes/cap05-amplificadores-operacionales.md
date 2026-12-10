@@ -64,8 +64,7 @@ $$
 donde $i_1$ e $i_2$ son las corrientes que entran por las entradas e $i_+$, $i_-$ las que entran por las patas de alimentación.
 
 !!! warning "Errata del libro"
-    En la figura 5.2b) (p. 177) la pata 3 está rotulada «Salida no inversora».
-    Debe decir «Entrada no inversora»: la única salida es la pata 6, como indica la figura 5.2a).
+    Figura 5.2b), p. 177, dice «Salida no inversora» en la pata 3; debe decir «Entrada no inversora», porque la única salida es la pata 6, como indica la figura 5.2a).
 
 ### El modelo de circuito
 
@@ -92,8 +91,7 @@ v_o = A\,v_d = A\,(v_2 - v_1)
 $$
 
 !!! warning "Errata del libro"
-    La ecuación (5.3) (p. 177) aparece como $v_o = Av_o = A(v_2 - v_1)$.
-    El término del medio debe ser $Av_d$: la fuente multiplica la tensión diferencial de entrada, no la de salida.
+    (5.3), p. 177, dice $v_o = Av_o = A(v_2 - v_1)$; debe decir $v_o = Av_d = A(v_2 - v_1)$, porque la fuente multiplica la tensión diferencial de entrada, no la de salida.
 
 Los valores que se encuentran en la práctica (tabla 5.1 del libro):
 
@@ -205,8 +203,7 @@ Una simulación del mismo modelo en ngspice (sección 5.9) da $v(o) = -3.99994\,
     Con la ecuación sin redondear sale $20.05\,\mu\text{V}$; la ganancia y la corriente no cambian en las cifras que se dan.
 
 !!! warning "Errata del libro"
-    En la resolución del ejemplo 5.1 (p. 179), la ecuación del nodo 1 multiplicada por $2 \times 10^6$ aparece como $200v_x = 301v_1 - 100v_O$.
-    Debe decir $200v_s = 301v_1 - 100v_o$: el circuito no tiene ninguna $v_x$, y $v_O$, la tensión del nodo $O$, es la salida $v_o$.
+    Ejemplo 5.1, p. 179, dice $200v_x = 301v_1 - 100v_O$ para el nodo 1; debe decir $200v_s = 301v_1 - 100v_o$, porque el circuito no tiene ninguna $v_x$, y $v_O$, la tensión del nodo $O$, es la salida $v_o$.
 
 *Libro: sección 5.2, ecuaciones (5.1)–(5.4), tabla 5.1, figuras 5.1–5.7, ejemplo 5.1, pp. 176–179.*
 
@@ -277,13 +274,13 @@ Con $v_s = 1\,\text{V}$, la corriente que entrega la salida es la del divisor m�
 Resuelto con el modelo del 741 (análisis nodal como en el ejemplo 5.1), el mismo circuito da $v_o/v_s = 8.99959$ e $i_o = 0.650\,\text{mA}$: la idealización cambia la cuarta cifra decimal.
 
 !!! warning "Errata del libro"
-    La respuesta del problema de práctica 5.1 (p. 179), que el ejemplo 5.2 repite, dice que la ganancia con el modelo no ideal es 9.00041 y la corriente 0.657 mA.
-    Con el modelo de la figura 5.4 resulta $8.99959$ y $0.650\,\text{mA}$.
-    La ganancia con $A$ finita tiene que quedar **por debajo** de la ideal: el factor $1/(1 + 1/(A\beta))$ es menor que 1 (aquí $\beta = 1/9$ y el defecto es $9 \cdot 9/A = 4.1 \times 10^{-4}$, justo la diferencia con 9 que aparece en el libro con el signo cambiado).
+    Problema de práctica 5.1, p. 179, dice que con el modelo no ideal la ganancia es 9.00041 y la corriente 0.657 mA; debe decir 8.99959 y 0.650 mA, porque con $A$ finita la ganancia queda **por debajo** de la ideal: el factor $1/(1 + 1/(A\beta))$ es menor que 1.
+
+Son los valores que da el modelo de la figura 5.4, y el ejemplo 5.2 repite los impresos.
+Aquí $\beta = 1/9$ y el defecto es $9 \cdot 9/A = 4.1 \times 10^{-4}$, justo la diferencia con 9 que aparece en el libro con el signo cambiado.
 
 !!! warning "Errata del libro"
-    En el ejemplo 5.2 (p. 181) se lee $i_o = 0.2 + 0.45 + 0.65\,\text{mA}$.
-    El segundo signo $+$ debe ser $=$: la corriente es la suma de dos términos, $0.2 + 0.45 = 0.65\,\text{mA}$.
+    Ejemplo 5.2, p. 181, dice $i_o = 0.2 + 0.45 + 0.65\,\text{mA}$; debe decir $i_o = 0.2 + 0.45 = 0.65\,\text{mA}$, porque la corriente es la suma de dos términos.
 
 *Libro: sección 5.3, ecuaciones (5.5)–(5.7), figuras 5.8–5.9, ejemplo 5.2, pp. 179–181.*
 
@@ -328,8 +325,7 @@ No hay que confundirla con la ganancia de lazo abierto $A$ del componente: $A_v$
 Visto desde afuera, el inversor equivale a un resistor $R_1$ en la entrada y a una fuente de tensión controlada de valor $-(R_f/R_1)v_i$ en la salida (figura 5.11 del libro).
 
 !!! warning "Errata del libro"
-    En la figura 5.11 (p. 182) el signo superior de la fuente controlada está impreso como «ñ».
-    Debe ser $-$: con el $-$ arriba y el $+$ abajo, la fuente de valor $(R_f/R_1)v_i$ deja la salida en $-(R_f/R_1)v_i$.
+    Figura 5.11, p. 182, dice «ñ» en el signo superior de la fuente controlada; debe decir $-$, porque con el $-$ arriba y el $+$ abajo la fuente de valor $(R_f/R_1)v_i$ deja la salida en $-(R_f/R_1)v_i$.
 
 ### Convertidor de corriente a tensión
 
@@ -361,8 +357,7 @@ En el ejemplo 5.3 del libro (p. 182), un inversor de 10 kΩ y 25 kΩ con $v_i = 
 ![Ejemplo 5.3: la fuente vi, con el + arriba, alimenta por 10 kΩ la entrada inversora; 25 kΩ une esa entrada con la salida vo; la entrada no inversora va a tierra.](img/cap05/fig-5-12.png)
 
 !!! warning "Errata del libro"
-    El enunciado del ejemplo 5.3 (p. 182) dice «Si $v_i - 0.5\,\text{V}$».
-    Debe decir $v_i = 0.5\,\text{V}$, como usa la solución.
+    Ejemplo 5.3, p. 182, dice «Si $v_i - 0.5\,\text{V}$»; debe decir $v_i = 0.5\,\text{V}$, porque es el dato que usa la solución.
 
 *Libro: sección 5.4, ecuaciones (5.8)–(5.9), figuras 5.10–5.15, ejemplos 5.3–5.4, pp. 181–183.*
 
@@ -398,8 +393,7 @@ $$
 La ganancia es $A_v = 1 + R_f/R_1 = 1/\beta$, positiva y nunca menor que 1.
 
 !!! warning "Errata del libro"
-    Después de (5.11) (p. 184) el libro escribe $A_v = v_o/v_i = 1 = R_f/R_1$.
-    Debe decir $A_v = 1 + R_f/R_1$, que es lo que da (5.11) al dividir por $v_i$; el «$= 1 =$» es un signo $+$ mal impreso.
+    P. 184, después de (5.11), dice $A_v = v_o/v_i = 1 = R_f/R_1$; debe decir $A_v = 1 + R_f/R_1$, porque es lo que da (5.11) al dividir por $v_i$, y el «$= 1 =$» es un signo $+$ mal impreso.
 
 Comparado con el inversor:
 
@@ -438,8 +432,7 @@ Anulando la de 4 V queda un inversor, que aporta $-(10/4) \cdot 6 = -15\,\text{V
 La suma, $-1\,\text{V}$, coincide con la fórmula general de la sección 5.4.
 
 !!! warning "Errata del libro"
-    El pie de la figura 5.19 (p. 185) dice «Para el ejemplo 5.9».
-    Debe decir «Para el ejemplo 5.5»: es el circuito que resuelve ese ejemplo, y el del ejemplo 5.9 es la figura 5.29.
+    Pie de la figura 5.19, p. 185, dice «Para el ejemplo 5.9»; debe decir «Para el ejemplo 5.5», porque es el circuito que resuelve ese ejemplo, y el del ejemplo 5.9 es la figura 5.29.
 
 ### Ejemplo: no inversor real con carga
 
@@ -527,8 +520,7 @@ $$
 Una suma ponderada, con signo cambiado, de cualquier número de entradas.
 
 !!! warning "Errata del libro"
-    Entre (5.14) y (5.15) (p. 186) el libro dice «Nótese que $v_o = 0$».
-    Debe decir $v_a = 0$: la que vale cero es la tensión de la tierra virtual, no la salida.
+    P. 186, entre (5.14) y (5.15), dice «Nótese que $v_o = 0$»; debe decir $v_a = 0$, porque la que vale cero es la tensión de la tierra virtual, no la salida.
 
 Lo que hace útil al sumador es que **las entradas no se afectan entre sí**.
 Si las tres señales se juntaran directamente con resistores en un nodo común (sin amplificador), la tensión de ese nodo dependería de todas ellas y cada fuente cargaría a las demás.
@@ -546,7 +538,7 @@ La salida entrega corriente a la carga de 2 kΩ y a $R_f$ (los dos tienen $-8\,\
 ![Ejemplo 5.6: una fuente de 2 V por 5 kΩ y una de 1 V por 2.5 kΩ, ambas con el + arriba y referidas a tierra, llegan a la entrada inversora (nodo a); 10 kΩ une el nodo a con la salida; la entrada no inversora (nodo b) va a tierra; la carga de 2 kΩ va de la salida a tierra, con vo positiva arriba, y la corriente io sale del amplificador.](img/cap05/fig-5-22.png)
 
 !!! warning "Errata del libro"
-    El recuadro del problema de práctica de la p. 187 está rotulado «Problema de práctica 5.5»; es el 5.6, como dice el pie de la figura 5.23.
+    Recuadro del problema de práctica, p. 187, dice «Problema de práctica 5.5»; debe decir 5.6, porque así lo numera el pie de la figura 5.23.
 
 ### Ejemplo: tensión residual en un relé de protección
 
@@ -727,8 +719,7 @@ Con $v_1 = 1\,\text{V}$ y $v_2 = 2\,\text{V}$: $v_a = -6\,\text{V}$ y $v_o = 1\,
 Cuesta un amplificador más, pero cada fuente ve una resistencia fija hacia una tierra virtual ($R_3$ y $R_1$), sin interacción entre entradas.
 
 !!! warning "Errata del libro"
-    En el ejemplo 5.7 (p. 188), la ecuación (5.7.1) aparece como $v_o = 3v_2 - 3v_1$.
-    Debe decir $v_o = 3v_2 - 5v_1$, que es lo que pide el enunciado y lo que usa la resolución.
+    (5.7.1), p. 188, dice $v_o = 3v_2 - 3v_1$; debe decir $v_o = 3v_2 - 5v_1$, porque es lo que pide el enunciado del ejemplo 5.7 y lo que usa la resolución.
 
 ### Ejemplo: medición de corriente con un shunt y modo común
 
@@ -846,8 +837,9 @@ Resulta $v_a = -2.99994\,\text{V}$, $v_b = -3.99994\,\text{V}$ y $v_o = 8.66634\
 La etapa A entrega $3/6 + 3/5 = 1.1\,\text{mA}$ (a su retroalimentación y a la entrada de 5 kΩ del sumador) sin que su salida cambie: es la propiedad de la cascada en acción.
 
 !!! warning "Errata del libro"
-    En la resolución del ejemplo 5.10 (p. 193), el segundo término de la salida del sumador aparece como $-(10\,\text{k}\Omega/5\,\text{k}\Omega)\,v_{22}$.
-    Debe ser $-(10\,\text{k}\Omega/15\,\text{k}\Omega)\,v_{22}$; la línea siguiente ya usa el factor correcto, $2/3$, y el resultado, 8.667 V, está bien.
+    Ejemplo 5.10, p. 193, dice $-(10\,\text{k}\Omega/5\,\text{k}\Omega)\,v_{22}$ en el segundo término de la salida del sumador; debe decir $-(10\,\text{k}\Omega/15\,\text{k}\Omega)\,v_{22}$, porque $v_{22}$ entra por 15 kΩ, como usa la línea siguiente con el factor $2/3$.
+
+El resultado del ejemplo, 8.667 V, está bien.
 
 ### Ejemplo: cadena de medición de corriente de un relé
 
@@ -977,8 +969,10 @@ La salida sube en escalones de 0.125 V, desde 0 (palabra 0000) hasta $1 + 0.5 + 
 Ninguna tensión entre dos escalones se puede representar: esa **resolución** finita es el límite de toda conversión, y se mejora sólo agregando bits.
 
 !!! warning "Errata del libro"
-    En la p. 196, el ejemplo del CDA está rotulado «Ejemplo 4.12»; es el ejemplo 5.12.
-    En la misma página se dice que «la entrada $V_1$ es el bit menos significativo»; debe decir $V_4$, como marca la figura 5.36b).
+    P. 196, dice «Ejemplo 4.12» en el rótulo del ejemplo del CDA; debe decir «Ejemplo 5.12», porque sigue al ejemplo 5.11 del mismo capítulo.
+
+!!! warning "Errata del libro"
+    P. 196, dice que «la entrada $V_1$ es el bit menos significativo»; debe decir $V_4$, porque así lo marca la figura 5.36b), donde $V_1$ es el MSB y $V_4$ el LSB.
 
 La escalera ponderada tiene un problema de fabricación: con $n$ bits, los resistores van de $R$ a $2^{n-1}R$ (2048 a 1 para 12 bits), y el del MSB debe ser tan preciso que su error no supere medio escalón.
 Por eso los convertidores reales usan la escalera **R-2R**, que tiene sólo dos valores de resistencia (problema 5.84 del libro).
@@ -1016,8 +1010,7 @@ El ejemplo 5.8 del libro (pp. 189–190) hace la misma deducción con resistores
 ![Amplificador de instrumentación del ejemplo 5.8: amplificadores A1 y A2 con entradas v1 y v2; entre sus salidas vo1 y vo2, la serie R3, R4, R3, con las entradas inversoras de A1 y A2 en los nodos va y vb; la corriente i recorre la serie; A3 es un amplificador de diferencia con resistores R1 y R2.](img/cap05/fig-5-26.png)
 
 !!! warning "Errata del libro"
-    En la resolución del ejemplo 5.8 (p. 190) se lee «y $v_o = v_1$, $v_b = v_2$».
-    Debe decir $v_a = v_1$, $v_b = v_2$: son las entradas inversoras de A1 y A2 las que siguen a las tensiones de entrada.
+    Ejemplo 5.8, p. 190, dice «y $v_o = v_1$, $v_b = v_2$»; debe decir $v_a = v_1$, $v_b = v_2$, porque son las entradas inversoras de A1 y A2 las que siguen a las tensiones de entrada.
 
 Las tres propiedades que hacen del AI el amplificador de las mediciones:
 

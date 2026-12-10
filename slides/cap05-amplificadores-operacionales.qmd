@@ -86,7 +86,7 @@ Una señal en la entrada no inversora aparece en la salida con el mismo signo; u
 Las fuentes de alimentación son de cd, también llamada corriente continua; no se dibujan en los esquemas, pero existen, y la ecuación lo recuerda: si tratamos al amplificador como un nodo grande, la corriente de salida es la suma de las de entrada más las de alimentación.
 Como las de entrada son despreciables, la corriente de salida sale casi toda de las fuentes.
 Ese es el error típico que evita: pensar que la salida no puede entregar corriente porque las entradas no la toman.
-Errata del libro: figura 5.2b), p. 177, dice «Salida no inversora» en la pata 3; debe decir «Entrada no inversora», porque la única salida es la pata 6.
+Errata del libro: figura 5.2b), p. 177, dice «Salida no inversora» en la pata 3; debe decir «Entrada no inversora», porque la única salida es la pata 6, como indica la figura 5.2a).
 :::
 
 ## El modelo de circuito
@@ -119,7 +119,7 @@ La resistencia de entrada es lo que se ve entre las dos entradas; la de salida, 
 Ojo con el orden: v1 es la entrada inversora y v2 la no inversora, así que la diferencia es v2 menos v1.
 La tabla muestra lo lejos que están los valores reales de los de cualquier circuito: ganancias de cien mil o más, resistencias de entrada de cien kilohm o más y de salida de decenas de ohm.
 La ganancia suele darse en decibeles: 2 por diez a la cinco son 106 dB.
-Errata del libro: (5.3), p. 177, dice vo = A vo = A(v2 − v1); debe decir vo = A vd = A(v2 − v1), porque la fuente multiplica la tensión de entrada, no la de salida.
+Errata del libro: (5.3), p. 177, dice vₒ = Avₒ = A(v₂ − v₁); debe decir vₒ = Av_d = A(v₂ − v₁), porque la fuente multiplica la tensión diferencial de entrada, no la de salida.
 :::
 
 ## Saturación
@@ -224,7 +224,7 @@ La entrada inversora queda a 20 microvoltios de tierra: casi una tierra virtual.
 El error de ganancia respecto de menos dos es de 15 partes por millón, y la fórmula de la diapositiva anterior lo reproduce sin las resistencias, que casi no influyen.
 El libro obtiene 20.07 microvoltios porque redondea una ecuación; ganancia y corriente no cambian.
 Una simulación en ngspice da los mismos valores.
-Errata del libro: ejemplo 5.1, p. 179, dice 200vx = 301v1 − 100vO; debe decir 200vs = 301v1 − 100vo, porque el circuito no tiene ninguna vx.
+Errata del libro: ejemplo 5.1, p. 179, dice 200vₓ = 301v₁ − 100v_O para el nodo 1; debe decir 200vₛ = 301v₁ − 100vₒ, porque el circuito no tiene ninguna vₓ, y v_O, la tensión del nodo O, es la salida vₒ.
 :::
 
 # 5.3 Amplificador operacional ideal
@@ -330,8 +330,8 @@ El ejemplo 5.2 del libro repite con las reglas el circuito de su problema de pr�
 Como no entra corriente al amplificador, los resistores de 40 y 5 kΩ forman un divisor y la entrada inversora recibe un noveno de la salida; igualándola con la fuente sale una ganancia de 9.
 La salida alimenta el divisor, 9 V sobre 45 kΩ, y la carga, 9 V sobre 20 kΩ: en total 0.65 mA.
 Con el modelo del 741 la diferencia aparece en la cuarta cifra decimal.
-Errata del libro: problema de práctica 5.1, p. 179, dice 9.00041 y 0.657 mA; debe decir 8.99959 y 0.650 mA, porque con ganancia finita el resultado queda por debajo del ideal.
-Errata del libro: ejemplo 5.2, p. 181, dice io = 0.2 + 0.45 + 0.65 mA; debe decir io = 0.2 + 0.45 = 0.65 mA, porque la corriente es la suma de dos términos.
+Errata del libro: problema de práctica 5.1, p. 179, dice que con el modelo no ideal la ganancia es 9.00041 y la corriente 0.657 mA; debe decir 8.99959 y 0.650 mA, porque con A finita la ganancia queda por debajo de la ideal: el factor 1/(1 + 1/(Aβ)) es menor que 1.
+Errata del libro: ejemplo 5.2, p. 181, dice iₒ = 0.2 + 0.45 + 0.65 mA; debe decir iₒ = 0.2 + 0.45 = 0.65 mA, porque la corriente es la suma de dos términos.
 :::
 
 ## Ejemplo 5.2 del libro: el circuito
@@ -421,8 +421,8 @@ Si la fuente tiene resistencia interna, ésta queda en serie con R1 y cambia la 
 La salida, en cambio, no depende de la carga mientras el amplificador pueda entregar la corriente.
 Visto desde afuera, el inversor equivale a R1 en la entrada y a una fuente controlada en la salida, que es la figura 5.11.
 En el ejemplo 5.3, la fuente entrega 50 microamperes, que atraviesan el resistor de 25 kΩ y dejan la salida en menos 1.25 V.
-Errata del libro: figura 5.11, p. 182, dice «ñ» en el signo superior de la fuente controlada; debe decir menos, porque así la salida queda en menos Rf sobre R1 por vi.
-Errata del libro: ejemplo 5.3, p. 182, dice «Si vi − 0.5 V»; debe decir vi = 0.5 V, porque es el dato que usa la solución.
+Errata del libro: figura 5.11, p. 182, dice «ñ» en el signo superior de la fuente controlada; debe decir −, porque con el − arriba y el + abajo la fuente de valor (R_f/R₁)vᵢ deja la salida en −(R_f/R₁)vᵢ.
+Errata del libro: ejemplo 5.3, p. 182, dice «Si vᵢ − 0.5 V»; debe decir vᵢ = 0.5 V, porque es el dato que usa la solución.
 :::
 
 ## Ejemplo 5.3 del libro: el circuito
@@ -553,7 +553,7 @@ Primero, la entrada inversora sigue a la no inversora, así que está a vi.
 Segundo, como no entra corriente al amplificador, Rf y R1 están en serie y la entrada inversora es la toma del divisor: recibe beta por la salida, con el mismo beta de la retroalimentación.
 Tercero, despejando, la salida es la entrada dividida por beta.
 La ganancia es positiva y nunca menor que uno; para atenuar hay que usar otro circuito.
-Errata del libro: después de (5.11), p. 184, dice Av = vo/vi = 1 = Rf/R1; debe decir Av = 1 + Rf/R1, porque es lo que da la ecuación (5.11).
+Errata del libro: p. 184, después de (5.11), dice Aᵥ = vₒ/vᵢ = 1 = R_f/R₁; debe decir Aᵥ = 1 + R_f/R₁, porque es lo que da (5.11) al dividir por vᵢ, y el «= 1 =» es un signo + mal impreso.
 :::
 
 ## Inversor y no inversor
@@ -628,7 +628,7 @@ Apagando la de 6 V, el resistor de 4 kΩ queda conectado a tierra y el circuito 
 La suma es menos 1 V.
 La fórmula de la entrada no inversora a una tensión vb, de la sección anterior, da el mismo resultado de una vez: 3.5 por 4 menos 2.5 por 6.
 Las dos maneras tienen que coincidir, y conviene usar una para verificar la otra.
-Errata del libro: pie de la figura 5.19, p. 185, dice «Para el ejemplo 5.9»; debe decir «Para el ejemplo 5.5», porque la figura pertenece a ese ejemplo.
+Errata del libro: pie de la figura 5.19, p. 185, dice «Para el ejemplo 5.9»; debe decir «Para el ejemplo 5.5», porque es el circuito que resuelve ese ejemplo, y el del ejemplo 5.9 es la figura 5.29.
 :::
 
 ## Ejemplo 5.5 del libro: el circuito
@@ -756,7 +756,7 @@ Cada entrada inyecta entonces una corriente que depende sólo de su propia tensi
 Esas corrientes se suman en el nodo a y, como no pueden entrar al amplificador, pasan todas por Rf.
 La salida queda Rf por la suma por debajo de cero: una suma ponderada con signo cambiado.
 El libro escribe tres entradas, pero el resultado vale para cualquier número.
-Errata del libro: entre (5.14) y (5.15), p. 186, dice «Nótese que vo = 0»; debe decir va = 0, porque la que vale cero es la tierra virtual, no la salida.
+Errata del libro: p. 186, entre (5.14) y (5.15), dice «Nótese que vₒ = 0»; debe decir vₐ = 0, porque la que vale cero es la tensión de la tierra virtual, no la salida.
 :::
 
 ## Entradas que no se cargan entre sí
@@ -777,7 +777,7 @@ Con la tierra virtual, cada fuente ve sólo su propio resistor hacia cero voltio
 Eligiendo los resistores se obtienen casos útiles: la suma simple, el promedio y, con pesos que se duplican, el convertidor digital-analógico.
 En el ejemplo 5.6 los pesos son 2 y 4, y la salida es menos 8 V.
 La salida alimenta la carga de 2 kΩ y el resistor de retroalimentación, ambos con menos 8 V en un extremo y cero en el otro: 4.8 mA que entran al amplificador por la salida.
-Errata del libro: recuadro de la p. 187, dice «Problema de práctica 5.5»; debe decir 5.6, porque así lo numera el pie de la figura 5.23.
+Errata del libro: recuadro del problema de práctica, p. 187, dice «Problema de práctica 5.5»; debe decir 5.6, porque así lo numera el pie de la figura 5.23.
 :::
 
 ## Ejemplo 5.6 del libro: el circuito
@@ -1024,7 +1024,7 @@ El camino no inversor amplifica la tensión de la entrada no inversora por uno m
 Para que v2 termine multiplicado por 3, la entrada no inversora tiene que recibir la mitad de v2, y eso lo hace un divisor de dos resistores iguales.
 Una prueba rápida: con 1 V y 2 V la entrada no inversora queda a 1 V y la salida da 1 V, que es lo que pide la fórmula.
 La prueba con dos entradas iguales muestra que este circuito es un restador ponderado, no un amplificador de diferencia.
-Errata del libro: ecuación (5.7.1), p. 188, dice vo = 3v2 − 3v1; debe decir vo = 3v2 − 5v1, porque es lo que pide el enunciado.
+Errata del libro: (5.7.1), p. 188, dice vₒ = 3v₂ − 3v₁; debe decir vₒ = 3v₂ − 5v₁, porque es lo que pide el enunciado del ejemplo 5.7 y lo que usa la resolución.
 :::
 
 ## Ejemplo resuelto 4: con dos amplificadores
@@ -1219,7 +1219,7 @@ La etapa C es un sumador con pesos 10 sobre 5 y 10 sobre 15.
 Encadenando, las dos inversiones se cancelan y el circuito resulta un sumador no inversor con pesos 6 y cuatro tercios.
 Con los valores dados, las salidas intermedias son menos 3 y menos 4 V, y la final 8.667 V: ninguna se acerca a quince voltios.
 Con el modelo del 741 en las tres etapas el resultado queda 37 partes por millón por debajo.
-Errata del libro: ejemplo 5.10, p. 193, dice −(10 kΩ/5 kΩ)v22 en el segundo término; debe decir −(10 kΩ/15 kΩ)v22, porque v22 entra por 15 kΩ, como usa la línea siguiente.
+Errata del libro: ejemplo 5.10, p. 193, dice −(10 kΩ/5 kΩ) v₂₂ en el segundo término de la salida del sumador; debe decir −(10 kΩ/15 kΩ) v₂₂, porque v₂₂ entra por 15 kΩ, como usa la línea siguiente con el factor 2/3.
 :::
 
 ## Ejemplo resuelto 7 (original): la cadena de un relé
@@ -1414,7 +1414,8 @@ La realización más directa es un sumador inversor con pesos que se duplican: c
 Cada entrada vale cero o 1 V según su bit.
 La salida sube en escalones de 0.125 V, desde la palabra 0000 hasta la 1111; ninguna tensión entre dos escalones se puede representar, y esa resolución sólo mejora agregando bits.
 El problema de fabricación es que los resistores van de R a 2 a la n menos uno por R, y el del bit más significativo debe ser muy preciso; por eso se usa la escalera R-2R del problema 5.84.
-Errata del libro: p. 196, dice «Ejemplo 4.12» y llama a V1 el bit menos significativo; debe decir ejemplo 5.12 y V4, porque así lo marca la figura 5.36b).
+Errata del libro: p. 196, dice «Ejemplo 4.12» en el rótulo del ejemplo del CDA; debe decir «Ejemplo 5.12», porque sigue al ejemplo 5.11 del mismo capítulo.
+Errata del libro: p. 196, dice que «la entrada V₁ es el bit menos significativo»; debe decir V₄, porque así lo marca la figura 5.36b), donde V₁ es el MSB y V₄ el LSB.
 :::
 
 ## Ejemplo 5.12 del libro: un CDA de cuatro bits
@@ -1504,7 +1505,7 @@ La primera etapa amplifica la diferencia y deja pasar el modo común sin amplifi
 Cada señal llega a la entrada no inversora de un amplificador, así que la fuente ve una resistencia enorme, la misma de los dos lados, y elegir otro RG no la cambia.
 En el ejemplo 5.13, 2.011 y 2.017 V dan 246 mV: los 2 V comunes desaparecen.
 El ejemplo 5.8 hace la misma deducción con resistores distintos en cada lugar.
-Errata del libro: ejemplo 5.8, p. 190, dice «vo = v1, vb = v2»; debe decir va = v1, vb = v2, porque son las entradas inversoras las que siguen a las entradas.
+Errata del libro: ejemplo 5.8, p. 190, dice «y vₒ = v₁, v_b = v₂»; debe decir vₐ = v₁, v_b = v₂, porque son las entradas inversoras de A1 y A2 las que siguen a las tensiones de entrada.
 :::
 
 ## Ejemplo 5.8 del libro: el circuito

@@ -246,7 +246,7 @@ Una función impar cambia de signo al reflejar el tiempo: sólo tiene senos y no
 Cualquier función se parte en una parte par y una impar, y la serie se reparte igual.
 La paridad depende del origen: si la señal se atrasa, las amplitudes no cambian y cada fase disminuye en n omega cero por el atraso.
 Por eso conviene elegir el origen que da una simetría.
-Errata del libro: p. 767, dice que en la demostración de (17.28) la función es impar, «por lo que f(t) = −f(t)»; debe decir f(−t) = −f(t), que es la definición (17.26); la igualdad impresa sólo la cumple la función nula.
+Errata del libro: p. 767, dice que en la demostración de (17.28) la función es impar, «por lo que f(t) = −f(t)»; debe decir f(−t) = −f(t), porque esa es la definición (17.26), y la igualdad impresa sólo la cumple la función nula.
 :::
 
 ## Simetría de media onda

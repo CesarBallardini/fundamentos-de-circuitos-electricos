@@ -1203,8 +1203,9 @@ Moviendo $R_2$ se cambia $\tau = (R_1 + R_2)C$ y, con ella, el ritmo.
 En el ejemplo 7.19 del libro (p. 294), con $R_1 = 1.5\,\text{M}\Omega$ y $0 \le R_2 \le 2.5\,\text{M}\Omega$, la constante de tiempo va de 0.15 s a 0.4 s; con la mayor, la lámpara enciende por primera vez cuando $110(1 - e^{-t_0/0.4}) = 70$, es decir en $t_0 = 0.4\ln(110/40) = 0.405\,\text{s}$.
 
 !!! warning "Errata del libro"
-    Al final del ejemplo 7.19 (p. 294), después de enunciar que la lámpara enciende repetidamente si y sólo si $v(t_0) < v(\infty)$, el libro dice «En este ejemplo, esta condición no se satisface».
-    Debe decir que sí se satisface: $v(t_0) = 70\,\text{V}$ es menor que $v(\infty) = 110\,\text{V}$; si no se cumpliera, la tensión no llegaría nunca al umbral y la lámpara no encendería ni una vez.
+    Ejemplo 7.19, p. 294, dice que la condición $v(t_0) < v(\infty)$ «no se satisface» en este ejemplo; debe decir que sí se satisface, porque $v(t_0) = 70\,\text{V}$ es menor que $v(\infty) = 110\,\text{V}$, y si no se cumpliera la tensión no llegaría nunca al umbral y la lámpara no encendería ni una vez.
+
+El libro lo afirma justo después de enunciar que la lámpara enciende repetidamente si y sólo si se cumple esa condición.
 
 Una precisión sobre ese enunciado: después del primer destello el capacitor no vuelve a cero, sino a la tensión a la que la lámpara se apaga, de modo que los intervalos siguientes son más cortos que $t_0$.
 El problema 7.85 calcula ese período con las dos tensiones de la lámpara.

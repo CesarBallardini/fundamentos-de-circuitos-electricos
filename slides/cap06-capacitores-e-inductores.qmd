@@ -145,7 +145,7 @@ Mientras el valor absoluto de la tensión crece, la potencia es positiva y el ca
 Integrando la potencia desde un instante en que el capacitor estaba descargado, la integral en el tiempo se convierte en una integral en la tensión, y queda un medio de C por v al cuadrado.
 Con q igual a C por v se obtiene la forma equivalente en función de la carga.
 Lo importante es que la energía no depende del camino: con la misma tensión final, el capacitor ideal guarda lo mismo, sin pérdidas en el proceso.
-Errata del libro: (6.9), p. 219, dice w = 1/2 = Cv²; debe decir w = (1/2)Cv², porque el signo igual del medio sobra, como muestra el último término de (6.8).
+Errata del libro: (6.9), p. 219, dice w = 1/2 = Cv²; debe decir w = 1/2 Cv², porque el signo igual del medio sobra, como muestra el último término de (6.8).
 :::
 
 ## Propiedades y capacitor real
@@ -1069,7 +1069,7 @@ Una verificación que el libro no hace: la energía que entra por los terminales
 Con miliamperes al cuadrado por henrys, la energía sale en microjoules.
 En t igual a cero hay 72 µJ repartidos en los tres inductores; cuando t tiende a infinito, 192 µJ, porque la rama de 12 H queda sin corriente.
 La integral de tensión por corriente en los terminales, de 0 a infinito, da 160 menos 40, 120 µJ, exactamente la diferencia.
-Errata del libro: la respuesta c) del problema de práctica 6.12, p. 233, dice v1 = −36e⁻²ᵗ, v2 = −7.2e⁻²ᵗ y v = −28.8e⁻²ᵗ V; debe decir v1 = −7.2e⁻²ᵗ, v2 = −28.8e⁻²ᵗ y v = −36e⁻²ᵗ V, porque en la figura 6.34 v1 es la tensión del paralelo de 3 y 6 H y v2 la del inductor de 8 H: los valores están bien, pero permutados.
+Errata del libro: problema de práctica 6.12, p. 233, la respuesta c) dice v₁ = −36e⁻²ᵗ, v₂ = −7.2e⁻²ᵗ y v = −28.8e⁻²ᵗ V; debe decir v₁ = −7.2e⁻²ᵗ, v₂ = −28.8e⁻²ᵗ y v = −36e⁻²ᵗ V, porque en la figura 6.34 v₁ es la tensión del paralelo de 3 H y 6 H y v₂ la del inductor de 8 H: los valores están bien, pero permutados.
 :::
 
 # 6.6 Aplicaciones
@@ -1400,8 +1400,8 @@ Despejando, la derivada segunda es el forzante menos dos veces la derivada menos
 El primer integrador es sumador: recibe menos 10 seno de 4t y v sub o por 1 MΩ, y la derivada por 0.5 MΩ, con 1 µF, y entrega la derivada.
 El segundo entrega menos v sub o, y un inversor la devuelve con el signo correcto para realimentarla.
 Cada condición inicial se carga con una batería que se desconecta en t igual a cero.
-Errata del libro: la figura 6.40c), p. 239, dice «10 sen (4t)» con el + arriba; debe decir −10 sen 4t, como en la figura 6.40a), porque con la otra polaridad el circuito resuelve la ecuación con el forzante cambiado de signo (en t = 1 s daría −4.12 V en lugar de −1.03 V).
-Errata del libro: la figura 6.40c), p. 239, dice «1 V 1 µF» junto al capacitor del primer integrador; debe decir sólo 1 µF, porque el 1 V es la batería de arriba.
+Errata del libro: figura 6.40c), p. 239, dice «10 sen (4t)» con el + arriba; debe decir −10 sen 4t, como en la figura 6.40a), porque con +10 sen 4t el circuito resolvería la ecuación con el término forzante cambiado de signo.
+Errata del libro: figura 6.40c), p. 239, dice «1 V» junto al capacitor de 1 µF del primer integrador; debe decir sólo 1 µF, porque el 1 V es la batería de arriba.
 :::
 
 ## Ejemplo resuelto 8: verificación
@@ -1424,14 +1424,15 @@ Aplica la sección 6.6.3 al ejemplo 6.15.
 :::
 
 ::: {.notes}
-El libro valida el circuito recorriéndolo de la salida hacia la entrada; es un buen hábito, pero no detecta un error de signo en una fuente.
+El libro valida el circuito recorriéndolo de la salida a la entrada, un buen hábito que no detecta un error de signo en una fuente.
 Aquí resolvemos la ecuación en forma exacta.
 La ecuación característica tiene una raíz doble en menos 1, así que la parte transitoria es una recta por e a la menos t.
 La solución particular tiene coeficientes menos 150 y menos 80 sobre 289.
-Con las condiciones iniciales queda la expresión de arriba, que coincide en cuatro instantes con una simulación en ngspice del circuito, con la fuente de la parte a).
+Con las condiciones iniciales queda la expresión de arriba, que coincide en cuatro instantes con una simulación en ngspice con la fuente de a).
 El transitorio se extingue en unos 5 a 10 s y queda una oscilación de 0.588 V.
-Las salidas de los tres amplificadores, la derivada, menos v sub o y v sub o, no pasan de 4.2 V; la derivada segunda llega a 10.5 V, pero no es la tensión de ningún nodo.
-Errata del libro: la solución del ejemplo 6.15, p. 238, dice «integrando dvo(0)/dt» y (6.15.3) termina en «+ v(0)»; debe decir dvo/dt y vo(0), porque se integra la derivada en cada instante y la constante es la condición inicial de la salida.
+Las salidas de los tres amplificadores no pasan de 4.2 V; la derivada segunda llega a 10.5 V, pero no es la tensión de ningún nodo.
+Errata del libro: ejemplo 6.15, p. 238, dice que vₒ se obtiene «integrando dvₒ(0)/dt»; debe decir dvₒ/dt, porque se integra la derivada en cada instante, y la de t = 0 es una constante.
+Errata del libro: (6.15.3), p. 238, dice «+ v(0)» al final; debe decir + vₒ(0), porque la constante es la condición inicial de la salida.
 :::
 
 # 6.7 Resumen

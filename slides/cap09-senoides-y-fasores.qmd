@@ -1299,7 +1299,7 @@ Un desfasador entrega una salida corrida en fase respecto de la entrada, para co
 En el *RC* serie la impedancia es capacitiva, así que la corriente adelanta a la entrada un ángulo theta entre cero y 90 grados.
 Tomada sobre el resistor, la salida está en fase con la corriente y adelanta theta; sobre el capacitor, va 90 grados detrás de la corriente y se atrasa 90 menos theta.
 El módulo de la salida es coseno de theta en el primero y seno de theta en el segundo: cuanto más se acerca el desfase a 90 grados, más chica es la salida.
-Errata del libro: (9.70), p. 396, dice θ = tan⁻¹(X_C/R) con X_C = −1/(ωC); debe decir θ = tan⁻¹(−X_C/R) = tan⁻¹(1/(ωRC)), porque con X_C negativo la fórmula impresa da un ángulo negativo y el texto afirma que la corriente adelanta entre 0 y 90 grados.
+Errata del libro: (9.70), p. 396, dice θ = tan⁻¹(X_C/R) con X_C = −1/(ωC); debe decir θ = tan⁻¹(−X_C/R) = tan⁻¹(1/(ωRC)), porque con X_C negativo la fórmula impresa da un ángulo negativo, mientras que el texto, con razón, afirma que la corriente adelanta un ángulo 0 < θ < 90°.
 La fórmula impresa sólo vale si X_C se toma en valor absoluto.
 :::
 

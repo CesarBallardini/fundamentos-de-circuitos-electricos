@@ -894,7 +894,10 @@ El monofásico usa un 33 % más de conductor; dicho al revés, el trifásico usa
     Ejemplo 12.6, p. 522, dice «−2 087 Ω» y $\mathbf{S}_L = (1\,392 = j1\,113)$ VA; debe decir −2 087 W y $(1\,392 + j1\,113)$ VA, porque es una potencia activa y un número complejo cuya parte imaginaria es la reactiva de 1 113 var.
 
 !!! warning "Errata del libro"
-    Ejemplo 12.8, p. 524, dice que cada corriente de línea se atrasa 53.13° (y 36.87°) de la tensión de línea; debe decir de la tensión de fase $\mathbf{V}_{an}$, porque $\theta$ es el ángulo de la impedancia y respecto de $\mathbf{V}_{ab}$ el atraso es $\theta + 30^\circ$. En la p. 525, $C = 13\,800/[(2\pi 60)(240\,000)]$ debe llevar $(240\,000)^2$, porque $Q = \omega CV^2$ y los 635.5 pF del libro salen con el cuadrado.
+    Ejemplo 12.8, p. 524, dice que cada corriente de línea se atrasa 53.13° (y 36.87°) de la tensión de línea; debe decir de la tensión de fase $\mathbf{V}_{an}$, porque $\theta$ es el ángulo de la impedancia y respecto de $\mathbf{V}_{ab}$ el atraso es $\theta + 30^\circ$.
+
+!!! warning "Errata del libro"
+    Ejemplo 12.8, p. 525, dice $C = 13\,800/[(2\pi 60)(240\,000)]$; debe decir $(240\,000)^2$ en el denominador, porque $Q = \omega CV^2$ y los 635.5 pF del libro salen con el cuadrado.
 
 !!! warning "Errata del libro"
     Figura 12.22a, p. 524, dice «Carga balanceada 1» en la caja de la derecha; debe decir «Carga balanceada 2», porque el ejemplo 12.8 tiene dos cargas distintas, la de 30 kW con fp 0.6 y la de 45 kvar con fp 0.8.
@@ -1370,7 +1373,10 @@ P_2 - P_1 = V_LI_L\operatorname{sen}\theta
 $$
 
 !!! warning "Errata del libro"
-    (12.68), p. 537, dice $P_1 - P_2 = V_LI_L[\cos(\theta + 30^\circ) + \cos(\theta - 30^\circ)] = V_LI_L\,2\operatorname{sen}30^\circ\operatorname{sen}\theta$; debe decir $\cos(\theta + 30^\circ) - \cos(\theta - 30^\circ)$ y $-V_LI_L\,2\operatorname{sen}30^\circ\operatorname{sen}\theta$, porque se resta $P_2$ y sólo así se llega a $P_2 - P_1 = V_LI_L\operatorname{sen}\theta$; además, «$V_1I_L$» debe ser $V_LI_L$.
+    (12.68), p. 537, dice $P_1 - P_2 = V_LI_L[\cos(\theta + 30^\circ) + \cos(\theta - 30^\circ)] = V_LI_L\,2\operatorname{sen}30^\circ\operatorname{sen}\theta$; debe decir $\cos(\theta + 30^\circ) - \cos(\theta - 30^\circ)$ y $-V_LI_L\,2\operatorname{sen}30^\circ\operatorname{sen}\theta$, porque se resta $P_2$ y sólo así se llega a $P_2 - P_1 = V_LI_L\operatorname{sen}\theta$.
+
+!!! warning "Errata del libro"
+    (12.68), p. 537, dice «$V_1I_L$» en el segundo renglón; debe decir $V_LI_L$, porque es el producto de la tensión y la corriente de línea, como en el primero.
 
 Comparando con (12.50) y (12.51), la suma es la potencia activa total y la diferencia, multiplicada por $\sqrt3$, la reactiva:
 
@@ -1403,7 +1409,13 @@ Con corriente por el neutro, en cambio, dos wattímetros no alcanzan (el ejemplo
 - Ejemplo 12.15 (p. 540): una estrella de $8 + j6 = 10\angle 36.87^\circ\,\Omega$ con los dos wattímetros de la figura 12.35 y 208 V de línea toma $I_L = 120.09/10 = 12.01$ A; $P_1 = 208(12.01)\cos 66.87^\circ = 981.2$ W y $P_2 = 208(12.01)\cos 6.87^\circ = 2479.9$ W, que dan $P_T = 3461.1$ W y $Q_T = 2595.8$ var, iguales a $3I_L^2(8 + j6)$; el libro redondea $I_L$ a 12 A y obtiene 980.48 W, 2478.1 W y 3.459 kW.
 
 !!! warning "Errata del libro"
-    Ejemplo 12.14, p. 538, da las lecturas como «$P_1 = 1\,560\,\Omega$ y $P_2 = 2\,100\,\Omega$»; debe decir 1 560 W y 2 100 W, porque un wattímetro mide potencia; en la p. 539 el inciso de la impedancia se rotula c) por segunda vez y debe ser d), y el problema 12.70 repite el defecto de unidades («$P_1 = 1200\,\Omega$»).
+    Ejemplo 12.14, p. 538, dice «$P_1 = 1\,560\,\Omega$ y $P_2 = 2\,100\,\Omega$»; debe decir 1 560 W y 2 100 W, porque un wattímetro mide potencia.
+
+!!! warning "Errata del libro"
+    Ejemplo 12.14, p. 539, dice c) en el inciso de la impedancia de fase; debe decir d), porque la c) ya rotula el del ángulo de potencia.
+
+!!! warning "Errata del libro"
+    Problema 12.70, p. 552, dice «$P_1 = 1200\,\Omega$»; debe decir 1200 W, porque un wattímetro mide potencia.
 
 ### Ejemplo: los dos wattímetros en la planta y en la carga de cuatro hilos
 
