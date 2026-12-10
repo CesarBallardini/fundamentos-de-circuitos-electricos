@@ -705,6 +705,20 @@ def test_11_60_a_11_64_corrientes():
     assert r['Is rms [A]'] + corriente_fuente_v == aprox(120 / (8 + 12j))
 
 
+def test_lectura_con_fasor_de_pico():
+    """Con el fasor de la fuente de pico, las potencias son la mitad y, con cargas dadas por potencia, I el doble."""
+    mitad = {51: ['b) P [W]', 'c) Q [VAR]', 'd) |S| [VA]', 'e) S [VA]'], 57: ['S entregada [VA]']}
+    mitad |= {59: ['Q inductor [VAR]', 'Q capacitor [VAR]']}
+    for n, claves in mitad.items():
+        r = getattr(s, f'problema_11_{n}')()
+        for clave in claves:
+            assert r[s.PICO_ + clave] == aprox(r[clave] / 2)
+    doble = {53: ('a) I rms [A]', 'a) I [A]'), 61: ('Io rms [A]', 'Io [A]'), 63: ('Io rms [A]', 'Io [A]')}
+    for n, (eficaz, pico) in doble.items():
+        r = getattr(s, f'problema_11_{n}')()
+        assert r[s.PICO_ + pico] == aprox(2 * r[eficaz])
+
+
 def test_11_62_hacia_adelante():
     """Desde la Vs hallada, las ecuaciones de la red con cargas de potencia constante dan 120∠0° V en la carga."""
     from scipy.optimize import fsolve

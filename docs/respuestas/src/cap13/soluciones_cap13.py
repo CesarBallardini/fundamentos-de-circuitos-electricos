@@ -750,9 +750,12 @@ def problema_13_21():
         'I1 [A]': s.i['L1'],
         'I2 [A]': s.i['Z4'],
         'P 4 Ω [W]': s.potencia('Z4', RMS).real,
+        'con fasor de pico: P 4 Ω [W]': s.potencia('Z4', PICO).real,
         'metodo': 'Mallas horarias: (7 + j6)I1 − 2I2 − jI2 = 36∠30° y −2I1 − jI1 + (6 + j3 − j4)I2 = 0; P = |I2|²·4.',
-        'nota': 'I1 baja por j6 y entra por su punto; I2 sube por j3 y sale por el suyo: la mutua lleva −j1. El fasor '
-        'de la fuente es eficaz, así que P = |I2|²·R sin ½.',
+        'nota': 'I1 baja por j6 y entra por su punto; I2 sube por j3 y sale por el suyo: la mutua lleva −j1. El '
+        'enunciado no dice si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas; las corrientes '
+        'son las mismas en ambas. La respuesta principal lo toma eficaz, como el libro desde la sección 11.4, así que '
+        'P = |I2|²·R sin ½; el valor marcado «con fasor de pico» lo toma de pico, P = ½|I2|²·R, la mitad.',
     }
 
 
@@ -1972,10 +1975,17 @@ def problema_13_77():
     """Transformador de poste entre un conductor de 13.2 kV de línea y tierra, con 120 V rms; foco de 100 W."""
     vfase = 13.2e3 / RAIZ3
     n = 120 / vfase
+    n_rotulo = 120 / 13.2e3
     return {
         'n': n,
         'I línea [A]': 100 / 120 * n,
+        'con 13.2 kV en el primario: n': n_rotulo,
+        'con 13.2 kV en el primario: I línea [A]': 100 / 120 * n_rotulo,
         'metodo': 'El primario ve la tensión de fase 13.2 kV/√3 = 7621 V; n = 120/7621 (1:63.5); I = (100/120)·n.',
+        'nota': 'El enunciado admite dos lecturas. El texto da 13.2 kV como tensión de línea y conecta el primario '
+        'entre un conductor y tierra, así que el primario ve la tensión de fase, 13.2 kV/√3: es la respuesta '
+        'principal. La figura rotula 13.2 kV sobre el primario; los valores marcados «con 13.2 kV en el primario» '
+        'siguen esa lectura, con n = 120/13 200 = 1/110.',
     }
 
 
@@ -2192,9 +2202,14 @@ def problema_13_86():
 
 def problema_13_87():
     """Antena de 75 Ω y receptor de 300 Ω."""
+    n = math.sqrt(300 / 75)
     return {
-        'n': math.sqrt(300 / 75),
+        'n': n,
+        'con n = N1/N2: n': 1 / n,
         'metodo': 'Con la antena en el primario y el receptor en el secundario: 300/n² = 75 Ω, n = 2 (1:2).',
+        'nota': 'El enunciado pide la relación de vueltas sin decir en qué sentido, y admite dos lecturas. La '
+        'respuesta principal usa la definición del capítulo, n = N2/N1 = 2; el valor marcado «con n = N1/N2» da la '
+        'relación inversa, 0.5: el mismo transformador 1:2, expresado como primario sobre secundario.',
     }
 
 

@@ -1211,6 +1211,8 @@ def test_13_76_con_tensiones_de_linea():
 def test_13_77():
     r = s.problema_13_77()
     assert r['n'] * 13.2e3 / RAIZ3 == aprox(120) and r['I línea [A]'] * 13.2e3 / RAIZ3 == aprox(100)
+    otra = 'con 13.2 kV en el primario: '
+    assert r[otra + 'n'] * 13.2e3 == aprox(120) and r[otra + 'I línea [A]'] * 13.2e3 == aprox(100)
 
 
 # --- Sección 13.8: análisis con ngspice ---
