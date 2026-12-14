@@ -12,5 +12,5 @@ if command -v cygpath >/dev/null 2>&1; then
 fi
 
 MSYS_NO_PATHCONV=1 docker run --rm -v "$mount:/w" -w /w "$image" sh -c \
-  'test -d tools/node_modules/katex || (cd tools && npm ci --no-audit --no-fund --silent) && node tools/check_markdown.mjs "$@"' \
+  'test -d tools/node_modules/katex || (cd tools && npm ci --omit=dev --no-audit --no-fund --silent) && node tools/check_markdown.mjs "$@"' \
   check "$@"

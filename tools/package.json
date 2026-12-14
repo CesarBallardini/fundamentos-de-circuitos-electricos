@@ -4,5 +4,8 @@
   "type": "module",
   "dependencies": {
     "katex": "0.19.1"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
   }
 }

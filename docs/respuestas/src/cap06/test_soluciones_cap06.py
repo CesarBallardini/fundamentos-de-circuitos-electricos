@@ -669,7 +669,13 @@ def test_6_63_spice(spice, tmp_path):
         spice,
         tmp_path,
         'problema_6_63',
-        ['I63a 0 t PWL(0 0 3 3 6 0)', 'I63b 0 t PWL(0 0 2 4 2.000001 0 4 0 4.000001 4 6 0)', 'L63 t 0 2 ic=0'],
+        # Gear: tras el salto de 2 s, el método trapezoidal de ngspice 47 deja en v = L di/dt una oscilación del 1 %.
+        [
+            'I63a 0 t PWL(0 0 3 3 6 0)',
+            'I63b 0 t PWL(0 0 2 4 2.000001 0 4 0 4.000001 4 6 0)',
+            'L63 t 0 2 ic=0',
+            '.options method=gear',
+        ],
         '1m',
         '6',
         {f'v63x{k}': ('v(t)', t) for k, t in enumerate(instantes)},
