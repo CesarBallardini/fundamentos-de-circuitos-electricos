@@ -8,6 +8,11 @@ PLAYWRIGHT_IMAGE ?= fundamentos/playwright
 # Rutas para los contenedores: en Windows (Git Bash) Docker necesita la forma C:/...
 HOST_DIR := $(shell cygpath -m "$(CURDIR)" 2>/dev/null || echo "$(CURDIR)")
 DOCKER_RUN := MSYS_NO_PATHCONV=1 docker run --rm
+# Quarto y Playwright locales si están instalados (Playwright: npm ci en tools/); si no, las imágenes Docker, que son
+# las mismas de CI. DOCKER=1 obliga a usar Docker.
+QUARTO := $(if $(filter 1,$(DOCKER)),,$(shell command -v quarto 2>/dev/null))
+NODE := $(if $(filter 1,$(DOCKER)),,$(if $(wildcard tools/node_modules/playwright),$(shell command -v node 2>/dev/null)))
+PPTX_LOOP := for f in cap*.qmd ap*.qmd; do [ -e "$$f" ] || continue; quarto render "$$f" --to pptx --output-dir _pptx || exit 1; done
 
 .PHONY: help install lint format test docs docs-serve precommit book-unicode book-extract book-check \
         ngspice-image wasm clean quarto-image playwright-image slides slides-serve slides-pptx slides-check
@@ -66,6 +71,7 @@ quarto-image: ## Construye la imagen de Quarto (con navegador para los diagramas
 playwright-image: ## Construye la imagen de Playwright (Linux) que verifica las diapositivas
 	@docker image inspect $(PLAYWRIGHT_IMAGE) >/dev/null 2>&1 || docker build -t $(PLAYWRIGHT_IMAGE) tools/playwright
 
+ifeq ($(QUARTO),)
 slides: quarto-image ## Genera las diapositivas HTML (reveal.js) en slides/_site
 	$(DOCKER_RUN) -v "$(HOST_DIR)/slides:/slides" -w /slides $(QUARTO_IMAGE) quarto render
 
@@ -74,14 +80,29 @@ slides-serve: quarto-image ## Sirve las diapositivas con recarga en vivo en http
 	  quarto preview --host 0.0.0.0 --port 4200 --no-browser
 
 slides-pptx: quarto-image ## Genera un .pptx por capítulo en slides/_pptx (para LibreOffice Impress)
-	$(DOCKER_RUN) -v "$(HOST_DIR)/slides:/slides" -w /slides $(QUARTO_IMAGE) \
-	  sh -c 'for f in cap*.qmd ap*.qmd; do [ -e "$$f" ] || continue; quarto render "$$f" --to pptx --output-dir _pptx || exit 1; done'
+	$(DOCKER_RUN) -v "$(HOST_DIR)/slides:/slides" -w /slides $(QUARTO_IMAGE) sh -c '$(PPTX_LOOP)'
+else
+slides:
+	cd slides && quarto render
 
+slides-serve:
+	cd slides && quarto preview --port 4200 --no-browser
+
+slides-pptx:
+	cd slides && $(PPTX_LOOP)
+endif
+
+ifeq ($(NODE),)
 slides-check: playwright-image ## Verifica las diapositivas HTML en teléfono, tableta y portátil (capturas en slides/_capturas)
 	@mkdir -p slides/_capturas
 	$(DOCKER_RUN) --init --ipc=host -v "$(HOST_DIR)/slides/_site:/site:ro" \
 	  -v "$(HOST_DIR)/tools/check_slides.mjs:/opt/check/check_slides.mjs:ro" -v "$(HOST_DIR)/slides/_capturas:/out" \
 	  -w /opt/check $(PLAYWRIGHT_IMAGE) node check_slides.mjs /site /out
+else
+slides-check:
+	@mkdir -p slides/_capturas
+	"$(NODE)" tools/check_slides.mjs slides/_site slides/_capturas
+endif
 
 clean: ## Borra el sitio construido, las diapositivas generadas y las cachés
 	rm -rf site/ .pytest_cache/ .ruff_cache/ .cache/ slides/_site/ slides/_pptx/ slides/_capturas/ slides/.quarto/

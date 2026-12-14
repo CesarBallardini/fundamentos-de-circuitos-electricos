@@ -19,9 +19,14 @@ HERE = pathlib.Path(__file__).resolve().parent
 NGSPICE_IMAGE = os.environ.get('NGSPICE_IMAGE', 'fundamentos/ngspice-cli')
 
 
+# En Windows, ngspice.exe es la versión gráfica y no escribe en stdout; ngspice_con.exe es la de consola.
+NGSPICE_NAMES = ('ngspice_con', 'ngspice')
+
+
 def _ngspice_command():
-    if shutil.which('ngspice'):
-        return ['ngspice', '-b']
+    for name in NGSPICE_NAMES:
+        if shutil.which(name):
+            return [name, '-b']
     docker = shutil.which('docker')
     if docker:
         probe = subprocess.run([docker, 'image', 'inspect', NGSPICE_IMAGE], capture_output=True)
@@ -74,7 +79,7 @@ def correr_spice(netlist):
     body = re.sub(r'(?im)^\s*\.(op|ac\b.*|tran\b.*|end)\s*$', '', text)
     imprimir = '' if medir else 'print all\n'
     deck = f'{body.rstrip()}\n.control\nset numdgt=10\n{analysis.group(1)}\n{imprimir}.endc\n.end\n'
-    if command[0] == 'ngspice':
+    if command[0] in NGSPICE_NAMES:
         tmp = HERE / '_tmp_ngspice.cir'
         tmp.write_text(deck, encoding='utf-8')
         try:

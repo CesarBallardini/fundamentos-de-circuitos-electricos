@@ -28,6 +28,9 @@ from scipy.optimize import minimize_scalar
 FACTORES = (0.5, 1.25, 2.0)
 OPAMP = '1e8'
 MEDIA = 20 * math.log10(1 / math.sqrt(2))
+# ngspice imprime las mediciones (.meas) con 7 cifras en la versión 44 y con 6 en la 47, y ninguna opción lo
+# cambia: un nivel en dB medido con ngspice se compara con la tolerancia de 6 cifras.
+DB_SPICE = {'rel': 5e-6, 'abs': 1e-5}
 
 
 def aprox(x, rel=1e-5, abs=1e-12):
@@ -401,7 +404,7 @@ def mitad(omega0, b):
 def resonante(spice, tmp_path, nombre, lineas, salida, omega0, b, pico_db, fase0=0.0):
     """En ω0 la salida tiene la fase de la resonancia y el valor de pico; en ω1 y ω2, 3.0103 dB menos y ±45°."""
     ((db0, fase),) = puntos(spice, tmp_path, nombre + 'a', lineas, salida, [omega0])
-    assert db0 == pytest.approx(pico_db, abs=1e-5)
+    assert db0 == pytest.approx(pico_db, **DB_SPICE)
     assert vuelta(fase - fase0) == pytest.approx(0, abs=1e-4)
     (d1, f1), (d2, f2) = puntos(spice, tmp_path, nombre + 'b', lineas, salida, mitad(omega0, b))
     assert [d1, d2] == pytest.approx([pico_db + MEDIA] * 2, abs=1e-4)
@@ -523,7 +526,7 @@ def test_14_39(spice, tmp_path):
     lineas = [fuente('I1', '0', 'a'), 'L1 a x 40m', 'R1 x 0 50', 'C1 a 0 1u']
     ((db0, fase),) = puntos(spice, tmp_path, 'p1439', lineas, 'a', [r['ω0 [rad/s]']])
     assert fase == pytest.approx(0, abs=1e-4)
-    assert db0 == pytest.approx(20 * math.log10(r['Z(ω0) [Ω]']), abs=1e-5)
+    assert db0 == pytest.approx(20 * math.log10(r['Z(ω0) [Ω]']), **DB_SPICE)
 
 
 def test_14_40(spice, tmp_path):
@@ -606,7 +609,7 @@ def corte(spice, tmp_path, nombre, lineas, salida, omega_c, nivel_db=0.0):
     # el valor en fc se interpola entre puntos separados 10⁻⁴·fc, con un error despreciable.
     analisis = f'.ac lin 4 {f * (1 - 1.5e-4)!r} {f * (1 + 1.5e-4)!r}'
     r = correr(spice, tmp_path, nombre, lineas, analisis, medidas)
-    assert r['dbc'] == pytest.approx(nivel_db + MEDIA, abs=1e-5)
+    assert r['dbc'] == pytest.approx(nivel_db + MEDIA, **DB_SPICE)
     assert r['fc'] == pytest.approx(f, rel=2e-5)
 
 
@@ -633,7 +636,7 @@ def test_14_49(spice, tmp_path):
     ]
     corte(spice, tmp_path, 'p1449', lineas, 'o', r['ωc [rad/s]'], 20 * math.log10(2))
     ((db2, fase2),) = puntos(spice, tmp_path, 'p1449b', lineas, 'o', [2.0])
-    assert db2 == pytest.approx(r['HdB en ω = 2 [dB]'], abs=1e-5)
+    assert db2 == pytest.approx(r['HdB en ω = 2 [dB]'], **DB_SPICE)
     assert fase2 == pytest.approx(r['fase en ω = 2 [°]'], abs=2e-4)  # ngspice da la fase con 7 cifras, en radianes
 
 
@@ -845,7 +848,7 @@ def test_14_69(spice, tmp_path):
     corte(spice, tmp_path, 'p1469', lineas, 'o', 2 * math.pi * 2e3, 20 * math.log10(10))
     # b) En 100 MHz la salida es 10 V de pico con 180° respecto de la entrada.
     ((db8, fase8),) = puntos(spice, tmp_path, 'p1469b', lineas, 'o', [2 * math.pi * 1e8])
-    assert db8 == pytest.approx(20, abs=1e-5)
+    assert db8 == pytest.approx(20, **DB_SPICE)
     assert abs(vuelta(fase8 - 180)) < 0.01
 
 
@@ -1057,7 +1060,7 @@ def pico(spice, tmp_path, nombre, lineas, salida, omega, valor_db, delta=1e-2):
     (d1, _), (d2, _) = puntos(
         spice, tmp_path, nombre + 'b', lineas, salida, [omega * (1 - delta), omega * (1 + delta)]
     )
-    assert d0 == pytest.approx(valor_db, abs=1e-5)
+    assert d0 == pytest.approx(valor_db, **DB_SPICE)
     assert d1 < d0 and d2 < d0
 
 

@@ -34,7 +34,16 @@ El PDF del libro y sus páginas escaneadas no forman parte del repositorio.
 ## Requisitos
 
 - [uv](https://docs.astral.sh/uv/), que instala Python 3.14 y las dependencias desde `uv.lock`.
-- Docker, para ngspice, Quarto y Playwright.
+- Docker, para las imágenes de Quarto y Playwright, las mismas de CI, cuando no están instalados en la máquina.
+- Opcional, para no usar Docker con las diapositivas: [Quarto](https://quarto.org/) 1.10.20 (en Windows,
+  `choco install quarto --version 1.10.20 -y`) y Node 24 en el `PATH` con Playwright (`npm ci` y
+  `npx playwright install chromium` en `tools/`). `make slides` y `make slides-check` los usan si los encuentran;
+  `DOCKER=1` obliga a usar las imágenes. Las fuentes de Windows no son las de Linux, así que el diseño puede diferir
+  apenas del de CI, que sigue siendo la referencia.
+- ngspice, para las pruebas; en Windows, `choco install ngspice`. Las pruebas usan `ngspice_con`, la versión de
+  consola, porque `ngspice.exe` es la gráfica y no escribe en la salida estándar. Sin ngspice en el `PATH` las
+  pruebas usan la imagen Docker `fundamentos/ngspice-cli`, mucho más lenta: la suite completa tarda unos 25
+  minutos en vez de 3.
 - `make`.
 
 ## Uso
