@@ -9,9 +9,9 @@ sirve de preparación para el curso *Power Grid Topology Optimization*.
 
 | Sección | Para qué sirve |
 |:--|:--|
-| **[Apuntes](apuntes/cap01-conceptos-basicos.md)** | Un resumen de cada capítulo y apéndice para leer junto al libro: las ideas, las fórmulas y las figuras, con ejemplos resueltos, la mitad de ellos aplicados a redes de potencia. |
-| **[Diapositivas](https://cesarballardini.github.io/fundamentos-de-circuitos-electricos/diapositivas/)** | Un mazo por capítulo para repasar o exponer, en el teléfono, la tableta o la portátil, con notas del presentador (tecla <kbd>S</kbd>). |
-| **[Respuestas](respuestas/cap01-conceptos-basicos.md)** | La solución paso a paso de todos los problemas de fin de capítulo, pares e impares, verificada con pruebas en Python y muchas veces en ngspice. |
+| **[Apuntes](apuntes/cap01-conceptos-basicos.md)** | Un resumen de cada capítulo y apéndice para leer junto al libro: las ideas, las fórmulas y las figuras. Trae todos los ejemplos del libro, con su resultado, su página y el dibujo de cada circuito, y ejemplos propios, la mitad de ellos aplicados a redes de potencia. |
+| **[Diapositivas](https://cesarballardini.github.io/fundamentos-de-circuitos-electricos/diapositivas/)** | Un mazo por capítulo para repasar o exponer, en el teléfono, la tableta o la portátil, con notas del presentador (tecla <kbd>S</kbd>). Cada ejemplo del libro tiene su diapositiva, y al final del mazo de cada capítulo, en «Para practicar», están las figuras de los problemas, cada una enlazada a su respuesta. |
+| **[Respuestas](respuestas/cap01-conceptos-basicos.md)** | La solución paso a paso de todos los problemas de fin de capítulo, pares e impares, con la figura del libro cuando el problema tiene una, verificada con pruebas en Python y muchas veces en ngspice. Las respuestas impresas en el apéndice G que no coinciden con las de este sitio están reunidas en las [erratas del apéndice G](respuestas/erratas-del-apendice-g.md). |
 | **[Ejercicios resueltos](exercises/sadiku-cap01.md)** | Ejemplos de los capítulos 1, 2, 3 y 10 resueltos en SPICE, Python y Octave; los circuitos se simulan en la misma página. |
 
 El [Simulador SPICE](simulador.md) muestra cómo editar y simular en el navegador cualquier circuito de las páginas.
@@ -25,4 +25,5 @@ El [Simulador SPICE](simulador.md) muestra cómo editar y simular en el navegado
 - En las respuestas, los fasores son valores pico hasta el capítulo 10 y las secciones 11.2 y 11.3, y eficaces
   desde la sección 11.4, como en el libro.
 - Cuando el enunciado de un problema es ambiguo o parece errado, la respuesta dice qué lectura usó; las
-  [erratas probables de los enunciados](respuestas/erratas-de-enunciados.md) están reunidas en una página.
+  [erratas probables de los enunciados](respuestas/erratas-de-enunciados.md) están reunidas en una página. Si el
+  enunciado admite dos lecturas, la respuesta da las dos, y la principal sigue al libro.

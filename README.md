@@ -18,11 +18,13 @@ Material de estudio previo al curso *Power Grid Topology Optimization*, sobre el
 ## Contenido
 
 - **Apuntes** (`docs/apuntes/`): los capítulos 1 a 19 y los apéndices A y B, con fórmulas en KaTeX y diagramas en
-  Mermaid. Cada errata del libro que se encontró está señalada.
+  Mermaid, todos los ejemplos del libro y los esquemas de sus circuitos. Cada errata del libro que se encontró está
+  señalada.
 - **Diapositivas** (`slides/`): un mazo por capítulo en Quarto reveal.js, para teléfono, tableta y portátil, con notas
   del presentador; también se exportan a `.pptx`.
 - **Respuestas** (`docs/respuestas/`): todos los problemas de fin de capítulo, pares e impares, resueltos en Python y
-  verificados con pruebas, muchas de ellas en ngspice, y una página con las erratas probables de los enunciados.
+  verificados con pruebas, muchas de ellas en ngspice, cada uno con la figura del libro cuando la tiene. Dos páginas
+  reúnen las erratas probables de los enunciados y las del apéndice G, las respuestas impresas del libro.
 - **Ejercicios** (`docs/exercises/`): ejemplos de los capítulos 1, 2, 3 y 10 en SPICE, Python y Octave.
 - **Simulador**: ngspice compilado a WebAssembly corre los bloques `spice` dentro de las páginas del sitio.
 - **Libro** (`docs/libro/`): los capítulos convertidos a Markdown; se publican fuera de la navegación.

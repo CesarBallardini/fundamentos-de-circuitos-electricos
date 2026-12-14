@@ -65,12 +65,14 @@ repos:
         pass_filenames: false
 
       # Cada fórmula de los capítulos y ejercicios compila en KaTeX y cada imagen existe. Corre en Docker
-      # (tools/check_markdown.sh) para no exigir Node en la máquina.
+      # (tools/check_markdown.sh) para no exigir Node en la máquina. En serie: en una copia limpia (CI), varias
+      # tandas en paralelo correrían npm ci a la vez sobre el mismo tools/node_modules.
       - id: check-markdown
         name: fórmulas KaTeX e imágenes del Markdown
         entry: tools/check_markdown.sh
         language: script
         files: ^docs/.*\.md$
+        require_serial: true
 
       - id: commitizen
         name: commitizen (Conventional Commits)
