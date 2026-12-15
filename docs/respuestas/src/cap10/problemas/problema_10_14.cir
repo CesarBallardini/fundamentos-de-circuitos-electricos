@@ -1,0 +1,15 @@
+Problema 10.14 - matriz de admitancias de dos nodos (figura 10.63)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* I1 lleva 20/30 A del nodo 1 al nodo 2.
+L1 1 2 4
+I1 1 2 AC 20 30
+C1 1 0 0.5
+R1 1 0 10
+L2 2 0 2
+C2 2 0 0.2
+* respuesta: V1 = v(1)
+* respuesta: V2 = v(2)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

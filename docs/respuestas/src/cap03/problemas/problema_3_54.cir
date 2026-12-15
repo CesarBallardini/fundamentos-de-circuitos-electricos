@@ -1,0 +1,15 @@
+Problema 3.54 - tres lazos en kohm y mA (figura 3.99)
+* Nodos de arriba: a, t1, t2, tr; x entre el 1 kohm y la fuente de 10 V.
+Va a 0 DC 12
+Ra a t1 1k
+Rb t1 x 1k
+Vb x 0 DC 10
+Rc t1 t2 1k
+Rd t2 0 1k
+Re t2 tr 1k
+Vc 0 tr DC 12
+* respuesta: i1 = (v(a)-v(t1))/1e3
+* respuesta: i2 = (v(t1)-v(t2))/1e3
+* respuesta: i3 = (v(t2)-v(tr))/1e3
+.op
+.end

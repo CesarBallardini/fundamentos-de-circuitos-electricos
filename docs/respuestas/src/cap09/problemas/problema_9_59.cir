@@ -1,0 +1,10 @@
+Problema 9.59 - impedancia de entrada a 10 rad/s
+* Fuente de prueba de 1 A en t: v(t) es Zen.
+Iprueba 0 t DC 0 AC 1
+L1 t 0 0.5
+C1 t a 0.25
+R1 a 0 5
+* respuesta: Zen = v(t)
+* omega = 10 rad/s: f = omega/(2 pi) = 1.591549431 Hz
+.ac lin 1 1.5915494309189535 1.5915494309189535
+.end

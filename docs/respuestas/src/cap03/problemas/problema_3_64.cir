@@ -1,0 +1,17 @@
+Problema 3.64 - un supernodo con dos fuentes controladas (figura 3.108)
+* Vm (0 V) mide io, que baja por el resistor de 10 ohm de A a M.
+Va s 0 DC 100
+Ra s a 50
+Rb a b 10
+Vm a y DC 0
+Rc y m 10
+* H1 = 4 io, con su + en B
+H1 b m Vm 4
+Rd b 0 40
+* G1 = 0.2 vo, de M a tierra
+G1 m 0 a b 0.2
+Ia 0 m DC 2
+* respuesta: vo = v(a)-v(b)
+* respuesta: io = i(vm)
+.op
+.end

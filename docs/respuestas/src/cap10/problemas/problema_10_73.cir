@@ -1,0 +1,13 @@
+Problema 10.73 - impedancia de entrada de un filtro de Sallen-Key (figura 10.122), omega = 5000 rad/s
+* Cada amplificador operacional ideal es una fuente E de ganancia 1e9 entre sus entradas (+ y -).
+* Con Vs = 1 V, la impedancia de entrada es 1/Is, con Is = -i(v1) (la corriente que sale por el +).
+V1 s 0 AC 1 0
+R1 s m 10k
+R2 m p 20k
+C2 p 0 20n
+C1 m o 10n
+E1 o 0 p o 1e9
+* respuesta: Zen = -1/i(v1)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 5000/(2 pi) Hz
+.ac lin 1 795.7747154594767 795.7747154594767
+.end

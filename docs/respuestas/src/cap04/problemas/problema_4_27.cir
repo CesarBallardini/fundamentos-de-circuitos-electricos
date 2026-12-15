@@ -1,0 +1,12 @@
+Problema 4.27 - transformacion de fuentes (figura 4.95)
+* p y q: + de las fuentes de 50 V y 40 V; vx = v(a) - v(b).
+V1 p 0 DC 50
+R1 p a 10
+R2 a 0 40
+R3 a b 12
+I1 0 b DC 8
+R4 b q 20
+V2 q 0 DC 40
+* respuesta: vx = v(a)-v(b)
+.op
+.end

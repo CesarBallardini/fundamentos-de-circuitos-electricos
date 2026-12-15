@@ -1,0 +1,10 @@
+Problema 3.13 - una rama con fuente de tension entre dos nodos (figura 3.62)
+Ra v1 0 8
+Rb v1 x 2
+Va x v2 DC 2
+Rc v2 0 4
+Ia 0 v2 DC 3
+* respuesta: v1 = v(v1)
+* respuesta: v2 = v(v2)
+.op
+.end

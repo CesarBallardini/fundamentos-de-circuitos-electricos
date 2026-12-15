@@ -1,0 +1,14 @@
+Problema 3.69 - nodal por inspeccion en kohm y mA (figura 3.113)
+Ia 0 v1 DC 20m
+Ra v1 0 2k
+Rb v1 v2 4k
+Rc v1 v3 1k
+Rd v2 0 2k
+Re v2 v3 4k
+Ib v3 v2 DC 5m
+Ic 0 v3 DC 10m
+* respuesta: v1 = v(v1)
+* respuesta: v2 = v(v2)
+* respuesta: v3 = v(v3)
+.op
+.end

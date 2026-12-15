@@ -1,0 +1,10 @@
+Problema 14.84 - 4 kohm y 1 uF en serie; la salida en 1 kohm
+* Con 1 V de entrada, v(o) es H; H(inf) = 0.2 y el corte esta donde |H| = 0.2/sqrt(2).
+V1 in 0 dc 0 ac 1
+R1 in a 4k
+C1 a o 1u
+R2 o 0 1k
+.meas ac fc when vm(o)=0.1414213562373095
+* respuesta: fc = fc
+.ac lin 20001 5 100
+.end

@@ -1,0 +1,25 @@
+Problema 8.54 - llave de dos vias: 10 mF y 50 ohm + 20 mH pasan de 9 A con 40 ohm a 20 ohm
+* La llave une el comun c con B (0.3 ns) antes de soltar A (0.8 ns). Vm mide i, hacia abajo.
+I1 0 A 9
+R40 A 0 40
+R20 B 0 20
+Swd c A ctld 0 llave
+Vctld ctld 0 PWL(0 1 0.5n 1 1n 0)
+Swh c B ctlh 0 llave
+Vctlh ctlh 0 PWL(0 0 0.5n 1)
+C1 c 0 10m
+R50 c d 50
+Vm d d2 0
+L1 d2 0 20m
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 0.1m 8 0 1m
+.meas tran i0 find i(Vm) at=100n
+.meas tran iinf find i(Vm) at=7.99
+.meas tran v0 find v(c) at=100n
+.meas tran vinf find v(c) at=7.99
+* respuesta: i(0+) = i0
+* respuesta: i(∞) = iinf
+* respuesta: v(0+) = v0
+* respuesta: v(∞) = vinf
+.end

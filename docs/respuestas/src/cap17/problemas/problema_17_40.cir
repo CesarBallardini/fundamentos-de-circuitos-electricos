@@ -1,0 +1,37 @@
+Problema 17.40 - RC con una fuente de tension controlada 2vx, armonica por armonica
+* Cada armonica es un circuito fasorial: una copia del circuito por armonica, cada una con su fuente AC
+* (amplitud de pico y fase de esa armonica, referida al coseno).
+* E suma 2 v(x) a v(x): v(o) = 3 v(x).
+* copia 1: armonica 1, 0.754679 V con fase -57.5184 grados (coseno)
+V1 s1 0 AC 0.754679038164 -57.5183634095
+R1_1 s1 x1 1
+C1_1 x1 0 0.25
+E1 o1 x1 x1 0 2
+R3_1 o1 0 3
+* copia 2: armonica 2, 0.31831 V con fase -90 grados (coseno)
+V2 s2 0 AC 0.318309886184 -90
+R1_2 s2 x2 1
+C1_2 x2 0 0.25
+E2 o2 x2 x2 0 2
+R3_2 o2 0 3
+* copia 3: armonica 3, 0.216932 V con fase -78.0192 grados (coseno)
+V3 s3 0 AC 0.216931983628 -78.0191864323
+R1_3 s3 x3 1
+C1_3 x3 0 0.25
+E3 o3 x3 x3 0 2
+R3_3 o3 0 3
+* barrido lineal desde 0 con paso f0: pasa justo por cada armonica (y una mas, de margen)
+.ac lin 5 0 2
+.meas ac re1 find vr(o1) at=0.5
+.meas ac im1 find vi(o1) at=0.5
+.meas ac re2 find vr(o2) at=1
+.meas ac im2 find vi(o2) at=1
+.meas ac re3 find vr(o3) at=1.5
+.meas ac im3 find vi(o3) at=1.5
+* respuesta: Re Vo1 = re1
+* respuesta: Im Vo1 = im1
+* respuesta: Re Vo2 = re2
+* respuesta: Im Vo2 = im2
+* respuesta: Re Vo3 = re3
+* respuesta: Im Vo3 = im3
+.end

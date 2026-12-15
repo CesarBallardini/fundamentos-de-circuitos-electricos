@@ -1,0 +1,13 @@
+Ejemplo 5.4 - inversor con la entrada no inversora a 2 V
+* Figura 5.14: 6 V llegan por 20 kohm a la entrada inversora a; 40 kohm unen a con la salida o; la entrada no
+* inversora b esta a 2 V. Ideal: va = vb = 2 V y la corriente de 20 kohm sigue por 40 kohm.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 s 0 DC 6.0
+R1 s a 20e3
+R2 a o 40e3
+V2 b 0 DC 2.0
+E1 o 0 b a 1e6
+* respuesta: vo = v(o)
+.op
+.end

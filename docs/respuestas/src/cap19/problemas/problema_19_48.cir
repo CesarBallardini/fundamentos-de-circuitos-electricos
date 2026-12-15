@@ -1,0 +1,26 @@
+Problema 19.48 - impedancia de entrada con la salida en corto y abierta
+* La red z se arma con fuentes controladas por corriente: en el puerto 1, V1 = z11*I1 + z12*I2
+* (H11 y H12 en serie); en el puerto 2, V2 = z21*I1 + z22*I2. Los amperimetros Vi1 y Vi2 miden
+* I1 e I2, que entran a la red por los bornes n1 y n2.
+* Parametros z desde los de transmision (A = 4, B = 30, C = 0.1, D = 1.5, AD - BC = 3):
+* z11 = A/C = 40, z12 = (AD - BC)/C = 30, z21 = 1/C = 10, z22 = D/C = 15.
+* Copia a: 1 A en el puerto 1 y el puerto 2 en corto; copia b: el puerto 2 abierto.
+Vi1a n1a n11a 0
+H11a n11a n12a Vi1a {4/0.1}
+H12a n12a 0 Vi2a {(4*1.5-30*0.1)/0.1}
+Vi2a n2a n21a 0
+H21a n21a n22a Vi1a {1/0.1}
+H22a n22a 0 Vi2a {1.5/0.1}
+Ia 0 n1a DC 1
+Vcca n2a 0 0
+Vi1b n1b n11b 0
+H11b n11b n12b Vi1b {4/0.1}
+H12b n12b 0 Vi2b {(4*1.5-30*0.1)/0.1}
+Vi2b n2b n21b 0
+H21b n21b n22b Vi1b {1/0.1}
+H22b n22b 0 Vi2b {1.5/0.1}
+Ib 0 n1b DC 1
+* respuesta: a) Zent = v(n1a)
+* respuesta: b) Zent = v(n1b)
+.op
+.end

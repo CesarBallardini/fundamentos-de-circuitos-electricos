@@ -1,0 +1,17 @@
+Ejemplo 3.7 - superlazo con una fuente controlada (figura 3.24)
+* Nodos: p (izquierda), m (salida de la fuente de 5 A), n (arriba del de 8 ohm), r (+ de la fuente de 10 V).
+I5 p m DC 5
+R2a p m 2
+R6 p 0 6
+* F1 = 3 Io hacia abajo, con Io = -i(v10) (sube por la fuente de 10 V)
+F1 m 0 V10 -3
+R4 m n 4
+R8 n 0 8
+R2b n r 2
+V10 r 0 DC 10
+* respuesta: i1 = (v(p)-v(m))/2
+* respuesta: i2 = -v(p)/6
+* respuesta: i3 = (v(m)-v(n))/4
+* respuesta: i4 = (v(n)-v(r))/2
+.op
+.end

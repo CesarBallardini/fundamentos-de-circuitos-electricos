@@ -1,0 +1,16 @@
+Ejemplo 13.3 - la energia de dos bobinas acopladas en un instante (w = 4 rad/s)
+* Primer nodo de cada L = su punto: L1 arriba (p), L2 abajo (0). k = 2.5/sqrt(5*4).
+* i(t) = Re(I e^{j4t}) en t = 1 s; j(4) es 4 veces la unidad imaginaria.
+Vs s 0 DC 0 AC 60 30
+R10 s p 10
+L1 p 0 5
+L2 0 q 4
+K12 L1 L2 0.5590169943749475
+C1 q 0 0.0625
+* respuesta: I1 = i(l1)
+* respuesta: I2 = i(l2)
+* respuesta: i1(1 s) = real(i(l1)*exp(j(4)))
+* respuesta: i2(1 s) = real(i(l2)*exp(j(4)))
+* respuesta: w(1 s) = 2.5*real(i(l1)*exp(j(4)))^2 + 2*real(i(l2)*exp(j(4)))^2 + 2.5*real(i(l1)*exp(j(4)))*real(i(l2)*exp(j(4)))
+.ac lin 1 0.6366197723675814 0.6366197723675814
+.end

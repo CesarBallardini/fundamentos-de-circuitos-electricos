@@ -1,0 +1,23 @@
+Problema 8.72 - llave de dos vias: el capacitor de 100 uF pasa de 10 V con 4 kohm a 2 kohm y 1 kohm + 100 mH
+* El contacto 1 se abre y el 2 se cierra en 1 ns. Vm mide i, hacia abajo por el 2 kohm.
+V1 s 0 10
+R4k s A 4k
+Swa A c ctla 0 llave
+Vctla ctla 0 PWL(0 1 1n 0)
+Swb B c ctlb 0 llave
+Vctlb ctlb 0 PWL(0 0 1n 1)
+C1 c 0 100u
+Vm B B2 0
+R2k B2 0 2k
+R1k B x 1k
+L1 x 0 100m
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 10u 3 0 0.1m
+.meas tran i0 find i(Vm) at=100n
+.meas tran iinf find i(Vm) at=2.99
+.meas tran i02 find i(Vm) at=0.2
+* respuesta: i(0+) = i0
+* respuesta: i(∞) = iinf
+* respuesta: i(0.2 s) = i02
+.end

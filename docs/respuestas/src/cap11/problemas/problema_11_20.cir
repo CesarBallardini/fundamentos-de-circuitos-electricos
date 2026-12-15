@@ -1,0 +1,23 @@
+Problema 11.20 - resistencia de carga con la fuente controlada 4Io (fasores de pico)
+* A w = 1 rad/s: j20 ohm es un inductor de 20 H y -j10 ohm un capacitor de 0.1 F.
+* VO (0 V) mide Io; H1 es la fuente 4Io con + en b.
+V1 a1 0 AC 120 0
+VO1 a1 m1 0
+R1 m1 b1 40
+L1 b1 0 20
+C1 b1 0 0.1
+H1 b1 c1 VO1 4
+C2 c1 0 0.1
+* Copia 2, la fuente en cortocircuito y 1 A en c2.
+VO2 0 m2 0
+R2 m2 b2 40
+L2 b2 0 20
+C3 b2 0 0.1
+H2 b2 c2 VO2 4
+C4 c2 0 0.1
+I2 0 c2 AC 1 0
+* respuesta: ZTh = v(c2)
+* respuesta: RL = mag(v(c2))
+* respuesta: Pmáx = 0.5*mag(v(c1)/(v(c2)+mag(v(c2))))^2*mag(v(c2))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

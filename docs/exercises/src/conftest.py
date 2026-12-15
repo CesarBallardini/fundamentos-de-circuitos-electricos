@@ -234,6 +234,10 @@ def salida_octave(archivo):
 
 PREFIJOS_SI = {'p': 1e-12, 'n': 1e-9, 'µ': 1e-6, 'μ': 1e-6, 'u': 1e-6, 'm': 1e-3, 'k': 1e3, 'M': 1e6, 'G': 1e9}
 UNIDADES_SI = {'A', 'V', 'W', 'Ω', 'S', 'F', 'H', 's', 'Hz', 'J', 'C', 'Wh', 'VA', 'VAR', 'rad', 'rad/s', '%', '°'}
+# Derivadas, tasas y unidades sin dimensión de los capítulos 5, 8, 12, 14, 16 y 19.
+UNIDADES_SI |= {'var', '1/s', 'Np/s', 'A/s', 'V/s', 'dB', 'dB/década'}
+# Unidades que no son SI ni llevan prefijo: cuánto vale cada una.
+UNIDADES_ESPECIALES = {'ppm': 1e-6}
 
 
 def separar_clave(clave):
@@ -245,9 +249,11 @@ def separar_clave(clave):
 
 
 def factor_si(unidad):
-    """Cuánto vale una unidad de la clave en unidades SI: 'mA' da 1e-3, 'kΩ' da 1e3, 'V' y '' dan 1."""
+    """Cuánto vale una unidad de la clave en unidades SI: 'mA' da 1e-3, 'kΩ' da 1e3, 'ppm' da 1e-6, 'V' y '' dan 1."""
     if unidad in UNIDADES_SI or not unidad:
         return 1.0
+    if unidad in UNIDADES_ESPECIALES:
+        return UNIDADES_ESPECIALES[unidad]
     if unidad[0] in PREFIJOS_SI and unidad[1:] in UNIDADES_SI:
         return PREFIJOS_SI[unidad[0]]
     raise ValueError(f'unidad desconocida: {unidad!r} (agregarla a UNIDADES_SI o a PREFIJOS_SI)')
@@ -269,13 +275,17 @@ def leer_salida(texto, claves):
     """{clave: texto del valor} de las líneas «nombre = valor unidad» que imprime un archivo suelto.
 
     Se buscan los nombres de las claves esperadas (un nombre puede contener « = »); falta una línea → error.
+    Si la clave tiene unidad, se prefiere la línea que además termina en esa unidad: así se distinguen las
+    claves del mismo nombre en varias unidades ('t [s]', 't [h]').
     """
-    lineas = texto.splitlines()
+    lineas = [x.rstrip() for x in texto.splitlines()]
     valores = {}
     for clave in claves:
         nombre, unidad = separar_clave(clave)
         prefijo = f'{nombre} = '
-        linea = next((x for x in lineas if x.startswith(prefijo)), None)
+        candidatas = [x for x in lineas if x.startswith(prefijo)]
+        con_unidad = [x for x in candidatas if unidad and x.endswith(f' {unidad}')]
+        linea = (con_unidad or candidatas or [None])[0]
         if linea is None:
             raise AssertionError(f'falta la línea «{prefijo}…» en la salida:\n{texto}')
         valor = linea[len(prefijo) :].strip()

@@ -1,0 +1,21 @@
+Problema 4.62 - Thevenin con solo fuentes dependientes
+* Vio (0 V) mide io; F1 lleva 0.1 io de m a a; E1: v(q) = 2 vo, con vo = v(a) - v(m).
+* Copia _o: terminales abiertos (VTh = v(a)).
+F1_o m_o a_o Vio_o 0.1
+R1_o a_o m_o 10
+Vio_o m_o m2_o DC 0
+R2_o m2_o 0 20
+R3_o m_o q_o 40
+E1_o q_o 0 a_o m_o 2
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v(a)).
+F1_p m_p a_p Vio_p 0.1
+R1_p a_p m_p 10
+Vio_p m_p m2_p DC 0
+R2_p m2_p 0 20
+R3_p m_p q_p 40
+E1_p q_p 0 a_p m_p 2
+I1_p 0 a_p DC 1
+* respuesta: VTh = v(a_o)
+* respuesta: RTh = v(a_p)-v(a_o)
+.op
+.end

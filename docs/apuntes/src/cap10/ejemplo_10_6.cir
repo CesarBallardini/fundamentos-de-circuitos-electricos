@@ -1,0 +1,26 @@
+Ejemplo 10.6 - superposicion con tres frecuencias (figura 10.13), un solo .ac a omega = 5 rad/s
+* Tres copias, una por fuente. vo = v(a) - v(b) en cada una.
+* Copia d (cd): a omega -> 0 el inductor es un corto (a a tierra, con la fuente de 10 V apagada) y el capacitor
+* un abierto; la fuente de 5 V entra como una de ca de 5 V, y la respuesta es real.
+R1d 0 bd 1
+R4d bd pd 4
+V5d pd 0 AC 5 0
+* Copia 2 (fuente de 10 cos 2t V): para simularla a 5 rad/s, el inductor y el capacitor se escalan por 2/5
+* (0.8 H y 0.04 F tienen a 5 rad/s las impedancias de 2 H y 0.1 F a 2 rad/s).
+V102 x2 0 AC 10 0
+L12 x2 a2 0.8
+R12 a2 b2 1
+C12 b2 0 0.04
+R42 b2 0 4
+* Copia 3 (fuente de 2 sen 5t A = 2 cos(5t - 90) A).
+I13 0 a3 AC 2 -90
+L13 a3 0 2
+R13 a3 b3 1
+C13 b3 0 0.1
+R43 b3 0 4
+* respuesta: v1 = -vr(bd)
+* respuesta: V2 = v(a2)-v(b2)
+* respuesta: V3 = v(a3)-v(b3)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 5/(2 pi) Hz
+.ac lin 1 0.7957747154594768 0.7957747154594768
+.end

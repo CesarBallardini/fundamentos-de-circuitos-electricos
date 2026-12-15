@@ -1,0 +1,21 @@
+Problema 7.10 - 20 uF en paralelo con 3 kohm que pierde la fuente de 36 V (9 kohm) en t = 0
+* Llave cerrada hasta t = 0, abierta desde t = 1 ns; vo = v(a); t3 es el instante en que vo = vo(0)/3.
+V1 s 0 36
+S1 s p k1 0 llave
+Vk1 k1 0 PWL(0 1 1n 0)
+R9 p a 9k
+R3 a 0 3k
+C1 a 0 20u
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 60u 1.2 0 0.2m
+.meas tran vo0 find v(a) at=1u
+.meas tran x1 find v(a) at=0.03
+.meas tran x2 find v(a) at=0.12
+.meas tran xf find v(a) at=1.2
+.meas tran tau param='(0.12-0.03)/ln((x1-xf)/(x2-xf))'
+.meas tran t3 when v(a)=3
+* respuesta: vo(0+) = vo0
+* respuesta: τ = tau
+* respuesta: t a un tercio = t3
+.end

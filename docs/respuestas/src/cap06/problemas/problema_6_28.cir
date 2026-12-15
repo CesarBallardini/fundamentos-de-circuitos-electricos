@@ -1,0 +1,15 @@
+Problema 6.28 - puente de capacitores (figura 6.60)
+* Una rampa de 1 V/us entre el terminal y la referencia: la corriente que entra, en amperes, es Ceq
+* en microfarads (i = Ceq dv/dt).
+* El terminal T es t1 y B es la referencia.
+V1 t1 0 PWL(0 0 1u 1)
+Ca t1 l 40u
+Cb l 0 10u
+Cc t1 r 50u
+Cd r 0 20u
+Ce l r 30u
+.tran 10n 1u uic
+.meas tran i1 find par('-i(v1)') at=0.5u
+.meas tran c1 param='i1*1e-6'
+* respuesta: Ceq = c1
+.end

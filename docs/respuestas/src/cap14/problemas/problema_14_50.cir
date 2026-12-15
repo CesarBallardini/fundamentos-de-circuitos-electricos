@@ -1,0 +1,10 @@
+Problema 14.50 - pasaaltas: 200 ohm en serie y la salida en 0.1 H
+* Con 1 V de entrada, v(o) es H; el corte esta donde |H| = 1/sqrt(2).
+V1 in 0 dc 0 ac 1
+R1 in o 200
+L1 o 0 0.1
+.meas ac fc when vm(o)=0.7071067811865475
+.meas ac wc param='6.283185307179586*fc'
+* respuesta: fc = fc
+.ac lin 20001 100 1000
+.end

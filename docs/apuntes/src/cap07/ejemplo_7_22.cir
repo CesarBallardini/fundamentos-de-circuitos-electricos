@@ -1,0 +1,17 @@
+Ejemplo 7.22 - bobina de encendido de 4 ohm y 6 mH con 12 V (figura 7.78)
+* Copia a: la bobina se carga desde cero; i(Vm) llega a I en unas 20 constantes de tiempo.
+* Copia b: la corriente I se corta linealmente en 1 us (fuente de corriente PWL): v(b) = L di/dt < 0.
+V1 s 0 12
+R1 s a 4
+Vm a a2 0
+L1 a2 0 6m IC=0
+I2 0 b PWL(0 3 1u 3 2u 0)
+L2 b 0 6m IC=3
+.options method=gear
+.tran 10n 30m 0 10u uic
+.meas tran ifin find i(Vm) at=30m
+.meas tran vmin min v(b) from=1.2u to=1.8u
+.meas tran vmag param='-vmin'
+* respuesta: I = ifin
+* respuesta: v = vmag
+.end

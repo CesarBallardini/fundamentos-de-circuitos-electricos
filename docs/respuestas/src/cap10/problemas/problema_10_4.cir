@@ -1,0 +1,12 @@
+Problema 10.4 - fuente controlada y resonancia paralelo (figura 10.53), omega = 1000 rad/s
+* Vm (0 V) mide i1; H1 es la fuente 30 i1 en el nodo b.
+V1 s 0 AC 50 0
+Vm s m 0
+R1 m n 2k
+L1 n 0 0.5
+C1 n b 2u
+H1 b 0 Vm 30
+* respuesta: I1 = i(vm)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 1000/(2 pi) Hz
+.ac lin 1 159.15494309189535 159.15494309189535
+.end

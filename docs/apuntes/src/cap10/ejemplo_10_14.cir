@@ -1,0 +1,20 @@
+Ejemplo 10.14 - tensiones de nodo con una fuente controlada por tension (figura 10.38)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* G1 lleva 0.2 Vx = 0.2 v(1) del nodo 1 al nodo 2.
+I1 0 1 AC 3 0
+R1 1 0 1
+C1 1 0 1
+R2 1 m 2
+L1 m 2 2
+G1 1 2 1 0 0.2
+C2 1 2 0.5
+C3 2 0 1
+L2 2 n 2
+R3 n v 2
+V1 v 0 AC 18 30
+* respuesta: V1 = v(1)
+* respuesta: V2 = v(2)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

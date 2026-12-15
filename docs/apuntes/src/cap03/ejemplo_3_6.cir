@@ -1,0 +1,18 @@
+Ejemplo 3.6 - tres lazos con una fuente controlada por corriente (figura 3.20)
+* Nodos: a (arriba), m (entre 10 y 12 ohm), r (pie del resistor de 24 ohm).
+* Vio (0 V) mide Io, la corriente que baja por el resistor de 10 ohm.
+V24 a 0 DC 24
+R10 a y 10
+Vio y m DC 0
+R12 m 0 12
+R24 a r 24
+R4 m r 4
+* H1 = 4 Io, con su + arriba (nodo r)
+H1 r 0 Vio 4
+* i1 sale por el + de la fuente de 24 V; i3 baja por la fuente controlada.
+* respuesta: i1 = -i(v24)
+* respuesta: i2 = (v(a)-v(r))/24
+* respuesta: i3 = -i(v24)-v(m)/12
+* respuesta: Io = i(vio)
+.op
+.end

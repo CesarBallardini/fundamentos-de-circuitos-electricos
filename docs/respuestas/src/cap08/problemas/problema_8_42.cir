@@ -1,0 +1,22 @@
+Problema 8.42 - 4 A y 1 ohm en a; 6 ohm de a a b; 2 A de b a a; llave de a a tierra; 1 H y 1/25 F
+* La llave se cierra en 1 ns. v = v(c), la tension del capacitor.
+I1 0 a 4
+R1 a 0 1
+R6 a b 6
+I2 b a 2
+Sw a 0 ctl 0 llave
+Vctl ctl 0 PWL(0 0 1n 1)
+L1 b c 1
+C1 c 0 0.04
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 0.1m 15 0 0.5m
+.meas tran v0 find v(c) at=100n
+.meas tran vinf find v(c) at=14.9
+.meas tran wd_t1 when v(c)=-12 cross=1 td=1u
+.meas tran wd_t2 when v(c)=-12 cross=2 td=1u
+.meas tran wd param='3.141592653589793/(wd_t2-wd_t1)'
+* respuesta: v(0+) = v0
+* respuesta: v(∞) = vinf
+* respuesta: ωd = wd
+.end

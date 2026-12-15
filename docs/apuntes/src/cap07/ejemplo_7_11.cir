@@ -1,0 +1,24 @@
+Ejemplo 7.11 - capacitor de 1/4 F con 30u(t) V y una fuente de 10 V que se desconecta (figura 7.45)
+* 30u(t) como PWL que sube en 1 ns; la llave a la fuente de 10 V se abre en t = 1 ns.
+* i = (v(s) - v(a))/10 hacia el nodo a; v = v(a).
+V1 s 0 PWL(0 0 1n 30)
+R10 s a 10
+R20 a 0 20
+C1 a 0 0.25
+S1 a b k1 0 llave
+Vk1 k1 0 PWL(0 1 1n 0)
+V10 b 0 10
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 1m 30 0 5m
+.meas tran i0 find par('(v(s)-v(a))/10') at=1u
+.meas tran x1 find v(a) at=1
+.meas tran x2 find v(a) at=3
+.meas tran xf find v(a) at=30
+.meas tran tau param='(3-1)/ln((x1-xf)/(x2-xf))'
+.meas tran iinf find par('(v(s)-v(a))/10') at=30
+* respuesta: τ = tau
+* respuesta: i(0+) = i0
+* respuesta: v(∞) = xf
+* respuesta: i(∞) = iinf
+.end

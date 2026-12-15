@@ -1,0 +1,15 @@
+Problema 3.47 - el circuito del 3.19 por lazos (figura 3.68)
+Ia 0 v1 DC 5
+Ra v1 0 4
+Rb v1 v2 8
+Rc v2 0 2
+Rd v2 v3 4
+Ib v1 v3 DC 3
+Re v1 v3 2
+Rf v3 d 8
+Va d 0 DC 12
+* respuesta: v1 = v(v1)
+* respuesta: v2 = v(v2)
+* respuesta: v3 = v(v3)
+.op
+.end

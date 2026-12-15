@@ -1,0 +1,14 @@
+Problema 3.39 - dos lazos con una fuente controlada (figura 3.85)
+* Vm (0 V) mide Ix, la corriente que baja por el resistor de 6 ohm.
+Va a 0 DC 10
+Ra a b 4
+* H1 = 2 Ix, con su + a la derecha (nodo c)
+H1 c b Vm 2
+Vm c z DC 0
+Rb z 0 6
+Rc c d 2
+Vb d 0 DC 12
+* respuesta: i1 = (v(a)-v(b))/4
+* respuesta: i2 = (v(c)-v(d))/2
+.op
+.end

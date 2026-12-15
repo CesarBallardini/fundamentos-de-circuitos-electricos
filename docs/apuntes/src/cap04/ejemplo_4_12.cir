@@ -1,0 +1,19 @@
+Ejemplo 4.12 - Norton con una fuente controlada (figura 4.43)
+* Vix (0 V) mide ix, que baja por el 4 ohm; F1 lleva 2 ix de t hacia a.
+* Copia _o: terminales abiertos (VTh = v_a0).
+V1_o t_o 0 DC 10
+Vix_o t_o k_o DC 0
+R1_o k_o 0 4
+R2_o t_o a_o 5
+F1_o t_o a_o Vix_o 2
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v_a0).
+V1_p t_p 0 DC 10
+Vix_p t_p k_p DC 0
+R1_p k_p 0 4
+R2_p t_p a_p 5
+F1_p t_p a_p Vix_p 2
+I1_p 0 a_p DC 1
+* respuesta: RN = v(a_p)-v(a_o)
+* respuesta: IN = v(a_o)/(v(a_p)-v(a_o))
+.op
+.end

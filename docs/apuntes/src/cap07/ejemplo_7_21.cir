@@ -1,0 +1,13 @@
+Ejemplo 7.21 - bobina de 150 ohm y 30 mH conectada a 12 V; el relevador actua con 50 mA (figura 7.77)
+* La bobina parte sin corriente (uic); i(Vm) es su corriente.
+V1 s 0 12
+R1 s a 150
+Vm a a2 0
+L1 a2 0 30m IC=0
+.options method=gear
+.tran 0.2u 4m 0 1u uic
+.meas tran td when i(Vm)=50m
+.meas tran ifin find i(Vm) at=4m
+* respuesta: td = td
+* respuesta: i(∞) = ifin
+.end

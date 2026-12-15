@@ -1,0 +1,11 @@
+Problema 10.71 - no inversor con un capacitor en la realimentacion (figura 10.120), omega = 2 rad/s
+* Cada amplificador operacional ideal es una fuente E de ganancia 1e9 entre sus entradas (+ y -).
+V1 s 0 AC 8 30
+E1 o 0 s n 1e9
+R1 o n 10k
+C1 o n 0.5u
+R2 n 0 2k
+* respuesta: Vo = v(o)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 2/(2 pi) Hz
+.ac lin 1 0.3183098861837907 0.3183098861837907
+.end

@@ -1,0 +1,13 @@
+Problema 10.17 - un puente de impedancias (figura 10.66)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+V1 a 0 AC 100 20
+L1 a b 4
+R1 b 0 3
+R2 a c 1
+C1 c 0 0.5
+R3 b c 2
+* respuesta: Io = (v(b)-v(c))/2
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

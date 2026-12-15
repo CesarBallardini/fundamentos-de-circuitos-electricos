@@ -1,0 +1,12 @@
+Problema 9.46 - 5 cos(10t + 40) A con 4 ohm || 0.2 H y 3 ohm + 0.1 F
+* Vm mide io, de b hacia el capacitor.
+I1 0 a DC 0 AC 5 40
+R1 a 0 4
+L1 a 0 0.2
+R2 a b 3
+Vm b c 0
+C1 c 0 0.1
+* respuesta: Io = i(vm)
+* omega = 10 rad/s: f = omega/(2 pi) = 1.591549431 Hz
+.ac lin 1 1.5915494309189535 1.5915494309189535
+.end

@@ -1,0 +1,34 @@
+Problema 12.25 - fuente en delta de 440 V, lineas de 3 + j2 ohm y estrella de 10 - j8 ohm
+* Fuente en delta con 1 uohm en serie con cada fuente y el vertice c como referencia.
+* VLa, VLb, VLc: fuentes de 0 V al comienzo de cada linea, que miden las corrientes de linea.
+* xa, xb, xc: bornes de la carga (SPICE no distingue A de a); xn: neutro de la carga.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Vab a qab AC 440 10
+Rsab qab b 1u
+Vbc b qbc AC 440 -110
+Rsbc qbc c 1u
+Vca c qca AC 440 130
+Rsca qca a 1u
+Vtierra c 0 0
+VLa a pa 0
+RLa pa mLa 3
+LLa mLa xa 2
+VLb b pb 0
+RLb pb mLb 3
+LLb mLb xb 2
+VLc c pc 0
+RLc pc mLc 3
+LLc mLc xc 2
+RA xa mA 10
+CA mA xn {1/8}
+RB xb mB 10
+CB mB xn {1/8}
+RC xc mC 10
+CC mC xn {1/8}
+* 1 Gohm da al neutro de la carga el camino de cd que ngspice exige; no cambia nada.
+RN xn 0 1G
+* respuesta: Ia = i(vla)
+* respuesta: Ib = i(vlb)
+* respuesta: Ic = i(vlc)
+.ac lin 1 0.159154943 0.159154943
+.end

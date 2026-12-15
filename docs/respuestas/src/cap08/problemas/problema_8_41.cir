@@ -1,0 +1,21 @@
+Problema 8.41 - 100 V y 20 ohm hasta p; 5 ohm con una llave de p a r; 5 ohm y la rama 1 H, 1/25 F en r
+* La llave se cierra en 1 ns. Vm mide i, hacia abajo por la rama LC.
+V1 s 0 100
+R20 s p 20
+R5a p r 5
+Sw p r ctl 0 llave
+Vctl ctl 0 PWL(0 0 1n 1)
+R5b r 0 5
+Vm r r2 0
+L1 r2 q 1
+C1 q 0 0.04
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 0.1m 20 0 0.5m
+.meas tran iinf find i(Vm) at=19.9
+.meas tran wd_t1 when i(Vm)=0 cross=1 td=1u
+.meas tran wd_t2 when i(Vm)=0 cross=2 td=1u
+.meas tran wd param='3.141592653589793/(wd_t2-wd_t1)'
+* respuesta: i(∞) = iinf
+* respuesta: ωd = wd
+.end

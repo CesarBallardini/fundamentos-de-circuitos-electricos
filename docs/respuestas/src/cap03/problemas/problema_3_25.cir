@@ -1,0 +1,15 @@
+Problema 3.25 - cuatro nodos solo con resistores (figura 3.74)
+Ia 0 v1 DC 4
+Ra v1 v2 1
+Rb v1 v4 20
+Rc v2 0 8
+Rd v2 v3 10
+Re v4 v3 10
+Rf v3 0 20
+Rg v4 0 30
+* respuesta: v1 = v(v1)
+* respuesta: v2 = v(v2)
+* respuesta: v3 = v(v3)
+* respuesta: v4 = v(v4)
+.op
+.end

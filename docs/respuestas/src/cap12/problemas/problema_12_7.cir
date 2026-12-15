@@ -1,0 +1,20 @@
+Problema 12.7 - estrella de 440 V con carga en estrella de 6 - j8 ohm
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* xn: neutro de la carga, sin conductor de neutro.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC 440 0
+Vb b 0 AC 440 -120
+Vc c 0 AC 440 120
+RA a mA 6
+CA mA xn {1/8}
+RB b mB 6
+CB mB xn {1/8}
+RC c mC 6
+CC mC xn {1/8}
+* 1 Gohm da al neutro de la carga el camino de cd que ngspice exige; no cambia nada.
+RN xn 0 1G
+* respuesta: Ia = -i(va)
+* respuesta: Ib = -i(vb)
+* respuesta: Ic = -i(vc)
+.ac lin 1 0.159154943 0.159154943
+.end

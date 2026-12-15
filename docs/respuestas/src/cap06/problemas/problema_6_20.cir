@@ -1,0 +1,18 @@
+Problema 6.20 - tres grupos en paralelo, en serie (figura 6.54)
+* Una rampa de 1 V/us entre el terminal y la referencia: la corriente que entra, en amperes, es Ceq
+* en microfarads (i = Ceq dv/dt).
+V1 t1 0 PWL(0 0 1u 1)
+Ca t1 m 1u
+Cb t1 m 1u
+Cc m n 2u
+Cd m n 2u
+Ce m n 2u
+Cf n 0 3u
+Cg n 0 3u
+Ch n 0 3u
+Ci n 0 3u
+.tran 10n 1u uic
+.meas tran i1 find par('-i(v1)') at=0.5u
+.meas tran c1 param='i1*1e-6'
+* respuesta: Ceq = c1
+.end

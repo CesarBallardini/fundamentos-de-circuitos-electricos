@@ -1,0 +1,13 @@
+Problema 3.50 - el circuito del 3.17 por lazos (figura 3.95)
+* Vm (0 V) mide io, que sube por el resistor de 4 ohm de A hacia T.
+Vm a y DC 0
+Ra y t 4
+Rb t b 2
+Rc t 0 8
+Va a 0 DC 60
+Rd a b 10
+* F1 = 3 io entra al nodo B
+F1 0 b Vm 3
+* respuesta: io = i(vm)
+.op
+.end

@@ -1,0 +1,13 @@
+Problema 8.68 - escalon unitario en un RLC serie de 2 ohm, 1 H y 1 F
+* El escalon es una PWL que sube en 1 ns; v es la tension del capacitor (nodo b).
+Vs s 0 PWL(0 0 1n 1)
+R1 s a 2
+L1 a b 1
+C1 b 0 1
+.options method=gear
+.tran 1m 40 0 2m
+.meas tran vinf find v(b) at=39.9
+.meas tran v6 find v(b) at=6
+* respuesta: v(∞) = vinf
+* respuesta: v(6 s) = v6
+.end

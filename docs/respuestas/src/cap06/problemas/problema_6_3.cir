@@ -1,0 +1,9 @@
+Problema 6.3 - capacitor de 40 mF que pasa de 160 V a 220 V en 5 s
+* La tension sube en rampa (cualquier forma da la misma corriente media); con la rampa la corriente es
+* constante y se mide a mitad del intervalo. i(v1) entra por el + de la fuente: la del capacitor es -i(v1).
+V1 a 0 PWL(0 160 5 220)
+C1 a 0 40m
+.tran 10m 5
+.meas tran imed find par('-i(v1)') at=2.5
+* respuesta: i media = imed
+.end

@@ -1,0 +1,24 @@
+Problema 7.57 - 5 A, 6 ohm, una llave que se cierra y las ramas 5 ohm + 2.5 H y 20 ohm + 4 H
+* Llave abierta hasta t = 0, cerrada desde t = 1 ns; i(Vm1) es i1 e i(Vm2) es i2, hacia abajo.
+I1 0 t 5
+R6 t 0 6
+S1 t 0 k1 0 llave
+Vk1 k1 0 PWL(0 0 1n 1)
+R5 t m1 5
+Vm1 m1 x1 0
+L1 x1 0 2.5
+R20 t m2 20
+Vm2 m2 x2 0
+L2 x2 0 4
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 0.2m 3 0 1m
+.meas tran x11 find i(Vm1) at=0.1
+.meas tran x21 find i(Vm1) at=0.4
+.meas tran tau1 param='(0.4-0.1)/ln(x11/x21)'
+.meas tran x12 find i(Vm2) at=0.05
+.meas tran x22 find i(Vm2) at=0.2
+.meas tran tau2 param='(0.2-0.05)/ln(x12/x22)'
+* respuesta: τ1 = tau1
+* respuesta: τ2 = tau2
+.end

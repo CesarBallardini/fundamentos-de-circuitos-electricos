@@ -1,0 +1,23 @@
+Problema 19.38 - impedancias de entrada y de salida de una red h
+* Modelo hibrido de la red: en la entrada, h11 en serie con la fuente Eh12 = h12*V2; en la salida,
+* la fuente Fh21 lleva h21*I1 del borne n2 a tierra, en paralelo con 1/h22. Vi1 mide I1.
+* Copia a: 1 A en el puerto 1 con ZL = 400 ohm; Zent = v(n1a).
+* Copia b: Zs = 2 kohm en el puerto 1 y 1 A en el puerto 2; Zsal = v(n2b).
+Vi1a n1a n11a 0
+Rh11a n11a n12a 600
+Eh12a n12a 0 n2a 0 0.04
+Fh21a n2a 0 Vi1a 30
+Rh22a n2a 0 500.0
+Ia 0 n1a DC 1
+RLa n2a 0 400
+Vi1b n1b n11b 0
+Rh11b n11b n12b 600
+Eh12b n12b 0 n2b 0 0.04
+Fh21b n2b 0 Vi1b 30
+Rh22b n2b 0 500.0
+Rsb n1b 0 2000
+Ib 0 n2b DC 1
+* respuesta: Zent = v(n1a)
+* respuesta: Zsal = v(n2b)
+.op
+.end

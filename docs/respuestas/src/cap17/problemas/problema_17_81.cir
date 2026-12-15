@@ -1,0 +1,10 @@
+Problema 17.81 - corriente rectificada de onda completa, 1 A de pico y T = 1 s, en 1 ohm
+* Una fuente B entrega abs(sen(pi t)); la potencia del resistor se promedia en el segundo periodo.
+B1 0 a I=abs(sin(3.14159265358979*time))
+R1 a 0 1
+Vmarca marca 0 PWL(0 0 1 0 2 1)
+Rmarca marca 0 1
+.tran 1m 2 0 1m
+.meas tran p avg par('v(a)*v(a)') from=1 to=2
+* respuesta: a) P = p
+.end

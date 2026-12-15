@@ -106,10 +106,44 @@ En el capítulo 15 del libro $s$ pasa a ser la variable de la transformada de La
 
 ![Figura 14.2: circuito RC del ejemplo 14.1. a) En el dominio del tiempo: fuente vs(t) con el + arriba, resistencia R en serie y capacitor C hacia abajo, con la salida vo(t) sobre C, + arriba. b) El mismo circuito en el dominio de la frecuencia: fuente Vs, R y la impedancia 1/jωC, con la salida Vo.](img/cap14/fig-14-02.png)
 
+??? example "Código del ejemplo 14.1"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_1.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_14_1.py"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_14_1.m"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_1.m"
+        ```
+
 - Problema de práctica 14.1: con la salida en el inductor de un circuito $RL$, $\mathbf{H} = j\omega L/(R + j\omega L)$, que vale 0 en cd y 1 a frecuencia infinita (un pasaaltas).
 - Ejemplo 14.2 (p. 617): en el circuito de la figura 14.6, la división de corriente entre la rama de $4\,\Omega$ y 2 H y el capacitor de 0.5 F da $\mathbf{I}_o/\mathbf{I}_i = s(s + 2)/(s^2 + 2s + 1)$; los ceros están en $s = 0$ y $s = -2$, y hay un **polo doble** en $s = -1$, porque $s^2 + 2s + 1 = (s + 1)^2$.
 
 ![Figura 14.6: circuito del ejemplo 14.2. Una fuente de corriente ii(t), con la flecha hacia arriba, alimenta dos ramas en paralelo: a la izquierda, una resistencia de 4 Ω en serie con una bobina de 2 H; a la derecha, un capacitor de 0.5 F recorrido por la corriente io(t), hacia abajo.](img/cap14/fig-14-06.png)
+
+??? example "Código del ejemplo 14.2"
+
+    === "Python"
+
+        ```python title="ejemplo_14_2.py"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_14_2.m"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_2.m"
+        ```
 
 *Libro: sección 14.2, ecuaciones (14.1)–(14.3), figuras 14.1–14.7, ejemplos 14.1 y 14.2, pp. 614–617.*
 
@@ -288,6 +322,20 @@ Ese resultado tiene una lectura más útil: multiplicando, $\mathbf{H} = 200s/(s
 *Verificación.*
 Una fuente de transferencia `s_xfer` de ngspice con numerador $[200,\ 0]$ y denominador $[1,\ 12,\ 20]$, barrida con 20 000 puntos por década, da un máximo de 24.437 dB y la fase nula en $\omega = 4.4721$ rad/s.
 
+??? example "Código del ejemplo 14.3"
+
+    === "Python"
+
+        ```python title="ejemplo_14_3.py"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_14_3.m"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_3.m"
+        ```
+
 ### Ejemplos del libro, resueltos en una línea
 
 Los tres son ejemplos sin circuito: parten de una función de transferencia (14.4 y 14.5) o de un diagrama de Bode (14.6), y lo que se muestra es la gráfica del libro.
@@ -296,13 +344,55 @@ Los tres son ejemplos sin circuito: parten de una función de transferencia (14.
 
 ![Figura 14.15: diagramas de Bode asintóticos del ejemplo 14.4, entre ω = 0.1 y 100. a) Magnitud: en líneas punteadas, los términos 20 log 0.4 (recta horizontal en −8 dB), −20 log|jω| (−20 dB/década por ω = 1), 20 log|1 + jω/10| y −40 log|1 + jω/5|; en línea continua, la suma, con −20 dB/década hasta ω = 5, −60 dB/década entre 5 y 10 y −40 dB/década después. b) Fase: en punteadas, tan⁻¹(ω/10), −90° y −2 tan⁻¹(ω/5); en continua, la suma, que parte de −90°, baja con −90°/década desde 0.5, sigue con −45°/década y vuelve a subir con 45°/década hasta −180°.](img/cap14/fig-14-15.png)
 
+??? example "Código del ejemplo 14.4"
+
+    === "Python"
+
+        ```python title="ejemplo_14_4.py"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_14_4.m"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_4.m"
+        ```
+
 - Ejemplo 14.5 (p. 626): $\mathbf{H} = (s + 1)/(s^2 + 60s + 100) = 0.01(1 + j\omega)/\big[1 + j0.6\,\omega + (j\omega/10)^2\big]$, con $\omega_n = 10$ y $2\zeta\omega_n = 60$, es decir $\zeta = 3$: el «polo cuadrático» son en realidad dos polos reales, en $s = -1.716$ y $s = -58.28$, y la asíntota de polo doble en 10 es una aproximación pobre. Por eso el valor exacto en $\omega = 10$ ($-35.52$ dB) está lejos de la asíntota, mientras que en $\omega = 1$ y $\omega = 100$ las cuentas del libro con $\zeta = 0$ ($-36.90$ dB y $-39.91$ dB) se parecen a las exactas ($-38.26$ dB y $-41.27$ dB).
 
 ![Figura 14.17: diagramas de Bode asintóticos del ejemplo 14.5, entre ω = 0.1 y 100. Magnitud (primer panel): la constante −20 log 100 da −40 dB; el cero 20 log|1 + jω| sube 20 dB/década desde ω = 1 y el polo cuadrático baja 40 dB/década desde ω = 10, de modo que la suma sube de −40 dB a −20 dB entre 1 y 10 y después baja con −20 dB/década. Fase (segundo panel): tan⁻¹ ω sube hasta 90° y el término del polo cuadrático baja hasta −180°; la suma sube a 45° en ω = 1, vuelve a 0° en 10 y llega a −90° en 100.](img/cap14/fig-14-17.png)
 
+??? example "Código del ejemplo 14.5"
+
+    === "Python"
+
+        ```python title="ejemplo_14_5.py"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_14_5.m"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_5.m"
+        ```
+
 - Ejemplo 14.6 (p. 628): en el diagrama de la figura 14.19, la recta de $+20$ dB/década desplazada 40 dB revela un cero en el origen con $K = 100$, y cada quiebre hacia abajo, en 1, 5 y 20 rad/s, un polo simple: $\mathbf{H} = 10^4 s/\big[(s + 1)(s + 5)(s + 20)\big]$.
 
 ![Figura 14.19: diagrama de Bode de magnitud dado en el ejemplo 14.6, con ω de 0.1 a 100 en escala logarítmica. Sube con +20 dB/década hasta 40 dB en ω = 1, queda plano en 40 dB entre 1 y 5, baja con −20 dB/década entre 5 y 20 y con −40 dB/década desde 20.](img/cap14/fig-14-19.png)
+
+??? example "Código del ejemplo 14.6"
+
+    === "Python"
+
+        ```python title="ejemplo_14_6.py"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_14_6.m"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_6.m"
+        ```
 
 !!! warning "Errata del libro"
     Figura 14.17, p. 627, rotula los dos paneles con b); el primero debe decir a), porque el pie de la figura llama a) al diagrama de magnitud y b) al de fase.
@@ -498,6 +588,26 @@ Ese es el máximo de la corriente, no exactamente el de la tensión del capacito
 *Verificación.*
 Un barrido `.ac lin` de ngspice entre 7 y 9 kHz da 10.000 A en $f_0$, los cruces de 7.071 A en 7800.184 y 8118.493 Hz (49 010.0 y 51 010.0 rad/s) y un máximo de $|\mathbf{V}_C|$ de 500.1 V en 7954.6 Hz.
 
+??? example "Código del ejemplo 14.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_14_7.py"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_14_7.m"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_7.m"
+        ```
+
 ### Ejemplos del libro, resueltos en una línea
 
 - Problema de práctica 14.7: con $R = 4\,\Omega$, $L = 25$ mH y $Q = 50$ resulta $\omega_0 = QR/L = 8000$ rad/s y $C = 1/\omega_0^2L = 0.625\,\mu\text{F}$; $B = 160$ rad/s, $\omega_{1,2} \simeq 7920$ y 8080 rad/s, y con $V_m = 100$ V la potencia es 1.25 kW en $\omega_0$ y la mitad en las otras dos.
@@ -557,6 +667,27 @@ Fuera de los $RLC$ ideales en serie o en paralelo, la frecuencia en la que $\mat
 El ejemplo 14.9 del libro (p. 637) lo muestra con un capacitor de 0.1 F y una resistencia de 10 Ω en paralelo con una rama de 2 Ω en serie con 2 H: anulando la parte imaginaria de la admitancia, $0.1\,\omega - 2\omega/(4 + 4\omega^2) = 0$, sale $\omega_0 = 2$ rad/s, mientras que $1/\sqrt{LC} = 2.236$ rad/s; en $\omega_0$ la impedancia es de 5 Ω.
 
 ![Figura 14.28: circuito del ejemplo 14.9. Una fuente de corriente Im cos ωt, con la flecha hacia arriba, alimenta tres ramas en paralelo: un capacitor de 0.1 F, una resistencia de 10 Ω y una rama con una bobina de 2 H en serie con una resistencia de 2 Ω.](img/cap14/fig-14-28.png)
+
+??? example "Código del ejemplo 14.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_14_9.py"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_14_9.m"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_9.m"
+        ```
+
 Esa topología (un capacitor en paralelo con una rama $R$-$L$) es justamente la de un banco de capacitores conectado a una red, el caso del ejemplo que sigue.
 
 ### Ejemplos del libro, resueltos en una línea
@@ -564,6 +695,26 @@ Esa topología (un capacitor en paralelo con una rama $R$-$L$) es justamente la 
 - Ejemplo 14.8 (p. 636): $R = 8$ kΩ, $L = 0.2$ mH y $C = 8\,\mu\text{F}$ en paralelo dan $\omega_0 = 25$ krad/s, $Q = R/\omega_0L = 1600$ y $B = 15.625$ rad/s; con $Q$ tan alto, $\omega_{1,2} \simeq 24\,992$ y 25 008 rad/s. En la figura 14.27 la fuente $10\sin\omega t$ V es de tensión y está aplicada directamente sobre $R$, así que la potencia en $R$ es $V_m^2/2R = 6.25$ mW a cualquier frecuencia; la caída a la mitad, 3.125 mW en $\omega_1$ y $\omega_2$, es la del circuito de la figura 14.25, alimentado con una fuente de corriente de $I_m = 10/8000 = 1.25$ mA.
 
 ![Figura 14.27: circuito RLC en paralelo del ejemplo 14.8. Una fuente de tensión de 10 sen ωt, con el + arriba, entrega la corriente io hacia la derecha a tres ramas en paralelo: la resistencia R, la bobina L y el capacitor C.](img/cap14/fig-14-27.png)
+
+??? example "Código del ejemplo 14.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_14_8.py"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_14_8.m"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_8.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 14.8, p. 636, dice que la potencia disipada en $\omega_1$ y $\omega_2$ es $V_m^2/4R = 3.125$ mW; debe decir $V_m^2/2R = 6.25$ mW, porque la fuente de tensión de la figura 14.27 está conectada directamente sobre $R$; los 3.125 mW valen si el circuito se alimenta con una fuente de corriente, como el de la figura 14.25.
@@ -686,10 +837,45 @@ Todos salen de los circuitos $RC$ y $RLC$ en serie, eligiendo de qué elementos 
 
 ![Figura 14.39: circuito del ejemplo 14.10. Una fuente vi(t), con el + arriba, alimenta una bobina L en serie; detrás de ella, una resistencia R y un capacitor C en paralelo, y la salida vo(t), + arriba, sobre el capacitor.](img/cap14/fig-14-39.png)
 
+??? example "Código del ejemplo 14.10"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_10.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_14_10.py"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_14_10.m"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_10.m"
+        ```
+
 - Problema de práctica 14.10: con $R_1 = R_2 = 100\,\Omega$ y $L = 2$ mH, el circuito de la figura 14.40 es un pasaaltas con ganancia $R_2/(R_1 + R_2) = 0.5$ a alta frecuencia y $\omega_c = R_1R_2/(R_1 + R_2)L = 25$ krad/s.
 - Ejemplo 14.11 (p. 642): un rechazabanda para 200 Hz con $B = 100$ Hz y $R = 150\,\Omega$ necesita $L = R/B = 150/200\pi = 0.2387$ H y $C = 1/\omega_0^2L = 2.653\,\mu\text{F}$. El libro no dibuja el circuito con estos valores (remite a la figura 14.37); el esquema propio lo muestra.
 
 ![Esquema propio del ejemplo 14.11: rechazabanda RLC en serie. Una fuente vi, con el + arriba, alimenta una resistencia R = 150 Ω en serie; detrás, una bobina L = 0.2387 H y un capacitor C = 2.653 µF en serie bajan a la línea inferior, y la salida vo, + arriba, se toma sobre el conjunto de L y C. Al pie: rechaza 200 Hz, B = 100 Hz.](img/cap14/esquema-ejemplo-14-11.png)
+
+??? example "Código del ejemplo 14.11"
+
+    === "Python"
+
+        ```python title="ejemplo_14_11.py"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_14_11.m"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_11.m"
+        ```
+
 - Problema de práctica 14.11: un pasabanda entre 20.1 y 20.3 kHz con $R = 20$ kΩ tiene $B = 2\pi \cdot 200$ rad/s, $L = R/B = 15.92$ H, $f_0 = \sqrt{20.1 \cdot 20.3} = 20.20$ kHz, $C = 3.9$ pF y $Q = 101$.
 
 ### El filtro sintonizado: un resonante en serie conectado a la barra
@@ -904,6 +1090,26 @@ Si se quisiera que los puntos de media potencia cayeran en 250 y 3000 Hz, habrí
 *Verificación.*
 Las tres etapas en ngspice, con amplificadores operacionales ideales (fuentes controladas de ganancia $10^9$) y un barrido `.ac dec 200000 100 10k`, dan $|\mathbf{H}| = 10.000$ en 866.03 Hz, 7.634 en 250 y en 3000 Hz, y los cruces de 7.071 en 216.365 y 3466.365 Hz.
 
+??? example "Código del ejemplo 14.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_14_13.py"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_14_13.m"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_13.m"
+        ```
+
 !!! warning "Errata del libro"
     Ejemplo 14.13, p. 648, dice para la tercera etapa «$\mathbf{V}_o = 10.83\mathbf{V}_2$»; debe decir $\mathbf{V}_o = -10.83\mathbf{V}_2$, porque la tercera etapa es un inversor (la expresión siguiente del libro ya lleva el signo menos).
 
@@ -944,6 +1150,27 @@ Una muesca angosta y profunda (un $Q$ alto) no se puede lograr así: hace falta 
 - Ejemplo 14.12 (p. 646): un pasabajas activo con ganancia de cd 4 y corte en 500 Hz, eligiendo $C_f = 0.2\,\mu\text{F}$, lleva $R_f = 1/(2\pi \cdot 500 \cdot 0.2 \times 10^{-6}) = 1.59$ kΩ y $R_i = R_f/4 = 397.9\,\Omega$; el libro arma el circuito de la figura 14.42 con los valores normalizados $R_f = 1.6$ kΩ y $R_i = 400\,\Omega$, que mantienen la ganancia 4 y corren el corte a $1/(2\pi \cdot 1600 \cdot 0.2 \times 10^{-6}) = 497.4$ Hz.
 
 ![Esquema propio del ejemplo 14.12: pasabajas activo inversor. La entrada vi llega por Ri = 400 Ω a la entrada inversora del amplificador operacional; entre esa entrada y la salida vo hay, en paralelo, Rf = 1.6 kΩ y Cf = 0.2 µF; la entrada no inversora va a tierra. Al pie: ganancia de cd −4, corte en 497 Hz.](img/cap14/esquema-ejemplo-14-12.png)
+
+??? example "Código del ejemplo 14.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_14_12.py"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_14_12.m"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_12.m"
+        ```
+
 - Problema de práctica 14.12: un pasaaltas con ganancia 5 a alta frecuencia y corte en 2 kHz, con $C_i = 0.1\,\mu\text{F}$, lleva $R_i = 1/(2\pi \cdot 2000 \cdot 10^{-7}) = 796 \approx 800\,\Omega$ y $R_f = 5R_i \approx 4$ kΩ.
 - Problema de práctica 14.13: el rechazabanda de la figura 14.47 con $\omega_0 = 20$ krad/s, $Q = 10$, $K = 5$ y $R = R_i = 10$ kΩ lleva esquinas en $\omega_0 \mp B/2 = 19$ y 21 krad/s ($C = 5.263$ y 4.762 nF) y $R_f = 50$ kΩ. Como $C_1 = 4.762$ nF va en el pasabajas (la realimentación de la etapa superior de la figura 14.47), el pasabajas corta en 21 krad/s y el pasaaltas en 19: las bandas se superponen y en $\omega_0$ la ganancia es $1.05K$, un realce; con los capacitores intercambiados sí hay muesca, pero de sólo un 5 % ($0.95K$). Es el límite de primer orden descrito arriba: $Q = 10$ no se alcanza con este circuito.
 
@@ -997,6 +1224,20 @@ $$
 
 *Verificación.*
 Resolviendo la escalera, el prototipo tiene $|\mathbf{H}(0)| = 0.5$ (el divisor entre las dos resistencias de 1 Ω) y en $\omega = 1$ rad/s está 3.013 dB por debajo; el circuito escalado da lo mismo en 50 kHz.
+
+??? example "Código del ejemplo 14.14"
+
+    === "Python"
+
+        ```python title="ejemplo_14_14.py"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_14_14.m"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_14.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 14.14, p. 651, compara el circuito escalado con el prototipo de la «figura 1.48a)»; debe decir figura 14.48a), porque el prototipo de este ejemplo es el de la figura 14.48a), como dice su enunciado.
@@ -1065,6 +1306,26 @@ Con `meas` se miden directamente un máximo, la frecuencia en que la curva cruza
 
 ![Figura 14.50: circuito del ejemplo 14.15. Entre los bornes de entrada vs (+ arriba) y los de salida vo (+ arriba), una resistencia de 8 kΩ en serie en la línea superior y, en paralelo con la salida, una resistencia de 1 kΩ y un capacitor de 1 µF.](img/cap14/fig-14-50.png)
 
+??? example "Código del ejemplo 14.15"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_15.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_14_15.py"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_14_15.m"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_15.m"
+        ```
+
 !!! warning "Errata del libro"
     Ejemplo 14.15, p. 653, dice $\mathbf{H}(\omega) = 1/(9 + j16\pi \times 10^{-3})$; debe decir $1/(9 + j16\pi \times 10^{-3}f)$, porque sin la frecuencia la expresión es una constante; sale de la línea anterior del libro, $1000/(9000 + j\omega 8)$, con $\omega = 2\pi f$.
 
@@ -1103,6 +1364,26 @@ Para medir un pico agudo hay que usar un barrido lineal estrecho alrededor de $f
 *Verificación.*
 El barrido del libro (`.ac dec 50 300 3000`) da en ngspice un máximo de 47.319 dB en 789.08 Hz.
 Un barrido `.ac lin 200001 700 900` (un punto cada milésimo de hertz) da 250.000 V en 795.7747 Hz, la fase de $-90^\circ$ en 795.7747 Hz y el máximo de 250.05 V en 795.456 Hz, que coinciden con $f_0 = 1/2\pi\sqrt{LC}$ y con $\omega_0\sqrt{1 - 1/2Q^2}$.
+
+??? example "Código del ejemplo 14.16"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_16.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_14_16.py"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_16.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_14_16.m"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_16.m"
+        ```
 
 *Libro: sección 14.10, figuras 14.50–14.58, ejemplos 14.15 y 14.16, pp. 652–655.*
 
@@ -1143,6 +1424,21 @@ En la figura, una emisora de 800 kHz y un oscilador de 1255 kHz dan 2055 kHz y 4
 - Ejemplo 14.17 (p. 659): el sintonizador es un $LC$ en paralelo con $L = 1\,\mu\text{H}$; para cubrir la banda de AM, de 540 a 1600 kHz, $C = 1/(4\pi^2f_0^2L)$ debe variar entre 9.9 nF (en 1600 kHz) y 86.9 nF (en 540 kHz). Como $f_0 \propto 1/\sqrt C$, un factor de 2.96 en frecuencia pide un factor de 8.8 en capacidad.
 
 ![Figura 14.63: sintonizador del ejemplo 14.17. Entre la antena y tierra, un capacitor variable C y una bobina L en paralelo forman el sintonizador; en paralelo con ellos está la resistencia de entrada R del amplificador de RF, A, encerrado en un recuadro de trazos.](img/cap14/fig-14-63.png)
+
+??? example "Código del ejemplo 14.17"
+
+    === "Python"
+
+        ```python title="ejemplo_14_17.py"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_17.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_14_17.m"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_17.m"
+        ```
+
 - Problema de práctica 14.17: para la banda de FM, de 88 a 108 MHz, con 4 µH, el capacitor va de 0.543 pF a 0.818 pF.
 
 ### 14.12.2 Teléfono de tonos por teclas
@@ -1153,6 +1449,21 @@ En la central, un pasabajas y un pasaaltas separan los dos grupos, unos limitado
 - Ejemplo 14.18 (p. 661): el pasabanda BP2 (770 Hz) se hace con un $RLC$ en serie y la resistencia de 600 Ω de los circuitos telefónicos; si se le pide dejar pasar de 697 a 852 Hz, $B = 2\pi(852 - 697) = 973.9$ rad/s, $L = R/B = 0.616$ H y $C = 1/(4\pi^2 \cdot 770^2 L) = 69.36$ nF. El libro remite al circuito genérico de la figura 14.35; el esquema propio lo dibuja con estos valores.
 
 ![Esquema propio del ejemplo 14.18: pasabanda RLC en serie BP2. Una fuente vi, con el + arriba, alimenta en serie una bobina L = 0.616 H y un capacitor C = 69.36 nF; una resistencia R = 600 Ω va de ahí a la línea inferior, y la salida vo, + arriba, se toma sobre R. Al pie: centro en 770 Hz, de 697 a 852 Hz.](img/cap14/esquema-ejemplo-14-18.png)
+
+??? example "Código del ejemplo 14.18"
+
+    === "Python"
+
+        ```python title="ejemplo_14_18.py"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_18.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_14_18.m"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_18.m"
+        ```
+
 - Problema de práctica 14.18: el BP6 (1336 Hz, de 1209 a 1477 Hz) lleva $L = 0.356$ H y $C = 39.83$ nF.
 
 !!! warning "Errata del libro"
@@ -1175,6 +1486,21 @@ Se eligen los elementos para que las dos frecuencias de corte coincidan en la **
 - Ejemplo 14.19 (p. 662): con altavoces de 6 Ω y cruce en 2.5 kHz, $C = 1/(2\pi f_cR_1) = 10.61\,\mu\text{F}$ y $L = R_2/2\pi f_c = 382\,\mu\text{H}$.
 
 ![Figura 14.66: red de separación del ejemplo 14.19. a) Un canal de un amplificador estéreo alimenta el altavoz de alta frecuencia S1 a través de un capacitor C y el de baja frecuencia S2 a través de una bobina L. b) Modelo equivalente: una fuente Vs, con el + arriba, alimenta dos ramas en paralelo, C en serie con R1 (tensión V1 sobre R1) y L en serie con R2 (tensión V2 sobre R2).](img/cap14/fig-14-66.png)
+
+??? example "Código del ejemplo 14.19"
+
+    === "Python"
+
+        ```python title="ejemplo_14_19.py"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_19.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_14_19.m"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_19.m"
+        ```
+
 - Problema de práctica 14.19: con 8 Ω y $C = 10\,\mu\text{F}$, el cruce queda en 1.989 kHz y $L = 0.64$ mH.
 
 *Más allá del libro.*

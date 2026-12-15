@@ -1,0 +1,14 @@
+Problema 16.10 - capacitor con una fuente exponencial y una rama RL
+* B1 es la fuente 10 exp(-2t) V; 1 ohm hasta o; 0.25 F de o a tierra; 1 H y 2 ohm en serie de o a tierra.
+B1 1 0 V=10*exp(-2*time)
+R1 1 o 1
+C1 o 0 0.25 IC=0
+L1 o n 1 IC=0
+R2 n 0 2
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 1 0 1m uic
+.meas tran vo1 find v(o) at=0.5
+.meas tran vo2 find v(o) at=1
+* respuesta: vo(0.5 s) = vo1
+* respuesta: vo(1 s) = vo2
+.end

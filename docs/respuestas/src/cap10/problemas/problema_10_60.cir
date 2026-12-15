@@ -1,0 +1,31 @@
+Problema 10.60 - equivalentes de Thevenin en dos pares de terminales (figura 10.109)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Copia 1: a circuito abierto; da a) Vth = v(a1) y b) Vth = v(c1) - v(a1).
+V11 x1 0 AC 20 0
+R11 x1 c1 10
+L11 c1 0 5
+C11 c1 a1 0.25
+I11 0 a1 AC 4 0
+R21 a1 0 4
+* Copias 2 y 3: fuentes independientes anuladas y 1 A de prueba; en la 2 entra por a, en la 3 entra por c y
+* sale por d (el nodo a).
+V12 x2 0 0
+R12 x2 c2 10
+L12 c2 0 5
+C12 c2 a2 0.25
+R22 a2 0 4
+Ip2 0 a2 AC 1
+V13 x3 0 0
+R13 x3 c3 10
+L13 c3 0 5
+C13 c3 a3 0.25
+R23 a3 0 4
+Ip3 a3 c3 AC 1
+* respuesta: a) Vth = v(a1)
+* respuesta: b) Vth = v(c1)-v(a1)
+* respuesta: a) Zth = v(a2)
+* respuesta: b) Zth = v(c3)-v(a3)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

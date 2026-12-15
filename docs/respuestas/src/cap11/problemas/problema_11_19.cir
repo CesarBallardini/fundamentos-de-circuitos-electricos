@@ -1,0 +1,18 @@
+Problema 11.19 - resistencia de carga optima (fasores de pico)
+* A w = 1 rad/s: j1 ohm es un inductor de 1 H y -j2 ohm un capacitor de 0.5 F.
+* Copia 1, con la fuente y sin carga: por el capacitor no circula corriente, VTh = v(b1).
+L1 a1 0 1
+R1 a1 b1 3
+I1 0 b1 AC 4 0
+R2 b1 0 6
+* Copia 2, sin la fuente (abierta) y 1 A en c2: ZTh = v(c2).
+L2 a2 0 1
+R3 a2 b2 3
+R4 b2 0 6
+C2 b2 c2 0.5
+I2 0 c2 AC 1 0
+* respuesta: ZTh = v(c2)
+* respuesta: R = mag(v(c2))
+* respuesta: Pmáx = 0.5*mag(v(b1)/(v(c2)+mag(v(c2))))^2*mag(v(c2))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

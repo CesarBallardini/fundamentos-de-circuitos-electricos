@@ -1,0 +1,19 @@
+Problema 9.67 - admitancias de entrada de dos redes a 1 krad/s
+* Dos copias independientes (sufijos a y b), cada una con su fuente de prueba de 1 A en su terminal;
+* v(ta) y v(tb) son las impedancias de entrada, y sus inversas las admitancias.
+Ia 0 ta DC 0 AC 1
+R1a ta xa 60
+L1a xa 0 20m
+R2a xa ya 60
+C1a ya 0 12.5u
+Ib 0 tb DC 0 AC 1
+C1b tb xb 20u
+R1b xb 0 30
+R2b xb 0 60
+R3b xb yb 40
+L1b yb 0 10m
+* respuesta: a) Yen = 1/v(ta)
+* respuesta: b) Yen = 1/v(tb)
+* omega = 1000 rad/s: f = omega/(2 pi) = 159.1549431 Hz
+.ac lin 1 159.15494309189535 159.15494309189535
+.end

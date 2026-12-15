@@ -1,0 +1,13 @@
+Problema 10.54 - el circuito del problema 10.7 por transformacion de fuentes (figura 10.56)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+V1 s 0 AC 120 -15
+R1 s m 40
+L1 m n 20
+I1 n 0 AC 6 30
+C1 n 0 {1/30}
+R2 n 0 50
+* respuesta: V = v(n)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

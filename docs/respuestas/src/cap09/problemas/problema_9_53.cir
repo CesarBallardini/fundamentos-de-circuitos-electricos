@@ -1,0 +1,14 @@
+Problema 9.53 - 60 V a -30 grados con una red de cinco impedancias
+* Se simula a omega = 1 rad/s: -j2 ohm es un capacitor de 0.5 F y j6 ohm un inductor de 6 H.
+* Io sale por el + de la fuente: Io = -i(vs).
+Vs a 0 DC 0 AC 60 -30
+R1 a b 2
+C1 b c 0.5
+L1 c d 6
+R2 b d 4
+R3 c 0 8
+R4 d 0 10
+* respuesta: Io = -i(vs)
+* omega = 1 rad/s: f = omega/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

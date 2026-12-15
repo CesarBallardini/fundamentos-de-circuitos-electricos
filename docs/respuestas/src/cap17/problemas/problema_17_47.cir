@@ -1,0 +1,9 @@
+Problema 17.47 - corriente cuadrada de 4 y -2 A sobre 2 kohm: potencia promedio
+* La fuente de pulsos vale 4 A durante 1 s y -2 A durante 1 s (flancos de 1 us); la potencia se promedia en el
+* segundo periodo.
+I1 0 a PULSE(-2 4 0 1u 1u 1 2)
+R1 a 0 2k
+.tran 1m 4
+.meas tran ptotal avg par('v(a)*v(a)/2000') from=2 to=4
+* respuesta: P total = ptotal
+.end

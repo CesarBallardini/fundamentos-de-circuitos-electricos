@@ -1,0 +1,20 @@
+Problema 14.40 - RLC en paralelo: el diseno con R = 2 kohm y los L y C calculados
+* Fuente de corriente de 1 A hacia el nodo o. En la resonancia la tension queda en fase con la corriente
+* y vale R; en w1 y w2, R/sqrt(2).
+I1 0 o dc 0 ac 1
+R1 o 0 2000.0
+L1 o 0 0.00016450123316991768
+C1 o 0 1.989436788648692e-08
+.meas ac f0 when vp(o)=0.0
+.meas ac f1 when vm(o)=1414.2135623730949 cross=1
+.meas ac f2 when vm(o)=1414.2135623730949 cross=2
+.meas ac w0 param='6.283185307179586*f0'
+.meas ac w1 param='6.283185307179586*f1'
+.meas ac w2 param='6.283185307179586*f2'
+.meas ac bw param='w2-w1'
+.meas ac q param='w0/bw'
+* respuesta: f0 = f0
+* respuesta: B = bw
+* respuesta: Q = q
+.ac lin 20001 71977.26979 103977.2698
+.end

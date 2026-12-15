@@ -1,0 +1,19 @@
+Problema 12.57 - estrella de 110 V con carga desbalanceada sin neutro
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* Las ramas van de a, b, c al neutro xn de la carga, sin conductor de neutro; VNn = v(xn).
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC 110 0
+Vb b 0 AC 110 -120
+Vc c 0 AC 110 120
+RA a mA 80
+LA mA xn 50
+RB b mB 20
+LB mB xn 30
+RC c mC 60
+CC mC xn {1/40}
+* respuesta: Ia = -i(va)
+* respuesta: Ib = -i(vb)
+* respuesta: Ic = -i(vc)
+* respuesta: VNn = v(xn)
+.ac lin 1 0.159154943 0.159154943
+.end

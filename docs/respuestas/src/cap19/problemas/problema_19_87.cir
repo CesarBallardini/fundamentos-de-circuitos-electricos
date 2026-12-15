@@ -1,0 +1,27 @@
+Problema 19.87 - parametros t a 1 rad/s
+* Analisis de ca a w = 1 rad/s: -j2 ohm es 0.5 F y j2 ohm es 2 H.
+* Con 1 V en el puerto 2: a = 1/V1 y c = I2/V1 con el puerto 1 abierto; b = 1/(-I1) y d = I2/(-I1) en corto.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros t, ensayo 1): puerto 1 abierto, puerto 2 1 V.
+R1Za n1a n3a 1
+C2Za n3a 0 0.5
+R3Za n3a n4a 1
+L4Za n3a n4a 2
+C5Za n4a 0 0.5
+R6Za n4a n2a 1
+Vp2a n2a 0 AC 1
+* Copia b (parametros t, ensayo 2): puerto 1 en corto, puerto 2 1 V.
+R1Zb n1b n3b 1
+C2Zb n3b 0 0.5
+R3Zb n3b n4b 1
+L4Zb n3b n4b 2
+C5Zb n4b 0 0.5
+R6Zb n4b n2b 1
+Vp1b n1b 0 AC 0
+Vp2b n2b 0 AC 1
+* respuesta: a = 1/v(n1a)
+* respuesta: b = 1/i(vp1b)
+* respuesta: c = (-i(vp2a))/v(n1a)
+* respuesta: d = (-i(vp2b))/i(vp1b)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

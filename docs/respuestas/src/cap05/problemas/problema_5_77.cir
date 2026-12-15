@@ -1,0 +1,23 @@
+Problema 5.77 - el problema 5.48 con un LM324
+* El circuito del problema 5.48 (figura 5.80: puente de 10 kohm y 30 kohm arriba y 40 kohm y 60 kohm abajo,
+* excitado con 5 mV, que alimenta por 20 kohm un amplificador de diferencia con 80 kohm) con un LM324. ngspice
+* no trae el macromodelo del LM324: se usa un modelo lineal con su ganancia tipica de hoja de datos, A = 10^5
+* (100 V/mV), y las resistencias del 741, Ri = 2 Mohm y Ro = 50 ohm; las cifras casi no dependen de Ri y Ro. El
+* desvio se mide respecto del amplificador ideal (copia i, solo en Python y Octave). El libro pide PSpice; aqui
+* se simula con ngspice (la pestana SPICE).
+* Modelo de ganancia finita: Ri entre las entradas y la fuente E = A*(v+ - v-) detras de Ro.
+V1 l 0 DC 5e-3
+R1 l t 1e4
+R2 t 0 3e4
+R3 l b 4e4
+R4 b 0 6e4
+R5 t n 2e4
+R6 n o 8e4
+R7 b p 2e4
+R8 p 0 8e4
+Ri1 p n 2e6
+E1 o_x 0 p n 1e5
+Ro1 o_x o 50.0
+* respuesta: vo = v(o)
+.op
+.end

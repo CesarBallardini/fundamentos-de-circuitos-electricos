@@ -1,0 +1,22 @@
+Ejemplo 7.4 - inductor de 2 H que se descarga al abrir el interruptor (figura 7.16)
+* Llave cerrada hasta t = 0, abierta desde t = 1 ns; Vm (0 V) mide i hacia abajo.
+V1 s 0 40
+R2 s k 2
+S1 k a k1 0 llave
+Vk1 k1 0 PWL(0 1 1n 0)
+R12 a 0 12
+R4 a b 4
+R16 b 0 16
+Vm b b2 0
+L1 b2 0 2
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 0.2m 5 0 1m
+.meas tran i0 find i(Vm) at=1u
+.meas tran x1 find i(Vm) at=0.1
+.meas tran x2 find i(Vm) at=0.5
+.meas tran xf find i(Vm) at=5
+.meas tran tau param='(0.5-0.1)/ln((x1-xf)/(x2-xf))'
+* respuesta: i(0) = i0
+* respuesta: τ = tau
+.end

@@ -1,0 +1,11 @@
+Ejemplo 11.2 - potencia promedio en Z = 30 - j70 ohm con 120 V de pico
+* A w = 1 rad/s la reactancia -j70 ohm es un capacitor de 1/70 F.
+V1 a 0 AC 120 0
+R1 a b 30
+C1 b 0 {1/70}
+* i(v1) entra a la fuente por su +: la corriente que entrega es -i(v1).
+* respuesta: |I| = mag(i(v1))
+* respuesta: ∠I = ph(-i(v1))*180/3.141592653589793
+* respuesta: P = 0.5*mag(i(v1))^2*30
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

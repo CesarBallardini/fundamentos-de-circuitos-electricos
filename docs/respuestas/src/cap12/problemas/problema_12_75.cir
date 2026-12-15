@@ -1,0 +1,10 @@
+Problema 12.75 - un cuerpo de 600 ohm en una bateria de 12 V y en un tomacorriente de 120 V
+* Con una resistencia sola, la corriente eficaz del tomacorriente es la de una fuente de cd de 120 V.
+V1 a 0 DC 12
+R1 a 0 600
+V2 b 0 DC 120
+R2 b 0 600
+* respuesta: a) I = -i(v1)
+* respuesta: b) I = -i(v2)
+.op
+.end

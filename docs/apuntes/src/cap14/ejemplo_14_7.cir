@@ -1,0 +1,27 @@
+Ejemplo 14.7 - RLC en serie de alta Q (figura 14.24)
+* Fuente de 20 V de pico. Vm (0 V) mide la corriente del lazo y H1 la copia en el nodo i (1 V por ampere).
+V1 in 0 dc 0 ac 20
+Vm in a 0
+R1 a b 2
+L1 b c 1m
+C1 c 0 0.4u
+H1 i 0 Vm 1
+* Barrido lineal alrededor de f0 = 7957.7 Hz: la resonancia es donde la corriente queda en fase con la fuente,
+* y la media potencia donde vale 10/sqrt(2) = 7.071 A. Las frecuencias medidas en Hz se pasan a rad/s.
+.meas ac f0 when vp(i)=0
+.meas ac f1 when vm(i)=7.0710678118654755 cross=1
+.meas ac f2 when vm(i)=7.0710678118654755 cross=2
+.meas ac imax max vm(i)
+.meas ac w0 param='6.283185307179586*f0'
+.meas ac w1 param='6.283185307179586*f1'
+.meas ac w2 param='6.283185307179586*f2'
+.meas ac bw param='w2-w1'
+.meas ac q param='w0/bw'
+* respuesta: ω0 = w0
+* respuesta: ω1 = w1
+* respuesta: ω2 = w2
+* respuesta: B = bw
+* respuesta: Q = q
+* respuesta: I en ω0 = imax
+.ac lin 20001 7000 9000
+.end

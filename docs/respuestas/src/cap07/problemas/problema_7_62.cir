@@ -1,0 +1,13 @@
+Problema 7.62 - u(t - 1) V con 3 ohm y u(t) V con 6 ohm alimentan el inductor de 2 H
+* Escalones como PWL de 1 ns; i(Vm) es i, hacia abajo por el inductor.
+V1 p 0 PWL(0 0 1 0 1.000000001 1)
+R3 p a 3
+Vm a a2 0
+L1 a2 0 2
+R6 a q 6
+V2 q 0 PWL(0 0 1n 1)
+.options method=gear
+.tran 1m 6 0 2m
+.meas tran i1 find i(Vm) at=1
+* respuesta: i(1) = i1
+.end

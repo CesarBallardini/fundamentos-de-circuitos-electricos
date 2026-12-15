@@ -1,0 +1,55 @@
+Problema 19.61 - parametros z, h y de transmision de una T puenteada
+* Nodos: 1 y 2 bornes +; 3 union de la T.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros z, ensayo 1): puerto 1 1 A, puerto 2 abierto.
+R1a n1a n3a 1
+R2a n3a n2a 1
+R3a n3a 0 1
+R4a n1a n2a 1
+Ip1a 0 n1a DC 1
+* Copia b (parametros z, ensayo 2): puerto 1 abierto, puerto 2 1 A.
+R1b n1b n3b 1
+R2b n3b n2b 1
+R3b n3b 0 1
+R4b n1b n2b 1
+Ip2b 0 n2b DC 1
+* Copia c (parametros h, ensayo 1): puerto 1 1 A, puerto 2 en corto.
+R1c n1c n3c 1
+R2c n3c n2c 1
+R3c n3c 0 1
+R4c n1c n2c 1
+Ip1c 0 n1c DC 1
+Vp2c n2c 0 DC 0
+* Copia d (parametros h, ensayo 2): puerto 1 abierto, puerto 2 1 V.
+R1d n1d n3d 1
+R2d n3d n2d 1
+R3d n3d 0 1
+R4d n1d n2d 1
+Vp2d n2d 0 DC 1
+* Copia e (parametros T, ensayo 1): puerto 1 1 V, puerto 2 abierto.
+R1e n1e n3e 1
+R2e n3e n2e 1
+R3e n3e 0 1
+R4e n1e n2e 1
+Vp1e n1e 0 DC 1
+* Copia f (parametros T, ensayo 2): puerto 1 1 V, puerto 2 en corto.
+R1f n1f n3f 1
+R2f n3f n2f 1
+R3f n3f 0 1
+R4f n1f n2f 1
+Vp1f n1f 0 DC 1
+Vp2f n2f 0 DC 0
+* respuesta: a) z11 = v(n1a)
+* respuesta: a) z12 = v(n1b)
+* respuesta: a) z21 = v(n2a)
+* respuesta: a) z22 = v(n2b)
+* respuesta: b) h11 = v(n1c)
+* respuesta: b) h12 = v(n1d)
+* respuesta: b) h21 = (-i(vp2c))
+* respuesta: b) h22 = (-i(vp2d))
+* respuesta: c) A = 1/v(n2e)
+* respuesta: c) B = 1/i(vp2f)
+* respuesta: c) C = (-i(vp1e))/v(n2e)
+* respuesta: c) D = (-i(vp1f))/i(vp2f)
+.op
+.end

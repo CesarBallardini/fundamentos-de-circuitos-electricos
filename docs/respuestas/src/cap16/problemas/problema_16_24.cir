@@ -1,0 +1,11 @@
+Problema 16.24 - capacitor de 10 mF cargado a 12 V sobre un inductor de 0.25 H
+* Despues de la conmutacion: C con IC=12 V y L sin corriente.
+C1 a 0 0.01 IC=12
+L1 a 0 0.25 IC=0
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 10u 0.1 0 10u uic
+.meas tran v1 find v(a) at=0.05
+.meas tran v2 find v(a) at=0.1
+* respuesta: v(0.05 s) = v1
+* respuesta: v(0.1 s) = v2
+.end

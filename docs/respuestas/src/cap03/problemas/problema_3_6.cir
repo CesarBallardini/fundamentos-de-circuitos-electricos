@@ -1,0 +1,13 @@
+Problema 3.6 - un supernodo con una fuente de 10 V (figura 3.55)
+V12 l 0 DC 12
+Ra l vo 4
+Rb vo 0 6
+V10 vo r DC 10
+Rc r 0 2
+* I1 baja por la fuente de 12 V: entra por su borne +.
+* respuesta: vo = v(vo)
+* respuesta: I1 = i(v12)
+* respuesta: I2 = v(vo)/6
+* respuesta: I3 = v(r)/2
+.op
+.end

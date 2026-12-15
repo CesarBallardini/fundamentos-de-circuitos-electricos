@@ -1,0 +1,31 @@
+Problema 4.3 - puente de cinco resistores iguales (figura 4.71)
+* a: + de la fuente; d: nodo de vo (io baja por el resistor d-0).
+* Copia _a: 1 V, 1 ohm.
+V1_a a_a 0 DC 1
+R1_a a_a d_a 1
+R2_a a_a b_a 1
+R3_a b_a 0 1
+R4_a b_a d_a 1
+R5_a d_a 0 1
+* Copia _b: 10 V, 1 ohm.
+V1_b a_b 0 DC 10
+R1_b a_b d_b 1
+R2_b a_b b_b 1
+R3_b b_b 0 1
+R4_b b_b d_b 1
+R5_b d_b 0 1
+* Copia _c: 10 V, 10 ohm.
+V1_c a_c 0 DC 10
+R1_c a_c d_c 10
+R2_c a_c b_c 10
+R3_c b_c 0 10
+R4_c b_c d_c 10
+R5_c d_c 0 10
+* respuesta: a) vo = v(d_a)
+* respuesta: a) io = v(d_a)/1
+* respuesta: b) vo = v(d_b)
+* respuesta: b) io = v(d_b)/1
+* respuesta: c) vo = v(d_c)
+* respuesta: c) io = v(d_c)/10
+.op
+.end

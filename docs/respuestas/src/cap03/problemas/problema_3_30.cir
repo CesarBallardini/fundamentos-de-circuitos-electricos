@@ -1,0 +1,17 @@
+Problema 3.30 - dos fuentes controladas y cruces sin conexion (figura 3.79)
+* Vm (0 V) mide Io, que sube por el conductor vertical hacia el resistor de 40 ohm.
+Va s 0 DC 100
+Ra s n1 10
+Rb n1 d 20
+* E1 = 4 vo
+E1 d 0 vo 0 4
+Vm 0 y DC 0
+Rc y p 40
+Vb 0 p DC 120
+* F1 = 2 Io entra al nodo vo
+F1 0 vo Vm 2
+Rd vo 0 80
+* respuesta: vo = v(vo)
+* respuesta: Io = i(vm)
+.op
+.end

@@ -1,0 +1,8 @@
+Problema 11.11 - corriente de 2 mA de pico en 10 kohm || 200 nF a 377 rad/s
+* 2 sen(377t + 22) mA = 2 cos(377t - 68) mA.
+I1 0 a AC 2m -68
+R1 a 0 10k
+C1 a 0 200n
+* respuesta: P = 0.5*mag(v(a))^2/10e3
+.ac lin 1 60.001413545644546 60.001413545644546
+.end

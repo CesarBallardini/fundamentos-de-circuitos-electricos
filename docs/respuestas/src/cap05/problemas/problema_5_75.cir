@@ -1,0 +1,19 @@
+Problema 5.75 - el inversor del ejemplo 5.1 con un LM324
+* El inversor del ejemplo 5.1 (2 V por 10 kohm a la entrada inversora n, 20 kohm de n a la salida o, la no
+* inversora a tierra) con un LM324 en lugar del 741. ngspice no trae el macromodelo del LM324: se usa un modelo
+* lineal con su ganancia tipica de hoja de datos, A = 10^5 (100 V/mV), y las resistencias del 741, Ri = 2 Mohm y
+* Ro = 50 ohm; las cifras casi no dependen de Ri y Ro. i es la corriente del 20 kohm, de n hacia la salida, y el
+* desvio se mide respecto de la ganancia ideal -2. El libro pide PSpice; aqui se simula con ngspice (la pestana
+* SPICE).
+* Modelo de ganancia finita: Ri entre las entradas y la fuente E = A*(v+ - v-) detras de Ro.
+V1 s 0 DC 2.0
+R1 s n 1e4
+R2 n o 2e4
+Ri1 0 n 2e6
+E1 o_x 0 0 n 1e5
+Ro1 o_x o 50.0
+* respuesta: vo/vs = v(o)/v(s)
+* respuesta: vo = v(o)
+* respuesta: i = (v(n)-v(o))/2e4
+.op
+.end

@@ -1,0 +1,26 @@
+Problema 7.42 - 12 V y 2 ohm con una llave hacia 4 ohm || 3 F (copias a y b)
+* a) La llave se cierra en t = 1 ns: carga desde 0. b) La llave se abre en t = 1 ns: descarga desde 8 V.
+V1 s 0 12
+R2a s pa 2
+Sa pa a ka 0 llave
+Vka ka 0 PWL(0 0 1n 1)
+R4a a 0 4
+C1 a 0 3
+R2b s pb 2
+Sb pb b kb 0 llave
+Vkb kb 0 PWL(0 1 1n 0)
+R4b b 0 4
+C2 b 0 3
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 10m 240 0 50m
+.meas tran x1a find v(a) at=2
+.meas tran x2a find v(a) at=8
+.meas tran xfa find v(a) at=240
+.meas tran taua param='(8-2)/ln((x1a-xfa)/(x2a-xfa))'
+.meas tran x1b find v(b) at=6
+.meas tran x2b find v(b) at=24
+.meas tran taub param='(24-6)/ln(x1b/x2b)'
+* respuesta: a) τ = taua
+* respuesta: b) τ = taub
+.end

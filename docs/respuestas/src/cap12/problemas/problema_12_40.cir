@@ -1,0 +1,25 @@
+Problema 12.40 - estrella de 100 V, lineas de 1 + j0.5 ohm y delta de 21 + j24 ohm
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* xa, xb, xc: vertices de la delta; VmAB... miden sus corrientes de fase.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC 100 0
+Vb b 0 AC 100 -120
+Vc c 0 AC 100 120
+RLa a mLa 1
+LLa mLa xa 0.5
+RLb b mLb 1
+LLb mLb xb 0.5
+RLc c mLc 1
+LLc mLc xc 0.5
+VmAB xa pAB 0
+RAB pAB mAB 21
+LAB mAB xb 24
+VmBC xb pBC 0
+RBC pBC mBC 21
+LBC mBC xc 24
+VmCA xc pCA 0
+RCA pCA mCA 21
+LCA mCA xa 24
+* respuesta: P = 21*(mag(i(vmab))^2 + mag(i(vmbc))^2 + mag(i(vmca))^2)
+.ac lin 1 0.159154943 0.159154943
+.end

@@ -1,0 +1,13 @@
+Ejemplo 6.9 - inductor de 5 H con v = 30 t^2 V, sin corriente inicial
+* Fuente de tension de comportamiento (B); la fuente de 0 V mide la corriente del inductor, de a hacia 0.
+B1 a 0 V=30*time*time
+Vi a b 0
+L1 b 0 5 ic=0
+.tran 1m 5 uic
+.meas tran i5 find i(vi) at=5
+.meas tran w5 find par('0.5*5*i(vi)*i(vi)') at=5
+.meas tran wp integ par('v(a)*i(vi)') from=0 to=5
+* respuesta: i(5 s) = i5
+* respuesta: w(5 s) = w5
+* respuesta: w por la potencia = wp
+.end

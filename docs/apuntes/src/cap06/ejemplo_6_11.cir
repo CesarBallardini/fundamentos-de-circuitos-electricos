@@ -1,0 +1,13 @@
+Ejemplo 6.11 - inductancia equivalente de la figura 6.31
+* Una corriente en rampa de 1 A/s entra por a: la tension entre a y b, en volts, es Leq en henrys (v = Leq di/dt).
+I1 0 a PWL(0 0 1 1)
+L4 a x 4
+L7 x y 7
+L20 x p 20
+L12 p q 12
+L10 q y 10
+L8 y 0 8
+.tran 10m 1 uic
+.meas tran leq find v(a) at=0.5
+* respuesta: Leq = leq
+.end

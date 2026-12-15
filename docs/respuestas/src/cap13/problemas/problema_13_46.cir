@@ -1,0 +1,31 @@
+Problema 13.46 - fuentes en los dos lados de un transformador 1:2
+* Transformador ideal 1:n: d1/u1 bornes con y sin punto del primario, d2/u2 los del secundario.
+* E impone V(d2,u2) = n V(d1,u1); la fuente de 0 V mide la corriente que sale por d2, y F hace que por d1
+* entre n veces esa corriente.
+.subckt ideal d1 u1 d2 u2 n=1
+E1 x u2 d1 u1 {n}
+Vm x d2 DC 0
+F1 d1 u1 Vm {n}
+.ends ideal
+* A w = 1 rad/s: j16 -> 16 H, -j8 -> 0.125 F. Copias: a) punto del primario abajo (X 0 q r 0);
+* b) arriba (X q 0 r 0). I2 es la corriente de la fuente de 10/30 V, de su + a su - por dentro.
+VSa sa 0 DC 0 AC 16 60
+L1a sa pa 16
+R10a pa qa 10
+Xa 0 qa ra 0 ideal n=2
+R12a ra ta 12
+C1a ta ua 0.125
+V2a ua 0 DC 0 AC 10 30
+VSb sb 0 DC 0 AC 16 60
+L1b sb pb 16
+R10b pb qb 10
+Xb qb 0 rb 0 ideal n=2
+R12b rb tb 12
+C1b tb ub 0.125
+V2b ub 0 DC 0 AC 10 30
+* respuesta: a) I1 = i(l1a)
+* respuesta: a) I2 = i(v2a)
+* respuesta: b) I1 = i(l1b)
+* respuesta: b) I2 = i(v2b)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

@@ -1,0 +1,13 @@
+Problema 6.50 - dos ramas serie de inductores en paralelo
+* Una corriente en rampa de 1 A/ms entra por el terminal: la tension, en volts, es Leq en milihenrys
+* (v = Leq di/dt).
+I1 0 t1 PWL(0 0 1m 1)
+La t1 x 16m
+Lb x 0 14m
+Lc t1 y 24m
+Ld y 0 36m
+.tran 10u 1m uic
+.meas tran v1 find v(t1) at=0.5m
+.meas tran l1 param='v1*1e-3'
+* respuesta: Leq = l1
+.end

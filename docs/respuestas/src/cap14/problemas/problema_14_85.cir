@@ -1,0 +1,12 @@
+Problema 14.85 - fuente de corriente en a; 200 ohm a tierra, 10 nF hasta b; 30 mH y 100 ohm de b a tierra
+* Con Is = 1 A, v(b) es H (en ohm); H(inf) = 200 || 100 ohm y el corte esta donde |H| = H(inf)/sqrt(2).
+I1 0 a dc 0 ac 1
+R1 a 0 200
+C1 a b 10n
+L1 b 0 30m
+R2 b 0 100
+.meas ac fc when vm(b)=47.14045207910317
+.meas ac wc param='6.283185307179586*fc'
+* respuesta: ωc (−3 dB) = wc
+.ac lin 20001 20k 100k
+.end

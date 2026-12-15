@@ -1,0 +1,44 @@
+Problema 4.17 - superposicion: tension del resistor de 10 ohm
+* vx = v(b) - v(c), la tension del 10 ohm.
+* Copia _t: todas las fuentes encendidas.
+V1_t a_t 0 DC 90
+R1_t a_t b_t 30
+R2_t b_t 0 60
+R3_t b_t c_t 10
+I1_t 0 c_t DC 6
+R4_t c_t 0 30
+R5_t c_t e_t 20
+V2_t e_t 0 DC 40
+* Copia _1: solo la fuente de 90 V.
+V1_1 a_1 0 DC 90
+R1_1 a_1 b_1 30
+R2_1 b_1 0 60
+R3_1 b_1 c_1 10
+I1_1 0 c_1 DC 0
+R4_1 c_1 0 30
+R5_1 c_1 e_1 20
+V2_1 e_1 0 DC 0
+* Copia _2: solo la fuente de 6 A.
+V1_2 a_2 0 DC 0
+R1_2 a_2 b_2 30
+R2_2 b_2 0 60
+R3_2 b_2 c_2 10
+I1_2 0 c_2 DC 6
+R4_2 c_2 0 30
+R5_2 c_2 e_2 20
+V2_2 e_2 0 DC 0
+* Copia _3: solo la fuente de 40 V.
+V1_3 a_3 0 DC 0
+R1_3 a_3 b_3 30
+R2_3 b_3 0 60
+R3_3 b_3 c_3 10
+I1_3 0 c_3 DC 0
+R4_3 c_3 0 30
+R5_3 c_3 e_3 20
+V2_3 e_3 0 DC 40
+* respuesta: vx = (v(b_t)-v(c_t))
+* respuesta: vx por 90 V = (v(b_1)-v(c_1))
+* respuesta: vx por 6 A = (v(b_2)-v(c_2))
+* respuesta: vx por 40 V = (v(b_3)-v(c_3))
+.op
+.end

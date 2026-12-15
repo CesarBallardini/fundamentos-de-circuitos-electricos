@@ -1,0 +1,15 @@
+Problema 16.21 - filtro en pi con un escalon de corriente de 10 A
+* I1 es el escalon (cd con uic); el resistor de 1 ohm en serie con la fuente no cambia vo.
+I1 0 x 10
+R1 x a 1
+C1 a 0 0.5 IC=0
+L1 a b 1 IC=0
+R2 b 0 2
+C2 b 0 1 IC=0
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 5 0 1m uic
+.meas tran vo1 find v(b) at=1
+.meas tran vo2 find v(b) at=5
+* respuesta: vo(1 s) = vo1
+* respuesta: vo(5 s) = vo2
+.end

@@ -1,0 +1,24 @@
+Problema 12.13 - estrella de 110 V, lineas de 2 ohm y delta de 9 - j6 ohm
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* xa, xb, xc: vertices de la delta; VmAB... miden sus corrientes de fase.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC 110 0
+Vb b 0 AC 110 -120
+Vc c 0 AC 110 120
+RLa a xa 2
+RLb b xb 2
+RLc c xc 2
+VmAB xa pAB 0
+RAB pAB mAB 9
+CAB mAB xb {1/6}
+VmBC xb pBC 0
+RBC pBC mBC 9
+CBC mBC xc {1/6}
+VmCA xc pCA 0
+RCA pCA mCA 9
+CCA mCA xa {1/6}
+* respuesta: IL = mag(i(va))
+* respuesta: Ia = -i(va)
+* respuesta: P = 9*(mag(i(vmab))^2 + mag(i(vmbc))^2 + mag(i(vmca))^2)
+.ac lin 1 0.159154943 0.159154943
+.end

@@ -1,0 +1,11 @@
+Ejemplo 9.14 - desfasador RL de dos etapas a 2 kHz (figura 9.35)
+* Con Vi = 1 (fasor 1 0), el fasor v(o) es Vo/Vi.
+Vi i 0 DC 0 AC 1
+R1 i a 150
+L1 a 0 10m
+R2 a o 100
+L2 o 0 5m
+* respuesta: Vo/Vi = v(o)
+* respuesta: adelanto = 180/pi*ph(v(o))
+.ac lin 1 2000 2000
+.end

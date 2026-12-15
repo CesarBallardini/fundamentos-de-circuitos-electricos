@@ -1,0 +1,15 @@
+Problema 5.27 - divisor, seguidor y divisor
+* Figura 5.65: 5 V con 16 ohm en serie sobre 24 ohm; la tension de 24 ohm (nodo p, 3 V) va a un seguidor, cuya
+* salida o alimenta 8 ohm y 12 ohm en serie; vo es la tension de 12 ohm (nodo x). El seguidor no carga el primer
+* divisor y el segundo da vo = 3*12/(8 + 12).
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 s 0 DC 5.0
+R1 s p 16.0
+R2 p 0 24.0
+E1 o 0 p o 1e6
+R3 o x 8.0
+R4 x 0 12.0
+* respuesta: vo = v(x)
+.op
+.end

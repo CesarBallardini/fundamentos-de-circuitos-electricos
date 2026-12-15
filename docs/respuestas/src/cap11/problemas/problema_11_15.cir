@@ -1,0 +1,19 @@
+Problema 11.15 - Thevenin con una fuente controlada 2Vo (fasores de pico)
+* A w = 1 rad/s: j1 ohm es un inductor de 1 H y -j1 ohm un capacitor de 1 F.
+* G1 lleva 2*v(b) de tierra hacia c (inyecta en c).
+V1 a1 0 AC 12 0
+R1 a1 b1 1
+L1 b1 0 1
+C1 b1 c1 1
+G1 0 c1 b1 0 2
+* Copia 2, la fuente en cortocircuito y 1 A en c2.
+R2 0 b2 1
+L2 b2 0 1
+C2 b2 c2 1
+G2 0 c2 b2 0 2
+I2 0 c2 AC 1 0
+* respuesta: ZTh = v(c2)
+* respuesta: ZL = conj(v(c2))
+* respuesta: Pmáx = mag(v(c1))^2/(8*real(v(c2)))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

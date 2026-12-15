@@ -1,0 +1,25 @@
+Problema 19.27 - parametros y con las fuentes -0.1*V2 y 20*I1
+* Nodos: 1 y 2 bornes +; Vx mide I1 (de 1 a 3); 4 entre los 4 ohm y E1 (V4 = -0.1*V2).
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros y, ensayo 1): puerto 1 1 V, puerto 2 en corto.
+Vxa n1a n3a 0
+R1a n3a n4a 4
+E1a n4a 0 n2a 0 -0.1
+F1a n2a 0 Vxa 20
+R2a n2a 0 10
+Vp1a n1a 0 DC 1
+Vp2a n2a 0 DC 0
+* Copia b (parametros y, ensayo 2): puerto 1 en corto, puerto 2 1 V.
+Vxb n1b n3b 0
+R1b n3b n4b 4
+E1b n4b 0 n2b 0 -0.1
+F1b n2b 0 Vxb 20
+R2b n2b 0 10
+Vp1b n1b 0 DC 0
+Vp2b n2b 0 DC 1
+* respuesta: y11 = (-i(vp1a))
+* respuesta: y12 = (-i(vp1b))
+* respuesta: y21 = (-i(vp2a))
+* respuesta: y22 = (-i(vp2b))
+.op
+.end

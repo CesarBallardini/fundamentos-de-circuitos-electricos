@@ -1,0 +1,24 @@
+Problema 14.55 - RLC en serie: R = 10 ohm, L = 25 mH, C = 0.4 uF
+* Vm (0 V) mide la corriente y H1 la copia en el nodo i (1 V por ampere). En la resonancia la corriente
+* queda en fase con la fuente y vale 1/R; en w1 y w2, 1/sqrt(2) de ese valor.
+V1 in 0 dc 0 ac 1
+Vm in a 0
+R1 a b 10.0
+L1 b c 0.025
+C1 c 0 4e-07
+H1 i 0 Vm 1
+.meas ac f0 when vp(i)=0.0
+.meas ac f1 when vm(i)=0.07071067811865475 cross=1
+.meas ac f2 when vm(i)=0.07071067811865475 cross=2
+.meas ac w0 param='6.283185307179586*f0'
+.meas ac w1 param='6.283185307179586*f1'
+.meas ac w2 param='6.283185307179586*f2'
+.meas ac bw param='w2-w1'
+.meas ac q param='w0/bw'
+* respuesta: ω1 = w1
+* respuesta: ω2 = w2
+* respuesta: f1 = f1
+* respuesta: f2 = f2
+* respuesta: Q = q
+.ac lin 20001 1336.901522 1846.19734
+.end

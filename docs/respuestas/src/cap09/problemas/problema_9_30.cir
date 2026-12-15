@@ -1,0 +1,12 @@
+Problema 9.30 - 100 cos(60t + 20) V sobre 40 kohm || 50 uF
+* Cada rama lleva una fuente de 0 V en serie que mide su corriente, de a hacia la rama.
+Vs a 0 DC 0 AC 100 20
+Vr a r 0
+R1 r 0 40k
+Vc a c 0
+C1 c 0 50u
+* respuesta: IR = i(vr)
+* respuesta: IC = i(vc)
+* omega = 60 rad/s: f = omega/(2 pi) = 9.549296586 Hz
+.ac lin 1 9.549296585513721 9.549296585513721
+.end

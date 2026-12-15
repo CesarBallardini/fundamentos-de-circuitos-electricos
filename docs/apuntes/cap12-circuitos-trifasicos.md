@@ -173,6 +173,20 @@ En la práctica predominan las fuentes en estrella (un generador o el secundario
 
 - Ejemplo 12.1 (p. 508): las fases 10°, −230° (= 130°) y −110° muestran que $\mathbf{V}_{an}$ adelanta 120° a $\mathbf{V}_{cn}$ y ésta 120° a $\mathbf{V}_{bn}$: la secuencia es acb.
 
+??? example "Código del ejemplo 12.1"
+
+    === "Python"
+
+        ```python title="ejemplo_12_1.py"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_12_1.m"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_1.m"
+        ```
+
 *Libro: sección 12.2, ecuaciones (12.1)–(12.8), figuras 12.4–12.8, ejemplo 12.1, pp. 505–508.*
 
 ## 12.3 Conexión estrella-estrella balanceada
@@ -346,6 +360,26 @@ La línea de este ejemplo es exageradamente mala (su resistencia es la mitad de 
 **Verificación.**
 En ngspice, con las tres fuentes de 110 V a 0°, −120° y 120°, y las impedancias realizadas a $\omega = 1\,\text{rad/s}$ ($f = 1/2\pi$ Hz, 8 H para $j8$ y 0.5 F para $-j2$), la corriente de cada fuente es 6.809 A a −21.80°, −141.80° y 98.20°, y la tensión del nodo común de la carga respecto del neutro de la fuente es nula (del orden de $10^{-14}$ V) aunque no haya conductor que los una.
 El balance de potencia de este mismo circuito es el ejemplo 12.6 del libro (sección 12.7).
+
+??? example "Código del ejemplo 12.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_12_2.py"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_12_2.m"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_2.m"
+        ```
 
 !!! warning "Errata del libro"
     Problema de práctica 12.2, p. 512, dice que la tercera corriente de línea es $3.75\angle{-111.34^\circ}$ A; debe decir $3.75\angle +111.34^\circ$ A, porque en secuencia positiva $\mathbf{I}_c = \mathbf{I}_a\angle 120^\circ$ con $\mathbf{I}_a = 3.75\angle{-8.66^\circ}$ A; con −111.34° las tres corrientes no sumarían cero.
@@ -546,6 +580,26 @@ Con $\mathbf{Z}_\Delta/3 = 2.981\angle 26.57^\circ\,\Omega$, $\mathbf{I}_a = 100
 La potencia de las tres ramas de la delta, $3|\mathbf{I}_{AB}|^2\mathbf{Z}_\Delta = 3(19.365)^2(8 + j4) = 9000 + j4500\,\text{VA}$, es igual a la que entrega la fuente según el equivalente por fase, $3\mathbf{V}_{an}\mathbf{I}_a^* = 3(100\angle 10^\circ)(33.54\angle 16.57^\circ) = 9000 + j4500\,\text{VA}$.
 En ngspice ($\omega = 1$, 4 H para $j4$), la corriente de la rama $AB$ es 19.365 A a 13.43° y la de la fuente de la fase $a$ es 33.54 A a −16.57°.
 
+??? example "Código del ejemplo 12.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_12_3.py"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_12_3.m"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_3.m"
+        ```
+
 *Libro: sección 12.4, ecuaciones (12.19)–(12.28), figuras 12.14–12.16, ejemplo 12.3, pp. 512–514.*
 
 ## 12.5 Conexión delta-delta balanceada
@@ -615,6 +669,26 @@ Si hay impedancias de línea, lo práctico es convertir la fuente y la carga en 
   El libro no dibuja el circuito; el esquema es propio.
 
   ![Esquema propio del ejemplo 12.4: una fuente en delta dibujada en escalera, con Vab = 330∠0° V entre a y b (+ en a), Vbc = 330∠−120° V entre b y c (+ en b) y Vca = 330∠120° V por la izquierda entre c y a (+ en c); las líneas a, b y c, con Ia, Ib e Ic hacia la derecha, llegan a los vértices A, B y C de una delta de tres ramas iguales de 20 Ω en serie con un capacitor de −j15 Ω: AB baja de A a B con IAB, BC baja de B a C con IBC y CA sube por la derecha de C a A con ICA.](img/cap12/esquema-ejemplo-12-4.png)
+
+??? example "Código del ejemplo 12.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_12_4.py"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_12_4.m"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_4.m"
+        ```
 
 *Libro: sección 12.5, ecuaciones (12.29)–(12.33), figura 12.17, ejemplo 12.4, pp. 514–516.*
 
@@ -724,6 +798,26 @@ El libro recomienda no memorizar la tabla: cada fila sale de la LTK y la LCK en 
   El libro no dibuja el circuito; el esquema es propio.
 
   ![Esquema propio del ejemplo 12.5: una fuente en delta dibujada en escalera, con Vab = 210∠0° V entre a y b (+ en a), Vbc = 210∠−120° V entre b y c (+ en b) y Vca = 210∠120° V por la izquierda entre c y a (+ en c); las líneas a, b y c, con Ia, Ib e Ic hacia la derecha, llegan a los terminales A, B y C de una estrella balanceada: cada fase es un resistor de 40 Ω en serie con una bobina de j25 Ω que termina en el neutro común N.](img/cap12/esquema-ejemplo-12-5.png)
+
+??? example "Código del ejemplo 12.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_12_5.py"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_12_5.m"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_5.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 12.5, p. 519, dice $\mathbf{I}_a = 121.2\angle{-30^\circ}/47.12\angle 32^\circ$ e $\mathbf{I}_b = 2.57\angle{-178^\circ}$ A; debe decir $47.17\angle 32^\circ$, el módulo de $40 + j25$ que el mismo ejemplo calcula antes, e $\mathbf{I}_b = 2.57\angle 178^\circ$ A, porque $\mathbf{I}_a\angle{-120^\circ} = 2.57\angle{-182^\circ}$; la respuesta del problema de práctica 12.5 tiene el mismo error de signo ($-173.66^\circ$ por $173.66^\circ$).
@@ -885,10 +979,60 @@ El monofásico usa un 33 % más de conductor; dicho al revés, el trifásico usa
   El circuito es el de la figura 12.13:
 
   ![Figura 12.13, el circuito del ejemplo 12.6: fuente en estrella con 110∠0° V en la fase a, 110∠−120° V en la b y 110∠−240° V en la c; cada terminal pasa por una impedancia de línea de 5 − j2 Ω hasta A, B y C, y cada uno de éstos llega por una impedancia de carga de 10 + j8 Ω a un nodo común; no hay conductor de neutro.](img/cap12/fig-12-13.png)
+
+??? example "Código del ejemplo 12.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_12_6.py"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_12_6.m"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_6.m"
+        ```
+
 - Ejemplo 12.7 (p. 523): un motor que toma 5.6 kW con 220 V y 18.2 A de línea tiene $S = \sqrt3(220)(18.2) = 6935.1\,\text{VA}$ y $\text{fp} = 5600/6935.1 = 0.8075$.
+
+??? example "Código del ejemplo 12.7"
+
+    === "Python"
+
+        ```python title="ejemplo_12_7.py"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_12_7.m"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_7.m"
+        ```
+
 - Ejemplo 12.8 (pp. 523–525): dos cargas en una línea de 240 kV, 60 Hz (30 kW con fp 0.6 y 45 kvar con fp 0.8, ambos atrasados) suman $\mathbf{S} = 90 + j85\,\text{kVA} = 123.8\angle 43.36^\circ\,\text{kVA}$, con fp 0.727; la corriente de línea es apenas $123.8\,\text{k}/(\sqrt3 \cdot 240\,\text{k}) = 297.8\,\text{mA}$ (cargas muy pequeñas para esa tensión), $\mathbf{I}_a = 297.8\angle{-43.36^\circ}$ mA con $\mathbf{V}_{an}$ de referencia; para llevar el fp a 0.9 hacen falta $Q_C = 90(\tan 43.36^\circ - \tan 25.84^\circ) = 41.41\,\text{kvar}$, 13.80 kvar por capacitor, y como en la delta cada capacitor está a 240 kV, $C = 13\,800/(2\pi \cdot 60 \cdot 240\,000^2) = 635.7\,\text{pF}$ (635.5 pF en el libro, por redondear $Q_C$).
 
   ![Figura 12.22 del ejemplo 12.8, en dos partes. a) Tres conductores horizontales de los que se derivan, con puntos de conexión, dos cajas de carga balanceada (el libro rotula «Carga balanceada 1» las dos; la de la derecha es la carga 2). b) Las dos cargas reunidas en una caja «Carga combinada», y a la derecha tres capacitores C en delta: uno entre el conductor superior y el del medio, otro entre el del medio y el inferior, y el tercero entre el superior y el inferior.](img/cap12/fig-12-22.png)
+
+??? example "Código del ejemplo 12.8"
+
+    === "Python"
+
+        ```python title="ejemplo_12_8.py"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_12_8.m"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_8.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 12.6, p. 522, dice «−2 087 Ω» y $\mathbf{S}_L = (1\,392 = j1\,113)$ VA; debe decir −2 087 W y $(1\,392 + j1\,113)$ VA, porque es una potencia activa y un número complejo cuya parte imaginaria es la reactiva de 1 113 var.
@@ -1026,6 +1170,26 @@ La potencia de un sistema desbalanceado es la suma de las potencias de las tres 
 
   ![Figura 12.23, la carga del ejemplo 12.9: cuatro terminales a la izquierda, por los que entran Ia, In, Ib e Ic; la impedancia ZA baja del terminal A al neutro N, ZB va de N al terminal B y ZC de N al terminal C; el conductor de neutro, con In, llega a N; las flechas VAN, VBN y VCN marcan las tensiones de fase de la carga; las fuentes no se dibujan.](img/cap12/fig-12-23.png)
 
+??? example "Código del ejemplo 12.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_12_9.py"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_12_9.m"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_9.m"
+        ```
+
 ### Ejemplo 12.10 del libro: una estrella de tres conductores con L, R y C
 
 La estrella de la figura 12.25 tiene $j5\,\Omega$ en la fase $A$, $10\,\Omega$ en la $B$ y $-j10\,\Omega$ en la $C$, sin neutro, alimentada con 120 V eficaces en secuencia abc (pp. 527–528).
@@ -1078,6 +1242,26 @@ Además, la fuente de la fase $b$ **absorbe** 790.6 W: en un sistema desbalancea
 **Verificación.**
 En ngspice ($\omega = 1$, 5 H y 0.1 F), las corrientes de las tres fuentes son 56.78 A, 25.46 A y 42.76 A con los ángulos de arriba, y el nodo neutro de la carga queda a 308.24 V con −67.09°.
 El libro, que redondea las corrientes, da $j16\,120$, $-j18\,276$ y $6480 - j2156$ VA.
+
+??? example "Código del ejemplo 12.10"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_10.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_12_10.py"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_12_10.m"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_10.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 12.10, p. 528, dice $\mathbf{S}_c = -\mathbf{V}_{bn}\mathbf{I}_c^*$; debe decir $\mathbf{S}_c = -\mathbf{V}_{cn}\mathbf{I}_c^*$, porque es la potencia de la fuente de la fase $c$; el valor que usa, $120\angle 120^\circ$, es el de $\mathbf{V}_{cn}$, y el resultado es correcto.
@@ -1265,6 +1449,26 @@ La corriente de una fuente de ngspice se mide entrando por su borne positivo, y 
 La salida es $1.8964 - j1.3882$ A, $145.95 + j87.04$ V y $0.5475 - j1.2416$ A, es decir $\mathbf{I}_{aA} = 2.350\angle{-36.20^\circ}$ A, $\mathbf{V}_{AB} = 169.94\angle 30.81^\circ$ V e $\mathbf{I}_{AC} = 1.357\angle{-66.20^\circ}$ A, los valores del listado del libro.
 A mano, por fase: $\mathbf{Z}_\Delta = 100 + j75.40\,\Omega$, $\mathbf{Z}_\Delta/3 + 1 = 34.33 + j25.13\,\Omega$, e $\mathbf{I}_a = 100/(34.33 + j25.13) = 2.350\angle{-36.20^\circ}$ A; la tensión de fase de la carga, $\mathbf{I}_a\mathbf{Z}_\Delta/3$, multiplicada por $\sqrt3\angle 30^\circ$ da $\mathbf{V}_{AB}$.
 
+??? example "Código del ejemplo 12.11"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_11.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_12_11.py"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_12_11.m"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_11.m"
+        ```
+
 ### Ejemplo 12.12 del libro: un Δ-Δ desbalanceado y la corriente dentro de la fuente
 
 La figura 12.30 del libro es una fuente en delta ($\mathbf{V}_{ab} = 208\angle 10^\circ$, $\mathbf{V}_{bc} = 208\angle{-110^\circ}$, $\mathbf{V}_{ca} = 208\angle 130^\circ$ V) con líneas de $2 + j5\,\Omega$ y una delta desbalanceada de $50\,\Omega$ ($AB$), $j30\,\Omega$ ($BC$) y $-j40\,\Omega$ ($CA$); se piden la corriente de la fuente $\mathbf{I}_{ab}$, la de línea $\mathbf{I}_{bB}$ y la de fase $\mathbf{I}_{BC}$.
@@ -1275,6 +1479,26 @@ La figura 12.30 del libro es una fuente en delta ($\mathbf{V}_{ab} = 208\angle 1
 - Las corrientes de línea y de carga no dependen de cómo se reparta la corriente dentro de la fuente, pero $\mathbf{I}_{ab}$ sí: con fuentes ideales cualquier corriente que circule por el lazo de la delta cumple la LTK, porque las tres tensiones suman cero.
   Lo que la fija es suponer que las tres fuentes tienen la misma impedancia interna; entonces la LTK en el lazo exige $\mathbf{I}_{ab} + \mathbf{I}_{bc} + \mathbf{I}_{ca} = 0$, y con la LCK en $a$ y $b$ resulta $\mathbf{I}_{ab} = (\mathbf{I}_{bB} - \mathbf{I}_{aA})/3$.
   Con las corrientes de línea de este circuito eso da $5.959\angle{-177.18^\circ}$ A, el valor de la simulación (el libro obtiene 5.958 A con 0.01 Ω en cada fuente); con 1 Ω en cada fuente, que ya no es despreciable frente a las líneas, ngspice da 5.912 A.
+
+??? example "Código del ejemplo 12.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_12_12.py"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_12_12.m"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_12.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 12.12, p. 532, dice $I_{ab} = 5.595\angle{-177.2^\circ}$ A; debe decir $5.959\angle{-177.2^\circ}$ A, porque es el valor de la salida de PSpice impresa arriba (IM = 5.959) y el que confirma la comprobación por mallas de la p. 534 (5.958 A); además, en la p. 533 el texto anuncia $I_{bB}$ cuando calcula $I_{ab}$.
@@ -1405,8 +1629,63 @@ Con corriente por el neutro, en cambio, dos wattímetros no alcanzan (el ejemplo
 
   ![Figura 12.36 del ejemplo 12.13: la carga del ejemplo 12.9 (15 Ω de A a N; 10 Ω en serie con j5 Ω de N a B; 6 Ω en serie con −j8 Ω de N a C) alimentada por cuatro terminales con Ia, In, Ib e Ic; el wattímetro W1 está en la línea a, W2 en la b y W3 en la c, y las bobinas de tensión de los tres van al conductor de neutro, de modo que miden VAN, VBN y VCN.](img/cap12/fig-12-36.png)
 
+??? example "Código del ejemplo 12.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_12_13.py"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_12_13.m"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_13.m"
+        ```
+
 - Ejemplo 12.14 (pp. 538–539): con lecturas de 1560 W y 2100 W en una delta con 220 V de línea, $P_T = 3660$ W (1220 W por fase), $Q_T = \sqrt3(540) = 935.3$ var (311.8 var por fase), $\theta = \tan^{-1}(935.3/3660) = 14.34^\circ$, fp 0.969 atrasado, $I_p = 1220/(220 \cdot 0.969) = 5.724$ A y $\mathbf{Z}_p = 38.44\angle 14.34^\circ\,\Omega$.
+
+??? example "Código del ejemplo 12.14"
+
+    === "Python"
+
+        ```python title="ejemplo_12_14.py"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_12_14.m"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_14.m"
+        ```
+
 - Ejemplo 12.15 (p. 540): una estrella de $8 + j6 = 10\angle 36.87^\circ\,\Omega$ con los dos wattímetros de la figura 12.35 y 208 V de línea toma $I_L = 120.09/10 = 12.01$ A; $P_1 = 208(12.01)\cos 66.87^\circ = 981.2$ W y $P_2 = 208(12.01)\cos 6.87^\circ = 2479.9$ W, que dan $P_T = 3461.1$ W y $Q_T = 2595.8$ var, iguales a $3I_L^2(8 + j6)$; el libro redondea $I_L$ a 12 A y obtiene 980.48 W, 2478.1 W y 3.459 kW.
+
+??? example "Código del ejemplo 12.15"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_15.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_12_15.py"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_12_15.m"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_15.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 12.14, p. 538, dice «$P_1 = 1\,560\,\Omega$ y $P_2 = 2\,100\,\Omega$»; debe decir 1 560 W y 2 100 W, porque un wattímetro mide potencia.

@@ -1,0 +1,19 @@
+Problema 6.53 - inductancia equivalente de la figura 6.75
+* Una corriente en rampa de 1 A/ms entra por el terminal: la tension, en volts, es Leq en milihenrys
+* (v = Leq di/dt).
+* El terminal b es la referencia.
+I1 0 t1 PWL(0 0 1m 1)
+La t1 n1 6m
+Lb n1 n2 8m
+Lc n2 n3 12m
+Ld n1 n3 5m
+Le n3 n5 4m
+Lf n3 n4 6m
+Lg n1 n4 8m
+Lh n4 n5 8m
+Li n4 0 10m
+.tran 10u 1m uic
+.meas tran v1 find v(t1) at=0.5m
+.meas tran l1 param='v1*1e-3'
+* respuesta: Leq = l1
+.end

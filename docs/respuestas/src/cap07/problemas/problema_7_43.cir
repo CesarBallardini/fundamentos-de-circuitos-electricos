@@ -1,0 +1,23 @@
+Problema 7.43 - 3 F con una fuente de corriente controlada 0.5i, desconectado de 80 V en t = 0
+* Llave cerrada hasta t = 0, abierta desde t = 1 ns. Vm (0 V) en serie con 50 ohm: i = i(Vm).
+* F1 inyecta 0.5i en el nodo a.
+V1 s 0 80
+R40 s p 40
+S1 p a k1 0 llave
+Vk1 k1 0 PWL(0 1 1n 0)
+C1 a 0 3
+F1 0 a Vm 0.5
+R30 a b 30
+Vm b b2 0
+R50 b2 0 50
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 0.5 4800 0 2.4
+.meas tran i0 find i(Vm) at=1u
+.meas tran x1 find i(Vm) at=120
+.meas tran x2 find i(Vm) at=480
+.meas tran tau param='(480-120)/ln(x1/x2)'
+* respuesta: i, t < 0 = i0
+* respuesta: i(0+) = i0
+* respuesta: τ = tau
+.end

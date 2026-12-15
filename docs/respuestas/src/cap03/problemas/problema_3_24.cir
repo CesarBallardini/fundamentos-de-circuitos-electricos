@@ -1,0 +1,12 @@
+Problema 3.24 - cuatro nodos y dos fuentes de corriente (figura 3.73)
+Ra a 0 1
+Rb a b 8
+Ia m a DC 4
+Rc m 0 2
+Rd m b 4
+Re b 0 2
+Ib b c DC 2
+Rf c 0 1
+* respuesta: Vo = v(a)-v(b)
+.op
+.end

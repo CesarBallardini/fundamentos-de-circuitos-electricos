@@ -1,0 +1,36 @@
+Problema 17.68 - Fourier de la onda de 2 y -1 (T = 3 s) sobre 1 ohm
+* Fuente PWL periodica (r=0) con saltos de 0.3 us en t = 2 s y t = 3 s.
+V1 a 0 PWL(0 2 2 2 2.0000003 -1 2.9999997 -1 3 2) r=0
+R1 a 0 1
+* fuente auxiliar: fuerza puntos de calculo en los bordes de la ventana de medicion
+Vmarca marca 0 PWL(0 0 6 0 9 1)
+Rmarca marca 0 1
+.options reltol=1e-6 abstol=1e-12 vntol=1e-9
+.tran 0.00075 9 0 0.00075
+.meas tran cd avg v(a) from=6 to=9
+.meas tran a1 integ par('0.666666666666667*v(a)*cos(2.0943951023932*time)') from=6 to=9
+.meas tran b1 integ par('0.666666666666667*v(a)*sin(2.0943951023932*time)') from=6 to=9
+.meas tran a2 integ par('0.666666666666667*v(a)*cos(4.18879020478639*time)') from=6 to=9
+.meas tran b2 integ par('0.666666666666667*v(a)*sin(4.18879020478639*time)') from=6 to=9
+.meas tran a3 integ par('0.666666666666667*v(a)*cos(6.28318530717959*time)') from=6 to=9
+.meas tran b3 integ par('0.666666666666667*v(a)*sin(6.28318530717959*time)') from=6 to=9
+.meas tran a4 integ par('0.666666666666667*v(a)*cos(8.37758040957278*time)') from=6 to=9
+.meas tran b4 integ par('0.666666666666667*v(a)*sin(8.37758040957278*time)') from=6 to=9
+.meas tran a5 integ par('0.666666666666667*v(a)*cos(10.471975511966*time)') from=6 to=9
+.meas tran b5 integ par('0.666666666666667*v(a)*sin(10.471975511966*time)') from=6 to=9
+.meas tran a6 integ par('0.666666666666667*v(a)*cos(12.5663706143592*time)') from=6 to=9
+.meas tran b6 integ par('0.666666666666667*v(a)*sin(12.5663706143592*time)') from=6 to=9
+* respuesta: cd = cd
+* respuesta: A1·sen ψ1 = a1
+* respuesta: A1·cos ψ1 = b1
+* respuesta: A2·sen ψ2 = a2
+* respuesta: A2·cos ψ2 = b2
+* respuesta: A3·sen ψ3 = a3
+* respuesta: A3·cos ψ3 = b3
+* respuesta: A4·sen ψ4 = a4
+* respuesta: A4·cos ψ4 = b4
+* respuesta: A5·sen ψ5 = a5
+* respuesta: A5·cos ψ5 = b5
+* respuesta: A6·sen ψ6 = a6
+* respuesta: A6·cos ψ6 = b6
+.end

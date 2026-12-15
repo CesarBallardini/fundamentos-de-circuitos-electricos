@@ -32,8 +32,10 @@ simétrica.
 !!! tip "Cómo usar esta página"
     En la pestaña **SPICE (Interactivo)** se puede editar el netlist y pulsar **Simular**. Al elegir una pestaña,
     todos los ejercicios de la página cambian a la misma. Los programas de Python y Octave se pueden descargar desde
-    la [carpeta de fuentes](src/cap03/ejemplo_3_3.py); en Octave cada archivo es una función: `ejemplo_3_3` imprime
-    los resultados y `r = ejemplo_3_3();` devuelve una estructura con la matriz, la solución y las potencias.
+    las carpetas de fuentes de los [ejemplos](../apuntes/src/cap03/ejemplo_3_3.py) (que comparten con los apuntes) y de
+    los [problemas de práctica](src/cap03/practica_3_3.py). Cada programa de un ejemplo imprime sus resultados y la
+    suma de las potencias absorbidas; en Octave es una función sin argumentos (`ejemplo_3_3`). En los problemas de
+    práctica, `r = practica_3_3();` devuelve además una estructura con la matriz, la solución y las potencias.
 
 ## Ejemplo 3.3: supernodo
 
@@ -63,19 +65,19 @@ $v_2 - v_1 = 2$. **Resultado:** $v_1 = -7.333\,\text{V}$, $v_2 = -5.333\,\text{V
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/exercises/src/cap03/ejemplo_3_3.cir"
+    --8<-- "docs/apuntes/src/cap03/ejemplo_3_3.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_3_3.py"
-    --8<-- "docs/exercises/src/cap03/ejemplo_3_3.py"
+    --8<-- "docs/apuntes/src/cap03/ejemplo_3_3.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_3_3.m"
-    --8<-- "docs/exercises/src/cap03/ejemplo_3_3.m"
+    --8<-- "docs/apuntes/src/cap03/ejemplo_3_3.m"
     ```
 
 ## Problema de práctica 3.3
@@ -150,19 +152,19 @@ resistores absorben la suma, $499.35\,\text{W}$.
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/exercises/src/cap03/ejemplo_3_10.cir"
+    --8<-- "docs/apuntes/src/cap03/ejemplo_3_10.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_3_10.py"
-    --8<-- "docs/exercises/src/cap03/ejemplo_3_10.py"
+    --8<-- "docs/apuntes/src/cap03/ejemplo_3_10.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_3_10.m"
-    --8<-- "docs/exercises/src/cap03/ejemplo_3_10.m"
+    --8<-- "docs/apuntes/src/cap03/ejemplo_3_10.m"
     ```
 
 ## Problema de práctica 3.10
@@ -245,19 +247,19 @@ En SPICE, las fuentes de 0 V `Vi1`, `Vi2` y `Vi3` cumplen el papel de los IPROBE
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/exercises/src/cap03/ejemplo_3_11.cir"
+    --8<-- "docs/apuntes/src/cap03/ejemplo_3_11.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_3_11.py"
-    --8<-- "docs/exercises/src/cap03/ejemplo_3_11.py"
+    --8<-- "docs/apuntes/src/cap03/ejemplo_3_11.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_3_11.m"
-    --8<-- "docs/exercises/src/cap03/ejemplo_3_11.m"
+    --8<-- "docs/apuntes/src/cap03/ejemplo_3_11.m"
     ```
 
 ## Problema de práctica 3.11: fuente de corriente controlada por corriente

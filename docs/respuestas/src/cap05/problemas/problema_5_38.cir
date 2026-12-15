@@ -1,0 +1,18 @@
+Problema 5.38 - sumador de cuatro entradas
+* Figura 5.75: sumador inversor con 50 kohm de realimentacion; entran +10 mV por 25 kohm, -20 mV por 20 kohm,
+* +50 mV por 10 kohm y -100 mV por 50 kohm (el signo de cada fuente segun su polaridad). vo = -50k* vk/Rk.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 a 0 DC 10e-3
+R1 a n 25e3
+V2 0 b DC 20e-3
+R2 b n 20e3
+V3 c 0 DC 50e-3
+R3 c n 1e4
+V4 0 d DC 100e-3
+R4 d n 5e4
+R5 n o 5e4
+E1 o 0 0 n 1e6
+* respuesta: vo = v(o)
+.op
+.end

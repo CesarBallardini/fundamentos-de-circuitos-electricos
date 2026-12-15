@@ -1,0 +1,14 @@
+Problema 16.12 - nodo con 2 F, 4 ohm y una fuente de corriente, por un inductor
+* B1 es la fuente 10 exp(-t) V; I1 es el escalon de 3 A (cd con uic) que entra en o.
+B1 1 0 V=10*exp(-time)
+L1 1 o 1 IC=0
+C1 o 0 2 IC=0
+R1 o 0 4
+I1 0 o 3
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 3 0 1m uic
+.meas tran vo1 find v(o) at=1
+.meas tran vo2 find v(o) at=3
+* respuesta: vo(1 s) = vo1
+* respuesta: vo(3 s) = vo2
+.end

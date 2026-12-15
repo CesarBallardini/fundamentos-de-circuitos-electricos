@@ -1,0 +1,18 @@
+Problema 12.74 - dos fuentes de 208 V contra una linea comun y una estrella de 60 - j30 ohm
+* La linea comun es el nodo 0; t y b son las lineas exteriores; s es el centro de la estrella.
+* 1 Gohm da al neutro de la carga el camino de cd que ngspice exige; no cambia nada.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Vt t 0 AC 208 0
+Vb b 0 AC 208 -60
+RT t mT 60
+CT mT s {1/30}
+RO 0 mO 60
+CO mO s {1/30}
+RB b mB 60
+CB mB s {1/30}
+RS s 0 1G
+* respuesta: W1 = real(v(t)*conj(-i(vt)))
+* respuesta: W2 = real(v(b)*conj(-i(vb)))
+* respuesta: P = real(v(t)*conj(-i(vt)) + v(b)*conj(-i(vb)))
+.ac lin 1 0.159154943 0.159154943
+.end

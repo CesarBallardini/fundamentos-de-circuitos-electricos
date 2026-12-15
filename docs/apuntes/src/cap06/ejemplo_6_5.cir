@@ -1,0 +1,15 @@
+Ejemplo 6.5 - dos capacitores en un circuito de cd (figura 6.12)
+* El .op abre los capacitores por si solo. v1 = v(n1) - v(n2) (capacitor de 2 mF), v2 = v(n3) (de 4 mF).
+I1 0 n1 6m
+R1 n1 0 3k
+R2 n1 n2 2k
+C1 n1 n2 2m
+R3 n2 n3 5k
+C2 n3 0 4m
+R4 n2 0 4k
+* respuesta: v1 = v(n1)-v(n2)
+* respuesta: v2 = v(n3)
+* respuesta: w1 = 0.5*2e-3*(v(n1)-v(n2))*(v(n1)-v(n2))
+* respuesta: w2 = 0.5*4e-3*v(n3)*v(n3)
+.op
+.end

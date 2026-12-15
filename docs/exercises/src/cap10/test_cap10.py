@@ -1,13 +1,13 @@
-"""Pruebas de los ejercicios del capítulo 10: Python contra el libro, SPICE contra Python y los %!test de Octave."""
+"""Pruebas de los problemas de práctica del capítulo 10: Python contra el libro, SPICE contra Python, %!test de Octave.
+
+Los ejemplos del libro que esta página también resuelve (10.1 a 10.4) viven con los demás ejemplos del capítulo en
+docs/apuntes/src/cap10/, y sus pruebas en test_ejemplos_cap10.py de esa carpeta.
+"""
 
 import cmath
 import math
 import pathlib
 
-import ejemplo_10_1
-import ejemplo_10_2
-import ejemplo_10_3
-import ejemplo_10_4
 import practica_10_1
 import practica_10_2
 import practica_10_3
@@ -15,10 +15,7 @@ import practica_10_4
 import pytest
 
 HERE = pathlib.Path(__file__).resolve().parent
-MODULOS = [
-    ejemplo_10_1, practica_10_1, ejemplo_10_2, practica_10_2,
-    ejemplo_10_3, practica_10_3, ejemplo_10_4, practica_10_4,
-]  # fmt: skip
+MODULOS = [practica_10_1, practica_10_2, practica_10_3, practica_10_4]
 
 
 def _angulo(z, offset=0.0):
@@ -31,16 +28,11 @@ def _angulo(z, offset=0.0):
 @pytest.mark.parametrize(
     ('modulo', 'clave', 'modulo_libro', 'angulo_libro', 'offset', 'tol_mod', 'tol_ang'),
     [
-        (ejemplo_10_1, 'Ix', 7.59, 108.4, 0.0, 5e-3, 0.05),
         (practica_10_1, 'V1', 11.32, 60.01, 90.0, 1e-2, 0.05),
         (practica_10_1, 'V2', 33.02, 57.12, 90.0, 1e-2, 0.05),
-        (ejemplo_10_2, 'V1', 25.78, -70.48, 0.0, 5e-3, 0.01),
-        (ejemplo_10_2, 'V2', 31.41, -87.18, 0.0, 5e-3, 0.01),
         (practica_10_2, 'V1', 19.36, 69.67, 0.0, 5e-3, 0.01),
         (practica_10_2, 'V2', 3.376, 165.7, 0.0, 5e-3, 0.05),
-        (ejemplo_10_3, 'Io', 6.12, 144.78, 0.0, 5e-3, 0.01),
         (practica_10_3, 'Io', 1.194, 65.45, 0.0, 5e-4, 0.01),
-        (ejemplo_10_4, 'Vo', 9.756, 222.32 - 360.0, 0.0, 5e-3, 0.02),
         (practica_10_4, 'Io', 5.075, 5.943, 0.0, 5e-4, 0.01),
     ],
 )
@@ -48,11 +40,6 @@ def test_respuesta_del_libro(modulo, clave, modulo_libro, angulo_libro, offset, 
     z = modulo.resolver()[clave]
     assert abs(z) == pytest.approx(modulo_libro, abs=tol_mod)
     assert _angulo(z, offset) == pytest.approx(angulo_libro, abs=tol_ang)
-
-
-def test_ejemplo_10_4_coincide_con_matlab_del_libro():
-    # La sesión de MATLAB del libro imprime Vo = −7.2138 − 6.5655i.
-    assert ejemplo_10_4.resolver()['Vo'] == pytest.approx(-7.2138 - 6.5655j, abs=1e-4)
 
 
 @pytest.mark.parametrize('modulo', MODULOS, ids=lambda m: m.__name__)
@@ -63,13 +50,9 @@ def test_conservacion_de_potencia_compleja(modulo):
 
 # Qué vector de ngspice corresponde a cada resultado de Python, y con qué signo.
 SPICE = {
-    ejemplo_10_1: {'V1': ('1', 1), 'V2': ('2', 1), 'Ix': ('vix#branch', 1)},
     practica_10_1: {'V1': ('1', 1), 'V2': ('2', 1), 'V3': ('3', 1)},
-    ejemplo_10_2: {'V1': ('1', 1), 'V2': ('2', 1)},
     practica_10_2: {'V1': ('1', 1), 'V2': ('2', 1)},
-    ejemplo_10_3: {'Io': ('v1#branch', -1)},
     practica_10_3: {'Io': ('vio#branch', 1)},
-    ejemplo_10_4: {'Vo': ('mm', 1), 'V_MR': ('mr', 1), 'V_T': ('t', 1)},
     practica_10_4: {'Io': ('vio#branch', 1), 'V_L': ('l', 1), 'V_R': ('r', 1)},
 }
 

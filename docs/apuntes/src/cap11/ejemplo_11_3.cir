@@ -1,0 +1,12 @@
+Ejemplo 11.3 - fuente de 5 V a 30 grados (pico) sobre 4 ohm en serie con -j2 ohm (figura 11.3)
+* A w = 1 rad/s la reactancia -j2 ohm es un capacitor de 0.5 F.
+V1 a 0 AC 5 30
+R1 a b 4
+C1 b 0 0.5
+* -i(v1) es la corriente que sale por el + de la fuente.
+* respuesta: |I| = mag(i(v1))
+* respuesta: ∠I = ph(-i(v1))*180/3.141592653589793
+* respuesta: P fuente, entregada = 0.5*real(v(a)*conj(-i(v1)))
+* respuesta: P 4 Ω = 0.5*mag(v(a)-v(b))^2/4
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

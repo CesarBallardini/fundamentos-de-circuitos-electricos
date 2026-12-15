@@ -1,0 +1,33 @@
+Problema 17.34 - vo sobre el capacitor de un RLC serie, armonica por armonica
+* Cada armonica es un circuito fasorial: una copia del circuito por armonica, cada una con su fuente AC
+* (amplitud de pico y fase de esa armonica, referida al coseno).
+* copia 1: armonica 1, 10 V con fase 45 grados (coseno)
+V1 s1 0 AC 10 45
+R1_1 s1 a1 2
+L1_1 a1 o1 1
+C1_1 o1 0 0.5
+* copia 2: armonica 2, 2.5 V con fase 90 grados (coseno)
+V2 s2 0 AC 2.5 90
+R1_2 s2 a2 2
+L1_2 a2 o2 1
+C1_2 o2 0 0.5
+* copia 3: armonica 3, 1.11111 V con fase 135 grados (coseno)
+V3 s3 0 AC 1.11111111111 135
+R1_3 s3 a3 2
+L1_3 a3 o3 1
+C1_3 o3 0 0.5
+* barrido lineal desde 0 con paso f0: pasa justo por cada armonica (y una mas, de margen)
+.ac lin 5 0 0.636619772367581
+.meas ac re1 find vr(o1) at=0.159154943091895
+.meas ac im1 find vi(o1) at=0.159154943091895
+.meas ac re2 find vr(o2) at=0.318309886183791
+.meas ac im2 find vi(o2) at=0.318309886183791
+.meas ac re3 find vr(o3) at=0.477464829275686
+.meas ac im3 find vi(o3) at=0.477464829275686
+* respuesta: Re Vo1 = re1
+* respuesta: Im Vo1 = im1
+* respuesta: Re Vo2 = re2
+* respuesta: Im Vo2 = im2
+* respuesta: Re Vo3 = re3
+* respuesta: Im Vo3 = im3
+.end

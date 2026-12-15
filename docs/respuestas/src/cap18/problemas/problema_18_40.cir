@@ -1,0 +1,10 @@
+Problema 18.40 - triangulo de 1 V (pico en t = 1 s, base 2 s) sobre un RC serie de 2 ohm y 1 F
+* La fuente PWL arranca en 0 V: el capacitor parte descargado. Vm (0 V) mide la corriente de la malla.
+V1 a 0 PWL(0 0 1 1 2 0)
+Vm a b DC 0
+R1 b c 2
+C1 c 0 1
+.tran 1m 3 0 1m
+.meas tran i1 find i(vm) at=1
+* respuesta: i(1 s) = i1
+.end

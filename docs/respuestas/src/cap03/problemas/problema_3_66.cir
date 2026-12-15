@@ -1,0 +1,27 @@
+Problema 3.66 - cinco lazos con siete fuentes (figura 3.110)
+* Nodos: tl, tm, tr (arriba); l, a, m, b, r (fila media); x, y, z, u, w entre cada resistor y su fuente.
+Ra tl tm 10
+Rb tm tr 10
+Rc tl x 8
+Va x l DC 12
+Rd tm y 4
+Vb y m DC 24
+Re tr z 8
+Vc z r DC 40
+Rf l a 6
+Rg a m 2
+Rh m b 2
+Ri b r 6
+Rj l u 8
+Vd u 0 DC 30
+Rk a 0 4
+Rl b 0 4
+Rm r w 8
+Ve w 0 DC 32
+* respuesta: i1 = (v(tl)-v(tm))/10
+* respuesta: i2 = (v(tm)-v(tr))/10
+* respuesta: i3 = (v(u)-v(l))/8
+* respuesta: i4 = (v(u)-v(l))/8-v(a)/4
+* respuesta: i5 = (v(r)-v(w))/8
+.op
+.end

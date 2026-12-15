@@ -185,6 +185,20 @@ En esta onda el salto vale lo mismo que el pico, 1; en una onda de $\pm A$ el sa
 
 ![Gráfica propia: onda cuadrada de 0 a 1 con período 2 s, a trazos, entre t = −0.5 y 2.5 s, con sus sumas parciales hasta las armónicas 1, 5 y 11. La suma hasta 1 es una senoide entre −0.14 y 1.14; las sumas hasta 5 y hasta 11 se acercan a la onda, pero oscilan cerca de cada salto. El primer pico de la suma hasta 11 está marcado: 1.0907 en t = 0.0833 s.](img/cap17/grafica-gibbs.png)
 
+??? example "Código del ejemplo 17.1"
+
+    === "Python"
+
+        ```python title="ejemplo_17_1.py"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_17_1.m"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_1.m"
+        ```
+
 !!! warning "Errata del libro"
     P. 762, dice que el sobretiro aparece cerca de las discontinuidades «$(x = 0, 1, 2, \ldots)$»; debe decir $t = 0, 1, 2, \ldots$, porque la variable de la figura 17.3 es el tiempo y no hay ninguna $x$ en el ejemplo.
 
@@ -200,6 +214,20 @@ En esta onda el salto vale lo mismo que el pico, 1; en una onda de $\pm A$ el sa
 La rampa $f = t$ en $0 < t < 1$ y 0 en $1 < t < 2$ tiene $a_0 = 1/4$, $a_n = [(-1)^n - 1]/(n^2\pi^2)$ y $b_n = (-1)^{n+1}/(n\pi)$; para $n$ par el fasor es $j/(n\pi)$ (fase 90°), y para $n$ impar, $-2/(n^2\pi^2) - j/(n\pi)$, en el tercer cuadrante: $A_1 = 0.3773$, $\phi_1 = 180^\circ + \tan^{-1}(\pi/2) = 237.52^\circ$, $\phi_3 = 258.0^\circ$, $\phi_5 = 262.7^\circ$.
 
 ![Figura 17.7: rampa f(t) que sube de 0 a 1 entre t = 0 y t = 1, vale 0 entre 1 y 2 y se repite con período 2; se muestran los dientes que empiezan en −2, 0 y 2.](img/cap17/fig-17-07.png)
+
+??? example "Código del ejemplo 17.2"
+
+    === "Python"
+
+        ```python title="ejemplo_17_2.py"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_17_2.m"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_2.m"
+        ```
 
 - Problema de práctica 17.2: el diente de sierra $f = t$ en $0 < t < 1$, con $T = 1$, tiene $a_0 = 1/2$, $a_n = 0$ y $b_n = -1/(n\pi)$: $f = \tfrac12 - \tfrac1\pi\sum \tfrac1n\,\text{sen}\,2\pi nt$.
   Es la onda de la figura 17.9, que vuelve en los ejemplos 17.11 y 17.14.
@@ -352,6 +380,20 @@ La onda de la figura 17.13 ($T = 4$, vale 1 en $0 < t < 1$, 0 en $1 < t < 2$ y e
 
 ![Figura 17.13: onda f(t) de período 4 que vale 1 entre 0 y 1, −1 entre −1 y 0, y 0 en el resto del período; se muestran los pulsos entre t = −5 y t = 5.](img/cap17/fig-17-13.png)
 
+??? example "Código del ejemplo 17.3"
+
+    === "Python"
+
+        ```python title="ejemplo_17_3.py"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_17_3.m"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_3.m"
+        ```
+
 - Problema de práctica 17.3: la cuadrada de la figura 17.14 es impar y de media onda, y vale $-1$ en el primer semiperíodo: $f = -\tfrac4\pi\sum_{n\ \text{impar}}\tfrac1n\,\text{sen}\,nt$.
 
 **Ejemplo 17.4 del libro (p. 772).**
@@ -360,12 +402,40 @@ Es la fila 5 de la tabla con el origen corrido un cuarto de período, y vuelve e
 
 ![Figura 17.15: coseno rectificado de media onda f(t) de período 4: un arco de coseno de altura 1 entre t = −1 y t = 1, centrado en 0, y 0 entre 1 y 3; se muestran los arcos centrados en −4, 0 y 4.](img/cap17/fig-17-15.png)
 
+??? example "Código del ejemplo 17.4"
+
+    === "Python"
+
+        ```python title="ejemplo_17_4.py"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_17_4.m"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_4.m"
+        ```
+
 - Problema de práctica 17.4: la triangular de la figura 17.16 ($T = 2\pi$, de 0 a 1) es la fila 4 de la tabla: $\tfrac12 - \tfrac{4}{\pi^2}\sum_{n\ \text{impar}}\tfrac{\cos nt}{n^2}$.
 
 **Ejemplo 17.5 del libro (p. 773).**
 La triangular de la figura 17.17 ($T = 4$, $f = t$ en $-1 < t < 1$) es impar y de media onda: $b_n = \tfrac{8}{n^2\pi^2}(-1)^{(n-1)/2}$ para $n$ impar ($b_1 = 0.8106$, $b_3 = -0.0901$, $b_5 = 0.0324$).
 
 ![Figura 17.17: onda triangular f(t) de período 4 que vale t entre −1 y 1 y baja de 1 a −1 entre t = 1 y t = 3; picos de 1 en t = 1 y de −1 en t = −1 y t = 3.](img/cap17/fig-17-17.png)
+
+??? example "Código del ejemplo 17.5"
+
+    === "Python"
+
+        ```python title="ejemplo_17_5.py"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_17_5.m"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_5.m"
+        ```
 
 ### Ejemplo: la corriente de línea de un rectificador de seis pulsos
 
@@ -509,6 +579,26 @@ En $t = 0.5$ s esa expresión vale 0.26477 V, y la serie sumada con sus primeros
 Con la fuente `pulse(0 1 0 1u 1u 1 2)`, un `.tran` de 40 s (20 períodos, cien constantes de tiempo) y `.four 0.5 v(2)`, ngspice da 0.49808, 0.20509, 0.12573 y 0.09035 V en las armónicas 1, 3, 5 y 7, y una cd de $-5 \times 10^{-7}$ V.
 Las fases salen referidas al seno (sección 17.7): 38.50°, 14.83°, 9.00° y 6.42°, que con el coseno como referencia son $-51.50^\circ$, $-75.17^\circ$, $-81.00^\circ$ y $-83.58^\circ$; frente a los valores exactos de la fórmula (38.512°, 14.856°, 9.043° y 6.486° en seno), el atraso crece de 0.009° en la fundamental a 0.063° en la séptima, es decir $180^\circ \cdot n/20\,000$, no cambia al achicar el paso de tiempo a 0.05 ms y se reduce a la mitad (0.0045° por orden) al duplicar `fourgridsize` a 40 000: es el atraso que introduce la grilla con que `.four` interpola la onda (sección 17.7).
 
+??? example "Código del ejemplo 17.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_17_6.py"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_17_6.m"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_6.m"
+        ```
+
 *Libro: ejemplo 17.6, figuras 17.20 y 17.21, pp. 775–776.*
 
 ### Ejemplos del libro, resueltos en una línea
@@ -520,6 +610,26 @@ La fuente $v = 1 + \sum \tfrac{2(-1)^n}{1 + n^2}(\cos nt - n\,\text{sen}\,nt)$ a
 Con (17.14), cada armónica de la fuente es $\tfrac{2(-1)^n}{\sqrt{1 + n^2}}\angle\tan^{-1}n$, y su ángulo se cancela con el de $4 + j4n$: $i_o = \tfrac14 + \sum \tfrac{(-1)^n}{2(1 + n^2)}\cos nt$ A, es decir $0.25 - 0.25\cos t + 0.1\cos 2t - 0.05\cos 3t + 0.0294\cos 4t - \cdots$ A.
 
 ![Figura 17.23: fuente v(t) con el + arriba; arriba, un resistor de 4 Ω con la corriente i(t) hacia la derecha hasta un nodo del que baja un inductor de 2 H con la corriente io(t) hacia abajo; a la derecha del nodo, dos resistores de 2 Ω en serie, uno arriba y otro bajando, cierran el circuito con la línea inferior.](img/cap17/fig-17-23.png)
+
+??? example "Código del ejemplo 17.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_17_7.py"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_17_7.m"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_7.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 17.7, p. 777, el desarrollo de $v(t)$ dice $+0.8944\cos(2t + 63.45^\circ) - 0.6345\cos(3t + 71.56^\circ) - 0.4851\cos(4t + 78.7^\circ)$; debe decir $+0.8944\cos(2t + 63.43^\circ) - 0.6325\cos(3t + 71.57^\circ) + 0.4851\cos(4t + 75.96^\circ)$, porque la fórmula del mismo ejemplo, $2(-1)^n/\sqrt{1 + n^2}$ con ángulo $\tan^{-1}n$, da 63.43° para $n = 2$, $-0.6325$ y 71.57° para $n = 3$, y $+0.4851$ y 75.96° para $n = 4$; los 78.7° son $\tan^{-1}5$.
@@ -688,6 +798,26 @@ $$
 El mismo valor sale de la potencia del resistor, el único elemento que disipa: $\tfrac{20^2}{10} + \tfrac12\tfrac{4.994^2}{10} + \tfrac12\tfrac{0.9999^2}{10} = 40 + 1.247 + 0.050 = 41.30$ W.
 Casi toda la potencia es de cd: el capacitor de 2 F deja pasar casi toda la corriente alterna y la tensión de ca sobre el resistor es chica.
 
+??? example "Código del ejemplo 17.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_17_8.py"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_17_8.m"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_8.m"
+        ```
+
 !!! warning "Errata del libro"
     Ejemplo 17.8, p. 780, dice dos veces «$= 41.5$ W» como resultado de $40 + 1.247 + 0.05$ y de $40 + 1.25 + 0.05$; debe decir **41.30 W**, porque esas sumas dan 41.297 W y 41.30 W; 41.5 W exigiría que las dos armónicas aportaran 1.5 W, y los propios términos del ejemplo suman 1.297 W.
 
@@ -705,6 +835,20 @@ El valor rms de la tensión del ejemplo 17.7, con las cuatro primeras armónicas
 La función es $v = \pi e^t/\text{senh}\,\pi$ en $-\pi < t < \pi$, cuyo valor exacto, integrando en el tiempo, es $\sqrt{\pi\coth\pi} = 1.776$ V.
 La suma converge despacio porque la función salta en $t = \pm\pi$ y sus coeficientes decaen como $1/n$: con 10 armónicas da 1.722 V y con 100, 1.770 V.
 El ejemplo no tiene figura: la tensión es la de la fuente de la figura 17.23.
+
+??? example "Código del ejemplo 17.9"
+
+    === "Python"
+
+        ```python title="ejemplo_17_9.py"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_17_9.m"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_9.m"
+        ```
 
 - Problema de práctica 17.9: $A_2 = \sqrt{30^2 + 20^2} = 36.06$ A y $A_4 = \sqrt{15^2 + 10^2} = 18.03$ A, así que $I_\text{rms} = \sqrt{8^2 + \tfrac12(1300 + 325)} = \sqrt{876.5} = 29.61$ A.
 
@@ -893,12 +1037,40 @@ La integración numérica de $c_2$ con `quad` da $17.013 + j34.027$, lo mismo qu
 
 ![Figura 17.30a: espectro de amplitud |cn| del ejemplo 17.10 para n de −5 a 5: líneas verticales bajo una envolvente a trazos, de 85 en n = 0, 60.1 en n = ±1, 38 en ±2, 26.9 en ±3, 20.6 en ±4 y 16.7 en ±5.](img/cap17/fig-17-30a.png)
 
+??? example "Código del ejemplo 17.10"
+
+    === "Python"
+
+        ```python title="ejemplo_17_10.py"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_17_10.m"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_10.m"
+        ```
+
 - Problema de práctica 17.10: la onda cuadrada de la figura 17.1 tiene $c_0 = 1/2$ y, con (17.60), $c_n = (a_n - jb_n)/2 = -j/(n\pi)$ para $n$ impar: $f = \tfrac12 - \sum_{n\ \text{impar}}\tfrac{j}{n\pi}e^{jn\pi t}$.
 
 **Ejemplo 17.11 del libro (p. 785).**
 El diente de sierra de la figura 17.9 ($f = t$ en $0 < t < 1$, $T = 1$) tiene $c_0 = 1/2$ y $c_n = j/(2n\pi)$ ($= -jb_n/2$ con $b_n = -1/(n\pi)$): magnitud $1/(2|n|\pi)$ y fase $+90^\circ$ para $n > 0$, $-90^\circ$ para $n < 0$.
 
 ![Figura 17.9: diente de sierra f(t) que sube de 0 a 1 en cada intervalo de un segundo y cae a 0 en cada entero; se muestran los dientes entre t = −2 y t = 3.](img/cap17/fig-17-09.png)
+
+??? example "Código del ejemplo 17.11"
+
+    === "Python"
+
+        ```python title="ejemplo_17_11.py"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_17_11.m"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_11.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 17.11, p. 786, la (17.11.6) dice $\theta_n = 90^\circ$ para todo $n \neq 0$, y la figura 17.31b) dibuja $+90^\circ$ también en las frecuencias negativas; debe decir $\theta_n = 90^\circ$ para $n > 0$ y $\theta_n = -90^\circ$ para $n < 0$, porque $c_n = j/(2n\pi)$ cambia de signo con $n$ (en una señal real, $c_{-n}$ es el conjugado de $c_n$).
@@ -1044,6 +1216,26 @@ ngspice reproduce los coeficientes exactos y no encuentra armónicas pares.
 Las que muestra la tabla del libro, de $2.0 \times 10^{-3}$, junto con la cd de 0.4990, son las de un pulso unos 2 ms más corto que el real (con ancho $\tau$, $A_2 = \tfrac1\pi|\text{sen}(2\pi\tau/T)|$, y 2 ms de diferencia dan 0.0020): un error numérico de la simulación, no una propiedad de la onda.
 Esa es la lección del ejemplo: antes de creer una armónica chica en un resultado de simulación, hay que ver si sobrevive a un paso y una grilla más finos.
 
+??? example "Código del ejemplo 17.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_17_12.py"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_17_12.m"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_12.m"
+        ```
+
 !!! warning "Errata del libro"
     Ejemplo 17.12, p. 790, dice que la onda cuadrada tiene armónicas impares «con fase $\psi_n = -90^\circ$»; debe decir $\psi_n = 0^\circ$, porque la serie es de senos puros y la tabla de PSpice que el libro acaba de mostrar da fases de $-0.18^\circ$ a $-1.6^\circ$, no de $-90^\circ$.
 
@@ -1085,6 +1277,26 @@ El análisis de Fourier de ese último período la interpreta como una «compone
 
 Los valores de la tabla del libro (cd 8.583 mA, fundamental 8.730 mA) dependen del paso de la simulación.
 Con ngspice y la grilla por omisión de `.four` (200 puntos), la cd y la fundamental del último período valen 9.106 y 9.549 mA con un paso de 1 µs (lo mismo que la solución exacta), 9.103 y 9.542 mA con 0.1 ms, 8.869 y 8.941 mA con 1 ms, y 13.84 y 7.92 mA con 2 ms; con `fourgridsize=20000` cambia sólo la última cifra de algunos (9.543 mA con 0.1 ms; 8.868 y 8.943 mA con 1 ms).
+
+??? example "Código del ejemplo 17.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_17_13.py"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_17_13.m"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_13.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 17.13, p. 792, dice que la respuesta es $i(t) = (9.549e^{-0.5t} - 9.549)\cos(200\pi t)\,u(t)$ mA; debe decir $i(t) = (9.549e^{-0.5t} - 9.549\cos 200\pi t)\,u(t)$ mA, porque el coseno multiplica sólo al término de régimen: con el paréntesis impreso, la corriente en $t = 5$ ms valdría 0.024 mA en lugar de 19.07 mA.
@@ -1168,6 +1380,20 @@ Es la misma idea del pasabanda, vista desde la carga: la corriente de cada armó
 El diente de sierra de la figura 17.45a), el mismo de la figura 17.9 ($\omega_0 = 2\pi$ rad/s), pasa por el pasabajas ideal de la figura 17.45b) con corte en 10 rad/s; sólo quedan la cd y la fundamental ($4\pi = 12.57 > 10$), así que $y(t) = \tfrac12 - \tfrac1\pi\,\text{sen}\,2\pi t$.
 
 ![Figura 17.45: a) diente de sierra x(t) que sube de 0 a 1 en cada segundo, entre t = −1 y t = 3; b) módulo |H| del pasabajas ideal, 1 entre ω = 0 y ω = 10 rad/s y 0 después.](img/cap17/fig-17-45.png)
+
+??? example "Código del ejemplo 17.14"
+
+    === "Python"
+
+        ```python title="ejemplo_17_14.py"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_17_14.m"
+        --8<-- "docs/apuntes/src/cap17/ejemplo_17_14.m"
+        ```
 
 - Problema de práctica 17.14: con un pasabanda ideal entre 15 y 35 rad/s pasan $n = 3$ (18.85 rad/s), 4 (25.13) y 5 (31.42), y $y(t) = -\tfrac{1}{3\pi}\,\text{sen}\,3\omega_0t - \tfrac{1}{4\pi}\,\text{sen}\,4\omega_0t - \tfrac{1}{5\pi}\,\text{sen}\,5\omega_0t$.
 

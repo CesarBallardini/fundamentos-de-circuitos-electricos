@@ -1,0 +1,22 @@
+Problema 8.40 - 4 A y 6 ohm; 2 H hasta la llave; a: 2 ohm; b: 0.02 F, 14 ohm y 12 V
+* La llave une el comun p con b (0.3 ns) antes de soltar a (0.8 ns). Rfuga deja descargado al capacitor.
+* Vm mide i, de lw hacia el inductor.
+I1 0 lw 4
+R6 lw 0 6
+Vm lw l2 0
+L1 l2 p 2
+Swd p a ctld 0 llave
+Vctld ctld 0 PWL(0 1 0.5n 1 1n 0)
+Swh p b ctlh 0 llave
+Vctlh ctlh 0 PWL(0 0 0.5n 1)
+R2 a 0 2
+C1 b x 0.02
+Rfuga b x 1e15
+R14 x y 14
+V12 y 0 12
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 0.1m 2 0 1m
+.meas tran i0 find i(Vm) at=100n
+* respuesta: i(0+) = i0
+.end

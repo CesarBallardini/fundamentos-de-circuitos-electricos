@@ -1,0 +1,17 @@
+Problema 10.75 - pasaaltos de Sallen-Key de ganancia 3 (figura 10.124), omega = 2000 rad/s
+* Cada amplificador operacional ideal es una fuente E de ganancia 1e9 entre sus entradas (+ y -).
+* Con Vs = 1 V, vm(o) es la ganancia; vp(o) da la fase en radianes, y su valor absoluto en grados es el
+* desfase (la salida esta en oposicion de fase: +180 o -180 son el mismo angulo).
+V1 s 0 AC 1 0
+C1 s m 1n
+C2 m p 1n
+R2 p 0 100k
+R1 m o 100k
+E1 o 0 p n 1e9
+R4 n o 40k
+R3 n 0 20k
+* respuesta: ganancia |Vo/Vs| = vm(o)
+* respuesta: desfase = abs(vp(o))*180/pi
+* Un solo punto de frecuencia: f = omega/(2 pi) = 2000/(2 pi) Hz
+.ac lin 1 318.3098861837907 318.3098861837907
+.end

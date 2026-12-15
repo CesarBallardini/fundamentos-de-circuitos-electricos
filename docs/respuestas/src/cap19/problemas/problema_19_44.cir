@@ -1,0 +1,23 @@
+Problema 19.44 - parametros de transmision de una T puenteada
+* Analisis de ca a w = 1 rad/s: -j10 ohm es 0.1 F, -j20 ohm es 0.05 F y j15 ohm es 15 H.
+* Con 1 V en la entrada: A = 1/V2 y C = I1/V2 con la salida abierta; B = 1/(-I2) y D = I1/(-I2) en corto.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros T, ensayo 1): puerto 1 1 V, puerto 2 abierto.
+C1Za n1a n3a 0.1
+C2Za n3a n2a 0.05
+L3Za n1a n2a 15
+R4Za n3a 0 20
+Vp1a n1a 0 AC 1
+* Copia b (parametros T, ensayo 2): puerto 1 1 V, puerto 2 en corto.
+C1Zb n1b n3b 0.1
+C2Zb n3b n2b 0.05
+L3Zb n1b n2b 15
+R4Zb n3b 0 20
+Vp1b n1b 0 AC 1
+Vp2b n2b 0 AC 0
+* respuesta: A = 1/v(n2a)
+* respuesta: B = 1/i(vp2b)
+* respuesta: C = (-i(vp1a))/v(n2a)
+* respuesta: D = (-i(vp1b))/i(vp2b)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

@@ -1,0 +1,23 @@
+Problema 19.7 - parametros z con una fuente -12*vx
+* Nodos: 1 y 2 bornes +; 3 nodo de vx; 4 entre 60 ohm y la fuente E1 (V4 = -12*vx).
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros z, ensayo 1): puerto 1 1 A, puerto 2 abierto.
+R1a n1a n3a 20
+R2a n3a 0 50
+R3a n3a n2a 100
+R4a n2a n4a 60
+E1a n4a 0 n3a 0 -12
+Ip1a 0 n1a DC 1
+* Copia b (parametros z, ensayo 2): puerto 1 abierto, puerto 2 1 A.
+R1b n1b n3b 20
+R2b n3b 0 50
+R3b n3b n2b 100
+R4b n2b n4b 60
+E1b n4b 0 n3b 0 -12
+Ip2b 0 n2b DC 1
+* respuesta: z11 = v(n1a)
+* respuesta: z12 = v(n1b)
+* respuesta: z21 = v(n2a)
+* respuesta: z22 = v(n2b)
+.op
+.end

@@ -1,0 +1,14 @@
+Problema 16.15 - fuente controlada por la tension del resistor de 10 ohm
+* E1 vale 3 (v(a) - v(b)); B2 es la fuente 5 exp(-2t) V en b. La red es inestable: vx crece.
+E1 1 0 a b 3
+L1 1 a 0.25 IC=0
+C1 a 0 0.2 IC=0
+R1 a b 10
+B2 b 0 V=5*exp(-2*time)
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 0.1m 0.5 0 0.1m uic
+.meas tran vx1 find par('v(a)-v(b)') at=0.2
+.meas tran vx2 find par('v(a)-v(b)') at=0.5
+* respuesta: vx(0.2 s) = vx1
+* respuesta: vx(0.5 s) = vx2
+.end

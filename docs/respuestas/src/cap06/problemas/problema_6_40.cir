@@ -1,0 +1,13 @@
+Problema 6.40 - corriente trapezoidal de la figura 6.66 en un inductor de 5 mH
+* Gear: con el metodo trapezoidal, cada quiebre de la corriente deja una oscilacion en v = L di/dt.
+I1 0 a PWL(0 0 2m 10 4m 10 6m 0)
+L1 a 0 5m
+.options method=gear
+.tran 1u 6m
+.meas tran v1 find v(a) at=1m
+.meas tran v3 find v(a) at=3m
+.meas tran v5 find v(a) at=5m
+* respuesta: v(1 ms) = v1
+* respuesta: v(3 ms) = v3
+* respuesta: v(5 ms) = v5
+.end

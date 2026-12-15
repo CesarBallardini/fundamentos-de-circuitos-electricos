@@ -1,0 +1,12 @@
+Problema 8.70 - 24 V, 6 ohm y 2 H hasta a; 3 ohm y 0.4 F de a a tierra, todo descargado
+* La fuente es una PWL que sube en 1 ns; antes todo esta en cero. v = v(a).
+V1 s 0 PWL(0 0 1n 24)
+R6 s x 6
+L1 x a 2
+R3 a 0 3
+C1 a 0 0.4
+.options method=gear
+.tran 1m 25 0 5m
+.meas tran vinf find v(a) at=24.9
+* respuesta: v(∞) = vinf
+.end

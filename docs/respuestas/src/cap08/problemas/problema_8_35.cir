@@ -1,0 +1,23 @@
+Problema 8.35 - llave de dos vias de 8 V a 12 V; 2 ohm, 1/5 F y 1 H en serie
+* El contacto de 8 V se abre y el de 12 V se cierra en 1 ns. v = v(q) - v(r), la tension del capacitor.
+V8 x 0 8
+V12 y 0 12
+Swa x p ctla 0 llave
+Vctla ctla 0 PWL(0 1 1n 0)
+Swb y p ctlb 0 llave
+Vctlb ctlb 0 PWL(0 0 1n 1)
+R2 p q 2
+C1 q r 0.2
+L1 r 0 1
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 1m 30 0 2m
+.meas tran v0 find par('v(q)-v(r)') at=100n
+.meas tran vinf find par('v(q)-v(r)') at=29.9
+.meas tran wd_t1 when par('v(q)-v(r)')=12 cross=1 td=1u
+.meas tran wd_t2 when par('v(q)-v(r)')=12 cross=2 td=1u
+.meas tran wd param='3.141592653589793/(wd_t2-wd_t1)'
+* respuesta: v(0+) = v0
+* respuesta: v(∞) = vinf
+* respuesta: ωd = wd
+.end

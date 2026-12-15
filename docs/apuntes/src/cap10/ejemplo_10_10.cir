@@ -1,0 +1,39 @@
+Ejemplo 10.10 - Norton con una fuente de corriente en el medio (figura 10.28)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Sin la rama de 20 + j15 ohm, dos copias: fuentes anuladas y 1 A de prueba (ZN), y el terminal t (a) en corto
+* con la referencia (IN). La copia 4 es el circuito completo, con Vm4 (0 V) midiendo Io.
+* Copia con las fuentes independientes anuladas y 1 A de prueba que entra por t.
+V12 s2 0 0
+R12 s2 t2 5
+R22 s2 x2 8
+C12 x2 n2 0.5
+R32 n2 y2 10
+L12 y2 0 4
+Ip2 0 t2 AC 1
+* Copia con t en corto con la referencia (Vsc, 0 V, mide la corriente de cortocircuito).
+V13 s3 0 AC 40 90
+R13 s3 t3 5
+R23 s3 x3 8
+C13 x3 n3 0.5
+I13 n3 t3 AC 3 0
+R33 n3 y3 10
+L13 y3 0 4
+Vsc3 t3 0 0
+* respuesta: ZN = v(t2)
+* respuesta: IN = i(vsc3)
+* Copia 4: el circuito completo.
+V14 s4 0 AC 40 90
+R14 s4 t4 5
+R24 s4 x4 8
+C14 x4 n4 0.5
+I14 n4 t4 AC 3 0
+R34 n4 y4 10
+L14 y4 0 4
+Vm4 t4 r4 0
+R44 r4 q4 20
+L44 q4 0 15
+* respuesta: Io = i(vm4)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

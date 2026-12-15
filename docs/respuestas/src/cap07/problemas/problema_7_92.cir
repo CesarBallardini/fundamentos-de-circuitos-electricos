@@ -1,0 +1,12 @@
+Problema 7.92 - 4 nF con un periodo de una tension en diente de sierra (sube 10 V en 2 ms, baja en 5 us)
+* i(Vm) es la corriente que entra al capacitor; se mide a mitad de la subida y a mitad de la bajada.
+V1 s 0 PWL(0 0 2m 10 2.005m 0)
+Vm s a 0
+C1 a 0 4n
+.options method=gear
+.tran 0.1u 2.01m 0 0.1u
+.meas tran isub find i(Vm) at=1m
+.meas tran ibaj find i(Vm) at=2.0025m
+* respuesta: i subida = isub
+* respuesta: i bajada = ibaj
+.end

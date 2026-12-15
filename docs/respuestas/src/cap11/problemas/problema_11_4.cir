@@ -1,0 +1,12 @@
+Problema 11.4 - potencia de los resistores y de la fuente (fasores de pico)
+* A w = 1 rad/s: j4 ohm es un inductor de 4 H y -j6 ohm un capacitor de 1/6 F.
+V1 a 0 AC 20 30
+R1 a b 5
+L1 b 0 4
+R2 b c 8
+C2 c 0 {1/6}
+* respuesta: P 5 Ω = 0.5*mag(v(a)-v(b))^2/5
+* respuesta: P 8 Ω = 0.5*mag(v(b)-v(c))^2/8
+* respuesta: P fuente, entregada = 0.5*real(v(a)*conj(-i(v1)))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

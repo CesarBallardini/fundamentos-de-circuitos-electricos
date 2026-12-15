@@ -1,0 +1,19 @@
+Problema 3.26 - tres nodos con fuentes en serie con resistores (figura 3.75)
+* Vm (0 V) mide io, de v1 a v3 por el resistor de 10 ohm.
+Ia v1 v3 DC 3
+Vm v1 z DC 0
+Ra z v3 10
+Rb v1 v2 5
+Rc v2 v3 5
+Rd v1 a 20
+Va a 0 DC 15
+Re v2 b 5
+* H1 = 4 io, con su + arriba
+H1 b 0 Vm 4
+Rf v3 c 15
+Vb 0 c DC 10
+* respuesta: v1 = v(v1)
+* respuesta: v2 = v(v2)
+* respuesta: v3 = v(v3)
+.op
+.end

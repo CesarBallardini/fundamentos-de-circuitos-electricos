@@ -4,6 +4,9 @@ Respuestas de todos los problemas de fin de capítulo, calculadas con las soluci
 `src/cap01/soluciones_cap01.py` y verificadas por sus pruebas.
 No provienen del apéndice de respuestas del libro.
 Las magnitudes van en unidades del SI.
+La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
+y Octave: tres programas sueltos, que se pueden copiar y correr por separado, y que las pruebas comparan
+con estas respuestas.
 
 ## Sección 1.3
 
@@ -13,6 +16,20 @@ Las magnitudes van en unidades del SI.
 
 q = −n·e, con e = 1.602×10⁻¹⁹ C. *Nota: El signo negativo es el de la carga del electrón; en módulo son las mismas cifras.*
 
+??? example "Código del problema 1.1"
+
+    === "Python"
+
+        ```python title="problema_1_1.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_1.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_1.m"
+        ```
+
 </div>
 
 <div class="problema" id="p1-2" markdown>
@@ -20,6 +37,20 @@ q = −n·e, con e = 1.602×10⁻¹⁹ C. *Nota: El signo negativo es el de la c
 **1.2** — a) i = 3 mA; b) i = $16t+4$ A; c) i = $-3e^{-t}+10e^{-2t}$ nA; d) i = $1.2\pi\cos(120\pi t)$ nA; e) i = $-e^{-4t}\,(80\cos 50t+1000\sin 50t)$ μA
 
 i = dq/dt, derivando cada expresión (regla del producto en e).
+
+??? example "Código del problema 1.2"
+
+    === "Python"
+
+        ```python title="problema_1_2.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_2.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_2.m"
+        ```
 
 </div>
 
@@ -29,6 +60,20 @@ i = dq/dt, derivando cada expresión (regla del producto en e).
 
 q(t) = q(0) + ∫₀ᵗ i dτ. *Nota: En a la condición inicial impresa como «a(0) = 1 C» se toma como q(0) = 1 C.*
 
+??? example "Código del problema 1.3"
+
+    === "Python"
+
+        ```python title="problema_1_3.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_3.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_3.m"
+        ```
+
 </div>
 
 <div class="problema" id="p1-4" markdown>
@@ -37,6 +82,20 @@ q(t) = q(0) + ∫₀ᵗ i dτ. *Nota: En a la condición inicial impresa como «
 
 q = I·t con corriente constante.
 
+??? example "Código del problema 1.4"
+
+    === "Python"
+
+        ```python title="problema_1_4.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_4.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_4.m"
+        ```
+
 </div>
 
 <div class="problema" id="p1-5" markdown>
@@ -44,6 +103,20 @@ q = I·t con corriente constante.
 **1.5** — q = 25 C
 
 q = ∫₀¹⁰ (t/2) dt = t²/4 evaluada en 10 s.
+
+??? example "Código del problema 1.5"
+
+    === "Python"
+
+        ```python title="problema_1_5.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_5.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_5.m"
+        ```
 
 </div>
 
@@ -55,6 +128,20 @@ q = ∫₀¹⁰ (t/2) dt = t²/4 evaluada en 10 s.
 
 i = dq/dt: pendiente de cada tramo recto de q(t).
 
+??? example "Código del problema 1.6"
+
+    === "Python"
+
+        ```python title="problema_1_6.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_6.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_6.m"
+        ```
+
 </div>
 
 <div class="problema" id="p1-7" markdown>
@@ -64,6 +151,20 @@ i = dq/dt: pendiente de cada tramo recto de q(t).
 **1.7** — i(t) = 25 A en 0 < t < 2 s, -25 A en 2 < t < 6 s, 25 A en 6 < t < 8 s
 
 i = dq/dt: pendiente de cada tramo recto de q(t). *Nota: El problema pide el gráfico; se da la corriente constante de cada tramo, que lo define.*
+
+??? example "Código del problema 1.7"
+
+    === "Python"
+
+        ```python title="problema_1_7.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_7.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_7.m"
+        ```
 
 </div>
 
@@ -75,6 +176,20 @@ i = dq/dt: pendiente de cada tramo recto de q(t). *Nota: El problema pide el gr�
 
 q = ∫ i dt, área bajo la curva i(t).
 
+??? example "Código del problema 1.8"
+
+    === "Python"
+
+        ```python title="problema_1_8.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_8.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_8.m"
+        ```
+
 </div>
 
 <div class="problema" id="p1-9" markdown>
@@ -84,6 +199,20 @@ q = ∫ i dt, área bajo la curva i(t).
 **1.9** — a) q(1 s) = 10 C; b) q(3 s) = 22.5 C; c) q(5 s) = 30 C
 
 q = ∫₀ᵗ i dτ por áreas de trapecios bajo i(t).
+
+??? example "Código del problema 1.9"
+
+    === "Python"
+
+        ```python title="problema_1_9.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_9.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_9.m"
+        ```
 
 </div>
 
@@ -95,6 +224,20 @@ q = ∫₀ᵗ i dτ por áreas de trapecios bajo i(t).
 
 q = I·t con corriente constante.
 
+??? example "Código del problema 1.10"
+
+    === "Python"
+
+        ```python title="problema_1_10.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_10.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_10.m"
+        ```
+
 </div>
 
 <div class="problema" id="p1-11" markdown>
@@ -102,6 +245,20 @@ q = I·t con corriente constante.
 **1.11** — q = 3672 C; W = 4406 J
 
 q = I·t; W = V·q con tensión y corriente constantes.
+
+??? example "Código del problema 1.11"
+
+    === "Python"
+
+        ```python title="problema_1_11.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_11.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_11.m"
+        ```
 
 </div>
 
@@ -111,6 +268,20 @@ q = I·t; W = V·q con tensión y corriente constantes.
 
 q(t) = ∫₀ᵗ i dτ por tramos: parábola, rectas y constante. *Nota: El problema pide el gráfico; se da q(t) por tramos y sus valores en los quiebres, que lo definen.*
 
+??? example "Código del problema 1.12"
+
+    === "Python"
+
+        ```python title="problema_1_12.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_12.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_12.m"
+        ```
+
 </div>
 
 <div class="problema" id="p1-13" markdown>
@@ -118,6 +289,20 @@ q(t) = ∫₀ᵗ i dτ por tramos: parábola, rectas y constante. *Nota: El prob
 **1.13** — a) p(0.3 s) = 0.5976 W; b) W = 45.23 mJ
 
 i = dq/dt; p = v·i = 0.2π sen 8πt W; W = ∫₀^0.6 p dt en forma cerrada.
+
+??? example "Código del problema 1.13"
+
+    === "Python"
+
+        ```python title="problema_1_13.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_13.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_13.m"
+        ```
 
 </div>
 
@@ -127,6 +312,20 @@ i = dq/dt; p = v·i = 0.2π sen 8πt W; W = ∫₀^0.6 p dt en forma cerrada.
 
 q = ∫₀¹ i dt en forma cerrada; p = v·i. *Nota: Se toma q como la carga que pasó entre 0 y 1 s. La potencia absorbida es negativa: en ese instante el dispositivo entrega potencia.*
 
+??? example "Código del problema 1.14"
+
+    === "Python"
+
+        ```python title="problema_1_14.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_14.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_14.m"
+        ```
+
 </div>
 
 <div class="problema" id="p1-15" markdown>
@@ -134,6 +333,20 @@ q = ∫₀¹ i dt en forma cerrada; p = v·i. *Nota: Se toma q como la carga que
 **1.15** — a) q = 1.473 C; b) p(t) = $-90e^{-4t}$ W; c) W = −22.5 J
 
 v = 5 di/dt; p = v·i; q y W integrando exponenciales en forma cerrada. *Nota: La potencia y la energía absorbidas son negativas: el dispositivo entrega energía.*
+
+??? example "Código del problema 1.15"
+
+    === "Python"
+
+        ```python title="problema_1_15.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_15.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_15.m"
+        ```
 
 </div>
 
@@ -144,6 +357,20 @@ v = 5 di/dt; p = v·i; q y W integrando exponenciales en forma cerrada. *Nota: L
 **1.16** — a) p(t) = $150t$ mW en 0–2 s, $150t-600$ mW en 2–4 s, 0 después; W de 0 a 2 s = 300 mJ; W de 2 a 4 s = −300 mJ; b) W = 0 mJ
 
 p = v·i por tramos; W = ∫₀⁴ p dt por tramos. *Nota: La potencia salta de 300 mW a −300 mW en 2 s; las dos áreas se cancelan, así que la energía neta absorbida en 0–4 s es nula.*
+
+??? example "Código del problema 1.16"
+
+    === "Python"
+
+        ```python title="problema_1_16.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_16.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_16.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_16.m"
+        ```
 
 </div>
 
@@ -157,6 +384,20 @@ p = v·i por tramos; W = ∫₀⁴ p dt por tramos. *Nota: La potencia salta de 
 
 Conservación de la potencia: Σ p = 0. *Nota: Se toman los datos como potencias absorbidas (convención pasiva): p3 > 0, el elemento 3 la recibe.*
 
+??? example "Código del problema 1.17"
+
+    === "Python"
+
+        ```python title="problema_1_17.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_17.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_17.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_17.m"
+        ```
+
 </div>
 
 <div class="problema" id="p1-18" markdown>
@@ -166,6 +407,26 @@ Conservación de la potencia: Σ p = 0. *Nota: Se toman los datos como potencias
 **1.18** — p1 = −300 W; p2 = 100 W; p3 = 280 W; p4 = −32 W; p5 = −48 W
 
 Convención pasiva: p = v·i, negativa si la corriente entra por el terminal −.
+
+??? example "Código del problema 1.18"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_18.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_1_18.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_18.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_18.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_18.m"
+        ```
 
 </div>
 
@@ -177,6 +438,26 @@ Convención pasiva: p = v·i, negativa si la corriente entra por el terminal −
 
 LCK en el nodo superior: 4 = 1 + I.
 
+??? example "Código del problema 1.19"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_19.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_1_19.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_19.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_19.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_19.m"
+        ```
+
 </div>
 
 <div class="problema" id="p1-20" markdown>
@@ -186,6 +467,26 @@ LCK en el nodo superior: 4 = 1 + I.
 **1.20** — Vo = 18 V; V(C) = −10 V
 
 LTK en la malla izquierda: 30 = 12 + Vo.
+
+??? example "Código del problema 1.20"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_20.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_1_20.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_20.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_20.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_20.m"
+        ```
 
 </div>
 
@@ -197,6 +498,20 @@ LTK en la malla izquierda: 30 = 12 + Vo.
 
 I = P/V; q = I·t; n = q/e.
 
+??? example "Código del problema 1.21"
+
+    === "Python"
+
+        ```python title="problema_1_21.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_21.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_21.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_21.m"
+        ```
+
 </div>
 
 <div class="problema" id="p1-22" markdown>
@@ -204,6 +519,20 @@ I = P/V; q = I·t; n = q/e.
 **1.22** — q = 60 C
 
 q = I·t con corriente constante.
+
+??? example "Código del problema 1.22"
+
+    === "Python"
+
+        ```python title="problema_1_22.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_22.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_22.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_22.m"
+        ```
 
 </div>
 
@@ -213,6 +542,20 @@ q = I·t con corriente constante.
 
 W = P·t; costo = W·tarifa.
 
+??? example "Código del problema 1.23"
+
+    === "Python"
+
+        ```python title="problema_1_23.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_23.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_23.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_23.m"
+        ```
+
 </div>
 
 <div class="problema" id="p1-24" markdown>
@@ -220,6 +563,20 @@ W = P·t; costo = W·tarifa.
 **1.24** — W = 0.96 kWh; costo = 8.16 centavos
 
 W = P·t; costo = W·tarifa.
+
+??? example "Código del problema 1.24"
+
+    === "Python"
+
+        ```python title="problema_1_24.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_24.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_24.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_24.m"
+        ```
 
 </div>
 
@@ -229,6 +586,20 @@ W = P·t; costo = W·tarifa.
 
 W = P·t; costo = W·tarifa.
 
+??? example "Código del problema 1.25"
+
+    === "Python"
+
+        ```python title="problema_1_25.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_25.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_25.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_25.m"
+        ```
+
 </div>
 
 <div class="problema" id="p1-26" markdown>
@@ -236,6 +607,20 @@ W = P·t; costo = W·tarifa.
 **1.26** — a) I = 0.08 A; b) P = 0.48 W; c) W = 0.0048 kWh
 
 I = capacidad/tiempo; P = V·I; W = P·t. *Nota: El «ciclo de vida» de 10 h se toma como el tiempo en que se descarga por completo a corriente constante.*
+
+??? example "Código del problema 1.26"
+
+    === "Python"
+
+        ```python title="problema_1_26.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_26.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_26.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_26.m"
+        ```
 
 </div>
 
@@ -245,6 +630,20 @@ I = capacidad/tiempo; P = V·I; W = P·t. *Nota: El «ciclo de vida» de 10 h se
 
 q = I·t; W = ∫ v·I dt con v lineal en t; costo = W·tarifa.
 
+??? example "Código del problema 1.27"
+
+    === "Python"
+
+        ```python title="problema_1_27.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_27.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_27.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_27.m"
+        ```
+
 </div>
 
 <div class="problema" id="p1-28" markdown>
@@ -252,6 +651,20 @@ q = I·t; W = ∫ v·I dt con v lineal en t; costo = W·tarifa.
 **1.28** — a) I = 0.25 A; W = 262.8 kWh; b) costo = 31.54 dólares
 
 I = P/V; W = P·t; costo = W·tarifa. *Nota: Se toma un año de 365 días.*
+
+??? example "Código del problema 1.28"
+
+    === "Python"
+
+        ```python title="problema_1_28.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_28.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_28.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_28.m"
+        ```
 
 </div>
 
@@ -261,6 +674,20 @@ I = P/V; W = P·t; costo = W·tarifa. *Nota: Se toma un año de 365 días.*
 
 W = Σ P·t; costo = W·tarifa.
 
+??? example "Código del problema 1.29"
+
+    === "Python"
+
+        ```python title="problema_1_29.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_29.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_29.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_29.m"
+        ```
+
 </div>
 
 <div class="problema" id="p1-30" markdown>
@@ -269,6 +696,20 @@ W = Σ P·t; costo = W·tarifa.
 
 Cargo fijo más cada escalón por su tarifa.
 
+??? example "Código del problema 1.30"
+
+    === "Python"
+
+        ```python title="problema_1_30.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_30.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_30.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_30.m"
+        ```
+
 </div>
 
 <div class="problema" id="p1-31" markdown>
@@ -276,6 +717,20 @@ Cargo fijo más cada escalón por su tarifa.
 **1.31** — W = 350.4 kWh; costo = 42.05 dólares
 
 W = Σ P·t por día, por 365 días; costo = W·tarifa. *Nota: Se toma un año de 365 días.*
+
+??? example "Código del problema 1.31"
+
+    === "Python"
+
+        ```python title="problema_1_31.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_31.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_31.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_31.m"
+        ```
 
 </div>
 
@@ -287,6 +742,20 @@ W = Σ P·t por día, por 365 días; costo = W·tarifa. *Nota: Se toma un año d
 
 t = q/I.
 
+??? example "Código del problema 1.32"
+
+    === "Python"
+
+        ```python title="problema_1_32.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_32.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_32.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_32.m"
+        ```
+
 </div>
 
 <div class="problema" id="p1-33" markdown>
@@ -294,6 +763,20 @@ t = q/I.
 **1.33** — q = 6 C
 
 q = I·t con corriente constante.
+
+??? example "Código del problema 1.33"
+
+    === "Python"
+
+        ```python title="problema_1_33.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_33.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_33.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_33.m"
+        ```
 
 </div>
 
@@ -305,6 +788,20 @@ q = I·t con corriente constante.
 
 W = Σ P·Δt sobre los escalones; P media = W/24 h. *Nota: Los escalones se leen del eje horario de la figura: 6–8 de la mañana y 6–10 de la noche. «Potencia promedio por hora» se toma como la potencia media del día.*
 
+??? example "Código del problema 1.34"
+
+    === "Python"
+
+        ```python title="problema_1_34.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_34.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_34.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_34.m"
+        ```
+
 </div>
 
 <div class="problema" id="p1-35" markdown>
@@ -315,6 +812,20 @@ W = Σ P·Δt sobre los escalones; P media = W/24 h. *Nota: Los escalones se lee
 
 W = Σ P·Δt con escalones de 5 min = 1/12 h. *Nota: Las marcas 8.05, 8.10, … del eje se leen como horas y minutos (8:05, 8:10, …).*
 
+??? example "Código del problema 1.35"
+
+    === "Python"
+
+        ```python title="problema_1_35.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_35.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_35.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_35.m"
+        ```
+
 </div>
 
 <div class="problema" id="p1-36" markdown>
@@ -322,6 +833,20 @@ W = Σ P·Δt con escalones de 5 min = 1/12 h. *Nota: Las marcas 8.05, 8.10, …
 **1.36** — a) I = 4 A; b) t = 6667 días
 
 I = capacidad/t; t = capacidad/I. *Nota: Se supone que toda la capacidad nominal se entrega a cualquier corriente.*
+
+??? example "Código del problema 1.36"
+
+    === "Python"
+
+        ```python title="problema_1_36.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_36.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_36.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_36.m"
+        ```
 
 </div>
 
@@ -331,6 +856,20 @@ I = capacidad/t; t = capacidad/I. *Nota: Se supone que toda la capacidad nominal
 
 W = V·q con q = 40 Ah = 144 000 C.
 
+??? example "Código del problema 1.37"
+
+    === "Python"
+
+        ```python title="problema_1_37.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_37.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_37.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_37.m"
+        ```
+
 </div>
 
 <div class="problema" id="p1-38" markdown>
@@ -339,6 +878,20 @@ W = V·q con q = 40 Ah = 144 000 C.
 
 W = P·t.
 
+??? example "Código del problema 1.38"
+
+    === "Python"
+
+        ```python title="problema_1_38.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_38.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_38.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_38.m"
+        ```
+
 </div>
 
 <div class="problema" id="p1-39" markdown>
@@ -346,5 +899,19 @@ W = P·t.
 **1.39** — W = 2.4 kWh; costo = 24 centavos
 
 W = P·t; costo = W·tarifa.
+
+??? example "Código del problema 1.39"
+
+    === "Python"
+
+        ```python title="problema_1_39.py"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_39.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_1_39.m"
+        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_39.m"
+        ```
 
 </div>

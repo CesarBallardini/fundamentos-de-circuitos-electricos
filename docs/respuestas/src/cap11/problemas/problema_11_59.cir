@@ -1,0 +1,14 @@
+Problema 11.59 - potencia reactiva del inductor y del capacitor (fasores eficaces)
+* A w = 1 rad/s: -j20 ohm es un capacitor de 0.05 F y j30 ohm un inductor de 30 H.
+V1 a 0 AC 240 0
+R1 a b 50
+C1 b 0 0.05
+I1 0 b AC 4 0
+L1 b c 30
+R2 c 0 40
+* respuesta: Q inductor = imag((v(b)-v(c))*conj(v(c)/40))
+* respuesta: Q capacitor = -mag(v(b))^2/20
+* respuesta: con fasor de pico: Q inductor = 0.5*imag((v(b)-v(c))*conj(v(c)/40))
+* respuesta: con fasor de pico: Q capacitor = -0.5*mag(v(b))^2/20
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

@@ -1,0 +1,21 @@
+Problema 4.79 - el circuito del problema 4.57 por simulacion
+* G1 inyecta 0.5 vx en a desde tierra, con vx = v(m).
+* Copia _o: terminales abiertos (VTh = v(a)).
+V1_o p_o 0 DC 50
+R1_o p_o m_o 3
+R2_o m_o 0 6
+R3_o m_o a_o 2
+G1_o 0 a_o m_o 0 0.5
+R4_o a_o 0 10
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v(a)).
+V1_p p_p 0 DC 50
+R1_p p_p m_p 3
+R2_p m_p 0 6
+R3_p m_p a_p 2
+G1_p 0 a_p m_p 0 0.5
+R4_p a_p 0 10
+I1_p 0 a_p DC 1
+* respuesta: VTh = v(a_o)
+* respuesta: RTh = v(a_p)-v(a_o)
+.op
+.end

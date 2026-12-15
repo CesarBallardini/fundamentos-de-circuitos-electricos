@@ -1,0 +1,14 @@
+Problema 5.12 - inversor con un resistor en la entrada no inversora
+* Figura 5.51: vs llega por 5 kohm a la entrada inversora n, con 25 kohm de realimentacion hasta la salida o; la
+* entrada no inversora p va a tierra por 10 kohm. Por 10 kohm no circula corriente, asi que vp = 0 y el circuito
+* es un inversor: vo/vs = -25k/5k. Se toma vs = 1 V.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 s 0 DC 1.0
+R1 s n 5e3
+R2 n o 25e3
+R3 p 0 1e4
+E1 o 0 p n 1e6
+* respuesta: vo/vs = v(o)/v(s)
+.op
+.end

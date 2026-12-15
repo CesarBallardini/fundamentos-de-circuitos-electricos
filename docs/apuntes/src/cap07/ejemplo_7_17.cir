@@ -1,0 +1,19 @@
+Ejemplo 7.17 - 6 A con 2 ohm que se conectan a 4 ohm + 3 H al cerrar el interruptor (figura 7.63)
+* La llave se cierra en t = 1 ns; i(Vm) es i, hacia abajo por el inductor.
+I1 0 a 6
+R2 a 0 2
+S1 a b k1 0 llave
+Vk1 k1 0 PWL(0 0 1n 1)
+R4 b c 4
+Vm c c2 0
+L1 c2 0 3
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 0.5m 10 0 2m
+.meas tran x1 find i(Vm) at=0.25
+.meas tran x2 find i(Vm) at=1
+.meas tran xf find i(Vm) at=10
+.meas tran tau param='(1-0.25)/ln((x1-xf)/(x2-xf))'
+* respuesta: i(∞) = xf
+* respuesta: τ = tau
+.end

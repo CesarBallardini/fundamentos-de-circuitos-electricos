@@ -1,0 +1,31 @@
+Problema 19.30 - parametros h de las dos redes
+* Red a): 60 ohm de 1 a tierra y 40 ohm de 1 a 2. Red b): 10 ohm de 1 a 2 y 20 ohm de 2 a tierra.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros h de la red A, ensayo 1): puerto 1 1 A, puerto 2 en corto.
+R1a n1a 0 60
+R2a n1a n2a 40
+Ip1a 0 n1a DC 1
+Vp2a n2a 0 DC 0
+* Copia b (parametros h de la red A, ensayo 2): puerto 1 abierto, puerto 2 1 V.
+R1b n1b 0 60
+R2b n1b n2b 40
+Vp2b n2b 0 DC 1
+* Copia c (parametros h de la red B, ensayo 1): puerto 1 1 A, puerto 2 en corto.
+R1c n1c n2c 10
+R2c n2c 0 20
+Ip1c 0 n1c DC 1
+Vp2c n2c 0 DC 0
+* Copia d (parametros h de la red B, ensayo 2): puerto 1 abierto, puerto 2 1 V.
+R1d n1d n2d 10
+R2d n2d 0 20
+Vp2d n2d 0 DC 1
+* respuesta: a) h11 = v(n1a)
+* respuesta: a) h12 = v(n1b)
+* respuesta: a) h21 = (-i(vp2a))
+* respuesta: a) h22 = (-i(vp2b))
+* respuesta: b) h11 = v(n1c)
+* respuesta: b) h12 = v(n1d)
+* respuesta: b) h21 = (-i(vp2c))
+* respuesta: b) h22 = (-i(vp2d))
+.op
+.end

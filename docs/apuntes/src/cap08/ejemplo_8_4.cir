@@ -1,0 +1,23 @@
+Ejemplo 8.4 - 10 V y 4 ohm; interruptor que se abre; 0.02 F con 3 ohm, y 6 ohm con 0.5 H
+* El interruptor se abre en 1 ns. Vm mide i, hacia abajo por el inductor; v = v(p) - v(x).
+V1 s 0 10
+R4 s k 4
+Sw k p ctl 0 llave
+Vctl ctl 0 PWL(0 1 1n 0)
+C1 p x 0.02
+R3 x 0 3
+R6 p y 6
+Vm y y2 0
+L1 y2 0 0.5
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 0.1m 0.25 0 0.1m
+.meas tran i0 find i(Vm) at=100n
+.meas tran v0 find par('v(p)-v(x)') at=100n
+.meas tran i01 find i(Vm) at=0.1
+.meas tran i02 find i(Vm) at=0.2
+* respuesta: i(0) = i0
+* respuesta: v(0) = v0
+* respuesta: i(0.1 s) = i01
+* respuesta: i(0.2 s) = i02
+.end

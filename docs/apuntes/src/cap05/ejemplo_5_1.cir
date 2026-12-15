@@ -1,0 +1,19 @@
+Ejemplo 5.1 - inversor con el modelo de ganancia finita del 741 (figura 5.6)
+* El modelo de la figura 5.4 como subcircuito: Ri entre las entradas y la fuente A*vd detras de Ro.
+.subckt opamp inp inn out A=2e5 Rin=2Meg Rout=50
+Ri inp inn {Rin}
+E1 x 0 inp inn {A}
+Ro x out {Rout}
+.ends opamp
+* vs = 2 V llega por 10 kohm a la entrada inversora n; 20 kohm de n a la salida o; la no inversora a tierra.
+Vs s 0 DC 2
+R1 s n 10k
+Rf n o 20k
+X1 0 n o opamp
+* i: corriente del resistor de 20 kohm, de n hacia la salida.
+* respuesta: v1 = v(n)
+* respuesta: vo = v(o)
+* respuesta: vo/vs = v(o)/2
+* respuesta: i = (v(n)-v(o))/20e3
+.op
+.end

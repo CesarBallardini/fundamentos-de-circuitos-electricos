@@ -1,0 +1,28 @@
+Ejemplo 4.18 - puente desequilibrado (figura 4.64)
+* s: + de la fuente de 220 V; a y b: los puntos medios de las dos ramas.
+* Copia _g: con el galvanometro (40 ohm y Vg de 0 V, que mide I de a hacia b).
+* Copia _o: terminales abiertos (VTh = v_ab).
+V1_o s_o 0 DC 220
+R1_o s_o a_o 3000
+R2_o a_o 0 1000
+R3_o s_o b_o 400
+R4_o b_o 0 600
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v_ab).
+V1_p s_p 0 DC 220
+R1_p s_p a_p 3000
+R2_p a_p 0 1000
+R3_p s_p b_p 400
+R4_p b_p 0 600
+I1_p b_p a_p DC 1
+V1_g s_g 0 DC 220
+R1_g s_g a_g 3000
+R2_g a_g 0 1000
+R3_g s_g b_g 400
+R4_g b_g 0 600
+R5_g a_g g_g 40
+Vg_g g_g b_g DC 0
+* respuesta: RTh = (v(a_p)-v(b_p))-(v(a_o)-v(b_o))
+* respuesta: VTh = (v(a_o)-v(b_o))
+* respuesta: I = i(vg_g)
+.op
+.end

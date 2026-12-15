@@ -1,0 +1,18 @@
+Problema 18.60 - is = 10 + 8 cos(2 pi t + 30) + 5 cos(4 pi t - 150) mA sobre 1 F || (2 ohm + 1 H)
+* v es la tension del inductor. La cd no llega al inductor como tension (es un cortocircuito): V = 0.
+* Copia 1, la armonica de 2 pi rad/s, a f = 1 Hz: v(b).
+I1 0 a AC 8m 30
+C1 a 0 1
+R1 a b 2
+L1 b 0 1
+* Copia 2, la armonica de 4 pi rad/s, escalada en frecuencia para resolverla tambien a 1 Hz: con L y C
+* al doble, cada impedancia a 2 pi rad/s es la del circuito original a 4 pi rad/s, y la tension del
+* inductor, j w (2L) IL, tambien. v(d).
+I2 0 c AC 5m -150
+C2 c 0 2
+R2 c d 2
+L2 d 0 2
+.ac lin 1 1 1
+* respuesta: V(2π) = v(b)
+* respuesta: V(4π) = v(d)
+.end

@@ -1,0 +1,14 @@
+Problema 3.49 - superlazo con una fuente controlada (figura 3.94)
+* Vm (0 V) mide io, la corriente que baja por el resistor de 2 ohm de la izquierda.
+Ra l r 3
+Rb l vo 1
+Rc vo r 2
+Vm l z DC 0
+Rd z 0 2
+* F1 = 2 io entra al nodo vo
+F1 0 vo Vm 2
+Va r 0 DC 16
+* respuesta: vo = v(vo)
+* respuesta: io = i(vm)
+.op
+.end

@@ -1,0 +1,15 @@
+Ejemplo 6.10 - energia almacenada en cd (figura 6.27)
+* El .op abre el capacitor y pone el inductor en corto por si solo.
+V1 s 0 12
+R1 s n 1
+R2 n c 4
+C1 c 0 1
+R3 n l 5
+L1 l 0 2
+* respuesta: i = -i(v1)
+* respuesta: vC = v(c)
+* respuesta: iL = i(l1)
+* respuesta: wC = 0.5*1*v(c)*v(c)
+* respuesta: wL = 0.5*2*i(l1)*i(l1)
+.op
+.end

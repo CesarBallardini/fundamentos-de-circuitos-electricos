@@ -1,0 +1,18 @@
+Problema 6.33 - equivalente de Thevenin de la figura 6.65 (b es la referencia)
+* Copia 1: la fuente sube de 0 a 15 V en 1 ms con los capacitores descargados; VTh es la tension en vacio de a.
+V1 s 0 PWL(0 0 1m 15)
+C1 s a 5
+C2 a 0 3
+C3 a 0 2
+* Copia 2: la fuente anulada (corto) y una rampa de 1 V/ms en el terminal: la corriente es CTh por 1000 V/s.
+V2 t 0 PWL(0 0 1m 1)
+C4 t 0 5
+C5 t 0 3
+C6 t 0 2
+.tran 10u 2m uic
+.meas tran vth find v(a) at=2m
+.meas tran i2 find par('-i(v2)') at=0.5m
+.meas tran cth param='i2/1000'
+* respuesta: VTh = vth
+* respuesta: CTh = cth
+.end

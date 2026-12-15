@@ -1,0 +1,18 @@
+Ejemplo 5.2 - no inversor con el modelo ideal
+* Figura 5.9: la fuente vs = 1 V va a la entrada no inversora p; la entrada inversora n tiene 5 kohm a tierra y
+* 40 kohm a la salida o, y la carga de 20 kohm va de o a tierra. Amplificador ideal: vn = vp y no entra
+* corriente, asi que 40 kohm y 5 kohm forman un divisor: vn = vo/9. io es la corriente que sale del amplificador
+* hacia o: la del divisor mas la de la carga.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+* Vio_<salida> (0 V) mide la corriente que el amplificador entrega a su salida.
+V1 p 0 DC 1.0
+R1 n 0 5e3
+R2 n o 40e3
+R3 o 0 20e3
+E1 o_y 0 p n 1e6
+Vio_o o_y o 0
+* respuesta: vo/vs = v(o)/v(p)
+* respuesta: io = i(vio_o)
+.op
+.end

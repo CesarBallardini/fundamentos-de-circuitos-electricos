@@ -1,0 +1,40 @@
+Problema 17.41 - pasabajas LC con la senoide rectificada, cd y armonicas 1 a 3
+* Cada armonica es un circuito fasorial: una copia del circuito por armonica, cada una con su fuente AC
+* (amplitud de pico y fase de esa armonica, referida al coseno).
+* copia 0: la cd, 0.63662 V (en f = 0 los capacitores quedan abiertos)
+V0 s0 0 AC 0.636619772368 0
+L1_0 s0 o0 2
+C1_0 o0 0 0.1
+R1_0 o0 0 10
+* copia 1: armonica 1, 0.424413 V con fase 180 grados (coseno)
+V1 s1 0 AC 0.424413181578 180
+L1_1 s1 o1 2
+C1_1 o1 0 0.1
+R1_1 o1 0 10
+* copia 2: armonica 2, 0.0848826 V con fase 180 grados (coseno)
+V2 s2 0 AC 0.0848826363157 180
+L1_2 s2 o2 2
+C1_2 o2 0 0.1
+R1_2 o2 0 10
+* copia 3: armonica 3, 0.0363783 V con fase 180 grados (coseno)
+V3 s3 0 AC 0.0363782727067 180
+L1_3 s3 o3 2
+C1_3 o3 0 0.1
+R1_3 o3 0 10
+* barrido lineal desde 0 con paso f0: pasa justo por cada armonica (y una mas, de margen)
+.ac lin 5 0 1.27323954473516
+.meas ac re0 find vr(o0) at=0
+.meas ac re1 find vr(o1) at=0.318309886183791
+.meas ac im1 find vi(o1) at=0.318309886183791
+.meas ac re2 find vr(o2) at=0.636619772367581
+.meas ac im2 find vi(o2) at=0.636619772367581
+.meas ac re3 find vr(o3) at=0.954929658551372
+.meas ac im3 find vi(o3) at=0.954929658551372
+* respuesta: vo cd = re0
+* respuesta: Re Vo1 = re1
+* respuesta: Im Vo1 = im1
+* respuesta: Re Vo2 = re2
+* respuesta: Im Vo2 = im2
+* respuesta: Re Vo3 = re3
+* respuesta: Im Vo3 = im3
+.end

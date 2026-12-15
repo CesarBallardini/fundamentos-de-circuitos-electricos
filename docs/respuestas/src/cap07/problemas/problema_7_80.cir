@@ -1,0 +1,30 @@
+Problema 7.80 - la llave pasa del contacto a (union de las dos mitades) al contacto b (3 ohm) en t = 0
+* Llave de dos vias como dos llaves complementarias que conmutan en t = 1 ns.
+* Vm (0 V) en serie con el inductor de 4 H: i(Vm) es iL hacia abajo; vo = v(r); i1 = v(l)/5; i2 = v(r)/6.
+V30 s 0 30
+R10 s l 10
+R5 l 0 5
+Sa l r ka 0 llave
+Vka ka 0 PWL(0 1 1n 0)
+Sb r b kb 0 llave
+Vkb kb 0 PWL(0 0 1n 1)
+R3 b 0 3
+R6 r 0 6
+Vm r r2 0
+L1 r2 0 4
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 1m 10 0 5m
+.meas tran i10 find par('v(l)/5') at=1u
+.meas tran i20 find par('v(r)/6') at=1u
+.meas tran vo0 find v(r) at=1u
+.meas tran x1 find i(Vm) at=0.5
+.meas tran x2 find i(Vm) at=2
+.meas tran tau param='(2-0.5)/ln(x1/x2)'
+.meas tran i1f find par('v(l)/5') at=10
+* respuesta: a) i1(0+) = i10
+* respuesta: a) i2(0+) = i20
+* respuesta: a) vo(0+) = vo0
+* respuesta: b) τ = tau
+* respuesta: c) i1(∞) = i1f
+.end

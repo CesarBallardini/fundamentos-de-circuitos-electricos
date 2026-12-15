@@ -1,0 +1,10 @@
+Problema 4.31 - fuente controlada por vx (figura 4.99)
+* E1: v(c) = 2 vx, con vx = v(a) - v(b).
+V1 a 0 DC 12
+R1 a b 3
+R2 b 0 8
+R3 b c 6
+E1 c 0 a b 2
+* respuesta: vx = v(a)-v(b)
+.op
+.end

@@ -1,0 +1,21 @@
+Ejemplo 8.8 - 4 A en paralelo con 20 H; interruptor hasta n; 20 ohm, 8 mF y 20 ohm con 30u(-t) V
+* El interruptor se cierra y la fuente de 30 V baja a cero en 1 ns. Vm mide i, hacia abajo; v = v(n).
+I1 0 x 4
+Vm x x2 0
+L1 x2 0 20
+Sw x n ctl 0 llave
+Vctl ctl 0 PWL(0 0 1n 1)
+R20a n 0 20
+C1 n 0 8m
+R20b n y 20
+Vs y 0 PWL(0 30 1n 0)
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 1m 30 0 2m
+.meas tran i0 find i(Vm) at=100n
+.meas tran v0 find v(n) at=100n
+.meas tran iinf find i(Vm) at=29.9
+* respuesta: i(0) = i0
+* respuesta: v(0) = v0
+* respuesta: i(∞) = iinf
+.end

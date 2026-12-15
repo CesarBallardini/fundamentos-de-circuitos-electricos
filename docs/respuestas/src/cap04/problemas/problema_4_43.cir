@@ -1,0 +1,27 @@
+Problema 4.43 - corriente ix con el equivalente visto por el 6 ohm
+* p: + de la fuente de 20 V; el 6 ohm va de a a b y se repone en la copia _c.
+* Copia _o: terminales abiertos (VTh = v(a) - v(b)).
+V1_o p_o 0 DC 20
+R1_o p_o a_o 10
+R2_o a_o 0 10
+R3_o b_o 0 5
+I1_o 0 b_o DC 2
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v(a) - v(b)).
+V1_p p_p 0 DC 20
+R1_p p_p a_p 10
+R2_p a_p 0 10
+R3_p b_p 0 5
+I1_p 0 b_p DC 2
+I2_p b_p a_p DC 1
+* Copia _c: con el 6 ohm.
+V1_c p_c 0 DC 20
+R1_c p_c a_c 10
+R2_c a_c 0 10
+R3_c b_c 0 5
+I1_c 0 b_c DC 2
+R4_c a_c b_c 6
+* respuesta: VTh = (v(a_o)-v(b_o))
+* respuesta: RTh = (v(a_p)-v(b_p))-(v(a_o)-v(b_o))
+* respuesta: ix = (v(b_c)-v(a_c))/6
+.op
+.end

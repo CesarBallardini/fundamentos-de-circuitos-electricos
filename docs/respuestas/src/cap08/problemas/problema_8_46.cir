@@ -1,0 +1,12 @@
+Problema 8.46 - 12u(t) V; 8 mH en paralelo con 5 uF hasta b; 2 kohm de b a tierra
+* La fuente es una PWL que sube en 1 ns; antes todo esta en cero. Vm mide i, por el inductor hacia b.
+V1 a 0 PWL(0 0 1n 12)
+Vm a a2 0
+L1 a2 b 8m
+C1 a b 5u
+R2k b 0 2k
+.options method=gear
+.tran 10u 0.6 0 20u
+.meas tran iinf find i(Vm) at=0.599
+* respuesta: i(∞) = iinf
+.end

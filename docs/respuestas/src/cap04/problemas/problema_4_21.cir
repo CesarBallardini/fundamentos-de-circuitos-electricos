@@ -1,0 +1,10 @@
+Problema 4.21 - transformacion de fuentes (figura 4.89)
+* a: + de la fuente de 12 V; b: nodo de vo.
+V1 a 0 DC 12
+R1 a b 6
+R2 b 0 3
+I1 0 b DC 2
+* respuesta: vo = v(b)
+* respuesta: io = (v(a)-v(b))/6
+.op
+.end

@@ -1,0 +1,15 @@
+Problema 16.11 - red RL de dos mallas con un escalon de 10 V
+* VA (0 V) mide i1; i(L2) es i2 (horaria: baja por el inductor de 1 H).
+V1 1 0 10
+VA 1 2 0
+R1 2 a 1
+L1 a 0 0.25 IC=0
+R2 a b 4
+L2 b 0 1 IC=0
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 0.1m 0.5 0 0.1m uic
+.meas tran i1 find i(VA) at=0.5
+.meas tran i2 find i(L2) at=0.5
+* respuesta: i1(0.5 s) = i1
+* respuesta: i2(0.5 s) = i2
+.end

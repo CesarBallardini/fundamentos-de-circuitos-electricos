@@ -1,0 +1,14 @@
+Ejemplo 13.6 - el problema de practica 13.1 con el circuito T
+* El circuito de la figura 13.27 con las bobinas acopladas (no el T), a w = 1 rad/s: j8 -> 8 H, j5 -> 5 H,
+* k = 1/sqrt(8*5). Primer nodo de cada L = su punto: L1 arriba (p), L2 abajo (0). I2 sube por el 10 ohm.
+Vs s 0 DC 0 AC 6 90
+R4 s p 4
+L1 p 0 8
+L2 0 q 5
+K12 L1 L2 0.15811388300841897
+R10 q 0 10
+* respuesta: I1 = i(l1)
+* respuesta: I2 = -v(q)/10
+* respuesta: Vo = v(q)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

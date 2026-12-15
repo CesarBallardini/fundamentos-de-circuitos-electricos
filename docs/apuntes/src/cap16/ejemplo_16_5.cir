@@ -1,0 +1,30 @@
+Ejemplo 16.5 - superposicion: cada fuente del circuito en s por separado
+* Cuatro copias del circuito del ejemplo 16.4 (sufijos 1 a 4): 1) solo la fuente de 10 V; 2) solo la
+* corriente inicial del inductor (-1 A); 3) solo la tension inicial del capacitor (5 V); 4) todo junto.
+V1 x1 0 10
+R1 x1 a1 {10/3}
+L1 a1 0 5 IC=0
+C1 a1 0 0.1 IC=0
+V2 x2 0 0
+R2 x2 a2 {10/3}
+L2 a2 0 5 IC=-1
+C2 a2 0 0.1 IC=0
+V3 x3 0 0
+R3 x3 a3 {10/3}
+L3 a3 0 5 IC=0
+C3 a3 0 0.1 IC=5
+V4 x4 0 10
+R4 x4 a4 {10/3}
+L4 a4 0 5 IC=-1
+C4 a4 0 0.1 IC=5
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 1 0 1m uic
+.meas tran v1 find v(a1) at=1
+.meas tran v2 find v(a2) at=1
+.meas tran v3 find v(a3) at=1
+.meas tran v4 find v(a4) at=1
+* respuesta: v1(1 s) = v1
+* respuesta: v2(1 s) = v2
+* respuesta: v3(1 s) = v3
+* respuesta: suma (1 s) = v4
+.end

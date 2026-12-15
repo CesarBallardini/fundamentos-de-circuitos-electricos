@@ -1,0 +1,15 @@
+Problema 14.44 - 1 ohm, 20 mH y la rama de 9 uF en serie con 0.1 ohm, en paralelo
+* Fuente de corriente de 1 A hacia el nodo a: la tension de a es la impedancia de entrada (en ohm).
+I1 0 a dc 0 ac 1
+R1 a 0 1
+L1 a 0 20m
+C1 a b 9u
+R2 b 0 0.1
+* La admitancia es real donde la fase de v(a) se anula; alli v(a) es Zen(w0).
+.meas ac f0 when vp(a)=0
+.meas ac w0 param='6.283185307179586*f0'
+.meas ac z0 find vm(a) when vp(a)=0
+* respuesta: ω0 = w0
+* respuesta: Zen(ω0) = z0
+.ac lin 20001 200 600
+.end

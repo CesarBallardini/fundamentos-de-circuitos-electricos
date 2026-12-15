@@ -1,0 +1,26 @@
+Problema 19.31 - parametros h con una fuente 4*I1
+* Nodos: 1 y 2 bornes +; Vx mide I1 (de 1 a 5); 3 nodo de los 2 ohm; F1 lleva 4*I1 de tierra a 4.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros h, ensayo 1): puerto 1 1 A, puerto 2 en corto.
+Vxa n1a n5a 0
+R1a n5a n3a 1
+R2a n3a 0 2
+R3a n3a n4a 2
+F1a 0 n4a Vxa 4
+R4a n4a n2a 1
+Ip1a 0 n1a DC 1
+Vp2a n2a 0 DC 0
+* Copia b (parametros h, ensayo 2): puerto 1 abierto, puerto 2 1 V.
+Vxb n1b n5b 0
+R1b n5b n3b 1
+R2b n3b 0 2
+R3b n3b n4b 2
+F1b 0 n4b Vxb 4
+R4b n4b n2b 1
+Vp2b n2b 0 DC 1
+* respuesta: h11 = v(n1a)
+* respuesta: h12 = v(n1b)
+* respuesta: h21 = (-i(vp2a))
+* respuesta: h22 = (-i(vp2b))
+.op
+.end

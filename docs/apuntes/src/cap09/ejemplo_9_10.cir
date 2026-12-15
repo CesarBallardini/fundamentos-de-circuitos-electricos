@@ -1,0 +1,13 @@
+Ejemplo 9.10 - impedancia de entrada a 50 rad/s (figura 9.23)
+* Fuente de prueba de 1 A (fasor 1 0) en el terminal t: el fasor v(t) en volts es Zent en ohms.
+Iprueba 0 t DC 0 AC 1
+C1 t a 2m
+* Rama 3 ohm + 10 mF y rama 0.2 H + 8 ohm, de a a la referencia.
+R1 a b 3
+C2 b 0 10m
+L1 a c 0.2
+R2 c 0 8
+* respuesta: Zent = v(t)
+* omega = 50 rad/s: f = omega/(2 pi) = 7.957747155 Hz
+.ac lin 1 7.957747154594767 7.957747154594767
+.end

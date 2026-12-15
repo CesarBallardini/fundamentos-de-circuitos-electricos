@@ -1,0 +1,11 @@
+Problema 9.88 - serie de -j20, j30, 120 y -j20 ohm a 250 Hz
+* Elementos a 250 Hz: C = 1/(omega 20) para -j20 ohm y L = 30/omega para j30 ohm (omega = 2 pi 250).
+* Fuente de prueba de 1 A en t: v(t) es Z. La parte b) pide otra frecuencia y queda en Python y Octave.
+Iprueba 0 t DC 0 AC 1
+C1 t a {1/(2*3.141592653589793*250*20)}
+L1 a b {30/(2*3.141592653589793*250)}
+R1 b d 120
+C2 d 0 {1/(2*3.141592653589793*250*20)}
+* respuesta: a) Z = v(t)
+.ac lin 1 250 250
+.end

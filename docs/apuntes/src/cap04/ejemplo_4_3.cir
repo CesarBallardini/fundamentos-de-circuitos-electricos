@@ -1,0 +1,22 @@
+Ejemplo 4.3 - superposicion con 6 V y 3 A (figura 4.6)
+* p: + de la fuente de 6 V; n: nodo de v (sobre el 4 ohm).
+* Copia _t: las dos fuentes.
+V1_t p_t 0 DC 6
+R1_t p_t n_t 8
+R2_t n_t 0 4
+I1_t 0 n_t DC 3
+* Copia _1: solo 6 V.
+V1_1 p_1 0 DC 6
+R1_1 p_1 n_1 8
+R2_1 n_1 0 4
+I1_1 0 n_1 DC 0
+* Copia _2: solo 3 A.
+V1_2 p_2 0 DC 0
+R1_2 p_2 n_2 8
+R2_2 n_2 0 4
+I1_2 0 n_2 DC 3
+* respuesta: v = v(n_t)
+* respuesta: v por 6 V = v(n_1)
+* respuesta: v por 3 A = v(n_2)
+.op
+.end

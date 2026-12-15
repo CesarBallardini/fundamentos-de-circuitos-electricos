@@ -1,0 +1,13 @@
+Problema 6.13 - tensiones de los capacitores en cd (figura 6.49)
+* El .op abre los capacitores por si solo (el valor de C no importa). v1 = v(n1), v2 = v(n3).
+R1 n1 0 30
+C1 n1 0 1u
+R2 n1 n2 10
+R3 n2 m 20
+V1 m 0 60
+R4 n2 n3 50
+C2 n3 0 1u
+* respuesta: v1 = v(n1)
+* respuesta: v2 = v(n3)
+.op
+.end

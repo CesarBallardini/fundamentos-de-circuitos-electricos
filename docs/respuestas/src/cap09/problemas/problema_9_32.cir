@@ -1,0 +1,9 @@
+Problema 9.32 - 100 V sobre una carga de 5 + j4 ohm
+* La carga se simula a omega = 1 rad/s: j4 ohm es un inductor de 4 H. IL sale por el + de la fuente.
+Vs a 0 DC 0 AC 100
+R1 a b 5
+L1 b 0 4
+* respuesta: IL = -i(vs)
+* omega = 1 rad/s: f = omega/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

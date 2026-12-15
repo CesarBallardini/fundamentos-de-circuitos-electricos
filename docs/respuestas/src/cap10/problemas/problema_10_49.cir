@@ -1,0 +1,11 @@
+Problema 10.49 - transformacion de una fuente de corriente (figura 10.98), omega = 200 rad/s
+* 8 sen(200t + 30) A = 8 cos(200t - 60) A. i va por el resistor de 3 ohm, de a hacia b.
+R1 a 0 5
+I1 0 a AC 8 -60
+R2 a b 3
+L1 b y 5m
+C1 y 0 1m
+* respuesta: I = (v(a)-v(b))/3
+* Un solo punto de frecuencia: f = omega/(2 pi) = 200/(2 pi) Hz
+.ac lin 1 31.830988618379067 31.830988618379067
+.end

@@ -1,0 +1,16 @@
+Problema 16.28 - transformador lineal con un escalon de 6 V
+* El punto de cada bobina es su primer nodo: L1 tiene el punto en tierra, L2 en q.
+* k = M/sqrt(L1 L2) = 1/sqrt(2).
+V1 1 0 6
+R1 1 p 1
+L1 0 p 2 IC=0
+L2 q 0 1 IC=0
+K1 L1 L2 0.7071067811865476
+R2 q 0 2
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 2 0 1m uic
+.meas tran vo1 find v(q) at=0.5
+.meas tran vo2 find v(q) at=2
+* respuesta: vo(0.5 s) = vo1
+* respuesta: vo(2 s) = vo2
+.end

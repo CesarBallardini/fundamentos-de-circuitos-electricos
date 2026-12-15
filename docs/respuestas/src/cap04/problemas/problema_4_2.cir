@@ -1,0 +1,20 @@
+Problema 4.2 - escalera con 1 A y con 1 uA (figura 4.70)
+* a: nodo de la fuente; b: nodo del 6 ohm; c: salida, sobre el 2 ohm.
+* Copia _1: 1 A.
+I1_1 0 a_1 DC 1
+R1_1 a_1 0 8
+R2_1 a_1 b_1 5
+R3_1 b_1 0 6
+R4_1 b_1 c_1 4
+R5_1 c_1 0 2
+* Copia _u: 1 uA.
+I1_u 0 a_u DC 1e-06
+R1_u a_u 0 8
+R2_u a_u b_u 5
+R3_u b_u 0 6
+R4_u b_u c_u 4
+R5_u c_u 0 2
+* respuesta: vo con 1 A = v(c_1)
+* respuesta: vo con 1 µA = v(c_u)
+.op
+.end

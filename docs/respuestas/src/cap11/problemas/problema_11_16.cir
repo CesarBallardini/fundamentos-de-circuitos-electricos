@@ -1,0 +1,20 @@
+Problema 11.16 - Thevenin con una fuente controlada 0.5vo (fasores de pico)
+* G1 lleva 0.5*v(b) de b hacia c.
+V1 a1 0 AC 10 0
+R1 a1 b1 2
+C1 b1 0 0.05
+R2 b1 c1 4
+L1 c1 0 1
+G1 b1 c1 b1 0 0.5
+* Copia 2, la fuente en cortocircuito y 1 A en c2.
+R3 0 b2 2
+C2 b2 0 0.05
+R4 b2 c2 4
+L2 c2 0 1
+G2 b2 c2 b2 0 0.5
+I2 0 c2 AC 1 0
+* respuesta: ZTh = v(c2)
+* respuesta: ZL = conj(v(c2))
+* respuesta: Pmáx = mag(v(c1))^2/(8*real(v(c2)))
+.ac lin 1 0.6366197723675814 0.6366197723675814
+.end

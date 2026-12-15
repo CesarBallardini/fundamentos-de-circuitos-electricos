@@ -1,0 +1,27 @@
+Problema 12.27 - fuente en delta de 208 V, linea de 2 + j1 ohm y estrella de 6 + j4 ohm
+* Fuente en delta con 1 uohm en serie con cada fuente y el vertice c como referencia.
+* xa, xb, xc: bornes de la carga (SPICE no distingue A de a); xn: neutro de la carga.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Vab a qab AC 208 0
+Rsab qab b 1u
+Vbc b qbc AC 208 -120
+Rsbc qbc c 1u
+Vca c qca AC 208 120
+Rsca qca a 1u
+Vtierra c 0 0
+RLa a mLa 2
+LLa mLa xa 1
+RLb b mLb 2
+LLb mLb xb 1
+RLc c mLc 2
+LLc mLc xc 1
+RA xa mA 6
+LA mA xn 4
+RB xb mB 6
+LB mB xn 4
+RC xc mC 6
+LC mC xn 4
+* respuesta: VL carga = mag(v(xa)-v(xb))
+* respuesta: VAB = v(xa)-v(xb)
+.ac lin 1 0.159154943 0.159154943
+.end

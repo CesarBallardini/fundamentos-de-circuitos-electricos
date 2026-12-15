@@ -1,0 +1,17 @@
+Problema 8.19 - 120 V, 10 ohm y una llave hasta m; 4 H de m a tierra y 1 F con el + en tierra
+* La llave se abre en 1 ns. v = -v(m), porque el + del capacitor esta en la referencia.
+* Sin resistencia, la pulsacion de la oscilacion es w0; se mide entre dos cruces de v por cero.
+V1 s 0 120
+R10 s k 10
+Sw k m ctl 0 llave
+Vctl ctl 0 PWL(0 1 1n 0)
+L1 m 0 4
+C1 0 m 1
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 1m 30 0 1m
+.meas tran w0_t1 when par('-v(m)')=0 cross=2 td=1u
+.meas tran w0_t2 when par('-v(m)')=0 cross=3 td=1u
+.meas tran w0 param='3.141592653589793/(w0_t2-w0_t1)'
+* respuesta: ω0 = w0
+.end

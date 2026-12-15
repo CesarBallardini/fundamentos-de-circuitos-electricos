@@ -1,0 +1,11 @@
+Problema 14.46 - fuente de corriente en a; 1 ohm y 1 H de a a tierra; 1 ohm de a a b; 1 F y 1 ohm de b a tierra
+* Con I = 1 A, v(b) es H = Vo/I; a f = 1/(2 pi) Hz, w = 1 rad/s.
+I1 0 a dc 0 ac 1
+R1 a 0 1
+L1 a 0 1
+R2 a b 1
+C1 b 0 1
+R3 b 0 1
+* respuesta: |H(j1)| = mag(v(b))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

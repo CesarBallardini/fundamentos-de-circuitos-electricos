@@ -1,0 +1,11 @@
+Problema 9.87 - (50 ohm + 2 uF) || (10 mH + 80 ohm) || 100 ohm a 2 kHz
+* Fuente de prueba de 1 A en t: v(t) es Z.
+Iprueba 0 t DC 0 AC 1
+R1 t a 50
+C1 a 0 2u
+L1 t b 10m
+R2 b 0 80
+R3 t 0 100
+* respuesta: Z = v(t)
+.ac lin 1 2000 2000
+.end

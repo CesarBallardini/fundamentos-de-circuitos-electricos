@@ -1,0 +1,22 @@
+Ejemplo 10.8 - equivalente de Thevenin de un puente (figura 10.22)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* El nodo f es la referencia; los terminales son e (a) y c (b).
+* Copia a circuito abierto.
+V11 d1 0 AC 120 75
+C11 d1 e1 {1/6}
+R11 e1 0 8
+R21 d1 c1 4
+L11 c1 0 12
+* Copia con las fuentes independientes anuladas y 1 A de prueba que entra por e.
+V12 d2 0 0
+C12 d2 e2 {1/6}
+R12 e2 0 8
+R22 d2 c2 4
+L12 c2 0 12
+Ip2 c2 e2 AC 1
+* respuesta: Vth = v(e1)-v(c1)
+* respuesta: Zth = v(e2)-v(c2)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

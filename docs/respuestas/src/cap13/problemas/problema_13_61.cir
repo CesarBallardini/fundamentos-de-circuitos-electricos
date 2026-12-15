@@ -1,0 +1,23 @@
+Problema 13.61 - dos transformadores con los puntos cruzados
+* Transformador ideal 1:n: d1/u1 bornes con y sin punto del primario, d2/u2 los del secundario.
+* E impone V(d2,u2) = n V(d1,u1); la fuente de 0 V mide la corriente que sale por d2, y F hace que por d1
+* entre n veces esa corriente.
+.subckt ideal d1 u1 d2 u2 n=1
+E1 x u2 d1 u1 {n}
+Vm x d2 DC 0
+F1 d1 u1 Vm {n}
+.ends ideal
+* X1: punto del primario arriba (p), del secundario abajo (0). X2: punto del primario abajo (0), del
+* secundario arriba (u). Cada lado se refiere a tierra.
+Vs s 0 DC 0 AC 24
+R2 s p 2
+X1 p 0 0 q ideal n=5
+R14 q r 14
+R60 r 0 60
+X2 0 r u 0 ideal n=1.3333333333333333
+R160 u 0 160
+* respuesta: I1 = (v(s)-v(p))/2
+* respuesta: I2 = v(u)/160
+* respuesta: Vo = v(q)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

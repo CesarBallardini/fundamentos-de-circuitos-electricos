@@ -1,0 +1,32 @@
+Problema 10.42 - superposicion de dos fuentes de la misma frecuencia (figura 10.86)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Tres copias: a) solo la fuente de 20 V (la otra en corto), b) solo la de 30/45 V, c) las dos.
+* Vm (0 V) es el cable que lleva Io del nodo a al nodo b.
+V1a sa 0 AC 20 0
+L1a sa aa 10
+R1a aa 0 50
+Vma aa ba 0
+C1a ba 0 0.025
+R2a ba ca 60
+V2a ca 0 0
+V1b sb 0 0
+L1b sb ab 10
+R1b ab 0 50
+Vmb ab bb 0
+C1b bb 0 0.025
+R2b bb cb 60
+V2b cb 0 AC 30 45
+V1c sc 0 AC 20 0
+L1c sc ac 10
+R1c ac 0 50
+Vmc ac bc 0
+C1c bc 0 0.025
+R2c bc cc 60
+V2c cc 0 AC 30 45
+* respuesta: Io' = i(vma)
+* respuesta: Io'' = i(vmb)
+* respuesta: Io = i(vmc)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

@@ -1,0 +1,15 @@
+Problema 11.55 - potencia compleja de cada elemento (fasores eficaces)
+* A w = 1 rad/s: -j20 ohm es un capacitor de 0.05 F y j10 ohm un inductor de 10 H.
+* i(v1) e i(v2) entran a cada fuente por su +: S = v*conj(i) es la potencia absorbida.
+V1 a 0 AC 40 0
+C1 a b 0.05
+R1 b 0 20
+L1 b c 10
+V2 c 0 AC 50 90
+* respuesta: S 40 V = v(a)*conj(i(v1))
+* respuesta: S −j20 Ω = (v(a)-v(b))*conj(-i(v1))
+* respuesta: S 20 Ω = mag(v(b))^2/20
+* respuesta: S j10 Ω = (v(b)-v(c))*conj(i(v2))
+* respuesta: S 50 V = v(c)*conj(i(v2))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

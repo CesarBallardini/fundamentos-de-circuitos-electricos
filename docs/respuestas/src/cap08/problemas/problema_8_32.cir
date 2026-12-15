@@ -1,0 +1,19 @@
+Problema 8.32 - 2u(-t) A de l a r; 1 H y 0.04 F de l a r; 4 ohm, 50u(t) V y 2 ohm a la referencia
+* Las funciones escalon son fuentes PWL que cambian en 1 ns. v = v(m) - v(r), la tension del capacitor.
+I1 l r PWL(0 2 1n 0)
+L1 l m 1
+C1 m r 0.04
+R4 l p 4
+R2 r 0 2
+V50 p 0 PWL(0 0 1n 50)
+.options method=gear
+.tran 0.1m 12 0 1m
+.meas tran v0 find par('v(m)-v(r)') at=100n
+.meas tran vinf find par('v(m)-v(r)') at=11.9
+.meas tran wd_t1 when par('v(m)-v(r)')=50 cross=1 td=1u
+.meas tran wd_t2 when par('v(m)-v(r)')=50 cross=2 td=1u
+.meas tran wd param='3.141592653589793/(wd_t2-wd_t1)'
+* respuesta: v(0+) = v0
+* respuesta: v(∞) = vinf
+* respuesta: ωd = wd
+.end

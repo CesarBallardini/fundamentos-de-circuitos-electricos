@@ -1,0 +1,13 @@
+Ejemplo 11.16 - wattimetro sobre la carga 8 - j6 ohm (figura 11.32)
+* A w = 1 rad/s: j10 ohm es un inductor de 10 H y -j6 ohm un capacitor de 1/6 F. Fasores eficaces.
+* La bobina de corriente es la fuente de 0 V VW (de c a d); la de tension mide v(d) respecto de 0.
+V1 a 0 AC 150 0
+R1 a b 12
+L1 b c 10
+VW c d 0
+R2 d e 8
+C2 e 0 {1/6}
+* respuesta: S carga = v(d)*conj(i(vw))
+* respuesta: P wattímetro = real(v(d)*conj(i(vw)))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

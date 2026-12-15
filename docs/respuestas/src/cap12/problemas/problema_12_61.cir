@@ -1,0 +1,29 @@
+Problema 12.61 - lineas de 4 + j3 ohm, delta de -j36 ohm y estrella de 10 + j15 ohm
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* xa, xb, xc: bornes de las cargas; xn: neutro de la estrella.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC 240 0
+Vb b 0 AC 240 -120
+Vc c 0 AC 240 120
+RLa a mLa 4
+LLa mLa xa 3
+RLb b mLb 4
+LLb mLb xb 3
+RLc c mLc 4
+LLc mLc xc 3
+VmAB xa pAB 0
+CAB pAB xb {1/36}
+VmBC xb pBC 0
+CBC pBC xc {1/36}
+VmCA xc pCA 0
+CCA pCA xa {1/36}
+RA xa mA 10
+LA mA xn 15
+RB xb mB 10
+LB mB xn 15
+RC xc mC 10
+LC mC xn 15
+* respuesta: IaA = -i(va)
+* respuesta: VBN = v(xb)-v(xn)
+.ac lin 1 0.159154943 0.159154943
+.end

@@ -1,0 +1,12 @@
+Problema 4.30 - fuente controlada por ix (figura 4.98)
+* Vix (0 V) mide ix; F1 inyecta 0.7 ix en c desde tierra.
+V1 a 0 DC 12
+Vix a a2 DC 0
+R1 a2 b 24
+R2 b 0 30
+R3 b c 60
+R4 c 0 10
+F1 0 c Vix 0.7
+* respuesta: ix = i(vix)
+.op
+.end

@@ -1,0 +1,27 @@
+Problema 19.15 - Thevenin en la salida de una red z (120 V eficaces, 10 ohm)
+* La red z se arma con fuentes controladas por corriente: en el puerto 1, V1 = z11*I1 + z12*I2
+* (H11 y H12 en serie); en el puerto 2, V2 = z21*I1 + z22*I2. Los amperimetros Vi1 y Vi2 miden
+* I1 e I2, que entran a la red por los bornes n1 y n2.
+* Copia a: puerto 2 abierto, VTh = v(n2a). Copia b: puerto 2 en corto (Vcc), Icc = i(vccb).
+* ZTh = VTh/Icc es real, ZL = ZTh y Pmax = VTh^2/(4 ZTh).
+Vi1a n1a n11a 0
+H11a n11a n12a Vi1a 40
+H12a n12a 0 Vi2a 60
+Vi2a n2a n21a 0
+H21a n21a n22a Vi1a 80
+H22a n22a 0 Vi2a 120
+Vsa fa 0 DC 120
+Rsa fa n1a 10
+Vi1b n1b n11b 0
+H11b n11b n12b Vi1b 40
+H12b n12b 0 Vi2b 60
+Vi2b n2b n21b 0
+H21b n21b n22b Vi1b 80
+H22b n22b 0 Vi2b 120
+Vsb fb 0 DC 120
+Rsb fb n1b 10
+Vccb n2b 0 0
+* respuesta: ZL = v(n2a)/i(vccb)
+* respuesta: Pmax = v(n2a)*i(vccb)/4
+.op
+.end

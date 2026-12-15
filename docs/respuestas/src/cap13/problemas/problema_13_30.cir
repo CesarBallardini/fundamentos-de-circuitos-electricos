@@ -1,0 +1,23 @@
+Problema 13.30 - impedancia de entrada, por las bobinas acopladas y por la T
+* A w = 1 rad/s: j40 -> 40 H, j30 -> 30 H, j20 -> 20 H, -j6 -> 1/6 F; K = 10/sqrt(600).
+* a) Las bobinas acopladas (sufijo a); b) la red T: 20 H y 10 H en serie y 10 H a tierra (sufijo b).
+VTa ia 0 DC 0 AC 1
+L0a ia pa 40
+R25a pa qa 25
+L1a qa 0 30
+L2a ra 0 20
+K12a L1a L2a 0.408248290463863
+R8a ra ta 8
+C1a ta 0 0.16666666666666666
+VTb ib 0 DC 0 AC 1
+L0b ib pb 40
+R25b pb qb 25
+LAb qb mb 20
+LCb mb 0 10
+LBb mb rb 10
+R8b rb tb 8
+C1b tb 0 0.16666666666666666
+* respuesta: Zent a) = -1/i(vta)
+* respuesta: Zent b) = -1/i(vtb)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

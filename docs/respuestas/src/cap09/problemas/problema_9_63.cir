@@ -1,0 +1,18 @@
+Problema 9.63 - impedancia de entrada de un puente
+* Se simula a omega = 1 rad/s: jX ohm es un inductor de X H y -jX ohm un capacitor de 1/X F.
+* Fuente de prueba de 1 A en el terminal t: el fasor v(t) en volts es la impedancia en ohms.
+* El terminal de abajo (g) es la referencia.
+Iprueba 0 t DC 0 AC 1
+R1 t x 8
+C1 x a {1/12}
+C2 a b 0.0625
+R2 a m 20
+R3 b n 10
+R4 m n 10
+L1 m 0 15
+R5 n p 10
+C3 0 p 0.0625
+* respuesta: ZT = v(t)
+* omega = 1 rad/s: f = omega/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

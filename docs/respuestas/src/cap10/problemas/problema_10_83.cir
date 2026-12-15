@@ -1,0 +1,12 @@
+Problema 10.83 - analisis nodal a 159.2 Hz (figura 10.131), omega = 1000 rad/s
+I1 0 t AC 2 0
+R1 t r 2
+R2 t 0 4
+R3 t b 6
+R4 b r 8
+L1 b 0 10m
+C1 r 0 4u
+* respuesta: Vo = v(r)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 1000/(2 pi) Hz
+.ac lin 1 159.15494309189535 159.15494309189535
+.end

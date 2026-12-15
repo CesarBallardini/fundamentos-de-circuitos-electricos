@@ -1,0 +1,22 @@
+Problema 10.37 - corrientes de los cables de una carga en delta (figura 10.83)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Va, Vb y Vc (0 V) miden las corrientes de los cables superior, medio e inferior, hacia la derecha.
+V1 tl ml AC 120 -90
+V2 bl ml AC 120 -30
+Va tl t 0
+Vb ml m 0
+Vc bl 0 0
+* Z = 80 - j35 ohm en cada lado de la delta: t-m, m-0 y t-0
+R0 t x0 80
+C0 x0 m {1/35}
+R1 m x1 80
+C1 x1 0 {1/35}
+R2 t x2 80
+C2 x2 0 {1/35}
+* respuesta: I1 = i(va)
+* respuesta: I2 = i(vb)
+* respuesta: I3 = i(vc)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

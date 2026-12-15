@@ -1,0 +1,18 @@
+Problema 8.33 - 3 A y 10 ohm en p; llave de p a a; 4 F de a a tierra; 1 H de a a b; 5 ohm y 4u(t) A en b
+* La llave se abre en 1 ns y la fuente de 4 A es una PWL que sube en 1 ns. v = v(a).
+I1 0 p 3
+R10 p 0 10
+Sw p a ctl 0 llave
+Vctl ctl 0 PWL(0 1 1n 0)
+C1 a 0 4
+L1 a b 1
+R5 b 0 5
+I2 0 b PWL(0 0 1n 4)
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 10m 400 0 0.1
+.meas tran v0 find v(a) at=100n
+.meas tran vinf find v(a) at=399
+* respuesta: v(0+) = v0
+* respuesta: v(∞) = vinf
+.end

@@ -1,0 +1,29 @@
+Problema 4.61 - Thevenin y Norton con tres fuentes de 12 V
+* a: terminal (b = 0); las tres fuentes de 12 V son V1, V2 y V3.
+* Copia _o: terminales abiertos (VTh = v(a)).
+V1_o t_o p_o DC 12
+R1_o p_o 0 2
+R2_o t_o a_o 2
+R3_o t_o m_o 6
+R4_o a_o m_o 6
+R5_o m_o q_o 6
+V2_o 0 q_o DC 12
+V3_o a_o r_o DC 12
+R6_o r_o 0 2
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v(a)).
+V1_p t_p p_p DC 12
+R1_p p_p 0 2
+R2_p t_p a_p 2
+R3_p t_p m_p 6
+R4_p a_p m_p 6
+R5_p m_p q_p 6
+V2_p 0 q_p DC 12
+V3_p a_p r_p DC 12
+R6_p r_p 0 2
+I1_p 0 a_p DC 1
+* respuesta: VTh = v(a_o)
+* respuesta: RTh = v(a_p)-v(a_o)
+* respuesta: IN = v(a_o)/(v(a_p)-v(a_o))
+* respuesta: RN = v(a_p)-v(a_o)
+.op
+.end

@@ -1,36 +1,29 @@
-"""Pruebas de los ejercicios del capítulo 3: Python contra el libro, SPICE contra Python y los %!test de Octave."""
+"""Pruebas de los problemas de práctica del capítulo 3: Python contra el libro, SPICE contra Python y Octave.
+
+Los ejemplos del libro que esta página también resuelve (3.3, 3.10, 3.11) viven con los demás ejemplos del
+capítulo en docs/apuntes/src/cap03/, y sus pruebas en test_ejemplos_cap03.py de esa carpeta.
+"""
 
 import pathlib
 
-import ejemplo_3_3
-import ejemplo_3_10
-import ejemplo_3_11
 import practica_3_3
 import practica_3_10
 import practica_3_11
 import pytest
 
 HERE = pathlib.Path(__file__).resolve().parent
-MODULOS = [ejemplo_3_3, practica_3_3, ejemplo_3_10, practica_3_10, ejemplo_3_11, practica_3_11]
+MODULOS = [practica_3_3, practica_3_10, practica_3_11]
 
 
 # Respuestas impresas en el libro, con la tolerancia que permite el redondeo del libro.
 @pytest.mark.parametrize(
     'modulo, clave, esperado, tol',
     [
-        (ejemplo_3_3, 'v1', -7.333, 1e-3),
-        (ejemplo_3_3, 'v2', -5.333, 1e-3),
         (practica_3_3, 'v', -0.2, 1e-9),
         (practica_3_3, 'i', 1.4, 1e-9),
-        (ejemplo_3_10, 'v1', 120.0, 1e-9),
-        (ejemplo_3_10, 'v2', 81.29, 1e-3),
-        (ejemplo_3_10, 'v3', 89.032, 1e-3),
         (practica_3_10, 'v1', -40.0, 1e-9),  # el libro imprime 240 V: errata, ver el módulo
         (practica_3_10, 'v2', 57.14, 1e-2),
         (practica_3_10, 'v3', 200.0, 1e-9),
-        (ejemplo_3_11, 'i1', 1.333, 1e-3),
-        (ejemplo_3_11, 'i2', 1.333, 1e-3),
-        (ejemplo_3_11, 'i3', 2.67, 5e-3),
         (practica_3_11, 'i1', -0.4286, 1e-4),
         (practica_3_11, 'i2', 2.286, 1e-3),
         (practica_3_11, 'i3', 2.0, 1e-9),
@@ -48,11 +41,8 @@ def test_conservacion_de_potencia(modulo):
 
 # Qué vector de ngspice corresponde a cada resultado de Python.
 SPICE = {
-    ejemplo_3_3: {'v1': '1', 'v2': '2', 'i_V': 'v1#branch'},
     practica_3_3: {'v': 'a', 'i': 'vi#branch'},
-    ejemplo_3_10: {'v1': '1', 'v2': '2', 'v3': '3', 'i_V': 'v1#branch'},
     practica_3_10: {'v1': '1', 'v2': '2', 'v3': '3', 'i_V': 'v1#branch'},
-    ejemplo_3_11: {'i1': 'vi1#branch', 'i2': 'vi2#branch', 'i3': 'vi3#branch', 'vo': 'b'},
     practica_3_11: {'i1': 'vs#branch', 'i2': 'vi2#branch', 'i3': 'vi3#branch'},
 }
 

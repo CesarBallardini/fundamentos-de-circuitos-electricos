@@ -1,0 +1,31 @@
+Problema 7.40 - otros dos circuitos RC con una llave (copias a y b)
+* a) Llave de dos vias: el nodo c2 pasa de la rama 12 V - 3 ohm a la fuente de 4 V; 2 ohm hasta 3 F; v = v(c).
+V12 s 0 12
+R3 s x 3
+Sa x c2 ka 0 llave
+Vka ka 0 PWL(0 1 1n 0)
+Sb y c2 kb 0 llave
+Vkb kb 0 PWL(0 0 1n 1)
+V4 y 0 4
+R2 c2 c 2
+C1 c 0 3
+* b) 6 A en 2 ohm, 4 ohm hasta 5 F, y una llave en paralelo con 4 ohm que se cierra: v = v(b).
+I1 0 m 6
+R2b m 0 2
+R4 m b 4
+Sc m b kc 0 llave
+Vkc kc 0 PWL(0 0 1n 1)
+C2 b 0 5
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 10m 120 0 30m
+.meas tran va0 find v(c) at=1u
+.meas tran x1a find v(c) at=3
+.meas tran x2a find v(c) at=12
+.meas tran xfa find v(c) at=120
+.meas tran taua param='(12-3)/ln((x1a-xfa)/(x2a-xfa))'
+.meas tran vb0 find v(b) at=1u
+* respuesta: a) v, t < 0 = va0
+* respuesta: a) τ = taua
+* respuesta: b) v, t < 0 = vb0
+.end

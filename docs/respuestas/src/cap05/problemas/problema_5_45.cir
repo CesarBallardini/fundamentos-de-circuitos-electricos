@@ -1,0 +1,14 @@
+Problema 5.45 - diseno de vo = 3v1 - 2v2
+* Con un amplificador: v1 directo a la entrada no inversora, v2 por 10 kohm a la inversora y 20 kohm de
+* realimentacion. Por la formula de la seccion 5.4, vo = (1 + 20/10)v1 - (20/10)v2 = 3v1 - 2v2. Hay otros
+* disenos validos. Se comprueba con v1 = v2 = 1 V, que debe dar 1 V.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 p 0 DC 1.0
+V2 s2 0 DC 1.0
+R1 s2 n 10e3
+R2 n o 20e3
+E1 o 0 p n 1e6
+* respuesta: vo con v1 = v2 = 1 V = v(o)
+.op
+.end

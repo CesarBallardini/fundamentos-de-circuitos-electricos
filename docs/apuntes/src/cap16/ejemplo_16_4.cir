@@ -1,0 +1,11 @@
+Ejemplo 16.4 - RLC con dos condiciones iniciales
+* Escalon de 10 V (cd con uic); el inductor arranca con -1 A (de a hacia tierra) y el capacitor con 5 V.
+V1 1 0 10
+R1 1 a {10/3}
+L1 a 0 5 IC=-1
+C1 a 0 0.1 IC=5
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 1 0 1m uic
+.meas tran v1 find v(a) at=1
+* respuesta: v1(1 s) = v1
+.end

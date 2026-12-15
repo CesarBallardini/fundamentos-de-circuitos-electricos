@@ -1,0 +1,39 @@
+Problema 17.71 - Fourier de io en la escalera RC-RL (problema 17.39)
+* Fuente de pulsos de 2.5 a 7.5 V; la corriente de la bobina pasa por Vm y H la copia como
+* tension en x (1 V por A).
+V1 s 0 PULSE(2.5 7.5 0 1u 1u 0.999999 2)
+R1 s a 20
+C1 a 0 50m
+R2 a b 40
+L1 b c 100m
+Vm c 0 0
+H1 x 0 Vm 1
+Rx x 0 1
+* fuente auxiliar: fuerza puntos de calculo en los bordes de la ventana de medicion
+Vmarca marca 0 PWL(0 0 38 0 40 1)
+Rmarca marca 0 1
+.options reltol=1e-6 abstol=1e-12 vntol=1e-9
+.tran 0.0005 40 0 0.0005
+.meas tran cd avg v(x) from=38 to=40
+.meas tran a1 integ par('v(x)*cos(3.14159265358979*time)') from=38 to=40
+.meas tran b1 integ par('v(x)*sin(3.14159265358979*time)') from=38 to=40
+.meas tran a2 integ par('v(x)*cos(6.28318530717959*time)') from=38 to=40
+.meas tran b2 integ par('v(x)*sin(6.28318530717959*time)') from=38 to=40
+.meas tran a3 integ par('v(x)*cos(9.42477796076938*time)') from=38 to=40
+.meas tran b3 integ par('v(x)*sin(9.42477796076938*time)') from=38 to=40
+.meas tran a4 integ par('v(x)*cos(12.5663706143592*time)') from=38 to=40
+.meas tran b4 integ par('v(x)*sin(12.5663706143592*time)') from=38 to=40
+.meas tran a5 integ par('v(x)*cos(15.707963267949*time)') from=38 to=40
+.meas tran b5 integ par('v(x)*sin(15.707963267949*time)') from=38 to=40
+* respuesta: cd = cd
+* respuesta: A1·sen ψ1 = a1
+* respuesta: A1·cos ψ1 = b1
+* respuesta: A2·sen ψ2 = a2
+* respuesta: A2·cos ψ2 = b2
+* respuesta: A3·sen ψ3 = a3
+* respuesta: A3·cos ψ3 = b3
+* respuesta: A4·sen ψ4 = a4
+* respuesta: A4·cos ψ4 = b4
+* respuesta: A5·sen ψ5 = a5
+* respuesta: A5·cos ψ5 = b5
+.end

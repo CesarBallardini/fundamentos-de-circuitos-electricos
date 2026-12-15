@@ -1,0 +1,23 @@
+Problema 4.41 - Thevenin y Norton con una fuente flotante
+* l: nodo de la fuente de 1 A; x: + de la fuente de 14 V; a: terminal (b = 0).
+* Copia _o: terminales abiertos (VTh = v(a)).
+I1_o 0 l_o DC 1
+R1_o l_o 0 6
+V1_o x_o l_o DC 14
+R2_o x_o a_o 14
+I2_o a_o 0 DC 3
+R3_o a_o 0 5
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v(a)).
+I1_p 0 l_p DC 1
+R1_p l_p 0 6
+V1_p x_p l_p DC 14
+R2_p x_p a_p 14
+I2_p a_p 0 DC 3
+R3_p a_p 0 5
+I3_p 0 a_p DC 1
+* respuesta: VTh = v(a_o)
+* respuesta: RTh = v(a_p)-v(a_o)
+* respuesta: IN = v(a_o)/(v(a_p)-v(a_o))
+* respuesta: RN = v(a_p)-v(a_o)
+.op
+.end

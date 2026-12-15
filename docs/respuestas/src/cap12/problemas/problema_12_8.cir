@@ -1,0 +1,27 @@
+Problema 12.8 - estrella-estrella con linea de 0.6 + j1.2 ohm y carga de 10 + j14 ohm
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* xa, xb, xc: bornes de la carga (SPICE no distingue A de a); xn: neutro de la carga.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC 100 20
+Vb b 0 AC 100 -100
+Vc c 0 AC 100 140
+RLa a mLa 0.6
+LLa mLa xa 1.2
+RLb b mLb 0.6
+LLb mLb xb 1.2
+RLc c mLc 0.6
+LLc mLc xc 1.2
+RA xa mA 10
+LA mA xn 14
+RB xb mB 10
+LB mB xn 14
+RC xc mC 10
+LC mC xn 14
+* respuesta: Ia = -i(va)
+* respuesta: Ib = -i(vb)
+* respuesta: Ic = -i(vc)
+* respuesta: VAN = v(xa)-v(xn)
+* respuesta: VBN = v(xb)-v(xn)
+* respuesta: VCN = v(xc)-v(xn)
+.ac lin 1 0.159154943 0.159154943
+.end

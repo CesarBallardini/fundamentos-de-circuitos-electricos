@@ -1,0 +1,23 @@
+Problema 19.6 - parametros z con una fuente controlada 4*I1
+* Nodos: 1 y 2 bornes +; Vx mide I1 (de 1 a 3); 4 union de la T; 5 entre 10 ohm y H1.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros z, ensayo 1): puerto 1 1 A, puerto 2 abierto.
+Vxa n1a n3a 0
+R1a n3a n4a 5
+R2a n4a 0 20
+R3a n4a n5a 10
+H1a n2a n5a Vxa 4
+Ip1a 0 n1a DC 1
+* Copia b (parametros z, ensayo 2): puerto 1 abierto, puerto 2 1 A.
+Vxb n1b n3b 0
+R1b n3b n4b 5
+R2b n4b 0 20
+R3b n4b n5b 10
+H1b n2b n5b Vxb 4
+Ip2b 0 n2b DC 1
+* respuesta: z11 = v(n1a)
+* respuesta: z12 = v(n1b)
+* respuesta: z21 = v(n2a)
+* respuesta: z22 = v(n2b)
+.op
+.end

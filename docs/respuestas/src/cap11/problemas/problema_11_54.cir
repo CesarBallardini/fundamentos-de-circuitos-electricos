@@ -1,0 +1,15 @@
+Problema 11.54 - potencia compleja de cada elemento (fasores eficaces)
+* A w = 1 rad/s: -j3 ohm es un capacitor de 1/3 F y j5 ohm un inductor de 5 H.
+* VC y VL (0 V) miden la corriente de cada rama; i(v1) entra a la fuente por su +.
+V1 a 0 AC 8 -20
+VC a c 0
+C1 c m {1/3}
+R1 m 0 4
+VL a l 0
+L1 l 0 5
+* respuesta: S fuente = v(a)*conj(i(v1))
+* respuesta: S −j3 Ω = (v(c)-v(m))*conj(i(vc))
+* respuesta: S 4 Ω = v(m)*conj(i(vc))
+* respuesta: S j5 Ω = v(l)*conj(i(vl))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

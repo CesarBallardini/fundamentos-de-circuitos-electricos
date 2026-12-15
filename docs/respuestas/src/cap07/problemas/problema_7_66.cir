@@ -1,0 +1,16 @@
+Problema 7.66 - inversor con 20 kohm de entrada y 50 kohm || 0.5 uF de realimentacion; vs = u(t) V
+* El escalon es una PWL de 1 ns; el amplificador operacional es una fuente E de ganancia 1e6; vo = v(o).
+Vs s 0 PWL(0 0 1n 1)
+R20 s n 20k
+R50 n o 50k
+C1 n o 0.5u
+E1 o 0 0 n 1e6
+.options method=gear
+.tran 25u 0.5 0 0.1m
+.meas tran x1 find v(o) at=0.01
+.meas tran x2 find v(o) at=0.04
+.meas tran xf find v(o) at=0.5
+.meas tran tau param='(0.04-0.01)/ln((x1-xf)/(x2-xf))'
+* respuesta: vo(∞) = xf
+* respuesta: τ = tau
+.end

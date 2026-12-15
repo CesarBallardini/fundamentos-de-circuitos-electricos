@@ -1,0 +1,24 @@
+Problema 4.36 - corriente del resistor de 12 ohm
+* t: nodo superior; p y q: + de las fuentes de 50 V y 30 V; el 12 ohm va de t a q.
+* Copia _o: terminales abiertos (VTh = v(t) - v(q)).
+V1_o p_o 0 DC 50
+R1_o t_o p_o 10
+R2_o t_o 0 40
+V2_o q_o 0 DC 30
+* Copia _p: 1 A inyectado en t (RTh = lo que sube v(t) - v(q)).
+V1_p p_p 0 DC 50
+R1_p t_p p_p 10
+R2_p t_p 0 40
+V2_p q_p 0 DC 30
+I1_p q_p t_p DC 1
+* Copia _c: con el 12 ohm.
+V1_c p_c 0 DC 50
+R1_c t_c p_c 10
+R2_c t_c 0 40
+V2_c q_c 0 DC 30
+R3_c t_c q_c 12
+* respuesta: VTh = (v(t_o)-v(q_o))
+* respuesta: RTh = (v(t_p)-v(q_p))-(v(t_o)-v(q_o))
+* respuesta: i = (v(t_c)-v(q_c))/12
+.op
+.end

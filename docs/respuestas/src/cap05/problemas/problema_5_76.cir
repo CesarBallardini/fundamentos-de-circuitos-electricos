@@ -1,0 +1,21 @@
+Problema 5.76 - el problema 5.19 con el modelo del 741
+* El circuito del problema 5.19 (figura 5.58: 1 V con 2 kohm en serie hasta el nodo a, 4 kohm de a a tierra, 4
+* kohm de a a la entrada inversora n, 10 kohm de n a la salida o y 5 kohm de carga) con el modelo del 741 del
+* ejemplo 5.1 (A = 2x10^5, Ri = 2 Mohm, Ro = 50 ohm). io es la corriente que el amplificador entrega por Ro a la
+* salida; el desvio se mide respecto de la del amplificador ideal (copia i, solo en Python y Octave). El libro
+* pide PSpice; aqui se simula con ngspice (la pestana SPICE).
+* Modelo de ganancia finita: Ri entre las entradas y la fuente E = A*(v+ - v-) detras de Ro.
+* Vio_<salida> (0 V) mide la corriente que el amplificador entrega a su salida.
+V1 s 0 DC 1.0
+R1 s a 2e3
+R2 a 0 4e3
+R3 a n 4e3
+R4 n o 1e4
+R5 o 0 5e3
+Ri1 0 n 2e6
+E1 o_x 0 0 n 2e5
+Ro1 o_x o_y 50.0
+Vio_o o_y o 0
+* respuesta: io = i(vio_o)
+.op
+.end

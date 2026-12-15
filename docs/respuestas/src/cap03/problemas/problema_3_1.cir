@@ -1,0 +1,9 @@
+Problema 3.1 - una sola tension de nodo desconocida (figura 3.50)
+Va a 0 DC 9
+Ra a n 1k
+Rb n 0 2k
+Rc n b 4k
+Vb b 0 DC 6
+* respuesta: Ix = v(n)/2e3
+.op
+.end

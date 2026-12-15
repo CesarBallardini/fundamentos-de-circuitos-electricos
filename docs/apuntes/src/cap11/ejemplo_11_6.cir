@@ -1,0 +1,17 @@
+Ejemplo 11.6 - carga resistiva optima en la figura 11.11 (fasores de pico)
+* A w = 1 rad/s: -j30 ohm es un capacitor de 1/30 F y j20 ohm un inductor de 20 H.
+* Copia 1, la red con su fuente y sin carga: VTh = v(n1).
+V1 a1 0 AC 150 30
+R1 a1 b1 40
+C1 b1 n1 {1/30}
+L1 n1 0 20
+* Copia 2, la fuente pasivada y 1 A inyectado en el terminal de carga: ZTh = v(n2).
+R2 0 b2 40
+C2 b2 n2 {1/30}
+L2 n2 0 20
+I2 0 n2 AC 1 0
+* respuesta: ZTh = v(n2)
+* respuesta: RL = mag(v(n2))
+* respuesta: P = 0.5*mag(v(n1)/(v(n2)+mag(v(n2))))^2*mag(v(n2))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

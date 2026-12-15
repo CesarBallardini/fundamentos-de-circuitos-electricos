@@ -125,6 +125,20 @@ Sólo vale para 3 × 3; para 4 × 4 hay 24 productos, no 8.
   Los tres determinantes son $\Delta = 4 \cdot 5 - (-3)(-3) = 11$, $\Delta_1 = 17 \cdot 5 - (-3)(-21) = 22$ y $\Delta_2 = 4(-21) - 17(-3) = -33$, es decir $x_1 = 2$ y $x_2 = -3$.
   Se comprueba en las dos ecuaciones: $4(2) - 3(-3) = 17$ y $-3(2) + 5(-3) = -21$.
 
+??? example "Código del ejemplo A.1"
+
+    === "Python"
+
+        ```python title="ejemplo_A_1.py"
+        --8<-- "docs/apuntes/src/apA/ejemplo_A_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_A_1.m"
+        --8<-- "docs/apuntes/src/apA/ejemplo_A_1.m"
+        ```
+
 El libro justifica el apéndice con una frase que vale también para estos apuntes: «En cualquier caso, es importante conocer las bases matemáticas de aquellas calculadoras y paquetes de software» (p. A-2).
 
 ### Cuánto cuesta Cramer
@@ -185,6 +199,20 @@ Reemplazando en las ecuaciones: $25(29.6) - 5(26) - 20(28) = 740 - 130 - 560 = 5
 *Interpretación.*
 Con un solo término independiente no nulo, la solución es ese término multiplicado por una columna de $\mathbf{A}^{-1}$ (aquí, $50/\Delta$ por los cofactores del primer renglón).
 En una red es la situación de inyectar corriente en una sola barra: las tensiones que aparecen son una columna de la matriz de impedancias de barra, como en el cálculo del equivalente de Thevenin de una barra del [capítulo 10](cap10-analisis-senoidal-en-estado-estable.md).
+
+??? example "Código del ejemplo A.2"
+
+    === "Python"
+
+        ```python title="ejemplo_A_2.py"
+        --8<-- "docs/apuntes/src/apA/ejemplo_A_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_A_2.m"
+        --8<-- "docs/apuntes/src/apA/ejemplo_A_2.m"
+        ```
 
 !!! warning "Errata del libro"
     ejemplo A.2, p. A-4, dice $x_3 = \Delta_2/\Delta$; debe decir $x_3 = \Delta_3/\Delta$, porque la tercera incógnita usa la matriz con $\mathbf{B}$ en la tercera columna.
@@ -252,6 +280,20 @@ Para 3 × 3 hay que calcular los nueve cofactores, cada uno un determinante de 2
   Con $\lvert\mathbf{A}\rvert = 2 \cdot 3 - 10(-1) = 16$, la inversa es $\frac{1}{16}\begin{bmatrix} 3 & -10 \\ 1 & 2 \end{bmatrix}$, y su producto por $\mathbf{B} = (2, 7)$ da $\frac{1}{16}(-64,\ 16)$, es decir $x_1 = -4$ y $x_2 = 1$.
   Se comprueba en las dos ecuaciones: $2(-4) + 10(1) = 2$ y $-(-4) + 3(1) = 7$.
 
+??? example "Código del ejemplo A.3"
+
+    === "Python"
+
+        ```python title="ejemplo_A_3.py"
+        --8<-- "docs/apuntes/src/apA/ejemplo_A_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_A_3.m"
+        --8<-- "docs/apuntes/src/apA/ejemplo_A_3.m"
+        ```
+
 ### Ejemplo A.4 del libro: inversa de 3 × 3 por cofactores
 
 Se resuelve, con la inversa, el sistema
@@ -306,6 +348,20 @@ $$
 
 De abajo hacia arriba: $x_3 = -8/(-4) = 2$, $x_2 = (14 - 2)/3 = 4$, $x_1 = 5 - 4 - 2 = -1$, lo mismo que con la inversa.
 El producto de los elementos de la diagonal final, $1 \cdot 3 \cdot (-4) = -12$, es el determinante: la eliminación lo da gratis.
+
+??? example "Código del ejemplo A.4"
+
+    === "Python"
+
+        ```python title="ejemplo_A_4.py"
+        --8<-- "docs/apuntes/src/apA/ejemplo_A_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_A_4.m"
+        --8<-- "docs/apuntes/src/apA/ejemplo_A_4.m"
+        ```
 
 *Libro: sección A.2, ecuaciones (A.13)–(A.27), ejemplos A.3–A.4, problemas de práctica A.3–A.4, pp. A-4–A-8.*
 

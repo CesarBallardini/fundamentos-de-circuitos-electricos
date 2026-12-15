@@ -198,6 +198,26 @@ El error respecto del ideal ($-2$) es de 15 partes por millón.
 Además, la entrada inversora queda a sólo 20 µV de tierra: es casi una **tierra virtual**, idea que la sección siguiente lleva al límite.
 Una simulación del mismo modelo en ngspice (sección 5.9) da $v(o) = -3.99994\,\text{V}$ y $v(n) = 20.05\,\mu\text{V}$.
 
+??? example "Código del ejemplo 5.1"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_1.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_5_1.py"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_5_1.m"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_1.m"
+        ```
+
 !!! note "Sobre los números del libro"
     El libro obtiene $v_1 = 20.07\,\mu\text{V}$ porque, para despejarla, redondea una de las ecuaciones ($200 v_s = 301 v_1 - 100 v_o$ pasa a $2v_s \simeq 3v_1 - v_o$).
     Con la ecuación sin redondear sale $20.05\,\mu\text{V}$; la ganancia y la corriente no cambian en las cifras que se dan.
@@ -272,6 +292,26 @@ Como no entra corriente al amplificador, los resistores de 40 kΩ y 5 kΩ forman
 Con $v_s = 1\,\text{V}$, la corriente que entrega la salida es la del divisor más la de la carga: $9/45 + 9/20 = 0.65\,\text{mA}$.
 
 Resuelto con el modelo del 741 (análisis nodal como en el ejemplo 5.1), el mismo circuito da $v_o/v_s = 8.99959$ e $i_o = 0.650\,\text{mA}$: la idealización cambia la cuarta cifra decimal.
+
+??? example "Código del ejemplo 5.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_5_2.py"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_5_2.m"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_2.m"
+        ```
 
 !!! warning "Errata del libro"
     Problema de práctica 5.1, p. 179, dice que con el modelo no ideal la ganancia es 9.00041 y la corriente 0.657 mA; debe decir 8.99959 y 0.650 mA, porque con $A$ finita la ganancia queda **por debajo** de la ideal: el factor $1/(1 + 1/(A\beta))$ es menor que 1.
@@ -352,9 +392,49 @@ El ejemplo 5.4 del libro (p. 183) es este caso con $R_1 = 20\,\text{k}\Omega$, $
 
 ![Ejemplo 5.4: la fuente de 6 V, con el + arriba, alimenta por 20 kΩ la entrada inversora (nodo a); 40 kΩ une el nodo a con la salida vo; la entrada no inversora (nodo b) está a 2 V por una fuente con el + arriba, referida a tierra.](img/cap05/fig-5-14.png)
 
+??? example "Código del ejemplo 5.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_5_4.py"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_5_4.m"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_4.m"
+        ```
+
 En el ejemplo 5.3 del libro (p. 182), un inversor de 10 kΩ y 25 kΩ con $v_i = 0.5\,\text{V}$ da $v_o = -2.5 \cdot 0.5 = -1.25\,\text{V}$, y la fuente entrega $0.5/10\,\text{k}\Omega = 50\,\mu\text{A}$, la misma corriente que atraviesa el resistor de 25 kΩ (que tiene $0 - (-1.25) = 1.25\,\text{V}$ encima).
 
 ![Ejemplo 5.3: la fuente vi, con el + arriba, alimenta por 10 kΩ la entrada inversora; 25 kΩ une esa entrada con la salida vo; la entrada no inversora va a tierra.](img/cap05/fig-5-12.png)
+
+??? example "Código del ejemplo 5.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_5_3.py"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_5_3.m"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_3.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 5.3, p. 182, dice «Si $v_i - 0.5\,\text{V}$»; debe decir $v_i = 0.5\,\text{V}$, porque es el dato que usa la solución.
@@ -430,6 +510,26 @@ Cuando hay señales en las dos entradas, la linealidad permite resolver por part
 
 Anulando la de 4 V queda un inversor, que aporta $-(10/4) \cdot 6 = -15\,\text{V}$; anulando la de 6 V (el resistor de 4 kΩ pasa a ir a tierra) queda un no inversor, que aporta $(1 + 10/4) \cdot 4 = 14\,\text{V}$.
 La suma, $-1\,\text{V}$, coincide con la fórmula general de la sección 5.4.
+
+??? example "Código del ejemplo 5.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_5_5.py"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_5_5.m"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_5.m"
+        ```
 
 !!! warning "Errata del libro"
     Pie de la figura 5.19, p. 185, dice «Para el ejemplo 5.9»; debe decir «Para el ejemplo 5.5», porque es el circuito que resuelve ese ejemplo, y el del ejemplo 5.9 es la figura 5.29.
@@ -536,6 +636,26 @@ En el ejemplo 5.6 del libro (p. 186), dos entradas de 2 V por 5 kΩ y 1 V por 2.
 La salida entrega corriente a la carga de 2 kΩ y a $R_f$ (los dos tienen $-8\,\text{V}$ en un extremo y 0 V en el otro): $i_o = -8/10 - 8/2 = -4.8\,\text{mA}$, es decir, 4.8 mA que **entran** al amplificador por la salida.
 
 ![Ejemplo 5.6: una fuente de 2 V por 5 kΩ y una de 1 V por 2.5 kΩ, ambas con el + arriba y referidas a tierra, llegan a la entrada inversora (nodo a); 10 kΩ une el nodo a con la salida; la entrada no inversora (nodo b) va a tierra; la carga de 2 kΩ va de la salida a tierra, con vo positiva arriba, y la corriente io sale del amplificador.](img/cap05/fig-5-22.png)
+
+??? example "Código del ejemplo 5.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_5_6.py"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_5_6.m"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_6.m"
+        ```
 
 !!! warning "Errata del libro"
     Recuadro del problema de práctica, p. 187, dice «Problema de práctica 5.5»; debe decir 5.6, porque así lo numera el pie de la figura 5.23.
@@ -718,6 +838,26 @@ Un inversor de ganancia $-3$ convierte $v_2$ en $v_a = -3v_2$, y un sumador con 
 Con $v_1 = 1\,\text{V}$ y $v_2 = 2\,\text{V}$: $v_a = -6\,\text{V}$ y $v_o = 1\,\text{V}$, como antes.
 Cuesta un amplificador más, pero cada fuente ve una resistencia fija hacia una tierra virtual ($R_3$ y $R_1$), sin interacción entre entradas.
 
+??? example "Código del ejemplo 5.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_5_7.py"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_5_7.m"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_7.m"
+        ```
+
 !!! warning "Errata del libro"
     (5.7.1), p. 188, dice $v_o = 3v_2 - 3v_1$; debe decir $v_o = 3v_2 - 5v_1$, porque es lo que pide el enunciado del ejemplo 5.7 y lo que usa la resolución.
 
@@ -801,6 +941,26 @@ El ejemplo 5.9 del libro (p. 191) encadena dos no inversores: 20 mV pasan a $(1 
 
 ![Ejemplo 5.9: la fuente de 20 mV, con el + arriba, va a la entrada no inversora del primer amplificador, que tiene 12 kΩ de su salida (nodo a) a su entrada inversora y 3 kΩ de ésta a tierra; el nodo a va a la entrada no inversora del segundo, que tiene 10 kΩ de su salida a su entrada inversora (nodo b) y 4 kΩ del nodo b a tierra; la salida es vo y la corriente io baja desde la salida hacia el resistor de 10 kΩ.](img/cap05/fig-5-29.png)
 
+??? example "Código del ejemplo 5.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_5_9.py"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_5_9.m"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_9.m"
+        ```
+
 ### Ejemplo 5.10 del libro: dos inversores y un sumador
 
 En el ejemplo 5.10 (pp. 192–193), con $v_1 = 1\,\text{V}$ y $v_2 = 2\,\text{V}$, se pide la salida de un circuito de tres etapas: dos inversores, uno por entrada, cuyas salidas $a$ y $b$ alimentan un sumador inversor.
@@ -835,6 +995,26 @@ El libro comprueba con PSpice usando amplificadores ideales.
 Aquí se resolvió el circuito completo por análisis nodal modificado, reemplazando cada uno de los tres amplificadores por el modelo del 741: once nodos y un sistema lineal.
 Resulta $v_a = -2.99994\,\text{V}$, $v_b = -3.99994\,\text{V}$ y $v_o = 8.66634\,\text{V}$, 37 partes por millón por debajo del ideal.
 La etapa A entrega $3/6 + 3/5 = 1.1\,\text{mA}$ (a su retroalimentación y a la entrada de 5 kΩ del sumador) sin que su salida cambie: es la propiedad de la cascada en acción.
+
+??? example "Código del ejemplo 5.10"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_10.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_5_10.py"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_5_10.m"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_10.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 5.10, p. 193, dice $-(10\,\text{k}\Omega/5\,\text{k}\Omega)\,v_{22}$ en el segundo término de la salida del sumador; debe decir $-(10\,\text{k}\Omega/15\,\text{k}\Omega)\,v_{22}$, porque $v_{22}$ entra por 15 kΩ, como usa la línea siguiente con el factor $2/3$.
@@ -943,6 +1123,26 @@ La salida difiere de la del modelo simple en la cuarta cifra porque el macromode
 Para el no inversor del problema de práctica 5.1 el libro informa 9.0027 y 0.6502 mA con el mismo macromodelo.
 Ninguna de las dos diferencias importa en la práctica: la tolerancia de los resistores (1 % o 0.1 %) pesa mucho más.
 
+??? example "Código del ejemplo 5.11"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_11.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_5_11.py"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_5_11.m"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_11.m"
+        ```
+
 *Libro: sección 5.9, figuras 5.34–5.35, ejemplo 5.11, pp. 194–195.*
 
 ## 5.10 Aplicaciones
@@ -967,6 +1167,26 @@ Si $R_2 = 2R_1$, $R_3 = 4R_1$ y $R_4 = 8R_1$, cada bit pesa la mitad que el ante
 En el ejemplo 5.12 del libro (pp. 196–197), $R_f = R_1 = 10\,\text{k}\Omega$, $R_2 = 20\,\text{k}\Omega$, $R_3 = 40\,\text{k}\Omega$ y $R_4 = 80\,\text{k}\Omega$, así que $-V_o = V_1 + 0.5V_2 + 0.25V_3 + 0.125V_4$.
 La salida sube en escalones de 0.125 V, desde 0 (palabra 0000) hasta $1 + 0.5 + 0.25 + 0.125 = 1.875\,\text{V}$ (palabra 1111); en general $-V_o = 0.125\,\text{V} \times N$, con $N$ el número que representa la palabra.
 Ninguna tensión entre dos escalones se puede representar: esa **resolución** finita es el límite de toda conversión, y se mejora sólo agregando bits.
+
+??? example "Código del ejemplo 5.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_5_12.py"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_5_12.m"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_12.m"
+        ```
 
 !!! warning "Errata del libro"
     P. 196, dice «Ejemplo 4.12» en el rótulo del ejemplo del CDA; debe decir «Ejemplo 5.12», porque sigue al ejemplo 5.11 del mismo capítulo.
@@ -1009,6 +1229,26 @@ El ejemplo 5.8 del libro (pp. 189–190) hace la misma deducción con resistores
 
 ![Amplificador de instrumentación del ejemplo 5.8: amplificadores A1 y A2 con entradas v1 y v2; entre sus salidas vo1 y vo2, la serie R3, R4, R3, con las entradas inversoras de A1 y A2 en los nodos va y vb; la corriente i recorre la serie; A3 es un amplificador de diferencia con resistores R1 y R2.](img/cap05/fig-5-26.png)
 
+??? example "Código del ejemplo 5.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_5_8.py"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_5_8.m"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_8.m"
+        ```
+
 !!! warning "Errata del libro"
     Ejemplo 5.8, p. 190, dice «y $v_o = v_1$, $v_b = v_2$»; debe decir $v_a = v_1$, $v_b = v_2$, porque son las entradas inversoras de A1 y A2 las que siguen a las tensiones de entrada.
 
@@ -1021,6 +1261,26 @@ Las tres propiedades que hacen del AI el amplificador de las mediciones:
 Se fabrica en una sola cápsula con los resistores internos ajustados; el libro cita el LH0036, cuya ganancia va de 1 a 1000 con $R_G$ entre 100 Ω y 10 kΩ.
 En el ejemplo 5.13 del libro (p. 199), con $R = 10\,\text{k}\Omega$ y $R_G = 500\,\Omega$, la ganancia es $1 + 20\,000/500 = 41$ y las entradas de 2.011 V y 2.017 V dan $41 \cdot 6\,\text{mV} = 246\,\text{mV}$: los 2 V comunes desaparecen.
 Para obtener una ganancia de 142 con $R = 25\,\text{k}\Omega$ (problema de práctica 5.13) hace falta $R_G = 50\,000/141 = 354.6\,\Omega$.
+
+??? example "Código del ejemplo 5.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_5_13.py"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_5_13.m"
+        --8<-- "docs/apuntes/src/cap05/ejemplo_5_13.m"
+        ```
 
 ### Ejemplo: el shunt medido con un amplificador de instrumentación
 

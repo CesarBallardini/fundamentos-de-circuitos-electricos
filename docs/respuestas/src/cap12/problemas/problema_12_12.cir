@@ -1,0 +1,22 @@
+Problema 12.12 - estrella de 110 V con carga en delta de 60 a 45 grados ohm
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* Sin impedancia de linea, los vertices de la delta son a, b, c.
+* ZD = 60 a 45 grados = 42.426 + j42.426 ohm.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC 110 0
+Vb b 0 AC 110 -120
+Vc c 0 AC 110 120
+VmAB a pAB 0
+RAB pAB mAB 42.42640687
+LAB mAB b 42.42640687
+VmBC b pBC 0
+RBC pBC mBC 42.42640687
+LBC mBC c 42.42640687
+VmCA c pCA 0
+RCA pCA mCA 42.42640687
+LCA mCA a 42.42640687
+* respuesta: Ia = -i(va)
+* respuesta: Ib = -i(vb)
+* respuesta: Ic = -i(vc)
+.ac lin 1 0.159154943 0.159154943
+.end

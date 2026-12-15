@@ -1,0 +1,27 @@
+Problema 19.8 - parametros z con bobinas acopladas (equivalente en T)
+* Analisis de ca a w = 1 rad/s (j2 ohm es 2 H, -j2 ohm es 0.5 F).
+* Las bobinas acopladas (j6, j8, M = j4, puntos arriba) van como su equivalente en T:
+* j2 de 3 a 6, j4 de 4 a 6 y jM = j4 de 6 a 5. Nodos: 1 y 2 bornes +; 5 union de abajo.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros z, ensayo 1): puerto 1 1 A, puerto 2 abierto.
+C1Za n1a n3a 0.5
+L2Za n3a n6a 2
+L3Za n4a n6a 4
+L4Za n6a n5a 4
+R5Za n5a 0 10
+R6Za n4a n2a 5
+Ip1a 0 n1a AC 1
+* Copia b (parametros z, ensayo 2): puerto 1 abierto, puerto 2 1 A.
+C1Zb n1b n3b 0.5
+L2Zb n3b n6b 2
+L3Zb n4b n6b 4
+L4Zb n6b n5b 4
+R5Zb n5b 0 10
+R6Zb n4b n2b 5
+Ip2b 0 n2b AC 1
+* respuesta: z11 = v(n1a)
+* respuesta: z12 = v(n1b)
+* respuesta: z21 = v(n2a)
+* respuesta: z22 = v(n2b)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

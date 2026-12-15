@@ -1,0 +1,11 @@
+Problema 4.26 - transformacion de fuentes (figura 4.94)
+* l: nodo de la fuente de 6 A; m: entre el 5 ohm y el 4 ohm; r: + de la fuente de 20 V.
+I1 0 l DC 6
+R1 l 0 2
+R2 l m 5
+I2 l m DC 3
+R3 m r 4
+V1 r 0 DC 20
+* respuesta: io = (v(m)-v(r))/4
+.op
+.end

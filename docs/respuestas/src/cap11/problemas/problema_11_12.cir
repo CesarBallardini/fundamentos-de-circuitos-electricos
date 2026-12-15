@@ -1,0 +1,19 @@
+Problema 11.12 - Thevenin entre b y tierra y potencia maxima (fasores de pico)
+* A w = 1 rad/s: j2 ohm es un inductor de 2 H y -j3 ohm un capacitor de 1/3 F.
+* Copia 1, con la fuente y sin carga: VTh = v(b1).
+V1 a1 0 AC 40 0
+L1 a1 c1 2
+R1 a1 b1 4
+C1 b1 c1 {1/3}
+R2 c1 0 5
+* Copia 2, la fuente en cortocircuito y 1 A inyectado en b2: ZTh = v(b2).
+L2 0 c2 2
+R3 0 b2 4
+C2 b2 c2 {1/3}
+R4 c2 0 5
+I2 0 b2 AC 1 0
+* respuesta: ZTh = v(b2)
+* respuesta: ZL = conj(v(b2))
+* respuesta: Pmáx = mag(v(b1))^2/(8*real(v(b2)))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

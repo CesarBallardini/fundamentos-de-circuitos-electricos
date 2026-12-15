@@ -1,0 +1,23 @@
+Problema 8.1 - llave que se abre: 6 ohm y 2 H, 4 ohm y 0.4 F desde el nodo a
+* La llave conduce hasta t = 0 y se abre en 1 ns: el punto de operacion es el regimen con la llave cerrada.
+* Vm mide i, la corriente que baja por el inductor; v es la tension del capacitor (nodo c).
+V1 s 0 12
+Sw s a ctl 0 llave
+Vctl ctl 0 PWL(0 1 1n 0)
+R6 a m 6
+Vm m m2 0
+L1 m2 0 2
+R4 a c 4
+C1 c 0 0.4
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 1m 150 0 50m
+.meas tran i0 find i(Vm) at=100n
+.meas tran iinf find i(Vm) at=149
+.meas tran v0 find v(c) at=100n
+.meas tran vinf find v(c) at=149
+* respuesta: i(0+) = i0
+* respuesta: i(∞) = iinf
+* respuesta: v(0+) = v0
+* respuesta: v(∞) = vinf
+.end

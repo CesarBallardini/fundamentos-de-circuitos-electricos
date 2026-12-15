@@ -1,0 +1,13 @@
+Problema 8.67 - ven por R1 a a; C2 de a a la entrada inversora; R2 a vo; C1 de a a vo (RC = 1 s)
+* El amplificador operacional es una fuente E de ganancia 1e6; ven es un escalon de 1 V (PWL en 1 ns).
+Vs v 0 PWL(0 0 1n 1)
+R1 v a 10k
+C2 a n 100u
+R2 n o 10k
+C1 a o 100u
+E1 o 0 0 n 1e6
+.options method=gear
+.tran 1m 40 0 10m
+.meas tran voinf find v(o) at=39.9
+* respuesta: vo(∞) = voinf
+.end

@@ -1,0 +1,29 @@
+Ejemplo 12.6 - potencias del sistema Y-Y del ejemplo 12.2 (figura 12.13)
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente; xa, xb, xc: bornes de la
+* carga (SPICE no distingue A de a); xn: neutro de la carga, sin conductor de neutro.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC 110 0
+Vb b 0 AC 110 -120
+Vc c 0 AC 110 120
+* lineas de 5 - j2 ohm
+RLa a mLa 5
+CLa mLa xa {1/2}
+RLb b mLb 5
+CLb mLb xb {1/2}
+RLc c mLc 5
+CLc mLc xc {1/2}
+* carga de 10 + j8 ohm por fase
+RA xa mA 10
+LA mA xn 8
+RB xb mB 10
+LB mB xn 8
+RC xc mC 10
+LC mC xn 8
+* 1 Gohm da al neutro de la carga el camino de cd que ngspice exige (los capacitores lo aislan); no cambia nada.
+RN xn 0 1G
+* S = V I*, con la corriente de linea -i(va) (sale por el + de la fuente). La fuente absorbe -V I*.
+* respuesta: S fuente = -(v(a)*conj(-i(va)) + v(b)*conj(-i(vb)) + v(c)*conj(-i(vc)))
+* respuesta: S carga = (v(xa)-v(xn))*conj(-i(va)) + (v(xb)-v(xn))*conj(-i(vb)) + (v(xc)-v(xn))*conj(-i(vc))
+* respuesta: S línea = (v(a)-v(xa))*conj(-i(va)) + (v(b)-v(xb))*conj(-i(vb)) + (v(c)-v(xc))*conj(-i(vc))
+.ac lin 1 0.159154943 0.159154943
+.end

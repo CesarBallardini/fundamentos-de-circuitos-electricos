@@ -1,0 +1,16 @@
+Problema 11.14 - Thevenin entre c y tierra y potencia maxima (fasores de pico)
+* Copia 1, con la fuente y sin carga: por 40 mF y 8 ohm no circula corriente, VTh = v(a1).
+I1 0 a1 AC 5 0
+L1 a1 0 7.5m
+R1 a1 0 12
+* Copia 2, sin la fuente de corriente (abierta) y 1 A inyectado en c2: ZTh = v(c2).
+L2 a2 0 7.5m
+R2 a2 0 12
+C2 a2 b2 40m
+R3 b2 c2 8
+I2 0 c2 AC 1 0
+* respuesta: ZTh = v(c2)
+* respuesta: ZL = conj(v(c2))
+* respuesta: Pmáx = mag(v(a1))^2/(8*real(v(c2)))
+.ac lin 1 6.366197723675814 6.366197723675814
+.end

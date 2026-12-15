@@ -1,0 +1,14 @@
+Ejemplo 6.14 - diferenciador con entrada triangular (figura 6.38)
+* Amplificador ideal: fuente controlada de ganancia 1e6. Gear: con el metodo trapezoidal, cada vertice de la
+* entrada deja una oscilacion en la corriente del capacitor.
+V1 i 0 PWL(0 0 2m 4 4m 0 6m 4 8m 0)
+C1 i n 0.2u
+R1 n o 5k
+E1 o 0 0 n 1e6
+.options method=gear
+.tran 1u 8m
+.meas tran sube find v(o) at=5m
+.meas tran baja find v(o) at=7m
+* respuesta: vo mientras vi sube = sube
+* respuesta: vo mientras vi baja = baja
+.end

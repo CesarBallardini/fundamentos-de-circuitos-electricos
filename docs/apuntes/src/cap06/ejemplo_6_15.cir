@@ -1,0 +1,26 @@
+Ejemplo 6.15 - computadora analogica para vo'' + 2vo' + vo = 10 sen 4t (figura 6.40)
+* Integrador sumador: entradas -10 sen 4t y vo por 1 Mohm, vo' (nodo d) por 0.5 Mohm, C = 1 uF; salida vo'.
+* Su capacitor arranca con 1 V (+ hacia la salida): vo'(0) = 1. Integrador: vo' por 1 Mohm, C = 1 uF, salida
+* -vo (nodo m) que arranca en 4 V. Inversor: vo. Amplificadores ideales: fuentes controladas de ganancia 1e6.
+Vf f 0 SIN(0 -10 0.6366197723675814 0 0)
+RA1 f na 1meg
+RA2 vo na 1meg
+RA3 d na 500k
+CA na d 1u ic=-1
+EA d 0 0 na 1e6
+RB d nb 1meg
+CB nb m 1u ic=-4
+EB m 0 0 nb 1e6
+RI1 m ni 1meg
+RI2 ni vo 1meg
+EI vo 0 0 ni 1e6
+.tran 1m 5 uic
+.meas tran v05 find v(vo) at=0.5
+.meas tran v1 find v(vo) at=1
+.meas tran v2 find v(vo) at=2
+.meas tran v5 find v(vo) at=5
+* respuesta: vo(0.5 s) = v05
+* respuesta: vo(1 s) = v1
+* respuesta: vo(2 s) = v2
+* respuesta: vo(5 s) = v5
+.end

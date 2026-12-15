@@ -1,0 +1,20 @@
+Problema 5.11 - entrada inversora y divisor en la no inversora
+* Figura 5.50: la fuente de 3 V (nodo s) alimenta la entrada inversora n por 2 kohm y el divisor 5 kohm-10 kohm
+* cuyo punto medio es la entrada no inversora p; 8 kohm unen n con la salida o y 4 kohm de carga van de o a
+* tierra. vp = 2 V por el divisor, vn = vp, LCK en n; io, la corriente que sale del amplificador, alimenta la
+* carga y el resistor de 8 kohm.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+* Vio_<salida> (0 V) mide la corriente que el amplificador entrega a su salida.
+V1 s 0 DC 3.0
+R1 s n 2e3
+R2 s p 5e3
+R3 p 0 1e4
+R4 n o 8e3
+R5 o 0 4e3
+E1 o_y 0 p n 1e6
+Vio_o o_y o 0
+* respuesta: vo = v(o)
+* respuesta: io = i(vio_o)
+.op
+.end

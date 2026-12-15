@@ -1,0 +1,11 @@
+Problema 9.56 - impedancia de entrada a 377 rad/s
+* Fuente de prueba de 1 A en el terminal t: el fasor v(t) en volts es Zen en ohms.
+Iprueba 0 t DC 0 AC 1
+R1 t a 12
+C1 a b 50u
+L1 b 0 60m
+R2 b 0 40
+* respuesta: Zen = v(t)
+* omega = 377 rad/s: f = omega/(2 pi) = 60.00141355 Hz
+.ac lin 1 60.001413545644546 60.001413545644546
+.end

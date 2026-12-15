@@ -134,15 +134,57 @@ Cinco pares alcanzan para empezar; cada uno se obtiene integrando directamente (
 
     ![Figura 18.3: a la izquierda, la señal f(t) = cos ω0t, que oscila entre 1 y −1 y vale 1 en t = 0; a la derecha, unida por una flecha doble, su transformada F(ω): dos impulsos de peso π en −ω0 y en ω0, y nada entre ellos.](img/cap18/fig-18-03.png)
 
+    ??? example "Código del ejemplo 18.1"
+
+        === "Python"
+
+            ```python title="ejemplo_18_1.py"
+            --8<-- "docs/apuntes/src/cap18/ejemplo_18_1.py"
+            ```
+
+        === "Octave"
+
+            ```matlab title="ejemplo_18_1.m"
+            --8<-- "docs/apuntes/src/cap18/ejemplo_18_1.m"
+            ```
+
 - **Pulso rectangular** de altura $A$ y ancho $\tau$, centrado en el origen (ejemplo 18.2, p. 815): la integral entre $-\tau/2$ y $\tau/2$ da la función senc de la fórmula de abajo; con $A = 10$ y $\tau = 2$, el espectro de amplitud es $\lvert 20\,\text{senc}\,\omega\rvert$ (figura 18.5).
 
     ![Figura 18.4: el pulso rectangular f(t), de altura A entre t = −τ/2 y t = τ/2 y nulo fuera de ese intervalo, centrado en el origen.](img/cap18/fig-18-04.png)
 
     ![Figura 18.5: el espectro de amplitud |F(ω)| del pulso de altura 10 y ancho 2: un lóbulo principal de altura 20 en ω = 0, ceros en ±π, ±2π y ±3π, y lóbulos laterales cada vez más bajos entre ellos.](img/cap18/fig-18-05.png)
 
+    ??? example "Código del ejemplo 18.2"
+
+        === "Python"
+
+            ```python title="ejemplo_18_2.py"
+            --8<-- "docs/apuntes/src/cap18/ejemplo_18_2.py"
+            ```
+
+        === "Octave"
+
+            ```matlab title="ejemplo_18_2.m"
+            --8<-- "docs/apuntes/src/cap18/ejemplo_18_2.m"
+            ```
+
 - **Exponencial de «encendido»** (ejemplo 18.3, p. 815): $\mathcal{F}[e^{-at}u(t)] = \int_0^\infty e^{-(a + j\omega)t}\,dt = 1/(a + j\omega)$, para $a > 0$.
 
     ![Figura 18.7: la exponencial de encendido f(t) = e^(−at) u(t): nula para t < 0, salta a 1 en t = 0 y decae hacia cero.](img/cap18/fig-18-07.png)
+
+    ??? example "Código del ejemplo 18.3"
+
+        === "Python"
+
+            ```python title="ejemplo_18_3.py"
+            --8<-- "docs/apuntes/src/cap18/ejemplo_18_3.py"
+            ```
+
+        === "Octave"
+
+            ```matlab title="ejemplo_18_3.m"
+            --8<-- "docs/apuntes/src/cap18/ejemplo_18_3.m"
+            ```
 
 $$
 \mathcal{F}\left[A\left(u(t + \tfrac{\tau}{2}) - u(t - \tfrac{\tau}{2})\right)\right] = A\tau\,\frac{\text{sen}(\omega\tau/2)}{\omega\tau/2} = A\tau\,\text{senc}\,\frac{\omega\tau}{2}
@@ -280,6 +322,21 @@ que son las de la tabla 15.2 de Laplace con $s$ reemplazada por $j\omega$, porqu
 
 - Ejemplo 18.4b (p. 826): $e^{-a|t|} = e^{-at}u(t) + e^{at}u(-t)$, y la suma de $1/(a + j\omega)$ con su versión invertida da $2a/(a^2 + \omega^2)$, real y par como la señal.
 - Ejemplo 18.4c (pp. 826–827): el pulso de ancho 2 da $2\,\text{sen}\,\omega/\omega$; por dualidad, $\text{sen}\,t/t$ tiene la transformada $\pi[u(\omega + 1) - u(\omega - 1)]$, un espectro rectangular: la señal limitada en banda ideal de la sección 18.7.2.
+
+    ??? example "Código del ejemplo 18.4"
+
+        === "Python"
+
+            ```python title="ejemplo_18_4.py"
+            --8<-- "docs/apuntes/src/cap18/ejemplo_18_4.py"
+            ```
+
+        === "Octave"
+
+            ```matlab title="ejemplo_18_4.m"
+            --8<-- "docs/apuntes/src/cap18/ejemplo_18_4.m"
+            ```
+
 - Problema de práctica 18.4: la compuerta $u(t) - u(t - 1)$ da $(1 - e^{-j\omega})/j\omega$ (el libro lo escribe multiplicado por $\pi\delta(\omega) + 1/j\omega$, y el término del impulso se anula porque $1 - e^{-j\omega}$ vale 0 en $\omega = 0$); $te^{-2t}u(t)$ da $1/(2 + j\omega)^2$; y el diente de sierra $10t[u(t) - u(t - 2)]$ da $10(e^{-j2\omega} - 1)/\omega^2 + (20j/\omega)\,e^{-j2\omega}$.
 - Ejemplo 18.5 (pp. 827–828): el triángulo de altura 1 y base 2 tiene una segunda derivada hecha de tres impulsos, $\delta(t + 1) - 2\delta(t) + \delta(t - 1)$, así que $(j\omega)^2F = 2\cos\omega - 2$ y $F = 2(1 - \cos\omega)/\omega^2$, que vale 1 en $\omega = 0$, el área del triángulo.
 
@@ -287,8 +344,37 @@ que son las de la tabla 15.2 de Laplace con $s$ reemplazada por $j\omega$, porqu
 
     ![Figura 18.15: a) la primera derivada f′(t), que vale 1 entre −1 y 0 y −1 entre 0 y 1; b) la segunda derivada f″(t), tres impulsos: de peso 1 en t = −1 y en t = 1, y de peso −2 en t = 0.](img/cap18/fig-18-15.png)
 
+    ??? example "Código del ejemplo 18.5"
+
+        === "Python"
+
+            ```python title="ejemplo_18_5.py"
+            --8<-- "docs/apuntes/src/cap18/ejemplo_18_5.py"
+            ```
+
+        === "Octave"
+
+            ```matlab title="ejemplo_18_5.m"
+            --8<-- "docs/apuntes/src/cap18/ejemplo_18_5.m"
+            ```
+
 - Problema de práctica 18.5: dos triángulos de altura 2 y base 2 centrados en $\pm3$ son el triángulo anterior por 2, corrido a $\pm3$; la suma de los dos corrimientos aporta $2\cos3\omega$, y $8\cos3\omega\,(1 - \cos\omega)/\omega^2 = (8\cos3\omega - 4\cos4\omega - 4\cos2\omega)/\omega^2$.
 - Ejemplo 18.6 (pp. 828–829): con $s$ en lugar de $j\omega$, $F = (10s + 4)/[(s + 4)(s + 2)]$ tiene residuos 18 y $-8$, y $f = (18e^{-4t} - 8e^{-2t})u(t)$; $G = 1 + 12/(\omega^2 + 9)$ da $g = \delta(t) + 2e^{-3|t|}$, una señal de doble lado que la transformada de Laplace unilateral no representa.
+
+    ??? example "Código del ejemplo 18.6"
+
+        === "Python"
+
+            ```python title="ejemplo_18_6.py"
+            --8<-- "docs/apuntes/src/cap18/ejemplo_18_6.py"
+            ```
+
+        === "Octave"
+
+            ```matlab title="ejemplo_18_6.m"
+            --8<-- "docs/apuntes/src/cap18/ejemplo_18_6.m"
+            ```
+
 - Problema de práctica 18.6: los residuos de $6(3 + 2s)/[(s + 1)(s + 2)(s + 4)]$ son 2, 3 y $-5$; y $\pi\delta(\omega) + 1/j\omega + 2(1 + j\omega)/[(1 + j\omega)^2 + 16]$ es un escalón más un coseno amortiguado, $y = (1 + 2e^{-t}\cos4t)\,u(t)$.
 
 Las inversas se comprobaron integrando numéricamente (18.9) con `quad` y peso coseno y seno en $t = -1$, 0.4 y 1.3 s: coinciden con las fórmulas a menos de $10^{-10}$.
@@ -426,6 +512,26 @@ Por Parseval (sección 18.5), la energía de la entrada en 1 Ω es $\int_0^\inft
 *Verificación.*
 Un análisis `.tran` en ngspice del mismo circuito, con la entrada como fuente comportamental `B1 1 0 V = 2*exp(-3*time)` y paso de 0.1 ms, da 0.22227 V a los 0.5 s, 0.22270 V a 1 s, 0.14616 V a 2 s, 0.054132 V a 4 s y el máximo, 0.23294 V, a los 0.7167 s, iguales a la fórmula en las cinco cifras.
 
+??? example "Código del ejemplo 18.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap18/ejemplo_18_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_18_7.py"
+        --8<-- "docs/apuntes/src/cap18/ejemplo_18_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_18_7.m"
+        --8<-- "docs/apuntes/src/cap18/ejemplo_18_7.m"
+        ```
+
 ### Ejemplo 18.8 del libro: una senoide, con la transformada
 
 Una fuente de corriente $i_s = 10\,\text{sen}\,2t$ A (p. 831) alimenta un resistor de 2 Ω en paralelo con una rama de 4 Ω y 0.5 F; se pide la corriente $i_o$ de esa rama.
@@ -459,6 +565,26 @@ Lo que la transformada agrega es que el mismo procedimiento sirve cuando la entr
 *Verificación.*
 Un análisis `.ac` en ngspice a $f = 1/\pi = 0.31831\,\text{Hz}$, con la fuente `AC 10 -90`, da 3.28798 A y $-80.538^\circ$ en la rama de 4 Ω.
 El balance de potencia cierra: la fuente entrega 67.57 W, de los que 45.95 W van al resistor de 2 Ω y 21.62 W ($\tfrac12 \cdot 3.288^2 \cdot 4$) al de 4 Ω.
+
+??? example "Código del ejemplo 18.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap18/ejemplo_18_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_18_8.py"
+        --8<-- "docs/apuntes/src/cap18/ejemplo_18_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_18_8.m"
+        --8<-- "docs/apuntes/src/cap18/ejemplo_18_8.m"
+        ```
 
 ### Ejemplos del libro, resueltos en una línea
 
@@ -520,9 +646,38 @@ Para cualquier $e^{-at}u(t)$ la fracción de la energía por debajo de $\omega_b
 Aquí $\omega_b/a = 5$; la misma fórmula, con $\omega_b\tau$ en lugar de $\omega_b/a$, es la que se usó para la componente de cd de la falla en la sección 18.3.
 En el tiempo, la energía total es $\int_0^\infty e^{-4t}\,dt = 0.25$ J, igual que en la frecuencia.
 
+??? example "Código del ejemplo 18.10"
+
+    === "Python"
+
+        ```python title="ejemplo_18_10.py"
+        --8<-- "docs/apuntes/src/cap18/ejemplo_18_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_18_10.m"
+        --8<-- "docs/apuntes/src/cap18/ejemplo_18_10.m"
+        ```
+
 ### Ejemplos del libro, resueltos en una línea
 
 - Ejemplo 18.9 (pp. 833–834): $v = 5e^{-3t}u(t)$ V sobre 10 Ω disipa $\tfrac{1}{10}\int v^2\,dt = 25/60 = 0.4167$ J, tanto en el tiempo como con $\tfrac{1}{10\pi}\int_0^\infty 25/(9 + \omega^2)\,d\omega$; el libro multiplica por 10 en lugar de dividir y da 41.67 J (errata de abajo).
+
+    ??? example "Código del ejemplo 18.9"
+
+        === "Python"
+
+            ```python title="ejemplo_18_9.py"
+            --8<-- "docs/apuntes/src/cap18/ejemplo_18_9.py"
+            ```
+
+        === "Octave"
+
+            ```matlab title="ejemplo_18_9.m"
+            --8<-- "docs/apuntes/src/cap18/ejemplo_18_9.m"
+            ```
+
 - Problema de práctica 18.9: $i = 10e^{-2|t|}$ en 1 Ω da $100 \cdot 2/4 = 50$ J en el tiempo, y con $|F|^2 = 1600/(4 + \omega^2)^2$, también 50 J en la frecuencia.
 - Problema de práctica 18.10: para $i = e^{-t}u(t)$ la fracción en $|\omega| < 4$ es $(2/\pi)\arctan 4 = 84.4\,\%$; el resistor de 2 Ω cambia la energía (1 J en lugar de 0.5 J) pero no la fracción.
 
@@ -663,6 +818,20 @@ El receptor recupera $m(t)$ por **demodulación**.
 
     ![Figura 18.24: a) el espectro de amplitud |M(ω)| de una modulante limitada en banda, un arco que va de 0 a su frecuencia máxima, rotulada ωm; b) el espectro |F(ω)| de la señal de AM: la portadora, una línea en ωc, con una copia del arco a cada lado, de ωc − ωm a ωc y de ωc a ωc + ωm.](img/cap18/fig-18-24.png)
 
+    ??? example "Código del ejemplo 18.11"
+
+        === "Python"
+
+            ```python title="ejemplo_18_11.py"
+            --8<-- "docs/apuntes/src/cap18/ejemplo_18_11.py"
+            ```
+
+        === "Octave"
+
+            ```matlab title="ejemplo_18_11.m"
+            --8<-- "docs/apuntes/src/cap18/ejemplo_18_11.m"
+            ```
+
 - Problema de práctica 18.11: una portadora de 2 MHz modulada por un tono de 4 kHz tiene tres líneas, en 1 996 000, 2 000 000 y 2 004 000 Hz.
 
 !!! warning "Errata del libro"
@@ -722,6 +891,21 @@ El capítulo 17 llegó al mismo teorema contando incógnitas: una señal periód
 *Ejemplos del libro, resueltos en una línea.*
 
 - Ejemplo 18.12 (p. 839): una señal telefónica limitada a 5 kHz tiene una razón de Nyquist de 10 kHz; muestreada un 60 % por encima, $f_s = 1.6 \cdot 10 = 16$ kHz.
+
+    ??? example "Código del ejemplo 18.12"
+
+        === "Python"
+
+            ```python title="ejemplo_18_12.py"
+            --8<-- "docs/apuntes/src/cap18/ejemplo_18_12.py"
+            ```
+
+        === "Octave"
+
+            ```matlab title="ejemplo_18_12.m"
+            --8<-- "docs/apuntes/src/cap18/ejemplo_18_12.m"
+            ```
+
 - Problema de práctica 18.12: un audio limitado a 12.5 kHz necesita $f_s \ge 25$ kHz, es decir $T_s \le 40\,\mu$s; los 8 bits por muestra no intervienen, porque fijan la resolución de cada valor, no cada cuánto se toma.
 
 #### El muestreo en la medición de la red

@@ -1,0 +1,13 @@
+Problema 10.30 - tres mallas con dos fuentes (figura 10.79), omega = 100 rad/s
+V1 s 0 AC 120 90
+R1 s a 20
+L1 a 0 0.3
+L2 a b 0.4
+C1 b 0 50u
+L3 b c 0.2
+R2 c d 10
+V2 d 0 AC 80 0
+* respuesta: Vo = v(b)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 100/(2 pi) Hz
+.ac lin 1 15.915494309189533 15.915494309189533
+.end

@@ -1,0 +1,18 @@
+Problema 3.29 - cuatro nodos con conductancias (figura 3.78)
+* Las conductancias pasan a resistencias 1/G.
+Ra x1 x4 1
+Rb x4 x3 1
+Ia 0 x4 DC 2
+Rc x4 0 {1/3}
+Ib x1 0 DC 5
+Rd x1 0 0.5
+Re x2 0 0.5
+Rf x1 x2 1
+Rg x2 x3 0.25
+Ic 0 x3 DC 6
+* respuesta: V1 = v(x1)
+* respuesta: V2 = v(x2)
+* respuesta: V3 = v(x3)
+* respuesta: V4 = v(x4)
+.op
+.end

@@ -1,0 +1,24 @@
+Problema 12.6 - estrella-estrella de 220 V con 10 + j5 ohm por fase
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* xn: neutro de la carga; sin impedancia de linea, las ramas van de a, b, c a xn.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC 220 0
+Vb b 0 AC 220 -120
+Vc c 0 AC 220 120
+RA a mA 10
+LA mA xn 5
+RB b mB 10
+LB mB xn 5
+RC c mC 10
+LC mC xn 5
+* respuesta: Ia = -i(va)
+* respuesta: Ib = -i(vb)
+* respuesta: Ic = -i(vc)
+* respuesta: Vab = v(a)-v(b)
+* respuesta: Vbc = v(b)-v(c)
+* respuesta: Vca = v(c)-v(a)
+* respuesta: VAN = v(a)-v(xn)
+* respuesta: VBN = v(b)-v(xn)
+* respuesta: VCN = v(c)-v(xn)
+.ac lin 1 0.159154943 0.159154943
+.end

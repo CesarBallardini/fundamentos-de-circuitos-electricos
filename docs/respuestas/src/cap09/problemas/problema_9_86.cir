@@ -1,0 +1,11 @@
+Problema 9.86 - 240 ohm, j95 ohm y -j84 ohm en paralelo
+* Se simula a omega = 1 rad/s: j95 ohm es un inductor de 95 H y -j84 ohm un capacitor de 1/84 F.
+* Fuente de prueba de 1 A en t: v(t) es Z.
+Iprueba 0 t DC 0 AC 1
+R1 t 0 240
+L1 t 0 95
+C1 t 0 {1/84}
+* respuesta: Z = v(t)
+* omega = 1 rad/s: f = omega/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

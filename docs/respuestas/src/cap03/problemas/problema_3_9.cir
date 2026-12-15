@@ -1,0 +1,12 @@
+Problema 3.9 - un supernodo con una fuente controlada por corriente (figura 3.58)
+* Vm (0 V) mide Ib, de S a A.
+Va s 0 DC 24
+Ra s m 250
+Vm m a DC 0
+Rb a 0 50
+* H1 = 60 Ib, con su + en A
+H1 a b Vm 60
+Rc b 0 150
+* respuesta: Ib = i(vm)
+.op
+.end

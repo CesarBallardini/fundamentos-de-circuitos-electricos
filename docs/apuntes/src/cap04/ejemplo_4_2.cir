@@ -1,0 +1,13 @@
+Ejemplo 4.2 - escalera con una fuente de 15 A (figura 4.4)
+* f: entre la fuente y el 6 ohm; n2 y n1: nodos 2 y 1; x: entre el 3 ohm y el 5 ohm.
+* El circuito real, con 15 A: Io baja por el 5 ohm.
+I1 0 f DC 15
+R1 f n2 6
+R2 n2 0 7
+R3 n2 n1 2
+R4 n1 0 4
+R5 n1 x 3
+R6 x 0 5
+* respuesta: Io = v(x)/5
+.op
+.end

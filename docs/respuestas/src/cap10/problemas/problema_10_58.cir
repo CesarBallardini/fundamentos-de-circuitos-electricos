@@ -1,0 +1,19 @@
+Problema 10.58 - equivalente de Thevenin de una fuente de corriente (figura 10.107)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Dos copias: a circuito abierto (Vth) y con la fuente anulada y 1 A de prueba (Zth).
+* Copia a circuito abierto.
+I11 0 p1 AC 5 45
+R11 p1 y1 8
+C11 y1 0 {1/6}
+L11 p1 0 10
+* Copia con las fuentes independientes anuladas y 1 A de prueba que entra por p.
+R12 p2 y2 8
+C12 y2 0 {1/6}
+L12 p2 0 10
+Ip2 0 p2 AC 1
+* respuesta: Vth = v(p1)
+* respuesta: Zth = v(p2)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

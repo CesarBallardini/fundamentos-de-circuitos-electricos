@@ -1,0 +1,20 @@
+Problema 19.94 - dos etapas h iguales en cascada con carga de 4 kohm
+* Modelo hibrido de la red: en la entrada, h11 en serie con la fuente Eh12 = h12*V2; en la salida,
+* la fuente Fh21 lleva h21*I1 del borne n2 a tierra, en paralelo con 1/h22. Vi1 mide I1.
+* Etapa 1 de n1 a n2, etapa 2 de n2 a n3.
+Vi11 n1 n1i 0
+Rh111 n1i n1h 200
+Eh121 n1h 0 n2 0 0
+Fh211 n2 0 Vi11 100
+Rh221 n2 0 1000000.0
+Vi12 n2 n2i 0
+Rh112 n2i n2h 200
+Eh122 n2h 0 n3 0 0
+Fh212 n3 0 Vi12 100
+Rh222 n3 0 1000000.0
+Vs n1 0 DC 1
+RL n3 0 4e3
+* respuesta: Av = v(n3)/v(n1)
+* respuesta: Zent = v(n1)/i(vi11)
+.op
+.end

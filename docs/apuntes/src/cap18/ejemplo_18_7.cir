@@ -1,0 +1,15 @@
+Ejemplo 18.7 - RC serie (2 ohm, 1 F) con vi = 2 exp(-3t) u(t) V
+* La entrada es una fuente comportamental; uic arranca con el capacitor descargado,
+* como supone la transformada (la entrada vale 0 antes de t = 0).
+B1 i 0 V = 2*exp(-3*time)
+R1 i o 2
+C1 o 0 1 ic=0
+* vo = v(o). Paso de 10 us hasta 2 s.
+.tran 10u 2 0 10u uic
+.meas tran vo1 find v(o) at=1
+.meas tran vomax max v(o)
+.meas tran tmax max_at v(o)
+* respuesta: vo(1 s) = vo1
+* respuesta: vo máx = vomax
+* respuesta: t del máximo = tmax
+.end

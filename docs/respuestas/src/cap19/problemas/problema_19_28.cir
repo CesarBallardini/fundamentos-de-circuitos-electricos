@@ -1,0 +1,32 @@
+Problema 19.28 - parametros y de la red de 19.1 y potencia en el resistor de 2 ohm
+* Nodos: 1 y 2 bornes +; 3 union de la T.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros y, ensayo 1): puerto 1 1 V, puerto 2 en corto.
+R1a n1a n3a 1
+R2a n3a 0 6
+R3a n3a n2a 4
+R4a n2a 0 2
+Vp1a n1a 0 DC 1
+Vp2a n2a 0 DC 0
+* Copia b (parametros y, ensayo 2): puerto 1 en corto, puerto 2 1 V.
+R1b n1b n3b 1
+R2b n3b 0 6
+R3b n3b n2b 4
+R4b n2b 0 2
+Vp1b n1b 0 DC 0
+Vp2b n2b 0 DC 1
+* Copia c: 1 A de cd en el puerto 1 y el puerto 2 abierto.
+R1c n1c n3c 1
+R2c n3c 0 6
+R3c n3c n2c 4
+R4c n2c 0 2
+Ip1c 0 n1c DC 1
+* respuesta: y11 = (-i(vp1a))
+* respuesta: y12 = (-i(vp1b))
+* respuesta: y21 = (-i(vp2a))
+* respuesta: y22 = (-i(vp2b))
+* respuesta: V2 = v(n2c)
+* respuesta: P = v(n2c)*v(n2c)/2
+* respuesta: P por análisis directo = v(n2c)*v(n2c)/2
+.op
+.end

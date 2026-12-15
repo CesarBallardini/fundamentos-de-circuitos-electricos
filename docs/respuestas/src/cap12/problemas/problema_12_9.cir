@@ -1,0 +1,27 @@
+Problema 12.9 - estrella-estrella de cuatro hilos de 120 V
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* xa, xb, xc: bornes de la carga (SPICE no distingue A de a); xn: neutro de la carga.
+* El neutro es una fuente de 0 V de xn a n (VN): mide Ia + Ib + Ic.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC 120 0
+Vb b 0 AC 120 -120
+Vc c 0 AC 120 120
+RLa a mLa 1
+LLa mLa xa 2
+RLb b mLb 1
+LLb mLb xb 2
+RLc c mLc 1
+LLc mLc xc 2
+RA xa mA 19
+LA mA xn 13
+RB xb mB 19
+LB mB xn 13
+RC xc mC 19
+LC mC xn 13
+VN xn 0 0
+* respuesta: Ia = -i(va)
+* respuesta: Ib = -i(vb)
+* respuesta: Ic = -i(vc)
+* respuesta: In = i(vn)
+.ac lin 1 0.159154943 0.159154943
+.end

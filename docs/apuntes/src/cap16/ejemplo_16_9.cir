@@ -1,0 +1,27 @@
+Ejemplo 16.9 - la red de la figura 16.19 ante un impulso, un escalon y 8 cos 2t
+* Tres copias (sufijos 1 a 3): Vi, 1 ohm hasta a, 1 ohm de a a tierra, 1 H de a a o y 1 ohm de o a tierra.
+* El impulso unitario es un pulso de 1 us con area 1; el escalon, una fuente de cd con uic.
+V1 x1 0 PULSE(0 1e+06 0 1n 1n 9.99e-07 100)
+R11 x1 a1 1
+R12 a1 0 1
+L1 a1 o1 1 IC=0
+R13 o1 0 1
+V2 x2 0 1
+R21 x2 a2 1
+R22 a2 0 1
+L2 a2 o2 1 IC=0
+R23 o2 0 1
+B3 x3 0 V=8*cos(2*time)
+R31 x3 a3 1
+R32 a3 0 1
+L3 a3 o3 1 IC=0
+R33 o3 0 1
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 1 0 1m uic
+.meas tran h1 find v(o1) at=1
+.meas tran e1 find v(o2) at=1
+.meas tran c1 find v(o3) at=1
+* respuesta: impulso: vo(1 s) = h1
+* respuesta: escalón: vo(1 s) = e1
+* respuesta: coseno: vo(1 s) = c1
+.end

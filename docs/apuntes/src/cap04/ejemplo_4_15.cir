@@ -1,0 +1,16 @@
+Ejemplo 4.15 - potencia en la carga de una fuente de 1 V con 1 kohm (figura 4.55)
+* Tres valores del barrido: RL = 500 ohm, 1 kohm y 2 kohm (copias _500, _1k, _2k); l: nodo de la carga.
+V1_500 p_500 0 DC 1
+R1_500 p_500 l_500 1000
+R2_500 l_500 0 500
+V1_1k p_1k 0 DC 1
+R1_1k p_1k l_1k 1000
+R2_1k l_1k 0 1000
+V1_2k p_2k 0 DC 1
+R1_2k p_2k l_2k 1000
+R2_2k l_2k 0 2000
+* respuesta: p máx = v(l_1k)*v(l_1k)/1000
+* respuesta: p con 500 Ω = v(l_500)*v(l_500)/500
+* respuesta: p con 2 kΩ = v(l_2k)*v(l_2k)/2000
+.op
+.end

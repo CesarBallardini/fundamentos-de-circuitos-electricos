@@ -1,0 +1,44 @@
+Ejemplo 8.7 - 24 V, R y 1 H; 0.25 F con 1 ohm que se desconecta en t = 0; R = 5, 4 y 1 ohm
+* Tres copias del circuito (a, b y c). Los interruptores se abren en 1 ns. Vma, Vmb y Vmc miden i.
+Va sa 0 24
+Ra sa ya 5
+Vma ya za 0
+La za va 1
+Ca va 0 0.25
+R1a va ka 1
+Swa ka 0 ctla 0 llave
+Vctla ctla 0 PWL(0 1 1n 0)
+Vb sb 0 24
+Rb sb yb 4
+Vmb yb zb 0
+Lb zb vb 1
+Cb vb 0 0.25
+R1b vb kb 1
+Swb kb 0 ctlb 0 llave
+Vctlb ctlb 0 PWL(0 1 1n 0)
+Vc sc 0 24
+Rc sc yc 1
+Vmc yc zc 0
+Lc zc vc 1
+Cc vc 0 0.25
+R1c vc kc 1
+Swc kc 0 ctlc 0 llave
+Vctlc ctlc 0 PWL(0 1 1n 0)
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 10m 60 0 10m
+.meas tran i0a find i(Vma) at=100n
+.meas tran v0a find v(va) at=100n
+.meas tran i0b find i(Vmb) at=100n
+.meas tran v0b find v(vb) at=100n
+.meas tran i0c find i(Vmc) at=100n
+.meas tran v0c find v(vc) at=100n
+.meas tran vinf find v(va) at=59.9
+* respuesta: i(0) (R = 5 Ω) = i0a
+* respuesta: v(0) (R = 5 Ω) = v0a
+* respuesta: i(0) (R = 4 Ω) = i0b
+* respuesta: v(0) (R = 4 Ω) = v0b
+* respuesta: i(0) (R = 1 Ω) = i0c
+* respuesta: v(0) (R = 1 Ω) = v0c
+* respuesta: v(∞) = vinf
+.end

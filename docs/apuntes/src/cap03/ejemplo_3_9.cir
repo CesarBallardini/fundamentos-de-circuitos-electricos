@@ -1,0 +1,25 @@
+Ejemplo 3.9 - matriz de resistencias por inspeccion (figura 3.29)
+* Fila media: a (izquierda), b, c (centro), d (derecha). Rama izquierda: a, e, f; fila baja: f, g, h.
+R5 a d 5
+R2a a b 2
+V4 b c DC 4
+R2b c d 2
+R4a c h 4
+R3a d j 3
+V12 j 0 DC 12
+R2c a e 2
+V10 e f DC 10
+R1a f g 1
+R1b g h 1
+R4b f 0 4
+R3b g 0 3
+V6 h 0 DC 6
+* Corrientes de lazo: i1 por el de 5 ohm (a -> d), i2 sube por el de 2 ohm de la izquierda,
+* i3 baja por el de 3 ohm de la derecha, i4 sube por el de 4 ohm de abajo, i5 = i4 - (baja por el de 3 ohm).
+* respuesta: i1 = (v(a)-v(d))/5
+* respuesta: i2 = (v(e)-v(a))/2
+* respuesta: i3 = (v(d)-v(j))/3
+* respuesta: i4 = -v(f)/4
+* respuesta: i5 = -v(f)/4-v(g)/3
+.op
+.end

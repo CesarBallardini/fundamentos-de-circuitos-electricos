@@ -1,0 +1,18 @@
+Problema 3.53 - cinco lazos en kohm y mA (figura 3.98)
+* Nodos: a (+ de la fuente de 12 V), c (borde derecho), m2 y m3 (interiores).
+Ra a c 2k
+Rb a m2 6k
+Rc m2 c 8k
+Rd m2 m3 8k
+Re a m3 1k
+Rf m3 0 4k
+Ia 0 c DC 3m
+Va a 0 DC 12
+Rg m3 0 3k
+* I5 va por el resistor de 2 kohm; I2 = (baja por el de 4 kohm) + I4; I3 = (por el de 6 kohm) + I5.
+* respuesta: I1 = -i(va)
+* respuesta: I2 = v(m3)/4e3-3e-3
+* respuesta: I3 = (v(a)-v(m2))/6e3+(v(a)-v(c))/2e3
+* respuesta: I5 = (v(a)-v(c))/2e3
+.op
+.end

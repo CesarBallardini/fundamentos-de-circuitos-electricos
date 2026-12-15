@@ -1,0 +1,12 @@
+Ejemplo 18.8 - is = 10 sen 2t A sobre 2 ohm en paralelo con 4 ohm + 0.5 F
+* Fasor de pico con referencia coseno: 10 sen 2t = 10 cos(2t - 90), a w = 2 rad/s (f = 1/pi Hz).
+* La fuente empuja la corriente hacia el nodo a; Vm (0 V) mide io, que baja por la rama de 4 ohm.
+I1 0 a AC 10 -90
+R2 a 0 2
+R4 a b 4
+C1 b c 0.5
+Vm c 0 DC 0
+.ac lin 1 0.3183098861837907 0.3183098861837907
+* respuesta: Io = abs(i(vm))
+* respuesta: fase de io = 57.29577951308232*ph(i(vm))
+.end

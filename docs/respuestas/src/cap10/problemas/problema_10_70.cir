@@ -1,0 +1,11 @@
+Problema 10.70 - integrador con perdidas (figura 10.119), omega = 4e4 rad/s
+* Cada amplificador operacional ideal es una fuente E de ganancia 1e9 entre sus entradas (+ y -).
+V1 s 0 AC 2 0
+R1 s n 50k
+R2 n o 100k
+C1 n o 10n
+E1 o 0 0 n 1e9
+* respuesta: Vo = v(o)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 40000/(2 pi) Hz
+.ac lin 1 6366.197723675814 6366.197723675814
+.end

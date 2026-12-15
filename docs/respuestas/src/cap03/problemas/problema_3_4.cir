@@ -1,0 +1,14 @@
+Problema 3.4 - dos nodos acoplados por una fuente de corriente (figura 3.53)
+Ia 0 a DC 4
+Ra a 0 5
+Rb a 0 10
+Ib b a DC 2
+Rc b 0 10
+Rd b 0 5
+Ic 0 b DC 5
+* respuesta: I1 = v(a)/5
+* respuesta: I2 = v(a)/10
+* respuesta: I3 = v(b)/10
+* respuesta: I4 = v(b)/5
+.op
+.end

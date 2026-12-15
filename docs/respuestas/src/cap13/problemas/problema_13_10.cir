@@ -1,0 +1,11 @@
+Problema 13.10 - tension sobre un capacitor del secundario (w = 2 rad/s)
+* Los dos puntos arriba; K = 0.5/sqrt(2*2). El resistor de 1 nohm evita el lazo fuente-inductor.
+Vs a 0 DC 0 AC 24
+Ra a a1 1e-9
+L1 a1 0 2
+L2 b 0 2
+K12 L1 L2 0.25
+C1 b 0 0.5
+* respuesta: Vo = v(b)
+.ac lin 1 0.3183098861837907 0.3183098861837907
+.end

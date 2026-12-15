@@ -1,0 +1,25 @@
+Problema 19.35 - parametros h con un transformador ideal 1:2
+* Nodos: 1 y 2 bornes +; 3 primario; 4 secundario; 5 despues del amperimetro Vt.
+* Transformador ideal 1:2 con puntos arriba: Et (V5 = 2*V3) y Ft (corriente del primario = -2*i(Vt)).
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros h, ensayo 1): puerto 1 1 A, puerto 2 en corto.
+R1a n1a n3a 1
+Vta n4a n5a 0
+Eta n5a 0 n3a 0 2
+Fta n3a 0 Vta -2
+R2a n4a n2a 4
+Ip1a 0 n1a DC 1
+Vp2a n2a 0 DC 0
+* Copia b (parametros h, ensayo 2): puerto 1 abierto, puerto 2 1 V.
+R1b n1b n3b 1
+Vtb n4b n5b 0
+Etb n5b 0 n3b 0 2
+Ftb n3b 0 Vtb -2
+R2b n4b n2b 4
+Vp2b n2b 0 DC 1
+* respuesta: h11 = v(n1a)
+* respuesta: h12 = v(n1b)
+* respuesta: h21 = (-i(vp2a))
+* respuesta: h22 = (-i(vp2b))
+.op
+.end

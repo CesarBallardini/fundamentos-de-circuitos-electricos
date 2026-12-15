@@ -30,6 +30,18 @@ const PYODIDE_INDEX = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full
 // Sitio de JupyterLite con el núcleo xeus-octave, en <sitio>/octave/.
 const LITE_ROOT = new URL('../../octave/', import.meta.url);
 
+// Lo que baja la primera vez (medido en el sitio publicado, con la compresión de
+// GitHub Pages, diciembre de 2026): Python 6 MB, más 3 MB con NumPy y 17 MB con
+// NumPy y SciPy; Octave 74 MB. Después queda en la caché del navegador.
+const LOADING_PYTHON = 'Cargando Python (unos 6 MB la primera vez)…';
+const LOADING_OCTAVE = 'Cargando Octave (unos 75 MB la primera vez)…';
+
+function packagesStatus(text) {
+  const size = /scipy/i.test(text) ? ' (unos 17 MB la primera vez)' : /numpy/i.test(text) ? ' (unos 3 MB la primera vez)' : '';
+  if (/^Loading /.test(text)) return `${text.replace(/^Loading /, 'Cargando ').replace(/\.*$/, '')}${size}…`;
+  return text.replace(/^Loaded /, 'Cargado ');
+}
+
 // ---------------------------------------------------------------- utilidades
 
 function el(tag, attrs = {}, children = []) {
@@ -213,12 +225,13 @@ class PythonRunner extends Runner {
     this.stopBtn.hidden = false;
     this.output.hidden = false;
     this.output.replaceChildren();
-    this.setStatus('running', 'Cargando Python…');
+    this.setStatus('running', LOADING_PYTHON);
     const result = await getPyClient().run(
       this.code(),
       this.filename,
       (phase, text) => {
-        if (phase === 'packages') this.setStatus('running', text.replace(/^Loading /, 'Cargando ').replace(/^Loaded /, 'Cargado '));
+        if (phase === 'packages') this.setStatus('running', packagesStatus(text));
+        else if (phase === 'engine') this.setStatus('running', LOADING_PYTHON);
         else this.setStatus('running', text);
       },
       (stream, text) => {
@@ -290,7 +303,7 @@ class OctaveRunner extends Runner {
   async run() {
     if (this.runBtn.disabled) return;
     this.runBtn.disabled = true;
-    this.setStatus('running', 'Cargando Octave…');
+    this.setStatus('running', LOADING_OCTAVE);
     if (!(await liteAvailable())) {
       this.runBtn.disabled = false;
       this.setStatus('error', 'Octave en el navegador no está disponible en esta copia del sitio');

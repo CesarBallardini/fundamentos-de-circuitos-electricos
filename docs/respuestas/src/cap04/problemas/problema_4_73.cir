@@ -1,0 +1,20 @@
+Problema 4.73 - resistor variable entre los vertices de un puente
+* R va de l a n (sin R en las copias).
+* Copia _o: terminales abiertos (VTh = v(l) - v(n)).
+V1_o t_o 0 DC 60
+R1_o l_o t_o 10
+R2_o t_o n_o 25
+R3_o l_o 0 20
+R4_o 0 n_o 5
+* Copia _p: 1 A inyectado en l (RTh = lo que sube v(l) - v(n)).
+V1_p t_p 0 DC 60
+R1_p l_p t_p 10
+R2_p t_p n_p 25
+R3_p l_p 0 20
+R4_p 0 n_p 5
+I1_p n_p l_p DC 1
+* respuesta: VTh = (v(l_o)-v(n_o))
+* respuesta: R = (v(l_p)-v(n_p))-(v(l_o)-v(n_o))
+* respuesta: p máx = (v(l_o)-v(n_o))*(v(l_o)-v(n_o))/(4*((v(l_p)-v(n_p))-(v(l_o)-v(n_o))))
+.op
+.end

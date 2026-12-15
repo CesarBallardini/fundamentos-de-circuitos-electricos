@@ -1,0 +1,13 @@
+Problema 10.90 - el puente de Wien (figura 10.138), omega = 1000 rad/s (f0 con R = 1 kohm y C = 1 uF)
+* vr(l) es la parte real de VL/Vi con Vi = 1 V; en f0 la parte imaginaria es nula.
+V1 t 0 AC 1 0
+R1 t x 1k
+C1 x l 1u
+R2 l 0 1k
+C2 l 0 1u
+R3 t q 2k
+R4 q 0 1k
+* respuesta: VL/Vi en f0 = vr(l)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 1000/(2 pi) Hz
+.ac lin 1 159.15494309189535 159.15494309189535
+.end

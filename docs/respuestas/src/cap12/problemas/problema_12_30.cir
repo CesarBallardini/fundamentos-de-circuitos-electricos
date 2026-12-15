@@ -1,0 +1,17 @@
+Problema 12.30 - estrella de cuatro hilos de 208 V con 30 a 45 grados ohm
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* Carga de 21.213 + j21.213 ohm de a, b, c al neutro xn; el neutro es una fuente de 0 V (VN).
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC {208/sqrt(3)} 0
+Vb b 0 AC {208/sqrt(3)} -120
+Vc c 0 AC {208/sqrt(3)} 120
+RA a mA 21.21320344
+LA mA xn 21.21320344
+RB b mB 21.21320344
+LB mB xn 21.21320344
+RC c mC 21.21320344
+LC mC xn 21.21320344
+VN xn 0 0
+* respuesta: P = real(v(a)*conj(-i(va)) + v(b)*conj(-i(vb)) + v(c)*conj(-i(vc)))
+.ac lin 1 0.159154943 0.159154943
+.end

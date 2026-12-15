@@ -1,0 +1,12 @@
+Problema 3.56 - tres lazos de 2 ohm (figura 3.101)
+* Nodos: a (+ de la fuente), r (derecha), m (centro de la fila media).
+Va a 0 DC 12
+Ra a r 2
+Rb a m 2
+Rc m r 2
+Rd m 0 2
+Re r 0 2
+* respuesta: v1 = v(a)-v(r)
+* respuesta: v2 = v(r)
+.op
+.end

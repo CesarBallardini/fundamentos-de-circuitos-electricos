@@ -1,0 +1,19 @@
+Ejemplo 19.1 - parametros z de una T
+* Nodos: 1 y 2 bornes +; 3 union de la T.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros z, ensayo 1): puerto 1 1 A, puerto 2 abierto.
+R1a n1a n3a 20
+R2a n3a 0 40
+R3a n3a n2a 30
+Ip1a 0 n1a DC 1
+* Copia b (parametros z, ensayo 2): puerto 1 abierto, puerto 2 1 A.
+R1b n1b n3b 20
+R2b n3b 0 40
+R3b n3b n2b 30
+Ip2b 0 n2b DC 1
+* respuesta: z11 = v(n1a)
+* respuesta: z12 = v(n1b)
+* respuesta: z21 = v(n2a)
+* respuesta: z22 = v(n2b)
+.op
+.end

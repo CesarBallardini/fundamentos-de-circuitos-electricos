@@ -1,0 +1,12 @@
+Problema 4.23 - transformacion de fuentes (figura 4.91)
+* l: nodo de la fuente de 3 A; m: nodo del 6 ohm; r: + de la fuente de 15 V.
+I1 0 l DC 3
+R1 l 0 10
+R2 l m 8
+R3 m 0 6
+R4 m r 3
+V1 r 0 DC 15
+* respuesta: i 8 Ω = (v(l)-v(m))/8
+* respuesta: p 8 Ω = (v(l)-v(m))*(v(l)-v(m))/8
+.op
+.end

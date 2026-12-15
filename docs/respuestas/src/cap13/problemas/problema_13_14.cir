@@ -1,0 +1,24 @@
+Problema 13.14 - equivalente de Thevenin con bobinas acopladas
+* A w = 1 rad/s: j6 -> 6 H, j8 -> 8 H, -j3 -> 1/3 F; K = 2/sqrt(48). Dos copias: a abierto (sufijo o)
+* y a en cortocircuito con una fuente de 0 V (sufijo c). ZTh = VTh/Icc.
+VSo so 0 DC 0 AC 10 90
+R5o so po 5
+L1o po ao 6
+L2o qo ao 8
+K12o L1o L2o 0.2886751345948129
+C1o qo ro 0.3333333333333333
+R2o ro 0 2
+ISo 0 ro DC 0 AC 4
+VSc sc 0 DC 0 AC 10 90
+R5c sc pc 5
+L1c pc ac 6
+L2c qc ac 8
+K12c L1c L2c 0.2886751345948129
+C1c qc rc 0.3333333333333333
+R2c rc 0 2
+ISc 0 rc DC 0 AC 4
+Vcc ac 0 DC 0 AC 0
+* respuesta: VTh = v(ao)
+* respuesta: ZTh = v(ao)/i(vcc)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

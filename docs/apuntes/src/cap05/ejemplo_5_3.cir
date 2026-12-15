@@ -1,0 +1,14 @@
+Ejemplo 5.3 - inversor de 10 kohm y 25 kohm
+* Figura 5.12: vi = 0.5 V llega por 10 kohm a la entrada inversora n; 25 kohm unen n con la salida o; la entrada
+* no inversora va a tierra. Ideal: n es una tierra virtual, por 10 kohm circula vi/10k y esa corriente sigue
+* entera por 25 kohm. i es la corriente del resistor de 10 kohm.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 s 0 DC 0.5
+R1 s n 10e3
+R2 n o 25e3
+E1 o 0 0 n 1e6
+* respuesta: vo = v(o)
+* respuesta: i = (v(s)-v(n))/10e3
+.op
+.end

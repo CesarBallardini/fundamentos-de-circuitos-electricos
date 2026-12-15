@@ -1,0 +1,18 @@
+Problema 12.86 - sistema monofasico de tres hilos con cargas de 24 - j2 y 15 + j4 ohm
+* Dos fuentes de 120 V en serie (a arriba, b abajo) con el punto medio en el nodo 0; hilos de 1 ohm
+* hasta xa, xn (neutro) y xb: cada corriente es la caida en su hilo.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+V1 a 0 AC 120 0
+V2 0 b AC 120 0
+RLa a xa 1
+RLn 0 xn 1
+RLb b xb 1
+RA xa mA 24
+CA mA xn {1/2}
+RB xn mB 15
+LB mB xb 4
+* respuesta: IaA = v(a)-v(xa)
+* respuesta: IbB = v(b)-v(xb)
+* respuesta: InN = -v(xn)
+.ac lin 1 0.159154943 0.159154943
+.end

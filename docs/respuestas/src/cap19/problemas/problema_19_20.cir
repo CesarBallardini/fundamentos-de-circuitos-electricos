@@ -1,0 +1,25 @@
+Problema 19.20 - parametros y con una fuente 3*ix
+* Nodos: 1 y 2 bornes +; Vx mide ix (de 2 a 3, hacia abajo por los 6 ohm); F1 lleva 3*ix de 1 a 2.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros y, ensayo 1): puerto 1 1 V, puerto 2 en corto.
+R1a n1a 0 4
+R2a n1a n2a 2
+Vxa n2a n3a 0
+R3a n3a 0 6
+F1a n1a n2a Vxa 3
+Vp1a n1a 0 DC 1
+Vp2a n2a 0 DC 0
+* Copia b (parametros y, ensayo 2): puerto 1 en corto, puerto 2 1 V.
+R1b n1b 0 4
+R2b n1b n2b 2
+Vxb n2b n3b 0
+R3b n3b 0 6
+F1b n1b n2b Vxb 3
+Vp1b n1b 0 DC 0
+Vp2b n2b 0 DC 1
+* respuesta: y11 = (-i(vp1a))
+* respuesta: y12 = (-i(vp1b))
+* respuesta: y21 = (-i(vp2a))
+* respuesta: y22 = (-i(vp2b))
+.op
+.end

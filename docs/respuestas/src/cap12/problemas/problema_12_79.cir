@@ -1,0 +1,24 @@
+Problema 12.79 - generador de 255 V, lineas de 2 ohm y motor en estrella de 12 + j5 ohm
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* xa, xb, xc: bornes de la carga (SPICE no distingue A de a); xn: neutro de la carga.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC 255 0
+Vb b 0 AC 255 -120
+Vc c 0 AC 255 120
+RLa a xa 2
+RLb b xb 2
+RLc c xc 2
+RA xa mA 12
+LA mA xn 5
+RB xb mB 12
+LB mB xn 5
+RC xc mC 12
+LC mC xn 5
+* respuesta: Ia = -i(va)
+* respuesta: Ib = -i(vb)
+* respuesta: Ic = -i(vc)
+* respuesta: VAN = v(xa)-v(xn)
+* respuesta: VBN = v(xb)-v(xn)
+* respuesta: VCN = v(xc)-v(xn)
+.ac lin 1 0.159154943 0.159154943
+.end

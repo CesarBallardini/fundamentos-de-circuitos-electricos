@@ -1,0 +1,13 @@
+Problema 11.56 - potencia compleja que entrega la fuente de corriente (fasores eficaces)
+* A w = 1 rad/s: j4 ohm es un inductor de 4 H y -j2 ohm un capacitor de 0.5 F.
+* VS (0 V) en serie con la fuente mide su corriente.
+I1 0 x AC 2 30
+VS x a 0
+R1 a 0 5
+R2 a m 3
+L2 m b 4
+C1 b 0 0.5
+R3 b 0 6
+* respuesta: S entregada = v(a)*conj(i(vs))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

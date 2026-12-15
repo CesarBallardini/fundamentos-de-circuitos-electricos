@@ -1,0 +1,16 @@
+Problema 3.63 - dos fuentes controladas, por nodos (figura 3.107)
+* Vm (0 V) mide ix, de S a T.
+Va s 0 DC 50
+Vm s y DC 0
+Ra y t 10
+Ia n t DC 3
+* G1 = vx/4, de N a T
+G1 n t n 0 0.25
+Rb n 0 2
+Rc t u 5
+* H1 = 4 ix, con su + en U
+H1 u 0 Vm 4
+* respuesta: vx = v(n)
+* respuesta: ix = i(vm)
+.op
+.end

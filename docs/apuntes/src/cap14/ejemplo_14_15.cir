@@ -1,0 +1,10 @@
+Ejemplo 14.15 - pasabajas RC (figura 14.50)
+V1 in 0 dc 0 ac 1
+R1 in o 8k
+C1 o 0 1u
+R2 o 0 1k
+* Con 1 V de entrada, vdb(o) es |H| en dB; el corte es 3.0103 dB debajo de H(0) = 1/9: -22.0951501454 dB.
+.meas ac fc when vdb(o)=-22.095150145426313
+* respuesta: fc = fc
+.ac lin 10001 1 1001
+.end

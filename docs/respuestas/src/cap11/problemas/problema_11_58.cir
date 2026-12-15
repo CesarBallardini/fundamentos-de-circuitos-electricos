@@ -1,0 +1,14 @@
+Problema 11.58 - potencia compleja del resistor de 10 kohm (fasores eficaces)
+* A w = 1 rad/s: -j3 kohm es un capacitor de 1/3000 F y j1 kohm un inductor de 1000 H.
+* VIO (0 V) mide Io; F1 lleva 20Io de c hacia tierra.
+V1 a 0 AC 0.2 0
+VIO a m 0
+R1 m 0 500
+F1 c 0 VIO 20
+R2 c 0 4k
+C1 c d {1/3000}
+L1 d e 1k
+R3 e 0 10k
+* respuesta: S 10 kΩ = mag(v(e))^2/10e3
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

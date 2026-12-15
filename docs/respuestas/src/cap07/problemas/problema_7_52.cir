@@ -1,0 +1,17 @@
+Problema 7.52 - 20 V y 10 ohm; una llave pone 40 ohm en paralelo con el inductor de 5 H
+* Llave abierta hasta t = 0, cerrada desde t = 1 ns; i(Vm) es i, hacia abajo por el inductor.
+V1 s 0 20
+R10 s a 10
+S1 a p k1 0 llave
+Vk1 k1 0 PWL(0 0 1n 1)
+R40 p 0 40
+Vm a a2 0
+L1 a2 0 5
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 1m 5 0 5m
+.meas tran i0 find i(Vm) at=1u
+.meas tran i1 find i(Vm) at=3
+* respuesta: i, t < 0 = i0
+* respuesta: i(t), t > 0 = i1
+.end

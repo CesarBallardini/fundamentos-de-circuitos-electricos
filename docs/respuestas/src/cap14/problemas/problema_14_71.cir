@@ -1,0 +1,11 @@
+Problema 14.71 - el tanque escalado: 1 H en serie con 0.25 ohm, en paralelo con 1 F
+* Fuente de corriente de 1 A hacia el nodo a: la admitancia es real donde la fase de v(a) se anula.
+I1 0 a dc 0 ac 1
+L1 a x 1
+R1 x 0 0.25
+C1 a 0 1
+.meas ac f0 when vp(a)=0
+.meas ac w0 param='6.283185307179586*f0'
+* respuesta: ω0' = w0
+.ac lin 20001 0.05 0.3
+.end

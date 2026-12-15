@@ -1,0 +1,9 @@
+Problema 6.37 - inductor de 12 mH con i = 4 sen 100t A
+* 100 rad/s son 15.915 Hz; pi/200 s = 15.708 ms. La fuente de 0 V mide la corriente del inductor.
+I1 0 x SIN(0 4 15.915494309189533 0 0)
+Vi x a 0
+L1 a 0 12m ic=0
+.tran 10u 20m 0 10u uic
+.meas tran w find par('0.5*12e-3*i(vi)*i(vi)') at=15.707963267948966m
+* respuesta: w(π/200 s) = w
+.end

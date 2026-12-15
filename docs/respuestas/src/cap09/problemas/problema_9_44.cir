@@ -1,0 +1,12 @@
+Problema 9.44 - 6 cos 200t V; 5 ohm en serie; 4 ohm, 10 mH y 5 mF + 3 ohm en paralelo
+* i sale por el + de la fuente: i = -i(vs).
+Vs a 0 DC 0 AC 6
+R1 a b 5
+R2 b 0 4
+L1 b 0 10m
+C1 b c 5m
+R3 c 0 3
+* respuesta: I = -i(vs)
+* omega = 200 rad/s: f = omega/(2 pi) = 31.83098862 Hz
+.ac lin 1 31.830988618379067 31.830988618379067
+.end

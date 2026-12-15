@@ -1,0 +1,48 @@
+Problema 4.16 - superposicion: corriente de la fuente de 12 V
+* Vio (0 V) mide io, que sale de la fuente de 12 V hacia el 4 ohm.
+* Copia _t: todas las fuentes encendidas.
+V1_t a_t 0 DC 12
+Vio_t a_t a2_t DC 0
+R1_t a2_t b_t 4
+R2_t b_t 0 10
+R3_t b_t c_t 3
+I1_t c_t b_t DC 4
+R4_t c_t d_t 2
+R5_t d_t 0 5
+I2_t 0 d_t DC 2
+* Copia _1: solo la fuente de 12 V.
+V1_1 a_1 0 DC 12
+Vio_1 a_1 a2_1 DC 0
+R1_1 a2_1 b_1 4
+R2_1 b_1 0 10
+R3_1 b_1 c_1 3
+I1_1 c_1 b_1 DC 0
+R4_1 c_1 d_1 2
+R5_1 d_1 0 5
+I2_1 0 d_1 DC 0
+* Copia _2: solo la fuente de 4 A.
+V1_2 a_2 0 DC 0
+Vio_2 a_2 a2_2 DC 0
+R1_2 a2_2 b_2 4
+R2_2 b_2 0 10
+R3_2 b_2 c_2 3
+I1_2 c_2 b_2 DC 4
+R4_2 c_2 d_2 2
+R5_2 d_2 0 5
+I2_2 0 d_2 DC 0
+* Copia _3: solo la fuente de 2 A.
+V1_3 a_3 0 DC 0
+Vio_3 a_3 a2_3 DC 0
+R1_3 a2_3 b_3 4
+R2_3 b_3 0 10
+R3_3 b_3 c_3 3
+I1_3 c_3 b_3 DC 0
+R4_3 c_3 d_3 2
+R5_3 d_3 0 5
+I2_3 0 d_3 DC 2
+* respuesta: io = i(vio_t)
+* respuesta: io por 12 V = i(vio_1)
+* respuesta: io por 4 A = i(vio_2)
+* respuesta: io por 2 A = i(vio_3)
+.op
+.end

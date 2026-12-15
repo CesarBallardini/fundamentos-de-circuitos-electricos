@@ -1,0 +1,43 @@
+Problema 19.34 - parametros h y g con una fuente -10*Vx
+* Nodos: 1 y 2 bornes +; 3 nodo de Vx; 4 entre los 50 ohm y E1 (V4 = -10*Vx).
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros h, ensayo 1): puerto 1 1 A, puerto 2 en corto.
+R1a n1a n3a 10
+R2a n3a 0 100
+R3a n3a n2a 300
+R4a n4a n2a 50
+E1a n4a 0 n3a 0 -10
+Ip1a 0 n1a DC 1
+Vp2a n2a 0 DC 0
+* Copia b (parametros h, ensayo 2): puerto 1 abierto, puerto 2 1 V.
+R1b n1b n3b 10
+R2b n3b 0 100
+R3b n3b n2b 300
+R4b n4b n2b 50
+E1b n4b 0 n3b 0 -10
+Vp2b n2b 0 DC 1
+* Copia c (parametros g, ensayo 1): puerto 1 1 V, puerto 2 abierto.
+R1c n1c n3c 10
+R2c n3c 0 100
+R3c n3c n2c 300
+R4c n4c n2c 50
+E1c n4c 0 n3c 0 -10
+Vp1c n1c 0 DC 1
+* Copia d (parametros g, ensayo 2): puerto 1 en corto, puerto 2 1 A.
+R1d n1d n3d 10
+R2d n3d 0 100
+R3d n3d n2d 300
+R4d n4d n2d 50
+E1d n4d 0 n3d 0 -10
+Vp1d n1d 0 DC 0
+Ip2d 0 n2d DC 1
+* respuesta: h11 = v(n1a)
+* respuesta: h12 = v(n1b)
+* respuesta: h21 = (-i(vp2a))
+* respuesta: h22 = (-i(vp2b))
+* respuesta: g11 = (-i(vp1c))
+* respuesta: g12 = (-i(vp1d))
+* respuesta: g21 = v(n2c)
+* respuesta: g22 = v(n2d)
+.op
+.end

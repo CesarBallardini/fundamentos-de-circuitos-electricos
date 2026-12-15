@@ -1,0 +1,25 @@
+Problema 5.81 - el ejemplo 5.9 con un LM324
+* El circuito del ejemplo 5.9 (20 mV en la entrada no inversora del primer amplificador, con 3 kohm de su
+* entrada inversora n1 a tierra y 12 kohm a su salida a; a va a la entrada no inversora del segundo, con 4 kohm
+* de su entrada inversora b a tierra y 10 kohm a la salida o) con dos LM324. ngspice no trae el macromodelo del
+* LM324: se usa un modelo lineal con su ganancia tipica de hoja de datos, A = 10^5 (100 V/mV), y las
+* resistencias del 741, Ri = 2 Mohm y Ro = 50 ohm; las cifras casi no dependen de Ri y Ro. io es la corriente
+* del 10 kohm, de la salida hacia la entrada inversora del segundo amplificador; el desvio se mide respecto del
+* resultado ideal, vo = 5*3.5*20 mV = 350 mV. El libro pide PSpice; aqui se simula con ngspice (la pestana
+* SPICE).
+* Modelo de ganancia finita: Ri entre las entradas y la fuente E = A*(v+ - v-) detras de Ro.
+V1 s 0 DC 2e-2
+R1 n1 0 3e3
+R2 n1 a 12e3
+Ri1 s n1 2e6
+E1 a_x 0 s n1 1e5
+Ro1 a_x a 50.0
+R3 b 0 4e3
+R4 b o 1e4
+Ri2 a b 2e6
+E2 o_x 0 a b 1e5
+Ro2 o_x o 50.0
+* respuesta: vo = v(o)
+* respuesta: io = (v(o)-v(b))/1e4
+.op
+.end

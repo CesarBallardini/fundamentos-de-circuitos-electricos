@@ -1,0 +1,29 @@
+Ejemplo 19.9 - potencia maxima con los parametros de transmision
+* La red z se arma con fuentes controladas por corriente: en el puerto 1, V1 = z11*I1 + z12*I2
+* (H11 y H12 en serie); en el puerto 2, V2 = z21*I1 + z22*I2. Los amperimetros Vi1 y Vi2 miden
+* I1 e I2, que entran a la red por los bornes n1 y n2.
+* Parametros z desde los de transmision (A = 4, B = 20, C = 0.1, D = 2, AD - BC = 6):
+* z11 = A/C = 40, z12 = (AD - BC)/C = 60, z21 = 1/C = 10, z22 = D/C = 20.
+* Copia a: fuente de 50 V con 10 ohm y la salida abierta; VTh = v(n2a).
+* Copia b: la fuente anulada (10 ohm en el puerto 1) y 1 A en el puerto 2; ZTh = v(n2b).
+Vi1a n1a n11a 0
+H11a n11a n12a Vi1a 40
+H12a n12a 0 Vi2a 60
+Vi2a n2a n21a 0
+H21a n21a n22a Vi1a 10
+H22a n22a 0 Vi2a 20
+Vsa fa 0 DC 50
+Rsa fa n1a 10
+Vi1b n1b n11b 0
+H11b n11b n12b Vi1b 40
+H12b n12b 0 Vi2b 60
+Vi2b n2b n21b 0
+H21b n21b n22b Vi1b 10
+H22b n22b 0 Vi2b 20
+Rsb n1b 0 10
+Ib 0 n2b DC 1
+* respuesta: RL = ZTh = v(n2b)
+* respuesta: VTh = v(n2a)
+* respuesta: Pmáx = v(n2a)*v(n2a)/(4*v(n2b))
+.op
+.end

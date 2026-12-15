@@ -1,0 +1,16 @@
+Problema 3.72 - lazos por inspeccion, cuatro lazos (figura 3.116)
+* Nodos: l (arriba a la izquierda), a, b, c.
+Ra l 0 5
+Va a l DC 8
+Rb a 0 2
+Vb b a DC 4
+Rc b 0 4
+Rd b c 1
+Vc c 0 DC 10
+Re a c 4
+* respuesta: i1 = -v(l)/5
+* respuesta: i2 = v(b)/4+i(vc)
+* respuesta: i3 = i(vc)
+* respuesta: i4 = (v(a)-v(c))/4
+.op
+.end

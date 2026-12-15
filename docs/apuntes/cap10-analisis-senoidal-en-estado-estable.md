@@ -109,10 +109,50 @@ En pocas líneas:
 
 ![Figura 10.1: a la izquierda, la fuente de 20 cos 4t V con el + arriba; un resistor de 10 Ω la une con el nodo 1, del que baja un capacitor de 0.1 F por el que circula i_x hacia abajo; un inductor de 1 H une el nodo 1 con el nodo 2, del que bajan una fuente de corriente controlada 2i_x, con la flecha hacia arriba, y un inductor de 0.5 H; la línea inferior es la referencia.](img/cap10/fig-10-01.png)
 
+??? example "Código del ejemplo 10.1"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_1.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_10_1.py"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_10_1.m"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_1.m"
+        ```
+
 - **Ejemplo 10.2 del libro** (p. 416): la fuente de $10\angle 45^\circ$ V entre los nodos 1 y 2, con el + del lado del nodo 1, forma un supernodo; el resistor de 4 Ω en paralelo con ella no cambia las tensiones.
   La LCK del supernodo, $3 = \mathbf{V}_1/(-j3) + \mathbf{V}_2/(j6) + \mathbf{V}_2/12$, con $\mathbf{V}_1 = \mathbf{V}_2 + 10\angle 45^\circ$, da $\mathbf{V}_2 = 31.41\angle{-87.18^\circ}$ V y $\mathbf{V}_1 = 25.78\angle{-70.48^\circ}$ V.
 
 ![Figura 10.4: a la izquierda, una fuente de corriente de 3∠0° A con la flecha hacia arriba alimenta el nodo 1 (V1), del que baja un capacitor de −j3 Ω; un resistor de 4 Ω une los nodos 1 y 2, y por arriba una fuente de 10∠45° V, con el + del lado del nodo 1, une los mismos nodos; del nodo 2 (V2) bajan un inductor de j6 Ω y un resistor de 12 Ω hasta la referencia.](img/cap10/fig-10-04.png)
+
+??? example "Código del ejemplo 10.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_10_2.py"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_10_2.m"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_2.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 10.1, p. 415, dice $\mathbf{V}_2 = 13.91\angle 198.3^\circ$ V; debe decir $13.91\angle 198.43^\circ$ V, es decir $13.91\angle{-161.57^\circ}$ V, porque $\mathbf{V}_2 = -220/(15 - j5)$ tiene el ángulo de $15 - j5$ ($-18.43^\circ$) cambiado de signo y corrido $180^\circ$ por el signo menos.
@@ -281,11 +321,51 @@ Allí se ve también la comprobación que conviene hacer siempre: con las corrie
 
 ![Figura 10.7: tres lazos con sus corrientes I1, I2 e I3 en sentido horario. Arriba a la izquierda, una fuente de corriente de 5∠0° A con la flecha hacia arriba (lazo 3); abajo a la izquierda, un resistor de 8 Ω (lazo 1); un inductor de j10 Ω separa los lazos 1 y 3; en la rama central, dos capacitores de −j2 Ω, uno entre los lazos 3 y 2 y otro entre los lazos 1 y 2; a la derecha, un resistor de 4 Ω arriba y una fuente de 20∠90° V con el + arriba, junto a la cual sube la corriente I_o.](img/cap10/fig-10-07.png)
 
+??? example "Código del ejemplo 10.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_10_3.py"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_10_3.m"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_3.m"
+        ```
+
 - **Ejemplo 10.4 del libro** (p. 419): con cuatro corrientes de lazo, la fuente de 3 A está en un solo lazo y fija su corriente, $\mathbf{I}_2 = -3$ A, y la de 4 A queda entre los lazos 3 y 4, que forman un superlazo con $\mathbf{I}_4 - \mathbf{I}_3 = 4$ A.
   Con las otras dos ecuaciones, $\mathbf{I}_1 = 3.618\angle 274.48^\circ$ A y $\mathbf{V}_o = -j2(\mathbf{I}_1 - \mathbf{I}_2) = -7.2138 - j6.5655 = 9.754\angle 222.31^\circ$ V.
   El libro escribe $9.756\angle 222.32^\circ$ V porque opera con $\mathbf{I}_1$ redondeado a $3.618\angle 274.5^\circ$ A; su resultado con MATLAB es el exacto.
 
 ![Figura 10.9: a la izquierda, un capacitor de −j4 Ω arriba y una fuente de 10∠0° V con el + arriba abajo; un resistor de 8 Ω une la rama izquierda con el nodo central; en la rama central, una fuente de corriente de 4∠0° A con la flecha hacia arriba y, abajo, un capacitor de −j2 Ω con la tensión V_o (+ arriba); un inductor de j5 Ω une el nodo central con la rama derecha, que tiene un resistor de 6 Ω arriba y una fuente de corriente de 3∠0° A con la flecha hacia arriba abajo.](img/cap10/fig-10-09.png)
+
+??? example "Código del ejemplo 10.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_10_4.py"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_10_4.m"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_4.m"
+        ```
 
 *Libro: sección 10.3, ejemplos 10.3 y 10.4, figuras 10.7–10.11, pp. 417–421.*
 
@@ -361,6 +441,26 @@ $$
 
 El último término también se escribe $2.328\operatorname{sen}(5t + 12.09^\circ)$ V.
 
+??? example "Código del ejemplo 10.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_10_6.py"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_10_6.m"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_6.m"
+        ```
+
 !!! warning "Errata del libro"
     Ejemplo 10.6, p. 424, dice $\mathbf{V}_3 = 2.328\angle{-80^\circ}$ V y $v_3 = 2.33\operatorname{sen}(5t + 10^\circ)$ V, también en la expresión final de $v_o$; debe decir $2.328\angle{-77.91^\circ}$ V y $v_3 = 2.328\operatorname{sen}(5t + 12.09^\circ)$ V, porque el numerador $j10 \cdot (-j2) = 20$ es real y el ángulo del cociente es sólo el del denominador $1.8 + j8.4$ cambiado de signo, $-\tan^{-1}(8.4/1.8) = -77.91^\circ$.
 
@@ -382,6 +482,26 @@ Los extremos de una suma de senoides de frecuencias distintas dependen de las fa
 - Ejemplo 10.5 (p. 421): para el circuito de la figura 10.7, la fuente de $j20$ V sola da $\mathbf{I}_o' = j20/(4 - j2 + \mathbf{Z}) = -2.353 + j2.353$ A, con $\mathbf{Z} = (-j2)\parallel(8 + j10) = 0.25 - j2.25\,\Omega$; la de 5 A sola, con tres corrientes de lazo, $\mathbf{I}_o'' = -2.647 + j1.176$ A; la suma, $-5 + j3.529 = 6.12\angle 144.78^\circ$ A, es la del ejemplo 10.3.
 
 ![Figura 10.12: los dos circuitos parciales del ejemplo 10.5. a) Con la fuente de corriente abierta: la fuente de j20 V, con el + arriba, a la derecha, el resistor de 4 Ω arriba y los dos capacitores de −j2 Ω en la rama central; el inductor de j10 Ω y el resistor de 8 Ω quedan en una rama colgada de la unión de los capacitores; I_o' sube junto a la fuente. b) Con la fuente de tensión en corto: la fuente de 5 A, con la flecha hacia arriba, en el lazo 3, el inductor de j10 Ω, el resistor de 8 Ω, los dos capacitores y el resistor de 4 Ω, con las corrientes de lazo I1, I2 e I3 e I_o'' subiendo por el corto de la derecha.](img/cap10/fig-10-12.png)
+
+??? example "Código del ejemplo 10.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_10_5.py"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_10_5.m"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_5.m"
+        ```
 
 ### Ejemplo: aportes de dos fuentes y una armónica en la red de tres barras
 
@@ -489,6 +609,26 @@ La técnica sirve para reducir un circuito paso a paso: se transforma una fuente
 - Ejemplo 10.7 (p. 425): la fuente de $20\angle{-90^\circ}$ V con 5 Ω pasa a $-j4$ A en paralelo con 5 Ω; el paralelo de 5 Ω con $3 + j4\,\Omega$ es $2.5 + j1.25\,\Omega$; de vuelta a fuente de tensión, $-j4(2.5 + j1.25) = 5 - j10$ V; y el divisor con el resto del lazo da $\mathbf{V}_x = 10(5 - j10)/(16.5 - j11.75) = 5.519\angle{-27.98^\circ}$ V, que el libro redondea a $-28^\circ$.
 
 ![Figura 10.17: a la izquierda, la fuente de 20∠−90° V con el + arriba; arriba, un resistor de 5 Ω hasta un nodo del que baja una rama de 3 Ω y j4 Ω en serie; de ese nodo siguen, arriba, un resistor de 4 Ω y un capacitor de −j13 Ω hasta la rama derecha, donde baja un resistor de 10 Ω con la tensión V_x (+ arriba).](img/cap10/fig-10-17.png)
+
+??? example "Código del ejemplo 10.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_10_7.py"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_10_7.m"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_7.m"
+        ```
 
 ### Ejemplo: el generador como fuente de corriente
 
@@ -605,6 +745,26 @@ El libro llega al mismo número con la LTK por el lazo b-c-d-e-a-b; aquí basta 
 $\mathbf{I}_N = \mathbf{V}_{\text{Th}}/\mathbf{Z}_{\text{Th}} = 5.423\angle{-117.53^\circ}$ A.
 En ngspice, con $\omega = 1$ rad/s ($-j6\,\Omega \to 1/6$ F, $j12\,\Omega \to 12$ H), la tensión entre e y c a circuito abierto es $-28.939 - j24.546$ V y la corriente por un corto de a a b es $-2.5066 - j4.8092$ A, los dos valores de arriba.
 
+??? example "Código del ejemplo 10.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_10_8.py"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_10_8.m"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_8.m"
+        ```
+
 ### Ejemplo 10.10 del libro: Norton con una fuente de corriente en el medio
 
 Se pide $\mathbf{I}_o$, la corriente de la rama de $20 + j15\,\Omega$ de la figura 10.28, con el teorema de Norton (pp. 429–430).
@@ -633,10 +793,50 @@ $$
 En ngspice, con $\omega = 1$ rad/s y el circuito original completo, la corriente de la rama de 20 Ω es $1.1471 + j0.9118$ A, es decir $1.465\angle 38.48^\circ$ A.
 El equivalente de Thevenin correspondiente es $\mathbf{V}_{\text{Th}} = 5\,\mathbf{I}_N = 15 + j40$ V con 5 Ω.
 
+??? example "Código del ejemplo 10.10"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_10.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_10_10.py"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_10_10.m"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_10.m"
+        ```
+
 - Ejemplo 10.9 (p. 428): con una fuente dependiente $0.5\mathbf{I}_o$ no se pueden combinar impedancias; la LCK da $\mathbf{I}_o = 10$ A y la LTK $\mathbf{V}_{\text{Th}} = 10(2 - j4) - 5(4 + j3) = -j55$ V; con una fuente de prueba de 3 A en a-b, $\mathbf{I}_o = 2$ A, $\mathbf{V}_s = 2(6 - j)$ V y $\mathbf{Z}_{\text{Th}} = 4 - j0.667\,\Omega$.
   El Norton equivalente es $\mathbf{I}_N = -j55/(4 - j0.667) = 13.56\angle{-80.54^\circ}$ A.
 
 ![Figura 10.25: a la izquierda, una fuente de corriente de 15∠0° A con la flecha hacia arriba; de la línea superior baja una rama de 2 Ω y −j4 Ω en serie, por la que baja la corriente I_o; arriba, un resistor de 4 Ω y un inductor de j3 Ω en serie llegan al terminal a; entre a y el terminal b, en la línea inferior, una fuente de corriente controlada 0.5I_o con la flecha hacia abajo.](img/cap10/fig-10-25.png)
+
+??? example "Código del ejemplo 10.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_10_9.py"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_10_9.m"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_9.m"
+        ```
 
 ### Ejemplo: el equivalente de Thevenin de una barra y su nivel de cortocircuito
 
@@ -747,10 +947,50 @@ Con capacitores en la entrada o en la retroalimentación, el circuito deja de se
 
 ![Figura 10.31: a) el circuito en el tiempo: la fuente v_s, con el + arriba, y un resistor de 10 kΩ llegan al nodo 1, del que baja un capacitor de 0.2 µF; del nodo 1, un resistor de 10 kΩ va a la entrada inversora de un amplificador operacional, cuya entrada no inversora está a tierra, y otro de 20 kΩ sube y va a la salida v_o; entre la entrada inversora y la salida hay un capacitor de 0.1 µF. b) El mismo circuito en el dominio de la frecuencia, con la fuente de 3∠0° V, los capacitores como −j5 kΩ y −j10 kΩ, los nodos 1 (V1) y 2 (0 V) y la salida V_o, con flechas que marcan las corrientes de la LCK.](img/cap10/fig-10-31.png)
 
+??? example "Código del ejemplo 10.11"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_11.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_10_11.py"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_10_11.m"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_11.m"
+        ```
+
 - Ejemplo 10.12 (p. 432): un inversor con $\mathbf{Z}_i = R_1 + 1/(j\omega C_1)$ y $\mathbf{Z}_f = R_2 \parallel 1/(j\omega C_2)$ tiene $\mathbf{G} = -j\omega C_1R_2/\bigl[(1 + j\omega R_1C_1)(1 + j\omega R_2C_2)\bigr]$; con $R_1 = R_2 = 10$ kΩ, $C_1 = 2\,\mu$F, $C_2 = 1\,\mu$F y $\omega = 200$ rad/s, $\omega R_1C_1 = 4$ y $\omega R_2C_2 = 2$, y $\mathbf{G} = -j4/(-7 + j6) = 0.434\angle 130.6^\circ$.
   La salida es menos de la mitad de la entrada y la adelanta 130.6°, no 180° como en un inversor resistivo; ngspice da 0.4339 con $130.60^\circ$.
 
 ![Figura 10.33: la fuente v_s, con el + arriba, alimenta a través de R1 y C1 en serie la entrada inversora de un amplificador operacional cuya entrada no inversora está a tierra; entre la entrada inversora y la salida, R2 y C2 en paralelo; la salida v_o se mide entre el terminal de salida (+) y la tierra (−).](img/cap10/fig-10-33.png)
+
+??? example "Código del ejemplo 10.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_10_12.py"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_10_12.m"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_12.m"
+        ```
 
 *Libro: sección 10.7, ejemplos 10.11 y 10.12, figuras 10.31–10.34, pp. 431–432.*
 
@@ -788,6 +1028,26 @@ El libro insiste, con razón, en validar siempre el resultado de un simulador po
 
 ![Figura 10.35: a la izquierda, la fuente de 8 sen(1000t + 50°) V con el + arriba; un resistor de 4 kΩ la une con un nodo del que baja un capacitor de 2 µF por el que circula i_o hacia abajo; un inductor de 50 mH une ese nodo con el de salida, del que bajan una fuente de corriente controlada 0.5i_o, con la flecha hacia arriba, y un resistor de 2 kΩ con la tensión v_o (+ arriba).](img/cap10/fig-10-35.png)
 
+??? example "Código del ejemplo 10.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_10_13.py"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_10_13.m"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_13.m"
+        ```
+
 !!! warning "Errata del libro"
     Ejemplo 10.13, pp. 433–434, dice `IP(V_PRINT3) = -3.743E+01` en el listado, y en el texto $\mathbf{I}_o = 3.264\angle{-37.43^\circ}$ mA e $i_o = 3.264\cos(1000t - 37.43^\circ)$ mA; debe decir `-3.743E+00`, $\mathbf{I}_o = 3.264\angle{-3.74^\circ}$ mA e $i_o = 3.264\cos(1000t - 3.74^\circ)$ mA, porque $\mathbf{I}_o$ es la corriente del capacitor de 2 µF, que adelanta 90° a su tensión de $1.632\angle{-93.74^\circ}$ V.
 
@@ -797,6 +1057,26 @@ El exponente impreso corre la coma un lugar; el módulo y la tensión $\mathbf{V
   Resolviendo las dos ecuaciones nodales completas (la del nodo 2 incluye la fuente de 18∠30° V con su impedancia $2 + j2\,\Omega$ en serie y la fuente controlada $0.2\mathbf{V}_x$, con $\mathbf{V}_x = \mathbf{V}_1$), $\mathbf{V}_1 = 2.708\angle{-56.73^\circ}$ V y $\mathbf{V}_2 = 6.914\angle{-80.70^\circ}$ V; ngspice da lo mismo (2.7085 V y 6.9142 V).
 
 ![Figura 10.38: a la izquierda, una fuente de corriente de 3∠0° A con la flecha hacia arriba y un resistor de 1 Ω en paralelo, unidos al nodo 1 (V1), del que baja un capacitor de −j1 Ω con la tensión V_x (+ arriba); entre los nodos 1 y 2 hay tres ramas: un resistor de 2 Ω en serie con un inductor de j2 Ω, una fuente de corriente controlada 0.2V_x con la flecha del nodo 1 al 2 y, arriba, un capacitor de −j2; del nodo 2 (V2) baja otro capacitor de −j1 Ω, y un inductor de j2 Ω y un resistor de 2 Ω en serie lo unen con la fuente de 18∠30° V, con el + arriba, a la derecha.](img/cap10/fig-10-38.png)
+
+??? example "Código del ejemplo 10.14"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_14.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_10_14.py"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_10_14.m"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_14.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 10.14, p. 436, dice que del listado de PSpice se obtiene $\mathbf{V}_2 = 6.911\angle{-80.72^\circ}$ V; debe decir $6.914\angle{-80.70^\circ}$ V, y el listado no lo contiene, porque su `VM(3)` es la tensión del nodo interno entre R2 y L1 de la rama $2 + j2\,\Omega$ que une los nodos 1 y 2, $4.468\angle{-102.65^\circ}$ V.
@@ -855,6 +1135,26 @@ Con la misma idea se simulan inductancias (problema 10.89) y resistencias.
 
 - Ejemplo 10.15 (p. 438), sobre el circuito de la figura 10.41: con $R_1 = 10$ kΩ, $R_2 = 1$ MΩ y $C = 1$ nF, $C_{\text{eq}} = (1 + 100) \cdot 1\,\text{nF} = 101$ nF.
   En ngspice, con amplificadores de ganancia $10^6$ y una entrada de 1 V a 1 kHz, la corriente de entrada es $j0.6345$ mA, que corresponde a 100.99 nF.
+
+??? example "Código del ejemplo 10.15"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_15.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_10_15.py"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_10_15.m"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_15.m"
+        ```
 
 ### 10.9.2 Osciladores
 
@@ -920,6 +1220,27 @@ El techo de alrededor de 1 MHz lo pone el propio amplificador operacional: no re
 
 - Ejemplo 10.16 (p. 440), el oscilador de la figura 10.42 con $R_1 = R_2 = R$ y $C_1 = C_2 = C$: para $f_o = 100$ kHz, $RC = 1/(2\pi \cdot 10^5) = 1.592\,\mu\text{s}$; con $R = 10$ kΩ, $C = 159.2$ pF (el libro redondea a 159 pF), y para la ganancia, $R_f = 20$ kΩ y $R_g = 10$ kΩ.
   En ngspice, la red de Wien con esos valores da a 100 kHz $\mathbf{V}_2/\mathbf{V}_o = 0.33333$ con parte imaginaria menor que $10^{-10}$.
+
+??? example "Código del ejemplo 10.16"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_16.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_10_16.py"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_16.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_10_16.m"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_16.m"
+        ```
+
 - Problema de práctica 10.16: con $R = 2.5$ kΩ y $C = 1$ nF, $f_o = 1/(2\pi \cdot 2.5 \times 10^{-6}) = 63.66$ kHz.
 
 *Libro: sección 10.9, ecuaciones (10.3)–(10.17), figuras 10.41 y 10.42, ejemplos 10.15 y 10.16, pp. 437–441.*

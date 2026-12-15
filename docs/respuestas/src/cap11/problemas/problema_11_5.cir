@@ -1,0 +1,10 @@
+Problema 11.5 - vs = 8 cos(2t - 40) V con 1 ohm, 3 H, 2 ohm y 0.25 F (fasores de pico)
+V1 a 0 AC 8 -40
+R1 a b 1
+L1 b 0 3
+R2 b c 2
+C1 c 0 0.25
+* respuesta: P 1 Ω = 0.5*mag(v(a)-v(b))^2/1
+* respuesta: P 2 Ω = 0.5*mag(v(b)-v(c))^2/2
+.ac lin 1 0.3183098861837907 0.3183098861837907
+.end

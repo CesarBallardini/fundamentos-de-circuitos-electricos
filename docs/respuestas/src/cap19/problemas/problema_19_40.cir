@@ -1,0 +1,20 @@
+Problema 19.40 - parametros g de una T con impedancias
+* Analisis de ca a w = 1 rad/s: -j6 ohm es 1/6 F y j10 ohm es 10 H.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros g, ensayo 1): puerto 1 1 V, puerto 2 abierto.
+C1Za n1a n3a 0.166666666667
+R2Za n3a 0 12
+L3Za n3a n2a 10
+Vp1a n1a 0 AC 1
+* Copia b (parametros g, ensayo 2): puerto 1 en corto, puerto 2 1 A.
+C1Zb n1b n3b 0.166666666667
+R2Zb n3b 0 12
+L3Zb n3b n2b 10
+Vp1b n1b 0 AC 0
+Ip2b 0 n2b AC 1
+* respuesta: g11 = (-i(vp1a))
+* respuesta: g12 = (-i(vp1b))
+* respuesta: g21 = v(n2a)
+* respuesta: g22 = v(n2b)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

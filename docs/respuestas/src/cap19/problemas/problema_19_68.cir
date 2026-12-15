@@ -1,0 +1,26 @@
+Problema 19.68 - parametros h de dos pi en paralelo
+* Las dos pi (de 2 ohm y de 1 ohm) entre los bornes 1 y 2 y la linea inferior comun.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros h, ensayo 1): puerto 1 1 A, puerto 2 en corto.
+R1a n1a n2a 2
+R2a n1a 0 2
+R3a n2a 0 2
+R4a n1a n2a 1
+R5a n1a 0 1
+R6a n2a 0 1
+Ip1a 0 n1a DC 1
+Vp2a n2a 0 DC 0
+* Copia b (parametros h, ensayo 2): puerto 1 abierto, puerto 2 1 V.
+R1b n1b n2b 2
+R2b n1b 0 2
+R3b n2b 0 2
+R4b n1b n2b 1
+R5b n1b 0 1
+R6b n2b 0 1
+Vp2b n2b 0 DC 1
+* respuesta: h11 = v(n1a)
+* respuesta: h12 = v(n1b)
+* respuesta: h21 = (-i(vp2a))
+* respuesta: h22 = (-i(vp2b))
+.op
+.end

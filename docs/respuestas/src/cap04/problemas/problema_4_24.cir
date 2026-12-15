@@ -1,0 +1,12 @@
+Problema 4.24 - fuente controlada por Vx (figura 4.92)
+* a: + de la fuente de 40 V; Vx = v(a) - v(b); G1 inyecta 2 Vx en c desde tierra.
+V1 a 0 DC 40
+R1 a b 8
+R2 b c 10
+I1 b c DC 3
+R3 c 0 10
+G1 0 c a b 2
+* respuesta: Vx = v(a)-v(b)
+* respuesta: v 10 Ω vertical = v(c)
+.op
+.end

@@ -164,12 +164,54 @@ El amplificador operacional ideal se trata igual que en el capítulo 5: corrient
   El circuito es el de la figura 16.4:
 
   ![Figura 16.4, el circuito del ejemplo 16.1: una fuente de tensión u(t), con el + arriba, en serie con un resistor de 1 Ω llega a un nodo del que baja un capacitor de 1/3 F; de ese nodo, un resistor de 5 Ω lleva a un inductor de 1 H que baja a la referencia, sobre el que se mide vo(t), positiva arriba.](img/cap16/fig-16-04.png)
+
+??? example "Código del ejemplo 16.1"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_1.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_16_1.py"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_16_1.m"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_1.m"
+        ```
+
 - Problema de práctica 16.1: la fuente de 2 A entra como $2/s$, el divisor de corriente entre el capacitor ($4/s$) y la rama de $s + 4$ da $V_o = 32/[s(s + 2)^2]$, y $v_o = 8(1 - e^{-2t} - 2te^{-2t})$ V; el valor final, $8\,\text{V} = 2\,\text{A} \cdot 4\,\Omega$, es el de la fuente de corriente entera por la carga.
 - Ejemplo 16.2 (p. 720): la fuente de tensión $10e^{-t}u(t)$ V entra como $10/(s + 1)$, el capacitor con $v_o(0) = 5$ V entra con su modelo en paralelo, $Cv_o(0) = 0.5$ A, y la fuente $2\delta(t)$ A como 2; el nodo da $V_o = (25s + 35)/[(s + 1)(s + 2)]$, con residuos 10 y 15, y $v_o = 10e^{-t} + 15e^{-2t}$ V.
   El control es instructivo: $v_o(0^+) = 25$ V, no 5 V, porque el impulso de 2 A·s carga el capacitor de 0.1 F con 20 V adicionales en el instante inicial.
   El circuito es el de la figura 16.7:
 
   ![Figura 16.7, el circuito del ejemplo 16.2: una fuente de tensión 10e^(−t)u(t) V, con el + arriba, en serie con un resistor de 10 Ω llega al nodo superior; de él bajan un resistor de 10 Ω, un capacitor de 0.1 F con la tensión vo(t), positiva arriba, y una fuente de corriente 2δ(t) A cuya flecha apunta hacia arriba, hacia el nodo.](img/cap16/fig-16-07.png)
+
+??? example "Código del ejemplo 16.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_16_2.py"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_16_2.m"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_2.m"
+        ```
+
 - Problema de práctica 16.2: el paralelo de 2 H y 2 Ω vale $2s/(s + 1)$, el divisor de tensión da $V_o = 2s/[(s + 2)(3s + 1)]$ y $v_o = \tfrac45e^{-2t} - \tfrac{2}{15}e^{-t/3}$ V.
 
 !!! warning "Errata del libro"
@@ -197,6 +239,26 @@ $$
 Es la fórmula general del capítulo 7, $x(t) = x(\infty) + [x(0) - x(\infty)]\,e^{-t/\tau}$, obtenida sin proponerla.
 Agrupada de otra manera, $i = I_o\,e^{-t/\tau} + (V_o/R)(1 - e^{-t/\tau})$, separa la respuesta natural (la energía inicial que se disipa) de la forzada (la que impone la fuente): cada término de $I(s)$ viene de una de las dos fuentes del circuito transformado, la de la condición inicial y la de cd.
 El problema de práctica 16.3 es el dual, con un capacitor: $v = (V_o - I_oR)\,e^{-t/RC} + I_oR$.
+
+??? example "Código del ejemplo 16.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_16_3.py"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_16_3.m"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_3.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 16.3, p. 721, dice «donde $\tau = R/L$»; debe decir $\tau = L/R$, porque el polo de (16.3.3) está en $s = -R/L$, así que la exponencial se apaga con la constante de tiempo $L/R$, y $R/L$ se mide en 1/s.
@@ -264,6 +326,26 @@ $$
 
 La tensión sube primero (llega a 10.21 V en $t = \ln(12/7) = 0.539$ s) y después decae a cero, porque el inductor acaba llevando toda la corriente de la fuente.
 
+??? example "Código del ejemplo 16.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_16_4.py"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_16_4.m"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_4.m"
+        ```
+
 *Por superposición (ejemplo 16.5 del libro, p. 723).*
 La figura 16.13 dibuja los tres circuitos parciales, cada uno con una sola fuente encendida:
 
@@ -273,6 +355,26 @@ Con una fuente por vez, la fuente de 10 V sola da $30/[(s + 1)(s + 2)]$, la corr
 Las dos primeras partes arrancan en cero y la tercera en 5 V: la superposición reparte la respuesta entre la entrada y cada condición inicial.
 
 ![Gráfica de la tensión del capacitor del ejemplo 16.4 durante 6 s y sus tres partes. La fuente sola sube desde cero hasta 7.5 V y decae; la corriente inicial del inductor sola sube hasta 2.5 V y decae; la tensión inicial del capacitor sola parte de 5 V, baja a un mínimo de −0.63 V y vuelve a cero. La suma, v1, parte de 5 V y llega a 10.21 V en 0.539 s.](img/cap16/grafica-superposicion.png)
+
+??? example "Código del ejemplo 16.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_16_5.py"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_16_5.m"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_5.m"
+        ```
 
 *La corriente del inductor (problemas de práctica 16.4 y 16.5).*
 De la misma solución, $I_L = V_1/(5s) + i(0)/s = (s + 8)/[s(s + 1)(s + 2)] - 1/s$, que da $i_L(t) = 3 - 7e^{-t} + 3e^{-2t}$ A: empieza en $-1$ A y termina en $10/(10/3) = 3$ A, la corriente de cd de la fuente.
@@ -298,6 +400,26 @@ Sin carga, por la rama del inductor no circula corriente ($I_x = 0$), la fuente 
 Con la carga, $V_o = 5V_{Th}/(5 + Z_{Th}) = 125/[s(s + 4)]$.
 Los teoremas del capítulo 15 dan $v_o(0^+) = 0$ y $v_o(\infty) = 31.25$ V antes de invertir, y la inversa, $v_o = 31.25(1 - e^{-4t})$ V, los confirma.
 El problema de práctica 16.6 repite el método con otra fuente dependiente y da $v_o = 3.333 + 0.6667e^{-0.3t}$ V.
+
+??? example "Código del ejemplo 16.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_16_6.py"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_16_6.m"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_6.m"
+        ```
 
 !!! warning "Errata del libro"
     Pie de la figura 16.15, p. 725, dice «Para el ejemplo 16.16»; debe decir ejemplo 16.6, porque la figura muestra los dos circuitos de Thevenin de ese ejemplo, y el ejemplo 16.16 es la síntesis con un amplificador operacional de la p. 743.
@@ -454,12 +576,41 @@ La **respuesta al impulso** $h(t)$ y la función de transferencia son la misma i
 
 - Ejemplo 16.7 (p. 727), una cuenta sin circuito: si la entrada $e^{-t}$ produce $10e^{-t}\cos 4t$, entonces $H = 10(s + 1)^2/[(s + 1)^2 + 16]$; como el numerador y el denominador tienen el mismo grado, se divide primero, $H = 10 - 160/[(s + 1)^2 + 16]$, y $h(t) = 10\delta(t) - 40e^{-t}\,\text{sen}\,4t$.
   Una $H(s)$ que no es estrictamente propia tiene un impulso en su respuesta al impulso: la salida copia parte de la entrada sin demora.
+
+??? example "Código del ejemplo 16.7"
+
+    === "Python"
+
+        ```python title="ejemplo_16_7.py"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_16_7.m"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_7.m"
+        ```
+
 - Problema de práctica 16.7: con $H = 2s/(s + 6)$ y $X = 1/(s + 3)$, la salida es $-2e^{-3t} + 4e^{-6t}$, y $h = 2\delta(t) - 12e^{-6t}$.
 - Ejemplo 16.8 (p. 728): por el método de la escalera, con $V_o = 1$ V la rama de salida lleva 0.5 A, la tensión sobre $2 + 1/(2s)$ es $(4s + 1)/(4s)$, la rama paralela de impedancia $s + 4$ lleva $(4s + 1)/[4s(s + 4)]$, y la suma da $I_o$; resulta $H = V_o/I_o = 4s(s + 4)/(2s^2 + 12s + 1)$, lo mismo que con el divisor de corriente.
   El problema de práctica 16.8 pide la otra rama: $I_1/I_o = (4s + 1)/(2s^2 + 12s + 1)$.
   El circuito es el de la figura 16.18:
 
   ![Figura 16.18, el circuito del ejemplo 16.8, ya en s: una fuente V(s), con el + arriba, entrega Io a través de un resistor de 1 Ω a un nodo superior; de ese nodo baja I1 por una rama con la impedancia s y un resistor de 4 Ω, y sigue I2 por un capacitor de impedancia 1/(2s) hacia un resistor de 2 Ω que baja a la referencia, sobre el que se mide Vo, positiva arriba.](img/cap16/fig-16-18.png)
+
+??? example "Código del ejemplo 16.8"
+
+    === "Python"
+
+        ```python title="ejemplo_16_8.py"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_16_8.m"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_8.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 16.7, p. 727, dice «De la tabla 16.2, se obtiene»; debe decir tabla 15.2, porque el capítulo 16 no tiene tabla 16.2 (su única tabla es la 16.1, de impedancias) y el par de la senoide amortiguada que se usa está en la tabla 15.2.
@@ -510,6 +661,26 @@ que es la forma en que la escribe el libro, con los coeficientes $-24/25$, $24/2
 El término de régimen es el análisis fasorial: $8H(j2) = 8/(3 + j4) = 1.6\angle{-53.13^\circ}$.
 El valor inicial es $v_o(0^+) = -0.96 + 0.96 = 0$, como debe ser, porque la tensión de la carga es la corriente del inductor por 1 Ω.
 La integración numérica del circuito con la fuente coseno (`solve_ivp`, DOP853, tolerancia relativa $10^{-12}$) coincide con la fórmula a menos de $10^{-11}$ V entre 0 y 10 s.
+
+??? example "Código del ejemplo 16.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_16_9.py"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_16_9.m"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_9.m"
+        ```
 
 !!! warning "Errata del libro"
     Pie de la figura 16.19, p. 729, dice «Para el ejemplo 16.19»; debe decir ejemplo 16.9, porque es la figura que cita el enunciado del ejemplo 16.9, y el capítulo sólo llega hasta el ejemplo 16.16.
@@ -651,6 +822,20 @@ Los autovalores de $\mathbf{A}$ son $-2 \pm j2$, las raíces del denominador.
 Por el camino directo, el paralelo de $R$ y $C$ vale $4/(s + 4)$, el divisor de tensión con $sL = 0.5s$ da $V = 8V_s/(s^2 + 4s + 8)$, e $I_x = V/1\,\Omega$: lo mismo.
 La respuesta al escalón unitario (que es lo que pide el problema 16.51, con estas mismas matrices) es $i_x = 1 - e^{-2t}(\cos 2t + \text{sen}\,2t)$ A, con el valor final $H(0) = 1$ A que da el circuito de cd ($L$ en cortocircuito, $C$ abierto).
 
+??? example "Código del ejemplo 16.10"
+
+    === "Python"
+
+        ```python title="ejemplo_16_10.py"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_16_10.m"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_10.m"
+        ```
+
 !!! warning "Errata del libro"
     Ejemplo 16.10, p. 733, escribe $(s\mathbf{I} - \mathbf{A})^{-1}$ como «adjunto de $\mathbf{A}$» sobre «determinante de $\mathbf{A}$»; debe decir adjunto y determinante de $(s\mathbf{I} - \mathbf{A})$, porque eso es lo que se invierte: el determinante de $\mathbf{A}$ es el número 8, y el denominador que el propio libro escribe a la derecha es $s^2 + 4s + 8$.
 
@@ -662,8 +847,38 @@ La respuesta al escalón unitario (que es lo que pide el problema 16.51, con est
   El circuito es el de la figura 16.24:
 
   ![Figura 16.24, el circuito del ejemplo 16.11: a la izquierda, la fuente vs, con el + arriba, entrega i1 a través de un resistor de 1 Ω al nodo 1; del nodo 1 baja el inductor de 1/6 H con la corriente i hacia abajo; entre los nodos 1 y 2 hay un resistor de 2 Ω con la tensión vo, + a la izquierda; del nodo 2 baja el capacitor de 1/3 F con la tensión v, positiva arriba; del nodo 2, un resistor de 3 Ω, por el que sale io hacia la derecha, llega a la fuente vi, con el + arriba.](img/cap16/fig-16-24.png)
+
+??? example "Código del ejemplo 16.11"
+
+    === "Python"
+
+        ```python title="ejemplo_16_11.py"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_16_11.m"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_11.m"
+        ```
+
 - Problema de práctica 16.11: en un circuito alimentado por dos fuentes de corriente, la LCK en el nodo del capacitor y la LTK en el inductor dan $\mathbf{A} = \begin{bmatrix}-2 & -2 \\ 4 & -8\end{bmatrix}$, con $i_o = i + i_2$ como salida que depende directamente de una entrada.
 - Ejemplo 16.12 (p. 736), sin circuito: la ecuación $\ddot y + 3\dot y + 2y = 5z$ con $x_1 = y$, $x_2 = \dot y$ da $\mathbf{A} = \begin{bmatrix}0 & 1 \\ -2 & -3\end{bmatrix}$, $\mathbf{B} = \begin{bmatrix}0 \\ 5\end{bmatrix}$, $\mathbf{C} = \begin{bmatrix}1 & 0\end{bmatrix}$, y $H = 5/[(s + 1)(s + 2)]$, lo mismo que transformar la ecuación directamente; la última fila de $\mathbf{A}$ son los coeficientes de la ecuación con el signo cambiado.
+
+??? example "Código del ejemplo 16.12"
+
+    === "Python"
+
+        ```python title="ejemplo_16_12.py"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_16_12.m"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_12.m"
+        ```
+
 - Problema de práctica 16.12: la ecuación de tercer orden con coeficientes 6, 11 y 6 da la misma estructura con tres estados, y los autovalores $-1$, $-2$ y $-3$.
 
 ### Ejemplo: modelo de estado de un tramo de alimentador
@@ -815,8 +1030,38 @@ Esa es la idea que reaparece en el ejemplo de la línea compensada, al final de 
   El circuito es el de la figura 16.28:
 
   ![Figura 16.28, el circuito del ejemplo 16.13, en s: a la izquierda, la fuente Vi, con el + arriba; arriba, dos resistores R; en la rama central, un capacitor de impedancia 1/sC; a la derecha, la fuente de tensión controlada kI1, en rombo, con el + abajo; las corrientes de lazo I1 e I2 circulan en sentido horario.](img/cap16/fig-16-28.png)
+
+??? example "Código del ejemplo 16.13"
+
+    === "Python"
+
+        ```python title="ejemplo_16_13.py"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_16_13.m"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_13.m"
+        ```
+
 - Problema de práctica 16.13: con una fuente de corriente controlada $\beta V_o$ entre dos celdas *RC*, el polo es $-(1/R + \beta)/C$, y el circuito es estable si $\beta > -1/R$.
 - Ejemplo 16.14 (pp. 739–740), sin circuito: el filtro activo $H = k/[s^2 + (4 - k)s + 1]$ es estable si $k < 4$; con $k = 4$ los polos quedan en $\pm j1$ y el filtro oscila, y con $k = 5$ pasan a $0.5 \pm j0.866$.
+
+??? example "Código del ejemplo 16.14"
+
+    === "Python"
+
+        ```python title="ejemplo_16_14.py"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_16_14.m"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_14.m"
+        ```
+
 - Problema de práctica 16.14: con $H = 1/[s^2 + (10 + \alpha)s + 25]$, estable si $\alpha > -10$; con $\alpha = -10$ oscila a 5 rad/s.
 
 !!! tip "Segundo orden: alcanza con mirar los signos"
@@ -991,6 +1236,21 @@ Como suele haber más elementos que ecuaciones, algunos valores se eligen librem
   El circuito es el de la figura 16.30:
 
   ![Figura 16.30 del ejemplo 16.15. a) Una fuente vi(t), con el + arriba, alimenta a través de un inductor L un nodo del que bajan a tierra un capacitor C y un resistor R, sobre el que se mide vo(t), positiva arriba. b) El mismo circuito en s, con la impedancia sL, el capacitor 1/sC y el resistor R, y las corrientes de lazo i1 e i2 en sentido horario.](img/cap16/fig-16-30.png)
+
+??? example "Código del ejemplo 16.15"
+
+    === "Python"
+
+        ```python title="ejemplo_16_15.py"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_16_15.m"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_15.m"
+        ```
+
 - Problema de práctica 16.15: el *RLC* serie con la salida sobre $R$ da $(R/L)\,s/[s^2 + (R/L)s + 1/(LC)]$; para $4s/(s^2 + 4s + 20)$ con $R = 2\,\Omega$, $L = 0.5$ H y $C = 0.1$ F.
 
 ### Ejemplo 16.16 del libro: un filtro de segundo orden con un amplificador operacional
@@ -1043,6 +1303,20 @@ La función pedida tiene $\omega_0 = 1000$ rad/s (159.2 Hz) y $2\zeta\omega_0 = 
 Con resistores iguales, esta topología da $Q = \tfrac12\sqrt{C_1/C_2}$, y la relación $C_1/C_2 = 400$ que salió de la síntesis es justamente $(2Q)^2$: un filtro muy selectivo exige capacitores muy distintos.
 Evaluando numéricamente el análisis nodal del circuito de la figura 16.33 en $s = j300$ se obtiene el mismo valor complejo que $T(j300)$.
 Los dos coeficientes del denominador son positivos para cualquier elección de resistores y capacitores positivos, así que, por la regla del segundo orden de la sección 16.6.1, este circuito es estable siempre, aunque tenga un elemento activo; con un amplificador de ganancia mayor que 1 en la misma topología eso deja de estar garantizado.
+
+??? example "Código del ejemplo 16.16"
+
+    === "Python"
+
+        ```python title="ejemplo_16_16.py"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_16.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_16_16.m"
+        --8<-- "docs/apuntes/src/cap16/ejemplo_16_16.m"
+        ```
 
 *Libro: sección 16.6, ecuaciones (16.26)–(16.33), figuras 16.26–16.34, ejemplos 16.13–16.16, pp. 737–745.*
 

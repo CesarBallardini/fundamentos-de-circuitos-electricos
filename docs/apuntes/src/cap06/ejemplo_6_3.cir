@@ -1,0 +1,12 @@
+Ejemplo 6.3 - corriente 6 exp(-3000 t) mA en un capacitor de 2 uF descargado
+* EXP(i1 i2 td1 tau1 td2 tau2): de 6 mA tiende a 0 con tau = 1/3000 s; td1 = 1e-12 para que arranque en
+* t = 0, y td2 = 1 s, despues del final, para que no vuelva a subir.
+* I1 inyecta la corriente en el nodo a.
+I1 0 a EXP(6m 0 1e-12 333.3333333333333u 1 1)
+C1 a 0 2u ic=0
+.tran 0.1u 10m uic
+.meas tran v1ms find v(a) at=1m
+.meas tran vfin find v(a) at=10m
+* respuesta: v(1 ms) = v1ms
+* respuesta: v final = vfin
+.end

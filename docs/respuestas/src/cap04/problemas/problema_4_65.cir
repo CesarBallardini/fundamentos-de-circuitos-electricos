@@ -1,0 +1,17 @@
+Problema 4.65 - relacion tension-corriente de una carga
+* p: + de la fuente de 32 V; la carga va de a a tierra.
+* Copia _o: terminales abiertos (VTh = v(a)).
+V1_o p_o 0 DC 32
+R1_o p_o m_o 4
+R2_o m_o 0 12
+R3_o m_o a_o 2
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v(a)).
+V1_p p_p 0 DC 32
+R1_p p_p m_p 4
+R2_p m_p 0 12
+R3_p m_p a_p 2
+I1_p 0 a_p DC 1
+* respuesta: VTh = v(a_o)
+* respuesta: RTh = v(a_p)-v(a_o)
+.op
+.end

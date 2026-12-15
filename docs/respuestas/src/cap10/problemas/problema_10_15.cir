@@ -1,0 +1,16 @@
+Problema 10.15 - dos fuentes independientes y una controlada (figura 10.64)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Vm (0 V) mide I, la corriente del capacitor; I1 lleva 5 A de a hacia b; F1 inyecta 2I en b.
+V1 s 0 AC 20 -90
+R1 s a 2
+C1 a m 0.5
+Vm m 0 0
+L1 a b 1
+I1 a b AC 5 0
+F1 0 b Vm 2
+R2 b 0 4
+* respuesta: I = i(vm)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

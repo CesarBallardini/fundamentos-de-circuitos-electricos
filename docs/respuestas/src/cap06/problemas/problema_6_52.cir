@@ -1,0 +1,15 @@
+Problema 6.52 - inductancia equivalente de la figura 6.74
+* Una corriente en rampa de 1 A/s entra por el terminal: la tension, en volts, es Leq en henrys
+* (v = Leq di/dt).
+I1 0 t1 PWL(0 0 1 1)
+La t1 r 10
+Lb t1 m 4
+Lc m r 6
+Ld r s 3
+Le s 0 7
+Lf t1 0 5
+.tran 10m 1 uic
+.meas tran v1 find v(t1) at=0.5
+.meas tran l1 param='v1*1'
+* respuesta: Leq = l1
+.end

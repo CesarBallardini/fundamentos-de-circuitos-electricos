@@ -1,0 +1,8 @@
+Problema 11.3 - 40 cos 2000t V sobre 60 ohm en paralelo con 90 uF
+V1 a 0 AC 40 0
+R1 a 0 60
+C1 a 0 90u
+* -i(v1) es la corriente que sale por el + de la fuente.
+* respuesta: P = 0.5*real(v(a)*conj(-i(v1)))
+.ac lin 1 318.3098861837907 318.3098861837907
+.end

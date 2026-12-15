@@ -1,0 +1,38 @@
+Ejemplo 4.14 - Thevenin y Norton del circuito de la figura 4.31 con fuentes de prueba
+* l: arriba del 4 ohm (vx = v(l)); m: arriba del 6 ohm; E1: v(m) - v(l) = 2 vx.
+* Dos puntos de cada barrido de cd: Ip = 0 y 1 A (copias _i0, _i1); Vp = 0 y 1 V (copias _v0, _v1).
+* i(vvp) es la corriente que entra al + de Vp: la que sale del circuito por a.
+I1_i0 0 l_i0 DC 5
+R1_i0 l_i0 0 4
+R2_i0 l_i0 m_i0 2
+E1_i0 m_i0 l_i0 l_i0 0 2
+R3_i0 m_i0 0 6
+R4_i0 m_i0 a_i0 2
+I2_i0 0 a_i0 DC 0
+I1_i1 0 l_i1 DC 5
+R1_i1 l_i1 0 4
+R2_i1 l_i1 m_i1 2
+E1_i1 m_i1 l_i1 l_i1 0 2
+R3_i1 m_i1 0 6
+R4_i1 m_i1 a_i1 2
+I2_i1 0 a_i1 DC 1
+I1_v0 0 l_v0 DC 5
+R1_v0 l_v0 0 4
+R2_v0 l_v0 m_v0 2
+E1_v0 m_v0 l_v0 l_v0 0 2
+R3_v0 m_v0 0 6
+R4_v0 m_v0 a_v0 2
+Vvp_v0 a_v0 0 DC 0
+I1_v1 0 l_v1 DC 5
+R1_v1 l_v1 0 4
+R2_v1 l_v1 m_v1 2
+E1_v1 m_v1 l_v1 l_v1 0 2
+R3_v1 m_v1 0 6
+R4_v1 m_v1 a_v1 2
+Vvp_v1 a_v1 0 DC 1
+* respuesta: VTh = v(a_i0)
+* respuesta: RTh = v(a_i1)-v(a_i0)
+* respuesta: IN = i(vvp_v0)
+* respuesta: GN = i(vvp_v0)-i(vvp_v1)
+.op
+.end

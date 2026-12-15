@@ -1,0 +1,33 @@
+Problema 17.33 - vo sobre 2 H en paralelo con 1/4 F, armonica por armonica
+* Cada armonica es un circuito fasorial: una copia del circuito por armonica, cada una con su fuente AC
+* (amplitud de pico y fase de esa armonica, referida al coseno).
+* copia 1: armonica 1, 1.27324 V con fase -90 grados (coseno)
+V1 s1 0 AC 1.27323954474 -90
+R1_1 s1 o1 10
+L1_1 o1 0 2
+C1_1 o1 0 0.25
+* copia 2: armonica 2, 0.63662 V con fase -90 grados (coseno)
+V2 s2 0 AC 0.636619772368 -90
+R1_2 s2 o2 10
+L1_2 o2 0 2
+C1_2 o2 0 0.25
+* copia 3: armonica 3, 0.424413 V con fase -90 grados (coseno)
+V3 s3 0 AC 0.424413181578 -90
+R1_3 s3 o3 10
+L1_3 o3 0 2
+C1_3 o3 0 0.25
+* barrido lineal desde 0 con paso f0: pasa justo por cada armonica (y una mas, de margen)
+.ac lin 5 0 2
+.meas ac re1 find vr(o1) at=0.5
+.meas ac im1 find vi(o1) at=0.5
+.meas ac re2 find vr(o2) at=1
+.meas ac im2 find vi(o2) at=1
+.meas ac re3 find vr(o3) at=1.5
+.meas ac im3 find vi(o3) at=1.5
+* respuesta: Re Vo1 = re1
+* respuesta: Im Vo1 = im1
+* respuesta: Re Vo2 = re2
+* respuesta: Im Vo2 = im2
+* respuesta: Re Vo3 = re3
+* respuesta: Im Vo3 = im3
+.end

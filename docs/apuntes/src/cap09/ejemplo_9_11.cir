@@ -1,0 +1,10 @@
+Ejemplo 9.11 - divisor de tension con 60 ohm y 10 mF || 5 H (figura 9.25)
+* Fuente 20 cos(4t - 15) V: amplitud 20 y fase -15 grados; vo es la tension del nodo o (+ arriba).
+Vs a 0 DC 0 AC 20 -15
+R1 a o 60
+C1 o 0 10m
+L1 o 0 5
+* respuesta: Vo = v(o)
+* omega = 4 rad/s: f = omega/(2 pi) = 0.6366197724 Hz
+.ac lin 1 0.6366197723675814 0.6366197723675814
+.end

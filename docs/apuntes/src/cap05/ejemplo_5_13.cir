@@ -1,0 +1,22 @@
+Ejemplo 5.13 - amplificador de instrumentacion con RG = 500 ohm
+* Figura 5.38 a) con R = 10 kohm y RG = 500 ohm: v1 = 2.011 V y v2 = 2.017 V van a las entradas no inversoras de
+* los amplificadores 1 y 2; cada uno tiene R de su salida (o1, o2) a su entrada inversora (a, b) y RG une a con
+* b; el amplificador 3 es un restador de cuatro resistores R. La ganancia es Av = 1 + 2R/RG (5.25) y vo = Av(v2
+* - v1); la salida se obtiene tambien con el analisis nodal del circuito completo.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 x1 0 DC 2.011
+V2 x2 0 DC 2.017
+E1 o1 0 x1 a 1e6
+E2 o2 0 x2 b 1e6
+R1 o1 a 10e3
+R2 a b 500.0
+R3 b o2 10e3
+R4 o1 n3 10e3
+R5 n3 o 10e3
+R6 o2 p3 10e3
+R7 p3 0 10e3
+E3 o 0 p3 n3 1e6
+* respuesta: vo = v(o)
+.op
+.end

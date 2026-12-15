@@ -1,0 +1,11 @@
+Ejemplo 9.9 - circuito RC serie: 10 cos 4t V, 5 ohm y 0.1 F (figura 9.16)
+* Analisis .ac de un solo punto: las tensiones y corrientes son fasores (amplitud pico).
+* i sale por el + de la fuente: i = -i(vs); v es la tension del capacitor, + arriba (nodo b).
+Vs a 0 DC 0 AC 10
+R1 a b 5
+C1 b 0 0.1
+* respuesta: I = -i(vs)
+* respuesta: V = v(b)
+* omega = 4 rad/s: f = omega/(2 pi) = 0.6366197724 Hz
+.ac lin 1 0.6366197723675814 0.6366197723675814
+.end

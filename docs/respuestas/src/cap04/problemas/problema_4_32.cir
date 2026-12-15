@@ -1,0 +1,12 @@
+Problema 4.32 - fuente controlada por ix (figura 4.100)
+* Vix (0 V) mide ix; F1 lleva 0.5 ix de b a c.
+V1 a 0 DC 60
+Vix a a2 DC 0
+R1 a2 b 15
+R2 b 0 50
+R3 b c 10
+F1 b c Vix 0.5
+R4 c 0 40
+* respuesta: ix = i(vix)
+.op
+.end

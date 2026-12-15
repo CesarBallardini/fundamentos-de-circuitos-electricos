@@ -1,0 +1,13 @@
+Problema 3.41 - tres lazos con dos fuentes en la fila media (figura 3.87)
+* Nodos: a (izquierda), c (derecha), m (fila media, centro), x (entre el 1 ohm y la fuente de 8 V).
+Ra a c 10
+Rb a m 2
+Va m c DC 6
+Rc x m 1
+Vb x 0 DC 8
+Rd a 0 4
+Re c 0 5
+* i sube por la rama central: del nodo x al nodo m por el resistor de 1 ohm.
+* respuesta: i = (v(x)-v(m))/1
+.op
+.end

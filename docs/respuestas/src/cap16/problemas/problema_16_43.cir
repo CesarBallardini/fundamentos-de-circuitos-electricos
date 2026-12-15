@@ -1,0 +1,11 @@
+Problema 16.43 - el RLC serie de 16.1 con un escalon de 1 V
+* Lazo: fuente, 1 ohm, 1 F y 1 H; i(L1) es la corriente del lazo, x2 del modelo de estado.
+V1 1 0 1
+R1 1 2 1
+C1 2 3 1 IC=0
+L1 3 0 1 IC=0
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 1 0 1m uic
+.meas tran i1 find i(L1) at=1
+* respuesta: i(1 s) = i1
+.end

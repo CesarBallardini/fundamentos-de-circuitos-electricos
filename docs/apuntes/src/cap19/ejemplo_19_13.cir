@@ -1,0 +1,27 @@
+Ejemplo 19.13 - dos redes pi en paralelo
+* Analisis de ca a w = 1 rad/s: j4 S es 4 F; -j2 S y -j6 S son 0.5 H y 1/6 H.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros y, ensayo 1): puerto 1 1 V, puerto 2 en corto.
+C1Za n1a n2a 4
+R2Za n1a 0 0.5
+R3Za n2a 0 0.333333333333
+R4Za n1a n2a 0.25
+L5Za n1a 0 0.5
+L6Za n2a 0 0.166666666667
+Vp1a n1a 0 AC 1
+Vp2a n2a 0 AC 0
+* Copia b (parametros y, ensayo 2): puerto 1 en corto, puerto 2 1 V.
+C1Zb n1b n2b 4
+R2Zb n1b 0 0.5
+R3Zb n2b 0 0.333333333333
+R4Zb n1b n2b 0.25
+L5Zb n1b 0 0.5
+L6Zb n2b 0 0.166666666667
+Vp1b n1b 0 AC 0
+Vp2b n2b 0 AC 1
+* respuesta: y11 = (-i(vp1a))
+* respuesta: y12 = (-i(vp1b))
+* respuesta: y21 = (-i(vp2a))
+* respuesta: y22 = (-i(vp2b))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

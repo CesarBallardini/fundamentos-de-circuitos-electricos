@@ -1,0 +1,12 @@
+Ejemplo 11.10 - fuente de 30 V rms sobre 6 ohm + (4 ohm || -j2 ohm) (figura 11.18)
+* A w = 1 rad/s la reactancia -j2 ohm es un capacitor de 0.5 F. Fasores eficaces: S = V I*.
+V1 a 0 AC 30 0
+R1 a b 6
+C1 b 0 0.5
+R2 b 0 4
+* -i(v1) es la corriente que sale por el + de la fuente.
+* respuesta: fp = real(v(a)*conj(-i(v1)))/(mag(v(a))*mag(i(v1)))
+* respuesta: Irms = mag(i(v1))
+* respuesta: P = real(v(a)*conj(-i(v1)))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

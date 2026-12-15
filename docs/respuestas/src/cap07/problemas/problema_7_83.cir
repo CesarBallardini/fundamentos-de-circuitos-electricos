@@ -1,0 +1,19 @@
+Problema 7.83 - 120 V, un interruptor, 34 Mohm y 15 uF en serie
+* El interruptor se cierra en t = 1 ns; el capacitor parte descargado (IC=0 y uic); v = v(c).
+* tc es el instante en que v llega a 85.6 V.
+V1 s 0 120
+S1 s a k1 0 llave
+Vk1 k1 0 PWL(0 0 1n 1)
+R1 a c 34meg
+C1 c 0 15u IC=0
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 0.5 6000 0 2 uic
+.meas tran tc when v(c)=85.6
+.meas tran x1 find v(c) at=100
+.meas tran x2 find v(c) at=400
+.meas tran xf find v(c) at=6000
+.meas tran tau param='(400-100)/ln((x1-xf)/(x2-xf))'
+* respuesta: t = tc
+* respuesta: τ = tau
+.end

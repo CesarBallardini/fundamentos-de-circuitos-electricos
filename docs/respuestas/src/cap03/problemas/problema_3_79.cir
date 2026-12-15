@@ -1,0 +1,18 @@
+Problema 3.79 - el circuito del 3.28 en ngspice (figura 3.77)
+* Referencia en el nodo central.
+Rcd c d 10
+Rc c 0 5
+Rcb c b 4
+Rd d 0 20
+Rb b 0 8
+Ra a 0 16
+Rdp d p 4
+V30 a p DC 30
+Rbq b q 8
+V45 q a DC 45
+* respuesta: va = v(a)
+* respuesta: vb = v(b)
+* respuesta: vc = v(c)
+* respuesta: vd = v(d)
+.op
+.end

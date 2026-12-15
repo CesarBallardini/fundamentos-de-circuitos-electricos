@@ -1,0 +1,19 @@
+Ejemplo 5.9 - dos no inversores en cascada
+* Figura 5.29: 20 mV van a la entrada no inversora s del primer amplificador, que tiene 3 kohm de su entrada
+* inversora n1 a tierra y 12 kohm de n1 a su salida a; a va a la entrada no inversora del segundo, que tiene 4
+* kohm de su entrada inversora b a tierra y 10 kohm de b a la salida o. io es la corriente del resistor de 10
+* kohm, de o hacia b; b esta a va, porque las entradas del segundo amplificador estan a la misma tension.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 s 0 DC 20e-3
+R1 n1 0 3e3
+R2 n1 a 12e3
+E1 a 0 s n1 1e6
+R3 b 0 4e3
+R4 b o 10e3
+E2 o 0 a b 1e6
+* respuesta: va = v(a)
+* respuesta: vo = v(o)
+* respuesta: io = (v(o)-v(b))/10e3
+.op
+.end

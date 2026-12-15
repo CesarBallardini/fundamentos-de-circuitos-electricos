@@ -1,0 +1,19 @@
+Problema 4.49 - Norton del circuito del problema 4.34
+* p: + de la fuente de 40 V; m: nodo del 40 ohm; a: terminal (b = 0).
+* Copia _o: terminales abiertos (VTh = v(a)).
+V1_o p_o 0 DC 40
+R1_o p_o m_o 10
+R2_o m_o 0 40
+R3_o m_o a_o 20
+I1_o m_o a_o DC 3
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v(a)).
+V1_p p_p 0 DC 40
+R1_p p_p m_p 10
+R2_p m_p 0 40
+R3_p m_p a_p 20
+I1_p m_p a_p DC 3
+I2_p 0 a_p DC 1
+* respuesta: IN = v(a_o)/(v(a_p)-v(a_o))
+* respuesta: RN = v(a_p)-v(a_o)
+.op
+.end

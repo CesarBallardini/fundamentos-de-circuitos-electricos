@@ -1,0 +1,15 @@
+Problema 5.15 - red en T en la realimentacion
+* Figura 5.54: la corriente is entra a la entrada inversora n; la realimentacion es una red en T: R1 de n al
+* nodo T, R2 de T a tierra y R3 de T a la salida o. Como vn = 0, is pasa toda por R1 y vT = -is*R1; la LCK en T
+* da la corriente de R3 y vo/is = -(R1 + R3 + R1R3/R2). En b), R1 = 20 kohm, R2 = 25 kohm y R3 = 40 kohm, con is
+* = 1 A (la tension de salida en volts es vo/is en ohms).
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+I1 0 n DC 1.0
+R1 n t 20e3
+R2 t 0 25e3
+R3 t o 40e3
+E1 o 0 0 n 1e6
+* respuesta: b) vo/is = v(o)/1.0
+.op
+.end

@@ -1,0 +1,25 @@
+Problema 12.63 - estrella de 220 V, lineas de 2 + j1 ohm y delta desbalanceada
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* xa, xb, xc: vertices de la delta; VmCA mide ICA, de C a A: IAC = -i(vmca).
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC 220 0
+Vb b 0 AC 220 -120
+Vc c 0 AC 220 120
+RLa a mLa 2
+LLa mLa xa 1
+RLb b mLb 2
+LLb mLb xb 1
+RLc c mLc 2
+LLc mLc xc 1
+VmAB xa pAB 0
+RAB pAB mAB 40
+LAB mAB xb 20
+VmBC xb pBC 0
+RBC pBC mBC 50
+CBC mBC xc {1/30}
+VmCA xc pCA 0
+RCA pCA xa 25
+* respuesta: IaA = -i(va)
+* respuesta: IAC = -i(vmca)
+.ac lin 1 0.159154943 0.159154943
+.end

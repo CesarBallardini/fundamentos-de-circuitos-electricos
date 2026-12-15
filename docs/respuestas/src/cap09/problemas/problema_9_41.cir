@@ -1,0 +1,11 @@
+Problema 9.41 - 10 cos t V; 1 ohm en serie; 1 ohm + 1 H y 1 F en paralelo
+* v es la tension del capacitor, en el nodo b (+ arriba).
+Vs a 0 DC 0 AC 10
+R1 a b 1
+R2 b m 1
+L1 m 0 1
+C1 b 0 1
+* respuesta: V = v(b)
+* omega = 1 rad/s: f = omega/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

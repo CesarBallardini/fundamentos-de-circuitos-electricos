@@ -1,0 +1,27 @@
+Problema 4.96 - red con una bateria y una carga
+* n2, n3, n4: terminales 2, 3 y 4; el terminal 1 es la referencia.
+* Copia _o: terminales abiertos (VTh = v(n3) - v(n2)).
+V1_o n4_o 0 DC 9
+R1_o n3_o a_o 10
+R2_o a_o c_o 60
+R3_o c_o n2_o 10
+R4_o a_o d_o 8
+R5_o c_o 0 8
+R6_o n4_o d_o 10
+R7_o d_o 0 40
+* Copia _p: 1 A inyectado en n3 (RTh = lo que sube v(n3) - v(n2)).
+V1_p n4_p 0 DC 9
+R1_p n3_p a_p 10
+R2_p a_p c_p 60
+R3_p c_p n2_p 10
+R4_p a_p d_p 8
+R5_p c_p 0 8
+R6_p n4_p d_p 10
+R7_p d_p 0 40
+I1_p n2_p n3_p DC 1
+* respuesta: VTh = (v(n3_o)-v(n2_o))
+* respuesta: RTh = (v(n3_p)-v(n2_p))-(v(n3_o)-v(n2_o))
+* respuesta: a) R = 1.8*((v(n3_p)-v(n2_p))-(v(n3_o)-v(n2_o)))/((v(n3_o)-v(n2_o))-1.8)
+* respuesta: b) i máx = (v(n3_o)-v(n2_o))/((v(n3_p)-v(n2_p))-(v(n3_o)-v(n2_o)))
+.op
+.end

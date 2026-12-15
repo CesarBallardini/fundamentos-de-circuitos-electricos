@@ -1,0 +1,19 @@
+Problema 7.64 - tension en 3 ohm cuando una llave pone en cortocircuito el resistor de 2 ohm
+* La fuente de 10 V va de M (-) a T (+); la llave en paralelo con 2 ohm se cierra en t = 1 ns; vo = v(N) - v(M).
+V10 T M 10
+R6 T N 6
+R3 N M 3
+R2 M 0 2
+S1 M 0 k1 0 llave
+Vk1 k1 0 PWL(0 0 1n 1)
+L1 N 0 4
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 2m 20 0 10m
+.meas tran vo0 find par('v(N)-v(M)') at=1u
+.meas tran x1 find par('v(N)-v(M)') at=1
+.meas tran x2 find par('v(N)-v(M)') at=4
+.meas tran tau param='(4-1)/ln(x1/x2)'
+* respuesta: vo(0+) = vo0
+* respuesta: τ = tau
+.end

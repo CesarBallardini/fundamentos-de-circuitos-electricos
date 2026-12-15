@@ -1,0 +1,21 @@
+Problema 12.28 - estrella de 25 a 30 grados ohm con 440 V de linea
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente. Van = 440/sqrt(3) a -30 grados, para que VAB = 440 a 0 grados.
+* Sin impedancia de linea, las ramas van de a, b, c al neutro xn de la carga; Z = 21.651 + j12.5 ohm.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC {440/sqrt(3)} -30
+Vb b 0 AC {440/sqrt(3)} -150
+Vc c 0 AC {440/sqrt(3)} 90
+RA a mA 21.65063509
+LA mA xn 12.5
+RB b mB 21.65063509
+LB mB xn 12.5
+RC c mC 21.65063509
+LC mC xn 12.5
+* respuesta: Ia = -i(va)
+* respuesta: Ib = -i(vb)
+* respuesta: Ic = -i(vc)
+* respuesta: VAN = v(a)-v(xn)
+* respuesta: VBN = v(b)-v(xn)
+* respuesta: VCN = v(c)-v(xn)
+.ac lin 1 0.159154943 0.159154943
+.end

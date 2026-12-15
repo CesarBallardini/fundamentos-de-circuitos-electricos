@@ -1,0 +1,16 @@
+Problema 7.59 - 18u(t) V, 6 ohm, 3 ohm y la serie 4 ohm + 1.5 H
+* 18u(t) como PWL que sube en 1 ns; vo = v(b), la tension del inductor.
+Vs s 0 PWL(0 0 1n 18)
+R6 s a 6
+R3 a 0 3
+R4 a b 4
+L1 b 0 1.5
+.options method=gear
+.tran 0.25m 5 0 1m
+.meas tran vo0 find v(b) at=1u
+.meas tran x1 find v(b) at=0.1
+.meas tran x2 find v(b) at=0.4
+.meas tran tau param='(0.4-0.1)/ln(x1/x2)'
+* respuesta: vo(0+) = vo0
+* respuesta: τ = tau
+.end

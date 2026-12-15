@@ -1,0 +1,21 @@
+Problema 8.3 - 2u(t) A en el nodo a; 10 ohm, 1/4 F con 10 V, y 40 ohm con 1/8 H
+* La fuente de 2 A es una PWL que sube en 1 ns; antes, el punto de operacion es el regimen sin ella.
+* La fuente de 10 V tiene el + del lado del capacitor (nodo m): vC = v(a) - v(m). Vm mide iL, hacia abajo.
+R10 a 0 10
+I1 0 a PWL(0 0 1n 2)
+C1 a m 0.25
+V10 m 0 10
+R40 a b 40
+Vm b b2 0
+L1 b2 0 0.125
+.options method=gear
+.tran 1m 50 0 20m
+.meas tran ilinf find i(Vm) at=49
+.meas tran vc0 find par('v(a)-v(m)') at=100n
+.meas tran vcinf find par('v(a)-v(m)') at=49
+.meas tran vrinf find v(a) at=49
+* respuesta: iL(∞) = ilinf
+* respuesta: vC(0+) = vc0
+* respuesta: vC(∞) = vcinf
+* respuesta: vR(∞) = vrinf
+.end

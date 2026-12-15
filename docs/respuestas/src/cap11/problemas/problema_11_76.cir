@@ -1,0 +1,13 @@
+Problema 11.76 - wattimetro entre la red y una fuente de corriente (fasores eficaces)
+* A w = 1 rad/s: -j3 ohm es un capacitor de 1/3 F y j2 ohm un inductor de 2 H.
+* La bobina de corriente es VW (0 V, de b a c); la de tension mide v(b).
+V1 a 0 AC 12 0
+R1 a m 4
+C1 m b {1/3}
+L1 b 0 2
+R2 b 0 8
+VW b c 0
+I1 0 c AC 3 30
+* respuesta: P wattímetro = real(v(b)*conj(i(vw)))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

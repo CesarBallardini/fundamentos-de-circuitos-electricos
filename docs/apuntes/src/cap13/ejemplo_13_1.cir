@@ -1,0 +1,13 @@
+Ejemplo 13.1 - corrientes de lazo con dos bobinas acopladas
+* A w = 1 rad/s: -j4 -> 0.25 F, j5 -> 5 H, j6 -> 6 H; k = 3/sqrt(5*6). Primer nodo de cada L = su punto.
+* I2 sube por la bobina de j6 (de 0 a b): es -i(l2).
+Vs s 0 DC 0 AC 12
+C1 s a 0.25
+L1 a 0 5
+L2 b 0 6
+K12 L1 L2 0.5477225575051661
+R12 b 0 12
+* respuesta: I1 = i(l1)
+* respuesta: I2 = -i(l2)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

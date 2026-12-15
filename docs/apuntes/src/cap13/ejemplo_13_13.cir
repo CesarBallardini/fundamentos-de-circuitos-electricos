@@ -1,0 +1,19 @@
+Ejemplo 13.13 - tres bobinas acopladas entre dos fuentes (f = 6 Hz)
+* Primer nodo de cada L = su punto. K = M/sqrt(L1 L2): 1/3, 1.5/sqrt(12), 2/sqrt(12).
+V1 a 0 DC 0 AC 60 -10
+R70 a t 70
+L4 t b 2
+V2 b 0 DC 0 AC 40 0
+R100 a m 100
+L1 c m 3
+L2 c b 3
+L3 d c 4
+C1 d 0 270u
+K12 L1 L2 0.3333333333333333
+K13 L1 L3 0.4330127018922193
+K23 L2 L3 0.5773502691896258
+* respuesta: I1 = -i(v1)
+* respuesta: I2 = (v(a)-v(t))/70
+* respuesta: I3 = -i(v2)
+.ac lin 1 6 6
+.end

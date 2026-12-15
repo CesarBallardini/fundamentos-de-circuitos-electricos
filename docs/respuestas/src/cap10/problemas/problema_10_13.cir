@@ -1,0 +1,14 @@
+Problema 10.13 - dos nodos con impedancias complejas (figura 10.62)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+V1 s 0 AC 40 30
+C1 s b 0.5
+R1 b 0 3
+R2 b m 8
+L1 m c 6
+R3 c 0 10
+I1 0 c AC 5 0
+* respuesta: Vx = v(b)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

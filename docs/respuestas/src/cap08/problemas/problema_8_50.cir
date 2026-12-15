@@ -1,0 +1,16 @@
+Problema 8.50 - 30 V y 10 ohm hasta a; 6u(t) A, 10 mF, 40 ohm y 4 H de a a tierra
+* La fuente de 6 A es una PWL que sube en 1 ns. Vm mide i, hacia abajo por el inductor.
+V1 s 0 30
+R10 s a 10
+I1 0 a PWL(0 0 1n 6)
+C1 a 0 10m
+R40 a 0 40
+Vm a a2 0
+L1 a2 0 4
+.options method=gear
+.tran 1m 10 0 1m
+.meas tran i0 find i(Vm) at=100n
+.meas tran iinf find i(Vm) at=9.99
+* respuesta: i(0+) = i0
+* respuesta: i(∞) = iinf
+.end

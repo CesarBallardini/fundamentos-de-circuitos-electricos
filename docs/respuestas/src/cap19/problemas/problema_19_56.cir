@@ -1,0 +1,14 @@
+Problema 19.56 - ganancia de una red h con fuente de 1 kohm y carga de 2 kohm
+* Modelo hibrido de la red: en la entrada, h11 en serie con la fuente Eh12 = h12*V2; en la salida,
+* la fuente Fh21 lleva h21*I1 del borne n2 a tierra, en paralelo con 1/h22. Vi1 mide I1.
+Vi1 n1 n11 0
+Rh11 n11 n12 500
+Eh12 n12 0 n2 0 0.0001
+Fh21 n2 0 Vi1 100
+Rh22 n2 0 500000.0
+Vs f 0 DC 1
+Rs f n1 1000
+RL n2 0 2000
+* respuesta: Vo/Vs = v(n2)
+.op
+.end

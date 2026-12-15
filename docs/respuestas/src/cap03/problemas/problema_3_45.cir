@@ -1,0 +1,13 @@
+Problema 3.45 - superlazo con una fuente de 4 A (figura 3.91)
+* Nodos: a (izquierda), t (arriba, entre 4 y 8 ohm), m (fila media), c (derecha).
+Ra a t 4
+Rb t c 8
+Ia m t DC 4
+Rc a m 2
+Rd m c 6
+Va a 0 DC 30
+Re m 0 3
+Rf c 0 1
+* respuesta: i = -i(va)
+.op
+.end

@@ -1,0 +1,18 @@
+Problema 12.54 - estrella de 210 V con neutro y cargas de 80, 60 + j90 y j80 ohm
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* Las cargas van de a, b, c al neutro xn de la carga; el neutro es una fuente de 0 V (VN).
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC 210 0
+Vb b 0 AC 210 -120
+Vc c 0 AC 210 120
+RA a xn 80
+RB b mB 60
+LB mB xn 90
+LC c xn 80
+VN xn 0 0
+* respuesta: Ia = -i(va)
+* respuesta: Ib = -i(vb)
+* respuesta: Ic = -i(vc)
+* respuesta: S = v(a)*conj(-i(va)) + v(b)*conj(-i(vb)) + v(c)*conj(-i(vc))
+.ac lin 1 0.159154943 0.159154943
+.end

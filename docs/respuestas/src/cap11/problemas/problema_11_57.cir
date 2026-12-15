@@ -1,0 +1,16 @@
+Problema 11.57 - potencia que entrega la fuente controlada 2Vo
+* A w = 1 rad/s: -j1 ohm es un capacitor de 1 F y j2 ohm un inductor de 2 H.
+* G1 lleva 2*v(b) de tierra hacia d; entrega S = v(d)*conj(2*v(b)) (fasor eficaz).
+V1 a 0 AC 24 0
+R1 a b 4
+R2 b 0 1
+C1 b c 1
+L1 c 0 2
+R3 c d 2
+G1 0 d b 0 2
+* respuesta: P entregada = real(v(d)*conj(2*v(b)))
+* respuesta: Q entregada = imag(v(d)*conj(2*v(b)))
+* respuesta: S entregada = v(d)*conj(2*v(b))
+* respuesta: con fasor de pico: S entregada = 0.5*v(d)*conj(2*v(b))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

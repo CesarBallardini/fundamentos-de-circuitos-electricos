@@ -171,8 +171,65 @@ En los capacitores de potencia el fabricante agrega a propósito resistores de d
 ### Ejemplos del libro, resueltos en una línea
 
 - Ejemplo 6.1 (p. 220): un capacitor de 3 pF a 20 V tiene $q = 3 \times 10^{-12} \cdot 20 = 60\,\text{pC}$ y $w = \tfrac{1}{2} \cdot 3 \times 10^{-12} \cdot 20^2 = 600\,\text{pJ}$.
+
+??? example "Código del ejemplo 6.1"
+
+    === "Python"
+
+        ```python title="ejemplo_6_1.py"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_6_1.m"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_1.m"
+        ```
+
 - Ejemplo 6.2 (p. 220): con $v = 10\cos 6000t$ V sobre 5 µF, la corriente es $i = -5 \times 10^{-6} \cdot 6000 \cdot 10\,\text{sen}\,6000t = -0.3\,\text{sen}\,6000t$ A: derivar un coseno lo adelanta un cuarto de período, y la corriente es máxima cuando la tensión pasa por cero.
+
+??? example "Código del ejemplo 6.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_6_2.py"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_6_2.m"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_2.m"
+        ```
+
 - Ejemplo 6.3 (pp. 220–221): una corriente $6e^{-3000t}$ mA en 2 µF, desde $v(0) = 0$, da $v = 1 - e^{-3000t}$ V; la tensión tiende a 1 V, que es la carga total $\int_0^\infty i\,dt = 2\,\mu\text{C}$ dividida por $C$.
+
+??? example "Código del ejemplo 6.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_6_3.py"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_6_3.m"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_3.m"
+        ```
+
 - Ejemplo 6.4 (p. 221): una tensión triangular con pendientes de $\pm 50$ V/s aplicada a 200 µF produce una corriente cuadrada de $\pm 10$ mA (figuras 6.9 y 6.10): la corriente sigue la pendiente, no el valor.
   Cada tramo de la tensión es una recta, así que $i = C\,dv/dt = 200 \times 10^{-6} \cdot (\pm 50) = \pm 10\,\text{mA}$ es constante en el tramo y salta donde cambia la pendiente (en 1, 3 y 4 s); la corriente es nula fuera del intervalo de 0 a 4 s.
 
@@ -180,9 +237,49 @@ En los capacitores de potencia el fabricante agrega a propósito resistores de d
 
 ![Figura 6.10 del ejemplo 6.4: corriente i en mA en función de t, rectangular: 10 mA entre 0 y 1, −10 mA entre 1 y 3, 10 mA entre 3 y 4, y cero después.](img/cap06/fig-6-10.png)
 
+??? example "Código del ejemplo 6.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_6_4.py"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_6_4.m"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_4.m"
+        ```
+
 - Ejemplo 6.5 (p. 222): en cd se abren los capacitores y el circuito resistivo que queda da 4 V y 8 V sobre los capacitores de 2 mF y 4 mF, con 16 mJ y 128 mJ.
 
 ![Figura 6.12 del ejemplo 6.5: a) a la izquierda, una fuente de corriente de 6 mA que inyecta hacia arriba y un resistor de 3 kΩ, los dos entre el nodo izquierdo y el conductor inferior; un resistor de 2 kΩ, con un capacitor de 2 mF en paralelo, lleva al nodo derecho, del que bajan una rama de 5 kΩ en serie con un capacitor de 4 mF y un resistor de 4 kΩ; b) el mismo circuito en cd, con los capacitores abiertos: v1 en los terminales del capacitor de 2 mF (el + a la izquierda) y v2 en los del capacitor de 4 mF, debajo del resistor de 5 kΩ (el + arriba), con la corriente i que sale del resistor de 2 kΩ hacia el de 4 kΩ.](img/cap06/fig-6-12.png)
+
+??? example "Código del ejemplo 6.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_6_5.py"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_6_5.m"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_5.m"
+        ```
 
 !!! warning "Errata del libro"
     La solución del ejemplo 6.1, p. 220, dice $a = 3 \times 10^{-12} \times 20 = 60$ pC; debe decir $q = \ldots$, porque es la carga de (6.1), no una variable nueva.
@@ -324,6 +421,26 @@ En el ejemplo 6.6 del libro (p. 224), la red se reduce en tres pasos: 20 µF en 
 
 ![Figura 6.16 del ejemplo 6.6: entre los terminales a (arriba) y b (abajo), un capacitor de 60 µF en serie lleva a un nodo del que bajan un capacitor de 20 µF y uno de 6 µF; del nodo del de 6 µF sale hacia la izquierda un capacitor de 5 µF en serie con otro de 20 µF que cierra contra el conductor inferior; la flecha Ceq indica la capacitancia vista desde a y b.](img/cap06/fig-6-16.png)
 
+??? example "Código del ejemplo 6.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_6_6.py"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_6_6.m"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_6.m"
+        ```
+
 ### Ejemplo 6.7 del libro: tensiones en una red serie-paralelo
 
 Una fuente de 30 V alimenta, en serie, un capacitor de 20 mF, uno de 30 mF y el paralelo de 40 mF con 20 mF; se piden las tres tensiones, con todos los capacitores inicialmente descargados (p. 225).
@@ -378,6 +495,26 @@ $$
 
 (capacitancias en mF).
 De ahí $v_1 = 30 - v_a = 15\,\text{V}$, $v_2 = v_a - v_b = 10\,\text{V}$ y $v_3 = v_b = 5\,\text{V}$.
+
+??? example "Código del ejemplo 6.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_6_7.py"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_6_7.m"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_7.m"
+        ```
 
 ### Ejemplo: desbalance en un banco de capacitores de 33 kV
 
@@ -519,7 +656,48 @@ La energía se guarda en el campo magnético y depende sólo de la corriente de 
 
 - Ejemplo 6.8 (pp. 228–229): con $i = 10te^{-5t}$ A en 0.1 H, la regla del producto da $v = 0.1(10e^{-5t} - 50te^{-5t}) = e^{-5t}(1 - 5t)$ V y la energía es $\tfrac{1}{2}(0.1)(10te^{-5t})^2 = 5t^2e^{-10t}$ J.
   La tensión cambia de signo en $t = 0.2\,\text{s}$, que es justo cuando la corriente pasa por su máximo.
+
+??? example "Código del ejemplo 6.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_6_8.py"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_6_8.m"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_8.m"
+        ```
+
 - Ejemplo 6.9 (p. 229): con $v = 30t^2$ V en 5 H desde corriente nula, $i = \tfrac{1}{5}\int_0^t 30\tau^2\,d\tau = 2t^3$ A, y a los 5 s la energía es $\tfrac{1}{2} \cdot 5 \cdot 250^2 = 156.25\,\text{kJ}$; integrar la potencia $p = vi = 60t^5$ entre 0 y 5 s da lo mismo.
+
+??? example "Código del ejemplo 6.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_6_9.py"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_6_9.m"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_9.m"
+        ```
 
 !!! warning "Errata del libro"
     El enunciado del ejemplo 6.9, p. 229, dice «Suponga $i(v) > 0$»; debe decir $i(0) = 0$, porque la solución suma una corriente inicial nula.
@@ -560,6 +738,26 @@ $$
 *Verificación.*
 Balance de potencia: la fuente entrega $12 \cdot 2 = 24\,\text{W}$ y los resistores disipan $1 \cdot 2^2 + 5 \cdot 2^2 = 4 + 20 = 24\,\text{W}$; el capacitor y el inductor, en cd, no toman potencia.
 Un análisis `.op` en ngspice del circuito original (sin abrir ni cortocircuitar nada a mano) da el mismo punto de operación, 10 V en el nodo y 2 A en el inductor: el simulador aplica por sí solo los equivalentes de cd.
+
+??? example "Código del ejemplo 6.10"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_10.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_6_10.py"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_6_10.m"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_10.m"
+        ```
 
 ### Ejemplo: la bobina de un contactor en un sistema de 110 V cd
 
@@ -693,6 +891,26 @@ En el ejemplo 6.11 del libro (p. 232), los inductores de 10, 12 y 20 H en serie 
 
 ![Figura 6.31 del ejemplo 6.11: desde los dos terminales de la izquierda, por donde se mira Leq, un inductor de 4 H en el conductor superior y uno de 8 H en el inferior llegan a un inductor vertical de 7 H; a su derecha, un inductor de 20 H arriba, uno de 12 H vertical y uno de 10 H abajo forman una rama en serie en paralelo con el de 7 H.](img/cap06/fig-6-31.png)
 
+??? example "Código del ejemplo 6.11"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_11.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_6_11.py"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_6_11.m"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_11.m"
+        ```
+
 ### Ejemplo 6.12 del libro: inductores con corrientes iniciales
 
 Un inductor de 2 H alimenta el paralelo de 4 H y 12 H; la corriente total es $i(t) = 4(2 - e^{-10t})$ mA y la del inductor de 12 H arranca en $i_2(0) = -1\,\text{mA}$ (p. 233).
@@ -732,6 +950,26 @@ Los cambios desde $t = 0$ son 3 mA en la rama de 4 H y 1 mA en la de 12 H, en pr
 La energía almacenada en los tres inductores pasa de $\tfrac{1}{2}(2)(4^2) + \tfrac{1}{2}(4)(5^2) + \tfrac{1}{2}(12)(1^2) = 72\,\mu\text{J}$ en $t = 0$ a $\tfrac{1}{2}(2)(8^2) + \tfrac{1}{2}(4)(8^2) + 0 = 192\,\mu\text{J}$ cuando $t \to \infty$ (mA² por H da µJ).
 La energía que entra por los terminales es $\int_0^\infty v\,i\,dt = \int_0^\infty 200e^{-10t} \cdot 4(2 - e^{-10t})\,dt = 160 - 40 = 120\,\mu\text{J}$, exactamente la diferencia.
 Los inductores ideales no pierden nada.
+
+??? example "Código del ejemplo 6.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_6_12.py"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_6_12.m"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_12.m"
+        ```
 
 !!! warning "Errata del libro"
     Problema de práctica 6.12, p. 233, la respuesta c) dice $v_1 = -36e^{-2t}$, $v_2 = -7.2e^{-2t}$ y $v = -28.8e^{-2t}$ V; debe decir $v_1 = -7.2e^{-2t}$, $v_2 = -28.8e^{-2t}$ y $v = -36e^{-2t}$ V, porque en la figura 6.34 $v_1$ es la tensión del paralelo de 3 H y 6 H y $v_2$ la del inductor de 8 H: los valores están bien, pero permutados.
@@ -796,6 +1034,26 @@ Con varias entradas, cada una con su resistor, se obtiene un **integrador sumado
 En el ejemplo 6.13 del libro (p. 235), con $v_1 = 10\cos 2t$ mV por 3 MΩ, $v_2 = 0.5t$ mV por 100 kΩ y 2 µF, los factores son $1/(R_1C) = 1/6\,\text{s}^{-1}$ y $1/(R_2C) = 5\,\text{s}^{-1}$, y la salida es $v_o = -0.833\,\text{sen}\,2t - 1.25t^2$ mV.
 
 ![Figura 6.36 del ejemplo 6.13: la entrada v1 pasa por un resistor de 3 MΩ y la entrada v2 por uno de 100 kΩ; los dos se unen en la entrada inversora del amplificador operacional, y un capacitor de 2 µF va de esa entrada a la salida vo; la entrada no inversora está a tierra.](img/cap06/fig-6-36.png)
+
+??? example "Código del ejemplo 6.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_6_13.py"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_6_13.m"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_13.m"
+        ```
 
 !!! warning "El integrador real se va a saturación"
     Cualquier tensión continua en la entrada, aunque sea la tensión de desplazamiento de unos milivoltios del propio amplificador, se integra sin límite y la salida termina en la saturación.
@@ -878,6 +1136,26 @@ La entrada es la onda triangular de la figura 6.38b), que se repite cada 4 ms, y
 
 ![Figura 6.39 del ejemplo 6.14: tensión de salida vo en V en función de t en ms, cuadrada: −2 V entre 0 y 2 ms, 2 V entre 2 y 4 ms, −2 V entre 4 y 6 ms y 2 V entre 6 y 8 ms.](img/cap06/fig-6-39.png)
 
+??? example "Código del ejemplo 6.14"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_14.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_6_14.py"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_6_14.m"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_14.m"
+        ```
+
 !!! warning "Errata del libro"
     La figura 6.38b), p. 236, rotula el eje vertical $v_o$ (V); debe decir $v_i$ (V), porque es la forma de onda de la entrada del ejemplo 6.14, y la salida es la de la figura 6.39.
 
@@ -950,6 +1228,26 @@ La del primero se carga a 1 V con el $+$ hacia la salida ($v_o'(0) = 1$) y la de
 En $t = 0$ las baterías se desconectan y la integración arranca.
 
 ![Figura 6.40: a) integrador sumador con entradas −10 sen(4t), vo y dvo/dt por resistores de 1 MΩ, 1 MΩ y 0.5 MΩ, capacitor de 1 µF y batería de 1 V con interruptor para la condición inicial; salida dvo/dt; b) integrador de 1 MΩ y 1 µF con batería de 4 V que da −vo, seguido de un inversor de 1 MΩ y 1 MΩ que da vo; c) los dos circuitos conectados, con la salida vo y dvo/dt realimentadas a la entrada del primero.](img/cap06/fig-6-40.png)
+
+??? example "Código del ejemplo 6.15"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_15.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_6_15.py"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_6_15.m"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_15.m"
+        ```
 
 !!! warning "Errata del libro"
     Figura 6.40c), p. 239, dice «10 sen (4t)» con el $+$ arriba; debe decir $-10\,\text{sen}\,4t$, como en la figura 6.40a), porque con $+10\,\text{sen}\,4t$ el circuito resolvería la ecuación con el término forzante cambiado de signo.

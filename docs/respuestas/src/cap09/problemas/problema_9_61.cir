@@ -1,0 +1,16 @@
+Problema 9.61 - cuatro impedancias en paralelo
+* Se simula a omega = 1 rad/s: jX ohm es un inductor de X H y -jX ohm un capacitor de 1/X F.
+* Fuente de prueba de 1 A en el terminal t: el fasor v(t) en volts es la impedancia en ohms.
+* El marco exterior es t y el centro, la referencia.
+Iprueba 0 t DC 0 AC 1
+R1 t m1 1
+C1 m1 0 1
+R2 t m2 1
+L2 m2 0 3
+R3 t m3 1
+L3 m3 0 2
+L4 t 0 5
+* respuesta: Zeq = v(t)
+* omega = 1 rad/s: f = omega/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

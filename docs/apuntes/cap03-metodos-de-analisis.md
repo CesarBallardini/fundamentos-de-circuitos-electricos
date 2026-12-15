@@ -127,6 +127,26 @@ Ese ejemplo (pp. 86–87) da $v_1 = 4.8\,\text{V}$, $v_2 = 2.4\,\text{V}$ y $v_3
 
 ![Circuito del ejemplo 3.2: fuente de 3 A que inyecta en el nodo 1; resistor de 2 Ω del nodo 1 al nodo 2, recorrido por ix hacia el nodo 2; resistor de 8 Ω del nodo 2 al nodo 3 y de 4 Ω del nodo 1 al nodo 3 por arriba; resistor de 4 Ω del nodo 2 a tierra; fuente de corriente controlada 2ix que saca corriente del nodo 3 hacia tierra.](img/cap03/fig-3-05a.png)
 
+??? example "Código del ejemplo 3.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_3_2.py"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_3_2.m"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_2.m"
+        ```
+
 ### Cómo resolver el sistema
 
 Con dos incógnitas, la eliminación es lo más rápido.
@@ -180,6 +200,26 @@ Los resistores absorben $13.33^2/2 + 6.667^2/4 + 20^2/6 = 88.89 + 11.11 + 66.67 
 La fuente de 10 A eleva su corriente de 0 a 20 V y entrega $200\,\text{W}$.
 La fuente de 5 A lleva corriente del nodo 2 (20 V) al nodo 1 (13.33 V), es decir, de mayor a menor potencial: absorbe $5 \cdot 6.667 = 33.33\,\text{W}$.
 Entregado neto: $200 - 33.33 = 166.67\,\text{W}$, igual a lo absorbido.
+
+??? example "Código del ejemplo 3.1"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_1.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_3_1.py"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_3_1.m"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_1.m"
+        ```
 
 *Libro: sección 3.2, ecuaciones (3.1)–(3.9), figuras 3.1–3.6, ejemplos 3.1–3.2, pp. 82–88.*
 
@@ -242,6 +282,26 @@ Propiedades que conviene fijar:
 
 ![Circuito del ejemplo 3.3: fuente de 2 A que inyecta en el nodo v1 y fuente de 7 A que saca corriente del nodo v2 hacia tierra; resistores de 2 Ω de v1 a tierra y de 4 Ω de v2 a tierra; fuente de 2 V entre v1 y v2 con el terminal + en v2, y un resistor de 10 Ω en paralelo con ella por arriba.](img/cap03/fig-3-09.png)
 
+??? example "Código del ejemplo 3.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_3_3.py"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_3_3.m"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_3.m"
+        ```
+
 !!! warning "Errata del libro"
     (3.3.2), p. 90, dice $-v_1 - 2 + v_2 = 7$; debe decir $-v_1 - 2 + v_2 = 0$, porque ese lazo sólo contiene la fuente de 2 V y las dos tensiones de nodo, y la suma de tensiones en un lazo es cero.
 
@@ -290,6 +350,26 @@ Entonces $v_2 = v_1 - 20 = 6.667\,\text{V}$, $v_x = v_1 - v_4 = 73.33\,\text{V}$
 La LTK en el lazo que recorre el resistor de 3 Ω, la fuente controlada, el resistor de 6 Ω y la fuente de 20 V (la ecuación 3.4.5 del libro, que no se usó) da $-2v_1 - v_2 + v_3 + 2v_4 = 20$: se cumple.
 Balance de potencia, resolviendo además las corrientes de las fuentes de tensión: la fuente de 20 V entrega $755.6\,\text{W}$, la controlada $15\,644\,\text{W}$ y la de 10 A $66.7\,\text{W}$; los cinco resistores absorben $16\,467\,\text{W}$.
 Las potencias son grandes porque la fuente controlada tiene ganancia 3 sobre una tensión de 73 V.
+
+??? example "Código del ejemplo 3.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_3_4.py"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_3_4.m"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_4.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 3.4, p. 92, dice $v_2 = v_1$ «con base en la ecuación (3.4.3)»; debe decir $v_2 = v_1 - 20$, porque (3.4.3) es $v_1 - v_2 = 20$, la tensión de la fuente de 20 V.
@@ -366,6 +446,26 @@ En el ejemplo 3.5 del libro (pp. 95–96), con dos lazos y dos fuentes, sale $i_
 
 ![Circuito del ejemplo 3.5: fuente de 15 V a la izquierda con el terminal + arriba; resistor de 5 Ω arriba a la izquierda, con la corriente I1; rama central con un resistor de 10 Ω y, debajo, una fuente de 10 V con el terminal + arriba, recorrida por I3 hacia abajo; resistor de 6 Ω arriba a la derecha, con I2, y de 4 Ω en la rama derecha; corrientes de lazo i1 e i2 en sentido horario.](img/cap03/fig-3-18.png)
 
+??? example "Código del ejemplo 3.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_3_5.py"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_3_5.m"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_5.m"
+        ```
+
 !!! warning "Error típico"
     Escribir $R\,(i_j - i_k)$ en la ecuación del lazo $k$.
     En el lazo que se está recorriendo, su propia corriente va siempre primero: $R\,(i_k - i_j)$.
@@ -423,6 +523,26 @@ Por el resistor de 12 Ω bajan $9/12 = 0.75\,\text{A} = i_1 - i_3$, y por el de 
 Balance: la fuente de 24 V entrega $24 \cdot 2.25 = 54\,\text{W}$; la controlada absorbe $6 \cdot 1.5 = 9\,\text{W}$ y los resistores $45\,\text{W}$.
 Para este circuito el análisis nodal resultó más corto: una ecuación contra tres.
 
+??? example "Código del ejemplo 3.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_3_6.py"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_3_6.m"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_6.m"
+        ```
+
 *Libro: sección 3.4, ecuaciones (3.13)–(3.16), figuras 3.15–3.21, ejemplos 3.5–3.6, pp. 93–98.*
 
 ## 3.5 Análisis de lazo con fuentes de corriente
@@ -468,6 +588,26 @@ Cuando un mismo lazo tiene dos fuentes de corriente compartidas, una con cada ve
 Ahí la fuente de 5 A separa los lazos 1 y 2 ($i_2 = i_1 + 5$) y la controlada $3I_o$ separa los lazos 2 y 3 ($i_2 = i_3 - 3i_4$, con $I_o = -i_4$); con la LTK del superlazo grande y la del lazo 4 resulta $i_1 = -7.5\,\text{A}$, $i_2 = -2.5\,\text{A}$, $i_3 = 3.929\,\text{A}$ e $i_4 = 2.143\,\text{A}$.
 
 ![Circuito del ejemplo 3.7: cuatro lazos; fuente de 5 A en la rama horizontal entre los lazos 1 y 2, apuntando a la derecha desde el nodo P; fuente controlada 3Io, que apunta hacia abajo, entre los lazos 2 y 3 hasta el nodo Q; resistores de 2 Ω arriba, 6 Ω a la izquierda, 4 Ω, 8 Ω y 2 Ω, y fuente de 10 V a la derecha con el terminal + arriba y la corriente Io hacia arriba; una línea de trazos marca el superlazo de los lazos 1, 2 y 3.](img/cap03/fig-3-24.png)
+
+??? example "Código del ejemplo 3.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_3_7.py"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_3_7.m"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_7.m"
+        ```
 
 La dualidad con la sección 3.3 es completa:
 
@@ -629,6 +769,26 @@ $$
 
 y, resolviendo (cálculo propio; el libro deja el sistema planteado), $v_1 = 13.90\,\text{V}$, $v_2 = 5.845\,\text{V}$, $v_3 = 3.348\,\text{V}$ y $v_4 = 7.547\,\text{V}$.
 
+??? example "Código del ejemplo 3.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_3_8.py"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_3_8.m"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_8.m"
+        ```
+
 ![Circuito del ejemplo 3.9: cinco lazos con corrientes horarias i1 a i5; lazo 1 arriba, con un resistor de 5 Ω; fila media con un resistor de 2 Ω, una fuente de 4 V con el terminal + a la izquierda y otro resistor de 2 Ω; rama izquierda con 2 Ω y una fuente de 10 V con el + arriba; resistor de 4 Ω vertical entre los lazos 2 y 3; rama derecha con 3 Ω y una fuente de 12 V con el + arriba; abajo, los lazos 4 y 5 con resistores de 1 Ω, 1 Ω, 4 Ω y 3 Ω y una fuente de 6 V con el + arriba.](img/cap03/fig-3-29.png)
 
 En el ejemplo 3.9, en ohms y volts,
@@ -647,6 +807,26 @@ $$
 $$
 
 de donde (cálculo propio) $i_1 = 0.3829\,\text{A}$, $i_2 = 0.2110\,\text{A}$, $i_3 = -0.4878\,\text{A}$, $i_4 = -0.7184\,\text{A}$ e $i_5 = -1.986\,\text{A}$.
+
+??? example "Código del ejemplo 3.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_3_9.py"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_3_9.m"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_9.m"
+        ```
 
 !!! warning "Errata del libro"
     (3.24), p. 101, dice que el circuito de la figura 3.26b tiene «dos nodos no de referencia» y habla de «ecuaciones de nodo»; debe decir dos lazos y ecuaciones de lazo, porque (3.24) es la LTK de los dos lazos de la figura 3.17, escrita con las corrientes de lazo.
@@ -878,8 +1058,48 @@ El ejemplo 3.10 del libro (pp. 105–106) calcula con PSpice las tensiones de un
 
 ![Circuito del ejemplo 3.10: fuente de 120 V del nodo 0 al nodo 1, con el terminal + en 1; resistor de 20 Ω de 1 a 2; resistor de 30 Ω de 2 a 0; resistor de 10 Ω de 2 a 3; resistor de 40 Ω de 3 a 0 y fuente de 3 A que inyecta en el nodo 3.](img/cap03/fig-3-31.png)
 
+??? example "Código del ejemplo 3.10"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_10.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_3_10.py"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_3_10.m"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_10.m"
+        ```
+
 ![Circuito del ejemplo 3.11: fuente de 24 V a la izquierda con el + arriba; resistor de 4 Ω hasta un nodo con un resistor de 2 Ω a tierra (corriente i1); de ahí, un resistor de 2 Ω y la fuente controlada 3vo, con el + a la derecha, hasta otro nodo con un resistor de 8 Ω a tierra (corriente i2); un resistor de 1 Ω une por arriba los dos nodos; a la derecha, un resistor de 4 Ω a tierra con la corriente i3 y la tensión vo.](img/cap03/fig-3-34.png)
 Los dos, con sus problemas de práctica, están resueltos en ngspice, Python y Octave en la página de [ejercicios resueltos del capítulo](../exercises/sadiku-cap03.md), donde además el netlist se puede editar y simular en el navegador.
+
+??? example "Código del ejemplo 3.11"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_11.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_3_11.py"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_3_11.m"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_11.m"
+        ```
 
 !!! warning "Errata del libro"
     Problema de práctica 3.10, p. 106, dice $V_1 = 240\,\text{V}$; debe decir $V_1 = -40\,\text{V}$, porque la fuente de 2 A saca su corriente del nodo 1 por los resistores de 30 Ω y 60 Ω a tierra: $V_1/30 + V_1/60 = -2$.
@@ -963,9 +1183,49 @@ En el ejemplo 3.12 del libro (p. 110) el emisor está en la referencia, así que
 
 ![Circuito del ejemplo 3.12: lazo de entrada con una fuente de 4 V (terminal + arriba) y un resistor de 20 kΩ hasta la base, con IB entrando y VBE entre base y emisor; lazo de salida con un resistor de 100 Ω del colector a una fuente de 6 V (terminal + arriba), con IC hacia el colector y la salida vo entre colector y emisor; el emisor está en la referencia.](img/cap03/fig-3-41.png)
 
+??? example "Código del ejemplo 3.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_3_12.py"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_3_12.m"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_12.m"
+        ```
+
 En el ejemplo 3.13 (pp. 111–112) la base está alimentada por un divisor y el libro resuelve por análisis de lazo, por nodal con el modelo y por simulación; los tres dan $v_o = 14.575\,\text{V}$.
 
 ![Circuito del ejemplo 3.13: fuente de 2 V (terminal + arriba) con un resistor de 100 kΩ hasta la base y uno de 200 kΩ de la base a la referencia; resistor de 1 kΩ del colector a una fuente de 16 V (terminal + arriba); emisor a la referencia y salida vo entre colector y emisor.](img/cap03/fig-3-43.png)
+
+??? example "Código del ejemplo 3.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_3_13.py"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_3_13.m"
+        --8<-- "docs/apuntes/src/cap03/ejemplo_3_13.m"
+        ```
 
 ### Ejemplo: amplificador con resistor de emisor, por los dos métodos
 

@@ -1,0 +1,22 @@
+Problema 4.10 - superposicion: tension con una fuente dependiente en el lazo
+* E1: v(x) - v(a) = 3 Vab, con b = 0.
+* Copia _t: todas las fuentes encendidas.
+V1_t p_t 0 DC 4
+R1_t p_t x_t 10
+E1_t x_t a_t a_t 0 3
+I1_t 0 a_t DC 2
+* Copia _1: solo la fuente de 4 V.
+V1_1 p_1 0 DC 4
+R1_1 p_1 x_1 10
+E1_1 x_1 a_1 a_1 0 3
+I1_1 0 a_1 DC 0
+* Copia _2: solo la fuente de 2 A.
+V1_2 p_2 0 DC 0
+R1_2 p_2 x_2 10
+E1_2 x_2 a_2 a_2 0 3
+I1_2 0 a_2 DC 2
+* respuesta: Vab = v(a_t)
+* respuesta: Vab por 4 V = v(a_1)
+* respuesta: Vab por 2 A = v(a_2)
+.op
+.end

@@ -1,0 +1,22 @@
+Problema 4.66 - maxima potencia en un resistor en paralelo con una rama
+* R va de m a n (sin R en las copias).
+* Copia _o: terminales abiertos (VTh = v(m) - v(n)).
+V1_o p_o 0 DC 20
+R1_o p_o m_o 3
+R2_o m_o x_o 2
+V2_o n_o x_o DC 10
+R3_o n_o 0 5
+I1_o n_o 0 DC 6
+* Copia _p: 1 A inyectado en m (RTh = lo que sube v(m) - v(n)).
+V1_p p_p 0 DC 20
+R1_p p_p m_p 3
+R2_p m_p x_p 2
+V2_p n_p x_p DC 10
+R3_p n_p 0 5
+I1_p n_p 0 DC 6
+I2_p n_p m_p DC 1
+* respuesta: VTh = (v(m_o)-v(n_o))
+* respuesta: R = (v(m_p)-v(n_p))-(v(m_o)-v(n_o))
+* respuesta: p máx = (v(m_o)-v(n_o))*(v(m_o)-v(n_o))/(4*((v(m_p)-v(n_p))-(v(m_o)-v(n_o))))
+.op
+.end

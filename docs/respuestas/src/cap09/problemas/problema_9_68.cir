@@ -1,0 +1,13 @@
+Problema 9.68 - admitancia de tres ramas en paralelo
+* Se simula a omega = 1 rad/s: jX ohm es un inductor de X H y -jX ohm un capacitor de 1/X F.
+* Fuente de prueba de 1 A en el terminal t: el fasor v(t) en volts es la impedancia en ohms. Su inversa es la admitancia.
+Iprueba 0 t DC 0 AC 1
+R1 t a 5
+C1 a 0 0.5
+R2 t b 3
+L1 b 0 1
+C2 t 0 0.25
+* respuesta: Yeq = 1/v(t)
+* omega = 1 rad/s: f = omega/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

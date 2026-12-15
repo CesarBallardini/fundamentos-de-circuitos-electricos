@@ -1,0 +1,47 @@
+function problema_17_37()
+  % Problema 17.37 (Alexander y Sadiku, 3.ª ed., sección 17.4): corriente de 3 y −1 A en 1 Ω ∥ (2 Ω + 3 H).
+  % vo/is = s/(1 + s); w0 = pi.
+  T = 2;   % período [s]
+  w0 = 2 * pi / T;   % frecuencia fundamental [rad/s]
+  a0 = 1;   % valor medio (cd)
+  an = @(n) 0 * n;   % coeficientes de cos nω0t
+  bn = @(n) 8 ./ (n * pi) .* mod(n, 2);   % coeficientes de sen nω0t
+  c0 = a0;
+  cn = @(n) (an(n) - 1j * bn(n)) / 2;   % coeficientes complejos
+  h = @(s) s ./ (1 + s);   % vo/is: 1 Ω en paralelo con 2 Ω + 3 H; vo sobre la bobina
+  salida = @(n) h(1j * n * w0) .* cn(n);   % coeficientes de la salida
+  cd_salida = 0;
+  if c0 ~= 0
+    cd_salida = real(c0 * h(0));   % cd de la salida, H(0) c0
+  end
+  printf('is(t) = %s A\n', '$1 + \dfrac{8}{\pi}\displaystyle\sum_{n\ \text{impar}}\dfrac{\text{sen}\,n\pi t}{n}$');
+  printf('vo(t) = %s V\n', '$\displaystyle\sum_{n\ \text{impar}}\dfrac{8}{\sqrt{1 + n^2\pi^2}}\cos(n\pi t - \tan^{-1}n\pi)$');
+  printf('Vo1, Vo3, Vo5 = %s V\n', texto(limpio(2 * salida([1 3 5]))));
+end
+
+function x = limpio(x)
+  % Pone en cero los restos de redondeo (menos de 1e-12 de la escala) y quita el signo de los ceros.
+  escala = max([1, abs(x(:)).']);
+  re = real(x);
+  im = imag(x);
+  re(abs(re) < 1e-12 * escala) = 0;
+  im(abs(im) < 1e-12 * escala) = 0;
+  if all(im == 0)
+    x = re + 0;
+  else
+    x = complex(re + 0, im + 0);
+  end
+end
+
+function s = texto(x)
+  % Números con 6 cifras separados por comas; un complejo se escribe a+bj.
+  partes = cell(1, numel(x));
+  for k = 1:numel(x)
+    if imag(x(k)) == 0
+      partes{k} = sprintf('%.6g', real(x(k)));
+    else
+      partes{k} = sprintf('%.6g%+.6gj', real(x(k)), imag(x(k)));
+    end
+  end
+  s = strjoin(partes, ', ');
+end

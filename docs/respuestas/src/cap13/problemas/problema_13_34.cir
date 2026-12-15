@@ -1,0 +1,13 @@
+Problema 13.34 - impedancia de entrada con una rama comun
+* A w = 1 rad/s: j12 -> 12 H, j10 -> 10 H, -j2 -> 0.5 F, j4 -> 4 H; K = 6/sqrt(120).
+Vt i 0 DC 0 AC 1
+R1 i p 1
+L1 p m 12
+L2 q m 10
+K12 L1 L2 0.5477225575051661
+C1 m 0 0.5
+R8 q r 8
+L4 r 0 4
+* respuesta: Z = -1/i(vt)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

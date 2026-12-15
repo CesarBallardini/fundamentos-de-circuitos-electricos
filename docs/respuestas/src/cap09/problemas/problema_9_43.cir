@@ -1,0 +1,12 @@
+Problema 9.43 - 60 V con 50 ohm, j80 ohm, 100 ohm y -j40 ohm
+* Se simula a omega = 1 rad/s: j80 ohm es un inductor de 80 H y -j40 ohm un capacitor de 1/40 F.
+* Io sale por el + de la fuente: Io = -i(vs).
+Vs a 0 DC 0 AC 60
+R1 a b 50
+L1 b 0 80
+R2 b c 100
+C1 c 0 0.025
+* respuesta: Io = -i(vs)
+* omega = 1 rad/s: f = omega/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

@@ -1,0 +1,14 @@
+Problema 3.43 - dos fuentes en serie y una estrella (figura 3.89)
+* Nodos: tl, tr (arriba), m (punto medio de las fuentes), c (centro de la estrella), br (abajo a la derecha).
+Va tl m DC 80
+Vb m 0 DC 80
+Ra tl tr 20
+Rb m c 20
+Rc c tr 30
+Rd c br 30
+Re tr br 30
+Rf 0 br 20
+* respuesta: vab = v(tr)-v(br)
+* respuesta: io = (v(tr)-v(br))/30
+.op
+.end

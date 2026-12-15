@@ -1,0 +1,29 @@
+Problema 8.2 - 80 V y 25 kohm hasta b; 60 kohm con una llave que se cierra; 20 kohm, 1 uF y 2 mH
+* La llave se cierra en 1 ns: el punto de operacion es el regimen con la llave abierta.
+* iR va de la fuente a b por el 25 kohm; Vml y Vmc miden iL e iC, las dos hacia abajo.
+V1 s 0 80
+R25 s b 25k
+R60 b k 60k
+Sw k 0 ctl 0 llave
+Vctl ctl 0 PWL(0 0 1n 1)
+R20 b c 20k
+Vmc c c2 0
+C1 c2 0 1u
+Vml c l2 0
+L1 l2 0 2m
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 20u 2.5 0 20u
+.meas tran ir0 find par('(v(s)-v(b))/25000') at=100n
+.meas tran irinf find par('(v(s)-v(b))/25000') at=2.49
+.meas tran il0 find i(Vml) at=100n
+.meas tran ilinf find i(Vml) at=2.49
+.meas tran ic0 find i(Vmc) at=100n
+.meas tran icinf find i(Vmc) at=2.49
+* respuesta: iR(0+) = ir0
+* respuesta: iR(∞) = irinf
+* respuesta: iL(0+) = il0
+* respuesta: iL(∞) = ilinf
+* respuesta: iC(0+) = ic0
+* respuesta: iC(∞) = icinf
+.end

@@ -1,0 +1,15 @@
+Problema 5.59 - no inversor seguido de un inversor
+* Figura 5.86, con R = 10 kohm: un no inversor de vs (R a tierra, 2R de realimentacion, ganancia 3) seguido de
+* un inversor (R de entrada, 4R de realimentacion, ganancia -4). Se toma vs = 1 V.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 p 0 DC 1.0
+R1 n1 0 1e4
+R2 n1 o1 2e4
+E1 o1 0 p n1 1e6
+R3 o1 n2 1e4
+R4 n2 o 4e4
+E2 o 0 0 n2 1e6
+* respuesta: vo/vs = v(o)/v(p)
+.op
+.end

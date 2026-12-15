@@ -1,0 +1,13 @@
+Problema 6.14 - capacitancia equivalente de dos ramas serie en paralelo
+* Una rampa de 1 V/ps entre el terminal y la referencia: la corriente que entra, en amperes, es Ceq
+* en picofarads (i = Ceq dv/dt).
+V1 t1 0 PWL(0 0 1p 1)
+C1 t1 m 20p
+C2 m 0 60p
+C3 t1 n 30p
+C4 n 0 70p
+.tran 10f 1p uic
+.meas tran i1 find par('-i(v1)') at=0.5p
+.meas tran c1 param='i1*1e-12'
+* respuesta: Ceq = c1
+.end

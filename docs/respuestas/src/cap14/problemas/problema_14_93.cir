@@ -1,0 +1,10 @@
+Problema 14.93 - puente desfasador: R arriba y C abajo en una rama, C arriba y R abajo en la otra
+* R y C cualesquiera: se toman 1 kohm y 1 uF, a 1 kHz. Vo = v(x) - v(y).
+V1 in 0 dc 0 ac 1
+R1 in x 1k
+C1 x 0 1u
+C2 in y 1u
+R2 y 0 1k
+* respuesta: |H| = mag(v(x)-v(y))
+.ac lin 1 1k 1k
+.end

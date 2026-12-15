@@ -1,0 +1,12 @@
+Problema 3.92 - polarizacion por realimentacion de colector (figura 3.128)
+* Modelo de continua: Vbe (0.7 V) de base a emisor y Fc = beta IB de colector a emisor.
+Va t 0 DC 12
+Ra t c 5k
+Rb c b 10k
+Vbe b e DC 0.7
+Fc c e Vbe 100
+Rc e 0 4k
+* respuesta: IB = i(vbe)
+* respuesta: VC = v(c)
+.op
+.end

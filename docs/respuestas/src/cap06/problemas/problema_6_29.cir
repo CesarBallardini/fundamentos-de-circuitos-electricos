@@ -1,0 +1,22 @@
+Problema 6.29 - redes de capacitores iguales (figura 6.61), con C = 1 F
+* Una rampa de 1 V/s entre el terminal y la referencia: la corriente que entra, en amperes, es Ceq
+* en farads (i = Ceq dv/dt).
+Va ta 0 PWL(0 0 1 1)
+Ca1 ta xa 1
+Ca2 ta 0 1
+Ca3 0 xa 1
+Ca4 xa ya 1
+Ca5 ya 0 1
+Vb tb 0 PWL(0 0 1 1)
+Cb1 tb wb 1
+Cb2 tb wb 1
+Cb3 wb 0 1
+Cb4 wb 0 1
+.tran 10m 1 uic
+.meas tran ia find par('-i(va)') at=0.5
+.meas tran ca param='ia*1'
+.meas tran ib find par('-i(vb)') at=0.5
+.meas tran cb param='ib*1'
+* respuesta: a) Ceq/C = ca
+* respuesta: b) Ceq/C = cb
+.end

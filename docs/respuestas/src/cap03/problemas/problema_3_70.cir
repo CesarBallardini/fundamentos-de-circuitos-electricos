@@ -1,0 +1,14 @@
+Problema 3.70 - nodal por inspeccion con conductancias (figura 3.114)
+* Las conductancias pasan a resistencias 1/G; Vm (0 V) mide ix, la corriente del de 2 S.
+Ia 0 v1 DC 4
+Ra v1 0 1
+Vm v1 z DC 0
+Rb z 0 0.5
+* F1 = 4 ix, de V2 a V1
+F1 v2 v1 Vm 4
+Rc v2 0 0.2
+Ib v2 0 DC 2
+* respuesta: V1 = v(v1)
+* respuesta: V2 = v(v2)
+.op
+.end

@@ -1,0 +1,23 @@
+Problema 19.79 - parametros z de una escalera a 2 rad/s
+* Nodos: 1 y 2 bornes +; 3 nodo de la bobina; 4 entre los 2 ohm y el capacitor.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros z, ensayo 1): puerto 1 1 A, puerto 2 abierto.
+R1a n1a n3a 1
+L1a n3a 0 2
+R2a n3a n4a 2
+C1a n4a n2a 0.25
+R3a n2a 0 4
+Ip1a 0 n1a AC 1
+* Copia b (parametros z, ensayo 2): puerto 1 abierto, puerto 2 1 A.
+R1b n1b n3b 1
+L1b n3b 0 2
+R2b n3b n4b 2
+C1b n4b n2b 0.25
+R3b n2b 0 4
+Ip2b 0 n2b AC 1
+* respuesta: z11 = v(n1a)
+* respuesta: z12 = v(n1b)
+* respuesta: z21 = v(n2a)
+* respuesta: z22 = v(n2b)
+.ac lin 1 0.3183098861837907 0.3183098861837907
+.end

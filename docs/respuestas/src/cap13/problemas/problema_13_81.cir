@@ -1,0 +1,21 @@
+Problema 13.81 - bobinas acopladas a 100 Hz
+* K = 2/sqrt(8*4) entre 8 H y 4 H, K = 1/sqrt(8*2) entre 8 H y 2 H; sin mutua entre 4 H y 2 H.
+* Primer nodo de cada L = su punto. El secundario se refiere a tierra; la fuente de 0 V mide I3.
+Vs s 0 DC 0 AC 120
+R70 s p 70
+C1 p q 50u
+L8 q 0 8
+L4 m r 4
+L2 m 0 2
+K84 L8 L4 0.35355339059327373
+K82 L8 L2 0.25
+R100 r t 100
+L3 t u 3
+R200 m u 200
+Vi3 u u1 DC 0
+C2 u1 0 60u
+* respuesta: I1 = (v(s)-v(p))/70
+* respuesta: I2 = (v(r)-v(t))/100
+* respuesta: I3 = i(vi3)
+.ac lin 1 100 100
+.end

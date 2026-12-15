@@ -1,0 +1,18 @@
+Problema 19.45 - parametros de transmision de una L
+* Analisis de ca a w = 1 rad/s: -j2 ohm es 0.5 F.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros T, ensayo 1): puerto 1 1 V, puerto 2 abierto.
+C1Za n1a n2a 0.5
+R2Za n2a 0 4
+Vp1a n1a 0 AC 1
+* Copia b (parametros T, ensayo 2): puerto 1 1 V, puerto 2 en corto.
+C1Zb n1b n2b 0.5
+R2Zb n2b 0 4
+Vp1b n1b 0 AC 1
+Vp2b n2b 0 AC 0
+* respuesta: A = 1/v(n2a)
+* respuesta: B = 1/i(vp2b)
+* respuesta: C = (-i(vp1a))/v(n2a)
+* respuesta: D = (-i(vp1b))/i(vp2b)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

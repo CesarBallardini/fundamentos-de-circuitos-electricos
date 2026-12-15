@@ -1,0 +1,15 @@
+Problema 16.7 - una fuente de tension y una de corriente, escalones
+* Las fuentes de cd con uic (todo descargado en t = 0) son los escalones 2u(t) V y u(t) A.
+V1 1 0 2
+R1 1 a 1
+L1 a 0 1 IC=0
+R2 a o 1
+C1 o 0 0.5 IC=0
+I1 0 o 1
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 2 0 1m uic
+.meas tran vo1 find v(o) at=0.5
+.meas tran vo2 find v(o) at=2
+* respuesta: vo(0.5 s) = vo1
+* respuesta: vo(2 s) = vo2
+.end

@@ -1,0 +1,14 @@
+Problema 11.66 - inversor con carga 6 - j2 kohm (fasores eficaces)
+* A w = 1 rad/s: j3 kohm es 3 kH, j4 kohm es 4 kH y -j2 kohm es 1/2000 F.
+* El amplificador ideal es E1 con ganancia 1e9 (entrada + a tierra).
+V1 a 0 AC 4 45
+R1 a p 4k
+L1 p n 3k
+R2 n q 2k
+L2 q o 4k
+E1 o 0 0 n 1e9
+R3 o m 6k
+C1 m 0 {1/2000}
+* respuesta: P 6 kΩ = mag(v(o)-v(m))^2/6e3
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

@@ -1,0 +1,11 @@
+Problema 9.31 - RLC serie: 10 cos 2t V, 80 ohm, 240 mH y 5 mF
+* La corriente sale por el + de la fuente: I = -i(vs); Z = Vs/I.
+Vs a 0 DC 0 AC 10
+R1 a b 80
+L1 b c 240m
+C1 c 0 5m
+* respuesta: Z = v(a)/(-i(vs))
+* respuesta: I = -i(vs)
+* omega = 2 rad/s: f = omega/(2 pi) = 0.3183098862 Hz
+.ac lin 1 0.3183098861837907 0.3183098861837907
+.end

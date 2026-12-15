@@ -1,0 +1,19 @@
+Problema 4.37 - Norton con una fuente entre dos nodos
+* p: + de la fuente de 120 V; a: terminal (b = 0).
+* Copia _o: terminales abiertos (VTh = v(a)).
+V1_o p_o 0 DC 120
+R1_o p_o m_o 20
+R2_o m_o a_o 40
+I1_o a_o m_o DC 2
+R3_o a_o 0 12
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v(a)).
+V1_p p_p 0 DC 120
+R1_p p_p m_p 20
+R2_p m_p a_p 40
+I1_p a_p m_p DC 2
+R3_p a_p 0 12
+I2_p 0 a_p DC 1
+* respuesta: IN = v(a_o)/(v(a_p)-v(a_o))
+* respuesta: RN = v(a_p)-v(a_o)
+.op
+.end

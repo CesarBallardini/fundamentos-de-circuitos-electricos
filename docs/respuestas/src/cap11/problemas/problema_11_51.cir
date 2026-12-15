@@ -1,0 +1,17 @@
+Problema 11.51 - potencias que entrega la fuente de 16 V a 45 grados
+* A w = 1 rad/s: -j5 ohm es un capacitor de 0.2 F y j6 ohm un inductor de 6 H.
+* S = v(a)*conj(-i(v1)) con el fasor eficaz; la mitad con el de pico.
+V1 a 0 AC 16 45
+R1 a b 2
+R2 b c 10
+C2 c 0 0.2
+R3 b d 8
+L3 d 0 6
+* respuesta: a) fp = real(v(a)*conj(-i(v1)))/mag(v(a)*conj(i(v1)))
+* respuesta: b) P = real(v(a)*conj(-i(v1)))
+* respuesta: c) Q = imag(v(a)*conj(-i(v1)))
+* respuesta: d) |S| = mag(v(a)*conj(i(v1)))
+* respuesta: e) S = v(a)*conj(-i(v1))
+* respuesta: con fasor de pico: e) S = 0.5*v(a)*conj(-i(v1))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

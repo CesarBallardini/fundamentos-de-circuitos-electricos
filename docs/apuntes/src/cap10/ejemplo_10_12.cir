@@ -1,0 +1,13 @@
+Ejemplo 10.12 - ganancia de lazo cerrado y desfase de un inversor (figura 10.33), omega = 200 rad/s
+* Cada amplificador operacional ideal es una fuente E de ganancia 1e9 entre sus entradas (+ y -).
+* Con Vs = 1 V, la salida es G.
+V1 s 0 AC 1 0
+R1 s x 10k
+C1 x n 2u
+R2 n o 10k
+C2 n o 1u
+E1 o 0 0 n 1e9
+* respuesta: G = v(o)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 200/(2 pi) Hz
+.ac lin 1 31.830988618379067 31.830988618379067
+.end

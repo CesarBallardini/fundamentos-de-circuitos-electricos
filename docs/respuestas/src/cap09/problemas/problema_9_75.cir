@@ -1,0 +1,11 @@
+Problema 9.75 - desfasador RC de dos etapas: R = 1 kohm y C = 1 uF a 1000 rad/s
+* Con Vi = 1 (fasor 1 0), el fasor v(o) es Vo/Vi.
+Vi i 0 DC 0 AC 1
+C1 i a 1u
+R1 a 0 1k
+C2 a o 1u
+R2 o 0 1k
+* respuesta: Vo/Vi = v(o)
+* omega = 1000 rad/s: f = omega/(2 pi) = 159.1549431 Hz
+.ac lin 1 159.15494309189535 159.15494309189535
+.end

@@ -1,0 +1,25 @@
+Problema 12.29 - estrella de 120 V, linea de 0.4 + j1.2 ohm y delta de 51 + j45 ohm
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* xa, xb, xc: vertices de la delta; VmAB... miden sus corrientes de fase.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC 120 0
+Vb b 0 AC 120 -120
+Vc c 0 AC 120 120
+RLa a mLa 0.4
+LLa mLa xa 1.2
+RLb b mLb 0.4
+LLb mLb xb 1.2
+RLc c mLc 0.4
+LLc mLc xc 1.2
+VmAB xa pAB 0
+RAB pAB mAB 51
+LAB mAB xb 45
+VmBC xb pBC 0
+RBC pBC mBC 51
+LBC mBC xc 45
+VmCA xc pCA 0
+RCA pCA mCA 51
+LCA mCA xa 45
+* respuesta: S carga = (v(xa)-v(xb))*conj(i(vmab)) + (v(xb)-v(xc))*conj(i(vmbc)) + (v(xc)-v(xa))*conj(i(vmca))
+.ac lin 1 0.159154943 0.159154943
+.end

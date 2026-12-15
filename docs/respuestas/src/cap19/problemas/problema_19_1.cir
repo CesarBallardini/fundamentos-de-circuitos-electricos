@@ -1,0 +1,22 @@
+Problema 19.1 - parametros z (fuente de 1 A en un puerto, el otro abierto)
+* Nodos: 0 referencia; 1 y 2 bornes + de los puertos; 3 union de la T.
+* z11 = V1 e z21 = V2 con 1 A en el puerto 1; z12 y z22, con 1 A en el puerto 2.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros z, ensayo 1): puerto 1 1 A, puerto 2 abierto.
+R1a n1a n3a 1
+R2a n3a 0 6
+R3a n3a n2a 4
+R4a n2a 0 2
+Ip1a 0 n1a DC 1
+* Copia b (parametros z, ensayo 2): puerto 1 abierto, puerto 2 1 A.
+R1b n1b n3b 1
+R2b n3b 0 6
+R3b n3b n2b 4
+R4b n2b 0 2
+Ip2b 0 n2b DC 1
+* respuesta: z11 = v(n1a)
+* respuesta: z12 = v(n1b)
+* respuesta: z21 = v(n2a)
+* respuesta: z22 = v(n2b)
+.op
+.end

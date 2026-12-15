@@ -1,0 +1,19 @@
+Problema 13.79 - tres bobinas acopladas entre dos fuentes
+* A w = 1 rad/s: j100, j50, j80 -> 100, 50, 80 H; -j20 -> 0.05 F; K = M/sqrt(L1 L2); la mutua j0 no lleva K.
+* 1 nohm en serie con L3 evita un lazo de fuente e inductores.
+V1 a 0 DC 0 AC 60
+L1 a x 100
+R80 x b 80
+L2 a c 50
+Rx c c1 1e-9
+L3 c1 0 80
+K12 L1 L2 0.21213203435596426
+K13 L1 L3 0.11180339887498948
+R40 c y 40
+C1 y b 0.05
+V2 b 0 DC 0 AC 20 90
+* respuesta: I1 = -i(v1)
+* respuesta: I2 = i(l1)
+* respuesta: I3 = -i(v2)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

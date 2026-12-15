@@ -1,0 +1,15 @@
+Problema 8.47 - 3 A y 5 ohm en a; 10 ohm con una llave de a a b; 1 H y 10 mF de b a tierra
+* La llave se cierra en 1 ns. vo = v(b).
+I1 0 a 3
+R5 a 0 5
+R10 a b 10
+Sw a b ctl 0 llave
+Vctl ctl 0 PWL(0 0 1n 1)
+L1 b 0 1
+C1 b 0 10m
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 0.1m 6 0 0.5m
+.meas tran voinf find v(b) at=5.99
+* respuesta: vo(∞) = voinf
+.end

@@ -1,0 +1,16 @@
+Problema 5.20 - realimentacion en dos ramas
+* Figura 5.59: 9 V llegan por 4 kohm al nodo a; de a salen 4 kohm a la entrada inversora n y 8 kohm a la salida
+* o; 2 kohm unen o con n, y la entrada no inversora p esta a vs, que aqui vale 0. vn = 0; la LCK en n da vo =
+* -va/2 y la LCK en a, 5.5va = 18.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 s 0 DC 9.0
+R1 s a 4e3
+R2 a n 4e3
+R3 a o 8e3
+R4 o n 2e3
+V2 p 0 DC 0.0
+E1 o 0 p n 1e6
+* respuesta: vo = v(o)
+.op
+.end

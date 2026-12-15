@@ -1,0 +1,11 @@
+Problema 14.48 - pasabajas: 1 H en serie; 0.25 ohm y 1 F en paralelo a la salida
+* Con 1 V de entrada, v(o) es H (H(0) = 1); el corte esta donde |H| = 1/sqrt(2).
+V1 in 0 dc 0 ac 1
+L1 in o 1
+R1 o 0 0.25
+C1 o 0 1
+.meas ac fc when vm(o)=0.7071067811865475
+.meas ac wc param='6.283185307179586*fc'
+* respuesta: ωc = wc
+.ac lin 20001 0.02 0.08
+.end

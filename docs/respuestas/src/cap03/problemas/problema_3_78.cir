@@ -1,0 +1,13 @@
+Problema 3.78 - el circuito del 3.20 en ngspice (figura 3.69)
+V12 1 3 DC 12
+* 2i con i = v3/4
+Ei 1 2 3 0 0.5
+R23 2 3 2
+R1 1 0 4
+R2 2 0 1
+R3 3 0 4
+* respuesta: v1 = v(1)
+* respuesta: v2 = v(2)
+* respuesta: v3 = v(3)
+.op
+.end

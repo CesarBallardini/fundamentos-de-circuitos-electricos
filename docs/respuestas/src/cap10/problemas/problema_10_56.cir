@@ -1,0 +1,50 @@
+Problema 10.56 - equivalentes de Thevenin y de Norton de otras dos redes (figura 10.105)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Por cada red, tres copias: a circuito abierto (Vth), con las fuentes independientes anuladas y 1 A de
+* prueba (Zth) y con el terminal en corto (IN). Red a): nodos con sufijo a; red b): sufijo b.
+* Copia a circuito abierto.
+I1a1 0 paa1 AC 2 0
+R1a1 0 ma1 6
+L1a1 ma1 paa1 4
+C1a1 ma1 paa1 0.5
+* Copia con las fuentes independientes anuladas y 1 A de prueba que entra por pa.
+R1a2 0 ma2 6
+L1a2 ma2 paa2 4
+C1a2 ma2 paa2 0.5
+Ipa2 0 paa2 AC 1
+* Copia con pa en corto con la referencia (Vsc, 0 V, mide la corriente de cortocircuito).
+I1a3 0 paa3 AC 2 0
+R1a3 0 ma3 6
+L1a3 ma3 paa3 4
+C1a3 ma3 paa3 0.5
+Vsca3 paa3 0 0
+* respuesta: a) Vth = v(paa1)
+* respuesta: a) Zth = v(paa2)
+* respuesta: a) IN = i(vsca3)
+* Copia a circuito abierto.
+V1b1 xb1 0 AC 120 45
+R1b1 xb1 mb1 30
+R2b1 mb1 0 60
+L1b1 mb1 pbb1 10
+C1b1 pbb1 0 0.2
+* Copia con las fuentes independientes anuladas y 1 A de prueba que entra por pb.
+V1b2 xb2 0 0
+R1b2 xb2 mb2 30
+R2b2 mb2 0 60
+L1b2 mb2 pbb2 10
+C1b2 pbb2 0 0.2
+Ipb2 0 pbb2 AC 1
+* Copia con pb en corto con la referencia (Vsc, 0 V, mide la corriente de cortocircuito).
+V1b3 xb3 0 AC 120 45
+R1b3 xb3 mb3 30
+R2b3 mb3 0 60
+L1b3 mb3 pbb3 10
+C1b3 pbb3 0 0.2
+Vscb3 pbb3 0 0
+* respuesta: b) Vth = v(pbb1)
+* respuesta: b) Zth = v(pbb2)
+* respuesta: b) IN = i(vscb3)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

@@ -1,0 +1,28 @@
+Problema 12.21 - delta-delta de 230 V con 10 + j8 ohm
+* Fuente en delta con 1 uohm en serie con cada fuente y el vertice c como referencia.
+* Las lineas son fuentes de 0 V (VLa...) hacia los vertices xa, xb, xc de la carga.
+* VmCA mide ICA, de C a A: IAC = -i(vmca).
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Vab a qab AC 230 0
+Rsab qab b 1u
+Vbc b qbc AC 230 -120
+Rsbc qbc c 1u
+Vca c qca AC 230 120
+Rsca qca a 1u
+Vtierra c 0 0
+VLa a xa 0
+VLb b xb 0
+VLc c xc 0
+VmAB xa pAB 0
+RAB pAB mAB 10
+LAB mAB xb 8
+VmBC xb pBC 0
+RBC pBC mBC 10
+LBC mBC xc 8
+VmCA xc pCA 0
+RCA pCA mCA 10
+LCA mCA xa 8
+* respuesta: a) IAC = -i(vmca)
+* respuesta: b) Ib = i(vlb)
+.ac lin 1 0.159154943 0.159154943
+.end

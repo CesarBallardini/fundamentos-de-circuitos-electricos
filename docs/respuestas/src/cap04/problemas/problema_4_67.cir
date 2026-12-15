@@ -1,0 +1,19 @@
+Problema 4.67 - resistor variable que cruza un puente
+* R va de t a b (sin R en las copias).
+* Copia _o: terminales abiertos (VTh = v(t) - v(b)).
+V1_o l_o 0 DC 40
+R1_o l_o t_o 80
+R2_o t_o 0 20
+R3_o l_o b_o 10
+R4_o b_o 0 90
+* Copia _p: 1 A inyectado en t (RTh = lo que sube v(t) - v(b)).
+V1_p l_p 0 DC 40
+R1_p l_p t_p 80
+R2_p t_p 0 20
+R3_p l_p b_p 10
+R4_p b_p 0 90
+I1_p b_p t_p DC 1
+* respuesta: a) R = (v(t_p)-v(b_p))-(v(t_o)-v(b_o))
+* respuesta: b) p máx = (v(t_o)-v(b_o))*(v(t_o)-v(b_o))/(4*((v(t_p)-v(b_p))-(v(t_o)-v(b_o))))
+.op
+.end

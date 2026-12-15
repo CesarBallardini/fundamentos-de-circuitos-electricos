@@ -1,0 +1,15 @@
+Problema 11.85 - sistema monofasico de tres hilos a 60 Hz (fasores eficaces)
+* El neutro es el nodo 0; la linea 1 es a (+120 V) y la linea 2 es b (-120 V).
+* i(v1) entra a V1 por a; i(v2) sale de V2 por b, hacia las cargas.
+V1 a 0 AC 120 0
+V2 0 b AC 120 0
+R1 a 0 10
+R2 0 h 10
+L1 h b 15m
+R3 a b 30
+* respuesta: a) I1 rms = -i(v1)
+* respuesta: a) I2 rms = i(v2)
+* respuesta: a) In rms = i(v1)-i(v2)
+* respuesta: b) S = v(a)*conj(-i(v1))+v(b)*conj(i(v2))
+.ac lin 1 59.99999999999999 59.99999999999999
+.end

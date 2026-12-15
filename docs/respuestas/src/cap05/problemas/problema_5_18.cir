@@ -1,0 +1,36 @@
+Problema 5.18 - equivalente de Thevenin de un inversor
+* Figura 5.57: inversor (2 mV por 2 kohm a la entrada inversora n, 10 kohm de realimentacion) con 8 kohm de
+* carga; 12 kohm van de la salida o al terminal a, y el terminal b es tierra. La salida ideal es una fuente de
+* tension, asi que VTh es la tension de a en vacio (copia v), RTh la tension de a con la fuente anulada y 1 A
+* inyectado en a (copia t), y p la potencia en 20 kohm conectados entre a y b (copia c).
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+* Varias copias del circuito, cada una con el sufijo de nodo _<copia>: v, t, c.
+* Copia v
+V1 s_v 0 DC 2e-3
+R1 s_v n_v 2e3
+R2 n_v o_v 1e4
+R3 o_v 0 8e3
+E1 o_v 0 0 n_v 1e6
+R4 o_v a_v 12e3
+* Copia t
+V2 s_t 0 DC 0.0
+R5 s_t n_t 2e3
+R6 n_t o_t 1e4
+R7 o_t 0 8e3
+E2 o_t 0 0 n_t 1e6
+R8 o_t a_t 12e3
+I1 0 a_t DC 1.0
+* Copia c
+V3 s_c 0 DC 2e-3
+R9 s_c n_c 2e3
+R10 n_c o_c 1e4
+R11 o_c 0 8e3
+E3 o_c 0 0 n_c 1e6
+R12 o_c a_c 12e3
+R13 a_c 0 20e3
+* respuesta: VTh = v(a_v)
+* respuesta: RTh = v(a_t)/1.0
+* respuesta: p = v(a_c)^2/20e3
+.op
+.end

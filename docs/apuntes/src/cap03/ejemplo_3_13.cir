@@ -1,0 +1,14 @@
+Ejemplo 3.13 - transistor con divisor en la base (figura 3.43)
+* Modelo de continua del transistor: VBE (0.7 V) entre base y emisor y F1 = beta IB del colector al emisor.
+V2 s 0 DC 2
+R100 s b 100k
+R200 b 0 200k
+VBE b 0 DC 0.7
+F1 c 0 VBE 150
+R1 c x 1k
+V16 x 0 DC 16
+* respuesta: I1 = (v(s)-v(b))/100e3
+* respuesta: I2 = i(vbe)
+* respuesta: vo = v(c)
+.op
+.end

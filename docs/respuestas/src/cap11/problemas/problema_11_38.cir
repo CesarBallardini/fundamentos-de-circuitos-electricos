@@ -1,0 +1,14 @@
+Problema 11.38 - tres cargas en paralelo con 220 V rms
+* A w = 1 rad/s: -j25 ohm es un capacitor de 0.04 F y j80 ohm un inductor de 80 H. Fasores eficaces.
+V1 a 0 AC 220 0
+R1 a 0 124
+R2 a b 20
+C2 b 0 0.04
+R3 a c 90
+L3 c 0 80
+* -i(v1) es la corriente que entrega la fuente: S = v(a)*conj(-i(v1)).
+* respuesta: a) P = real(v(a)*conj(-i(v1)))
+* respuesta: b) Q = imag(v(a)*conj(-i(v1)))
+* respuesta: c) fp = real(v(a)*conj(-i(v1)))/mag(v(a)*conj(i(v1)))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

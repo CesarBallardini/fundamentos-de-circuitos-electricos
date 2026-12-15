@@ -1,0 +1,23 @@
+Problema 7.7 - 2 mF alimentado por 12 V y 20 kohm; la llave pasa la carga de 40 kohm a 30 kohm
+* Llave de dos vias como dos llaves complementarias que conmutan en t = 1 ns; vo = v(c).
+V1 s 0 12
+R20 s c 20k
+C1 c 0 2m
+Sa c na ka 0 llave
+Vka ka 0 PWL(0 1 1n 0)
+R40 na 0 40k
+Sb c nb kb 0 llave
+Vkb kb 0 PWL(0 0 1n 1)
+R30 nb 0 30k
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 20m 480 0 0.1
+.meas tran vo0 find v(c) at=1u
+.meas tran x1 find v(c) at=12
+.meas tran x2 find v(c) at=48
+.meas tran xf find v(c) at=480
+.meas tran tau param='(48-12)/ln((x1-xf)/(x2-xf))'
+* respuesta: vo(0+) = vo0
+* respuesta: vo(∞) = xf
+* respuesta: τ = tau
+.end

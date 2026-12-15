@@ -1,0 +1,23 @@
+Problema 11.18 - red de dos fuentes con la carga entre r y tierra (fasores de pico)
+* A w = 1 rad/s: -j10 ohm es un capacitor de 0.1 F y j20 ohm un inductor de 20 H.
+* Copia 1, con las dos fuentes y sin carga: VTh = v(r1).
+V1 c1 t1 AC 60 0
+R1 t1 m1 40
+R2 m1 c1 40
+R3 c1 r1 80
+C1 t1 r1 0.1
+L1 m1 0 20
+I1 0 c1 AC 5 0
+* Copia 2, la fuente de tension en cortocircuito, la de corriente abierta y 1 A en r2: ZTh = v(r2).
+V2 c2 t2 0
+R4 t2 m2 40
+R5 m2 c2 40
+R6 c2 r2 80
+C2 t2 r2 0.1
+L2 m2 0 20
+I2 0 r2 AC 1 0
+* respuesta: ZTh = v(r2)
+* respuesta: ZL = conj(v(r2))
+* respuesta: Pmáx = mag(v(r1))^2/(8*real(v(r2)))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

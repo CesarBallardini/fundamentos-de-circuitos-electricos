@@ -1,0 +1,27 @@
+Ejemplo 19.16 - parametros z a 1e6 rad/s, en modulo y angulo
+* Nodos: 1 y 2 bornes +. G1 lleva vx/20 = 0.05*V1 del borne 2 a tierra.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a: 1 A (ca) en el puerto 1 y el puerto 2 abierto.
+R1a n1a 0 8000
+C1a n1a 0 4e-09
+L1a n1a n2a 2e-06
+G1a n2a 0 n1a 0 0.05
+R2a n2a 0 2000
+Ip1a 0 n1a DC 0 AC 1
+* Copia b: 1 A (ca) en el puerto 2 y el puerto 1 abierto.
+R1b n1b 0 8000
+C1b n1b 0 4e-09
+L1b n1b n2b 2e-06
+G1b n2b 0 n1b 0 0.05
+R2b n2b 0 2000
+Ip2b 0 n2b DC 0 AC 1
+* respuesta: z11 módulo = mag(v(n1a))
+* respuesta: z11 ángulo = 180/pi*ph(v(n1a))
+* respuesta: z12 módulo = mag(v(n1b))
+* respuesta: z12 ángulo = 180/pi*ph(v(n1b))
+* respuesta: z21 módulo = mag(v(n2a))
+* respuesta: z21 ángulo = 180/pi*ph(v(n2a))
+* respuesta: z22 módulo = mag(v(n2b))
+* respuesta: z22 ángulo = 180/pi*ph(v(n2b))
+.ac lin 1 159154.94309189534 159154.94309189534
+.end

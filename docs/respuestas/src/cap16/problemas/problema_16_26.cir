@@ -1,0 +1,14 @@
+Problema 16.26 - integrador con perdidas y entrada 3 exp(-5t) V
+* El amplificador ideal es una fuente controlada de ganancia 1e8 (E1, entrada + a tierra).
+B1 s 0 V=3*exp(-5*time)
+R1 s n 20k
+R2 n o 10k
+C1 n o 50u IC=0
+E1 o 0 0 n 1e8
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 1 0 1m uic
+.meas tran vo1 find v(o) at=0.2
+.meas tran vo2 find v(o) at=1
+* respuesta: vo(0.2 s) = vo1
+* respuesta: vo(1 s) = vo2
+.end

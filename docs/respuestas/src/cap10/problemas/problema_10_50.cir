@@ -1,0 +1,10 @@
+Problema 10.50 - transformaciones sucesivas hasta un divisor (figura 10.99), omega = 1e5 rad/s
+V1 s 0 AC 5 0
+R1 s a 20
+C1 a 0 0.2u
+L1 a b 0.4m
+R2 b 0 80
+* respuesta: Vo = v(b)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 100000/(2 pi) Hz
+.ac lin 1 15915.494309189535 15915.494309189535
+.end

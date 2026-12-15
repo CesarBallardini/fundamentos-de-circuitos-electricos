@@ -1,0 +1,12 @@
+Problema 3.44 - superlazo con una fuente de 3 A (figura 3.90)
+* Nodos: tl, tm (arriba), ml, mm (fila media).
+Va tl tm DC 6
+Ra tl ml 2
+Rb ml 0 5
+Rc ml mm 1
+Rd tm mm 4
+Ia 0 mm DC 3
+Vb tm 0 DC 12
+* respuesta: io = (v(ml)-v(mm))/1
+.op
+.end

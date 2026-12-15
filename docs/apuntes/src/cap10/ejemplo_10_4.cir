@@ -1,0 +1,18 @@
+Ejemplo 10.4 - superlazo en ca (figuras 10.9 y 10.10)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Nodos: t (arriba), ml, mm y mr (fila del medio, de izquierda a derecha). Vo = v(mm).
+* I1 sale por el + de la fuente de 10 V: I1 = -i(v1).
+C1 t ml 0.25
+V1 ml 0 AC 10 0
+R1 ml mm 8
+C2 mm 0 0.5
+I1 mm t AC 4 0
+L1 mm mr 5
+R2 t mr 6
+I2 0 mr AC 3 0
+* respuesta: I1 = -i(v1)
+* respuesta: Vo = v(mm)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

@@ -1,0 +1,12 @@
+Problema 11.78 - wattimetro sobre 5 ohm + 1 H + (4 ohm || 1/12 F) (fasores eficaces)
+* La fuente vale 20/sqrt(2) V rms; VW (0 V) es la bobina de corriente y v(c) la tension medida.
+V1 a 0 AC 14.142135623730951 0
+R1 a b 10
+VW b c 0
+R2 c d 5
+L1 d e 1
+R3 e 0 4
+C1 e 0 {1/12}
+* respuesta: P wattímetro = real(v(c)*conj(i(vw)))
+.ac lin 1 0.6366197723675814 0.6366197723675814
+.end

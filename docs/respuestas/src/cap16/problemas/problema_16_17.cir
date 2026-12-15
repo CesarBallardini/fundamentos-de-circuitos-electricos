@@ -1,0 +1,15 @@
+Problema 16.17 - puente con una fuente de tension flotante
+* B1 es la fuente 2 exp(-t) V entre p (+) y q; I1 es el escalon de 4 A que entra en m; i(L1) es io.
+B1 p q V=2*exp(-time)
+R1 p 0 1
+R2 q 0 1
+C1 p m 1 IC=0
+I1 0 m 4
+L1 m q 1 IC=0
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 2 0 1m uic
+.meas tran io1 find i(L1) at=0.5
+.meas tran io2 find i(L1) at=2
+* respuesta: io(0.5 s) = io1
+* respuesta: io(2 s) = io2
+.end

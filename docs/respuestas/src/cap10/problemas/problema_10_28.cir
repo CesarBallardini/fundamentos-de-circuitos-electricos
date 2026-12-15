@@ -1,0 +1,15 @@
+Problema 10.28 - dos mallas con ramas RL y RC (figura 10.77), omega = 4 rad/s
+* I1 sale por el + de v1; I2 entra por el + de v2.
+V1 s 0 AC 10 0
+R1 s x 1
+L1 x a 1
+C1 a y 1
+R2 y 0 1
+L2 a z 1
+R3 z b 1
+V2 b 0 AC 20 -30
+* respuesta: I1 = -i(v1)
+* respuesta: I2 = i(v2)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 4/(2 pi) Hz
+.ac lin 1 0.6366197723675814 0.6366197723675814
+.end

@@ -211,6 +211,21 @@ El arcotangente devuelve ángulos entre $-90^\circ$ y $90^\circ$: si $A < 0$, el
 ### Ejemplos del libro, resueltos en una línea
 
 - Ejemplo 9.1 (p. 375): en $12\cos(50t + 10^\circ)$ se leen $V_m = 12\,\text{V}$, $\phi = 10^\circ$ y $\omega = 50\,\text{rad/s}$, de donde $T = 2\pi/50 = 0.1257\,\text{s}$ y $f = 1/T = 7.958\,\text{Hz}$.
+
+??? example "Código del ejemplo 9.1"
+
+    === "Python"
+
+        ```python title="ejemplo_9_1.py"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_9_1.m"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_1.m"
+        ```
+
 - Ejemplo 9.2 (pp. 375–376): se comparan $v_1 = -10\cos(\omega t + 50^\circ)$ y $v_2 = 12\operatorname{sen}(\omega t - 10^\circ)$.
   En coseno con amplitud positiva, $v_1 = 10\cos(\omega t - 130^\circ)$ (se restaron 180° para absorber el signo) y $v_2 = 12\cos(\omega t - 100^\circ)$ (se restaron 90° para pasar de seno a coseno).
   Las fases son $-130^\circ$ y $-100^\circ$: **$v_2$ adelanta a $v_1$ en 30°**.
@@ -218,6 +233,20 @@ El arcotangente devuelve ángulos entre $-90^\circ$ y $90^\circ$: si $A < 0$, el
   El libro lo resuelve también con el método gráfico (figura 9.5): $v_1$ es $-\cos\omega t$ girado $+50^\circ$ y $v_2$ es $\operatorname{sen}\omega t$ girado $-10^\circ$; entre las dos flechas quedan $90^\circ - 50^\circ - 10^\circ = 30^\circ$, y la de $v_2$ está más adelante en el sentido antihorario.
 
 ![Figura 9.5: ejes del método gráfico, con cos ωt hacia la derecha y sen ωt hacia abajo; la flecha v1 está 50° por debajo del semieje horizontal izquierdo, el de −cos ωt, y la flecha v2, 10° a la izquierda del eje sen ωt; entre ambas hay 30°.](img/cap09/fig-9-05.png)
+
+??? example "Código del ejemplo 9.2"
+
+    === "Python"
+
+        ```python title="ejemplo_9_2.py"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_9_2.m"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_2.m"
+        ```
 
 *Libro: sección 9.2, ecuaciones (9.1)–(9.13), figuras 9.1–9.5, ejemplos 9.1 y 9.2, pp. 371–376.*
 
@@ -501,12 +530,86 @@ Las PMU existen precisamente para medir esos ángulos en tiempo real, y lo que m
 
 - Ejemplo 9.3 (pp. 381–382): $40\angle 50^\circ + 20\angle{-30^\circ} = (25.71 + j30.64) + (17.32 - j10) = 43.03 + j20.64 = 47.72\angle 25.63^\circ$, cuya raíz es $6.91\angle 12.81^\circ$ (se saca la raíz del módulo y se divide el ángulo por dos).
   En la parte b), $(3 - j5)^* = 3 + j5$, el denominador es $(2 + j4)(3 + j5) = -14 + j22 = 26.08\angle 122.47^\circ$, el numerador $10\angle{-30^\circ} + 3 - j4 = 11.66 - j9 = 14.73\angle{-37.66^\circ}$, y el cociente, $0.565\angle{-160.13^\circ}$.
+
+??? example "Código del ejemplo 9.3"
+
+    === "Python"
+
+        ```python title="ejemplo_9_3.py"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_9_3.m"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_3.m"
+        ```
+
 - Ejemplo 9.4 (p. 382): $6\cos(50t - 40^\circ)$ A ya está en coseno, $\mathbf{I} = 6\angle{-40^\circ}$ A; $-4\operatorname{sen}(30t + 50^\circ)$ V requiere absorber el signo y pasar a coseno: $-\operatorname{sen}x = \cos(x + 90^\circ)$, así que $\mathbf{V} = 4\angle 140^\circ$ V.
+
+??? example "Código del ejemplo 9.4"
+
+    === "Python"
+
+        ```python title="ejemplo_9_4.py"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_9_4.m"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_4.m"
+        ```
+
 - Ejemplo 9.5 (p. 383): $-3 + j4 = 5\angle 126.87^\circ$ (segundo cuadrante), $i = 5\cos(\omega t + 126.87^\circ)$ A; y $j8e^{-j20^\circ} = (1\angle 90^\circ)(8\angle{-20^\circ}) = 8\angle 70^\circ$, $v = 8\cos(\omega t + 70^\circ)$ V.
+
+??? example "Código del ejemplo 9.5"
+
+    === "Python"
+
+        ```python title="ejemplo_9_5.py"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_9_5.m"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_5.m"
+        ```
+
 - Ejemplo 9.6 (pp. 383–384): $4\cos(\omega t + 30^\circ) + 5\operatorname{sen}(\omega t - 20^\circ)$ es la suma de fasores $4\angle 30^\circ + 5\angle{-110^\circ} = 1.754 - j2.698 = 3.218\angle{-56.97^\circ}$, o sea $3.218\cos(\omega t - 56.97^\circ)$ A.
   Muestreada en el tiempo, la suma de las dos funciones originales coincide con este coseno hasta el redondeo de la máquina.
+
+??? example "Código del ejemplo 9.6"
+
+    === "Python"
+
+        ```python title="ejemplo_9_6.py"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_9_6.m"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_6.m"
+        ```
+
 - Ejemplo 9.7 (p. 384): en $4i + 8\int i\,dt - 3\,di/dt = 50\cos(2t + 75^\circ)$ se reemplaza la integral por $\mathbf{I}/(j2)$, de modo que $8\int i\,dt$ pasa a $-j4\mathbf{I}$, y la derivada por $j2\mathbf{I}$: $\mathbf{I}(4 - j4 - j6) = 50\angle 75^\circ$, $\mathbf{I} = 50\angle 75^\circ/10.77\angle{-68.2^\circ} = 4.642\angle 143.2^\circ$ A, $i = 4.642\cos(2t + 143.2^\circ)$ A.
   Sustituida en la ecuación original, esta $i(t)$ la cumple en todo instante; es sólo la solución de estado estable.
+
+??? example "Código del ejemplo 9.7"
+
+    === "Python"
+
+        ```python title="ejemplo_9_7.py"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_9_7.m"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_7.m"
+        ```
 
 *Libro: sección 9.3, ecuaciones (9.14)–(9.28), figuras 9.6–9.8, tabla 9.1, ejemplos 9.3–9.7, pp. 376–384.*
 
@@ -609,6 +712,26 @@ Un reactor ideal en derivación conectado a una barra toma una corriente $\mathb
 El ejemplo 9.8 no tiene figura en el libro; éste es su circuito:
 
 ![Esquema propio: una fuente senoidal de 12 cos(60t + 45°) V, con el + arriba, conectada a un inductor de 0.1 H; la tensión v del inductor tiene el + arriba, y la corriente i sale por el + de la fuente y entra al inductor por arriba.](img/cap09/esquema-inductor.png)
+
+??? example "Código del ejemplo 9.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_9_8.py"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_9_8.m"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_8.m"
+        ```
 
 *Libro: sección 9.4, ecuaciones (9.29)–(9.37), figuras 9.9–9.14, tabla 9.2, ejemplo 9.8, pp. 385–386.*
 
@@ -791,6 +914,26 @@ La corriente adelanta exactamente 90° a la tensión del capacitor, como debe.
 La tensión del resistor es $5\mathbf{I} = 8 + j4 = 8.944\angle 26.57^\circ$ V, y $\mathbf{V}_R + \mathbf{V} = (8 + j4) + (2 - j4) = 10 + j0$: se cumple la LTK con fasores.
 Los módulos, en cambio, no se suman: $8.944 + 4.472 = 13.4 \ne 10$, porque las dos tensiones están en cuadratura ($8.944^2 + 4.472^2 = 100$).
 Un análisis `.ac` en ngspice a $f = 4/2\pi = 0.6366\,\text{Hz}$ da $\mathbf{V} = 2 - j4$ V y una corriente de fuente de $1.6 + j0.8$ A.
+
+??? example "Código del ejemplo 9.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_9_9.py"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_9_9.m"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_9.m"
+        ```
 
 ### Ejemplo: la impedancia serie de una línea de 132 kV
 
@@ -1032,6 +1175,46 @@ El circuito del ejemplo 9.10 es el de la figura 9.23, y el del ejemplo 9.11, el 
 
 ![Figura 9.25: la fuente 20 cos(4t − 15°), con el + arriba, alimenta por un resistor de 60 Ω en serie un capacitor de 10 mF y un inductor de 5 H en paralelo; la salida v_o se toma sobre el inductor, con el + arriba.](img/cap09/fig-9-25.png)
 
+??? example "Código del ejemplo 9.10"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_10.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_9_10.py"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_9_10.m"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_10.m"
+        ```
+
+??? example "Código del ejemplo 9.11"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_11.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_9_11.py"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_9_11.m"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_11.m"
+        ```
+
 ### Ejemplo 9.12 del libro: una delta dentro de la red
 
 En el ejemplo 9.12 del libro (p. 395), una fuente de $50\angle 0^\circ$ V alimenta, a través de 12 Ω, una red de tres nodos $a$, $b$, $c$: entre $a$ y $b$ hay $j4\,\Omega$, entre $a$ y $c$ la serie de 2 Ω y $-j4\,\Omega$, entre $b$ y $c$ 8 Ω; del nodo $b$ a tierra hay $-j3\,\Omega$, y del nodo $c$ a tierra, $j6\,\Omega$ en serie con 8 Ω.
@@ -1092,6 +1275,26 @@ En ngspice, con el truco de $\omega = 1\,\text{rad/s}$ de la página de ejercici
 La tensión del nodo $b$, 10.93 V, es mayor que la del nodo $a$, 6.93 V, que es el que lo alimenta.
 En el camino de $n$ a tierra por $b$, el inductor equivalente de $j3.2\,\Omega$ y el capacitor de $-j3\,\Omega$ casi se cancelan ($j0.2\,\Omega$): están cerca de la resonancia serie (capítulo 14), y la corriente grande que circula por ellos produce tensiones parciales grandes.
 En una red de ca, a diferencia de una de cd con resistores, una tensión interna puede superar a la de la fuente.
+
+??? example "Código del ejemplo 9.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_9_12.py"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_9_12.m"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_12.m"
+        ```
 
 ### Ejemplo: una carga con un banco de capacitores en derivación
 
@@ -1197,6 +1400,26 @@ El circuito del ejemplo 9.13 es el de la figura 9.33:
 
 ![Figura 9.33: entre los terminales de entrada, con V_i y el + arriba, un capacitor de −j20 Ω en serie hasta el nodo V_1, un resistor de 20 Ω de V_1 a la línea inferior, otro capacitor de −j20 Ω en serie y un resistor de 20 Ω en derivación, sobre el que se toma la salida V_o, con el + arriba; una flecha marca la impedancia Z vista desde V_1 hacia la derecha.](img/cap09/fig-9-33.png)
 
+??? example "Código del ejemplo 9.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_9_13.py"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_9_13.m"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_13.m"
+        ```
+
 ### Ejemplo 9.14 del libro: un desfasador *RL* de dos etapas
 
 El circuito del ejemplo 9.14 del libro (p. 398), el de la figura 9.35a), tiene dos etapas *RL* en cascada: 150 Ω en serie y 10 mH en derivación, luego 100 Ω en serie y 5 mH en derivación, con la salida sobre el último inductor; se pide el desfase a 2 kHz.
@@ -1236,6 +1459,26 @@ Resolviendo las dos ecuaciones de nodo ($\mathbf{V}_1$ y $\mathbf{V}_o$, con $\m
 *Interpretación.*
 El mismo circuito da 122.5° a 1 kHz (con apenas el 8 % de la amplitud) y 78.5° a 4 kHz (con el 38 %): un desfasador pasivo está diseñado para una frecuencia.
 Y si se conecta una carga de 100 Ω en la salida, el desfase a 2 kHz cae a 75.9° y la amplitud al 15 %; el libro avisa que una carga altera el resultado, y este número muestra cuánto.
+
+??? example "Código del ejemplo 9.14"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_14.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_9_14.py"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_9_14.m"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_14.m"
+        ```
 
 ### Ejemplo: el transformador desfasador como rotación de fasores
 
@@ -1382,6 +1625,20 @@ Los puentes reales tienen que equilibrar también la resistencia de la bobina o 
   No es una errata: el libro simuló otra disposición de las mismas cuatro impedancias, con $\mathbf{Z}_1$ sobre $\mathbf{Z}_3$ en una rama y $\mathbf{Z}_2$ sobre $\mathbf{Z}_x$ en la otra, que también queda equilibrada porque su condición es la misma, $\mathbf{Z}_2\mathbf{Z}_3 = \mathbf{Z}_1\mathbf{Z}_x$.
   En ella, $10\,\mathbf{Z}_3/(\mathbf{Z}_1 + \mathbf{Z}_3) = 9.993\angle{-0.0086^\circ}$ V, y ngspice da los mismos números que el listado (9.9933 V y $-8.634 \times 10^{-3}$ grados).
   Es también la disposición que tiene en mente el comentario del libro sobre el tamaño de las impedancias: las de arriba son de kΩ y las de abajo de MΩ, una diferencia demasiado grande para un puente real, cuyas impedancias deben ser del mismo orden.
+
+??? example "Código del ejemplo 9.15"
+
+    === "Python"
+
+        ```python title="ejemplo_9_15.py"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_9_15.m"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_15.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 9.15, p. 401, dice $C_x = -(-1.356)/\bigl(2\pi(2000)(5.917^2 + 1.356^2)\bigr) = 2.852\,\mu\text{F}$; debe decir $5.993^2$ en el denominador y $C_x = 2.857\,\text{pF}$ ($12\,\text{pF}/4.2$), porque la parte real de $\mathbf{Z}_x$ es 5.993 MΩ y, con las impedancias en MΩ, el cociente ($2.86 \times 10^{-6}$) lleva un factor $10^{-6}$ más; el valor impreso no sale de ninguno de los dos números, porque con 5.917 el cociente da $2.93 \times 10^{-6}$, no 2.852.

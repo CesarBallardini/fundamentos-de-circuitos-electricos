@@ -1,0 +1,12 @@
+Problema 5.35 - diseno de un no inversor de ganancia 10
+* Un no inversor tiene ganancia 1 + Rf/R1: con R1 = 10 kohm de la entrada inversora a tierra, Rf = 9R1 = 90 kohm
+* de la salida a la entrada inversora (cualquier par con Rf = 9R1 sirve). Se comprueba con vi = 1 V.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 p 0 DC 1.0
+R1 n 0 10e3
+R2 n o 90e3
+E1 o 0 p n 1e6
+* respuesta: vo/vi = v(o)/v(p)
+.op
+.end

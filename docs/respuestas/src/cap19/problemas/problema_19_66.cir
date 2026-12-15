@@ -1,0 +1,28 @@
+Problema 19.66 - red y (y12 = y21 = 0) en serie con un resistor comun de 100 ohm
+* La red y con y12 = y21 = 0 es 1/y11 = 500 ohm en el puerto 1 y 1/y22 = 100 ohm en el puerto 2;
+* sus bornes inferiores son el nodo 3, que baja a tierra por 100 ohm.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros z, ensayo 1): puerto 1 1 A, puerto 2 abierto.
+R1a n1a n3a 500
+R2a n2a n3a 100
+R3a n3a 0 100
+Ip1a 0 n1a DC 1
+* Copia b (parametros z, ensayo 2): puerto 1 abierto, puerto 2 1 A.
+R1b n1b n3b 500
+R2b n2b n3b 100
+R3b n3b 0 100
+Ip2b 0 n2b DC 1
+* Copia c: fuente de 1 V con 60 ohm y carga de 300 ohm.
+R1c n1c n3c 500
+R2c n2c n3c 100
+R3c n3c 0 100
+Vsc fc 0 DC 1
+Rsc fc n1c 60
+RLc n2c 0 300
+* respuesta: z11 = v(n1a)
+* respuesta: z12 = v(n1b)
+* respuesta: z21 = v(n2a)
+* respuesta: z22 = v(n2b)
+* respuesta: Vo/Vs = v(n2c)
+.op
+.end

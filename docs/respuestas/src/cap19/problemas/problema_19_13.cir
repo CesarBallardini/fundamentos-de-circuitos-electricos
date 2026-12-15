@@ -1,0 +1,19 @@
+Problema 19.13 - potencia en la carga de una red z (50 V eficaces, 10 ohm; ZL = 5 + j4 ohm)
+* La red z se arma con fuentes controladas por corriente: en el puerto 1, V1 = z11*I1 + z12*I2
+* (H11 y H12 en serie); en el puerto 2, V2 = z21*I1 + z22*I2. Los amperimetros Vi1 y Vi2 miden
+* I1 e I2, que entran a la red por los bornes n1 y n2.
+* Analisis de ca a w = 1 rad/s: j4 ohm es una inductancia de 4 H.
+Vi1 n1 n11 0
+H11 n11 n12 Vi1 40
+H12 n12 0 Vi2 60
+Vi2 n2 n21 0
+H21 n21 n22 Vi1 80
+H22 n22 0 Vi2 100
+Vs f 0 AC 50
+Rs f n1 10
+RL n2 c 5
+LL c 0 4
+* respuesta: I2 = i(vi2)
+* respuesta: P = 5*mag(i(vi2))*mag(i(vi2))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

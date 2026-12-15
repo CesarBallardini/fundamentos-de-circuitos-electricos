@@ -1,0 +1,43 @@
+Ejemplo 4.8 - Thevenin y carga variable (figura 4.27)
+* p: + de la fuente de 32 V; m: nodo del 12 ohm y la fuente de 2 A; a: terminal (b = 0).
+* Copia _o: terminales abiertos (VTh = v_a0).
+V1_o p_o 0 DC 32
+R1_o p_o m_o 4
+R2_o m_o 0 12
+I1_o 0 m_o DC 2
+R3_o m_o a_o 1
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v_a0).
+V1_p p_p 0 DC 32
+R1_p p_p m_p 4
+R2_p m_p 0 12
+I1_p 0 m_p DC 2
+R3_p m_p a_p 1
+I2_p 0 a_p DC 1
+* Copia _6: con RL = 6 ohm.
+V1_6 p_6 0 DC 32
+R1_6 p_6 m_6 4
+R2_6 m_6 0 12
+I1_6 0 m_6 DC 2
+R3_6 m_6 a_6 1
+R4_6 a_6 0 6
+* Copia _16: con RL = 16 ohm.
+V1_16 p_16 0 DC 32
+R1_16 p_16 m_16 4
+R2_16 m_16 0 12
+I1_16 0 m_16 DC 2
+R3_16 m_16 a_16 1
+R4_16 a_16 0 16
+* Copia _36: con RL = 36 ohm.
+V1_36 p_36 0 DC 32
+R1_36 p_36 m_36 4
+R2_36 m_36 0 12
+I1_36 0 m_36 DC 2
+R3_36 m_36 a_36 1
+R4_36 a_36 0 36
+* respuesta: VTh = v(a_o)
+* respuesta: RTh = v(a_p)-v(a_o)
+* respuesta: IL con 6 Ω = v(a_6)/6
+* respuesta: IL con 16 Ω = v(a_16)/16
+* respuesta: IL con 36 Ω = v(a_36)/36
+.op
+.end

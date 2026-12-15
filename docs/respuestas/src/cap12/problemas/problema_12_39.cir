@@ -1,0 +1,25 @@
+Problema 12.39 - fuente en delta de 100 V, lineas de 5 ohm y delta desbalanceada
+* Fuente en delta con 1 uohm en serie con cada fuente y el vertice c como referencia.
+* Lineas de 5 ohm hasta los vertices xa, xb, xc; VmAB... miden las corrientes de fase.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Vab a qab AC 100 0
+Rsab qab b 1u
+Vbc b qbc AC 100 -120
+Rsbc qbc c 1u
+Vca c qca AC 100 120
+Rsca qca a 1u
+Vtierra c 0 0
+RLa a xa 5
+RLb b xb 5
+RLc c xc 5
+VmAB xa pAB 0
+RAB pAB mAB 8
+CAB mAB xb {1/6}
+VmBC xb pBC 0
+RBC pBC xc 10
+VmCA xc pCA 0
+RCA pCA mCA 4
+LCA mCA xa 3
+* respuesta: P carga = 8*mag(i(vmab))^2 + 10*mag(i(vmbc))^2 + 4*mag(i(vmca))^2
+.ac lin 1 0.159154943 0.159154943
+.end

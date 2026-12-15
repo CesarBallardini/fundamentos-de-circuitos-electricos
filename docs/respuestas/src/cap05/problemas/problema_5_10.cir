@@ -1,0 +1,14 @@
+Problema 5.10 - no inversor con un resistor en la entrada
+* Figura 5.49: vs llega por 20 kohm a la entrada no inversora p; un divisor de dos 10 kohm lleva la mitad de la
+* salida o a la entrada inversora n. Por 20 kohm no circula corriente (vp = vs) y vo/vs = 1 + 10k/10k. Se toma
+* vs = 1 V.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 s 0 DC 1.0
+R1 s p 2e4
+R2 o n 1e4
+R3 n 0 1e4
+E1 o 0 p n 1e6
+* respuesta: vo/vs = v(o)/v(s)
+.op
+.end

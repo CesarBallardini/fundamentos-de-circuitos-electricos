@@ -1,0 +1,13 @@
+Problema 10.72 - seguidor de tension despues de un RC (figura 10.121), omega = 1e4 rad/s
+* Cada amplificador operacional ideal es una fuente E de ganancia 1e9 entre sus entradas (+ y -).
+* Vm (0 V) mide io, que baja por el resistor de 100 kohm.
+V1 s 0 AC 4 0
+R1 s a 50k
+C1 a 0 1n
+E1 o 0 a o 1e9
+Vm o x 0
+R2 x 0 100k
+* respuesta: Io = i(vm)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 10000/(2 pi) Hz
+.ac lin 1 1591.5494309189535 1591.5494309189535
+.end

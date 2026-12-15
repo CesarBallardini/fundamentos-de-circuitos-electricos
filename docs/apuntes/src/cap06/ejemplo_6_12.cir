@@ -1,0 +1,15 @@
+Ejemplo 6.12 - inductores con corrientes iniciales (figura 6.33)
+* EXP(4m 8m 1e-12 0.1 100 1) vale 4 + 4(1 - exp(-10t)) = 8 - 4 exp(-10t) mA. Las corrientes iniciales cumplen la LCK:
+* 4 mA en el de 2 H, 5 mA en el de 4 H y -1 mA en el de 12 H.
+I1 0 a EXP(4m 8m 1e-12 0.1 100 1)
+L1 a b 2 ic=4m
+L2 b 0 4 ic=5m
+L3 b 0 12 ic=-1m
+* Gear: con el metodo trapezoidal, el salto de di/dt en t = 0 deja una oscilacion en la tension.
+.options method=gear
+.tran 0.1m 0.2 uic
+.meas tran i1 find i(l2) at=0.1
+.meas tran v find v(a) at=0.1
+* respuesta: i1(0.1 s) = i1
+* respuesta: v(0.1 s) = v
+.end

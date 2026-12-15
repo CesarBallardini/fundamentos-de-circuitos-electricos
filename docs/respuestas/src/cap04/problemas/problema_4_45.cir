@@ -1,0 +1,17 @@
+Problema 4.45 - Norton de una fuente con tres resistores
+* t: nodo de la fuente de 4 A; a: terminal (b = 0).
+* Copia _o: terminales abiertos (VTh = v(a)).
+I1_o 0 t_o DC 4
+R1_o t_o 0 6
+R2_o t_o a_o 6
+R3_o a_o 0 4
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v(a)).
+I1_p 0 t_p DC 4
+R1_p t_p 0 6
+R2_p t_p a_p 6
+R3_p a_p 0 4
+I2_p 0 a_p DC 1
+* respuesta: IN = v(a_o)/(v(a_p)-v(a_o))
+* respuesta: RN = v(a_p)-v(a_o)
+.op
+.end

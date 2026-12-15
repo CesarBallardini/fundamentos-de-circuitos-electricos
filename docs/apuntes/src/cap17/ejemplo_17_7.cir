@@ -1,0 +1,61 @@
+Ejemplo 17.7 - corriente de la bobina, armonica por armonica (figura 17.23)
+* Una copia del circuito por armonica, cada una con su fuente AC (pico y fase, referida al coseno).
+* La corriente de la bobina pasa por Vm y H la copia como tension en x (1 V por A); es real.
+* copia 0: la cd, 1 V (en f = 0 los capacitores quedan abiertos)
+V0 s0 0 AC 1 0
+R1_0 s0 a0 4
+L1_0 a0 b0 2
+Vm0 b0 0 0
+H0 x0 0 Vm0 1
+Rx0 x0 0 1
+R2_0 a0 c0 2
+R3_0 c0 0 2
+* copia 1: armonica 1, 1.41421 V con fase -135 grados (coseno)
+V1 s1 0 AC 1.41421356237 -135
+R1_1 s1 a1 4
+L1_1 a1 b1 2
+Vm1 b1 0 0
+H1 x1 0 Vm1 1
+Rx1 x1 0 1
+R2_1 a1 c1 2
+R3_1 c1 0 2
+* copia 2: armonica 2, 0.894427 V con fase 63.4349 grados (coseno)
+V2 s2 0 AC 0.894427191 63.4349488229
+R1_2 s2 a2 4
+L1_2 a2 b2 2
+Vm2 b2 0 0
+H2 x2 0 Vm2 1
+Rx2 x2 0 1
+R2_2 a2 c2 2
+R3_2 c2 0 2
+* copia 3: armonica 3, 0.632456 V con fase -108.435 grados (coseno)
+V3 s3 0 AC 0.632455532034 -108.434948823
+R1_3 s3 a3 4
+L1_3 a3 b3 2
+Vm3 b3 0 0
+H3 x3 0 Vm3 1
+Rx3 x3 0 1
+R2_3 a3 c3 2
+R3_3 c3 0 2
+* copia 4: armonica 4, 0.485071 V con fase 75.9638 grados (coseno)
+V4 s4 0 AC 0.485071250073 75.9637565321
+R1_4 s4 a4 4
+L1_4 a4 b4 2
+Vm4 b4 0 0
+H4 x4 0 Vm4 1
+Rx4 x4 0 1
+R2_4 a4 c4 2
+R3_4 c4 0 2
+* barrido lineal desde 0 con paso f0: pasa justo por cada armonica (y una mas, de margen)
+.ac lin 6 0 0.795774715459477
+.meas ac io0 find vr(x0) at=0
+.meas ac io1 find vr(x1) at=0.159154943091895
+.meas ac io2 find vr(x2) at=0.318309886183791
+.meas ac io3 find vr(x3) at=0.477464829275686
+.meas ac io4 find vr(x4) at=0.636619772367581
+* respuesta: io cd = io0
+* respuesta: Io1 = io1
+* respuesta: Io2 = io2
+* respuesta: Io3 = io3
+* respuesta: Io4 = io4
+.end

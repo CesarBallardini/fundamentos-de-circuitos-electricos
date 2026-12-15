@@ -1,0 +1,25 @@
+Ejemplo 19.4 - parametros y con una fuente 2*I1
+* Nodos: 1 y 2 bornes +; 3 nodo o; Vx mide I1 (de 1 a 4); F1 lleva 2*I1 del nodo o al borne 2.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros y, ensayo 1): puerto 1 1 V, puerto 2 en corto.
+Vxa n1a n4a 0
+R1a n4a n3a 8
+R2a n3a 0 2
+R3a n3a n2a 4
+F1a n3a n2a Vxa 2
+Vp1a n1a 0 DC 1
+Vp2a n2a 0 DC 0
+* Copia b (parametros y, ensayo 2): puerto 1 en corto, puerto 2 1 V.
+Vxb n1b n4b 0
+R1b n4b n3b 8
+R2b n3b 0 2
+R3b n3b n2b 4
+F1b n3b n2b Vxb 2
+Vp1b n1b 0 DC 0
+Vp2b n2b 0 DC 1
+* respuesta: y11 = (-i(vp1a))
+* respuesta: y12 = (-i(vp1b))
+* respuesta: y21 = (-i(vp2a))
+* respuesta: y22 = (-i(vp2b))
+.op
+.end

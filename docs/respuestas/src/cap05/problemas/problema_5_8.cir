@@ -1,0 +1,22 @@
+Problema 5.8 - dos circuitos con el amplificador ideal
+* Figura 5.47. a) 1 mA entra a la entrada inversora n, realimentada con 2 kohm desde la salida; la no inversora
+* a tierra: vn = 0 y la corriente sigue entera por 2 kohm. b) 1 V en la entrada no inversora p; de la inversora
+* n sale una fuente de 2 V (+ hacia n) en serie con 10 kohm hasta la salida; 2 kohm de carga: vn = 1 V y, como
+* por 10 kohm no circula corriente, vo = vn - 2 V.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+* Varias copias del circuito, cada una con el sufijo de nodo _<copia>: a, b.
+* Copia a
+I1 0 n_a DC 1e-3
+R1 n_a o_a 2e3
+E1 o_a 0 0 n_a 1e6
+* Copia b
+V1 p_b 0 DC 1.0
+V2 n_b t_b DC 2.0
+R2 t_b o_b 1e4
+R3 o_b 0 2e3
+E2 o_b 0 p_b n_b 1e6
+* respuesta: a) vo = v(o_a)
+* respuesta: b) vo = v(o_b)
+.op
+.end

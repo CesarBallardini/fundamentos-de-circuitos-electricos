@@ -1,0 +1,14 @@
+Problema 13.9 - tension en un resistor del secundario
+* A w = 1 rad/s: j4 -> 4 H, -j1 -> 1 F; K = 1/4. Los dos puntos abajo (primer nodo de cada L).
+* El secundario se refiere a la misma tierra: no hay otra union entre los lados, no cambia nada.
+Vs a 0 DC 0 AC 8 30
+R1 a b 2
+L1 0 b 4
+L2 0 c 4
+K12 L1 L2 0.25
+R2 c d 2
+C1 d 0 1
+Is 0 d DC 0 AC 2
+* respuesta: Vx = v(c)-v(d)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

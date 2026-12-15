@@ -1,0 +1,22 @@
+Problema 4.92 - equilibrio de un puente y maxima potencia (figura 4.148)
+* Las copias _o y _p tienen 18 kohm de b a tierra; la carga R va de a a b.
+* Copia _o: terminales abiertos (VTh = v(a) - v(b)).
+V1_o s_o 0 DC 220
+R1_o s_o t_o 2000
+R2_o t_o a_o 3000
+R3_o t_o b_o 6000
+R4_o a_o 0 5000
+R5_o b_o 0 18000
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v(a) - v(b)).
+V1_p s_p 0 DC 220
+R1_p s_p t_p 2000
+R2_p t_p a_p 3000
+R3_p t_p b_p 6000
+R4_p a_p 0 5000
+R5_p b_p 0 18000
+I1_p b_p a_p DC 1
+* respuesta: VTh con 18 kΩ = (v(a_o)-v(b_o))
+* respuesta: R = (v(a_p)-v(b_p))-(v(a_o)-v(b_o))
+* respuesta: p máx = (v(a_o)-v(b_o))*(v(a_o)-v(b_o))/(4*((v(a_p)-v(b_p))-(v(a_o)-v(b_o))))
+.op
+.end

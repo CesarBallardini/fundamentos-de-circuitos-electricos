@@ -1,0 +1,32 @@
+Ejemplo 12.12 - Delta-Delta desbalanceado (figura 12.30)
+* Fuente en delta: 1 mohm en serie con cada fuente (la misma impedancia interna en las tres) y el
+* vertice c como referencia. Con 1 uohm, la corriente que circula dentro de la delta quedaria fijada por
+* el redondeo de las tres tensiones; con 1 mohm, las corrientes cambian menos de 1e-3. El libro pone
+* tres resistores de 1 Mohm en estrella a tierra; aqui no, porque su corriente pasaria por las fuentes.
+* La corriente de la fuente Vab de a hacia b es la que entra por su borne +: i(vab).
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Vab a qab AC 208 10
+Rsab qab b 1m
+Vbc b qbc AC 208 -110
+Rsbc qbc c 1m
+Vca c qca AC 208 130
+Rsca qca a 1m
+Vtierra c 0 0
+* lineas de 2 + j5 ohm; VLb mide IbB
+RLa a mLa 2
+LLa mLa xa 5
+VLb b pb 0
+RLb pb mLb 2
+LLb mLb xb 5
+RLc c mLc 2
+LLc mLc xc 5
+* carga: 50 ohm de A a B, j30 ohm de B a C (VmBC mide IBC), -j40 ohm de C a A
+RAB xa xb 50
+VmBC xb pbc 0
+LBC pbc xc 30
+CCA xc xa {1/40}
+* respuesta: Iab = i(vab)
+* respuesta: IbB = i(vlb)
+* respuesta: IBC = i(vmbc)
+.ac lin 1 0.159154943 0.159154943
+.end

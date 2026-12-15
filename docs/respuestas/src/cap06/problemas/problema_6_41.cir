@@ -1,0 +1,12 @@
+Problema 6.41 - inductor de 2 H con v = 20(1 - exp(-2t)) V e i(0) = 0.3 A
+* EXP(0 20 td1 0.5 td2 tau2) sube de 0 a 20 V con tau = 0.5 s (td2 = 100 s, despues del final).
+* La fuente de 0 V mide la corriente del inductor.
+V1 a 0 EXP(0 20 1e-12 0.5 100 1)
+Vi a b 0
+L1 b 0 2 ic=0.3
+.tran 1m 1 0 1m uic
+.meas tran i1 find i(vi) at=1
+.meas tran w1 find par('0.5*2*i(vi)*i(vi)') at=1
+* respuesta: i(1 s) = i1
+* respuesta: w(1 s) = w1
+.end

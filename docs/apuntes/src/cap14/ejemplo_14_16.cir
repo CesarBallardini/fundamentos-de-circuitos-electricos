@@ -1,0 +1,13 @@
+Ejemplo 14.16 - resonante en serie (figura 14.55); la salida es la tension del capacitor, nodo 3
+V1 1 0 ac 10
+R1 1 2 2
+L1 2 3 10m
+C1 3 0 4u
+* El libro barre por decada (.ac dec 50 300 3000). Para medir la resonancia, un barrido lineal fino: en f0 la
+* tension del capacitor esta atrasada 90 grados (vp en radianes).
+.meas ac f0 when vp(3)=-1.5707963267948966
+.meas ac w0 param='6.283185307179586*f0'
+* respuesta: ω0 = w0
+* respuesta: f0 = f0
+.ac lin 20001 700 900
+.end

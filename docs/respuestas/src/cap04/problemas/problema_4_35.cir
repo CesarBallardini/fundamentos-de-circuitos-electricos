@@ -1,0 +1,33 @@
+Problema 4.35 - el problema 4.12 con Thevenin
+* El 5 ohm va de b a c: se saca para el equivalente y se repone en la copia _c.
+* Copia _o: terminales abiertos (VTh = v(b) - v(c)).
+V1_o a_o 0 DC 12
+R1_o a_o b_o 6
+R2_o b_o 0 3
+R3_o c_o 0 12
+R4_o c_o d_o 4
+V2_o d_o 0 DC 19
+I1_o c_o b_o DC 2
+* Copia _p: 1 A inyectado en b (RTh = lo que sube v(b) - v(c)).
+V1_p a_p 0 DC 12
+R1_p a_p b_p 6
+R2_p b_p 0 3
+R3_p c_p 0 12
+R4_p c_p d_p 4
+V2_p d_p 0 DC 19
+I1_p c_p b_p DC 2
+I2_p c_p b_p DC 1
+* Copia _c: el circuito completo, con el 5 ohm.
+V1_c a_c 0 DC 12
+R1_c a_c b_c 6
+R2_c b_c 0 3
+R3_c c_c 0 12
+R4_c c_c d_c 4
+V2_c d_c 0 DC 19
+I1_c c_c b_c DC 2
+R5_c b_c c_c 5
+* respuesta: VTh = (v(b_o)-v(c_o))
+* respuesta: RTh = (v(b_p)-v(c_p))-(v(b_o)-v(c_o))
+* respuesta: vo = v(b_c)-v(c_c)
+.op
+.end

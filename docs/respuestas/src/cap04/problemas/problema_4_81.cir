@@ -1,0 +1,23 @@
+Problema 4.81 - el circuito del problema 4.60 por simulacion
+* a: terminal (b = 0); n1, n2, n3: nodos del circulo.
+* Copia _o: terminales abiertos (VTh = v(a)).
+I1_o a_o 0 DC 2
+V1_o a_o n1_o DC 18
+R1_o n1_o n2_o 4
+I2_o n2_o n1_o DC 3
+R2_o n2_o 0 6
+V2_o a_o n3_o DC 10
+R3_o n3_o 0 5
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v(a)).
+I1_p a_p 0 DC 2
+V1_p a_p n1_p DC 18
+R1_p n1_p n2_p 4
+I2_p n2_p n1_p DC 3
+R2_p n2_p 0 6
+V2_p a_p n3_p DC 10
+R3_p n3_p 0 5
+I3_p 0 a_p DC 1
+* respuesta: VTh = v(a_o)
+* respuesta: RTh = v(a_p)-v(a_o)
+.op
+.end

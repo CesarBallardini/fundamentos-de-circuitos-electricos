@@ -1,0 +1,14 @@
+Problema 14.99 - RLC en serie: R = 100 ohm con los L y C de XL = 300 ohm y XC = 5 kohm en 2 MHz
+* Vm (0 V) mide la corriente y H1 la copia en el nodo i (1 V por ampere). En la resonancia la corriente
+* queda en fase con la fuente y vale 1/R; en w1 y w2, 1/sqrt(2) de ese valor.
+V1 in 0 dc 0 ac 1
+Vm in a 0
+R1 a b 100.0
+L1 b c 2.38732414637843e-05
+C1 c 0 1.5915494309189536e-11
+H1 i 0 Vm 1
+.meas ac f0 when vp(i)=0.0
+.meas ac w0 param='6.283185307179586*f0'
+* respuesta: f0 = f0
+.ac lin 20001 5498299.143 10831632.48
+.end

@@ -1,0 +1,13 @@
+Problema 13.13 - impedancia de entrada de un transformador lineal
+* A w = 1 rad/s: j5 -> 5 H, -j1 -> 1 F, j2 -> 2 H; K = 2/5. Fuente de prueba de 1 V: Z = -1/i(vt).
+Vt a 0 DC 0 AC 1
+R1 a b 4
+L1 0 b 5
+L2 c 0 5
+K12 L1 L2 0.4
+R2 c d 4
+C1 d e 1
+L3 e 0 2
+* respuesta: Z = -1/i(vt)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

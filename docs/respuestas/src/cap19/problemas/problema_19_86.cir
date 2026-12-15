@@ -1,0 +1,25 @@
+Problema 19.86 - parametros g con una fuente 5*ix (la de 2 A anulada)
+* Nodos: 1 y 2 bornes +; Vx mide ix (de 1 a 4); 3 entre los 2 y los 3 ohm. F1 lleva 5*ix de tierra
+* al borne 2. La fuente independiente de 2 A no forma parte de los parametros: se anula.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros g, ensayo 1): puerto 1 1 V, puerto 2 abierto.
+Vxa n1a n4a 0
+R1a n4a 0 1
+R2a n4a n3a 2
+R3a n3a n2a 3
+F1a 0 n2a Vxa 5
+Vp1a n1a 0 DC 1
+* Copia b (parametros g, ensayo 2): puerto 1 en corto, puerto 2 1 A.
+Vxb n1b n4b 0
+R1b n4b 0 1
+R2b n4b n3b 2
+R3b n3b n2b 3
+F1b 0 n2b Vxb 5
+Vp1b n1b 0 DC 0
+Ip2b 0 n2b DC 1
+* respuesta: g11 = (-i(vp1a))
+* respuesta: g12 = (-i(vp1b))
+* respuesta: g21 = v(n2a)
+* respuesta: g22 = v(n2b)
+.op
+.end

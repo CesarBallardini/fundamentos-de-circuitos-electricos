@@ -1,0 +1,13 @@
+Problema 13.6 - tension y corriente de bobinas acopladas (w = 2000 rad/s)
+* L1 (punto arriba, nodo a1) recibe v1 = 10 cos 2000t; i2 = 2 sen 2000t = 2/-90 entra por el borne b de L2,
+* que no tiene punto (el punto de L2 esta abajo, en 0). El resistor de 1 nohm evita el lazo fuente-inductor.
+V1 a 0 DC 0 AC 10
+Ra a a1 1e-9
+L1 a1 0 40m
+L2 0 b 5m
+K12 L1 L2 0.6
+I2 0 b DC 0 AC 2 -90
+* respuesta: I1 = i(l1)
+* respuesta: V2 = v(b)
+.ac lin 1 318.3098861837907 318.3098861837907
+.end

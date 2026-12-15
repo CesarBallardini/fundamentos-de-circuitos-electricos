@@ -1,0 +1,23 @@
+Problema 8.58 - el capacitor de 1 F pasa de 4 V con 8 ohm al paralelo de 0.25 H y 0.5 ohm
+* La llave une el comun c con B (0.3 ns) antes de soltar A (0.8 ns). v = v(c).
+V4 y 0 4
+R8 y A 8
+Swd c A ctld 0 llave
+Vctld ctld 0 PWL(0 1 0.5n 1 1n 0)
+Swh c B ctlh 0 llave
+Vctlh ctlh 0 PWL(0 0 0.5n 1)
+C1 c 0 1
+L1 B 0 0.25
+R05 B 0 0.5
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 1m 40 0 2m
+.meas tran v0 find v(c) at=100n
+.meas tran vinf find v(c) at=39.9
+.meas tran wd_t1 when v(c)=0 cross=1 td=1u
+.meas tran wd_t2 when v(c)=0 cross=2 td=1u
+.meas tran wd param='3.141592653589793/(wd_t2-wd_t1)'
+* respuesta: v(0+) = v0
+* respuesta: v(∞) = vinf
+* respuesta: ωd = wd
+.end

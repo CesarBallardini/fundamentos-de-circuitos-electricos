@@ -1,0 +1,26 @@
+Ejemplo 19.11 - parametros y de un amplificador no inversor (R1 = 1k, R2 = 2k, R3 = 3k, datos supuestos)
+* Nodos: 1 y 2 bornes +; 3 salida del amplificador; 4 entrada -.
+* El amplificador operacional ideal es una fuente E de ganancia 1e9 entre la salida y tierra.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros y, ensayo 1): puerto 1 1 V, puerto 2 en corto.
+EO1a n3a 0 n1a n4a 1e9
+R2a n3a n4a 2000
+R1a n4a 0 1000
+R3a n3a n2a 3000
+Vp1a n1a 0 DC 1
+Vp2a n2a 0 DC 0
+* Copia b (parametros y, ensayo 2): puerto 1 en corto, puerto 2 1 V.
+EO1b n3b 0 n1b n4b 1e9
+R2b n3b n4b 2000
+R1b n4b 0 1000
+R3b n3b n2b 3000
+Vp1b n1b 0 DC 0
+Vp2b n2b 0 DC 1
+* respuesta: y11 = (-i(vp1a))
+* respuesta: y12 = (-i(vp1b))
+* respuesta: y21 = (-i(vp2a))
+* respuesta: y22 = (-i(vp2b))
+* respuesta: y21 por la fórmula = -(1e3+2e3)/(1e3*3e3)
+* respuesta: y22 por la fórmula = 1/3e3
+.op
+.end

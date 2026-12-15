@@ -1,0 +1,12 @@
+Problema 3.67 - nodal por inspeccion con una fuente controlada (figura 3.111)
+* G1 = 3 Vo entra a v1 desde tierra, con Vo = v(b) - v(c); nodos a = v1, b = v2, c = v3.
+G1 0 a b c 3
+Ra a 0 10
+Ia a c DC 2
+Rb a b 4
+Rc b 0 5
+Rd b c 2
+Ib 0 c DC 4
+* respuesta: Vo = v(b)-v(c)
+.op
+.end

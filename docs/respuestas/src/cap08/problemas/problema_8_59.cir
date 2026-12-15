@@ -1,0 +1,18 @@
+Problema 8.59 - 4 H y 16 ohm pasan de 40 V con 4 ohm al capacitor de 1/16 F
+* La llave une el comun p con B (0.3 ns) antes de soltar A (0.8 ns). Rfuga deja descargado al capacitor.
+V1 s 0 40
+R4 s A 4
+Swd p A ctld 0 llave
+Vctld ctld 0 PWL(0 1 0.5n 1 1n 0)
+Swh p B ctlh 0 llave
+Vctlh ctlh 0 PWL(0 0 0.5n 1)
+Rfuga B 0 1e15
+C1 B 0 0.0625
+L1 p q 4
+R16 q 0 16
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 1m 25 0 2m
+.meas tran vinf find v(B) at=24.9
+* respuesta: v(∞) = vinf
+.end

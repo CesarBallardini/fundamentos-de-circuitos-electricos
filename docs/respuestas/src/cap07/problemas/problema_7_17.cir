@@ -1,0 +1,19 @@
+Problema 7.17 - 1/4 H con i(0) = 2 A, que ve 3 ohm + 1 ohm con la fuente en cortocircuito
+* La fuente v = 0 es V0; vo = v(a); i(Vm) es i, del nodo a hacia el inductor.
+V0 s 0 0
+R1 s a 1
+R3 a m 3
+Vm m m2 0
+L1 m2 0 0.25 IC=2
+* Vt no forma parte del circuito: marca el instante 1 ns para que .meas mida justo despues de t = 0.
+Vt tm 0 PWL(0 0 1n 1)
+.options method=gear
+.tran 50u 1.25 0 0.2m uic
+.meas tran vo0 find v(a) at=1n
+.meas tran x1 find v(a) at=0.03
+.meas tran x2 find v(a) at=0.12
+.meas tran xf find v(a) at=1.25
+.meas tran tau param='(0.12-0.03)/ln((x1-xf)/(x2-xf))'
+* respuesta: vo(0+) = vo0
+* respuesta: τ = tau
+.end

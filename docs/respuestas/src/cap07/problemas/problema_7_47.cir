@@ -1,0 +1,12 @@
+Problema 7.47 - 0.1 F entre dos nodos con 2 ohm y 8 ohm; fuentes de 3 A en t = 0 y en t = 1 s
+* I2 = 3u(t) sale del nodo r; I1 = 3u(t - 1) entra al nodo l (PWL con flancos de 1 ns); v = v(l) - v(r).
+I1 0 l PWL(0 0 1 0 1.000000001 3)
+R2 l 0 2
+C1 l r 0.1
+R8 r 0 8
+I2 r 0 PWL(0 0 1n 3)
+.options method=gear
+.tran 1m 6 0 2m
+.meas tran v1 find par('v(l)-v(r)') at=1
+* respuesta: v(1) = v1
+.end

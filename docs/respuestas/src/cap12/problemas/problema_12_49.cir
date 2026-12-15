@@ -1,0 +1,29 @@
+Problema 12.49 - ramas de 20 + j10 ohm en delta y en estrella a 220 V
+* Dos copias, cada una con su fuente en estrella de 220 V de linea (neutro en el nodo 0):
+* sufijo d, las ramas en delta entre ad, bd y cd; sufijo y, en estrella (neutro xny).
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Vad ad 0 AC {220/sqrt(3)} 0
+Vbd bd 0 AC {220/sqrt(3)} -120
+Vcd cd 0 AC {220/sqrt(3)} 120
+VmABd ad pABd 0
+RABd pABd mABd 20
+LABd mABd bd 10
+VmBCd bd pBCd 0
+RBCd pBCd mBCd 20
+LBCd mBCd cd 10
+VmCAd cd pCAd 0
+RCAd pCAd mCAd 20
+LCAd mCAd ad 10
+Vay ay 0 AC {220/sqrt(3)} 0
+Vby by 0 AC {220/sqrt(3)} -120
+Vcy cy 0 AC {220/sqrt(3)} 120
+RAy ay mAy 20
+LAy mAy xny 10
+RBy by mBy 20
+LBy mBy xny 10
+RCy cy mCy 20
+LCy mCy xny 10
+* respuesta: a) P delta = real(v(ad)*conj(-i(vad)) + v(bd)*conj(-i(vbd)) + v(cd)*conj(-i(vcd)))
+* respuesta: b) P estrella = real(v(ay)*conj(-i(vay)) + v(by)*conj(-i(vby)) + v(cy)*conj(-i(vcy)))
+.ac lin 1 0.159154943 0.159154943
+.end

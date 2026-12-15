@@ -1,0 +1,28 @@
+Problema 4.8 - superposicion: nodo alimentado por dos fuentes de tension
+* vo: nodo de Vo; m y r: + de las fuentes de 9 V y 3 V.
+* Copia _t: todas las fuentes encendidas.
+R1_t vo_t l_t 4
+R2_t l_t 0 5
+R3_t vo_t m_t 3
+V1_t m_t 0 DC 9
+R4_t vo_t r_t 1
+V2_t r_t 0 DC 3
+* Copia _1: solo la fuente de 9 V.
+R1_1 vo_1 l_1 4
+R2_1 l_1 0 5
+R3_1 vo_1 m_1 3
+V1_1 m_1 0 DC 9
+R4_1 vo_1 r_1 1
+V2_1 r_1 0 DC 0
+* Copia _2: solo la fuente de 3 V.
+R1_2 vo_2 l_2 4
+R2_2 l_2 0 5
+R3_2 vo_2 m_2 3
+V1_2 m_2 0 DC 0
+R4_2 vo_2 r_2 1
+V2_2 r_2 0 DC 3
+* respuesta: Vo = v(vo_t)
+* respuesta: Vo por 9 V = v(vo_1)
+* respuesta: Vo por 3 V = v(vo_2)
+.op
+.end

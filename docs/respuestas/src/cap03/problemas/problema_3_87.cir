@@ -1,0 +1,12 @@
+Problema 3.87 - ganancia de un amplificador (figura 3.123)
+* Con vs = 1 V, la ganancia vo/vs es v(o) en volts.
+Va s 0 DC 1
+Ra s a 2k
+Rb a 0 500
+* 60 v1 con el borne - arriba
+Ea 0 b a 0 60
+Rc b o 200
+Rd o 0 400
+* respuesta: vo/vs = v(o)
+.op
+.end

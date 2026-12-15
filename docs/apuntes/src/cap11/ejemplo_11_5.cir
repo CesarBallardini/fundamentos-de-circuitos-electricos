@@ -1,0 +1,19 @@
+Ejemplo 11.5 - Thevenin de la figura 11.8 y potencia maxima (fasores de pico)
+* A w = 1 rad/s: -j6 ohm es un capacitor de 1/6 F y j5 ohm un inductor de 5 H.
+* Copia 1, la red con su fuente y sin carga: VTh es la tension de n1 (por L1 no circula corriente).
+V1 a1 0 AC 10 0
+R1 a1 n1 4
+R2 n1 m1 8
+C2 m1 0 {1/6}
+L1 n1 o1 5
+* Copia 2, la fuente pasivada (cortocircuito) y 1 A inyectado en el terminal de carga: v(o2) es ZTh.
+R3 n2 0 4
+R4 n2 m2 8
+C4 m2 0 {1/6}
+L2 n2 o2 5
+I2 0 o2 AC 1 0
+* respuesta: ZTh = v(o2)
+* respuesta: VTh = v(n1)
+* respuesta: Pmáx = mag(v(n1))^2/(8*real(v(o2)))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

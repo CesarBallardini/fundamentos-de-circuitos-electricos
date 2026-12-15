@@ -1,0 +1,17 @@
+Problema 12.73 - dos fuentes de 240 V contra una linea comun y una delta de 10 + j30 ohm
+* La linea comun es el nodo 0; t y b son las lineas exteriores. La delta tiene una rama entre t y la
+* comun, otra entre b y la comun y la tercera entre t y b.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Vt t 0 AC 240 -60
+Vb b 0 AC 240 -120
+RT t mT 10
+LT mT 0 30
+RB b mB 10
+LB mB 0 30
+RTB t mTB 10
+LTB mTB b 30
+* respuesta: W1 = real(v(t)*conj(-i(vt)))
+* respuesta: W2 = real(v(b)*conj(-i(vb)))
+* respuesta: P = real(v(t)*conj(-i(vt)) + v(b)*conj(-i(vb)))
+.ac lin 1 0.159154943 0.159154943
+.end

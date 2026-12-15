@@ -1,0 +1,19 @@
+Problema 12.60 - sistema monofasico de tres hilos
+* Dos fuentes de 220 V en serie (s1 arriba, s2 abajo) con el punto medio en el nodo 0; hilos de
+* 4 ohm hasta x (arriba), m (neutro) e y (abajo). VmO mide Io, de x hacia y por Z3.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+V1 s1 0 AC 220 0
+V2 0 s2 AC 220 0
+R1 s1 x 4
+R2 0 m 4
+R3 s2 y 4
+RZ1 x mZ1 15
+CZ1 mZ1 m {1/10}
+RZ2 m mZ2 30
+LZ2 mZ2 y 20
+VmO x po 0
+RZ3 po mZ3 12
+LZ3 mZ3 y 5
+* respuesta: Io = i(vmo)
+.ac lin 1 0.159154943 0.159154943
+.end

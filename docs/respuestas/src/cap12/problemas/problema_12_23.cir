@@ -1,0 +1,22 @@
+Problema 12.23 - delta de 25 a 60 grados ohm a 202 V de linea, con dos wattimetros
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente. Van = 202/sqrt(3) a -30 grados, para que VAB = 202 a 0 grados.
+* Sin impedancia de linea, los vertices de la delta son a, b, c. ZD = 12.5 + j21.651 ohm.
+* W2 lee Re(VCB Ic*); W1 vale 0 y la simulacion lo da como un residuo, asi que no se compara.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC {202/sqrt(3)} -30
+Vb b 0 AC {202/sqrt(3)} -150
+Vc c 0 AC {202/sqrt(3)} 90
+VmAB a pAB 0
+RAB pAB mAB 12.5
+LAB mAB b 21.65063509
+VmBC b pBC 0
+RBC pBC mBC 12.5
+LBC mBC c 21.65063509
+VmCA c pCA 0
+RCA pCA mCA 12.5
+LCA mCA a 21.65063509
+* respuesta: a) IL = mag(i(va))
+* respuesta: b) W2 (línea C) = real((v(c)-v(b))*conj(-i(vc)))
+* respuesta: b) P = real((v(a)-v(b))*conj(-i(va)) + (v(c)-v(b))*conj(-i(vc)))
+.ac lin 1 0.159154943 0.159154943
+.end

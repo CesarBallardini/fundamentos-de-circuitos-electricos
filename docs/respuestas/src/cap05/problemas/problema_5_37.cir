@@ -1,0 +1,16 @@
+Problema 5.37 - sumador con una entrada negativa
+* Figura 5.74: sumador inversor con 30 kohm de realimentacion; entran 1 V por 10 kohm, 2 V por 20 kohm y una
+* fuente de 3 V con el + del lado de tierra (-3 V en el nodo c) por 30 kohm. vo = -30k(1/10k + 2/20k - 3/30k).
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 a 0 DC 1.0
+R1 a n 1e4
+V2 b 0 DC 2.0
+R2 b n 2e4
+V3 0 c DC 3.0
+R3 c n 3e4
+R4 n o 3e4
+E1 o 0 0 n 1e6
+* respuesta: vo = v(o)
+.op
+.end

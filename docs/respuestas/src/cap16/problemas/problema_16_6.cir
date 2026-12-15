@@ -1,0 +1,11 @@
+Problema 16.6 - descarga de un capacitor de 100 mF cargado a 20 V
+* Despues de la conmutacion: el capacitor con IC=20 V sobre 10 ohm.
+C1 1 0 0.1 IC=20
+R1 1 0 10
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 2 0 1m uic
+.meas tran v1 find v(1) at=0.5
+.meas tran v2 find v(1) at=2
+* respuesta: v(0.5 s) = v1
+* respuesta: v(2 s) = v2
+.end

@@ -1,0 +1,18 @@
+Ejemplo 8.6 - 40 V y 30 ohm hasta p; interruptor de p a tierra; 0.4 H de p a n; 50 ohm y 20 uF en n
+* El interruptor se cierra en 1 ns. Vm mide i, de n hacia p por el inductor; v = v(n).
+V1 s 0 40
+R30 s p 30
+Sw p 0 ctl 0 llave
+Vctl ctl 0 PWL(0 0 1n 1)
+Vm n n2 0
+L1 n2 p 0.4
+R50 n 0 50
+C1 n 0 20u
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 1u 1m 0 1u
+.meas tran i0 find i(Vm) at=100n
+.meas tran v0 find v(n) at=100n
+* respuesta: i(0) = i0
+* respuesta: v(0) = v0
+.end

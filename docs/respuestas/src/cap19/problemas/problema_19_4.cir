@@ -1,0 +1,19 @@
+Problema 19.4 - parametros z de una pi con impedancias
+* Analisis de ca a w = 1 rad/s: j10 ohm es 10 H y -j5 ohm es 0.2 F.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros z, ensayo 1): puerto 1 1 A, puerto 2 abierto.
+R1Za n1a 0 12
+L2Za n1a n2a 10
+C3Za n2a 0 0.2
+Ip1a 0 n1a AC 1
+* Copia b (parametros z, ensayo 2): puerto 1 abierto, puerto 2 1 A.
+R1Zb n1b 0 12
+L2Zb n1b n2b 10
+C3Zb n2b 0 0.2
+Ip2b 0 n2b AC 1
+* respuesta: z11 = v(n1a)
+* respuesta: z12 = v(n1b)
+* respuesta: z21 = v(n2a)
+* respuesta: z22 = v(n2b)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

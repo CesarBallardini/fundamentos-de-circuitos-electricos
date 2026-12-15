@@ -1,0 +1,18 @@
+Problema 13.5 - maxima inductancia en serie y en paralelo (L1 = 25 mH, L2 = 60 mH, k = 0.5)
+* A w = 1 rad/s, L = imag(Z) con 1 V aplicado.
+* Serie aditiva: la corriente entra por el punto (primer nodo) de las dos bobinas.
+VS a 0 DC 0 AC 1
+LS1 a b 25m
+LS2 b 0 60m
+KS LS1 LS2 0.5
+* Paralelo aditivo: los dos puntos arriba. El resistor de 1 nohm evita un lazo de fuente e inductores,
+* que no tiene punto de operacion; no cambia la parte imaginaria.
+VP c 0 DC 0 AC 1
+RP c d 1e-9
+LP1 d 0 25m
+LP2 d 0 60m
+KP LP1 LP2 0.5
+* respuesta: Leq serie = imag(-1/i(vs))
+* respuesta: Leq paralelo = imag(-1/i(vp))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

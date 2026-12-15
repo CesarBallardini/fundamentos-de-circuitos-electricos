@@ -1,0 +1,15 @@
+Problema 6.57 - inductancia equivalente con una fuente controlada (figura 6.79)
+* Una corriente en rampa de 1 A/s entra por el terminal: la tension, en volts, es Leq en henrys
+* (v = Leq di/dt).
+* E1 vale 2 di/dt = 0.5 veces la tension del de 4 H (4 di/dt), con el + en x; b es la
+* referencia.
+I1 0 t1 PWL(0 0 1 1)
+L4 t1 x 4
+L3 x 0 3
+E1 x y t1 x 0.5
+L5 y 0 5
+.tran 10m 1 uic
+.meas tran v1 find v(t1) at=0.5
+.meas tran l1 param='v1*1'
+* respuesta: Leq = l1
+.end

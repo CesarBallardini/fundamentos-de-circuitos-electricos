@@ -1,0 +1,12 @@
+Problema 10.26 - dos mallas con una fuente en seno (figura 10.75), omega = 1000 rad/s
+* 20 sen 1000t V = 20 cos(1000t - 90) V. Vm (0 V) mide io, que baja por el inductor.
+V1 s 0 AC 10 0
+R1 s a 2k
+Vm a m 0
+L1 m 0 0.4
+C1 a b 1u
+V2 b 0 AC 20 -90
+* respuesta: Io = i(vm)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 1000/(2 pi) Hz
+.ac lin 1 159.15494309189535 159.15494309189535
+.end

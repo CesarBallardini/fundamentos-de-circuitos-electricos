@@ -1,0 +1,19 @@
+Problema 4.47 - Thevenin y Norton, fuente controlada por Vx
+* G1 lleva 2 Vx de a a tierra, con Vx = v(a).
+* Copia _o: terminales abiertos (VTh = v(a)).
+V1_o p_o 0 DC 30
+R1_o p_o a_o 12
+R2_o a_o 0 60
+G1_o a_o 0 a_o 0 2
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v(a)).
+V1_p p_p 0 DC 30
+R1_p p_p a_p 12
+R2_p a_p 0 60
+G1_p a_p 0 a_p 0 2
+I1_p 0 a_p DC 1
+* respuesta: VTh = v(a_o)
+* respuesta: RTh = v(a_p)-v(a_o)
+* respuesta: IN = v(a_o)/(v(a_p)-v(a_o))
+* respuesta: RN = v(a_p)-v(a_o)
+.op
+.end

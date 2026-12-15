@@ -1,0 +1,26 @@
+Problema 8.24 - llave de dos vias: 10 ohm y 0.25 H pasan de 4 A con 20 ohm al capacitor de 10 mF
+* La llave une el comun p con B (0.3 ns) antes de soltar A (0.8 ns). Rfuga deja descargado al capacitor.
+* Vm mide i, hacia abajo por el inductor.
+I1 0 A 4
+R20 A 0 20
+Swd p A ctld 0 llave
+Vctld ctld 0 PWL(0 1 0.5n 1 1n 0)
+Swh p B ctlh 0 llave
+Vctlh ctlh 0 PWL(0 0 0.5n 1)
+Rfuga B 0 1e15
+C1 B 0 10m
+R10 p 0 10
+Vm p p2 0
+L1 p2 0 0.25
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 0.1m 8 0 0.1m
+.meas tran i0 find i(Vm) at=100n
+.meas tran iinf find i(Vm) at=7.99
+.meas tran wd_t1 when i(Vm)=0 cross=1 td=1u
+.meas tran wd_t2 when i(Vm)=0 cross=2 td=1u
+.meas tran wd param='3.141592653589793/(wd_t2-wd_t1)'
+* respuesta: i(0+) = i0
+* respuesta: i(∞) = iinf
+* respuesta: ωd = wd
+.end

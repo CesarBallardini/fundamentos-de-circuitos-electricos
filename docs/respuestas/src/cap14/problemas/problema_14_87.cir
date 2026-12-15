@@ -1,0 +1,15 @@
+Problema 14.87 - escalera de tres secciones: 1 F en serie y 1 ohm a tierra
+* Con 1 V de entrada, v(c) es H (H(inf) = 1); w0 esta donde |H| = 1/sqrt(2).
+V1 in 0 dc 0 ac 1
+C1 in a 1
+R1 a 0 1
+C2 a b 1
+R2 b 0 1
+C3 b c 1
+R3 c 0 1
+.meas ac f0 when vm(c)=0.7071067811865475
+.meas ac w0 param='6.283185307179586*f0'
+* respuesta: ω0 = w0
+* respuesta: f0 = f0
+.ac lin 20001 0.3 2
+.end

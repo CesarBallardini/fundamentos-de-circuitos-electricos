@@ -1,0 +1,14 @@
+Ejemplo 10.7 - transformacion de fuentes (figura 10.17)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+V1 s 0 AC 20 -90
+R1 s a 5
+R2 a c 3
+L1 c 0 4
+R3 a d 4
+C1 d e {1/13}
+R4 e 0 10
+* respuesta: Vx = v(e)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

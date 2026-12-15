@@ -133,6 +133,20 @@ $$
 
 La del escalón sale de integrar $e^{-st}$, que en $\infty$ se anula si $\sigma > 0$; la de la exponencial es la misma integral con $s + a$ en lugar de $s$, y converge para $\sigma > -a$; la del impulso es la propiedad de selección del capítulo 7 (el impulso «toma» el valor de $e^{-st}$ en $t = 0$, que es 1), y es la razón por la que el límite inferior tiene que ser $0^-$.
 
+??? example "Código del ejemplo 15.1"
+
+    === "Python"
+
+        ```python title="ejemplo_15_1.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_1.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_1.m"
+        ```
+
 El ejemplo 15.2 (p. 679) obtiene el seno escribiéndolo con exponenciales complejas (identidad de Euler) y aplicando el par de la exponencial con $a = \mp j\omega$:
 
 $$
@@ -140,6 +154,20 @@ $$
 \;\Leftrightarrow\;
 \frac{1}{2j}\left(\frac{1}{s - j\omega} - \frac{1}{s + j\omega}\right) = \frac{\omega}{s^2 + \omega^2}
 $$
+
+??? example "Código del ejemplo 15.2"
+
+    === "Python"
+
+        ```python title="ejemplo_15_2.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_2.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_2.m"
+        ```
 
 Los problemas de práctica 15.1 y 15.2 agregan la rampa, $t\,u(t) \Leftrightarrow 1/s^2$, la exponencial creciente, $e^{at}u(t) \Leftrightarrow 1/(s - a)$, y el coseno, $\cos\omega t\,u(t) \Leftrightarrow s/(s^2 + \omega^2)$.
 
@@ -358,17 +386,89 @@ Sólo coinciden si $\omega = 1$; la fila del coseno, justo debajo, sí lleva su 
 ### Ejemplos del libro, resueltos en una línea
 
 - Ejemplo 15.3 (p. 687): por linealidad, $\delta(t) + 2u(t) - 3e^{-2t} \Leftrightarrow 1 + 2/s - 3/(s + 2) = (s^2 + s + 4)/[s(s + 2)]$.
+
+??? example "Código del ejemplo 15.3"
+
+    === "Python"
+
+        ```python title="ejemplo_15_3.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_3.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_3.m"
+        ```
+
 - Ejemplo 15.4 (p. 688): derivando dos veces $2/(s^2 + 4)$ respecto de $s$, $t^2\,\text{sen}\,2t \Leftrightarrow (12s^2 - 16)/(s^2 + 4)^3$; la primera derivada es $-4s/(s^2 + 4)^2$, y la segunda junta $-4(s^2 + 4) + 16s^2$ sobre $(s^2 + 4)^3$.
+
+??? example "Código del ejemplo 15.4"
+
+    === "Python"
+
+        ```python title="ejemplo_15_4.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_4.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_4.m"
+        ```
+
 - Ejemplo 15.5 (p. 688): la compuerta de altura 10 entre $t = 2$ y $t = 3$ es $10[u(t - 2) - u(t - 3)]$, y por desplazamiento en el tiempo $G(s) = 10(e^{-2s} - e^{-3s})/s$.
 
     ![Figura 15.5: la función compuerta g(t), que vale 10 entre t = 2 y t = 3 y cero fuera de ese intervalo.](img/cap15/fig-15-05.png)
+
+??? example "Código del ejemplo 15.5"
+
+    === "Python"
+
+        ```python title="ejemplo_15_5.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_5.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_5.m"
+        ```
 
 - Ejemplo 15.6 (p. 689): el primer período del diente de sierra ($2t$ entre 0 y 1, cero entre 1 y 2) se escribe $2t\,u(t) - 2(t - 1)\,u(t - 1) - 2u(t - 1)$; su transformada es $F_1 = 2(1 - e^{-s} - se^{-s})/s^2$, y con (15.40) y $T = 2$, $F(s) = F_1(s)/(1 - e^{-2s})$.
 
     ![Figura 15.7: la función periódica f(t), un diente de sierra de período 2 que sube con pendiente 2 desde 0 hasta 2 entre t = 0 y t = 1, cae a cero y queda en cero hasta t = 2; se repite entre 2 y 3 y entre 4 y 5.](img/cap15/fig-15-07.png)
 
+??? example "Código del ejemplo 15.6"
+
+    === "Python"
+
+        ```python title="ejemplo_15_6.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_6.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_6.m"
+        ```
+
 - Ejemplo 15.7 (p. 689): $H(s) = 20/[(s + 3)(s^2 + 8s + 25)]$ tiene polos en $-3$ y $-4 \pm j3$, todos a la izquierda; $sH(s)$ tiende a 0 cuando $s \to \infty$ (grado 3 contra 1) y vale 0 en $s = 0$, de modo que $h(0) = h(\infty) = 0$.
   La inversión del ejemplo 15.11 lo confirma.
+
+??? example "Código del ejemplo 15.7"
+
+    === "Python"
+
+        ```python title="ejemplo_15_7.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_7.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_7.m"
+        ```
 
 Todos los pares de la tabla y los resultados de estos ejemplos se verificaron con una inversión numérica (Talbot) o, en los que tienen retardos, calculando numéricamente la integral (15.1) en varios valores reales de $s$.
 
@@ -579,8 +679,52 @@ Cuando todos los coeficientes ya están, conviene un **control independiente**: 
 ### Ejemplos del libro, resueltos en una línea
 
 - Ejemplo 15.8 (p. 693): las fracciones ya están dadas; $3/s - 5/(s + 1) + 6/(s^2 + 4)$ se invierte término a término en $3 - 5e^{-t} + 3\,\text{sen}\,2t$ (el 6 es $3 \cdot 2$, con $\omega = 2$).
+
+??? example "Código del ejemplo 15.8"
+
+    === "Python"
+
+        ```python title="ejemplo_15_8.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_8.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_8.m"
+        ```
+
 - Ejemplo 15.9 (p. 693): $(s^2 + 12)/[s(s + 2)(s + 3)]$ tiene residuos $A = 12/6 = 2$, $B = 16/(-2) = -8$ y $C = 21/3 = 7$, así que $f(t) = 2 - 8e^{-2t} + 7e^{-3t}$; control: $f(0^+) = 2 - 8 + 7 = 1$, igual a $\lim_{s\to\infty}sF(s) = 1$.
+
+??? example "Código del ejemplo 15.9"
+
+    === "Python"
+
+        ```python title="ejemplo_15_9.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_9.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_9.m"
+        ```
+
 - Ejemplo 15.11 (p. 695): $20/[(s + 3)(s^2 + 8s + 25)]$ da $A = 20/10 = 2$ por residuo; con $s = 0$ y $s = 1$ salen $C = -10$ y $B = -2$, y con el cuadrado $(s + 4)^2 + 9$ queda $h(t) = 2e^{-3t} - 2e^{-4t}\cos 3t - \tfrac23e^{-4t}\,\text{sen}\,3t = 2e^{-3t} - 2.108\,e^{-4t}\cos(3t - 18.43^\circ)$, con $2.108 = \sqrt{2^2 + (2/3)^2}$; confirma $h(0) = 2 - 2 = 0$ del ejemplo 15.7.
+
+??? example "Código del ejemplo 15.11"
+
+    === "Python"
+
+        ```python title="ejemplo_15_11.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_11.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_11.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 15.9, p. 694, dice $f(t) = (2 - 8e^{-2t} - 7e^{-3t})\,u(t)$; debe decir $+7e^{-3t}$, porque el residuo del polo en $-3$ es $C = +7$, como calcula el propio libro por los dos métodos, y con el signo impreso la función empezaría en $f(0^+) = -13$ en lugar de $\lim_{s\to\infty}sF(s) = 1$.
@@ -622,6 +766,20 @@ $$
 En $s = 1$, el lado izquierdo vale $14/(1 \cdot 2 \cdot 9) = 0.7778$ y el derecho $1 - 7 + 22/9 + 13/3 = 0.7778$.
 La derivada inicial también coincide: $\lim_{s\to\infty}s^2V(s) = 10$, y de la fórmula, $v'(0^+) = 14 - 26 + 22 = 10$.
 La inversión numérica de $V(s)$ reproduce $v(t)$ con un error del orden de $10^{-12}$.
+
+??? example "Código del ejemplo 15.10"
+
+    === "Python"
+
+        ```python title="ejemplo_15_10.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_10.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_10.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 15.10, p. 695, dice $v(t) = (1 + 14e^{-t} + 13e^{-2t} + 22te^{-2t})\,u(t)$; debe decir $-14e^{-t}$, porque el residuo del polo en $-1$ es $B = -14$, como figura en la expansión de la línea anterior, y con el signo impreso $v(0^+)$ valdría $1 + 14 + 13 = 28$ en lugar de $\lim_{s\to\infty}sV(s) = 0$.
@@ -791,9 +949,37 @@ Conviene voltear la función más simple; en el ejemplo 15.13 del libro, voltear
 
     ![Figura 15.10: las dos señales del ejemplo 15.12; x1(t) vale 2 entre t = 0 y t = 1, y x2(t) vale 1 entre t = 1 y t = 3; las dos son nulas fuera de esos intervalos.](img/cap15/fig-15-10.png)
 
+??? example "Código del ejemplo 15.12"
+
+    === "Python"
+
+        ```python title="ejemplo_15_12.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_12.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_12.m"
+        ```
+
 - Ejemplo 15.13 (p. 702): convolucionar con $u(t)$ es integrar; la rampa $g(t) = t$ entre 0 y 1 da $t^2/2$ hasta $t = 1$ y después el área total, $1/2$.
 
     ![Figura 15.16: arriba, g(t), una rampa que sube de 0 a 1 entre t = 0 y t = 1 y cae a cero; abajo, el escalón unitario u(t).](img/cap15/fig-15-16.png)
+
+??? example "Código del ejemplo 15.13"
+
+    === "Python"
+
+        ```python title="ejemplo_15_13.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_13.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_13.m"
+        ```
 
 - Problema de práctica 15.13: la respuesta es $3(1 - e^{-t})$ entre 0 y 1 y $3(e - 1)e^{-t}$ después.
 - Problema de práctica 15.14: con $H(s) = 2/(s + 2)$ y $V_s = 10/(s + 1)$, $v_o = 20(e^{-t} - e^{-2t})$ V, el mismo par de (15.79).
@@ -838,6 +1024,26 @@ Volteando el pulso (que es la función más simple) y corriéndolo $t$, la venta
 Los dos caminos coinciden, y empalman en $t = 2$ con $i_o = 1 - e^{-2} = 0.8647\,\text{A}$.
 Es la carga y descarga de un inductor del capítulo 7: sube hacia 1 A con $\tau = 1\,\text{s}$ mientras dura el pulso, y cuando el pulso termina la corriente se descarga por el resistor (0.318 A en $t = 3$ s).
 La convolución numérica del pulso con $e^{-t}$ y la integración de $L\,di_o/dt = R(i_s - i_o)$ reproducen los mismos valores.
+
+??? example "Código del ejemplo 15.14"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_14.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_15_14.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_14.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_14.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 15.14, p. 705, ecuación (15.14.6), segunda línea, dice $(1 - e^{-t})[u(t - 2) - u(t)] - (1 - e^2e^{-t})\,u(t - 2)$; debe decir $(1 - e^{-t})\,u(t) - (1 - e^2e^{-t})\,u(t - 2)$, porque el primer término, (15.14.4), vale desde $t = 0$ para todo $t$, y con el corchete impreso daría $-(1 - e^{-t})$ entre 0 y 2 (una corriente negativa) y $e^2e^{-t} - 1$ después, en lugar del resultado de la tercera línea.
@@ -950,6 +1156,21 @@ Con una fuente senoidal eso ahorra bastante, como muestra el ejemplo del cortoci
 ### Ejemplos del libro, resueltos en una línea
 
 - Ejemplo 15.16 (p. 707): $y' + 5y + 6\int_0^t y\,d\tau = u(t)$ con $y(0) = 2$; multiplicando por $s$ la ecuación transformada, $Y(s)(s^2 + 5s + 6) = 2s + 1$, y $Y = -3/(s + 2) + 5/(s + 3)$, es decir $y = -3e^{-2t} + 5e^{-3t}$; control: $y(0) = -3 + 5 = 2$.
+
+??? example "Código del ejemplo 15.16"
+
+    === "Python"
+
+        ```python title="ejemplo_15_16.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_16.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_16.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_16.m"
+        ```
+
 - Problema de práctica 15.15: con $v(0) = v'(0) = 1$ y excitación $e^{-t}$, $V(s) = (s^2 + 6s + 6)/[(s + 1)(s + 2)^2]$, que da $e^{-t} + 2te^{-2t}$ (el residuo simple del polo doble resulta nulo).
 - Problema de práctica 15.16: $Y(s) = 2s/[(s + 1)(s + 2)(s + 3)]$ y $y = -e^{-t} + 4e^{-2t} - 3e^{-3t}$, que empieza en cero como pide $y(0) = 0$.
 
@@ -992,6 +1213,20 @@ Las condiciones iniciales: $v(0) = \tfrac14 + \tfrac12 + \tfrac14 = 1$ y $v'(0) 
 El valor final: con los polos de $sV(s)$ en $-2$ y $-4$, el teorema vale y da $\lim_{s\to0}sV(s) = 2/8 = 1/4$, que es también el régimen de cd de la ecuación ($8v = 2$).
 La integración numérica de la ecuación coincide con la fórmula a $10^{-12}$.
 Los exponentes $-2$ y $-4$ son las raíces de $s^2 + 6s + 8$, la ecuación característica del capítulo 8: el denominador de la transformada siempre contiene los polos naturales del circuito, más los de la excitación.
+
+??? example "Código del ejemplo 15.15"
+
+    === "Python"
+
+        ```python title="ejemplo_15_15.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_15.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_15.m"
+        ```
 
 ### Ejemplo: la componente de cd de una corriente de cortocircuito, en $s$
 

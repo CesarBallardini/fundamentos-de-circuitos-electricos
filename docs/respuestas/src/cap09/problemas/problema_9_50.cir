@@ -1,0 +1,10 @@
+Problema 9.50 - 5 cos(100t + 40) A con 1 mF y 0.1 H + 20 ohm
+* vx es la tension del resistor de 20 ohm, + arriba (nodo b).
+I1 0 a DC 0 AC 5 40
+C1 a 0 1m
+L1 a b 0.1
+R1 b 0 20
+* respuesta: Vx = v(b)
+* omega = 100 rad/s: f = omega/(2 pi) = 15.91549431 Hz
+.ac lin 1 15.915494309189533 15.915494309189533
+.end

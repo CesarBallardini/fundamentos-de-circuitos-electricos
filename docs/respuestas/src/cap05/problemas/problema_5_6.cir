@@ -1,0 +1,12 @@
+Problema 5.6 - fuente entre la entrada inversora y la salida
+* Figura 5.45: la entrada no inversora va a tierra y una fuente de 1 mV esta entre la entrada inversora n (su
+* borne +) y la salida o (su borne -). Modelo del 741 del ejemplo 5.1 (A = 2x10^5, Ri = 2 Mohm, Ro = 50 ohm).
+* Con el ideal, vn = 0 y vo = -1 mV; el modelo lo corrige en la sexta cifra.
+* Modelo de ganancia finita: Ri entre las entradas y la fuente E = A*(v+ - v-) detras de Ro.
+V1 n o DC 1e-3
+Ri1 0 n 2e6
+E1 o_x 0 0 n 2e5
+Ro1 o_x o 50.0
+* respuesta: vo = v(o)
+.op
+.end

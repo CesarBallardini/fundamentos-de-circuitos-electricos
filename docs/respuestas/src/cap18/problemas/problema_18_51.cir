@@ -1,0 +1,10 @@
+Problema 18.51 - 10 exp(-t) u(t) V sobre 2 ohm en serie con 1 H: energia del resistor
+* Fuente comportamental; uic arranca con el inductor sin corriente. Vm (0 V) mide i.
+B1 a 0 V = 10*exp(-time)
+Vm a b DC 0
+R1 b c 2
+L1 c 0 1 ic=0
+.tran 1m 40 0 1m uic
+.meas tran w integ par('2*i(vm)*i(vm)') from=0 to=40
+* respuesta: W = w
+.end

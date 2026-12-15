@@ -1,0 +1,54 @@
+Problema 5.83 - CDA de seis bits
+* Sumador inversor: cada bit Vk (0 o 1 V) llega por Rk = 10 kohm * 2^(k-1) a la entrada inversora n;
+* Rf = 10 kohm de n a la salida o. Tres palabras, en copias con sufijo _a, _b, _c: la hallada en a)
+* (debe dar -Vo = 1.1875 V), la de b) y la de c).
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-).
+* Palabra 100110: V1 (MSB) a V6 (LSB), 1 V por bit en 1
+V1_a b1_a 0 DC 1
+R1_a b1_a n_a 10k
+V2_a b2_a 0 DC 0
+R2_a b2_a n_a 20k
+V3_a b3_a 0 DC 0
+R3_a b3_a n_a 40k
+V4_a b4_a 0 DC 1
+R4_a b4_a n_a 80k
+V5_a b5_a 0 DC 1
+R5_a b5_a n_a 160k
+V6_a b6_a 0 DC 0
+R6_a b6_a n_a 320k
+Rf_a n_a o_a 10k
+E_a o_a 0 0 n_a 1e6
+* Palabra 011011: V1 (MSB) a V6 (LSB), 1 V por bit en 1
+V1_b b1_b 0 DC 0
+R1_b b1_b n_b 10k
+V2_b b2_b 0 DC 1
+R2_b b2_b n_b 20k
+V3_b b3_b 0 DC 1
+R3_b b3_b n_b 40k
+V4_b b4_b 0 DC 0
+R4_b b4_b n_b 80k
+V5_b b5_b 0 DC 1
+R5_b b5_b n_b 160k
+V6_b b6_b 0 DC 1
+R6_b b6_b n_b 320k
+Rf_b n_b o_b 10k
+E_b o_b 0 0 n_b 1e6
+* Palabra 111111: V1 (MSB) a V6 (LSB), 1 V por bit en 1
+V1_c b1_c 0 DC 1
+R1_c b1_c n_c 10k
+V2_c b2_c 0 DC 1
+R2_c b2_c n_c 20k
+V3_c b3_c 0 DC 1
+R3_c b3_c n_c 40k
+V4_c b4_c 0 DC 1
+R4_c b4_c n_c 80k
+V5_c b5_c 0 DC 1
+R5_c b5_c n_c 160k
+V6_c b6_c 0 DC 1
+R6_c b6_c n_c 320k
+Rf_c n_c o_c 10k
+E_c o_c 0 0 n_c 1e6
+* respuesta: b) −Vo = -v(o_b)
+* respuesta: c) −Vo máx = -v(o_c)
+.op
+.end

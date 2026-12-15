@@ -1,0 +1,27 @@
+Problema 14.57 - escaleras a) RC y b) RL alimentadas por la misma fuente; salidas en los nodos b y d
+* En la resonancia la salida queda en fase con la entrada y vale el maximo; en w1 y w2, el maximo/sqrt(2).
+V1 in 0 dc 0 ac 1
+* a) 1 ohm, 1 F a tierra, 1 F en serie y 1 ohm de salida
+R1 in a 1
+C1 a 0 1
+C2 a b 1
+R2 b 0 1
+* b) 1 H, 1 ohm a tierra, 1 ohm en serie y 1 H de salida
+L1 in c 1
+R3 c 0 1
+R4 c d 1
+L2 d 0 1
+.meas ac f0a when vp(b)=0
+.meas ac f0b when vp(d)=0
+.meas ac hmax find vm(b) when vp(b)=0
+.meas ac f1 when vm(b)=0.23570226039551584 cross=1
+.meas ac f2 when vm(b)=0.23570226039551584 cross=2
+.meas ac w0a param='6.283185307179586*f0a'
+.meas ac w0b param='6.283185307179586*f0b'
+.meas ac ba param='6.283185307179586*(f2-f1)'
+* respuesta: a) ω0 = w0a
+* respuesta: b) ω0 = w0b
+* respuesta: a) B = ba
+* respuesta: H máximo = hmax
+.ac lin 40001 0.01 1
+.end

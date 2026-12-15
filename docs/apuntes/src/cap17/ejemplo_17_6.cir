@@ -1,0 +1,36 @@
+Ejemplo 17.6 - onda cuadrada de 0 a 1 V en 5 ohm y 2 H, vo sobre la bobina (figura 17.20)
+* Cada armonica es un circuito fasorial: una copia del circuito por armonica, cada una con su fuente AC
+* (amplitud de pico y fase de esa armonica, referida al coseno).
+* copia 0: la cd, 0.5 V (en f = 0 los capacitores quedan abiertos)
+V0 s0 0 AC 0.5 0
+R1_0 s0 o0 5
+L1_0 o0 0 2
+* copia 1: armonica 1, 0.63662 V con fase -90 grados (coseno)
+V1 s1 0 AC 0.636619772368 -90
+R1_1 s1 o1 5
+L1_1 o1 0 2
+* copia 3: armonica 3, 0.212207 V con fase -90 grados (coseno)
+V3 s3 0 AC 0.212206590789 -90
+R1_3 s3 o3 5
+L1_3 o3 0 2
+* copia 5: armonica 5, 0.127324 V con fase -90 grados (coseno)
+V5 s5 0 AC 0.127323954474 -90
+R1_5 s5 o5 5
+L1_5 o5 0 2
+* copia 7: armonica 7, 0.0909457 V con fase -90 grados (coseno)
+V7 s7 0 AC 0.0909456817668 -90
+R1_7 s7 o7 5
+L1_7 o7 0 2
+* barrido lineal desde 0 con paso f0: pasa justo por cada armonica (y una mas, de margen)
+.ac lin 9 0 4
+.meas ac vocd find vr(o0) at=0
+.meas ac a1 find vm(o1) at=0.5
+.meas ac a3 find vm(o3) at=1.5
+.meas ac a5 find vm(o5) at=2.5
+.meas ac a7 find vm(o7) at=3.5
+* respuesta: vo cd = vocd
+* respuesta: A1 = a1
+* respuesta: A3 = a3
+* respuesta: A5 = a5
+* respuesta: A7 = a7
+.end

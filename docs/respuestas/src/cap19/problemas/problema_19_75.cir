@@ -1,0 +1,50 @@
+Problema 19.75 - una red z y una red y en cascada
+* La red z se arma con fuentes controladas por corriente: en el puerto 1, V1 = z11*I1 + z12*I2
+* (H11 y H12 en serie); en el puerto 2, V2 = z21*I1 + z22*I2. Los amperimetros Vi1 y Vi2 miden
+* I1 e I2, que entran a la red por los bornes n1 y n2.
+* La red y va entre n2 y n3 con cuatro fuentes G: I1 = 8*V(n2) - 4*V(n3), I2 = 2*V(n2) + 10*V(n3).
+* Copias a y b: 1 V en un extremo y el otro en corto (parametros y de la cascada).
+* Copia c: fuente ideal de 1 V y carga de 2 ohm.
+Vi1a n1a n11a 0
+H11a n11a n12a Vi1a 8
+H12a n12a 0 Vi2a 6
+Vi2a n2a n21a 0
+H21a n21a n22a Vi1a 4
+H22a n22a 0 Vi2a 5
+G11a n2a 0 n2a 0 8
+G12a n2a 0 n3a 0 -4
+G21a n3a 0 n2a 0 2
+G22a n3a 0 n3a 0 10
+Vp1a n1a 0 DC 1
+Vp3a n3a 0 DC 0
+Vi1b n1b n11b 0
+H11b n11b n12b Vi1b 8
+H12b n12b 0 Vi2b 6
+Vi2b n2b n21b 0
+H21b n21b n22b Vi1b 4
+H22b n22b 0 Vi2b 5
+G11b n2b 0 n2b 0 8
+G12b n2b 0 n3b 0 -4
+G21b n3b 0 n2b 0 2
+G22b n3b 0 n3b 0 10
+Vp1b n1b 0 DC 0
+Vp3b n3b 0 DC 1
+Vi1c n1c n11c 0
+H11c n11c n12c Vi1c 8
+H12c n12c 0 Vi2c 6
+Vi2c n2c n21c 0
+H21c n21c n22c Vi1c 4
+H22c n22c 0 Vi2c 5
+G11c n2c 0 n2c 0 8
+G12c n2c 0 n3c 0 -4
+G21c n3c 0 n2c 0 2
+G22c n3c 0 n3c 0 10
+Vic n1c 0 DC 1
+RLc n3c 0 2
+* respuesta: a) y11 = -i(vp1a)
+* respuesta: a) y12 = -i(vp1b)
+* respuesta: a) y21 = -i(vp3a)
+* respuesta: a) y22 = -i(vp3b)
+* respuesta: b) Vo/Vi = v(n3c)
+.op
+.end

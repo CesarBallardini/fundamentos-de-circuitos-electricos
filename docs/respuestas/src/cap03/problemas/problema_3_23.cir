@@ -1,0 +1,12 @@
+Problema 3.23 - un supernodo con una fuente controlada (figura 3.72)
+Va s 0 DC 30
+Ra s a 1
+Rb a 0 2
+Rc a b 4
+* E1 = 2 Vo, con Vo = v(a)
+E1 b c a 0 2
+Rd c 0 16
+Ia 0 c DC 3
+* respuesta: vo = v(a)
+.op
+.end

@@ -1,0 +1,14 @@
+Problema 3.71 - lazos por inspeccion, tres lazos (figura 3.115)
+* Nodos: a (arriba), m (centro), r (derecha), y (entre el 2 ohm y la fuente de 5 V).
+Va a 0 DC 10
+Ra a m 5
+Rb m 0 4
+Rc a r 3
+Rd m r 1
+Re r y 2
+Vb y 0 DC 5
+* respuesta: i1 = -i(va)
+* respuesta: i2 = (v(r)-v(y))/2
+* respuesta: i3 = (v(a)-v(r))/3
+.op
+.end

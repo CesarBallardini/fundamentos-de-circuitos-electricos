@@ -1,0 +1,11 @@
+Problema 13.8 - tension en un secundario cargado (w = 4 rad/s)
+* Los dos puntos arriba (primer nodo de cada L); K = 1/sqrt(2*1).
+Vs a 0 DC 0 AC 2
+R4 a b 4
+L1 b 0 2
+L2 c 0 1
+K12 L1 L2 0.7071067811865475
+R2 c 0 2
+* respuesta: V = v(c)
+.ac lin 1 0.6366197723675814 0.6366197723675814
+.end

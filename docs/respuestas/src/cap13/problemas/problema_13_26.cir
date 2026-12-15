@@ -1,0 +1,21 @@
+Problema 13.26 - corriente del secundario segun el punto
+* A w = 1 rad/s: -j30 -> 1/30 F, j20 -> 20 H, j40 -> 40 H, k = 0.601. Copias con el punto del secundario
+* arriba (sufijo a: L2 c 0) y abajo (sufijo b: L2 0 c). Io = V(c)/10.
+ISa 0 aa DC 0 AC 4 60
+R50a aa 0 50
+C1a aa ba 0.03333333333333333
+L1a ba 0 20
+L2a ca 0 40
+K12a L1a L2a 0.601
+R10a ca 0 10
+ISb 0 ab DC 0 AC 4 60
+R50b ab 0 50
+C1b ab bb 0.03333333333333333
+L1b bb 0 20
+L2b 0 cb 40
+K12b L1b L2b 0.601
+R10b cb 0 10
+* respuesta: Io = v(ca)/10
+* respuesta: Io, punto abajo = v(cb)/10
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

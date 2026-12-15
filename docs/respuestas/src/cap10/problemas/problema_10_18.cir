@@ -1,0 +1,17 @@
+Problema 10.18 - tres nodos y una fuente controlada por tension (figura 10.67)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* G1 inyecta 2 vx = 2 v(a) en el nodo b.
+I1 0 a AC 4 45
+R1 a 0 2
+R2 a m 8
+L1 m b 6
+G1 0 b a 0 2
+C1 b 0 1
+R3 b n 4
+L2 n c 5
+C2 c 0 0.5
+* respuesta: Vo = v(c)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end
