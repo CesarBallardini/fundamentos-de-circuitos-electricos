@@ -1,0 +1,59 @@
+/* Barra «Ejecutar» de los bloques de Python y Octave (run-embed.js). Reusa el
+   aspecto del widget de SPICE (spice-embed.css): .spice-embed, la barra de
+   herramientas, los botones, el editor y la píldora de estado. */
+
+.md-typeset .run-embed {
+  margin-top: -0.6em;
+}
+
+/* El editor y los botones de Material fijan display: sin esto, hidden no los oculta. */
+.md-typeset .run-embed [hidden],
+.md-typeset .highlight[hidden] {
+  display: none !important;
+}
+
+.md-typeset .run-embed__editor {
+  font-size: 0.85em;
+}
+
+.md-typeset .run-embed .spice-embed__toolbar {
+  padding: 0.4em 0.8em;
+}
+
+.md-typeset .run-embed__output {
+  max-height: 24em;
+  margin: 0;
+  padding: 0.6em 0.8em;
+  overflow: auto;
+  border-top: 1px solid var(--spice-border);
+  background-color: var(--md-code-bg-color);
+  color: var(--md-code-fg-color);
+  font-family: var(--md-code-font-family);
+  font-size: 0.85em;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.md-typeset .run-embed__stderr {
+  color: #c62828;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .run-embed__stderr {
+  color: #ff7b72;
+}
+
+.md-typeset .run-embed__hint {
+  color: var(--spice-muted);
+}
+
+.md-typeset .run-embed__frame {
+  border-top: 1px solid var(--spice-border);
+}
+
+.md-typeset .run-embed__iframe {
+  display: block;
+  width: 100%;
+  height: 28em;
+  border: 0;
+}

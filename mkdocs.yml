@@ -88,12 +88,20 @@ extra_javascript:
   - javascripts/katex.js
   - path: assets/js/spice-embed.js
     type: module
+  # «Ejecutar» en los bloques de Python (Pyodide) y de Octave (JupyterLite en octave/, ver hooks).
+  - path: assets/js/run-embed.js
+    type: module
 
 extra_css:
   - https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css
   - assets/stylesheets/spice-embed.css
+  - assets/stylesheets/run-embed.css
   # Bloques de las páginas de respuestas (un problema por bloque, miniaturas a la derecha).
   - assets/stylesheets/respuestas.css
+
+# Copia el sitio de JupyterLite con Octave (make octave-lite) a octave/ después de cada build.
+hooks:
+  - tools/octave_lite_hook.py
 
 # docs/libro/ contiene el libro convertido (capítulos capNN-*.md e img/). Sus páginas pueden quedar fuera de
 # la navegación sin que el build falle; para listarlas, agregar sus entradas debajo de index.md en nav.

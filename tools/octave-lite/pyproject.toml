@@ -1,0 +1,16 @@
+# Construye el sitio de JupyterLite con GNU Octave (xeus-octave) que usan los bloques de Octave del sitio para
+# ejecutarse en el navegador. Proyecto aparte del principal: lo corre tools/construir_octave_lite.py.
+[project]
+name = "octave-lite"
+version = "0.0.0"
+description = "Sitio de JupyterLite con xeus-octave para ejecutar Octave en el navegador."
+requires-python = ">=3.13"
+dependencies = [
+    "jupyterlite-core==0.8.8",
+    "jupyterlite-xeus==7.1.2",
+    "jupyter-server==2.21.2",
+    "empack==6.0.1",
+]
+
+[tool.uv]
+package = false

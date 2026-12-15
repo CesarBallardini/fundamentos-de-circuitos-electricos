@@ -85,6 +85,7 @@ del ejemplo. Siguen la misma forma que los de los problemas (sección «Código 
 `tools/RESPUESTAS.md`: `resolver()` y `main()` que imprime «nombre = valor unidad», función de Octave sin
 argumentos, líneas `* respuesta:` en la netlist), con dos diferencias: el docstring cita la página del libro y
 termina con «Respuesta del libro: …», y las claves las elige el ejemplo, porque no hay una función de soluciones.
+Corren también en el navegador, con las mismas condiciones (viñeta «En el navegador» de esa sección).
 
 - En los apuntes, debajo del texto del ejemplo (y de su figura) y antes de sus admoniciones de errata, va la caja
   plegada:

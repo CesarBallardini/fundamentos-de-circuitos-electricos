@@ -7,6 +7,8 @@ __pycache__/
 # Salida de MkDocs y caché de Material
 site/
 .cache/
+# Base de datos de JupyterLite si se interrumpe la construcción de Octave en el navegador (make octave-lite)
+tools/octave-lite/.jupyterlite.doit.db
 # Libro con derechos de autor: el PDF original y el material de trabajo de la conversión (páginas renderizadas,
 # texto extraído, PDF con fuentes corregidas). No se redistribuyen.
 *.pdf

@@ -1,0 +1,10 @@
+{
+  "LiteBuildConfig": {
+    "contents": []
+  },
+  "XeusAddon": {
+    "environment_file": ["environment.yml"],
+    "empack_config": "empack.yaml",
+    "mount_jupyterlite_content": false
+  }
+}

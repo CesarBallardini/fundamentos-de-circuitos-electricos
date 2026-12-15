@@ -46,6 +46,12 @@ El PDF del libro y sus páginas escaneadas no forman parte del repositorio.
   minutos en vez de 3.
 - `make`.
 
+`make docs` y `make docs-serve` construyen antes, si hace falta, Octave en el navegador (`make octave-lite`): el sitio
+de JupyterLite con GNU Octave en WebAssembly que usan los botones «Ejecutar» de los bloques de Octave. La primera vez
+tarda unos 2 min y deja unos 200 MB en `.cache/octave-lite/`; después sólo se reconstruye si cambia
+`tools/octave-lite/`. Con `mkdocs serve` a secas el sitio funciona igual, pero los bloques de Octave avisan que la
+consola no está disponible. Python corre con Pyodide desde jsDelivr y no necesita nada.
+
 ## Uso
 
 ```sh
