@@ -721,38 +721,38 @@ Otra posibilidad es multiplicar cada tramo por una **función compuerta** $u(t -
 
 - Ejemplo 7.7 (pp. 270–272): el diente de sierra que sube con pendiente 5 de 0 a 10 entre 0 y 2 s y cae a cero es $5r(t) - 5r(t - 2) - 10u(t - 2)$: la segunda rampa anula la pendiente y el escalón deshace el salto.
 
-![Figura 7.35: diente de sierra v(t) que crece en línea recta desde cero en t = 0 hasta 10 en t = 2 y cae verticalmente a cero en t = 2.](img/cap07/fig-7-35.png)
-  Con la compuerta se llega a lo mismo: $5t[u(t) - u(t - 2)]$.
+    ![Figura 7.35: diente de sierra v(t) que crece en línea recta desde cero en t = 0 hasta 10 en t = 2 y cae verticalmente a cero en t = 2.](img/cap07/fig-7-35.png)
+    Con la compuerta se llega a lo mismo: $5t[u(t) - u(t - 2)]$.
 
-??? example "Código del ejemplo 7.7"
+    ??? example "Código del ejemplo 7.7"
 
-    === "Python"
+        === "Python"
 
-        ```python title="ejemplo_7_7.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_7.py"
-        ```
+            ```python title="ejemplo_7_7.py"
+            --8<-- "docs/apuntes/src/cap07/ejemplo_7_7.py"
+            ```
 
-    === "Octave"
+        === "Octave"
 
-        ```matlab title="ejemplo_7_7.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_7.m"
-        ```
+            ```matlab title="ejemplo_7_7.m"
+            --8<-- "docs/apuntes/src/cap07/ejemplo_7_7.m"
+            ```
 
 - Ejemplo 7.8 (p. 272): la señal que vale 3, luego $-2$ entre 0 y 1, y luego $2t - 4$, es $g(t) = 3 - 5u(t) + 2r(t - 1)$: un salto de $-5$ en $t = 0$ y un cambio de pendiente de 0 a 2 en $t = 1$, donde $2t - 4$ vale $-2$ y empalma sin salto.
 
-??? example "Código del ejemplo 7.8"
+    ??? example "Código del ejemplo 7.8"
 
-    === "Python"
+        === "Python"
 
-        ```python title="ejemplo_7_8.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_8.py"
-        ```
+            ```python title="ejemplo_7_8.py"
+            --8<-- "docs/apuntes/src/cap07/ejemplo_7_8.py"
+            ```
 
-    === "Octave"
+        === "Octave"
 
-        ```matlab title="ejemplo_7_8.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_8.m"
-        ```
+            ```matlab title="ejemplo_7_8.m"
+            --8<-- "docs/apuntes/src/cap07/ejemplo_7_8.m"
+            ```
 
 - Ejemplo 7.9 (p. 273): por filtrado, $\int_0^{10}(t^2 + 4t - 2)\,\delta(t - 2)\,dt = 4 + 8 - 2 = 10$, y $\int_{-\infty}^{\infty}[\delta(t - 1)e^{-t}\cos t + \delta(t + 1)e^{-t}\,\text{sen}\,t]\,dt = e^{-1}\cos 1 - e\,\text{sen}\,1 = 0.1988 - 2.2874 = -2.0886$ (el libro trunca la última cifra y escribe 2.2873 y $-2.0885$).
 

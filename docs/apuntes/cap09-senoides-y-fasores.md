@@ -212,19 +212,19 @@ El arcotangente devuelve ángulos entre $-90^\circ$ y $90^\circ$: si $A < 0$, el
 
 - Ejemplo 9.1 (p. 375): en $12\cos(50t + 10^\circ)$ se leen $V_m = 12\,\text{V}$, $\phi = 10^\circ$ y $\omega = 50\,\text{rad/s}$, de donde $T = 2\pi/50 = 0.1257\,\text{s}$ y $f = 1/T = 7.958\,\text{Hz}$.
 
-??? example "Código del ejemplo 9.1"
+    ??? example "Código del ejemplo 9.1"
 
-    === "Python"
+        === "Python"
 
-        ```python title="ejemplo_9_1.py"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_1.py"
-        ```
+            ```python title="ejemplo_9_1.py"
+            --8<-- "docs/apuntes/src/cap09/ejemplo_9_1.py"
+            ```
 
-    === "Octave"
+        === "Octave"
 
-        ```matlab title="ejemplo_9_1.m"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_1.m"
-        ```
+            ```matlab title="ejemplo_9_1.m"
+            --8<-- "docs/apuntes/src/cap09/ejemplo_9_1.m"
+            ```
 
 - Ejemplo 9.2 (pp. 375–376): se comparan $v_1 = -10\cos(\omega t + 50^\circ)$ y $v_2 = 12\operatorname{sen}(\omega t - 10^\circ)$.
   En coseno con amplitud positiva, $v_1 = 10\cos(\omega t - 130^\circ)$ (se restaron 180° para absorber el signo) y $v_2 = 12\cos(\omega t - 100^\circ)$ (se restaron 90° para pasar de seno a coseno).
@@ -531,68 +531,68 @@ Las PMU existen precisamente para medir esos ángulos en tiempo real, y lo que m
 - Ejemplo 9.3 (pp. 381–382): $40\angle 50^\circ + 20\angle{-30^\circ} = (25.71 + j30.64) + (17.32 - j10) = 43.03 + j20.64 = 47.72\angle 25.63^\circ$, cuya raíz es $6.91\angle 12.81^\circ$ (se saca la raíz del módulo y se divide el ángulo por dos).
   En la parte b), $(3 - j5)^* = 3 + j5$, el denominador es $(2 + j4)(3 + j5) = -14 + j22 = 26.08\angle 122.47^\circ$, el numerador $10\angle{-30^\circ} + 3 - j4 = 11.66 - j9 = 14.73\angle{-37.66^\circ}$, y el cociente, $0.565\angle{-160.13^\circ}$.
 
-??? example "Código del ejemplo 9.3"
+    ??? example "Código del ejemplo 9.3"
 
-    === "Python"
+        === "Python"
 
-        ```python title="ejemplo_9_3.py"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_3.py"
-        ```
+            ```python title="ejemplo_9_3.py"
+            --8<-- "docs/apuntes/src/cap09/ejemplo_9_3.py"
+            ```
 
-    === "Octave"
+        === "Octave"
 
-        ```matlab title="ejemplo_9_3.m"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_3.m"
-        ```
+            ```matlab title="ejemplo_9_3.m"
+            --8<-- "docs/apuntes/src/cap09/ejemplo_9_3.m"
+            ```
 
 - Ejemplo 9.4 (p. 382): $6\cos(50t - 40^\circ)$ A ya está en coseno, $\mathbf{I} = 6\angle{-40^\circ}$ A; $-4\operatorname{sen}(30t + 50^\circ)$ V requiere absorber el signo y pasar a coseno: $-\operatorname{sen}x = \cos(x + 90^\circ)$, así que $\mathbf{V} = 4\angle 140^\circ$ V.
 
-??? example "Código del ejemplo 9.4"
+    ??? example "Código del ejemplo 9.4"
 
-    === "Python"
+        === "Python"
 
-        ```python title="ejemplo_9_4.py"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_4.py"
-        ```
+            ```python title="ejemplo_9_4.py"
+            --8<-- "docs/apuntes/src/cap09/ejemplo_9_4.py"
+            ```
 
-    === "Octave"
+        === "Octave"
 
-        ```matlab title="ejemplo_9_4.m"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_4.m"
-        ```
+            ```matlab title="ejemplo_9_4.m"
+            --8<-- "docs/apuntes/src/cap09/ejemplo_9_4.m"
+            ```
 
 - Ejemplo 9.5 (p. 383): $-3 + j4 = 5\angle 126.87^\circ$ (segundo cuadrante), $i = 5\cos(\omega t + 126.87^\circ)$ A; y $j8e^{-j20^\circ} = (1\angle 90^\circ)(8\angle{-20^\circ}) = 8\angle 70^\circ$, $v = 8\cos(\omega t + 70^\circ)$ V.
 
-??? example "Código del ejemplo 9.5"
+    ??? example "Código del ejemplo 9.5"
 
-    === "Python"
+        === "Python"
 
-        ```python title="ejemplo_9_5.py"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_5.py"
-        ```
+            ```python title="ejemplo_9_5.py"
+            --8<-- "docs/apuntes/src/cap09/ejemplo_9_5.py"
+            ```
 
-    === "Octave"
+        === "Octave"
 
-        ```matlab title="ejemplo_9_5.m"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_5.m"
-        ```
+            ```matlab title="ejemplo_9_5.m"
+            --8<-- "docs/apuntes/src/cap09/ejemplo_9_5.m"
+            ```
 
 - Ejemplo 9.6 (pp. 383–384): $4\cos(\omega t + 30^\circ) + 5\operatorname{sen}(\omega t - 20^\circ)$ es la suma de fasores $4\angle 30^\circ + 5\angle{-110^\circ} = 1.754 - j2.698 = 3.218\angle{-56.97^\circ}$, o sea $3.218\cos(\omega t - 56.97^\circ)$ A.
   Muestreada en el tiempo, la suma de las dos funciones originales coincide con este coseno hasta el redondeo de la máquina.
 
-??? example "Código del ejemplo 9.6"
+    ??? example "Código del ejemplo 9.6"
 
-    === "Python"
+        === "Python"
 
-        ```python title="ejemplo_9_6.py"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_6.py"
-        ```
+            ```python title="ejemplo_9_6.py"
+            --8<-- "docs/apuntes/src/cap09/ejemplo_9_6.py"
+            ```
 
-    === "Octave"
+        === "Octave"
 
-        ```matlab title="ejemplo_9_6.m"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_6.m"
-        ```
+            ```matlab title="ejemplo_9_6.m"
+            --8<-- "docs/apuntes/src/cap09/ejemplo_9_6.m"
+            ```
 
 - Ejemplo 9.7 (p. 384): en $4i + 8\int i\,dt - 3\,di/dt = 50\cos(2t + 75^\circ)$ se reemplaza la integral por $\mathbf{I}/(j2)$, de modo que $8\int i\,dt$ pasa a $-j4\mathbf{I}$, y la derivada por $j2\mathbf{I}$: $\mathbf{I}(4 - j4 - j6) = 50\angle 75^\circ$, $\mathbf{I} = 50\angle 75^\circ/10.77\angle{-68.2^\circ} = 4.642\angle 143.2^\circ$ A, $i = 4.642\cos(2t + 143.2^\circ)$ A.
   Sustituida en la ecuación original, esta $i(t)$ la cumple en todo instante; es sólo la solución de estado estable.

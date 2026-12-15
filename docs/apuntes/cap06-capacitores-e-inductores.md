@@ -172,63 +172,63 @@ En los capacitores de potencia el fabricante agrega a propósito resistores de d
 
 - Ejemplo 6.1 (p. 220): un capacitor de 3 pF a 20 V tiene $q = 3 \times 10^{-12} \cdot 20 = 60\,\text{pC}$ y $w = \tfrac{1}{2} \cdot 3 \times 10^{-12} \cdot 20^2 = 600\,\text{pJ}$.
 
-??? example "Código del ejemplo 6.1"
+    ??? example "Código del ejemplo 6.1"
 
-    === "Python"
+        === "Python"
 
-        ```python title="ejemplo_6_1.py"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_1.py"
-        ```
+            ```python title="ejemplo_6_1.py"
+            --8<-- "docs/apuntes/src/cap06/ejemplo_6_1.py"
+            ```
 
-    === "Octave"
+        === "Octave"
 
-        ```matlab title="ejemplo_6_1.m"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_1.m"
-        ```
+            ```matlab title="ejemplo_6_1.m"
+            --8<-- "docs/apuntes/src/cap06/ejemplo_6_1.m"
+            ```
 
 - Ejemplo 6.2 (p. 220): con $v = 10\cos 6000t$ V sobre 5 µF, la corriente es $i = -5 \times 10^{-6} \cdot 6000 \cdot 10\,\text{sen}\,6000t = -0.3\,\text{sen}\,6000t$ A: derivar un coseno lo adelanta un cuarto de período, y la corriente es máxima cuando la tensión pasa por cero.
 
-??? example "Código del ejemplo 6.2"
+    ??? example "Código del ejemplo 6.2"
 
-    === "SPICE (Interactivo)"
+        === "SPICE (Interactivo)"
 
-        ```spice
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_2.cir"
-        ```
+            ```spice
+            --8<-- "docs/apuntes/src/cap06/ejemplo_6_2.cir"
+            ```
 
-    === "Python"
+        === "Python"
 
-        ```python title="ejemplo_6_2.py"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_2.py"
-        ```
+            ```python title="ejemplo_6_2.py"
+            --8<-- "docs/apuntes/src/cap06/ejemplo_6_2.py"
+            ```
 
-    === "Octave"
+        === "Octave"
 
-        ```matlab title="ejemplo_6_2.m"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_2.m"
-        ```
+            ```matlab title="ejemplo_6_2.m"
+            --8<-- "docs/apuntes/src/cap06/ejemplo_6_2.m"
+            ```
 
 - Ejemplo 6.3 (pp. 220–221): una corriente $6e^{-3000t}$ mA en 2 µF, desde $v(0) = 0$, da $v = 1 - e^{-3000t}$ V; la tensión tiende a 1 V, que es la carga total $\int_0^\infty i\,dt = 2\,\mu\text{C}$ dividida por $C$.
 
-??? example "Código del ejemplo 6.3"
+    ??? example "Código del ejemplo 6.3"
 
-    === "SPICE (Interactivo)"
+        === "SPICE (Interactivo)"
 
-        ```spice
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_3.cir"
-        ```
+            ```spice
+            --8<-- "docs/apuntes/src/cap06/ejemplo_6_3.cir"
+            ```
 
-    === "Python"
+        === "Python"
 
-        ```python title="ejemplo_6_3.py"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_3.py"
-        ```
+            ```python title="ejemplo_6_3.py"
+            --8<-- "docs/apuntes/src/cap06/ejemplo_6_3.py"
+            ```
 
-    === "Octave"
+        === "Octave"
 
-        ```matlab title="ejemplo_6_3.m"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_3.m"
-        ```
+            ```matlab title="ejemplo_6_3.m"
+            --8<-- "docs/apuntes/src/cap06/ejemplo_6_3.m"
+            ```
 
 - Ejemplo 6.4 (p. 221): una tensión triangular con pendientes de $\pm 50$ V/s aplicada a 200 µF produce una corriente cuadrada de $\pm 10$ mA (figuras 6.9 y 6.10): la corriente sigue la pendiente, no el valor.
   Cada tramo de la tensión es una recta, así que $i = C\,dv/dt = 200 \times 10^{-6} \cdot (\pm 50) = \pm 10\,\text{mA}$ es constante en el tramo y salta donde cambia la pendiente (en 1, 3 y 4 s); la corriente es nula fuera del intervalo de 0 a 4 s.
@@ -657,25 +657,25 @@ La energía se guarda en el campo magnético y depende sólo de la corriente de 
 - Ejemplo 6.8 (pp. 228–229): con $i = 10te^{-5t}$ A en 0.1 H, la regla del producto da $v = 0.1(10e^{-5t} - 50te^{-5t}) = e^{-5t}(1 - 5t)$ V y la energía es $\tfrac{1}{2}(0.1)(10te^{-5t})^2 = 5t^2e^{-10t}$ J.
   La tensión cambia de signo en $t = 0.2\,\text{s}$, que es justo cuando la corriente pasa por su máximo.
 
-??? example "Código del ejemplo 6.8"
+    ??? example "Código del ejemplo 6.8"
 
-    === "SPICE (Interactivo)"
+        === "SPICE (Interactivo)"
 
-        ```spice
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_8.cir"
-        ```
+            ```spice
+            --8<-- "docs/apuntes/src/cap06/ejemplo_6_8.cir"
+            ```
 
-    === "Python"
+        === "Python"
 
-        ```python title="ejemplo_6_8.py"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_8.py"
-        ```
+            ```python title="ejemplo_6_8.py"
+            --8<-- "docs/apuntes/src/cap06/ejemplo_6_8.py"
+            ```
 
-    === "Octave"
+        === "Octave"
 
-        ```matlab title="ejemplo_6_8.m"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_8.m"
-        ```
+            ```matlab title="ejemplo_6_8.m"
+            --8<-- "docs/apuntes/src/cap06/ejemplo_6_8.m"
+            ```
 
 - Ejemplo 6.9 (p. 229): con $v = 30t^2$ V en 5 H desde corriente nula, $i = \tfrac{1}{5}\int_0^t 30\tau^2\,d\tau = 2t^3$ A, y a los 5 s la energía es $\tfrac{1}{2} \cdot 5 \cdot 250^2 = 156.25\,\text{kJ}$; integrar la potencia $p = vi = 60t^5$ entre 0 y 5 s da lo mismo.
 

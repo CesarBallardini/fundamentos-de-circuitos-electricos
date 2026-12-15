@@ -188,19 +188,19 @@ En una impedancia general $\mathbf{Z} = R + jX$, sólo la parte resistiva absorb
 
 - Ejemplo 11.1 (p. 461): con $v = 120\cos(377t + 45^\circ)$ V e $i = 10\cos(377t - 10^\circ)$ A, (11.5) da $p(t) = 600\cos 55^\circ + 600\cos(754t + 35^\circ) = 344.1 + 600\cos(754t + 35^\circ)$ W, y $P = 344.1$ W es el término constante (es el caso de la gráfica anterior; el libro redondea $600\cos 55^\circ = 344.15$ a 344.2 W).
 
-??? example "Código del ejemplo 11.1"
+    ??? example "Código del ejemplo 11.1"
 
-    === "Python"
+        === "Python"
 
-        ```python title="ejemplo_11_1.py"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_1.py"
-        ```
+            ```python title="ejemplo_11_1.py"
+            --8<-- "docs/apuntes/src/cap11/ejemplo_11_1.py"
+            ```
 
-    === "Octave"
+        === "Octave"
 
-        ```matlab title="ejemplo_11_1.m"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_1.m"
-        ```
+            ```matlab title="ejemplo_11_1.m"
+            --8<-- "docs/apuntes/src/cap11/ejemplo_11_1.m"
+            ```
 
 - Ejemplo 11.2 (p. 461): $120\angle 0^\circ$ V sobre $30 - j70\,\Omega$ ($76.16\angle{-66.80^\circ}\,\Omega$) hace circular $1.576\angle 66.80^\circ$ A; $P = \tfrac{1}{2}(120)(1.576)\cos(-66.80^\circ) = 37.24$ W, que coincide con $\tfrac{1}{2}|\mathbf{I}|^2R = \tfrac{1}{2}(1.576)^2(30)$.
 
@@ -956,19 +956,19 @@ Las gráficas del ejemplo de la sección 11.8 dibujan dos triángulos de potenci
 
 - Ejemplo 11.11 (p. 475): con $v = 60\cos(\omega t - 10^\circ)$ V e $i = 1.5\cos(\omega t + 50^\circ)$ A, $\mathbf{S} = (60/\sqrt{2})\angle{-10^\circ} \cdot (1.5/\sqrt{2})\angle{-50^\circ} = 45\angle{-60^\circ} = 22.5 - j38.97$ VA: $S = 45$ VA, $P = 22.5$ W, $Q = -38.97$ VAR, fp $= 0.5$ adelantado (porque $Q < 0$) y $\mathbf{Z} = 60\angle{-10^\circ}/1.5\angle 50^\circ = 40\angle{-60^\circ}\,\Omega$, capacitiva.
 
-??? example "Código del ejemplo 11.11"
+    ??? example "Código del ejemplo 11.11"
 
-    === "Python"
+        === "Python"
 
-        ```python title="ejemplo_11_11.py"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_11.py"
-        ```
+            ```python title="ejemplo_11_11.py"
+            --8<-- "docs/apuntes/src/cap11/ejemplo_11_11.py"
+            ```
 
-    === "Octave"
+        === "Octave"
 
-        ```matlab title="ejemplo_11_11.m"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_11.m"
-        ```
+            ```matlab title="ejemplo_11_11.m"
+            --8<-- "docs/apuntes/src/cap11/ejemplo_11_11.m"
+            ```
 
 - Ejemplo 11.12 (p. 476): una carga de 12 kVA con fp 0.856 atrasado a 120 V eficaces tiene $\theta = \cos^{-1}0.856 = 31.13^\circ$, $P = 12 \cdot 0.856 = 10.27$ kW, $Q = 12\operatorname{sen}31.13^\circ = 6.204$ kVAR; de (11.41), $\mathbf{I}_{\text{rms}} = (\mathbf{S}/\mathbf{V}_{\text{rms}})^* = 100\angle{-31.13^\circ}$ A, cuyo pico es $100\sqrt{2} = 141.4$ A, y $\mathbf{Z} = 120/100\angle{-31.13^\circ} = 1.2\angle 31.13^\circ\,\Omega$, inductiva.
 
@@ -1525,19 +1525,19 @@ La demanda máxima no es un pico instantáneo: los medidores la registran como l
 
 - Ejemplo 11.17 (p. 487): una fábrica con 200 MWh mensuales y 1600 kW de demanda máxima, con USD 5.00 por kW de demanda y energía a 8 centavos/kWh los primeros 50 000 kWh y 5 centavos el resto, paga $5 \cdot 1600 + 0.08 \cdot 50\,000 + 0.05 \cdot 150\,000 = 8000 + 4000 + 7500 = 19\,500$ dólares.
 
-??? example "Código del ejemplo 11.17"
+    ??? example "Código del ejemplo 11.17"
 
-    === "Python"
+        === "Python"
 
-        ```python title="ejemplo_11_17.py"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_17.py"
-        ```
+            ```python title="ejemplo_11_17.py"
+            --8<-- "docs/apuntes/src/cap11/ejemplo_11_17.py"
+            ```
 
-    === "Octave"
+        === "Octave"
 
-        ```matlab title="ejemplo_11_17.m"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_17.m"
-        ```
+            ```matlab title="ejemplo_11_17.m"
+            --8<-- "docs/apuntes/src/cap11/ejemplo_11_17.m"
+            ```
 
 - Ejemplo 11.18 (p. 488): una carga de 300 kW que funciona 520 h al mes consume 156 000 kWh; con fp 0.8, cinco centésimas por debajo de 0.85, la multa de 0.1 % por centésima es un 0.5 % del cargo de energía, equivalente a 780 kWh, y a 6 centavos/kWh la cuenta es $0.06 \cdot 156\,780 = 9406.80$ dólares.
 
