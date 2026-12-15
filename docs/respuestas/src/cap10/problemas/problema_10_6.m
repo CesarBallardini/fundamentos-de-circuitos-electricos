@@ -3,7 +3,7 @@ function problema_10_6()
   % VB en función de Vx y LCK en el nodo B.
   kB = 1 + 10i/20;                            % VB = kB Vx
   Vx = -3 / ((4 - kB)/20 - 1/20);             % nodo B: (4Vx - kB Vx)/20 + 3 = Vx/20
-  printf('Vx = %.6g%+.6gi V\n', partes(Vx));
+  printf('Vx = %.6g%+.6gj V\n', partes(Vx));
 end
 
 function x = partes(z)

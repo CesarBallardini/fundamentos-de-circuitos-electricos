@@ -8,7 +8,7 @@ function problema_10_9()
        -1/ZC + 4/20,        1/ZC + 1/(30 + ZL)];   % nodo B (sale 4 io = 4 VA/20)
   x = A \ [10/20; 0];
   Vo = x(2) * 30 / (30 + ZL);
-  printf('Vo = %.6g%+.6gi V\n', partes(Vo));
+  printf('Vo = %.6g%+.6gj V\n', partes(Vo));
   printf('vo(t) = %s V\n', senoide(Vo, w, 0));
 end
 

@@ -8,9 +8,9 @@ function problema_10_87()
        -Y13,             -1,                  Y13 + 1 + 1/(-2i)];   % nodo 3
   x = A \ [4; 0; -2];
   V1 = x(1); V2 = x(2); V3 = x(3);
-  printf('V1 = %.6g%+.6gi V\n', partes(V1));
-  printf('V2 = %.6g%+.6gi V\n', partes(V2));
-  printf('V3 = %.6g%+.6gi V\n', partes(V3));
+  printf('V1 = %.6g%+.6gj V\n', partes(V1));
+  printf('V2 = %.6g%+.6gj V\n', partes(V2));
+  printf('V3 = %.6g%+.6gj V\n', partes(V3));
 end
 
 function x = partes(z)

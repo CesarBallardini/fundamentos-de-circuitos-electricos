@@ -11,8 +11,8 @@ function ejemplo_10_14()
   x = A \ [3; pol(18, 30)*Yb];
   V1 = x(1);
   V2 = x(2);
-  printf('V1 = %.6g%+.6gi V\n', partes(V1));
-  printf('V2 = %.6g%+.6gi V\n', partes(V2));
+  printf('V1 = %.6g%+.6gj V\n', partes(V1));
+  printf('V2 = %.6g%+.6gj V\n', partes(V2));
 end
 
 function x = partes(z)

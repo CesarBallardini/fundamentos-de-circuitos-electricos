@@ -8,10 +8,10 @@ function problema_10_60()
   Vc = x(1); Va = x(2);
   Zth_a = par(4, -4i + par(10, 5i));
   Zth_b = par(-4i, par(10, 5i) + 4);
-  printf('a) Zth = %.6g%+.6gi Ω\n', partes(Zth_a));
-  printf('a) Vth = %.6g%+.6gi V\n', partes(Va));
-  printf('b) Zth = %.6g%+.6gi Ω\n', partes(Zth_b));
-  printf('b) Vth = %.6g%+.6gi V\n', partes(Vc - Va));
+  printf('a) Zth = %.6g%+.6gj Ω\n', partes(Zth_a));
+  printf('a) Vth = %.6g%+.6gj V\n', partes(Va));
+  printf('b) Zth = %.6g%+.6gj Ω\n', partes(Zth_b));
+  printf('b) Vth = %.6g%+.6gj V\n', partes(Vc - Va));
 end
 
 function x = partes(z)

@@ -9,7 +9,7 @@ function problema_18_60()
   v1 = V(1); v2 = V(2);
   texto = ['$', sprintf('%.4g', abs(v1)), '\cos(2\pi t - ', sprintf('%.2f', -angle(v1) * 180 / pi), '^\circ)', ...
            ' + ', sprintf('%.4g', abs(v2)), '\cos(4\pi t + ', sprintf('%.2f', angle(v2) * 180 / pi), '^\circ)$'];
-  printf('V(2π) = %.6g%+.6gi mV\n', real(v1), imag(v1));
-  printf('V(4π) = %.6g%+.6gi mV\n', real(v2), imag(v2));
+  printf('V(2π) = %.6g%+.6gj mV\n', real(v1), imag(v1));
+  printf('V(4π) = %.6g%+.6gj mV\n', real(v2), imag(v2));
   printf('v(t) = %s mV\n', texto);
 end

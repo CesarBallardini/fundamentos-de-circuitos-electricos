@@ -9,8 +9,8 @@ function ejemplo_10_8()
   Ve = Vs * 8 / (8 - 6i);
   Vc = Vs * 12i / (4 + 12i);
   Vth = Ve - Vc;
-  printf('Zth = %.6g%+.6gi Ω\n', partes(Zth));
-  printf('Vth = %.6g%+.6gi V\n', partes(Vth));
+  printf('Zth = %.6g%+.6gj Ω\n', partes(Zth));
+  printf('Vth = %.6g%+.6gj V\n', partes(Vth));
 end
 
 function x = partes(z)

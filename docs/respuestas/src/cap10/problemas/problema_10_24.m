@@ -7,9 +7,9 @@ function problema_10_24()
   I1 = x(1);
   I2 = x(2);
   Vo = 4i * I2;
-  printf('I1 = %.6g%+.6gi A\n', partes(I1));
-  printf('I2 = %.6g%+.6gi A\n', partes(I2));
-  printf('Vo = %.6g%+.6gi V\n', partes(Vo));
+  printf('I1 = %.6g%+.6gj A\n', partes(I1));
+  printf('I2 = %.6g%+.6gj A\n', partes(I2));
+  printf('Vo = %.6g%+.6gj V\n', partes(Vo));
 end
 
 function x = partes(z)

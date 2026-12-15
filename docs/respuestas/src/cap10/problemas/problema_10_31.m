@@ -7,7 +7,7 @@ function problema_10_31()
        0,         40i,               -40i + 20];   % malla 3
   x = A \ [pol(100, 120); 0; -pol(60, -30)];
   Io = x(2);
-  printf('Io = %.6g%+.6gi A\n', partes(Io));
+  printf('Io = %.6g%+.6gj A\n', partes(Io));
 end
 
 function x = partes(z)

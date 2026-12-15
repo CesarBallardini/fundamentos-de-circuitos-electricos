@@ -7,7 +7,7 @@ function problema_10_80()
   YC1 = 1i*w*0.1e-6; YC2 = 1i*w*0.2e-6;
   k = -10e3 * YC2;                            % Vo1 = k Vo (entrada - del segundo)
   Vo = -YC1*Vs / (k/20e3 + 1/50e3);           % entrada - del primero
-  printf('Vo = %.6g%+.6gi V\n', partes(Vo));
+  printf('Vo = %.6g%+.6gj V\n', partes(Vo));
   printf('vo(t) = %s V\n', senoide(Vo, w, 0));
 end
 

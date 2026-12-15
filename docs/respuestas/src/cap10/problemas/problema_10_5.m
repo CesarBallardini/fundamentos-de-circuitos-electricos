@@ -8,7 +8,7 @@ function problema_10_5()
        -(1/ZL + 1/ZC),      1 + 10/ZC];       % LCK en A, con VB = 10 Io
   x = A \ [25; 0];
   Io_mA = x(2) * 1e3;
-  printf('Io = %.6g%+.6gi mA\n', partes(Io_mA));
+  printf('Io = %.6g%+.6gj mA\n', partes(Io_mA));
   printf('io(t) = %s mA\n', senoide(Io_mA, w, 0));
 end
 

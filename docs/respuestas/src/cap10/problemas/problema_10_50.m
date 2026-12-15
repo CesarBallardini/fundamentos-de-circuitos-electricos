@@ -8,7 +8,7 @@ function problema_10_50()
   Z1 = par(20, ZC);
   V1 = 5/20 * Z1;                             % vuelta a fuente de tensión
   Vo = V1 * 80 / (Z1 + ZL + 80);
-  printf('Vo = %.6g%+.6gi V\n', partes(Vo));
+  printf('Vo = %.6g%+.6gj V\n', partes(Vo));
   printf('vo(t) = %s V\n', senoide(Vo, w, 0));
 end
 

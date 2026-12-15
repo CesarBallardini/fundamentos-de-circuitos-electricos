@@ -5,7 +5,7 @@ function problema_10_72()
   ZC = 1/(1i*w*1e-9);                         % -j100 kΩ
   VA = 4 * ZC / (50e3 + ZC);                  % el seguidor no carga al RC
   Io_uA = VA / 100e3 * 1e6;
-  printf('Io = %.6g%+.6gi µA\n', partes(Io_uA));
+  printf('Io = %.6g%+.6gj µA\n', partes(Io_uA));
   printf('io(t) = %s µA\n', senoide(Io_uA, w, 0));
 end
 

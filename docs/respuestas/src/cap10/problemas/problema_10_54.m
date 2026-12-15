@@ -5,7 +5,7 @@ function problema_10_54()
   Zs = 40 + 20i;
   I_neta = pol(120, -15)/Zs - pol(6, 30);
   V = I_neta / (1/Zs + 1/(-30i) + 1/50);
-  printf('V = %.6g%+.6gi V\n', partes(V));
+  printf('V = %.6g%+.6gj V\n', partes(V));
 end
 
 function x = partes(z)

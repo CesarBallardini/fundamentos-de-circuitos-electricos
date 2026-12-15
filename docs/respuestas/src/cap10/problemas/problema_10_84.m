@@ -6,7 +6,7 @@ function problema_10_84()
        0,              -1/(4i),           1/(4i) + 1 - 2];   % nodo B (entra 2 VB)
   x = A \ [0; 3; 0];
   Vo = x(1);
-  printf('Vo = %.6g%+.6gi V\n', partes(Vo));
+  printf('Vo = %.6g%+.6gj V\n', partes(Vo));
 end
 
 function x = partes(z)

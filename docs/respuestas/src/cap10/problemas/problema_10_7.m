@@ -6,7 +6,7 @@ function problema_10_7()
   Is = pol(6, 30);
   Zs = 40 + 20i;
   V = (Vs/Zs - Is) / (1/Zs + 1/(-30i) + 1/50);   % LCK en el nodo V
-  printf('V = %.6g%+.6gi V\n', partes(V));
+  printf('V = %.6g%+.6gj V\n', partes(V));
 end
 
 function x = partes(z)

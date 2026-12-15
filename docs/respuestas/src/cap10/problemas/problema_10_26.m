@@ -9,7 +9,7 @@ function problema_10_26()
        -ZL,        ZL + ZC];                  % malla 2
   x = A \ [10; -V2];
   Io_mA = (x(1) - x(2)) * 1e3;
-  printf('Io = %.6g%+.6gi mA\n', partes(Io_mA));
+  printf('Io = %.6g%+.6gj mA\n', partes(Io_mA));
   printf('io(t) = %s mA\n', senoide(Io_mA, w, 0));
 end
 

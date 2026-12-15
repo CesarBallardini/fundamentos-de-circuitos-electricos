@@ -5,8 +5,8 @@ function problema_10_61()
   Vth = -3i*Ix + 4*1.5*Ix;                    % VA más la caída en los 4 Ω (la corriente va de a hacia A)
   Ix = 1 / (1 - 1.5);                         % con 1 A de prueba en a
   Zth = -3i*Ix + 4*Ix;
-  printf('Zth = %.6g%+.6gi Ω\n', partes(Zth));
-  printf('Vth = %.6g%+.6gi V\n', partes(Vth));
+  printf('Zth = %.6g%+.6gj Ω\n', partes(Zth));
+  printf('Vth = %.6g%+.6gj V\n', partes(Vth));
 end
 
 function x = partes(z)

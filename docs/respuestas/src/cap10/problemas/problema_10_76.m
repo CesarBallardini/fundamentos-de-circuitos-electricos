@@ -8,8 +8,8 @@ function problema_10_76()
   x = A \ [0; Vs/(-4e3i)];
   Vo = x(2);
   Io_mA = (x(1) - Vo) / 20e3 * 1e3;
-  printf('Vo = %.6g%+.6gi V\n', partes(Vo));
-  printf('Io = %.6g%+.6gi mA\n', partes(Io_mA));
+  printf('Vo = %.6g%+.6gj V\n', partes(Vo));
+  printf('Io = %.6g%+.6gj mA\n', partes(Io_mA));
 end
 
 function x = partes(z)

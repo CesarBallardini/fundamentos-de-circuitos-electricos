@@ -19,9 +19,9 @@ function ejemplo_10_4()
   S = [-4i*abs(I3)^2, 8*abs(I1 - I3)^2, -2i*abs(I1 - I2)^2, 5i*abs(I2 - I4)^2, 6*abs(I4)^2, ...
        vML*conj(-I1), (vMM - vT)*conj(4), (0 - vMR)*conj(3)] / 2;
   suma = sum(S);
-  printf('I1 = %.6g%+.6gi A\n', partes(I1));
-  printf('Vo = %.6g%+.6gi V\n', partes(Vo));
-  printf('suma de potencias complejas absorbidas = %.6g%+.6gi VA\n', partes(suma));
+  printf('I1 = %.6g%+.6gj A\n', partes(I1));
+  printf('Vo = %.6g%+.6gj V\n', partes(Vo));
+  printf('suma de potencias complejas absorbidas = %.6g%+.6gj VA\n', partes(suma));
 end
 
 function x = partes(z)

@@ -13,7 +13,7 @@ function problema_10_30()
        0,       -c,         c + d];           % malla 3
   x = A \ [Vs1; 0; -Vs2];
   Vo = c * (x(2) - x(3));
-  printf('Vo = %.6g%+.6gi V\n', partes(Vo));
+  printf('Vo = %.6g%+.6gj V\n', partes(Vo));
   printf('vo(t) = %s V\n', senoide(Vo, w, 0));
 end
 

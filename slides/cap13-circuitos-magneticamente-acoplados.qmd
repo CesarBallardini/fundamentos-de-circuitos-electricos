@@ -365,6 +365,7 @@ Las ecuaciones de lazo dan las dos corrientes; en t igual a 1 segundo, i 1 vale 
 La gráfica muestra la energía completa: un término constante de 13.76 joules y otro al doble de la frecuencia, de la misma amplitud.
 El mínimo es exactamente cero porque la segunda ecuación de lazo da una razón real entre las corrientes: pasan por cero en el mismo instante.
 El término mutuo es negativo todo el tiempo y aun así la energía nunca es negativa, como garantiza k menor que uno.
+Errata del libro: ejemplo 13.3, p. 567, dice i₂ = 3.254 cos(4t − 160.6°) A; debe decir +160.6°, porque es el ángulo del fasor I₂ = 3.254∠160.6° A que el libro obtiene antes y el que usa para calcular i₂(1) = 3.254 cos(229.2° + 160.6°) = 2.824 A.
 :::
 
 # 13.4 Transformadores lineales

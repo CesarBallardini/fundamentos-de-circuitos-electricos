@@ -7,9 +7,9 @@ function ejemplo_10_9()
   Is = 3;                                     % fuente de prueba, como en el libro
   Io = Is / 1.5;                              % LCK con la fuente independiente abierta
   Zth = Io*(2 - 4i + 4 + 3i) / Is;
-  printf('Vth = %.6g%+.6gi V\n', partes(Vth));
-  printf('Zth = %.6g%+.6gi Ω\n', partes(Zth));
-  printf('IN = %.6g%+.6gi A\n', partes(Vth / Zth));
+  printf('Vth = %.6g%+.6gj V\n', partes(Vth));
+  printf('Zth = %.6g%+.6gj Ω\n', partes(Zth));
+  printf('IN = %.6g%+.6gj A\n', partes(Vth / Zth));
 end
 
 function x = partes(z)

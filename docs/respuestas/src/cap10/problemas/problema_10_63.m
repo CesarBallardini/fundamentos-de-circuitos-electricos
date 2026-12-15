@@ -9,8 +9,8 @@ function problema_10_63()
   ZC = 1/(1i*w*5e-6);                         % -j1000 Ω
   ZN = Zp + ZC;
   IN = Is * Zp / (Zp + ZC);
-  printf('ZN = %.6g%+.6gi Ω\n', partes(ZN));
-  printf('IN = %.6g%+.6gi A\n', partes(IN));
+  printf('ZN = %.6g%+.6gj Ω\n', partes(ZN));
+  printf('IN = %.6g%+.6gj A\n', partes(IN));
 end
 
 function x = partes(z)

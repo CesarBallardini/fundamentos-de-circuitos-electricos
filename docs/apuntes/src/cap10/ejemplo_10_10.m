@@ -5,9 +5,9 @@ function ejemplo_10_10()
   ZN = 5;                                     % las ramas 8 - j2 y 10 + j4 no tocan al terminal a
   IN = 40i/5 + 3;                             % el corto: los 5 Ω y la fuente de 3 A
   Io = IN * ZN / (ZN + 20 + 15i);
-  printf('ZN = %.6g%+.6gi Ω\n', partes(ZN));
-  printf('IN = %.6g%+.6gi A\n', partes(IN));
-  printf('Io = %.6g%+.6gi A\n', partes(Io));
+  printf('ZN = %.6g%+.6gj Ω\n', partes(ZN));
+  printf('IN = %.6g%+.6gj A\n', partes(IN));
+  printf('Io = %.6g%+.6gj A\n', partes(Io));
 end
 
 function x = partes(z)

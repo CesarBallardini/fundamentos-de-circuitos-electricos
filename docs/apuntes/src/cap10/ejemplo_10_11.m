@@ -9,7 +9,7 @@ function ejemplo_10_11()
        1/10e3,                         Y2];        % entrada inversora, a 0 V
   x = A \ [3/10e3; 0];
   Vo = x(2);
-  printf('Vo = %.6g%+.6gi V\n', partes(Vo));
+  printf('Vo = %.6g%+.6gj V\n', partes(Vo));
   printf('vo(t) = %s V\n', senoide(Vo, w, 0));
 end
 

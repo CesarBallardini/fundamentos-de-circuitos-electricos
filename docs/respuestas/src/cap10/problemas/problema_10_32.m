@@ -5,8 +5,8 @@ function problema_10_32()
   Is = pol(4, -30);
   Vo = Is / (1/2 + (1 + 3)/(4i));             % nodo A, con VB = -3 Vo
   Io = -3 * Vo / (-2i);
-  printf('Vo = %.6g%+.6gi V\n', partes(Vo));
-  printf('Io = %.6g%+.6gi A\n', partes(Io));
+  printf('Vo = %.6g%+.6gj V\n', partes(Vo));
+  printf('Io = %.6g%+.6gj A\n', partes(Io));
 end
 
 function x = partes(z)

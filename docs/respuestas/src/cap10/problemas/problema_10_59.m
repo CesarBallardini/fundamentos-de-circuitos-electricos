@@ -5,7 +5,7 @@ function problema_10_59()
   Vo = -I_prueba * (-2i);                     % la corriente va de B hacia A por -j2 Ω
   VA = 40i * (I_prueba + 0.2*Vo);             % LCK en A
   Zsal = (VA - Vo + 10*I_prueba) / I_prueba;
-  printf('Zsal = %.6g%+.6gi Ω\n', partes(Zsal));
+  printf('Zsal = %.6g%+.6gj Ω\n', partes(Zsal));
 end
 
 function x = partes(z)

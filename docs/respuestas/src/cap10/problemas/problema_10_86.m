@@ -8,9 +8,9 @@ function problema_10_86()
   x = A \ [V1/(10i); V1/8 + 4];
   V2 = x(1);
   V3 = x(2);
-  printf('V1 = %.6g%+.6gi V\n', partes(V1));
-  printf('V2 = %.6g%+.6gi V\n', partes(V2));
-  printf('V3 = %.6g%+.6gi V\n', partes(V3));
+  printf('V1 = %.6g%+.6gj V\n', partes(V1));
+  printf('V2 = %.6g%+.6gj V\n', partes(V2));
+  printf('V3 = %.6g%+.6gj V\n', partes(V3));
 end
 
 function x = partes(z)

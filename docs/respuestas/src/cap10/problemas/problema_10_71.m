@@ -6,7 +6,7 @@ function problema_10_71()
   w = 2;                                      % rad/s
   Zf = par(10e3, 1/(1i*w*0.5e-6));
   Vo = (1 + Zf/2e3) * pol(8, 30);
-  printf('Vo = %.6g%+.6gi V\n', partes(Vo));
+  printf('Vo = %.6g%+.6gj V\n', partes(Vo));
   printf('vo(t) = %s V\n', senoide(Vo, w, 0));
 end
 

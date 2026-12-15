@@ -10,7 +10,7 @@ function problema_10_43()
   Ix1 = -Is * ZL / (ZL + Zr);                 % sólo la fuente de corriente: divisor de corriente
   Ix2 = Vs / (Zr + ZL);                       % sólo la fuente de tensión
   Ix = Ix1 + Ix2;
-  printf('Ix = %.6g%+.6gi A\n', partes(Ix));
+  printf('Ix = %.6g%+.6gj A\n', partes(Ix));
   printf('ix(t) = %s A\n', senoide(Ix, w, 0));
 end
 

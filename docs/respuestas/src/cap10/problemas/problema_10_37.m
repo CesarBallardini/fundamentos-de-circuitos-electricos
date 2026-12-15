@@ -8,9 +8,9 @@ function problema_10_37()
        -Z,  -Z,  3*Z];                        % malla C
   x = A \ [pol(120, -90); -pol(120, -30); 0];
   IA = x(1); IB = x(2);
-  printf('I1 = %.6g%+.6gi A\n', partes(IA));
-  printf('I2 = %.6g%+.6gi A\n', partes(IB - IA));
-  printf('I3 = %.6g%+.6gi A\n', partes(-IB));
+  printf('I1 = %.6g%+.6gj A\n', partes(IA));
+  printf('I2 = %.6g%+.6gj A\n', partes(IB - IA));
+  printf('I3 = %.6g%+.6gj A\n', partes(-IB));
 end
 
 function x = partes(z)

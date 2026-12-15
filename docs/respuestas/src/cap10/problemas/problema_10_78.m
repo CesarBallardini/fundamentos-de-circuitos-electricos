@@ -9,7 +9,7 @@ function problema_10_78()
        Y2,                         -Y2 - 1/10e3];  % nodo P
   x = A \ [Vs/10e3; 0];
   Vo = 3 * x(2);
-  printf('Vo = %.6g%+.6gi V\n', partes(Vo));
+  printf('Vo = %.6g%+.6gj V\n', partes(Vo));
   printf('vo(t) = %s V\n', senoide(Vo, w, 0));
 end
 

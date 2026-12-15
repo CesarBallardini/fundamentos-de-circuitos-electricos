@@ -7,7 +7,7 @@ function problema_10_49()
   Vs = 5 * Is;                                % fuente de tensión equivalente, con 5 Ω en serie
   Z = 5 + 3 + 1i*w*5e-3 + 1/(1i*w*1e-3);      % 8 + j1 - j5 Ω
   I = Vs / Z;
-  printf('I = %.6g%+.6gi A\n', partes(I));
+  printf('I = %.6g%+.6gj A\n', partes(I));
   printf('i(t) = %s A\n', senoide(I, w, 0));
 end
 

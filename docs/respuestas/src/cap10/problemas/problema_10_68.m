@@ -6,8 +6,8 @@ function problema_10_68()
   Zp = par(1/(1i*10/20), 1i*10*1);            % 1/20 F || 1 H: -j2.5 Ω
   Vth = Zp * Vs / (1 + Zp/3);                 % vo = Zp (Vs - vo/3)
   Zth = Zp / (1 + Zp/3);                      % vo = Zp (1 - vo/3)
-  printf('Zth = %.6g%+.6gi Ω\n', partes(Zth));
-  printf('Vth = %.6g%+.6gi V\n', partes(Vth));
+  printf('Zth = %.6g%+.6gj Ω\n', partes(Zth));
+  printf('Vth = %.6g%+.6gj V\n', partes(Vth));
 end
 
 function x = partes(z)

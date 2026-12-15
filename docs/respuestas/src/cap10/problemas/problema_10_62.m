@@ -11,8 +11,8 @@ function problema_10_62()
   x = A \ [0; 1; 0];                          % fuente anulada y 1 A en B
   Zth = x(2);
   Vo = Vth * 2 / (2 + Zth);
-  printf('Zth = %.6g%+.6gi Ω\n', partes(Zth));
-  printf('Vth = %.6g%+.6gi V\n', partes(Vth));
+  printf('Zth = %.6g%+.6gj Ω\n', partes(Zth));
+  printf('Vth = %.6g%+.6gj V\n', partes(Vth));
   printf('vo(t) = %s V\n', senoide(Vo, w, 0));
 end
 

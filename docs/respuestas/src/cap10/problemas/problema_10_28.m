@@ -12,9 +12,9 @@ function problema_10_28()
   x = A \ [10; -V2];
   I1 = x(1);
   I2 = x(2);
-  printf('I1 = %.6g%+.6gi A\n', partes(I1));
+  printf('I1 = %.6g%+.6gj A\n', partes(I1));
   printf('i1(t) = %s A\n', senoide(I1, w, 0));
-  printf('I2 = %.6g%+.6gi A\n', partes(I2));
+  printf('I2 = %.6g%+.6gj A\n', partes(I2));
   printf('i2(t) = %s A\n', senoide(I2, w, 0));
 end
 

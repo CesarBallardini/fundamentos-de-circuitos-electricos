@@ -7,9 +7,9 @@ function problema_10_42()
   Io = @(v1, v2) V(v1, v2)/(-40i) + (V(v1, v2) - v2)/60;   % la corriente del cable
   Io1 = Io(20, 0);                            % sólo la fuente de 20 V
   Io2 = Io(0, pol(30, 45));                   % sólo la fuente de 30∠45° V
-  printf('Io'' = %.6g%+.6gi A\n', partes(Io1));
-  printf('Io'''' = %.6g%+.6gi A\n', partes(Io2));
-  printf('Io = %.6g%+.6gi A\n', partes(Io1 + Io2));
+  printf('Io'' = %.6g%+.6gj A\n', partes(Io1));
+  printf('Io'''' = %.6g%+.6gj A\n', partes(Io2));
+  printf('Io = %.6g%+.6gj A\n', partes(Io1 + Io2));
 end
 
 function x = partes(z)

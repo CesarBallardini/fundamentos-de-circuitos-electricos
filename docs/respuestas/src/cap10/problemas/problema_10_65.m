@@ -10,8 +10,8 @@ function problema_10_65()
   V_TR = 0 - 5;                               % M en corto: VM - VTR = 5
   IN = -V_TR / ZC2;
   Io = IN * ZN / (ZN + ZL);
-  printf('ZN = %.6g%+.6gi Ω\n', partes(ZN));
-  printf('IN = %.6g%+.6gi A\n', partes(IN));
+  printf('ZN = %.6g%+.6gj Ω\n', partes(ZN));
+  printf('IN = %.6g%+.6gj A\n', partes(IN));
   printf('io(t) = %s A\n', senoide(Io, w, 0));
 end
 

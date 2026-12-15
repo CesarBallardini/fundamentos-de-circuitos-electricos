@@ -6,9 +6,9 @@ function problema_10_67()
   Vs = pol(60, 45);
   Vth = Vs*10/(13 - 5i + 10) - Vs*(8 + 6i)/(12 + 8 + 6i);
   Zth = par(13 - 5i, 10) + par(12, 8 + 6i);
-  printf('Zth = %.6g%+.6gi Ω\n', partes(Zth));
-  printf('Vth = %.6g%+.6gi V\n', partes(Vth));
-  printf('IN = %.6g%+.6gi A\n', partes(Vth / Zth));
+  printf('Zth = %.6g%+.6gj Ω\n', partes(Zth));
+  printf('Vth = %.6g%+.6gj V\n', partes(Vth));
+  printf('IN = %.6g%+.6gj A\n', partes(Vth / Zth));
 end
 
 function x = partes(z)
