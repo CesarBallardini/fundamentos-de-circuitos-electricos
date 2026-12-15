@@ -1,0 +1,15 @@
+Problema 5.31 - fuente de corriente con un seguidor en la realimentacion
+* Figura 5.69: 4 mA entran al nodo a, que tiene 3 kohm a tierra; 6 kohm van de a al nodo b, con 6 kohm a tierra
+* (ix); b va a un seguidor cuya salida o vuelve al nodo a por 12 kohm. El seguidor no toma corriente de b: vb =
+* va/2 y vo = vb; la LCK en a da va. El cruce de la fuente con la bajada del 3 kohm se toma como un nodo.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+I1 0 a DC 4e-3
+R1 a 0 3e3
+R2 a b 6e3
+R3 b 0 6e3
+E1 o 0 b o 1e6
+R4 a o 12e3
+* respuesta: ix = v(b)/6e3
+.op
+.end

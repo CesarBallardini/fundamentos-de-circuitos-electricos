@@ -1,0 +1,13 @@
+Problema 5.25 - seguidor que alimenta un divisor
+* Figura 5.63: un seguidor de 2 V (entrada no inversora p, salida o unida a la inversora) alimenta 12 kohm en
+* serie con 20 kohm; vo es la tension del de 20 kohm (nodo x). El seguidor fija 2 V en o, cualquiera sea la
+* carga, y el divisor da vo = 2*20/(12 + 20).
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 p 0 DC 2.0
+E1 o 0 p o 1e6
+R1 o x 12e3
+R2 x 0 20e3
+* respuesta: vo = v(x)
+.op
+.end

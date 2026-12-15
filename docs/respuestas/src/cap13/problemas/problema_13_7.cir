@@ -1,0 +1,13 @@
+Problema 13.7 - tension de salida de un transformador lineal
+* A w = 1 rad/s: j6 -> 6 H, j4 -> 4 H, -j1 -> 1 F; K = 1/sqrt(6*4). Primer nodo de cada L = su punto.
+Vs a 0 DC 0 AC 12
+R2 a b 2
+L1 b 0 6
+L2 0 c 4
+K12 L1 L2 0.2041241452319315
+R1 c d 1
+C1 d e 1
+Ro e 0 1
+* respuesta: Vo = v(e)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

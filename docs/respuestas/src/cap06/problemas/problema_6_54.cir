@@ -1,0 +1,17 @@
+Problema 6.54 - inductor de 10 H en cortocircuito (figura 6.76)
+* Una corriente en rampa de 1 A/s entra por el terminal: la tension, en volts, es Leq en henrys
+* (v = Leq di/dt).
+* Vw es el cable en paralelo con el de 10 H; el terminal b es la referencia.
+I1 0 t1 PWL(0 0 1 1)
+La t1 p 4
+Lb p q 10
+Vw p q 0
+Lc q 0 6
+Ld q 0 12
+Le p u 9
+Lf u 0 3
+.tran 10m 1 uic
+.meas tran v1 find v(t1) at=0.5
+.meas tran l1 param='v1*1'
+* respuesta: Leq = l1
+.end

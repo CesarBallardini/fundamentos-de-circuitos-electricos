@@ -1,0 +1,17 @@
+Problema 8.16 - 30 V, 10 ohm y una llave hasta a; 40 ohm y la rama 60 ohm, 1 mF y 2.5 H de a a tierra
+* La llave se abre en 1 ns. Vm mide i, hacia abajo por la rama del capacitor.
+V1 s 0 30
+R10 s k 10
+Sw k a ctl 0 llave
+Vctl ctl 0 PWL(0 1 1n 0)
+R40 a 0 40
+R60 a x 60
+Vm x x2 0
+C1 x2 y 1m
+L1 y 0 2.5
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 0.1m 3 0 1m
+.meas tran iinf find i(Vm) at=2.99
+* respuesta: i(∞) = iinf
+.end

@@ -1,0 +1,17 @@
+Ejemplo 1.7 - potencia de cada elemento (figura 1.15)
+* Los elementos 2 y 3 se modelan con resistores R = v/i: 12 V / 5 A y 8 V / 6 A.
+* VI (0 V) mide la corriente I que controla la fuente F1 = 0.2 I.
+V1 a 0 DC 20
+VI a a2 DC 0
+R2 a2 b {12/5}
+R3 b 0 {8/6}
+* F1 empuja 0.2 I de tierra al nodo b
+F1 0 b VI 0.2
+* Potencia absorbida = tension del + al - por la corriente que entra por el +.
+* i(v1) entra a la fuente de 20 V por su +; el + de F1 es tierra y por alli entran 0.2 I.
+* respuesta: p1 = v(a)*i(v1)
+* respuesta: p2 = (v(a)-v(b))*i(vi)
+* respuesta: p3 = v(b)*v(b)*6/8
+* respuesta: p4 = -v(b)*0.2*i(vi)
+.op
+.end

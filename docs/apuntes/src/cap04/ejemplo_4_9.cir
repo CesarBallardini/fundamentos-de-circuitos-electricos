@@ -1,0 +1,21 @@
+Ejemplo 4.9 - Thevenin con una fuente controlada (figura 4.31)
+* l: arriba del 4 ohm (vx = v(l)); m: arriba del 6 ohm; E1: v(m) - v(l) = 2 vx.
+* Copia _o: terminales abiertos (VTh = v_a0).
+I1_o 0 l_o DC 5
+R1_o l_o 0 4
+R2_o l_o m_o 2
+E1_o m_o l_o l_o 0 2
+R3_o m_o 0 6
+R4_o m_o a_o 2
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v_a0).
+I1_p 0 l_p DC 5
+R1_p l_p 0 4
+R2_p l_p m_p 2
+E1_p m_p l_p l_p 0 2
+R3_p m_p 0 6
+R4_p m_p a_p 2
+I2_p 0 a_p DC 1
+* respuesta: VTh = v(a_o)
+* respuesta: RTh = v(a_p)-v(a_o)
+.op
+.end

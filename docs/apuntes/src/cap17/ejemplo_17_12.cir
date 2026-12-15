@@ -1,0 +1,20 @@
+Ejemplo 17.12 - coeficientes de Fourier de la onda cuadrada de 0 a 1 V (figura 17.36)
+* Fuente de pulsos de 0 a 1 V, flancos de 1 us, ancho 1 s, periodo 2 s, sobre 1 ohm. Seis periodos; en el ultimo,
+* la cd (avg) y An = (2/T) integral de v sen(n w0 t) = integral de v(1) sen(n pi t) (T = 2 s).
+V1 1 0 PULSE(0 1 0 1u 1u 1 2)
+R1 1 0 1
+Vmarca marca 0 PWL(0 0 10 0 12 1)
+Rmarca marca 0 1
+.options reltol=1e-6 abstol=1e-12 vntol=1e-9
+.tran 1m 12 0 1m
+.meas tran cd avg v(1) from=10 to=12
+.meas tran a1 integ par('v(1)*sin(3.14159265358979*time)') from=10 to=12
+.meas tran a3 integ par('v(1)*sin(9.42477796076938*time)') from=10 to=12
+.meas tran a5 integ par('v(1)*sin(15.707963267949*time)') from=10 to=12
+.meas tran a7 integ par('v(1)*sin(21.9911485751286*time)') from=10 to=12
+* respuesta: cd = cd
+* respuesta: A1 = a1
+* respuesta: A3 = a3
+* respuesta: A5 = a5
+* respuesta: A7 = a7
+.end

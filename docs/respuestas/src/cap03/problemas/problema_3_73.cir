@@ -1,0 +1,19 @@
+Problema 3.73 - lazos por inspeccion, grilla de 2 x 2 (figura 3.117)
+* Nodos: tl, tm, tr (arriba); ml, mm (fila media); bl, br (sobre las fuentes de abajo).
+Ra tl tm 2
+Rb tm tr 5
+Va tl ml DC 6
+Rc tm mm 3
+Vb mm tr DC 4
+Rd ml mm 4
+Re ml bl 1
+Rf mm 0 1
+Rg mm br 1
+Vc bl 0 DC 2
+Vd br 0 DC 3
+* respuesta: i1 = (v(tl)-v(tm))/2
+* respuesta: i2 = (v(tm)-v(tr))/5
+* respuesta: i3 = (v(bl)-v(ml))/1
+* respuesta: i4 = (v(mm)-v(br))/1
+.op
+.end

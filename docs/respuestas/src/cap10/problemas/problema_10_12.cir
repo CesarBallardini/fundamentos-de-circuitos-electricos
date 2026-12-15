@@ -1,0 +1,14 @@
+Problema 10.12 - fuente controlada entre dos nodos (figura 10.61), omega = 1000 rad/s
+* 20 sen 1000t A = 20 cos(1000t - 90) A, que entra en a. Vm (0 V) mide io, la corriente del inductor;
+* F1 lleva 2 io de a hacia b.
+I1 0 a AC 20 -90
+R1 a 0 20
+R2 a b 10
+F1 a b Vm 2
+C1 b 0 50u
+L1 b m 10m
+Vm m 0 0
+* respuesta: Io = i(vm)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 1000/(2 pi) Hz
+.ac lin 1 159.15494309189535 159.15494309189535
+.end

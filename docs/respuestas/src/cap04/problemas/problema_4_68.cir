@@ -1,0 +1,9 @@
+Problema 4.68 - potencia en el 10 ohm con R = 0 (figura 4.134)
+* Con R = 0 la fuente de 12 V queda directamente en m; el 10 ohm va de m a q (+ de la fuente de 8 V).
+V1 m 0 DC 12
+R1 m q 10
+V2 q 0 DC 8
+R2 m 0 20
+* respuesta: p máx 10 Ω = (v(m)-v(q))*(v(m)-v(q))/10
+.op
+.end

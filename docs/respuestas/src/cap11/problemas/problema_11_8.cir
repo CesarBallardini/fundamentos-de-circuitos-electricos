@@ -1,0 +1,12 @@
+Problema 11.8 - potencia del resistor de 40 ohm (fasores de pico)
+* A w = 1 rad/s: j10 ohm es un inductor de 10 H y -j20 ohm un capacitor de 0.05 F.
+* VO (0 V) mide Io; F1 es la fuente 0.5Io, que inyecta en b.
+I1 0 a AC 6 0
+L1 a 0 10
+VO a m 0
+C1 m b 0.05
+F1 0 b VO 0.5
+R1 b 0 40
+* respuesta: P 40 Ω = 0.5*mag(v(b))^2/40
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

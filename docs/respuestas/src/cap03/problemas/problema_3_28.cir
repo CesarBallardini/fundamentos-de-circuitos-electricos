@@ -1,0 +1,17 @@
+Problema 3.28 - cuatro nodos con la referencia en el centro (figura 3.77)
+Ra c d 10
+Rb c 0 5
+Rc c b 4
+Rd d 0 20
+Re b 0 8
+Rf a 0 16
+Rg d p 4
+Va a p DC 30
+Rh b q 8
+Vb q a DC 45
+* respuesta: va = v(a)
+* respuesta: vb = v(b)
+* respuesta: vc = v(c)
+* respuesta: vd = v(d)
+.op
+.end

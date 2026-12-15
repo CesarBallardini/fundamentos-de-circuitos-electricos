@@ -1,0 +1,14 @@
+Problema 16.13 - divisor de corriente entre ramas RC y RL
+* B1 inyecta exp(-2t) A en m; i(L1) es io, la corriente de la rama de 2 H y 1 ohm.
+B1 0 m I=exp(-2*time)
+C1 m l 1 IC=0
+R1 l 0 2
+L1 m r 2 IC=0
+R2 r 0 1
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 1 0 1m uic
+.meas tran io1 find i(L1) at=0.5
+.meas tran io2 find i(L1) at=1
+* respuesta: io(0.5 s) = io1
+* respuesta: io(1 s) = io2
+.end

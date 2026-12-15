@@ -1,0 +1,8 @@
+Ejemplo 6.8 - inductor de 0.1 H con i = 10 t exp(-5t) A
+* Una fuente de corriente de comportamiento (B) impone i; v(a) es la tension del inductor.
+B1 0 a I=10*time*exp(-5*time)
+L1 a 0 0.1 ic=0
+.tran 10u 0.3 0 10u uic
+.meas tran tcero when v(a)=0
+* respuesta: t con v = 0 = tcero
+.end

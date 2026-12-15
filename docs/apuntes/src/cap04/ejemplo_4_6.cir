@@ -1,0 +1,12 @@
+Ejemplo 4.6 - transformacion de fuentes (figura 4.17)
+* l: nodo de la izquierda (4 ohm y 3 A hacia abajo); m: nodo de vo; r: + de la fuente de 12 V.
+R1 l 0 4
+I1 l 0 DC 3
+R2 l m 2
+R3 m 0 8
+R4 m r 3
+V1 r 0 DC 12
+* respuesta: i = v(m)/8
+* respuesta: vo = v(m)
+.op
+.end

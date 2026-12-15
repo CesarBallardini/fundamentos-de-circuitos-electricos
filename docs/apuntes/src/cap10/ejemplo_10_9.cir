@@ -1,0 +1,35 @@
+Ejemplo 10.9 - Thevenin con una fuente dependiente (figura 10.25)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Vm (0 V) mide Io, que baja por la rama de 2 - j4 ohm; F1 lleva 0.5 Io del terminal a a tierra.
+* Copia a circuito abierto.
+I11 0 t1 AC 15 0
+Vm1 t1 y1 0
+R11 y1 z1 2
+C11 z1 0 0.25
+R21 t1 w1 4
+L11 w1 a1 3
+F11 a1 0 Vm1 0.5
+* Copia con las fuentes independientes anuladas y 1 A de prueba que entra por a.
+Vm2 t2 y2 0
+R12 y2 z2 2
+C12 z2 0 0.25
+R22 t2 w2 4
+L12 w2 a2 3
+F12 a2 0 Vm2 0.5
+Ip2 0 a2 AC 1
+* Copia con a en corto con la referencia (Vsc, 0 V, mide la corriente de cortocircuito).
+I13 0 t3 AC 15 0
+Vm3 t3 y3 0
+R13 y3 z3 2
+C13 z3 0 0.25
+R23 t3 w3 4
+L13 w3 a3 3
+F13 a3 0 Vm3 0.5
+Vsc3 a3 0 0
+* respuesta: Vth = v(a1)
+* respuesta: Zth = v(a2)
+* respuesta: IN = i(vsc3)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

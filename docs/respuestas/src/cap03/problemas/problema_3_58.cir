@@ -1,0 +1,13 @@
+Problema 3.58 - un circulo con un nodo central (figura 3.103)
+* Referencia en el nodo inferior B; p (izquierda), q (derecha), c (centro).
+Rpq p q 30
+Rpb p 0 30
+Rqb q 0 30
+Rpc p c 10
+Rqc q c 10
+V120 c 0 DC 120
+* respuesta: i1 = -v(p)/30
+* respuesta: i2 = (v(p)-v(q))/30
+* respuesta: i3 = v(q)/30
+.op
+.end

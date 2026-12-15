@@ -1,0 +1,21 @@
+Problema 11.41 - impedancia de dos redes con una fuente de prueba de 1 A
+* A w = 1 rad/s: -j2 ohm es 0.5 F, j5 ohm es 5 H, -j1 ohm es 1 F, j2 ohm es 2 H y j1 ohm es 1 H.
+* a) 4 ohm en serie con -j2 || (j5 - j2): Z = v(ta).
+I1 0 ta AC 1 0
+R1 ta na 4
+C1 na 0 0.5
+L2 na pa 5
+C2 pa 0 0.5
+* b) 1 ohm en paralelo con -j1 + (j2 || (4 + j1)): Z = v(tb).
+I2 0 tb AC 1 0
+R3 tb 0 1
+C3 tb mb 1
+L4 mb 0 2
+R5 mb qb 4
+L5 qb 0 1
+* respuesta: a) Z = v(ta)
+* respuesta: a) fp = real(v(ta))/mag(v(ta))
+* respuesta: b) Z = v(tb)
+* respuesta: b) fp = real(v(tb))/mag(v(tb))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

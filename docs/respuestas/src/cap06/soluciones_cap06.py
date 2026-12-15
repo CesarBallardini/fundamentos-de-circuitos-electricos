@@ -1191,7 +1191,9 @@ def problema_6_69():
 
     Planteo: con entrada constante en cada tramo la salida es una recta de pendiente −vi/RC.
     """
-    puntos = '; '.join(f'{_numero(round(float(tension_6_69(t)) * 1e6, 9))} en {_numero(t * 1e3)} ms' for t in T_6_69)
+    # + 0.0 quita el signo de un cero que la suma deja en −1e−19 (6 ms).
+    valores = [round(float(tension_6_69(t)) * 1e6, 9) + 0.0 for t in T_6_69]
+    puntos = '; '.join(f'{_numero(v)} en {_numero(t * 1e3)} ms' for v, t in zip(valores, T_6_69, strict=True))
     return {
         'vo(t) [µV]': f'rectas que unen {puntos}; 0 después',
         'metodo': 'vo = −(1/RC)∫₀ᵗ vi dτ por tramos, RC = 4 s.',

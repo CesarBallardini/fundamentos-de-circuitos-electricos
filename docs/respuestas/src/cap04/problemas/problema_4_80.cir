@@ -1,0 +1,19 @@
+Problema 4.80 - el circuito del problema 4.59 por simulacion
+* t: nodo de la fuente de 8 A; los terminales son a y b.
+* Copia _o: terminales abiertos (VTh = v(a) - v(b)).
+I1_o 0 t_o DC 8
+R1_o t_o a_o 10
+R2_o a_o 0 50
+R3_o t_o b_o 20
+R4_o b_o 0 40
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v(a) - v(b)).
+I1_p 0 t_p DC 8
+R1_p t_p a_p 10
+R2_p a_p 0 50
+R3_p t_p b_p 20
+R4_p b_p 0 40
+I2_p b_p a_p DC 1
+* respuesta: VTh = (v(a_o)-v(b_o))
+* respuesta: RTh = (v(a_p)-v(b_p))-(v(a_o)-v(b_o))
+.op
+.end

@@ -1,0 +1,11 @@
+Problema 9.58 - impedancia equivalente a 10 krad/s
+* Fuente de prueba de 1 A en t: v(t) es Zeq.
+Iprueba 0 t DC 0 AC 1
+R1 t a 400
+C1 a 0 2u
+L1 t b 100m
+R2 b 0 1k
+* respuesta: Zeq = v(t)
+* omega = 10000 rad/s: f = omega/(2 pi) = 1591.549431 Hz
+.ac lin 1 1591.5494309189535 1591.5494309189535
+.end

@@ -130,6 +130,37 @@ las respuestas: los archivos sueltos la repiten de otra forma y las pruebas comp
   Se verifica con `make ejecutar-check PAGINAS="respuestas/capNN-<tema>/ apuntes/capNN-<tema>/"`
   (`tools/check_ejecutar.mjs`: corre cada bloque con su botón y compara con la corrida local; Octave tarda unos 4 s
   por bloque).
+- **Fasores y respuestas complejas** (capítulos 9 a 19): un complejo se imprime `nombre = a+bj unidad`, con las
+  partes en `.6g` (Octave: `'%.6g%+.6gj'`, con `j` como Python); puede seguir una segunda línea con módulo y ángulo
+  para el lector (la lectura común toma la primera línea del nombre). Antes de imprimir, una parte menor que 1e-9
+  del módulo se pone en 0, para que un residuo de 1e-16 o un −0 (que daría −180°) no cambie entre plataformas. En
+  Python `-5j` tiene parte real −0.0: escribir `complex(0, -5)` o `1/(1j*w*C)`; lo mismo `-5i` en Octave. Modelo:
+  los archivos del capítulo 9 (subfunción `imprimir_fasor` en Octave).
+- **ngspice, detalles que cuestan**: `vp()` y `ph()` dan **radianes** (un ángulo en grados es `180/pi*ph(v(x))`,
+  un módulo `mag(v(x))`); `pi` no existe dentro de un valor entre llaves `{…}` (sí en `let`): escribir el número.
+  Con un `.ac` de una sola frecuencia, `* respuesta:` puede usar `conj`, `real`, `imag`, `mag` y `ph` (potencia
+  compleja: `v(a)*conj(-i(v1))`). Un `.ac lin` necesita un punto de margen después del último armónico: por
+  redondeo el último puede quedar fuera del intervalo y no se calcula. `.meas … param=` falla en la segunda pasada
+  del fixture: no usarlo. `.meas` imprime 6 cifras, así que una tolerancia SPICE menor que unos 5e-6 no se cumple
+  (`REL_SPICE` por problema en la prueba). Un transitorio con un salto de di/dt o dv/dt usa `.options method=gear`
+  (el trapecio oscila); un valor en 0⁺ se mide 100 ns después de la conmutación, y un capacitor que tiene que
+  arrancar descargado lleva `IC=0` y `uic`. Un amplificador operacional ideal es una fuente E de ganancia 1e6 (o
+  mayor si la tolerancia lo pide); un transformador ideal, la subcircuito E + fuente de 0 V + F. Una malla de
+  fuente y bobinas lleva 1 nΩ en serie; un nodo sin camino de continua, 1 TΩ a tierra; cada fuente de una delta,
+  1 µΩ en serie (1 mΩ si se mide la corriente que circula dentro de la delta).
+- **Varios armónicos o frecuencias**: una copia del circuito por frecuencia en un solo `.ac` (con L y C escalados
+  si las fuentes tienen frecuencias distintas), en lugar de `.tran` con `.four`: los fasores salen exactos.
+- **Linealidad y sustitución**: una fuente desconocida se pone en 1 y una fuente aparte `Vref` lleva el valor dado
+  (la respuesta es `v(r)/medida`); una impedancia desconocida se reemplaza por una fuente de corriente igual a su
+  corriente.
+- **Unidades de las claves**: la conversión a SI (`factor_si` en `docs/exercises/src/conftest.py`) conoce las
+  unidades SI con prefijo, `var`, `1/s`, `Np/s`, `A/s`, `V/s`, `dB`, `dB/década` y `ppm`; una unidad nueva se agrega
+  allí. Una clave sin unidad no termina en `]`, y `main()` separa la unidad con
+  `nombre, _, unidad = clave.partition(' [')` y `unidad = unidad.removesuffix(']')`. Dos claves de igual nombre y
+  distinta unidad se leen bien en Python y Octave (la lectura prefiere la línea que termina en la unidad de la
+  clave), pero no en SPICE, que tiene un valor por nombre.
+- **Octave, `integral`**: `AbsTol` 1e-14 hace que `quadcc` avise «Error tolerance not met» donde el valor exacto es
+  0, y el aviso cambia la salida en el navegador: usar `AbsTol` 1e-12 o mayor.
 - **Qué problemas llevan `.cir`**: los que tienen un circuito con valores y cuya simulación da al menos una de las
   magnitudes pedidas. No llevan: los de diseño cuya respuesta es sólo un componente (R, Vs), los de conteo de
   topología, la LCK o la LTK sobre elementos genéricos, las transformaciones (estrella-delta), y los de potencia o

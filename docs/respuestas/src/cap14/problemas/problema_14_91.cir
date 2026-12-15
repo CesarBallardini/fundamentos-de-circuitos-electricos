@@ -1,0 +1,13 @@
+Problema 14.91 - circuito tanque: 40 mH en serie con 50 ohm, en paralelo con 1 uF
+* Con Io = 1 A, v(a) es V/Io (en ohm): fase nula y maximo del modulo.
+I1 0 a dc 0 ac 1
+L1 a x 40m
+R1 x 0 50
+C1 a 0 1u
+.meas ac f0 when vp(a)=0
+.meas ac w0 param='6.283185307179586*f0'
+.meas ac zmax max vm(a)
+* respuesta: ω de fase nula = w0
+* respuesta: |V/Io| máximo = zmax
+.ac lin 20001 600 950
+.end

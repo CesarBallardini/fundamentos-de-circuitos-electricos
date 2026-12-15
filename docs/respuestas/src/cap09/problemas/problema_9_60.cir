@@ -1,0 +1,14 @@
+Problema 9.60 - reduccion serie-paralelo
+* Se simula a omega = 1 rad/s: j15 ohm = 15 H, -j50 ohm = 0.02 F, j10 ohm = 10 H.
+* Fuente de prueba de 1 A en t: v(t) es Zen.
+Iprueba 0 t DC 0 AC 1
+R1 t a 25
+L1 a b 15
+C1 b c 0.02
+R2 c 0 20
+R3 b d 30
+L2 d 0 10
+* respuesta: Zen = v(t)
+* omega = 1 rad/s: f = omega/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

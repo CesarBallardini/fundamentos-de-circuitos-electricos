@@ -1,0 +1,15 @@
+Problema 6.21 - escalera de capacitores (figura 6.55)
+* Una rampa de 1 V/us entre el terminal y la referencia: la corriente que entra, en amperes, es Ceq
+* en microfarads (i = Ceq dv/dt).
+V1 t1 0 PWL(0 0 1u 1)
+Ca t1 a 5u
+Cb a 0 2u
+Cc a b 6u
+Cd b 0 3u
+Ce b c 4u
+Cf c 0 12u
+.tran 10n 1u uic
+.meas tran i1 find par('-i(v1)') at=0.5u
+.meas tran c1 param='i1*1e-6'
+* respuesta: Ceq = c1
+.end

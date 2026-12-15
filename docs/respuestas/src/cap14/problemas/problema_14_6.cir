@@ -1,0 +1,12 @@
+Problema 14.6 - escalera RL alimentada con una fuente de corriente; Io es la corriente del ultimo resistor
+* En cd las bobinas son cortocircuitos: con Is = 1 A, i(vm) es H(0) = Io/Is.
+I1 0 a dc 1
+R1 a 0 1
+L1 a b 1
+L2 b 0 1
+* Vm (0 V) mide Io.
+Vm b m 0
+Ro m 0 1
+* respuesta: H(0) = i(vm)
+.op
+.end

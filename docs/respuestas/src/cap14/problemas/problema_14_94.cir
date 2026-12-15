@@ -1,0 +1,11 @@
+Problema 14.94 - 10 pF y 30 pF en serie; a la salida, 1.8 kohm y 3.3 kohm en paralelo
+* Con 1 V de entrada, v(o) es H; el corte esta donde |H| = 1/sqrt(2).
+V1 in 0 dc 0 ac 1
+C1 in a 10p
+C2 a o 30p
+R1 o 0 1.8k
+R2 o 0 3.3k
+.meas ac fc when vm(o)=0.7071067811865475
+* respuesta: fc = fc
+.ac lin 20001 5meg 50meg
+.end

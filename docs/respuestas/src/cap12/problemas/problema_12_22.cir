@@ -1,0 +1,39 @@
+Problema 12.22 - fuente en delta de 208 V con una delta y una estrella en paralelo
+* Fuente en delta con 1 uohm en serie con cada fuente y el vertice c como referencia.
+* VLa, VLb, VLc: fuentes de 0 V al comienzo de cada linea, que miden las corrientes de linea.
+* Lineas de 2 ohm; delta de 12 - j15 ohm y estrella de 4 + j6 ohm (dato supuesto:
+* el enunciado no da ZY) entre xa, xb, xc; xn es el neutro de la estrella.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Vab a qab AC 208 0
+Rsab qab b 1u
+Vbc b qbc AC 208 -120
+Rsbc qbc c 1u
+Vca c qca AC 208 120
+Rsca qca a 1u
+Vtierra c 0 0
+VLa a pa 0
+RLa pa xa 2
+VLb b pb 0
+RLb pb xb 2
+VLc c pc 0
+RLc pc xc 2
+VmAB xa pAB 0
+RAB pAB mAB 12
+CAB mAB xb {1/15}
+VmBC xb pBC 0
+RBC pBC mBC 12
+CBC mBC xc {1/15}
+VmCA xc pCA 0
+RCA pCA mCA 12
+CCA mCA xa {1/15}
+RA xa mA 4
+LA mA xn 6
+RB xb mB 4
+LB mB xn 6
+RC xc mC 4
+LC mC xn 6
+* respuesta: Ia = i(vla)
+* respuesta: Ib = i(vlb)
+* respuesta: Ic = i(vlc)
+.ac lin 1 0.159154943 0.159154943
+.end

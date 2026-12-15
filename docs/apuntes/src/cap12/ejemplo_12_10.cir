@@ -1,0 +1,17 @@
+Ejemplo 12.10 - estrella desbalanceada de tres conductores (figura 12.25)
+* Fuente en estrella con el neutro n en el nodo 0; carga: j5 ohm en A, 10 ohm en B, -j10 ohm en C,
+* unidas en xn, sin neutro. Sin impedancias de linea, las ramas van de a, b, c a xn.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC 120 0
+Vb b 0 AC 120 -120
+Vc c 0 AC 120 120
+LA a xn 5
+RB b xn 10
+CC c xn {1/10}
+* respuesta: Ia = -i(va)
+* respuesta: Ib = -i(vb)
+* respuesta: Ic = -i(vc)
+* respuesta: S carga = (v(a)-v(xn))*conj(-i(va)) + (v(b)-v(xn))*conj(-i(vb)) + (v(c)-v(xn))*conj(-i(vc))
+* respuesta: S fuente = -(v(a)*conj(-i(va)) + v(b)*conj(-i(vb)) + v(c)*conj(-i(vc)))
+.ac lin 1 0.159154943 0.159154943
+.end

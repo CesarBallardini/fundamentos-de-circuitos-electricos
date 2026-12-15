@@ -1,0 +1,13 @@
+Problema 6.72 - dos integradores en cascada (figura 6.89)
+* Amplificadores ideales: fuentes controladas de ganancia 1e6 con la entrada + a tierra.
+V1 s 0 1
+R1 s n1 10k
+C1 n1 x 2u ic=0
+E1 x 0 0 n1 1e6
+R2 x n2 20k
+C2 n2 o 0.5u ic=0
+E2 o 0 0 n2 1e6
+.tran 1u 2m 0 1u uic
+.meas tran vo find v(o) at=1.5m
+* respuesta: vo(1.5 ms) = vo
+.end

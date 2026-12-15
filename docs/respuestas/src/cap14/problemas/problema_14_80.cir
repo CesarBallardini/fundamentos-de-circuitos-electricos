@@ -1,0 +1,13 @@
+Problema 14.80 b) - el circuito escalado: 0.25 uF de a a b, 20 mH de a a c, 400 ohm y la fuente 0.5Ix
+* Fuente de prueba de 1 A hacia a (b es tierra): v(a) es ZTh. A f = 1e4/(2 pi) Hz, w = 1e4 rad/s.
+I1 0 a dc 0 ac 1
+* Vx (0 V) mide Ix, la corriente del capacitor.
+Vx a m 0
+C1 m 0 0.25u
+L1 a c 20m
+R1 c 0 400
+* F1 lleva 0.5Ix desde tierra hacia c.
+F1 0 c Vx 0.5
+* respuesta: b) ZTh = v(a)
+.ac lin 1 1591.5494309189535 1591.5494309189535
+.end

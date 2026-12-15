@@ -1,0 +1,24 @@
+Ejemplo 5.8 - amplificador de instrumentacion
+* Figura 5.26: v1 y v2 van a las entradas no inversoras de A1 y A2; entre sus salidas vo1 y vo2 esta la serie
+* R3, R4, R3, con las entradas inversoras de A1 y A2 en los nodos a y b; A3 es un amplificador de diferencia (R1
+* en cada entrada, R2 de realimentacion y a tierra). Como va = v1, vb = v2 y las entradas no toman corriente, la
+* corriente (v1 - v2)/R4 recorre las tres resistencias, y vo2 - vo1 = (1 + 2R3/R4)(v2 - v1). El libro pide
+* demostrar la formula; aqui se la compara con el analisis nodal del circuito completo con R1 = 10 kohm, R2 = 20
+* kohm, R3 = 10 kohm, R4 = 2 kohm, v1 = 1 V y v2 = 1.1 V (datos supuestos).
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 x1 0 DC 1.0
+V2 x2 0 DC 1.1
+E1 o1 0 x1 a 1e6
+E2 o2 0 x2 b 1e6
+R1 o1 a 10e3
+R2 a b 2e3
+R3 b o2 10e3
+R4 o1 n3 10e3
+R5 n3 o 20e3
+R6 o2 p3 10e3
+R7 p3 0 20e3
+E3 o 0 p3 n3 1e6
+* respuesta: vo por análisis nodal = v(o)
+.op
+.end

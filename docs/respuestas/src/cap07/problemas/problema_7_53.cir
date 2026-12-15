@@ -1,0 +1,25 @@
+Problema 7.53 - dos circuitos RL con una llave (copias a y b)
+* a) La llave se cierra en t = 1 ns y pone a tierra el nodo a; i(Vma) es i, hacia abajo por 4 H.
+V1 s 0 25
+R3 s a 3
+Sa a 0 ka 0 llave
+Vka ka 0 PWL(0 0 1n 1)
+R2 a b 2
+Vma b b2 0
+La b2 0 4
+* b) La llave se abre en t = 1 ns y separa 2 ohm || 3 H de la fuente de 6 A con 4 ohm; i(Vmb) es i.
+I1 0 c 6
+R4 c 0 4
+Sb c d kb 0 llave
+Vkb kb 0 PWL(0 1 1n 0)
+R2b d 0 2
+Vmb d d2 0
+Lb d2 0 3
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 1m 10 0 5m
+.meas tran ia0 find i(Vma) at=1u
+.meas tran ib0 find i(Vmb) at=1u
+* respuesta: a) i, t < 0 = ia0
+* respuesta: b) i, t < 0 = ib0
+.end

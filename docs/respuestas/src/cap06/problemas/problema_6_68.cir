@@ -1,0 +1,10 @@
+Problema 6.68 - integrador con 10 V de entrada; la salida llega a -12 V
+* Amplificador ideal (fuente controlada de ganancia 1e6, sin saturacion): se mide cuando la salida cruza -12 V.
+V1 i 0 10
+R1 i n 50k
+C1 n o 100u ic=0
+E1 o 0 0 n 1e6
+.tran 1m 8 0 1m uic
+.meas tran tsat when v(o)=-12
+* respuesta: t saturación = tsat
+.end

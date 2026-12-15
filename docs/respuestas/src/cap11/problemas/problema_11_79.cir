@@ -1,0 +1,14 @@
+Problema 11.79 - wattimetro a la entrada de una red con la fuente controlada 2io (fasores eficaces)
+* La fuente vale 10/sqrt(2) V rms; VW (0 V) es la bobina de corriente; VIO (0 V) mide io por el de 20 ohm.
+* F1 lleva 2io de c hacia tierra.
+V1 a 0 AC 7.0710678118654755 0
+R1 a b 40
+VW b c 0
+VIO c p 0
+R2 p d 20
+L1 c d 10m
+F1 c 0 VIO 2
+C1 d 0 500u
+* respuesta: P wattímetro = real(v(c)*conj(i(vw)))
+.ac lin 1 15.915494309189533 15.915494309189533
+.end

@@ -1,0 +1,25 @@
+Problema 10.62 - Thevenin visto por una carga y su tension (figura 10.111), omega = 1 rad/s
+* Vm (0 V) mide io; F1 lleva 3 io de m hacia b. Sin la carga de 2 ohm, dos copias: a circuito abierto (Vth)
+* y con la fuente anulada y 1 A de prueba que entra por b (Zth).
+* Copia a circuito abierto.
+V11 x1 0 AC 12 0
+Vm1 x1 y1 0
+R11 y1 m1 4
+C11 m1 0 0.25
+L11 m1 b1 2
+F11 m1 b1 Vm1 3
+C21 b1 0 0.125
+* Copia con las fuentes independientes anuladas y 1 A de prueba que entra por b.
+V12 x2 0 0
+Vm2 x2 y2 0
+R12 y2 m2 4
+C12 m2 0 0.25
+L12 m2 b2 2
+F12 m2 b2 Vm2 3
+C22 b2 0 0.125
+Ip2 0 b2 AC 1
+* respuesta: Vth = v(b1)
+* respuesta: Zth = v(b2)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

@@ -1,0 +1,14 @@
+Problema 3.48 - cuatro lazos en kohm y mA (figura 3.93)
+* Nodos: a (izquierda), c (derecha), n1 y n2 (fila media), x (entre el 1 kohm y la fuente de 8 V).
+Va a 0 DC 12
+Ra a c 3k
+Rb a n1 4k
+Rc n1 n2 2k
+Rd n2 c 5k
+Re n1 x 1k
+Vb x 0 DC 8
+Rf n2 0 10k
+Vc 0 c DC 6
+* respuesta: i 10 kΩ = v(n2)/10e3
+.op
+.end

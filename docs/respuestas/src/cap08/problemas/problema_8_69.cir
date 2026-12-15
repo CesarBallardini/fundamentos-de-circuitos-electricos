@@ -1,0 +1,13 @@
+Problema 8.69 - RLC paralelo sin fuente, 1 ohm, 10 H y 2.5 F, con v(0) = 30 V e i(0) = 2 A
+* Las condiciones iniciales se fijan con IC= y el analisis usa uic. Vm mide i, hacia abajo por el inductor.
+R1 a 0 1
+Vm a a2 0
+L1 a2 0 10 IC=2
+C1 a 0 2.5 IC=30
+.options method=gear
+.tran 10m 400 0 20m uic
+.meas tran iinf find i(Vm) at=399
+.meas tran i20 find i(Vm) at=20
+* respuesta: i(∞) = iinf
+* respuesta: i(20 s) = i20
+.end

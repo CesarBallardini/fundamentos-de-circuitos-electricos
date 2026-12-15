@@ -1,0 +1,28 @@
+Problema 8.78 - el capacitor de 1/30 F, cargado a 12 V, pasa al paralelo de 60 mH y 3 ohm
+* El contacto de la fuente se abre y el del disparador se cierra en 1 ns. Vm mide la corriente que baja
+* por el capacitor: el primer pico de v(c) es su primer cero despues de la maniobra.
+V1 s 0 12
+Swa c s ctla 0 llave
+Vctla ctla 0 PWL(0 1 1n 0)
+Swb c b ctlb 0 llave
+Vctlb ctlb 0 PWL(0 0 1n 1)
+Vm c c2 0
+C1 c2 0 {1/30}
+L1 b 0 60m
+R3 b 0 3
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 10u 8 0 0.1m
+.meas tran v0 find v(c) at=100n
+.meas tran vinf find v(c) at=7.99
+.meas tran wd_t1 when v(c)=0 cross=1 td=1u
+.meas tran wd_t2 when v(c)=0 cross=2 td=1u
+.meas tran wd param='3.141592653589793/(wd_t2-wd_t1)'
+.meas tran tpico when i(Vm)=0 cross=1 td=1u
+.meas tran vpico find v(c) when i(Vm)=0 cross=1 td=1u
+* respuesta: v(0+) = v0
+* respuesta: v(∞) = vinf
+* respuesta: ωd = wd
+* respuesta: t primer pico = tpico
+* respuesta: v en el pico = vpico
+.end

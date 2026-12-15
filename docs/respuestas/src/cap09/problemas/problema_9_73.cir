@@ -1,0 +1,17 @@
+Problema 9.73 - impedancia de una red con ocho ramas
+* Se simula a omega = 1 rad/s: jX ohm es un inductor de X H y -jX ohm un capacitor de 1/X F.
+* Fuente de prueba de 1 A en el terminal t: el fasor v(t) en volts es la impedancia en ohms.
+* Nodos: t es a; b es la referencia.
+Iprueba 0 t DC 0 AC 1
+C1 t d 0.25
+L1 t 0 6
+R1 t x 2
+L2 x 0 8
+C2 x y {1/6}
+L3 y 0 8
+R2 y d 4
+L4 d 0 12
+* respuesta: Zeq = v(t)
+* omega = 1 rad/s: f = omega/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

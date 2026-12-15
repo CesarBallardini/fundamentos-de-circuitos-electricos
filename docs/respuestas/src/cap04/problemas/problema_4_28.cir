@@ -1,0 +1,10 @@
+Problema 4.28 - fuente controlada por Vo (figura 4.96)
+* Vo = v(a) - v(b), la tension del 4 ohm; G1 lleva Vo/3 de b a tierra.
+V1 p 0 DC 8
+R1 p a 1
+R2 a b 4
+R3 b 0 3
+G1 b 0 a b 0.333333333333
+* respuesta: Io = (v(a)-v(b))/4
+.op
+.end

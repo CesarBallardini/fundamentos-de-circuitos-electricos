@@ -1,0 +1,10 @@
+Problema 14.47 - pasabajas: 2 mH en serie y la salida en 10 kohm
+* Con 1 V de entrada, v(o) es H; el corte esta donde |H| = 1/sqrt(2).
+V1 in 0 dc 0 ac 1
+L1 in o 2m
+R1 o 0 10k
+.meas ac fc when vm(o)=0.7071067811865475
+.meas ac wc param='6.283185307179586*fc'
+* respuesta: fc = fc
+.ac lin 20001 200k 2meg
+.end

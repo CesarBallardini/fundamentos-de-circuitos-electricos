@@ -1,0 +1,16 @@
+Problema 3.81 - el ejemplo 3.4 en ngspice (figura 3.12)
+R2 1 0 2
+V20 1 2 DC 20
+I10 0 2 DC 10
+R6 2 3 6
+R4 3 0 4
+* 3vx con vx = v1 - v4
+Evx 3 4 1 4 3
+R1 4 0 1
+R3 1 4 3
+* respuesta: v1 = v(1)
+* respuesta: v2 = v(2)
+* respuesta: v3 = v(3)
+* respuesta: v4 = v(4)
+.op
+.end

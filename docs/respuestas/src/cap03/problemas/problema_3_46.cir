@@ -1,0 +1,11 @@
+Problema 3.46 - dos lazos con una fuente controlada por tension (figura 3.92)
+Va a 0 DC 12
+Ra a b 3
+Rb b 0 8
+Rc b c 6
+* E1 = 2 vo, con vo = v(a) - v(b)
+E1 c 0 a b 2
+* respuesta: i1 = (v(a)-v(b))/3
+* respuesta: i2 = (v(b)-v(c))/6
+.op
+.end

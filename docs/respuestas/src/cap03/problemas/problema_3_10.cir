@@ -1,0 +1,13 @@
+Problema 3.10 - tres nodos con una fuente controlada (figura 3.59)
+* Vz (0 V) mide Io, la corriente que baja por el resistor de 8 ohm.
+Ra l r 1
+Ia l m DC 4
+Rb l z 8
+Vz z 0 DC 0
+* F1 = 2 Io, de M a R
+F1 m r Vz 2
+Rc m 0 2
+Rd r 0 4
+* respuesta: Io = i(vz)
+.op
+.end

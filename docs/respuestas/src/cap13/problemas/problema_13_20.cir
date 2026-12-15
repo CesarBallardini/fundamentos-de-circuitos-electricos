@@ -1,0 +1,16 @@
+Problema 13.20 - corrientes de dos bobinas acopladas (w = 1000 rad/s)
+* L1 = L2 = 10 mH con los puntos a la izquierda, k = 0.5; -j5 ohm es 200 uF. La fuente de 0 V mide I3.
+Is 0 a DC 0 AC 3 90
+R4 a 0 4
+L1 a b 10m
+V3 b b3 DC 0
+C1 b3 0 200u
+L2 b c 10m
+K12 L1 L2 0.5
+R8 c d 8
+Vs d 0 DC 0 AC 20
+* respuesta: I1 = i(l1)
+* respuesta: I2 = i(l2)
+* respuesta: I3 = i(v3)
+.ac lin 1 159.15494309189535 159.15494309189535
+.end

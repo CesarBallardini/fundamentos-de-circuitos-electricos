@@ -1,0 +1,13 @@
+Ejemplo 13.2 - una corriente de lazo que recorre las dos bobinas
+* A w = 1 rad/s: -j3 -> 1/3 F, j6 -> 6 H, j8 -> 8 H; k = 2/sqrt(6*8). Primer nodo de cada L = su punto.
+Vs s 0 DC 0 AC 100
+R4 s x 4
+C1 x c 0.3333333333333333
+LA c 0 6
+LB d c 8
+K1 LA LB 0.2886751345948129
+R5 d 0 5
+* respuesta: I1 = -i(vs)
+* respuesta: I2 = v(d)/5
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

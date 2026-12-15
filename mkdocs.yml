@@ -110,6 +110,7 @@ exclude_docs: |
   conftest.py
   test_*.py
   _tmp_*
+  __pycache__/
 
 not_in_nav: |
   /libro/

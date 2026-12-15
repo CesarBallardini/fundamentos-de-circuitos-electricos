@@ -1,0 +1,44 @@
+Problema 19.73 - tres copias de la red de 19.6 en cascada
+* Etapas entre los nodos 1-3, 3-4 y 4-2; en cada una, el amperimetro Vxk mide su corriente de
+* entrada y la fuente Hk vale 4 veces esa corriente (como en 19.6).
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros z, ensayo 1): puerto 1 1 A, puerto 2 abierto.
+Vx1a n1a n5a 0
+R1a n5a n6a 5
+R2a n6a 0 20
+R3a n6a n7a 10
+H1a n3a n7a Vx1a 4
+Vx2a n3a n8a 0
+R4a n8a n9a 5
+R5a n9a 0 20
+R6a n9a n10a 10
+H2a n4a n10a Vx2a 4
+Vx3a n4a n11a 0
+R7a n11a n12a 5
+R8a n12a 0 20
+R9a n12a n13a 10
+H3a n2a n13a Vx3a 4
+Ip1a 0 n1a DC 1
+* Copia b (parametros z, ensayo 2): puerto 1 abierto, puerto 2 1 A.
+Vx1b n1b n5b 0
+R1b n5b n6b 5
+R2b n6b 0 20
+R3b n6b n7b 10
+H1b n3b n7b Vx1b 4
+Vx2b n3b n8b 0
+R4b n8b n9b 5
+R5b n9b 0 20
+R6b n9b n10b 10
+H2b n4b n10b Vx2b 4
+Vx3b n4b n11b 0
+R7b n11b n12b 5
+R8b n12b 0 20
+R9b n12b n13b 10
+H3b n2b n13b Vx3b 4
+Ip2b 0 n2b DC 1
+* respuesta: z11 = v(n1a)
+* respuesta: z12 = v(n1b)
+* respuesta: z21 = v(n2a)
+* respuesta: z22 = v(n2b)
+.op
+.end

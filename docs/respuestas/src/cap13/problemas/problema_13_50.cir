@@ -1,0 +1,21 @@
+Problema 13.50 - impedancia de entrada con dos transformadores
+* Transformador ideal 1:n: d1/u1 bornes con y sin punto del primario, d2/u2 los del secundario.
+* E impone V(d2,u2) = n V(d1,u1); la fuente de 0 V mide la corriente que sale por d2, y F hace que por d1
+* entre n veces esa corriente.
+.subckt ideal d1 u1 d2 u2 n=1
+E1 x u2 d1 u1 {n}
+Vm x d2 DC 0
+F1 d1 u1 Vm {n}
+.ends ideal
+* A w = 1 rad/s: j12 -> 12 H, -j10 -> 0.1 F. Cada lado se refiere a tierra.
+Vt a 0 DC 0 AC 1
+R8 a p 8
+L1 p q 12
+X1 q 0 r 0 ideal n=5
+R24 r s 24
+X2 0 s u 0 ideal n=0.25
+R6 u w 6
+C1 w 0 0.1
+* respuesta: Zent = -1/i(vt)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

@@ -1,0 +1,42 @@
+Problema 19.64 - parametros g y z de un inversor con filtro RC a 1000 rad/s
+* Nodos: 1 y 2 bornes +; 3 nodo del capacitor; 4 entrada - del amplificador (fuente E de ganancia 1e9).
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros g, ensayo 1): puerto 1 1 V, puerto 2 abierto.
+R1a n1a n3a 20000
+C1a n3a 0 1e-06
+R2a n3a n4a 10000
+EO1a n2a 0 0 n4a 1e9
+R3a n4a n2a 40000
+Vp1a n1a 0 AC 1
+* Copia b (parametros g, ensayo 2): puerto 1 en corto, puerto 2 1 A.
+R1b n1b n3b 20000
+C1b n3b 0 1e-06
+R2b n3b n4b 10000
+EO1b n2b 0 0 n4b 1e9
+R3b n4b n2b 40000
+Vp1b n1b 0 AC 0
+Ip2b 0 n2b AC 1
+* Copia c (parametros z, ensayo 1): puerto 1 1 A, puerto 2 abierto.
+R1c n1c n3c 20000
+C1c n3c 0 1e-06
+R2c n3c n4c 10000
+EO1c n2c 0 0 n4c 1e9
+R3c n4c n2c 40000
+Ip1c 0 n1c AC 1
+* Copia d (parametros z, ensayo 2): puerto 1 abierto, puerto 2 1 A.
+R1d n1d n3d 20000
+C1d n3d 0 1e-06
+R2d n3d n4d 10000
+EO1d n2d 0 0 n4d 1e9
+R3d n4d n2d 40000
+Ip2d 0 n2d AC 1
+* respuesta: g11 = (-i(vp1a))
+* respuesta: g12 = (-i(vp1b))
+* respuesta: g21 = v(n2a)
+* respuesta: g22 = v(n2b)
+* respuesta: z11 = v(n1c)
+* respuesta: z12 = v(n1d)
+* respuesta: z21 = v(n2c)
+* respuesta: z22 = v(n2d)
+.ac lin 1 159.15494309189535 159.15494309189535
+.end

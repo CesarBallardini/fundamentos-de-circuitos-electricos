@@ -1,0 +1,28 @@
+Problema 19.65 - parametros y de dos redes mal conectadas en serie
+* Nodos: 1 y 2 bornes +; 3 bornes inferiores de la red de arriba; 4 y 5 extremos del resistor serie
+* de la red de abajo, unidos al nodo 3 por el lazo (fuentes de 0 V V1 y V2).
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros y, ensayo 1): puerto 1 1 V, puerto 2 en corto.
+R1a n1a n2a 2
+R2a n2a n3a 2
+V1a n3a n4a 0
+V2a n3a n5a 0
+R3a n4a n5a 1
+R4a n5a 0 1
+Vp1a n1a 0 DC 1
+Vp2a n2a 0 DC 0
+* Copia b (parametros y, ensayo 2): puerto 1 en corto, puerto 2 1 V.
+R1b n1b n2b 2
+R2b n2b n3b 2
+V1b n3b n4b 0
+V2b n3b n5b 0
+R3b n4b n5b 1
+R4b n5b 0 1
+Vp1b n1b 0 DC 0
+Vp2b n2b 0 DC 1
+* respuesta: y11 = (-i(vp1a))
+* respuesta: y12 = (-i(vp1b))
+* respuesta: y21 = (-i(vp2a))
+* respuesta: y22 = (-i(vp2b))
+.op
+.end

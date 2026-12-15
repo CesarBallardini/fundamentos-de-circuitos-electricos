@@ -1,0 +1,28 @@
+Problema 12.35 - delta de 60 + j30 ohm y estrella de 40 + j10 ohm a 230 V
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* Sin impedancia de linea, las dos cargas van sobre a, b, c; xn es el neutro de la estrella.
+* Sin lineas, la potencia que entrega la fuente es la de las cargas.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC {230/sqrt(3)} 0
+Vb b 0 AC {230/sqrt(3)} -120
+Vc c 0 AC {230/sqrt(3)} 120
+VmAB a pAB 0
+RAB pAB mAB 60
+LAB mAB b 30
+VmBC b pBC 0
+RBC pBC mBC 60
+LBC mBC c 30
+VmCA c pCA 0
+RCA pCA mCA 60
+LCA mCA a 30
+RA a mA 40
+LA mA xn 10
+RB b mB 40
+LB mB xn 10
+RC c mC 40
+LC mC xn 10
+* respuesta: a) IL = mag(i(va))
+* respuesta: b) S = v(a)*conj(-i(va)) + v(b)*conj(-i(vb)) + v(c)*conj(-i(vc))
+* respuesta: c) fp = real(v(a)*conj(-i(va)) + v(b)*conj(-i(vb)) + v(c)*conj(-i(vc)))/mag(v(a)*conj(-i(va)) + v(b)*conj(-i(vb)) + v(c)*conj(-i(vc)))
+.ac lin 1 0.159154943 0.159154943
+.end

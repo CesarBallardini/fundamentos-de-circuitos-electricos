@@ -1,0 +1,14 @@
+Problema 8.61 - 4u(t) A en a; 4 ohm y 1/4 F de a a tierra; 1 H de a a b; 6 ohm de b a tierra
+* La fuente de 4 A es una PWL que sube en 1 ns; antes todo esta en cero. i = v(a)/4 y v = v(b).
+I1 0 a PWL(0 0 1n 4)
+R4 a 0 4
+C1 a 0 0.25
+L1 a b 1
+R6 b 0 6
+.options method=gear
+.tran 1m 20 0 10m
+.meas tran iinf find par('v(a)/4') at=19.9
+.meas tran vinf find v(b) at=19.9
+* respuesta: i(∞) = iinf
+* respuesta: v(∞) = vinf
+.end

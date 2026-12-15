@@ -1,0 +1,14 @@
+Problema 16.5 - RLC paralelo con una fuente de corriente exponencial
+* B1 inyecta exp(-2t) A en a; VA (0 V) en serie con el capacitor mide io.
+B1 0 a I=exp(-2*time)
+L1 a 0 1 IC=0
+R1 a 0 2
+VA a c 0
+C1 c 0 0.5 IC=0
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 2 0 1m uic
+.meas tran io1 find i(VA) at=0.5
+.meas tran io2 find i(VA) at=2
+* respuesta: io(0.5 s) = io1
+* respuesta: io(2 s) = io2
+.end

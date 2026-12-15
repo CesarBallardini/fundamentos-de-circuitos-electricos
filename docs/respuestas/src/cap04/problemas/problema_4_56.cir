@@ -1,0 +1,30 @@
+Problema 4.56 - tension Vo con el Norton visto por el 1 kohm
+* p: + de la fuente de 36 V; el 1 kohm va de r a tierra y se repone en la copia _c.
+* Copia _o: terminales abiertos (VTh = v(r)).
+V1_o p_o 0 DC 36
+R1_o p_o m_o 12000
+R2_o m_o 0 24000
+R3_o m_o n_o 2000
+I1_o n_o 0 DC 0.003
+R4_o n_o r_o 10000
+* Copia _p: 1 A inyectado en r (RTh = lo que sube v(r)).
+V1_p p_p 0 DC 36
+R1_p p_p m_p 12000
+R2_p m_p 0 24000
+R3_p m_p n_p 2000
+I1_p n_p 0 DC 0.003
+R4_p n_p r_p 10000
+I2_p 0 r_p DC 1
+* Copia _c: con el 1 kohm.
+V1_c p_c 0 DC 36
+R1_c p_c m_c 12000
+R2_c m_c 0 24000
+R3_c m_c n_c 2000
+I1_c n_c 0 DC 0.003
+R4_c n_c r_c 10000
+R5_c r_c 0 1000
+* respuesta: IN = v(r_o)/(v(r_p)-v(r_o))
+* respuesta: RN = v(r_p)-v(r_o)
+* respuesta: Vo = v(r_c)
+.op
+.end

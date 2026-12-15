@@ -1,0 +1,19 @@
+Problema 8.49 - 12 V, 4 ohm y una llave hasta a; 5 H, 1/20 F, 5 ohm y 3 A de a a tierra
+* La llave se abre en 1 ns. Vm mide i, hacia abajo por el inductor.
+V1 s 0 12
+R4 s k 4
+Sw k a ctl 0 llave
+Vctl ctl 0 PWL(0 1 1n 0)
+Vm a a2 0
+L1 a2 0 5
+C1 a 0 0.05
+R5 a 0 5
+I1 0 a 3
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 1m 15 0 2m
+.meas tran i0 find i(Vm) at=100n
+.meas tran iinf find i(Vm) at=14.9
+* respuesta: i(0+) = i0
+* respuesta: i(∞) = iinf
+.end

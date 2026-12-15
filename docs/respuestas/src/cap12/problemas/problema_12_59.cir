@@ -1,0 +1,14 @@
+Problema 12.59 - estrella de 0.2 mF, 40 ohm y 10 mH a 60 Hz, sin neutro
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* Las ramas van de a, b, c al neutro xn de la carga.
+Va a 0 AC 100 0
+Vb b 0 AC 100 -120
+Vc c 0 AC 100 120
+CA a xn 0.2m
+RB b xn 40
+LC c xn 10m
+* respuesta: VAN = v(a)-v(xn)
+* respuesta: VBN = v(b)-v(xn)
+* respuesta: VCN = v(c)-v(xn)
+.ac lin 1 60 60
+.end

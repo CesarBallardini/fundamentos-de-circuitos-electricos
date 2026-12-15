@@ -1,0 +1,9 @@
+Ejemplo 6.2 - capacitor de 5 uF con v = 10 cos 6000t V
+* SIN(desplazamiento amplitud frecuencia retardo amortiguamiento fase): la fase de 90 grados da un coseno.
+* 6000 rad/s son 954.93 Hz. i(v1) entra a la fuente por su +: la corriente del capacitor es -i(v1).
+V1 a 0 SIN(0 10 954.9296585513720 0 0 90)
+C1 a 0 5u
+.tran 0.1u 2m
+.meas tran imax max par('-i(v1)')
+* respuesta: i máx = imax
+.end

@@ -1,0 +1,24 @@
+Problema 3.65 - cinco lazos (figura 3.109)
+* Nodos: x, tm, y (arriba); l, a, m, b, r (fila media); p y q (sobre las fuentes de abajo).
+Va x l DC 6
+Ra x tm 3
+Rb tm y 4
+Vb r y DC 10
+Rc tm m 2
+Rd l a 1
+Re a m 1
+Rf m b 1
+Rg b r 1
+Rh l p 5
+Vc p 0 DC 12
+Ri a 0 6
+Rj b 0 8
+Rk r q 6
+Vd 0 q DC 9
+* respuesta: i1 = (v(p)-v(l))/5
+* respuesta: i2 = (v(p)-v(l))/5-v(a)/6
+* respuesta: i3 = (v(r)-v(q))/6
+* respuesta: i4 = (v(x)-v(tm))/3
+* respuesta: i5 = (v(tm)-v(y))/4
+.op
+.end

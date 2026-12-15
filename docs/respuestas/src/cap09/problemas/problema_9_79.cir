@@ -1,0 +1,15 @@
+Problema 9.79 - escalera de tres etapas con 120 V de entrada
+* Se simula a omega = 1 rad/s: jX ohm es un inductor de X H y -jX ohm un capacitor de 1/X F.
+Vi i 0 DC 0 AC 120
+R1 i a 20
+L1 a 0 10
+R2 a b 40
+L2 b 0 30
+R3 b o 30
+L3 o 0 60
+* respuesta: Vo/Vi = v(o)/120
+* respuesta: a) desfase = 180/pi*ph(v(o))
+* respuesta: c) |Vo| = mag(v(o))
+* omega = 1 rad/s: f = omega/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

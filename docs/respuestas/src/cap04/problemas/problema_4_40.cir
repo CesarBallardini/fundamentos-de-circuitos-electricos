@@ -1,0 +1,17 @@
+Problema 4.40 - Thevenin con una fuente controlada por Vo
+* E1: v(r) = 4 Vo, con Vo = v(l) - v(a).
+* Copia _o: terminales abiertos (VTh = v(a)).
+V1_o l_o 0 DC 70
+R1_o l_o a_o 10000
+R2_o a_o r_o 20000
+E1_o r_o 0 l_o a_o 4
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v(a)).
+V1_p l_p 0 DC 70
+R1_p l_p a_p 10000
+R2_p a_p r_p 20000
+E1_p r_p 0 l_p a_p 4
+I1_p 0 a_p DC 1
+* respuesta: VTh = v(a_o)
+* respuesta: RTh = v(a_p)-v(a_o)
+.op
+.end

@@ -1,0 +1,11 @@
+Ejemplo 10.16 - la red de Wien del oscilador de 100 kHz (figura 10.42)
+* La red de realimentacion positiva con R = 10 kohm y C = 1/(2 pi 100 kHz 10 kohm) = 1/(2 pi 1e9), con Vo = 1 V:
+* en fo, V2/Vo = vr(v2) (la parte imaginaria es nula).
+V1 o 0 AC 1 0
+R1 o x 10k
+C1 x v2 {1/6.283185307179586e9}
+R2 v2 0 10k
+C2 v2 0 {1/6.283185307179586e9}
+* respuesta: V2/Vo en fo = vr(v2)
+.ac lin 1 100k 100k
+.end

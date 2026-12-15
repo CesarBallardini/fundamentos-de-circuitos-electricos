@@ -1,0 +1,12 @@
+Problema 9.62 - impedancia de entrada con una fuente dependiente
+* Fuente de prueba de 1 A en el terminal t: el fasor v(t) en volts es la impedancia en ohms.
+* v es la tension del 50 ohm (+ en t); la fuente 2v tiene el + del lado del inductor.
+Iprueba 0 t DC 0 AC 1
+R1 t a 50
+L1 a b 2m
+E1 b c t a 2
+C1 c 0 1u
+* respuesta: Zen = v(t)
+* omega = 10000 rad/s: f = omega/(2 pi) = 1591.549431 Hz
+.ac lin 1 1591.5494309189535 1591.5494309189535
+.end

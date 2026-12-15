@@ -1,0 +1,16 @@
+Problema 8.71 - 13u(t) A y 6 ohm en a; 0.4 F de a a b; 20 ohm de b a tierra; 1 H y 6 ohm a 39u(t) V
+* Las funciones escalon son fuentes PWL que suben en 1 ns; antes todo esta en cero. v = v(b).
+I1 0 a PWL(0 0 1n 13)
+R6 a 0 6
+C1 a b 0.4
+R20 b 0 20
+L1 b c 1
+R6b c d 6
+V39 d 0 PWL(0 0 1n 39)
+.options method=gear
+.tran 1m 80 0 20m
+.meas tran v0 find v(b) at=100n
+.meas tran vinf find v(b) at=79.9
+* respuesta: v(0+) = v0
+* respuesta: v(∞) = vinf
+.end

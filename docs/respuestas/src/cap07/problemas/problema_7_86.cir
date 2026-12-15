@@ -1,0 +1,14 @@
+Problema 7.86 - 12 V cargan 2 uF por 100 kohm (copia a) y por 1 Mohm (copia b)
+* El escalon es una PWL de 1 ns; cada tiempo es el instante en que el capacitor llega a 8 V.
+V1 s 0 PWL(0 0 1n 12)
+Ra s a 100k
+Ca a 0 2u
+Rb s b 1meg
+Cb b 0 2u
+.options method=gear
+.tran 0.5m 3 0 1m
+.meas tran tmin when v(a)=8
+.meas tran tmax when v(b)=8
+* respuesta: t mínimo = tmin
+* respuesta: t máximo = tmax
+.end

@@ -1,0 +1,36 @@
+Problema 4.13 - superposicion: tension del resistor de 5 ohm
+* r: nodo de vo, sobre el 5 ohm.
+* Copia _t: todas las fuentes encendidas.
+I1_t 0 n_t DC 2
+R1_t n_t 0 10
+I2_t n_t r_t DC 4
+R2_t n_t p_t 8
+V1_t p_t r_t DC 12
+R3_t r_t 0 5
+* Copia _1: solo la fuente de 2 A.
+I1_1 0 n_1 DC 2
+R1_1 n_1 0 10
+I2_1 n_1 r_1 DC 0
+R2_1 n_1 p_1 8
+V1_1 p_1 r_1 DC 0
+R3_1 r_1 0 5
+* Copia _2: solo la fuente de 4 A.
+I1_2 0 n_2 DC 0
+R1_2 n_2 0 10
+I2_2 n_2 r_2 DC 4
+R2_2 n_2 p_2 8
+V1_2 p_2 r_2 DC 0
+R3_2 r_2 0 5
+* Copia _3: solo la fuente de 12 V.
+I1_3 0 n_3 DC 0
+R1_3 n_3 0 10
+I2_3 n_3 r_3 DC 0
+R2_3 n_3 p_3 8
+V1_3 p_3 r_3 DC 12
+R3_3 r_3 0 5
+* respuesta: vo = v(r_t)
+* respuesta: vo por 2 A = v(r_1)
+* respuesta: vo por 4 A = v(r_2)
+* respuesta: vo por 12 V = v(r_3)
+.op
+.end

@@ -1,0 +1,15 @@
+Problema 16.27 - escalera con bobinas acopladas, M = 1 H
+* El punto de cada bobina es su primer nodo; k = M/sqrt(L1 L2) = 0.5. i(L1) e i(L2) son i1 e i2.
+B1 1 0 V=10*exp(-3*time)
+L1 1 n 2 IC=0
+R1 n 0 1
+L2 n q 2 IC=0
+R2 q 0 1
+K1 L1 L2 0.5
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 0.1m 0.5 0 0.1m uic
+.meas tran i1 find i(L1) at=0.5
+.meas tran i2 find i(L2) at=0.5
+* respuesta: i1(0.5 s) = i1
+* respuesta: i2(0.5 s) = i2
+.end

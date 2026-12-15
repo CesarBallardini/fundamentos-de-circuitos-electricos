@@ -1,0 +1,16 @@
+Problema 7.48 - u(-t) A en paralelo con 10 ohm, y 20 ohm hasta 0.1 F
+* u(-t) como PWL que baja de 1 A a 0 en 1 ns; v = v(b); i(Vm) es la corriente del capacitor.
+I1 0 a PWL(0 1 1n 0)
+R10 a 0 10
+R20 a b 20
+Vm b b2 0
+C1 b2 0 0.1
+.options method=gear
+.tran 3m 60 0 15m
+.meas tran v0 find v(b) at=1u
+.meas tran x1 find v(b) at=1.5
+.meas tran x2 find v(b) at=6
+.meas tran tau param='(6-1.5)/ln(x1/x2)'
+* respuesta: v, t < 0 = v0
+* respuesta: τ = tau
+.end

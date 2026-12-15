@@ -1,0 +1,14 @@
+Problema 13.11 - corriente en una bobina acoplada (w = 600 rad/s)
+* 800 mH con el punto en a; 1200 mH con el punto abajo (nodo 0); K = 0.6/sqrt(0.8*1.2).
+Is 0 a DC 0 AC 4
+R200 a 0 200
+L1 a b 0.8
+L2 0 b 1.2
+K12 L1 L2 0.6123724356957946
+C1 b c 12u
+R150 c d 150
+Vs d 0 DC 0 AC 110 30
+* ix baja por L2 de b hacia 0: es la corriente de la rama de L2 cambiada de signo.
+* respuesta: Ix = -i(l2)
+.ac lin 1 95.4929658551372 95.4929658551372
+.end

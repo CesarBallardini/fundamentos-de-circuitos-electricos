@@ -1,0 +1,15 @@
+Problema 10.11 - dos nodos y una fuente controlada por corriente (figura 10.60)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Vm (0 V) mide Io, de a hacia c por el capacitor; F1 inyecta 2 Io en el nodo b.
+V1 a 0 AC 4 0
+C1 a x 0.2
+Vm x c 0
+R1 a b 2
+R2 b c 2
+F1 0 b Vm 2
+L1 c 0 8
+* respuesta: Io = i(vm)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

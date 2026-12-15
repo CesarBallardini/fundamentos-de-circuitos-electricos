@@ -1,0 +1,22 @@
+Problema 4.70 - maxima potencia con una fuente controlada por Vx
+* G1 lleva 3 Vx de m a r, con Vx = -v(s); R va de r a s.
+* Copia _o: terminales abiertos (VTh = v(r) - v(s)).
+V1_o p_o 0 DC 4
+R1_o p_o m_o 5
+R2_o m_o 0 15
+R3_o m_o r_o 5
+G1_o m_o r_o s_o 0 -3
+R4_o 0 s_o 6
+* Copia _p: 1 A inyectado en r (RTh = lo que sube v(r) - v(s)).
+V1_p p_p 0 DC 4
+R1_p p_p m_p 5
+R2_p m_p 0 15
+R3_p m_p r_p 5
+G1_p m_p r_p s_p 0 -3
+R4_p 0 s_p 6
+I1_p s_p r_p DC 1
+* respuesta: VTh = (v(r_o)-v(s_o))
+* respuesta: R = (v(r_p)-v(s_p))-(v(r_o)-v(s_o))
+* respuesta: p máx = (v(r_o)-v(s_o))*(v(r_o)-v(s_o))/(4*((v(r_p)-v(s_p))-(v(r_o)-v(s_o))))
+.op
+.end

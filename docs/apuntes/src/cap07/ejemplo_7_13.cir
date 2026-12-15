@@ -1,0 +1,23 @@
+Ejemplo 7.13 - dos llaves que se cierran en t = 0 y en t = 4 s (figura 7.53)
+* S1 se cierra en t = 1 ns y S2 en t = 4 s (flanco de 1 ns); i(Vm) es i, la corriente del inductor.
+V40 s 0 40
+R4 s a 4
+S1 a p k1 0 llave
+Vk1 k1 0 PWL(0 0 1n 1)
+R2 p b 2
+S2 b d k2 0 llave
+Vk2 k2 0 PWL(0 0 4 0 4.000000001 1)
+V10 d 0 10
+R6 p m 6
+Vm m m2 0
+L1 m2 0 5
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 1m 8 0 5m
+.meas tran i2 find i(Vm) at=2
+.meas tran i4 find i(Vm) at=4
+.meas tran i5 find i(Vm) at=5
+* respuesta: i(2) = i2
+* respuesta: i(4) = i4
+* respuesta: i(5) = i5
+.end

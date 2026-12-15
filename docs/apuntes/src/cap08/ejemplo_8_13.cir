@@ -1,0 +1,20 @@
+Ejemplo 8.13 - 4 A con 5 ohm cargan 7 H; el interruptor lo pasa a 1/42 F y 6 ohm
+* El interruptor une el comun c con B (0.3 ns) antes de soltar A (0.8 ns). Vm mide i, hacia abajo.
+I1 0 A 4
+R5 A 0 5
+Swd c A ctld 0 llave
+Vctld ctld 0 PWL(0 1 0.5n 1 1n 0)
+Swh c B ctlh 0 llave
+Vctlh ctlh 0 PWL(0 0 0.5n 1)
+R6 B 0 6
+C1 c 0 {1/42}
+Vm c c2 0
+L1 c2 0 7
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 1m 1.1 0 1m
+.meas tran i0 find i(Vm) at=100n
+.meas tran i1 find i(Vm) at=1
+* respuesta: i(0) = i0
+* respuesta: i(1 s) = i1
+.end

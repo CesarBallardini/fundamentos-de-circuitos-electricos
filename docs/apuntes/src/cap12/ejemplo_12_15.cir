@@ -1,0 +1,19 @@
+Ejemplo 12.15 - dos wattimetros en una estrella de 8 + j6 ohm (figura 12.35)
+* Fuente en estrella de 208 V de linea con el neutro en el nodo 0; carga en estrella con neutro xn sin
+* conductor. W1: corriente de la linea a, tension Vab; W2: corriente de la linea c, tension Vcb.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC {208/sqrt(3)} 0
+Vb b 0 AC {208/sqrt(3)} -120
+Vc c 0 AC {208/sqrt(3)} 120
+RA a mA 8
+LA mA xn 6
+RB b mB 8
+LB mB xn 6
+RC c mC 8
+LC mC xn 6
+* respuesta: IL = mag(i(va))
+* respuesta: P1 = real((v(a)-v(b))*conj(-i(va)))
+* respuesta: P2 = real((v(c)-v(b))*conj(-i(vc)))
+* respuesta: PT = real((v(a)-v(b))*conj(-i(va)) + (v(c)-v(b))*conj(-i(vc)))
+.ac lin 1 0.159154943 0.159154943
+.end

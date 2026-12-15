@@ -1,0 +1,15 @@
+Problema 16.3 - inductor con un escalon y un impulso de corriente
+* El escalon de 4 mA es I1; el impulso de 2 mA s es un pulso de 1 us con la misma area (I2).
+* i(L1) es la corriente de la rama de 1 ohm y 0.2 H, en amperes.
+I1 0 a 4m
+I2 0 a PULSE(0 2000 0 1n 1n 9.99e-07 100)
+R1 a 0 2
+R2 a b 1
+L1 b 0 0.2 IC=0
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 0.1m 0.2 0 0.1m uic
+.meas tran i1 find i(L1) at=0.05
+.meas tran i2 find i(L1) at=0.2
+* respuesta: i(0.05 s) = i1
+* respuesta: i(0.2 s) = i2
+.end

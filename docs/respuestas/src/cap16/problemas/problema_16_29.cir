@@ -1,0 +1,18 @@
+Problema 16.29 - transformador ideal 1:2 con carga RC
+* El transformador ideal: E1 hace v(x) = 2 v(p); F1 lleva al primario 2 veces la corriente del
+* secundario (medida con VM), asi i1 = n i2. VA (0 V) mide io.
+B1 1 0 V=10*exp(-time)
+R1 1 r 1
+VA r p 0
+F1 p 0 VM 2
+E1 x 0 p 0 2
+VM x q 0
+C1 q 0 0.25 IC=0
+R2 q 0 8
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 1 0 1m uic
+.meas tran io1 find i(VA) at=0.5
+.meas tran io2 find i(VA) at=1
+* respuesta: io(0.5 s) = io1
+* respuesta: io(1 s) = io2
+.end

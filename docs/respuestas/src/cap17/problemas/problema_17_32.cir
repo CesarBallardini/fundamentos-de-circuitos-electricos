@@ -1,0 +1,44 @@
+Problema 17.32 - corriente de la bobina, armonica por armonica
+* Cada armonica es un circuito fasorial: una copia del circuito por armonica, cada una con su fuente AC
+* (amplitud de pico y fase de esa armonica, referida al coseno).
+* La fuente de corriente entra al nodo t; la corriente de la bobina pasa por Vm y H la copia
+* como tension en x (1 V por A).
+* copia 1: armonica 1, 1 A con fase 0 grados (coseno)
+I1 0 t1 AC 1 0
+R1_1 t1 0 1
+R2_1 t1 b1 2
+L1_1 b1 c1 2
+Vm1 c1 0 0
+H1 x1 0 Vm1 1
+Rx1 x1 0 1
+* copia 2: armonica 2, 0.25 A con fase 0 grados (coseno)
+I2 0 t2 AC 0.25 0
+R1_2 t2 0 1
+R2_2 t2 b2 2
+L1_2 b2 c2 2
+Vm2 c2 0 0
+H2 x2 0 Vm2 1
+Rx2 x2 0 1
+* copia 3: armonica 3, 0.111111 A con fase 0 grados (coseno)
+I3 0 t3 AC 0.111111111111 0
+R1_3 t3 0 1
+R2_3 t3 b3 2
+L1_3 b3 c3 2
+Vm3 c3 0 0
+H3 x3 0 Vm3 1
+Rx3 x3 0 1
+* barrido lineal desde 0 con paso f0: pasa justo por cada armonica (y una mas, de margen)
+.ac lin 5 0 1.90985931710274
+.meas ac re1 find vr(x1) at=0.477464829275686
+.meas ac im1 find vi(x1) at=0.477464829275686
+.meas ac re2 find vr(x2) at=0.954929658551372
+.meas ac im2 find vi(x2) at=0.954929658551372
+.meas ac re3 find vr(x3) at=1.43239448782706
+.meas ac im3 find vi(x3) at=1.43239448782706
+* respuesta: Re I1 = re1
+* respuesta: Im I1 = im1
+* respuesta: Re I2 = re2
+* respuesta: Im I2 = im2
+* respuesta: Re I3 = re3
+* respuesta: Im I3 = im3
+.end

@@ -1,0 +1,18 @@
+Problema 8.48 - nodo T: 1 ohm y 1/4 F; 1 H de T a M; 2 ohm y 6 V de M a tierra; llave de M a tierra
+* La llave se cierra en 1 ns. Vm mide i, de T hacia M; v = v(tt).
+R1 tt 0 1
+Vm tt t2 0
+L1 t2 m 1
+R2 m y 2
+V6 y 0 6
+Sw m 0 ctl 0 llave
+Vctl ctl 0 PWL(0 0 1n 1)
+C1 tt 0 0.25
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 1m 1 0 1m
+.meas tran i0 find i(Vm) at=100n
+.meas tran v0 find v(tt) at=100n
+* respuesta: i(0+) = i0
+* respuesta: v(0+) = v0
+.end

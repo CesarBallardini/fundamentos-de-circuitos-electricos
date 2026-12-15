@@ -1,0 +1,12 @@
+Problema 10.8 - fuente de corriente controlada por tension (figura 10.57), omega = 200 rad/s
+* G1: la corriente 0.1 vo = 0.1 v(a) sale del nodo b y entra en el nodo a.
+I1 0 a AC 6 15
+R1 a 0 20
+C1 a 0 50u
+R2 a b 40
+L1 b 0 0.1
+G1 b a a 0 0.1
+* respuesta: Io = (v(a)-v(b))/40
+* Un solo punto de frecuencia: f = omega/(2 pi) = 200/(2 pi) Hz
+.ac lin 1 31.830988618379067 31.830988618379067
+.end

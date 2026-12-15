@@ -1,0 +1,22 @@
+Problema 12.46 - tres resistencias de 100 ohm en estrella y en delta a 110 V
+* Dos copias, cada una con su fuente en estrella de 110 V de linea (neutro en el nodo 0):
+* sufijo y, las resistencias en estrella (neutro xny); sufijo d, en delta entre ad, bd y cd.
+Vay ay 0 AC {110/sqrt(3)} 0
+Vby by 0 AC {110/sqrt(3)} -120
+Vcy cy 0 AC {110/sqrt(3)} 120
+RAy ay xny 100
+RBy by xny 100
+RCy cy xny 100
+Vad ad 0 AC {110/sqrt(3)} 0
+Vbd bd 0 AC {110/sqrt(3)} -120
+Vcd cd 0 AC {110/sqrt(3)} 120
+VmABd ad pABd 0
+RABd pABd bd 100
+VmBCd bd pBCd 0
+RBCd pBCd cd 100
+VmCAd cd pCAd 0
+RCAd pCAd ad 100
+* respuesta: P estrella = real(v(ay)*conj(-i(vay)) + v(by)*conj(-i(vby)) + v(cy)*conj(-i(vcy)))
+* respuesta: P delta = real(v(ad)*conj(-i(vad)) + v(bd)*conj(-i(vbd)) + v(cd)*conj(-i(vcd)))
+.ac lin 1 0.159154943 0.159154943
+.end

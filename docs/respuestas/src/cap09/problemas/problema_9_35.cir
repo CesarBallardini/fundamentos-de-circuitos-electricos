@@ -1,0 +1,10 @@
+Problema 9.35 - 50 cos 200t V en serie con 10 ohm, 5 mF y 20 mH
+* La corriente sale por el + de la fuente: I = -i(vs).
+Vs a 0 DC 0 AC 50
+R1 a b 10
+C1 b c 5m
+L1 c 0 20m
+* respuesta: I = -i(vs)
+* omega = 200 rad/s: f = omega/(2 pi) = 31.83098862 Hz
+.ac lin 1 31.830988618379067 31.830988618379067
+.end

@@ -1,0 +1,9 @@
+Problema 3.7 - un nodo con una fuente controlada por tension (figura 3.56)
+Ia 0 n DC 2
+Ra n 0 10
+Rb n 0 20
+* G1 = 0.2 Vx saca corriente del nodo hacia tierra
+G1 n 0 n 0 0.2
+* respuesta: Vx = v(n)
+.op
+.end

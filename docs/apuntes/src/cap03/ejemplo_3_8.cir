@@ -1,0 +1,18 @@
+Ejemplo 3.8 - matriz de conductancias por inspeccion (figura 3.27)
+I3 0 1 DC 3
+R10 1 0 10
+R5 1 2 5
+I1 2 0 DC 1
+R8a 2 3 8
+R8b 3 4 8
+R4 3 0 4
+R1 2 4 1
+I2 2 4 DC 2
+R2 4 0 2
+I4 0 4 DC 4
+* respuesta: v1 = v(1)
+* respuesta: v2 = v(2)
+* respuesta: v3 = v(3)
+* respuesta: v4 = v(4)
+.op
+.end

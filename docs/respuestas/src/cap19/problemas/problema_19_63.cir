@@ -1,0 +1,24 @@
+Problema 19.63 - parametros z con un transformador ideal 1:3
+* Nodos: 1 y 2 bornes +; 3 despues del amperimetro Vt. Transformador ideal 1:3 con puntos arriba:
+* Et (V3 = 3*V1) y Ft (corriente del primario = -3*i(Vt)).
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros z, ensayo 1): puerto 1 1 A, puerto 2 abierto.
+R1a n1a 0 4
+Vta n2a n3a 0
+Eta n3a 0 n1a 0 3
+Fta n1a 0 Vta -3
+R2a n2a 0 9
+Ip1a 0 n1a DC 1
+* Copia b (parametros z, ensayo 2): puerto 1 abierto, puerto 2 1 A.
+R1b n1b 0 4
+Vtb n2b n3b 0
+Etb n3b 0 n1b 0 3
+Ftb n1b 0 Vtb -3
+R2b n2b 0 9
+Ip2b 0 n2b DC 1
+* respuesta: z11 = v(n1a)
+* respuesta: z12 = v(n1b)
+* respuesta: z21 = v(n2a)
+* respuesta: z22 = v(n2b)
+.op
+.end

@@ -1,0 +1,25 @@
+Ejemplo 4.10 - resistencia de Thevenin negativa (figura 4.35)
+* Vix (0 V) mide ix, que sube por el 2 ohm; F1 lleva 2 ix de a hacia abajo.
+* Copia _o: terminales abiertos (VTh = v_a0).
+F1_o a_o 0 Vix_o 2
+R1_o a_o 0 4
+Vix_o 0 n_o DC 0
+R2_o n_o a_o 2
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v_a0).
+F1_p a_p 0 Vix_p 2
+R1_p a_p 0 4
+Vix_p 0 n_p DC 0
+R2_p n_p a_p 2
+I1_p 0 a_p DC 1
+* Copia _c: 9 ohm y 10 V (+ hacia el 9 ohm) entre a y b.
+F1_c a_c 0 Vix_c 2
+R1_c a_c 0 4
+Vix_c 0 n_c DC 0
+R2_c n_c a_c 2
+R3_c a_c q_c 9
+Vcarga_c q_c 0 DC 10
+* respuesta: VTh = v(a_o)
+* respuesta: RTh = v(a_p)-v(a_o)
+* respuesta: i con el circuito = i(vcarga_c)
+.op
+.end

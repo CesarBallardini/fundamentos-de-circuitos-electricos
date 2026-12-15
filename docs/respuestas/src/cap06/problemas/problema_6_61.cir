@@ -1,0 +1,20 @@
+Problema 6.61 - divisor inductivo de corriente (figura 6.83)
+* Copia 1: una corriente en rampa de 1 A/s: la tension, en volts, es Leq en henrys (v = Leq di/dt).
+I1 0 a PWL(0 0 1 1)
+L1 a 0 20m
+L2 a y 4m
+L3 y 0 6m
+* Copia 2: is = 3 exp(-t) mA (EXP con td2 = 100 s, despues del final) y corrientes iniciales de 1 mA y 2 mA.
+* La fuente de 0 V mide la corriente i1 del de 20 mH. Gear: el salto de di/dt en t = 0 haria oscilar v.
+I2 0 b EXP(3m 0 1e-12 1 100 1)
+Vi b c 0
+L4 c 0 20m ic=1m
+L5 b z 4m ic=2m
+L6 z 0 6m ic=2m
+.options method=gear
+.tran 1m 1 0 1m uic
+.meas tran leq find v(a) at=0.5
+.meas tran w find par('0.5*20e-3*i(vi)*i(vi)') at=1
+* respuesta: a) Leq = leq
+* respuesta: c) w 20 mH (1 s) = w
+.end

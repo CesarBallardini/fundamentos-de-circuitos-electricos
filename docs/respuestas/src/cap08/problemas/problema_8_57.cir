@@ -1,0 +1,22 @@
+Problema 8.57 - 16 V y una llave hasta a; 12 ohm y 1/36 F, y 8 ohm y 1 H, de a a tierra
+* La llave se abre en 1 ns. Vm mide ix, hacia abajo por la rama del capacitor; vR = v(a) - v(y).
+V1 s 0 16
+Sw s a ctl 0 llave
+Vctl ctl 0 PWL(0 1 1n 0)
+Vm a a2 0
+R12 a2 x 12
+C1 x 0 {1/36}
+R8 a y 8
+L1 y 0 1
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 1m 20 0 1m
+.meas tran ix0 find i(Vm) at=100n
+.meas tran ixinf find i(Vm) at=19.9
+.meas tran vr0 find par('v(a)-v(y)') at=100n
+.meas tran vrinf find par('v(a)-v(y)') at=19.9
+* respuesta: ix(0+) = ix0
+* respuesta: ix(∞) = ixinf
+* respuesta: vR(0+) = vr0
+* respuesta: vR(∞) = vrinf
+.end

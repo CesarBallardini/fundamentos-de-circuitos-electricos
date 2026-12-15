@@ -1,0 +1,23 @@
+Problema 19.22 - parametros y con una fuente 0.5*V2
+* G1 lleva 0.5*V2 del borne 2 a tierra.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros y, ensayo 1): puerto 1 1 V, puerto 2 en corto.
+R1a n1a 0 5
+R2a n1a n2a 5
+G1a n2a 0 n2a 0 0.5
+R3a n2a 0 2
+Vp1a n1a 0 DC 1
+Vp2a n2a 0 DC 0
+* Copia b (parametros y, ensayo 2): puerto 1 en corto, puerto 2 1 V.
+R1b n1b 0 5
+R2b n1b n2b 5
+G1b n2b 0 n2b 0 0.5
+R3b n2b 0 2
+Vp1b n1b 0 DC 0
+Vp2b n2b 0 DC 1
+* respuesta: y11 = (-i(vp1a))
+* respuesta: y12 = (-i(vp1b))
+* respuesta: y21 = (-i(vp2a))
+* respuesta: y22 = (-i(vp2b))
+.op
+.end

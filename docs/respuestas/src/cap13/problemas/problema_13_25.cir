@@ -1,0 +1,26 @@
+Problema 13.25 - impedancia de entrada y corriente de la fuente (w = 2 rad/s)
+* Dos copias de la carga: con 1 V de prueba entre a y b (sufijo z) y con la fuente de 12 sen 2t y 4 ohm (f).
+* Los dos puntos arriba; k = 0.5. El secundario se refiere a tierra.
+VTz az 0 DC 0 AC 1
+C1z az xz 0.5
+R2z xz 0 2
+R1z az pz 1
+L1z pz 0 1
+L2z qz 0 1
+K12z L1z L2z 0.5
+R3z qz rz 3
+L3z rz 0 2
+VSf sf 0 DC 0 AC 12 -90
+R4f sf af 4
+C1f af xf 0.5
+R2f xf 0 2
+R1f af pf 1
+L1f pf 0 1
+L2f qf 0 1
+K12f L1f L2f 0.5
+R3f qf rf 3
+L3f rf 0 2
+* respuesta: Zab = -1/i(vtz)
+* respuesta: Io = -i(vsf)
+.ac lin 1 0.3183098861837907 0.3183098861837907
+.end

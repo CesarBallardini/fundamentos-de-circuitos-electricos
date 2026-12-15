@@ -1,0 +1,24 @@
+Ejemplo 17.8 - tension de 10 ohm en paralelo con 2 F, cd y armonicas 1 y 3 (figura 17.26)
+* Una copia del circuito por componente de la corriente, cada una con su fuente AC (pico y fase, referida
+* al coseno); la fuente de corriente entra al nodo t.
+* copia 0: la cd, 2 A (en f = 0 los capacitores quedan abiertos)
+I0 0 t0 AC 2 0
+R1_0 t0 0 10
+C1_0 t0 0 2
+* copia 1: armonica 1, 10 A con fase 10 grados (coseno)
+I1 0 t1 AC 10 10
+R1_1 t1 0 10
+C1_1 t1 0 2
+* copia 3: armonica 3, 6 A con fase 35 grados (coseno)
+I3 0 t3 AC 6 35
+R1_3 t3 0 10
+C1_3 t3 0 2
+* barrido lineal desde 0 con paso f0: pasa justo por cada armonica (y una mas, de margen)
+.ac lin 5 0 0.636619772367581
+.meas ac vdc find vr(t0) at=0
+.meas ac v1 find vm(t1) at=0.159154943091895
+.meas ac v3 find vm(t3) at=0.477464829275686
+* respuesta: Vdc = vdc
+* respuesta: V1 amplitud = v1
+* respuesta: V3 amplitud = v3
+.end

@@ -1,0 +1,18 @@
+Problema 14.92 - la red del problema 14.46: fuente de corriente en a; 1 ohm y 1 H; 1 ohm de a a b; 1 F y 1 ohm
+* Con I = 1 A, v(b) es H (en ohm); maximo 0.25 y media potencia en 0.25/sqrt(2).
+I1 0 a dc 0 ac 1
+R1 a 0 1
+L1 a 0 1
+R2 a b 1
+C1 b 0 1
+R3 b 0 1
+.meas ac hmax max vm(b)
+.meas ac f1 when vm(b)=0.17677669529663687 cross=1
+.meas ac f2 when vm(b)=0.17677669529663687 cross=2
+.meas ac w1 param='6.283185307179586*f1'
+.meas ac w2 param='6.283185307179586*f2'
+* respuesta: |H| máximo = hmax
+* respuesta: ω1 = w1
+* respuesta: ω2 = w2
+.ac lin 40001 0.03 0.6
+.end

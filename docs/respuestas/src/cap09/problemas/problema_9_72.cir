@@ -1,0 +1,18 @@
+Problema 9.72 - impedancia entre dos terminales
+* Se simula a omega = 1 rad/s: jX ohm es un inductor de X H y -jX ohm un capacitor de 1/X F.
+* Fuente de prueba de 1 A en el terminal t: el fasor v(t) en volts es la impedancia en ohms.
+* Nodos: t de la netlist es a; x es el nodo t de la figura; b es la referencia.
+Iprueba 0 t DC 0 AC 1
+L1 t x 6
+C1 x u {1/9}
+L2 t p 6
+L3 x p 6
+C2 x q {1/9}
+C3 u q {1/9}
+R1 p q 20
+R2 p 0 20
+R3 q 0 10
+* respuesta: Zab = v(t)
+* omega = 1 rad/s: f = omega/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

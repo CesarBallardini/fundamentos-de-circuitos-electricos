@@ -1,0 +1,25 @@
+Problema 6.23 - tensiones y energias de los capacitores de la figura 6.57
+* La fuente sube de 0 a 120 V en 1 ms con los capacitores descargados; en 2 ms se miden v y w = C v^2/2.
+V1 t 0 PWL(0 0 1m 120)
+C4 t x 4u
+C2 x 0 2u
+C6 x y 6u
+C3 y 0 3u
+.tran 10u 2m uic
+.meas tran v4 find par('v(t)-v(x)') at=2m
+.meas tran v2 find v(x) at=2m
+.meas tran v6 find par('v(x)-v(y)') at=2m
+.meas tran v3 find v(y) at=2m
+.meas tran w4 param='0.5*4e-6*v4*v4'
+.meas tran w2 param='0.5*2e-6*v2*v2'
+.meas tran w6 param='0.5*6e-6*v6*v6'
+.meas tran w3 param='0.5*3e-6*v3*v3'
+* respuesta: a) v 4 µF = v4
+* respuesta: a) v 2 µF = v2
+* respuesta: a) v 6 µF = v6
+* respuesta: a) v 3 µF = v3
+* respuesta: b) w 4 µF = w4
+* respuesta: b) w 2 µF = w2
+* respuesta: b) w 6 µF = w6
+* respuesta: b) w 3 µF = w3
+.end

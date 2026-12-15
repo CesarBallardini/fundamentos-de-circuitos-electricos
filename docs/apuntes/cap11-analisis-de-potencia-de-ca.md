@@ -187,13 +187,68 @@ En una impedancia general $\mathbf{Z} = R + jX$, sólo la parte resistiva absorb
 ### Ejemplos del libro, resueltos en una línea
 
 - Ejemplo 11.1 (p. 461): con $v = 120\cos(377t + 45^\circ)$ V e $i = 10\cos(377t - 10^\circ)$ A, (11.5) da $p(t) = 600\cos 55^\circ + 600\cos(754t + 35^\circ) = 344.1 + 600\cos(754t + 35^\circ)$ W, y $P = 344.1$ W es el término constante (es el caso de la gráfica anterior; el libro redondea $600\cos 55^\circ = 344.15$ a 344.2 W).
+
+??? example "Código del ejemplo 11.1"
+
+    === "Python"
+
+        ```python title="ejemplo_11_1.py"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_11_1.m"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_1.m"
+        ```
+
 - Ejemplo 11.2 (p. 461): $120\angle 0^\circ$ V sobre $30 - j70\,\Omega$ ($76.16\angle{-66.80^\circ}\,\Omega$) hace circular $1.576\angle 66.80^\circ$ A; $P = \tfrac{1}{2}(120)(1.576)\cos(-66.80^\circ) = 37.24$ W, que coincide con $\tfrac{1}{2}|\mathbf{I}|^2R = \tfrac{1}{2}(1.576)^2(30)$.
 
 ![Esquema propio del ejemplo 11.2, que el libro no dibuja: la fuente fasorial V = 120∠0° V, con el + arriba, alimenta la impedancia Z = 30 − j70 Ω, dibujada como un resistor de 30 Ω en la línea superior seguido de un capacitor de −j70 Ω que baja a la línea inferior; la corriente I sale por el + de la fuente.](img/cap11/esquema-ejemplo-11-2.png)
 
+??? example "Código del ejemplo 11.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_11_2.py"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_11_2.m"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_2.m"
+        ```
+
 - Ejemplo 11.3 (p. 462): $5\angle 30^\circ$ V sobre $4\,\Omega$ en serie con $-j2\,\Omega$ dan $\mathbf{I} = 1.118\angle 56.57^\circ$ A; la fuente entrega $\tfrac{1}{2}(5)(1.118)\cos(-26.57^\circ) = 2.5$ W y el resistor absorbe $\tfrac{1}{2}(1.118)^2(4) = 2.5$ W: el capacitor no se queda con nada.
 
 ![Figura 11.3: fuente de 5∠30° V a la izquierda, con el + arriba; la corriente I sale por la línea superior hacia la derecha, atraviesa un resistor de 4 Ω y baja por un capacitor de −j2 Ω hasta la línea inferior.](img/cap11/fig-11-03.png)
+
+??? example "Código del ejemplo 11.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_11_3.py"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_11_3.m"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_3.m"
+        ```
 
 ### Ejemplo 11.4 del libro: la potencia de cada elemento
 
@@ -249,6 +304,26 @@ La columna $Q$, que el libro no calcula, también suma cero: es la conservación
 
 *Verificación.*
 Un análisis `.ac` en ngspice con $\omega = 1$ rad/s ($L = 10$ H, $C = 0.2$ F) da $\mathbf{V}_1 = 183.92 + j20$ V, $\mathbf{V}_a = 103.92 + j20$ V y una corriente de $2 + j10.39$ A entrando por el $+$ de la fuente de tensión, los mismos valores.
+
+??? example "Código del ejemplo 11.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_11_4.py"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_11_4.m"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_4.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 11.4, p. 464, dice que la tensión del inductor es $j10(\mathbf{I}_1 - \mathbf{I}_2) = 10.58\angle{-79.1^\circ} + 90^\circ$; debe decir $105.8\angle 10.9^\circ$ V, porque el módulo de la corriente, 10.58 A, se multiplica por los 10 Ω de la reactancia; la línea siguiente del libro ya usa 105.8 V, así que $P_3 = 0$ no cambia.
@@ -367,11 +442,51 @@ En ngspice, con $\omega = 1$ rad/s y la carga armada como 2.9333 Ω en serie con
 Si la carga sólo pudiera ser un resistor, la óptima sería $|\mathbf{Z}_{\text{Th}}| = 5.344\,\Omega$, que recibe 1.678 W (el 71 % del máximo); un resistor de 2.933 Ω, igual a $R_{\text{Th}}$ pero sin la reactancia que compensa, recibe todavía menos, 1.499 W.
 La corriente de la fuente con la carga adaptada resulta $1.553\angle 0^\circ$ A: la fuente entrega $\tfrac{1}{2}(10)(1.553) = 7.77$ W, y sólo el 30.5 % llega a la carga.
 
+??? example "Código del ejemplo 11.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_11_5.py"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_11_5.m"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_5.m"
+        ```
+
 ### Ejemplos del libro, resueltos en una línea
 
 - Ejemplo 11.6 (p. 467): carga sólo resistiva en el circuito de la figura 11.11; $\mathbf{Z}_{\text{Th}} = (40 - j30) \parallel j20 = 9.412 + j22.35\,\Omega$ y $\mathbf{V}_{\text{Th}} = 72.76\angle 134.0^\circ$ V; por (11.21), $R_L = |\mathbf{Z}_{\text{Th}}| = 24.25\,\Omega$, la corriente es $72.76\angle 134.0^\circ/(33.66 + j22.35) = 1.80\angle 100.4^\circ$ A y $P = \tfrac{1}{2}(1.80)^2(24.25) = 39.3$ W.
 
 ![Figura 11.11: fuente de 150∠30° V a la izquierda, con el + arriba; en la línea superior, un resistor de 40 Ω y un capacitor de −j30 Ω en serie llevan a un nodo del que bajan, en paralelo, un inductor de j20 Ω y la carga resistiva RL, a la derecha.](img/cap11/fig-11-11.png)
+
+??? example "Código del ejemplo 11.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_11_6.py"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_11_6.m"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_6.m"
+        ```
 
 *Libro: sección 11.3, ecuaciones (11.13)–(11.21), figuras 11.7–11.12, ejemplos 11.5 y 11.6, pp. 464–467.*
 
@@ -488,9 +603,37 @@ Con componentes de la **misma** frecuencia no: primero se suman los fasores y de
 
 ![Figura 11.14: la corriente i(t) en función de t, de período 4 s: sube en línea recta de 0 a 10 A entre t = 0 y t = 2 s, salta a −10 A y se queda ahí hasta t = 4 s, y se repite (rampas de 4 a 6 y de 8 a 10 s).](img/cap11/fig-11-14.png)
 
+??? example "Código del ejemplo 11.7"
+
+    === "Python"
+
+        ```python title="ejemplo_11_7.py"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_11_7.m"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_7.m"
+        ```
+
 - Ejemplo 11.8 (p. 470): una senoide de 10 V de pico rectificada en media onda tiene la mitad de la energía de la senoide completa en cada período, así que $V_{\text{rms}}^2 = \tfrac{1}{2}(10^2/2) = 25\,\text{V}^2$, $V_{\text{rms}} = 5$ V (no $10/\sqrt{2}$), y en 10 Ω disipa 2.5 W.
 
 ![Figura 11.16: la tensión v(t) rectificada en media onda: arcos de senoide de 10 V de pico entre 0 y π y entre 2π y 3π, y cero en los semiperíodos intermedios.](img/cap11/fig-11-16.png)
+
+??? example "Código del ejemplo 11.8"
+
+    === "Python"
+
+        ```python title="ejemplo_11_8.py"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_11_8.m"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_8.m"
+        ```
 
 ### Ejemplo: el valor eficaz de una corriente con armónicos
 
@@ -647,9 +790,43 @@ El factor de potencia va de 0 a 1:
 
 ![Esquema propio del ejemplo 11.9, que el libro no dibuja: la fuente v = 120 cos(100πt − 20°) V, con el + arriba, alimenta la carga en serie que resulta del ejemplo, un resistor R = 25.98 Ω y un capacitor C = 212.2 µF que bajan por la derecha; la corriente i = 4 cos(100πt + 10°) A sale por el + de la fuente.](img/cap11/esquema-ejemplo-11-9.png)
 
+??? example "Código del ejemplo 11.9"
+
+    === "Python"
+
+        ```python title="ejemplo_11_9.py"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_11_9.m"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_9.m"
+        ```
+
 - Ejemplo 11.10 (p. 472): la fuente de 30 V eficaces ve $\mathbf{Z} = 6 + 4 \parallel (-j2) = 6.8 - j1.6 = 6.986\angle{-13.24^\circ}\,\Omega$, fp $= 0.9734$ adelantado; $I_{\text{rms}} = 30/6.986 = 4.294$ A y $P = I_{\text{rms}}^2 \cdot 6.8 = 125.4$ W (el libro redondea $|\mathbf{Z}|$ a 7 Ω y obtiene 4.286 A y 125 W).
 
 ![Figura 11.18: fuente de 30∠0° V rms a la izquierda, con el + arriba; un resistor de 6 Ω en la línea superior lleva a un nodo del que bajan, en paralelo, un capacitor de −j2 Ω y un resistor de 4 Ω.](img/cap11/fig-11-18.png)
+
+??? example "Código del ejemplo 11.10"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_10.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_11_10.py"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_11_10.m"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_10.m"
+        ```
 
 *Libro: sección 11.5, ecuaciones (11.32)–(11.39), figuras 11.18 y 11.19, ejemplos 11.9 y 11.10, pp. 470–473.*
 
@@ -778,7 +955,36 @@ Las gráficas del ejemplo de la sección 11.8 dibujan dos triángulos de potenci
 ### Ejemplos del libro, resueltos en una línea
 
 - Ejemplo 11.11 (p. 475): con $v = 60\cos(\omega t - 10^\circ)$ V e $i = 1.5\cos(\omega t + 50^\circ)$ A, $\mathbf{S} = (60/\sqrt{2})\angle{-10^\circ} \cdot (1.5/\sqrt{2})\angle{-50^\circ} = 45\angle{-60^\circ} = 22.5 - j38.97$ VA: $S = 45$ VA, $P = 22.5$ W, $Q = -38.97$ VAR, fp $= 0.5$ adelantado (porque $Q < 0$) y $\mathbf{Z} = 60\angle{-10^\circ}/1.5\angle 50^\circ = 40\angle{-60^\circ}\,\Omega$, capacitiva.
+
+??? example "Código del ejemplo 11.11"
+
+    === "Python"
+
+        ```python title="ejemplo_11_11.py"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_11_11.m"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_11.m"
+        ```
+
 - Ejemplo 11.12 (p. 476): una carga de 12 kVA con fp 0.856 atrasado a 120 V eficaces tiene $\theta = \cos^{-1}0.856 = 31.13^\circ$, $P = 12 \cdot 0.856 = 10.27$ kW, $Q = 12\operatorname{sen}31.13^\circ = 6.204$ kVAR; de (11.41), $\mathbf{I}_{\text{rms}} = (\mathbf{S}/\mathbf{V}_{\text{rms}})^* = 100\angle{-31.13^\circ}$ A, cuyo pico es $100\sqrt{2} = 141.4$ A, y $\mathbf{Z} = 120/100\angle{-31.13^\circ} = 1.2\angle 31.13^\circ\,\Omega$, inductiva.
+
+??? example "Código del ejemplo 11.12"
+
+    === "Python"
+
+        ```python title="ejemplo_11_12.py"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_11_12.m"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_12.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 11.12, p. 477, dice «$O = S\operatorname{sen}\theta = 12\,000 \times 0.517 = 6.204$ kVA»; debe decir $Q = S\operatorname{sen}\theta = 6.204$ kVAR, porque es la potencia reactiva, que se mide en VAR; la línea siguiente del libro ya escribe $\mathbf{S} = 10.272 + j6.204$ kVA, con la letra correcta.
@@ -919,9 +1125,49 @@ Una carga inductiva y una capacitiva en paralelo pueden tener potencias aparente
 
 ![Figura 11.24: fuente de 220∠0° V rms a la izquierda, con el + arriba (la fuente); la corriente I recorre la línea, un resistor de 4 Ω y un inductor de j2 Ω en la ida, y llega a la carga, un resistor de 15 Ω en serie con un capacitor de −j10 Ω, a la derecha; flechas al pie marcan los tramos fuente, línea y carga.](img/cap11/fig-11-24.png)
 
+??? example "Código del ejemplo 11.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_11_13.py"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_11_13.m"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_13.m"
+        ```
+
 - Ejemplo 11.14 (p. 480): con $120\angle 10^\circ$ V eficaces sobre $\mathbf{Z}_1 = 60\angle{-30^\circ}\,\Omega$ y $\mathbf{Z}_2 = 40\angle 45^\circ\,\Omega$ en paralelo, (11.46) da $\mathbf{S}_1 = 120^2/\mathbf{Z}_1^* = 207.8 - j120$ VA y $\mathbf{S}_2 = 254.6 + j254.6$ VA; el total es $462.4 + j134.6$ VA: $|\mathbf{S}| = 481.6$ VA (no $240 + 360 = 600$), $P = 462.4$ W, $Q = 134.6$ VAR y fp $= 0.960$ atrasado.
 
 ![Figura 11.26: fuente de 120∠10° V rms a la izquierda, con el + arriba; la corriente It sale por la línea superior y se reparte en I1, que baja por la impedancia Z1, e I2, que baja por Z2, conectadas en paralelo.](img/cap11/fig-11-26.png)
+
+??? example "Código del ejemplo 11.14"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_14.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_11_14.py"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_11_14.m"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_14.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 11.14, p. 480, dice $\mathbf{I}_t = (1.532 + j1.286) + (2.457 - j1.721) = 4 - j0.435 = 4.024\angle{-6.21^\circ}$ A y $\mathbf{S}_s = 482.88\angle 16.21^\circ = 463 + j135$ VA; debe decir $3.989 - j0.435 = 4.013\angle{-6.22^\circ}$ A y $\mathbf{S}_s = 481.6\angle 16.22^\circ = 462.4 + j134.6$ VA, porque $1.532 + 2.457 = 3.989$; con la suma correcta, la comprobación coincide con el total calculado antes.
@@ -1079,6 +1325,20 @@ En las redes de transmisión ocurre: una línea larga con poca carga se comporta
   Otra forma de verlo: la admitancia de la carga es $P/V^2 - jQ_1/V^2 = 0.2778 - j0.2083$ S y la final debe ser $0.2778 - j0.0913$ S; la diferencia de susceptancias, $0.1170$ S, es $\omega C$ y da la misma capacitancia.
   La corriente de línea baja de 41.7 A a 35.1 A.
 
+??? example "Código del ejemplo 11.15"
+
+    === "Python"
+
+        ```python title="ejemplo_11_15.py"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_11_15.m"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_15.m"
+        ```
+
 ### Ejemplo: un banco de capacitores para una planta industrial
 
 Ejemplo original, con datos supuestos: la potencia de la planta, su factor de potencia y la impedancia del alimentador se eligieron para el ejemplo.
@@ -1219,6 +1479,26 @@ El wattímetro indica $P = 432.7$ W.
 La corriente es $150/(20 + j4) = 7.354\angle{-11.31^\circ}$ A; la fuente entrega $150\,\mathbf{I}^* = 1081.7 + j216.3$ VA, que se reparten en $|\mathbf{I}|^2(12 + j10) = 649.0 + j540.9$ VA en la impedancia serie y $432.7 - j324.5$ VA en la carga.
 En ngspice ($\omega = 1$ rad/s, $L = 10$ H, $C = 1/6$ F) la tensión de la carga es $49.04 - j54.81$ V y $\operatorname{Re}(\mathbf{V}_L\mathbf{I}^*) = 432.69$ W.
 
+??? example "Código del ejemplo 11.16"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_16.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_11_16.py"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_16.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_11_16.m"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_16.m"
+        ```
+
 !!! warning "Errata del libro"
     Ejemplo 11.16, p. 485, dice $\mathbf{S} = 150^2(8 - j6)/(20^2 + 4^2) = 423.7 - j324.6$ VA; debe decir $432.7 - j324.5$ VA, porque $22\,500 \times 8/416 = 432.7$ y $22\,500 \times 6/416 = 324.5$; los dígitos de la parte real están cambiados de lugar, y la línea siguiente del libro ya da la lectura correcta, 432.7 W.
 
@@ -1244,7 +1524,36 @@ La demanda máxima no es un pico instantáneo: los medidores la registran como l
 ### Ejemplos del libro, resueltos en una línea
 
 - Ejemplo 11.17 (p. 487): una fábrica con 200 MWh mensuales y 1600 kW de demanda máxima, con USD 5.00 por kW de demanda y energía a 8 centavos/kWh los primeros 50 000 kWh y 5 centavos el resto, paga $5 \cdot 1600 + 0.08 \cdot 50\,000 + 0.05 \cdot 150\,000 = 8000 + 4000 + 7500 = 19\,500$ dólares.
+
+??? example "Código del ejemplo 11.17"
+
+    === "Python"
+
+        ```python title="ejemplo_11_17.py"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_17.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_11_17.m"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_17.m"
+        ```
+
 - Ejemplo 11.18 (p. 488): una carga de 300 kW que funciona 520 h al mes consume 156 000 kWh; con fp 0.8, cinco centésimas por debajo de 0.85, la multa de 0.1 % por centésima es un 0.5 % del cargo de energía, equivalente a 780 kWh, y a 6 centavos/kWh la cuenta es $0.06 \cdot 156\,780 = 9406.80$ dólares.
+
+??? example "Código del ejemplo 11.18"
+
+    === "Python"
+
+        ```python title="ejemplo_11_18.py"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_18.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_11_18.m"
+        --8<-- "docs/apuntes/src/cap11/ejemplo_11_18.m"
+        ```
 
 ### Ejemplo: una factura con cargo por demanda y recargo por factor de potencia
 

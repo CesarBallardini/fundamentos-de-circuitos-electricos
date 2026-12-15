@@ -1,0 +1,13 @@
+Ejemplo 6.13 - integrador sumador (figura 6.36)
+* Amplificador ideal: fuente de tension controlada de ganancia 1e6 con la entrada + a tierra.
+* v1 = 10 cos 2t mV (SIN con fase de 90 grados, 2 rad/s = 0.31831 Hz) y v2 = 0.5 t mV (rampa).
+V1 s1 0 SIN(0 10m 0.3183098861837907 0 0 90)
+V2 s2 0 PWL(0 0 1 0.5m)
+R1 s1 n 3meg
+R2 s2 n 100k
+C1 n o 2u ic=0
+E1 o 0 0 n 1e6
+.tran 1m 1 uic
+.meas tran vo1 find v(o) at=1
+* respuesta: vo(1 s) = vo1
+.end

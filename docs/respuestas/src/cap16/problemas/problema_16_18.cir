@@ -1,0 +1,13 @@
+Problema 16.18 - pulso de 3 V durante 1 s sobre un filtro LC con carga
+* El pulso: 3 V entre 0 y 1 s, con flancos de 1 ns; 1 H hasta o; 1 F y 2 ohm de o a tierra.
+V1 1 0 PULSE(0 3 0 1n 1n 1 100)
+L1 1 o 1 IC=0
+C1 o 0 1 IC=0
+R1 o 0 2
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 2 0 1m uic
+.meas tran vo1 find v(o) at=0.5
+.meas tran vo2 find v(o) at=2
+* respuesta: b) vo(0.5 s) = vo1
+* respuesta: b) vo(2 s) = vo2
+.end

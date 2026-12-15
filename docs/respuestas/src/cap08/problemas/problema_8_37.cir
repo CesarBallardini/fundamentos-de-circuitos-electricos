@@ -1,0 +1,20 @@
+Problema 8.37 - tres 6 ohm entre T, P y Q; llave de P a 30 V; 1/2 H de Q a 10 V; 1/8 F de T a tierra
+* La llave se abre en 1 ns. Vm mide i, de Q hacia la fuente de 10 V.
+V30 x 0 30
+Sw x P ctl 0 llave
+Vctl ctl 0 PWL(0 1 1n 0)
+R6a T P 6
+R6b T Q 6
+R6c P Q 6
+Vm Q q2 0
+L1 q2 y 0.5
+V10 y 0 10
+C1 T 0 0.125
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 0.1m 12 0 1m
+.meas tran i0 find i(Vm) at=100n
+.meas tran iinf find i(Vm) at=11.9
+* respuesta: i(0+) = i0
+* respuesta: i(∞) = iinf
+.end

@@ -1,0 +1,23 @@
+Ejemplo 4.13 - maxima transferencia de potencia (figura 4.50)
+* p: + de la fuente de 12 V; m: nodo del 12 ohm; n: nodo de la fuente de 2 A; a: terminal (b = 0).
+* Copia _o: terminales abiertos (VTh = v_a0).
+V1_o p_o 0 DC 12
+R1_o p_o m_o 6
+R2_o m_o 0 12
+R3_o m_o n_o 3
+I1_o 0 n_o DC 2
+R4_o n_o a_o 2
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v_a0).
+V1_p p_p 0 DC 12
+R1_p p_p m_p 6
+R2_p m_p 0 12
+R3_p m_p n_p 3
+I1_p 0 n_p DC 2
+R4_p n_p a_p 2
+I2_p 0 a_p DC 1
+* respuesta: VTh = v(a_o)
+* respuesta: RTh = v(a_p)-v(a_o)
+* respuesta: RL = v(a_p)-v(a_o)
+* respuesta: p máx = v(a_o)*v(a_o)/(4*(v(a_p)-v(a_o)))
+.op
+.end

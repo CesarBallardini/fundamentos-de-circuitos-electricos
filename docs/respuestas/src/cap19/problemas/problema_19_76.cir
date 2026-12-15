@@ -1,0 +1,35 @@
+Problema 19.76 - parametros z de una red resistiva simetrica
+* Nodos: 1 y 2 bornes +; 3, 4 y 5 nodos intermedios de arriba; 6 nodo comun.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros z, ensayo 1): puerto 1 1 A, puerto 2 abierto.
+R1a n1a 0 6
+R2a n1a n3a 1
+R3a n3a n4a 4
+R4a n4a n5a 4
+R5a n5a n2a 1
+R6a n2a 0 6
+R7a n3a n5a 8
+R8a n3a n6a 10
+R9a n4a n6a 10
+R10a n5a n6a 10
+R11a n6a 0 2
+Ip1a 0 n1a DC 1
+* Copia b (parametros z, ensayo 2): puerto 1 abierto, puerto 2 1 A.
+R1b n1b 0 6
+R2b n1b n3b 1
+R3b n3b n4b 4
+R4b n4b n5b 4
+R5b n5b n2b 1
+R6b n2b 0 6
+R7b n3b n5b 8
+R8b n3b n6b 10
+R9b n4b n6b 10
+R10b n5b n6b 10
+R11b n6b 0 2
+Ip2b 0 n2b DC 1
+* respuesta: z11 = v(n1a)
+* respuesta: z12 = v(n1b)
+* respuesta: z21 = v(n2a)
+* respuesta: z22 = v(n2b)
+.op
+.end

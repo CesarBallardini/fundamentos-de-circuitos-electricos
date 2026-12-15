@@ -1,0 +1,21 @@
+Ejemplo 12.9 - estrella desbalanceada con neutro (figura 12.23), secuencia acb
+* Fuente en estrella con el neutro n en el nodo 0; xn es el neutro N de la carga.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC 100 0
+Vb b 0 AC 100 120
+Vc c 0 AC 100 -120
+* carga del ejemplo 12.9: 15 ohm en A, 10 + j5 ohm en B, 6 - j8 ohm en C; sin impedancias de linea
+RA a xn 15
+RB b mB 10
+LB mB xn 5
+RC c mC 6
+CC mC xn {1/8}
+* neutro: una fuente de 0 V de N a n mide Ia + Ib + Ic
+VN xn 0 0
+* In llega a N por el neutro: In = -(Ia + Ib + Ic) = -i(vn).
+* respuesta: Ia = -i(va)
+* respuesta: Ib = -i(vb)
+* respuesta: Ic = -i(vc)
+* respuesta: In = -i(vn)
+.ac lin 1 0.159154943 0.159154943
+.end

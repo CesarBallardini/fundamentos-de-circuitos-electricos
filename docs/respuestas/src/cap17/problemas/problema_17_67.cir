@@ -1,0 +1,36 @@
+Problema 17.67 - Fourier del trapecio de altura 4 (T = 6 s) sobre 1 ohm
+* Fuente PWL periodica (r=0): sube de 0 a 4 entre 1 y 2 s, baja entre 4 y 5 s.
+V1 a 0 PWL(0 0 1 0 2 4 4 4 5 0 6 0) r=0
+R1 a 0 1
+* fuente auxiliar: fuerza puntos de calculo en los bordes de la ventana de medicion
+Vmarca marca 0 PWL(0 0 12 0 18 1)
+Rmarca marca 0 1
+.options reltol=1e-6 abstol=1e-12 vntol=1e-9
+.tran 0.0015 18 0 0.0015
+.meas tran cd avg v(a) from=12 to=18
+.meas tran a1 integ par('0.333333333333333*v(a)*cos(1.0471975511966*time)') from=12 to=18
+.meas tran b1 integ par('0.333333333333333*v(a)*sin(1.0471975511966*time)') from=12 to=18
+.meas tran a2 integ par('0.333333333333333*v(a)*cos(2.0943951023932*time)') from=12 to=18
+.meas tran b2 integ par('0.333333333333333*v(a)*sin(2.0943951023932*time)') from=12 to=18
+.meas tran a3 integ par('0.333333333333333*v(a)*cos(3.14159265358979*time)') from=12 to=18
+.meas tran b3 integ par('0.333333333333333*v(a)*sin(3.14159265358979*time)') from=12 to=18
+.meas tran a4 integ par('0.333333333333333*v(a)*cos(4.18879020478639*time)') from=12 to=18
+.meas tran b4 integ par('0.333333333333333*v(a)*sin(4.18879020478639*time)') from=12 to=18
+.meas tran a5 integ par('0.333333333333333*v(a)*cos(5.23598775598299*time)') from=12 to=18
+.meas tran b5 integ par('0.333333333333333*v(a)*sin(5.23598775598299*time)') from=12 to=18
+.meas tran a6 integ par('0.333333333333333*v(a)*cos(6.28318530717959*time)') from=12 to=18
+.meas tran b6 integ par('0.333333333333333*v(a)*sin(6.28318530717959*time)') from=12 to=18
+* respuesta: cd = cd
+* respuesta: A1·sen ψ1 = a1
+* respuesta: A1·cos ψ1 = b1
+* respuesta: A2·sen ψ2 = a2
+* respuesta: A2·cos ψ2 = b2
+* respuesta: A3·sen ψ3 = a3
+* respuesta: A3·cos ψ3 = b3
+* respuesta: A4·sen ψ4 = a4
+* respuesta: A4·cos ψ4 = b4
+* respuesta: A5·sen ψ5 = a5
+* respuesta: A5·cos ψ5 = b5
+* respuesta: A6·sen ψ6 = a6
+* respuesta: A6·cos ψ6 = b6
+.end

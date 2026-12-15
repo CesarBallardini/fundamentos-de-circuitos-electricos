@@ -1,0 +1,15 @@
+Problema 9.71 - impedancia de una red con un cruce
+* Se simula a omega = 1 rad/s: jX ohm es un inductor de X H y -jX ohm un capacitor de 1/X F.
+* Fuente de prueba de 1 A en el terminal t: el fasor v(t) en volts es la impedancia en ohms.
+* Nodos: t es r.
+Iprueba 0 t DC 0 AC 1
+L1 t l 4
+R1 l 0 1
+C1 l m 1
+L2 m 0 2
+R2 m t 2
+C2 t 0 0.5
+* respuesta: Zeq = v(t)
+* omega = 1 rad/s: f = omega/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

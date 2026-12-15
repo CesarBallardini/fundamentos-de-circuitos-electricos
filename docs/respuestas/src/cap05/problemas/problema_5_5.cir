@@ -1,0 +1,13 @@
+Problema 5.5 - seguidor con el modelo de ganancia finita
+* Figura 5.44: seguidor de tension; vi (aqui 1 V) en la entrada no inversora p y la salida o unida a la
+* inversora. Modelo con A = 10^5, Ri = 10 kohm entre las entradas (de p a o) y Ro = 100 ohm, sin carga. El
+* analisis nodal da vo/vi = (A + Ro/Ri)/(1 + A + Ro/Ri); el desvio respecto del seguidor ideal (vo/vi = 1) se da
+* en partes por millon.
+* Modelo de ganancia finita: Ri entre las entradas y la fuente E = A*(v+ - v-) detras de Ro.
+V1 p 0 DC 1.0
+Ri1 p o 1e4
+E1 o_x 0 p o 1e5
+Ro1 o_x o 100.0
+* respuesta: vo/vi = v(o)/v(p)
+.op
+.end

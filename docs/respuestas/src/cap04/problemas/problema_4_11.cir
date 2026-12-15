@@ -1,0 +1,34 @@
+Problema 4.11 - superposicion con una fuente dependiente (figura 4.79)
+* Vio (0 V) mide io; F1 inyecta 4 io en m desde tierra; la fuente de 30 V tiene el + abajo.
+* Copia _t: todas las fuentes encendidas.
+I1_t 0 l_t DC 6
+R1_t l_t 0 40
+Vio_t l_t l2_t DC 0
+R2_t l2_t m_t 10
+F1_t 0 m_t Vio_t 4
+R3_t m_t r_t 20
+V1_t 0 r_t DC 30
+* Copia _1: solo la fuente de 6 A.
+I1_1 0 l_1 DC 6
+R1_1 l_1 0 40
+Vio_1 l_1 l2_1 DC 0
+R2_1 l2_1 m_1 10
+F1_1 0 m_1 Vio_1 4
+R3_1 m_1 r_1 20
+V1_1 0 r_1 DC 0
+* Copia _2: solo la fuente de 30 V.
+I1_2 0 l_2 DC 0
+R1_2 l_2 0 40
+Vio_2 l_2 l2_2 DC 0
+R2_2 l2_2 m_2 10
+F1_2 0 m_2 Vio_2 4
+R3_2 m_2 r_2 20
+V1_2 0 r_2 DC 30
+* respuesta: io = i(vio_t)
+* respuesta: io por 6 A = i(vio_1)
+* respuesta: io por 30 V = i(vio_2)
+* respuesta: vo = (v(l_t)-v(m_t))
+* respuesta: vo por 6 A = (v(l_1)-v(m_1))
+* respuesta: vo por 30 V = (v(l_2)-v(m_2))
+.op
+.end

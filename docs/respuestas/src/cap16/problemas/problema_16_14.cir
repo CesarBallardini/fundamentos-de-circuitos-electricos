@@ -1,0 +1,14 @@
+Problema 16.14 - fuente de 15 V (antes 5 V) con un inductor y una rama RC
+* Para t > 0: la fuente vale 15 V; el inductor arranca con io(0) = 5 A (IC=5) y el capacitor descargado.
+V1 1 0 15
+R1 1 a 1
+L1 a 0 2 IC=5
+R2 a c 4
+C1 c 0 0.25 IC=0
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 2 0 1m uic
+.meas tran io1 find i(L1) at=0.5
+.meas tran io2 find i(L1) at=2
+* respuesta: io(0.5 s) = io1
+* respuesta: io(2 s) = io2
+.end

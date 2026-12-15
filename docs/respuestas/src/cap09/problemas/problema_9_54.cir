@@ -1,0 +1,18 @@
+Problema 9.54 - la fuente Vs que da Io = 2 A en el resistor de 1 ohm
+* Por linealidad, con Vs = 1 V se mide Io por volt; Vs = Io/(Io por volt). Vref da el dato Io = 2 a 0.
+* Se simula a omega = 1 rad/s: -j2 ohm = 0.5 F, j4 ohm = 4 H, j2 ohm = 2 H, -j1 ohm = 1 F.
+* Vm mide Io, de d hacia el resistor.
+R1 a 0 2
+C1 a b 0.5
+L1 b 0 4
+Vs b c DC 0 AC 1
+L2 c 0 2
+C2 c d 1
+Vm d e 0
+R2 e 0 1
+Vref r 0 DC 0 AC 2
+Rref r 0 1
+* respuesta: Vs = v(r)/i(vm)
+* omega = 1 rad/s: f = omega/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

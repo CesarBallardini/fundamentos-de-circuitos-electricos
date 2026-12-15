@@ -1,0 +1,17 @@
+Ejemplo 13.4 - impedancia reflejada y corriente de un transformador lineal
+* A w = 1 rad/s: Z1 = 60 ohm + 0.01 F; j20 -> 20 H; j40 -> 40 H; k = 5/sqrt(20*40);
+* Z2 = 30 ohm + 40 H; ZL = 80 ohm + 60 H. Puntos arriba.
+Vs s 0 DC 0 AC 50 60
+R1 s x 60
+C1 x p 0.01
+L1 p 0 20
+L2 q 0 40
+K12 L1 L2 0.1767766952966369
+R2 q y 30
+LZ2 y z 40
+RL z w 80
+LL w 0 60
+* respuesta: Zent = -v(s)/i(vs)
+* respuesta: I1 = -i(vs)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

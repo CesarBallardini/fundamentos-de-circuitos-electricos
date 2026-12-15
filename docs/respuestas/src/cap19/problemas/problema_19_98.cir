@@ -1,0 +1,21 @@
+Problema 19.98 - dos bloques h en cascada, fuente con 1 ohm y carga de 20 kohm
+* Modelo hibrido de la red: en la entrada, h11 en serie con la fuente Eh12 = h12*V2; en la salida,
+* la fuente Fh21 lleva h21*I1 del borne n2 a tierra, en paralelo con 1/h22. Vi1 mide I1.
+* Bloque 1 de n1 a n2, bloque 2 de n2 a n3.
+Vi11 n1 n1i 0
+Rh111 n1i n1h 2000.0
+Eh121 n1h 0 n2 0 0.004
+Fh211 n2 0 Vi11 200
+Rh221 n2 0 2000.0
+Vi12 n2 n2i 0
+Rh112 n2i n2h 2000.0
+Eh122 n2h 0 n3 0 0.004
+Fh212 n3 0 Vi12 200
+Rh222 n3 0 2000.0
+Vs f 0 DC 1
+Rs f n1 1
+RL n3 0 20e3
+* respuesta: Vo/Vs = v(n3)
+* respuesta: Vs = 16/v(n3)
+.op
+.end

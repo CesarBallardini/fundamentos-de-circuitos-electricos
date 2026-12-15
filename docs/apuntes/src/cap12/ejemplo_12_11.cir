@@ -1,0 +1,21 @@
+Ejemplo 12.11 - sistema Y-Delta balanceado a 60 Hz (figura 12.27)
+* Fuente en estrella con el neutro en el nodo 0; lineas de 1 ohm hasta xa, xb, xc (SPICE no distingue
+* A de a); delta de 100 ohm en serie con 0.2 H por rama.
+Va a 0 AC 100 0
+Vb b 0 AC 100 -120
+Vc c 0 AC 100 120
+R1 a xa 1
+R2 b xb 1
+R3 c xc 1
+RAB xa m1 100
+LAB m1 xb 0.2
+RBC xb m2 100
+LBC m2 xc 0.2
+RAC xa m3 100
+LAC m3 xc 0.2
+* La corriente de la rama AC va de xa a xc: i(lac).
+* respuesta: IaA = -i(va)
+* respuesta: VAB = v(xa)-v(xb)
+* respuesta: IAC = i(lac)
+.ac lin 1 60 60
+.end

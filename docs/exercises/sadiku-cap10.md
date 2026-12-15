@@ -30,7 +30,8 @@ $$
 
 y el teorema de Tellegen asegura que la suma sobre todos los elementos del circuito es cero: se conservan a la vez la
 potencia activa $P$ y la reactiva $Q$. Cada programa en Python y Octave calcula $\sum \mathbf{S}$ y las pruebas
-exigen que su módulo sea menor que $10^{-9}$ VA.
+exigen que su módulo sea menor que $10^{-9}$ VA; los de los ejemplos lo imprimen redondeado a $10^{-9}$ VA, así que
+muestran 0.
 
 ### Simulación en SPICE
 
@@ -48,9 +49,12 @@ $\omega = 1$ rad/s ($f = 1/2\pi \approx 0.159155$ Hz), donde la equivalencia es 
 
 !!! tip "Cómo usar esta página"
     En la pestaña **SPICE (Interactivo)** se puede editar el netlist y pulsar **Simular**. Al elegir una pestaña,
-    todos los ejercicios de la página cambian a la misma. En Octave cada archivo es una función: `ejemplo_10_1`
-    imprime los resultados y `r = ejemplo_10_1();` devuelve una estructura con la matriz, la solución y las
-    potencias complejas.
+    todos los ejercicios de la página cambian a la misma. Los programas de Python y Octave se pueden descargar desde
+    las carpetas de fuentes de los [ejemplos](../apuntes/src/cap10/ejemplo_10_1.py) (que comparten con los apuntes) y
+    de los [problemas de práctica](src/cap10/practica_10_1.py). Cada programa de un ejemplo imprime sus resultados,
+    los fasores en forma rectangular, y la suma de las potencias complejas absorbidas; en Octave es una función sin
+    argumentos (`ejemplo_10_1`). En los problemas de práctica, `r = practica_10_1();` devuelve además una estructura
+    con la matriz, la solución y las potencias complejas.
 
 ## Ejemplo 10.1: análisis nodal con fuente dependiente
 
@@ -85,19 +89,19 @@ En SPICE, la fuente de 0 V `Vix` en serie con el capacitor mide $\mathbf{I}_x$, 
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/exercises/src/cap10/ejemplo_10_1.cir"
+    --8<-- "docs/apuntes/src/cap10/ejemplo_10_1.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_10_1.py"
-    --8<-- "docs/exercises/src/cap10/ejemplo_10_1.py"
+    --8<-- "docs/apuntes/src/cap10/ejemplo_10_1.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_10_1.m"
-    --8<-- "docs/exercises/src/cap10/ejemplo_10_1.m"
+    --8<-- "docs/apuntes/src/cap10/ejemplo_10_1.m"
     ```
 
 ## Problema de práctica 10.1
@@ -177,19 +181,19 @@ libro).
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/exercises/src/cap10/ejemplo_10_2.cir"
+    --8<-- "docs/apuntes/src/cap10/ejemplo_10_2.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_10_2.py"
-    --8<-- "docs/exercises/src/cap10/ejemplo_10_2.py"
+    --8<-- "docs/apuntes/src/cap10/ejemplo_10_2.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_10_2.m"
-    --8<-- "docs/exercises/src/cap10/ejemplo_10_2.m"
+    --8<-- "docs/apuntes/src/cap10/ejemplo_10_2.m"
     ```
 
 ## Problema de práctica 10.2
@@ -266,19 +270,19 @@ la fuente de corriente, que se obtiene de las tensiones de nodo reconstruidas a 
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/exercises/src/cap10/ejemplo_10_3.cir"
+    --8<-- "docs/apuntes/src/cap10/ejemplo_10_3.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_10_3.py"
-    --8<-- "docs/exercises/src/cap10/ejemplo_10_3.py"
+    --8<-- "docs/apuntes/src/cap10/ejemplo_10_3.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_10_3.m"
-    --8<-- "docs/exercises/src/cap10/ejemplo_10_3.m"
+    --8<-- "docs/apuntes/src/cap10/ejemplo_10_3.m"
     ```
 
 ## Problema de práctica 10.3
@@ -353,19 +357,19 @@ muestra el libro. El libro redondea el módulo a $9.756$ V. En SPICE, $\mathbf{V
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/exercises/src/cap10/ejemplo_10_4.cir"
+    --8<-- "docs/apuntes/src/cap10/ejemplo_10_4.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_10_4.py"
-    --8<-- "docs/exercises/src/cap10/ejemplo_10_4.py"
+    --8<-- "docs/apuntes/src/cap10/ejemplo_10_4.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_10_4.m"
-    --8<-- "docs/exercises/src/cap10/ejemplo_10_4.m"
+    --8<-- "docs/apuntes/src/cap10/ejemplo_10_4.m"
     ```
 
 ## Problema de práctica 10.4

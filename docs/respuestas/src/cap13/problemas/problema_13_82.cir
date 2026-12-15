@@ -1,0 +1,24 @@
+Problema 13.82 - un transformador ideal y dos fuentes
+* Transformador ideal 1:n: d1/u1 bornes con y sin punto del primario, d2/u2 los del secundario.
+* E impone V(d2,u2) = n V(d1,u1); la fuente de 0 V mide la corriente que sale por d2, y F hace que por d1
+* entre n veces esa corriente.
+.subckt ideal d1 u1 d2 u2 n=1
+E1 x u2 d1 u1 {n}
+Vm x d2 DC 0
+F1 d1 u1 Vm {n}
+.ends ideal
+* A w = 1 rad/s: -j4 -> 0.25 F, -j12 -> 1/12 F, j8 -> 8 H. Io es la corriente de la bobina, de w hacia x.
+V1 s 0 DC 0 AC 40 60
+R2 s p 2
+C1 p q 0.25
+X1 q 0 r 0 ideal n=2
+C2 r w 0.08333333333333333
+R16 s x 16
+L1 w x 8
+R20 w y 20
+V2 y 0 DC 0 AC 30
+* respuesta: V1 = v(q)
+* respuesta: V2 = v(r)
+* respuesta: Io = i(l1)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

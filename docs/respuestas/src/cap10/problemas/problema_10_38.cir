@@ -1,0 +1,16 @@
+Problema 10.38 - mallas, supermalla y fuente de tension flotante (figura 10.84)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Io sale por el + de V1 (nodo t): -i(v1).
+V1 t r AC 10 90
+I1 p t AC 2 0
+R1 t c 2
+L1 p c 2
+C1 c r 0.25
+R2 p 0 1
+I2 0 c AC 4 0
+R3 r 0 1
+* respuesta: Io = -i(v1)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

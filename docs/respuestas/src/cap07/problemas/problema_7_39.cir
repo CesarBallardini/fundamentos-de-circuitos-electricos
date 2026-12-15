@@ -1,0 +1,35 @@
+Problema 7.39 - dos circuitos RC con una llave (copias a y b)
+* a) 20 V y 4 ohm cargan 2 F; la rama 1 ohm + llave (se abre en t = 1 ns) esta en paralelo: v = v(a).
+V1 s 0 20
+R4 s a 4
+C1 a 0 2
+R1 a pa 1
+Sa pa 0 ka 0 llave
+Vka ka 0 PWL(0 1 1n 0)
+* b) Lazo 12 V, 2 F y 3 ohm; la llave (se cierra en t = 1 ns) pone a tierra el nodo m, con 4 ohm y 2 A.
+* v = v(sp) - v(m), + del lado de la fuente de 12 V.
+V12 sp q 12
+R3 q 0 3
+C2 sp m 2
+Sb m 0 kb 0 llave
+Vkb kb 0 PWL(0 0 1n 1)
+R4b m 0 4
+I1 0 m 2
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 10m 160 0 40m
+.meas tran va0 find v(a) at=1u
+.meas tran x1a find v(a) at=4
+.meas tran x2a find v(a) at=16
+.meas tran xfa find v(a) at=160
+.meas tran taua param='(16-4)/ln((x1a-xfa)/(x2a-xfa))'
+.meas tran vb0 find par('v(sp)-v(m)') at=1u
+.meas tran x1b find par('v(sp)-v(m)') at=3
+.meas tran x2b find par('v(sp)-v(m)') at=12
+.meas tran xfb find par('v(sp)-v(m)') at=160
+.meas tran taub param='(12-3)/ln((x1b-xfb)/(x2b-xfb))'
+* respuesta: a) v, t < 0 = va0
+* respuesta: a) τ = taua
+* respuesta: b) v, t < 0 = vb0
+* respuesta: b) τ = taub
+.end

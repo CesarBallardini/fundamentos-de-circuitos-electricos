@@ -1,0 +1,17 @@
+Problema 19.36 - red h con fuente de 10 V y 4 ohm y carga de 25 ohm
+* Modelo hibrido de la red: en la entrada, h11 en serie con la fuente Eh12 = h12*V2; en la salida,
+* la fuente Fh21 lleva h21*I1 del borne n2 a tierra, en paralelo con 1/h22. Vi1 mide I1.
+Vi1 n1 n11 0
+Rh11 n11 n12 16
+Eh12 n12 0 n2 0 3
+Fh21 n2 0 Vi1 -2
+Rh22 n2 0 100.0
+Vs f 0 DC 10
+Rs f n1 4
+RL n2 0 25
+* respuesta: a) V2/V1 = v(n2)/v(n1)
+* respuesta: b) I2/I1 = (-v(n2)/25)/i(vi1)
+* respuesta: c) I1/V1 = i(vi1)/v(n1)
+* respuesta: d) V2/I1 = v(n2)/i(vi1)
+.op
+.end

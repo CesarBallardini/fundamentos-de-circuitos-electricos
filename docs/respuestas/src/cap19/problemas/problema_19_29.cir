@@ -1,0 +1,34 @@
+Problema 19.29 - parametros y y tensiones con dos fuentes de corriente
+* Nodos: 1 y 2 bornes +; 3 nodo central de la T.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros y, ensayo 1): puerto 1 1 V, puerto 2 en corto.
+R1a n1a n3a 3
+R2a n3a 0 1
+R3a n3a n2a 3
+R4a n1a n2a 3
+Vp1a n1a 0 DC 1
+Vp2a n2a 0 DC 0
+* Copia b (parametros y, ensayo 2): puerto 1 en corto, puerto 2 1 V.
+R1b n1b n3b 3
+R2b n3b 0 1
+R3b n3b n2b 3
+R4b n1b n2b 3
+Vp1b n1b 0 DC 0
+Vp2b n2b 0 DC 1
+* Copia c: 10 A que entran al puerto 1 y -4 A al puerto 2.
+R1c n1c n3c 3
+R2c n3c 0 1
+R3c n3c n2c 3
+R4c n1c n2c 3
+I1c 0 n1c DC 10
+I2c 0 n2c DC -4
+* respuesta: y11 = (-i(vp1a))
+* respuesta: y12 = (-i(vp1b))
+* respuesta: y21 = (-i(vp2a))
+* respuesta: y22 = (-i(vp2b))
+* respuesta: a) V1 = v(n1c)
+* respuesta: a) V2 = v(n2c)
+* respuesta: b) V1 = v(n1c)
+* respuesta: b) V2 = v(n2c)
+.op
+.end

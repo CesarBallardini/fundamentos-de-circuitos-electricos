@@ -1,0 +1,11 @@
+Ejemplo 9.8 - corriente de un inductor de 0.1 H con 12 cos(60t + 45) V
+* Analisis .ac de un solo punto a omega = 60 rad/s: las tensiones y corrientes son fasores.
+* La fuente tiene amplitud 12 y fase 45 grados; i sale por su + y entra al inductor: i = -i(vs).
+Vs a 0 DC 0 AC 12 45
+L1 a 0 0.1
+* respuesta: I = -i(vs)
+* respuesta: Im = mag(i(vs))
+* respuesta: φ = 180/pi*ph(-i(vs))
+* omega = 60 rad/s: f = omega/(2 pi) = 9.549296586 Hz
+.ac lin 1 9.549296585513721 9.549296585513721
+.end

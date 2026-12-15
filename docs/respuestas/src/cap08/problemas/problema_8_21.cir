@@ -1,0 +1,20 @@
+Problema 8.21 - 24 V, 12 ohm y una llave hasta a; 60 ohm, 15 + 25 ohm y la rama 6 ohm, 3 H y 1/27 F
+* La llave se abre en 1 ns; v es la tension del capacitor (nodo n).
+V1 s 0 24
+R12 s k 12
+Sw k a ctl 0 llave
+Vctl ctl 0 PWL(0 1 1n 0)
+R60 a 0 60
+R15 a x 15
+R25 x 0 25
+R6 a m 6
+L1 m n 3
+C1 n 0 {1/27}
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 1m 40 0 10m
+.meas tran v0 find v(n) at=100n
+.meas tran vinf find v(n) at=39.9
+* respuesta: v(0+) = v0
+* respuesta: v(∞) = vinf
+.end

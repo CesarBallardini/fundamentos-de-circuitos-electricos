@@ -1,0 +1,27 @@
+Problema 4.42 - Thevenin entre dos nodos que no son la referencia
+* p: + de la fuente de 30 V; los terminales son a y b, ninguno es la referencia.
+* Copia _o: terminales abiertos (VTh = v(a) - v(b)).
+R1_o a_o p_o 10
+V1_o p_o 0 DC 30
+R2_o a_o m_o 10
+I1_o 0 m_o DC 5
+R3_o m_o 0 10
+R4_o m_o b_o 20
+R5_o m_o q_o 20
+V2_o b_o q_o DC 20
+R6_o b_o 0 10
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v(a) - v(b)).
+R1_p a_p p_p 10
+V1_p p_p 0 DC 30
+R2_p a_p m_p 10
+I1_p 0 m_p DC 5
+R3_p m_p 0 10
+R4_p m_p b_p 20
+R5_p m_p q_p 20
+V2_p b_p q_p DC 20
+R6_p b_p 0 10
+I2_p b_p a_p DC 1
+* respuesta: VTh = (v(a_o)-v(b_o))
+* respuesta: RTh = (v(a_p)-v(b_p))-(v(a_o)-v(b_o))
+.op
+.end

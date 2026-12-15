@@ -1,0 +1,14 @@
+Problema 9.51 - la fuente is que da vo = 10 cos 2t V
+* Por linealidad, vo es proporcional a is: con is = 1 A se mide vo por ampere y la fuente buscada es
+* Is = Vo/(vo por ampere). Vref es una fuente aparte cuyo fasor es el dato Vo = 10 a 0 grados.
+I1 0 a DC 0 AC 1
+R1 a 0 1
+C1 a b 0.1
+L1 b c 0.5
+R2 c 0 2
+Vref r 0 DC 0 AC 10
+Rref r 0 1
+* respuesta: Is = v(r)/v(c)
+* omega = 2 rad/s: f = omega/(2 pi) = 0.3183098862 Hz
+.ac lin 1 0.3183098861837907 0.3183098861837907
+.end

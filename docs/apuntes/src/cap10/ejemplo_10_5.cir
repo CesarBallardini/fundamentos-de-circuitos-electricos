@@ -1,0 +1,24 @@
+Ejemplo 10.5 - superposicion con dos fuentes de la misma frecuencia (figuras 10.7 y 10.12)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Dos copias del circuito del ejemplo 10.3: la v, sin la fuente de 5 A (abierta), y la i, con la fuente de
+* tension en 0 V (corto). Io sube por la fuente: Io = -i(v1).
+R1v bv 0 8
+L1v bv ev 10
+C1v av ev 0.5
+C2v ev 0 0.5
+R2v av gv 4
+V1v gv 0 AC 20 90
+I1i bi ai AC 5 0
+R1i bi 0 8
+L1i bi ei 10
+C1i ai ei 0.5
+C2i ei 0 0.5
+R2i ai gi 4
+V1i gi 0 0
+* respuesta: Io con la fuente de tensión = -i(v1v)
+* respuesta: Io con la fuente de corriente = -i(v1i)
+* respuesta: Io = -i(v1v)-i(v1i)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

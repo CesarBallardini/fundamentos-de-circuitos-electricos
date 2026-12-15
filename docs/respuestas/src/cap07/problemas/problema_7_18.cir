@@ -1,0 +1,19 @@
+Problema 7.18 - 0.4 H con i(0) = 1 A, que ve 2 ohm || 3 ohm con la fuente en cortocircuito
+* La fuente v = 0 es V0; vo = v(b); i(Vm) es la corriente del inductor, de s hacia b.
+V0 s 0 0
+R2 s b 2
+Vm s s2 0
+L1 s2 b 0.4 IC=1
+R3 b 0 3
+* Vt no forma parte del circuito: marca el instante 1 ns para que .meas mida justo despues de t = 0.
+Vt tm 0 PWL(0 0 1n 1)
+.options method=gear
+.tran 0.1m 6.7 0 0.5m uic
+.meas tran vo0 find v(b) at=1n
+.meas tran x1 find v(b) at=0.15
+.meas tran x2 find v(b) at=0.6
+.meas tran xf find v(b) at=6.7
+.meas tran tau param='(0.6-0.15)/ln((x1-xf)/(x2-xf))'
+* respuesta: vo(0+) = vo0
+* respuesta: τ = tau
+.end

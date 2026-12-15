@@ -1,0 +1,14 @@
+Problema 9.39 - 12 V con 4 ohm, j20 ohm, 16 ohm y -j14 + j25 ohm (omega = 10 rad/s)
+* Elementos a 10 rad/s: j20 ohm = 2 H, -j14 ohm = 1/140 F, j25 ohm = 2.5 H.
+* La corriente sale por el + de la fuente: I = -i(vs); Zeq = Vs/I.
+Vs a 0 DC 0 AC 12
+R1 a b 4
+L1 b c 2
+R2 c 0 16
+C1 c d {1/140}
+L2 d 0 2.5
+* respuesta: Zeq = v(a)/(-i(vs))
+* respuesta: I = -i(vs)
+* omega = 10 rad/s: f = omega/(2 pi) = 1.591549431 Hz
+.ac lin 1 1.5915494309189535 1.5915494309189535
+.end

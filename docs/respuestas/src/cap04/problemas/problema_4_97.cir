@@ -1,0 +1,15 @@
+Problema 4.97 - polarizacion de un emisor comun
+* s: + de la fuente de 12 V; b: base; e = 0.
+* Copia _o: terminales abiertos (VTh = v(b)).
+V1_o s_o 0 DC 12
+R1_o s_o b_o 6000
+R2_o b_o 0 4000
+* Copia _p: 1 A inyectado en b (RTh = lo que sube v(b)).
+V1_p s_p 0 DC 12
+R1_p s_p b_p 6000
+R2_p b_p 0 4000
+I1_p 0 b_p DC 1
+* respuesta: VTh = v(b_o)
+* respuesta: RTh = v(b_p)-v(b_o)
+.op
+.end

@@ -1,0 +1,44 @@
+Problema 17.35 - vo sobre 1 F en paralelo con 1 ohm, cd y armonicas 1, 2 y 4
+* Cada armonica es un circuito fasorial: una copia del circuito por armonica, cada una con su fuente AC
+* (amplitud de pico y fase de esa armonica, referida al coseno).
+* copia 0: la cd, 1.33333 V (en f = 0 los capacitores quedan abiertos)
+V0 s0 0 AC 1.33333333333 0
+R1_0 s0 a0 1
+L1_0 a0 o0 1
+C1_0 o0 0 1
+R2_0 o0 0 1
+* copia 1: armonica 1, 0.551329 V con fase 180 grados (coseno)
+V1 s1 0 AC 0.551328895422 180
+R1_1 s1 a1 1
+L1_1 a1 o1 1
+C1_1 o1 0 1
+R2_1 o1 0 1
+* copia 2: armonica 2, 0.275664 V con fase 0 grados (coseno)
+V2 s2 0 AC 0.275664447711 0
+R1_2 s2 a2 1
+L1_2 a2 o2 1
+C1_2 o2 0 1
+R2_2 o2 0 1
+* copia 4: armonica 4, 0.137832 V con fase 180 grados (coseno)
+V4 s4 0 AC 0.137832223855 180
+R1_4 s4 a4 1
+L1_4 a4 o4 1
+C1_4 o4 0 1
+R2_4 o4 0 1
+* barrido lineal desde 0 con paso f0: pasa justo por cada armonica (y una mas, de margen)
+.ac lin 6 0 1.66666666666667
+.meas ac re0 find vr(o0) at=0
+.meas ac re1 find vr(o1) at=0.333333333333333
+.meas ac im1 find vi(o1) at=0.333333333333333
+.meas ac re2 find vr(o2) at=0.666666666666667
+.meas ac im2 find vi(o2) at=0.666666666666667
+.meas ac re4 find vr(o4) at=1.33333333333333
+.meas ac im4 find vi(o4) at=1.33333333333333
+* respuesta: vo cd = re0
+* respuesta: Re Vo1 = re1
+* respuesta: Im Vo1 = im1
+* respuesta: Re Vo2 = re2
+* respuesta: Im Vo2 = im2
+* respuesta: Re Vo4 = re4
+* respuesta: Im Vo4 = im4
+.end

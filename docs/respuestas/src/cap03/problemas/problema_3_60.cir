@@ -1,0 +1,16 @@
+Problema 3.60 - potencias con una fuente controlada (figura 3.104)
+* Nodos: l, m, r (fila media); Vm (0 V) mide io, que baja por el resistor de 1 ohm.
+Vm l z DC 0
+Ra z 0 1
+* F1 = 0.5 io, de l a r por arriba
+F1 l r Vm 0.5
+Rb l m 4
+Va m 0 DC 10
+Rc m r 8
+Rd r 0 2
+* respuesta: p 1 Ω = v(l)*v(l)/1
+* respuesta: p 4 Ω = (v(l)-v(m))*(v(l)-v(m))/4
+* respuesta: p 8 Ω = (v(m)-v(r))*(v(m)-v(r))/8
+* respuesta: p 2 Ω = v(r)*v(r)/2
+.op
+.end

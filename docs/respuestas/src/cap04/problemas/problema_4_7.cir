@@ -1,0 +1,10 @@
+Problema 4.7 - linealidad (figura 4.75)
+* a: + de la fuente de 4 V; c: nodo de Vo.
+V1 a 0 DC 4
+R1 a b 1
+R2 b 0 3
+R3 b c 4
+R4 c 0 2
+* respuesta: Vo = v(c)
+.op
+.end

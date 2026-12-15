@@ -1,0 +1,14 @@
+Problema 6.46 - capacitor e inductor en cd (figura 6.69)
+* El .op abre el capacitor y pone el inductor en corto por si solo. vC = v(x) - v(y); iL = i(l1), de x a 0.
+I1 0 n 3
+R1 n 0 4
+R2 n x 2
+C1 x y 2
+R3 y 0 5
+L1 x 0 0.5
+* respuesta: vC = v(x)-v(y)
+* respuesta: iL = i(l1)
+* respuesta: wC = 0.5*2*(v(x)-v(y))*(v(x)-v(y))
+* respuesta: wL = 0.5*0.5*i(l1)*i(l1)
+.op
+.end

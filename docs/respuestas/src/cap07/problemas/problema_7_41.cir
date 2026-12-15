@@ -1,0 +1,18 @@
+Problema 7.41 - 1 F en paralelo con 30 ohm, que se carga desde 12 V y 6 ohm al cerrar la llave
+* Llave abierta hasta t = 0, cerrada desde t = 1 ns; v = v(a).
+V1 s 0 12
+R6 s p 6
+S1 p a k1 0 llave
+Vk1 k1 0 PWL(0 0 1n 1)
+R30 a 0 30
+C1 a 0 1
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 5m 100 0 25m
+.meas tran x1 find v(a) at=2.5
+.meas tran x2 find v(a) at=10
+.meas tran xf find v(a) at=100
+.meas tran tau param='(10-2.5)/ln((x1-xf)/(x2-xf))'
+* respuesta: v(∞) = xf
+* respuesta: τ = tau
+.end

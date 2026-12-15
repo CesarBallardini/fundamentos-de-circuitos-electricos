@@ -1,0 +1,14 @@
+Problema 14.25 - RLC en serie: R = 2 kohm, L = 40 mH, C = 1 uF
+* Vm (0 V) mide la corriente y H1 la copia en el nodo i (1 V por ampere). En la resonancia la corriente
+* queda en fase con la fuente: Z = R.
+V1 in 0 dc 0 ac 1
+Vm in a 0
+R1 a b 2k
+L1 b c 40m
+C1 c 0 1u
+H1 i 0 Vm 1
+.meas ac f0 when vp(i)=0.0
+.meas ac w0 param='6.283185307179586*f0'
+* respuesta: ω0 = w0
+.ac lin 20001 79.57747155 1511.971959
+.end

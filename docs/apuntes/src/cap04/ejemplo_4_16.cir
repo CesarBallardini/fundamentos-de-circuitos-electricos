@@ -1,0 +1,13 @@
+Ejemplo 4.16 - modelo de Thevenin de una fuente (figura 4.62)
+* El modelo de la parte a): 12.4 V con Rs = 0.4 V / (1/6 A) = 2.4 ohm.
+* Copia _72: con la carga de 72 ohm (2 W a 12 V); copia _8: con 8 ohm (figura 4.62b).
+V1_72 p_72 0 DC 12.4
+R1_72 p_72 a_72 2.4
+R2_72 a_72 0 72
+V1_8 p_8 0 DC 12.4
+R1_8 p_8 a_8 2.4
+R2_8 a_8 0 8
+* respuesta: iL = v(a_72)/72
+* respuesta: v con 8 Ω = v(a_8)
+.op
+.end

@@ -1,0 +1,13 @@
+Problema 6.34 - inductor de 10 mH con i = 6 exp(-t/2) A
+* EXP(6 0 td1 2 td2 tau2): de 6 A decae con tau = 2 s (td2 = 100 s, despues del final). La fuente de 0 V mide
+* la corriente. Gear: con el metodo trapezoidal, el salto de di/dt en t = 0 deja una oscilacion en v.
+I1 0 x EXP(6 0 1e-12 2 100 1)
+Vi x a 0
+L1 a 0 10m ic=6
+.options method=gear
+.tran 1m 3 0 1m uic
+.meas tran v3 find v(a) at=3
+.meas tran p3 find par('v(a)*i(vi)') at=3
+* respuesta: v(3 s) = v3
+* respuesta: p(3 s) = p3
+.end

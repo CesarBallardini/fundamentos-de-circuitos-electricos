@@ -1,0 +1,38 @@
+Problema 4.51 - dos equivalentes de Norton (figura 4.117)
+* d es la referencia y c es el nodo b. Sufijo ab o cd: los terminales del inciso.
+* Copia _oab: terminales abiertos (VTh = v(a) - v(b)).
+V1_oab p_oab 0 DC 120
+R1_oab p_oab a_oab 6
+R2_oab a_oab 0 3
+R3_oab a_oab b_oab 4
+I1_oab 0 b_oab DC 6
+R4_oab b_oab 0 2
+* Copia _pab: 1 A inyectado en a (RTh = lo que sube v(a) - v(b)).
+V1_pab p_pab 0 DC 120
+R1_pab p_pab a_pab 6
+R2_pab a_pab 0 3
+R3_pab a_pab b_pab 4
+I1_pab 0 b_pab DC 6
+R4_pab b_pab 0 2
+I2_pab b_pab a_pab DC 1
+* Copia _ocd: terminales abiertos (VTh = v(b)).
+V1_ocd p_ocd 0 DC 120
+R1_ocd p_ocd a_ocd 6
+R2_ocd a_ocd 0 3
+R3_ocd a_ocd b_ocd 4
+I1_ocd 0 b_ocd DC 6
+R4_ocd b_ocd 0 2
+* Copia _pcd: 1 A inyectado en b (RTh = lo que sube v(b)).
+V1_pcd p_pcd 0 DC 120
+R1_pcd p_pcd a_pcd 6
+R2_pcd a_pcd 0 3
+R3_pcd a_pcd b_pcd 4
+I1_pcd 0 b_pcd DC 6
+R4_pcd b_pcd 0 2
+I2_pcd 0 b_pcd DC 1
+* respuesta: a) IN = (v(a_oab)-v(b_oab))/((v(a_pab)-v(b_pab))-(v(a_oab)-v(b_oab)))
+* respuesta: a) RN = (v(a_pab)-v(b_pab))-(v(a_oab)-v(b_oab))
+* respuesta: b) IN = v(b_ocd)/(v(b_pcd)-v(b_ocd))
+* respuesta: b) RN = v(b_pcd)-v(b_ocd)
+.op
+.end

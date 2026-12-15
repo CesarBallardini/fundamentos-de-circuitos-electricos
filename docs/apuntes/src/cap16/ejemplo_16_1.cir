@@ -1,0 +1,13 @@
+Ejemplo 16.1 - RLC con un escalon de 1 V
+* Fuente de 1 V (escalon con uic), 1 ohm hasta a; 1/3 F de a a tierra; 5 ohm de a a b; 1 H de b a tierra.
+* vo es la tension del inductor, v(b).
+V1 1 0 1
+R1 1 a 1
+C1 a 0 {1/3} IC=0
+R2 a b 5
+L1 b 0 1 IC=0
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 0.5 0 1m uic
+.meas tran vo1 find v(b) at=0.5
+* respuesta: vo(0.5 s) = vo1
+.end

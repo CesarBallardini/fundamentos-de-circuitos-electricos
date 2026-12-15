@@ -1,0 +1,31 @@
+Problema 19.37 - parametros h de la red de 19.18 y tension en una carga de 5 ohm
+* Nodos: 1 y 2 bornes +; 3 nodo intermedio.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros h, ensayo 1): puerto 1 1 A, puerto 2 en corto.
+R1a n1a n3a 6
+R2a n3a 0 6
+R3a n3a n2a 3
+R4a n2a 0 3
+Ip1a 0 n1a DC 1
+Vp2a n2a 0 DC 0
+* Copia b (parametros h, ensayo 2): puerto 1 abierto, puerto 2 1 V.
+R1b n1b n3b 6
+R2b n3b 0 6
+R3b n3b n2b 3
+R4b n2b 0 3
+Vp2b n2b 0 DC 1
+* Copia c: 10 V de cd en el puerto 1 y 5 ohm en el puerto 2.
+R1c n1c n3c 6
+R2c n3c 0 6
+R3c n3c n2c 3
+R4c n2c 0 3
+Vsc n1c 0 DC 10
+RLc n2c 0 5
+* respuesta: h11 = v(n1a)
+* respuesta: h12 = v(n1b)
+* respuesta: h21 = (-i(vp2a))
+* respuesta: h22 = (-i(vp2b))
+* respuesta: V (5 Ω) = v(n2c)
+* respuesta: V por análisis directo = v(n2c)
+.op
+.end

@@ -1,0 +1,8 @@
+Problema 9.29 - capacitor de 2 uF con i = 4 sen(1e6 t + 25) A
+* Analisis .ac de un punto: la fuente de corriente de 4 A con fase 25 - 90 = -65 grados entra al nodo a.
+I1 0 a DC 0 AC 4 -65
+C1 a 0 2u
+* respuesta: V = v(a)
+* omega = 1e+06 rad/s: f = omega/(2 pi) = 159154.9431 Hz
+.ac lin 1 159154.94309189534 159154.94309189534
+.end

@@ -1,0 +1,21 @@
+Problema 14.29 - fuente con 12 kohm; a la salida, 45 kohm, 1 uF y 60 mH en paralelo
+* Con 1 V de entrada, en la resonancia L y C en paralelo son un abierto y v(o) = 45/57, en fase con la
+* fuente; en w1 y w2 vale (45/57)/sqrt(2).
+V1 in 0 dc 0 ac 1
+R1 in o 12k
+R2 o 0 45k
+C1 o 0 1u
+L1 o 0 60m
+.meas ac f0 when vp(o)=0.0
+.meas ac f1 when vm(o)=0.5582421956735901 cross=1
+.meas ac f2 when vm(o)=0.5582421956735901 cross=2
+.meas ac w0 param='6.283185307179586*f0'
+.meas ac w1 param='6.283185307179586*f1'
+.meas ac w2 param='6.283185307179586*f2'
+.meas ac bw param='w2-w1'
+.meas ac q param='w0/bw'
+* respuesta: ω0 = w0
+* respuesta: Q = q
+* respuesta: B = bw
+.ac lin 20001 582.5485806 716.9460881
+.end

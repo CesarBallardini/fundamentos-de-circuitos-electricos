@@ -1,0 +1,28 @@
+Problema 4.19 - superposicion: fuente de tension controlada por ix
+* Vix (0 V) mide ix; H1: v(br) = 4 ix.
+* Copia _t: todas las fuentes encendidas.
+Vix_t t_t t2_t DC 0
+R1_t t2_t 0 2
+I1_t 0 t_t DC 6
+I2_t br_t t_t DC 4
+R2_t t_t br_t 8
+H1_t br_t 0 Vix_t 4
+* Copia _1: solo la fuente de 6 A.
+Vix_1 t_1 t2_1 DC 0
+R1_1 t2_1 0 2
+I1_1 0 t_1 DC 6
+I2_1 br_1 t_1 DC 0
+R2_1 t_1 br_1 8
+H1_1 br_1 0 Vix_1 4
+* Copia _2: solo la fuente de 4 A.
+Vix_2 t_2 t2_2 DC 0
+R1_2 t2_2 0 2
+I1_2 0 t_2 DC 0
+I2_2 br_2 t_2 DC 4
+R2_2 t_2 br_2 8
+H1_2 br_2 0 Vix_2 4
+* respuesta: vx = (v(t_t)-v(br_t))
+* respuesta: vx por 6 A = (v(t_1)-v(br_1))
+* respuesta: vx por 4 A = (v(t_2)-v(br_2))
+.op
+.end

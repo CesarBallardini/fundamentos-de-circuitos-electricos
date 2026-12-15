@@ -1,0 +1,10 @@
+Problema 14.90 - 100 ohm en serie; 2 mH y 100 ohm en paralelo a la salida
+* Con 1 V de entrada, v(o) es H; H(inf) = 0.5 y el corte esta donde |H| = 0.5/sqrt(2).
+V1 in 0 dc 0 ac 1
+R1 in o 100
+L1 o 0 2m
+R2 o 0 100
+.meas ac fc when vm(o)=0.35355339059327373
+* respuesta: fc = fc
+.ac lin 20001 1000 10000
+.end

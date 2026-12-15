@@ -1,0 +1,13 @@
+Problema 4.25 - un lazo de ramas (figura 4.93)
+* tl, tr: arriba; bl: abajo a la izquierda; la referencia es el nodo de abajo a la derecha.
+I1 tl bl DC 3
+R1 tl bl 4
+I2 tl tr DC 2
+R2 tl tr 9
+R3 tr 0 5
+I3 tr 0 DC 6
+R4 bl x 2
+V1 x 0 DC 30
+* respuesta: vo = v(bl)-v(x)
+.op
+.end

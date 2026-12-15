@@ -1,0 +1,14 @@
+Problema 10.84 - fuente de corriente controlada por tension (figura 10.132)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* G1 lleva 2 vx = 2 v(b) de t hacia b.
+C1 t a 0.5
+I1 0 a AC 3 0
+L1 a b 4
+G1 t b b 0 2
+R1 b 0 1
+R2 t 0 2
+* respuesta: Vo = v(t)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

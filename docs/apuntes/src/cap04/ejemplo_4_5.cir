@@ -1,0 +1,40 @@
+Ejemplo 4.5 - superposicion con tres fuentes (figura 4.12)
+* l: + de la fuente de 12 V; c: nodo central; r: rama derecha; p: entre 24 V y 8 ohm.
+* Copia _t: todas las fuentes encendidas.
+V1_t l_t 0 DC 12
+R1_t l_t c_t 4
+R2_t c_t r_t 4
+R3_t c_t 0 3
+V2_t l_t p_t DC 24
+R4_t p_t r_t 8
+I1_t 0 r_t DC 3
+* Copia _1: solo la fuente de 12 V.
+V1_1 l_1 0 DC 12
+R1_1 l_1 c_1 4
+R2_1 c_1 r_1 4
+R3_1 c_1 0 3
+V2_1 l_1 p_1 DC 0
+R4_1 p_1 r_1 8
+I1_1 0 r_1 DC 0
+* Copia _2: solo la fuente de 24 V.
+V1_2 l_2 0 DC 0
+R1_2 l_2 c_2 4
+R2_2 c_2 r_2 4
+R3_2 c_2 0 3
+V2_2 l_2 p_2 DC 24
+R4_2 p_2 r_2 8
+I1_2 0 r_2 DC 0
+* Copia _3: solo la fuente de 3 A.
+V1_3 l_3 0 DC 0
+R1_3 l_3 c_3 4
+R2_3 c_3 r_3 4
+R3_3 c_3 0 3
+V2_3 l_3 p_3 DC 0
+R4_3 p_3 r_3 8
+I1_3 0 r_3 DC 3
+* respuesta: i = v(c_t)/3
+* respuesta: i por 12 V = v(c_1)/3
+* respuesta: i por 24 V = v(c_2)/3
+* respuesta: i por 3 A = v(c_3)/3
+.op
+.end

@@ -1,0 +1,11 @@
+Problema 9.57 - admitancia de entrada a 1 rad/s
+* Fuente de prueba de 1 A: v(t) es Zen y su inversa Yen.
+Iprueba 0 t DC 0 AC 1
+R1 t a 1
+L1 a 0 2
+R2 a b 2
+C1 b 0 1
+* respuesta: Yen = 1/v(t)
+* omega = 1 rad/s: f = omega/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

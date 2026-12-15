@@ -1,0 +1,21 @@
+Problema 14.42 b) - 20 mH, 2 kohm y la rama de 3 uF en serie con 6 uF, en paralelo
+* Fuente de corriente de 1 A hacia el nodo o. En la resonancia la tension queda en fase con la corriente
+* y vale R; en w1 y w2, R/sqrt(2). (El circuito a) tiene Q = 0.2: no hay resonancia aguda que medir.)
+I1 0 o dc 0 ac 1
+L1 o 0 20m
+R1 o 0 2k
+C1 o x 3u
+C2 x 0 6u
+.meas ac f0 when vp(o)=0.0
+.meas ac f1 when vm(o)=1414.2135623730949 cross=1
+.meas ac f2 when vm(o)=1414.2135623730949 cross=2
+.meas ac w0 param='6.283185307179586*f0'
+.meas ac w1 param='6.283185307179586*f1'
+.meas ac w2 param='6.283185307179586*f2'
+.meas ac bw param='w2-w1'
+.meas ac q param='w0/bw'
+* respuesta: b) ω0 = w0
+* respuesta: b) Q = q
+* respuesta: b) B = bw
+.ac lin 20001 636.6197724 954.9296586
+.end

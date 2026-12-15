@@ -1,0 +1,9 @@
+Problema 14.2 - divisor RC: 10 ohm, 2 ohm y 1/8 F en serie; la salida es la tension del resistor de 2 ohm
+V1 in 0 dc 0 ac 1
+R10 in a 10
+R2 a b 2
+C1 b 0 0.125
+* A 1 THz el capacitor es un cortocircuito (1.3e-12 ohm): la tension del resistor de 2 ohm es H(inf) = 2/12.
+* respuesta: H(∞) = mag(v(a)-v(b))
+.ac lin 1 1e12 1e12
+.end

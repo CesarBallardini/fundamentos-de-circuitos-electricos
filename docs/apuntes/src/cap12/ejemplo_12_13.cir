@@ -1,0 +1,22 @@
+Ejemplo 12.13 - tres wattimetros en la carga del ejemplo 12.9 (figura 12.36)
+* Fuente en estrella con el neutro n en el nodo 0; xn es el neutro N de la carga. Cada wattimetro lee
+* Re(V I*) con la tension de su fase al neutro y la corriente de su linea.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC 100 0
+Vb b 0 AC 100 120
+Vc c 0 AC 100 -120
+* carga del ejemplo 12.9: 15 ohm en A, 10 + j5 ohm en B, 6 - j8 ohm en C; sin impedancias de linea
+RA a xn 15
+RB b mB 10
+LB mB xn 5
+RC c mC 6
+CC mC xn {1/8}
+* neutro: una fuente de 0 V de N a n mide Ia + Ib + Ic
+VN xn 0 0
+* respuesta: W1 = real(v(a)*conj(-i(va)))
+* respuesta: W2 = real(v(b)*conj(-i(vb)))
+* respuesta: W3 = real(v(c)*conj(-i(vc)))
+* respuesta: PT = real(v(a)*conj(-i(va)) + v(b)*conj(-i(vb)) + v(c)*conj(-i(vc)))
+* respuesta: PT por resistores = 15*mag(i(va))^2 + 10*mag(i(vb))^2 + 6*mag(i(vc))^2
+.ac lin 1 0.159154943 0.159154943
+.end

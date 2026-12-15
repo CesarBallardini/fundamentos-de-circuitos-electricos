@@ -1,0 +1,46 @@
+Problema 17.39 - corriente de la bobina de una escalera RC-RL, armonicas 1, 3 y 5
+* Cada armonica es un circuito fasorial: una copia del circuito por armonica, cada una con su fuente AC
+* (amplitud de pico y fase de esa armonica, referida al coseno).
+* La corriente de la bobina pasa por Vm y H la copia como tension en x (1 V por A).
+* copia 1: armonica 1, 3.1831 V con fase -90 grados (coseno)
+V1 s1 0 AC 3.18309886184 -90
+R1_1 s1 a1 20
+C1_1 a1 0 50m
+R2_1 a1 b1 40
+L1_1 b1 c1 100m
+Vm1 c1 0 0
+H1 x1 0 Vm1 1
+Rx1 x1 0 1
+* copia 3: armonica 3, 1.06103 V con fase -90 grados (coseno)
+V3 s3 0 AC 1.06103295395 -90
+R1_3 s3 a3 20
+C1_3 a3 0 50m
+R2_3 a3 b3 40
+L1_3 b3 c3 100m
+Vm3 c3 0 0
+H3 x3 0 Vm3 1
+Rx3 x3 0 1
+* copia 5: armonica 5, 0.63662 V con fase -90 grados (coseno)
+V5 s5 0 AC 0.636619772368 -90
+R1_5 s5 a5 20
+C1_5 a5 0 50m
+R2_5 a5 b5 40
+L1_5 b5 c5 100m
+Vm5 c5 0 0
+H5 x5 0 Vm5 1
+Rx5 x5 0 1
+* barrido lineal desde 0 con paso f0: pasa justo por cada armonica (y una mas, de margen)
+.ac lin 7 0 3
+.meas ac re1 find vr(x1) at=0.5
+.meas ac im1 find vi(x1) at=0.5
+.meas ac re3 find vr(x3) at=1.5
+.meas ac im3 find vi(x3) at=1.5
+.meas ac re5 find vr(x5) at=2.5
+.meas ac im5 find vi(x5) at=2.5
+* respuesta: Re Io1 = re1
+* respuesta: Im Io1 = im1
+* respuesta: Re Io3 = re3
+* respuesta: Im Io3 = im3
+* respuesta: Re Io5 = re5
+* respuesta: Im Io5 = im5
+.end

@@ -1,0 +1,12 @@
+Problema 5.22 - diseno de un inversor de ganancia -15
+* Un inversor tiene ganancia -Rf/R1: se elige R1 = 10 kohm y Rf = 15R1 = 150 kohm (cualquier par con Rf = 15R1
+* sirve). El circuito disenado se comprueba con vs = 1 V en la entrada.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 s 0 DC 1.0
+R1 s n 10e3
+R2 n o 150e3
+E1 o 0 0 n 1e6
+* respuesta: vo/vs = v(o)/v(s)
+.op
+.end

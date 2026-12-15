@@ -1,0 +1,12 @@
+Problema 16.44 - la red de 16.2 con un escalon de 4 V
+* Fuente de 4 V (escalon con uic), 1 H hasta x; 2 ohm de x a tierra; 1/8 F de x a b y 4 ohm de b a tierra.
+V1 1 0 4
+L1 1 x 1 IC=0
+R1 x 0 2
+C1 x b 0.125 IC=0
+R2 b 0 4
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 0.5 0 1m uic
+.meas tran vx1 find v(x) at=0.5
+* respuesta: vx(0.5 s) = vx1
+.end

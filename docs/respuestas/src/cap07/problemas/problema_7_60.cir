@@ -1,0 +1,15 @@
+Problema 7.60 - 4u(t) A, 5 ohm, 8 H y 20 ohm en paralelo; el inductor parte sin corriente
+* 4u(t) como PWL que sube en 1 ns; v = v(a).
+I1 0 a PWL(0 0 1n 4)
+R5 a 0 5
+L1 a 0 8
+R20 a 0 20
+.options method=gear
+.tran 2m 20 0 10m
+.meas tran v0 find v(a) at=1u
+.meas tran x1 find v(a) at=1
+.meas tran x2 find v(a) at=4
+.meas tran tau param='(4-1)/ln(x1/x2)'
+* respuesta: v(0+) = v0
+* respuesta: τ = tau
+.end

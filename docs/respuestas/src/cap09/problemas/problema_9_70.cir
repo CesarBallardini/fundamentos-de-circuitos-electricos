@@ -1,0 +1,16 @@
+Problema 9.70 - impedancia de un puente
+* Se simula a omega = 1 rad/s: jX ohm es un inductor de X H y -jX ohm un capacitor de 1/X F.
+* Fuente de prueba de 1 A en el terminal t: el fasor v(t) en volts es la impedancia en ohms.
+* Nodos: t es x, el terminal de abajo (g) es la referencia.
+Iprueba 0 t DC 0 AC 1
+R1 t a 10
+L1 a m 15
+R2 m 0 2
+C1 t n 0.1
+R3 m n 5
+R4 n b 8
+C2 b 0 0.2
+* respuesta: Zeq = v(t)
+* omega = 1 rad/s: f = omega/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

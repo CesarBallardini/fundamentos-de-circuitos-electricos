@@ -1,0 +1,8 @@
+Problema 9.77 - desfasador RC: 5 ohm en serie y 20 nF de salida, a 2 MHz
+* Con Vi = 1 (fasor 1 0), la fase de v(o) es el desfase (en grados con 180/pi).
+Vi i 0 DC 0 AC 1
+R1 i o 5
+C1 o 0 20n
+* respuesta: a) desfase = 180/pi*ph(v(o))
+.ac lin 1 2e6 2e6
+.end

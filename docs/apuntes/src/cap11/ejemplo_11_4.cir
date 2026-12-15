@@ -1,0 +1,14 @@
+Ejemplo 11.4 - potencia promedio de cada elemento (figura 11.5), fasores de pico
+* A w = 1 rad/s: j10 ohm es un inductor de 10 H y -j5 ohm un capacitor de 0.2 F.
+* t: extremo superior de la fuente de corriente; a: nodo central; b: + de la fuente de tension.
+I1 0 t AC 4 0
+R1 t a 20
+L1 a 0 10
+C1 a b 0.2
+V1 b 0 AC 60 30
+* i(v1) entra a la fuente de tension por su +: la convencion pasiva.
+* respuesta: P1 fuente de corriente = -0.5*real(v(t))*4
+* respuesta: P2 20 Ω = 0.5*mag(v(t)-v(a))^2/20
+* respuesta: P5 fuente de tensión = 0.5*real(v(b)*conj(i(v1)))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

@@ -1,0 +1,26 @@
+Problema 19.90 - transistor con fuente de 4 mV y 600 ohm y carga de 250 kohm
+* Modelo hibrido de la red: en la entrada, h11 en serie con la fuente Eh12 = h12*V2; en la salida,
+* la fuente Fh21 lleva h21*I1 del borne n2 a tierra, en paralelo con 1/h22. Vi1 mide I1.
+* Copia a: fuente de 4 mV con 600 ohm y carga RL = 250 kohm (el valor de a).
+* Copia b: la fuente anulada (600 ohm en el puerto 1) y 1 A en el puerto 2.
+Vi1a n1a n11a 0
+Rh11a n11a n12a 2000.0
+Eh12a n12a 0 n2a 0 0.0001
+Fh21a n2a 0 Vi1a 120
+Rh22a n2a 0 49999.99999999999
+Vsa fa 0 DC 4e-3
+Rsa fa n1a 600
+RLa n2a 0 250e3
+Vi1b n1b n11b 0
+Rh11b n11b n12b 2000.0
+Eh12b n12b 0 n2b 0 0.0001
+Fh21b n2b 0 Vi1b 120
+Rh22b n2b 0 49999.99999999999
+Rsb n1b 0 600
+Ib 0 n2b DC 1
+* respuesta: b) Av = v(n2a)/v(n1a)
+* respuesta: b) Ai = (-v(n2a)/250e3)/i(vi1a)
+* respuesta: b) Zsal = v(n2b)
+* respuesta: c) Vcarga = v(n2a)
+.op
+.end

@@ -1,0 +1,20 @@
+Problema 4.89 - amperimetro ideal en un puente (figura 4.145)
+* b es la referencia; Vam (0 V) es el amperimetro ideal.
+* Copia _a: 12 V en t-b, amperimetro de l a n.
+R1_a t_a l_a 10000
+R2_a t_a n_a 20000
+R3_a l_a 0 12000
+R4_a n_a 0 15000
+V1_a t_a 0 DC 12
+Vam_a l_a n_a DC 0
+* Copia _b: 12 V de l a n, amperimetro en t-b.
+R1_b t_b l_b 10000
+R2_b t_b n_b 20000
+R3_b l_b 0 12000
+R4_b n_b 0 15000
+V1_b l_b n_b DC 12
+Vam_b t_b 0 DC 0
+* respuesta: a) lectura = abs(i(vam_a))
+* respuesta: b) lectura = abs(i(vam_b))
+.op
+.end

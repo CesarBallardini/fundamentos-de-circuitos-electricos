@@ -1,0 +1,12 @@
+Problema 10.1 - analisis nodal con un solo nodo (figura 10.50), omega = 10 rad/s
+* La fuente de 2 cos 10t V es el fasor 2/0 grados. i va por el resistor de 1 ohm de a hacia b: es la
+* corriente que sale por el + de V1, -i(v1).
+V1 a 0 AC 2 0
+R1 a b 1
+C1 b 0 1
+L1 b 0 1
+R2 b 0 1
+* respuesta: I = -i(v1)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 10/(2 pi) Hz
+.ac lin 1 1.5915494309189535 1.5915494309189535
+.end

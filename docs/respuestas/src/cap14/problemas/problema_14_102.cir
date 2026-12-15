@@ -1,0 +1,15 @@
+Problema 14.102 - a) 4 kohm y 40 nF; b) Rs = 1 kohm, 4 kohm, 40 nF y RL = 5 kohm, con la misma fuente
+* En cd, a) da |H| = 1 y b) |H| = RL/(Rs + R + RL) = 0.5; cada corte esta en 1/sqrt(2) de ese valor.
+V1 in 0 dc 0 ac 1
+R1 in oa 4k
+C1 oa 0 40n
+Rs in m 1k
+R2 m ob 4k
+C2 ob 0 40n
+RL ob 0 5k
+.meas ac fa when vm(oa)=0.7071067811865475
+.meas ac fb when vm(ob)=0.35355339059327373
+* respuesta: a) fc = fa
+* respuesta: b) fc = fb
+.ac lin 20001 200 5000
+.end

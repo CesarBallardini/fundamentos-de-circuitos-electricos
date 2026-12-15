@@ -1,0 +1,12 @@
+Problema 6.75 - diferenciador con una rampa de 12 mV/s
+* Amplificador ideal: fuente controlada de ganancia 1e6. Gear: con el metodo trapezoidal, el arranque de la
+* rampa en t = 0 deja una oscilacion en la corriente del capacitor.
+V1 i 0 PWL(0 0 10 0.12)
+C1 i n 10u
+R1 n o 250k
+E1 o 0 0 n 1e6
+.options method=gear
+.tran 1m 10 0 1m
+.meas tran vo find v(o) at=5
+* respuesta: vo = vo
+.end

@@ -1,0 +1,23 @@
+Ejemplo 19.8 - parametros de transmision con una fuente 3*I1
+* Nodos: 1 y 2 bornes +; Vx mide I1 (de 1 a 3); 4 entre los 10 ohm y H1 (V4 - V2 = 3*I1).
+* Con 1 V en la entrada: A = 1/V2 y C = I1/V2 con la salida abierta; B = 1/(-I2) y D = I1/(-I2) en corto.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros T, ensayo 1): puerto 1 1 V, puerto 2 abierto.
+Vxa n1a n3a 0
+R1a n3a n4a 10
+R2a n4a 0 20
+H1a n4a n2a Vxa 3
+Vp1a n1a 0 DC 1
+* Copia b (parametros T, ensayo 2): puerto 1 1 V, puerto 2 en corto.
+Vxb n1b n3b 0
+R1b n3b n4b 10
+R2b n4b 0 20
+H1b n4b n2b Vxb 3
+Vp1b n1b 0 DC 1
+Vp2b n2b 0 DC 0
+* respuesta: A = 1/v(n2a)
+* respuesta: B = 1/i(vp2b)
+* respuesta: C = (-i(vp1a))/v(n2a)
+* respuesta: D = (-i(vp1b))/i(vp2b)
+.op
+.end

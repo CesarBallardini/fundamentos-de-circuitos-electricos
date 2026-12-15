@@ -1,0 +1,16 @@
+Problema 10.31 - tres mallas en escalera (figura 10.80)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Vm (0 V) mide Io por el inductor, de a hacia b.
+V1 s 0 AC 100 120
+R1 s a 80
+C1 a 0 0.025
+L1 a x 60
+Vm x b 0
+C2 b 0 0.025
+R2 b c 20
+V2 c 0 AC 60 -30
+* respuesta: Io = i(vm)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

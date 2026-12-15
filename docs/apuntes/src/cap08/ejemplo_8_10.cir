@@ -1,0 +1,15 @@
+Ejemplo 8.10 - 7u(t) V, 3 ohm y 1/2 H hasta o; 1 ohm y 1/5 H de o a tierra
+* La fuente es una PWL que sube en 1 ns. Vm mide i1; vo = v(o).
+Vs s 0 PWL(0 0 1n 7)
+R3 s x 3
+Vm x x2 0
+L1 x2 o 0.5
+R1 o 0 1
+L2 o 0 0.2
+.options method=gear
+.tran 1m 15 0 1m
+.meas tran i1inf find i(Vm) at=14.9
+.meas tran voinf find v(o) at=14.9
+* respuesta: i1(∞) = i1inf
+* respuesta: vo(∞) = voinf
+.end

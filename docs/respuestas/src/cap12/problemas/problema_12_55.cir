@@ -1,0 +1,21 @@
+Problema 12.55 - delta desbalanceada a 240 V de linea
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente. Van = 240/sqrt(3) a -30 grados, para que VAB = 240 a 0 grados.
+* Sin impedancia de linea, la delta va sobre a, b, c: AB j25, BC 25.981 + j15, CA 40 ohm.
+* Sin lineas, la potencia que entrega la fuente es la de la delta.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC {240/sqrt(3)} -30
+Vb b 0 AC {240/sqrt(3)} -150
+Vc c 0 AC {240/sqrt(3)} 90
+VmAB a pAB 0
+LAB pAB b 25
+VmBC b pBC 0
+RBC pBC mBC 25.98076211
+LBC mBC c 15
+VmCA c pCA 0
+RCA pCA a 40
+* respuesta: IAB = i(vmab)
+* respuesta: IBC = i(vmbc)
+* respuesta: ICA = i(vmca)
+* respuesta: S = v(a)*conj(-i(va)) + v(b)*conj(-i(vb)) + v(c)*conj(-i(vc))
+.ac lin 1 0.159154943 0.159154943
+.end

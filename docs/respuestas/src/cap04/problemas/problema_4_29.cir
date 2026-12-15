@@ -1,0 +1,10 @@
+Problema 4.29 - fuente controlada por vo (figura 4.97)
+* E1: v(r) - v(m) = 3 vo, con vo = v(r).
+I1 0 t DC 0.003
+R1 t r 4000
+R2 t m 2000
+E1 r m r 0 3
+R3 r 0 1000
+* respuesta: vo = v(r)
+.op
+.end

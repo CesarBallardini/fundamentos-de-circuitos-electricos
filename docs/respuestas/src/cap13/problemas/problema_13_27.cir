@@ -1,0 +1,12 @@
+Problema 13.27 - potencia en un resistor del secundario (w = 20 rad/s)
+* Los dos puntos arriba; K = 0.5/sqrt(2).
+Vs s 0 DC 0 AC 40
+R8 s p 8
+L1 p 0 1
+L2 q 0 2
+K12 L1 L2 0.3535533905932738
+R50 q 0 50
+R10 s q 10
+* respuesta: P 50 Ω = mag(v(q))^2/100
+.ac lin 1 3.183098861837907 3.183098861837907
+.end

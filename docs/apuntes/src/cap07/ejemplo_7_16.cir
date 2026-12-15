@@ -1,0 +1,18 @@
+Ejemplo 7.16 - inversor que carga 2 uF a traves de un divisor de 10 kohm y 10 kohm (figura 7.59)
+* vi = 2u(t) como PWL que sube en 1 ns; el amplificador operacional es una fuente E de ganancia 1e6.
+V1 i 0 PWL(0 0 1n 2)
+R1 i n 20k
+Rf n x 50k
+E1 x 0 0 n 1e6
+R2 x o 10k
+R3 o 0 10k
+C1 o 0 2u
+.options method=gear
+.tran 10u 0.2 0 50u
+.meas tran x1 find v(o) at=0.005
+.meas tran x2 find v(o) at=0.02
+.meas tran xf find v(o) at=0.2
+.meas tran tau param='(0.02-0.005)/ln((x1-xf)/(x2-xf))'
+* respuesta: τ = tau
+* respuesta: vo(∞) = xf
+.end

@@ -1,0 +1,18 @@
+Problema 5.16 - inversor con realimentacion a la entrada no inversora
+* Figura 5.55: 0.5 V llegan por 5 kohm (corriente ix) a la entrada inversora n, con 10 kohm de n a la salida o;
+* la salida alimenta el divisor 2 kohm-8 kohm cuyo punto medio es la entrada no inversora p. vp = 0.8vo = vn y
+* la LCK en n da vo; iy, la corriente de salida del amplificador, suma las del 10 kohm y del divisor.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+* Vio_<salida> (0 V) mide la corriente que el amplificador entrega a su salida.
+V1 s 0 DC 0.5
+R1 s n 5e3
+R2 n o 1e4
+R3 o p 2e3
+R4 p 0 8e3
+E1 o_y 0 p n 1e6
+Vio_o o_y o 0
+* respuesta: ix = (v(s)-v(n))/5e3
+* respuesta: iy = i(vio_o)
+.op
+.end

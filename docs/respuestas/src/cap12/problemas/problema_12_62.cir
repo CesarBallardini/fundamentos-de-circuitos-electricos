@@ -1,0 +1,28 @@
+Problema 12.62 - fuente en delta de 110 V a 60 Hz y estrella de 16 ohm, 133 uF y 27 mH
+* Fuente en delta con 1 mohm en serie con cada fuente (la misma impedancia interna en las tres; con
+* 1 uohm la corriente que circula dentro de la delta quedaria fijada por el redondeo) y el vertice c
+* como referencia. Iab, de a hacia b dentro de la fuente, es la que entra por el + de Vab: i(vab).
+* VLa, VLb, VLc: fuentes de 0 V al comienzo de cada linea, que miden las corrientes de linea.
+Vab a qab AC 110 0
+Rsab qab b 1m
+Vbc b qbc AC 110 -120
+Rsbc qbc c 1m
+Vca c qca AC 110 120
+Rsca qca a 1m
+Vtierra c 0 0
+VLa a pa 0
+VLb b pb 0
+VLc c pc 0
+RLa pa ma 1
+RLb pb mb 1
+RLc pc mc 1
+LLa ma xa 2m
+LLb mb xb 2m
+LLc mc xc 2m
+RA xa xn 16
+CB xb xn 133u
+LC xc xn 27m
+* respuesta: Iab = i(vab)
+* respuesta: IbB = i(vlb)
+.ac lin 1 60 60
+.end

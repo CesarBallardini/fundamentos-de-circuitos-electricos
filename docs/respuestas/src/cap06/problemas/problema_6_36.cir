@@ -1,0 +1,13 @@
+Problema 6.36 - inductor de 12 mH con i = 30 t exp(-2t) A
+* Fuente de corriente de comportamiento (B); la fuente de 0 V mide la corriente del inductor.
+* Gear: con el metodo trapezoidal, el salto de di/dt en t = 0 deja una oscilacion en v.
+B1 0 x I=30*time*exp(-2*time)
+Vi x a 0
+L1 a 0 12m ic=0
+.options method=gear
+.tran 1m 1 0 1m uic
+.meas tran p1 find par('v(a)*i(vi)') at=1
+.meas tran w1 find par('0.5*12e-3*i(vi)*i(vi)') at=1
+* respuesta: b) p(1 s) = p1
+* respuesta: c) w(1 s) = w1
+.end

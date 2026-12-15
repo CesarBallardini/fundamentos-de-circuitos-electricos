@@ -1,0 +1,13 @@
+Problema 5.21 - inversor con la entrada no inversora a 1 V
+* Figura 5.60: 3 V llegan por 4 kohm a la entrada inversora n, con 10 kohm de realimentacion hasta la salida o;
+* la entrada no inversora p esta a 1 V. vn = 1 V y la LCK en n da (3 - 1)/4k = (1 - vo)/10k.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 s 0 DC 3.0
+R1 s n 4e3
+R2 n o 1e4
+V2 p 0 DC 1.0
+E1 o 0 p n 1e6
+* respuesta: vo = v(o)
+.op
+.end

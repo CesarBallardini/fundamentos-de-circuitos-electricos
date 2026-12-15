@@ -1,0 +1,20 @@
+Problema 12.56 - estrella de 440 V con una delta de j10, 20 y -j5 ohm
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* Sin impedancia de linea, la delta va sobre a, b, c; VmBC mide la corriente del resistor.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC 440 0
+Vb b 0 AC 440 -120
+Vc c 0 AC 440 120
+VmAB a pAB 0
+LAB pAB b 10
+VmBC b pBC 0
+RBC pBC c 20
+VmCA c pCA 0
+CCA pCA a {1/5}
+* respuesta: a) Ia = -i(va)
+* respuesta: a) Ib = -i(vb)
+* respuesta: a) Ic = -i(vc)
+* respuesta: b) P = 20*mag(i(vmbc))^2
+* respuesta: c) S fuente = v(a)*conj(-i(va)) + v(b)*conj(-i(vb)) + v(c)*conj(-i(vc))
+.ac lin 1 0.159154943 0.159154943
+.end

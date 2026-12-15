@@ -1,0 +1,28 @@
+Problema 12.26 - generador en delta de 125 V con estrella de 24 - j15 ohm
+* Fuente en delta con 1 uohm en serie con cada fuente y el vertice c como referencia.
+* Las lineas son fuentes de 0 V (VLa...) hacia los bornes xa, xb, xc de la carga.
+* xa, xb, xc: bornes de la carga (SPICE no distingue A de a); xn: neutro de la carga.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Vab a qab AC 125 0
+Rsab qab b 1u
+Vbc b qbc AC 125 -120
+Rsbc qbc c 1u
+Vca c qca AC 125 120
+Rsca qca a 1u
+Vtierra c 0 0
+VLa a xa 0
+VLb b xb 0
+VLc c xc 0
+RA xa mA 24
+CA mA xn {1/15}
+RB xb mB 24
+CB mB xn {1/15}
+RC xc mC 24
+CC mC xn {1/15}
+* 1 Gohm da al neutro de la carga el camino de cd que ngspice exige; no cambia nada.
+RN xn 0 1G
+* respuesta: IaA = i(vla)
+* respuesta: IbB = i(vlb)
+* respuesta: IcC = i(vlc)
+.ac lin 1 0.159154943 0.159154943
+.end

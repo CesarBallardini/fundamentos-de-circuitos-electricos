@@ -1,0 +1,17 @@
+Problema 10.76 - seguidor con realimentacion por un resistor (figura 10.125)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Cada amplificador operacional ideal es una fuente E de ganancia 1e9 entre sus entradas (+ y -).
+* Vm (0 V) mide Io, de m hacia la salida.
+V1 x 0 AC 2 30
+C1 x m 0.00025
+R1 m p 10k
+C2 p 0 0.0005
+E1 o 0 p o 1e9
+Vm m y 0
+R2 y o 20k
+* respuesta: Vo = v(o)
+* respuesta: Io = i(vm)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

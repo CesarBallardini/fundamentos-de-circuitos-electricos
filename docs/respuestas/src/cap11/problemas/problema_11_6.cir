@@ -1,0 +1,12 @@
+Problema 11.6 - potencia del resistor de 50 ohm (fasores de pico)
+* VX (0 V) mide ix, que baja por la rama de 50 ohm y 40 uF; H1 es la fuente 20ix con + en a.
+I1 0 a AC 6 0
+VX a m 0
+R1 m n 50
+C1 n 0 40u
+H1 a b VX 20
+L1 b p 20m
+R2 p 0 10
+* respuesta: P 50 Ω = 0.5*mag(i(vx))^2*50
+.ac lin 1 159.15494309189535 159.15494309189535
+.end

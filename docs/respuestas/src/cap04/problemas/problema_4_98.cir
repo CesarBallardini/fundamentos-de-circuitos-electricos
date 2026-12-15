@@ -1,0 +1,12 @@
+Problema 4.98 - corriente y potencia del 40 ohm (figura 4.66)
+* l: + de la bateria de 16 V; n = 0; el galvanometro de 14 ohm va de t a b.
+V1 l 0 DC 16
+R1 t l 20
+R2 t 0 30
+R3 l b 60
+R4 b 0 40
+R5 t b 14
+* respuesta: i 40 Ω = abs(v(b))/40
+* respuesta: p 40 Ω = v(b)*v(b)/40
+.op
+.end

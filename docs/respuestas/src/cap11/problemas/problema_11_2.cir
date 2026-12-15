@@ -1,0 +1,10 @@
+Problema 11.2 - potencia promedio de cada elemento (fasores de pico)
+* A w = 1 rad/s: j1 ohm es un inductor de 1 H y -j4 ohm un capacitor de 0.25 F.
+I1 0 b AC 2 0
+R1 b 0 5
+L1 b a 1
+C1 a 0 0.25
+* respuesta: P fuente, entregada = 0.5*real(v(b))*2
+* respuesta: P 5 Ω = 0.5*mag(v(b))^2/5
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

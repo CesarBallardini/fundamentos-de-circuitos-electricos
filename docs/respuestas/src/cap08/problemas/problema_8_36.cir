@@ -1,0 +1,23 @@
+Problema 8.36 - 3u(t) A y 5 ohm en a; 5 H y 1 ohm hasta c; 0.2 F de c a d; 20 V y 2 ohm a tierra
+* La fuente de 3 A es una PWL que sube en 1 ns. v = v(c) - v(d); Vm mide i, de a hacia c.
+I1 0 a PWL(0 0 1n 3)
+R5 a 0 5
+Vm a a2 0
+L1 a2 x 5
+R1 x c 1
+C1 c d 0.2
+V20 e d 20
+R2 e 0 2
+.options method=gear
+.tran 1m 40 0 5m
+.meas tran v0 find par('v(c)-v(d)') at=100n
+.meas tran vinf find par('v(c)-v(d)') at=39.9
+.meas tran iinf find i(Vm) at=39.9
+.meas tran wd_t1 when par('v(c)-v(d)')=35 cross=1 td=1u
+.meas tran wd_t2 when par('v(c)-v(d)')=35 cross=2 td=1u
+.meas tran wd param='3.141592653589793/(wd_t2-wd_t1)'
+* respuesta: v(0+) = v0
+* respuesta: v(∞) = vinf
+* respuesta: i(∞) = iinf
+* respuesta: ωd = wd
+.end

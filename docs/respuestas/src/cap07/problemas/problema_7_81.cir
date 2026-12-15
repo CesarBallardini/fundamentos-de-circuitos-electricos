@@ -1,0 +1,16 @@
+Problema 7.81 - pulso de 10 V (0 a 1 s), 5 ohm hasta el nodo a, 20 ohm y 2 H de a a tierra
+* El pulso es una PWL con flancos de 1 ns; i(Vm) es i, hacia abajo por el inductor.
+V1 s 0 PWL(0 0 1n 10 1 10 1.000000001 0)
+R5 s a 5
+R20 a 0 20
+Vm a a2 0
+L1 a2 0 2
+.options method=gear
+.tran 0.1m 4 0 0.5m
+.meas tran i1 find i(Vm) at=1
+.meas tran x1 find i(Vm) at=1.5
+.meas tran x2 find i(Vm) at=3
+.meas tran tau param='(3-1.5)/ln(x1/x2)'
+* respuesta: i(1) = i1
+* respuesta: τ = tau
+.end

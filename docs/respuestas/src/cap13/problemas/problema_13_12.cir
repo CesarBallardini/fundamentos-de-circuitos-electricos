@@ -1,0 +1,11 @@
+Problema 13.12 - inductancia equivalente con un secundario cerrado
+* A w = 1 rad/s, L = imag(Z) con 1 V aplicado. K = 4/sqrt(6*8). El secundario se refiere a tierra (nodo 0).
+V1 p 0 DC 0 AC 1
+L0 p a 2
+L1 a 0 6
+L2 0 c 8
+L3 c 0 10
+K12 L1 L2 0.5773502691896258
+* respuesta: Leq = imag(-1/i(v1))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

@@ -1,0 +1,23 @@
+Problema 13.16 - Norton entre los bornes de un secundario
+* A w = 1 rad/s: -j2 -> 0.5 F, j4 -> 4 H, j6 -> 6 H; K = 1/sqrt(24). El borne b va a tierra.
+* Copias: a abierto (o) y a en cortocircuito con b (c); 1 nohm en serie con L2c evita el lazo fuente-inductor.
+VSo so 0 DC 0 AC 80
+R8o so po 8
+C1o po qo 0.5
+L1o qo 0 4
+L2o ao 0 6
+K12o L1o L2o 0.2041241452319315
+R2o ao 0 2
+VSc sc 0 DC 0 AC 80
+R8c sc pc 8
+C1c pc qc 0.5
+L1c qc 0 4
+L2c ac a1c 6
+Rxc a1c 0 1e-9
+K12c L1c L2c 0.2041241452319315
+R2c ac 0 2
+Vcc ac 0 DC 0 AC 0
+* respuesta: IN = i(vcc)
+* respuesta: ZN = v(ao)/i(vcc)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

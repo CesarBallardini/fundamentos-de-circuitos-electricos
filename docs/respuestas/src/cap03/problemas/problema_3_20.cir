@@ -1,0 +1,15 @@
+Problema 3.20 - un supernodo con los tres nodos (figura 3.69)
+* Vm (0 V) mide i, la corriente que baja por el resistor de 4 ohm del nodo v3.
+Va v1 v3 DC 12
+Vm v3 z DC 0
+Ra z 0 4
+* H1 = 2 i, con su + en v1
+H1 v1 v2 Vm 2
+Rb v2 v3 2
+Rc v1 0 4
+Rd v2 0 1
+* respuesta: v1 = v(v1)
+* respuesta: v2 = v(v2)
+* respuesta: v3 = v(v3)
+.op
+.end

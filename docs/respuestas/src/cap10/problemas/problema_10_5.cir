@@ -1,0 +1,12 @@
+Problema 10.5 - fuente de tension controlada por corriente (figura 10.54), omega = 4000 rad/s
+* Vm (0 V) mide io; H1 es la fuente 10 io en el nodo b.
+V1 s 0 AC 25 0
+Vm s m 0
+R1 m n 2k
+L1 n 0 0.25
+C1 n b 2u
+H1 b 0 Vm 10
+* respuesta: Io = i(vm)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 4000/(2 pi) Hz
+.ac lin 1 636.6197723675814 636.6197723675814
+.end

@@ -1,0 +1,14 @@
+Problema 10.19 - supernodo y fuente controlada por tension (figura 10.68)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* G1 inyecta 0.2 vo = 0.2 v(l) en el nodo r.
+V1 l m AC 12 0
+L1 l r 2
+R1 m r 4
+R2 l 0 2
+C1 m 0 0.25
+G1 0 r l 0 0.2
+* respuesta: Vo = v(l)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

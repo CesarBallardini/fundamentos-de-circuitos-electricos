@@ -1,0 +1,16 @@
+Problema 9.93 - 115 V, Zs = 1 + j0.5, dos conductores de 0.4 + j0.3 y carga 23.2 + j18.9 ohm
+* Se simula a omega = 1 rad/s: jX ohm es un inductor de X H. Vm mide IL a la entrada de la carga.
+Vs s 0 DC 0 AC 115
+R1 s a 1
+L1 a b 0.5
+R2 b c 0.4
+L2 c d 0.3
+Vm d e 0
+R3 e f 23.2
+L3 f g 18.9
+R4 g h 0.4
+L4 h 0 0.3
+* respuesta: IL = i(vm)
+* omega = 1 rad/s: f = omega/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

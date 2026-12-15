@@ -1,0 +1,28 @@
+Problema 17.48 - tension de 100 uF en paralelo con 2 kohm: cd y armonicas de 10 y 20 rad/s
+* Una copia del circuito por componente de la corriente, cada una con su fuente AC (amplitud de
+* pico y fase, referida al coseno); la fuente de corriente entra al nodo t.
+* copia 0: la cd, 0.02 A (en f = 0 los capacitores quedan abiertos)
+I0 0 t0 AC 0.02 0
+R1_0 t0 0 2k
+C1_0 t0 0 100u
+* copia 1: armonica 1, 0.016 A con fase 45 grados (coseno)
+I1 0 t1 AC 0.016 45
+R1_1 t1 0 2k
+C1_1 t1 0 100u
+* copia 2: armonica 2, 0.012 A con fase -60 grados (coseno)
+I2 0 t2 AC 0.012 -60
+R1_2 t2 0 2k
+C1_2 t2 0 100u
+* barrido lineal desde 0 con paso f0: pasa justo por cada armonica (y una mas, de margen)
+.ac lin 4 0 4.77464829275686
+.meas ac re0 find vr(t0) at=0
+.meas ac re1 find vr(t1) at=1.59154943091895
+.meas ac im1 find vi(t1) at=1.59154943091895
+.meas ac re2 find vr(t2) at=3.18309886183791
+.meas ac im2 find vi(t2) at=3.18309886183791
+* respuesta: V0 = re0
+* respuesta: Re V1 = re1
+* respuesta: Im V1 = im1
+* respuesta: Re V2 = re2
+* respuesta: Im V2 = im2
+.end

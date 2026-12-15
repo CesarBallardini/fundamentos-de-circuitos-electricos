@@ -1,0 +1,22 @@
+Ejemplo 8.1 - 12 V, 4 ohm y 0.25 H; 2 ohm con un interruptor que se abre, en paralelo con 0.1 F
+* El interruptor se abre en 1 ns. Vm mide i, por el inductor; v = v(n).
+V1 s 0 12
+R4 s x 4
+Vm x x2 0
+L1 x2 n 0.25
+R2 n k 2
+Sw k 0 ctl 0 llave
+Vctl ctl 0 PWL(0 1 1n 0)
+C1 n 0 0.1
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 1m 15 0 2m
+.meas tran i0 find i(Vm) at=100n
+.meas tran v0 find v(n) at=100n
+.meas tran iinf find i(Vm) at=14.9
+.meas tran vinf find v(n) at=14.9
+* respuesta: i(0+) = i0
+* respuesta: v(0+) = v0
+* respuesta: i(∞) = iinf
+* respuesta: v(∞) = vinf
+.end

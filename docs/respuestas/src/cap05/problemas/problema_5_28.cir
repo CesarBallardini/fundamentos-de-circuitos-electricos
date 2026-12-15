@@ -1,0 +1,13 @@
+Problema 5.28 - corriente de carga de un no inversor
+* Figura 5.66: no inversor con 0.4 V en la entrada no inversora p, 10 kohm de la entrada inversora n a tierra y
+* 50 kohm de n a la salida o; io es la corriente de la carga de 20 kohm. vo = 0.4(1 + 50/10) e io = vo/20k.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 p 0 DC 0.4
+R1 n 0 1e4
+R2 n o 5e4
+R3 o 0 2e4
+E1 o 0 p n 1e6
+* respuesta: io = v(o)/2e4
+.op
+.end

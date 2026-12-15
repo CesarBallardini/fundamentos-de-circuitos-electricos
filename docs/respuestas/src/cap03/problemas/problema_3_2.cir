@@ -1,0 +1,11 @@
+Problema 3.2 - dos nodos con fuentes de corriente (figura 3.51)
+Ra v1 0 10
+Rb v1 0 5
+Rc v1 v2 2
+Ia v1 v2 DC 6
+Rd v2 0 4
+Ib 0 v2 DC 3
+* respuesta: v1 = v(v1)
+* respuesta: v2 = v(v2)
+.op
+.end

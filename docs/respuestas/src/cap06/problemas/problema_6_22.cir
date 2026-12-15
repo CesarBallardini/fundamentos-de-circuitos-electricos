@@ -1,0 +1,17 @@
+Problema 6.22 - red de la figura 6.56 (los lados oblicuos son cables)
+* Una rampa de 1 V/us entre el terminal y la referencia: la corriente que entra, en amperes, es Ceq
+* en microfarads (i = Ceq dv/dt).
+V1 t1 0 PWL(0 0 1u 1)
+Ca t1 0 40u
+Cb t1 l 10u
+Cc t1 l 35u
+Cd t1 l 15u
+Ce l r 20u
+Cf r 0 10u
+Cg r 0 5u
+Ch r 0 15u
+.tran 10n 1u uic
+.meas tran i1 find par('-i(v1)') at=0.5u
+.meas tran c1 param='i1*1e-6'
+* respuesta: Ceq = c1
+.end

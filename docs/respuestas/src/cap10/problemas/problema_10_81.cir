@@ -1,0 +1,15 @@
+Problema 10.81 - analisis nodal de un circuito con dos fuentes (figura 10.130)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+V1 t m AC 24 0
+I1 0 m AC 4 0
+R1 m q 10
+C1 t r 0.5
+R2 r q 30
+L1 q 0 4
+R3 r s 25
+R4 s 0 40
+* respuesta: Vo = v(s)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

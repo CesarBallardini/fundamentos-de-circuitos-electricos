@@ -1,0 +1,15 @@
+Problema 10.51 - el circuito del problema 10.42 por transformacion de fuentes (figura 10.86)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Vm (0 V) es el cable que lleva Io del nodo a al nodo b.
+V1 s 0 AC 20 0
+L1 s a 10
+R1 a 0 50
+Vm a b 0
+C1 b 0 0.025
+R2 b c 60
+V2 c 0 AC 30 45
+* respuesta: Io = i(vm)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

@@ -1,0 +1,15 @@
+Problema 8.34 - 20u(-t) V en a; 5 ohm de a a tierra; 1/16 F de a a b; 1/4 H de b a tierra
+* La fuente es una PWL que baja a 0 en 1 ns (despues es un corto). Vm mide i, hacia abajo.
+* Sin resistencia en el lazo LC, la pulsacion es w0; se mide entre dos cruces de i por cero.
+V1 a 0 PWL(0 20 1n 0)
+R5 a 0 5
+C1 a b 0.0625
+Vm b b2 0
+L1 b2 0 0.25
+.options method=gear
+.tran 0.1m 3 0 0.1m
+.meas tran w0_t1 when i(Vm)=0 cross=2 td=1u
+.meas tran w0_t2 when i(Vm)=0 cross=3 td=1u
+.meas tran w0 param='3.141592653589793/(w0_t2-w0_t1)'
+* respuesta: ω0 = w0
+.end

@@ -1,0 +1,29 @@
+Problema 5.17 - inversor con tres realimentaciones posibles
+* Figura 5.56: inversor con 5 kohm de entrada; un conmutador elige la realimentacion: a) 12 kohm, b) 80 kohm, c)
+* 2 Mohm; 10 kohm de carga. vo/vi = -Rf/5k: la carga no influye. Se toma vi = 1 V.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+* Varias copias del circuito, cada una con el sufijo de nodo _<copia>: a, b, c.
+* Copia a
+V1 s_a 0 DC 1.0
+R1 s_a n_a 5e3
+R2 n_a o_a 12e3
+R3 o_a 0 1e4
+E1 o_a 0 0 n_a 1e6
+* Copia b
+V2 s_b 0 DC 1.0
+R4 s_b n_b 5e3
+R5 n_b o_b 80e3
+R6 o_b 0 1e4
+E2 o_b 0 0 n_b 1e6
+* Copia c
+V3 s_c 0 DC 1.0
+R7 s_c n_c 5e3
+R8 n_c o_c 2e6
+R9 o_c 0 1e4
+E3 o_c 0 0 n_c 1e6
+* respuesta: a) vo/vi = v(o_a)/v(s_a)
+* respuesta: b) vo/vi = v(o_b)/v(s_b)
+* respuesta: c) vo/vi = v(o_c)/v(s_c)
+.op
+.end

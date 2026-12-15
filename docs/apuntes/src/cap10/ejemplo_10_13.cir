@@ -1,0 +1,14 @@
+Ejemplo 10.13 - analisis de ca con una fuente dependiente (figura 10.35), omega = 1000 rad/s
+* 8 sen(1000t + 50) V = 8 cos(1000t - 40) V. Vm (0 V) mide io, que baja por el capacitor; F1 inyecta 0.5 io en o.
+V1 s 0 AC 8 -40
+R1 s a 4k
+Vm a y 0
+C1 y 0 2u
+L1 a o 50m
+F1 0 o Vm 0.5
+R2 o 0 2k
+* respuesta: Vo = v(o)
+* respuesta: Io = i(vm)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 1000/(2 pi) Hz
+.ac lin 1 159.15494309189535 159.15494309189535
+.end

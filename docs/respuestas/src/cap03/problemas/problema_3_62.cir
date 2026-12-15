@@ -1,0 +1,16 @@
+Problema 3.62 - un superlazo con los tres lazos (figura 3.106)
+* Vm (0 V) mide i1, que sale por el + de la fuente de 100 V; nodos de arriba t1, t2, t3.
+Va a 0 DC 100
+Vm a y DC 0
+Ra y t1 4k
+Ia 0 t1 DC 4m
+Rb t1 t2 8k
+* F1 = 2 i1 hacia abajo
+F1 t2 0 Vm 2
+Rc t2 t3 2k
+Vb t3 0 DC 40
+* respuesta: i1 = i(vm)
+* respuesta: i2 = (v(t1)-v(t2))/8e3
+* respuesta: i3 = (v(t2)-v(t3))/2e3
+.op
+.end

@@ -198,10 +198,50 @@ El error típico es calcular $\tau$ con una resistencia que no es la que ve el c
 
 ![Figura 7.5: a la izquierda un resistor de 5 Ω y en el centro el capacitor de 0.1 F, con vC con el más arriba; a la derecha, un resistor de 8 Ω en la línea superior seguido del de 12 Ω hacia abajo, con ix hacia abajo y vx con el más arriba.](img/cap07/fig-7-05.png)
 
+??? example "Código del ejemplo 7.1"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_1.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_7_1.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_1.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_1.m"
+        ```
+
 - Ejemplo 7.2 (pp. 258–259): antes de abrir el interruptor, el capacitor abierto queda sobre el divisor 3 Ω–9 Ω de la fuente de 20 V, con $v(0) = 15\,\text{V}$; después ve 1 Ω + 9 Ω = 10 Ω, $\tau = 10 \cdot 0.02 = 0.2\,\text{s}$, $v = 15e^{-5t}$ V, y la energía inicial es $\tfrac{1}{2}(0.02)(15^2) = 2.25\,\text{J}$.
   La fuente de 20 V sólo sirvió para cargar el capacitor: después de la maniobra el circuito es sin fuente.
 
 ![Figura 7.8: fuente de 20 V con el más arriba, resistor de 3 Ω e interruptor que se abre en t = 0 hacia un nodo con 9 Ω a tierra; desde ese nodo, un resistor de 1 Ω lleva al capacitor de 20 mF, con la tensión v con el más arriba.](img/cap07/fig-7-08.png)
+
+??? example "Código del ejemplo 7.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_7_2.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_2.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_2.m"
+        ```
 
 ### Ejemplo: el resistor de descarga de una unidad de capacitor
 
@@ -409,6 +449,26 @@ Sin la fuente dependiente (reemplazada por un cortocircuito), el inductor vería
 La fuente dependiente devuelve energía al circuito y estira la descarga a 1.5 s, cuatro veces más.
 Con una ganancia mayor, $R_{\text{Th}}$ podría hacerse negativa y la «respuesta natural» crecería en lugar de decaer: los circuitos con fuentes dependientes (es decir, con elementos activos) pueden ser inestables, cosa que con resistores, capacitores e inductores solos no ocurre.
 
+??? example "Código del ejemplo 7.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_7_3.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_3.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_3.m"
+        ```
+
 ### Ejemplos del libro, resueltos en una línea
 
 - Ejemplo 7.4 (p. 263): con el interruptor cerrado, el inductor en cortocircuito anula el resistor de 16 Ω; la fuente de 40 V entrega $40/(2 + 4 \parallel 12) = 8\,\text{A}$ y el divisor de corriente deja $i(0) = 8 \cdot 12/16 = 6\,\text{A}$ en el inductor.
@@ -416,11 +476,51 @@ Con una ganancia mayor, $R_{\text{Th}}$ podría hacerse negativa y la «respuest
 
 ![Figura 7.16: fuente de 40 V con el más arriba, resistor de 2 Ω e interruptor que se abre en t = 0 hacia un nodo con 12 Ω a tierra; desde ese nodo, un resistor de 4 Ω lleva a un nodo con 16 Ω a tierra y con el inductor de 2 H, con i(t) hacia abajo.](img/cap07/fig-7-16.png)
 
+??? example "Código del ejemplo 7.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_7_4.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_4.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_4.m"
+        ```
+
 - Ejemplo 7.5 (pp. 264–265): con el interruptor abierto, $i(0) = 10/(2 + 3) = 2\,\text{A}$, $v_o = 6\,\text{V}$ e $i_o = 0$; al cerrarlo la fuente con su resistor de 2 Ω queda en cortocircuito y el inductor de 2 H ve $3 \parallel 6 = 2\,\Omega$, con $\tau = 1\,\text{s}$ e $i = 2e^{-t}$ A.
   Entonces $v_o = 4e^{-t}$ V e $i_o = -\tfrac{2}{3}e^{-t}$ A: **la corriente del inductor no cambia al cerrar, pero $v_o$ salta de 6 V a 4 V e $i_o$, de 0 a $-2/3$ A**.
   Las variables que no son de estado pueden saltar, y su valor en $0^+$ hay que calcularlo, no copiarlo del instante $0^-$.
 
 ![Figura 7.19: fuente de 10 V con el más arriba y resistor de 2 Ω hacia un nodo del que baja un interruptor que se cierra en t = 0; desde ese nodo, un resistor de 3 Ω con vo (más a la izquierda) lleva al resistor de 6 Ω, con io hacia abajo, y al inductor de 2 H, con i hacia abajo.](img/cap07/fig-7-19.png)
+
+??? example "Código del ejemplo 7.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_7_5.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_5.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_5.m"
+        ```
 
 !!! warning "Abrir un circuito inductivo"
     En el problema de práctica 7.5 se abre la única salida de una fuente de corriente ideal, y el libro avisa que la fuente necesitaría una tensión infinita.
@@ -605,12 +705,70 @@ Otra posibilidad es multiplicar cada tramo por una **función compuerta** $u(t -
 
 ![Figura 7.31: forma de onda v(t) que vale cero, sube a 10 en t = 2, se mantiene en 10 hasta t = 5 y vuelve a cero; el eje de tiempo marca de 0 a 5.](img/cap07/fig-7-31.png)
 
+??? example "Código del ejemplo 7.6"
+
+    === "Python"
+
+        ```python title="ejemplo_7_6.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_6.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_6.m"
+        ```
+
 - Ejemplo 7.7 (pp. 270–272): el diente de sierra que sube con pendiente 5 de 0 a 10 entre 0 y 2 s y cae a cero es $5r(t) - 5r(t - 2) - 10u(t - 2)$: la segunda rampa anula la pendiente y el escalón deshace el salto.
 
 ![Figura 7.35: diente de sierra v(t) que crece en línea recta desde cero en t = 0 hasta 10 en t = 2 y cae verticalmente a cero en t = 2.](img/cap07/fig-7-35.png)
   Con la compuerta se llega a lo mismo: $5t[u(t) - u(t - 2)]$.
+
+??? example "Código del ejemplo 7.7"
+
+    === "Python"
+
+        ```python title="ejemplo_7_7.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_7.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_7.m"
+        ```
+
 - Ejemplo 7.8 (p. 272): la señal que vale 3, luego $-2$ entre 0 y 1, y luego $2t - 4$, es $g(t) = 3 - 5u(t) + 2r(t - 1)$: un salto de $-5$ en $t = 0$ y un cambio de pendiente de 0 a 2 en $t = 1$, donde $2t - 4$ vale $-2$ y empalma sin salto.
+
+??? example "Código del ejemplo 7.8"
+
+    === "Python"
+
+        ```python title="ejemplo_7_8.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_8.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_8.m"
+        ```
+
 - Ejemplo 7.9 (p. 273): por filtrado, $\int_0^{10}(t^2 + 4t - 2)\,\delta(t - 2)\,dt = 4 + 8 - 2 = 10$, y $\int_{-\infty}^{\infty}[\delta(t - 1)e^{-t}\cos t + \delta(t + 1)e^{-t}\,\text{sen}\,t]\,dt = e^{-1}\cos 1 - e\,\text{sen}\,1 = 0.1988 - 2.2874 = -2.0886$ (el libro trunca la última cifra y escribe 2.2873 y $-2.0885$).
+
+??? example "Código del ejemplo 7.9"
+
+    === "Python"
+
+        ```python title="ejemplo_7_9.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_9.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_9.m"
+        ```
 
 ### Qué significa un impulso en un circuito
 
@@ -794,6 +952,26 @@ En el ejemplo 7.10 del libro (p. 277), el capacitor de 0.5 mF arranca con $v(0) 
 
 ![Figura 7.43: fuente de 24 V con el más arriba y resistor de 3 kΩ hacia un nodo con 5 kΩ a tierra, que es la posición A de un interruptor; en t = 0 el interruptor pasa a la posición B, que lleva por 4 kΩ a una fuente de 30 V con el más arriba; el capacitor de 0.5 mF, con v con el más arriba, cuelga del contacto móvil.](img/cap07/fig-7-43.png)
 
+??? example "Código del ejemplo 7.10"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_10.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_7_10.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_10.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_10.m"
+        ```
+
 ### Ejemplo 7.11 del libro: dos fuentes y una corriente que salta
 
 En el ejemplo 7.11 (pp. 278–279), una fuente $30u(t)$ V con un resistor de 10 Ω (corriente $i$) alimenta un capacitor de 1/4 F con un resistor de 20 Ω en paralelo; hasta $t = 0$, un interruptor conecta además una fuente de 10 V directamente sobre el capacitor, y en $t = 0$ se abre.
@@ -839,6 +1017,26 @@ Un análisis `.tran` en ngspice con el interruptor modelado como una llave contr
 *Verificación por energía.*
 Durante el transitorio, la fuente de 30 V entrega, por encima de su régimen permanente de 30 W, $\int_0^\infty 30\,e^{-0.6t}\,dt = 50\,\text{J}$.
 De ellos, $\tfrac{1}{2}(0.25)(20^2 - 10^2) = 37.5\,\text{J}$ quedan en el capacitor y 12.5 J se disipan de más en los resistores (41.67 J más en el de 10 Ω y 29.17 J menos en el de 20 Ω, que arranca con menos tensión que en régimen).
+
+??? example "Código del ejemplo 7.11"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_11.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_7_11.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_11.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_11.m"
+        ```
 
 ### Ejemplo: la precarga del enlace de cd de un convertidor
 
@@ -968,6 +1166,26 @@ La comprobación natural es la LTK: $5i + L\,di/dt = 10 + 15e^{-15t} - 15e^{-15t
 
 ![Figura 7.51: fuente de 10 V con el más arriba y resistores de 2 Ω y 3 Ω en serie en la línea superior, el de 3 Ω puenteado por un interruptor que se abre en t = 0; el inductor de 1/3 H, con i hacia abajo, cierra el lazo.](img/cap07/fig-7-51.png)
 
+??? example "Código del ejemplo 7.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_7_12.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_12.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_12.m"
+        ```
+
 ### Ejemplo 7.13 del libro: dos maniobras sucesivas
 
 En el ejemplo 7.13 (pp. 283–284), en $t = 0$ se cierra $S_1$, que conecta una fuente de 40 V con un resistor de 4 Ω al nodo $P$; del nodo $P$ salen un resistor de 6 Ω y un inductor de 5 H en serie, con corriente $i$.
@@ -1028,6 +1246,26 @@ La constante de tiempo también cambia, porque el inductor ve otra resistencia.
 *Verificación.*
 Integrando numéricamente la ecuación diferencial de cada intervalo se obtiene 3.9267 A en 2 s, 3.9987 A en 4 s y 3.0206 A en 5 s.
 Una simulación `.tran` en ngspice con dos llaves controladas da los mismos valores, y 2.731 A en $t = 8\,\text{s}$, ya cerca del valor final.
+
+??? example "Código del ejemplo 7.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_7_13.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_13.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_13.m"
+        ```
 
 ### Ejemplo: el tiempo de actuación de una bobina de disparo
 
@@ -1104,15 +1342,75 @@ Dos observaciones evitan la mayoría de los errores:
 
 ![Figura 7.55: a) el capacitor C, con v (más a la izquierda), va del nodo 1, con R1 a tierra, a la entrada inversora (nodo 2); Rf va de esa entrada a la salida vo y la entrada no inversora (nodo 3) está a tierra; b) el mismo circuito con 20 kΩ, 80 kΩ y 3 V en el capacitor, para calcular vo(0+); c) el capacitor reemplazado por una fuente de corriente de 1 A.](img/cap07/fig-7-55.png)
 
+??? example "Código del ejemplo 7.14"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_14.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_7_14.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_14.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_14.m"
+        ```
+
 - Ejemplo 7.15 (pp. 286–287; capacitor en la retroalimentación): un amplificador no inversor recibe 2 V de un divisor 10 kΩ–20 kΩ al cerrar el interruptor, con 20 kΩ a tierra y el paralelo de 50 kΩ y 1 µF como retroalimentación.
   El capacitor ve sólo los 50 kΩ ($\tau = 0.05\,\text{s}$); en $0^+$ está descargado y el circuito es un seguidor ($v_o = 2\,\text{V}$), y en régimen es un no inversor de ganancia $1 + 50/20 = 3.5$ ($v_o = 7\,\text{V}$): $v_o = 7 - 5e^{-20t}$ V.
 
 ![Figura 7.57: fuente de 3 V con el más arriba, resistor de 10 kΩ e interruptor que se cierra en t = 0 hacia el nodo v1, con 20 kΩ a tierra, que va a la entrada no inversora; la entrada inversora tiene 20 kΩ a tierra y, hacia la salida vo, el paralelo de 50 kΩ y el capacitor de 1 µF, con v con el más a la izquierda.](img/cap07/fig-7-57.png)
 
+??? example "Código del ejemplo 7.15"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_15.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_7_15.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_15.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_15.m"
+        ```
+
 - Ejemplo 7.16 (p. 288; capacitor en la salida): un inversor de ganancia $-50/20$ con $v_i = 2u(t)$ alimenta un divisor de 10 kΩ y 10 kΩ, con el capacitor de 2 µF sobre el de abajo.
   Visto desde el capacitor, $V_{\text{Th}} = -\tfrac{1}{2} \cdot 2.5 \cdot 2 = -2.5\,\text{V}$ y $R_{\text{Th}} = 10 \parallel 10 = 5\,\text{k}\Omega$ (la salida ideal es un cortocircuito para la Thevenin), $\tau = 0.01\,\text{s}$ y $v_o = 2.5(e^{-100t} - 1)u(t)$ V.
 
 ![Figura 7.59: fuente vi con el más arriba y R1 hacia la entrada inversora, Rf de esa entrada a la salida y la entrada no inversora a tierra; desde la salida, R2 lleva al nodo de vo (más arriba), con R3 y el capacitor C en paralelo hacia tierra.](img/cap07/fig-7-59.png)
+
+??? example "Código del ejemplo 7.16"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_16.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_7_16.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_16.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_16.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_16.m"
+        ```
 
 !!! note "Para la red"
     Los relés de protección digitales filtran cada entrada analógica con un filtro *RC* (a menudo activo) antes de muestrearla, para eliminar las frecuencias altas.
@@ -1139,6 +1437,26 @@ En ngspice pasa lo mismo con el orden de los nodos en la línea del elemento.
 En el ejemplo 7.17 del libro (pp. 289–290), la fuente de 6 A con 2 Ω en paralelo alimenta, al cerrar el interruptor, la serie de 4 Ω y 3 H: $i(\infty) = 6 \cdot 2/6 = 2\,\text{A}$, $R_{\text{Th}} = 6\,\Omega$, $\tau = 0.5\,\text{s}$ e $i = 2(1 - e^{-2t})$ A, que es la curva que muestra la simulación.
 
 ![Figura 7.63: fuente de corriente de 6 A hacia arriba en paralelo con 2 Ω; un interruptor que se cierra en t = 0 las conecta con la serie de un resistor de 4 Ω y el inductor de 3 H, con i(t) hacia abajo.](img/cap07/fig-7-63.png)
+
+??? example "Código del ejemplo 7.17"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_17.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_7_17.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_17.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_17.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_17.m"
+        ```
 
 ### Ejemplo 7.18 del libro en ngspice
 
@@ -1178,6 +1496,26 @@ Vc2 c2 0 PWL(0 1 1u 0)
 La simulación da $v = -8.000$, $-0.918$, 3.378, 7.564 y 9.670 V en 0, 0.5, 1, 2 y 4 s, los mismos valores de $10 - 18e^{-t}$.
 Todas las simulaciones de los ejemplos de estos apuntes se hicieron así.
 
+??? example "Código del ejemplo 7.18"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_18.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_7_18.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_18.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_18.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_18.m"
+        ```
+
 *Libro: sección 7.8, figuras 7.63–7.72, ejemplos 7.17 y 7.18, pp. 289–293.*
 
 ## 7.9 Aplicaciones
@@ -1201,6 +1539,26 @@ Moviendo $R_2$ se cambia $\tau = (R_1 + R_2)C$ y, con ella, el ritmo.
 ![Figura 7.73: batería de 110 V con el más arriba, resistor R1, interruptor S y resistor variable R2 en serie, que cargan el capacitor C de 0.1 µF; en paralelo con el capacitor, la lámpara de neón de 70 V.](img/cap07/fig-7-73.png)
 
 En el ejemplo 7.19 del libro (p. 294), con $R_1 = 1.5\,\text{M}\Omega$ y $0 \le R_2 \le 2.5\,\text{M}\Omega$, la constante de tiempo va de 0.15 s a 0.4 s; con la mayor, la lámpara enciende por primera vez cuando $110(1 - e^{-t_0/0.4}) = 70$, es decir en $t_0 = 0.4\ln(110/40) = 0.405\,\text{s}$.
+
+??? example "Código del ejemplo 7.19"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_19.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_7_19.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_19.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_19.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_19.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 7.19, p. 294, dice que la condición $v(t_0) < v(\infty)$ «no se satisface» en este ejemplo; debe decir que sí se satisface, porque $v(t_0) = 70\,\text{V}$ es menor que $v(\infty) = 110\,\text{V}$, y si no se cumpliera la tensión no llegaría nunca al umbral y la lámpara no encendería ni una vez.
@@ -1233,6 +1591,26 @@ El circuito convierte una fuente que entrega poca corriente durante mucho tiempo
 En el ejemplo 7.20 del libro (p. 296), con 6 kΩ, 2000 µF, 240 V y una lámpara de 12 Ω: la corriente de carga máxima es $240/6000 = 40\,\text{mA}$, la carga dura $5 \cdot 6000 \cdot 0.002 = 60\,\text{s}$, la corriente de descarga máxima es $240/12 = 20\,\text{A}$, la energía es $\tfrac{1}{2}(0.002)(240^2) = 57.6\,\text{J}$ y la descarga dura $5 \cdot 12 \cdot 0.002 = 0.12\,\text{s}$, con una potencia media de $57.6/0.12 = 480\,\text{W}$.
 Esa potencia media es una medida gruesa: al principio de la descarga la lámpara recibe $240^2/12 = 4.8\,\text{kW}$, diez veces más.
 
+??? example "Código del ejemplo 7.20"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_20.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_7_20.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_20.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_20.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_20.m"
+        ```
+
 ### 7.9.3 Circuitos relevadores
 
 Un **relevador** (relé) es un interruptor accionado por un electroimán (figura 7.77): al cerrar el circuito de la bobina, la corriente crece como en un *RL* y, cuando el campo alcanza la fuerza necesaria, el contacto móvil del otro circuito se cierra.
@@ -1242,6 +1620,26 @@ El intervalo entre ambos cierres es el **tiempo de retardo del relevador**.
 
 En el ejemplo 7.21 del libro (pp. 297–298), una bobina de 150 Ω y 30 mH alimentada con 12 V tiende a $12/150 = 80\,\text{mA}$ con $\tau = 0.2\,\text{ms}$, y el relevador actúa al llegar a 50 mA: $t_d = 0.2\ln(80/30) = 0.196\,\text{ms}$.
 La bobina de disparo de la sección 7.6 es el mismo problema, con valores de potencia.
+
+??? example "Código del ejemplo 7.21"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_21.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_7_21.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_21.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_21.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_21.m"
+        ```
 
 ### 7.9.4 Circuito de encendido de un automóvil
 
@@ -1260,6 +1658,26 @@ y al abrirlo de golpe la corriente cae a cero en un tiempo muy corto, la tensió
 En el ejemplo 7.22 del libro (p. 299), una bobina de 4 Ω y 6 mH con 12 V llega a $I = 3\,\text{A}$ y guarda $\tfrac{1}{2}(0.006)(3^2) = 27\,\text{mJ}$; si el interruptor tarda 1 µs en abrir, la tensión es del orden de $L\,\Delta I/\Delta t = 0.006 \cdot 3/10^{-6} = 18\,\text{kV}$.
 Es el cálculo del contactor del capítulo 6, aprovechado a propósito.
 En la red, el mismo mecanismo aparece cuando un interruptor corta antes de su paso por cero la pequeña corriente de magnetización de un transformador en vacío o de un reactor (el llamado **corte de corriente**), y la sobretensión resultante se controla con descargadores.
+
+??? example "Código del ejemplo 7.22"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_22.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_7_22.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_22.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_22.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_22.m"
+        ```
 
 ### Ejemplo: la componente de cd de una corriente de cortocircuito
 

@@ -1,0 +1,14 @@
+Problema 9.55 - la impedancia Z que da Vo = 4 V
+* Teorema de sustitucion: Z se reemplaza por una fuente de corriente igual a la que la recorre,
+* IZ = Vo/j8 = 0.5 a -90 grados, de b hacia c; entonces Z = (v(b) - v(c))/IZ, con IZ medida por Vm.
+* Se simula a omega = 1 rad/s: -j4 ohm es un capacitor de 0.25 F y j8 ohm un inductor de 8 H.
+Vs a 0 DC 0 AC 20 -90
+R1 a b 12
+C1 b 0 0.25
+Iz b m DC 0 AC 0.5 -90
+Vm m c 0
+L1 c 0 8
+* respuesta: Z = (v(b)-v(c))/i(vm)
+* omega = 1 rad/s: f = omega/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

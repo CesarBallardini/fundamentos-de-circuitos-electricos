@@ -1,0 +1,15 @@
+Ejemplo 17.13 - corriente de la bobina con una senoide que se conecta en t = 0 (figura 17.38)
+* vs = 12 sen(200 pi t) desde t = 0; la corriente de la bobina pasa por Vm (de b a tierra). Diez periodos de 10 ms
+* con paso de 1 us; en el ultimo, el promedio de la corriente es la exponencial del transitorio, no una cd real.
+V1 s 0 SIN(0 12 100 0 0 0)
+R1 s a 1
+R2 a 0 1
+L1 a b 1
+Vm b 0 0
+Vmarca marca 0 PWL(0 0 0.09 0 0.1 1)
+Rmarca marca 0 1
+.options reltol=1e-6 abstol=1e-12 vntol=1e-9
+.tran 1u 0.1 0 1u
+.meas tran icd avg i(Vm) from=0.09 to=0.1
+* respuesta: cd del último período = icd
+.end

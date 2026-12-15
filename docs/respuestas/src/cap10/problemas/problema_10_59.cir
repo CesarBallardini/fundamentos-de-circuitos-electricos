@@ -1,0 +1,14 @@
+Problema 10.59 - impedancia de salida con una fuente controlada (figura 10.108)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* G1 inyecta 0.2 Vo = 0.2 (v(m) - v(b)) en el nodo m. La fuente de prueba de 1 A entra por la salida s:
+* v(s) en volts es Zsal en ohms.
+Ip 0 s AC 1
+G1 0 m m b 0.2
+L1 m 0 40
+C1 m b 0.5
+R1 b s 10
+* respuesta: Zsal = v(s)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

@@ -1,0 +1,22 @@
+Problema 19.77 - parametros h de un puente a 1 rad/s
+* Nodos: 1 vertice superior; 0 inferior; 2 y 3 vertices izquierdo y derecho (puerto 2, + en 2).
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros h, ensayo 1): puerto 1 1 A, puerto 2 en corto.
+C1a n1a n2a 1
+R1a n1a n3a 1
+R2a n2a 0 2
+L1a n3a 0 1
+Ip1a 0 n1a AC 1
+Vp2a n2a n3a AC 0
+* Copia b (parametros h, ensayo 2): puerto 1 abierto, puerto 2 1 V.
+C1b n1b n2b 1
+R1b n1b n3b 1
+R2b n2b 0 2
+L1b n3b 0 1
+Vp2b n2b n3b AC 1
+* respuesta: h11 = v(n1a)
+* respuesta: h12 = v(n1b)
+* respuesta: h21 = (-i(vp2a))
+* respuesta: h22 = (-i(vp2b))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

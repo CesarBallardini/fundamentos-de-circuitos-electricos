@@ -1,0 +1,17 @@
+Problema 5.7 - inversor con el modelo de ganancia finita
+* Figura 5.46: inversor alimentado con 1 mV por 10 kohm hasta la entrada inversora n, con 100 kohm de n a la
+* salida o y la no inversora a tierra. Modelo con A = 10^5, Ri = 100 kohm y Ro = 100 ohm. La figura marca vd con
+* el + en la entrada inversora, asi que vd = vn; con la definicion del capitulo, vd = v2 - v1 tiene el signo
+* opuesto.
+* Modelo de ganancia finita: Ri entre las entradas y la fuente E = A*(v+ - v-) detras de Ro.
+V1 s 0 DC 1e-3
+R1 s n 1e4
+R2 n o 1e5
+Ri1 0 n 1e5
+E1 o_x 0 0 n 1e5
+Ro1 o_x o 100.0
+* respuesta: vd = v(n)
+* respuesta: vd = v2 − v1 = -v(n)
+* respuesta: vo = v(o)
+.op
+.end

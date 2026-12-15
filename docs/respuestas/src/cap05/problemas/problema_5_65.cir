@@ -1,0 +1,19 @@
+Problema 5.65 - seguidor, inversor y no inversor
+* Figura 5.92: 6 mV llegan por 50 kohm a un seguidor (por 50 kohm no circula corriente); sigue un inversor (10
+* kohm, 30 kohm) y, por 20 kohm que tampoco llevan corriente, un no inversor con 40 kohm a tierra y 8 kohm de
+* realimentacion. Ganancia total: 1*(-3)*1.2.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 s 0 DC 6e-3
+R1 s p1 5e4
+E1 o1 0 p1 o1 1e6
+R2 o1 n2 1e4
+R3 n2 o2 3e4
+E2 o2 0 0 n2 1e6
+R4 o2 p3 2e4
+R5 n3 0 4e4
+R6 n3 o 8e3
+E3 o 0 p3 n3 1e6
+* respuesta: vo = v(o)
+.op
+.end

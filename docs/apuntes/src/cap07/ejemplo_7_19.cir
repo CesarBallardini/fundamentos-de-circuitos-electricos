@@ -1,0 +1,11 @@
+Ejemplo 7.19 - 110 V cargan 0.1 uF por 1.5 Mohm + 2.5 Mohm; la lampara enciende a 70 V (figura 7.73)
+* Capacitor descargado (uic); la lampara no conduce antes de los 70 V y no se modela.
+V1 s 0 110
+R1 s a 1.5meg
+R2 a c 2.5meg
+C1 c 0 0.1u IC=0
+.options method=gear
+.tran 0.1m 1 0 0.5m uic
+.meas tran t0 when v(c)=70
+* respuesta: t0 = t0
+.end

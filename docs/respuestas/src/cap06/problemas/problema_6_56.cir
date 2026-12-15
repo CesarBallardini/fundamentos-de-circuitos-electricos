@@ -1,0 +1,17 @@
+Problema 6.56 - red de inductores iguales (figura 6.78), con L = 1 H
+* Una corriente en rampa de 1 A/s entra por el terminal: la tension, en volts, es Leq en henrys
+* (v = Leq di/dt).
+I1 0 t1 PWL(0 0 1 1)
+La t1 0 1
+Lb t1 l 1
+Lc t1 l 1
+Ld t1 l 1
+Le l r 1
+Lf r 0 1
+Lg r 0 1
+Lh r 0 1
+.tran 10m 1 uic
+.meas tran v1 find v(t1) at=0.5
+.meas tran l1 param='v1*1'
+* respuesta: Leq/L = l1
+.end

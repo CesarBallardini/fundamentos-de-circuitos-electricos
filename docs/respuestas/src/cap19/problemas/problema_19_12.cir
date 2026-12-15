@@ -1,0 +1,21 @@
+Problema 19.12 - red z con una fuente de 3 A (4 ohm en paralelo, 2 ohm en serie) y 10 ohm de carga
+* La red z se arma con fuentes controladas por corriente: en el puerto 1, V1 = z11*I1 + z12*I2
+* (H11 y H12 en serie); en el puerto 2, V2 = z21*I1 + z22*I2. Los amperimetros Vi1 y Vi2 miden
+* I1 e I2, que entran a la red por los bornes n1 y n2.
+Vi1 n1 n11 0
+H11 n11 n12 Vi1 10
+H12 n12 0 Vi2 -6
+Vi2 n2 n21 0
+H21 n21 n22 Vi1 -4
+H22 n22 0 Vi2 12
+* Fuente de 3 A que entra al nodo n, 4 ohm de n a tierra y 2 ohm de n al puerto 1; carga de 10 ohm.
+Is 0 n DC 3
+Rp n 0 4
+Rs n n1 2
+RL n2 0 10
+* respuesta: I1 = i(vi1)
+* respuesta: I2 = i(vi2)
+* respuesta: V1 = v(n1)
+* respuesta: V2 = v(n2)
+.op
+.end

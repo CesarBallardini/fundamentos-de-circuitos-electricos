@@ -1,0 +1,23 @@
+Problema 4.72 - Thevenin, corriente de carga y maxima potencia
+* Los terminales son a y b; RL va de a a b.
+* Copia _o: terminales abiertos (VTh = v(a) - v(b)).
+I1_o 0 l_o DC 4
+R1_o l_o 0 2
+R2_o l_o m_o 4
+R3_o m_o a_o 6
+I2_o m_o a_o DC 2
+V1_o 0 b_o DC 20
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v(a) - v(b)).
+I1_p 0 l_p DC 4
+R1_p l_p 0 2
+R2_p l_p m_p 4
+R3_p m_p a_p 6
+I2_p m_p a_p DC 2
+V1_p 0 b_p DC 20
+I3_p b_p a_p DC 1
+* respuesta: a) VTh = (v(a_o)-v(b_o))
+* respuesta: a) RTh = (v(a_p)-v(b_p))-(v(a_o)-v(b_o))
+* respuesta: c) RL = (v(a_p)-v(b_p))-(v(a_o)-v(b_o))
+* respuesta: d) p máx = (v(a_o)-v(b_o))*(v(a_o)-v(b_o))/(4*((v(a_p)-v(b_p))-(v(a_o)-v(b_o))))
+.op
+.end

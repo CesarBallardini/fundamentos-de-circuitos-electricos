@@ -4,6 +4,9 @@ Respuestas de todos los problemas de fin de capítulo, calculadas con las soluci
 `src/cap12/soluciones_cap12.py` y verificadas por sus pruebas.
 No provienen del apéndice de respuestas del libro.
 Las magnitudes van en unidades del SI y los fasores en forma polar (módulo∠ángulo).
+La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
+y Octave: tres programas sueltos, que se pueden copiar y correr por separado, y que las pruebas comparan
+con estas respuestas.
 
 ## Sección 12.2
 
@@ -13,6 +16,20 @@ Las magnitudes van en unidades del SI y los fasores en forma polar (módulo∠á
 
 Valores rms. |Vp| = 400/√3; en abc Vab adelanta 30° a Van, en acb la atrasa 30°. *Nota: Se toma Vab = 400∠0° V como referencia.*
 
+??? example "Código del problema 12.1"
+
+    === "Python"
+
+        ```python title="problema_12_1.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_1.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_1.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-2" markdown>
@@ -20,6 +37,20 @@ Valores rms. |Vp| = 400/√3; en abc Vab adelanta 30° a Van, en acb la atrasa 3
 **12.2** — secuencia = acb; Vbn = 160∠150.00° V
 
 Vcn atrasa 120° a Van, así que después de a pasa por su máximo c: secuencia acb; Vbn = Van∠+120°.
+
+??? example "Código del problema 12.2"
+
+    === "Python"
+
+        ```python title="problema_12_2.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_2.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_2.m"
+        ```
 
 </div>
 
@@ -29,6 +60,20 @@ Vcn atrasa 120° a Van, así que después de a pasa por su máximo c: secuencia 
 
 Vcn atrasa 120° a Vbn: secuencia abc; Van adelanta 120° a Vbn.
 
+??? example "Código del problema 12.3"
+
+    === "Python"
+
+        ```python title="problema_12_3.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_3.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_3.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-4" markdown>
@@ -37,6 +82,26 @@ Vcn atrasa 120° a Vbn: secuencia abc; Van adelanta 120° a Vbn.
 
 Valores rms. Equivalente por fase: Ia = (200/√3)/(40∠30°). *Nota: Se toma Van como referencia (Van = 115.5∠0° V); con otra referencia todos los ángulos se desplazan lo mismo.*
 
+??? example "Código del problema 12.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_4.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_4.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_4.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-5" markdown>
@@ -44,6 +109,20 @@ Valores rms. Equivalente por fase: Ia = (200/√3)/(40∠30°). *Nota: Se toma V
 **12.5** — vAB(t) = $259.8\cos(\omega t + 62^\circ)$ V; vBC(t) = $259.8\cos(\omega t - 58^\circ)$ V; vCA(t) = $259.8\cos(\omega t - 178^\circ)$ V
 
 Fasores de pico: VAB = VAN − VBN = 150√3∠62°; amplitudes de pico de 259.8 V.
+
+??? example "Código del problema 12.5"
+
+    === "Python"
+
+        ```python title="problema_12_5.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_5.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_5.m"
+        ```
 
 </div>
 
@@ -57,6 +136,26 @@ Fasores de pico: VAB = VAN − VBN = 150√3∠62°; amplitudes de pico de 259.8
 
 Valores rms. Equivalente por fase: Ia = 220/(10 + j5); Vab = √3·220∠30°; VAN = Ia·Z.
 
+??? example "Código del problema 12.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_6.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_6.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_6.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-7" markdown>
@@ -67,6 +166,26 @@ Valores rms. Equivalente por fase: Ia = 220/(10 + j5); Vab = √3·220∠30°; V
 
 Valores rms. Equivalente por fase: Ia = 440/(6 − j8) = 44∠53.13° A.
 
+??? example "Código del problema 12.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_7.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_7.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_7.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-8" markdown>
@@ -75,6 +194,26 @@ Valores rms. Equivalente por fase: Ia = 440/(6 − j8) = 44∠53.13° A.
 
 Valores rms. Equivalente por fase con la línea en serie: Ia = 100∠20°/(10.6 + j15.2).
 
+??? example "Código del problema 12.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_8.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_8.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_8.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-9" markdown>
@@ -82,6 +221,26 @@ Valores rms. Equivalente por fase con la línea en serie: Ia = 100∠20°/(10.6 
 **12.9** — Ia = 4.8∠−36.87° A; Ib = 4.8∠−156.87° A; Ic = 4.8∠83.13° A; In = 0 A
 
 Valores rms. Equivalente por fase: Ia = 120/(20 + j15) = 4.8∠−36.87° A; In = Ia + Ib + Ic = 0.
+
+??? example "Código del problema 12.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_9.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_9.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_9.m"
+        ```
 
 </div>
 
@@ -92,6 +251,26 @@ Valores rms. Equivalente por fase: Ia = 120/(20 + j15) = 4.8∠−36.87° A; In 
 **12.10** — Ia = 7.641∠20.32° A; Ib = 10∠−120.00° A; Ic = 16.92∠97.38° A; In = 10.78∠90.05° A
 
 Valores rms. Con neutro ideal cada fase es independiente: Ia = 220/(27 − j10), Ib = 220∠−120°/22, Ic = 220∠120°/(12 + j5); In = Ia + Ib + Ic, de N a n por el neutro.
+
+??? example "Código del problema 12.10"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_10.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_10.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_10.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_10.m"
+        ```
 
 </div>
 
@@ -105,6 +284,26 @@ Valores rms. Con neutro ideal cada fase es independiente: Ia = 220/(27 − j10),
 
 Valores rms. Vab = √3·120∠30°, IAB = Vab/Zp, Ia = √3·IAB∠−30°.
 
+??? example "Código del problema 12.11"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_11.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_11.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_11.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_11.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-12" markdown>
@@ -114,6 +313,26 @@ Valores rms. Vab = √3·120∠30°, IAB = Vab/Zp, Ia = √3·IAB∠−30°.
 **12.12** — Ia = 5.5∠−45.00° A; Ib = 5.5∠−165.00° A; Ic = 5.5∠75.00° A
 
 Valores rms. Delta a estrella: ZΔ/3 = 20∠45° Ω; Ia = 110/(20∠45°) = 5.5∠−45° A.
+
+??? example "Código del problema 12.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_12.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_12.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_12.m"
+        ```
 
 </div>
 
@@ -125,6 +344,26 @@ Valores rms. Delta a estrella: ZΔ/3 = 20∠45° Ω; Ia = 110/(20∠45°) = 5.5�
 
 Valores rms. Equivalente por fase: Ia = 110/(5 − j2); P = 3·|Ia|²·Re(ZΔ/3).
 
+??? example "Código del problema 12.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_13.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_13.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_13.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-14" markdown>
@@ -134,6 +373,26 @@ Valores rms. Equivalente por fase: Ia = 110/(5 − j2); P = 3·|Ia|²·Re(ZΔ/3)
 **12.14** — Ia = 17.65∠−28.07° A; Ib = 17.65∠−148.07° A; Ic = 17.65∠91.93° A; literal: Ia = 12.45∠−84.85° A; literal: Ib = 33.44∠−55.62° A; literal: Ic = 44.72∠116.57° A
 
 Valores rms. Equivalente por fase: Ia = 100/(5 + j2.667); la lectura literal, por nodos. *Nota: La figura tiene dos defectos de dibujo: la fuente de 100∠−120° V tiene el + hacia n (literalmente Vbn = 100∠60°) y la línea b cruza sin puente el conductor que sube de la línea c al vértice C, lo que por la convención del libro sería una unión (b quedaría unida a C y su 1 + j2 Ω entre C y B). Se informan las corrientes del circuito Y-Δ balanceado que pide la sección y, como literal, las de la figura tal como está impresa.*
+
+??? example "Código del problema 12.14"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_14.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_14.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_14.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_14.m"
+        ```
 
 </div>
 
@@ -145,6 +404,26 @@ Valores rms. Equivalente por fase: Ia = 100/(5 + j2.667); la lectura literal, po
 
 Valores rms. Equivalente por fase: (8 − j10) ∥ (12 + j5) en serie con 1 + j1 Ω. *Nota: Ia toma Van como referencia (0°).*
 
+??? example "Código del problema 12.15"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_15.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_15.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_15.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_15.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-16" markdown>
@@ -153,6 +432,20 @@ Valores rms. Equivalente por fase: (8 − j10) ∥ (12 + j5) en serie con 1 + j1
 
 Valores rms. ICA = −IAC = 10∠150°, IAB = 10∠30°; cada corriente de línea es √3 veces la de fase, atrasada 30°.
 
+??? example "Código del problema 12.16"
+
+    === "Python"
+
+        ```python title="problema_12_16.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_16.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_16.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_16.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-17" markdown>
@@ -160,6 +453,20 @@ Valores rms. ICA = −IAC = 10∠150°, IAB = 10∠30°; cada corriente de líne
 **12.17** — IAB = 5.774∠5.00° A; IBC = 5.774∠−115.00° A; ICA = 5.774∠125.00° A
 
 Valores rms. IAB = Ia∠30°/√3 = 5.774∠5° A, en secuencia abc.
+
+??? example "Código del problema 12.17"
+
+    === "Python"
+
+        ```python title="problema_12_17.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_17.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_17.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_17.m"
+        ```
 
 </div>
 
@@ -170,6 +477,26 @@ Valores rms. IAB = Ia∠30°/√3 = 5.774∠5° A, en secuencia abc.
 **12.18** — IAB = 46.19∠53.13° A; IBC = 46.19∠−66.87° A; ICA = 46.19∠173.13° A
 
 Valores rms. VAB = 692.8∠90° V sobre 15∠36.87° Ω.
+
+??? example "Código del problema 12.18"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_18.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_18.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_18.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_18.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_18.m"
+        ```
 
 </div>
 
@@ -183,6 +510,26 @@ Valores rms. VAB = 692.8∠90° V sobre 15∠36.87° Ω.
 
 Valores rms. IAB = 173/(30 + j10); Ia = √3·IAB∠−30°.
 
+??? example "Código del problema 12.19"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_19.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_19.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_19.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_19.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_19.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-20" markdown>
@@ -192,6 +539,26 @@ Valores rms. IAB = 173/(30 + j10); Ia = √3·IAB∠−30°.
 **12.20** — IAB = 14∠−36.87° A; IBC = 14∠−156.87° A; ICA = 14∠83.13° A; Ia = 24.25∠−66.87° A; Ib = 24.25∠173.13° A; Ic = 24.25∠53.13° A
 
 Valores rms. IAB = 210/(12 + j9); Ia = IAB − ICA = √3·IAB∠−30°.
+
+??? example "Código del problema 12.20"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_20.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_20.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_20.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_20.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_20.m"
+        ```
 
 </div>
 
@@ -203,6 +570,26 @@ Valores rms. IAB = 210/(12 + j9); Ia = IAB − ICA = √3·IAB∠−30°.
 
 Valores rms. VAC = 230∠−60° V; IAC = VAC/(10 + j8); Ib = √3·IBC∠−30°.
 
+??? example "Código del problema 12.21"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_21.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_21.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_21.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_21.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_21.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-22" markdown>
@@ -213,6 +600,26 @@ Valores rms. VAC = 230∠−60° V; IAC = VAC/(10 + j8); Ib = √3·IBC∠−30�
 
 Valores rms. Equivalente por fase: Van = 208∠−30°/√3; Z = 2 + (4 − j5) ∥ (4 + j6) Ω. *Nota: El enunciado no da ZY y llama ZL = 2 Ω a la impedancia que la figura rotula Zl, la de línea. Se supone ZY = 4 + j6 Ω, un dato que falta y está por confirmar; sin la estrella (sólo la delta) Ia valdría 15.38 A.*
 
+??? example "Código del problema 12.22"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_22.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_22.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_22.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_22.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_22.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-23" markdown>
@@ -221,6 +628,26 @@ Valores rms. Equivalente por fase: Van = 208∠−30°/√3; Z = 2 + (4 − j5) 
 
 Valores rms. W1 = VL·IL·cos(θ + 30°) = 0 porque θ = 60°; W2 = VL·IL·cos(θ − 30°).
 
+??? example "Código del problema 12.23"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_23.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_23.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_23.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_23.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_23.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-24" markdown>
@@ -228,6 +655,26 @@ Valores rms. W1 = VL·IL·cos(θ + 30°) = 0 porque θ = 60°; W2 = VL·IL·cos(
 **12.24** — Ia = 11.24∠−30.98° A; Ib = 11.24∠−150.98° A; Ic = 11.24∠89.02° A; IAB = 6.489∠−0.98° A; IBC = 6.489∠−120.98° A; ICA = 6.489∠119.02° A
 
 Valores rms. Equivalente por fase: Ia = 240.2/(1 + j1 + 20∠30°); IAB = Ia∠30°/√3. *Nota: Las corrientes de fase de la fuente en delta son iguales a las de la carga, por simetría.*
+
+??? example "Código del problema 12.24"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_24.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_24.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_24.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_24.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_24.m"
+        ```
 
 </div>
 
@@ -241,6 +688,26 @@ Valores rms. Equivalente por fase: Ia = 240.2/(1 + j1 + 20∠30°); IAB = Ia∠3
 
 Valores rms. Estrella equivalente de la fuente y equivalente por fase con Z = 13 − j6 Ω.
 
+??? example "Código del problema 12.25"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_25.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_25.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_25.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_25.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_25.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-26" markdown>
@@ -251,6 +718,26 @@ Valores rms. Estrella equivalente de la fuente y equivalente por fase con Z = 13
 
 Valores rms. Van = 72.17∠−30° V sobre 28.30∠−32.01° Ω.
 
+??? example "Código del problema 12.26"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_26.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_26.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_26.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_26.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_26.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-27" markdown>
@@ -259,6 +746,26 @@ Valores rms. Van = 72.17∠−30° V sobre 28.30∠−32.01° Ω.
 
 Valores rms. Divisor de tensión por fase: |VAN| = 120.1·|6 + j4|/|8 + j5|; VL = √3·|VAN|.
 
+??? example "Código del problema 12.27"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_27.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_27.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_27.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_27.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_27.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-28" markdown>
@@ -266,6 +773,26 @@ Valores rms. Divisor de tensión por fase: |VAN| = 120.1·|6 + j4|/|8 + j5|; VL 
 **12.28** — Ia = 10.16∠−60.00° A; Ib = −10.16 A; Ic = 10.16∠60.00° A; VAN = 254∠−30.00° V; VBN = 254∠−150.00° V; VCN = 254∠90.00° V
 
 Valores rms. VAN = 254∠−30° V; Ia = VAN/(25∠30°) = 10.16∠−60° A. *Nota: Se toma VAB = 440∠0° V como referencia.*
+
+??? example "Código del problema 12.28"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_28.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_28.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_28.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_28.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_28.m"
+        ```
 
 </div>
 
@@ -277,6 +804,26 @@ Valores rms. VAN = 254∠−30° V; Ia = VAN/(25∠30°) = 10.16∠−60° A. *N
 
 Valores rms. Equivalente por fase; la potencia de la carga excluye la de la línea.
 
+??? example "Código del problema 12.29"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_29.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_29.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_29.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_29.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_29.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-30" markdown>
@@ -287,6 +834,26 @@ Valores rms. Equivalente por fase; la potencia de la carga excluye la de la lín
 
 Valores rms. P = 3·(208/√3)²·cos 45°/30; el neutro no lleva corriente.
 
+??? example "Código del problema 12.30"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_30.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_30.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_30.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_30.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_30.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-31" markdown>
@@ -294,6 +861,20 @@ Valores rms. P = 3·(208/√3)²·cos 45°/30; el neutro no lleva corriente.
 **12.31** — a) Zp = 7.68∠36.87° Ω; b) IL = 54.13 A; c) C = 0.0002072 F
 
 Valores rms. Zp = VL²/conj(S) por fase; la corriente mínima se logra con fp unitario. *Nota: El capacitor va en paralelo con cada rama de la delta, a la tensión de línea.*
+
+??? example "Código del problema 12.31"
+
+    === "Python"
+
+        ```python title="problema_12_31.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_31.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_31.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_31.m"
+        ```
 
 </div>
 
@@ -303,6 +884,20 @@ Valores rms. Zp = VL²/conj(S) por fase; la corriente mínima se logra con fp un
 
 Valores rms. ZY = Vp²/conj(Sfase) = 1.92∠60° Ω; Ia = 138.6∠−30°/ZY.
 
+??? example "Código del problema 12.32"
+
+    === "Python"
+
+        ```python title="problema_12_32.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_32.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_32.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_32.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-33" markdown>
@@ -310,6 +905,20 @@ Valores rms. ZY = Vp²/conj(Sfase) = 1.92∠60° Ω; Ia = 138.6∠−30°/ZY.
 **12.33** — IL = 7.692 A; VL = 360.3 V
 
 Valores rms. En estrella la corriente de línea es la de fase: IL = |S|/(3·Vp).
+
+??? example "Código del problema 12.33"
+
+    === "Python"
+
+        ```python title="problema_12_33.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_33.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_33.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_33.m"
+        ```
 
 </div>
 
@@ -319,6 +928,26 @@ Valores rms. En estrella la corriente de línea es la de fase: IL = |S|/(3·Vp).
 
 Valores rms. S = 3·|Ia|²·Z: la carga es capacitiva (Q < 0).
 
+??? example "Código del problema 12.34"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_34.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_34.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_34.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_34.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_34.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-35" markdown>
@@ -326,6 +955,26 @@ Valores rms. S = 3·|Ia|²·Z: la carga es capacitiva (Q < 0).
 **12.35** — a) IL = 9.109 A; b) S = 3629∠22.17° VA; c) fp = 0.9261
 
 Valores rms. Equivalente por fase con las dos cargas en paralelo; fp = P/|S| (en atraso).
+
+??? example "Código del problema 12.35"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_35.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_35.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_35.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_35.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_35.m"
+        ```
 
 </div>
 
@@ -335,6 +984,20 @@ Valores rms. Equivalente por fase con las dos cargas en paralelo; fp = P/|S| (en
 
 Valores rms. Equivalente por fase con Van de la carga como referencia. *Nota: Se toma 4200 V como la tensión de línea en la carga.*
 
+??? example "Código del problema 12.36"
+
+    === "Python"
+
+        ```python title="problema_12_36.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_36.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_36.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_36.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-37" markdown>
@@ -342,6 +1005,20 @@ Valores rms. Equivalente por fase con Van de la carga como referencia. *Nota: Se
 **12.37** — IL = 55.51 A; ZL = 2.163∠−53.13° Ω
 
 Valores rms. Fp en adelanto: el ángulo de la impedancia es negativo (carga capacitiva).
+
+??? example "Código del problema 12.37"
+
+    === "Python"
+
+        ```python title="problema_12_37.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_37.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_37.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_37.m"
+        ```
 
 </div>
 
@@ -353,6 +1030,26 @@ Valores rms. Fp en adelanto: el ángulo de la impedancia es negativo (carga capa
 
 Valores rms. Equivalente por fase: la impedancia del neutro no interviene porque In = 0. *Nota: La fuente de 110∠240° V es la de −120°: la terna es abc.*
 
+??? example "Código del problema 12.38"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_38.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_38.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_38.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_38.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_38.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-39" markdown>
@@ -362,6 +1059,26 @@ Valores rms. Equivalente por fase: la impedancia del neutro no interviene porque
 **12.39** — P carga = 431.1 W
 
 Valores rms. Análisis nodal con la estrella equivalente de la fuente; P = Σ|Ifase|²·Rfase.
+
+??? example "Código del problema 12.39"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_39.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_39.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_39.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_39.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_39.m"
+        ```
 
 </div>
 
@@ -373,6 +1090,26 @@ Valores rms. Análisis nodal con la estrella equivalente de la fuente; P = Σ|If
 
 Valores rms. Equivalente por fase con la delta pasada a estrella.
 
+??? example "Código del problema 12.40"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_40.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_40.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_40.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_40.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_40.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-41" markdown>
@@ -381,6 +1118,20 @@ Valores rms. Equivalente por fase con la delta pasada a estrella.
 
 Valores rms. IL = P/(√3·VL·fp).
 
+??? example "Código del problema 12.41"
+
+    === "Python"
+
+        ```python title="problema_12_41.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_41.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_41.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_41.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-42" markdown>
@@ -388,6 +1139,20 @@ Valores rms. IL = P/(√3·VL·fp).
 **12.42** — IL = 8.944 A; VL = 774.6 V
 
 Valores rms. Sólo la parte resistiva absorbe potencia: P = 3·IL²·R.
+
+??? example "Código del problema 12.42"
+
+    === "Python"
+
+        ```python title="problema_12_42.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_42.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_42.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_42.m"
+        ```
 
 </div>
 
@@ -399,6 +1164,26 @@ Valores rms. Sólo la parte resistiva absorbe potencia: P = 3·IL²·R.
 
 Valores rms. Equivalente por fase de 12.15; S = 3·|Ia|²·Zcargas.
 
+??? example "Código del problema 12.43"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_43.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_43.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_43.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_43.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_43.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-44" markdown>
@@ -406,6 +1191,20 @@ Valores rms. Equivalente por fase de 12.15; S = 3·|Ia|²·Zcargas.
 **12.44** — VL fuente = 375.4 V; fp fuente = 0.7344
 
 Valores rms. Equivalente por fase; fp en atraso (la fuente entrega Q > 0).
+
+??? example "Código del problema 12.44"
+
+    === "Python"
+
+        ```python title="problema_12_44.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_44.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_44.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_44.m"
+        ```
 
 </div>
 
@@ -415,6 +1214,20 @@ Valores rms. Equivalente por fase; fp en atraso (la fuente entrega Q > 0).
 
 Valores rms. Equivalente por fase con VAN de la carga como referencia. *Nota: Con 834 A la caída en la línea es mayor que la tensión de la carga; el resultado es correcto para los datos, aunque no sería un sistema realista.*
 
+??? example "Código del problema 12.45"
+
+    === "Python"
+
+        ```python title="problema_12_45.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_45.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_45.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_45.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-46" markdown>
@@ -422,6 +1235,26 @@ Valores rms. Equivalente por fase con VAN de la carga como referencia. *Nota: Co
 **12.46** — P estrella = 121 W; P delta = 363 W; mayor = delta (3 veces la de la estrella)
 
 Valores rms. P = 3·V²/R con la tensión que ve cada resistencia.
+
+??? example "Código del problema 12.46"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_46.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_46.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_46.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_46.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_46.m"
+        ```
 
 </div>
 
@@ -431,6 +1264,20 @@ Valores rms. P = 3·V²/R con la tensión que ve cada resistencia.
 
 Valores rms. Suma de potencias complejas; el fp resulta en atraso (Q > 0).
 
+??? example "Código del problema 12.47"
+
+    === "Python"
+
+        ```python title="problema_12_47.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_47.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_47.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_47.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-48" markdown>
@@ -438,6 +1285,26 @@ Valores rms. Suma de potencias complejas; el fp resulta en atraso (Q > 0).
 **12.48** — a) IaA = 24.34∠−12.65° A; a) IbB = 10.81∠−142.62° A; a) IcC = 19.27∠141.90° A; b) S fuente = $1.24\times 10^{4}$∠2.55° VA
 
 Valores rms. Análisis nodal (las impedancias de línea en serie con la delta desbalanceada).
+
+??? example "Código del problema 12.48"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_48.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_48.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_48.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_48.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_48.m"
+        ```
 
 </div>
 
@@ -447,6 +1314,26 @@ Valores rms. Análisis nodal (las impedancias de línea en serie con la delta de
 
 Valores rms. Potencia de cada rama |V/Z|²·R; la delta absorbe el triple.
 
+??? example "Código del problema 12.49"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_49.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_49.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_49.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_49.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_49.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-50" markdown>
@@ -454,6 +1341,20 @@ Valores rms. Potencia de cada rama |V/Z|²·R; la delta absorbe el triple.
 **12.50** — S2 = 6648∠74.29° VA; Z2 = 8.664∠74.29° Ω
 
 Valores rms. Diferencia de potencias complejas; Z = Vp²/conj(S) por fase.
+
+??? example "Código del problema 12.50"
+
+    === "Python"
+
+        ```python title="problema_12_50.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_50.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_50.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_50.m"
+        ```
 
 </div>
 
@@ -467,6 +1368,26 @@ Valores rms. Diferencia de potencias complejas; Z = Vp²/conj(S) por fase.
 
 Valores rms. Ley de Ohm en cada rama de la delta y LCK en A, B y C. *Nota: Por las polaridades de la figura, Vbc = 240∠120° V y Vca = 240∠−120° V: la fuente está en secuencia acb.*
 
+??? example "Código del problema 12.51"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_51.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_51.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_51.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_51.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_51.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-52" markdown>
@@ -474,6 +1395,26 @@ Valores rms. Ley de Ohm en cada rama de la delta y LCK en A, B y C. *Nota: Por l
 **12.52** — Ia = 6∠60.00° A; Ib = 4 A; Ic = 3∠−150.00° A; In = 5.748∠40.02° A
 
 Valores rms. Ia = Van/ZAN, etc.; In = Ia + Ib + Ic, de N a n por el neutro.
+
+??? example "Código del problema 12.52"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_52.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_52.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_52.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_52.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_52.m"
+        ```
 
 </div>
 
@@ -485,6 +1426,26 @@ Valores rms. Ia = Van/ZAN, etc.; In = Ia + Ib + Ic, de N a n por el neutro.
 
 Valores rms. Millman para el neutro flotante de la carga; S = Σ|I|²·Z. *Nota: La rama de la fase a está dibujada como una bobina pero rotulada 100 Ω, sin j, así que admite dos lecturas. La respuesta principal sigue el símbolo y la toma como una reactancia inductiva j100 Ω; los valores marcados «con 100 Ω resistivo» siguen el rótulo y la toman como un resistor de 100 Ω.*
 
+??? example "Código del problema 12.53"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_53.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_53.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_53.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_53.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_53.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-54" markdown>
@@ -492,6 +1453,26 @@ Valores rms. Millman para el neutro flotante de la carga; S = Σ|I|²·Z. *Nota:
 **12.54** — Ia = 2.625 A; Ib = 1.941∠−176.31° A; Ic = 2.625∠30.00° A; S = 1182∠48.88° VA
 
 Valores rms. Cada fase con su tensión de fase; S = Σ Vfase·conj(I).
+
+??? example "Código del problema 12.54"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_54.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_54.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_54.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_54.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_54.m"
+        ```
 
 </div>
 
@@ -503,6 +1484,26 @@ Valores rms. Cada fase con su tensión de fase; S = Σ Vfase·conj(I).
 
 Valores rms. Ley de Ohm en cada rama de la delta. *Nota: Se toma VAB = 240∠0° V como referencia; S no depende de esa elección.*
 
+??? example "Código del problema 12.55"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_55.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_55.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_55.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_55.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_55.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-56" markdown>
@@ -513,6 +1514,26 @@ Valores rms. Ley de Ohm en cada rama de la delta. *Nota: Se toma VAB = 240∠0°
 
 Valores rms. Vab = 762.1∠30° V; corrientes de fase por ley de Ohm y de línea por LCK.
 
+??? example "Código del problema 12.56"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_56.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_56.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_56.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_56.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_56.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-57" markdown>
@@ -522,6 +1543,26 @@ Valores rms. Vab = 762.1∠30° V; corrientes de fase por ley de Ohm y de línea
 **12.57** — Ia = 1.959∠−18.10° A; Ib = 1.466∠−130.55° A; Ic = 1.947∠117.82° A; VNn = 82.35∠−147.37° V
 
 Valores rms. Millman para el neutro flotante; las tres corrientes suman cero.
+
+??? example "Código del problema 12.57"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_57.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_57.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_57.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_57.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_57.m"
+        ```
 
 </div>
 
@@ -535,6 +1576,26 @@ Valores rms. Millman para el neutro flotante; las tres corrientes suman cero.
 
 Valores rms. Red completa por análisis nodal y simulación .ac de ngspice (en las pruebas); coincide con la solución por fases de 12.10.
 
+??? example "Código del problema 12.58"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_58.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_58.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_58.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_58.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_58.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-59" markdown>
@@ -544,6 +1605,26 @@ Valores rms. Red completa por análisis nodal y simulación .ac de ngspice (en l
 **12.59** — VAN = 220.6∠−34.56° V; VBN = 214.1∠−81.49° V; VCN = 49.91∠−50.59° V
 
 Valores rms. ZA = −j13.26 Ω, ZB = 40 Ω, ZC = j3.770 Ω; Millman y simulación .ac a 60 Hz. *Nota: La rama C está dibujada como bobina pero rotulada 10 mF; se toma 10 mH. Si fuera un capacitor de 10 mF, |VAN|, |VBN| y |VCN| valdrían 170.8, 171.5 y 2.486 V.*
+
+??? example "Código del problema 12.59"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_59.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_59.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_59.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_59.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_59.m"
+        ```
 
 </div>
 
@@ -555,6 +1636,26 @@ Valores rms. ZA = −j13.26 Ω, ZB = 40 Ω, ZC = j3.770 Ω; Millman y simulació
 
 Valores rms. Análisis nodal y simulación .ac de ngspice (en las pruebas).
 
+??? example "Código del problema 12.60"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_60.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_60.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_60.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_60.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_60.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-61" markdown>
@@ -564,6 +1665,26 @@ Valores rms. Análisis nodal y simulación .ac de ngspice (en las pruebas).
 **12.61** — IaA = 11.14∠36.99° A; VBN = 230.8∠−133.40° V
 
 Valores rms. Equivalente por fase: −j12 ∥ (10 + j15) en serie con 4 + j3 Ω.
+
+??? example "Código del problema 12.61"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_61.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_61.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_61.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_61.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_61.m"
+        ```
 
 </div>
 
@@ -575,6 +1696,26 @@ Valores rms. Equivalente por fase: −j12 ∥ (10 + j15) en serie con 4 + j3 Ω.
 
 Valores rms. Análisis nodal con la estrella equivalente y simulación .ac de la delta a 60 Hz. *Nota: Iab es la corriente que recorre la fuente Vab de a hacia b; con fuentes ideales sólo queda fijada si las tres fuentes tienen la misma impedancia interna (en la simulación, 1 µΩ cada una).*
 
+??? example "Código del problema 12.62"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_62.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_62.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_62.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_62.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_62.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-63" markdown>
@@ -584,6 +1725,26 @@ Valores rms. Análisis nodal con la estrella equivalente y simulación .ac de la
 **12.63** — IaA = 18.67∠−21.10° A; IAC = 12.38∠−35.95° A
 
 Valores rms. Análisis nodal y simulación .ac de ngspice (en las pruebas). *Nota: La figura rotula Z1 a las impedancias de línea; se leen como Zl = 2 + j1 Ω, el dato del enunciado, y Z1 = 40 + j20 Ω es sólo la rama AB.*
+
+??? example "Código del problema 12.63"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_63.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_63.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_63.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_63.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_63.m"
+        ```
 
 </div>
 
@@ -595,6 +1756,26 @@ Valores rms. Análisis nodal y simulación .ac de ngspice (en las pruebas). *Not
 
 Valores rms. Análisis nodal con la estrella equivalente; la simulación usa la delta de fuentes.
 
+??? example "Código del problema 12.64"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_64.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_64.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_64.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_64.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_64.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-65" markdown>
@@ -604,6 +1785,26 @@ Valores rms. Análisis nodal con la estrella equivalente; la simulación usa la 
 **12.65** — IaA = 11.4∠8.67° A; IbB = 11.4∠−111.33° A; IcC = 11.4∠128.67° A
 
 Valores rms. Equivalente por fase con la fuente y la carga en estrella.
+
+??? example "Código del problema 12.65"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_65.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_65.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_65.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_65.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_65.m"
+        ```
 
 </div>
 
@@ -617,6 +1818,26 @@ Valores rms. Equivalente por fase con la fuente y la carga en estrella.
 
 Valores rms. Ley de Ohm por fase con V1n = 120.1∠0° V (abc); cada lectura es Vp²/R. *Nota: In se cuenta en el sentido de su flecha, hacia la carga: In = −(I1 + I2 + I3).*
 
+??? example "Código del problema 12.66"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_66.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_66.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_66.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_66.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_66.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-67" markdown>
@@ -627,6 +1848,20 @@ Valores rms. Ley de Ohm por fase con V1n = 120.1∠0° V (abc); cada lectura es 
 
 Valores rms. Motor: 221 kW repartidos en tres; In = Σ P/Vfase de los focos (fp 1), de la carga a la fuente.
 
+??? example "Código del problema 12.67"
+
+    === "Python"
+
+        ```python title="problema_12_67.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_67.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_67.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_67.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-68" markdown>
@@ -634,6 +1869,20 @@ Valores rms. Motor: 221 kW repartidos en tres; In = Σ P/Vfase de los focos (fp 
 **12.68** — a) |S| = 4801 VA; b) fp = 0.9373; c) Ip = 8.4 A; d) Vp = 190.5 V
 
 Valores rms. Relaciones de la conexión en estrella.
+
+??? example "Código del problema 12.68"
+
+    === "Python"
+
+        ```python title="problema_12_68.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_68.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_68.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_68.m"
+        ```
 
 </div>
 
@@ -643,6 +1892,20 @@ Valores rms. Relaciones de la conexión en estrella.
 
 Valores rms. Suma de potencias complejas; la de la fuente incluye la línea.
 
+??? example "Código del problema 12.69"
+
+    === "Python"
+
+        ```python title="problema_12_69.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_69.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_69.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_69.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-70" markdown>
@@ -650,6 +1913,20 @@ Valores rms. Suma de potencias complejas; la de la fuente incluye la línea.
 **12.70** — P = 800 W; Q = −2771 var; fp = 0.2774; Zp = 23.09∠−73.90° Ω
 
 Valores rms. Método de los dos wattímetros: P = P1 + P2, Q = √3(P2 − P1); Zp = (240/√3)/6∠θ. *Nota: El enunciado da P1 = 1200 Ω; un wattímetro mide potencia, así que se lee 1200 W. Con P1 > P2 la fórmula da θ = −73.90°, una carga capacitiva (fp en adelanto); un motor es inductivo, así que probablemente las lecturas están intercambiadas y la impedancia sería 23.09∠73.90° Ω con fp 0.2774 en atraso. Los datos no son del todo coherentes: P/(√3·VL·IL) = 0.3208, no 0.2774.*
+
+??? example "Código del problema 12.70"
+
+    === "Python"
+
+        ```python title="problema_12_70.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_70.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_70.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_70.m"
+        ```
 
 </div>
 
@@ -661,6 +1938,26 @@ Valores rms. Método de los dos wattímetros: P = P1 + P2, Q = √3(P2 − P1); 
 
 Valores rms. Ley de Ohm en la delta, LCK en los vértices; W1 + W2 = P total aunque la carga esté desbalanceada.
 
+??? example "Código del problema 12.71"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_71.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_71.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_71.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_71.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_71.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-72" markdown>
@@ -670,6 +1967,26 @@ Valores rms. Ley de Ohm en la delta, LCK en los vértices; W1 + W2 = P total aun
 **12.72** — W1 = $1.86\times 10^{4}$ W; W2 = 1336 W; P = $1.994\times 10^{4}$ W
 
 Valores rms. θ = −56.31° (capacitiva): W1 = VL·IL·cos(θ + 30°), W2 = VL·IL·cos(θ − 30°). *Nota: W1 tiene la bobina de corriente en la línea a y la de tensión entre a y b; W2, la de corriente en c y la de tensión entre c y b.*
+
+??? example "Código del problema 12.72"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_72.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_72.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_72.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_72.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_72.m"
+        ```
 
 </div>
 
@@ -681,6 +1998,26 @@ Valores rms. θ = −56.31° (capacitiva): W1 = VL·IL·cos(θ + 30°), W2 = VL�
 
 Valores rms. Las tres tensiones de línea valen 240 V (la delta está balanceada); corrientes de línea por LCK. *Nota: El conductor de las bobinas de tensión cruza sin puente la línea común: por la convención del libro es una unión, y cada bobina queda entre su línea y la común.*
 
+??? example "Código del problema 12.73"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_73.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_73.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_73.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_73.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_73.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-74" markdown>
@@ -691,6 +2028,26 @@ Valores rms. Las tres tensiones de línea valen 240 V (la delta está balanceada
 
 Valores rms. Millman para el centro de la estrella; las lecturas suman 3·Vp²·R/|Z|². *Nota: Como en 12.73, el cruce sin puente une las bobinas de tensión a la línea común.*
 
+??? example "Código del problema 12.74"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_74.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_74.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_74.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_74.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_74.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-75" markdown>
@@ -699,6 +2056,26 @@ Valores rms. Millman para el centro de la estrella; las lecturas suman 3·Vp²·
 
 I = V/R; la de b) es un valor rms.
 
+??? example "Código del problema 12.75"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_75.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_75.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_75.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_75.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_75.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-76" markdown>
@@ -706,6 +2083,20 @@ I = V/R; la de b) es un valor rms.
 **12.76** — pérdidas (120 V)/(240 V) = 4
 
 I = P/V, así que I²R = P²R/V²: a la mitad de tensión, el doble de corriente y cuatro veces las pérdidas. *Nota: Se supone la misma resistencia R del cableado y del aparato en los dos casos.*
+
+??? example "Código del problema 12.76"
+
+    === "Python"
+
+        ```python title="problema_12_76.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_76.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_76.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_76.m"
+        ```
 
 </div>
 
@@ -717,6 +2108,20 @@ I = P/V, así que I²R = P²R/V²: a la mitad de tensión, el doble de corriente
 
 Balance de potencia activa: 3060 W = 2500 W + 240 W + pérdidas.
 
+??? example "Código del problema 12.77"
+
+    === "Python"
+
+        ```python title="problema_12_77.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_77.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_77.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_77.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-78" markdown>
@@ -724,6 +2129,20 @@ Balance de potencia activa: 3060 W = 2500 W + 240 W + pérdidas.
 **12.78** — Qc por fase = 4948 var; C = 0.0002034 F
 
 Valores rms. Corrección del fp por fase, con el capacitor a Vp = 254 V.
+
+??? example "Código del problema 12.78"
+
+    === "Python"
+
+        ```python title="problema_12_78.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_78.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_78.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_78.m"
+        ```
 
 </div>
 
@@ -733,6 +2152,26 @@ Valores rms. Corrección del fp por fase, con el capacitor a Vp = 254 V.
 
 Valores rms. Equivalente por fase.
 
+??? example "Código del problema 12.79"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_79.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_79.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_79.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_79.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_79.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-80" markdown>
@@ -740,6 +2179,20 @@ Valores rms. Equivalente por fase.
 **12.80** — S2 = $2.562\times 10^{4}$∠63.57° VA; |S2| = $2.562\times 10^{4}$ VA; fp2 = 0.4451
 
 Valores rms. Diferencia de potencias complejas; fp2 en atraso (Q2 > 0).
+
+??? example "Código del problema 12.80"
+
+    === "Python"
+
+        ```python title="problema_12_80.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_80.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_80.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_80.m"
+        ```
 
 </div>
 
@@ -749,6 +2202,20 @@ Valores rms. Diferencia de potencias complejas; fp2 en atraso (Q2 > 0).
 
 Valores rms. Equivalente por fase con VAN de las cargas como referencia.
 
+??? example "Código del problema 12.81"
+
+    === "Python"
+
+        ```python title="problema_12_81.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_81.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_81.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_81.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-82" markdown>
@@ -757,6 +2224,20 @@ Valores rms. Equivalente por fase con VAN de las cargas como referencia.
 
 Valores rms. Suma de las potencias de las dos cargas y equivalente por fase de la línea.
 
+??? example "Código del problema 12.82"
+
+    === "Python"
+
+        ```python title="problema_12_82.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_82.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_82.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_82.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-83" markdown>
@@ -764,6 +2245,20 @@ Valores rms. Suma de las potencias de las dos cargas y equivalente por fase de l
 **12.83** — S = $1.981\times 10^{5}$∠28.41° VA; IL = 238.3 A
 
 Valores rms. La potencia de entrada del motor es la de salida sobre el rendimiento.
+
+??? example "Código del problema 12.83"
+
+    === "Python"
+
+        ```python title="problema_12_83.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_83.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_83.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_83.m"
+        ```
 
 </div>
 
@@ -775,6 +2270,20 @@ Valores rms. La potencia de entrada del motor es la de salida sobre el rendimien
 
 Valores rms. Superposición de las corrientes de cada carga a partir de su potencia compleja. *Nota: In se cuenta en el sentido de su flecha, hacia las cargas: es la corriente de los focos cambiada de signo.*
 
+??? example "Código del problema 12.84"
+
+    === "Python"
+
+        ```python title="problema_12_84.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_84.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_84.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_84.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-85" markdown>
@@ -782,6 +2291,20 @@ Valores rms. Superposición de las corrientes de cada carga a partir de su poten
 **12.85** — R por fase = 2.133 Ω; IL = 64.95 A
 
 Valores rms. Tres resistencias iguales en estrella, 9 kW cada una. *Nota: Es un diseño posible: también sirven varios elementos por fase siempre que cada fase sume la misma resistencia.*
+
+??? example "Código del problema 12.85"
+
+    === "Python"
+
+        ```python title="problema_12_85.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_85.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_85.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_85.m"
+        ```
 
 </div>
 
@@ -793,6 +2316,26 @@ Valores rms. Tres resistencias iguales en estrella, 9 kW cada una. *Nota: Es un 
 
 Valores rms. Análisis nodal; las tres corrientes suman cero.
 
+??? example "Código del problema 12.86"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_86.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_86.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_86.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_86.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_86.m"
+        ```
+
 </div>
 
 <div class="problema" id="p12-87" markdown>
@@ -802,5 +2345,25 @@ Valores rms. Análisis nodal; las tres corrientes suman cero.
 **12.87** — In = 1.449∠−176.60° A; S1 = 1440∠29.62° VA; S2 = 1303∠33.61° VA
 
 Valores rms. Análisis nodal y simulación .ac de ngspice (en las pruebas). *Nota: In va del punto medio de las fuentes hacia las cargas por el neutro.*
+
+??? example "Código del problema 12.87"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_87.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_12_87.py"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_87.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_12_87.m"
+        --8<-- "docs/respuestas/src/cap12/problemas/problema_12_87.m"
+        ```
 
 </div>

@@ -1,0 +1,15 @@
+Problema 10.78 - no inversor con una red RC en la entrada (figura 10.127), omega = 400 rad/s
+* Cada amplificador operacional ideal es una fuente E de ganancia 1e9 entre sus entradas (+ y -).
+V1 x 0 AC 2 -90
+R1 x a 10k
+C1 a 0 0.25u
+C2 a p 0.5u
+R2 p 0 10k
+E1 o 0 p n 1e9
+R3 n o 40k
+R4 n 0 20k
+R5 a o 20k
+* respuesta: Vo = v(o)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 400/(2 pi) Hz
+.ac lin 1 63.66197723675813 63.66197723675813
+.end

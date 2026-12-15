@@ -1,0 +1,17 @@
+Problema 7.68 - 4 V conectados en t = 0 a un no inversor de ganancia 2 con 25 uF en la salida
+* La llave se cierra en t = 1 ns; Rp (1 ohm) fija la entrada en 0 V antes de cerrar;
+* el amplificador operacional es una fuente E de ganancia 1e6; vo = v(o).
+V4 s 0 4
+S1 s p k1 0 llave
+Vk1 k1 0 PWL(0 0 1n 1)
+Rp p 0 1
+E1 o 0 p n 1e6
+Ra n 0 10k
+Rb n o 10k
+C1 o 0 25u
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 10u 0.2 0 0.1m
+.meas tran vo1 find v(o) at=0.1
+* respuesta: vo(t), t > 0 = vo1
+.end

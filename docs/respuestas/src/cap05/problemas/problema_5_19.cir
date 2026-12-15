@@ -1,0 +1,18 @@
+Problema 5.19 - corriente de salida de un inversor cargado
+* Figura 5.58: 1 V con 2 kohm en serie hasta el nodo a, que tiene 4 kohm a tierra; de a, 4 kohm a la entrada
+* inversora n de un inversor con 10 kohm de realimentacion y 5 kohm de carga. vn = 0: la LCK en a da va = 0.5 V,
+* vo = -10k*va/4k, e io, la corriente que sale del amplificador, alimenta la carga y el resistor de 10 kohm.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+* Vio_<salida> (0 V) mide la corriente que el amplificador entrega a su salida.
+V1 s 0 DC 1.0
+R1 s a 2e3
+R2 a 0 4e3
+R3 a n 4e3
+R4 n o 1e4
+R5 o 0 5e3
+E1 o_y 0 0 n 1e6
+Vio_o o_y o 0
+* respuesta: io = i(vio_o)
+.op
+.end

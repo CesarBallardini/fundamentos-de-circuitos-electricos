@@ -1,0 +1,10 @@
+Problema 3.5 - tres ramas en paralelo con fuentes (figura 3.54)
+* Nodo t: el superior. Cada fuente queda entre t y su resistor.
+Va t x DC 30
+Ra x 0 2k
+Vb t y DC 20
+Rb y 0 5k
+Rc t 0 4k
+* respuesta: vo = v(t)
+.op
+.end

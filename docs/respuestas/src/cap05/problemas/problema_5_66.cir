@@ -1,0 +1,20 @@
+Problema 5.66 - inversor y sumador de tres entradas
+* Figura 5.93: un inversor de 4 V (20 kohm, 40 kohm) da vo1 = -8 V; un sumador inversor con 100 kohm de
+* realimentacion recibe 6 V por 25 kohm, vo1 por 20 kohm y 2 V por 10 kohm. El cable del 25 kohm cruza la
+* entrada del sumador sin puente: se toma como un nodo.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 c 0 DC 4.0
+R1 c n1 2e4
+R2 n1 o1 4e4
+E1 o1 0 0 n1 1e6
+V2 a 0 DC 6.0
+R3 a n2 25e3
+R4 o1 n2 2e4
+V3 b 0 DC 2.0
+R5 b n2 1e4
+R6 n2 o 1e5
+E2 o 0 0 n2 1e6
+* respuesta: vo = v(o)
+.op
+.end

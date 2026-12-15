@@ -1,0 +1,18 @@
+Problema 10.29 - dos mallas con una rama comun compleja (figura 10.78)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* I1 sale por el + de V1; Vm (0 V) mide I2 en la rama superior de la malla 2, de m hacia tr.
+V1 bl 0 AC 30 20
+R1 tl bl 3
+L1 tl m 4
+R2 m x 2
+L2 x 0 1
+Vm m y 0
+R3 y tr 3
+L3 tr br 2
+C1 br 0 {1/6}
+* respuesta: I1 = -i(v1)
+* respuesta: I2 = i(vm)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

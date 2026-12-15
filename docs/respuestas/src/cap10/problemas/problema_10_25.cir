@@ -1,0 +1,12 @@
+Problema 10.25 - dos mallas con dos fuentes de tension (figura 10.74), omega = 2 rad/s
+* 6 sen 2t V = 6 cos(2t - 90) V. Vm (0 V) mide io, que baja por el capacitor.
+V1 s 0 AC 10 0
+R1 s a 4
+Vm a m 0
+C1 m 0 0.25
+L1 a b 2
+V2 b 0 AC 6 -90
+* respuesta: Io = i(vm)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 2/(2 pi) Hz
+.ac lin 1 0.3183098861837907 0.3183098861837907
+.end

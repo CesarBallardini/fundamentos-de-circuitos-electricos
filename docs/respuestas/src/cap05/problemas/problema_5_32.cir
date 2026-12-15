@@ -1,0 +1,19 @@
+Problema 5.32 - no inversor que alimenta una red
+* Figura 5.70: no inversor (4 mV en la entrada no inversora p, 10 kohm de la inversora n a tierra, 50 kohm de n
+* a la salida o) que alimenta 20 kohm (ix) hasta el nodo x, con 60 kohm y 30 kohm en paralelo a tierra; vo es la
+* tension de x y p la potencia del de 60 kohm. La salida del amplificador es 24 mV y el divisor 20k/(20k +
+* 60k||30k) da la mitad.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 p 0 DC 4e-3
+R1 n 0 1e4
+R2 n o 5e4
+R3 o x 2e4
+R4 x 0 6e4
+R5 x 0 3e4
+E1 o 0 p n 1e6
+* respuesta: ix = (v(o)-v(x))/2e4
+* respuesta: vo = v(x)
+* respuesta: p = v(x)^2/6e4
+.op
+.end

@@ -1,0 +1,39 @@
+Problema 19.17 - parametros z e y de una celosia
+* Nodos: 0 borne - del puerto 1; 1 y 2 bornes +; 3 borne - del puerto 2.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros z, ensayo 1): puerto 1 1 A, puerto 2 abierto.
+R1a n1a n2a 4
+R2a 0 n3a 6
+R3a n1a n3a 2
+R4a 0 n2a 8
+Ip1a 0 n1a DC 1
+* Copia b (parametros z, ensayo 2): puerto 1 abierto, puerto 2 1 A.
+R1b n1b n2b 4
+R2b 0 n3b 6
+R3b n1b n3b 2
+R4b 0 n2b 8
+Ip2b n3b n2b DC 1
+* Copia c (parametros y, ensayo 1): puerto 1 1 V, puerto 2 en corto.
+R1c n1c n2c 4
+R2c 0 n3c 6
+R3c n1c n3c 2
+R4c 0 n2c 8
+Vp1c n1c 0 DC 1
+Vp2c n2c n3c DC 0
+* Copia d (parametros y, ensayo 2): puerto 1 en corto, puerto 2 1 V.
+R1d n1d n2d 4
+R2d 0 n3d 6
+R3d n1d n3d 2
+R4d 0 n2d 8
+Vp1d n1d 0 DC 0
+Vp2d n2d n3d DC 1
+* respuesta: z11 = v(n1a)
+* respuesta: z12 = v(n1b)
+* respuesta: z21 = (v(n2a)-v(n3a))
+* respuesta: z22 = (v(n2b)-v(n3b))
+* respuesta: y11 = (-i(vp1c))
+* respuesta: y12 = (-i(vp1d))
+* respuesta: y21 = (-i(vp2c))
+* respuesta: y22 = (-i(vp2d))
+.op
+.end

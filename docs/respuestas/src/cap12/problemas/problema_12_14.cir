@@ -1,0 +1,52 @@
+Problema 12.14 - estrella de 100 V, lineas de 1 + j2 ohm y delta de 12 + j2 ohm
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* Dos copias: la prevista (nodos sin sufijo) y la figura tal como esta impresa (sufijo 2):
+* la fuente b con el + en el neutro y el - unido al vertice C, y su 1 + j2 ohm entre C y B.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+* prevista
+Va a 0 AC 100 0
+Vb b 0 AC 100 -120
+Vc c 0 AC 100 120
+RLa a mLa 1
+LLa mLa xa 2
+RLb b mLb 1
+LLb mLb xb 2
+RLc c mLc 1
+LLc mLc xc 2
+VmAB xa pAB 0
+RAB pAB mAB 12
+LAB mAB xb 2
+VmBC xb pBC 0
+RBC pBC mBC 12
+LBC mBC xc 2
+VmCA xc pCA 0
+RCA pCA mCA 12
+LCA mCA xa 2
+* literal
+Va2 a2 0 AC 100 0
+Vc2 c2 0 AC 100 120
+Vb2 0 xc2 AC 100 -120
+RLa2 a2 mLa2 1
+LLa2 mLa2 xa2 2
+RLc2 c2 mLc2 1
+LLc2 mLc2 xc2 2
+RLb2 xc2 mLb2 1
+LLb2 mLb2 xb2 2
+VmAB2 xa2 pAB2 0
+RAB2 pAB2 mAB2 12
+LAB2 mAB2 xb2 2
+VmBC2 xb2 pBC2 0
+RBC2 pBC2 mBC2 12
+LBC2 mBC2 xc2 2
+VmCA2 xc2 pCA2 0
+RCA2 pCA2 mCA2 12
+LCA2 mCA2 xa2 2
+* En la literal, Ib sale de la fuente b por su borne - (xc2): i(vb2).
+* respuesta: Ia = -i(va)
+* respuesta: Ib = -i(vb)
+* respuesta: Ic = -i(vc)
+* respuesta: literal: Ia = -i(va2)
+* respuesta: literal: Ib = i(vb2)
+* respuesta: literal: Ic = -i(vc2)
+.ac lin 1 0.159154943 0.159154943
+.end

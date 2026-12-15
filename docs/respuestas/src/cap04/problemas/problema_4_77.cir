@@ -1,0 +1,42 @@
+Problema 4.77 - el problema 4.44 por simulacion (figura 4.111)
+* c es la referencia. Sufijo ab o bc: los terminales del inciso.
+* Copia _oab: terminales abiertos (VTh = v(a) - v(b)).
+V1_oab p_oab n_oab DC 24
+R1_oab p_oab m_oab 3
+R2_oab m_oab a_oab 1
+R3_oab m_oab b_oab 4
+R4_oab b_oab 0 5
+I1_oab 0 b_oab DC 2
+R5_oab n_oab 0 2
+* Copia _pab: 1 A inyectado en a (RTh = lo que sube v(a) - v(b)).
+V1_pab p_pab n_pab DC 24
+R1_pab p_pab m_pab 3
+R2_pab m_pab a_pab 1
+R3_pab m_pab b_pab 4
+R4_pab b_pab 0 5
+I1_pab 0 b_pab DC 2
+R5_pab n_pab 0 2
+I2_pab b_pab a_pab DC 1
+* Copia _obc: terminales abiertos (VTh = v(b)).
+V1_obc p_obc n_obc DC 24
+R1_obc p_obc m_obc 3
+R2_obc m_obc a_obc 1
+R3_obc m_obc b_obc 4
+R4_obc b_obc 0 5
+I1_obc 0 b_obc DC 2
+R5_obc n_obc 0 2
+* Copia _pbc: 1 A inyectado en b (RTh = lo que sube v(b)).
+V1_pbc p_pbc n_pbc DC 24
+R1_pbc p_pbc m_pbc 3
+R2_pbc m_pbc a_pbc 1
+R3_pbc m_pbc b_pbc 4
+R4_pbc b_pbc 0 5
+I1_pbc 0 b_pbc DC 2
+R5_pbc n_pbc 0 2
+I2_pbc 0 b_pbc DC 1
+* respuesta: a) VTh = (v(a_oab)-v(b_oab))
+* respuesta: a) RTh = (v(a_pab)-v(b_pab))-(v(a_oab)-v(b_oab))
+* respuesta: b) VTh = v(b_obc)
+* respuesta: b) RTh = v(b_pbc)-v(b_obc)
+.op
+.end

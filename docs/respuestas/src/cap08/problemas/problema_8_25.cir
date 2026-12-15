@@ -1,0 +1,26 @@
+Problema 8.25 - el inductor de 1 H pasa de la rama de 30 V y 2 ohm a la referencia; 8 ohm y 1/4 F en o
+* La llave une el comun p con la referencia (0.3 ns) antes de soltar A (0.8 ns). Vm mide io, hacia abajo.
+V1 s 0 30
+R2 s A 2
+Swd p A ctld 0 llave
+Vctld ctld 0 PWL(0 1 0.5n 1 1n 0)
+Swh p 0 ctlh 0 llave
+Vctlh ctlh 0 PWL(0 0 0.5n 1)
+L1 p o 1
+R8 o 0 8
+Vm o c 0
+C1 c 0 0.25
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 1m 130 0 2m
+.meas tran vo0 find v(o) at=100n
+.meas tran voinf find v(o) at=129.9
+.meas tran ioinf find i(Vm) at=129.9
+.meas tran wd_t1 when v(o)=0 cross=1 td=1u
+.meas tran wd_t2 when v(o)=0 cross=2 td=1u
+.meas tran wd param='3.141592653589793/(wd_t2-wd_t1)'
+* respuesta: vo(0+) = vo0
+* respuesta: vo(∞) = voinf
+* respuesta: io(∞) = ioinf
+* respuesta: ωd = wd
+.end

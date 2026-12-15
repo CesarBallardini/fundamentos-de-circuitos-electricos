@@ -1,0 +1,12 @@
+Problema 13.17 - impedancia de entrada (w = 40/0.015 rad/s)
+* 12 mH con el punto arriba, 30 mH con el punto abajo, k = 0.6; ZL = j40 ohm es una bobina de 15 mH.
+Vt p 0 DC 0 AC 1
+R10 p m 10
+L1 m 0 12m
+L2 0 n 30m
+K12 L1 L2 0.6
+R60 n o 60
+L3 o 0 15m
+* respuesta: Zent = -1/i(vt)
+.ac lin 1 424.41318157838765 424.41318157838765
+.end

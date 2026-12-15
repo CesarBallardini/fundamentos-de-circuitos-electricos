@@ -1,0 +1,12 @@
+Problema 6.9 - capacitor de 0.5 F con i = 6(1 - exp(-t)) A, descargado
+* EXP(0 6 td1 1 td2 tau2) sube de 0 a 6 A con tau = 1 s (td2 = 100 s, despues del final, para que no baje).
+* La fuente de 0 V mide la corriente que entra al capacitor.
+I1 0 x EXP(0 6 1e-12 1 100 1)
+Vi x a 0
+C1 a 0 0.5 ic=0
+.tran 1m 2 uic
+.meas tran v2 find v(a) at=2
+.meas tran p2 find par('v(a)*i(vi)') at=2
+* respuesta: v(2 s) = v2
+* respuesta: p(2 s) = p2
+.end

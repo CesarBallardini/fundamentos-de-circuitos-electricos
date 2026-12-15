@@ -1,0 +1,76 @@
+Problema 5.84 - CDA de escalera R-2R de cuatro bits
+* Figura 5.103 con Rf = 12 kohm, R = 10 kohm y bits de 1 V: cada bit entra por 2R a un nodo de la columna de R
+* (a, b, c, d); la columna baja a tierra por un ultimo R y su nodo superior a es la entrada inversora del
+* amplificador. Por superposicion, con a a 0 V, los pesos son 1/2, 21/85, 10/85 y 4/85 (expresion de a), que el
+* programa escribe como texto). Los pesos binarios 1/2, 1/4, 1/8 y 1/16 solo valen si el ultimo resistor es 2R.
+* b) Se resuelven por analisis nodal las palabras 1011 y 0101, con el R de la figura (copias f1, f2) y con 2R al
+* final (copias d1, d2). La palabra de b) se imprime con seis bits [0101]: se toma la de cuatro.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+* Varias copias del circuito, cada una con el sufijo de nodo _<copia>: f1, f2, d1, d2.
+* Copia f1
+R1 a_f1 o_f1 12e3
+E1 o_f1 0 0 a_f1 1e6
+R2 d_f1 0 1e4
+V1 x0_f1 0 DC 1.0
+R3 x0_f1 a_f1 2e4
+R4 a_f1 b_f1 1e4
+V2 x1_f1 0 DC 0.0
+R5 x1_f1 b_f1 2e4
+R6 b_f1 c_f1 1e4
+V3 x2_f1 0 DC 1.0
+R7 x2_f1 c_f1 2e4
+R8 c_f1 d_f1 1e4
+V4 x3_f1 0 DC 1.0
+R9 x3_f1 d_f1 2e4
+* Copia f2
+R10 a_f2 o_f2 12e3
+E2 o_f2 0 0 a_f2 1e6
+R11 d_f2 0 1e4
+V5 x0_f2 0 DC 0.0
+R12 x0_f2 a_f2 2e4
+R13 a_f2 b_f2 1e4
+V6 x1_f2 0 DC 1.0
+R14 x1_f2 b_f2 2e4
+R15 b_f2 c_f2 1e4
+V7 x2_f2 0 DC 0.0
+R16 x2_f2 c_f2 2e4
+R17 c_f2 d_f2 1e4
+V8 x3_f2 0 DC 1.0
+R18 x3_f2 d_f2 2e4
+* Copia d1
+R19 a_d1 o_d1 12e3
+E3 o_d1 0 0 a_d1 1e6
+R20 d_d1 0 2e4
+V9 x0_d1 0 DC 1.0
+R21 x0_d1 a_d1 2e4
+R22 a_d1 b_d1 1e4
+V10 x1_d1 0 DC 0.0
+R23 x1_d1 b_d1 2e4
+R24 b_d1 c_d1 1e4
+V11 x2_d1 0 DC 1.0
+R25 x2_d1 c_d1 2e4
+R26 c_d1 d_d1 1e4
+V12 x3_d1 0 DC 1.0
+R27 x3_d1 d_d1 2e4
+* Copia d2
+R28 a_d2 o_d2 12e3
+E4 o_d2 0 0 a_d2 1e6
+R29 d_d2 0 2e4
+V13 x0_d2 0 DC 0.0
+R30 x0_d2 a_d2 2e4
+R31 a_d2 b_d2 1e4
+V14 x1_d2 0 DC 1.0
+R32 x1_d2 b_d2 2e4
+R33 b_d2 c_d2 1e4
+V15 x2_d2 0 DC 0.0
+R34 x2_d2 c_d2 2e4
+R35 c_d2 d_d2 1e4
+V16 x3_d2 0 DC 1.0
+R36 x3_d2 d_d2 2e4
+* respuesta: b) −Vo 1011, figura = -v(o_f1)
+* respuesta: b) −Vo 0101, figura = -v(o_f2)
+* respuesta: b) −Vo 1011, con 2R al final = -v(o_d1)
+* respuesta: b) −Vo 0101, con 2R al final = -v(o_d2)
+.op
+.end

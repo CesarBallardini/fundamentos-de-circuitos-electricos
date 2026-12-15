@@ -1,0 +1,11 @@
+Problema 9.42 - 60 sen 200t V con 30 ohm, 50 ohm || 50 uF y 0.1 H
+* 60 sen 200t = 60 cos(200t - 90): amplitud 60 y fase -90 grados. vo es la tension del inductor (nodo c).
+Vs a 0 DC 0 AC 60 -90
+R1 a b 30
+R2 b c 50
+C1 b c 50u
+L1 c 0 0.1
+* respuesta: Vo = v(c)
+* omega = 200 rad/s: f = omega/(2 pi) = 31.83098862 Hz
+.ac lin 1 31.830988618379067 31.830988618379067
+.end

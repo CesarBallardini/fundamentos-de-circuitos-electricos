@@ -1,0 +1,16 @@
+Problema 13.21 - corrientes y potencia con una impedancia comun
+* A w = 1 rad/s: j6 -> 6 H, j3 -> 3 H, -j4 -> 0.25 F; K = 1/sqrt(18). Puntos arriba (primer nodo).
+Vs s 0 DC 0 AC 36 30
+R5 s p 5
+L1 p m 6
+L2 q m 3
+K12 L1 L2 0.23570226039551584
+R2 m 0 2
+C1 q r 0.25
+R4 r 0 4
+* respuesta: I1 = i(l1)
+* respuesta: I2 = v(r)/4
+* respuesta: P 4 Ω = mag(v(r))^2/4
+* respuesta: con fasor de pico: P 4 Ω = mag(v(r))^2/8
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

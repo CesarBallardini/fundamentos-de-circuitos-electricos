@@ -1,0 +1,17 @@
+Problema 5.60 - dos etapas con realimentacion global
+* Figura 5.87: un inversor (vi por 5 kohm a su entrada inversora n1, 10 kohm hasta su salida o1) seguido de un
+* no inversor (10 kohm de su entrada inversora a tierra, 2 kohm a la salida o, ganancia 1.2); 4 kohm vuelven de
+* o a n1. vo = 1.2vo1 y la LCK en n1 da vi/5k + vo1/10k + vo/4k = 0. Se toma vi = 1 V.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 s 0 DC 1.0
+R1 s n1 5e3
+R2 n1 o1 1e4
+R3 n1 o 4e3
+E1 o1 0 0 n1 1e6
+R4 n2 0 1e4
+R5 n2 o 2e3
+E2 o 0 o1 n2 1e6
+* respuesta: vo/vi = v(o)/v(s)
+.op
+.end

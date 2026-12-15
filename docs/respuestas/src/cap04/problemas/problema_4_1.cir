@@ -1,0 +1,18 @@
+Problema 4.1 - escalera con 1 V y con 10 V (figura 4.69)
+* a: + de la fuente; b: nodo del 8 ohm; c: entre el 5 ohm y el 3 ohm; io baja por el 3 ohm.
+* Copia _1: vs = 1 V.
+V1_1 a_1 0 DC 1
+R1_1 a_1 b_1 1
+R2_1 b_1 0 8
+R3_1 b_1 c_1 5
+R4_1 c_1 0 3
+* Copia _10: vs = 10 V.
+V1_10 a_10 0 DC 10
+R1_10 a_10 b_10 1
+R2_10 b_10 0 8
+R3_10 b_10 c_10 5
+R4_10 c_10 0 3
+* respuesta: io con 1 V = v(c_1)/3
+* respuesta: io con 10 V = v(c_10)/3
+.op
+.end

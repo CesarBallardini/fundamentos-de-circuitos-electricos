@@ -1,0 +1,12 @@
+Ejemplo 4.7 - transformacion de fuentes con 0.25 vx (figura 4.20)
+* p: + de la fuente de 6 V; x: nodo de vx; y: + de la fuente de 18 V.
+* G1 inyecta 0.25 vx en x (sale de y). El circuito original: i es de la figura transformada.
+V1 p 0 DC 6
+R1 p x 2
+R2 x 0 2
+R3 x y 4
+G1 y x x 0 0.25
+V2 y 0 DC 18
+* respuesta: vx = v(x)
+.op
+.end

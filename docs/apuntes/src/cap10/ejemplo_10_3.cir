@@ -1,0 +1,17 @@
+Ejemplo 10.3 - analisis de lazo en ca (figura 10.7)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Nodos: a (arriba a la izquierda), b (entre la fuente de 5 A y el 8 ohm), e (entre los dos -j2 ohm),
+* g (terminal + de la fuente de 20 /90). I2 baja por la fuente (entra por su +): I2 = i(v1) e Io = -i(v1).
+I1 b a AC 5 0
+R1 b 0 8
+L1 b e 10
+C1 a e 0.5
+C2 e 0 0.5
+R2 a g 4
+V1 g 0 AC 20 90
+* respuesta: I2 = i(v1)
+* respuesta: Io = -i(v1)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

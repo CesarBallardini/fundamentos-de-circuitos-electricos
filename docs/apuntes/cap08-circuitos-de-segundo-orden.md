@@ -126,6 +126,26 @@ En el ejemplo 8.1 del libro (pp. 315–316), la fuente de 12 V alimenta por 4 Ω
 
 Al abrir, la misma corriente de 2 A pasa por el capacitor, $dv(0^+)/dt = 2/0.1 = 20\,\text{V/s}$; la LTK da $v_L(0^+) = 12 - 8 - 4 = 0$, así que $di(0^+)/dt = 0$; al final el capacitor abierto corta la corriente, $i(\infty) = 0$ y $v(\infty) = 12\,\text{V}$.
 
+??? example "Código del ejemplo 8.1"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_1.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_8_1.py"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_8_1.m"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_1.m"
+        ```
+
 ### Ejemplo 8.2 del libro: tres variables y sus derivadas
 
 En el circuito de la figura 8.5 (pp. 317–319), una fuente $3u(t)$ A entra al nodo *a*, donde hay un resistor de 2 Ω a tierra (tensión $v_R$); un resistor de 4 Ω une *a* con el nodo *b*, y de *b* a tierra hay una rama con el capacitor de 1/2 F en serie con una fuente de 20 V y otra con el inductor de 0.6 H.
@@ -189,6 +209,26 @@ Los autovalores de las ecuaciones de estado son $-0.167 \pm j1.818$: el circuito
 *Interpretación.*
 $v_R(0^+) = v_R(\infty) = 4\,\text{V}$ no significa que $v_R$ se quede quieta: su derivada inicial no es cero.
 Por eso en un circuito de segundo orden no alcanza con el valor inicial: dos respuestas que arrancan en el mismo punto pueden salir hacia lados distintos.
+
+??? example "Código del ejemplo 8.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_8_2.py"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_8_2.m"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_2.m"
+        ```
 
 *Libro: sección 8.2, ecuaciones (8.1a) y (8.1b), figuras 8.2–8.7, ejemplos 8.1 y 8.2, pp. 314–319.*
 
@@ -467,6 +507,20 @@ El efecto de la resistencia es opuesto en el circuito serie y en el paralelo: en
 En el ejemplo 8.3 del libro (p. 324), con $R = 40\,\Omega$, $L = 4\,\text{H}$ y $C = 1/4\,\text{F}$, $\alpha = 5$ y $\omega_0 = 1$: las raíces son $-5 \pm \sqrt{24}$, es decir $s_1 = -0.101$ y $s_2 = -9.899$, y la respuesta es sobreamortiguada.
 La constante de tiempo de la parte lenta es $1/0.101 \approx 10\,\text{s}$, aunque $L/R$ sea sólo 0.1 s: un amortiguamiento excesivo hace la respuesta **lenta**, no rápida.
 
+??? example "Código del ejemplo 8.3"
+
+    === "Python"
+
+        ```python title="ejemplo_8_3.py"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_8_3.m"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_3.m"
+        ```
+
 ### Ejemplo 8.4 del libro: un circuito subamortiguado
 
 En la figura 8.10 (pp. 324–326), la fuente de 10 V con su resistor de 4 Ω alimenta, a través de un interruptor, dos ramas en paralelo: el capacitor de 0.02 F en serie con 3 Ω, y el resistor de 6 Ω en serie con el inductor de 0.5 H.
@@ -520,6 +574,26 @@ Un análisis `.tran` en ngspice del lazo con las condiciones iniciales `IC` da $
 La razón de amortiguamiento es $\zeta = 9/10 = 0.9$: el circuito es subamortiguado, pero por poco.
 La corriente cruza por cero a los 0.499 s, cuando la envolvente $e^{-9t}$ ya vale 0.011, y el valor más negativo que alcanza es $-2.3\,\text{mA}$ (a los 0.60 s, según la simulación).
 Que la respuesta sea subamortiguada no significa que la oscilación se vea: con $\zeta$ cerca de 1 es casi imperceptible.
+
+??? example "Código del ejemplo 8.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_8_4.py"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_8_4.m"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_4.m"
+        ```
 
 ### Ejemplo: conexión de un banco de capacitores junto a otro en servicio
 
@@ -743,6 +817,40 @@ Las tres parten de 5 V, cada una con su pendiente $-5/(RC)$; la del caso subamor
 
 ![Gráfica del ejemplo 8.5: tres paneles con la tensión v entre 0 y 1 s, todas desde 5 V. Con R = 1.923 Ω cae muy rápido y baja apenas a -0.15 V; con R = 5 Ω cruza el cero y llega a -0.68 V a los 0.2 s antes de volver; con R = 6.25 Ω cruza el cero, baja a -0.90 V y oscila levemente hacia cero.](img/cap08/grafica-tres-casos.png)
 
+??? example "Código del ejemplo 8.5"
+
+    === "Python"
+
+        ```python title="ejemplo_8_5.py"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_8_5.m"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_5.m"
+        ```
+
+??? example "Código del ejemplo 8.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_8_6.py"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_8_6.m"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_6.m"
+        ```
+
 *Libro: sección 8.4, ecuaciones (8.27)–(8.38), figuras 8.13–8.17, ejemplos 8.5 y 8.6, pp. 326–331.*
 
 ## 8.5 Respuesta escalón de un circuito RLC en serie
@@ -869,6 +977,26 @@ En el ejemplo 8.7 (pp. 333–336), la fuente de 24 V alimenta por $R$ un inducto
 - $R = 1\,\Omega$: $\alpha = 0.5$, $\omega_d = 1.936$; $v = 24 + (21.69\,\text{sen}\,1.936t - 12\cos 1.936t)e^{-0.5t}$ V, que llega a 38.99 V a los 0.94 s, e $i = (3.1\,\text{sen}\,1.936t + 12\cos 1.936t)e^{-0.5t}$ A.
 
 La figura 8.20 del libro superpone las tres tensiones: la crítica es la que se acerca más rápido a 24 V sin pasarse.
+
+??? example "Código del ejemplo 8.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_8_7.py"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_8_7.m"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_7.m"
+        ```
 
 !!! warning "Errata del libro"
     Figura 8.20, p. 336, dice 0, 5, 10, 15, 20, **35**, 30, 35, 40 en el eje vertical; debe decir 25 entre 20 y 30, porque la escala es uniforme, de 5 en 5.
@@ -1011,6 +1139,26 @@ En el ejemplo 8.8 del libro (pp. 337–339), una fuente de 4 A ya circulaba por 
 ![Figura 8.23: fuente de corriente de 4 A hacia arriba, en paralelo con el inductor de 20 H, por el que baja la corriente i; un interruptor que se cierra en t = 0 en la rama superior; después, a tierra, el resistor de 20 Ω, con la corriente iR hacia abajo, y el capacitor de 8 mF con la tensión v positiva arriba; a la derecha, otro resistor de 20 Ω en serie con la fuente 30u(−t) V, con el + arriba.](img/cap08/fig-8-23.png)
 
 Al cerrarse el interruptor y apagarse la fuente de tensión, los dos resistores quedan en paralelo ($R = 10\,\Omega$) y resulta un *RLC* en paralelo con $\alpha = 6.25$, $\omega_0 = 2.5$, raíces $-11.978$ y $-0.5218$, $di(0)/dt = 15/20 = 0.75\,\text{A/s}$ e $i = 4 + 0.0655(e^{-0.5218t} - e^{-11.978t})$ A; la corriente del resistor de 20 Ω es $v/20 = 0.784e^{-11.978t} - 0.0342e^{-0.5218t}$ A (el libro, con $A_2$ ya redondeado a 0.0655, da 0.785).
+
+??? example "Código del ejemplo 8.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_8_8.py"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_8_8.m"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_8.m"
+        ```
 
 ### Ejemplo: filtro *LC* de un enlace de cd ante un escalón de carga
 
@@ -1156,6 +1304,26 @@ En el ejemplo 8.9 del libro (pp. 339–341), la fuente de 12 V alimenta por 4 Ω
 
 ![Figura 8.25: fuente de 12 V con el + arriba; en la rama superior, el resistor de 4 Ω y el inductor de 1 H, con la corriente i hacia la derecha; desde ese nodo, a tierra, el resistor de 2 Ω en serie con un interruptor que se cierra en t = 0, y a la derecha el capacitor de 1/2 F con la tensión v positiva arriba.](img/cap08/fig-8-25.png)
 
+??? example "Código del ejemplo 8.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_8_9.py"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_8_9.m"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_9.m"
+        ```
+
 ### Ejemplo 8.10 del libro: dos inductores
 
 En la figura 8.29 (pp. 341–343), una fuente $7u(t)$ V alimenta un resistor de 3 Ω y un inductor de 1/2 H, que llegan a un resistor de 1 Ω (tensión $v_o$) en paralelo con un inductor de 1/5 H.
@@ -1212,6 +1380,26 @@ La tensión es máxima cuando $3e^{-3t} = 10e^{-10t}$, en $t = \ln(10/3)/7 = 0.1
 *Interpretación.*
 La tensión $v_o$ es un pulso: arranca en cero, porque los inductores no dejan pasar corriente al principio, y vuelve a cero, porque al final el inductor de 1/5 H cortocircuita el resistor.
 Las dos raíces reales dan dos constantes de tiempo, 1/3 s y 1/10 s, que no son las de ningún inductor por separado (cada uno con los resistores de su lazo tendría $0.5/4 = 0.125\,\text{s}$ y $0.2/1 = 0.2\,\text{s}$): el resistor común acopla los dos inductores, y las raíces son propiedades del circuito entero, más separadas entre sí que esos dos valores.
+
+??? example "Código del ejemplo 8.10"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_10.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_8_10.py"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_8_10.m"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_10.m"
+        ```
 
 ### Ejemplo: tensión transitoria de restablecimiento al despejar una falla
 
@@ -1321,6 +1509,26 @@ Las dos condiciones se verifican al evaluar en $t = 0$: $10 - 10 = 0$ y $-(-10 +
 La razón de amortiguamiento es $\zeta = \alpha/\omega_0 = 1/\sqrt{5} = 0.45$.
 Con resistores iguales, $\omega_0 = 1/(R\sqrt{C_1C_2})$ y $\zeta = \sqrt{C_1/C_2}$: el producto de los capacitores fija la frecuencia y su cociente, el amortiguamiento.
 
+??? example "Código del ejemplo 8.11"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_11.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_8_11.py"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_8_11.m"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_11.m"
+        ```
+
 *Libro: sección 8.8, figuras 8.33 y 8.34, ejemplo 8.11, pp. 344–346.*
 
 ## 8.9 Análisis de circuitos RLC con PSpice
@@ -1405,12 +1613,52 @@ C1  b 0 {1/27}
 La simulación da 3.516, 5.086, 2.148 y 0.790 V en 1, 2, 3 y 4 s; las diferencias de un milivolt vienen del flanco de 1 ms del pulso.
 El máximo, 5.09 V, está justo después del final del pulso: la corriente del inductor sigue cargando el capacitor unos 18 ms más (el cálculo a mano da el máximo en $t = 2 + \ln(6.75/5.836)/8 = 2.018\,\text{s}$).
 
+??? example "Código del ejemplo 8.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_8_12.py"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_8_12.m"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_12.m"
+        ```
+
 En el ejemplo 8.13 del libro (pp. 348–349), una fuente de 4 A con un resistor de 5 Ω mantiene 4 A en un inductor de 7 H; al pasar el interruptor a la otra posición, el inductor queda en paralelo con un capacitor de 1/42 F descargado y un resistor de 6 Ω.
 
 ![Figura 8.40: fuente de corriente de 4 A hacia arriba en paralelo con el resistor de 5 Ω; un interruptor que en t = 0 pasa de la posición a a la b; en a, el lado de la fuente; en b, el resistor de 6 Ω a tierra; a la derecha, unidos al interruptor, el capacitor de 1/42 F y el inductor de 7 H, por el que baja la corriente i(t).](img/cap08/fig-8-40.png)
 
 Es un *RLC* en paralelo sin fuente con $\alpha = 3.5$ y $\omega_0 = \sqrt{6}$, raíces $-1$ y $-6$, y como $v(0) = 0$ la corriente arranca con pendiente nula: $i = 4.8e^{-t} - 0.8e^{-6t}$ A, la curva que da *PSpice*.
 El libro gira el inductor y el capacitor en el esquema para que la corriente entre por el terminal 1; en ngspice el equivalente es cuidar el orden de los nodos.
+
+??? example "Código del ejemplo 8.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_8_13.py"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_8_13.m"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_13.m"
+        ```
 
 *Libro: sección 8.9, figuras 8.35–8.43, ejemplos 8.12 y 8.13, pp. 346–349.*
 
@@ -1468,9 +1716,37 @@ Con un nodo 1 en la primera malla, un nodo 2 en la segunda y la referencia 0 afu
 Para $t > 0$, las mallas del original dan $6 = 2i_1 + 2\,d(i_1 - i_2)/dt$ y $2\,d(i_2 - i_1)/dt + 100\int i_2\,dt = 0$.
 Los nodos del dual dan $6 = 2v_1 + 2\,d(v_1 - v_2)/dt$ (el resistor de 0.5 Ω tiene una conductancia de 2 S) y $2\,d(v_2 - v_1)/dt + 100\int v_2\,dt = 0$ (el inductor de 10 mH): las mismas ecuaciones con $v$ en lugar de $i$.
 
+??? example "Código del ejemplo 8.14"
+
+    === "Python"
+
+        ```python title="ejemplo_8_14.py"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_8_14.m"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_14.m"
+        ```
+
 En el ejemplo 8.15 del libro (pp. 351–352), con tres mallas, la fuente de 10 V, el capacitor de 2 F, el inductor de 5 H, el resistor de 20 Ω y la fuente de 3 A se convierten en una fuente de 10 A, un inductor de 2 H, un capacitor de 5 F, un resistor de 1/20 Ω y una fuente de 3 V; la corriente de malla $i_3 = -3\,\text{A}$ que fija la fuente de corriente se corresponde con la tensión de nodo $v_3 = -3\,\text{V}$ que fija la fuente de tensión del dual.
 
 ![Figura 8.48: tres mallas con corrientes i1, i2 e i3 en sentido horario. A la izquierda, la fuente de 10 V con el + arriba; entre las mallas 1 y 2, el capacitor de 2 F; arriba de la malla 2, el inductor de 5 H; entre las mallas 2 y 3, el resistor de 20 Ω; a la derecha, la fuente de corriente de 3 A hacia arriba.](img/cap08/fig-8-48.png)
+
+??? example "Código del ejemplo 8.15"
+
+    === "Python"
+
+        ```python title="ejemplo_8_15.py"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_8_15.m"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_15.m"
+        ```
 
 *Libro: sección 8.10, tabla 8.1, figuras 8.44–8.51, ejemplos 8.14 y 8.15, pp. 350–352.*
 
@@ -1507,6 +1783,26 @@ $$
 El libro toma el pico donde el seno vale 1, en $t_0 = \pi/(2 \cdot 11\,180) = 140.5\,\mu\text{s}$, y obtiene $v_L(t_0) = -268e^{-250t_0} = -259\,\text{V}$.
 El máximo exacto de $e^{-\alpha t}\,\text{sen}\,\omega_d t$ está un poco antes, donde $\tan\omega_d t = \omega_d/\alpha$, a los 138.5 µs, y vale prácticamente lo mismo ($-259.2\,\text{V}$).
 
+??? example "Código del ejemplo 8.16"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_16.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_8_16.py"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_16.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_8_16.m"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_16.m"
+        ```
+
 !!! warning "Errata del libro"
     (8.16.5), p. 354, dice $i_t(t) = e^{-\alpha}(A\cos\omega_d t + B\,\text{sen}\,\omega_d t)$; debe decir $e^{-\alpha t}$, porque la envolvente depende del tiempo, como se usa en (8.16.7).
 
@@ -1528,6 +1824,26 @@ El libro lo resuelve sólo con *PSpice*.
 Con $\alpha = 0.5$ y $\omega_0 = 1\,\text{rad/s}$, el circuito tiene $\zeta = 0.5$: su respuesta a un escalón tendría un sobrepaso de 16 % y llegaría al pico a los $\pi/\omega_d = 3.63\,\text{s}$, mucho después de que termina cada escalón de 1 s.
 Por eso la salida no alcanza a seguir los saltos: es una curva suave que va detrás de la escalera.
 Un suavizador mejor (menos retrasado) tendría una frecuencia natural más cercana a la de muestreo; el diseño de esos filtros es tema del capítulo 14.
+
+??? example "Código del ejemplo 8.17"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_17.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_8_17.py"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_17.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_8_17.m"
+        --8<-- "docs/apuntes/src/cap08/ejemplo_8_17.m"
+        ```
 
 *Libro: sección 8.11, figuras 8.52–8.57, ejemplos 8.16 y 8.17, pp. 353–356.*
 

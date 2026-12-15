@@ -1,0 +1,20 @@
+Problema 10.65 - Norton visto por un inductor (figura 10.114), omega = 2 rad/s
+* Sin el inductor de 4 H, dos copias: con la fuente anulada y 1 A de prueba que entra por m (ZN) y con m en
+* corto a tierra (IN).
+* Copia con las fuentes independientes anuladas y 1 A de prueba que entra por m.
+C12 tl2 0 0.25
+R12 tl2 m2 2
+V12 m2 tr2 0
+C22 tr2 0 0.5
+Ip2 0 m2 AC 1
+* Copia con m en corto con la referencia (Vsc, 0 V, mide la corriente de cortocircuito).
+C13 tl3 0 0.25
+R13 tl3 m3 2
+V13 m3 tr3 AC 5 0
+C23 tr3 0 0.5
+Vsc3 m3 0 0
+* respuesta: ZN = v(m2)
+* respuesta: IN = i(vsc3)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 2/(2 pi) Hz
+.ac lin 1 0.3183098861837907 0.3183098861837907
+.end

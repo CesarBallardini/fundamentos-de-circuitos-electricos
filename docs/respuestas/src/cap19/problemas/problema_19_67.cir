@@ -1,0 +1,33 @@
+Problema 19.67 - tres T iguales en paralelo
+* Nodos: 1 y 2 bornes +; 3, 4 y 5 uniones de las tres T.
+* Con 1 V en la entrada: A = 1/V2 y C = I1/V2 con la salida abierta; B = 1/(-I2) y D = I1/(-I2) en corto.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros T, ensayo 1): puerto 1 1 V, puerto 2 abierto.
+R1a n1a n3a 30
+R2a n3a 0 10
+R3a n3a n2a 40
+R4a n1a n4a 30
+R5a n4a 0 10
+R6a n4a n2a 40
+R7a n1a n5a 30
+R8a n5a 0 10
+R9a n5a n2a 40
+Vp1a n1a 0 DC 1
+* Copia b (parametros T, ensayo 2): puerto 1 1 V, puerto 2 en corto.
+R1b n1b n3b 30
+R2b n3b 0 10
+R3b n3b n2b 40
+R4b n1b n4b 30
+R5b n4b 0 10
+R6b n4b n2b 40
+R7b n1b n5b 30
+R8b n5b 0 10
+R9b n5b n2b 40
+Vp1b n1b 0 DC 1
+Vp2b n2b 0 DC 0
+* respuesta: A = 1/v(n2a)
+* respuesta: B = 1/i(vp2b)
+* respuesta: C = (-i(vp1a))/v(n2a)
+* respuesta: D = (-i(vp1b))/i(vp2b)
+.op
+.end

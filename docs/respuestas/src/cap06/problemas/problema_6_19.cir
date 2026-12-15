@@ -1,0 +1,19 @@
+Problema 6.19 - capacitancia equivalente de la figura 6.53
+* Una rampa de 1 V/us entre el terminal y la referencia: la corriente que entra, en amperes, es Ceq
+* en microfarads (i = Ceq dv/dt).
+* El terminal b es la referencia.
+V1 t1 0 PWL(0 0 1u 1)
+Ca t1 p 12u
+Cb p q 80u
+Cc p q 40u
+Cd p 0 12u
+Ce 0 q 50u
+Cf q d 30u
+Cg q d 20u
+Ch q d 10u
+Ci 0 d 60u
+.tran 10n 1u uic
+.meas tran i1 find par('-i(v1)') at=0.5u
+.meas tran c1 param='i1*1e-6'
+* respuesta: Ceq = c1
+.end

@@ -1,0 +1,22 @@
+Problema 7.85 - oscilador de relajacion: 120 V, 4 Mohm, 6 uF y una lampara de neon en paralelo
+* La lampara se representa por sus dos estados, en dos copias del circuito:
+* a) encendida (120 ohm), con el capacitor que parte de 75 V: se apaga cuando v(ca) baja a 30 V;
+* b) apagada (circuito abierto), con el capacitor que parte de 30 V: enciende cuando v(cb) sube a 75 V.
+V1 s 0 120
+R4a s ca 4meg
+Ca ca 0 6u IC=75
+Rl ca 0 120
+R4b s cb 4meg
+Cb cb 0 6u IC=30
+* Vt no forma parte del circuito: sus quiebres obligan a pasos cortos en el primer milisegundo,
+* mientras la copia a se descarga.
+Vt tm 0 PWL(0 0 0.2m 1 0.4m 0 0.6m 1 0.8m 0 1m 1)
+.options method=gear
+.tran 10u 20 0 50m uic
+.meas tran ton when v(ca)=30
+.meas tran toff when v(cb)=75
+.meas tran periodo param='ton+toff'
+* respuesta: a) t encendida = ton
+* respuesta: b) t entre destellos = toff
+* respuesta: periodo = periodo
+.end

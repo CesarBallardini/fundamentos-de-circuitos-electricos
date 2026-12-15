@@ -1,0 +1,14 @@
+Problema 3.88 - ganancia con realimentacion (figura 3.124)
+* Con vs = 1 V, la ganancia vo/vs es v(o) en volts; Vm (0 V) mide Io, de A a B.
+Va s 0 DC 1
+Ra s a 200
+Rb a 0 100
+Vm a y DC 0
+Rc y b 2k
+Ea b 0 o 0 0.001
+* 40 Io sale del nodo vo hacia tierra
+Fa o 0 Vm 40
+Rd o 0 10k
+* respuesta: vo/vs = v(o)
+.op
+.end

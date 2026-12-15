@@ -1,0 +1,30 @@
+Problema 19.93 - amplificador de emisor comun con resistor de emisor
+* Nodos: 1 base; 2 colector; Vb mide la corriente de base (de 1 a 3); 4 entre hie y E1 (hre*Vce);
+* 5 emisor. F1 lleva hfe*Ib del colector al emisor; R2 = 1/hoe; R3 = RE.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a: fuente de 1 V con Rs = 1000 ohm y carga de 3800 ohm.
+Vba n1a n3a 0
+R1a n3a n4a 2000
+E1a n4a n5a n2a n5a 0.00025
+F1a n2a n5a Vba 150
+R2a n2a n5a 100000
+R3a n5a 0 200
+Vsa fa 0 DC 1
+Rsa fa n1a 1000.0
+RLa n2a 0 3800.0
+* Copia b: Vs anulada (Rs = 1000 ohm en el puerto 1) y 1 A en el puerto 2.
+Vbb n1b n3b 0
+R1b n3b n4b 2000
+E1b n4b n5b n2b n5b 0.00025
+F1b n2b n5b Vbb 150
+R2b n2b n5b 100000
+R3b n5b 0 200
+Rsb n1b 0 1000.0
+Ipb 0 n2b DC 1
+* respuesta: Av = Vc/Vb = v(n2a)/v(n1a)
+* respuesta: Ai = Ic/Ib = (-v(n2a)/3800.0)/i(vba)
+* respuesta: Zent = v(n1a)/i(vba)
+* respuesta: Vo/Vs = v(n2a)
+* respuesta: Zsal = v(n2b)
+.op
+.end

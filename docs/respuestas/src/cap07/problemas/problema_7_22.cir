@@ -1,0 +1,19 @@
+Problema 7.22 - 2 H + 1 ohm con i(0) = 10 A, en paralelo con 5 ohm y 20 ohm
+* i(Vm) es i, hacia abajo por la rama del inductor; v = v(t).
+R5 t 0 5
+Vm t t2 0
+L1 t2 m 2 IC=10
+R1 m 0 1
+R20 t 0 20
+* Vt no forma parte del circuito: marca el instante 1 ns para que .meas mida justo despues de t = 0.
+Vt tm 0 PWL(0 0 1n 1)
+.options method=gear
+.tran 0.1m 8 0 0.5m uic
+.meas tran i0 find i(Vm) at=1n
+.meas tran x1 find i(Vm) at=0.2
+.meas tran x2 find i(Vm) at=0.8
+.meas tran xf find i(Vm) at=8
+.meas tran tau param='(0.8-0.2)/ln((x1-xf)/(x2-xf))'
+* respuesta: i(0+) = i0
+* respuesta: τ = tau
+.end

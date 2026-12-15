@@ -1,0 +1,33 @@
+Ejemplo 5.7 - diseno de vo = -5v1 + 3v2
+* Diseno 1, un amplificador (figura 5.24): v1 por R1 a la entrada inversora n, R2 de n a la salida o; v2 por R3
+* a la entrada no inversora p, R4 de p a tierra. El camino inversor da R2/R1 = 5; el no inversor amplifica por 1
+* + R2/R1 = 6 lo que llega a p, que debe ser v2/2: R3 = R4. Diseno 2, dos amplificadores (figura 5.25): un
+* inversor de v2 con R3 y 3R3 da va = -3v2, y un sumador con 5R1 para va, R1 para v1 y 5R1 de realimentacion da
+* vo = -(va + 5v1). Con R1 = 10 kohm y R3 = 20 kohm se comprueban los dos disenos con v1 = 1 V y v2 = 2 V (datos
+* supuestos), para los que vo debe valer -5 + 6 = 1 V.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+* Varias copias del circuito, cada una con el sufijo de nodo _<copia>: d1, d2.
+* Copia d1
+V1 x1_d1 0 DC 1.0
+V2 x2_d1 0 DC 2.0
+R1 x1_d1 n_d1 10e3
+R2 n_d1 o_d1 50e3
+R3 x2_d1 p_d1 20e3
+R4 p_d1 0 20e3
+E1 o_d1 0 p_d1 n_d1 1e6
+* Copia d2
+V3 x1_d2 0 DC 1.0
+V4 x2_d2 0 DC 2.0
+R5 x2_d2 n1_d2 20e3
+R6 n1_d2 a_d2 60e3
+E2 a_d2 0 0 n1_d2 1e6
+R7 a_d2 n2_d2 50e3
+R8 x1_d2 n2_d2 10e3
+R9 n2_d2 o_d2 50e3
+E3 o_d2 0 0 n2_d2 1e6
+* respuesta: vo con un amplificador = v(o_d1)
+* respuesta: va con dos amplificadores = v(a_d2)
+* respuesta: vo con dos amplificadores = v(o_d2)
+.op
+.end

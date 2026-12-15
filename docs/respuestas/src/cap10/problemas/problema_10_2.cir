@@ -1,0 +1,11 @@
+Problema 10.2 - divisor con -j5 ohm y j4 ohm en paralelo (figura 10.51)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+V1 a 0 AC 4 0
+R1 a o 2
+C1 o 0 0.2
+L1 o 0 4
+* respuesta: Vo = v(o)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

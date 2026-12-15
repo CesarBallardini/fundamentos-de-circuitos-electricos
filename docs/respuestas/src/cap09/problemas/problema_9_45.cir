@@ -1,0 +1,14 @@
+Problema 9.45 - fuente de 5 A con dos divisores de corriente
+* Se simula a omega = 1 rad/s: -j2 ohm es un capacitor de 0.5 F y j4 ohm un inductor de 4 H.
+* Vm mide Io, de c hacia el resistor de 2 ohm.
+I1 0 a DC 0 AC 5
+R1 a b 2
+C1 b 0 0.5
+L1 b c 4
+C2 c 0 0.5
+Vm c d 0
+R2 d 0 2
+* respuesta: Io = i(vm)
+* omega = 1 rad/s: f = omega/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

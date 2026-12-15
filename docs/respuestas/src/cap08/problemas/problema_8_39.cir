@@ -1,0 +1,13 @@
+Problema 8.39 - 60u(t) V y 30 ohm hasta a; 20 ohm de a a tierra; 0.5 F de a a b; 0.25 H de b a 30u(t) V
+* Las fuentes son PWL que suben en 1 ns; antes todo esta en cero. v = v(a) - v(b).
+V60 s 0 PWL(0 0 1n 60)
+R30 s a 30
+R20 a 0 20
+C1 a b 0.5
+L1 b c 0.25
+V30 c 0 PWL(0 0 1n 30)
+.options method=gear
+.tran 1m 150 0 50m
+.meas tran vinf find par('v(a)-v(b)') at=149
+* respuesta: v(∞) = vinf
+.end

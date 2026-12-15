@@ -1,0 +1,26 @@
+Ejemplo 12.5 - fuente en delta de 210 V y carga en estrella de 40 + j25 ohm
+* Fuente en delta con 1 uohm en serie con cada fuente y el vertice c como referencia. Sin impedancia de
+* linea, la tension de fase de la carga, v(xa) - v(xn), es la Van de la estrella equivalente.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Vab a qab AC 210 0
+Rsab qab b 1u
+Vbc b qbc AC 210 -120
+Rsbc qbc c 1u
+Vca c qca AC 210 120
+Rsca qca a 1u
+Vtierra c 0 0
+VLa a xa 0
+VLb b xb 0
+VLc c xc 0
+RA xa mA 40
+LA mA xn 25
+RB xb mB 40
+LB mB xn 25
+RC xc mC 40
+LC mC xn 25
+* respuesta: Van = v(xa)-v(xn)
+* respuesta: Ia = i(vla)
+* respuesta: Ib = i(vlb)
+* respuesta: Ic = i(vlc)
+.ac lin 1 0.159154943 0.159154943
+.end

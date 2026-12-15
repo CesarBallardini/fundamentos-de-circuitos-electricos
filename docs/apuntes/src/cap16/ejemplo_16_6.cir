@@ -1,0 +1,15 @@
+Ejemplo 16.6 - fuente de corriente, fuente controlada 2ix y carga de 5 ohm
+* I1 es el escalon de 10 A (cd con uic) que entra en a. Rama central: 5 ohm de a a x y la fuente
+* controlada de x a tierra, v(x) = 2 ix (H1, con ix medida por VX). Rama de la carga: 2 H de a a o, VX
+* (0 V) y 5 ohm a tierra; vo = v(m).
+I1 0 a 10
+R1 a x 5
+H1 x 0 VX 2
+L1 a o 2 IC=0
+VX o m 0
+R2 m 0 5
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 0.5 0 1m uic
+.meas tran vo1 find v(m) at=0.5
+* respuesta: vo(0.5 s) = vo1
+.end

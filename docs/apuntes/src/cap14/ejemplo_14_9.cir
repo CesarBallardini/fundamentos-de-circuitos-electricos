@@ -1,0 +1,13 @@
+Ejemplo 14.9 - resonancia de un tanque con perdidas (figura 14.28)
+* Fuente de corriente de 1 A de pico hacia el nodo a; tres ramas en paralelo entre a y la referencia.
+I1 0 a dc 0 ac 1
+C1 a 0 0.1
+R1 a 0 10
+L1 a b 2
+R2 b 0 2
+* En la resonancia la admitancia es real: la tension de a queda en fase con la corriente de la fuente.
+.meas ac f0 when vp(a)=0
+.meas ac w0 param='6.283185307179586*f0'
+* respuesta: ω0 = w0
+.ac lin 2001 0.2 0.4
+.end

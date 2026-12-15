@@ -1,0 +1,10 @@
+Problema 6.84 - inductor de 8 mH con i = 5 sen^2(pi t) mA
+* sen^2(pi t) = (1 - cos 2 pi t)/2: una fuente de corriente de comportamiento (B). La fuente de 0 V mide la
+* corriente del inductor.
+B1 0 x I=2.5m*(1-cos(2*pi*time))
+Vi x a 0
+L1 a 0 8m ic=0
+.tran 1m 1 0 1m uic
+.meas tran w find par('0.5*8e-3*i(vi)*i(vi)') at=0.5
+* respuesta: w(0.5 s) = w
+.end

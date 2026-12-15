@@ -1,0 +1,26 @@
+Ejemplo 14.8 - RLC en paralelo de alta Q (figura 14.27): R = 8 kohm, L = 0.2 mH, C = 8 uF
+* La fuente de 10 V de pico esta aplicada sobre las tres ramas; Vm (0 V) mide la corriente io que entrega y H1
+* la copia en el nodo i (1 V por ampere).
+V1 in 0 dc 0 ac 10
+Vm in o 0
+R1 o 0 8k
+L1 o 0 0.2m
+C1 o 0 8u
+H1 i 0 Vm 1
+* En la resonancia la admitancia vale 1/R: io queda en fase con la tension. En omega1 y omega2 su modulo es
+* sqrt(2)/R, de modo que io vale sqrt(2) * 10/8000 = 1.767767 mA.
+.meas ac f0 when vp(i)=0
+.meas ac f1 when vm(i)=1.7677669529663689e-3 cross=1
+.meas ac f2 when vm(i)=1.7677669529663689e-3 cross=2
+.meas ac w0 param='6.283185307179586*f0'
+.meas ac w1 param='6.283185307179586*f1'
+.meas ac w2 param='6.283185307179586*f2'
+.meas ac bw param='w2-w1'
+.meas ac q param='w0/bw'
+* respuesta: ω0 = w0
+* respuesta: Q = q
+* respuesta: B = bw
+* respuesta: ω1 = w1
+* respuesta: ω2 = w2
+.ac lin 40001 3968.87 3988.87
+.end

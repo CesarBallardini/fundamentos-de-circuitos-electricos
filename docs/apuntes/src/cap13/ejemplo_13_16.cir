@@ -1,0 +1,21 @@
+Ejemplo 13.16 - acoplar un altavoz a un amplificador
+* Transformador ideal 1:n: d1/u1 bornes con y sin punto del primario, d2/u2 los del secundario.
+* E impone V(d2,u2) = n V(d1,u1); la fuente de 0 V mide la corriente que sale por d2, y F hace que por d1
+* entre n veces esa corriente.
+.subckt ideal d1 u1 d2 u2 n=1
+E1 x u2 d1 u1 {n}
+Vm x d2 DC 0
+F1 d1 u1 Vm {n}
+.ends ideal
+* Dos copias con VTh = 1 V (eficaz): el altavoz conectado directamente (a) y a traves del ideal 1:0.25 (b).
+Vth1 s1 0 DC 0 AC 1
+R1 s1 a 192
+RLa a 0 12
+Vth2 s2 0 DC 0 AC 1
+R2 s2 p 192
+X1 p 0 q 0 ideal n=0.25
+RLb q 0 12
+* respuesta: P sin transformador = mag(v(a))^2/12
+* respuesta: P con transformador = mag(v(q))^2/12
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

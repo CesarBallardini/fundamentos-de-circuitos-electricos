@@ -1,0 +1,15 @@
+Problema 11.9 - amplificador no inversor con carga 20 kohm - j12 kohm (fasores eficaces)
+* A w = 1 rad/s: j6 kohm es 6 kH, j4 kohm es 4 kH y -j12 kohm es 1/12000 F.
+* El amplificador ideal es E1 con ganancia 1e9 entre la entrada + (p) y la - (n).
+V1 p 0 AC 10 30
+E1 o 0 p n 1e9
+R1 o f 10k
+L1 f n 6k
+R2 n g 2k
+L2 g 0 4k
+R3 o q 20k
+C1 q 0 {1/12000}
+* respuesta: Vo rms = v(o)
+* respuesta: P 20 kΩ = mag(v(o)-v(q))^2/20e3
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

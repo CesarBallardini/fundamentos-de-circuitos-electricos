@@ -1,0 +1,19 @@
+Problema 7.67 - seguidor con tres resistores de 10 kohm y 1 uF con v(0) = 5 V
+* El amplificador operacional es una fuente E de ganancia 1e6 (salida o unida a la entrada inversora);
+* l es el nodo comun de los tres resistores, p la entrada no inversora; vo = v(o).
+E1 o 0 p o 1e6
+Ra l o 10k
+Rb l p 10k
+Rc l 0 10k
+C1 p 0 1u IC=5
+* Vt no forma parte del circuito: marca el instante 1 ns para que .meas mida justo despues de t = 0.
+Vt tm 0 PWL(0 0 1n 1)
+.options method=gear
+.tran 30u 0.6 0 0.15m uic
+.meas tran vo0 find v(o) at=1n
+.meas tran x1 find v(o) at=0.015
+.meas tran x2 find v(o) at=0.06
+.meas tran tau param='(0.06-0.015)/ln(x1/x2)'
+* respuesta: vo(0+) = vo0
+* respuesta: τ = tau
+.end

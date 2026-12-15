@@ -1,0 +1,16 @@
+Problema 6.65 - dos inductores cargados conectados a una caja negra (figura 6.87)
+* La caja es una fuente de 50 exp(-200t) mV (EXP con td2 = 100 s, despues del final). Las corrientes iniciales
+* de los inductores salen por su + hacia la caja; i(v1) es la corriente que entra a la caja.
+V1 t 0 EXP(50m 0 1e-12 5m 100 1)
+Va 0 xa 0
+L1 xa t 5 ic=4
+Vb 0 xb 0
+L2 xb t 20 ic=-2
+.tran 2u 0.1 0 2u uic
+.meas tran w1 find par('0.5*5*i(va)*i(va)') at=10u
+.meas tran w2 find par('0.5*20*i(vb)*i(vb)') at=10u
+.meas tran wc integ par('v(t)*i(v1)') from=0 to=0.1
+* respuesta: a) w 5 H = w1
+* respuesta: a) w 20 H = w2
+* respuesta: b) w caja = wc
+.end

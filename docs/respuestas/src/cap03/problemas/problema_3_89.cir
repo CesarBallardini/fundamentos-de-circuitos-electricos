@@ -1,0 +1,13 @@
+Problema 3.89 - polarizacion de un transistor (figura 3.125)
+* Modelo de continua: Vbe (0.7 V) de base a emisor y Fc = beta IB de colector a emisor.
+Va p 0 DC 3
+Vb q p DC 0.7
+Ra q b 100k
+Vbe b 0 DC 0.7
+Fc c 0 Vbe 100
+Vc c r DC 15
+Rb r 0 1k
+* respuesta: IB = i(vbe)
+* respuesta: VCE = v(c)
+.op
+.end

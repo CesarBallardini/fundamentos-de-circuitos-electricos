@@ -1,0 +1,13 @@
+Problema 3.22 - una fuente controlada en una rama a tierra (figura 3.71)
+Va s 0 DC 12
+Ra s v1 2
+Rb v1 0 4
+Ia v1 v2 DC 3
+Rc v1 v2 8
+Rd v2 y 1
+* E1 = 5 vo, con vo = v(s) - v(v1) y su - arriba (nodo y)
+E1 0 y s v1 5
+* respuesta: v1 = v(v1)
+* respuesta: v2 = v(v2)
+.op
+.end

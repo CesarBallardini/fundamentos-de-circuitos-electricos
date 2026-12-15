@@ -1,0 +1,13 @@
+Problema 10.3 - nodo con fuente de tension y de corriente (figura 10.52), omega = 4 rad/s
+* 16 sen 4t V = 16 cos(4t - 90) V: fasor 16/-90. La fuente de 2 cos 4t A entra en el nodo n (vo).
+V1 s 0 AC 16 -90
+R1 s b 4
+C1 b n {1/12}
+R2 n 0 1
+I1 0 n AC 2 0
+L1 n c 2
+R3 c 0 6
+* respuesta: Vo = v(n)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 4/(2 pi) Hz
+.ac lin 1 0.6366197723675814 0.6366197723675814
+.end

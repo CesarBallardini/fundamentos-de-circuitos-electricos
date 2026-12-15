@@ -1,0 +1,11 @@
+Problema 3.68 - nodal por inspeccion con dos nodos (figura 3.112)
+Ia 0 a DC 4
+Ra a 0 40
+Ib b a DC 3
+Rb a b 10
+Rc b 0 20
+Rd b c 25
+Va c 0 DC 24
+* respuesta: Vo = v(b)
+.op
+.end

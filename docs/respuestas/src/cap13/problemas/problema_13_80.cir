@@ -1,0 +1,17 @@
+Problema 13.80 - el circuito del problema 13.22, con ngspice
+* A w = 1 rad/s: -j50 -> 0.02 F, j40, j60, j80 -> 40, 60, 80 H; K = M/sqrt(L1 L2).
+* La fuente de 0 V mide Io; 1 nohm con L3 evita un lazo de fuente e inductores.
+Vs s 0 DC 0 AC 50
+Vio s s1 DC 0
+C1 s1 r 0.02
+L1 s m 40
+L2 r m 60
+L3 0 m1 80
+Rx m1 m 1e-9
+K12 L1 L2 0.4082482904638631
+K13 L1 L3 0.17677669529663687
+K23 L2 L3 0.4330127018922193
+R100 r 0 100
+* respuesta: Io = i(vio)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

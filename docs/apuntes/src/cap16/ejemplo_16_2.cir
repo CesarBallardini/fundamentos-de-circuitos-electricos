@@ -1,0 +1,12 @@
+Ejemplo 16.2 - capacitor con vo(0) = 5 V, fuente exponencial e impulso de corriente
+* B1 es 10 exp(-t) V; el impulso de 2 A s es un pulso de 1 us con la misma area (I1, entra en o).
+B1 1 0 V=10*exp(-time)
+R1 1 o 10
+R2 o 0 10
+C1 o 0 0.1 IC=5
+I1 0 o PULSE(0 2e+06 0 1n 1n 9.99e-07 100)
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 0.5 0 1m uic
+.meas tran vo1 find v(o) at=0.5
+* respuesta: vo(0.5 s) = vo1
+.end

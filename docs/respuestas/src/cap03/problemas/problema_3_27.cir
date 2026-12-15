@@ -1,0 +1,18 @@
+Problema 3.27 - conductancias y una fuente controlada (figura 3.76)
+* Las conductancias pasan a resistencias 1/G; Vm (0 V) mide io, la corriente del de 4 S a tierra.
+Ia 0 v1 DC 2
+Ib 0 v3 DC 4
+Ra v1 0 0.5
+Rb v3 0 0.5
+Rc v1 v2 1
+Rd v2 v3 1
+Vm v2 z DC 0
+Re z 0 0.25
+Rf v1 v3 0.25
+* F1 = io, de v1 a v3
+F1 v1 v3 Vm 1
+* respuesta: v1 = v(v1)
+* respuesta: v2 = v(v2)
+* respuesta: v3 = v(v3)
+.op
+.end

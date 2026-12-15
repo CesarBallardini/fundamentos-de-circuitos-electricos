@@ -1,0 +1,24 @@
+Ejemplo 4.1 - linealidad con una fuente controlada (figura 4.2)
+* Nodos: a arriba a la izquierda, b arriba en el centro, c arriba a la derecha; m entre el 4 ohm
+* y vs (rama central); r entre el 4 ohm y la fuente 3vx (rama derecha). E1: v(0) - v(r) = 3 vx.
+* Io baja por la rama derecha: Io = (v(c) - v(r))/4.
+* Copia _12: vs = 12 V.
+R1_12 a_12 0 6
+R2_12 a_12 b_12 2
+R3_12 b_12 m_12 4
+V1_12 m_12 0 DC 12
+R4_12 b_12 c_12 8
+R5_12 c_12 r_12 4
+E1_12 0 r_12 a_12 b_12 3
+* Copia _24: vs = 24 V.
+R1_24 a_24 0 6
+R2_24 a_24 b_24 2
+R3_24 b_24 m_24 4
+V1_24 m_24 0 DC 24
+R4_24 b_24 c_24 8
+R5_24 c_24 r_24 4
+E1_24 0 r_24 a_24 b_24 3
+* respuesta: Io con 12 V = (v(c_12)-v(r_12))/4
+* respuesta: Io con 24 V = (v(c_24)-v(r_24))/4
+.op
+.end

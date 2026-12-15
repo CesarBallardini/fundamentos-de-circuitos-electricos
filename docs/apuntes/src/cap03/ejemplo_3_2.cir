@@ -1,0 +1,15 @@
+Ejemplo 3.2 - analisis nodal con una fuente controlada (figura 3.5)
+* Vix (0 V) mide ix, la corriente del resistor de 2 ohm del nodo 1 al nodo 2.
+I3 0 1 DC 3
+R2 1 x 2
+Vix x 2 DC 0
+R4a 1 3 4
+R8 2 3 8
+R4b 2 0 4
+* F1 = 2 ix saca corriente del nodo 3 hacia tierra
+F1 3 0 Vix 2
+* respuesta: v1 = v(1)
+* respuesta: v2 = v(2)
+* respuesta: v3 = v(3)
+.op
+.end

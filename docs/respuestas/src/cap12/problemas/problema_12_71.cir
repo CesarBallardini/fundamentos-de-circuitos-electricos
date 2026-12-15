@@ -1,0 +1,22 @@
+Problema 12.71 - delta desbalanceada con dos wattimetros
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente. Van = 208/sqrt(3) a -30 grados, para que Vab = 208 a 0 grados.
+* Sin impedancia de linea, la delta va sobre a, b, c (AB 20, BC 10 - j10, CA 12 + j5 ohm).
+* W1: corriente de la linea a, tension Vab; W2: corriente de la linea c, tension Vcb.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC {208/sqrt(3)} -30
+Vb b 0 AC {208/sqrt(3)} -150
+Vc c 0 AC {208/sqrt(3)} 90
+VmAB a pAB 0
+RAB pAB b 20
+VmBC b pBC 0
+RBC pBC mBC 10
+CBC mBC c {1/10}
+VmCA c pCA 0
+RCA pCA mCA 12
+LCA mCA a 5
+* respuesta: a) W1 = real((v(a)-v(b))*conj(-i(va)))
+* respuesta: a) W2 = real((v(c)-v(b))*conj(-i(vc)))
+* respuesta: b) |S| = mag(v(a)*conj(-i(va)) + v(b)*conj(-i(vb)) + v(c)*conj(-i(vc)))
+* respuesta: S = v(a)*conj(-i(va)) + v(b)*conj(-i(vb)) + v(c)*conj(-i(vc))
+.ac lin 1 0.159154943 0.159154943
+.end

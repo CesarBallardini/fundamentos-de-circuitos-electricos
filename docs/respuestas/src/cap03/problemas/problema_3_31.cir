@@ -1,0 +1,19 @@
+Problema 3.31 - un supernodo con dos fuentes controladas (figura 3.80)
+* Vm (0 V) mide Io, la corriente que baja por el resistor de 4 ohm del nodo v3.
+Ia 0 v1 DC 1
+Ra v1 0 4
+Vm v3 z DC 0
+Rb z 0 4
+* H1 = 4 Io, con su + en v2
+H1 v2 v1 Vm 4
+Rc v2 0 1
+* G1 = 2 vo, de v3 a v2, con vo = v1 - v3
+G1 v3 v2 v1 v3 2
+Rd v1 v3 1
+Re v3 t 2
+Va t 0 DC 10
+* respuesta: v1 = v(v1)
+* respuesta: v2 = v(v2)
+* respuesta: v3 = v(v3)
+.op
+.end

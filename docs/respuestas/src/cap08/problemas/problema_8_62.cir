@@ -1,0 +1,13 @@
+Problema 8.62 - 10u(t) V y 3 ohm hasta a; 1/18 F y 2 H de a a tierra
+* La fuente es una PWL que sube en 1 ns. vR = v(s) - v(a).
+V1 s 0 PWL(0 0 1n 10)
+R3 s a 3
+C1 a 0 {1/18}
+L1 a 0 2
+.options method=gear
+.tran 1m 15 0 2m
+.meas tran vr0 find par('v(s)-v(a)') at=100n
+.meas tran vrinf find par('v(s)-v(a)') at=14.9
+* respuesta: vR(0+) = vr0
+* respuesta: vR(∞) = vrinf
+.end

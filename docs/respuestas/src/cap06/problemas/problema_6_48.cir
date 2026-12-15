@@ -1,0 +1,12 @@
+Problema 6.48 - corriente y tension en cd (figura 6.71)
+* El .op pone el inductor en corto y abre el capacitor. Toda la corriente del inductor va al resistor de
+* 20 kohm: i = i(l1); v = v(b).
+I1 0 a 5m
+R1 a 0 30k
+L1 a b 2m
+C1 b 0 6u
+R2 b 0 20k
+* respuesta: i = i(l1)
+* respuesta: v = v(b)
+.op
+.end

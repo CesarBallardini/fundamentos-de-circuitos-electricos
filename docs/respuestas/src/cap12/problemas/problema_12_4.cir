@@ -1,0 +1,19 @@
+Problema 12.4 - estrella de 40 a 30 grados ohm con 200 V de linea
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* xa, xb, xc: bornes de la carga (SPICE no distingue A de a); xn: neutro de la carga.
+* Z = 40 a 30 grados = 34.641 + j20 ohm.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC {200/sqrt(3)} 0
+Vb b 0 AC {200/sqrt(3)} -120
+Vc c 0 AC {200/sqrt(3)} 120
+RA a mA 34.64101615
+LA mA xn 20
+RB b mB 34.64101615
+LB mB xn 20
+RC c mC 34.64101615
+LC mC xn 20
+* respuesta: Ia = -i(va)
+* respuesta: Ib = -i(vb)
+* respuesta: Ic = -i(vc)
+.ac lin 1 0.159154943 0.159154943
+.end

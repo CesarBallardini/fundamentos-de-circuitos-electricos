@@ -1,0 +1,12 @@
+Problema 3.18 - un supernodo de los nodos 1 y 3 (figura 3.67)
+Va n3 n1 DC 10
+Ra n1 n2 2
+Rb n2 n3 2
+Rc n1 0 4
+Rd n3 0 8
+Ia 0 n2 DC 5
+* respuesta: v1 = v(n1)
+* respuesta: v2 = v(n2)
+* respuesta: v3 = v(n3)
+.op
+.end

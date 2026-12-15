@@ -1,0 +1,22 @@
+Problema 10.39 - tres mallas con un puente (figura 10.85)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* I1 sale por el + de V1; Vm2 mide I2, que baja por el capacitor de -j25 ohm; Vm3 mide I3, que va de a
+* hacia c por el resistor de 10 ohm; Vm mide Ix, que baja por el resistor de 8 ohm.
+V1 s 0 AC 12 64
+R1 s a 20
+C1 a b {1/15}
+L1 b c 16
+C2 c y 0.04
+Vm2 y 0 0
+Vm b x 0
+R2 x 0 8
+Vm3 a z 0
+R3 z c 10
+* respuesta: I1 = -i(v1)
+* respuesta: I2 = i(vm2)
+* respuesta: I3 = i(vm3)
+* respuesta: Ix = i(vm)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

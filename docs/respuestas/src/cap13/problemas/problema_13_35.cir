@@ -1,0 +1,18 @@
+Problema 13.35 - tres mallas unidas solo por induccion
+* A w = 1 rad/s: j4, j6, j20, j15 -> 4, 6, 20, 15 H; -j4 -> 0.25 F. Las tres mallas van a tierra.
+Vs s 0 DC 0 AC 16
+R10 s p 10
+L1 p 0 4
+L2 0 q 6
+K12 L1 L2 0.4082482904638631
+R30 q r 30
+L3 r 0 20
+L4 u 0 15
+K34 L3 L4 0.6928203230275509
+R5 u w 5
+C1 w 0 0.25
+* respuesta: I1 = i(l1)
+* respuesta: I2 = (v(q)-v(r))/30
+* respuesta: I3 = (v(u)-v(w))/5
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

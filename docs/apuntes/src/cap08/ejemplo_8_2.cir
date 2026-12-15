@@ -1,0 +1,22 @@
+Ejemplo 8.2 - 3u(t) A y 2 ohm en a; 4 ohm de a a b; 1/2 F en serie con 20 V, y 0.6 H, de b a tierra
+* La fuente de corriente es una PWL que sube en 1 ns. vC = v(b) - v(m); Vm mide iL, hacia abajo.
+I1 0 a PWL(0 0 1n 3)
+R2 a 0 2
+R4 a b 4
+C1 b m 0.5
+V20 m 0 20
+Vm b b2 0
+L1 b2 0 0.6
+.options method=gear
+.tran 10m 100 0 10m
+.meas tran vc0 find par('v(b)-v(m)') at=100n
+.meas tran vr0 find v(a) at=100n
+.meas tran ilinf find i(Vm) at=99.9
+.meas tran vcinf find par('v(b)-v(m)') at=99.9
+.meas tran vrinf find v(a) at=99.9
+* respuesta: vC(0+) = vc0
+* respuesta: vR(0+) = vr0
+* respuesta: iL(∞) = ilinf
+* respuesta: vC(∞) = vcinf
+* respuesta: vR(∞) = vrinf
+.end

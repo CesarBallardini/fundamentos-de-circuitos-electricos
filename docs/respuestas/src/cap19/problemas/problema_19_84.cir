@@ -1,0 +1,27 @@
+Problema 19.84 - parametros de transmision con una fuente Vo/2
+* Nodos: 1 y 2 bornes +; 3 nodo central. G1 lleva 0.5*(V1 - V2) del nodo 3 a tierra.
+* Con 1 V en la entrada: A = 1/V2 y C = I1/V2 con la salida abierta; B = 1/(-I2) y D = I1/(-I2) en corto.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros T, ensayo 1): puerto 1 1 V, puerto 2 abierto.
+R1a n1a 0 2
+R2a n1a n3a 1
+R3a n3a n2a 1
+R4a n1a n2a 1
+G1a n3a 0 n1a n2a 0.5
+R5a n2a 0 2
+Vp1a n1a 0 DC 1
+* Copia b (parametros T, ensayo 2): puerto 1 1 V, puerto 2 en corto.
+R1b n1b 0 2
+R2b n1b n3b 1
+R3b n3b n2b 1
+R4b n1b n2b 1
+G1b n3b 0 n1b n2b 0.5
+R5b n2b 0 2
+Vp1b n1b 0 DC 1
+Vp2b n2b 0 DC 0
+* respuesta: A = 1/v(n2a)
+* respuesta: B = 1/i(vp2b)
+* respuesta: C = (-i(vp1a))/v(n2a)
+* respuesta: D = (-i(vp1b))/i(vp2b)
+.op
+.end

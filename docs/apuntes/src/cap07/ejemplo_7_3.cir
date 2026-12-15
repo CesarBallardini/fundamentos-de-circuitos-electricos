@@ -1,0 +1,20 @@
+Ejemplo 7.3 - inductor de 0.5 H con i(0) = 10 A y una fuente dependiente 3i (figura 7.13)
+* Nodo a arriba. Vm (0 V) en serie con el inductor: i(Vm) es i hacia abajo.
+* H1 es la fuente de tension 3i (+ en b) en serie con 4 ohm; ix = v(a)/2 hacia abajo.
+Vm a a2 0
+L1 a2 0 0.5 IC=10
+R2 a 0 2
+R4 a b 4
+H1 b 0 Vm 3
+* Vt no forma parte del circuito: marca el instante 1 ns para que .meas mida justo despues de t = 0.
+Vt tm 0 PWL(0 0 1n 1)
+.options method=gear
+.tran 1m 30 0 5m uic
+.meas tran x1 find i(Vm) at=0.5
+.meas tran x2 find i(Vm) at=2
+.meas tran xf find i(Vm) at=30
+.meas tran tau param='(2-0.5)/ln((x1-xf)/(x2-xf))'
+.meas tran ix0 find par('v(a)/2') at=1n
+* respuesta: τ = tau
+* respuesta: ix(0+) = ix0
+.end

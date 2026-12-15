@@ -1,0 +1,35 @@
+Problema 19.2 - parametros z de la escalera de 1 ohm
+* Arriba los nodos 1, 3, 4, 5, 2; abajo 0, 6, 7, 8, 9. El puerto 2 esta entre 2 (+) y 9 (-).
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros z, ensayo 1): puerto 1 1 A, puerto 2 abierto.
+R1a n1a n3a 1
+R2a n3a n4a 1
+R3a n4a n5a 1
+R4a n5a n2a 1
+R5a 0 n6a 1
+R6a n6a n7a 1
+R7a n7a n8a 1
+R8a n8a n9a 1
+R9a n3a n6a 1
+R10a n4a n7a 1
+R11a n5a n8a 1
+Ip1a 0 n1a DC 1
+* Copia b (parametros z, ensayo 2): puerto 1 abierto, puerto 2 1 A.
+R1b n1b n3b 1
+R2b n3b n4b 1
+R3b n4b n5b 1
+R4b n5b n2b 1
+R5b 0 n6b 1
+R6b n6b n7b 1
+R7b n7b n8b 1
+R8b n8b n9b 1
+R9b n3b n6b 1
+R10b n4b n7b 1
+R11b n5b n8b 1
+Ip2b n9b n2b DC 1
+* respuesta: z11 = v(n1a)
+* respuesta: z12 = v(n1b)
+* respuesta: z21 = (v(n2a)-v(n9a))
+* respuesta: z22 = (v(n2b)-v(n9b))
+.op
+.end

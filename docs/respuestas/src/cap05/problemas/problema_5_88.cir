@@ -1,0 +1,25 @@
+Problema 5.88 - puente y amplificador de instrumentacion
+* Figura 5.106 con vi = 1 V: un puente (20 kohm y 30 kohm arriba, nodo t; 40 kohm y 80 kohm abajo, nodo b)
+* alimenta un amplificador de instrumentacion de tres amplificadores: t y b van a las entradas no inversoras de
+* los dos primeros, unidos por 10 kohm, 2 kohm y 10 kohm entre sus salidas; la etapa de diferencia tiene 25 kohm
+* y 500 kohm. Las entradas no cargan el puente: vT = 0.6vi, vB = (2/3)vi y vo = (500/25)(1 + 2*10/2)(vB - vT).
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 l 0 DC 1.0
+R1 l t 2e4
+R2 t 0 3e4
+R3 l b 4e4
+R4 b 0 8e4
+R5 n1 o1 1e4
+R6 n1 n2 2e3
+R7 n2 o2 1e4
+E1 o1 0 t n1 1e6
+E2 o2 0 b n2 1e6
+R8 o1 n3 25e3
+R9 n3 o 5e5
+R10 o2 p3 25e3
+R11 p3 0 5e5
+E3 o 0 p3 n3 1e6
+* respuesta: vo/vi = v(o)/v(l)
+.op
+.end

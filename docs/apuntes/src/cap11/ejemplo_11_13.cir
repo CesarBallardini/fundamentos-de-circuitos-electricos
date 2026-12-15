@@ -1,0 +1,14 @@
+Ejemplo 11.13 - fuente de 220 V rms, linea 4 + j2 ohm y carga 15 - j10 ohm (figura 11.24)
+* A w = 1 rad/s: j2 ohm es un inductor de 2 H y -j10 ohm un capacitor de 0.1 F. Fasores eficaces: S = V I*.
+V1 a 0 AC 220 0
+R1 a b 4
+L1 b c 2
+R2 c d 15
+C2 d 0 0.1
+* -i(v1) es la corriente de la linea, que sale por el + de la fuente.
+* respuesta: |I| = mag(i(v1))
+* respuesta: S línea = (v(a)-v(c))*conj(-i(v1))
+* respuesta: S carga = v(c)*conj(-i(v1))
+* respuesta: S fuente = v(a)*conj(-i(v1))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

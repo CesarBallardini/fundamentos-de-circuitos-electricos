@@ -1,0 +1,25 @@
+Problema 7.56 - 0.5 H cuando la llave separa la fuente de 2 A (con 12 ohm) del nodo b
+* Llave cerrada hasta t = 0, abierta desde t = 1 ns; i = (v(b) - v(c))/6 baja por el inductor; v = v(c).
+I1 0 a 2
+R12 a 0 12
+S1 a b k1 0 llave
+Vk1 k1 0 PWL(0 1 1n 0)
+R20 b 0 20
+R6 b c 6
+L1 c 0 0.5
+R5 b d 5
+V20 d 0 20
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 25u 1 0 0.1m
+.meas tran i0 find par('(v(b)-v(c))/6') at=1u
+.meas tran iinf find par('(v(b)-v(c))/6') at=1
+.meas tran v0 find v(c) at=1u
+.meas tran x1 find v(c) at=0.02
+.meas tran x2 find v(c) at=0.08
+.meas tran tau param='(0.08-0.02)/ln(x1/x2)'
+* respuesta: i(0) = i0
+* respuesta: i(∞) = iinf
+* respuesta: v(0+) = v0
+* respuesta: τ = tau
+.end

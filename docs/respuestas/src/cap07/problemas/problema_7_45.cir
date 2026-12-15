@@ -1,0 +1,20 @@
+Problema 7.45 - 3 uF con vo(0) = 1 V y la fuente 6u(t) V, 20 kohm, 40 ohm y 10 kohm
+* 6u(t) como PWL que sube en 1 ns; vo = v(b).
+Vs s 0 PWL(0 0 1n 6)
+R20 s a 20k
+R40 a 0 40
+R10 a b 10k
+C1 b 0 3u IC=1
+* Vt no forma parte del circuito: marca el instante 1 ns para que .meas mida justo despues de t = 0.
+Vt tm 0 PWL(0 0 1n 1)
+.options method=gear
+.tran 30u 0.6 0 0.15m uic
+.meas tran vo0 find v(b) at=1n
+.meas tran x1 find v(b) at=0.015
+.meas tran x2 find v(b) at=0.06
+.meas tran xf find v(b) at=0.6
+.meas tran tau param='(0.06-0.015)/ln((x1-xf)/(x2-xf))'
+* respuesta: vo(0+) = vo0
+* respuesta: vo(∞) = xf
+* respuesta: τ = tau
+.end

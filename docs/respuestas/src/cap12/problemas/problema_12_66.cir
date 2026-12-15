@@ -1,0 +1,22 @@
+Problema 12.66 - estrella resistiva de cuatro hilos a 208 V con tres wattimetros
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* Resistencias de a, b, c al neutro xn de la carga; el neutro es una fuente de 0 V (VN) que
+* mide I1 + I2 + I3 de xn hacia n: In, hacia la carga, es -i(vn).
+Va a 0 AC {208/sqrt(3)} 0
+Vb b 0 AC {208/sqrt(3)} -120
+Vc c 0 AC {208/sqrt(3)} 120
+RA a xn 48
+RB b xn 40
+RC c xn 60
+VN xn 0 0
+* respuesta: a) Vp = mag(v(a))
+* respuesta: b) I1 = -i(va)
+* respuesta: b) I2 = -i(vb)
+* respuesta: b) I3 = -i(vc)
+* respuesta: b) In = -i(vn)
+* respuesta: c) W1 = real(v(a)*conj(-i(va)))
+* respuesta: c) W2 = real(v(b)*conj(-i(vb)))
+* respuesta: c) W3 = real(v(c)*conj(-i(vc)))
+* respuesta: d) P = real(v(a)*conj(-i(va)) + v(b)*conj(-i(vb)) + v(c)*conj(-i(vc)))
+.ac lin 1 0.159154943 0.159154943
+.end

@@ -1,0 +1,15 @@
+Problema 3.16 - conductancias y un supernodo controlado (figura 3.65)
+* Las conductancias pasan a resistencias 1/G.
+Ia 0 v1 DC 2
+Ra v1 0 1
+Rb v1 v3 0.5
+* E1 = 2 vo, con vo = v2
+E1 v1 v2 v2 0 2
+Rc v2 0 0.25
+Rd v2 v3 0.125
+Va v3 0 DC 13
+* respuesta: v1 = v(v1)
+* respuesta: v2 = v(v2)
+* respuesta: v3 = v(v3)
+.op
+.end

@@ -1,0 +1,25 @@
+Ejemplo 7.5 - inductor de 2 H cuando el interruptor pone el nodo a a tierra (figura 7.19)
+* Llave abierta hasta t = 0, cerrada desde t = 1 ns. vo = v(a) - v(b); io = v(b)/6; i(Vm) es i.
+V1 s 0 10
+R2 s a 2
+S1 a 0 k1 0 llave
+Vk1 k1 0 PWL(0 0 1n 1)
+R3 a b 3
+R6 b 0 6
+Vm b b2 0
+L1 b2 0 2
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 1m 20 0 5m
+.meas tran i0 find i(Vm) at=1u
+.meas tran x1 find i(Vm) at=0.5
+.meas tran x2 find i(Vm) at=2
+.meas tran xf find i(Vm) at=20
+.meas tran tau param='(2-0.5)/ln((x1-xf)/(x2-xf))'
+.meas tran vo0 find par('v(a)-v(b)') at=1u
+.meas tran io0 find par('v(b)/6') at=1u
+* respuesta: i(0) = i0
+* respuesta: τ = tau
+* respuesta: vo(0+) = vo0
+* respuesta: io(0+) = io0
+.end

@@ -1,0 +1,15 @@
+Problema 3.93 - el circuito del ejemplo 3.11, a mano (figura 3.34)
+Va s 0 DC 24
+Ra s a 4
+Rb a 0 2
+Rc a x 2
+* 3 vo con vo = v(b), + del lado de B
+Ea b x b 0 3
+Rd a b 1
+Re b 0 8
+Rf b 0 4
+* respuesta: i1 = v(a)/2
+* respuesta: i2 = v(b)/8
+* respuesta: i3 = v(b)/4
+.op
+.end

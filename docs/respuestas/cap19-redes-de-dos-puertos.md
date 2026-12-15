@@ -4,6 +4,9 @@ Respuestas de todos los problemas de fin de capítulo, calculadas con las soluci
 `src/cap19/soluciones_cap19.py` y verificadas por sus pruebas.
 No provienen del apéndice de respuestas del libro.
 Las magnitudes van en unidades del SI y los fasores en forma polar (módulo∠ángulo).
+La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
+y Octave: tres programas sueltos, que se pueden copiar y correr por separado, y que las pruebas comparan
+con estas respuestas.
 
 ## Sección 19.2
 
@@ -15,6 +18,26 @@ Las magnitudes van en unidades del SI y los fasores en forma polar (módulo∠á
 
 Análisis nodal con un puerto abierto y 1 A en el otro; red recíproca (z12 = z21).
 
+??? example "Código del problema 19.1"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_1.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_1.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_1.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_1.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-2" markdown>
@@ -24,6 +47,26 @@ Análisis nodal con un puerto abierto y 1 A en el otro; red recíproca (z12 = z2
 **19.2** — z11 = 2.733 Ω; z12 = 0.06667 Ω; z21 = 0.06667 Ω; z22 = 2.733 Ω
 
 Análisis nodal (puerto abierto, 1 A en el otro); red simétrica y recíproca (z12 = z21).
+
+??? example "Código del problema 19.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_2.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_2.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_2.m"
+        ```
 
 </div>
 
@@ -35,6 +78,26 @@ Análisis nodal (puerto abierto, 1 A en el otro); red simétrica y recíproca (z
 
 Red T: zii = rama serie + rama común; z12 = z21 = rama común.
 
+??? example "Código del problema 19.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_3.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_3.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_3.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-4" markdown>
@@ -44,6 +107,26 @@ Red T: zii = rama serie + rama común; z12 = z21 = rama común.
 **19.4** — z11 = 4.615∠67.38° Ω; z12 = 4.615∠−112.62° Ω; z21 = 4.615∠−112.62° Ω; z22 = 6.008∠−72.81° Ω
 
 Análisis nodal con un puerto abierto y 1 A en el otro; red recíproca (z12 = z21).
+
+??? example "Código del problema 19.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_4.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_4.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_4.m"
+        ```
 
 </div>
 
@@ -55,6 +138,20 @@ Análisis nodal con un puerto abierto y 1 A en el otro; red recíproca (z12 = z2
 
 Parámetros y de la π, invertidos (z = y⁻¹), con impedancias en s.
 
+??? example "Código del problema 19.5"
+
+    === "Python"
+
+        ```python title="problema_19_5.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_5.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_5.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-6" markdown>
@@ -64,6 +161,26 @@ Parámetros y de la π, invertidos (z = y⁻¹), con impedancias en s.
 **19.6** — z11 = 25 Ω; z12 = 20 Ω; z21 = 24 Ω; z22 = 30 Ω
 
 Mallas con un puerto abierto; la fuente controlada hace la red no recíproca (z12 = z21 no se cumple).
+
+??? example "Código del problema 19.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_6.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_6.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_6.m"
+        ```
 
 </div>
 
@@ -75,6 +192,26 @@ Mallas con un puerto abierto; la fuente controlada hace la red no recíproca (z1
 
 Análisis nodal con un puerto abierto y 1 A en el otro; red no recíproca (z12 = z21 no se cumple).
 
+??? example "Código del problema 19.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_7.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_7.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_7.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-8" markdown>
@@ -85,6 +222,26 @@ Análisis nodal con un puerto abierto y 1 A en el otro; red no recíproca (z12 =
 
 Mallas con las tensiones mutuas (jωM·I); red recíproca (z12 = z21).
 
+??? example "Código del problema 19.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_8.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_8.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_8.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-9" markdown>
@@ -92,6 +249,20 @@ Mallas con las tensiones mutuas (jωM·I); red recíproca (z12 = z21).
 **19.9** — z11 = 2.5 Ω; z12 = 1.25 Ω; z21 = 1.25 Ω; z22 = 3.125 Ω
 
 z = y⁻¹: z11 = y22/Δy, z12 = −y12/Δy, z22 = y11/Δy.
+
+??? example "Código del problema 19.9"
+
+    === "Python"
+
+        ```python title="problema_19_9.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_9.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_9.m"
+        ```
 
 </div>
 
@@ -101,6 +272,20 @@ z = y⁻¹: z11 = y22/Δy, z12 = −y12/Δy, z22 = y11/Δy.
 
 Equivalente en T (rama común = z12 o z21) más una fuente controlada por la diferencia z12 − z21. *Nota: Hay otras redes con los mismos parámetros; en a) se eligió la rama común igual a z21 para que todos los resistores sean positivos.*
 
+??? example "Código del problema 19.10"
+
+    === "Python"
+
+        ```python title="problema_19_10.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_10.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_10.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-11" markdown>
@@ -108,6 +293,20 @@ Equivalente en T (rama común = z12 o z21) más una fuente controlada por la dif
 **19.11** — Z1 (serie, entrada) = 5.099∠78.69° Ω; Z3 (rama común) = 5.385∠−21.80° Ω; Z2 (serie, salida) = 3.162∠18.43° Ω; a ω = 1 rad/s = 1 Ω + 5 H; 5 Ω + 0.5 F; 3 Ω + 1 H
 
 Equivalente en T de una red recíproca: z11 − z12, z12 y z22 − z12. *Nota: El enunciado no da la frecuencia: los elementos se dan para ω = 1 rad/s (jX → L = X H; −jX → C = 1/X F).*
+
+??? example "Código del problema 19.11"
+
+    === "Python"
+
+        ```python title="problema_19_11.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_11.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_11.m"
+        ```
 
 </div>
 
@@ -119,6 +318,26 @@ Equivalente en T de una red recíproca: z11 − z12, z12 y z22 − z12. *Nota: E
 
 Fuente reducida a su Thevenin (12 V, 6 Ω) y carga V2 = −10·I2 con las ecuaciones z.
 
+??? example "Código del problema 19.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_12.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_12.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_12.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-13" markdown>
@@ -128,6 +347,26 @@ Fuente reducida a su Thevenin (12 V, 6 Ω) y carga V2 = −10·I2 con las ecuaci
 **19.13** — I2 = 8.123∠156.04° A; P = 329.9 W
 
 Ecuaciones z con V1 = 50 − 10·I1 y V2 = −ZL·I2; P = |I2|²·Re(ZL). *Nota: La tensión es eficaz, como indica el enunciado, así que la potencia no lleva el factor ½.*
+
+??? example "Código del problema 19.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_13.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_13.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_13.m"
+        ```
 
 </div>
 
@@ -139,6 +378,20 @@ Ecuaciones z con V1 = 50 − 10·I1 y V2 = −ZL·I2; P = |I2|²·Re(ZL). *Nota:
 
 VTh con el puerto 2 abierto (I2 = 0); ZTh con Vs anulada y una fuente de prueba en el puerto 2.
 
+??? example "Código del problema 19.14"
+
+    === "Python"
+
+        ```python title="problema_19_14.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_14.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_14.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-15" markdown>
@@ -149,6 +402,26 @@ VTh con el puerto 2 abierto (I2 = 0); ZTh con Vs anulada y una fuente de prueba 
 
 Thevenin en el puerto 2 con las fórmulas de 19.14; máxima transferencia con ZL igual al conjugado de ZTh. *Nota: Tensión eficaz: Pmax = VTh²/(4·RTh) sin el factor ½.*
 
+??? example "Código del problema 19.15"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_15.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_15.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_15.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_15.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-16" markdown>
@@ -158,6 +431,26 @@ Thevenin en el puerto 2 con las fórmulas de 19.14; máxima transferencia con ZL
 **19.16** — VTh = 6∠90.00° V; ZTh = 6.4 Ω; Vo = 3.18∠147.99° V; vo(t) = $3.18\cos(2t + 148^\circ)$ V
 
 Thevenin en a-b con las fórmulas de 19.14 y divisor de tensión con ZL = jωL = j4 Ω. *Nota: Fasores de pico, porque la fuente se da como función del tiempo.*
+
+??? example "Código del problema 19.16"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_16.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_16.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_16.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_16.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_16.m"
+        ```
 
 </div>
 
@@ -171,6 +464,26 @@ Thevenin en a-b con las fórmulas de 19.14 y divisor de tensión con ZL = jωL =
 
 Análisis nodal del puente con un puerto abierto (z) o en corto (y); red recíproca (z12 = z21).
 
+??? example "Código del problema 19.17"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_17.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_17.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_17.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_17.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_17.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-18" markdown>
@@ -180,6 +493,26 @@ Análisis nodal del puente con un puerto abierto (z) o en corto (y); red recípr
 **19.18** — y11 = 0.125 S; y12 = −0.08333 S; y21 = −0.08333 S; y22 = 0.5 S
 
 Análisis nodal con un puerto en corto y 1 V en el otro; red recíproca (y12 = y21).
+
+??? example "Código del problema 19.18"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_18.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_18.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_18.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_18.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_18.m"
+        ```
 
 </div>
 
@@ -191,6 +524,20 @@ Análisis nodal con un puerto en corto y 1 V en el otro; red recíproca (y12 = y
 
 Definición de y con un puerto en cortocircuito, con admitancias en s; red recíproca.
 
+??? example "Código del problema 19.19"
+
+    === "Python"
+
+        ```python title="problema_19_19.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_19.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_19.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_19.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-20" markdown>
@@ -200,6 +547,26 @@ Definición de y con un puerto en cortocircuito, con admitancias en s; red recí
 **19.20** — y11 = 0.75 S; y12 = 0 S; y21 = −0.5 S; y22 = 0.1667 S
 
 Análisis nodal con un puerto en corto; la fuente controlada hace la red no recíproca (y12 = y21 no se cumple).
+
+??? example "Código del problema 19.20"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_20.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_20.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_20.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_20.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_20.m"
+        ```
 
 </div>
 
@@ -211,6 +578,26 @@ Análisis nodal con un puerto en corto; la fuente controlada hace la red no rec�
 
 LCK en los dos nodos; el modelo y es una admitancia y una fuente controlada por puerto.
 
+??? example "Código del problema 19.21"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_21.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_21.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_21.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_21.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_21.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-22" markdown>
@@ -220,6 +607,26 @@ LCK en los dos nodos; el modelo y es una admitancia y una fuente controlada por 
 **19.22** — y11 = 0.4 S; y12 = −0.2 S; y21 = −0.2 S; y22 = 1.2 S
 
 LCK con un puerto en corto y 1 V en el otro; red recíproca (y12 = y21), porque la fuente sólo depende de V2.
+
+??? example "Código del problema 19.22"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_22.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_22.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_22.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_22.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_22.m"
+        ```
 
 </div>
 
@@ -231,6 +638,20 @@ LCK con un puerto en corto y 1 V en el otro; red recíproca (y12 = y21), porque 
 
 y de la π con admitancias en s; la red cargada con V1 = Vs − 1·I1 e I2 = −V2/2.
 
+??? example "Código del problema 19.23"
+
+    === "Python"
+
+        ```python title="problema_19_23.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_23.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_23.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_23.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-24" markdown>
@@ -239,6 +660,20 @@ y de la π con admitancias en s; la red cargada con V1 = Vs − 1·I1 e I2 = −
 
 Equivalente π de una red recíproca: −y12 en serie, y11 + y12 y y22 + y12 en derivación.
 
+??? example "Código del problema 19.24"
+
+    === "Python"
+
+        ```python title="problema_19_24.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_24.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_24.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_24.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-25" markdown>
@@ -246,6 +681,20 @@ Equivalente π de una red recíproca: −y12 en serie, y11 + y12 y y22 + y12 en 
 **19.25** — R derivación en el puerto 1 = 2 Ω; R en serie = 2 Ω; R derivación en el puerto 2 = 1 Ω
 
 Equivalente π: −y12 = 0.5 S en serie, y11 + y12 = 0.5 S y y22 + y12 = 1 S en derivación. *Nota: Es la red más simple con esos parámetros; hay otras equivalentes.*
+
+??? example "Código del problema 19.25"
+
+    === "Python"
+
+        ```python title="problema_19_25.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_25.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_25.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_25.m"
+        ```
 
 </div>
 
@@ -257,6 +706,26 @@ Equivalente π: −y12 = 0.5 S en serie, y11 + y12 = 0.5 S y y22 + y12 = 1 S en 
 
 Análisis nodal con un puerto en corto y 1 V en el otro; red no recíproca (y12 = y21 no se cumple).
 
+??? example "Código del problema 19.26"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_26.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_26.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_26.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_26.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_26.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-27" markdown>
@@ -266,6 +735,26 @@ Análisis nodal con un puerto en corto y 1 V en el otro; red no recíproca (y12 
 **19.27** — y11 = 0.25 S; y12 = 0.025 S; y21 = 5 S; y22 = 0.6 S
 
 Una ecuación por puerto (malla de entrada, LCK en la salida); red no recíproca (y12 = y21 no se cumple).
+
+??? example "Código del problema 19.27"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_27.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_27.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_27.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_27.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_27.m"
+        ```
 
 </div>
 
@@ -277,6 +766,26 @@ Una ecuación por puerto (malla de entrada, LCK en la salida); red no recíproca
 
 Ecuaciones y con I1 = 1 A e I2 = 0; el análisis nodal directo da la misma tensión en el de 2 Ω. *Nota: Se toma el puerto 2 abierto, porque el enunciado no le conecta nada.*
 
+??? example "Código del problema 19.28"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_28.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_28.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_28.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_28.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_28.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-29" markdown>
@@ -286,6 +795,26 @@ Ecuaciones y con I1 = 1 A e I2 = 0; el análisis nodal directo da la misma tensi
 **19.29** — y11 = 0.6 S; y12 = −0.4 S; y21 = −0.4 S; y22 = 0.6 S; a) V1 = 22 V; a) V2 = 8 V; b) V1 = 22 V; b) V2 = 8 V
 
 a) Ecuaciones y resueltas para V1 y V2; b) análisis nodal directo con las fuentes: coinciden.
+
+??? example "Código del problema 19.29"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_29.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_29.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_29.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_29.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_29.m"
+        ```
 
 </div>
 
@@ -299,6 +828,26 @@ a) Ecuaciones y resueltas para V1 y V2; b) análisis nodal directo con las fuent
 
 Definición de h: salida en corto (h11, h21) y entrada abierta (h12, h22); h12 = −h21, recíprocas.
 
+??? example "Código del problema 19.30"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_30.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_30.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_30.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_30.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_30.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-31" markdown>
@@ -308,6 +857,26 @@ Definición de h: salida en corto (h11, h21) y entrada abierta (h12, h22); h12 =
 **19.31** — h11 = 3.8 Ω; h12 = 0.4; h21 = −3.6; h22 = 0.2 S
 
 Análisis nodal con la salida en corto (h11, h21) y la entrada abierta (h12, h22); red no recíproca (h12 = −h21 no se cumple).
+
+??? example "Código del problema 19.31"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_31.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_31.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_31.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_31.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_31.m"
+        ```
 
 </div>
 
@@ -319,6 +888,20 @@ Análisis nodal con la salida en corto (h11, h21) y la entrada abierta (h12, h22
 
 h de la T con impedancias en s (corto y abierto en la salida); g como inversa de h.
 
+??? example "Código del problema 19.32"
+
+    === "Python"
+
+        ```python title="problema_19_32.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_32.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_32.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_32.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-33" markdown>
@@ -328,6 +911,26 @@ h de la T con impedancias en s (corto y abierto en la salida); g como inversa de
 **19.33** — h11 = 3.333∠22.62° Ω; h12 = 0.4623∠−33.69°; h21 = 0.4623∠146.31°; h22 = 0.2924∠74.74° S
 
 Definición de h con divisores; red recíproca (h12 = −h21).
+
+??? example "Código del problema 19.33"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_33.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_33.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_33.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_33.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_33.m"
+        ```
 
 </div>
 
@@ -339,6 +942,26 @@ Definición de h con divisores; red recíproca (h12 = −h21).
 
 Análisis nodal con un puerto en corto y el otro abierto; g = h⁻¹; red no recíproca (h12 = −h21 no se cumple).
 
+??? example "Código del problema 19.34"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_34.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_34.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_34.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_34.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_34.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-35" markdown>
@@ -348,6 +971,26 @@ Análisis nodal con un puerto en corto y el otro abierto; g = h⁻¹; red no rec
 **19.35** — h11 = 2 Ω; h12 = 0.5; h21 = −0.5; h22 = 0 S
 
 Transformador ideal (V2 = 2·V1, I2 = −I1/2) con la salida en corto o la entrada abierta.
+
+??? example "Código del problema 19.35"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_35.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_35.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_35.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_35.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_35.m"
+        ```
 
 </div>
 
@@ -359,6 +1002,26 @@ Transformador ideal (V2 = 2·V1, I2 = −I1/2) con la salida en corto o la entra
 
 Ecuaciones h con la carga: I2 = h21·I1/(1 + h22·ZL), V2 = −ZL·I2, V1 = h11·I1 + h12·V2.
 
+??? example "Código del problema 19.36"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_36.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_36.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_36.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_36.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_36.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-37" markdown>
@@ -368,6 +1031,26 @@ Ecuaciones h con la carga: I2 = h21·I1/(1 + h22·ZL), V2 = −ZL·I2, V1 = h11�
 **19.37** — h11 = 8 Ω; h12 = 0.6667; h21 = −0.6667; h22 = 0.4444 S; V (5 Ω) = 1.19 V; V por análisis directo = 1.19 V
 
 Ecuaciones h con V1 = 10 V y V2 = −5·I2; el análisis nodal directo da lo mismo.
+
+??? example "Código del problema 19.37"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_37.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_37.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_37.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_37.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_37.m"
+        ```
 
 </div>
 
@@ -379,6 +1062,26 @@ Ecuaciones h con V1 = 10 V y V2 = −5·I2; el análisis nodal directo da lo mis
 
 Zent con la carga en las ecuaciones h; Zsal con Vs anulada y una fuente de prueba en la salida.
 
+??? example "Código del problema 19.38"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_38.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_38.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_38.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_38.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_38.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-39" markdown>
@@ -388,6 +1091,20 @@ Zent con la carga en las ecuaciones h; Zsal con Vs anulada y una fuente de prueb
 **19.39** — g11 = $\frac{1}{R_1 + R_2}$ S; g12 = $-\frac{R_2}{R_1 + R_2}$; g21 = $\frac{R_2}{R_1 + R_2}$; g22 = $R_3 + \frac{R_1 R_2}{R_1 + R_2}$ Ω
 
 Definición de g: salida abierta (g11, g21) y entrada en corto (g12, g22).
+
+??? example "Código del problema 19.39"
+
+    === "Python"
+
+        ```python title="problema_19_39.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_39.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_39.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_39.m"
+        ```
 
 </div>
 
@@ -399,6 +1116,26 @@ Definición de g: salida abierta (g11, g21) y entrada en corto (g12, g22).
 
 Fórmulas de g de la T (19.39) con Z1 = −j6, Z2 = 12, Z3 = j10.
 
+??? example "Código del problema 19.40"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_40.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_40.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_40.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_40.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_40.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-41" markdown>
@@ -409,6 +1146,20 @@ Fórmulas de g de la T (19.39) con Z1 = −j6, Z2 = 12, Z3 = j10.
 
 Se elimina V1 entre las dos ecuaciones g con V2 = −ZL·I2 y Vs = V1 + Zs·I1.
 
+??? example "Código del problema 19.41"
+
+    === "Python"
+
+        ```python title="problema_19_41.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_41.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_41.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_41.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-42" markdown>
@@ -416,6 +1167,20 @@ Se elimina V1 entre las dos ecuaciones g con V2 = −ZL·I2 y Vs = V1 + Zs·I1.
 **19.42** — entrada = 600 Ω en serie con una fuente de tensión controlada 10⁻³·V2 (+ hacia el borne +); salida = fuente de corriente controlada 120·I1 con la flecha del borne + al borne − (así I2 = h21·I1 con la salida en corto), en paralelo con 1/h22 = 500 kΩ
 
 Modelo de la figura 19.20: Thevenin (h11, h12·V2) en la entrada y Norton (h21·I1, h22) en la salida.
+
+??? example "Código del problema 19.42"
+
+    === "Python"
+
+        ```python title="problema_19_42.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_42.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_42.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_42.m"
+        ```
 
 </div>
 
@@ -429,6 +1194,20 @@ Modelo de la figura 19.20: Thevenin (h11, h12·V2) en la entrada y Norton (h21·
 
 Ensayos de la definición: salida abierta (A, C) y en corto (B, D); las dos cumplen AD − BC = 1. *Nota: La impedancia en serie no tiene parámetros z (C = 0) y la admitancia en derivación no tiene y (B = 0).*
 
+??? example "Código del problema 19.43"
+
+    === "Python"
+
+        ```python title="problema_19_43.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_43.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_43.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_43.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-44" markdown>
@@ -438,6 +1217,26 @@ Ensayos de la definición: salida abierta (A, C) y en corto (B, D); las dos cump
 **19.44** — A = 0.8435∠24.23°; B = 26.31∠105.26° Ω; C = 0.0416∠33.69° S; D = 0.8771∠52.13°
 
 Análisis nodal con la salida abierta (A, C) y en corto (B, D); red recíproca (AD − BC = 1).
+
+??? example "Código del problema 19.44"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_44.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_44.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_44.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_44.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_44.m"
+        ```
 
 </div>
 
@@ -449,6 +1248,26 @@ Análisis nodal con la salida abierta (A, C) y en corto (B, D); red recíproca (
 
 Cascada de una impedancia en serie y una admitancia en derivación.
 
+??? example "Código del problema 19.45"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_45.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_45.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_45.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_45.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_45.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-46" markdown>
@@ -458,6 +1277,26 @@ Cascada de una impedancia en serie y una admitancia en derivación.
 **19.46** — A = −0.1667; B = 0.8333 Ω; C = −0.5 S; D = 0.5
 
 Análisis nodal con la salida abierta y en corto; red no recíproca (AD − BC = 1 no se cumple).
+
+??? example "Código del problema 19.46"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_46.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_46.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_46.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_46.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_46.m"
+        ```
 
 </div>
 
@@ -469,6 +1308,26 @@ Análisis nodal con la salida abierta y en corto; red no recíproca (AD − BC =
 
 Análisis nodal: la fuente 5·Vx en paralelo con el resistor de Vx fuerza Vx = 0. *Nota: Tal como está dibujada, la red no transmite nada de un puerto al otro y sus parámetros de transmisión no existen (A = V1/V2 con I2 = 0 sería infinito); se dan los z, que sí existen. Es probable que la figura tenga la fuente o el resistor en otro lugar.*
 
+??? example "Código del problema 19.47"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_47.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_47.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_47.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_47.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_47.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-48" markdown>
@@ -476,6 +1335,26 @@ Análisis nodal: la fuente 5·Vx en paralelo con el resistor de Vx fuerza Vx = 0
 **19.48** — a) Zent = 20 Ω; b) Zent = 40 Ω
 
 Ecuaciones de transmisión con V2 = 0 (Zent = B/D) y con I2 = 0 (Zent = A/C). *Nota: AD − BC = 3: la red no es recíproca. El escaneo del enunciado sólo muestra los incisos a) y b).*
+
+??? example "Código del problema 19.48"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_48.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_48.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_48.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_48.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_48.m"
+        ```
 
 </div>
 
@@ -487,6 +1366,20 @@ Ecuaciones de transmisión con V2 = 0 (Zent = B/D) y con I2 = 0 (Zent = A/C). *N
 
 Producto de las matrices de transmisión de los tres bloques; AD − BC = 1 (recíproca).
 
+??? example "Código del problema 19.49"
+
+    === "Python"
+
+        ```python title="problema_19_49.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_49.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_49.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_49.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-50" markdown>
@@ -497,6 +1390,20 @@ Producto de las matrices de transmisión de los tres bloques; AD − BC = 1 (rec
 
 Cascada de bloques recorrida del puerto 2 al 1 (la red invertida); ad − bc = 1.
 
+??? example "Código del problema 19.50"
+
+    === "Python"
+
+        ```python title="problema_19_50.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_50.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_50.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_50.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-51" markdown>
@@ -506,6 +1413,26 @@ Cascada de bloques recorrida del puerto 2 al 1 (la red invertida); ad − bc = 1
 **19.51** — a = −2; b = 5.385∠−111.80° Ω; c = 1∠−90.00° S; d = 2.236∠−26.57°
 
 Puerto 1 abierto (a, c) y en corto (b, d) con 1 V en el puerto 2; ad − bc = 1 (recíproca).
+
+??? example "Código del problema 19.51"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_51.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_51.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_51.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_51.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_51.m"
+        ```
 
 </div>
 
@@ -519,6 +1446,20 @@ Puerto 1 abierto (a, c) y en corto (b, d) con 1 V en el puerto 2; ad − bc = 1 
 
 Ensayos de la definición sobre la T con divisores de tensión y de corriente. *Nota: El enunciado imprime h11 = R1 + R2·R3/(R1 + R3); el denominador correcto es R2 + R3, porque con la salida en corto R2 y R3 quedan en paralelo. Los otros siete parámetros coinciden con los impresos.*
 
+??? example "Código del problema 19.52"
+
+    === "Python"
+
+        ```python title="problema_19_52.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_52.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_52.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_52.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-53" markdown>
@@ -526,6 +1467,20 @@ Ensayos de la definición sobre la T con divisores de tensión y de corriente. *
 **19.53** — z11 = $\frac{\mathbf{A}}{\mathbf{C}}$ Ω; z12 = $\frac{\mathbf{A}\mathbf{D} - \mathbf{B}\mathbf{C}}{\mathbf{C}}$ Ω; z21 = $\frac{1}{\mathbf{C}}$ Ω; z22 = $\frac{\mathbf{D}}{\mathbf{C}}$ Ω
 
 Se despejan V1 y V2 de las ecuaciones de transmisión en función de I1 e I2. *Nota: Existen si C ≠ 0.*
+
+??? example "Código del problema 19.53"
+
+    === "Python"
+
+        ```python title="problema_19_53.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_53.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_53.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_53.m"
+        ```
 
 </div>
 
@@ -535,6 +1490,20 @@ Se despejan V1 y V2 de las ecuaciones de transmisión en función de I1 e I2. *N
 
 De I2 = y21·V1 + y22·V2 sale V1 en función de V2 y −I2; se reemplaza en la de I1.
 
+??? example "Código del problema 19.54"
+
+    === "Python"
+
+        ```python title="problema_19_54.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_54.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_54.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_54.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-55" markdown>
@@ -542,6 +1511,20 @@ De I2 = y21·V1 + y22·V2 sale V1 en función de V2 y −I2; se reemplaza en la 
 **19.55** — g11 = $\frac{1}{\mathbf{z}_{11}}$ S; g12 = $-\frac{\mathbf{z}_{12}}{\mathbf{z}_{11}}$; g21 = $\frac{\mathbf{z}_{21}}{\mathbf{z}_{11}}$; g22 = $\frac{\Delta_z}{\mathbf{z}_{11}}$ Ω
 
 Se despeja I1 de la primera ecuación z y se reemplaza en la segunda.
+
+??? example "Código del problema 19.55"
+
+    === "Python"
+
+        ```python title="problema_19_55.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_55.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_55.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_55.m"
+        ```
 
 </div>
 
@@ -553,6 +1536,26 @@ Se despeja I1 de la primera ecuación z y se reemplaza en la segunda.
 
 Ecuaciones h con V1 = Vs − 1000·I1 y V2 = −2000·I2.
 
+??? example "Código del problema 19.56"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_56.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_56.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_56.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_56.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_56.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-57" markdown>
@@ -560,6 +1563,20 @@ Ecuaciones h con V1 = Vs − 1000·I1 y V2 = −2000·I2.
 **19.57** — z11 = 3 Ω; z12 = 1 Ω; z21 = 1 Ω; z22 = 7 Ω; y11 = 0.35 S; y12 = −0.05 S; y21 = −0.05 S; y22 = 0.15 S; h11 = 2.857 Ω; h12 = 0.1429; h21 = −0.1429; h22 = 0.1429 S; g11 = 0.3333 S; g12 = −0.3333; g21 = 0.3333; g22 = 6.667 Ω; a = 7; b = 20 Ω; c = 1 S; d = 3
 
 Fórmulas de la tabla 19.1 desde T (z = [A, ΔT; 1, D]/C, …); ΔT = 1, red recíproca.
+
+??? example "Código del problema 19.57"
+
+    === "Python"
+
+        ```python title="problema_19_57.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_57.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_57.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_57.m"
+        ```
 
 </div>
 
@@ -569,6 +1586,20 @@ Fórmulas de la tabla 19.1 desde T (z = [A, ΔT; 1, D]/C, …); ΔT = 1, red rec
 
 Se reconocen los h y se convierten: y = [1, −h12; h21, Δh]/h11 y T = [−Δh, −h11; −h22, −1]/h21.
 
+??? example "Código del problema 19.58"
+
+    === "Python"
+
+        ```python title="problema_19_58.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_58.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_58.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_58.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-59" markdown>
@@ -577,6 +1608,20 @@ Se reconocen los h y se convierten: y = [1, −h12; h21, Δh]/h11 y T = [−Δh,
 
 Tabla de conversiones desde g (h = g⁻¹, z = [1, −g12; g21, Δg]/g11, …); red no recíproca (g12 = −g21 no se cumple).
 
+??? example "Código del problema 19.59"
+
+    === "Python"
+
+        ```python title="problema_19_59.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_59.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_59.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_59.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-60" markdown>
@@ -584,6 +1629,20 @@ Tabla de conversiones desde g (h = g⁻¹, z = [1, −g12; g21, Δg]/g11, …); 
 **19.60** — rama de entrada = 2 kΩ en serie con 3 mH; rama común = 2 kΩ; rama de salida = 3 kΩ en serie con 1 nF
 
 Equivalente en T de una red recíproca, con jωL = j3 kΩ y 1/(ωC) = 1 kΩ a ω = 10⁶ rad/s.
+
+??? example "Código del problema 19.60"
+
+    === "Python"
+
+        ```python title="problema_19_60.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_60.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_60.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_60.m"
+        ```
 
 </div>
 
@@ -595,6 +1654,26 @@ Equivalente en T de una red recíproca, con jωL = j3 kΩ y 1/(ωC) = 1 kΩ a ω
 
 Análisis nodal con un puerto abierto (z) y conversiones de la tabla 19.1; red simétrica y recíproca.
 
+??? example "Código del problema 19.61"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_61.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_61.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_61.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_61.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_61.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-62" markdown>
@@ -604,6 +1683,26 @@ Análisis nodal con un puerto abierto (z) y conversiones de la tabla 19.1; red s
 **19.62** — z11 = $4\times 10^{4}$ Ω; z12 = 0 Ω; z21 = $1.05\times 10^{5}$ Ω; z22 = $4\times 10^{4}$ Ω; A = 0.381; B = $1.524\times 10^{4}$ Ω; C = $9.524\times 10^{-6}$ S; D = 0.381
 
 AO ideal (V+ = V−, sin corriente de entrada) con un puerto abierto; T con la tabla 19.1.
+
+??? example "Código del problema 19.62"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_62.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_62.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_62.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_62.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_62.m"
+        ```
 
 </div>
 
@@ -615,6 +1714,26 @@ AO ideal (V+ = V−, sin corriente de entrada) con un puerto abierto; T con la t
 
 Impedancias reflejadas por el transformador (n² = 9) con un puerto abierto; red recíproca (z12 = z21).
 
+??? example "Código del problema 19.63"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_63.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_63.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_63.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_63.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_63.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-64" markdown>
@@ -624,6 +1743,26 @@ Impedancias reflejadas por el transformador (n² = 9) con un puerto abierto; red
 **19.64** — y, h = no existen; g11 = $4.969\times 10^{-5}$∠2.82° S; g12 = 0; g21 = 0.1978∠98.53°; g22 = 0 Ω; z11 = $2.012\times 10^{4}$∠−2.82° Ω; z12 = 0 Ω; z21 = 3980∠95.71° Ω; z22 = 0 Ω
 
 Análisis nodal a ω = 1000 rad/s con el AO ideal; se buscan los conjuntos que existen. *Nota: Con un AO ideal la salida no se puede poner en corto ni imponerle una tensión: los parámetros y y h, que piden V2 = 0 o V2 independiente de V1, no existen. Se dan los g (g12 = g22 = 0) y los z, que describen la misma red; con un AO real (ganancia y resistencia de salida finitas) los y existirían.*
+
+??? example "Código del problema 19.64"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_64.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_64.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_64.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_64.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_64.m"
+        ```
 
 </div>
 
@@ -637,6 +1776,26 @@ Análisis nodal a ω = 1000 rad/s con el AO ideal; se buscan los conjuntos que e
 
 Análisis nodal del circuito completo tal como está dibujado (puerto en corto, 1 V en el otro). *Nota: La suma de los z ([4, 2; 2, 2] + [2, 1; 1, 1]) daría y11 = 0.3333 S, y12 = −0.3333 S, y22 = 0.6667 S, pero no vale: el lazo une los dos bornes superiores de la red de abajo y cortocircuita su resistor serie de 1 Ω, de modo que la corriente que entra a esa red por un borne no sale por el otro del mismo puerto.*
 
+??? example "Código del problema 19.65"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_65.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_65.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_65.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_65.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_65.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-66" markdown>
@@ -646,6 +1805,26 @@ Análisis nodal del circuito completo tal como está dibujado (puerto en corto, 
 **19.66** — z11 = 600 Ω; z12 = 100 Ω; z21 = 100 Ω; z22 = 200 Ω; Vo/Vs = 0.09375
 
 Conexión en serie (suma de z) y red cargada con la fuente de 60 Ω y los 300 Ω.
+
+??? example "Código del problema 19.66"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_66.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_66.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_66.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_66.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_66.m"
+        ```
 
 </div>
 
@@ -657,6 +1836,26 @@ Conexión en serie (suma de z) y red cargada con la fuente de 60 Ω y los 300 Ω
 
 Conexión en paralelo (suma de y) y conversión a transmisión; AD − BC = 1.
 
+??? example "Código del problema 19.67"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_67.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_67.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_67.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_67.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_67.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-68" markdown>
@@ -666,6 +1865,26 @@ Conexión en paralelo (suma de y) y conversión a transmisión; AD − BC = 1.
 **19.68** — h11 = 0.3333 Ω; h12 = 0.5; h21 = −0.5; h22 = 2.25 S
 
 Conexión en paralelo (suma de y) y conversión a h; las dos π comparten la línea inferior.
+
+??? example "Código del problema 19.68"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_68.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_68.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_68.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_68.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_68.m"
+        ```
 
 </div>
 
@@ -677,6 +1896,20 @@ Conexión en paralelo (suma de y) y conversión a h; las dos π comparten la lí
 
 Suma de los y de las dos redes (paralelo), cada una con impedancias en s; el transformador refleja el capacitor al primario con n² = 4.
 
+??? example "Código del problema 19.69"
+
+    === "Python"
+
+        ```python title="problema_19_69.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_69.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_69.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_69.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-70" markdown>
@@ -686,6 +1919,20 @@ Suma de los y de las dos redes (paralelo), cada una con impedancias en s; el tra
 **19.70** — g11 = 0.06 S; g12 = −1.3; g21 = 0.7; g22 = 23.5 Ω
 
 Conexión paralelo-serie: suma de los parámetros g de las dos redes (g desde z con la tabla 19.1). *Nota: Se supone que las dos redes cumplen la condición de puerto en la conexión (cajas de dos puertos).*
+
+??? example "Código del problema 19.70"
+
+    === "Python"
+
+        ```python title="problema_19_70.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_70.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_70.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_70.m"
+        ```
 
 </div>
 
@@ -697,6 +1944,26 @@ Conexión paralelo-serie: suma de los parámetros g de las dos redes (g desde z 
 
 Suma de los g (entradas en paralelo, salidas en serie) y conversión a z; el análisis nodal del circuito completo da lo mismo, porque el transformador aísla el secundario.
 
+??? example "Código del problema 19.71"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_71.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_71.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_71.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_71.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_71.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-72" markdown>
@@ -706,6 +1973,20 @@ Suma de los g (entradas en paralelo, salidas en serie) y conversión a z; el an�
 **19.72** — z11 = 57.67 Ω; z12 = 3.333 Ω; z21 = 3.333 Ω; z22 = 0.6667 Ω
 
 Conexión serie-paralelo: suma de los h y conversión a z con la tabla 19.1. *Nota: Se supone que las dos redes cumplen la condición de puerto en la conexión.*
+
+??? example "Código del problema 19.72"
+
+    === "Python"
+
+        ```python title="problema_19_72.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_72.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_72.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_72.m"
+        ```
 
 </div>
 
@@ -717,6 +1998,26 @@ Conexión serie-paralelo: suma de los h y conversión a z con la tabla 19.1. *No
 
 T de una etapa desde z (A = z11/z21, …), elevada al cubo, y vuelta a z.
 
+??? example "Código del problema 19.73"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_73.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_73.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_73.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_73.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_73.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-74" markdown>
@@ -727,6 +2028,20 @@ T de una etapa desde z (A = z11/z21, …), elevada al cubo, y vuelta a z.
 
 Producto de las matrices de transmisión de los bloques serie y derivación; AD − BC = 1.
 
+??? example "Código del problema 19.74"
+
+    === "Python"
+
+        ```python title="problema_19_74.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_74.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_74.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_74.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-75" markdown>
@@ -736,6 +2051,26 @@ Producto de las matrices de transmisión de los bloques serie y derivación; AD 
 **19.75** — a) y11 = 0.3015 S; a) y12 = −0.1765 S; a) y21 = 0.05882 S; a) y22 = 10.94 S; b) Vo/Vi = −0.005141
 
 Cascada: producto de las matrices de transmisión; ganancia de la red cargada con 2 Ω.
+
+??? example "Código del problema 19.75"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_75.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_75.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_75.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_75.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_75.m"
+        ```
 
 </div>
 
@@ -749,6 +2084,26 @@ Cascada: producto de las matrices de transmisión; ganancia de la red cargada co
 
 Análisis nodal con un puerto abierto y 1 A en el otro (en ngspice, .op con fuentes de 1 A).
 
+??? example "Código del problema 19.76"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_76.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_76.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_76.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_76.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_76.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-77" markdown>
@@ -758,6 +2113,26 @@ Análisis nodal con un puerto abierto y 1 A en el otro (en ngspice, .op con fuen
 **19.77** — h11 = 0.9487∠18.43° Ω; h12 = 0.3162∠18.43°; h21 = 0.3162∠−161.57°; h22 = 0.9487∠18.43° S
 
 Análisis nodal a ω = 1 rad/s con la salida en corto y la entrada abierta (en ngspice, .ac).
+
+??? example "Código del problema 19.77"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_77.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_77.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_77.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_77.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_77.m"
+        ```
 
 </div>
 
@@ -769,6 +2144,26 @@ Análisis nodal a ω = 1 rad/s con la salida en corto y la entrada abierta (en n
 
 Análisis nodal a ω = 4 rad/s con la salida en corto y la entrada abierta.
 
+??? example "Código del problema 19.78"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_78.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_78.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_78.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_78.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_78.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-79" markdown>
@@ -778,6 +2173,26 @@ Análisis nodal a ω = 4 rad/s con la salida en corto y la entrada abierta.
 **19.79** — z11 = 4.669∠43.26° Ω; z12 = 2.53∠71.57° Ω; z21 = 2.53∠71.57° Ω; z22 = 1.789∠26.57° Ω
 
 Análisis nodal a ω = 2 rad/s (j4 Ω y −j2 Ω) con un puerto abierto.
+
+??? example "Código del problema 19.79"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_79.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_79.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_79.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_79.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_79.m"
+        ```
 
 </div>
 
@@ -789,6 +2204,26 @@ Análisis nodal a ω = 2 rad/s (j4 Ω y −j2 Ω) con un puerto abierto.
 
 Como en 19.7; ngspice (.op con 1 A en un puerto y el otro abierto) da los mismos valores.
 
+??? example "Código del problema 19.80"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_80.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_80.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_80.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_80.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_80.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-81" markdown>
@@ -799,6 +2234,26 @@ Como en 19.7; ngspice (.op con 1 A en un puerto y el otro abierto) da los mismos
 
 Como en 19.26; ngspice (.op con 1 V en un puerto y el otro en corto) da los mismos valores.
 
+??? example "Código del problema 19.81"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_81.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_81.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_81.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_81.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_81.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-82" markdown>
@@ -806,6 +2261,26 @@ Como en 19.26; ngspice (.op con 1 V en un puerto y el otro en corto) da los mism
 **19.82** — h11 = 3.8 Ω; h12 = 0.4; h21 = −3.6; h22 = 0.2 S
 
 Como en 19.31; ngspice da los mismos valores.
+
+??? example "Código del problema 19.82"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_82.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_82.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_82.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_82.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_82.m"
+        ```
 
 </div>
 
@@ -817,6 +2292,26 @@ Como en 19.31; ngspice da los mismos valores.
 
 Como en 19.47: con la salida abierta y 1 V en la entrada, ngspice da V2 = 0, y A = V1/V2 no existe. *Nota: La fuente 5·Vx en paralelo con el resistor de Vx anula Vx; el simulador muestra lo mismo que el análisis a mano.*
 
+??? example "Código del problema 19.83"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_83.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_83.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_83.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_83.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_83.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-84" markdown>
@@ -826,6 +2321,26 @@ Como en 19.47: con la salida abierta y 1 V en la entrada, ngspice da V2 = 0, y A
 **19.84** — A = 1.4; B = 0.8 Ω; C = 1.4 S; D = 1.8
 
 Análisis nodal con la salida abierta y en corto (ngspice: .op con una fuente G); red no recíproca (AD − BC = 1 no se cumple).
+
+??? example "Código del problema 19.84"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_84.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_84.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_84.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_84.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_84.m"
+        ```
 
 </div>
 
@@ -837,6 +2352,26 @@ Análisis nodal con la salida abierta y en corto (ngspice: .op con una fuente G)
 
 Análisis nodal a ω = 1 rad/s con la salida abierta y en corto; AD − BC = 1.
 
+??? example "Código del problema 19.85"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_85.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_85.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_85.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_85.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_85.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-86" markdown>
@@ -846,6 +2381,26 @@ Análisis nodal a ω = 1 rad/s con la salida abierta y en corto; AD − BC = 1.
 **19.86** — g11 = 0.1667 S; g12 = −0.1667; g21 = 5.167; g22 = 0.8333 Ω
 
 Análisis nodal con la salida abierta (g11, g21) y la entrada en corto (g12, g22). *Nota: La fuente independiente de 2 A no forma parte de los parámetros (se anula, queda abierta); en la red real agrega términos constantes a las ecuaciones de los puertos.*
+
+??? example "Código del problema 19.86"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_86.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_86.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_86.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_86.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_86.m"
+        ```
 
 </div>
 
@@ -857,6 +2412,26 @@ Análisis nodal con la salida abierta (g11, g21) y la entrada en corto (g12, g22
 
 Puerto 1 abierto (a, c) y en corto (b, d) con 1 V en el puerto 2; red simétrica y recíproca.
 
+??? example "Código del problema 19.87"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_87.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_87.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_87.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_87.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_87.m"
+        ```
+
 </div>
 
 ## Sección 19.9
@@ -867,6 +2442,20 @@ Puerto 1 abierto (a, c) y en corto (b, d) con 1 V en el puerto 2; red simétrica
 
 Ecuaciones y con la carga (I2 = −V2/RL) y, para Zsal, con la fuente anulada (I1 = −V1/Rs). *Nota: YL = 1/RL, Ys = 1/Rs y Δy = y11·y22 − y12·y21; en emisor común y11 = yie, y12 = yre, y21 = yfe y y22 = yoe.*
 
+??? example "Código del problema 19.88"
+
+    === "Python"
+
+        ```python title="problema_19_88.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_88.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_88.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_88.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-89" markdown>
@@ -875,6 +2464,26 @@ Ecuaciones y con la carga (I2 = −V2/RL) y, para Zsal, con la fuente anulada (I
 
 Av = V2/V1 de la red h cargada con RL; en decibeles, 20·log10|Av|. *Nota: El signo menos de Av indica la inversión de fase del emisor común; los decibeles usan el módulo.*
 
+??? example "Código del problema 19.89"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_89.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_89.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_89.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_89.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_89.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-90" markdown>
@@ -882,6 +2491,26 @@ Av = V2/V1 de la red h cargada con RL; en decibeles, 20·log10|Av|. *Nota: El si
 **19.90** — a) RL = $2.5\times 10^{5}$ Ω; b) Av = −3333; b) Ai = 20; b) Zsal = $6.5\times 10^{4}$ Ω; c) Vcarga = −9.524 V
 
 Fórmulas de la red h cargada (sección 19.9); RL se despeja de la de Zent, que es lineal en RL. *Nota: Av = V2/V1 y Ai = I2/I1 con I2 la corriente que entra al colector, como en el libro.*
+
+??? example "Código del problema 19.90"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_90.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_90.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_90.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_90.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_90.m"
+        ```
 
 </div>
 
@@ -893,6 +2522,26 @@ Fórmulas de la red h cargada (sección 19.9); RL se despeja de la de Zent, que 
 
 Ecuaciones h con V1 = Vs − 2000·I1 y V2 = −2400·I2; Zsal con Vs anulada. *Nota: En la figura Io baja por la carga, es decir, sale del colector: Io = −I2 y Ai es negativa. Con la convención del libro (I2 entrando al colector) sería +76.34.*
 
+??? example "Código del problema 19.91"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_91.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_91.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_91.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_91.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_91.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-92" markdown>
@@ -902,6 +2551,26 @@ Ecuaciones h con V1 = Vs − 2000·I1 y V2 = −2400·I2; Zsal con Vs anulada. *
 **19.92** — Av = Vc/Vb = −13.92; Ai = Ic/Ib = 88.71; Zent = $2.549\times 10^{4}$ Ω; Zsal = $1.924\times 10^{5}$ Ω; Vo/Vs = −13.29
 
 Modelo h del transistor con el resistor de emisor; red de dos puertos base-tierra y colector-tierra resuelta por análisis nodal, cargada con la fuente y la carga. *Nota: Como en la sección 19.9, Av = V2/V1 (colector/base), Ai = I2/I1 (corriente que entra al colector sobre la de base) y Zsal es la de Thevenin vista desde la carga con Vs anulada; Vo/Vs es la ganancia desde la fuente.*
+
+??? example "Código del problema 19.92"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_92.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_92.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_92.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_92.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_92.m"
+        ```
 
 </div>
 
@@ -913,6 +2582,26 @@ Modelo h del transistor con el resistor de emisor; red de dos puertos base-tierr
 
 Modelo h del transistor con el resistor de emisor; red de dos puertos base-tierra y colector-tierra resuelta por análisis nodal, cargada con la fuente y la carga. *Nota: Como en la sección 19.9, Av = V2/V1 (colector/base), Ai = I2/I1 (corriente que entra al colector sobre la de base) y Zsal es la de Thevenin vista desde la carga con Vs anulada; Vo/Vs es la ganancia desde la fuente. Zsal sale negativa con estos datos: la realimentación interna hre·hfe = 0.0375 supera a (Rs + hie)·hoe = 0.03 (sin RE la fórmula del libro ya daría 3000/(0.03 − 0.0375) < 0), y el resistor de emisor no alcanza a compensarla. Es lo que dice el modelo con los valores impresos.*
 
+??? example "Código del problema 19.93"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_93.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_93.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_93.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_93.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_93.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-94" markdown>
@@ -920,6 +2609,26 @@ Modelo h del transistor con el resistor de emisor; red de dos puertos base-tierr
 **19.94** — Av = $1.992\times 10^{5}$; Zent = 200 Ω
 
 Cascada de las dos etapas (producto de matrices de transmisión) cargada con 4 kΩ.
+
+??? example "Código del problema 19.94"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_94.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_94.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_94.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_94.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_94.m"
+        ```
 
 </div>
 
@@ -929,6 +2638,20 @@ Cascada de las dos etapas (producto de matrices de transmisión) cargada con 4 k
 
 Fracción continua de 1/y22 (forma de Cauer): cada cociente k·s es un elemento serie o derivación. *Nota: Orden desde el puerto 2: 1 H en serie, 0.2 F en derivación, 1.471 H en serie y 0.425 F en serie hasta el puerto 1. Sólo se pide y22, así que hay otras escaleras válidas.*
 
+??? example "Código del problema 19.95"
+
+    === "Python"
+
+        ```python title="problema_19_95.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_95.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_95.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_95.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-96" markdown>
@@ -936,6 +2659,20 @@ Fracción continua de 1/y22 (forma de Cauer): cada cociente k·s es un elemento 
 **19.96** — L1 (serie, junto a la fuente) = 1.531 H; C2 (derivación) = 1.577 F; L3 (serie) = 1.082 H; C4 (derivación, junto a la carga) = 0.3827 F
 
 Síntesis de la sección 19.9: y22 = parte par/parte impar del denominador y fracción continua. *Nota: El enunciado imprime «2.613s²» en el segundo término; debe ser 2.613s³, porque el polinomio de Butterworth de cuarto orden tiene los coeficientes 1, 2.613, 3.414, 2.613 y 1. Se supone fuente ideal y carga de 1 Ω, como en el ejemplo del libro.*
+
+??? example "Código del problema 19.96"
+
+    === "Python"
+
+        ```python title="problema_19_96.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_96.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_96.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_96.m"
+        ```
 
 </div>
 
@@ -947,6 +2684,20 @@ Síntesis de la sección 19.9: y22 = parte par/parte impar del denominador y fra
 
 Se iguala la H de la escalera (transmisión en cascada, carga de 1 Ω) con la pedida, coeficiente a coeficiente. *Nota: El enunciado imprime el denominador como s³ + 6s + 12s + 24; se toma s³ + 6s² + 12s + 24. Tal como está impreso (sin término en s²) no se puede realizar con esta escalera, porque el coeficiente de s² es 1/C1 + 1/C3, siempre positivo.*
 
+??? example "Código del problema 19.97"
+
+    === "Python"
+
+        ```python title="problema_19_97.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_97.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_97.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_97.m"
+        ```
+
 </div>
 
 <div class="problema" id="p19-98" markdown>
@@ -956,6 +2707,26 @@ Se iguala la H de la escalera (transmisión en cascada, carga de 1 Ω) con la pe
 **19.98** — Vo/Vs = $3.446\times 10^{4}$; Vs = 0.0004643 V
 
 Cascada de los dos bloques (producto de matrices de transmisión) con la fuente de 1 Ω y la carga. *Nota: El signo de Vs sale de las dos inversiones de fase: la ganancia de cada etapa es negativa y la de las dos juntas, positiva.*
+
+??? example "Código del problema 19.98"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_98.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_19_98.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_98.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_98.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_98.m"
+        ```
 
 </div>
 
@@ -968,5 +2739,19 @@ Cascada de los dos bloques (producto de matrices de transmisión) con la fuente 
 **19.99** — Δ → Y (9.68) = $\mathbf{Z}_1 = \frac{\mathbf{Z}_b\mathbf{Z}_c}{\Sigma},\ \mathbf{Z}_2 = \frac{\mathbf{Z}_a\mathbf{Z}_b}{\Sigma},\ \mathbf{Z}_3 = \frac{\mathbf{Z}_c\mathbf{Z}_a}{\Sigma},\ \Sigma = \mathbf{Z}_a + \mathbf{Z}_b + \mathbf{Z}_c$; Y → Δ (9.67) = $\mathbf{Z}_a = \frac{N}{\mathbf{Z}_1},\ \mathbf{Z}_b = \frac{N}{\mathbf{Z}_3},\ \mathbf{Z}_c = \frac{N}{\mathbf{Z}_2},\ N = \mathbf{Z}_1\mathbf{Z}_2 + \mathbf{Z}_2\mathbf{Z}_3 + \mathbf{Z}_3\mathbf{Z}_1$
 
 Se igualan los parámetros z de las dos redes (la T da z directamente; la π, con divisores) y se despejan las impedancias de una en función de las de la otra. *Nota: Son las ecuaciones (9.67) y (9.68): cada rama de la π es N dividido por la rama de la T que no la toca, y cada rama de la T es el producto de las dos ramas de la π que llegan a su nodo sobre Σ. Con las letras de la figura 19.135, Zb (entre a y c) queda frente a Z3 y Zc (del lado a-b) frente a Z2, por eso Z2 y Z3 aparecen intercambiados respecto de la numeración del capítulo 9, en la que Za, Zb y Zc quedan frente a Z1, Z2 y Z3.*
+
+??? example "Código del problema 19.99"
+
+    === "Python"
+
+        ```python title="problema_19_99.py"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_99.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_19_99.m"
+        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_99.m"
+        ```
 
 </div>

@@ -1,0 +1,13 @@
+Problema 8.55 - 0.1 F en a; fuente dependiente i/4 hacia a; 2 ohm de a a b; 0.5 F de b a tierra
+* Las tensiones iniciales se fijan con IC= y el analisis usa uic. Vm (0 V) mide i, de la referencia
+* hacia el capacitor de 0.5 F; F1 es la fuente de corriente controlada por esa corriente.
+C1 a 0 0.1 IC=4
+R2 a b 2
+C2 b x 0.5 IC=8
+Vm 0 x 0
+F1 0 a Vm 0.25
+.options method=gear
+.tran 1m 6 0 1m uic
+.meas tran vinf find v(a) at=5.99
+* respuesta: v(∞) = vinf
+.end

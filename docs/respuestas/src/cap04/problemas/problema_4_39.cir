@@ -1,0 +1,21 @@
+Problema 4.39 - Thevenin con una fuente desde el terminal
+* p: + de la fuente de 24 V; a: terminal (b = 0).
+* Copia _o: terminales abiertos (VTh = v(a)).
+I1_o a_o l_o DC 3
+R1_o l_o m_o 10
+R2_o l_o p_o 10
+V1_o p_o 0 DC 24
+R3_o m_o 0 5
+R4_o m_o a_o 16
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v(a)).
+I1_p a_p l_p DC 3
+R1_p l_p m_p 10
+R2_p l_p p_p 10
+V1_p p_p 0 DC 24
+R3_p m_p 0 5
+R4_p m_p a_p 16
+I2_p 0 a_p DC 1
+* respuesta: VTh = v(a_o)
+* respuesta: RTh = v(a_p)-v(a_o)
+.op
+.end

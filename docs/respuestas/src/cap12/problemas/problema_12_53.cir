@@ -1,0 +1,29 @@
+Problema 12.53 - estrella de 240 V sin neutro con j100, 60 y 80 ohm
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* Las ramas van de a, b, c al neutro xn de la carga, sin conductor de neutro; VNn = v(xn).
+* Segunda copia (sufijo 2): la rama a como resistor de 100 ohm.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC 240 0
+Vb b 0 AC 240 -120
+Vc c 0 AC 240 120
+LA a xn 100
+RB b xn 60
+RC c xn 80
+Va2 a2 0 AC 240 0
+Vb2 b2 0 AC 240 -120
+Vc2 c2 0 AC 240 120
+RA2 a2 xn2 100
+RB2 b2 xn2 60
+RC2 c2 xn2 80
+* respuesta: a) Ia = -i(va)
+* respuesta: a) Ib = -i(vb)
+* respuesta: a) Ic = -i(vc)
+* respuesta: b) P = real((v(a)-v(xn))*conj(-i(va)) + (v(b)-v(xn))*conj(-i(vb)) + (v(c)-v(xn))*conj(-i(vc)))
+* respuesta: b) S = (v(a)-v(xn))*conj(-i(va)) + (v(b)-v(xn))*conj(-i(vb)) + (v(c)-v(xn))*conj(-i(vc))
+* respuesta: VNn = v(xn)
+* respuesta: con 100 Ω resistivo: a) Ia = -i(va2)
+* respuesta: con 100 Ω resistivo: a) Ib = -i(vb2)
+* respuesta: con 100 Ω resistivo: a) Ic = -i(vc2)
+* respuesta: con 100 Ω resistivo: b) P = real((v(a2)-v(xn2))*conj(-i(va2)) + (v(b2)-v(xn2))*conj(-i(vb2)) + (v(c2)-v(xn2))*conj(-i(vc2)))
+.ac lin 1 0.159154943 0.159154943
+.end

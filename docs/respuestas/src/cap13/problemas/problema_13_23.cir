@@ -1,0 +1,12 @@
+Problema 13.23 - energia de dos bobinas acopladas en t = 15 ms (w = 10 rad/s)
+* 0.5 H y 1 H con los puntos a la izquierda, M = 0.2 H (k = 0.2/sqrt(0.5)); 25 mF a tierra.
+Vs s 0 DC 0 AC 12
+L1 s m 0.5
+C1 m 0 25m
+L2 m n 1
+K12 L1 L2 0.282842712474619
+R5 n 0 5
+* i(t) = Re(I e^(jwt)) en w t = 0.15 rad; j(x) es x por la unidad imaginaria.
+* respuesta: w(15 ms) = 0.25*real(i(l1)*exp(j(0.15)))^2 + 0.5*real(i(l2)*exp(j(0.15)))^2 + 0.2*real(i(l1)*exp(j(0.15)))*real(i(l2)*exp(j(0.15)))
+.ac lin 1 1.5915494309189535 1.5915494309189535
+.end

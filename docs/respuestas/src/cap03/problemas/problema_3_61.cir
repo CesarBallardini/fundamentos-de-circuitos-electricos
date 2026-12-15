@@ -1,0 +1,12 @@
+Problema 3.61 - ganancia de corriente con una fuente controlada (figura 3.105)
+* Con is = 1 A, la ganancia io/is es la corriente del resistor de 40 ohm en amperes.
+Ia 0 a DC 1
+Ra a 0 30
+Rb a b 20
+* E1 = 5 vo, con vo = v(a) y su - en B
+E1 0 b a 0 5
+Rc b c 10
+Rd c 0 40
+* respuesta: io/is = v(c)/40
+.op
+.end

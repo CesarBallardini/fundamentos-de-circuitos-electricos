@@ -1,0 +1,12 @@
+Problema 9.80 - desfasador RL: 120 V a 60 Hz, R + 50 ohm en serie y 200 mH de salida
+* Dos copias independientes: a) R = 100 ohm (150 ohm en serie); b) R = 0 (50 ohm en serie).
+Va ia 0 DC 0 AC 120
+Ra ia ma 150
+La ma 0 0.2
+Vb ib 0 DC 0 AC 120
+Rb ib mb 50
+Lb mb 0 0.2
+* respuesta: a) Vo = v(ma)
+* respuesta: b) Vo = v(mb)
+.ac lin 1 60 60
+.end

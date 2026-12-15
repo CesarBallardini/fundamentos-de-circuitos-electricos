@@ -1,0 +1,14 @@
+Problema 5.91 - ganancia de corriente con un seguidor
+* Figura 5.108 con R1 = 8 kohm y R2 = 1 kohm: is entra al nodo a, entrada no inversora de un seguidor (salida
+* o); R1 va de a al nodo c, que tiene R2 a la salida del seguidor y R2 a tierra (io). vo = vA; las LCK en a y en
+* c dan io = is(1 + R1/R2). Se toma is = 1 A, asi que io vale io/is.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+I1 0 a DC 1.0
+E1 o 0 a o 1e6
+R1 a c 8e3
+R2 o c 1e3
+R3 c 0 1e3
+* respuesta: io/is = v(c)/1e3
+.op
+.end

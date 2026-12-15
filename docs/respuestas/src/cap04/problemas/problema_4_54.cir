@@ -1,0 +1,21 @@
+Problema 4.54 - Thevenin con dos fuentes dependientes cruzadas
+* Vio (0 V) mide Io; E1: v(q) = 2 Vx con Vx = v(a); F1 lleva 40 Io de a a tierra.
+* Copia _o: terminales abiertos (VTh = v(a)).
+V1_o p_o 0 DC 3
+Vio_o p_o p2_o DC 0
+R1_o p2_o q_o 1000
+E1_o q_o 0 a_o 0 2
+F1_o a_o 0 Vio_o 40
+R2_o a_o 0 50
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v(a)).
+V1_p p_p 0 DC 3
+Vio_p p_p p2_p DC 0
+R1_p p2_p q_p 1000
+E1_p q_p 0 a_p 0 2
+F1_p a_p 0 Vio_p 40
+R2_p a_p 0 50
+I1_p 0 a_p DC 1
+* respuesta: VTh = v(a_o)
+* respuesta: RTh = v(a_p)-v(a_o)
+.op
+.end

@@ -1,0 +1,13 @@
+Problema 19.89 - ganancia de tension de un transistor con RL = 100 kohm
+* Modelo hibrido de la red: en la entrada, h11 en serie con la fuente Eh12 = h12*V2; en la salida,
+* la fuente Fh21 lleva h21*I1 del borne n2 a tierra, en paralelo con 1/h22. Vi1 mide I1.
+Vi1 n1 n11 0
+Rh11 n11 n12 2640
+Eh12 n12 0 n2 0 0.00026
+Fh21 n2 0 Vi1 72
+Rh22 n2 0 62500.0
+Vs n1 0 DC 1
+RL n2 0 100e3
+* respuesta: Av = v(n2)/v(n1)
+.op
+.end

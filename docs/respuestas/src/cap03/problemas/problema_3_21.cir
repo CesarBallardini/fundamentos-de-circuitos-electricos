@@ -1,0 +1,11 @@
+Problema 3.21 - una fuente controlada en serie con un resistor (figura 3.70)
+Ia 0 v1 DC 3m
+Ra v1 v2 4k
+Rb v1 x 2k
+* E1 = 3 vo, con vo = v2 y su + del lado de v2
+E1 v2 x v2 0 3
+Rc v2 0 1k
+* respuesta: v1 = v(v1)
+* respuesta: v2 = v(v2)
+.op
+.end

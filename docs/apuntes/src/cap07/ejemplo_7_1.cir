@@ -1,0 +1,20 @@
+Ejemplo 7.1 - descarga de 0.1 F (vC(0) = 15 V) en 5 ohm y en 8 ohm + 12 ohm (figura 7.5)
+* Nodo a: capacitor, 5 ohm y el de 8 ohm; nodo b: entre 8 ohm y 12 ohm, vx = v(b), ix = v(b)/12.
+C1 a 0 0.1 IC=15
+R5 a 0 5
+R8 a b 8
+R12 b 0 12
+* Vt no forma parte del circuito: marca el instante 1 ns para que .meas mida justo despues de t = 0.
+Vt tm 0 PWL(0 0 1n 1)
+.options method=gear
+.tran 0.4m 8 0 2m uic
+.meas tran x1 find v(a) at=0.2
+.meas tran x2 find v(a) at=0.8
+.meas tran xf find v(a) at=8
+.meas tran tau param='(0.8-0.2)/ln((x1-xf)/(x2-xf))'
+.meas tran vx0 find v(b) at=1n
+.meas tran ix0 find par('v(b)/12') at=1n
+* respuesta: τ = tau
+* respuesta: vx(0) = vx0
+* respuesta: ix(0) = ix0
+.end

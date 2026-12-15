@@ -1,0 +1,12 @@
+Ejemplo 10.15 - multiplicador de capacitancia (figura 10.41), una entrada de 1 V a 1 kHz
+* Cada amplificador operacional ideal es una fuente E de ganancia 1e9 entre sus entradas (+ y -).
+* La corriente de entrada es Ii = -i(v1) = j omega Ceq Vi: con Vi = 1 V, Ceq = Im(Ii)/omega.
+V1 i 0 AC 1 0
+E1 s 0 i s 1e9
+R1 s n 10k
+R2 n o 1Meg
+E2 o 0 0 n 1e9
+C1 o i 1n
+* respuesta: Ceq = -imag(i(v1))/(2*pi*1000)
+.ac lin 1 1000 1000
+.end

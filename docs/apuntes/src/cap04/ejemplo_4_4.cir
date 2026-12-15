@@ -1,0 +1,37 @@
+Ejemplo 4.4 - superposicion con una fuente dependiente (figura 4.9)
+* Vio (0 V) mide io, que baja por el 5 ohm. H1: v(x) - v(q) = 5 io.
+* Copia _t: todas las fuentes encendidas.
+I1_t 0 t_t DC 4
+R1_t t_t q_t 2
+R2_t t_t m_t 3
+R3_t m_t n_t 5
+Vio_t n_t 0 DC 0
+R4_t m_t x_t 1
+H1_t x_t q_t Vio_t 5
+R5_t q_t s_t 4
+V1_t 0 s_t DC 20
+* Copia _1: solo la fuente de 4 A.
+I1_1 0 t_1 DC 4
+R1_1 t_1 q_1 2
+R2_1 t_1 m_1 3
+R3_1 m_1 n_1 5
+Vio_1 n_1 0 DC 0
+R4_1 m_1 x_1 1
+H1_1 x_1 q_1 Vio_1 5
+R5_1 q_1 s_1 4
+V1_1 0 s_1 DC 0
+* Copia _2: solo la fuente de 20 V.
+I1_2 0 t_2 DC 0
+R1_2 t_2 q_2 2
+R2_2 t_2 m_2 3
+R3_2 m_2 n_2 5
+Vio_2 n_2 0 DC 0
+R4_2 m_2 x_2 1
+H1_2 x_2 q_2 Vio_2 5
+R5_2 q_2 s_2 4
+V1_2 0 s_2 DC 20
+* respuesta: io = i(vio_t)
+* respuesta: io por 4 A = i(vio_1)
+* respuesta: io por 20 V = i(vio_2)
+.op
+.end

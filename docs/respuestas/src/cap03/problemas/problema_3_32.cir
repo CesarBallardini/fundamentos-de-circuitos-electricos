@@ -1,0 +1,12 @@
+Problema 3.32 - tres fuentes de tension que fijan los nodos (figura 3.81)
+Ia 0 v1 DC 4m
+Ra v1 v3 5k
+Va v2 v1 DC 10
+Vb v2 v3 DC 20
+Vc v2 0 DC 12
+Rb v3 0 10k
+* respuesta: v1 = v(v1)
+* respuesta: v2 = v(v2)
+* respuesta: v3 = v(v3)
+.op
+.end

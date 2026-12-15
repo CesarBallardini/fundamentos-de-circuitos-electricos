@@ -1,0 +1,14 @@
+Problema 8.82 - C1 de 0.5 uF cargado a 60 V; llave y 5 Mohm hasta v; 2.5 Mohm y 5 uF de v a tierra
+* Las tensiones iniciales se fijan con IC= y el analisis usa uic; la llave se cierra en 1 ns. v = v(n).
+C1 a 0 0.5u IC=60
+Sw a k ctl 0 llave
+Vctl ctl 0 PWL(0 0 1n 1)
+R1 k n 5meg
+R2 n 0 2.5meg
+C2 n 0 5u IC=0
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 10m 500 0 0.2 uic
+.meas tran vinf find v(n) at=499
+* respuesta: v(∞) = vinf
+.end

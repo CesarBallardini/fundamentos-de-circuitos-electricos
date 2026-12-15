@@ -1,0 +1,39 @@
+Problema 4.88 - amperimetro en serie con el 2 kohm
+* La rama de Io va de a a b; las copias _c y _d la reponen con Ri = 500 ohm y con Ri = 0.
+* Copia _o: terminales abiertos (VTh = v(a) - v(b)).
+R1_o a_o l_o 30000
+I1_o l_o a_o DC 0.004
+R2_o b_o 0 20000
+R3_o b_o r_o 5000
+V1_o r_o 0 DC 60
+R4_o l_o 0 10000
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v(a) - v(b)).
+R1_p a_p l_p 30000
+I1_p l_p a_p DC 0.004
+R2_p b_p 0 20000
+R3_p b_p r_p 5000
+V1_p r_p 0 DC 60
+R4_p l_p 0 10000
+I2_p b_p a_p DC 1
+* Copia _c: 2 kohm + 500 ohm de a a b.
+R1_c a_c l_c 30000
+I1_c l_c a_c DC 0.004
+R2_c b_c 0 20000
+R3_c b_c r_c 5000
+V1_c r_c 0 DC 60
+R4_c l_c 0 10000
+R5_c a_c b_c 2500
+* Copia _d: solo el 2 kohm de a a b.
+R1_d a_d l_d 30000
+I1_d l_d a_d DC 0.004
+R2_d b_d 0 20000
+R3_d b_d r_d 5000
+V1_d r_d 0 DC 60
+R4_d l_d 0 10000
+R5_d a_d b_d 2000
+* respuesta: VTh = (v(a_o)-v(b_o))
+* respuesta: RTh = (v(a_p)-v(b_p))-(v(a_o)-v(b_o))
+* respuesta: a) Io con 500 Ω = (v(a_c)-v(b_c))/2500
+* respuesta: b) Io con 0 Ω = (v(a_d)-v(b_d))/2000
+.op
+.end

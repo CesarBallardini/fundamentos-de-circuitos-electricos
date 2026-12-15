@@ -1,0 +1,14 @@
+Problema 9.52 - la fuente Is que da Vo = 8 a 30 grados en el nodo b
+* Por linealidad, con Is = 1 A se mide Vo por ampere; Is = Vo/(Vo por ampere). Vref da el dato Vo.
+* Se simula a omega = 1 rad/s: -j5 ohm es un capacitor de 0.2 F y j5 ohm un inductor de 5 H.
+I1 0 a DC 0 AC 1
+R1 a 0 10
+C1 a b 0.2
+R2 b 0 5
+L1 b 0 5
+Vref r 0 DC 0 AC 8 30
+Rref r 0 1
+* respuesta: Is = v(r)/v(b)
+* omega = 1 rad/s: f = omega/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

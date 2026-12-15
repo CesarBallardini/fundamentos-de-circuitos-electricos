@@ -1,0 +1,10 @@
+Ejemplo 16.3 - inductor con corriente inicial conectado a R y Vo (datos supuestos)
+* Datos supuestos: Vo = 10 V, R = 2 ohm, L = 1 H con Io = 1 A; i(L1) baja por el inductor.
+V1 1 0 10
+R1 1 2 2
+L1 2 0 1 IC=1
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 1m 0.5 0 1m uic
+.meas tran i1 find i(L1) at=0.5
+* respuesta: i(0.5 s) = i1
+.end

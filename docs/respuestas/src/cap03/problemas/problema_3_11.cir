@@ -1,0 +1,12 @@
+Problema 3.11 - tension de nodo y potencias (figura 3.60)
+Va s 0 DC 36
+Ra s vo 1
+Rb vo 0 2
+Rc vo t 4
+Vb 0 t DC 12
+* respuesta: vo = v(vo)
+* respuesta: p 1 Ω = (v(s)-v(vo))*(v(s)-v(vo))/1
+* respuesta: p 2 Ω = v(vo)*v(vo)/2
+* respuesta: p 4 Ω = (v(vo)-v(t))*(v(vo)-v(t))/4
+.op
+.end

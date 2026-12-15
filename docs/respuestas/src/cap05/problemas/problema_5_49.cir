@@ -1,0 +1,18 @@
+Problema 5.49 - diseno de un amplificador de diferencia de ganancia 2
+* Amplificador de diferencia de ganancia R2/R1 = 2, con R1 = R3 y R2 = R4. Con las dos entradas a la misma
+* tension (modo comun), la entrada no inversora queda en v*R4/(R3 + R4) y cada fuente ve R1 + R2; para 10 kohm,
+* R1 = 10/3 kohm y R2 = 20/3 kohm. Se comprueba con v1 = v2 = 1 V: la resistencia que ve v1 es 1 V dividido por
+* la corriente de R1. Si la especificacion se lee como la resistencia R1 de cada entrada, R1 = R3 = 10 kohm y R2
+* = R4 = 20 kohm, con la misma ganancia.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 a 0 DC 1.0
+R1 a n {10e3/3}
+R2 n o {20e3/3}
+V2 b 0 DC 1.0
+R3 b p {10e3/3}
+R4 p 0 {20e3/3}
+E1 o 0 p n 1e6
+* respuesta: Rent en modo común = 1.0/((v(a)-v(n))/(10e3/3))
+.op
+.end

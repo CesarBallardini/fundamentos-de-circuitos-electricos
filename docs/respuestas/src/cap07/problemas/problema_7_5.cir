@@ -1,0 +1,22 @@
+Problema 7.5 - capacitor de 1/3 F con 5 ohm, que se descarga en 5 ohm + 4 ohm al abrir la llave
+* Llave cerrada hasta t = 0, abierta desde t = 1 ns; i = v(a)/4 baja por 4 ohm; vC = v(m).
+V1 s 0 24
+R2 s p 2
+S1 p a k1 0 llave
+Vk1 k1 0 PWL(0 1 1n 0)
+R4 a 0 4
+R5 a m 5
+C1 m 0 {1/3}
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 3m 60 0 20m
+.meas tran vc0 find v(m) at=1u
+.meas tran i0 find par('v(a)/4') at=1u
+.meas tran x1 find v(a) at=1
+.meas tran x2 find v(a) at=4
+.meas tran xf find v(a) at=60
+.meas tran tau param='(4-1)/ln((x1-xf)/(x2-xf))'
+* respuesta: vC(0) = vc0
+* respuesta: i(0+) = i0
+* respuesta: τ = tau
+.end

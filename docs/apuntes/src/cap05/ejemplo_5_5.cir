@@ -1,0 +1,31 @@
+Ejemplo 5.5 - superposicion con senales en las dos entradas
+* Figura 5.19: 6 V llegan por 4 kohm a la entrada inversora a; 10 kohm unen a con la salida o; la entrada no
+* inversora b esta a 4 V. Por superposicion: con la fuente de 4 V anulada queda un inversor (vo1); con la de 6 V
+* anulada, el 4 kohm va a tierra y queda un no inversor (vo2). Las tres soluciones (cada fuente sola y las dos
+* juntas) se calculan con el circuito completo.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+* Varias copias del circuito, cada una con el sufijo de nodo _<copia>: c1, c2, v.
+* Copia c1
+V1 s_c1 0 DC 6.0
+R1 s_c1 a_c1 4e3
+R2 a_c1 o_c1 10e3
+V2 b_c1 0 DC 0.0
+E1 o_c1 0 b_c1 a_c1 1e6
+* Copia c2
+V3 s_c2 0 DC 0.0
+R3 s_c2 a_c2 4e3
+R4 a_c2 o_c2 10e3
+V4 b_c2 0 DC 4.0
+E2 o_c2 0 b_c2 a_c2 1e6
+* Copia v
+V5 s_v 0 DC 6.0
+R5 s_v a_v 4e3
+R6 a_v o_v 10e3
+V6 b_v 0 DC 4.0
+E3 o_v 0 b_v a_v 1e6
+* respuesta: vo1 = v(o_c1)
+* respuesta: vo2 = v(o_c2)
+* respuesta: vo = v(o_v)
+.op
+.end

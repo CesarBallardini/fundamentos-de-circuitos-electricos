@@ -1,0 +1,21 @@
+Problema 4.20 - reduccion a una fuente de tension (figura 4.88)
+* t: nodo superior; la fuente reducida es el equivalente de Thevenin entre t y tierra.
+* Copia _o: terminales abiertos (VTh = v(t)).
+I1_o 0 t_o DC 3
+R1_o t_o 0 10
+R2_o t_o p_o 20
+V1_o p_o 0 DC 12
+R3_o t_o q_o 40
+V2_o q_o 0 DC 16
+* Copia _p: 1 A inyectado en t (RTh = lo que sube v(t)).
+I1_p 0 t_p DC 3
+R1_p t_p 0 10
+R2_p t_p p_p 20
+V1_p p_p 0 DC 12
+R3_p t_p q_p 40
+V2_p q_p 0 DC 16
+I2_p 0 t_p DC 1
+* respuesta: Vs = v(t_o)
+* respuesta: R = v(t_p)-v(t_o)
+.op
+.end

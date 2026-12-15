@@ -1,0 +1,30 @@
+Problema 10.66 - Thevenin y Norton con una fuente controlada (figura 10.115), omega = 10 rad/s
+* 2 sen 10t A = 2 cos(10t - 90) A. G1 inyecta 2 vo = 2 v(n) en el terminal p.
+* Copia a circuito abierto.
+I11 0 n1 AC 2 -90
+R11 n1 0 10
+C11 n1 x1 10m
+V11 p1 x1 AC 12 0
+L11 p1 0 0.5
+G11 0 p1 n1 0 2
+* Copia con las fuentes independientes anuladas y 1 A de prueba que entra por p.
+R12 n2 0 10
+C12 n2 x2 10m
+V12 p2 x2 0
+L12 p2 0 0.5
+G12 0 p2 n2 0 2
+Ip2 0 p2 AC 1
+* Copia con p en corto con la referencia (Vsc, 0 V, mide la corriente de cortocircuito).
+I13 0 n3 AC 2 -90
+R13 n3 0 10
+C13 n3 x3 10m
+V13 p3 x3 AC 12 0
+L13 p3 0 0.5
+G13 0 p3 n3 0 2
+Vsc3 p3 0 0
+* respuesta: Vth = v(p1)
+* respuesta: Zth = v(p2)
+* respuesta: IN = i(vsc3)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 10/(2 pi) Hz
+.ac lin 1 1.5915494309189535 1.5915494309189535
+.end

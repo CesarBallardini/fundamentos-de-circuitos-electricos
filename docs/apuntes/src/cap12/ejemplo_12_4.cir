@@ -1,0 +1,32 @@
+Ejemplo 12.4 - fuente en delta y carga en delta de 20 - j15 ohm
+* Fuente en delta: cada fuente lleva 1 uohm en serie (un lazo de fuentes ideales no tiene solucion unica)
+* y el vertice c es la referencia (la delta no tiene neutro). Las lineas son fuentes de 0 V (VLa...) que
+* miden las corrientes de linea hacia los vertices xa, xb, xc de la carga.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Vab a qab AC 330 0
+Rsab qab b 1u
+Vbc b qbc AC 330 -120
+Rsbc qbc c 1u
+Vca c qca AC 330 120
+Rsca qca a 1u
+Vtierra c 0 0
+VLa a xa 0
+VLb b xb 0
+VLc c xc 0
+VmAB xa pab 0
+RAB pab mAB 20
+CAB mAB xb {1/15}
+VmBC xb pbc 0
+RBC pbc mBC 20
+CBC mBC xc {1/15}
+VmCA xc pca 0
+RCA pca mCA 20
+CCA mCA xa {1/15}
+* respuesta: IAB = i(vmab)
+* respuesta: IBC = i(vmbc)
+* respuesta: ICA = i(vmca)
+* respuesta: Ia = i(vla)
+* respuesta: Ib = i(vlb)
+* respuesta: Ic = i(vlc)
+.ac lin 1 0.159154943 0.159154943
+.end

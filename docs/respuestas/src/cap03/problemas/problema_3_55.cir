@@ -1,0 +1,15 @@
+Problema 3.55 - un rectangulo con diagonales (figura 3.100)
+* Esquinas tl, tr, bl y br (tierra); x es el centro de las diagonales.
+Va tl tr DC 10
+Ia bl tl DC 4
+Ra tr 0 2
+Vb bl 0 DC 8
+Rb x tl 6
+Rc x bl 12
+Rd x 0 4
+Ib tr x DC 1
+* respuesta: I1 = (v(x)-v(tl))/6
+* respuesta: I2 = (v(x)-v(bl))/12
+* respuesta: I3 = v(x)/4
+.op
+.end

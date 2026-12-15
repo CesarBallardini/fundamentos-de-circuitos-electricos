@@ -1,0 +1,19 @@
+Problema 13.15 - equivalente de Norton con bobinas acopladas
+* A w = 1 rad/s: j10 -> 10 H, j20 -> 20 H; K = 5/sqrt(200). Copias: a abierto (o) y en cortocircuito (c).
+* En la copia en cortocircuito, 1 nohm en serie con L1 evita un lazo de fuente e inductores.
+VSo so 0 DC 0 AC 60 30
+R20o so mo 20
+L1o 0 mo 10
+L2o ao mo 20
+K12o L1o L2o 0.35355339059327373
+VSc sc 0 DC 0 AC 60 30
+R20c sc mc 20
+L1c 0 m1c 10
+Rxc m1c mc 1e-9
+L2c ac mc 20
+K12c L1c L2c 0.35355339059327373
+Vcc ac 0 DC 0 AC 0
+* respuesta: IN = i(vcc)
+* respuesta: ZN = v(ao)/i(vcc)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

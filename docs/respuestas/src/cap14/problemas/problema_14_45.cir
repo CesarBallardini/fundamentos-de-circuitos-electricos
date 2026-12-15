@@ -1,0 +1,21 @@
+Problema 14.45 - fuente con 30 kohm; a la salida, 50 uF, 10 mH y 50 kohm en paralelo
+* Con 1 V de entrada, en la resonancia L y C en paralelo son un abierto y v(o) = 50/80, en fase con la
+* fuente; en w1 y w2 vale (50/80)/sqrt(2).
+V1 in 0 dc 0 ac 1
+R1 in o 30k
+C1 o 0 50u
+L1 o 0 10m
+R2 o 0 50k
+.meas ac f0 when vp(o)=0.0
+.meas ac f1 when vm(o)=0.44194173824159216 cross=1
+.meas ac f2 when vm(o)=0.44194173824159216 cross=2
+.meas ac w0 param='6.283185307179586*f0'
+.meas ac w1 param='6.283185307179586*f1'
+.meas ac w2 param='6.283185307179586*f2'
+.meas ac bw param='w2-w1'
+.meas ac q param='w0/bw'
+* respuesta: ω0 = w0
+* respuesta: B = bw
+* respuesta: Q = q
+.ac lin 20001 224.4000179 225.7581401
+.end

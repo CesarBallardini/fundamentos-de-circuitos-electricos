@@ -1,0 +1,28 @@
+Problema 4.33 - dos equivalentes de Thevenin (figura 4.101)
+* n1: terminal 1; el terminal 2 es la referencia. Sufijo a o b: el circuito del inciso.
+* Copia _oa: terminales abiertos (VTh = v(n1)).
+V1_oa p_oa 0 DC 20
+R1_oa p_oa n1_oa 10
+R2_oa n1_oa 0 40
+* Copia _pa: 1 A inyectado en n1 (RTh = lo que sube v(n1)).
+V1_pa p_pa 0 DC 20
+R1_pa p_pa n1_pa 10
+R2_pa n1_pa 0 40
+I1_pa 0 n1_pa DC 1
+* Copia _ob: terminales abiertos (VTh = v(n1)).
+I1_ob 0 n1_ob DC 2
+R1_ob n1_ob 0 30
+R2_ob n1_ob s_ob 60
+V1_ob s_ob 0 DC 30
+* Copia _pb: 1 A inyectado en n1 (RTh = lo que sube v(n1)).
+I1_pb 0 n1_pb DC 2
+R1_pb n1_pb 0 30
+R2_pb n1_pb s_pb 60
+V1_pb s_pb 0 DC 30
+I2_pb 0 n1_pb DC 1
+* respuesta: a) RTh = v(n1_pa)-v(n1_oa)
+* respuesta: a) VTh = v(n1_oa)
+* respuesta: b) RTh = v(n1_pb)-v(n1_ob)
+* respuesta: b) VTh = v(n1_ob)
+.op
+.end

@@ -1,0 +1,12 @@
+Problema 7.74 - 10u(t) uA que atraviesan 2 uF || 50 kohm hasta un inversor con 10 kohm de realimentacion
+* is como PWL de 1 ns, que entra al nodo a; el amplificador operacional es una fuente E de ganancia 1e6.
+I1 0 a PWL(0 0 1n 10u)
+C1 a n 2u
+R50 a n 50k
+R10 n o 10k
+E1 o 0 0 n 1e6
+.options method=gear
+.tran 0.1m 1 0 0.5m
+.meas tran vo1 find v(o) at=0.5
+* respuesta: vo(t), t > 0 = vo1
+.end

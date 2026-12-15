@@ -1,0 +1,29 @@
+Problema 13.73 - banco delta-estrella con una carga en estrella
+* Transformador ideal 1:n: d1/u1 bornes con y sin punto del primario, d2/u2 los del secundario.
+* E impone V(d2,u2) = n V(d1,u1); la fuente de 0 V mide la corriente que sale por d2, y F hace que por d1
+* entre n veces esa corriente.
+.subckt ideal d1 u1 d2 u2 n=1
+E1 x u2 d1 u1 {n}
+Vm x d2 DC 0
+F1 d1 u1 Vm {n}
+.ends ideal
+* A w = 1 rad/s: 8 - j6 ohm -> 8 ohm + 1/6 F. Primarios en delta entre las lineas; secundarios en estrella con el
+* neutro N (sin unir a tierra). La fuente de 0 V mide Ic.
+V1 l1 0 DC 0 AC 450 0
+V2 l2 0 DC 0 AC 450 -120
+V3 l3 0 DC 0 AC 450 120
+Xa l1 l2 fa n0 ideal n=0.3333333333333333
+Xb l2 l3 fb n0 ideal n=0.3333333333333333
+Xc l3 l1 fc n0 ideal n=0.3333333333333333
+RA fa ca 8
+CA ca 0 0.16666666666666666
+RB fb cb 8
+CB cb 0 0.16666666666666666
+Vic fc fc1 DC 0
+RC fc1 cc 8
+CC cc 0 0.16666666666666666
+* respuesta: I2 = -i(v2)
+* respuesta: Ic = i(vic)
+* respuesta: P carga = 8*(mag((v(fa)-v(ca))/8)^2 + mag((v(fb)-v(cb))/8)^2 + mag(i(vic))^2)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

@@ -161,12 +161,46 @@ La red es una T de 20 Ω y 30 Ω en serie y 40 Ω en la rama común; abriendo ca
 
 ![Figura 19.7: red T entre dos puertos: un resistor de 20 Ω en la rama superior desde el puerto 1 y otro de 30 Ω hasta el puerto 2; desde la unión de los dos, un resistor de 40 Ω baja a la línea inferior común.](img/cap19/fig-19-07.png)
 
+??? example "Código del ejemplo 19.1"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_1.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_19_1.py"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_19_1.m"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_1.m"
+        ```
+
 - Problema de práctica 19.1: la T con 8 Ω en serie del lado 1 y 6 Ω en la rama común da $\mathbf{z}_{11} = 14\,\Omega$ y los otros tres iguales a 6 Ω.
 
 **Ejemplo 19.2 del libro (p. 854).**
 Con $\mathbf{z}_{12} = j20\,\Omega$ y $\mathbf{z}_{21} = j30\,\Omega$ la red no es recíproca; con 100 V en el puerto 1 y 10 Ω en el puerto 2 ($\mathbf{V}_2 = -10\mathbf{I}_2$), las dos ecuaciones de (19.1) dan $\mathbf{I}_1 = 2\angle 0^\circ$ A e $\mathbf{I}_2 = 1\angle{-90^\circ}$ A.
 
 ![Figura 19.10: una red de dos puertos dibujada como una caja con z11 = 40 Ω, z12 = j20 Ω, z21 = j30 Ω y z22 = 50 Ω. En el puerto 1, una fuente de 100∠0° V con el + arriba, la tensión V1 y la corriente I1 que entra a la caja por el borne de arriba; en el puerto 2, un resistor de 10 Ω, la tensión V2 con el + arriba y la corriente I2 que entra a la caja por el borne de arriba.](img/cap19/fig-19-10.png)
+
+??? example "Código del ejemplo 19.2"
+
+    === "Python"
+
+        ```python title="ejemplo_19_2.py"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_19_2.m"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_2.m"
+        ```
 
 - Problema de práctica 19.2: la fuente de $2\angle 30^\circ$ V tiene 2 Ω en serie y el puerto 2 está en cortocircuito; con $\mathbf{V}_2 = 0$ la segunda ecuación da $\mathbf{I}_2 = j0.5\,\mathbf{I}_1$, y la primera, $\mathbf{I}_1 = 200\angle 30^\circ$ mA e $\mathbf{I}_2 = 100\angle 120^\circ$ mA.
 
@@ -230,6 +264,26 @@ La red ya es una π, de 4 Ω, 2 Ω y 8 Ω; leyendo la figura 19.13a), $\mathbf{y
 
 ![Figura 19.14: red π entre dos puertos: un resistor de 4 Ω del borne superior del puerto 1 a la línea inferior, un resistor de 2 Ω en la rama superior entre los dos puertos y un resistor de 8 Ω del borne superior del puerto 2 a la línea inferior.](img/cap19/fig-19-14.png)
 
+??? example "Código del ejemplo 19.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_19_3.py"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_19_3.m"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_3.m"
+        ```
+
 - Problema de práctica 19.3: la T de 2 Ω y 6 Ω en serie y 4 Ω común tiene $[\mathbf{z}] = [6,\ 4;\ 4,\ 10]\,\Omega$, y su inversa da $\mathbf{y}_{11} = 0.2273$ S, $\mathbf{y}_{12} = \mathbf{y}_{21} = -0.0909$ S e $\mathbf{y}_{22} = 0.1364$ S.
 
 ### Ejemplo 19.4 del libro: una red con una fuente dependiente
@@ -278,6 +332,26 @@ $\mathbf{y}_{12} \ne \mathbf{y}_{21}$: la fuente controlada rompe la reciprocida
 Pero la red tiene parámetros $z$, porque $\Delta_y = 0.15 \cdot 0.25 - 0.05 \cdot 0.25 = 0.025\,\text{S}^2$ no es nulo, y vale $[\mathbf{z}] = [\mathbf{y}]^{-1} = [10,\ 2;\ 10,\ 6]\,\Omega$; también allí $\mathbf{z}_{12} \ne \mathbf{z}_{21}$.
 La falta de reciprocidad no depende del conjunto elegido.
 Lo mismo dice el problema de práctica 19.4, con otra fuente controlada: $\mathbf{y}_{12} = -0.125$ S frente a $\mathbf{y}_{21} = 0.375$ S.
+
+??? example "Código del ejemplo 19.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_19_4.py"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_19_4.m"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_4.m"
+        ```
 
 ### Más allá del libro: de dos puertos a $n$ puertos
 
@@ -445,10 +519,50 @@ Se cumple $\mathbf{h}_{12} = -\mathbf{h}_{21}$.
 
 ![Figura 19.22: red T entre dos puertos: un resistor de 2 Ω en la rama superior desde el puerto 1 y otro de 3 Ω hasta el puerto 2; desde la unión, un resistor de 6 Ω baja a la línea inferior común.](img/cap19/fig-19-22.png)
 
+??? example "Código del ejemplo 19.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_19_5.py"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_19_5.m"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_5.m"
+        ```
+
 **Ejemplo 19.6 del libro (p. 861).**
 Con $\mathbf{h}_{11} = 1\,\text{k}\Omega$, $\mathbf{h}_{12} = -2$, $\mathbf{h}_{21} = 10$ y $\mathbf{h}_{22} = 200\,\mu$S, y una fuente de 60 V con 40 Ω en la entrada, el equivalente de Thevenin de la salida es $\mathbf{Z}_{\text{Th}} = (\mathbf{h}_{11} + 40)/(\Delta_h + 40\,\mathbf{h}_{22}) = 1040/20.208 = 51.46\,\Omega$ y $\mathbf{V}_{\text{Th}} = -29.69$ V.
 
 ![Figura 19.25: una fuente de 60 V, con el + arriba, en serie con un resistor de 40 Ω alimenta el puerto 1 de una red de dos puertos dibujada como una caja con h11 = 1 kΩ, h12 = −2, h21 = 10 y h22 = 200 µS; el puerto 2 queda abierto, con sus dos bornes a la derecha.](img/cap19/fig-19-25.png)
+
+??? example "Código del ejemplo 19.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_19_6.py"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_19_6.m"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_6.m"
+        ```
 
 - Problema de práctica 19.6: la impedancia de entrada con una carga $Z_L$ es $\mathbf{h}_{11} - \mathbf{h}_{12}\mathbf{h}_{21}Z_L/(1 + \mathbf{h}_{22}Z_L)$; con 50 kΩ da $2000 - 333.3 = 1666.7\,\Omega$.
 
@@ -456,6 +570,20 @@ Con $\mathbf{h}_{11} = 1\,\text{k}\Omega$, $\mathbf{h}_{12} = -2$, $\mathbf{h}_{
 Con impedancias en $s$, la salida abierta da $\mathbf{g}_{11} = \mathbf{g}_{21} = 1/(s + 1)$, y la entrada en corto, $\mathbf{g}_{12} = -1/(s + 1)$ y $\mathbf{g}_{22} = (s^2 + s + 1)/[s(s + 1)]$; la red es recíproca y lo muestra $\mathbf{g}_{12} = -\mathbf{g}_{21}$.
 
 ![Figura 19.28: red T entre dos puertos: una inductancia de 1 H en la rama superior desde el puerto 1 y un capacitor de 1 F hasta el puerto 2; desde la unión, un resistor de 1 Ω baja a la línea inferior común.](img/cap19/fig-19-28.png)
+
+??? example "Código del ejemplo 19.7"
+
+    === "Python"
+
+        ```python title="ejemplo_19_7.py"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_19_7.m"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_7.m"
+        ```
 
 *Libro: sección 19.4, ecuaciones (19.14)–(19.21), figuras 19.20–19.30, ejemplos 19.5–19.7, pp. 858–863.*
 
@@ -573,12 +701,52 @@ La fuente controlada se nota en $\Delta_T = 1.176 \ne 1$.
 
 ![Figura 19.32: red de dos puertos con un resistor de 10 Ω en la rama superior desde el puerto 1, por el que entra I1; desde el extremo derecho del resistor, uno de 20 Ω baja a la línea inferior, y en la rama superior sigue una fuente de tensión controlada 3I1, con el + a la izquierda, hasta el puerto 2, por el que entra I2.](img/cap19/fig-19-32.png)
 
+??? example "Código del ejemplo 19.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_19_8.py"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_19_8.m"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_8.m"
+        ```
+
 - Problema de práctica 19.8: la T de 2 Ω y 6 Ω en serie y 4 Ω común es serie·derivación·serie, y el producto da $\mathbf{A} = 1.5$, $\mathbf{B} = 11\,\Omega$, $\mathbf{C} = 0.25$ S y $\mathbf{D} = 2.5$, con $\Delta_T = 3.75 - 2.75 = 1$.
 
 **Ejemplo 19.9 del libro (p. 866).**
 Con $[\mathbf{T}] = [4,\ 20\,\Omega;\ 0.1\,\text{S},\ 2]$ y una fuente de 50 V con 10 Ω, las fórmulas de Thevenin de arriba dan $\mathbf{Z}_{\text{Th}} = (2 \cdot 10 + 20)/(0.1 \cdot 10 + 4) = 8\,\Omega$ y $\mathbf{V}_{\text{Th}} = 50/5 = 10$ V; la carga de 8 Ω recibe la potencia máxima, $10^2/(4 \cdot 8) = 3.125$ W, como en el libro.
 
 ![Figura 19.34: una fuente de 50 V, con el + arriba, en serie con un resistor de 10 Ω alimenta el puerto 1 de una red de dos puertos dibujada como una caja rotulada [T]; en el puerto 2, un resistor variable RL.](img/cap19/fig-19-34.png)
+
+??? example "Código del ejemplo 19.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_19_9.py"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_19_9.m"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_9.m"
+        ```
 
 ### Ejemplo: la línea 1-3 con el modelo π nominal
 
@@ -748,6 +916,20 @@ Con $[\mathbf{T}] = [10,\ 1.5\,\Omega;\ 2\,\text{S},\ 4]$, $\Delta_T = 40 - 3 = 
 Como $\Delta_T \ne 1$, la red no es recíproca, y se ve en $\mathbf{z}_{12} = 18.5 \ne \mathbf{z}_{21} = 0.5$.
 Pasando de $[\mathbf{T}]$ a cada uno de los otros cinco conjuntos y de vuelta a $[\mathbf{T}]$, la diferencia es menor que $10^{-15}$.
 
+??? example "Código del ejemplo 19.10"
+
+    === "Python"
+
+        ```python title="ejemplo_19_10.py"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_19_10.m"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_10.m"
+        ```
+
 - Problema de práctica 19.10: $[\mathbf{z}] = [6,\ 4;\ 4,\ 6]\,\Omega$ tiene $\Delta_z = 20$, y da $[\mathbf{y}] = [0.3,\ -0.2;\ -0.2,\ 0.3]$ S y $[\mathbf{T}] = [1.5,\ 5\,\Omega;\ 0.25\,\text{S},\ 1.5]$, con $\Delta_T = 2.25 - 1.25 = 1$.
 
 **Ejemplo 19.11 del libro (p. 870).**
@@ -756,6 +938,26 @@ Como $\Delta_y = 0$, $[\mathbf{y}]$ no se puede invertir y la red no tiene pará
 El problema de práctica 19.11 es el caso dual: tiene $z$ pero no $y$.
 
 ![Figura 19.37: amplificador operacional no inversor visto como red de dos puertos. El puerto 1 (V1, con la corriente I1 que entra) va a la entrada +; la salida del amplificador pasa por un resistor R3 hasta el puerto 2 (V2, con I2 que entra); la entrada − se une a la salida por R2 y a tierra por R1, y por ambos circula la corriente Io hacia abajo. La línea inferior común está a tierra.](img/cap19/fig-19-37.png)
+
+??? example "Código del ejemplo 19.11"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_11.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_19_11.py"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_19_11.m"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_11.m"
+        ```
 
 ### Más allá del libro: la reducción de Kron
 
@@ -904,12 +1106,52 @@ El bloque de $[\mathbf{z}_a] = [12,\ 8;\ 8,\ 20]\,\Omega$ está en serie con un 
 
 ![Figura 19.42: una fuente Vs, con el + arriba, y un resistor de 5 Ω alimentan el puerto 1 de una caja con z11 = 12 Ω, z12 = 8 Ω, z21 = 8 Ω y z22 = 20 Ω; el puerto 2 está cargado con 20 Ω. Los bornes inferiores de los dos puertos de la caja están unidos entre sí y llegan a la línea inferior a través de un resistor de 10 Ω común. I1 entra por el borne superior del puerto 1 e I2 por el del puerto 2; V1 y V2, con el + arriba, se miden entre los bornes superiores y la línea inferior.](img/cap19/fig-19-42.png)
 
+??? example "Código del ejemplo 19.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_19_12.py"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_19_12.m"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_12.m"
+        ```
+
 - Problema de práctica 19.12: las dos T en serie suman $[\mathbf{z}] = [70 + j25,\ 70;\ 70,\ 70 - j10]\,\Omega$, y con 5 Ω y 40 Ω en los extremos, $\mathbf{V}_2/\mathbf{V}_s = 0.6799\angle{-29.05^\circ}$.
 
 **Ejemplo 19.13 del libro (p. 875).**
 Las dos redes en paralelo son redes π, con admitancias serie de $j4$ S y 4 S; leyendo cada una en la figura 19.13a), la suma da $[\mathbf{y}] = [6 + j2,\ -4 - j4;\ -4 - j4,\ 7 - j2]$ S.
 
 ![Figura 19.44: dos redes π conectadas en paralelo entre los mismos dos puertos. La de arriba tiene j4 S en la rama serie y 2 S y 3 S en las ramas a la línea inferior; la de abajo tiene 4 S en la rama serie e inductancias de −j2 S y −j6 S en las ramas a la línea inferior.](img/cap19/fig-19-44.png)
+
+??? example "Código del ejemplo 19.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_19_13.py"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_19_13.m"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_13.m"
+        ```
 
 - Problema de práctica 19.13: la T de admitancias $-j5$, $1$ y $j5$ S en paralelo con la π de $2$, $-j10$ y $2$ S suma $[27 - j15,\ -25 + j10;\ -25 + j10,\ 27 - j5]$ S.
 
@@ -958,6 +1200,26 @@ En ngspice, con un análisis `.op` y 1 V en la entrada, la salida abierta (un re
 *Interpretación.*
 Multiplicando en el otro orden, $[\mathbf{T}_b][\mathbf{T}_a] = [11,\ 98;\ 6.5,\ 58]$: también tiene determinante 1, pero describe otra escalera, con los 2 Ω y 6 Ω de $N_b$ primero y $N_a$ después.
 No es la misma escalera dada vuelta: en una red recíproca, intercambiar los puertos sólo intercambia $\mathbf{A}$ y $\mathbf{D}$, y la escalera recorrida desde la salida tiene $[42,\ 206;\ 5.5,\ 27]$, como se comprueba multiplicando sus cinco bloques en ese orden.
+
+??? example "Código del ejemplo 19.14"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_14.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_19_14.py"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_19_14.m"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_14.m"
+        ```
 
 El problema de práctica 19.14 pide lo mismo para la escalera de la figura 19.48, que empieza con una derivación: 20 Ω en derivación, 30 Ω en serie, 50 Ω en derivación, 40 Ω en serie, 20 Ω en derivación y 60 Ω en serie.
 El producto de los seis bloques da $[\mathbf{T}] = [6.3,\ 472\,\Omega;\ 0.425\,\text{S},\ 32]$, con determinante $201.6 - 200.6 = 1$, y ngspice da los mismos cuatro números con los dos ensayos.
@@ -1184,6 +1446,26 @@ Los dos ensayos, repetidos en ngspice, dan esos cuatro números.
 
 ![Figura 19.49: desde el puerto 1, un resistor de 5 Ω hasta un nodo del que baja un resistor de 10 Ω a la línea inferior, con la corriente ix hacia abajo; del nodo sigue un resistor de 6 Ω y una fuente de tensión controlada 4ix, con el + a la izquierda, hasta el puerto 2, que tiene otro resistor de 10 Ω a la línea inferior.](img/cap19/fig-19-49.png)
 
+??? example "Código del ejemplo 19.15"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_15.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_19_15.py"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_19_15.m"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_15.m"
+        ```
+
 !!! warning "Errata del libro"
     Pie de la figura 19.49, p. 877, dice «Para el problema de práctica 19.15»; debe decir ejemplo 19.15, porque es el circuito que resuelve ese ejemplo y el problema de práctica 19.15 tiene su propia figura, la 19.51.
 
@@ -1250,6 +1532,26 @@ Su inversa es $[\mathbf{z}]$, y sus elementos coinciden con ngspice en las seis 
 Los valores que imprime el libro son otros: los cuatro tienen el ángulo desplazado unos 180°, y los módulos difieren en la tercera cifra.
 Las dos diferencias se reproducen exactamente con ngspice: la de ángulo, invirtiendo la fuente de 1 A (que entonces **saca** corriente del puerto); la de módulo, simulando a 151.9 kHz, la frecuencia que el libro escribió en el cuadro del análisis.
 Con los dos cambios, ngspice da $19.6986\angle 175.742^\circ$, $19.7881\angle 170.235^\circ$, $19.6986\angle 175.687^\circ$ y $19.5550\angle 175.701^\circ\,\Omega$, que redondeados son los del libro.
+
+??? example "Código del ejemplo 19.16"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_16.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_19_16.py"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_16.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_19_16.m"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_16.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 19.16, p. 879, dice que se teclea «0.1519MEG» como frecuencia inicial y final del barrido; debe decir 0.15915MEG, porque $10^6/2\pi = 159\,155$ Hz, como el mismo ejemplo escribe en la p. 878.
@@ -1324,6 +1626,26 @@ Resolviendo de una vez las tres ecuaciones del circuito equivalente completo (la
 
 ![Figura 19.59: amplificador de emisor común: una fuente de 3.2∠0° mV, con el + arriba, en serie con un resistor de 0.8 kΩ llega a la base del transistor; el colector va a una carga de 1.2 kΩ sobre la que se mide Vo, con el + arriba; el emisor y la línea inferior están a tierra.](img/cap19/fig-19-59.png)
 
+??? example "Código del ejemplo 19.17"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_17.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_19_17.py"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_17.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_19_17.m"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_17.m"
+        ```
+
 !!! warning "Errata del libro"
     Ejemplo 19.17, p. 884, dice $\mathbf{V}_o = -105.09\angle 0^\circ$ mV (y lo repite en la p. 885); debe decir $-105.02$ mV, porque es la ganancia del circuito, $-32.82$, por los 3.2 mV de la fuente.
 
@@ -1352,6 +1674,20 @@ Después se arma $\mathbf{y}_{22}$, la admitancia que se ve desde la salida con 
 **Ejemplo 19.18 del libro (p. 887).**
 Para el Butterworth de tercer orden $\mathbf{H}(s) = 1/(s^3 + 2s^2 + 2s + 1)$ con carga de 1 Ω, el denominador se separa en $(s^3 + 2s) + (2s^2 + 1)$ y, dividiendo por la parte impar, $\mathbf{y}_{21} = -1/(s^3 + 2s)$ e $\mathbf{y}_{22} = (2s^2 + 1)/(s^3 + 2s)$.
 La inversa de $\mathbf{y}_{22}$ da, por división larga, $0.5s + 1.5s/(2s^2 + 1)$: $L_3 = 0.5$ H; la inversa del resto, $1.333s + 1/(1.5s)$: $C_2 = 1.333$ F y $L_1 = 1.5$ H.
+
+??? example "Código del ejemplo 19.18"
+
+    === "Python"
+
+        ```python title="ejemplo_19_18.py"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_18.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_19_18.m"
+        --8<-- "docs/apuntes/src/cap19/ejemplo_19_18.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 19.18, p. 888, dice «Comparando las ecuaciones (19.19.1) y (19.19.2)»; debe decir (19.18.1) y (19.18.2), porque son las dos expresiones de $\mathbf{H}(s)$ que el ejemplo acaba de numerar y no existen ecuaciones 19.19.x.

@@ -1,0 +1,14 @@
+Problema 10.27 - corrientes de malla con dos fuentes (figura 10.76)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* I1 sale por el + de V1; I2 entra por el + de V2.
+V1 s 0 AC 40 30
+L1 s a 10
+C1 a 0 0.05
+R1 a b 40
+V2 b 0 AC 50 0
+* respuesta: I1 = -i(v1)
+* respuesta: I2 = i(v2)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

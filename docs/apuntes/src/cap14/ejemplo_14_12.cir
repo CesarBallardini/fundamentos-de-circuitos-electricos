@@ -1,0 +1,11 @@
+Ejemplo 14.12 - pasabajas activo inversor (figura 14.42), con los valores normalizados del libro
+* El amplificador operacional ideal es una fuente E de ganancia 1e8 (la entrada no inversora va a tierra).
+* En cd el capacitor es un circuito abierto: con 1 V de entrada, v(o) es H(0) = -Rf/Ri.
+V1 in 0 dc 1
+Ri in n 400
+Rf n o 1.6k
+Cf n o 0.2u
+E1 o 0 0 n 1e8
+* respuesta: H(0) = v(o)
+.op
+.end

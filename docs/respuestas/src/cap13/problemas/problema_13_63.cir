@@ -1,0 +1,24 @@
+Problema 13.63 - corrientes de malla con dos transformadores
+* Transformador ideal 1:n: d1/u1 bornes con y sin punto del primario, d2/u2 los del secundario.
+* E impone V(d2,u2) = n V(d1,u1); la fuente de 0 V mide la corriente que sale por d2, y F hace que por d1
+* entre n veces esa corriente.
+.subckt ideal d1 u1 d2 u2 n=1
+E1 x u2 d1 u1 {n}
+Vm x d2 DC 0
+F1 d1 u1 Vm {n}
+.ends ideal
+* A w = 1 rad/s: -j6 -> 1/6 F, j18 -> 18 H. X2 tiene el punto del secundario abajo (0). La fuente de 0 V mide I2.
+Vs s 0 DC 0 AC 12
+R1 s p 1
+X1 p 0 q 0 ideal n=2
+Vi2 q q1 DC 0
+C1 q1 r 0.16666666666666666
+R7 r t 7
+X2 t 0 0 u ideal n=3
+R9 u w 9
+L1 w 0 18
+* respuesta: I1 = v(s)-v(p)
+* respuesta: I2 = i(vi2)
+* respuesta: I3 = (v(u)-v(w))/9
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

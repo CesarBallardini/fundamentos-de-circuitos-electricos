@@ -1,0 +1,22 @@
+Problema 11.21 - resistencia de carga optima (fasores de pico)
+* A w = 1 rad/s: 40 + j30 ohm es 40 ohm con 30 H y -j10 ohm es un capacitor de 0.1 F.
+* Copia 1, con las dos fuentes y sin carga: VTh = v(a1).
+V1 n1 0 AC 120 60
+R1 n1 m1 100
+R2 m1 p1 40
+L1 p1 0 30
+C1 m1 a1 0.1
+R3 a1 0 50
+I1 0 a1 AC 2 90
+* Copia 2, la fuente de tension en cortocircuito, la de corriente abierta y 1 A en a2: ZTh = v(a2).
+R4 0 m2 100
+R5 m2 p2 40
+L2 p2 0 30
+C2 m2 a2 0.1
+R6 a2 0 50
+I2 0 a2 AC 1 0
+* respuesta: ZTh = v(a2)
+* respuesta: R = mag(v(a2))
+* respuesta: Pmáx = 0.5*mag(v(a1)/(v(a2)+mag(v(a2))))^2*mag(v(a2))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

@@ -1,0 +1,16 @@
+Problema 9.49 - la fuente vs que hace circular ix = 0.5 sen 200t A
+* Por linealidad, ix es proporcional a vs: con vs = 1 V (fase 0) se mide ix por volt y la fuente buscada
+* es Vs = Ix/(ix por volt). Vref es una fuente aparte cuyo fasor es el dato Ix = 0.5 a -90 grados.
+* A 200 rad/s: j2 ohm = 10 mH y -j1 ohm = 5 mF. Vm mide ix, de b hacia el resistor de 1 ohm.
+Vs a 0 DC 0 AC 1
+R1 a b 2
+L1 b 0 10m
+Vm b c 0
+R2 c d 1
+C1 d 0 5m
+Vref r 0 DC 0 AC 0.5 -90
+Rref r 0 1
+* respuesta: Vs = v(r)/i(vm)
+* omega = 200 rad/s: f = omega/(2 pi) = 31.83098862 Hz
+.ac lin 1 31.830988618379067 31.830988618379067
+.end

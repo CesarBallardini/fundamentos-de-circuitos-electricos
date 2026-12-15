@@ -1,0 +1,12 @@
+Problema 14.37 - RLC en paralelo: R = 2 kohm, L = 40 mH, C = 1 uF
+* Fuente de corriente de 1 A hacia el nodo o. En la resonancia la tension queda en fase con la corriente
+* y vale R; en w1 y w2, R/sqrt(2).
+I1 0 o dc 0 ac 1
+R1 o 0 2000.0
+L1 o 0 0.04
+C1 o 0 1e-06
+.meas ac f0 when vp(o)=0.0
+.meas ac w0 param='6.283185307179586*f0'
+* respuesta: ω0 = w0
+.ac lin 20001 477.4648293 1114.084602
+.end

@@ -1,0 +1,14 @@
+Ejemplo 6.4 - tension triangular de la figura 6.9 sobre 200 uF
+* La corriente del capacitor es -i(v1). Gear: con el metodo trapezoidal, cada quiebre de la pendiente
+* deja una oscilacion en i = C dv/dt.
+V1 a 0 PWL(0 0 1 50 3 -50 4 0)
+C1 a 0 200u
+.options method=gear
+.tran 1m 5
+.meas tran i1 find par('-i(v1)') at=0.5
+.meas tran i2 find par('-i(v1)') at=2
+.meas tran i3 find par('-i(v1)') at=3.5
+* respuesta: i en 0 < t < 1 s = i1
+* respuesta: i en 1 < t < 3 s = i2
+* respuesta: i en 3 < t < 4 s = i3
+.end

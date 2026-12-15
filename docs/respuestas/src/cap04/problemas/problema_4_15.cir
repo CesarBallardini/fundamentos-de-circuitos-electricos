@@ -1,0 +1,41 @@
+Problema 4.15 - superposicion: corriente y potencia del resistor de 3 ohm
+* m: nodo sobre el 3 ohm; i = v(m)/3.
+* Copia _t: todas las fuentes encendidas.
+V1_t t_t p_t DC 20
+R1_t p_t 0 2
+R2_t t_t m_t 1
+I1_t t_t m_t DC 2
+R3_t m_t 0 3
+R4_t t_t q_t 4
+V2_t 0 q_t DC 16
+* Copia _1: solo la fuente de 20 V.
+V1_1 t_1 p_1 DC 20
+R1_1 p_1 0 2
+R2_1 t_1 m_1 1
+I1_1 t_1 m_1 DC 0
+R3_1 m_1 0 3
+R4_1 t_1 q_1 4
+V2_1 0 q_1 DC 0
+* Copia _2: solo la fuente de 2 A.
+V1_2 t_2 p_2 DC 0
+R1_2 p_2 0 2
+R2_2 t_2 m_2 1
+I1_2 t_2 m_2 DC 2
+R3_2 m_2 0 3
+R4_2 t_2 q_2 4
+V2_2 0 q_2 DC 0
+* Copia _3: solo la fuente de 16 V.
+V1_3 t_3 p_3 DC 0
+R1_3 p_3 0 2
+R2_3 t_3 m_3 1
+I1_3 t_3 m_3 DC 0
+R3_3 m_3 0 3
+R4_3 t_3 q_3 4
+V2_3 0 q_3 DC 16
+* respuesta: i = v(m_t)/3
+* respuesta: i por 20 V = v(m_1)/3
+* respuesta: i por 2 A = v(m_2)/3
+* respuesta: i por 16 V = v(m_3)/3
+* respuesta: p 3 Ω = v(m_t)*v(m_t)/3
+.op
+.end

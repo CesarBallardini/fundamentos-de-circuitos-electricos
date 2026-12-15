@@ -1,0 +1,27 @@
+Problema 12.48 - estrella de 240 V, lineas de 2 + j3 ohm y delta desbalanceada
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* xa, xb, xc: vertices de la delta (AB 40 + j15, BC 60, CA 18 - j12 ohm).
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC 240 0
+Vb b 0 AC 240 -120
+Vc c 0 AC 240 120
+RLa a mLa 2
+LLa mLa xa 3
+RLb b mLb 2
+LLb mLb xb 3
+RLc c mLc 2
+LLc mLc xc 3
+VmAB xa pAB 0
+RAB pAB mAB 40
+LAB mAB xb 15
+VmBC xb pBC 0
+RBC pBC xc 60
+VmCA xc pCA 0
+RCA pCA mCA 18
+CCA mCA xa {1/12}
+* respuesta: a) IaA = -i(va)
+* respuesta: a) IbB = -i(vb)
+* respuesta: a) IcC = -i(vc)
+* respuesta: b) S fuente = v(a)*conj(-i(va)) + v(b)*conj(-i(vb)) + v(c)*conj(-i(vc))
+.ac lin 1 0.159154943 0.159154943
+.end

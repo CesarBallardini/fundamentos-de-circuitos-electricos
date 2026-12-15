@@ -1,0 +1,18 @@
+Ejemplo 11.14 - dos cargas en paralelo con 120 V rms a 10 grados (figura 11.26)
+* A w = 1 rad/s: Z1 = 60 a -30 grados = 30*sqrt(3) - j30 ohm (capacitor de 1/30 F);
+* Z2 = 40 a 45 grados = 20*sqrt(2) + j20*sqrt(2) ohm (inductor de 20*sqrt(2) H).
+* Fuentes de 0 V en serie con cada carga miden sus corrientes. Fasores eficaces: S = V I*.
+V1 a 0 AC 120 10
+VZ1 a b1 0
+R1 b1 c1 {30*sqrt(3)}
+C1 c1 0 {1/30}
+VZ2 a b2 0
+R2 b2 c2 {20*sqrt(2)}
+L2 c2 0 {20*sqrt(2)}
+* respuesta: S1 = v(a)*conj(i(vz1))
+* respuesta: S2 = v(a)*conj(i(vz2))
+* respuesta: S total = v(a)*conj(-i(v1))
+* respuesta: |S| = mag(v(a)*conj(i(v1)))
+* respuesta: fp = real(v(a)*conj(-i(v1)))/mag(v(a)*conj(i(v1)))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

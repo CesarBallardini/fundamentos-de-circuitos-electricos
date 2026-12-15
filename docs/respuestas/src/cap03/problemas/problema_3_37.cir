@@ -1,0 +1,11 @@
+Problema 3.37 - el circuito del 3.8 por lazos (figura 3.57)
+Ra a 0 2
+Rb a b 3
+Va b d DC 3
+Rc d 0 1
+Rd b c 5
+* E1 = 4 vo, con vo = v(a)
+E1 c 0 a 0 4
+* respuesta: vo = v(a)
+.op
+.end

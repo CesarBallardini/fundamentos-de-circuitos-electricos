@@ -1,0 +1,13 @@
+Ejemplo 3.12 - transistor con el emisor a tierra (figura 3.41)
+* Modelo de continua del transistor: VBE (0.7 V) entre base y emisor y F1 = beta IB del colector al emisor.
+V4 s 0 DC 4
+RB s b 20k
+VBE b 0 DC 0.7
+F1 c 0 VBE 50
+RC c x 100
+V6 x 0 DC 6
+* respuesta: IB = i(vbe)
+* respuesta: IC = (v(x)-v(c))/100
+* respuesta: vo = v(c)
+.op
+.end

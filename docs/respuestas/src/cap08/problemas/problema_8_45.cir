@@ -1,0 +1,20 @@
+Problema 8.45 - 4u(t) A, 2 ohm, 0.5 F y 1 H en paralelo, con v(0) = 0 e i(0) = 1 A
+* Las condiciones iniciales se fijan con IC= y el analisis usa uic. Vm mide i, hacia abajo por el inductor.
+I1 0 a PWL(0 0 1n 4)
+R2 a 0 2
+C1 a 0 0.5 IC=0
+Vm a a2 0
+L1 a2 0 1 IC=1
+.options method=gear
+.tran 1m 70 0 2m uic
+.meas tran i0 find i(Vm) at=100n
+.meas tran iinf find i(Vm) at=69.9
+.meas tran vinf find v(a) at=69.9
+.meas tran wd_t1 when i(Vm)=4 cross=1 td=1u
+.meas tran wd_t2 when i(Vm)=4 cross=2 td=1u
+.meas tran wd param='3.141592653589793/(wd_t2-wd_t1)'
+* respuesta: i(0+) = i0
+* respuesta: i(∞) = iinf
+* respuesta: v(∞) = vinf
+* respuesta: ωd = wd
+.end

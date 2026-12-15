@@ -1,0 +1,19 @@
+Problema 12.52 - estrella de cuatro hilos con cargas de 20 a 60, 30 y 40 a 30 grados ohm
+* Fuentes de 120 V a 120, 0 y -120 grados de a, b, c al neutro n (nodo 0); las cargas van de a, b, c
+* al neutro xn de la carga: 10 + j17.321, 30 y 34.641 + j20 ohm. El neutro es una fuente de 0 V (VN).
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC 120 120
+Vb b 0 AC 120 0
+Vc c 0 AC 120 -120
+RA a mA 10
+LA mA xn 17.32050808
+RB b xn 30
+RC c mC 34.64101615
+LC mC xn 20
+VN xn 0 0
+* respuesta: Ia = -i(va)
+* respuesta: Ib = -i(vb)
+* respuesta: Ic = -i(vc)
+* respuesta: In = i(vn)
+.ac lin 1 0.159154943 0.159154943
+.end

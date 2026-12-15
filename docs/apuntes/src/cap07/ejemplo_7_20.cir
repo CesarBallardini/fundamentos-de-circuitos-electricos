@@ -1,0 +1,19 @@
+Ejemplo 7.20 - carga del flash por 6 kohm y descarga en la lampara de 12 ohm (figura 7.75)
+* Dos copias: la carga (sufijo c, capacitor descargado) y la descarga (sufijo d, capacitor a 240 V).
+* La energia que recibe la lampara en 20 constantes de tiempo es la que guardaba el capacitor.
+V1 sc 0 240
+R1 sc ac 6k
+C1 ac 0 2000u IC=0
+C2 ad 0 2000u IC=240
+R2 ad 0 12
+* Vt no forma parte del circuito: marca el instante 1 ns para que .meas mida justo despues de t = 0.
+Vt tm 0 PWL(0 0 1n 1)
+.options method=gear
+.tran 0.1m 0.48 0 0.1m uic
+.meas tran icmax find par('(v(sc)-v(ac))/6k') at=1n
+.meas tran idmax find par('v(ad)/12') at=1n
+.meas tran wd integ par('v(ad)*v(ad)/12') from=0 to=0.48
+* respuesta: a) i carga máx = icmax
+* respuesta: c) i descarga máx = idmax
+* respuesta: d) w = wd
+.end

@@ -1,0 +1,26 @@
+Problema 19.91 - transistor con Rs = 2 kohm y RL = 2.4 kohm
+* Modelo hibrido de la red: en la entrada, h11 en serie con la fuente Eh12 = h12*V2; en la salida,
+* la fuente Fh21 lleva h21*I1 del borne n2 a tierra, en paralelo con 1/h22. Vi1 mide I1.
+* Copia a: fuente de 1 V con 2 kohm y carga de 2.4 kohm; Io = v(n2a)/2400 baja por la carga.
+* Copia b: la fuente anulada (2 kohm en el puerto 1) y 1 A en el puerto 2.
+Vi1a n1a n11a 0
+Rh11a n11a n12a 1200.0
+Eh12a n12a 0 n2a 0 0.00015
+Fh21a n2a 0 Vi1a 80
+Rh22a n2a 0 49999.99999999999
+Vsa fa 0 DC 1
+Rsa fa n1a 2e3
+RLa n2a 0 2.4e3
+Vi1b n1b n11b 0
+Rh11b n11b n12b 1200.0
+Eh12b n12b 0 n2b 0 0.00015
+Fh21b n2b 0 Vi1b 80
+Rh22b n2b 0 49999.99999999999
+Rsb n1b 0 2e3
+Ib 0 n2b DC 1
+* respuesta: a) Av = Vo/Vs = v(n2a)
+* respuesta: b) Ai = Io/Ii = (v(n2a)/2400)/i(vi1a)
+* respuesta: c) Zent = v(n1a)/i(vi1a)
+* respuesta: d) Zsal = v(n2b)
+.op
+.end

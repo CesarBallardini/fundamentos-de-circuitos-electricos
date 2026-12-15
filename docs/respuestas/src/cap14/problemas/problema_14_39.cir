@@ -1,0 +1,15 @@
+Problema 14.39 - circuito tanque: 40 mH en serie con 50 ohm, en paralelo con 1 uF
+* Fuente de corriente de 1 A hacia el nodo a: la tension de a es la impedancia (en ohm).
+I1 0 a dc 0 ac 1
+L1 a x 40m
+R1 x 0 50
+C1 a 0 1u
+* La admitancia es real donde la fase de v(a) se anula; alli v(a) es Z(w0).
+.meas ac f0 when vp(a)=0
+.meas ac w0 param='6.283185307179586*f0'
+.meas ac z0 find vm(a) when vp(a)=0
+* respuesta: ω0 = w0
+* respuesta: f0 = f0
+* respuesta: Z(ω0) = z0
+.ac lin 20001 600 950
+.end

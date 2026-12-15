@@ -1,0 +1,25 @@
+Problema 4.50 - Norton de la izquierda y corriente del 5 ohm
+* Las copias _o y _p son la parte izquierda; la copia _c, el circuito completo.
+* Copia _o: terminales abiertos (VTh = v(a)).
+I1_o 0 l_o DC 2
+R1_o l_o 0 4
+R2_o l_o x_o 6
+V1_o x_o a_o DC 12
+* Copia _p: 1 A inyectado en a (RTh = lo que sube v(a)).
+I1_p 0 l_p DC 2
+R1_p l_p 0 4
+R2_p l_p x_p 6
+V1_p x_p a_p DC 12
+I2_p 0 a_p DC 1
+* Copia _c: con la fuente de 4 A y el 5 ohm.
+I1_c 0 l_c DC 2
+R1_c l_c 0 4
+R2_c l_c x_c 6
+V1_c x_c a_c DC 12
+I2_c 0 a_c DC 4
+R3_c a_c 0 5
+* respuesta: IN = v(a_o)/(v(a_p)-v(a_o))
+* respuesta: RN = v(a_p)-v(a_o)
+* respuesta: i = v(a_c)/5
+.op
+.end

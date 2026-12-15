@@ -1,0 +1,18 @@
+Problema 5.41 - diseno de un promediador de cuatro entradas
+* Un sumador inversor con Rf = 10 kohm promedia cuatro entradas si cada una entra por 4Rf = 40 kohm: vo =
+* -(Rf/Rent)(v1 + v2 + v3 + v4) = -(v1 + v2 + v3 + v4)/4. Se comprueba con 1, 2, 3 y 4 V.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 a 0 DC 1.0
+R1 a n 40e3
+V2 b 0 DC 2.0
+R2 b n 40e3
+V3 c 0 DC 3.0
+R3 c n 40e3
+V4 d 0 DC 4.0
+R4 d n 40e3
+R5 n o 10e3
+E1 o 0 0 n 1e6
+* respuesta: vo con 1, 2, 3, 4 V = v(o)
+.op
+.end

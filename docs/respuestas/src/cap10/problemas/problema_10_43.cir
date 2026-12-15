@@ -1,0 +1,12 @@
+Problema 10.43 - superposicion con una fuente de corriente y una de tension (figura 10.87), omega = 2 rad/s
+* Vm (0 V) mide ix, de b hacia a por la rama de 3 ohm y 1/8 F.
+I1 0 a AC 5 10
+L1 a 0 4
+V1 b 0 AC 10 -60
+Vm b m 0
+R1 m x 3
+C1 x a 0.125
+* respuesta: Ix = i(vm)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 2/(2 pi) Hz
+.ac lin 1 0.3183098861837907 0.3183098861837907
+.end

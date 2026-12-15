@@ -1,0 +1,13 @@
+Problema 14.79 b) - el circuito escalado: 50 ohm, 40 ohm con la fuente 3Vo, 0.1 mF y 0.2 H
+* Fuente de corriente de 1 A hacia el nodo in: la tension de in es Zen. Im Zen = 0 donde se anula su fase.
+I1 0 in dc 0 ac 1
+R5 in a 50
+R4 a b 40
+E1 a b c 0 3
+C1 b c 0.1m
+L1 c 0 0.2
+.meas ac f0 when vp(in)=0
+.meas ac w0 param='6.283185307179586*f0'
+* respuesta: b) ω0 = w0
+.ac lin 20001 5 50
+.end

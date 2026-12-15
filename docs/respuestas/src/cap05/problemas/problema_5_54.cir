@@ -1,0 +1,17 @@
+Problema 5.54 - inversor y no inversor con realimentacion global
+* Figura 5.82, con R = 10 kohm: un inversor (vs por R a la entrada inversora n1, R de n1 a su salida o1) cuya
+* salida va a un no inversor de ganancia 2 (R de su entrada inversora a tierra y R a la salida o); otro R vuelve
+* de o a n1. vo = 2vo1 y la LCK en n1, con todas las ramas de R, da vs + vo1 + vo = 0. Se toma vs = 1 V.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
+* se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.
+V1 s 0 DC 1.0
+R1 s n1 1e4
+R2 n1 o1 1e4
+R3 n1 o 1e4
+E1 o1 0 0 n1 1e6
+R4 n2 0 1e4
+R5 n2 o 1e4
+E2 o 0 o1 n2 1e6
+* respuesta: vo/vs = v(o)/v(s)
+.op
+.end

@@ -1,0 +1,19 @@
+Problema 7.9 - 3 mF en paralelo con 4 kohm que pierde la fuente de 6 V (2 kohm) en t = 0
+* Llave cerrada hasta t = 0, abierta desde t = 1 ns; vo = v(a).
+V1 s 0 6
+R2 s p 2k
+S1 p a k1 0 llave
+Vk1 k1 0 PWL(0 1 1n 0)
+R4 a 0 4k
+C1 a 0 3m
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 12m 240 0 50m
+.meas tran vo0 find v(a) at=1u
+.meas tran x1 find v(a) at=6
+.meas tran x2 find v(a) at=24
+.meas tran xf find v(a) at=240
+.meas tran tau param='(24-6)/ln((x1-xf)/(x2-xf))'
+* respuesta: vo(0+) = vo0
+* respuesta: τ = tau
+.end

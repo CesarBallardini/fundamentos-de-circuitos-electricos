@@ -1,0 +1,15 @@
+Problema 3.91 - polarizacion con divisor de base (figura 3.127)
+* Modelo de continua: Vbe (0.7 V) de base a emisor y Fc = beta IB de colector a emisor.
+Va a 0 DC 3
+Ra a b 6k
+Rb b 0 2k
+Vbe b e DC 0.7
+Fc c e Vbe 200
+Rc t c 5k
+Vc t 0 DC 9
+Rd e 0 400
+* respuesta: IB = i(vbe)
+* respuesta: VCE = v(c)-v(e)
+* respuesta: vo = v(e)
+.op
+.end

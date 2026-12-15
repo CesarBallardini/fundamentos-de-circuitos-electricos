@@ -1,0 +1,10 @@
+Problema 11.65 - pasabajos y seguidor con carga de 50 kohm (fasores eficaces)
+* La fuente vale 4/sqrt(2) V rms; el seguidor ideal es E1 con ganancia 1e9.
+V1 a 0 AC 2.8284271247461903 0
+R1 a b 100k
+C1 b 0 1n
+E1 o 0 b o 1e9
+R2 o 0 50k
+* respuesta: P 50 kΩ = mag(v(o))^2/50e3
+.ac lin 1 1591.5494309189535 1591.5494309189535
+.end

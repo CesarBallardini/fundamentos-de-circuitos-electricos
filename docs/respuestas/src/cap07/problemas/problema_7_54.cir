@@ -1,0 +1,38 @@
+Problema 7.54 - otros dos circuitos RL con una llave que se cierra (copias a y b)
+* a) 2 A y 4 ohm; la rama 12 ohm + llave; la rama 4 ohm + 3.5 H (i(Vma) hacia abajo).
+I1 0 a 2
+R4 a 0 4
+R12 a p 12
+Sa p 0 ka 0 llave
+Vka ka 0 PWL(0 0 1n 1)
+R4b a m 4
+Vma m m2 0
+La m2 0 3.5
+* b) Ramas 10 V + 2 ohm, 24 V + llave + 6 ohm y 2 H + 3 ohm entre t y tierra; i(Vmb) es i, de t hacia el inductor.
+V10 t p2 10
+R2 p2 0 2
+V24 t q 24
+Sb q r kb 0 llave
+Vkb kb 0 PWL(0 0 1n 1)
+R6 r 0 6
+Vmb t t2 0
+Lb t2 n 2
+R3 n 0 3
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 0.5m 10 0 2m
+.meas tran ia0 find i(Vma) at=1u
+.meas tran x1a find i(Vma) at=0.2
+.meas tran x2a find i(Vma) at=0.8
+.meas tran xfa find i(Vma) at=10
+.meas tran taua param='(0.8-0.2)/ln((x1a-xfa)/(x2a-xfa))'
+.meas tran ib0 find i(Vmb) at=1u
+.meas tran x1b find i(Vmb) at=0.2
+.meas tran x2b find i(Vmb) at=0.8
+.meas tran xfb find i(Vmb) at=10
+.meas tran taub param='(0.8-0.2)/ln((x1b-xfb)/(x2b-xfb))'
+* respuesta: a) i, t < 0 = ia0
+* respuesta: a) τ = taua
+* respuesta: b) i, t < 0 = ib0
+* respuesta: b) τ = taub
+.end

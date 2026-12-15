@@ -1,0 +1,18 @@
+Ejemplo 5.11 - el inversor del ejemplo 5.1 simulado
+* El libro simula en PSpice el inversor del ejemplo 5.1 (figura 5.35: vs = 2 V por 10 kohm a la entrada
+* inversora n, 20 kohm de n a la salida o, la no inversora a tierra) con el macromodelo uA741, alimentado con
+* +-15 V. ngspice no trae ese macromodelo; se usa el modelo de la figura 5.4 con los valores del 741 (A =
+* 2x10^5, Ri = 2 Mohm, Ro = 50 ohm), que no tiene los efectos de cd del macromodelo: la salida difiere de la del
+* libro en la cuarta cifra. i es la corriente del resistor de 20 kohm, de n hacia la salida.
+* Modelo de ganancia finita: Ri entre las entradas y la fuente E = A*(v+ - v-) detras de Ro.
+V1 s 0 DC 2.0
+R1 s n 10e3
+R2 n o 20e3
+Ri1 0 n 2e6
+E1 o_x 0 0 n 2e5
+Ro1 o_x o 50.0
+* respuesta: vo = v(o)
+* respuesta: vo/vs = v(o)/v(s)
+* respuesta: i = (v(n)-v(o))/20e3
+.op
+.end

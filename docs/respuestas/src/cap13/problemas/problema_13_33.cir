@@ -1,0 +1,12 @@
+Problema 13.33 - impedancia de entrada con el punto del secundario abajo
+* A w = 1 rad/s: j12 -> 12 H, j40 -> 40 H, -j5 -> 0.2 F; K = 15/sqrt(480). El secundario va a tierra.
+Vt i 0 DC 0 AC 1
+R10 i p 10
+L1 p 0 12
+L2 0 q 40
+K12 L1 L2 0.6846531968814576
+R20 q r 20
+C1 r 0 0.2
+* respuesta: Zent = -1/i(vt)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

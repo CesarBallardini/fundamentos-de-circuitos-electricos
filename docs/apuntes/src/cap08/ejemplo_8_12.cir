@@ -1,0 +1,18 @@
+Ejemplo 8.12 - pulso de 12 V entre 0 y 2 s; 60 ohm, 60 ohm a tierra, 3 H y 1/27 F
+* El pulso es una PWL con flancos de 1 ns; v = v(b).
+Vs s 0 PWL(0 0 1n 12 2 12 2.000000001 0)
+R1 s a 60
+R2 a 0 60
+L1 a b 3
+C1 b 0 {1/27}
+.options method=gear
+.tran 1m 4.1 0 1m
+.meas tran v1 find v(b) at=1
+.meas tran v2 find v(b) at=2
+.meas tran v3 find v(b) at=3
+.meas tran v4 find v(b) at=4
+* respuesta: v(1 s) = v1
+* respuesta: v(2 s) = v2
+* respuesta: v(3 s) = v3
+* respuesta: v(4 s) = v4
+.end

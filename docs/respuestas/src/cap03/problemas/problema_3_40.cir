@@ -1,0 +1,12 @@
+Problema 3.40 - un puente equilibrado por lazos (figura 3.86)
+* Nodos: t (arriba del puente), l y r (laterales).
+Va s 0 DC 30
+Ra s t 2k
+Rb t l 6k
+Rc t r 6k
+Rd l r 2k
+Re l 0 4k
+Rf r 0 4k
+* respuesta: io = -i(va)
+.op
+.end

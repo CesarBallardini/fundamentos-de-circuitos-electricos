@@ -1,0 +1,22 @@
+Problema 7.44 - llave de dos vias que pasa de 30 V a 12 V; 6 ohm hasta 3 ohm || 2 F
+* Dos llaves complementarias que conmutan en t = 1 ns; i(Vm) es la corriente del capacitor, hacia abajo.
+Va sa 0 30
+Vb sb 0 12
+Sa sa c ka 0 llave
+Vka ka 0 PWL(0 1 1n 0)
+Sb sb c kb 0 llave
+Vkb kb 0 PWL(0 0 1n 1)
+R6 c n 6
+R3 n 0 3
+Vm n n2 0
+C1 n2 0 2
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 4m 80 0 20m
+.meas tran i0 find i(Vm) at=1u
+.meas tran x1 find i(Vm) at=2
+.meas tran x2 find i(Vm) at=8
+.meas tran tau param='(8-2)/ln(x1/x2)'
+* respuesta: i(0+) = i0
+* respuesta: τ = tau
+.end

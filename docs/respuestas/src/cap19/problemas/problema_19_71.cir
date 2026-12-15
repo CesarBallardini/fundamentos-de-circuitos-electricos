@@ -1,0 +1,33 @@
+Problema 19.71 - el circuito completo: una T y una red con transformador
+* Nodos: 1 borne + del puerto 1; 2 y 6 bornes + y - del puerto 2; 3 union de la T; 4 punto del
+* primario y 5 su otro borne; el secundario va del punto (tierra, con el amperimetro Vt hasta 7) a 6.
+* Transformador ideal 1:2: Et (V7 - V6 = 2*(V4 - V5)) y Ft (corriente del primario = -2*i(Vt)).
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros z, ensayo 1): puerto 1 1 A, puerto 2 abierto.
+R1a n1a n3a 8
+R2a n3a 0 10
+R3a n3a n2a 6
+R4a n1a n4a 4
+R5a n4a 0 5
+Vta 0 n7a 0
+Eta n7a n6a n4a n5a 2
+Fta n4a n5a Vta -2
+R6a n5a 0 2
+Ip1a 0 n1a DC 1
+* Copia b (parametros z, ensayo 2): puerto 1 abierto, puerto 2 1 A.
+R1b n1b n3b 8
+R2b n3b 0 10
+R3b n3b n2b 6
+R4b n1b n4b 4
+R5b n4b 0 5
+Vtb 0 n7b 0
+Etb n7b n6b n4b n5b 2
+Ftb n4b n5b Vtb -2
+R6b n5b 0 2
+Ip2b n6b n2b DC 1
+* respuesta: z11 = v(n1a)
+* respuesta: z12 = v(n1b)
+* respuesta: z21 = (v(n2a)-v(n6a))
+* respuesta: z22 = (v(n2b)-v(n6b))
+.op
+.end

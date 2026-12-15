@@ -1,0 +1,15 @@
+Problema 13.1 - tres bobinas acopladas en serie
+* A w = 1 rad/s la reactancia en ohms es la inductancia en henrios: L = imag(Z) con 1 V aplicado.
+* El primer nodo de cada L es su punto: 6 H a la izquierda (a), 8 H a la derecha (c), 10 H a la izquierda (c).
+V1 a 0 DC 0 AC 1
+L6 a b 6
+L8 c b 8
+L10 c 0 10
+* k = M/sqrt(L1 L2)
+K1 L6 L8 0.5773502691896258
+K2 L8 L10 0.5590169943749475
+K3 L6 L10 0.2581988897471611
+* La corriente que entra por a es -i(v1).
+* respuesta: L = imag(-1/i(v1))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

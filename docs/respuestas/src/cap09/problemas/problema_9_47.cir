@@ -1,0 +1,11 @@
+Problema 9.47 - 5 cos 2000t V; 2 ohm; 50 uF || (2 mH + 20 ohm)
+* is sale por el + de la fuente: is = -i(vs).
+Vs a 0 DC 0 AC 5
+R1 a b 2
+C1 b 0 50u
+L1 b c 2m
+R2 c 0 20
+* respuesta: Is = -i(vs)
+* omega = 2000 rad/s: f = omega/(2 pi) = 318.3098862 Hz
+.ac lin 1 318.3098861837907 318.3098861837907
+.end

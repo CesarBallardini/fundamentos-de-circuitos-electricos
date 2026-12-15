@@ -1,0 +1,19 @@
+Problema 12.34 - estrella de 10 - j16 ohm con 220 V de linea
+* Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la fuente.
+* Las ramas van de a, b, c al neutro xn de la carga, sin conductor de neutro.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC {220/sqrt(3)} 0
+Vb b 0 AC {220/sqrt(3)} -120
+Vc c 0 AC {220/sqrt(3)} 120
+RA a mA 10
+CA mA xn {1/16}
+RB b mB 10
+CB mB xn {1/16}
+RC c mC 10
+CC mC xn {1/16}
+* 1 Gohm da al neutro de la carga el camino de cd que ngspice exige; no cambia nada.
+RN xn 0 1G
+* respuesta: IL = mag(i(va))
+* respuesta: S = (v(a)-v(xn))*conj(-i(va)) + (v(b)-v(xn))*conj(-i(vb)) + (v(c)-v(xn))*conj(-i(vc))
+.ac lin 1 0.159154943 0.159154943
+.end

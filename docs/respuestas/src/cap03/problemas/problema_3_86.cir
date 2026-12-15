@@ -1,0 +1,12 @@
+Problema 3.86 - un transistor con resistencia de emisor (figura 3.122)
+* Vm (0 V) mide I, la corriente de base.
+Va s 0 DC 30m
+Vm s y DC 0
+Ra y e 1k
+Rb e 0 2k
+* 400 I del colector al nodo E
+Fa c e Vm 400
+Rc c 0 5k
+* respuesta: vo = v(c)
+.op
+.end

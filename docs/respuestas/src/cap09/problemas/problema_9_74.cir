@@ -1,0 +1,11 @@
+Problema 9.74 - desfasador RL de dos etapas: R = 10 ohm y L = 10 mH a 1000 rad/s
+* Con Vi = 1 (fasor 1 0), el fasor v(o) es Vo/Vi.
+Vi i 0 DC 0 AC 1
+R1 i a 10
+L1 a 0 10m
+R2 a o 10
+L2 o 0 10m
+* respuesta: Vo/Vi = v(o)
+* omega = 1000 rad/s: f = omega/(2 pi) = 159.1549431 Hz
+.ac lin 1 159.15494309189535 159.15494309189535
+.end

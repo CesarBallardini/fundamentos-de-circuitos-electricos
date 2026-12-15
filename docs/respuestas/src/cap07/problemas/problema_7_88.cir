@@ -1,0 +1,13 @@
+Problema 7.88 - RC serie de 300 kohm y 200 pF con un escalon de 1 V; la simulacion da tau
+* El escalon es una PWL de 1 ns; v = v(c), la tension del capacitor.
+V1 s 0 PWL(0 0 1n 1)
+R1 s c 300k
+C1 c 0 200p
+.options method=gear
+.tran 0.1u 1.2m 0 0.2u
+.meas tran x1 find v(c) at=30u
+.meas tran x2 find v(c) at=120u
+.meas tran xf find v(c) at=1.2m
+.meas tran tau param='(120u-30u)/ln((x1-xf)/(x2-xf))'
+* respuesta: τ = tau
+.end

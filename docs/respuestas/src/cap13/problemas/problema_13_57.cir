@@ -1,0 +1,25 @@
+Problema 13.57 - corrientes, tensiones y potencia de un transformador 1:2
+* Transformador ideal 1:n: d1/u1 bornes con y sin punto del primario, d2/u2 los del secundario.
+* E impone V(d2,u2) = n V(d1,u1); la fuente de 0 V mide la corriente que sale por d2, y F hace que por d1
+* entre n veces esa corriente.
+.subckt ideal d1 u1 d2 u2 n=1
+E1 x u2 d1 u1 {n}
+Vm x d2 DC 0
+F1 d1 u1 Vm {n}
+.ends ideal
+* A w = 1 rad/s: -j6 -> 1/6 F, j3 -> 3 H. La fuente de 0 V mide I2, que sale por el punto del secundario.
+Vs s 0 DC 0 AC 60 90
+R2 s a 2
+X1 a 0 b2 0 ideal n=2
+Vi2 b2 b DC 0
+C1 b c 0.16666666666666666
+R12 c 0 12
+L1 b 0 3
+* respuesta: I1 = -i(vs)
+* respuesta: I2 = i(vi2)
+* respuesta: V1 = v(a)
+* respuesta: V2 = v(b)
+* respuesta: Vo = v(b)
+* respuesta: S fuente = -v(s)*conj(i(vs))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

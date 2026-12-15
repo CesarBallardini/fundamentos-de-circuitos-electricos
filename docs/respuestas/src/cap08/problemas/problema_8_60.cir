@@ -1,0 +1,16 @@
+Problema 8.60 - 4u(t) A en a; 2 ohm y 1 H de a a tierra; 3 ohm de a a b; 1 H de b a tierra
+* La fuente es una PWL que sube en 1 ns. Vm1 y Vm2 miden i1 e i2, hacia abajo por los inductores.
+I1 0 a PWL(0 0 1n 4)
+R2 a 0 2
+Vm1 a a1 0
+L1 a1 0 1
+R3 a b 3
+Vm2 b b2 0
+L2 b2 0 1
+.options method=gear
+.tran 1m 30 0 2m
+.meas tran i1inf find i(Vm1) at=29.9
+.meas tran i2inf find i(Vm2) at=29.9
+* respuesta: i1(∞) = i1inf
+* respuesta: i2(∞) = i2inf
+.end

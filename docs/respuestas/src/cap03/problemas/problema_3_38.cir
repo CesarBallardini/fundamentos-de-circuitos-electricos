@@ -1,0 +1,18 @@
+Problema 3.38 - cuatro lazos con dos fuentes de corriente (figura 3.84)
+* Nodos: tl, tm, tr (arriba); ml, mm, mr (fila media); bl, br (abajo). Vm (0 V) mide Io.
+Ra tl tm 4
+Rb tm tr 3
+Va tl ml DC 24
+Ia mm tm DC 4
+Rc tr mr 1
+Rd ml mm 2
+Re mm mr 2
+Rf ml bl 1
+Vm mm z DC 0
+Rg z 0 1
+Vb mr br DC 9
+Ib bl 0 DC 2
+Rh 0 br 4
+* respuesta: Io = i(vm)
+.op
+.end

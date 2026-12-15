@@ -1,0 +1,22 @@
+Problema 19.78 - parametros h de una T puenteada a 4 rad/s
+* Nodos: 1 y 2 bornes +; 3 union de la T.
+* En la netlist, el nodo k es nk mas la letra de la copia (n1a, n1b, ...); 0 es la referencia.
+* Copia a (parametros h, ensayo 1): puerto 1 1 A, puerto 2 en corto.
+R1a n1a n3a 4
+R2a n3a n2a 4
+C1a n3a 0 0.125
+L1a n1a n2a 1
+Ip1a 0 n1a AC 1
+Vp2a n2a 0 AC 0
+* Copia b (parametros h, ensayo 2): puerto 1 abierto, puerto 2 1 V.
+R1b n1b n3b 4
+R2b n3b n2b 4
+C1b n3b 0 0.125
+L1b n1b n2b 1
+Vp2b n2b 0 AC 1
+* respuesta: h11 = v(n1a)
+* respuesta: h12 = v(n1b)
+* respuesta: h21 = (-i(vp2a))
+* respuesta: h22 = (-i(vp2b))
+.ac lin 1 0.6366197723675814 0.6366197723675814
+.end

@@ -1,0 +1,25 @@
+Ejemplo 7.18 - el interruptor izquierdo se cierra y el derecho se abre en t = 0 (figura 7.67)
+* Llaves controladas que conmutan en t = 1 ns; v = v(x) - v(y).
+V30 n1 0 30
+R12 n1 n2 12
+S1 n2 x k1 0 llave
+Vk1 k1 0 PWL(0 0 1n 1)
+R6a x 0 6
+C1 x y 0.1
+R6b y 0 6
+S2 y z k2 0 llave
+Vk2 k2 0 PWL(0 1 1n 0)
+R3 z 0 3
+I4 0 z 4
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 1m 20 0 5m
+.meas tran v0 find par('v(x)-v(y)') at=1u
+.meas tran x1 find par('v(x)-v(y)') at=0.5
+.meas tran x2 find par('v(x)-v(y)') at=2
+.meas tran xf find par('v(x)-v(y)') at=20
+.meas tran tau param='(2-0.5)/ln((x1-xf)/(x2-xf))'
+* respuesta: v(0) = v0
+* respuesta: v(∞) = xf
+* respuesta: τ = tau
+.end

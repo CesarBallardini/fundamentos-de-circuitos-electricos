@@ -1,0 +1,17 @@
+Ejemplo 15.14 - pulso de 1 A durante 2 s sobre R = 1 ohm en paralelo con L = 1 H (figura 15.21)
+* La flecha de is apunta hacia arriba: la corriente sale de tierra y entra al nodo a.
+* PWL: sube a 1 A en 1 us y vuelve a 0 en 1 us a partir de t = 2 s.
+I1 0 a PWL(0 0 1u 1 2 1 2.000001 0)
+R1 a 0 1
+* Fuente de 0 V en serie con el inductor: i(vio) es io, que baja por L.
+Vio a b DC 0
+L1 b 0 1
+.options reltol=1e-6
+.tran 1m 4 0 1m
+.meas tran io1 find i(vio) at=1
+.meas tran io2 find i(vio) at=2
+.meas tran io3 find i(vio) at=3
+* respuesta: io(1) = io1
+* respuesta: io(2) = io2
+* respuesta: io(3) = io3
+.end

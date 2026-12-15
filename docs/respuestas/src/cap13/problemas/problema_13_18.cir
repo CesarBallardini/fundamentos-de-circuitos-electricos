@@ -1,0 +1,24 @@
+Problema 13.18 - Thevenin con las bobinas unidas a tierra por una impedancia
+* A w = 1 rad/s: -j4 -> 0.25 F, j5 -> 5 H, j20 -> 20 H, k = 0.5, 4 + j6 -> 4 ohm + 6 H, j2 -> 2 H.
+* Copias: a abierto (o) y en cortocircuito (c). ZTh = VTh/Icc.
+VSo so 0 DC 0 AC 120
+C1o so po 0.25
+L1o po mo 5
+L2o qo mo 20
+K12o L1o L2o 0.5
+Rmo mo m1o 4
+Lmo m1o 0 6
+L3o qo ao 2
+VSc sc 0 DC 0 AC 120
+C1c sc pc 0.25
+L1c pc mc 5
+L2c qc mc 20
+K12c L1c L2c 0.5
+Rmc mc m1c 4
+Lmc m1c 0 6
+L3c qc ac 2
+Vcc ac 0 DC 0 AC 0
+* respuesta: VTh = v(ao)
+* respuesta: ZTh = v(ao)/i(vcc)
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

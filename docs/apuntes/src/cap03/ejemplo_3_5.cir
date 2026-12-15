@@ -1,0 +1,13 @@
+Ejemplo 3.5 - analisis de lazo con dos lazos (figura 3.18)
+* Nodo a: arriba al centro; x: entre el resistor de 10 ohm y la fuente de 10 V.
+V15 s 0 DC 15
+R5 s a 5
+R10 a x 10
+V10 x 0 DC 10
+R6 a d 6
+R4 d 0 4
+* respuesta: I1 = (v(s)-v(a))/5
+* respuesta: I2 = (v(a)-v(d))/6
+* respuesta: I3 = (v(a)-v(x))/10
+.op
+.end

@@ -1,0 +1,14 @@
+Problema 13.24 - tension y energia de un transformador lineal (w = 4 rad/s)
+* 4 H con el punto arriba, 2 H con el punto abajo (nodo 0), M = 1 H.
+Vs s 0 DC 0 AC 12
+R2 s p 2
+L1 p 0 4
+L2 0 q 2
+K12 L1 L2 0.35355339059327373
+C1 q 0 0.25
+R1 q 0 1
+* i(t) = Re(I e^(jwt)) en w t = 8 rad; j(x) es x por la unidad imaginaria.
+* respuesta: Vo = v(q)
+* respuesta: w(2 s) = 2*real(i(l1)*exp(j(8)))^2 + real(i(l2)*exp(j(8)))^2 + real(i(l1)*exp(j(8)))*real(i(l2)*exp(j(8)))
+.ac lin 1 0.6366197723675814 0.6366197723675814
+.end

@@ -1,0 +1,30 @@
+Ejemplo 13.12 - un banco trifasico estrella-delta para una carga de 42 kVA
+* Transformador ideal 1:n: d1/u1 bornes con y sin punto del primario, d2/u2 los del secundario.
+* E impone V(d2,u2) = n V(d1,u1); la fuente de 0 V mide la corriente que sale por d2, y F hace que por d1
+* entre n veces esa corriente.
+.subckt ideal d1 u1 d2 u2 n=1
+E1 x u2 d1 u1 {n}
+Vm x d2 DC 0
+F1 d1 u1 Vm {n}
+.ends ideal
+* Primarios en estrella: 48 V de fase (240/5) entre cada linea y el neutro (tierra). Secundarios en delta entre
+* las lineas la, lb y lc; la carga, resistiva y en delta, toma 14 kW por fase a 240 V: R = 240^2/14000.
+* La linea lc del secundario es la tierra (0). La delta de devanados es un lazo de fuentes de tension: 1 nohm
+* en serie con cada devanado lo evita y reparte la corriente por igual entre los tres.
+Va a 0 DC 0 AC 48 0
+Vb b 0 DC 0 AC 48 -120
+Vc c 0 DC 0 AC 48 120
+Xa a 0 xa lb ideal n=5
+Rxa xa la 1e-9
+Xb b 0 xb 0 ideal n=5
+Rxb xb lb 1e-9
+Xc c 0 xc la ideal n=5
+Rxc xc 0 1e-9
+Rab la lb 4.114285714285714
+Rbc lb 0 4.114285714285714
+Rca 0 la 4.114285714285714
+* respuesta: ILs = mag((2*v(la)-v(lb))/4.114285714285714)
+* respuesta: ILp = mag(i(va))
+* respuesta: S por transformador = mag(v(a)*i(va))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

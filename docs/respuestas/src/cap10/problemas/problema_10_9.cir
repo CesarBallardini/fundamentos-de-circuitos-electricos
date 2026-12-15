@@ -1,0 +1,14 @@
+Problema 10.9 - fuente de corriente controlada por corriente (figura 10.58), omega = 1000 rad/s
+* Vm (0 V) mide io; F1 saca 4 io del nodo b hacia tierra.
+V1 s 0 AC 10 0
+R1 s a 20
+Vm a m 0
+R2 m 0 20
+C1 a b 50u
+F1 b 0 Vm 4
+L1 b c 10m
+R3 c 0 30
+* respuesta: Vo = v(c)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 1000/(2 pi) Hz
+.ac lin 1 159.15494309189535 159.15494309189535
+.end

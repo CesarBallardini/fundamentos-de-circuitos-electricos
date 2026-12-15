@@ -1,0 +1,23 @@
+Ejemplo 19.6 - equivalente de Thevenin a la salida de una red h
+* Modelo hibrido de la red: en la entrada, h11 en serie con la fuente Eh12 = h12*V2; en la salida,
+* la fuente Fh21 lleva h21*I1 del borne n2 a tierra, en paralelo con 1/h22. Vi1 mide I1.
+* Copia a: fuente de 60 V con 40 ohm y la salida abierta; VTh = v(n2a).
+* Copia b: la fuente anulada (40 ohm en el puerto 1) y 1 A en el puerto 2; ZTh = v(n2b).
+Vi1a n1a n11a 0
+Rh11a n11a n12a 1000.0
+Eh12a n12a 0 n2a 0 -2
+Fh21a n2a 0 Vi1a 10
+Rh22a n2a 0 5000.0
+Vsa fa 0 DC 60
+Rsa fa n1a 40
+Vi1b n1b n11b 0
+Rh11b n11b n12b 1000.0
+Eh12b n12b 0 n2b 0 -2
+Fh21b n2b 0 Vi1b 10
+Rh22b n2b 0 5000.0
+Rsb n1b 0 40
+Ib 0 n2b DC 1
+* respuesta: ZTh = v(n2b)
+* respuesta: VTh = v(n2a)
+.op
+.end

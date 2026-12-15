@@ -1,0 +1,10 @@
+Problema 3.57 - un resistor desconocido (figura 3.102)
+* R vale 1/(1/(V1/io) - 1/3k), con V1 = 100 - 4k io = 28 V e io = 18 mA.
+Va t 0 DC 100
+Ra t n {1/(18e-3/28 - 1/3e3)}
+Rb t n 3k
+Rc n 0 4k
+* respuesta: V1 = v(t)-v(n)
+* respuesta: V2 = v(n)
+.op
+.end

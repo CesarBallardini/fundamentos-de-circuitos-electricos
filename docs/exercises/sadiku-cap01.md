@@ -54,8 +54,10 @@ fila. En SPICE, una fuente de 0 V en serie mide la corriente de control.
 !!! tip "Cómo usar esta página"
     En la pestaña **SPICE (Interactivo)** se puede editar el netlist y pulsar **Simular**. Al elegir una pestaña,
     todos los ejercicios de la página cambian a la misma. Los programas de Python y Octave se pueden descargar desde
-    la [carpeta de fuentes](src/cap01/ejemplo_1_7.py); en Octave cada archivo es una función: `ejemplo_1_7` imprime
-    los resultados y `r = ejemplo_1_7();` devuelve una estructura con la matriz, la solución y las potencias.
+    las carpetas de fuentes de los [ejemplos](../apuntes/src/cap01/ejemplo_1_7.py) (que comparten con los apuntes) y
+    del [problema de práctica](src/cap01/practica_1_7.py). Cada programa de un ejemplo imprime sus resultados y la
+    suma de las potencias absorbidas; en Octave es una función sin argumentos (`ejemplo_1_7`). En el problema de
+    práctica, `r = practica_1_7();` devuelve además una estructura con la matriz, la solución y las potencias.
 
 ## Ejemplo 1.7: potencia de cada elemento
 
@@ -93,19 +95,19 @@ dos fuentes entregan 108 W y los dos elementos pasivos absorben lo mismo.
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/exercises/src/cap01/ejemplo_1_7.cir"
+    --8<-- "docs/apuntes/src/cap01/ejemplo_1_7.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_1_7.py"
-    --8<-- "docs/exercises/src/cap01/ejemplo_1_7.py"
+    --8<-- "docs/apuntes/src/cap01/ejemplo_1_7.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_1_7.m"
-    --8<-- "docs/exercises/src/cap01/ejemplo_1_7.m"
+    --8<-- "docs/apuntes/src/cap01/ejemplo_1_7.m"
     ```
 
 ## Problema de práctica 1.7
@@ -188,17 +190,17 @@ resistores absorben 4.5 W, 0.5 W y 6.25 W. El mismo circuito vuelve en el proble
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/exercises/src/cap01/ejemplo_1_10.cir"
+    --8<-- "docs/apuntes/src/cap01/ejemplo_1_10.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_1_10.py"
-    --8<-- "docs/exercises/src/cap01/ejemplo_1_10.py"
+    --8<-- "docs/apuntes/src/cap01/ejemplo_1_10.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_1_10.m"
-    --8<-- "docs/exercises/src/cap01/ejemplo_1_10.m"
+    --8<-- "docs/apuntes/src/cap01/ejemplo_1_10.m"
     ```

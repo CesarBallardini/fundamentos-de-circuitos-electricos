@@ -1,0 +1,10 @@
+Problema 14.3 - escalera RC: 2 ohm, 0.1 F a tierra, 0.2 F en serie y 5 ohm de salida (nodo b)
+* En cd los capacitores son circuitos abiertos: con 1 V de entrada, v(b) es H(0).
+V1 in 0 dc 1
+R2 in a 2
+C1 a 0 0.1
+C2 a b 0.2
+R5 b 0 5
+* respuesta: H(0) = v(b)
+.op
+.end

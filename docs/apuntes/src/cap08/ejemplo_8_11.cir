@@ -1,0 +1,17 @@
+Ejemplo 8.11 - filtro Sallen-Key: 10 kohm, 10 kohm, 20 uF y 100 uF; vs = 10u(t) mV
+* El amplificador operacional es una fuente E de ganancia 1e6; vs es una PWL que sube en 1 ns.
+Vs s 0 PWL(0 0 1n 10m)
+R1 s n1 10k
+R2 n1 n2 10k
+C1 n2 0 20u
+C2 n1 o 100u
+E1 o 0 n2 o 1e6
+.options method=gear
+.tran 1m 30 0 1m
+.meas tran voinf find v(o) at=29.9
+.meas tran wd_t1 when v(o)=10m cross=1 td=1u
+.meas tran wd_t2 when v(o)=10m cross=2 td=1u
+.meas tran wd param='3.141592653589793/(wd_t2-wd_t1)'
+* respuesta: vo(∞) = voinf
+* respuesta: ωd = wd
+.end

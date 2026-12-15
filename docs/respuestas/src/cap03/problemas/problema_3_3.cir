@@ -1,0 +1,14 @@
+Problema 3.3 - un solo nodo con cuatro resistores (figura 3.52)
+Ia 0 vo DC 10
+Ra vo 0 10
+Rb vo 0 20
+Rc vo 0 30
+Ib vo 0 DC 2
+Rd vo 0 60
+* respuesta: I1 = v(vo)/10
+* respuesta: I2 = v(vo)/20
+* respuesta: I3 = v(vo)/30
+* respuesta: I4 = v(vo)/60
+* respuesta: vo = v(vo)
+.op
+.end

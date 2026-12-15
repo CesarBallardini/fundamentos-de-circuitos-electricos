@@ -1,0 +1,25 @@
+Problema 8.4 - 40u(-t) V, 3 ohm y 0.25 H hasta a; 0.1 F, 5 ohm y 4u(t) A de a a tierra
+* Las funciones escalon son fuentes PWL que cambian en 1 ns; el punto de operacion es el regimen con 40 V.
+* Vm mide i, de la fuente hacia a. La pulsacion se mide entre dos cruces de v por su valor final.
+V1 s 0 PWL(0 40 1n 0)
+R3 s x 3
+Vm x x2 0
+L1 x2 a 0.25
+C1 a 0 0.1
+R5 a 0 5
+I1 0 a PWL(0 0 1n 4)
+.options method=gear
+.tran 0.1m 4 0 0.1m
+.meas tran v0 find v(a) at=100n
+.meas tran vinf find v(a) at=3.99
+.meas tran i0 find i(Vm) at=100n
+.meas tran iinf find i(Vm) at=3.99
+.meas tran wd_t1 when v(a)=7.5 cross=1 td=1u
+.meas tran wd_t2 when v(a)=7.5 cross=2 td=1u
+.meas tran wd param='3.141592653589793/(wd_t2-wd_t1)'
+* respuesta: v(0+) = v0
+* respuesta: v(∞) = vinf
+* respuesta: i(0+) = i0
+* respuesta: i(∞) = iinf
+* respuesta: ωd = wd
+.end

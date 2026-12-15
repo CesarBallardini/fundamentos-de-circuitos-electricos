@@ -1,0 +1,20 @@
+Ejemplo 6.7 - tensiones de los capacitores de la figura 6.18
+* La fuente sube de 0 a 30 V en 1 ms con los capacitores descargados; en 2 ms ya estan en su valor final.
+V1 s 0 PWL(0 0 1m 30)
+C1 s a 20m
+C2 a b 30m
+C3 b 0 40m
+C4 b 0 20m
+.tran 10u 2m uic
+.meas tran mv1 find par('v(s)-v(a)') at=2m
+.meas tran mv2 find par('v(a)-v(b)') at=2m
+.meas tran mv3 find v(b) at=2m
+* La carga del primer capacitor es la de toda la serie; Ceq = q/30 V.
+.meas tran q find par('20m*(v(s)-v(a))') at=2m
+.meas tran ceq param='q/30'
+* respuesta: Ceq = ceq
+* respuesta: q = q
+* respuesta: v1 = mv1
+* respuesta: v2 = mv2
+* respuesta: v3 = mv3
+.end

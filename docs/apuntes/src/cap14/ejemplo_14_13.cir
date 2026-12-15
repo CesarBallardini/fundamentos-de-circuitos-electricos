@@ -1,0 +1,25 @@
+Ejemplo 14.13 - pasabanda activo de 250 a 3000 Hz (figura 14.45)
+* Amplificadores operacionales ideales: fuentes E de ganancia 1e8 con la entrada no inversora a tierra.
+* C1 = 1/(2 pi 3000 R), C2 = 1/(2 pi 250 R) y Rf = 10 kohm * 10 * 3250/3000, sin redondear.
+V1 in 0 dc 0 ac 1
+* Etapa 1: pasabajas inversor, esquina en 3000 Hz.
+R1 in n1 20k
+R2 n1 v1 20k
+C1 n1 v1 2.6525823848649224e-09
+E1 v1 0 0 n1 1e8
+* Etapa 2: pasaaltas inversor, esquina en 250 Hz.
+R3 v1 x 20k
+C2 x n2 3.183098861837907e-08
+R4 n2 v2 20k
+E2 v2 0 0 n2 1e8
+* Etapa 3: inversor de ganancia Rf/Ri = 10.833.
+R5 v2 n3 10k
+R6 n3 o 108333.33333333333
+E3 o 0 0 n3 1e8
+* Con 1 V de entrada, vm(o) es |H|; el barrido pasa por 250 y 3000 Hz.
+.meas ac h250 find vm(o) at=250
+.meas ac h3000 find vm(o) at=3000
+* respuesta: |H| en 250 Hz = h250
+* respuesta: |H| en 3000 Hz = h3000
+.ac lin 25 125 3125
+.end

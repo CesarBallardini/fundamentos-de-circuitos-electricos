@@ -1,0 +1,19 @@
+Problema 7.6 - 40 uF que se descarga en 2 kohm cuando la llave separa la fuente de 24 V
+* Llave cerrada hasta t = 0, abierta desde t = 1 ns; v = v(a).
+V1 s 0 24
+S1 s p k1 0 llave
+Vk1 k1 0 PWL(0 1 1n 0)
+R10 p a 10k
+R2 a 0 2k
+C1 a 0 40u
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 80u 1.6 0 0.4m
+.meas tran v0 find v(a) at=1u
+.meas tran x1 find v(a) at=0.04
+.meas tran x2 find v(a) at=0.16
+.meas tran xf find v(a) at=1.6
+.meas tran tau param='(0.16-0.04)/ln((x1-xf)/(x2-xf))'
+* respuesta: v(0+) = v0
+* respuesta: τ = tau
+.end

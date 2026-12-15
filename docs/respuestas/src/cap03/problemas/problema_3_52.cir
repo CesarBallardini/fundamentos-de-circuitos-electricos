@@ -1,0 +1,15 @@
+Problema 3.52 - superlazo y una fuente controlada (figura 3.97)
+* Nodos: t (arriba), mm (entre 2 y 4 ohm), mr (+ de la fuente controlada).
+Va t 0 DC 12
+Ra t mm 2
+Rb t mr 8
+Ia mm mr DC 3
+Rc mm 0 4
+* E1 = 2 vo, con vo = v(t) - v(mm)
+E1 mr 0 t mm 2
+* i3 baja por la fuente controlada: la del resistor de 8 ohm mas la de 3 A.
+* respuesta: i1 = -i(va)
+* respuesta: i2 = (v(t)-v(mr))/8
+* respuesta: i3 = (v(t)-v(mr))/8+3
+.op
+.end

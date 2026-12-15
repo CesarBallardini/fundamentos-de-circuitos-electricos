@@ -1,0 +1,15 @@
+Problema 3.42 - tres lazos en fila (figura 3.88)
+* Nodos de arriba: tl, t1, t2, tr; b2 es el pie del resistor de 40 ohm.
+Va tl 0 DC 12
+Ra tl t1 20
+Rb t1 0 30
+Rc t1 t2 30
+Rd t2 b2 40
+Re t2 tr 10
+Vb b2 tr DC 6
+Vc 0 b2 DC 8
+* respuesta: i1 = (v(tl)-v(t1))/20
+* respuesta: i2 = (v(t1)-v(t2))/30
+* respuesta: i3 = (v(t2)-v(tr))/10
+.op
+.end

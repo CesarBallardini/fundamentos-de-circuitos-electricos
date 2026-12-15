@@ -1,0 +1,38 @@
+Problema 12.24 - fuente en delta de 416 V, lineas de 1 + j1 ohm y delta de 60 a 30 grados ohm
+* Fuente en delta con 1 uohm en serie con cada fuente y el vertice c como referencia.
+* VLa, VLb, VLc: fuentes de 0 V al comienzo de cada linea, que miden las corrientes de linea.
+* ZD = 60 a 30 grados = 51.962 + j30 ohm, entre los vertices xa, xb, xc.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Vab a qab AC 416 30
+Rsab qab b 1u
+Vbc b qbc AC 416 -90
+Rsbc qbc c 1u
+Vca c qca AC 416 150
+Rsca qca a 1u
+Vtierra c 0 0
+VLa a pa 0
+RLa pa mLa 1
+LLa mLa xa 1
+VLb b pb 0
+RLb pb mLb 1
+LLb mLb xb 1
+VLc c pc 0
+RLc pc mLc 1
+LLc mLc xc 1
+VmAB xa pAB 0
+RAB pAB mAB 51.96152423
+LAB mAB xb 30
+VmBC xb pBC 0
+RBC pBC mBC 51.96152423
+LBC mBC xc 30
+VmCA xc pCA 0
+RCA pCA mCA 51.96152423
+LCA mCA xa 30
+* respuesta: Ia = i(vla)
+* respuesta: Ib = i(vlb)
+* respuesta: Ic = i(vlc)
+* respuesta: IAB = i(vmab)
+* respuesta: IBC = i(vmbc)
+* respuesta: ICA = i(vmca)
+.ac lin 1 0.159154943 0.159154943
+.end

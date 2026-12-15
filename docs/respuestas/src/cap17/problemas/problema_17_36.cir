@@ -1,0 +1,43 @@
+Problema 17.36 - corriente de un lazo RLC serie, armonica por armonica
+* Cada armonica es un circuito fasorial: una copia del circuito por armonica, cada una con su fuente AC
+* (amplitud de pico y fase de esa armonica, referida al coseno).
+* La corriente del lazo pasa por Vm y H la copia como tension en x (1 V por A).
+* copia 1: armonica 1, 3.1831 V con fase -90 grados (coseno)
+V1 s1 0 AC 3.18309886184 -90
+R1_1 s1 a1 5
+L1_1 a1 b1 1
+C1_1 b1 c1 0.1
+Vm1 c1 0 0
+H1 x1 0 Vm1 1
+Rx1 x1 0 1
+* copia 2: armonica 2, 1.59155 V con fase -90 grados (coseno)
+V2 s2 0 AC 1.59154943092 -90
+R1_2 s2 a2 5
+L1_2 a2 b2 1
+C1_2 b2 c2 0.1
+Vm2 c2 0 0
+H2 x2 0 Vm2 1
+Rx2 x2 0 1
+* copia 3: armonica 3, 1.06103 V con fase -90 grados (coseno)
+V3 s3 0 AC 1.06103295395 -90
+R1_3 s3 a3 5
+L1_3 a3 b3 1
+C1_3 b3 c3 0.1
+Vm3 c3 0 0
+H3 x3 0 Vm3 1
+Rx3 x3 0 1
+* barrido lineal desde 0 con paso f0: pasa justo por cada armonica (y una mas, de margen)
+.ac lin 5 0 4
+.meas ac re1 find vr(x1) at=1
+.meas ac im1 find vi(x1) at=1
+.meas ac re2 find vr(x2) at=2
+.meas ac im2 find vi(x2) at=2
+.meas ac re3 find vr(x3) at=3
+.meas ac im3 find vi(x3) at=3
+* respuesta: Re Io1 = re1
+* respuesta: Im Io1 = im1
+* respuesta: Re Io2 = re2
+* respuesta: Im Io2 = im2
+* respuesta: Re Io3 = re3
+* respuesta: Im Io3 = im3
+.end

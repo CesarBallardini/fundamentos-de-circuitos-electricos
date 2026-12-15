@@ -1,0 +1,13 @@
+Ejemplo 10.11 - un amplificador operacional con dos capacitores (figura 10.31), omega = 1000 rad/s
+* Cada amplificador operacional ideal es una fuente E de ganancia 1e9 entre sus entradas (+ y -).
+V1 s 0 AC 3 0
+R1 s 1 10k
+C1 1 0 0.2u
+R2 1 n 10k
+R3 1 o 20k
+C2 n o 0.1u
+E1 o 0 0 n 1e9
+* respuesta: Vo = v(o)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 1000/(2 pi) Hz
+.ac lin 1 159.15494309189535 159.15494309189535
+.end

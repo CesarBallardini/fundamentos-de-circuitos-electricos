@@ -1,0 +1,31 @@
+Problema 6.17 - capacitancia equivalente de las tres redes de la figura 6.51
+* Una rampa de 1 V/s entre el terminal y la referencia: la corriente que entra, en amperes, es Ceq
+* en farads (i = Ceq dv/dt).
+Va ta 0 PWL(0 0 1 1)
+Ca1 ta pa 4
+Ca2 pa 0 3
+Ca3 pa 0 6
+Ca4 pa xa 12
+Ca5 xa 0 4
+Vb tb 0 PWL(0 0 1 1)
+Cb1 tb 0 5
+Cb2 tb qb 6
+Cb3 qb 0 4
+Cb4 qb 0 2
+Vc tc 0 PWL(0 0 1 1)
+Cc1 tc pc 2
+Cc2 pc rc 3
+Cc3 rc qc 6
+Cc4 pc qc 4
+Cc5 qc 0 3
+.tran 10m 1 uic
+.meas tran ia find par('-i(va)') at=0.5
+.meas tran ca param='ia*1'
+.meas tran ib find par('-i(vb)') at=0.5
+.meas tran cb param='ib*1'
+.meas tran ic find par('-i(vc)') at=0.5
+.meas tran cc param='ic*1'
+* respuesta: a) Ceq = ca
+* respuesta: b) Ceq = cb
+* respuesta: c) Ceq = cc
+.end

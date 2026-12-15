@@ -1,0 +1,19 @@
+Problema 6.15 - energia de 20 uF y 30 uF en paralelo y en serie con 100 V
+* Dos copias: en paralelo (nodo a) y en serie (nodos b y m). Las fuentes suben de 0 a 100 V en 1 ms con los
+* capacitores descargados; en 2 ms se mide w = C v^2/2 de cada capacitor.
+Va a 0 PWL(0 0 1m 100)
+C1a a 0 20u
+C2a a 0 30u
+Vb b 0 PWL(0 0 1m 100)
+C1b b m 20u
+C2b m 0 30u
+.tran 10u 2m uic
+.meas tran wa1 find par('0.5*20e-6*v(a)*v(a)') at=2m
+.meas tran wa2 find par('0.5*30e-6*v(a)*v(a)') at=2m
+.meas tran wb1 find par('0.5*20e-6*(v(b)-v(m))*(v(b)-v(m))') at=2m
+.meas tran wb2 find par('0.5*30e-6*v(m)*v(m)') at=2m
+* respuesta: a) w 20 µF = wa1
+* respuesta: a) w 30 µF = wa2
+* respuesta: b) w 20 µF = wb1
+* respuesta: b) w 30 µF = wb2
+.end

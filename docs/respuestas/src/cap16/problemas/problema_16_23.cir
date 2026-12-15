@@ -1,0 +1,13 @@
+Problema 16.23 - RLC paralelo con escalon de 4 A y dos condiciones iniciales
+* El inductor arranca con -2 A (de a hacia tierra) y el capacitor con 5 V.
+I1 0 a 4
+R1 a 0 10
+L1 a 0 4 IC=-2
+C1 a 0 0.0125 IC=5
+.options reltol=1e-7 abstol=1e-14 vntol=1e-10 chgtol=1e-16 method=gear
+.tran 10u 0.1 0 10u uic
+.meas tran v1 find v(a) at=0.1
+.meas tran i1 find i(L1) at=0.1
+* respuesta: v(0.1 s) = v1
+* respuesta: i(0.1 s) = i1
+.end

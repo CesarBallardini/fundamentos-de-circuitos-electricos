@@ -1,0 +1,14 @@
+Problema 3.84 - un modelo de transistor con dos fuentes controladas (figura 3.121)
+* Vm (0 V) mide Io, de X hacia la fuente de 3 mV.
+Va a 0 DC 3m
+* vo/100, con su + en X
+Ea xe 0 vo 0 0.01
+Vm xe x DC 0
+Ra x a 4k
+* F1 = 50 Io entra al nodo vo
+Fa 0 vo Vm 50
+Rb vo 0 20k
+* respuesta: vo = v(vo)
+* respuesta: Io = i(vm)
+.op
+.end

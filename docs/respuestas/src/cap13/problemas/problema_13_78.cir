@@ -1,0 +1,13 @@
+Problema 13.78 - bobinas acopladas con una resistencia comun
+* A w = 1 rad/s: j80 -> 80 H, j60 -> 60 H; k = 0.5 (dato supuesto: la figura no da la mutua). Puntos arriba.
+Vs s 0 DC 0 AC 100 -30
+R20 s p 20
+L1 p m 80
+L2 q m 60
+K12 L1 L2 0.5
+R40 m 0 40
+R50 q 0 50
+* respuesta: I1 = i(l1)
+* respuesta: I2 = v(q)/50
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

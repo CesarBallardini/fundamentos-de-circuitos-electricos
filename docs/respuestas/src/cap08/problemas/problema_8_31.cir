@@ -1,0 +1,16 @@
+Problema 8.31 - 2u(t) A en a; 0.5 H de a a tierra; 40 ohm a b; 1 F de b a tierra; 10 ohm de b a 50 V
+* La fuente de 2 A es una PWL que sube en 1 ns. vL = v(a) y vC = v(b).
+I1 0 a PWL(0 0 1n 2)
+Vm a a2 0
+L1 a2 0 0.5
+R40 a b 40
+C1 b 0 1
+R10 b c 10
+V50 c 0 50
+.options method=gear
+.tran 1m 0.1 0 1m
+.meas tran vl0 find v(a) at=100n
+.meas tran vc0 find v(b) at=100n
+* respuesta: vL(0+) = vl0
+* respuesta: vC(0+) = vc0
+.end

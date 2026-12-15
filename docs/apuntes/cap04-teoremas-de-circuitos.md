@@ -111,6 +111,26 @@ En el ejemplo 4.1 del libro (p. 129) el circuito tiene una fuente controlada $3v
 
 ![Circuito del ejemplo 4.1: dos mallas con corrientes i1 e i2 en sentido horario. A la izquierda baja un resistor de 6 Ω; arriba, un resistor de 2 Ω con la tensión vx (+ a la izquierda) y uno de 8 Ω; en la rama central, un resistor de 4 Ω en serie con la fuente vs (+ arriba); en la rama derecha la corriente Io baja por un resistor de 4 Ω y por la fuente controlada 3vx, con el + abajo.](img/cap04/fig-4-02.png)
 
+??? example "Código del ejemplo 4.1"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_1.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_4_1.py"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_4_1.m"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_1.m"
+        ```
+
 !!! warning "Errata del libro"
     (4.1.2), p. 129, dice $-4i_1 + 16i_2 - 3v_s - v_s = 0$; debe decir $-3v_x$, el valor de la fuente controlada, porque sólo así, con $v_x = 2i_1$, se llega a la (4.1.3), $-10i_1 + 16i_2 - v_s = 0$.
 
@@ -148,6 +168,26 @@ El divisor de corriente reparte los 15 A: hacia la derecha van $15 \cdot 7/(7 + 
 Coincide.
 El resistor de 6 Ω no aparece en ninguna de las dos cuentas: está en serie con una fuente de corriente, que fija la corriente de su rama sea cual sea ese resistor.
 Sí cuenta en la potencia: la fuente tiene en sus bornes $V_2 + 6 \cdot 15 = 42 + 90 = 132\,\text{V}$ y entrega $1980\,\text{W}$, que es lo que absorben los seis resistores ($1350 + 252 + 162 + 144 + 72\,\text{W}$, del de 6 Ω al conjunto de 3 Ω y 5 Ω).
+
+??? example "Código del ejemplo 4.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_4_2.py"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_4_2.m"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_2.m"
+        ```
 
 *Libro: sección 4.2, ecuaciones (4.1)–(4.4), figuras 4.1–4.5, ejemplos 4.1–4.2, pp. 128–130.*
 
@@ -198,12 +238,72 @@ En el ejemplo 4.4 del libro (pp. 132–133), con una fuente de 4 A, una de 20 V 
 
 ![Circuito del ejemplo 4.4: a la izquierda, una fuente de corriente de 4 A que inyecta hacia arriba; arriba, un resistor de 2 Ω hasta la rama derecha, que baja por un resistor de 4 Ω; en el centro, una rama con 3 Ω arriba y 5 Ω abajo, por la que baja io; del punto medio de esa rama, un resistor de 1 Ω y la fuente controlada 5io (+ a la izquierda) llegan a la rama derecha; abajo, la fuente de 20 V (+ a la izquierda) entre la rama central y la derecha.](img/cap04/fig-4-09.png)
 
+??? example "Código del ejemplo 4.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_4_4.py"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_4_4.m"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_4.m"
+        ```
+
 En el ejemplo 4.3 (p. 131) cada contribución sale de un divisor: la fuente de 6 V aporta $2\,\text{V}$ y la de 3 A, $8\,\text{V}$, así que $v = 2 + 8 = 10\,\text{V}$.
 El 4.5 (pp. 134–135) combina tres fuentes: la de 12 V aporta $2\,\text{A}$, la de 24 V $-1\,\text{A}$ y la de 3 A $1\,\text{A}$, e $i = 2 - 1 + 1 = 2\,\text{A}$.
 
 ![Circuito del ejemplo 4.3: una fuente de 6 V (+ arriba) en serie con un resistor de 8 Ω llega a un nodo del que bajan un resistor de 4 Ω, con la tensión v (+ arriba), y una fuente de corriente de 3 A que inyecta hacia arriba.](img/cap04/fig-4-06.png)
 
+??? example "Código del ejemplo 4.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_4_3.py"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_4_3.m"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_3.m"
+        ```
+
 ![Circuito del ejemplo 4.5: arriba, una fuente de 24 V (+ a la izquierda) en serie con un resistor de 8 Ω; debajo, dos resistores de 4 Ω unen la rama izquierda con un nodo central y éste con la rama derecha; del nodo central baja un resistor de 3 Ω con la corriente i hacia abajo; a la izquierda, la fuente de 12 V (+ arriba); a la derecha, una fuente de 3 A que inyecta hacia arriba.](img/cap04/fig-4-12.png)
+
+??? example "Código del ejemplo 4.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_4_5.py"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_4_5.m"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_5.m"
+        ```
 
 !!! warning "Errores típicos"
     - Apagar también la fuente dependiente. Su valor depende de lo que pasa en el circuito, no de una entrada externa: si se la apaga, el resultado es otro circuito.
@@ -330,9 +430,49 @@ Una fuente de tensión sin resistor en serie no se puede transformar y queda com
 
 ![Circuito del ejemplo 4.7: una fuente de 6 V (+ arriba) en serie con un resistor de 2 Ω llega a un nodo del que baja otro resistor de 2 Ω, con la tensión vx (+ arriba); entre ese nodo y el de la fuente de 18 V (+ arriba), a la derecha, están en paralelo una fuente controlada de corriente 0.25vx, que apunta hacia el nodo de vx, y por encima un resistor de 4 Ω.](img/cap04/fig-4-20.png)
 
+??? example "Código del ejemplo 4.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_4_7.py"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_4_7.m"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_7.m"
+        ```
+
 En el ejemplo 4.6 (p. 137) la reducción termina en una fuente de 2 A con $8\,\Omega \parallel 2\,\Omega$, y $v_o = 3.2\,\text{V}$.
 
 ![Circuito del ejemplo 4.6: a la izquierda, un resistor de 4 Ω y una fuente de 3 A que apunta hacia abajo, en paralelo; un resistor de 2 Ω los une con un nodo del que baja un resistor de 8 Ω con la tensión vo (+ arriba); un resistor de 3 Ω llega a la fuente de 12 V (+ arriba), a la derecha.](img/cap04/fig-4-17.png)
+
+??? example "Código del ejemplo 4.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_4_6.py"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_4_6.m"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_6.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 4.7, p. 138, dice «la fuente de tensión de 3 Ω»; debe decir **3 V**, porque es la fuente de 3 V de la figura 4.21b.
@@ -458,6 +598,26 @@ No exige apagar nada; se detalla en la sección 4.6.
 
     ![Circuito del ejemplo 4.10, figura 4.35a: una fuente controlada de corriente 2ix, con la flecha hacia abajo, un resistor de 4 Ω y uno de 2 Ω en paralelo entre el conductor de arriba, que llega al terminal a, y el de abajo, que llega a b; ix sube por el resistor de 2 Ω.](img/cap04/fig-4-35.png)
 
+    ??? example "Código del ejemplo 4.10"
+
+        === "SPICE (Interactivo)"
+
+            ```spice
+            --8<-- "docs/apuntes/src/cap04/ejemplo_4_10.cir"
+            ```
+
+        === "Python"
+
+            ```python title="ejemplo_4_10.py"
+            --8<-- "docs/apuntes/src/cap04/ejemplo_4_10.py"
+            ```
+
+        === "Octave"
+
+            ```matlab title="ejemplo_4_10.m"
+            --8<-- "docs/apuntes/src/cap04/ejemplo_4_10.m"
+            ```
+
 ### Para qué sirve: la carga variable
 
 Con el equivalente, la carga $R_L$ queda en un divisor de tensión:
@@ -476,6 +636,26 @@ Cada nuevo valor de la carga cuesta una división.
 En el ejemplo 4.8 del libro (pp. 140–141) la red que ve la carga tiene $V_{\text{Th}} = 30\,\text{V}$ y $R_{\text{Th}} = 4\,\Omega$, y las corrientes para 6, 16 y 36 Ω salen de inmediato: 3 A, 1.5 A y 0.75 A.
 
 ![Circuito del ejemplo 4.8: una fuente de 32 V (+ arriba) con un resistor de 4 Ω en serie; en derivación, un resistor de 12 Ω y una fuente de corriente de 2 A que inyecta hacia arriba; un resistor de 1 Ω llega al terminal a, y la carga variable RL va de a a b.](img/cap04/fig-4-27.png)
+
+??? example "Código del ejemplo 4.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_4_8.py"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_4_8.m"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_8.m"
+        ```
 
 !!! warning "Errata del libro"
     Texto que presenta (4.8), p. 140, dice «la corriente $V_L$ a través de la carga»; debe decir $I_L$, porque se trata de una corriente.
@@ -549,6 +729,26 @@ La lectura es instructiva: desde $M$ la red se ve como 4 Ω (la fuente controlad
 Con 6 Ω entre $a$ y $b$, el equivalente predice $I_L = 20/12 = 1.667\,\text{A}$ y $v_a = 10\,\text{V}$.
 Resolviendo el circuito completo: $v_L = 4.444\,\text{V}$, $v_M = 13.33\,\text{V}$ y $v_a = 10\,\text{V}$.
 Balance: la fuente de 5 A entrega $22.22\,\text{W}$; la fuente controlada, que lleva $8.333\,\text{A}$ de $L$ a $M$ y eleva la tensión $8.889\,\text{V}$, entrega $74.07\,\text{W}$; los cinco resistores absorben $4.94 + 39.51 + 29.63 + 5.56 + 16.67 = 96.30\,\text{W}$.
+
+??? example "Código del ejemplo 4.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_4_9.py"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_4_9.m"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_9.m"
+        ```
 
 !!! warning "Errata del libro"
     (4.9.1), p. 142, dice $i_1 = 3i_2$; debe decir $i_1 = -3i_2$, porque sale de $-4i_2 = v_x = i_1 - i_2$.
@@ -628,9 +828,49 @@ En el ejemplo 4.11 del libro (pp. 146–147) se usan los tres caminos sobre el m
 
 ![Circuito del ejemplo 4.11: a la izquierda, una fuente de corriente de 2 A que inyecta hacia arriba; arriba, un resistor de 8 Ω hacia el terminal a y abajo otro de 8 Ω hacia b; entre los dos conductores, una rama con un resistor de 4 Ω en serie con una fuente de 12 V (+ arriba) y, más a la derecha, un resistor de 5 Ω.](img/cap04/fig-4-39.png)
 
+??? example "Código del ejemplo 4.11"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_11.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_4_11.py"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_4_11.m"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_11.m"
+        ```
+
 En el 4.12 (p. 148) hay una fuente controlada $2i_x$; con la fuente de prueba, la variable de control se anula ($i_x = 0$) y queda $R_N = 5\,\Omega$, mientras que con los terminales en corto la fuente controlada aporta $2i_x = 5\,\text{A}$ a la corriente de cortocircuito, $I_N = 7\,\text{A}$.
 
 ![Circuito del ejemplo 4.12: un resistor de 4 Ω, por el que baja ix, en paralelo con una fuente de 10 V (+ arriba); desde el nodo de arriba, un resistor de 5 Ω llega al terminal a, y por encima la fuente controlada de corriente 2ix lleva corriente del mismo nodo hacia a; b es el conductor de abajo.](img/cap04/fig-4-43.png)
+
+??? example "Código del ejemplo 4.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_4_12.py"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_4_12.m"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_12.m"
+        ```
 
 ### En una red de potencia: nivel de cortocircuito y fortaleza
 
@@ -935,6 +1175,26 @@ Con $R_L = 9\,\Omega$ las tensiones de nodo son 11.11 V (sobre el resistor de 12
 La fuente de 12 V entrega $1.78\,\text{W}$ y la de 2 A $26.89\,\text{W}$: en total $28.67\,\text{W}$, de los que la carga recibe 13.44 W.
 El rendimiento real es del 46.9 %, no del 50 % del equivalente.
 
+??? example "Código del ejemplo 4.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_4_13.py"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_4_13.m"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_13.m"
+        ```
+
 *Libro: sección 4.8, ecuaciones (4.21)–(4.24), figuras 4.48–4.52, ejemplo 4.13, pp. 150–152.*
 
 ## 4.9 Comprobación de teoremas de circuitos con PSpice
@@ -970,11 +1230,51 @@ El resultado es $v(a) = 20$, $23$ y $26\,\text{V}$ para 0, 0.5 y 1 A: ordenada $
 Reemplazando `Ip` por `Vp a 0 DC 0` y barriendo `Vp` de 0 a 1 V, ngspice informa la corriente que entra al terminal $+$ de la fuente de prueba, que es la que sale del circuito: $3.333\,\text{A}$ con 0 V y $3.167\,\text{A}$ con 1 V, es decir, $I_N = 10/3\,\text{A}$ y una pendiente de $-1/6\,\text{S}$.
 Es el mismo resultado que el libro obtiene en el ejemplo 4.14 (pp. 153–154; allí, $I_N = 3.335\,\text{A}$ y $G_N = 0.17\,\text{S}$, leídos del gráfico).
 
+??? example "Código del ejemplo 4.14"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_14.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_4_14.py"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_4_14.m"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_14.m"
+        ```
+
 Para la máxima potencia, ngspice puede barrer directamente el valor de un resistor (`.dc RL 500 2000 500`), sin el parámetro global que pide PSpice.
 La potencia se obtiene cómodamente con una fuente de 0 V en serie con la carga, que hace de amperímetro: con `Vm 2 3 DC 0` delante de la carga `RL 3 0`, basta `.print dc v(3)*i(Vm)`.
 En el ejemplo 4.15 del libro (pp. 154–155; 1 V con 1 kΩ) da 222 μW con 500 Ω y con 2 kΩ, y 250 μW con 1 kΩ: el máximo y la simetría $R_L \leftrightarrow R_{\text{Th}}^2/R_L$ de la sección 4.8.
 
 ![Circuito del ejemplo 4.15: una fuente de 1 V (+ arriba) en serie con un resistor de 1 kΩ y una carga variable RL.](img/cap04/fig-4-55.png)
+
+??? example "Código del ejemplo 4.15"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_15.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_4_15.py"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_4_15.m"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_15.m"
+        ```
 
 *Libro: sección 4.9, figuras 4.53–4.57, ejemplos 4.14–4.15, pp. 152–155; apéndice D.*
 
@@ -1021,6 +1321,26 @@ En el ejemplo 4.16 del libro (p. 157) una fuente da 12.4 V en vacío y 12 V cuan
 ![Figura 4.62 del ejemplo 4.16: a) dentro de un recuadro de trazos, la fuente vs (+ arriba) en serie con Rs; en los terminales, la tensión vL (+ arriba) sobre la carga RL, recorrida por iL; b) el mismo modelo con 12.4 V y 2.4 Ω, que alimenta una carga de 8 Ω con la tensión v.](img/cap04/fig-4-62.png)
 Ese ejemplo muestra el método general, que no exige llegar a la mitad: **dos mediciones con cargas conocidas** alcanzan, porque la característica es una recta.
 
+??? example "Código del ejemplo 4.16"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_16.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_4_16.py"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_16.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_4_16.m"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_16.m"
+        ```
+
 !!! warning "La medición a media tensión no siempre es prudente"
     Con una fuente de resistencia interna muy chica, cargarla hasta la mitad de su tensión es casi un cortocircuito.
     Una batería de automóvil de 12 V y 0.05 Ω (los valores que da el libro como referencia) entregaría 120 A en ese punto.
@@ -1056,6 +1376,20 @@ El resultado no depende de $v$ ni de la resistencia del galvanómetro: sólo de 
 Con $R_1 = R_3$, la lectura de $R_2$ en el equilibrio es directamente $R_x$.
 En el ejemplo 4.17 del libro (p. 158), sobre la misma figura 4.63, $R_1 = 500\,\Omega$, $R_3 = 200\,\Omega$ y el equilibrio con $R_2 = 125\,\Omega$ dan $R_x = 50\,\Omega$.
 
+??? example "Código del ejemplo 4.17"
+
+    === "Python"
+
+        ```python title="ejemplo_4_17.py"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_17.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_4_17.m"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_17.m"
+        ```
+
 !!! warning "Errata del libro"
     (4.29), p. 158, dice $v_L$ en el primer miembro; debe decir $v_1$, porque es la tensión de $R_2$.
 
@@ -1076,6 +1410,26 @@ con $R_m$ la resistencia del galvanómetro.
 En el ejemplo 4.18 del libro (pp. 159–160; 220 V, ramas de 3 kΩ con 1 kΩ y de 400 Ω con 600 Ω, galvanómetro de 40 Ω) resultan $R_{\text{Th}} = 990\,\Omega$, $V_{\text{Th}} = 55 - 132 = -77\,\text{V}$ e $I = -74.76\,\text{mA}$.
 
 ![Circuito del ejemplo 4.18: una fuente de 220 V (+ arriba) alimenta dos ramas; la izquierda tiene 3 kΩ arriba y 1 kΩ abajo, unidos en el punto a; la derecha, 400 Ω arriba y 600 Ω abajo, unidos en el punto b; entre a y b, un resistor de 40 Ω en serie con el galvanómetro G.](img/cap04/fig-4-64.png)
+
+??? example "Código del ejemplo 4.18"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_18.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_4_18.py"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_18.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_4_18.m"
+        --8<-- "docs/apuntes/src/cap04/ejemplo_4_18.m"
+        ```
 
 ### Ejemplo: sensibilidad de un puente casi equilibrado
 

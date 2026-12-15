@@ -146,8 +146,36 @@ El camino inverso, (B.5b), devuelve cada número: por ejemplo, $10\cos 126.87^\c
 En Python, `cmath.polar(-6 + 8j)` da $(10, 2.2143\,\text{rad})$, es decir $126.87^\circ$; para $z_4$ da $-126.87^\circ$, la forma equivalente del tercer cuadrante.
 El error que el ejemplo quiere evitar: con la calculadora, $\tan^{-1}(8/(-6)) = -53.13^\circ$ pondría a $z_3$ en el cuarto cuadrante, que es el lugar de $z_2$.
 
+??? example "Código del ejemplo B.1"
+
+    === "Python"
+
+        ```python title="ejemplo_B_1.py"
+        --8<-- "docs/apuntes/src/apB/ejemplo_B_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_B_1.m"
+        --8<-- "docs/apuntes/src/apB/ejemplo_B_1.m"
+        ```
+
 El ejemplo B.2 del libro (p. A-11) hace el camino inverso, de polar o exponencial a rectangular, con (B.6): $12\angle{-60^\circ} = 6 - j10.39$, $8e^{j10^\circ} = 7.878 + j1.389$ y $20e^{-j\pi/3} = 10 - j17.32$ (el ángulo puede estar en radianes).
 Su inciso con magnitud negativa, $-50\angle 285^\circ = -12.94 + j48.30$, muestra que un signo menos delante equivale a sumar 180° al ángulo: es el mismo número que $50\angle 105^\circ$.
+
+??? example "Código del ejemplo B.2"
+
+    === "Python"
+
+        ```python title="ejemplo_B_2.py"
+        --8<-- "docs/apuntes/src/apB/ejemplo_B_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_B_2.m"
+        --8<-- "docs/apuntes/src/apB/ejemplo_B_2.m"
+        ```
 
 *Libro: sección B.1, ecuaciones (B.1)–(B.9), ejemplos B.1–B.2, figuras B.1–B.2, pp. A-9–A-11.*
 
@@ -306,7 +334,35 @@ $-4 + j3 = 5\angle 143.13^\circ$ y $-27 + j14 = 30.414\angle 152.59^\circ$; el c
 En a) la mitad del trabajo se fue en convertir: el producto fue trivial en polar, pero la suma del denominador obligó a pasar por rectangular.
 En b) todos los datos estaban en rectangular y los productos fueron cortos; las conversiones habrían costado más que la cuenta.
 
+??? example "Código del ejemplo B.4"
+
+    === "Python"
+
+        ```python title="ejemplo_B_4.py"
+        --8<-- "docs/apuntes/src/apB/ejemplo_B_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_B_4.m"
+        --8<-- "docs/apuntes/src/apB/ejemplo_B_4.m"
+        ```
+
 El ejemplo B.3 del libro (pp. A-12–A-13) practica lo mismo con $A = 2 + j5$ y $B = 4 - j6$: $A^*(A + B) = (2 - j5)(6 - j) = 7 - j32$ y $(A + B)/(A - B) = (6 - j)/(-2 + j11) = -0.184 - j0.512$.
+
+??? example "Código del ejemplo B.3"
+
+    === "Python"
+
+        ```python title="ejemplo_B_3.py"
+        --8<-- "docs/apuntes/src/apB/ejemplo_B_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_B_3.m"
+        --8<-- "docs/apuntes/src/apB/ejemplo_B_3.m"
+        ```
 
 !!! warning "Errata del libro"
     ejemplo B.3, p. A-13, dice $A - B = (2 - 4) + j5 - -6) = -2 + j11$; debe decir $A - B = (2 - 4) + j(5 - (-6)) = -2 + j11$, porque falta el paréntesis que abre la parte imaginaria.
@@ -466,6 +522,20 @@ En la fórmula de las raíces el término $2\pi k/n$ está en radianes; si $\the
 El ejemplo B.5 del libro (p. A-15) aplica la potencia y la raíz a $A = 6 + j8 = 10\angle 53.13^\circ$: $\sqrt{A} = 3.162\angle 26.57^\circ$ y $A^4 = 10^4\angle 212.52^\circ$.
 El libro escribe $26.56^\circ$: la mitad del $53.13^\circ$ impreso es $26.565^\circ$, que admite los dos redondeos, y el ángulo exacto, $26.5651^\circ$, redondea a $26.57^\circ$; no es una errata.
 Como control en rectangular, $A^2 = -28 + j96$ y $A^4 = (A^2)^2 = -8432 - j5376$, que es $10\,000\angle{-147.48^\circ}$, el mismo ángulo que $212.52^\circ$.
+
+??? example "Código del ejemplo B.5"
+
+    === "Python"
+
+        ```python title="ejemplo_B_5.py"
+        --8<-- "docs/apuntes/src/apB/ejemplo_B_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_B_5.m"
+        --8<-- "docs/apuntes/src/apB/ejemplo_B_5.m"
+        ```
 
 ### De la fórmula de Euler a los fasores
 

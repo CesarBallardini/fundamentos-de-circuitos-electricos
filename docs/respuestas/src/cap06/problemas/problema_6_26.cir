@@ -1,0 +1,26 @@
+Problema 6.26 - capacitores de 5, 10 y 20 uF en paralelo sobre 150 V
+* La fuente sube de 0 a 150 V en 1 ms: durante la rampa cada corriente es constante, C 150 V/ms, y la carga que
+* entra a cada capacitor es esa corriente por 1 ms. Las fuentes de 0 V miden la corriente de cada uno.
+V1 a 0 PWL(0 0 1m 150)
+V5 a b5 0
+C5 b5 0 5u
+V10 a b10 0
+C10 b10 0 10u
+V20 a b20 0
+C20 b20 0 20u
+.tran 1u 1m uic
+.meas tran i5 find i(v5) at=0.5m
+.meas tran i10 find i(v10) at=0.5m
+.meas tran i20 find i(v20) at=0.5m
+.meas tran q5 param='i5*1m'
+.meas tran q10 param='i10*1m'
+.meas tran q20 param='i20*1m'
+* C total es la corriente total dividida por la pendiente de 150e3 V/s.
+.meas tran ctot param='(i5+i10+i20)/150e3'
+.meas tran w param='0.5*ctot*150*150'
+* respuesta: a) C total = ctot
+* respuesta: b) q 5 µF = q5
+* respuesta: b) q 10 µF = q10
+* respuesta: b) q 20 µF = q20
+* respuesta: c) w = w
+.end

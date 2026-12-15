@@ -1,0 +1,11 @@
+Problema 3.51 - el circuito del 3.14 por lazos (figura 3.96)
+Va d 0 DC 40
+Ra d a 1
+Ia a b DC 5
+Rb a b 2
+Rc b 0 4
+Rd b c 8
+Vb 0 c DC 20
+* respuesta: vo = v(b)
+.op
+.end
