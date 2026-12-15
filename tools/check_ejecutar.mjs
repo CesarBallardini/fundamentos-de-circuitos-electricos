@@ -10,6 +10,8 @@
 // - Las salidas se comparan exactas, salvo los fines de línea y los espacios al final de cada línea.
 // - Python: los bloques corren de a uno en la misma página (Pyodide se carga una vez). Octave: cada bloque abre su
 //   consola (un núcleo nuevo, unos 4 s) y la cierra al terminar.
+// - Las cajas «Código del …» se cargan al abrirlas (docs/assets/js/cajas-diferidas.js): se abren todas antes de
+//   buscar los bloques.
 // - Necesita el sitio construido con Octave en el navegador (make docs) y Playwright (npm ci en tools/).
 // Sale con 1 si algún bloque falla o difiere.
 
@@ -132,6 +134,10 @@ try {
     const page = await context.newPage();
     page.on('pageerror', (e) => console.log(`  excepción en ${url}: ${e.message}`));
     await page.goto(base + url, { waitUntil: 'load' });
+    await page.evaluate(() => {
+      for (const marcador of document.querySelectorAll('details > p.caja-diferida')) marcador.parentElement.open = true;
+    });
+    await page.waitForFunction(() => !document.querySelector('details > p.caja-diferida'), null, { timeout: 120000 });
     for (const language of languages) {
       const roots = page.locator(`[data-run-embed="${language}"]`);
       const n = await roots.count();
