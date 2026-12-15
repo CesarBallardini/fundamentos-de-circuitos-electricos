@@ -18,6 +18,7 @@ dev = [
     "ruff",
     "pre-commit",
     "commitizen",
+    "pytest-xdist>=3.9.0",
 ]
 doc = [
     # MkDocs 2.0 elimina el sistema de plugins y cambia la configuración a TOML: se sube a propósito, no de paso.

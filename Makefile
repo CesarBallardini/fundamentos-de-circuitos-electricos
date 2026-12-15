@@ -12,8 +12,12 @@ DOCKER_RUN := MSYS_NO_PATHCONV=1 docker run --rm
 # las mismas de CI. DOCKER=1 obliga a usar Docker.
 QUARTO := $(if $(filter 1,$(DOCKER)),,$(shell command -v quarto 2>/dev/null))
 NODE := $(if $(filter 1,$(DOCKER)),,$(if $(wildcard tools/node_modules/playwright),$(shell command -v node 2>/dev/null)))
-# Rama contra la que pr-check busca los archivos cambiados.
+# pr-check: rama contra la que busca los archivos cambiados (tools/pr_check.sh).
 PR_BASE ?= origin/main
+# Argumentos extra de pytest (pr-check pasa -n auto --dist loadfile) y mazos que revisa slides-check (todos si
+# está vacío), p. ej. MAZOS="cap13-circuitos-magneticamente-acoplados.html".
+PYTEST_ARGS ?=
+MAZOS ?=
 PPTX_LOOP := for f in cap*.qmd ap*.qmd; do [ -e "$$f" ] || continue; quarto render "$$f" --to pptx --output-dir _pptx || exit 1; done
 
 .PHONY: help install lint format test docs docs-serve octave-lite ejecutar-check precommit pr-check book-unicode \
@@ -36,7 +40,7 @@ format: ## Corrige formato y reglas de estilo
 	uv run --frozen ruff check --fix .
 
 test: ngspice-image ## Corre las pruebas: herramientas y ejercicios (Python, Octave y ngspice)
-	uv run --frozen pytest
+	uv run --frozen pytest $(PYTEST_ARGS)
 	@find docs tools tests -name __pycache__ -prune -exec rm -rf {} +
 
 docs: octave-lite ## Construye el sitio (--strict: toda advertencia es un error)
@@ -60,16 +64,9 @@ precommit: ## Corre todos los hooks de pre-commit sobre todos los archivos
 	uv run --frozen python -m pre_commit run --all-files
 
 # En un PR, CI no construye el sitio ni revisa las diapositivas (sólo en main): esto va antes de cada commit.
-# Los archivos cambiados son los de la rama desde PR_BASE, con lo que aún no está en un commit y lo nuevo; xargs los
-# reparte en tandas si la lista no entra en una línea de comandos de Windows.
-pr-check: ## Antes de un commit: pre-commit en lo que cambia la rama, test, docs, slides y slides-check
-	@{ git diff --name-only --diff-filter=d $$(git merge-base $(PR_BASE) HEAD); \
-	   git ls-files --others --exclude-standard; } | sort -u \
-	   | xargs -r -d '\n' uv run --frozen python -m pre_commit run --files
-	$(MAKE) test
-	$(MAKE) docs
-	$(MAKE) slides
-	$(MAKE) slides-check
+# Corre sólo lo que tocan los cambios de la rama (ver tools/pr_check.sh); TODO=1 corre todo.
+pr-check: ## Antes de un commit: pre-commit, pruebas en paralelo, y el sitio y los mazos que cambian
+	PR_BASE='$(PR_BASE)' MAKE='$(MAKE)' tools/pr_check.sh
 
 book-unicode: $(PDF_UNICODE) ## Agrega mapas /ToUnicode a las fuentes matemáticas del PDF
 
@@ -121,11 +118,11 @@ slides-check: playwright-image ## Verifica las diapositivas HTML en teléfono, t
 	@mkdir -p slides/_capturas
 	$(DOCKER_RUN) --init --ipc=host -v "$(HOST_DIR)/slides/_site:/site:ro" \
 	  -v "$(HOST_DIR)/tools/check_slides.mjs:/opt/check/check_slides.mjs:ro" -v "$(HOST_DIR)/slides/_capturas:/out" \
-	  -w /opt/check $(PLAYWRIGHT_IMAGE) node check_slides.mjs /site /out
+	  -w /opt/check $(PLAYWRIGHT_IMAGE) node check_slides.mjs /site /out $(MAZOS)
 else
 slides-check:
 	@mkdir -p slides/_capturas
-	"$(NODE)" tools/check_slides.mjs slides/_site slides/_capturas
+	"$(NODE)" tools/check_slides.mjs slides/_site slides/_capturas $(MAZOS)
 endif
 
 clean: ## Borra el sitio construido, las diapositivas generadas y las cachés
