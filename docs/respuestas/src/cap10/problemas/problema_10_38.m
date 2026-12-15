@@ -8,7 +8,7 @@ function problema_10_38()
        0,       -1,      1];                  % I4 - I3 = 4
   x = A \ [2*I1 - Vs; 2i*I1; 4];
   Io = -x(1);
-  printf('Io = %.6g%+.6gi A\n', partes(Io));
+  printf('Io = %.6g%+.6gj A\n', partes(Io));
 end
 
 function x = partes(z)

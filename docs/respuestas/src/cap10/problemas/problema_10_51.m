@@ -6,7 +6,7 @@ function problema_10_51()
   I1 = 20/(10i); I2 = V2/60;                  % fuentes de corriente equivalentes
   VA = (I1 + I2) / (1/(10i) + 1/50 + 1/(-40i) + 1/60);
   Io = VA/(-40i) + (VA - V2)/60;
-  printf('Io = %.6g%+.6gi A\n', partes(Io));
+  printf('Io = %.6g%+.6gj A\n', partes(Io));
 end
 
 function x = partes(z)

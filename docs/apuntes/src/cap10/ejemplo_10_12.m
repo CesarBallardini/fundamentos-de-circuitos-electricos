@@ -8,7 +8,7 @@ function ejemplo_10_12()
   Zi = R1 + 1/(1i*w*C1);
   Zf = par(R2, 1/(1i*w*C2));
   G = -Zf / Zi;
-  printf('G = %.6g%+.6gi\n', partes(G));
+  printf('G = %.6g%+.6gj\n', partes(G));
 end
 
 function x = partes(z)

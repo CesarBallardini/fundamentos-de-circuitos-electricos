@@ -8,7 +8,7 @@ function problema_10_53()
   Z3 = par(Z2, 2);
   V3 = V1/Z2 * Z3;
   Vo = V3 * (-2i) / (Z3 + 4i - 2i);
-  printf('Vo = %.6g%+.6gi V\n', partes(Vo));
+  printf('Vo = %.6g%+.6gj V\n', partes(Vo));
 end
 
 function x = partes(z)

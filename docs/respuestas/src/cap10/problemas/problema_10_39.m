@@ -8,10 +8,10 @@ function problema_10_39()
   x = A \ [pol(12, 64); 0; 0];
   I1 = x(1); I2 = x(2); I3 = x(3);
   Ix = I1 - I2;
-  printf('I1 = %.6g%+.6gi A\n', partes(I1));
-  printf('I2 = %.6g%+.6gi A\n', partes(I2));
-  printf('I3 = %.6g%+.6gi A\n', partes(I3));
-  printf('Ix = %.6g%+.6gi A\n', partes(Ix));
+  printf('I1 = %.6g%+.6gj A\n', partes(I1));
+  printf('I2 = %.6g%+.6gj A\n', partes(I2));
+  printf('I3 = %.6g%+.6gj A\n', partes(I3));
+  printf('Ix = %.6g%+.6gj A\n', partes(Ix));
 end
 
 function x = partes(z)

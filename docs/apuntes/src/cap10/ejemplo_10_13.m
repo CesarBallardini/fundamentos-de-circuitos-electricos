@@ -13,8 +13,8 @@ function ejemplo_10_13()
   x = A \ [Vs/4e3; 0];
   Vo = x(2);
   Io_mA = YC * x(1) * 1e3;
-  printf('Vo = %.6g%+.6gi V\n', partes(Vo));
-  printf('Io = %.6g%+.6gi mA\n', partes(Io_mA));
+  printf('Vo = %.6g%+.6gj V\n', partes(Vo));
+  printf('Io = %.6g%+.6gj mA\n', partes(Io_mA));
 end
 
 function x = partes(z)

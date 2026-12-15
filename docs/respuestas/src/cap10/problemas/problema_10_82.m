@@ -6,7 +6,7 @@ function problema_10_82()
        1,              -1,             0];              % VL - VM = 12
   x = A \ [0; 0; 12];
   Vo = x(1);
-  printf('Vo = %.6g%+.6gi V\n', partes(Vo));
+  printf('Vo = %.6g%+.6gj V\n', partes(Vo));
 end
 
 function x = partes(z)

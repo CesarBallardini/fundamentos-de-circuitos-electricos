@@ -4,7 +4,7 @@ function problema_10_36()
   I1 = 4i; I3 = -2;                           % las fuentes de corriente fijan las mallas 1 y 3
   I2 = (2*I1 + 2*I3 - 12) / (4 - 3i);         % malla 2
   Vo = 2 * (I1 - I2);
-  printf('Vo = %.6g%+.6gi V\n', partes(Vo));
+  printf('Vo = %.6g%+.6gj V\n', partes(Vo));
 end
 
 function x = partes(z)

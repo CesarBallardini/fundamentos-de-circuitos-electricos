@@ -6,7 +6,7 @@ function problema_10_3()
   Z1 = 4 + 1/(1i*w/12);                       % 4 Ω y 1/12 F en serie: 4 - j3 Ω
   Z2 = 6 + 1i*w*2;                            % 6 Ω y 2 H en serie: 6 + j8 Ω
   Vo = (Vs/Z1 + 2) / (1/Z1 + 1/1 + 1/Z2);     % LCK en A
-  printf('Vo = %.6g%+.6gi V\n', partes(Vo));
+  printf('Vo = %.6g%+.6gj V\n', partes(Vo));
   printf('vo(t) = %s V\n', senoide(Vo, w, 0));
 end
 

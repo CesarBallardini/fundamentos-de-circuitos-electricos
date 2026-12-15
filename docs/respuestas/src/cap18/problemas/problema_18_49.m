@@ -10,6 +10,6 @@ function problema_18_49()
   I = Z \ [1; 0];
   vo = I(2) * R_b;
   texto = ['$', sprintf('%.4g', abs(vo)), '\cos(t - ', sprintf('%.2f', -angle(vo) * 180 / pi), '^\circ)$'];
-  printf('Vo = %.6g%+.6gi V\n', real(vo), imag(vo));
+  printf('Vo = %.6g%+.6gj V\n', real(vo), imag(vo));
   printf('vo(t) = %s V\n', texto);
 end

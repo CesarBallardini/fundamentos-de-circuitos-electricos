@@ -5,8 +5,8 @@ function problema_10_58()
   par = @(a, b) a * b / (a + b);           % dos impedancias en paralelo
   Zth = par(8 - 6i, 10i);
   Vth = pol(5, 45) * Zth;
-  printf('Zth = %.6g%+.6gi Ω\n', partes(Zth));
-  printf('Vth = %.6g%+.6gi V\n', partes(Vth));
+  printf('Zth = %.6g%+.6gj Ω\n', partes(Zth));
+  printf('Vth = %.6g%+.6gj V\n', partes(Vth));
 end
 
 function x = partes(z)

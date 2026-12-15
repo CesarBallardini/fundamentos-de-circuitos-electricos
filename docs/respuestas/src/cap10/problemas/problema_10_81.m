@@ -9,7 +9,7 @@ function problema_10_81()
   b = [4 - 24*Y; 24*Y; 0; 0];                 % VT = VM + 24 pasa al lado derecho
   x = A \ b;
   Vo = x(4);
-  printf('Vo = %.6g%+.6gi V\n', partes(Vo));
+  printf('Vo = %.6g%+.6gj V\n', partes(Vo));
 end
 
 function x = partes(z)

@@ -9,8 +9,8 @@ function problema_10_64()
   I2 = Is * Z1 / (Z1 + Z2);
   Vth = 80i*I1 - (-30i)*I2;
   ZN = par(100, 50i);
-  printf('ZN = %.6g%+.6gi Ω\n', partes(ZN));
-  printf('IN = %.6g%+.6gi A\n', partes(Vth / ZN));
+  printf('ZN = %.6g%+.6gj Ω\n', partes(ZN));
+  printf('IN = %.6g%+.6gj A\n', partes(Vth / ZN));
 end
 
 function x = partes(z)

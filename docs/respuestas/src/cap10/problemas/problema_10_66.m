@@ -9,9 +9,9 @@ function problema_10_66()
   Vth = x(2);
   x = A \ [0; -1];                            % fuentes anuladas y 1 A en a
   Zth = x(2);
-  printf('Zth = %.6g%+.6gi Ω\n', partes(Zth));
-  printf('Vth = %.6g%+.6gi V\n', partes(Vth));
-  printf('IN = %.6g%+.6gi A\n', partes(Vth / Zth));
+  printf('Zth = %.6g%+.6gj Ω\n', partes(Zth));
+  printf('Vth = %.6g%+.6gj V\n', partes(Vth));
+  printf('IN = %.6g%+.6gj A\n', partes(Vth / Zth));
 end
 
 function x = partes(z)

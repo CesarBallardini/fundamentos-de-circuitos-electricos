@@ -8,7 +8,7 @@ function ejemplo_10_7()
   Zp = par(5, 3 + 4i);                        % 2.5 + j1.25 Ω
   Vs = Is * Zp;                               % de vuelta a fuente de tensión: 5 - j10 V
   Vx = Vs * 10 / (Zp + 4 - 13i + 10);
-  printf('Vx = %.6g%+.6gi V\n', partes(Vx));
+  printf('Vx = %.6g%+.6gj V\n', partes(Vx));
 end
 
 function x = partes(z)

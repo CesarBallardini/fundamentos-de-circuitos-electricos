@@ -10,7 +10,7 @@ function problema_10_18()
        0,         -Y2,                 Y2 + 1/(-2i)];   % nodo C
   x = A \ [Is; 0; 0];
   Vo = x(3);
-  printf('Vo = %.6g%+.6gi V\n', partes(Vo));
+  printf('Vo = %.6g%+.6gj V\n', partes(Vo));
 end
 
 function x = partes(z)

@@ -5,7 +5,7 @@ function problema_10_1()
   Yb = 1i*w*1 + 1/(1i*w*1) + 1/1;             % 1 F, 1 H y 1 Ω en paralelo
   Vb = (2/1) / (1/1 + Yb);                    % nodo b: (2 - Vb)/1 = Vb Yb
   I = (2 - Vb) / 1;
-  printf('I = %.6g%+.6gi A\n', partes(I));
+  printf('I = %.6g%+.6gj A\n', partes(I));
   printf('i(t) = %s A\n', senoide(I, w, 0));
 end
 

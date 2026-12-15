@@ -403,6 +403,9 @@ El término mutuo es negativo durante todo el ciclo ($i_1$ e $i_2$ tienen siempr
         --8<-- "docs/apuntes/src/cap13/ejemplo_13_3.m"
         ```
 
+!!! warning "Errata del libro"
+    Ejemplo 13.3, p. 567, dice $i_2 = 3.254\cos(4t - 160.6^\circ)$ A; debe decir $+160.6^\circ$, porque es el ángulo del fasor $\mathbf{I}_2 = 3.254\angle 160.6^\circ$ A que el libro obtiene antes y el que usa para calcular $i_2(1) = 3.254\cos(229.2^\circ + 160.6^\circ) = 2.824$ A.
+
 *Libro: sección 13.3, ecuaciones (13.23)–(13.39), figuras 13.14–13.18, ejemplo 13.3, pp. 564–567.*
 
 ## 13.4 Transformadores lineales

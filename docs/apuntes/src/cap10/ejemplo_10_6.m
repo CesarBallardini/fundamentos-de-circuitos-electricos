@@ -13,8 +13,8 @@ function ejemplo_10_6()
   VA = -2i * par(1i*w3*2, 1 + Z1);            % 2 sen 5t A = 2∠-90° A
   V3 = VA / (1 + Z1) * 1;
   printf('v1 = %.6g V\n', v1);
-  printf('V2 = %.6g%+.6gi V\n', partes(V2));
-  printf('V3 = %.6g%+.6gi V\n', partes(V3));
+  printf('V2 = %.6g%+.6gj V\n', partes(V2));
+  printf('V3 = %.6g%+.6gj V\n', partes(V3));
   printf('vo(t) = %s V\n', senoide([V2, V3], [w2, w3], v1));
 end
 

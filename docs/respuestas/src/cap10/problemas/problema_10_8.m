@@ -10,7 +10,7 @@ function problema_10_8()
        -1/40 + 0.1,               1/40 + 1/ZL];  % nodo B (sale 0.1 VA)
   x = A \ [Is; 0];
   Io = (x(1) - x(2)) / 40;
-  printf('Io = %.6g%+.6gi A\n', partes(Io));
+  printf('Io = %.6g%+.6gj A\n', partes(Io));
   printf('io(t) = %s A\n', senoide(Io, w, 0));
 end
 

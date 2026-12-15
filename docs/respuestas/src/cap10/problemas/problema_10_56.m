@@ -9,12 +9,12 @@ function problema_10_56()
   Z_izq = par(30, 60);
   Vth_b = V_izq * (-5i) / (Z_izq + 10i - 5i);
   Zth_b = par(-5i, 10i + Z_izq);
-  printf('a) Zth = %.6g%+.6gi Ω\n', partes(Zth_a));
-  printf('a) Vth = %.6g%+.6gi V\n', partes(Vth_a));
-  printf('a) IN = %.6g%+.6gi A\n', partes(Vth_a / Zth_a));
-  printf('b) Zth = %.6g%+.6gi Ω\n', partes(Zth_b));
-  printf('b) Vth = %.6g%+.6gi V\n', partes(Vth_b));
-  printf('b) IN = %.6g%+.6gi A\n', partes(Vth_b / Zth_b));
+  printf('a) Zth = %.6g%+.6gj Ω\n', partes(Zth_a));
+  printf('a) Vth = %.6g%+.6gj V\n', partes(Vth_a));
+  printf('a) IN = %.6g%+.6gj A\n', partes(Vth_a / Zth_a));
+  printf('b) Zth = %.6g%+.6gj Ω\n', partes(Zth_b));
+  printf('b) Vth = %.6g%+.6gj V\n', partes(Vth_b));
+  printf('b) IN = %.6g%+.6gj A\n', partes(Vth_b / Zth_b));
 end
 
 function x = partes(z)

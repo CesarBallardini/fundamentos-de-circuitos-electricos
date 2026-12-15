@@ -8,7 +8,7 @@ function problema_10_13()
        -1/Z,                 1/Z + 1/10];     % nodo C
   x = A \ [Vs/(-2i); 5];
   Vx = x(1);
-  printf('Vx = %.6g%+.6gi V\n', partes(Vx));
+  printf('Vx = %.6g%+.6gj V\n', partes(Vx));
 end
 
 function x = partes(z)

@@ -8,7 +8,7 @@ function problema_10_89()
   V4 = Ven - (V2 - Ven) / (R3*1i*w*C);
   Ien = (Ven - V4) / R4;
   printf('Leq = %s\n', '$\dfrac{R_1R_3R_4}{R_2}C$');
-  printf('ejemplo Zen = %.6g%+.6gi Ω\n', partes(Ven / Ien));
+  printf('ejemplo Zen = %.6g%+.6gj Ω\n', partes(Ven / Ien));
 end
 
 function x = partes(z)

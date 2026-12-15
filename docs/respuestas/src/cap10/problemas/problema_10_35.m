@@ -7,7 +7,7 @@ function problema_10_35()
        0,            -1,  1];                 % I3 - I2 = 4∠-90°
   x = A \ [0; 20; -4i];
   Io = x(3);
-  printf('Io = %.6g%+.6gi A\n', partes(Io));
+  printf('Io = %.6g%+.6gj A\n', partes(Io));
 end
 
 function x = partes(z)

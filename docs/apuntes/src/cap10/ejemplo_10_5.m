@@ -10,9 +10,9 @@ function ejemplo_10_5()
              0,       0,        1];           % lazo 3: I3 = 5 (fuente de tensión en corto)
   x = Z_lazos \ [0; 0; 5];
   Io_i = -x(2);
-  printf('Io con la fuente de tensión = %.6g%+.6gi A\n', partes(Io_v));
-  printf('Io con la fuente de corriente = %.6g%+.6gi A\n', partes(Io_i));
-  printf('Io = %.6g%+.6gi A\n', partes(Io_v + Io_i));
+  printf('Io con la fuente de tensión = %.6g%+.6gj A\n', partes(Io_v));
+  printf('Io con la fuente de corriente = %.6g%+.6gj A\n', partes(Io_i));
+  printf('Io = %.6g%+.6gj A\n', partes(Io_v + Io_i));
 end
 
 function x = partes(z)

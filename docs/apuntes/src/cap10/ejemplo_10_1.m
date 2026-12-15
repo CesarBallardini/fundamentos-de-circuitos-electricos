@@ -17,11 +17,11 @@ function ejemplo_10_1()
   S = [(Vs - V1)*conj(yR*(Vs - V1)), V1*conj(Ix), (V1 - V2)*conj(yL1*(V1 - V2)), ...
        V2*conj(yL2*V2), Vs*conj(IV), (0 - V2)*conj(2*Ix)] / 2;
   suma = sum(S);
-  printf('V1 = %.6g%+.6gi V\n', partes(V1));
-  printf('V2 = %.6g%+.6gi V\n', partes(V2));
-  printf('Ix = %.6g%+.6gi A\n', partes(Ix));
+  printf('V1 = %.6g%+.6gj V\n', partes(V1));
+  printf('V2 = %.6g%+.6gj V\n', partes(V2));
+  printf('Ix = %.6g%+.6gj A\n', partes(Ix));
   printf('ix(t) = %s A\n', senoide(Ix, w, 0));
-  printf('suma de potencias complejas absorbidas = %.6g%+.6gi VA\n', partes(suma));
+  printf('suma de potencias complejas absorbidas = %.6g%+.6gj VA\n', partes(suma));
 end
 
 function x = partes(z)

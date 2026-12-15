@@ -6,7 +6,7 @@ function problema_10_15()
        -1/(1i) - 2/(-2i),       1/(1i) + 1/4];   % nodo B (entra 2I = 2 VA/(-j2))
   x = A \ [Vs/2 - 5; 5];
   I = x(1) / (-2i);
-  printf('I = %.6g%+.6gi A\n', partes(I));
+  printf('I = %.6g%+.6gj A\n', partes(I));
 end
 
 function x = partes(z)

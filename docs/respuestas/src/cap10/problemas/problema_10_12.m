@@ -10,7 +10,7 @@ function problema_10_12()
        0,            1/ZL,        -1];        % Io = VB/(j10)
   x = A \ [Is; 0; 0];
   Io = x(3);
-  printf('Io = %.6g%+.6gi A\n', partes(Io));
+  printf('Io = %.6g%+.6gj A\n', partes(Io));
   printf('io(t) = %s A\n', senoide(Io, w, 0));
 end
 

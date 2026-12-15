@@ -9,7 +9,7 @@ function problema_10_10()
        -1/ZC + 0.1,           1/ZC + 1/4000]; % nodo B (sale 0.1 VA)
   x = A \ [Is; 0];
   Vo = x(2);
-  printf('Vo = %.6g%+.6gi V\n', partes(Vo));
+  printf('Vo = %.6g%+.6gj V\n', partes(Vo));
   printf('vo(t) = %s V\n', senoide(Vo, w, 0));
 end
 

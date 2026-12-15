@@ -7,7 +7,7 @@ function problema_10_11()
   b = [4/2; 0; 4/(-5i)];
   x = A \ b;
   Io = x(3);
-  printf('Io = %.6g%+.6gi A\n', partes(Io));
+  printf('Io = %.6g%+.6gj A\n', partes(Io));
 end
 
 function x = partes(z)

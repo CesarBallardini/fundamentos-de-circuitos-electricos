@@ -5,9 +5,9 @@ function problema_10_57()
   par = @(a, b) a * b / (a + b);           % dos impedancias en paralelo
   Zth = 2 + par(5 - 10i, 20i);
   Vth = pol(60, 120) * 20i / (5 - 10i + 20i);
-  printf('Zth = %.6g%+.6gi Ω\n', partes(Zth));
-  printf('Vth = %.6g%+.6gi V\n', partes(Vth));
-  printf('IN = %.6g%+.6gi A\n', partes(Vth / Zth));
+  printf('Zth = %.6g%+.6gj Ω\n', partes(Zth));
+  printf('Vth = %.6g%+.6gj V\n', partes(Vth));
+  printf('IN = %.6g%+.6gj A\n', partes(Vth / Zth));
 end
 
 function x = partes(z)

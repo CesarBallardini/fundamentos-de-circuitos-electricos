@@ -8,7 +8,7 @@ function problema_10_73()
   x = A \ [0; 1/R1];                          % con Vs = 1 V
   Is = (1 - x(1)) / R1;
   Zen_k = 1 / Is / 1e3;
-  printf('Zen = %.6g%+.6gi kΩ\n', partes(Zen_k));
+  printf('Zen = %.6g%+.6gj kΩ\n', partes(Zen_k));
 end
 
 function x = partes(z)
