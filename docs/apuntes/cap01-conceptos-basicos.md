@@ -195,35 +195,35 @@ Los tres primeros ejemplos del libro aplican las definiciones de esta sección c
 
 - **Ejemplo 1.1 (p. 8): la carga de 4600 electrones.** Cada electrón aporta $-1.602\times10^{-19}$ C, así que entre todos suman $4600 \times (-1.602\times10^{-19}) = -7.369\times10^{-16}\ \text{C}$, menos de un femtocoulomb.
 
-??? example "Código del ejemplo 1.1"
+    ??? example "Código del ejemplo 1.1"
 
-    === "Python"
+        === "Python"
 
-        ```python title="ejemplo_1_1.py"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_1.py"
-        ```
+            ```python title="ejemplo_1_1.py"
+            --8<-- "docs/apuntes/src/cap01/ejemplo_1_1.py"
+            ```
 
-    === "Octave"
+        === "Octave"
 
-        ```matlab title="ejemplo_1_1.m"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_1.m"
-        ```
+            ```matlab title="ejemplo_1_1.m"
+            --8<-- "docs/apuntes/src/cap01/ejemplo_1_1.m"
+            ```
 
 - **Ejemplo 1.2 (p. 8): de la carga a la corriente.** Con $q = 5t\operatorname{sen}(4\pi t)$ mC, la regla del producto da $i = 5\operatorname{sen}(4\pi t) + 20\pi t\cos(4\pi t)$ mA. En $t = 0.5$ s el seno vale 0 y el coseno 1, de modo que $i = 10\pi \approx 31.42\ \text{mA}$.
 
-??? example "Código del ejemplo 1.2"
+    ??? example "Código del ejemplo 1.2"
 
-    === "Python"
+        === "Python"
 
-        ```python title="ejemplo_1_2.py"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_2.py"
-        ```
+            ```python title="ejemplo_1_2.py"
+            --8<-- "docs/apuntes/src/cap01/ejemplo_1_2.py"
+            ```
 
-    === "Octave"
+        === "Octave"
 
-        ```matlab title="ejemplo_1_2.m"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_2.m"
-        ```
+            ```matlab title="ejemplo_1_2.m"
+            --8<-- "docs/apuntes/src/cap01/ejemplo_1_2.m"
+            ```
 
 - **Ejemplo 1.3 (p. 9): de la corriente a la carga.** Con $i = 3t^2 - t$ A, la carga que entra entre 1 s y 2 s es $\left[t^3 - t^2/2\right]_1^2 = 6 - 0.5 = 5.5\ \text{C}$.
 

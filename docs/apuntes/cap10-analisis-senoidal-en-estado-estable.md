@@ -1221,25 +1221,25 @@ El techo de alrededor de 1 MHz lo pone el propio amplificador operacional: no re
 - Ejemplo 10.16 (p. 440), el oscilador de la figura 10.42 con $R_1 = R_2 = R$ y $C_1 = C_2 = C$: para $f_o = 100$ kHz, $RC = 1/(2\pi \cdot 10^5) = 1.592\,\mu\text{s}$; con $R = 10$ kΩ, $C = 159.2$ pF (el libro redondea a 159 pF), y para la ganancia, $R_f = 20$ kΩ y $R_g = 10$ kΩ.
   En ngspice, la red de Wien con esos valores da a 100 kHz $\mathbf{V}_2/\mathbf{V}_o = 0.33333$ con parte imaginaria menor que $10^{-10}$.
 
-??? example "Código del ejemplo 10.16"
+    ??? example "Código del ejemplo 10.16"
 
-    === "SPICE (Interactivo)"
+        === "SPICE (Interactivo)"
 
-        ```spice
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_16.cir"
-        ```
+            ```spice
+            --8<-- "docs/apuntes/src/cap10/ejemplo_10_16.cir"
+            ```
 
-    === "Python"
+        === "Python"
 
-        ```python title="ejemplo_10_16.py"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_16.py"
-        ```
+            ```python title="ejemplo_10_16.py"
+            --8<-- "docs/apuntes/src/cap10/ejemplo_10_16.py"
+            ```
 
-    === "Octave"
+        === "Octave"
 
-        ```matlab title="ejemplo_10_16.m"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_16.m"
-        ```
+            ```matlab title="ejemplo_10_16.m"
+            --8<-- "docs/apuntes/src/cap10/ejemplo_10_16.m"
+            ```
 
 - Problema de práctica 10.16: con $R = 2.5$ kΩ y $C = 1$ nF, $f_o = 1/(2\pi \cdot 2.5 \times 10^{-6}) = 63.66$ kHz.
 

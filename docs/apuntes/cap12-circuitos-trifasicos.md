@@ -974,47 +974,47 @@ El monofásico usa un 33 % más de conductor; dicho al revés, el trifásico usa
 ### Ejemplos del libro, resueltos en una línea
 
 - Ejemplo 12.6 (p. 522), con el circuito del ejemplo 12.2: la fuente entrega $\mathbf{S}_s = 3\mathbf{V}_{an}\mathbf{I}_a^* = 3(110)(6.809\angle 21.80^\circ) = 2086.2 + j834.5\,\text{VA}$ (el libro la escribe con signo menos, como potencia absorbida por la fuente); la carga absorbe $3|\mathbf{I}_a|^2(10 + j8) = 1390.8 + j1112.6\,\text{VA}$ y la línea $3|\mathbf{I}_a|^2(5 - j2) = 695.4 - j278.2\,\text{VA}$, que suman lo entregado.
-  El libro, que redondea la corriente a 6.81 A, da 2087, 1391.7 y 695.6 W; la línea, capacitiva, entrega potencia reactiva en vez de absorberla.
-  En ngspice, que mide la corriente de la fuente entrando por su borne positivo, $3(110)\,\mathbf{I}^*$ con esa corriente da $-2086.2 - j834.5\,\text{VA}$, el valor del libro.
-  El circuito es el de la figura 12.13:
+    El libro, que redondea la corriente a 6.81 A, da 2087, 1391.7 y 695.6 W; la línea, capacitiva, entrega potencia reactiva en vez de absorberla.
+    En ngspice, que mide la corriente de la fuente entrando por su borne positivo, $3(110)\,\mathbf{I}^*$ con esa corriente da $-2086.2 - j834.5\,\text{VA}$, el valor del libro.
+    El circuito es el de la figura 12.13:
 
-  ![Figura 12.13, el circuito del ejemplo 12.6: fuente en estrella con 110∠0° V en la fase a, 110∠−120° V en la b y 110∠−240° V en la c; cada terminal pasa por una impedancia de línea de 5 − j2 Ω hasta A, B y C, y cada uno de éstos llega por una impedancia de carga de 10 + j8 Ω a un nodo común; no hay conductor de neutro.](img/cap12/fig-12-13.png)
+    ![Figura 12.13, el circuito del ejemplo 12.6: fuente en estrella con 110∠0° V en la fase a, 110∠−120° V en la b y 110∠−240° V en la c; cada terminal pasa por una impedancia de línea de 5 − j2 Ω hasta A, B y C, y cada uno de éstos llega por una impedancia de carga de 10 + j8 Ω a un nodo común; no hay conductor de neutro.](img/cap12/fig-12-13.png)
 
-??? example "Código del ejemplo 12.6"
+    ??? example "Código del ejemplo 12.6"
 
-    === "SPICE (Interactivo)"
+        === "SPICE (Interactivo)"
 
-        ```spice
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_6.cir"
-        ```
+            ```spice
+            --8<-- "docs/apuntes/src/cap12/ejemplo_12_6.cir"
+            ```
 
-    === "Python"
+        === "Python"
 
-        ```python title="ejemplo_12_6.py"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_6.py"
-        ```
+            ```python title="ejemplo_12_6.py"
+            --8<-- "docs/apuntes/src/cap12/ejemplo_12_6.py"
+            ```
 
-    === "Octave"
+        === "Octave"
 
-        ```matlab title="ejemplo_12_6.m"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_6.m"
-        ```
+            ```matlab title="ejemplo_12_6.m"
+            --8<-- "docs/apuntes/src/cap12/ejemplo_12_6.m"
+            ```
 
 - Ejemplo 12.7 (p. 523): un motor que toma 5.6 kW con 220 V y 18.2 A de línea tiene $S = \sqrt3(220)(18.2) = 6935.1\,\text{VA}$ y $\text{fp} = 5600/6935.1 = 0.8075$.
 
-??? example "Código del ejemplo 12.7"
+    ??? example "Código del ejemplo 12.7"
 
-    === "Python"
+        === "Python"
 
-        ```python title="ejemplo_12_7.py"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_7.py"
-        ```
+            ```python title="ejemplo_12_7.py"
+            --8<-- "docs/apuntes/src/cap12/ejemplo_12_7.py"
+            ```
 
-    === "Octave"
+        === "Octave"
 
-        ```matlab title="ejemplo_12_7.m"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_7.m"
-        ```
+            ```matlab title="ejemplo_12_7.m"
+            --8<-- "docs/apuntes/src/cap12/ejemplo_12_7.m"
+            ```
 
 - Ejemplo 12.8 (pp. 523–525): dos cargas en una línea de 240 kV, 60 Hz (30 kW con fp 0.6 y 45 kvar con fp 0.8, ambos atrasados) suman $\mathbf{S} = 90 + j85\,\text{kVA} = 123.8\angle 43.36^\circ\,\text{kVA}$, con fp 0.727; la corriente de línea es apenas $123.8\,\text{k}/(\sqrt3 \cdot 240\,\text{k}) = 297.8\,\text{mA}$ (cargas muy pequeñas para esa tensión), $\mathbf{I}_a = 297.8\angle{-43.36^\circ}$ mA con $\mathbf{V}_{an}$ de referencia; para llevar el fp a 0.9 hacen falta $Q_C = 90(\tan 43.36^\circ - \tan 25.84^\circ) = 41.41\,\text{kvar}$, 13.80 kvar por capacitor, y como en la delta cada capacitor está a 240 kV, $C = 13\,800/(2\pi \cdot 60 \cdot 240\,000^2) = 635.7\,\text{pF}$ (635.5 pF en el libro, por redondear $Q_C$).
 
@@ -1627,43 +1627,43 @@ Con corriente por el neutro, en cambio, dos wattímetros no alcanzan (el ejemplo
 
 - Ejemplo 12.13 (pp. 537–538): tres wattímetros con el punto común en el neutro de la carga del ejemplo 12.9 leen $\operatorname{Re}(\mathbf{V}_{AN}\mathbf{I}_a^*) = 666.7$ W, $\operatorname{Re}(\mathbf{V}_{BN}\mathbf{I}_b^*) = 100(8.944)\cos 26.57^\circ = 800$ W y $\operatorname{Re}(\mathbf{V}_{CN}\mathbf{I}_c^*) = 100(10)\cos 53.13^\circ = 600$ W; la suma, 2066.7 W, es la potencia de los tres resistores, $6.667^2(15) + 8.944^2(10) + 10^2(6)$.
 
-  ![Figura 12.36 del ejemplo 12.13: la carga del ejemplo 12.9 (15 Ω de A a N; 10 Ω en serie con j5 Ω de N a B; 6 Ω en serie con −j8 Ω de N a C) alimentada por cuatro terminales con Ia, In, Ib e Ic; el wattímetro W1 está en la línea a, W2 en la b y W3 en la c, y las bobinas de tensión de los tres van al conductor de neutro, de modo que miden VAN, VBN y VCN.](img/cap12/fig-12-36.png)
+    ![Figura 12.36 del ejemplo 12.13: la carga del ejemplo 12.9 (15 Ω de A a N; 10 Ω en serie con j5 Ω de N a B; 6 Ω en serie con −j8 Ω de N a C) alimentada por cuatro terminales con Ia, In, Ib e Ic; el wattímetro W1 está en la línea a, W2 en la b y W3 en la c, y las bobinas de tensión de los tres van al conductor de neutro, de modo que miden VAN, VBN y VCN.](img/cap12/fig-12-36.png)
 
-??? example "Código del ejemplo 12.13"
+    ??? example "Código del ejemplo 12.13"
 
-    === "SPICE (Interactivo)"
+        === "SPICE (Interactivo)"
 
-        ```spice
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_13.cir"
-        ```
+            ```spice
+            --8<-- "docs/apuntes/src/cap12/ejemplo_12_13.cir"
+            ```
 
-    === "Python"
+        === "Python"
 
-        ```python title="ejemplo_12_13.py"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_13.py"
-        ```
+            ```python title="ejemplo_12_13.py"
+            --8<-- "docs/apuntes/src/cap12/ejemplo_12_13.py"
+            ```
 
-    === "Octave"
+        === "Octave"
 
-        ```matlab title="ejemplo_12_13.m"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_13.m"
-        ```
+            ```matlab title="ejemplo_12_13.m"
+            --8<-- "docs/apuntes/src/cap12/ejemplo_12_13.m"
+            ```
 
 - Ejemplo 12.14 (pp. 538–539): con lecturas de 1560 W y 2100 W en una delta con 220 V de línea, $P_T = 3660$ W (1220 W por fase), $Q_T = \sqrt3(540) = 935.3$ var (311.8 var por fase), $\theta = \tan^{-1}(935.3/3660) = 14.34^\circ$, fp 0.969 atrasado, $I_p = 1220/(220 \cdot 0.969) = 5.724$ A y $\mathbf{Z}_p = 38.44\angle 14.34^\circ\,\Omega$.
 
-??? example "Código del ejemplo 12.14"
+    ??? example "Código del ejemplo 12.14"
 
-    === "Python"
+        === "Python"
 
-        ```python title="ejemplo_12_14.py"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_14.py"
-        ```
+            ```python title="ejemplo_12_14.py"
+            --8<-- "docs/apuntes/src/cap12/ejemplo_12_14.py"
+            ```
 
-    === "Octave"
+        === "Octave"
 
-        ```matlab title="ejemplo_12_14.m"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_14.m"
-        ```
+            ```matlab title="ejemplo_12_14.m"
+            --8<-- "docs/apuntes/src/cap12/ejemplo_12_14.m"
+            ```
 
 - Ejemplo 12.15 (p. 540): una estrella de $8 + j6 = 10\angle 36.87^\circ\,\Omega$ con los dos wattímetros de la figura 12.35 y 208 V de línea toma $I_L = 120.09/10 = 12.01$ A; $P_1 = 208(12.01)\cos 66.87^\circ = 981.2$ W y $P_2 = 208(12.01)\cos 6.87^\circ = 2479.9$ W, que dan $P_T = 3461.1$ W y $Q_T = 2595.8$ var, iguales a $3I_L^2(8 + j6)$; el libro redondea $I_L$ a 12 A y obtiene 980.48 W, 2478.1 W y 3.459 kW.
 

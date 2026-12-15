@@ -331,9 +331,6 @@ $$
 = \begin{bmatrix} -1 \\ 4 \\ 2 \end{bmatrix}
 $$
 
-!!! warning "Errata del libro"
-    ejemplo A.4, p. A-8, dice $\lvert\mathbf{A}\rvert = -1(2) + 2(5-5) = -12$; debe decir $-1(2) + 2(-5) = -12$, porque $c_{22} = -5$; la expresión impresa vale $-2$.
-
 *Verificación por eliminación.*
 Se trabaja sobre la matriz ampliada $[\mathbf{A} \mid \mathbf{B}]$.
 Sumando el renglón 1 al 2 y restando 4 veces el renglón 1 al 3 desaparece $x_1$ de los renglones 2 y 3; sumando después el nuevo renglón 2 al 3 desaparece $x_2$ del renglón 3:
@@ -362,6 +359,9 @@ El producto de los elementos de la diagonal final, $1 \cdot 3 \cdot (-4) = -12$,
         ```matlab title="ejemplo_A_4.m"
         --8<-- "docs/apuntes/src/apA/ejemplo_A_4.m"
         ```
+
+!!! warning "Errata del libro"
+    ejemplo A.4, p. A-8, dice $\lvert\mathbf{A}\rvert = -1(2) + 2(5-5) = -12$; debe decir $-1(2) + 2(-5) = -12$, porque $c_{22} = -5$; la expresión impresa vale $-2$.
 
 *Libro: sección A.2, ecuaciones (A.13)–(A.27), ejemplos A.3–A.4, problemas de práctica A.3–A.4, pp. A-4–A-8.*
 

@@ -117,6 +117,10 @@ docstring.
 
   Sin `.cir`, la caja tiene sólo las pestañas Python y Octave. La pestaña SPICE no lleva `title`: el simulador del
   navegador reemplaza el bloque.
+  Si el ejemplo es una viñeta de una lista («Ejemplos del libro, resueltos en una línea»), la caja va dentro de la
+  viñeta, con cuatro espacios más (las pestañas con ocho, los bloques con doce), para no partir la lista. Lo que la
+  viñeta tenga después de una línea en blanco (otro párrafo, la figura) también lleva cuatro espacios: con dos,
+  Markdown cierra la lista ahí y la caja indentada se vuelve un bloque de código.
   En el sitio, el contenido de la caja se carga recién al abrirla: `tools/cajas_diferidas_hook.py` lo saca a
   `cajas/<ejemplo-N-M>.html` junto a la página y `docs/assets/js/cajas-diferidas.js` lo trae. Para eso la caja es
   `??? example` (plegada) y su título empieza con «Código del»; otra caja queda entera en la página.
