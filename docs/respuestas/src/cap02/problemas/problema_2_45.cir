@@ -1,0 +1,25 @@
+Problema 2.45 - R_ab de dos redes (figura 2.109)
+* Fuentes de prueba de 1 A: v(a) y v(t) en volts son las resistencias en ohms; b es la referencia.
+* a)
+I1 0 a DC 1
+R10 a n 10
+R40 a n 40
+R20 a n 20
+R30 a n 30
+R5 n p 5
+R50 p 0 50
+* b) x e y son los nodos A y B; c y d, los dos extremos del conductor derecho (fuente de 0 V)
+I2 0 t DC 1
+R5b t x 5
+R15 y 0 15
+R25 x y 25
+R20b x m 20
+R30b x c 30
+R12 c m 12
+R60 m d 60
+Vw c d 0
+R10b y d 10
+* respuesta: a) Rab = v(a)
+* respuesta: b) Rab = v(t)
+.op
+.end

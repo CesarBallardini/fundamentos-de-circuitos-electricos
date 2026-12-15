@@ -1,0 +1,12 @@
+Problema 2.56 - tension de un nodo con una delta (figura 2.120)
+V1 s 0 DC 100
+R16 s a 16
+R35 a 0 35
+R15 a b 15
+R30 a c 30
+R12 b 0 12
+R10 b c 10
+R20 c 0 20
+* respuesta: V = v(a)
+.op
+.end

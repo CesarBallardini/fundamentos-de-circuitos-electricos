@@ -1,0 +1,14 @@
+Ejemplo 2.9 - resistencia equivalente con una fuente de prueba de 1 A (figura 2.34)
+* t: terminal superior; 0: terminal inferior; x, c, z, y: nodos internos.
+I1 0 t DC 1
+R1 t x 4
+R2 x c 1
+R3 c y 5
+R4 x z 2
+R5 z y 6
+R6 z y 3
+R7 y 0 8
+* Con 1 A inyectado, v(t) en volts es R_eq en ohms.
+* respuesta: R_eq = v(t)
+.op
+.end

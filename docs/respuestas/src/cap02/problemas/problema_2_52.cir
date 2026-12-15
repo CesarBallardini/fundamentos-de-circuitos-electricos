@@ -1,0 +1,17 @@
+Problema 2.52 - una red de resistores de 1 ohm (figura 2.116)
+* Fuente de prueba de 1 A en t1; t2 es la referencia: v(t1) en volts es Req en ohms.
+I1 0 t1 DC 1
+R1 t1 a 1
+R2 a c 1
+R3 a d 1
+R4 c d 1
+R5 c e 1
+R6 d e 1
+R7 d f 1
+R8 e f 1
+R9 e g 1
+R10 f g 1
+R11 0 f 1
+* respuesta: Req = v(t1)
+.op
+.end

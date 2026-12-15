@@ -1,0 +1,13 @@
+Problema 2.31 - corrientes de un paralelo de tres resistores (figura 2.95)
+V1 s 0 DC 40
+R3 s a 3
+R4 a 0 4
+R1 a 0 1
+R2 a 0 2
+* respuesta: i1 = -i(v1)
+* respuesta: i2 = v(a)/4
+* respuesta: i3 = v(a)/1+v(a)/2
+* respuesta: i4 = v(a)/1
+* respuesta: i5 = v(a)/2
+.op
+.end

@@ -1,0 +1,12 @@
+Ejemplo 2.11 - conductancia equivalente (figura 2.40), con las resistencias 1/G
+* b es la referencia. ngspice acepta expresiones entre llaves: {1/6} es la resistencia de 6 S.
+I1 0 a DC 1
+R6S a 0 {1/6}
+R5S a m {1/5}
+R8S m 0 {1/8}
+R12S m 0 {1/12}
+* Con 1 A inyectado, v(a) en volts es R_eq en ohms, y 1/v(a) es G_eq en siemens.
+* respuesta: G_eq = 1/v(a)
+* respuesta: R_eq = v(a)
+.op
+.end

@@ -1,0 +1,12 @@
+Problema 2.32 - divisor de corriente con cuatro resistores (figura 2.96)
+I20 0 m DC 20
+R10 m 0 10
+R40 m 0 40
+R20 m 0 20
+R30 m 0 30
+* respuesta: i1 = v(m)/30
+* respuesta: i2 = v(m)/20
+* respuesta: i3 = v(m)/40
+* respuesta: i4 = v(m)/10
+.op
+.end

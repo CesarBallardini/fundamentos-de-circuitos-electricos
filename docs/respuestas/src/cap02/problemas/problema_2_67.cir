@@ -1,0 +1,22 @@
+Problema 2.67 - el error de carga de un voltimetro (figura 2.127)
+* Tres copias: sin medidor (nodo b), con el de 6 kohm (nodo d) y con el de 36 kohm (nodo f).
+I1 0 a DC 2m
+R5a a 0 5k
+R1a a b 1k
+R4a b 0 4k
+I2 0 c DC 2m
+R5b c 0 5k
+R1b c d 1k
+R4b d 0 4k
+RM6 d 0 6k
+I3 0 e DC 2m
+R5c e 0 5k
+R1c e f 1k
+R4c f 0 4k
+RM36 f 0 36k
+* respuesta: a) Vo = v(b)
+* respuesta: b) Vo' = v(d)
+* respuesta: c) error 6 kΩ = 100*abs(v(b)-v(d))/v(b)
+* respuesta: d) error 36 kΩ = 100*abs(v(b)-v(f))/v(b)
+.op
+.end

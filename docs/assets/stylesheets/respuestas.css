@@ -1,0 +1,17 @@
+/* Bloques de las páginas de respuestas (tools/generar_respuestas.py): un <div class="problema"> por problema.
+   Una línea separa cada problema del anterior; las miniaturas de las figuras flotan a la derecha
+   (align=right) y quedan dentro de su bloque; la caja de código va siempre debajo de ellas. */
+
+.md-typeset .problema {
+  display: flow-root;
+  border-top: 0.05rem solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .problema > p:first-child,
+.md-typeset .problema > p:first-child img[align="right"] {
+  margin-top: 0.6em;
+}
+
+.md-typeset .problema > details {
+  clear: both;
+}

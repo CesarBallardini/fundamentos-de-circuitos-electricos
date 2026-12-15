@@ -1,0 +1,11 @@
+Problema 2.4 - fuente de 3 V y un interruptor que elige 100 ohm o 150 ohm (figura 2.68)
+* Las dos posiciones, como dos circuitos independientes: nodo a (posicion 1) y nodo b (posicion 2).
+Va a 0 DC 3
+R100 a 0 100
+Vb b 0 DC 3
+R150 b 0 150
+* i(va) entra a la fuente por su +: la corriente que baja por el resistor es -i(va).
+* respuesta: a) i = -i(va)
+* respuesta: b) i = -i(vb)
+.op
+.end

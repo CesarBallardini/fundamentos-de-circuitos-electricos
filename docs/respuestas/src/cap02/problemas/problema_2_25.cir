@@ -1,0 +1,12 @@
+Problema 2.25 - una fuente controlada entre dos redes (figura 2.89)
+I5 0 a DC 5m
+R10k a 0 10k
+* Fuente de corriente controlada por tension: 0.01 A/V por Vo = v(a), inyectada en c.
+G1 0 c a 0 0.01
+R5k c 0 5k
+R20k c 0 20k
+* respuesta: i 20 kΩ = v(c)/20k
+* respuesta: v 20 kΩ = v(c)
+* respuesta: p 20 kΩ = v(c)*v(c)/20k
+.op
+.end

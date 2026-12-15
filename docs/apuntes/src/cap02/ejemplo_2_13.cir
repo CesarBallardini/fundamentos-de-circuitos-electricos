@@ -1,0 +1,17 @@
+Ejemplo 2.13 - divisor de corriente y balance de potencia (figura 2.44a)
+* Vi1 y Vi2 (0 V) miden i1 (por 9k) e i2 (por la rama de 6k y 12k).
+I1 0 t DC 30m
+R9 t n1 9k
+Vi1 n1 0 DC 0
+Vi2 t t2 DC 0
+R6 t2 m 6k
+R12 m 0 12k
+* respuesta: vo = v(t)
+* respuesta: i1 = i(vi1)
+* respuesta: i2 = i(vi2)
+* respuesta: p fuente = v(t)*30m
+* respuesta: p9k = v(t)*i(vi1)
+* respuesta: p6k = (v(t)-v(m))*i(vi2)
+* respuesta: p12k = v(m)*i(vi2)
+.op
+.end

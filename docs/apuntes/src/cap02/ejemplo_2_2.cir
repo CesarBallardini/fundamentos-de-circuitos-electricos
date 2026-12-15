@@ -1,0 +1,9 @@
+Ejemplo 2.2 - ley de Ohm: fuente de 30 V y resistor de 5 kohm (figura 2.8)
+V1 a 0 DC 30
+R1 a 0 5k
+* Respuestas: i(v1) es la corriente que entra a la fuente por su +, asi que la que entrega es -i(v1).
+* respuesta: i = -i(v1)
+* respuesta: G = -i(v1)/v(a)
+* respuesta: p = v(a)*(-i(v1))
+.op
+.end

@@ -1,0 +1,14 @@
+Problema 2.19 - potencias de tres fuentes en una malla (figura 2.83)
+V12 tl 0 DC 12
+V10 tl tr DC 10
+R3 tr br 3
+* La fuente de -8 V: el + a la izquierda (la referencia) y el - en br.
+Vm8 0 br DC -8
+* Potencia suministrada: -(valor de la fuente)*i(fuente), porque i(fuente) entra por su +.
+* respuesta: I = (v(tr)-v(br))/3
+* respuesta: p 3 Ω = (v(tr)-v(br))*(v(tr)-v(br))/3
+* respuesta: p sum. 12 V = -12*i(v12)
+* respuesta: p sum. 10 V = -10*i(v10)
+* respuesta: p sum. −8 V = 8*i(vm8)
+.op
+.end

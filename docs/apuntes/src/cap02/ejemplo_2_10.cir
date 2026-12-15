@@ -1,0 +1,16 @@
+Ejemplo 2.10 - R_ab con dos resistores que se cruzan sin conectarse (figura 2.37)
+* b es la referencia; e es el punto entre los resistores de 1 ohm y 5 ohm.
+I1 0 a DC 1
+R1 a c 10
+R2 c d 1
+R3 d e 1
+R4 e 0 5
+R5 c 0 3
+R6 d 0 4
+* Los dos resistores cruzados: 6 ohm de c a b y 12 ohm de d a b.
+R7 c 0 6
+R8 d 0 12
+* Con 1 A inyectado, v(a) en volts es R_ab en ohms.
+* respuesta: R_ab = v(a)
+.op
+.end

@@ -1,0 +1,7 @@
+Problema 2.27 - divisor de tension (figura 2.91)
+V1 a 0 DC 16
+R4 a b 4
+R6 b 0 6
+* respuesta: Vo = v(a)-v(b)
+.op
+.end

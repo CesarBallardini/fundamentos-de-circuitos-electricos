@@ -1,0 +1,21 @@
+Problema 2.54 - resistencias de entrada de dos pares de terminales (figura 2.118)
+* a) b es la referencia y c, d quedan abiertos; fuente de prueba de 1 A en a.
+I1 0 a DC 1
+R50 a n 50
+R100 n 0 100
+R150 n m 150
+R60 m c 60
+R100b m d 100
+R150b 0 d 150
+* b) la misma red, ahora con d como referencia y a, b abiertos; fuente de prueba en c.
+I2 0 cc DC 1
+R50x aa nn 50
+R100x nn bb 100
+R150x nn mm 150
+R60x mm cc 60
+R100y mm 0 100
+R150y bb 0 150
+* respuesta: a) Rab = v(a)
+* respuesta: b) Rcd = v(cc)
+.op
+.end

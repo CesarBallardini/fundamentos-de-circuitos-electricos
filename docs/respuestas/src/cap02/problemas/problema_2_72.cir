@@ -1,0 +1,11 @@
+Problema 2.72 - un puente simetrico (figura 2.132)
+V1 s 0 DC 10
+R1 s vo 1
+Ra vo p 1
+Rb vo q 1
+R2 p q 2
+Rc p 0 1
+Rd q 0 1
+* respuesta: Vo = v(vo)
+.op
+.end

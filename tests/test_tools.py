@@ -98,11 +98,13 @@ def test_formatear_respuestas():
     assert respuesta({'theta [°]': 20.0}) == 'theta = 20°'
 
 
-def test_pagina_de_respuestas():
+def test_pagina_de_respuestas(tmp_path, monkeypatch):
     import types
 
+    import generar_respuestas
     from generar_respuestas import pagina
 
+    monkeypatch.setattr(generar_respuestas, 'ROOT', tmp_path)  # sin archivos sueltos ni figuras
     modulo = types.SimpleNamespace(
         TITULO='Leyes básicas',
         SECCIONES={'2.2': range(1, 2), '2.3 y 2.4': range(2, 3), 'Mayor extensión': range(3, 4)},
@@ -112,15 +114,19 @@ def test_pagina_de_respuestas():
     )
     texto = pagina(modulo, 'cap02')
     assert texto.startswith('# Respuestas del capítulo 2: Leyes básicas')
-    # Cada fila lleva un ancla con el número del problema, para enlazarla: #p2-1.
-    assert '| <span id="p2-1"></span>2.1 | R = 10 Ω | Ley de Ohm |' in texto
-    assert '| <span id="p2-2"></span>2.2 | P = 2 W | P = VI *Nota: una de varias* |' in texto
+    # Un bloque por problema, con el ancla del número en el div, para enlazarlo: #p2-1.
+    bloque = '<div class="problema" id="p2-1" markdown>\n\n**2.1** — R = 10 Ω\n\nLey de Ohm\n\n</div>\n'
+    assert bloque in texto
+    assert '**2.2** — P = 2 W\n\nP = VI *Nota: una de varias*\n' in texto
     assert '## Sección 2.2' in texto
     assert '## Secciones 2.3 y 2.4' in texto
     assert '## Mayor extensión' in texto
-    assert '| <span id="p2-3"></span>2.3 | R_1 = 1000 Ω | Diseño |' in texto
+    assert '<div class="problema" id="p2-3" markdown>\n\n**2.3** — R_1 = 1000 Ω\n' in texto
     assert 'Las magnitudes van en unidades del SI.' in texto
     assert 'fasores' not in texto
+    # Sin archivos sueltos no hay caja de código ni la frase que la presenta.
+    assert '???' not in texto and 'Código del problema' not in texto
+    assert '|' not in texto  # ni una tabla
     modulo.problema_2_1 = lambda: {'R [Ω]': 10.0, 'metodo': '$\frac{V}{I}$'}
     with pytest.raises(ValueError, match='carácter de control'):
         pagina(modulo, 'cap02')
@@ -145,13 +151,41 @@ def test_pagina_de_respuestas_con_figuras():
     # Sin figuras (o con un mapa vacío) la página no cambia.
     assert pagina(modulo, 'cap02', {}) == sin_figuras
     texto = pagina(modulo, 'cap02', {'2.1': ['2.68', '2.70']})
-    atributos = 'width="160" style="max-width: none" loading="lazy"'
+    atributos = 'align=right width="160" loading="lazy"'
     miniatura = '[![Figura {0} del libro](img/cap02/fig-{1}.png){{ ' + atributos + ' }}](img/cap02/fig-{1}.png)'
-    numero = f'<span id="p2-1"></span>2.1<br>{miniatura.format("2.68", "2-68")}<br>{miniatura.format("2.70", "2-70")}'
-    fila = f'| {numero} | R = 10 Ω | Ley de Ohm |'
-    assert fila in texto.splitlines()
-    assert '| <span id="p2-2"></span>2.2 | i = 2 A | LCK |' in texto
-    assert texto.replace(fila, '| <span id="p2-1"></span>2.1 | R = 10 Ω | Ley de Ohm |') == sin_figuras
+    figuras = f'{miniatura.format("2.68", "2-68")} {miniatura.format("2.70", "2-70")}'
+    # Las miniaturas van primero en el bloque, para que floten a la derecha del número y la respuesta.
+    assert f'<div class="problema" id="p2-1" markdown>\n\n{figuras}\n\n**2.1** — R = 10 Ω\n' in texto
+    assert '<div class="problema" id="p2-2" markdown>\n\n**2.2** — i = 2 A\n' in texto
+    assert texto.replace(f'{figuras}\n\n', '') == sin_figuras
+
+
+def test_pagina_de_respuestas_con_caja_de_codigo(tmp_path, monkeypatch):
+    import generar_respuestas
+
+    monkeypatch.setattr(generar_respuestas, 'ROOT', tmp_path)
+    carpeta = tmp_path / 'docs' / 'respuestas' / 'src' / 'cap02' / 'problemas'
+    carpeta.mkdir(parents=True)
+    for extension in ('cir', 'py', 'm'):
+        (carpeta / f'problema_2_1.{extension}').write_text('', encoding='utf-8')
+    (carpeta / 'problema_2_2.py').write_text('', encoding='utf-8')  # sin circuito: sólo Python y Octave
+    (carpeta / 'problema_2_2.m').write_text('', encoding='utf-8')
+    texto = generar_respuestas.pagina(_modulo_de_dos_problemas(), 'cap02')
+    ruta = 'docs/respuestas/src/cap02/problemas'
+    caja = (
+        '??? example "Código del problema 2.1"\n\n'
+        '    === "SPICE (Interactivo)"\n\n'
+        f'        ```spice\n        --8<-- "{ruta}/problema_2_1.cir"\n        ```\n\n'
+        '    === "Python"\n\n'
+        f'        ```python title="problema_2_1.py"\n        --8<-- "{ruta}/problema_2_1.py"\n        ```\n\n'
+        '    === "Octave"\n\n'
+        f'        ```matlab title="problema_2_1.m"\n        --8<-- "{ruta}/problema_2_1.m"\n        ```\n\n'
+        '</div>\n'
+    )
+    assert f'Ley de Ohm\n\n{caja}' in texto
+    bloque_2_2 = texto[texto.index('id="p2-2"') :]
+    assert 'SPICE' not in bloque_2_2 and '=== "Python"' in bloque_2_2 and '=== "Octave"' in bloque_2_2
+    assert 'La caja «Código del problema»' in texto
 
 
 def test_figuras_del_capitulo(tmp_path, monkeypatch):

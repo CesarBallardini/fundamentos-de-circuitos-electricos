@@ -1,0 +1,12 @@
+Problema 2.35 - un cable entre dos divisores (figura 2.99)
+V1 t 0 DC 50
+R70 t m 70
+R20 m 0 20
+R30 t n 30
+R5 n 0 5
+* El cable, como fuente de 0 V de m a n: i(vw) es Io.
+Vw m n 0
+* respuesta: Vo = v(n)
+* respuesta: Io = i(vw)
+.op
+.end

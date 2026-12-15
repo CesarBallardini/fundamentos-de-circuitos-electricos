@@ -1,0 +1,13 @@
+Problema 2.24 - ganancia con una fuente de corriente controlada (figura 2.88)
+* Vs = 1 V, todos los resistores de 1 ohm y alfa = 1: v(c) es Vo/Vs por unidad de alfa.
+Vs a 0 DC 1
+R1 a b 1
+R2 b 0 1
+* Io sale por el + de Vs: Io = -i(vs). F hace circular alfa Io de c a la referencia.
+F1 c 0 Vs -1
+R3 c 0 1
+R4 c 0 1
+* Vo/Vs es proporcional a alfa: para -10 hace falta alfa = -10 / v(c).
+* respuesta: α (R iguales, Vo/Vs = −10) = -10/v(c)
+.op
+.end

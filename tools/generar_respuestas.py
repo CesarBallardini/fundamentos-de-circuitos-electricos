@@ -11,11 +11,16 @@ Lee docs/respuestas/src/capNN/soluciones_capNN.py, que define:
 - una función problema_N_M() por problema, que devuelve {magnitud: valor, 'metodo': …, 'nota': …}. Las magnitudes
   llevan la unidad en el nombre, entre corchetes: 'i_o [A]'.
 
-y escribe docs/respuestas/<ARCHIVO>.md con una tabla por sección.
+y escribe docs/respuestas/<ARCHIVO>.md con un bloque por problema, agrupados por sección: el número, la respuesta,
+el método y la nota, dentro de un <div class="problema" id="pN-M"> (el ancla que enlazan otras páginas).
 
 Si existe docs/respuestas/src/capNN/figuras.json ({"2.4": ["2.68"], …}, lo escribe
-tools/recortar_figuras_problemas.py), la celda del número de cada problema lleva debajo la miniatura de cada figura
-del libro que usa, enlazada a la imagen completa de docs/respuestas/img/capNN/.
+tools/recortar_figuras_problemas.py), el bloque de cada problema lleva la miniatura de cada figura del libro que usa,
+enlazada a la imagen completa de docs/respuestas/img/capNN/.
+
+Si existen los archivos sueltos del problema, docs/respuestas/src/capNN/problemas/problema_N_M.{cir,py,m}, el
+bloque termina con una caja plegada, «Código del problema N.M», con una pestaña por archivo (SPICE, Python, Octave)
+que lo incluye con un snippet.
 """
 
 import cmath
@@ -28,7 +33,9 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RESERVADAS = ('metodo', 'nota')
-MINIATURA_PX = 160  # ancho de la miniatura de una figura en la celda del problema
+MINIATURA_PX = 160  # ancho de la miniatura de una figura en el bloque del problema
+# Pestañas de la caja de código, en orden: extensión del archivo suelto, título de la pestaña, lenguaje del bloque.
+PESTANAS = (('cir', 'SPICE (Interactivo)', 'spice'), ('py', 'Python', 'python'), ('m', 'Octave', 'matlab'))
 
 
 def menos(texto):
@@ -72,9 +79,9 @@ def formatear(valor):
     return str(valor)
 
 
-def celda(texto):
-    """Texto apto para una celda de tabla Markdown."""
-    return str(texto).replace('|', r'\|').replace('\n', ' ')
+def en_linea(texto):
+    """El texto en un solo renglón: un salto de línea partiría el párrafo del bloque."""
+    return str(texto).replace('\n', ' ')
 
 
 def respuesta(resultado):
@@ -102,20 +109,64 @@ def ancla(numero):
     return 'p' + numero.replace('.', '-')
 
 
-def problema(clave, numero, figuras):
-    """Celda del número de problema: el ancla, el número y, debajo, la miniatura enlazada de cada figura que usa.
+def miniaturas(clave, numero, figuras):
+    """Las miniaturas enlazadas de las figuras del libro que usa el problema, o '' si no usa ninguna.
 
-    El ancla (id="p2-4" para el problema 2.4) permite enlazar a la fila: cap02-leyes-basicas.md#p2-4.
+    Flotan a la derecha del bloque (align=right), así el número y la respuesta quedan a la izquierda, a la vista.
     """
-    partes = [f'<span id="{ancla(numero)}"></span>{numero}']
+    partes = []
     for figura in figuras.get(numero, []):
         ruta = imagen_de_figura(clave, figura)
-        # El tema limita las imágenes a max-width: 100 %, y en una tabla eso deja la columna (y la miniatura)
-        # mucho más angosta que el ancho pedido; sin ese límite la columna respeta el ancho de la miniatura.
         # La miniatura es la imagen completa achicada: loading="lazy" la baja recién cuando se acerca a la vista.
-        atributos = f'width="{MINIATURA_PX}" style="max-width: none" loading="lazy"'
+        atributos = f'align=right width="{MINIATURA_PX}" loading="lazy"'
         partes.append(f'[![Figura {figura} del libro]({ruta}){{ {atributos} }}]({ruta})')
-    return '<br>'.join(partes)
+    return ' '.join(partes)
+
+
+def archivos_del_problema(clave, numero):
+    """Los archivos sueltos del problema que existen: [(pestaña, lenguaje, ruta desde la raíz)], en orden."""
+    carpeta = ROOT / 'docs' / 'respuestas' / 'src' / clave / 'problemas'
+    base = 'problema_' + numero.replace('.', '_')
+    return [
+        (pestana, lenguaje, f'docs/respuestas/src/{clave}/problemas/{base}.{extension}')
+        for extension, pestana, lenguaje in PESTANAS
+        if (carpeta / f'{base}.{extension}').exists()
+    ]
+
+
+def caja_de_codigo(titulo, archivos):
+    """Caja plegada `??? example` con una pestaña por archivo; cada pestaña incluye el suyo con un snippet.
+
+    archivos: [(pestaña, lenguaje, ruta desde la raíz del repositorio)]. Los apuntes usan la misma forma, escrita a
+    mano, para los ejemplos del libro. El bloque spice no lleva título: spice-embed.js lo reemplaza por el simulador.
+    """
+    lineas = [f'??? example "{titulo}"', '']
+    for pestana, lenguaje, ruta in archivos:
+        encabezado = '```spice' if lenguaje == 'spice' else f'```{lenguaje} title="{ruta.rsplit("/", 1)[1]}"'
+        lineas += [f'    === "{pestana}"', '', f'        {encabezado}', f'        --8<-- "{ruta}"', '        ```', '']
+    return lineas
+
+
+def bloque(clave, numero, resultado, figuras):
+    """Las líneas del bloque de un problema: miniaturas, número y respuesta, método y nota, y la caja de código.
+
+    El bloque es un <div class="problema" id="p2-4" markdown>: el id permite enlazarlo
+    (cap02-leyes-basicas.md#p2-4) sin un encabezado por problema, que llenaría la tabla de contenidos.
+    """
+    lineas = [f'<div class="problema" id="{ancla(numero)}" markdown>', '']
+    imagenes = miniaturas(clave, numero, figuras)
+    if imagenes:
+        lineas += [imagenes, '']
+    lineas += [f'**{numero}** — {en_linea(respuesta(resultado))}', '']
+    metodo = resultado.get('metodo', '')
+    if resultado.get('nota'):
+        metodo = f'{metodo} *Nota: {resultado["nota"]}*'
+    if metodo:
+        lineas += [en_linea(metodo), '']
+    archivos = archivos_del_problema(clave, numero)
+    if archivos:
+        lineas += caja_de_codigo(f'Código del problema {numero}', archivos)
+    return [*lineas, '</div>', '']
 
 
 def figuras_del_capitulo(clave):
@@ -147,7 +198,7 @@ def pagina(modulo, clave, figuras=None):
         'No provienen del apéndice de respuestas del libro.',
     ]
     cuerpo = []
-    hay_fasores = False
+    hay_fasores = hay_codigo = False
     for seccion, numeros in modulo.SECCIONES.items():
         if not seccion[0].isdigit():
             titulo = seccion
@@ -155,20 +206,21 @@ def pagina(modulo, clave, figuras=None):
             titulo = f'Secciones {seccion}'
         else:
             titulo = f'Sección {seccion}'
-        cuerpo += [f'## {titulo}', '', '| Problema | Respuesta | Método |', '|---|---|---|']
+        cuerpo += [f'## {titulo}', '']
         for n in numeros:
-            nombre = f'problema_{numero}_{n}'
-            resultado = getattr(modulo, nombre)()
+            resultado = getattr(modulo, f'problema_{numero}_{n}')()
             hay_fasores = hay_fasores or any(es_fasor(v) for v in resultado.values())
-            metodo = resultado.get('metodo', '')
-            if resultado.get('nota'):
-                metodo = f'{metodo} *Nota: {resultado["nota"]}*'
-            numero_de_problema = problema(clave, f'{numero}.{n}', figuras)
-            cuerpo.append(f'| {numero_de_problema} | {celda(respuesta(resultado))} | {celda(metodo)} |')
-        cuerpo.append('')
+            hay_codigo = hay_codigo or bool(archivos_del_problema(clave, f'{numero}.{n}'))
+            cuerpo += bloque(clave, f'{numero}.{n}', resultado, figuras)
     unidades = 'Las magnitudes van en unidades del SI'
     lineas.append(f'{unidades} y los fasores en forma polar (módulo∠ángulo).' if hay_fasores else f'{unidades}.')
-    texto = '\n'.join([*lineas, '', *cuerpo])
+    if hay_codigo:
+        lineas += [
+            'La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python',
+            'y Octave: tres programas sueltos, que se pueden copiar y correr por separado, y que las pruebas comparan',
+            'con estas respuestas.',
+        ]
+    texto = '\n'.join([*lineas, '', *cuerpo]).rstrip('\n') + '\n'
     # Un '\f' o '\b' escrito sin r'' en el módulo se vuelve un carácter de control y rompe KaTeX en silencio.
     control = re.search(r'[\x00-\x08\x0b-\x1f]', texto)
     if control:

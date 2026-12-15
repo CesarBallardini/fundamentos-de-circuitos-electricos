@@ -1,0 +1,13 @@
+Problema 2.38 - resistencia vista por la fuente (figura 2.102)
+V1 s 0 DC 40
+R5 s a 5
+R15 a 0 15
+R60 a 0 60
+R6 a c 6
+R12 a c 12
+R20 c 0 20
+R80 c 0 80
+* respuesta: Req = 40/(-i(v1))
+* respuesta: io = -i(v1)
+.op
+.end

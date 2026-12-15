@@ -1,0 +1,17 @@
+Problema 2.43 - R_ab de dos redes (figura 2.107)
+* Fuentes de prueba de 1 A: v(a) y v(c) en volts son las resistencias en ohms; b es la referencia.
+I1 0 a DC 1
+R5 a n 5
+R20 a n 20
+R10 n 0 10
+R40 n 0 40
+I2 0 c DC 1
+R80 c 0 80
+R10b c m 10
+R60 m 0 60
+R20b m 0 20
+R30 m 0 30
+* respuesta: a) Rab = v(a)
+* respuesta: b) Rab = v(c)
+.op
+.end

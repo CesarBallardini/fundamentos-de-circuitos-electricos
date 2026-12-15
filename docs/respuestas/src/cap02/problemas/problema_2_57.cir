@@ -1,0 +1,17 @@
+Problema 2.57 - una escalera con lazos cruzados (figura 2.121)
+V1 s 0 DC 20
+R4 s a 4
+R1 a b 2
+R2 a c 6
+R3 b d 1
+R5 c d 12
+R6 c e 8
+R7 d f 2
+R8 e f 4
+R9 e 0 10
+R10 f h 3
+R11 0 h 5
+* respuesta: Req = 20/(-i(v1))
+* respuesta: I = -i(v1)
+.op
+.end

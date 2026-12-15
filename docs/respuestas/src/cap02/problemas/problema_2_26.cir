@@ -1,0 +1,11 @@
+Problema 2.26 - cuatro resistores en paralelo (figura 2.90)
+* La tension comun, 32 V, sale de los 2 A que circulan por el resistor de 16 ohm.
+V1 t 0 DC 32
+R2 t 0 2
+R4 t 0 4
+R8 t 0 8
+R16 t 0 16
+* respuesta: ix = -i(v1)
+* respuesta: p total = v(t)*(-i(v1))
+.op
+.end

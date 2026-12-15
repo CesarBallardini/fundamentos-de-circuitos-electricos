@@ -1,0 +1,32 @@
+Problema 2.82 - resistencias entre pares de terminales de un arreglo (figura 2.141)
+* Tres copias del arreglo (sufijos a, b, c): en cada una se inyecta 1 A en el terminal 1 y el otro
+* terminal elegido (2, 3 o 4) va a la referencia por una fuente de 0 V; los demas quedan abiertos.
+Ra0 t4a aa 20
+Ra1 t3a ba 20
+Ra2 aa ba 10
+Ra3 ba t2a 40
+Ra4 aa t2a 10
+Ra5 t1a aa 80
+Rb0 t4b ab 20
+Rb1 t3b bb 20
+Rb2 ab bb 10
+Rb3 bb t2b 40
+Rb4 ab t2b 10
+Rb5 t1b ab 80
+Rc0 t4c ac 20
+Rc1 t3c bc 20
+Rc2 ac bc 10
+Rc3 bc t2c 40
+Rc4 ac t2c 10
+Rc5 t1c ac 80
+I1 0 t1a DC 1
+Vw1 t2a 0 0
+I2 0 t1b DC 1
+Vw2 t3b 0 0
+I3 0 t1c DC 1
+Vw3 t4c 0 0
+* respuesta: a) R12 = v(t1a)
+* respuesta: b) R13 = v(t1b)
+* respuesta: c) R14 = v(t1c)
+.op
+.end

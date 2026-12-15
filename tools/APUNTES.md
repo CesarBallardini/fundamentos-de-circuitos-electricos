@@ -42,7 +42,7 @@ Las mismas reglas de originalidad de `tools/DIAPOSITIVAS.md`, sin excepciones:
 5. `## Resumen`: lo esencial en una lista o una tabla de fórmulas.
 6. `## Para practicar`: los números de los problemas del libro recomendados por sección y, si existe, el enlace a la
    página de ejercicios resueltos (`../exercises/sadiku-capNN.md`).
-   Los números de la columna «Para empezar» de su tabla enlazan con la fila de cada problema en la página de
+   Los números de la columna «Para empezar» de su tabla enlazan con el bloque de cada problema en la página de
    respuestas (`[4.10](../respuestas/cap04-teoremas-de-circuitos.md#p4-10)`); los escribe `tools/practicar.py capNN`
    (ver el ítem 6 de `tools/DIAPOSITIVAS.md`), que deja como están los números ya enlazados.
 
@@ -77,10 +77,57 @@ Cada sección termina con una línea de referencia en cursiva: *Libro: sección 
 - **No se quita ninguna figura:** un esquema nuevo se agrega junto a la figura que ya estaba (en el mazo, en otra
   diapositiva si no entran juntos); nunca la reemplaza.
 
+## Código de los ejemplos del libro
+
+Cada ejemplo del libro tiene sus programas sueltos en `docs/apuntes/src/capNN/`: `ejemplo_N_M.py` y
+`ejemplo_N_M.m` siempre, y `ejemplo_N_M.cir` si tiene un circuito cuya simulación da al menos una de las magnitudes
+del ejemplo. Siguen la misma forma que los de los problemas (sección «Código de cada problema» de
+`tools/RESPUESTAS.md`: `resolver()` y `main()` que imprime «nombre = valor unidad», función de Octave sin
+argumentos, líneas `* respuesta:` en la netlist), con dos diferencias: el docstring cita la página del libro y
+termina con «Respuesta del libro: …», y las claves las elige el ejemplo, porque no hay una función de soluciones.
+
+- En los apuntes, debajo del texto del ejemplo (y de su figura) y antes de sus admoniciones de errata, va la caja
+  plegada:
+
+  ````markdown
+  ??? example "Código del ejemplo 2.5"
+
+      === "SPICE (Interactivo)"
+
+          ```spice
+          --8<-- "docs/apuntes/src/cap02/ejemplo_2_5.cir"
+          ```
+
+      === "Python"
+
+          ```python title="ejemplo_2_5.py"
+          --8<-- "docs/apuntes/src/cap02/ejemplo_2_5.py"
+          ```
+
+      === "Octave"
+
+          ```matlab title="ejemplo_2_5.m"
+          --8<-- "docs/apuntes/src/cap02/ejemplo_2_5.m"
+          ```
+  ````
+
+  Sin `.cir`, la caja tiene sólo las pestañas Python y Octave. La pestaña SPICE no lleva `title`: el simulador del
+  navegador reemplaza el bloque.
+- `docs/apuntes/src/capNN/test_ejemplos_capNN.py` compara las tres versiones con el resultado del libro (dict
+  `LIBRO`: valores y tolerancia relativa según el redondeo impreso; si el libro tiene una errata, el valor corregido
+  y un comentario), y comprueba que cada ejemplo tenga su `.py`, su `.m` y su caja en los apuntes, y que cada
+  snippet apunte a un archivo que existe. Usa los fixtures `cajas`, `spice` y `octave_tests` que
+  `docs/apuntes/src/conftest.py` toma de los ejercicios resueltos.
+- Si la página de ejercicios resueltos (`docs/exercises/sadiku-capNN.md`) ya tenía archivos de un ejemplo, se
+  **mueven** a `docs/apuntes/src/capNN/` (no se duplican), sus pruebas pasan a `test_ejemplos_capNN.py` y los
+  snippets de la página de ejercicios se apuntan a la nueva ruta. Los problemas de práctica quedan en
+  `docs/exercises/src/capNN/`.
+
 ## Verificación
 
 ```sh
 tools/check_markdown.sh docs/apuntes/capNN-<tema>.md   # fórmulas KaTeX e imágenes: debe dar OK
+uv run --frozen pytest -q docs/apuntes/src/capNN docs/exercises/src/capNN
 ```
 
 - Releer la página buscando frases que se parezcan al libro y reescribirlas.

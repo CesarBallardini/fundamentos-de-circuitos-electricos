@@ -1,0 +1,13 @@
+Problema 2.47 - un rombo con un conductor (figura 2.111)
+* Fuente de prueba de 1 A: v(a) en volts es Rab en ohms; b es la referencia. El conductor c-f es una fuente de 0 V.
+I1 0 a DC 1
+R10 a d 10
+R5 c d 5
+R6 c e 6
+R20 d f 20
+R3 e f 3
+Vw c f 0
+R8 e 0 8
+* respuesta: Rab = v(a)
+.op
+.end

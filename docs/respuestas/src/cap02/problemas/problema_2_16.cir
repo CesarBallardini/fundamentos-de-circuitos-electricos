@@ -1,0 +1,8 @@
+Problema 2.16 - una malla con fuentes de 9 V y 3 V (figura 2.80)
+V9 a 0 DC 9
+R6 a o 6
+R2 o b 2
+V3 b 0 DC 3
+* respuesta: Vo = v(o)
+.op
+.end

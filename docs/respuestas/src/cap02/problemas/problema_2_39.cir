@@ -1,0 +1,19 @@
+Problema 2.39 - dos redes con conductores que unen nodos (figura 2.103)
+* Fuentes de prueba de 1 A: v(t) y v(u) en volts son las resistencias en ohms.
+* a) terminales t y referencia
+I1 0 t DC 1
+R2a t m 2k
+R1a m t 1k
+R2b m 0 2k
+R1b t 0 1k
+* b) terminales u y referencia; el conductor une n con la referencia (fuente de 0 V)
+I2 0 u DC 1
+R4 u n 4k
+Vw n 0 0
+R6 u c 6k
+R12a n c 12k
+R12b c 0 12k
+* respuesta: a) Req = v(t)
+* respuesta: b) Req = v(u)
+.op
+.end

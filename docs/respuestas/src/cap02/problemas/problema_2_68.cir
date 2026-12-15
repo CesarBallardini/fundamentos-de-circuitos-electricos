@@ -1,0 +1,16 @@
+Problema 2.68 - el error de un amperimetro (figura 2.128)
+* Dos copias: sin el amperimetro y con su resistencia de 1 ohm en serie.
+V1 a 0 DC 4
+R16a a b 16
+R40a b 0 40
+R60a b 0 60
+V2 c 0 DC 4
+R16b c m 16
+RA m d 1
+R40b d 0 40
+R60b d 0 60
+* respuesta: a) I = -i(v1)
+* respuesta: b) I' = -i(v2)
+* respuesta: c) error = 100*abs(i(v1)-i(v2))/abs(i(v1))
+.op
+.end

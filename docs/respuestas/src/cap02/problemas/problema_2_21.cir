@@ -1,0 +1,10 @@
+Problema 2.21 - fuente de tension controlada por tension en una malla (figura 2.85)
+V15 a 0 DC 15
+R1 a b 1
+* Fuente controlada 2 Vx, + en b; Vx es la tension del resistor de 5 ohm, + en c.
+E2 b c c d 2
+R5 c d 5
+R2 d 0 2
+* respuesta: Vx = v(c)-v(d)
+.op
+.end
