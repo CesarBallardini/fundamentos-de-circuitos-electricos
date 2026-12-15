@@ -58,7 +58,7 @@ consola no está disponible. Python corre con Pyodide desde jsDelivr y no necesi
 make install       # entorno y hooks de git
 make docs-serve    # sitio con recarga en vivo en http://127.0.0.1:8000/
 make test          # pruebas de las herramientas, los ejercicios y las respuestas
-make pr-check      # antes de un commit: pre-commit, test, docs, slides y slides-check
+make pr-check      # antes de un commit: pre-commit, pruebas, y el sitio y los mazos que cambian (TODO=1: todo)
 make slides-serve  # diapositivas con recarga en vivo en http://127.0.0.1:4200/
 make slides-check  # verifica las diapositivas en teléfono, tableta y portátil
 make slides-pptx   # un .pptx por capítulo en slides/_pptx

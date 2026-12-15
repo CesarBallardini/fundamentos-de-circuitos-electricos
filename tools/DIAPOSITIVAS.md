@@ -222,8 +222,10 @@ tools/check_markdown.sh slides/capNN-<tema>.qmd
 - El render no muestra advertencias, `check_slides.mjs` da `ok` en los tres tamaños y `check_markdown.sh` da `OK`.
   En cada push a `main` (un merge), el job `diapositivas` del workflow `build` corre `make slides-check` sobre todos
   los mazos; un mazo que falla no se publica. En un pull request ese job se salta: antes de cada commit,
-  `make pr-check` corre todo lo que CI ya no corre en el PR. Si una verificación falla porque no se descargó algo
-  externo (KaTeX del CDN), `check_slides.mjs` la repite hasta tres veces antes de darla por fallida.
+  `make pr-check` genera todos los mazos y revisa los que cambiaron (todos, si cambió algo común como
+  `_quarto.yml` o `estilo.scss`; `TODO=1` los revisa siempre todos). `make slides-check MAZOS="capNN-<tema>.html"`
+  revisa sólo esos. Si una verificación falla porque no se descargó algo externo (KaTeX del CDN),
+  `check_slides.mjs` la repite hasta tres veces antes de darla por fallida.
 - Mirar las capturas: ninguna diapositiva se desborda en el portátil o la tableta, las figuras se leen y en el
   teléfono nada queda cortado.
 - `check_slides.mjs` también verifica la extensión de las notas (20–60 palabras en títulos de sección, 60–200 en
