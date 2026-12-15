@@ -1,9 +1,12 @@
 name: build
 
-# Construcción estricta del sitio en cada PR y push a main: un enlace roto o una página fuera del nav fallan aquí.
+# Construcción estricta del sitio en cada push a main: un enlace roto o una página fuera del nav fallan aquí.
 # Las diapositivas se generan con la misma imagen de Quarto que `make slides` y van al sitio en diapositivas/.
 # El job diapositivas las revisa en un navegador en tres tamaños (make slides-check); un mazo que falla no se publica.
-# En un push a main, además, el sitio construido se publica en GitHub Pages.
+# Si los dos pasan, el sitio construido se publica en GitHub Pages.
+# En un PR los jobs se saltan (antes del merge, la construcción estricta es `make docs`): el workflow sigue
+# corriendo para que los checks requeridos build y diapositivas den «Skipped», que GitHub cuenta como aprobado;
+# sin el disparador pull_request quedarían pendientes para siempre.
 
 on:
   push:
@@ -12,13 +15,14 @@ on:
 
 permissions: {}
 
-# Un PR cancela su corrida anterior; una publicación en curso no se cancela a medias.
+# Una publicación en curso no se cancela a medias.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: false
 
 jobs:
   build:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     # Medido: generar los 21 mazos lleva unos 2 min con la imagen ya hecha; construirla agrega la descarga del
     # navegador sin interfaz. 20 min deja margen para ambas cosas y para el sitio.
@@ -66,12 +70,12 @@ jobs:
           retention-days: 1
 
       - name: Subir el sitio para Pages
-        if: github.event_name == 'push'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: ./site
 
   diapositivas:
+    if: github.event_name == 'push'
     needs: build
     runs-on: ubuntu-latest
     # Medido: los 21 mazos en tres tamaños llevan unos 7.5 min en local, con la imagen de Playwright ya hecha.
