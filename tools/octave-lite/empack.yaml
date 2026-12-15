@@ -1,0 +1,54 @@
+# Configuración de empack para el núcleo de Octave: la de empack por omisión (los bloques packages y default) más
+# los descartes del paquete octave.
+packages:
+  setuptools:
+    exclude_patterns:
+      - pattern: '**/_distutils_hack/**'
+      - pattern: '**/distutils-precedence.pth'
+      - pattern: '**/setuptools/**'
+      - pattern: '**/pkg_resources/_vendor/**'
+  zlib:
+    exclude_patterns:
+      - pattern: '**/so'
+  widgetsnbextension:
+    exclude_patterns:
+      - pattern: '**'
+  numpy:
+    exclude_patterns:
+    - pattern: '**/*.pyx'
+    - pattern: '**/*.pyc'
+    - pattern: '**/*.typed'
+    - pattern: '**/*.egg-info'
+  # Lo que el navegador nunca carga del paquete de Octave: bibliotecas estáticas, cabeceras, documentación, la
+  # segunda copia de liboctave y liboctinterp, y los ejecutables. Baja el paquete de 63 a 30 MB.
+  octave:
+    exclude_patterns:
+      - pattern: '**/*.a'
+      - pattern: 'include/**'
+      - pattern: 'share/octave/*/doc/**'
+      - pattern: 'lib/octave/*/liboctave.so'
+      - pattern: 'lib/octave/*/liboctinterp.so'
+      - pattern: 'bin/**'
+      - pattern: '**/bin/**'
+default:
+  exclude_patterns:
+    - pattern: 'bin/**'
+    - pattern: '**/bin/**'
+    - pattern: 'tests/**'
+    - pattern: '**/tests/**'
+    - pattern: '**/*.ini'
+    - pattern: '**/*.exe'
+    - pattern: '**/*.c'
+    - pattern: '**/*.pxd'
+    - pattern: '**/*.pyx'
+    - pattern: '**/*.pyc'
+    - pattern: '**/*.typed'
+    - pattern: '**/*.egg-info'
+    - pattern: '**/site-packages/pip/_vendor/**'
+    - pattern: '**/idlelib/**'
+    - pattern: '**/ensurepip/**'
+    - pattern: 'Scripts/*'
+    # Excluding jupyter front-end and server extensions
+    - pattern: 'share/jupyter/nbextensions/**'
+    - pattern: 'share/jupyter/labextensions/**'
+    - pattern: 'etc/jupyter/nbconfig/**'

@@ -117,6 +117,19 @@ las respuestas: los archivos sueltos la repiten de otra forma y las pruebas comp
   circuito van como copias independientes en la misma netlist (sufijos de nodo distintos). Una resistencia de
   entrada se mide con una fuente de prueba de 1 A (la tensión en volts es la resistencia en ohms); un conductor que
   importa, con una fuente de 0 V. Valores derivados con llaves: `{20/(20/9)**2}`.
+- **En el navegador**: cada bloque de Python y de Octave tiene «Ejecutar» y «Editar» (`docs/assets/js/run-embed.js`).
+  Python corre con Pyodide 314.0.6 (NumPy y SciPy de Pyodide, apenas más viejos que los locales); Octave, en una
+  consola de JupyterLite con Octave 10.3 (`tools/octave-lite/`), que escribe el `.m` en su carpeta temporal y llama
+  a la función. Por eso cada archivo se basta solo (no lee ni escribe otros archivos) y no usa nada posterior a
+  Octave 10. La salida en el navegador tiene que ser idéntica a la local: un residuo de redondeo que cambia de signo
+  o de valor entre plataformas (una suma de potencias que da 1e-13) se redondea antes de imprimirlo
+  (`round(sum(P), 9) + 0.0` en Python, `round(sum(P)*1e9)/1e9 + 0` en Octave).
+  La consola de Octave apaga los avisos de matriz singular: en esa compilación `rcond` de toda matriz compleja da
+  ~1e-27 y cada sistema con fasores avisaba, aunque la solución es la de la máquina; una matriz singular de verdad
+  la atrapan las pruebas, que corren Octave en la máquina.
+  Se verifica con `make ejecutar-check PAGINAS="respuestas/capNN-<tema>/ apuntes/capNN-<tema>/"`
+  (`tools/check_ejecutar.mjs`: corre cada bloque con su botón y compara con la corrida local; Octave tarda unos 4 s
+  por bloque).
 - **Qué problemas llevan `.cir`**: los que tienen un circuito con valores y cuya simulación da al menos una de las
   magnitudes pedidas. No llevan: los de diseño cuya respuesta es sólo un componente (R, Vs), los de conteo de
   topología, la LCK o la LTK sobre elementos genéricos, las transformaciones (estrella-delta), y los de potencia o

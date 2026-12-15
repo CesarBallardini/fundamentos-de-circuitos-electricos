@@ -14,7 +14,7 @@ QUARTO := $(if $(filter 1,$(DOCKER)),,$(shell command -v quarto 2>/dev/null))
 NODE := $(if $(filter 1,$(DOCKER)),,$(if $(wildcard tools/node_modules/playwright),$(shell command -v node 2>/dev/null)))
 PPTX_LOOP := for f in cap*.qmd ap*.qmd; do [ -e "$$f" ] || continue; quarto render "$$f" --to pptx --output-dir _pptx || exit 1; done
 
-.PHONY: help install lint format test docs docs-serve precommit book-unicode book-extract book-check \
+.PHONY: help install lint format test docs docs-serve octave-lite ejecutar-check precommit book-unicode book-extract book-check \
         ngspice-image wasm clean quarto-image playwright-image slides slides-serve slides-pptx slides-check
 
 help: ## Muestra la lista de objetivos
@@ -36,13 +36,22 @@ test: ngspice-image ## Corre las pruebas: herramientas y ejercicios (Python, Oct
 	uv run --frozen pytest
 	@find docs tools tests -name __pycache__ -prune -exec rm -rf {} +
 
-docs: ## Construye el sitio (--strict: toda advertencia es un error)
+docs: octave-lite ## Construye el sitio (--strict: toda advertencia es un error)
 	@find docs -name __pycache__ -prune -exec rm -rf {} +
 	uv run --frozen mkdocs build --strict
 
-docs-serve: ## Sirve el sitio con recarga en vivo en http://127.0.0.1:8000/
+docs-serve: octave-lite ## Sirve el sitio con recarga en vivo en http://127.0.0.1:8000/
 	@find docs -name __pycache__ -prune -exec rm -rf {} +
 	uv run --frozen mkdocs serve
+
+octave-lite: ## Construye Octave en el navegador (JupyterLite) en .cache/octave-lite/dist si su configuración cambió
+	uv run --frozen python -I -X utf8 tools/construir_octave_lite.py
+
+# Ejemplo: make ejecutar-check PAGINAS="respuestas/cap02-leyes-basicas/ apuntes/cap02-leyes-basicas/"
+ejecutar-check: docs ## Corre en el navegador los bloques de Python y Octave de PAGINAS y compara con la corrida local
+	@test -n "$(PAGINAS)" || { echo 'Falta PAGINAS="respuestas/capNN-<tema>/ ..."'; exit 2; }
+	@test -n "$(NODE)" || { echo 'Hace falta Node con Playwright (npm ci en tools/)'; exit 2; }
+	"$(NODE)" tools/check_ejecutar.mjs site $(PAGINAS)
 
 precommit: ## Corre todos los hooks de pre-commit sobre todos los archivos
 	uv run --frozen python -m pre_commit run --all-files
