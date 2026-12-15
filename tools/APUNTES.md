@@ -117,6 +117,9 @@ docstring.
 
   Sin `.cir`, la caja tiene sólo las pestañas Python y Octave. La pestaña SPICE no lleva `title`: el simulador del
   navegador reemplaza el bloque.
+  En el sitio, el contenido de la caja se carga recién al abrirla: `tools/cajas_diferidas_hook.py` lo saca a
+  `cajas/<ejemplo-N-M>.html` junto a la página y `docs/assets/js/cajas-diferidas.js` lo trae. Para eso la caja es
+  `??? example` (plegada) y su título empieza con «Código del»; otra caja queda entera en la página.
 - `docs/apuntes/src/capNN/test_ejemplos_capNN.py` compara las tres versiones con el resultado del libro (dict
   `LIBRO`: valores y tolerancia relativa según el redondeo impreso; si el libro tiene una errata, el valor corregido
   y un comentario), y comprueba que cada ejemplo tenga su `.py`, su `.m` y su caja en los apuntes, y que cada
