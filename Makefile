@@ -12,10 +12,13 @@ DOCKER_RUN := MSYS_NO_PATHCONV=1 docker run --rm
 # las mismas de CI. DOCKER=1 obliga a usar Docker.
 QUARTO := $(if $(filter 1,$(DOCKER)),,$(shell command -v quarto 2>/dev/null))
 NODE := $(if $(filter 1,$(DOCKER)),,$(if $(wildcard tools/node_modules/playwright),$(shell command -v node 2>/dev/null)))
+# Rama contra la que pr-check busca los archivos cambiados.
+PR_BASE ?= origin/main
 PPTX_LOOP := for f in cap*.qmd ap*.qmd; do [ -e "$$f" ] || continue; quarto render "$$f" --to pptx --output-dir _pptx || exit 1; done
 
-.PHONY: help install lint format test docs docs-serve octave-lite ejecutar-check precommit book-unicode book-extract book-check \
-        ngspice-image wasm clean quarto-image playwright-image slides slides-serve slides-pptx slides-check
+.PHONY: help install lint format test docs docs-serve octave-lite ejecutar-check precommit pr-check book-unicode \
+        book-extract book-check ngspice-image wasm clean quarto-image playwright-image slides slides-serve slides-pptx \
+        slides-check
 
 help: ## Muestra la lista de objetivos
 	@grep -E '^[a-zA-Z0-9_-]+:.*## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*## "}; {printf "\033[36m%-16s\033[0m %s\n", $$1, $$2}'
@@ -55,6 +58,18 @@ ejecutar-check: docs ## Corre en el navegador los bloques de Python y Octave de 
 
 precommit: ## Corre todos los hooks de pre-commit sobre todos los archivos
 	uv run --frozen python -m pre_commit run --all-files
+
+# En un PR, CI no construye el sitio ni revisa las diapositivas (sólo en main): esto va antes de cada commit.
+# Los archivos cambiados son los de la rama desde PR_BASE, con lo que aún no está en un commit y lo nuevo; xargs los
+# reparte en tandas si la lista no entra en una línea de comandos de Windows.
+pr-check: ## Antes de un commit: pre-commit en lo que cambia la rama, test, docs, slides y slides-check
+	@{ git diff --name-only --diff-filter=d $$(git merge-base $(PR_BASE) HEAD); \
+	   git ls-files --others --exclude-standard; } | sort -u \
+	   | xargs -r -d '\n' uv run --frozen python -m pre_commit run --files
+	$(MAKE) test
+	$(MAKE) docs
+	$(MAKE) slides
+	$(MAKE) slides-check
 
 book-unicode: $(PDF_UNICODE) ## Agrega mapas /ToUnicode a las fuentes matemáticas del PDF
 

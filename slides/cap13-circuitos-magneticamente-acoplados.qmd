@@ -359,7 +359,6 @@ Ejemplo 13.3 del libro, figura 13.16, p. 566; gráfica propia.
 :::
 
 ::: {.notes}
-Fuente de 60 coseno de 4 t más 30 grados, L 1 de 5 henrys, L 2 de 4, M de 2.5, un resistor de 10 ohms en el primario y un capacitor de un dieciseisavo de faradio en el secundario.
 Como el libro, aquí el módulo del fasor es la amplitud, porque se piden valores instantáneos.
 Las ecuaciones de lazo dan las dos corrientes; en t igual a 1 segundo, i 1 vale menos 3.389 amperes e i 2 vale 2.824, y con el signo más, porque las dos referencias entran por los puntos, la energía es 20.74 joules.
 La gráfica muestra la energía completa: un término constante de 13.76 joules y otro al doble de la frecuencia, de la misma amplitud.
