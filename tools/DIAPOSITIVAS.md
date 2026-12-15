@@ -53,7 +53,7 @@ El mazo **resume y explica** el capítulo con palabras propias. No es una copia 
    La siguen las diapositivas **Para practicar: las figuras (k de n)**, que escribe `tools/practicar.py`
    (`uv run --frozen python -I -X utf8 tools/practicar.py capNN`; sin capítulo, todos los que tienen página de
    respuestas): cada problema de la columna «Para empezar» (o de la tabla de los apuntes, si el mazo no la tiene)
-   con su número y su figura, todo enlazado a su fila de las respuestas (`../respuestas/capNN-<tema>/#pN-M`); los que
+   con su número y su figura, todo enlazado a su bloque de las respuestas (`../respuestas/capNN-<tema>/#pN-M`); los que
    no tienen figura, en una línea «Sin figura»; una diapositiva en la que ninguno tiene figura se titula «Para
    practicar: sin figura (k de n)». Las figuras salen de `docs/respuestas/src/capNN/figuras.json`; si
    `slides/img/capNN/fig-N-MM.png` falta, se copia de `docs/respuestas/img/capNN/` (esas figuras tienen su otro lado

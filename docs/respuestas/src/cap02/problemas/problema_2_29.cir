@@ -1,0 +1,12 @@
+Problema 2.29 - escalera de resistores de 1 ohm (figura 2.93)
+* Fuente de prueba de 1 A: v(t) en volts es Req en ohms.
+I1 0 t DC 1
+R1 t m 1
+R2 m 0 1
+R3 m n 1
+R4 n 0 1
+R5 n p 1
+R6 p 0 1
+* respuesta: Req = v(t)
+.op
+.end

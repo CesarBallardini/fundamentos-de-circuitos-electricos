@@ -1,0 +1,10 @@
+Problema 2.30 - resistencia equivalente de una escalera (figura 2.94)
+* Fuente de prueba de 1 A: v(t) en volts es Req en ohms.
+I1 0 t DC 1
+R1 t n 6
+R2 n 0 2
+R3 n m 6
+R4 m 0 2
+* respuesta: Req = v(t)
+.op
+.end

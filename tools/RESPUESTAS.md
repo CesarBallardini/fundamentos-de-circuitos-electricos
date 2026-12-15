@@ -16,8 +16,14 @@ Recién con el capítulo resuelto se comparan sus respuestas con las del apéndi
   resolver, una simulación SPICE con el fixture `spice`, que `docs/respuestas/src/conftest.py` toma de los
   ejercicios resueltos).
 - `docs/respuestas/capNN-<tema>.md`: la página de respuestas, **generada** desde el módulo con
-  `tools/generar_respuestas.py` (no se edita a mano): una tabla por sección con el número de problema, la respuesta
-  (valores con unidades, 4 cifras significativas, fasores en forma polar) y el método en una línea.
+  `tools/generar_respuestas.py` (no se edita a mano): por sección, un bloque por problema,
+  `<div class="problema" id="pN-M" markdown>`, con la miniatura de la figura, el número y la respuesta (valores con
+  unidades, 4 cifras significativas, fasores en forma polar), el método en una línea con la nota y, si existen los
+  archivos sueltos del problema, la caja plegada «Código del problema N.M». El ancla es el `id` del bloque, no un
+  encabezado: cientos de `####` llenarían la tabla de contenidos. El estilo del bloque (separador y miniatura
+  flotante) está en `docs/assets/stylesheets/respuestas.css`.
+- `docs/respuestas/src/capNN/problemas/problema_N_M.{py,m,cir}` y `test_problemas_capNN.py`: los programas sueltos
+  de cada problema (sección «Código de cada problema»).
 - `docs/respuestas/src/capNN/figuras.json` y `docs/respuestas/img/capNN/fig-N-MM.png`: las figuras del libro que usa
   cada problema, recortadas sin el pie por `tools/recortar_figuras_problemas.py capNN` (necesita `book/`, que no se
   versiona). Si el JSON existe, el generador pone debajo del número de cada problema la miniatura de su figura,
@@ -82,6 +88,56 @@ Recién con el capítulo resuelto se comparan sus respuestas con las del apéndi
   `solve_ivp`, `quad`). Toda cadena con LaTeX va con `r''`: un `\f` o `\b` sueltos se vuelven caracteres de control,
   y el generador rechaza la página. Un corchete seguido de paréntesis, `[…](…)`, Markdown lo lee como enlace: se
   separan con `·`.
+
+## Código de cada problema
+
+Cada problema tiene sus programas sueltos en `docs/respuestas/src/capNN/problemas/`, para copiar y correr por
+separado: `problema_N_M.py` y `problema_N_M.m` siempre, y `problema_N_M.cir` si tiene circuito (regla abajo). El
+generador los muestra en la caja «Código del problema N.M» con pestañas «SPICE (Interactivo)», «Python» y «Octave»
+(snippets `--8<--`; la pestaña SPICE es el simulador del navegador). `soluciones_capNN.py` sigue siendo la fuente de
+las respuestas: los archivos sueltos la repiten de otra forma y las pruebas comparan.
+
+- **Python** (`problema_N_M.py`): docstring con el número, la sección y el tema en la primera línea (≤ 119
+  caracteres: un tema largo se acorta), el circuito descrito con palabras propias y el planteo. `resolver()`
+  devuelve un `dict` con **las mismas claves** que `problema_N_M()` de `soluciones_capNN.py` (unidad entre
+  corchetes), sin `'metodo'` ni `'nota'`. `main()` imprime una línea por clave, «nombre = valor unidad», con
+  `.6g` (texto tal cual), después de `sys.stdout.reconfigure(encoding='utf-8')` para que Ω y ° salgan bien en
+  Windows también con la salida redirigida. Sólo NumPy/SciPy y la biblioteca estándar; el archivo no importa
+  `soluciones_capNN.py` ni otro archivo del repositorio: una función auxiliar (paralelo, delta-estrella, nodal) se
+  copia en cada archivo que la usa.
+- **Octave** (`problema_N_M.m`): `function problema_N_M()`, sin argumentos ni bloques `%!test`, que calcula lo mismo
+  e imprime las mismas líneas con `printf('… = %.6g unidad\n', …)` (`%s` para texto). Las funciones auxiliares van
+  como subfunciones después del `end`. Sintaxis común a Octave y MATLAB: `size(x, 1)` y no `rows`, `x = x + 1` y no
+  `+=`, comillas simples.
+- **SPICE** (`problema_N_M.cir`): título, comentarios en ASCII que explican nodos y signos, la netlist, `.op` (o
+  `.tran` con `.meas`) y `.end`, sin bloque `.control`. Cada magnitud verificada va en una línea
+  `* respuesta: <nombre> = <expresión>`, con el nombre de la clave sin la unidad y una expresión de ngspice en
+  unidades SI (`v(a)-v(b)`, `-i(v1)`, `100*abs(v(b)-v(d))/v(b)`); en un `.tran` o un `.ac`, la expresión es el
+  nombre de una línea `.meas`, porque `let` no ve los resultados de `.meas`. Varios incisos o variantes del mismo
+  circuito van como copias independientes en la misma netlist (sufijos de nodo distintos). Una resistencia de
+  entrada se mide con una fuente de prueba de 1 A (la tensión en volts es la resistencia en ohms); un conductor que
+  importa, con una fuente de 0 V. Valores derivados con llaves: `{20/(20/9)**2}`.
+- **Qué problemas llevan `.cir`**: los que tienen un circuito con valores y cuya simulación da al menos una de las
+  magnitudes pedidas. No llevan: los de diseño cuya respuesta es sólo un componente (R, Vs), los de conteo de
+  topología, la LCK o la LTK sobre elementos genéricos, las transformaciones (estrella-delta), y los de potencia o
+  costo sin un circuito.
+- **Pruebas** (`test_problemas_capNN.py`): para cada problema, `cajas.python` compara `resolver()` con
+  `problema_N_M()` (rel 1e-9, texto exacto) y también la salida de `main()` releída (rel 1e-5); `cajas.octave` lee la
+  salida del `.m` (rel 1e-5) y `cajas.spice` evalúa las líneas `* respuesta:` (rel 1e-6, convirtiendo la clave a SI
+  por su unidad: `[mA]`, `[kΩ]`). Una prueba aparte exige `.py` y `.m` para cada número de `PROBLEMAS` y ningún
+  archivo sobrante. Los `.m` de una carpeta corren en **un solo proceso de Octave** (`lote_octave` en
+  `docs/exercises/src/conftest.py`): Octave tarda casi 1 s en arrancar, y un error nombra el archivo.
+- **Varios agentes a la vez**: el fixture `spice` escribe cada netlist en un archivo temporal propio y el lote de
+  Octave corre en una carpeta temporal propia, así que dos `pytest` de capítulos distintos pueden correr juntos.
+  Los nombres de los archivos de prueba tienen que ser únicos en todo el repositorio (pytest importa en modo
+  `prepend`): `test_problemas_capNN.py`, no `test_problemas.py`.
+- **Ruff**: E741 prohíbe una variable `I` (usar `I_malla`, `I_total`); N803 prohíbe argumentos en mayúscula (una
+  función auxiliar recibe `r1`, no `R1`); las mayúsculas locales (`R1 = …`) están permitidas en `docs/**/src`.
+  Matrices alineadas a mano entre `# fmt: off` y `# fmt: on`.
+- **Escribirlos en serie**: para muchos problemas conviene un script de trabajo (fuera del repositorio) que tome,
+  por problema, el docstring, el cuerpo de `resolver()`, las líneas de Octave, las salidas y la netlist, y escriba
+  los tres archivos con el mismo `main()` y la misma forma; después `ruff check --fix` y `ruff format` sobre
+  `problemas/`. Los valores salen siempre del planteo, nunca copiados de la salida de `soluciones_capNN.py`.
 
 ## Verificación
 

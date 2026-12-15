@@ -1,0 +1,11 @@
+Problema 2.55 - corriente de una fuente con una delta (figura 2.119)
+V1 t 0 DC 24
+R20 t l 20
+R60 t r 60
+R40 l r 40
+R10 l 0 10
+R50 r w 50
+R20b 0 w 20
+* respuesta: Io = -i(v1)
+.op
+.end

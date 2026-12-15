@@ -1,0 +1,11 @@
+Problema 2.44 - un conductor que pone resistores en paralelo (figura 2.108)
+* Fuente de prueba de 1 A: v(a) en volts es Rab en ohms; b es la referencia. El conductor a-c es una fuente de 0 V.
+I1 0 a DC 1
+Vw a c 0
+R20a a m 20
+R20b m c 20
+R10 m 0 10
+R5 c 0 5
+* respuesta: Rab = v(a)
+.op
+.end

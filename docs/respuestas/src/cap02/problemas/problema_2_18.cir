@@ -1,0 +1,12 @@
+Problema 2.18 - corriente y tension en una malla (figura 2.82)
+* b es la referencia.
+V30 p 0 DC 30
+R3 p q 3
+V10 a q DC 10
+R5 a r 5
+V8 r 0 DC 8
+* I baja por la fuente de 8 V: entra por su +, asi que I = i(v8).
+* respuesta: I = i(v8)
+* respuesta: Vab = v(a)
+.op
+.end

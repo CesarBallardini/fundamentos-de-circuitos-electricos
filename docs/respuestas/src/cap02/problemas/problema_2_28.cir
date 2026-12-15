@@ -1,0 +1,10 @@
+Problema 2.28 - serie y paralelo (figura 2.92)
+V1 a 0 DC 40
+R14 a b 14
+R15 b 0 15
+R10 b 0 10
+* respuesta: v1 = v(a)-v(b)
+* respuesta: v2 = v(b)
+* respuesta: v3 = v(b)
+.op
+.end

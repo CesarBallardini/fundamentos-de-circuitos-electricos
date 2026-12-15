@@ -1,4 +1,4 @@
-"""Fixtures de las soluciones de los problemas: las mismas de los ejercicios resueltos (spice, octave_tests)."""
+"""Fixtures de las soluciones de los problemas: las mismas de los ejercicios resueltos (spice, octave_tests, cajas)."""
 
 import importlib.util
 import pathlib
@@ -10,3 +10,4 @@ _spec.loader.exec_module(_ejercicios)
 
 spice = _ejercicios.spice
 octave_tests = _ejercicios.octave_tests
+cajas = _ejercicios.cajas

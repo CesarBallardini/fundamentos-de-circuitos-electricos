@@ -1,0 +1,20 @@
+Problema 2.75 - divisor de resistores de 1 ohm (figura 2.135)
+* Fuente de prueba de 1 A en a; b es la referencia: v(a) en volts es Rab en ohms.
+I1 0 a DC 1
+R1 a n 1
+R2 n n0p 1
+R3 n n0q 1
+R4 n0p n0q 1
+R5 n0p n0ps 1
+R6 n0p n0pi 1
+R7 n0ps n0pi 1
+R8 n0ps 0 1
+R9 n0pi 0 1
+R10 n0q n0qs 1
+R11 n0q n0qi 1
+R12 n0qs n0qi 1
+R13 n0qs 0 1
+R14 n0qi 0 1
+* respuesta: Rab = v(a)
+.op
+.end

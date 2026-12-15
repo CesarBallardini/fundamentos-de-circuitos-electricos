@@ -1,0 +1,14 @@
+Problema 2.34 - resistencia vista por una fuente y su potencia (figura 2.98)
+V1 a 0 DC 12
+R20 a b 20
+R40a b 0 40
+R8 b c 8
+R12 0 d 12
+R40b c d 40
+R10a c e 10
+R20b e f 20
+R10b f d 10
+* respuesta: Req = 12/(-i(v1))
+* respuesta: p = 12*(-i(v1))
+.op
+.end

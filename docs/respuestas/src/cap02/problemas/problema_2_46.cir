@@ -1,0 +1,14 @@
+Problema 2.46 - corriente de una fuente de 48 V (figura 2.110)
+V1 s 0 DC 48
+R4 s a 4
+R20 a b 20
+R5 a b 5
+R15a b c 15
+R15b b c 15
+R15c b c 15
+R5b c d 5
+R24 d 0 24
+R8 d 0 8
+* respuesta: I = -i(v1)
+.op
+.end

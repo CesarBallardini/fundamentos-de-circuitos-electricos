@@ -1,0 +1,22 @@
+Problema 2.51 - un puente equilibrado y una delta (figura 2.115)
+* Fuentes de prueba de 1 A: v(a) y v(t) en volts son las resistencias en ohms; b es la referencia.
+* a) m y n son M1 y M2
+I1 0 a DC 1
+R30 a 0 30
+R10a a m 10
+R20a a n 20
+R10b m n 10
+R10c m 0 10
+R20b n 0 20
+* b) x, y, z son A, M y C
+I2 0 t DC 1
+R25 t x 25
+R10d x y 10
+R30b x z 30
+R20c y z 20
+R5 y 0 5
+R15 z 0 15
+* respuesta: a) Rab = v(a)
+* respuesta: b) Rab = v(t)
+.op
+.end

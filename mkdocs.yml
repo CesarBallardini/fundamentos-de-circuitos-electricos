@@ -65,8 +65,8 @@ markdown_extensions:
       base_path:
         - .
       check_paths: true
-  - pymdownx.highlight:
-      anchor_linenums: true
+  # Sin anchor_linenums: un ancla por línea de código pesaba un tercio de la página de respuestas con sus cajas.
+  - pymdownx.highlight
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -92,6 +92,8 @@ extra_javascript:
 extra_css:
   - https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css
   - assets/stylesheets/spice-embed.css
+  # Bloques de las páginas de respuestas (un problema por bloque, miniaturas a la derecha).
+  - assets/stylesheets/respuestas.css
 
 # docs/libro/ contiene el libro convertido (capítulos capNN-*.md e img/). Sus páginas pueden quedar fuera de
 # la navegación sin que el build falle; para listarlas, agregar sus entradas debajo de index.md en nav.

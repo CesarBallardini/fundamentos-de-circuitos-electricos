@@ -1,0 +1,11 @@
+Problema 2.22 - fuente de corriente controlada por tension (figura 2.86)
+R6 tl 0 6
+R4 tl m 4
+* Las dos fuentes inyectan en m desde la referencia; G entrega 2 Vo, con Vo = v(tl) - v(m).
+I10 0 m DC 10
+G2 0 m tl m 2
+* La fuente controlada absorbe v(m) * (corriente que entra por m) = -v(m) * 2 Vo.
+* respuesta: Vo = v(tl)-v(m)
+* respuesta: p absorbida 2Vo = -v(m)*2*(v(tl)-v(m))
+.op
+.end

@@ -1,0 +1,12 @@
+Ejemplo 2.5 - LTK en un lazo: 20 V, 2 ohm y 3 ohm (figura 2.21)
+* Nodo a: + de la fuente; nodo b: entre los resistores; referencia abajo.
+V1 a 0 DC 20
+R1 a b 2
+R2 b 0 3
+* La corriente horaria i sale por el + de la fuente: i = -i(v1).
+* v1 tiene el + a la izquierda (a); v2 tiene el + abajo (referencia), asi que v2 = 0 - v(b).
+* respuesta: i = -i(v1)
+* respuesta: v1 = v(a)-v(b)
+* respuesta: v2 = -v(b)
+.op
+.end

@@ -169,16 +169,70 @@ Y como $R > 0$, $p \ge 0$ siempre: un resistor nunca entrega energía al circuit
 Una plancha que toma $2\,\text{A}$ de una línea de $120\,\text{V}$ tiene, por la ecuación (2.4), $R = 120/2 = 60\,\Omega$.
 No hay circuito que dibujar: es la ley de Ohm despejada.
 
+??? example "Código del ejemplo 2.1"
+
+    === "Python"
+
+        ```python title="ejemplo_2_1.py"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_2_1.m"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_1.m"
+        ```
+
 **Ejemplo 2.2 (p. 34).**
 Una fuente de $30\,\text{V}$ y un resistor de $5\,\text{k}\Omega$ están conectados al mismo par de nodos, así que el resistor tiene $30\,\text{V}$.
 Resulta $i = 30/5000 = 6\,\text{mA}$, $G = 1/5000 = 0.2\,\text{mS}$ y $p = 180\,\text{mW}$, que sale igual con $vi$, con $i^2R$ o con $v^2G$.
 
 ![Figura 2.8 del libro: una fuente de 30 V, con el + arriba, conectada a un resistor de 5 kΩ; la corriente i baja por el resistor, cuya tensión v tiene el + arriba.](img/cap02/fig-2-08.png)
 
+??? example "Código del ejemplo 2.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_2_2.py"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_2_2.m"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_2.m"
+        ```
+
 **Ejemplo 2.3 (p. 35).**
 Con una fuente $v = 20 \operatorname{sen} \pi t\,\text{V}$ sobre un resistor de $5\,\text{k}\Omega$, la ley de Ohm vale instante a instante: $i = 4 \operatorname{sen} \pi t\,\text{mA}$ y $p = vi = 80 \operatorname{sen}^2 \pi t\,\text{mW}$.
 La potencia nunca es negativa: oscila entre $0$ y $80\,\text{mW}$ y su promedio es $40\,\text{mW}$, porque el valor medio de $\operatorname{sen}^2$ es $1/2$.
 El libro no dibuja el circuito: es la misma conexión de la figura 2.8 con otra fuente.
+
+??? example "Código del ejemplo 2.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_2_3.py"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_2_3.m"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_3.m"
+        ```
 
 ### Ejemplo: un calentador y su cable
 
@@ -267,6 +321,20 @@ Por la ecuación (2.12) hay $l = 4 - 3 + 1 = 2$ lazos independientes.
 ![Figura 2.12 del libro: a la izquierda una fuente de 10 V con el + arriba; arriba un resistor de 5 Ω; en el medio baja un resistor de 6 Ω y a la derecha una fuente de corriente de 2 A que inyecta hacia arriba; un conductor inferior une las tres ramas.](img/cap02/fig-2-12.png)
 
 ![Figura 2.13 del libro: el mismo circuito con sus tres nodos marcados: el 1 en el terminal + de la fuente, el 2 encerrado en un óvalo que reúne los extremos superiores del resistor de 6 Ω y de la fuente de 2 A, y el 3 encerrado en un óvalo que abarca toda la línea inferior.](img/cap02/fig-2-13.png)
+
+??? example "Código del ejemplo 2.4"
+
+    === "Python"
+
+        ```python title="ejemplo_2_4.py"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_2_4.m"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_4.m"
+        ```
 
 !!! warning "Error típico"
     Decidir «serie» o «paralelo» por la posición en el dibujo.
@@ -426,12 +494,52 @@ Balance: la fuente controlada entrega $96 \cdot 8 = 768\,\text{W}$ y los demás 
 
 ![Figura 2.23 del libro. a) Lazo con la fuente de 12 V a la izquierda (+ arriba), arriba el resistor de 4 Ω con la corriente i hacia la derecha y la fuente controlada 2vo (+ a la izquierda), a la derecha la fuente de 4 V (− arriba, + abajo) y abajo el resistor de 6 Ω con vo (+ a la izquierda). b) El mismo lazo con la corriente de lazo i en sentido horario.](img/cap02/fig-2-23.png)
 
+??? example "Código del ejemplo 2.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_2_6.py"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_2_6.m"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_6.m"
+        ```
+
 **Ejemplo 2.7 (p. 42).**
 Tres ramas en paralelo entre el nodo $a$ y el inferior: una fuente de corriente controlada $0.5i_o$ y una de $3\,\text{A}$, ambas inyectando hacia $a$, y un resistor de $4\,\Omega$ por el que baja $i_o$.
 La LCK en $a$ da $3 + 0.5i_o = i_o$, de donde $i_o = 6\,\text{A}$ y $v_o = 4 i_o = 24\,\text{V}$.
 Balance: el resistor absorbe $144\,\text{W}$; cada fuente entrega $24 \cdot 3 = 72\,\text{W}$.
 
 ![Figura 2.25 del libro: entre el nodo a, arriba, y el conductor inferior, tres ramas en paralelo: a la izquierda la fuente de corriente controlada 0.5io, en el centro el resistor de 4 Ω con la corriente io hacia abajo y la tensión vo (+ arriba), y a la derecha la fuente de 3 A; las dos fuentes inyectan hacia arriba.](img/cap02/fig-2-25.png)
+
+??? example "Código del ejemplo 2.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_2_7.py"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_2_7.m"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_7.m"
+        ```
 
 ### Ejemplo 2.8 del libro: dos lazos con un nodo común
 
@@ -463,10 +571,50 @@ LCK en $a$: $3 = 2 + 1$.
 La fuente entrega $30 \cdot 3 = 90\,\text{W}$ y los resistores absorben $72 + 12 + 6 = 90\,\text{W}$.
 Esta idea, tomar tensiones de nodo como incógnitas, es el análisis nodal del capítulo 3.
 
+??? example "Código del ejemplo 2.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_2_8.py"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_2_8.m"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_8.m"
+        ```
+
 El ejemplo 2.5 del libro (p. 40) es el caso más simple de LTK: un solo lazo con una fuente de $20\,\text{V}$ y resistores de $2\,\Omega$ y $3\,\Omega$.
 Con la ley de Ohm, $v_1 = 2i$ y $v_2 = -3i$ (la corriente entra a $3\,\Omega$ por su terminal $-$); la LTK, $-20 + v_1 - v_2 = 0$, da $5i = 20$, de donde $i = 4\,\text{A}$, $v_1 = 8\,\text{V}$ y $v_2 = -12\,\text{V}$.
 
 ![Figura 2.21 del libro. a) Lazo con una fuente de 20 V con el + arriba, un resistor de 2 Ω arriba con su tensión v1 (+ a la izquierda) y un resistor de 3 Ω a la derecha con su tensión v2 (− arriba, + abajo). b) El mismo lazo con la corriente i en sentido horario.](img/cap02/fig-2-21.png)
+
+??? example "Código del ejemplo 2.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_2_5.py"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_2_5.m"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_5.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 2.5, p. 40, dice $5i = 0$ después de $-20 + 2i + 3i = 0$; debe decir $5i = 20$, porque el término de la fuente pasa al otro lado con signo positivo, y sólo así resulta $i = 4\,\text{A}$.
@@ -645,6 +793,26 @@ $$
 Inyectando $1\,\text{A}$ en el terminal superior y resolviendo las tensiones de nodo del circuito original (cálculo numérico) se obtiene una tensión de $14.4\,\text{V}$ entre terminales, es decir $14.4\,\Omega$.
 Control de razonabilidad: el resultado debe superar los $12\,\Omega$ de los dos resistores que siempre están en el camino, y lo hace.
 
+??? example "Código del ejemplo 2.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_2_9.py"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_2_9.m"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_9.m"
+        ```
+
 ### Ejemplos 2.10 a 2.13 del libro
 
 **Ejemplo 2.10 (pp. 48–49): $R_{ab}$ con un cruce.**
@@ -655,11 +823,51 @@ Una inyección de $1\,\text{A}$ resuelta por nodos da lo mismo.
 
 ![Figura 2.37 del libro: del terminal a sale un resistor de 10 Ω hasta el nodo c; de c, 1 Ω hasta el nodo d, y de d, 1 Ω y luego 5 Ω que bajan a la línea inferior b; de c baja un resistor de 3 Ω a b y de d uno de 4 Ω a b; en diagonal, 6 Ω une c con el extremo derecho de la línea b y 12 Ω une el extremo izquierdo de la línea b con d, cruzándose sin conexión. Toda la línea inferior es el nodo b.](img/cap02/fig-2-37.png)
 
+??? example "Código del ejemplo 2.10"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_10.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_2_10.py"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_2_10.m"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_10.m"
+        ```
+
 **Ejemplo 2.11 (pp. 49–50): conductancias.**
 Con los valores en siemens se aplican las reglas al revés: $8$ y $12\,\text{S}$ en paralelo suman $20\,\text{S}$; en serie con $5\,\text{S}$ dan $20 \cdot 5/25 = 4\,\text{S}$; en paralelo con $6\,\text{S}$, $G_{\text{eq}} = 10\,\text{S}$.
 Repetido con resistencias ($1/6$, $1/5$, $1/8$ y $1/12\,\Omega$) sale $R_{\text{eq}} = 0.1\,\Omega$, el mismo resultado.
 
 ![Figura 2.40 del libro, con sus tres partes una al lado de la otra. a) Entre dos terminales, un resistor de 6 S; un resistor de 5 S en serie lleva a 8 S y 12 S en paralelo. b) El circuito reducido: 6 S y, en serie con 5 S, 20 S. c) El circuito a) con los valores en ohms: 1/6, 1/5, 1/8 y 1/12 Ω.](img/cap02/fig-2-40.png)
+
+??? example "Código del ejemplo 2.11"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_11.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_2_11.py"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_2_11.m"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_11.m"
+        ```
 
 **Ejemplo 2.12 (pp. 50–51): reducir y volver.**
 Una fuente de $12\,\text{V}$ alimenta, a través de $4\,\Omega$, un paralelo de $6\,\Omega$ y $3\,\Omega$ que vale $2\,\Omega$.
@@ -668,12 +876,52 @@ Por el de $3\,\Omega$ pasan $i_o = 4/3 = 1.333\,\text{A}$ (también por divisor 
 
 ![Figura 2.42 del libro. a) Fuente de 12 V (+ arriba) con la corriente i hacia la derecha por un resistor de 4 Ω hasta el nodo a; de a bajan al nodo b un resistor de 6 Ω y uno de 3 Ω, éste con la tensión vo (+ arriba) y la corriente io. b) El mismo circuito con el paralelo reemplazado por 2 Ω.](img/cap02/fig-2-42.png)
 
+??? example "Código del ejemplo 2.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_2_12.py"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_2_12.m"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_12.m"
+        ```
+
 **Ejemplo 2.13 (pp. 51–52): divisor de corriente y balance.**
 Una fuente de $30\,\text{mA}$ alimenta un resistor de $9\,\text{k}\Omega$ en paralelo con la rama serie $6 + 12 = 18\,\text{k}\Omega$.
 El divisor de corriente da $i_1 = 20\,\text{mA}$ por el de $9\,\text{k}\Omega$ e $i_2 = 10\,\text{mA}$ por la rama serie, y $v_o = 9000 \cdot 0.02 = 180\,\text{V}$.
 La fuente entrega $180 \cdot 0.03 = 5.4\,\text{W}$ y los resistores absorben $1.2\,\text{W}$ ($12\,\text{k}\Omega$), $0.6\,\text{W}$ ($6\,\text{k}\Omega$) y $3.6\,\text{W}$ ($9\,\text{k}\Omega$), que suman lo mismo.
 
 ![Figura 2.44 del libro. a) Fuente de corriente de 30 mA que inyecta hacia arriba, en paralelo con un resistor de 9 kΩ, con la tensión vo (+ arriba), y con una rama formada por 6 kΩ arriba y 12 kΩ a la derecha. b) El mismo circuito con la rama reducida a 18 kΩ; io sale de la fuente, i1 baja por el de 9 kΩ e i2 va hacia el de 18 kΩ.](img/cap02/fig-2-44.png)
+
+??? example "Código del ejemplo 2.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_2_13.py"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_2_13.m"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_13.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 2.13, pp. 51 y 52, dice «los resistores de 6 y 12 Ω» y «el resistor de 6 Ω»; debe decir 6 y 12 kΩ, y 6 kΩ, porque así están en la figura 2.44, y sólo con kiloohms la suma da los 18 kΩ y la potencia los 0.6 W que el propio libro calcula.
@@ -783,6 +1031,20 @@ Control entre $a$ y $b$: la estrella da $5 + 7.5 = 12.5\,\Omega$ y la delta, $25
 
 ![Figura 2.50 del libro. a) Delta con Rc = 25 Ω arriba entre los terminales a y b, Rb = 10 Ω a la izquierda entre a y c, y Ra = 15 Ω a la derecha entre b y c. b) La estrella equivalente sobre el mismo triángulo punteado: R1 = 5 Ω hacia a, R2 = 7.5 Ω hacia b y R3 = 3 Ω hacia c.](img/cap02/fig-2-50.png)
 
+??? example "Código del ejemplo 2.14"
+
+    === "Python"
+
+        ```python title="ejemplo_2_14.py"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_2_14.m"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_14.m"
+        ```
+
 ### De estrella a delta
 
 $$
@@ -881,6 +1143,26 @@ El libro lo comprueba con la transformación contraria (la delta $c$-$a$-$n$ a e
 
 ![Figura 2.52 del libro: la fuente de 120 V (+ arriba) entre los terminales a y b, con la corriente i entrando por a. De a bajan 12.5 Ω hasta el nodo c, 10 Ω hasta el nodo n y, a la derecha, 30 Ω directamente hasta b; un resistor de 5 Ω une c con n; de c bajan 15 Ω y de n 20 Ω hasta b.](img/cap02/fig-2-52.png)
 
+??? example "Código del ejemplo 2.15"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_15.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_2_15.py"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_2_15.m"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_15.m"
+        ```
+
 *Libro: sección 2.7, ecuaciones (2.46)–(2.57), figuras 2.46–2.54, ejemplos 2.14–2.15, pp. 52–58.*
 
 ## 2.8 Aplicaciones
@@ -903,6 +1185,26 @@ La lámpara de $20\,\text{W}$ tiene los $9\,\text{V}$: $I_1 = 20/9 = 2.222\,\tex
 Con $R = p/I^2$: $R_1 = 4.05\,\Omega$, $R_2 = 1.944\,\Omega$ (15 W) y $R_3 = 1.296\,\Omega$ (10 W); las dos lámparas en serie se reparten los $9\,\text{V}$ en $5.4$ y $3.6\,\text{V}$.
 
 ![Figura 2.56 del libro. a) Una batería de 9 V con una lámpara de 20 W en paralelo y, en otra rama, una de 15 W en serie con una de 10 W. b) El modelo resistivo: la corriente total I sale de la batería; I1 va hacia R1, la lámpara de 20 W, con la tensión V1; I2 baja por R2 y R3 en serie, con las tensiones V2 y V3 (+ arriba en cada uno).](img/cap02/fig-2-56.png)
+
+??? example "Código del ejemplo 2.16"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_16.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_2_16.py"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_16.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_2_16.m"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_16.m"
+        ```
 
 !!! warning "Errata del libro"
     Ejemplo 2.16, p. 60, dice $R_2 = 1.945\,\Omega$ y $R_3 = 1.297\,\Omega$, calculados con $2.777\,\text{A}$; debe decir $R_2 = 1.944\,\Omega$ y $R_3 = 1.296\,\Omega$, porque la corriente es $I_2 = 25/9 = 2.778\,\text{A}$, el valor que el libro obtuvo dos líneas antes, y con esos resistores $9\,\text{V}$ dan otra vez $2.778\,\text{A}$.
@@ -993,6 +1295,20 @@ En todos los rangos $(R_n + R_m)/V_{fs} = 1/I_{fs} = 10\,\text{k}\Omega/\text{V}
 La figura dibuja tres multiplicadores con rangos de 1, 10 y 100 V; el ejemplo usa otros rangos y agrega un cuarto.
 
 ![Figura 2.60 b) del libro: voltímetro de escala múltiple. Desde la sonda +, tres multiplicadores R1, R2 y R3 en paralelo llegan a los contactos de 1 V, 10 V y 100 V de un interruptor; el interruptor elige uno y lo conecta en serie con el medidor Rm, recorrido por Im, que vuelve a la sonda −.](img/cap02/fig-2-60b.png)
+
+??? example "Código del ejemplo 2.17"
+
+    === "Python"
+
+        ```python title="ejemplo_2_17.py"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_17.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_2_17.m"
+        --8<-- "docs/apuntes/src/cap02/ejemplo_2_17.m"
+        ```
 
 **Amperímetro: resistor en derivación.**
 

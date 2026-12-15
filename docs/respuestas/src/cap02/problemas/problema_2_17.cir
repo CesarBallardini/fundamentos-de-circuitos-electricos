@@ -1,0 +1,13 @@
+Problema 2.17 - LTK por las fuentes (figura 2.81)
+* Los elementos de v1, v2 y v3 se ponen como resistores de 1 kohm: las fuentes fijan sus tensiones igual.
+V24 tl 0 DC 24
+R1 tl tr 1k
+R2 0 tr 1k
+R3 tr br 1k
+V10 tr br DC 10
+V12 br 0 DC 12
+* respuesta: v1 = v(tl)-v(tr)
+* respuesta: v2 = -v(tr)
+* respuesta: v3 = v(tr)-v(br)
+.op
+.end

@@ -1,0 +1,12 @@
+Problema 2.40 - escalera alimentada por 10 V (figura 2.104)
+V1 s 0 DC 10
+R3 s a 3
+R4 a 0 4
+R2 a b 2
+R6 b 0 6
+R1 b c 1
+R2b c 0 2
+* respuesta: Req = 10/(-i(v1))
+* respuesta: I = -i(v1)
+.op
+.end

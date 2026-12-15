@@ -1,0 +1,26 @@
+Problema 2.53 - una delta y un triangulo de resistores (figura 2.117)
+* Fuentes de prueba de 1 A: v(a) y v(t) en volts son las resistencias en ohms; b es la referencia.
+* a) x es el nodo A
+I1 0 a DC 1
+R20 a x 20
+R30 x p 30
+R60 x q 60
+R10 p q 10
+R40 p c 40
+R50 q c 50
+R80 c 0 80
+* b) t es el vertice a; l, r, m son los puntos medios y br el otro vertice de la base
+I2 0 t DC 1
+Rb1 t l 30
+Rb2 l 0 30
+Rb3 t r 30
+Rb4 r br 30
+Rb5 0 m 30
+Rb6 m br 30
+Rb7 l r 30
+Rb8 l m 30
+Rb9 r m 30
+* respuesta: a) Rab = v(a)
+* respuesta: b) Rab = v(t)
+.op
+.end

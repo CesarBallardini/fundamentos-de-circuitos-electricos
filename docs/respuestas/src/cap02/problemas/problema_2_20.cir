@@ -1,0 +1,8 @@
+Problema 2.20 - una fuente controlada por la corriente de la malla (figura 2.84)
+V36 a 0 DC 36
+R4 a b 4
+* io sale por el + de la fuente de 36 V: io = -i(v36). La fuente controlada vale 5 io = -5 i(v36).
+H5 b 0 V36 -5
+* respuesta: io = -i(v36)
+.op
+.end

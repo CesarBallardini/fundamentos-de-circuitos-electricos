@@ -1,0 +1,14 @@
+Problema 2.23 - reduccion serie-paralelo y divisores (figura 2.87)
+I6 0 a DC 6
+R2 a 0 2
+R1 a b 1
+R4 b d 4
+R3 d 0 3
+R6 d 0 6
+R12a b c 1.2
+R8 c 0 8
+R12 c 0 12
+* respuesta: vx = v(a)-v(b)
+* respuesta: p 12 Ω = v(c)*v(c)/12
+.op
+.end

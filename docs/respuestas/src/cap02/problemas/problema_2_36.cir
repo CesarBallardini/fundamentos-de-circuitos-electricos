@@ -1,0 +1,14 @@
+Problema 2.36 - reduccion y divisores de tension (figura 2.100)
+V1 s 0 DC 15
+R10 s a 10
+R25 a d 25
+R60 d 0 60
+R20a d 0 20
+R24 a b 24
+R20b b 0 20
+R50 b e 50
+R30 e 0 30
+* respuesta: i = -i(v1)
+* respuesta: Vo = v(e)
+.op
+.end

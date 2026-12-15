@@ -1,0 +1,21 @@
+Problema 2.70 - tensiones de un puente con dos referencias (figura 2.130)
+* a) referencia en el nodo inferior; t es el nodo superior.
+V1 t 0 DC 25
+R8 t a 8k
+R12 a 0 12k
+R15 t b 15k
+R10 b 0 10k
+* b) la misma red con la referencia en a; o es el nodo inferior.
+V2 t2 o DC 25
+R8b t2 0 8k
+R12b 0 o 12k
+R15b t2 b2 15k
+R10b b2 o 10k
+* respuesta: a) va = v(a)
+* respuesta: a) vb = v(b)
+* respuesta: a) vab = v(a)-v(b)
+* respuesta: b) vb = v(b2)
+* respuesta: b) vo = v(o)
+* respuesta: b) vab = -v(b2)
+.op
+.end

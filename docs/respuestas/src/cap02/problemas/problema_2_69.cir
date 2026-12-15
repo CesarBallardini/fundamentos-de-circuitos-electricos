@@ -1,0 +1,32 @@
+Problema 2.69 - un voltimetro de 100 kohm sobre tres resistores (figura 2.129)
+* Seis copias: R2 = 1k, 10k y 100k, sin medidor (nodos a1, a2, a3) y con el medidor de 100 kohm (b1, b2, b3).
+* Rs + R1 = 30 kohm en serie.
+V1 s1 0 DC 40
+R1 s1 a1 30k
+R21 a1 0 1k
+V2 s2 0 DC 40
+R2 s2 a2 30k
+R22 a2 0 10k
+V3 s3 0 DC 40
+R3 s3 a3 30k
+R23 a3 0 100k
+V4 s4 0 DC 40
+R4 s4 b1 30k
+R24 b1 0 1k
+RM1 b1 0 100k
+V5 s5 0 DC 40
+R5 s5 b2 30k
+R25 b2 0 10k
+RM2 b2 0 100k
+V6 s6 0 DC 40
+R6 s6 b3 30k
+R26 b3 0 100k
+RM3 b3 0 100k
+* respuesta: a) Vo sin medidor = v(a1)
+* respuesta: a) Vo con medidor = v(b1)
+* respuesta: b) Vo sin medidor = v(a2)
+* respuesta: b) Vo con medidor = v(b2)
+* respuesta: c) Vo sin medidor = v(a3)
+* respuesta: c) Vo con medidor = v(b3)
+.op
+.end

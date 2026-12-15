@@ -1,0 +1,12 @@
+Problema 2.15 - LTK con una fuente de tension controlada por corriente (figura 2.79)
+V12 a 0 DC 12
+R12 a n 12
+* Elemento de 2 V, recorrido por ix de n a la referencia: i(v2) es ix.
+V2 n 0 DC 2
+V8 n m DC 8
+* Fuente controlada 3 ix, con el + en m: H toma la corriente de V2.
+H3 m 0 V2 3
+* respuesta: v = v(a)-v(n)
+* respuesta: ix = i(v2)
+.op
+.end

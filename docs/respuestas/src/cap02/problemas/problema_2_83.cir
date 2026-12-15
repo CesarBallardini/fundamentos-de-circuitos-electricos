@@ -1,0 +1,13 @@
+Problema 2.83 - un divisor que alimenta dos dispositivos (figura 2.142)
+* R1 = 500 ohm y R2 = 360 ohm, del diseno; los dispositivos como resistores: 24^2/0.48 = 1200 y 9^2/0.045 = 1800 ohm.
+V1 b 0 DC 24
+RF b f 2
+RD2 f 0 1200
+R1 f m 500
+R2 m 0 360
+RD1 m 0 1800
+* respuesta: I fusible = -i(v1)
+* respuesta: V dispositivo 1 = v(m)
+* respuesta: V dispositivo 2 = v(f)
+.op
+.end

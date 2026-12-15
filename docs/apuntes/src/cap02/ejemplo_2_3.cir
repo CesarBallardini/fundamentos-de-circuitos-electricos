@@ -1,0 +1,13 @@
+Ejemplo 2.3 - fuente 20 sen(pi t) V sobre un resistor de 5 kohm
+* SIN(desplazamiento amplitud frecuencia): pi t es 2 pi (0.5 Hz) t.
+V1 a 0 SIN(0 20 0.5)
+R1 a 0 5k
+* Un periodo de 2 s. i(v1) entra a la fuente por su +: la corriente del resistor es -i(v1).
+.tran 1m 2
+.meas tran imax max par('-i(v1)')
+.meas tran pmax max par('v(a)*(-i(v1))')
+.meas tran pmed avg par('v(a)*(-i(v1))') from=0 to=2
+* respuesta: i pico = imax
+* respuesta: p máx = pmax
+* respuesta: p media = pmed
+.end
