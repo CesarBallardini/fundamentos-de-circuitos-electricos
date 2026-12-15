@@ -1,0 +1,23 @@
+Problema 9.38 - a) 10 cos(3t + 45) A sobre 4 ohm || 1/6 F; b) 50 cos 4t V sobre 4 ohm + 1/12 F y 8 ohm + 3 H
+* Las respuestas son funciones del tiempo; la simulacion da sus fasores (valor pico, referencia coseno):
+* el modulo es la amplitud y el angulo la fase, x(t) = |X| cos(wt + angulo).
+* Una copia del circuito por frecuencia, las dos simuladas a omega = 1 rad/s: cada L y C se escala por su omega
+* (L' = omega L, C' = omega C) para que su reactancia sea la de su frecuencia.
+* a) omega = 3 rad/s: 1/6 F pasa a 0.5 F (-j2 ohm). La fuente entra al nodo a; i es la corriente del resistor.
+Ia 0 a DC 0 AC 10 45
+Ra a 0 4
+Ca a 0 0.5
+* b) omega = 4 rad/s: 1/12 F pasa a 1/3 F (-j3 ohm) y 3 H a 12 H (j12 ohm).
+* i es la corriente de la rama de 4 ohm + 1/12 F; v, la tension del inductor.
+Vb b 0 DC 0 AC 50
+Rb1 b c 4
+Cb c 0 {1/3}
+Rb2 b d 8
+Lb d 0 12
+* respuesta: a) i(t) = v(a)/4
+* respuesta: a) v(t) = v(a)
+* respuesta: b) i(t) = (v(b)-v(c))/4
+* respuesta: b) v(t) = v(d)
+* omega = 1 rad/s: f = 1/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

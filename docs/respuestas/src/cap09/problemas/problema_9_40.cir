@@ -1,0 +1,27 @@
+Problema 9.40 - 4 cos wt V con 1 H en serie y luego 2 ohm || 0.05 F, para w = 1, 5 y 10 rad/s
+* Las respuestas son funciones del tiempo; la simulacion da sus fasores (valor pico, referencia coseno):
+* el modulo es la amplitud y el angulo la fase, io(t) = |Io| cos(wt + angulo).
+* Una copia del circuito por frecuencia, las tres simuladas a omega = 1 rad/s: cada L y C se escala por su omega
+* (L' = omega L, C' = omega C) para que su reactancia sea la de su frecuencia.
+* io es la corriente de la fuente, que sale por su +: io = -i(v).
+* a) omega = 1 rad/s: 1 H y 0.05 F.
+V1 a1 0 DC 0 AC 4
+L1 a1 b1 1
+R1 b1 0 2
+C1 b1 0 0.05
+* b) omega = 5 rad/s: 5 H y 0.25 F.
+V5 a5 0 DC 0 AC 4
+L5 a5 b5 5
+R5 b5 0 2
+C5 b5 0 0.25
+* c) omega = 10 rad/s: 10 H y 0.5 F.
+V10 a10 0 DC 0 AC 4
+L10 a10 b10 10
+R10 b10 0 2
+C10 b10 0 0.5
+* respuesta: a) io(t) = -i(v1)
+* respuesta: b) io(t) = -i(v5)
+* respuesta: c) io(t) = -i(v10)
+* omega = 1 rad/s: f = 1/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end
