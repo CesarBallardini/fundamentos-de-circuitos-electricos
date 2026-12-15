@@ -616,6 +616,12 @@ Ley de Ohm: en un resistor la corriente está en fase con la tensión.
 
 ??? example "Código del problema 9.28"
 
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_28.cir"
+        ```
+
     === "Python"
 
         ```python title="problema_9_28.py"
@@ -892,6 +898,12 @@ a) V = Is·(4 ∥ −j2) e i = V/4; b) cada rama ve toda la fuente: i = 50/(4 �
 
 ??? example "Código del problema 9.38"
 
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_38.cir"
+        ```
+
     === "Python"
 
         ```python title="problema_9_38.py"
@@ -945,6 +957,12 @@ Zeq = 4 + j20 + 16 ∥ j11 Ω; I = V/Zeq.
 Z(ω) = jω + 2 ∥ 1/(j0.05ω) para cada ω; io = 4/Z.
 
 ??? example "Código del problema 9.40"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_40.cir"
+        ```
 
     === "Python"
 
