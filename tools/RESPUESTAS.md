@@ -124,14 +124,18 @@ las respuestas: los archivos sueltos la repiten de otra forma y las pruebas comp
   Octave 10. La salida en el navegador tiene que ser idéntica a la local: un residuo de redondeo que cambia de signo
   o de valor entre plataformas (una suma de potencias que da 1e-13) se redondea antes de imprimirlo
   (`round(sum(P), 9) + 0.0` en Python, `round(sum(P)*1e9)/1e9 + 0` en Octave).
-  La consola de Octave apaga los avisos de matriz singular: en esa compilación `rcond` de toda matriz compleja de
-  2×2 o más da basura (~1e-27 o menor, distinta en cada llamada) y cada sistema con fasores avisaba, aunque la
-  solución es la de la máquina; una matriz singular de verdad la atrapan las pruebas, que corren Octave en la
-  máquina. Las matrices reales, las complejas de 1×1 y los productos, `A \ b`, `det` e `inv` complejos dan bien.
-  La causa: flang 20.1.7 compila mal con `-O2` y `-O3` `DZSUM1` e `IZMAX1` en el paquete `lapack` de
-  emscripten-forge, las dos ayudas de `ZLACN2`, el estimador que usan `ZGECON`, `ZTRCON` y los demás `*CON`
-  complejos cuando N > 1; compilado todo con `-O1`, o con flang 22, da como en la máquina. Arreglarlo pide
-  recompilar así `lapack` y Octave, que lo enlaza estático; no se reporta aguas arriba.
+  El Octave del navegador no es el paquete `octave` de emscripten-forge sino ese mismo paquete vuelto a compilar
+  con todo LAPACK en `-O1` (`octave-10.3.0-hc286ada_100`, un archivo de la versión `octave-wasm-10.3.0-100` de este
+  repositorio, que `tools/construir_octave_lite.py` baja con suma SHA-256 fija). En el publicado, `rcond` de toda
+  matriz compleja de 2×2 o más da basura (~1e-27 o menor, distinta en cada llamada) y cada sistema con fasores
+  avisaba «matrix singular to machine precision», aunque la solución era la de la máquina. La causa: flang 20.1.7
+  compila mal con `-O2` y `-O3` `DZSUM1` e `IZMAX1` en el paquete `lapack`, las dos ayudas de `ZLACN2`, el
+  estimador que usan `ZGECON`, `ZTRCON` y los demás `*CON` complejos cuando N > 1; con todo en `-O1` (o con
+  flang 22) da como en la máquina, y arreglar sólo `DZSUM1` no alcanza. Octave enlaza LAPACK estático, así que se
+  recompilan los dos, con la receta, las versiones de cada dependencia y el compilador del paquete publicado; no
+  se reporta aguas arriba. Con ese paquete la consola deja los avisos de matriz singular encendidos, como la
+  máquina. Al subir de versión de Octave o de xeus-octave: probar `rcond([1 1j; 1j 3])` (0.25) con el paquete
+  publicado antes de recompilar.
   Se verifica con `make ejecutar-check PAGINAS="respuestas/capNN-<tema>/ apuntes/capNN-<tema>/"`
   (`tools/check_ejecutar.mjs`: corre cada bloque con su botón y compara con la corrida local; Octave tarda unos 4 s
   por bloque).

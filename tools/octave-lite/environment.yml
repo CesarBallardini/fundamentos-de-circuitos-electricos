@@ -6,4 +6,5 @@ channels:
   - https://repo.prefix.dev/conda-forge
 dependencies:
   - xeus-octave =0.7.0
-  - octave =10.3.0
+  # Octave recompilado con LAPACK en -O1; sale del canal local que arma tools/construir_octave_lite.py.
+  - octave=10.3.0=hc286ada_100
