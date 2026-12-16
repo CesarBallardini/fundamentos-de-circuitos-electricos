@@ -18,15 +18,19 @@ Material de estudio previo al curso *Power Grid Topology Optimization*, sobre el
 ## Contenido
 
 - **Apuntes** (`docs/apuntes/`): los capítulos 1 a 19 y los apéndices A y B, con fórmulas en KaTeX y diagramas en
-  Mermaid, todos los ejemplos del libro y los esquemas de sus circuitos. Cada errata del libro que se encontró está
-  señalada.
+  Mermaid, todos los ejemplos del libro y los esquemas de sus circuitos. Cada ejemplo del libro tiene una caja
+  «Código del ejemplo» con su solución en Python y Octave, y en SPICE si tiene un circuito. Cada errata del libro que
+  se encontró está señalada.
 - **Diapositivas** (`slides/`): un mazo por capítulo en Quarto reveal.js, para teléfono, tableta y portátil, con notas
   del presentador; también se exportan a `.pptx`.
 - **Respuestas** (`docs/respuestas/`): todos los problemas de fin de capítulo, pares e impares, resueltos en Python y
-  verificados con pruebas, muchas de ellas en ngspice, cada uno con la figura del libro cuando la tiene. Dos páginas
+  verificados con pruebas, muchas de ellas en ngspice, cada uno con la figura del libro cuando la tiene y una caja
+  «Código del problema» con su solución en Python y Octave, y en ngspice si tiene un circuito. Dos páginas
   reúnen las erratas probables de los enunciados y las del apéndice G, las respuestas impresas del libro.
 - **Ejercicios** (`docs/exercises/`): ejemplos de los capítulos 1, 2, 3 y 10 en SPICE, Python y Octave.
-- **Simulador**: ngspice compilado a WebAssembly corre los bloques `spice` dentro de las páginas del sitio.
+- **En el navegador**: ngspice compilado a WebAssembly simula los bloques `spice` dentro de las páginas, y los
+  programas de Python (Pyodide) y Octave (JupyterLite) de las cajas de código tienen «Ejecutar» y «Editar». Cada caja
+  se carga al abrirla.
 - **Libro** (`docs/libro/`): los capítulos convertidos a Markdown; se publican fuera de la navegación.
 
 El PDF del libro y sus páginas escaneadas no forman parte del repositorio.
@@ -59,6 +63,7 @@ make install       # entorno y hooks de git
 make docs-serve    # sitio con recarga en vivo en http://127.0.0.1:8000/
 make test          # pruebas de las herramientas, los ejercicios y las respuestas
 make pr-check      # antes de un commit: pre-commit, pruebas, y el sitio y los mazos que cambian (TODO=1: todo)
+make ejecutar-check PAGINAS="respuestas/cap02-leyes-basicas/"  # corre en el navegador sus bloques y compara
 make slides-serve  # diapositivas con recarga en vivo en http://127.0.0.1:4200/
 make slides-check  # verifica las diapositivas en teléfono, tableta y portátil
 make slides-pptx   # un .pptx por capítulo en slides/_pptx
