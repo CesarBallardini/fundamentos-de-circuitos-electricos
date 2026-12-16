@@ -265,12 +265,19 @@ function liteAvailable() {
 // En una cadena entre comillas dobles, Octave interpreta \\, \" y \n.
 //
 // Apaga además los avisos de matriz singular: en esta compilación de Octave a
-// WebAssembly (xeus-octave 0.7.0, Octave 10.3) rcond de toda matriz compleja da
-// ~1e-27 (la diagonal [2j 0; 0 3] incluida; en la máquina, 0.667), así que cada
-// A \ b o inv() con fasores avisaba «matrix singular to machine precision»
-// aunque la solución es la misma que en la máquina. Las matrices reales no
-// tienen el problema. Una matriz singular de verdad la atrapan las pruebas, que
-// corren Octave en la máquina con los avisos encendidos.
+// WebAssembly (xeus-octave 0.7.0, Octave 10.3) rcond de toda matriz compleja de
+// 2×2 o más da un valor basura, ~1e-27 o menor y distinto en cada llamada (la
+// diagonal [2j 0; 0 3] incluida; en la máquina, 0.667), así que cada A \ b o
+// inv() con fasores avisaba «matrix singular to machine precision» aunque la
+// solución es la misma que en la máquina. Las matrices reales y las complejas
+// de 1×1 dan bien, y los productos, A \ b, det e inv complejos también. La
+// causa: flang 20.1.7 compila mal con -O2 y -O3 DZSUM1 (devuelve ~1e-312 en
+// vez de la suma) e IZMAX1, las dos ayudas de ZLACN2, el estimador que usan
+// ZGECON, ZTRCON y los demás *CON complejos cuando N > 1. Compilado todo con
+// -O1, o con flang 22, da como en la máquina; arreglarlo pide recompilar así
+// el paquete lapack de emscripten-forge y Octave, que lo enlaza estático. Una
+// matriz singular de verdad la atrapan las pruebas, que corren Octave en la
+// máquina con los avisos encendidos.
 const OCTAVE_PREAMBLE = "warning('off', 'Octave:singular-matrix'); warning('off', 'Octave:nearly-singular-matrix');";
 
 function octaveCommand(name, source) {

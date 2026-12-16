@@ -211,6 +211,23 @@ v_C(t) = 1\,\text{V}\,\left(1 - e^{-t/\tau}\right).
     end
     ```
 
+## Python y Octave en el navegador
+
+En las cajas «Código del ejemplo» de los apuntes y «Código del problema» de las respuestas, cada programa de Python
+y de Octave tiene debajo los botones **Ejecutar**, **Editar** y **Restaurar original**. **Editar** cambia el código
+por un editor, y **Ejecutar** (o <kbd>Ctrl</kbd>+<kbd>Enter</kbd>) corre lo que muestra el editor.
+
+- **Python** corre con Pyodide, CPython compilado a WebAssembly, y muestra la salida debajo del programa. La primera
+  vez se descargan unos 6 MB; NumPy y SciPy se bajan sólo si el programa los importa (unos 3 MB más con NumPy y
+  17 MB con NumPy y SciPy).
+- **Octave** abre debajo una consola de GNU Octave en WebAssembly, que corre el programa y queda abierta para seguir
+  escribiendo órdenes. La primera vez se descargan unos 75 MB. La consola no muestra los avisos de matriz singular:
+  en esta compilación de Octave, `rcond` de una matriz compleja de 2×2 o más da un valor sin sentido, y cada sistema
+  con fasores avisaba aunque la solución es correcta.
+
+El contenido de cada caja se carga recién al abrirla. Python y Octave quedan en la caché del navegador después de
+la primera descarga, para todas las páginas.
+
 ## Cómo escribir un ejemplo nuevo
 
 En Markdown, basta un bloque de código con el lenguaje `spice`. La primera línea del netlist es el título (SPICE
