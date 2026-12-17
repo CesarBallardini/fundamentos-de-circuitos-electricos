@@ -1,8 +1,8 @@
 function problema_12_22()
   % Problema 12.22 (Alexander y Sadiku, 3.ª ed., sección 12.5): una delta y una estrella en paralelo.
-  % ZY = 4 + j6 Ω es un dato supuesto (el enunciado no lo da).
+  % El enunciado no da ZY: se toma 4 + j6 Ω, el dato de la edición en inglés.
   % Van = Vab/(sqrt(3) a 30°); Ia = Van/(2 + (ZΔ/3 || ZY)).
-  z_y = 4 + 6j;                               % dato supuesto
+  z_y = 4 + 6j;                               % falta en el enunciado
   van = 208 / fasor(sqrt(3), 30);
   il = van / (2 + par((12 - 15j) / 3, z_y)) * fasor(1, [0 -120 120]);
   imprimir_fasor('Ia', il(1), 'A');

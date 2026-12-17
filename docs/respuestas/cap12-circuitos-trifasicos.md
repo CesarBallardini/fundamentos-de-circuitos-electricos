@@ -598,7 +598,7 @@ Valores rms. VAC = 230∠−60° V; IAC = VAC/(10 + j8); Ib = √3·IBC∠−30�
 
 **12.22** — Ia = 15.54∠−28.40° A; Ib = 15.54∠−148.40° A; Ic = 15.54∠91.60° A
 
-Valores rms. Equivalente por fase: Van = 208∠−30°/√3; Z = 2 + (4 − j5) ∥ (4 + j6) Ω. *Nota: El enunciado no da ZY y llama ZL = 2 Ω a la impedancia que la figura rotula Zl, la de línea. Se supone ZY = 4 + j6 Ω, un dato que falta y está por confirmar; sin la estrella (sólo la delta) Ia valdría 15.38 A.*
+Valores rms. Equivalente por fase: Van = 208∠−30°/√3; Z = 2 + (4 − j5) ∥ (4 + j6) Ω. *Nota: El enunciado no da ZY y llama ZL = 2 Ω a la impedancia que la figura rotula Zl, la de línea. Se toma ZY = 4 + j6 Ω, el dato del mismo problema en la edición en inglés; sin la estrella (sólo la delta) Ia valdría 15.38 A.*
 
 ??? example "Código del problema 12.22"
 

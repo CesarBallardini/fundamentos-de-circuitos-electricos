@@ -543,7 +543,7 @@ def problema_12_21():
     }
 
 
-ZY_12_22 = 4 + 6j  # dato ausente en el enunciado impreso
+ZY_12_22 = 4 + 6j  # falta en el enunciado impreso; es el de la edición en inglés
 
 
 def problema_12_22():
@@ -560,7 +560,8 @@ def problema_12_22():
         'Ic [A]': ic,
         'metodo': 'Valores rms. Equivalente por fase: Van = 208∠−30°/√3; Z = 2 + (4 − j5) ∥ (4 + j6) Ω.',
         'nota': 'El enunciado no da ZY y llama ZL = 2 Ω a la impedancia que la figura rotula Zl, la de línea. Se '
-        'supone ZY = 4 + j6 Ω, un dato que falta y está por confirmar; sin la estrella (sólo la delta) Ia valdría '
+        'toma ZY = 4 + j6 Ω, el dato del mismo problema en la edición en inglés; sin la estrella (sólo la delta) '
+        'Ia valdría '
         f'{abs(van / (2 + (12 - 15j) / 3)):.4g} A.',
     }
 
