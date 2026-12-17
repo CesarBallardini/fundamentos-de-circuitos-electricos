@@ -1,7 +1,7 @@
 # Erratas probables de los enunciados
 
 Algunos problemas de fin de capítulo traen un dato, un rótulo o una fórmula que no cuadra con el resto del
-enunciado o con la figura. Esta página los reúne. Ninguno está confirmado con otra impresión del libro: cada
+enunciado o con la figura. Esta página los reúne. Salvo el 12.22, ninguno está confirmado con otra edición del libro: cada
 respuesta resuelve el problema con la lectura que se indica aquí y lo explica en su nota.
 
 Las erratas del texto, de los ejemplos y de los problemas de práctica no van aquí: están en los recuadros de los
@@ -40,7 +40,7 @@ Cada número de problema lleva a su respuesta.
 | [10.91](cap10-analisis-senoidal-en-estado-estable.md#p10-91) | Pide el valor mínimo de R. | 40 kΩ es el máximo para que oscile. |
 | [10.92](cap10-analisis-senoidal-en-estado-estable.md#p10-92) | Pide el valor mínimo de Ro. | 100 kΩ es el máximo para que oscile. |
 | [12.14](cap12-circuitos-trifasicos.md#p12-14) | La fuente de la fase b tiene la polaridad invertida y la línea b cruza un conductor sin puente. | Se dan las corrientes del circuito balanceado y las de la figura tal como está. |
-| [12.22](cap12-circuitos-trifasicos.md#p12-22) | No da ZY, y llama ZL a la impedancia de línea Zl. | ZY = 4 + j6 Ω, por confirmar. |
+| [12.22](cap12-circuitos-trifasicos.md#p12-22) | No da ZY, y llama ZL a la impedancia de línea Zl. | ZY = 4 + j6 Ω y Zl = 2 Ω, los datos de la edición en inglés. |
 | [12.53](cap12-circuitos-trifasicos.md#p12-53) | La rama de la fase a se dibuja como bobina y se rotula 100 Ω. | j100 Ω. |
 | [12.59](cap12-circuitos-trifasicos.md#p12-59) | La rama C se dibuja como bobina y se rotula 10 mF. | 10 mH; la nota da el resultado con 10 mF. |
 | [12.63](cap12-circuitos-trifasicos.md#p12-63) | La figura rotula Z1 a las impedancias de línea. | Zl = 2 + j1 Ω, el dato del enunciado. |

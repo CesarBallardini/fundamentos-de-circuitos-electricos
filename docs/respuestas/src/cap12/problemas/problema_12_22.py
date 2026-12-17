@@ -1,7 +1,7 @@
 """Problema 12.22 (Alexander y Sadiku, 3.ª ed., sección 12.5): una delta y una estrella en paralelo.
 
 Fuente en delta de 208 V (abc, Vab a 0°), líneas de 2 Ω y, en paralelo, una delta de 12 − j15 Ω y una
-estrella ZY. El enunciado no da ZY: se toma ZY = 4 + j6 Ω (dato supuesto). La fuente pasa a estrella
+estrella ZY. El enunciado no da ZY: se toma ZY = 4 + j6 Ω (edición en inglés). La fuente pasa a estrella
 (Van = 208∠−30°/√3) y la delta a estrella (4 − j5 Ω), en paralelo con ZY; Ia = Van/(Zl + ZΔ/3 ∥ ZY).
 """
 

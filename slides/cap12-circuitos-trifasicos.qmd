@@ -1727,11 +1727,13 @@ Preguntas de repaso, pp. 543–544; problemas, pp. 544–554.
 :::
 
 ::: {.notes}
-La columna del medio propone un recorrido corto por sección; la de la derecha da los rangos completos.
-Los problemas con asterisco son el 12.67 y el 12.84, cargas de cuatro conductores con corriente de neutro.
-Los más cercanos a los ejemplos propios son el 12.36 y el 12.82, una línea con impedancia; el 12.31 y el 12.78, capacitores; el 12.52 y el 12.67, neutro con desbalance; el 12.70 y el 12.71, dos wattímetros.
+La columna del medio da un recorrido corto por sección; la derecha, los rangos completos.
+Con asterisco, 12.67 y 12.84: cuatro conductores con corriente de neutro.
+Cercanos a los ejemplos propios: 12.36 y 12.82, línea con impedancia; 12.31 y 12.78, capacitores; 12.52 y 12.67, neutro con desbalance; 12.70 y 12.71, dos wattímetros.
 Errata del libro: pregunta de repaso 12.1, p. 543, dice V_AN = 220∠−100° V y V_BN = 220∠−140° V; debe decir V_BN = 220∠140° V (= −220°), porque con −140° las dos tensiones están a 40° y no forman parte de un conjunto balanceado; con 140°, V_AN adelanta 120° a V_BN y vale la respuesta abc de la p. 544.
-Este capítulo todavía no tiene página de ejercicios resueltos; los ejemplos están desarrollados en los [apuntes](../apuntes/cap12-circuitos-trifasicos/).
+Errata del libro: pregunta de repaso 12.3 b), p. 543, dice I_a = I_b = I_c = 0; debe decir I_a + I_b + I_c = 0, porque las corrientes de línea suman cero, no son nulas.
+Errata del libro: pregunta de repaso 12.3 c), p. 543, dice V_an = V_bn + V_cn = 0; debe decir V_an + V_bn + V_cn = 0, porque las tensiones de fase suman cero, ecuación (12.1).
+No hay página de ejercicios resueltos: los ejemplos están en los [apuntes](../apuntes/cap12-circuitos-trifasicos/).
 :::
 
 <!-- practicar:inicio -->

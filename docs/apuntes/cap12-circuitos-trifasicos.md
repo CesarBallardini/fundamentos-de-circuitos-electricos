@@ -1846,3 +1846,12 @@ Las preguntas de repaso de las pp. 543–544 sirven como autoevaluación rápida
 
 !!! warning "Errata del libro"
     Pregunta de repaso 12.1, p. 543, dice $\mathbf{V}_{AN} = 220\angle{-100^\circ}$ V y $\mathbf{V}_{BN} = 220\angle{-140^\circ}$ V; debe decir $\mathbf{V}_{BN} = 220\angle 140^\circ$ V ($= -220^\circ$), porque con −140° las dos tensiones están a 40° y no forman parte de un conjunto balanceado; con 140°, $\mathbf{V}_{AN}$ adelanta 120° a $\mathbf{V}_{BN}$ y vale la respuesta abc de la p. 544.
+
+!!! warning "Errata del libro"
+    Pregunta de repaso 12.3 b), p. 543, dice $\mathbf{I}_a = \mathbf{I}_b = \mathbf{I}_c = 0$; debe decir $\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c = 0$, porque las corrientes de línea suman cero, no son nulas.
+
+!!! warning "Errata del libro"
+    Pregunta de repaso 12.3 c), p. 543, dice $\mathbf{V}_{an} = \mathbf{V}_{bn} + \mathbf{V}_{cn} = 0$; debe decir $\mathbf{V}_{an} + \mathbf{V}_{bn} + \mathbf{V}_{cn} = 0$, porque las tensiones de fase suman cero, ecuación (12.1).
+
+Con los dos signos corregidos, las cinco opciones de la pregunta 12.3 se cumplen en un sistema balanceado. La respuesta c de la p. 544 se entiende así: la suma nula de las tensiones es una consecuencia de a) y d), no una condición aparte.
+Lo mismo vale para b), que es consecuencia de las demás.
