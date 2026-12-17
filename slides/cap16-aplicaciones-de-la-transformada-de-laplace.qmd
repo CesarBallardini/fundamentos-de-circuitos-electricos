@@ -17,18 +17,18 @@ Capítulo 16, secciones 16.1 a 16.7 (pp. 716–746).
 
 ::: {.notes}
 El capítulo 15 transformaba ecuaciones: primero había que escribir la ecuación diferencial del circuito.
-Este capítulo saltea ese paso, porque cada elemento se transforma por separado y el circuito entero se resuelve en s con las herramientas de cd.
+Este capítulo omite ese paso, porque cada elemento se transforma por separado y el circuito entero se resuelve en s con las herramientas de cd.
 Para el curso de optimización de topología hay tres ideas que importan.
 Los modelos con condiciones iniciales son los de las maniobras sobre equipos que ya guardan energía, como un banco que se reconecta cargado.
 El modelo de estado es la forma en que se escriben todos los modelos dinámicos de una red, y sus autovalores son los modos.
-Y la estabilidad se lee en la ubicación de los polos: un cambio de topología los mueve, y la pregunta es si alguno cruza al semiplano derecho.
+La estabilidad se lee en la ubicación de los polos: un cambio de topología los mueve, y la pregunta es si alguno cruza al semiplano derecho.
 Los ejemplos propios usan los datos supuestos de los capítulos 8 y 15.
 :::
 
 # 16.1 Introducción
 
 ::: {.notes}
-Vemos el recorrido del capítulo: del circuito con condiciones iniciales al circuito en s, de ahí a la función de transferencia o al modelo de estado, y de los polos a la estabilidad.
+Se presenta el recorrido del capítulo: del circuito con condiciones iniciales al circuito en s, de ahí a la función de transferencia o al modelo de estado, y de los polos a la estabilidad.
 :::
 
 ## Mapa del capítulo
@@ -54,7 +54,7 @@ Por eso el capítulo habla indistintamente de circuitos y de sistemas.
 El diagrama resume el camino.
 Primero cada elemento pasa a s con su condición inicial convertida en fuente, y el circuito transformado se resuelve como uno de cd.
 Con condiciones nulas, el cociente entre salida y entrada es la función de transferencia; escribiendo las ecuaciones como un sistema de primer orden se llega al modelo de estado, que lleva a la misma función.
-Por último, la ubicación de los polos dice si la red es estable, y el camino inverso, de la función al circuito, es la síntesis.
+Por último, la ubicación de los polos indica si la red es estable, y el camino inverso, de la función al circuito, es la síntesis.
 :::
 
 # 16.2 Modelos de los elementos de un circuito
@@ -76,7 +76,7 @@ v(t) = R\,i(t)
 V(s) = R\,I(s)
 $$
 
-- Lo nuevo es el paso 1, y su ingrediente son las condiciones iniciales.
+- Lo nuevo es el paso 1, y su elemento principal son las condiciones iniciales.
 
 ::: {.ref}
 Sección 16.2, ecuaciones (16.1) y (16.2), pp. 716–717.
@@ -86,8 +86,8 @@ Sección 16.2, ecuaciones (16.1) y (16.2), pp. 716–717.
 El método tiene tres pasos, y sólo el primero es nuevo.
 El segundo es álgebra de circuitos de cd con coeficientes que dependen de s, igual que el análisis fasorial del capítulo 10 con j omega; el tercero es la inversión por fracciones parciales del capítulo 15.
 La ley de Ohm no tiene derivadas, así que el resistor se transforma sin cambios: su impedancia en s es R.
-Lo que hay que aprender es qué pasa con los elementos que guardan energía.
-Un inductor con corriente inicial o un capacitor con tensión inicial no se pueden representar sólo con una impedancia, porque su respuesta depende de lo que traían.
+Lo que se debe estudiar es el tratamiento de los elementos que guardan energía.
+Un inductor con corriente inicial o un capacitor con tensión inicial no se pueden representar sólo con una impedancia, porque su respuesta depende de su estado inicial.
 La propiedad de derivación del capítulo 15 resuelve el problema: la condición inicial aparece en la transformada como un término independiente, y ese término se dibuja como una fuente.
 :::
 
@@ -120,7 +120,7 @@ Sección 16.2, ecuaciones (16.3) a (16.5), figura 16.1, p. 717.
 Con la propiedad de derivación, v igual a L di dt se transforma en s L por I menos L por i en cero menos.
 Leída como ecuación de lazo, es una impedancia s L en serie con una fuente de tensión que resta: en la figura b, el borne negativo de la fuente queda del lado del borne positivo del elemento.
 Despejando la corriente se obtiene la forma dual: la misma impedancia en paralelo con una fuente de corriente i en cero menos sobre s, que es un escalón con el sentido de la corriente del inductor.
-Las dos fuentes tienen sentido físico: una es el flujo concatenado inicial, la otra la corriente que el inductor ya traía y que sigue circulando.
+Las dos fuentes tienen sentido físico: una es el flujo concatenado inicial, la otra la corriente que el inductor ya conducía y que sigue circulando.
 Una forma es la transformación de fuentes de la otra.
 Errata del libro: figura 16.1, p. 717, rotula «b)» el tercer circuito, el modelo en paralelo; debe decir c), porque el pie de la figura nombra un inciso a), en el tiempo, y dos equivalentes en s, b) y c), y el circuito de arriba a la derecha ya es el b).
 :::
@@ -131,7 +131,7 @@ Errata del libro: figura 16.1, p. 717, rotula «b)» el tercer circuito, el mode
 
 - Serie (16.8): $V = I/(sC) + v(0^-)/s$, un escalón con la polaridad de $v$.
 - Paralelo (16.7): $I = sC\,V - C\,v(0^-)$, una fuente constante hacia el borne $+$.
-- En el tiempo, $C\,v(0^-)$ es un impulso: la carga inicial entregada de golpe.
+- En el tiempo, $C\,v(0^-)$ es un impulso: la carga inicial entregada instantáneamente.
 
 ::: {.ref}
 Sección 16.2, ecuaciones (16.6) a (16.8), figura 16.2, pp. 717–718.
@@ -140,7 +140,7 @@ Sección 16.2, ecuaciones (16.6) a (16.8), figura 16.2, pp. 717–718.
 ::: {.notes}
 El capacitor es el dual del inductor.
 Transformando i igual a C dv dt se obtiene I igual a s C V menos C por v en cero menos, y despejando la tensión, V igual a I sobre s C más v en cero menos sobre s.
-La segunda forma es la más intuitiva: un capacitor que ya estaba cargado se comporta como uno descargado en serie con una batería de la tensión inicial, que en s es un escalón.
+La segunda forma tiene una interpretación directa: un capacitor que ya estaba cargado se comporta como uno descargado en serie con una batería de la tensión inicial, que en s es un escalón.
 La primera es la impedancia en paralelo con una fuente de corriente constante en s, es decir, un impulso de corriente en el tiempo: la carga C por v en cero menos, inyectada en el instante inicial.
 Su flecha apunta hacia el borne positivo, porque es la corriente que habría que inyectar para cargar el capacitor descargado hasta la tensión inicial.
 Se pasa de las ecuaciones del inductor a las del capacitor intercambiando L con C, tensión con corriente, como en la tabla de dualidad del capítulo 8.
@@ -187,7 +187,7 @@ El circuito parte descargado, así que cada elemento se reemplaza sólo por su i
 Con dos corrientes de lazo, la primera ecuación vincula la fuente con I uno e I dos a través del capacitor compartido, y la segunda no tiene fuente.
 Despejando I uno de la segunda y llevándola a la primera queda I dos igual a tres sobre s por s cuadrado más ocho s más dieciocho.
 La salida es la tensión del inductor, s por I dos.
-Completando el cuadrado, el denominador es s más cuatro al cuadrado más dos: polos complejos, y una respuesta senoidal amortiguada que arranca en cero.
+Completando el cuadrado, el denominador es s más cuatro al cuadrado más dos: polos complejos, y una respuesta senoidal amortiguada que comienza en cero.
 Errata del libro: figura 16.6, p. 719, rotula «2u(t) V» la fuente del problema de práctica 16.1; debe decir 2u(t) A, porque el símbolo es de fuente de corriente y la respuesta del libro termina en 8 V = 2 A · 4 Ω; una fuente de tensión de 2 V llevaría la salida a 2 V.
 :::
 
@@ -208,7 +208,7 @@ Hay un solo nodo con tensión desconocida, así que conviene el modelo en parale
 La fuente de tensión, diez e a la menos t, se transforma en diez sobre s más uno, y el impulso de dos amperes en la constante dos.
 Sumando las corrientes del nodo y multiplicando por diez queda V o por s más dos igual a diez sobre s más uno más veinticinco.
 Los residuos son diez y quince.
-El control del valor inicial enseña algo: la respuesta arranca en veinticinco voltios, no en cinco, porque el impulso entrega dos coulombs al capacitor de 0.1 faradios en el instante cero, veinte voltios de golpe.
+El control del valor inicial requiere atención: la respuesta comienza en veinticinco voltios, no en cinco, porque el impulso entrega dos coulombs al capacitor de 0.1 faradios en el instante cero, veinte voltios en forma de escalón.
 :::
 
 ## Ejemplo 16.3 del libro: un inductor con corriente inicial
@@ -233,7 +233,7 @@ Sección 16.2, ejemplo 16.3, figura 16.10, p. 721.
 El inductor conducía I o desde la fuente de corriente; en cero el interruptor lo pasa a un lazo con R y la fuente de cd V o.
 Con el modelo en serie, la condición inicial es una fuente de L por I o en el lazo, y la ecuación es una sola.
 Cada término de I(s) viene de una fuente: I o sobre s más R sobre L es la energía inicial que se disipa, y el resto es la respuesta al escalón.
-Sale la fórmula general del capítulo 7 sin proponerla, con el valor final V o sobre R.
+Resulta la fórmula general del capítulo 7 sin proponerla, con el valor final V o sobre R.
 Errata del libro: ejemplo 16.3, p. 721, dice «donde τ = R/L»; debe decir τ = L/R, porque el polo de (16.3.3) está en s = −R/L, así que la exponencial se apaga con la constante de tiempo L/R, y R/L se mide en 1/s.
 Errata del libro: el recuadro de la p. 722 dice «Problema de práctica 15.4»; debe decir 16.3, porque es el problema de la figura 16.11, cuyo pie dice «Para el problema de práctica 16.3».
 :::
@@ -242,10 +242,10 @@ Errata del libro: el recuadro de la p. 722 dice «Problema de práctica 15.4»; 
 
 ::: {.notes}
 Con los elementos en s, el circuito se resuelve con cualquier técnica de cd.
-Lo aplicamos a un circuito con dos condiciones iniciales y a la reconexión de un banco de capacitores que quedó cargado.
+Se aplica a un circuito con dos condiciones iniciales y a la reconexión de un banco de capacitores que quedó cargado.
 :::
 
-## Todo lo de cd vale en $s$
+## Los métodos de cd valen en $s$
 
 - Divisores, nodos, lazos, superposición, Thevenin y Norton: sin cambios.
 - $V_{Th}(s)$ incluye las condiciones iniciales: se invierte la respuesta, no el equivalente.
@@ -259,7 +259,7 @@ Sección 16.3, p. 722.
 Las derivadas e integrales se volvieron productos por s y por uno sobre s, y las ecuaciones del circuito son algebraicas; por eso valen todos los teoremas de los capítulos 2 a 4.
 Dos advertencias que el libro deja implícitas.
 Un equivalente de Thevenin en s es una relación entre transformadas: con fuentes dependientes, su impedancia puede no corresponder a ninguna combinación de elementos positivos, así que no se invierte el equivalente sino la respuesta.
-Y la superposición vale también para las fuentes de las condiciones iniciales: la respuesta se separa en la de estado cero, con el circuito descargado, y la de entrada cero, de cada condición inicial con las fuentes apagadas.
+Además, la superposición vale también para las fuentes de las condiciones iniciales: la respuesta se separa en la de estado cero, con el circuito descargado, y la de entrada cero, de cada condición inicial con las fuentes apagadas.
 :::
 
 ## Ejemplo 16.4 del libro: dos condiciones iniciales
@@ -283,10 +283,10 @@ Sección 16.3, ejemplo 16.4, figura 16.12, p. 722.
 ::: {.notes}
 Una fuente de diez voltios que se conecta en t igual a cero alimenta, a través de un resistor de diez tercios de ohm, un inductor y un capacitor en paralelo, los dos con energía inicial.
 El inductor conduce menos un ampere medido hacia abajo, en el mismo sentido que la fuente i en cero sobre s de la figura b; el capacitor tiene cinco voltios.
-Hay un solo nodo con tensión desconocida, así que el análisis nodal es el camino corto.
+Hay un solo nodo con tensión desconocida, así que el análisis nodal es el método más breve.
 Para nodos conviene el modelo en paralelo de los dos elementos: el inductor con su fuente de corriente escalón, y el capacitor con su fuente constante C por v en cero, que vale 0.5 amperes.
-La figura b del libro dibuja el capacitor con su modelo en serie; da lo mismo, porque una forma es la transformación de fuentes de la otra.
-Lo que no hay que hacer es olvidar alguna de las dos fuentes: cada condición inicial aporta la suya.
+La figura b del libro dibuja el capacitor con su modelo en serie; es equivalente, porque una forma es la transformación de fuentes de la otra.
+No se debe omitir ninguna de las dos fuentes: cada condición inicial aporta la suya.
 :::
 
 ## Ejemplo 16.4: la ecuación del nodo
@@ -338,10 +338,10 @@ Sección 16.3, ejemplo 16.4, ecuaciones (16.4.3) y (16.4.4), p. 722.
 :::
 
 ::: {.notes}
-Los residuos salen tapando cada factor: en menos uno, treinta y cinco sobre uno; en menos dos, treinta sobre menos uno.
-Antes de dar el resultado por bueno conviene hacer tres controles independientes.
+Los residuos se obtienen tapando cada factor: en menos uno, treinta y cinco sobre uno; en menos dos, treinta sobre menos uno.
+Antes de aceptar el resultado conviene hacer tres controles independientes.
 El valor inicial, treinta y cinco menos treinta, es cinco voltios, la tensión inicial del capacitor.
-La pendiente inicial de la fórmula es menos treinta y cinco más sesenta, veinticinco voltios por segundo; en el circuito, en cero más el capacitor recibe 1.5 amperes del resistor más el ampere que el inductor deja de tomar, y 2.5 amperes sobre 0.1 faradios dan lo mismo.
+La pendiente inicial de la fórmula es menos treinta y cinco más sesenta, veinticinco voltios por segundo; en el circuito, en cero más el capacitor recibe 1.5 amperes del resistor más el ampere que el inductor deja de tomar, y 2.5 amperes sobre 0.1 faradios dan el mismo valor.
 El valor final es cero, porque el inductor termina en cortocircuito, y coincide con el límite de s por V uno cuando s tiende a cero.
 La tensión sube primero hasta 10.21 voltios a los 0.539 segundos y después decae.
 :::
@@ -399,8 +399,8 @@ Sección 16.3, ejemplo 16.5, figura 16.13, p. 723; gráfica propia.
 El ejemplo 16.5 resuelve el mismo circuito con una fuente por vez.
 En s hay tres fuentes: la de diez voltios y las dos de las condiciones iniciales.
 Las tres respuestas parciales tienen el mismo denominador, el de la red, y sólo cambia el numerador; la suma reproduce el resultado del nodo.
-Las dos primeras partes arrancan en cero y la tercera en cinco voltios: la superposición reparte la respuesta entre la entrada y cada condición inicial.
-De la misma solución sale la corriente del inductor, tres menos siete e a la menos t más tres e a la menos dos t amperes, que empieza en menos uno y termina en los tres amperes de cd de la fuente: son los problemas de práctica 16.4 y 16.5.
+Las dos primeras partes comienzan en cero y la tercera en cinco voltios: la superposición reparte la respuesta entre la entrada y cada condición inicial.
+De la misma solución se obtiene la corriente del inductor, tres menos siete e a la menos t más tres e a la menos dos t amperes, que empieza en menos uno y termina en los tres amperes de cd de la fuente: son los problemas de práctica 16.4 y 16.5.
 :::
 
 ## Ejemplo 16.6 del libro: Thevenin con una fuente controlada
@@ -503,11 +503,11 @@ Aplica la sección 16.3; ejemplo propio, datos supuestos.
 :::
 
 ::: {.notes}
-Con los datos supuestos y la fuente reemplazada por un escalón de V m, el modelo del capítulo 8, el numerador de la corriente es V m menos v cero sobre s: la fuente y la condición inicial se juntan en un único escalón, la tensión entre los contactos del interruptor en el instante del cierre.
+Con los datos supuestos y la fuente reemplazada por un escalón de V m, el modelo del capítulo 8, el numerador de la corriente es V m menos v cero sobre s: la fuente y la condición inicial se combinan en un único escalón, la tensión entre los contactos del interruptor en el instante del cierre.
 Alfa vale 15.71 por segundo y omega d, 2027.8 radianes por segundo, como en el capítulo 15.
 La corriente es la del banco descargado escalada por ese salto, con su pico a los 0.771 milisegundos.
 La tensión del banco oscila alrededor del valor final V m con amplitud inicial V m menos v cero, y su máximo, a medio período, vale V m más ese salto por 0.976.
-Con la carga atrapada la corriente se duplica y la tensión llega casi a tres V m: la oscilación arranca en menos V m y, con muy poco amortiguamiento, se refleja casi entera al otro lado.
+Con la carga atrapada la corriente se duplica y la tensión llega casi a tres V m: la oscilación comienza en menos V m y, con muy poco amortiguamiento, se refleja casi entera al otro lado.
 :::
 
 ## Ejemplo A: con la fuente senoidal
@@ -581,7 +581,7 @@ C1 c 0 109.61u IC=-10777.8
 ::: {.column width="42%"}
 - Paso de 0.2 µs: 4701.90 A a 0.765 ms y 31.084 kV a 1.531 ms.
 - Recierre de una línea en vacío: el mismo mecanismo, $2V_m$ entre contactos.
-- Remedios: cierre sincronizado o resistores de preinserción.
+- Soluciones: cierre sincronizado o resistores de preinserción.
 :::
 ::::
 
@@ -590,18 +590,18 @@ Aplica la sección 16.3; ejemplo propio, datos supuestos.
 :::
 
 ::: {.notes}
-La fuente es un seno con fase de noventa grados, es decir, V m coseno de omega t, que arranca en su pico.
+La fuente es un seno con fase de noventa grados, es decir, V m coseno de omega t, que comienza en su pico.
 El capacitor lleva la condición inicial de menos V m, y la opción UIC hace que el simulador arranque desde ella en lugar de calcular un punto de operación.
 Las dos mediciones buscan el máximo de la corriente del inductor en el primer milisegundo y el de la tensión del banco entre uno y dos milisegundos; coinciden con la suma de residuos, con los datos supuestos.
 El mismo mecanismo aparece en el recierre de una línea: al abrirla en vacío, su capacitancia queda cargada al pico, y un recierre rápido en la polaridad opuesta la somete a un salto de dos V m.
-En una línea real el transitorio es de ondas viajeras, que este modelo no representa, pero el remedio es el mismo, y lo que se elige depende de la topología en el momento de la maniobra.
+En una línea real el transitorio es de ondas viajeras, que este modelo no representa, pero la solución es la misma, y lo que se elige depende de la topología en el momento de la maniobra.
 :::
 
 # 16.4 Funciones de transferencia
 
 ::: {.notes}
 Con condiciones iniciales nulas, el cociente entre la salida y la entrada es una propiedad de la red.
-Vemos cómo calcularlo, qué dice sin invertir nada y cómo da las respuestas al impulso, al escalón y a una senoide.
+Se presentan su cálculo, la información que da sin invertirla y su uso para las respuestas al impulso, al escalón y a una senoide.
 :::
 
 ## Definición y cuatro tipos
@@ -630,7 +630,7 @@ Sección 16.4, ecuaciones (16.15) y (16.16), p. 726.
 En redes eléctricas también se la llama función red.
 La condición de energía inicial nula es esencial: con condiciones iniciales, la salida tendría una parte de entrada cero, que no depende de la excitación, y el cociente dejaría de ser una propiedad de la red.
 Según se tome una tensión o una corriente como entrada y como salida, hay cuatro tipos; algunos autores reservan el nombre para las dos ganancias.
-Una misma red tiene tantas funciones de transferencia como pares de entrada y salida se elijan, pero, como vamos a ver con el modelo de estado, todas comparten los mismos polos.
+Una misma red tiene tantas funciones de transferencia como pares de entrada y salida se elijan, pero, como se verá con el modelo de estado, todas comparten los mismos polos.
 :::
 
 ## Cómo calcularla y la respuesta al impulso
@@ -673,7 +673,7 @@ Una función de transferencia se puede leer sin volver al tiempo.
 Los polos son las raíces de la ecuación característica del capítulo 8; en la respuesta completa aparecen junto con los polos de la excitación, como en todos los ejemplos del capítulo 15.
 Los ceros son lo contrario: frecuencias complejas que la red no deja pasar, como la cd frente a un capacitor en serie.
 El valor en el origen es la relación entre salida y entrada en régimen de cd, siempre que la respuesta se asiente.
-Y el valor sobre el eje imaginario es la función de transferencia senoidal del capítulo 14: la respuesta de régimen a una senoide es el módulo de H por la amplitud, con la fase de H sumada.
+El valor sobre el eje imaginario es la función de transferencia senoidal del capítulo 14: la respuesta de régimen a una senoide es el módulo de H por la amplitud, con la fase de H sumada.
 :::
 
 ## Ejemplo 16.7 del libro: de un par entrada–salida a $h(t)$
@@ -712,7 +712,7 @@ $$
 H(s) = \frac{V_o}{I_o} = \frac{4s(s + 4)}{2s^2 + 12s + 1}
 $$
 
-- Divisor de corriente: lo mismo.
+- Divisor de corriente: el mismo resultado.
 :::
 ::::
 
@@ -724,7 +724,7 @@ Sección 16.4, ejemplo 16.8, figura 16.18, p. 728.
 La salida es una tensión y la entrada una corriente, la que entrega la fuente, así que H es una impedancia de transferencia, en ohms.
 Por la escalera, con un volt en el resistor de dos ohms, la rama de salida lleva medio ampere, y la tensión del nodo superior es ese medio ampere por dos más uno sobre dos s.
 Esa misma tensión está sobre la rama de s más cuatro, que lleva I uno; la suma de las dos ramas es la corriente de entrada, y H es su inversa.
-El libro llega a lo mismo con un divisor de corriente entre las dos ramas.
+El libro llega al mismo resultado con un divisor de corriente entre las dos ramas.
 El problema de práctica 16.8 pide la otra rama: I uno sobre I o, cuatro s más uno sobre el mismo denominador.
 :::
 
@@ -752,7 +752,7 @@ Sección 16.4, ejemplo 16.9, figura 16.19, p. 729.
 :::
 
 ::: {.notes}
-El libro calcula esta función con dos divisores de tensión; aquí se usa el método de la escalera, que la saca sin ecuaciones.
+El libro calcula esta función con dos divisores de tensión; aquí se usa el método de la escalera, que la obtiene sin ecuaciones.
 Con un volt en la carga de un ohm, circula un ampere por la carga y por el inductor, y la tensión del nodo a es s más uno.
 El resistor del nodo a lleva entonces s más uno amperes, el de entrada la suma, s más dos, y la fuente tiene que valer la tensión del nodo más la caída en el resistor de entrada.
 La función de transferencia es la inversa de esa tensión: un polo en menos 1.5 y ningún cero finito.
@@ -778,12 +778,12 @@ Sección 16.4, ejemplo 16.9, p. 729.
 :::
 
 ::: {.notes}
-Conocida la función, las tres respuestas salen de multiplicar por la transformada de cada entrada e invertir.
+Conocida la función, las tres respuestas se obtienen al multiplicar por la transformada de cada entrada e invertir.
 La respuesta al impulso es la propia función invertida: una exponencial con la constante de tiempo de dos tercios de segundo.
 La del escalón agrega un polo en el origen, cuyo residuo es el valor final, H en cero.
 Con la entrada coseno aparecen los polos de la fuente en más y menos j dos.
 El residuo del polo de la red es menos 0.96, y el de j dos, 0.8 con un ángulo de menos 53.13 grados; con la regla del par complejo del capítulo 15 queda un término de régimen de 1.6 voltios de pico.
-El libro la escribe como coseno más seno, con coeficientes en veinticincoavos; es lo mismo.
+El libro la escribe como coseno más seno, con coeficientes en veinticincoavos; es la misma expresión.
 El término de régimen coincide con el análisis fasorial, y el valor inicial es cero porque la carga está en serie con el inductor, que parte sin corriente.
 :::
 
@@ -796,7 +796,7 @@ Es la forma en que se escriben los modelos dinámicos de una red, y en ella los 
 
 ## Por qué variables de estado
 
-- Varias entradas y salidas: una $H(s)$ por cada par no escala.
+- Varias entradas y salidas: haría falta una $H(s)$ por cada par.
 - Estado: lo que, junto con las entradas, determina todo el futuro.
 - En un circuito: corrientes de los inductores y tensiones de los capacitores.
 - Son las condiciones iniciales de la sección 16.2: no pueden saltar.
@@ -808,11 +808,11 @@ Sección 16.5, figura 16.21, pp. 730–731.
 
 ::: {.notes}
 Una función de transferencia vincula una entrada con una salida.
-Un sistema con m entradas y p salidas necesitaría m por p funciones, y no dice nada de lo que pasa adentro.
-El método de variables de estado describe el comportamiento interno con un conjunto de variables, y de él salen todas las salidas para todas las entradas.
+Un sistema con m entradas y p salidas necesitaría m por p funciones, y no describe el comportamiento interno.
+El método de variables de estado describe el comportamiento interno con un conjunto de variables, y de él se obtienen todas las salidas para todas las entradas.
 «Una variable de estado es una propiedad física que caracteriza el estado de un sistema, sin considerar cómo alcanzó dicho estado el sistema.» — p. 731.
 En un circuito, las variables naturales son las que guardan energía: corrientes de inductores y tensiones de capacitores.
-Son exactamente las condiciones iniciales que la sección 16.2 convirtió en fuentes, y cualquier otra tensión o corriente del circuito se obtiene de ellas con ecuaciones algebraicas.
+Son las condiciones iniciales que la sección 16.2 convirtió en fuentes, y cualquier otra tensión o corriente del circuito se obtiene de ellas con ecuaciones algebraicas.
 El libro presenta el tema en pocas páginas; en control y en sistemas de potencia ocupa cursos enteros.
 :::
 
@@ -845,7 +845,7 @@ Las ecuaciones del circuito se escriben como un sistema de primer orden, una ecu
 x es el vector de estado con n componentes, z el de entradas y y el de salidas; el punto indica derivada respecto del tiempo.
 El libro llama a las matrices del sistema, de acoplamiento de entrada, de salida y de alimentación hacia delante.
 Esta forma importa para el curso porque es la de todos los programas de estabilidad de una red: cada generador, regulador, convertidor y carga dinámica agrega sus estados, y la red los acopla.
-La matriz A de toda la red, con miles de filas, se arma con el mismo procedimiento que vamos a usar con dos o tres estados.
+La matriz A de toda la red, con miles de filas, se forma con el mismo procedimiento que se usa aquí con dos o tres estados.
 Un sistema descrito por una ecuación diferencial de orden n también entra en esta forma, tomando como estado la salida y sus derivadas, como en el ejemplo 16.12.
 :::
 
@@ -871,9 +871,9 @@ Sección 16.5, ecuaciones (16.22) a (16.25), p. 732.
 Transformando la ecuación de estado, s por X menos x en cero es A por X más B por Z, y despejando queda la inversa de s I menos A aplicada a la suma del estado inicial y de la entrada.
 Con estado inicial nulo y llevando el resultado a la ecuación de salida, se obtiene la matriz de transferencia, con un elemento por cada par de salida y entrada; casi siempre D es cero.
 Hay dos consecuencias que el libro usa sin enunciar.
-La inversa es la adjunta dividida por el determinante, así que todas las funciones de transferencia del sistema tienen el mismo denominador, el polinomio característico de A: los polos son una propiedad de la red, no del par que se mire, salvo que un cero cancele alguno.
-Y el estado inicial aparece sumado a la entrada, como las fuentes de las condiciones iniciales.
-En Python, scipy.signal.ss2tf y numpy.linalg.eigvals hacen estas cuentas.
+La inversa es la adjunta dividida por el determinante, así que todas las funciones de transferencia del sistema tienen el mismo denominador, el polinomio característico de A: los polos son una propiedad de la red, no del par que se considere, salvo que un cero cancele alguno.
+Además, el estado inicial aparece sumado a la entrada, como las fuentes de las condiciones iniciales.
+En Python, scipy.signal.ss2tf y numpy.linalg.eigvals hacen estos cálculos.
 :::
 
 ## Ejemplo 16.10 del libro: las ecuaciones de estado
@@ -904,7 +904,7 @@ Sección 16.5, ejemplo 16.10, ecuaciones (16.10.1) a (16.10.6), figura 16.22, p.
 El procedimiento tiene tres pasos.
 Se eligen como estado la corriente del inductor y la tensión del capacitor, con sentidos que respeten la convención pasiva.
 Con las leyes de Kirchhoff se escribe la tensión del inductor y la corriente del capacitor en función del estado y de las entradas, eliminando las demás variables; es el paso laborioso.
-Y se escriben las salidas.
+Por último, se escriben las salidas.
 Aquí, en el nodo 1 la corriente del inductor se reparte entre el resistor y el capacitor, y en el lazo exterior la fuente es la caída en el inductor más la tensión del capacitor.
 Despejando las derivadas, la derivada de v es menos v sobre R C más i sobre C, y la de i es menos v sobre L más v s sobre L.
 Con los valores, la primera fila de A es menos cuatro y cuatro, y la segunda, menos dos y cero.
@@ -924,7 +924,7 @@ H(s) = \mathbf{C}(s\mathbf{I} - \mathbf{A})^{-1}\mathbf{B}
 $$
 
 - Autovalores de $\mathbf{A}$: $-2 \pm j2$, las raíces del denominador.
-- Directo: $R \parallel C = 4/(s + 4)$ y el divisor con $0.5s$ dan lo mismo.
+- Directo: $R \parallel C = 4/(s + 4)$ y el divisor con $0.5s$ dan el mismo resultado.
 - Escalón (problema 16.51): $i_x = 1 - e^{-2t}(\cos 2t + \text{sen}\,2t)$ A.
 
 ::: {.ref}
@@ -961,7 +961,7 @@ Sección 16.5, ejemplo 16.11, figura 16.24, pp. 734–735.
 Las entradas son las dos fuentes, v s y v i, y las salidas, la tensión v o del resistor de dos ohms y la corriente i o del de tres.
 El estado es la tensión del capacitor y la corriente del inductor.
 Hay que eliminar la corriente i uno de la fuente: la ley de tensiones en la malla exterior y la de corrientes en el nodo 1 la dejan en función del estado y de v s.
-Con eso salen las dos filas de A y de B.
+Con eso se obtienen las dos filas de A y de B.
 Las dos salidas dependen directamente de las fuentes, no sólo del estado, y por eso D no es nula: es la parte de cada entrada que llega a la salida sin pasar por el estado.
 La matriz de transferencia tiene cuatro elementos, uno por par salida–entrada, y todos comparten el denominador s cuadrado más seis s más diez.
 :::
@@ -986,9 +986,9 @@ Sección 16.5, ejemplo 16.12, p. 736.
 ::: {.notes}
 El ejemplo no tiene circuito: parte de una ecuación diferencial de segundo orden y la lleva a la forma estándar.
 Se toman como estado la salida y su derivada.
-La primera ecuación de estado es trivial, la derivada de x uno es x dos; la segunda es la propia ecuación despejada, así que la última fila de A son los coeficientes de la ecuación con el signo cambiado, y B lleva el cinco de la entrada.
+La primera ecuación de estado es inmediata, la derivada de x uno es x dos; la segunda es la propia ecuación despejada, así que la última fila de A son los coeficientes de la ecuación con el signo cambiado, y B lleva el cinco de la entrada.
 La salida es el primer estado.
-Con la fórmula de la matriz de transferencia sale cinco sobre s más uno por s más dos, lo mismo que transformar la ecuación con condiciones nulas, y los autovalores de A son menos uno y menos dos.
+Con la fórmula de la matriz de transferencia resulta cinco sobre s más uno por s más dos, lo mismo que transformar la ecuación con condiciones nulas, y los autovalores de A son menos uno y menos dos.
 El problema de práctica 16.12 hace lo mismo con tres estados.
 :::
 
@@ -1015,7 +1015,7 @@ El circuito es el de la figura 16.22 con un resistor en serie con el inductor y 
 Tiene dos entradas: la tensión de la barra de la subestación y una corriente que se toma del extremo y representa una perturbación, por ejemplo el arranque de un motor.
 El estado es la tensión del capacitor y la corriente del tramo, y las dos son también las salidas, así que C es la identidad y D es cero.
 La ley de tensiones a lo largo del tramo da la segunda fila de A; la de corrientes en el extremo, la primera.
-La columna de B de la perturbación sólo toca la ecuación del capacitor.
+La columna de B de la perturbación sólo afecta la ecuación del capacitor.
 :::
 
 ## Ejemplo C: el circuito del tramo
@@ -1060,7 +1060,7 @@ Aplica la sección 16.5; ejemplo propio, datos supuestos.
 ::: {.notes}
 Con los datos supuestos, el polinomio característico tiene como coeficiente de s la suma de los dos amortiguamientos, R sobre L y uno sobre R c C, y como término independiente uno más R sobre R c, dividido por L C.
 Los autovalores son un par complejo: un modo que oscila a 343 hertz, con razón de amortiguamiento 0.233, y que se apaga con una constante de tiempo de menos de dos milisegundos.
-La lectura interesante es de dónde sale el amortiguamiento: la carga pesa tres veces más que la resistencia del propio tramo.
+Conviene observar el origen del amortiguamiento: la carga contribuye tres veces más que la resistencia del propio tramo.
 Sin carga, la parte real sería la mitad de R sobre L, cuatro veces menor, y el mismo tramo oscilaría mucho más tiempo en una madrugada con poco consumo.
 Es un primer ejemplo de algo general: los modos de una red dependen de qué está conectado, no sólo de las líneas.
 :::
@@ -1086,10 +1086,10 @@ Aplica la sección 16.5, ecuación (16.24); ejemplo propio, datos supuestos.
 
 ::: {.notes}
 Con los datos supuestos, D de s es el polinomio característico de la diapositiva anterior, y cada elemento de la matriz es una función de transferencia con significado propio.
-El primero dice cuánto de la tensión de la barra llega al extremo; en cd, el divisor entre la resistencia del tramo y la carga, 96 por ciento.
+El primero indica cuánto de la tensión de la barra llega al extremo; en cd, el divisor entre la resistencia del tramo y la carga, 96 por ciento.
 El de abajo a la izquierda es la admitancia de entrada del tramo.
-El de arriba a la derecha es menos la impedancia que ve la carga mirando hacia la red con la barra en cortocircuito: dice cuánto baja la tensión por cada ampere extra, la sensibilidad que usan los estudios de calidad de tensión.
-El último dice qué parte de la corriente extra viene por el tramo y qué parte aportan el banco y la carga.
+El de arriba a la derecha es menos la impedancia que ve la carga mirando hacia la red con la barra en cortocircuito: indica cuánto baja la tensión por cada ampere extra, la sensibilidad que usan los estudios de calidad de tensión.
+El último indica qué parte de la corriente extra viene por el tramo y qué parte aportan el banco y la carga.
 Los cuatro tienen el mismo denominador, como anticipaba la adjunta.
 :::
 
@@ -1112,7 +1112,7 @@ Aplica la sección 16.5; ejemplo propio, datos supuestos; gráfica propia.
 :::
 
 ::: {.notes}
-La simulación usa scipy.signal.lsim con una entrada de dos columnas, con los datos supuestos: la tensión de la barra, que arranca en su pico, y una corriente de 150 amperes de pico, atrasada sesenta grados, desde los 40 milisegundos.
+La simulación usa scipy.signal.lsim con una entrada de dos columnas, con los datos supuestos: la tensión de la barra, que comienza en su pico, y una corriente de 150 amperes de pico, atrasada sesenta grados, desde los 40 milisegundos.
 La energización da 14.72 kilovoltios en el extremo y 499 amperes; el régimen es la caída de tensión del capítulo 11, 2.2 por ciento, y la carga extra la baja 562 voltios más.
 Un análisis transitorio en ngspice del mismo circuito da los mismos picos.
 Esta es la razón por la que los modelos dinámicos de una red se escriben así: cada generador, regulador, convertidor y carga agrega sus estados, y el análisis de pequeña señal calcula los autovalores de la matriz A de toda la red.
@@ -1123,7 +1123,7 @@ Como A depende de qué está conectado, un problema de optimización de topolog�
 
 ::: {.notes}
 Dos usos de la función de transferencia sin invertirla.
-La estabilidad se lee en la ubicación de los polos: la aplicamos a un lazo de regulación de tensión y a una línea con compensación serie.
+La estabilidad se lee en la ubicación de los polos: se aplica a un lazo de regulación de tensión y a una línea con compensación serie.
 La síntesis recorre el camino inverso, de la función al circuito.
 :::
 
@@ -1146,10 +1146,10 @@ Sección 16.6.1, ecuaciones (16.26) a (16.30), pp. 737–738.
 El libro juzga la estabilidad por la respuesta al impulso.
 Como h de t es la inversa de H, la condición se traduce en dos requisitos.
 Si H no es estrictamente propia, la división deja un polinomio en s, que en el tiempo son impulsos y sus derivadas: la red amplificaría sin límite las altas frecuencias.
-Y cada polo aporta un término exponencial que decae sólo si su parte real es negativa.
+Además, cada polo aporta un término exponencial que decae sólo si su parte real es negativa.
 «Un circuito es estable cuando todos los polos de su función de transferencia H(s) están en la mitad izquierda del plano s.» — p. 738.
 El libro trata como inestable el circuito LC sin resistencia, con polos sobre el eje: su respuesta al impulso no crece, pero tampoco se asienta, y excitado a su propia frecuencia crece como t por un seno.
-En la práctica, un sistema con polos sobre el eje está en el borde.
+En la práctica, un sistema con polos sobre el eje está en el límite de estabilidad.
 :::
 
 ## Pasivas siempre estables; activas, no siempre
@@ -1158,7 +1158,7 @@ $$
 H(s) = \frac{1/(LC)}{s^2 + (R/L)\,s + 1/(LC)}
 $$
 
-- *RLC* con $R > 0$: polos siempre a la izquierda; no hay de dónde sacar energía.
+- *RLC* con $R > 0$: polos siempre a la izquierda; ningún elemento aporta energía.
 - Una fuente controlada o un amplificador puede entregarla y llevar polos a la derecha.
 - Segundo orden: $s^2 + bs + c$ es estable si y sólo si $b > 0$ y $c > 0$.
 
@@ -1167,11 +1167,11 @@ Sección 16.6.1, ecuaciones (16.31) a (16.33), p. 738.
 :::
 
 ::: {.notes}
-Un circuito formado sólo por resistores, inductores y capacitores no puede tener una respuesta que crezca con las fuentes apagadas: no hay de dónde sacar la energía.
+Un circuito formado sólo por resistores, inductores y capacitores no puede tener una respuesta que crezca con las fuentes apagadas: no hay un elemento que aporte la energía.
 El libro lo muestra con el RLC serie: con elementos positivos, los dos polos tienen parte real negativa.
 Una fuente dependiente o un amplificador operacional, en cambio, pueden comportarse como una resistencia negativa; los dos ejemplos del libro que siguen buscan la ganancia en la que eso ocurre.
-La regla del segundo orden sale de que la suma de las raíces es menos b y el producto es c; desde el tercer orden ya no alcanza.
-Errata del libro: ecuación (16.31), p. 738, dice 1/L en el numerador; debe decir 1/(LC), porque sale de multiplicar por sC el numerador y el denominador de (1/sC)/(R + sL + 1/sC) y dividir por LC; con 1/L la ganancia de cd, H(0), valdría C en lugar de 1, y con el capacitor abierto en cd la salida tiene que ser igual a la entrada.
+La regla del segundo orden se deduce de que la suma de las raíces es menos b y el producto es c; desde el tercer orden ya no es suficiente.
+Errata del libro: ecuación (16.31), p. 738, dice 1/L en el numerador; debe decir 1/(LC), porque se obtiene al multiplicar por sC el numerador y el denominador de (1/sC)/(R + sL + 1/sC) y dividir por LC; con 1/L la ganancia de cd, H(0), valdría C en lugar de 1, y con el capacitor abierto en cd la salida tiene que ser igual a la entrada.
 :::
 
 ## Ejemplo 16.13 del libro: una fuente controlada que desestabiliza
@@ -1213,7 +1213,7 @@ Sección 16.6.1, ejemplo 16.14, pp. 739–740.
 
 ::: {.notes}
 El libro da directamente la función de transferencia de un filtro activo de segundo orden, sin dibujar el circuito.
-Como el denominador es de segundo orden, alcanza con la regla de los signos: los dos coeficientes tienen que ser positivos.
+Como el denominador es de segundo orden, basta con la regla de los signos: los dos coeficientes tienen que ser positivos.
 El término independiente vale uno siempre, así que la condición es sólo sobre el término en s: cuatro menos k mayor que cero.
 En el borde, con k igual a cuatro, el término en s desaparece y los polos quedan sobre el eje en más y menos j uno: el filtro se convierte en un oscilador de un radián por segundo.
 Con k igual a cinco, el par pasa a la derecha y la respuesta crece.
@@ -1239,7 +1239,7 @@ El diagrama se recorre de izquierda a derecha.
 La referencia entra por el signo más del sumador, y la tensión medida del generador vuelve por el signo menos: la salida del sumador es el error, la diferencia entre lo pedido y lo obtenido.
 El controlador multiplica el error por la ganancia K, y el amplificador, la excitatriz y el campo del generador lo retrasan, cada uno con su constante de tiempo: un décimo de segundo, cuatro décimos y un segundo.
 Las dos primeras etapas forman el regulador; las dos últimas, la planta.
-La medición se supone ideal, así que la realimentación es un simple cable de ganancia uno.
+La medición se supone ideal, así que la realimentación es una conexión directa de ganancia uno.
 Como los bloques están en serie, la función de lazo abierto es K sobre el producto de los tres retardos; la de lazo cerrado es esa función sobre uno más ella misma, que queda veinticinco K sobre el polinomio característico de la diapositiva siguiente.
 :::
 
@@ -1269,8 +1269,8 @@ Aplica las secciones 16.5 y 16.6.1; ejemplo propio.
 Ejemplo propio, con datos supuestos: un modelo muy simplificado del regulador de tensión de un generador.
 El regulador compara la tensión del generador con una referencia y amplifica la diferencia con una ganancia K.
 Cada etapa es un retardo de primer orden, la función de transferencia de un circuito RC del capítulo 7, y la medición se supone ideal.
-Con las salidas de las tres etapas como estado, cada ecuación dice que la etapa sigue a la anterior con su constante de tiempo.
-Los ceros de A dicen que cada etapa sólo ve a la anterior; el menos diez K de la esquina es la retroalimentación, también llamada realimentación, que cierra el lazo.
+Con las salidas de las tres etapas como estado, cada ecuación indica que la etapa sigue a la anterior con su constante de tiempo.
+Los ceros de A indican que cada etapa sólo depende de la anterior; el menos diez K de la esquina es la retroalimentación, también llamada realimentación, que cierra el lazo.
 El polinomio característico es el producto de los tres factores de lazo abierto más veinticinco K, y la función de la referencia a la tensión es veinticinco K sobre ese polinomio.
 Con K igual a cero los polos son menos diez, menos 2.5 y menos uno.
 :::
@@ -1298,7 +1298,7 @@ Aplica la sección 16.6.1; ejemplo propio, datos supuestos.
 ::: {.notes}
 Con los datos supuestos, un polo sobre el eje, s igual a j omega, tiene que anular a la vez la parte real y la imaginaria del polinomio.
 La parte imaginaria sólo contiene omega, y da la frecuencia de la oscilación: la raíz de 37.5, 6.124 radianes por segundo, casi un hertz.
-La parte real da la ganancia que pone los polos ahí: 19.25.
+La parte real da la ganancia que ubica los polos ahí: 19.25.
 El criterio general para tercer orden y más, el de Routh y Hurwitz, no está en el libro; aplicado aquí, su fila de s a la uno cambia de signo en el mismo 19.25.
 La suma de los tres polos es siempre menos 13.5, la traza de A, así que cuando el par está sobre el eje, el tercero está en menos 13.5.
 Con K igual a 25 el par ya está a la derecha y la oscilación duplica su amplitud cada 2.3 segundos, aunque los cuatro coeficientes del polinomio sigan siendo positivos.
@@ -1384,7 +1384,7 @@ Aplica las secciones 16.4 y 16.6.1; ejemplo propio, datos supuestos; gráfica pr
 Con los datos supuestos, la corriente de falla tiene dos pares de polos: los de la fuente, que dan el régimen, y los de la línea compensada.
 El régimen es el fasor de la tensión sobre la impedancia neta, 11.7 más j 144 ohms: la compensación baja la reactancia y aumenta la corriente de falla.
 En t igual a cero los dos términos valen lo mismo con signos opuestos, para que la corriente parta de cero.
-Pero el término de la línea, en lugar de una componente de cd, es una oscilación de 27.7 hertz que tarda en apagarse: a los cien milisegundos todavía tiene 1169 amperes de amplitud.
+Sin embargo, el término de la línea, en lugar de una componente de cd, es una oscilación de 27.7 hertz que tarda en apagarse: a los cien milisegundos todavía tiene 1169 amperes de amplitud.
 El máximo de la corriente supera en 40 por ciento al de la línea sin compensar.
 La tensión del capacitor serie llega a 430 kilovoltios, y por eso esos bancos llevan protecciones propias contra sobretensión.
 Un análisis transitorio en ngspice con los valores de seis cifras da los mismos valores que la suma de residuos; con cuatro cifras el máximo baja a 5069.1 amperes.
@@ -1408,11 +1408,11 @@ Extiende la sección 16.6.1; ejemplo propio, datos supuestos.
 :::
 
 ::: {.notes}
-Una corriente de 27.7 hertz en el estator de un generador que gira a 50 hertz produce un campo más lento que el rotor; para esa corriente la máquina se parece a un generador de inducción con deslizamiento negativo, y presenta una resistencia aparente negativa.
+Una corriente de 27.7 hertz en el estator de un generador que gira a 50 hertz produce un campo más lento que el rotor; para esa corriente la máquina se asemeja a un generador de inducción con deslizamiento negativo, y presenta una resistencia aparente negativa.
 Además, el rotor ve la diferencia, 22.3 hertz, y si el eje tiene un modo torsional cerca, las oscilaciones se refuerzan.
-Con datos supuestos, la simplificación más grosera es una resistencia menos R n en el lazo, que corre la parte real de los polos hacia la derecha; el umbral es R n igual a R, 11.7 ohms.
-Es la sección 16.6.1 aplicada a una red: mientras todo sea pasivo los polos no cruzan, y un elemento que entrega energía a la frecuencia del modo puede empujarlos.
-Sacar una línea paralela o cambiar la compensación mueve el modo: una configuración excelente en régimen puede dejar un modo mal amortiguado.
+Con datos supuestos, la simplificación más elemental es una resistencia menos R n en el lazo, que desplaza la parte real de los polos hacia la derecha; el umbral es R n igual a R, 11.7 ohms.
+Es la sección 16.6.1 aplicada a una red: mientras todo sea pasivo los polos no cruzan, y un elemento que entrega energía a la frecuencia del modo puede desplazarlos.
+Sacar una línea paralela o cambiar la compensación mueve el modo: una configuración favorable en régimen puede dejar un modo mal amortiguado.
 :::
 
 ## Síntesis de redes: el problema inverso
@@ -1420,7 +1420,7 @@ Sacar una línea paralela o cambiar la compensación mueve el modo: una configur
 - Análisis: del circuito a $H(s)$, con una sola respuesta.
 - Síntesis: de $H(s)$ a un circuito; puede haber muchos o ninguno.
 - Método: elegir una topología, calcular su $H$ e igualar coeficientes.
-- Sobran elementos: algunos valores se eligen libremente.
+- Hay más elementos que ecuaciones: algunos valores se eligen libremente.
 
 ::: {.ref}
 Sección 16.6.2, p. 740.
@@ -1429,7 +1429,7 @@ Sección 16.6.2, p. 740.
 ::: {.notes}
 El análisis parte de un circuito y obtiene una única función de transferencia; la síntesis recorre el camino inverso.
 Puede tener muchas soluciones, porque muchos circuitos realizan la misma función, o ninguna, porque no toda función racional se puede construir con ciertos elementos: una red pasiva no puede tener polos a la derecha.
-En el dominio s la comparación es entre coeficientes de polinomios, y eso la hace cómoda.
+En el dominio s la comparación es entre coeficientes de polinomios, y eso la simplifica.
 El procedimiento de los ejemplos del libro tiene tres pasos: elegir una topología, calcular su función en forma general e igualar coeficientes.
 Como casi siempre hay más elementos que ecuaciones, algunos valores se fijan de antemano y los demás se despejan.
 :::
@@ -1455,9 +1455,9 @@ Sección 16.6.2, ejemplo 16.15, figura 16.30, p. 741.
 
 ::: {.notes}
 El libro da la topología: un inductor en serie desde la fuente y, a la salida, un capacitor y un resistor en paralelo.
-Un solo nodo alcanza para obtener su función de transferencia en forma general, con uno sobre L C en el numerador y en el término independiente, y uno sobre R C en el término en s.
+Un solo nodo basta para obtener su función de transferencia en forma general, con uno sobre L C en el numerador y en el término independiente, y uno sobre R C en el término en s.
 Igualando con la función pedida quedan dos ecuaciones, L C igual a 0.1 y R C igual a un tercio, para tres incógnitas: hay que fijar una.
-Con R de cinco ohms salen un capacitor de 66.67 milifaradios y un inductor de 1.5 henrys; con R de un ohm, 333.3 milifaradios y 0.3 henrys.
+Con R de cinco ohms resultan un capacitor de 66.67 milifaradios y un inductor de 1.5 henrys; con R de un ohm, 333.3 milifaradios y 0.3 henrys.
 Las dos soluciones son igual de válidas, y eso es lo que distingue a la síntesis del análisis.
 El libro comprueba el resultado con un análisis de lazos del circuito b para un escalón.
 :::
@@ -1489,7 +1489,7 @@ Sección 16.6.2, ejemplo 16.16, ecuación (16.16.5), figura 16.32, pp. 743–744
 ::: {.notes}
 Se pide realizar un filtro pasabajas de segundo orden con cuatro admitancias y un amplificador operacional conectado como seguidor de tensión; la topología se conoce como Sallen-Key.
 El seguidor impone que la tensión del nodo 2 sea la de salida.
-En el nodo 2, la corriente que llega por Y3 es la que baja por Y4, y de ahí sale la tensión del nodo 1 en función de la salida.
+En el nodo 2, la corriente que llega por Y3 es la que baja por Y4, y de ahí se obtiene la tensión del nodo 1 en función de la salida.
 En el nodo 1, la corriente que entra por Y1 se reparte entre Y2, que va a la salida, e Y3.
 Reemplazando, queda el cociente de la diapositiva.
 Para elegir los elementos se razona con la función pedida: el numerador es una constante, así que el producto de Y1 por Y3 no puede depender de s, y los dos son resistores; y como la función es de segundo orden, hacen falta dos capacitores en los lugares restantes.
@@ -1510,7 +1510,7 @@ $$
 
 - $R_1 = R_2 = 10$ kΩ: $C_1 = 2\,\mu$F y $C_2 = 5$ nF.
 - $\omega_0 = 1000$ rad/s, $\zeta = 0.05$, $Q = 10$: polos $-50 \pm j998.7$.
-- $C_1/C_2 = 400 = (2Q)^2$: un filtro selectivo pide capacitores muy distintos.
+- $C_1/C_2 = 400 = (2Q)^2$: un filtro selectivo exige capacitores muy distintos.
 :::
 ::::
 
@@ -1522,14 +1522,14 @@ Sección 16.6.2, ejemplo 16.16, figura 16.33, pp. 744–745.
 Con resistores y capacitores, la función de la topología tiene la forma pedida, y hay dos ecuaciones para cuatro incógnitas.
 Eligiendo los dos resistores de diez kilohms, la ecuación del coeficiente de s da C1 de dos microfaradios, y la del término independiente, C2 de cinco nanofaradios.
 La función pedida tiene una frecuencia natural de mil radianes por segundo, 159 hertz, y una razón de amortiguamiento de 0.05, es decir, un factor de calidad de diez: polos muy cerca del eje.
-Con resistores iguales, esta topología da Q igual a medio por la raíz de C1 sobre C2, y la relación 400 que salió de la síntesis es justamente dos Q al cuadrado.
+Con resistores iguales, esta topología da Q igual a medio por la raíz de C1 sobre C2, y la relación 400 que resultó de la síntesis es dos Q al cuadrado.
 Los dos coeficientes del denominador son positivos para cualquier elección de elementos positivos, así que, por la regla del segundo orden, este circuito es estable siempre, aunque tenga un elemento activo.
 :::
 
 # 16.7 Resumen
 
 ::: {.notes}
-Juntamos las fórmulas del capítulo, las ideas que se llevan a la red y los problemas recomendados de cada sección.
+Se reúnen las fórmulas del capítulo, las ideas que se aplican a la red y los problemas recomendados de cada sección.
 Las erratas del resumen del libro están en las notas de la diapositiva siguiente.
 :::
 
@@ -1553,19 +1553,19 @@ Sección 16.7, p. 746; ecuaciones (16.4) a (16.8), (16.15), (16.21), (16.24) y (
 :::
 
 ::: {.notes}
-En s, la condición inicial de un inductor o de un capacitor es una fuente, de tensión en serie o de corriente en paralelo, y su polaridad sale de la ecuación del elemento.
+En s, la condición inicial de un inductor o de un capacitor es una fuente, de tensión en serie o de corriente en paralelo, y su polaridad se obtiene de la ecuación del elemento.
 La función de transferencia se define con condiciones nulas y es la transformada de la respuesta al impulso.
 Todas las funciones de un modelo de estado comparten el denominador, y los polos son los autovalores de A.
 Una red es estable si todos sus polos están a la izquierda; una red pasiva siempre lo es.
 Errata del libro: resumen, p. 746, ítem 2, dice para el capacitor vC = ∫ i dt → VC = 1/(sC) − v(0⁻)/s; debe decir vC = (1/C)∫ i dt → VC = I/(sC) + v(0⁻)/s, como la ecuación (16.8), porque al modelo impreso le falta la corriente I y tiene el signo de la condición inicial cambiado: con el capacitor aislado (I = 0) daría −v(0⁻)/s, menos la tensión inicial.
 :::
 
-## Lo que se lleva a la red
+## Lo que se aplica a la red
 
 - Maniobra con energía atrapada: el mismo transitorio, escalado por la tensión entre contactos.
 - Modelos dinámicos de la red: $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \mathbf{B}\mathbf{z}$; los modos son los autovalores.
 - Abrir o cerrar una línea, o conectar un banco, cambia $\mathbf{A}$ y mueve los polos.
-- Sólo lo activo (un control, una máquina, un convertidor) lleva polos a la derecha.
+- Sólo un elemento activo (un control, una máquina, un convertidor) lleva polos a la derecha.
 - Un modo mal amortiguado es tan importante como una sobrecarga.
 
 ::: {.ref}
@@ -1573,12 +1573,12 @@ Secciones 16.3, 16.5 y 16.6; ejemplos propios A a D.
 :::
 
 ::: {.notes}
-Los cuatro ejemplos propios dejan una idea cada uno.
+Los cuatro ejemplos propios aportan una conclusión cada uno.
 La reconexión del banco muestra que la carga atrapada es una fuente más: el transitorio es el del equipo descargado, escalado por la tensión entre los contactos en el instante del cierre, y el régimen no cambia; de ahí la maniobra sincronizada.
 El alimentador muestra que un modelo de estado tiene un denominador común: los modos son de la red, no de la entrada.
-El regulador muestra el método para encontrar un borde: armar el modelo, mirar sus autovalores y buscar el parámetro con el que cruzan el eje.
-Y la línea compensada muestra que una topología buena en régimen permanente puede dejar un modo mal amortiguado.
-Un optimizador de topología que sólo mira flujos de potencia no lo ve: hace falta mirar los polos del sistema completo.
+El regulador muestra el método para encontrar un borde: plantear el modelo, calcular sus autovalores y buscar el parámetro con el que cruzan el eje.
+La línea compensada muestra que una topología favorable en régimen permanente puede dejar un modo mal amortiguado.
+Un optimizador de topología que sólo evalúa flujos de potencia no lo detecta: hace falta examinar los polos del sistema completo.
 :::
 
 ## Para practicar
@@ -1599,7 +1599,7 @@ Preguntas de repaso, pp. 746–747; problemas, pp. 747–754.
 
 ::: {.notes}
 La columna del medio propone un recorrido corto por sección; la de la derecha da los rangos completos.
-Los marcados como más difíciles son el 16.14, el 16.16, el 16.49, el 16.50 y el 16.51.
+Los marcados con asterisco son el 16.14, el 16.16, el 16.49, el 16.50 y el 16.51.
 Los más cercanos a estos temas: el 16.19 y el 16.23, con dos condiciones iniciales como el ejemplo 16.4; el 16.24, donde la condición inicial es la única fuente, como la parte de entrada cero de la reconexión del banco; el 16.51, el modelo del ejemplo 16.10 con un escalón; y el 16.53 y el 16.54, de estabilidad.
 Los ejemplos están desarrollados en los [apuntes](../apuntes/cap16-aplicaciones-de-la-transformada-de-laplace/).
 Errata del libro: pie de la figura 16.80, p. 754, dice «Para el problema 16.67»; debe decir problema 16.60, porque es la figura que cita el enunciado del 16.60 y el capítulo termina en el problema 16.62.

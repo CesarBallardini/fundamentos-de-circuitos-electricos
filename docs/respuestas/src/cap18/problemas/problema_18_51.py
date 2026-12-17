@@ -4,7 +4,7 @@
 
 Planteo: I = 10/((1 + jω)(2 + jω)), i = 10(e^(−t) − e^(−2t))u(t); W = 2 ∫ i² dt = 200(½ − ⅔ + ¼) = 50/3.
 
-La energía sale de las fracciones parciales: ∫ e^(p_j t)e^(p_k t) dt de 0 a ∞ = −1/(p_j + p_k).
+La energía se obtiene de las fracciones parciales: ∫ e^(p_j t)e^(p_k t) dt de 0 a ∞ = −1/(p_j + p_k).
 """
 
 import sys

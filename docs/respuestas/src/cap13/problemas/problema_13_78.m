@@ -1,6 +1,6 @@
 function problema_13_78()
   % Problema 13.78 (Alexander y Sadiku, 3.ª ed., sección 13.8): bobinas acopladas con una resistencia común.
-  % Análisis nodal modificado (lo mismo que el .ac de ngspice a w = 1 rad/s).
+  % Análisis nodal modificado (equivalente al .ac de ngspice a w = 1 rad/s).
   elementos = {{'Vs', 's', '0', 100 * exp(-1j * 30 * pi / 180)}
                {'Z20', 's', 'p', 20}
                {'L1', 'p', 'm', 80j}   % punto arriba (p)

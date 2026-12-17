@@ -5,7 +5,7 @@ V1 a 0 DC 20
 VI a a2 DC 0
 R2 a2 b {12/5}
 R3 b 0 {8/6}
-* F1 empuja 0.2 I de tierra al nodo b
+* F1 hace circular 0.2 I de tierra al nodo b
 F1 0 b VI 0.2
 * Potencia absorbida = tension del + al - por la corriente que entra por el +.
 * i(v1) entra a la fuente de 20 V por su +; el + de F1 es tierra y por alli entran 0.2 I.

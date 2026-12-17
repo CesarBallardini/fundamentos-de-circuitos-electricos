@@ -1,6 +1,6 @@
 function problema_13_82()
   % Problema 13.82 (Alexander y Sadiku, 3.ª ed., sección 13.8): un transformador ideal y dos fuentes.
-  % Análisis nodal modificado con el transformador ideal (lo mismo que el .ac de ngspice).
+  % Análisis nodal modificado con el transformador ideal (equivalente al .ac de ngspice).
   elementos = {{'V1', 's', '0', 40 * exp(1j * 60 * pi / 180)}
                {'Z2', 's', 'p', 2}
                {'Zc', 'p', 'q', -4j}

@@ -1692,7 +1692,7 @@ R = p/I² con la corriente del 2.59; en paralelo cada una recibe 100 V: I = 100/
 
 **2.61** — lámparas = R1 y R3; I = 1.255 A; costo = 1.35 USD
 
-Seis pares posibles: I = √(70/(Rx ∥ Ry)) debe quedar entre 1.14 y 1.26 A; gana el más barato. *Nota: La fuente se toma como de potencia fija, 70 W. También cumplen R2 y R3, dos R2 o dos R3, pero cuestan más; la elección incluye la lámpara de tamaño no estándar.*
+Seis pares posibles: I = √(70/(Rx ∥ Ry)) debe quedar entre 1.14 y 1.26 A; se elige el más barato. *Nota: La fuente se toma como de potencia fija, 70 W. También cumplen R2 y R3, dos R2 o dos R3, pero cuestan más; la elección incluye la lámpara de tamaño no estándar.*
 
 ??? example "Código del problema 2.61"
 

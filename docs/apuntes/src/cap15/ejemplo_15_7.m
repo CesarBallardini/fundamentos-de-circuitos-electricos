@@ -45,7 +45,7 @@ function lista = polos(den)
     j = find(abs(raices(k) - lista(:, 1)) < 1e-6 * max(1, abs(lista(:, 1))), 1);
     if isempty(j)
       lista(end + 1, :) = [raices(k), 1];
-    else   % una raíz repetida sale partida en el redondeo
+    else   % una raíz repetida resulta separada por el redondeo
       m = lista(j, 2);
       lista(j, :) = [(lista(j, 1) * m + raices(k)) / (m + 1), m + 1];
     end

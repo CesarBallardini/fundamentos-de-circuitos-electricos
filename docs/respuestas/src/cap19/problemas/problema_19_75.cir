@@ -1,5 +1,5 @@
 Problema 19.75 - una red z y una red y en cascada
-* La red z se arma con fuentes controladas por corriente: en el puerto 1, V1 = z11*I1 + z12*I2
+* La red z se forma con fuentes controladas por corriente: en el puerto 1, V1 = z11*I1 + z12*I2
 * (H11 y H12 en serie); en el puerto 2, V2 = z21*I1 + z22*I2. Los amperimetros Vi1 y Vi2 miden
 * I1 e I2, que entran a la red por los bornes n1 y n2.
 * La red y va entre n2 y n3 con cuatro fuentes G: I1 = 8*V(n2) - 4*V(n3), I2 = 2*V(n2) + 10*V(n3).

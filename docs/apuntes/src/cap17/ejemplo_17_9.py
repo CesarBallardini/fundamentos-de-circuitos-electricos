@@ -2,7 +2,7 @@
 
 La fuente del ejemplo 17.7 tiene cd 1 y armónicas de amplitud ∣Vn∣ = 2/sqrt(1 + n²); por Parseval, con las
 cuatro primeras, Vrms = sqrt(1 + (1/2)Σ ∣Vn∣²). La función es v = πe^t/senh π en −π < t < π; su valor exacto, de
-integrar v² en un período, es sqrt(π coth π): la suma converge despacio porque v salta en t = ±π.
+integrar v² en un período, es sqrt(π coth π): la suma converge lentamente porque v salta en t = ±π.
 
 Respuesta del libro: Vrms = sqrt(1 + (1/2)(2 + 0.8 + 0.4 + 0.2353)) = 1.649 V.
 """

@@ -3,7 +3,7 @@
 Cada función problema_19_N() resuelve un problema y devuelve un dict con las magnitudes pedidas, más 'metodo' y, si
 corresponde, 'nota'. Las corrientes de los puertos entran a la red por el borne + de cada puerto, como en el libro.
 
-Las cuentas se hacen sin álgebra simbólica, con piezas propias:
+Los cálculos se hacen sin álgebra simbólica, con piezas propias:
 
 - Circuito: el análisis nodal modificado de un circuito lineal en un punto s (s = jω para un fasor, s = 0 en cd, o
   un s cualquiera para comprobar una función de s). Elementos: impedancias y admitancias, fuentes independientes,
@@ -12,7 +12,7 @@ Las cuentas se hacen sin álgebra simbólica, con piezas propias:
 - Los parámetros se calculan como los define el libro: se fijan las dos variables independientes del conjunto (para
   z11 y z21, I1 = 1 A con el puerto 2 abierto, I2 = 0) y se resuelve el circuito.
 - Red: una red de dos puertos guardada como dos soluciones independientes de sus variables (V1, I1, V2, I2). De ahí
-  sale cualquiera de los seis conjuntos (z, y, h, g, T, t), o el aviso de que no existe; las conexiones serie,
+  se obtiene cualquiera de los seis conjuntos (z, y, h, g, T, t), o el aviso de que no existe; las conexiones serie,
   paralelo, cascada, serie-paralelo y paralelo-serie; y la red cargada (fuente con impedancia y carga).
 - Racional: cociente de polinomios en s (numpy.poly1d), para las respuestas en función de s, con su texto KaTeX.
 """
@@ -608,7 +608,7 @@ def _g4(x):
 
 
 def red_de(circuito):
-    """Red de un Circuito con puertos (atajo)."""
+    """Red de un Circuito con puertos (forma abreviada)."""
     return Red.de_circuito(circuito)
 
 
@@ -706,7 +706,7 @@ def circuito_19_4(s=0j):
 def problema_19_4():
     """Una π: 12 Ω en derivación en la entrada, j10 Ω en serie y −j5 Ω en derivación en la salida.
 
-    Con el puerto 2 abierto, z11 = 12 ∥ (j10 − j5) y V2 sale del divisor entre j10 y −j5.
+    Con el puerto 2 abierto, z11 = 12 ∥ (j10 − j5) y V2 se obtiene del divisor entre j10 y −j5.
     """
     red = red_de(circuito_19_4())
     return {
@@ -1458,7 +1458,7 @@ def problema_19_35():
 def problema_19_36():
     """[h] = [16 Ω, 3; −2, 0.01 S]; fuente de 10 V con 4 Ω; carga de 25 Ω.
 
-    Con V1 = 10 − 4·I1 y V2 = −25·I2 en las ecuaciones h salen las cuatro variables de los puertos.
+    Con V1 = 10 − 4·I1 y V2 = −25·I2 en las ecuaciones h se obtienen las cuatro variables de los puertos.
     """
     x = Red.de('h', [[16, 3], [-2, 0.01]]).cargada(10.0, 4.0, 25.0)
     return {
@@ -1485,7 +1485,7 @@ def problema_19_37():
         **matriz('h', red.param('h')),
         'V (5 Ω) [V]': numero(x['V2']),
         'V por análisis directo [V]': numero(c.v(c.resolver(), '2')),
-        'metodo': 'Ecuaciones h con V1 = 10 V y V2 = −5·I2; el análisis nodal directo da lo mismo.',
+        'metodo': 'Ecuaciones h con V1 = 10 V y V2 = −5·I2; el análisis nodal directo da el mismo resultado.',
     }
 
 
@@ -1820,22 +1820,22 @@ def problema_19_54():
     """Problema 19.54.
 
     T a partir de y: se despeja V1 de la segunda ecuación y, V1 = −(y22/y21)·V2 + (1/y21)·I2, y en la primera,
-    I1 = y11·V1 + y12·V2 = −(Δy/y21)·V2 + (y11/y21)·I2. Comparando con V1 = A·V2 − B·I2 e I1 = C·V2 − D·I2 salen
-    los cuatro.
+    I1 = y11·V1 + y12·V2 = −(Δy/y21)·V2 + (y11/y21)·I2. Comparando con V1 = A·V2 − B·I2 e I1 = C·V2 − D·I2
+    resultan los cuatro.
     """
     return {
         'A': r'$-\frac{\mathbf{y}_{22}}{\mathbf{y}_{21}}$',
         'B [Ω]': r'$-\frac{1}{\mathbf{y}_{21}}$',
         'C [S]': r'$-\frac{\Delta_y}{\mathbf{y}_{21}}$',
         'D': r'$-\frac{\mathbf{y}_{11}}{\mathbf{y}_{21}}$',
-        'metodo': 'De I2 = y21·V1 + y22·V2 sale V1 en función de V2 y −I2; se reemplaza en la de I1.',
+        'metodo': 'De I2 = y21·V1 + y22·V2 se obtiene V1 en función de V2 y −I2; se reemplaza en la de I1.',
     }
 
 
 def problema_19_55():
     """Problema 19.55.
 
-    Parámetros g a partir de z: de V1 = z11·I1 + z12·I2 sale I1 = V1/z11 − (z12/z11)·I2, y en la segunda ecuación z,
+    Parámetros g a partir de z: de V1 = z11·I1 + z12·I2 resulta I1 = V1/z11 − (z12/z11)·I2, y en la segunda ecuación z,
     V2 = (z21/z11)·V1 + (Δz/z11)·I2.
     """
     return {
@@ -2065,7 +2065,7 @@ def problema_19_65():
         **matriz('y', red.param('y')),
         'metodo': 'Análisis nodal del circuito completo tal como está dibujado (puerto en corto, 1 V en el otro).',
         'nota': f'La suma de los z ([4, 2; 2, 2] + [2, 1; 1, 1]) daría y11 = {_g4(ingenuo[0, 0])} S, '
-        f'y12 = {_g4(ingenuo[0, 1])} S, y22 = {_g4(ingenuo[1, 1])} S, pero no vale: el lazo une los '
+        f'y12 = {_g4(ingenuo[0, 1])} S, y22 = {_g4(ingenuo[1, 1])} S, pero no es válida: el lazo une los '
         'dos bornes superiores de la red de abajo y cortocircuita su resistor serie de 1 Ω, de modo que la corriente '
         'que entra a esa red por un borne no sale por el otro del mismo puerto.',
     }
@@ -2238,7 +2238,7 @@ def problema_19_71():
     return {
         **matriz('z', suma.param('z')),
         'metodo': 'Suma de los g (entradas en paralelo, salidas en serie) y conversión a z; el análisis nodal del '
-        'circuito completo da lo mismo, porque el transformador aísla el secundario.',
+        'circuito completo da el mismo resultado, porque el transformador aísla el secundario.',
     }
 
 
@@ -2692,9 +2692,9 @@ def problema_19_93():
     """Transistor con hie = 2 kΩ, hre = 2.5·10⁻⁴, hfe = 150, hoe = 10 µS; Rs = 1 kΩ, RE = 0.2 kΩ, carga de 3.8 kΩ."""
     resultado = _amplificador_re(2e3, 2.5e-4, 150, 10e-6, 1e3, 200, 3.8e3)
     resultado['nota'] += (
-        ' Zsal sale negativa con estos datos: la realimentación interna hre·hfe = 0.0375 supera a (Rs + hie)·hoe = '
+        ' Zsal resulta negativa con estos datos: la realimentación interna hre·hfe = 0.0375 supera a (Rs + hie)·hoe = '
         '0.03 (sin RE la fórmula del libro ya daría 3000/(0.03 − 0.0375) < 0), y el resistor de emisor no alcanza a '
-        'compensarla. Es lo que dice el modelo con los valores impresos.'
+        'compensarla. Es el resultado del modelo con los valores impresos.'
     )
     return resultado
 
@@ -2853,7 +2853,7 @@ def problema_19_98():
         'Vo/Vs': numero(x['V2']),
         'Vs [V]': numero(16 / x['V2']),
         'metodo': 'Cascada de los dos bloques (producto de matrices de transmisión) con la fuente de 1 Ω y la carga.',
-        'nota': 'El signo de Vs sale de las dos inversiones de fase: la ganancia de cada etapa es negativa y la '
+        'nota': 'El signo de Vs resulta de las dos inversiones de fase: la ganancia de cada etapa es negativa y la '
         'de las '
         'dos juntas, positiva.',
     }
@@ -2870,7 +2870,7 @@ def problema_19_99():
 
     z de la T: [Z1 + Z3, Z3; Z3, Z2 + Z3]. z de la π, con Σ = Za + Zb + Zc: z11 = Zc(Za + Zb)/Σ, z12 = z21 = ZaZc/Σ,
     z22 = Za(Zb + Zc)/Σ. Igualando: Z3 = ZcZa/Σ, Z1 = z11 − z12 = ZbZc/Σ y Z2 = z22 − z12 = ZaZb/Σ. Con estas tres,
-    Z1Z2 + Z2Z3 + Z3Z1 = ZaZbZc(Za + Zb + Zc)/Σ² = ZaZbZc/Σ, y al dividir por cada una sale la rama de la π opuesta.
+    Z1Z2 + Z2Z3 + Z3Z1 = ZaZbZc(Za + Zb + Zc)/Σ² = ZaZbZc/Σ, y al dividir por cada una resulta la rama de la π opuesta.
     """
     return {
         'Δ → Y (9.68)': r'$\mathbf{Z}_1 = \frac{\mathbf{Z}_b\mathbf{Z}_c}{\Sigma},\ '

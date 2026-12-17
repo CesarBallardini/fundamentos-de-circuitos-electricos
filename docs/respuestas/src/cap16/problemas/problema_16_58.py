@@ -1,7 +1,7 @@
 """Problema 16.58 (Alexander y Sadiku, 3.ª ed., sección 16.6): síntesis de un pasaaltos inversor.
 
 Con la topología de admitancias del problema, Vo/Vs = −Y3/(Y1 + Y2) = −sC2/(sC1 + 1/R1) =
-−(C2/C1)·s/(s + 1/(R1C1)). La función pedida exige C2 = C1 y R1C1 = 0.1 s; con R1 = 1 kΩ (dato) salen C1 y C2.
+−(C2/C1)·s/(s + 1/(R1C1)). La función pedida exige C2 = C1 y R1C1 = 0.1 s; con R1 = 1 kΩ (dato) se obtienen C1 y C2.
 """
 
 import sys

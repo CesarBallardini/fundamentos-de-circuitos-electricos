@@ -2,7 +2,7 @@ function problema_9_45()
   % Problema 9.45 (Alexander y Sadiku, 3.ª ed., sección 9.5): dos divisores de corriente.
   % Dos divisores de corriente; el 2 Ω en serie con la fuente de corriente no influye.
   par = @(z) 1 / sum(1 ./ z);   % impedancias en paralelo: par([Z1 Z2 ...])
-  Zc = par([-2j, 2]);                      % lo que cuelga de c
+  Zc = par([-2j, 2]);                      % la impedancia conectada a c
   I_rama = 5 * -2j / (-2j + 4j + Zc);      % la parte de los 5 A que va de b hacia c
   imprimir_fasor('Io', I_rama * -2j / (-2j + 2), ' A');
 end

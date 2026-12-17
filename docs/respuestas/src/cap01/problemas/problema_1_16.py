@@ -2,7 +2,7 @@
 
 Figura 1.27: la corriente sube linealmente de 0 a 60 mA en 2 s y baja a 0 en 4 s; la tensión es 5 V hasta 2 s y
 −5 V de 2 a 4 s. Por tramos, p = v·i es 150t mW y 150t − 600 mW: dos rectas, así que la energía, el área bajo
-p(t), sale exacta por trapecios. La potencia salta de 300 mW a −300 mW en 2 s y las dos áreas se cancelan.
+p(t), resulta exacta por trapecios. La potencia salta de 300 mW a −300 mW en 2 s y las dos áreas se cancelan.
 """
 
 import sys

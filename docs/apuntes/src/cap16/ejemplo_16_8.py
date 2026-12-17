@@ -5,7 +5,7 @@ La fuente entrega Io por 1 Ω a un nodo del que bajan dos ramas: s y 4 Ω en ser
 
     I2 = 0.5,   V = I2·(2 + 1/(2s)) = (4s + 1)/(4s),   I1 = V/(s + 4),   Io = I1 + I2,   H = 1/Io
 
-Cada cantidad se lleva como un cociente de polinomios.
+Cada cantidad se representa como un cociente de polinomios.
 
 Respuesta del libro: H(s) = 4s(s + 4)/(2s² + 12s + 1) = (4s² + 16s)/(2s² + 12s + 1).
 """

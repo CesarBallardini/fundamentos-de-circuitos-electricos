@@ -1,8 +1,8 @@
 """Problema 5.39 (Alexander y Sadiku, 3.ª ed., sección 5.6): la entrada que da una salida dada.
 
 Figura 5.76: sumador inversor con 50 kΩ de realimentación; entran +2 V por 10 kΩ, v2 por 20 kΩ y −1 V por
-50 kΩ, y la salida vale −16.5 V. La LCK en la tierra virtual dice que las corrientes de entrada suman −vo/Rf:
-2/10k + v2/20k − 1/50k = 16.5/50k, de donde sale v2.
+50 kΩ, y la salida vale −16.5 V. La LCK en la tierra virtual establece que las corrientes de entrada suman −vo/Rf:
+2/10k + v2/20k − 1/50k = 16.5/50k, de donde se obtiene v2.
 """
 
 import sys

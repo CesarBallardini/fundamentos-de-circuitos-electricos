@@ -1,8 +1,8 @@
 """Ejemplo 19.8 (Alexander y Sadiku, 3.ª ed., sección 19.5, p. 865): parámetros de transmisión con una fuente 3·I1.
 
 Figura 19.32: 10 Ω en serie desde el puerto 1, 20 Ω a tierra y, en la rama de arriba, una fuente de tensión 3·I1 con el
-+ a la izquierda hasta el puerto 2. Con la salida abierta, V1 = 30·I1 y V2 = 17·I1; con la salida en corto salen B y D.
-La fuente controlada se nota en ΔT ≠ 1.
++ a la izquierda hasta el puerto 2. Con la salida abierta, V1 = 30·I1 y V2 = 17·I1; con la salida en corto resultan
+B y D. La fuente controlada se nota en ΔT ≠ 1.
 
  Respuesta del libro: A = 1.765, B = 15.29 Ω, C = 0.0588 S, D = 1.176.
 """

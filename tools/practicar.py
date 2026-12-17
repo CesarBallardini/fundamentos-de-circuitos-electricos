@@ -284,7 +284,7 @@ def lineas_de_notas(grupo, secciones, datos, figuras):
     ]
     lineas += [f'{p}: {datos[p]["tema"]}.' for p in grupo]
     if len(grupo) == 1 and figuras.get(grupo[0]):
-        lineas.append('La figura va sola en la diapositiva: más chica, sus rótulos no se leerían en una pantalla.')
+        lineas.append('La figura va sola en la diapositiva: más pequeña, sus rótulos no se leerían en una pantalla.')
     if any(not figuras.get(p) for p in grupo):
         lineas.append(
             'Los problemas de la línea «Sin figura» no citan una figura propia; también enlazan con su respuesta.'

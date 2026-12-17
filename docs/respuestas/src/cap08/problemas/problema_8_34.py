@@ -4,7 +4,7 @@ La fuente 20u(−t) V va del nodo a a la referencia; de a a la referencia, 5 Ω;
 la referencia, ¼ H (corriente i, hacia abajo).
 
 Antes, en cd: v = 20 V e i = 0. Después, la fuente apagada es un corto que pone a en la referencia y deja al
-capacitor y al inductor en un lazo sin resistencia; el capacitor empuja la corriente hacia arriba por el
+capacitor y al inductor en un lazo sin resistencia; el capacitor impulsa la corriente hacia arriba por el
 inductor, contra el sentido de i, así que L·di/dt(0+) = −v(0).
 """
 
@@ -51,7 +51,7 @@ def producto(s):
 class SegundoOrden:
     """Respuesta x(t) = final + natural, con la natural de s² + a1·s + a0 = 0, para t > 0.
 
-    Las constantes salen de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
+    Las constantes resultan de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
     A·e^(s1·t) + B·e^(s2·t) (raíces reales), (A + Bt)e^(−αt) (raíz doble) y e^(−αt)(A cos ωd·t + B sen ωd·t).
     """
 

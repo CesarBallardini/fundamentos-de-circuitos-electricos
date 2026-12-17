@@ -7,7 +7,7 @@ R20 n 0 20k
 R10 n x 10k
 C1 n x 2u IC=1
 Vm x o 0
-* Vt no forma parte del circuito: marca el instante 1 ns para que .meas mida justo despues de t = 0.
+* Vt no forma parte del circuito: marca el instante 1 ns para que .meas mida inmediatamente despues de t = 0.
 Vt tm 0 PWL(0 0 1n 1)
 .options method=gear
 .tran 20u 0.4 0 0.1m uic

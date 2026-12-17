@@ -1,5 +1,5 @@
 Problema 4.35 - el problema 4.12 con Thevenin
-* El 5 ohm va de b a c: se saca para el equivalente y se repone en la copia _c.
+* El 5 ohm va de b a c: se retira para el equivalente y se repone en la copia _c.
 * Copia _o: terminales abiertos (VTh = v(b) - v(c)).
 V1_o a_o 0 DC 12
 R1_o a_o b_o 6

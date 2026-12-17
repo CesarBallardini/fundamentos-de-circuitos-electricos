@@ -3,7 +3,7 @@
 Dos fuentes de 120∠0° V rms apiladas, con el neutro en el medio: la línea 1 está a +120 V y la 2 a −120 V
 respecto del neutro, a 60 Hz. Una lámpara de 10 Ω va de la línea 1 al neutro, una heladera de 10 Ω + 15 mH del
 neutro a la línea 2 y una estufa de 30 Ω entre las dos líneas. Las tensiones son fijas, así que cada corriente
-sale de la ley de Ohm. Las tres corrientes van con el sentido de las flechas (hacia las cargas), con
+se obtiene de la ley de Ohm. Las tres corrientes van con el sentido de las flechas (hacia las cargas), con
 I1 + In + I2 = 0; S es lo que absorben las tres cargas.
 """
 

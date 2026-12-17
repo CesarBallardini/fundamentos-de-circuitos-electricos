@@ -1,5 +1,5 @@
 Problema 16.20 - red RLC con fuente de corriente exponencial y condiciones iniciales
-* B1 inyecta exp(-t) A en a; el capacitor arranca con 2 V (+ en a) y el inductor con 1 A hacia abajo.
+* B1 inyecta exp(-t) A en a; el capacitor comienza con 2 V (+ en a) y el inductor con 1 A hacia abajo.
 B1 0 a I=exp(-time)
 R1 a 0 1
 C1 a b 1 IC=2

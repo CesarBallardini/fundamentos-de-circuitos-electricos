@@ -1,5 +1,5 @@
 Problema 10.10 - transconductancia de ganancia grande (figura 10.59), omega = 2000 rad/s
-* 36 sen 2000t A = 36 cos(2000t - 90) A, que entra en el nodo a; G1 saca 0.1 v(a) del nodo b.
+* 36 sen 2000t A = 36 cos(2000t - 90) A, que entra en el nodo a; G1 extrae 0.1 v(a) del nodo b.
 I1 0 a AC 36 -90
 R1 a 0 2k
 L1 a 0 50m

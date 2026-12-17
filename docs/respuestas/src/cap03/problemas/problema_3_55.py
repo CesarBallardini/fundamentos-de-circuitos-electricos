@@ -13,7 +13,7 @@ import numpy as np
 
 
 def resolver():
-    """Arma el sistema A·x = b, lo resuelve y devuelve las magnitudes, con la unidad en la clave."""
+    """Plantea el sistema A·x = b, lo resuelve y devuelve las magnitudes, con la unidad en la clave."""
     vBL = 8  # fuente de 8 V
     # fmt: off
     #              vTL   vTR  vX

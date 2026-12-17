@@ -5,7 +5,7 @@ Pulso de 10 V entre 0 y 2 s; 2 Ω en serie hacia 2 Ω en paralelo con 1 H; vo es
 Planteo: Thévenin: Vth = Vs/2, Rth = 1 Ω; Vo = Vth·jω/(1 + jω) con Vs = 10(1 − e^(−j2ω))/jω, así que Vo = 5(1 −
 e^(−j2ω))/(1 + jω).
 
-El programa arma el Thévenin visto desde el inductor y evalúa vo en t = 1 s; la expresión de vo(t) va como texto.
+El programa plantea el Thévenin visto desde el inductor y evalúa vo en t = 1 s; la expresión de vo(t) va como texto.
 """
 
 import math

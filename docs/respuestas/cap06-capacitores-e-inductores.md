@@ -230,7 +230,7 @@ v = (1/C)∫₀ᵗ i dτ y p = v·i.
 
 **6.10** — i(t) = 32 en 0 < t < 1 µs; 0 en 1 < t < 3 µs; −32 en 3 < t < 4 µs kA
 
-i = C dv/dt con la pendiente de cada tramo (16 V/µs). *Nota: Las corrientes de 32 kA salen de rampas de microsegundos sobre 2 mF; el dato es el impreso.*
+i = C dv/dt con la pendiente de cada tramo (16 V/µs). *Nota: Las corrientes de 32 kA resultan de rampas de microsegundos sobre 2 mF; el dato es el impreso.*
 
 ??? example "Código del problema 6.10"
 
@@ -1148,7 +1148,7 @@ w = Li²/2 (parte de energía nula).
 
 **6.44** — a) vL(t) = $-2e^{-400t}$ V; b) vR(t) = $-2e^{-400t}$ V; c) ¿vR + vL = 0? = no: vale −4e^(−400t) V; lo que se anula es vL − vR (LTK en el lazo); d) w(0) = 125 µJ
 
-vL = L di/dt; elementos en paralelo tienen la misma tensión; w = Li²/2. *Nota: Con vR = −2e^(−400t) V el resistor lleva −1e^(−400t) mA, que no anula la corriente del reactor: para que el par sea un lazo aislado hace falta otro elemento; el problema sólo pide tensiones.*
+vL = L di/dt; elementos en paralelo tienen la misma tensión; w = Li²/2. *Nota: Con vR = −2e^(−400t) V el resistor lleva −1e^(−400t) mA, que no anula la corriente del reactor: para que el par sea un lazo aislado se necesita otro elemento; el problema sólo pide tensiones.*
 
 ??? example "Código del problema 6.44"
 
@@ -1598,7 +1598,7 @@ a) di/dt común. b) Flujo ∫v dτ común: i = (1/L)∫v dτ.
 
 **6.60** — vo(t) = $4e^{-2t}$ V; io(t) = $2.4-0.4e^{-2t}$ A
 
-Tensión impuesta por la fuente; io(t) = io(0) + (1/L)∫₀ᵗ v dτ. *Nota: La figura dibuja el símbolo de fuente de corriente con un valor en volts; se la toma como fuente de tensión, que es lo que dice su valor (con una fuente de corriente faltaría la corriente inicial del 3 H).*
+Tensión impuesta por la fuente; io(t) = io(0) + (1/L)∫₀ᵗ v dτ. *Nota: La figura dibuja el símbolo de fuente de corriente con un valor en volts; se la toma como fuente de tensión, que es lo que indica su valor (con una fuente de corriente faltaría la corriente inicial del 3 H).*
 
 ??? example "Código del problema 6.60"
 
@@ -1782,7 +1782,7 @@ Ecuación L di/dt = −i, de primer orden: i = i(0)e^(−t/L). *Nota: La otra el
 
 **6.67** — vo(t) = $-100(1-\cos 50t)$ mV; vo(t) con vo(0) = 100 mV = $100\cos 50t$ mV
 
-vo = −(1/RC)∫₀ᵗ vi dτ, con 1/RC = 500 s⁻¹. *Nota: El enunciado no da vo(0). Con vo(0) = 0 aparece el término constante −100 mV; si el capacitor arranca con vo(0) = 100 mV, queda sólo la parte alterna, 100 cos 50t mV.*
+vo = −(1/RC)∫₀ᵗ vi dτ, con 1/RC = 500 s⁻¹. *Nota: El enunciado no da vo(0). Con vo(0) = 0 aparece el término constante −100 mV; si el capacitor comienza con vo(0) = 100 mV, queda sólo la parte alterna, 100 cos 50t mV.*
 
 ??? example "Código del problema 6.67"
 
@@ -2120,7 +2120,7 @@ Se sigue la señal: cada integrador con RC = 1 s cambia el signo e integra; el s
 
 **6.81** — integrador A = f por 500 kΩ y v por 200 kΩ; C = 1 µF: da v'; integrador B = v' por 1 MΩ; C = 1 µF: da −v; inversor = 1 MΩ y 1 MΩ: da v
 
-v'' = −2f − 5v integrado dos veces; los pesos 2 y 5 salen de R = 1/(peso·C). *Nota: Sin condiciones iniciales dadas, los capacitores parten descargados. Diseño posible, comprobado en la prueba con la netlist problema-6-81.cir; hay otros.*
+v'' = −2f − 5v integrado dos veces; los pesos 2 y 5 resultan de R = 1/(peso·C). *Nota: Sin condiciones iniciales dadas, los capacitores parten descargados. Diseño posible, comprobado en la prueba con la netlist problema-6-81.cir; hay otros.*
 
 ??? example "Código del problema 6.81"
 

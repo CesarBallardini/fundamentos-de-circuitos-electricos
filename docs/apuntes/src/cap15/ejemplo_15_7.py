@@ -32,7 +32,7 @@ def polos(den):
     lista = []
     for raiz in np.roots(den):
         for k, (polo, m) in enumerate(lista):
-            if abs(raiz - polo) < 1e-6 * max(1.0, abs(polo)):  # una raíz repetida sale partida en el redondeo
+            if abs(raiz - polo) < 1e-6 * max(1.0, abs(polo)):  # una raíz repetida resulta separada por el redondeo
                 lista[k] = ((polo * m + raiz) / (m + 1), m + 1)
                 break
         else:

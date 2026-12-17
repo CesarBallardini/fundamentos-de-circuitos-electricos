@@ -1234,7 +1234,7 @@ Valores rms. Equivalente por fase con VAN de la carga como referencia. *Nota: Co
 
 **12.46** — P estrella = 121 W; P delta = 363 W; mayor = delta (3 veces la de la estrella)
 
-Valores rms. P = 3·V²/R con la tensión que ve cada resistencia.
+Valores rms. P = 3·V²/R con la tensión aplicada a cada resistencia.
 
 ??? example "Código del problema 12.46"
 

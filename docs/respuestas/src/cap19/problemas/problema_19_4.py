@@ -1,7 +1,7 @@
 """Problema 19.4 (Alexander y Sadiku, 3.ª ed., sección 19.2): parámetros z de una π con impedancias.
 
 Figura 19.68: 12 Ω en derivación en la entrada, j10 Ω en serie y −j5 Ω en derivación en la salida. Con el puerto 2
-abierto, z11 = 12 ∥ (j10 − j5), y V2 sale del divisor entre j10 Ω y −j5 Ω.
+abierto, z11 = 12 ∥ (j10 − j5), y V2 se obtiene del divisor entre j10 Ω y −j5 Ω.
 """
 
 import sys

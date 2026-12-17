@@ -4,7 +4,7 @@ La fuente 4u(t) A entra en el nodo a; de a a la referencia, 2 Ω y 1 H (corrient
 referencia, 1 H (corriente i2). Todo parte de cero.
 
 LCK en a: va = 2·(4 − i1 − i2). En cada inductor: di1/dt = va y di2/dt = va − 3·i2. Al final, el inductor de i1
-pone a en la referencia y se lleva los 4 A.
+pone a en la referencia y toma los 4 A.
 """
 
 import math
@@ -52,7 +52,7 @@ def producto(s):
 class SegundoOrden:
     """Respuesta x(t) = final + natural, con la natural de s² + a1·s + a0 = 0, para t > 0.
 
-    Las constantes salen de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
+    Las constantes resultan de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
     A·e^(s1·t) + B·e^(s2·t) (raíces reales), (A + Bt)e^(−αt) (raíz doble) y e^(−αt)(A cos ωd·t + B sen ωd·t).
     """
 

@@ -21,7 +21,7 @@ def resolver():
     a0 = (R1 + R2) * R2 - R2**2
     raiz = math.sqrt(a1**2 - 4 * a2 * a0)
     s1, s2 = (-a1 + raiz) / (2 * a2), (-a1 - raiz) / (2 * a2)
-    vo0 = R2 * (0.0 - 0.0)  # las corrientes de los inductores arrancan en cero
+    vo0 = R2 * (0.0 - 0.0)  # las corrientes de los inductores parten de cero
     dvo0 = R2 * ((Vs - vo0) / L1 - vo0 / L2)  # di1/dt − di2/dt
     a = (dvo0 - s2 * vo0) / (s1 - s2)  # vo = A·e^(s1 t) + B·e^(s2 t), con vo(∞) = 0
     return {

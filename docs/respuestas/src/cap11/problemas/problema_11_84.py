@@ -1,7 +1,7 @@
 """Problema 11.84 (Alexander y Sadiku, 3.ª ed., sección 11.9): costo anual con cargo por demanda.
 
 1200 MWh por año con una demanda máxima de 2.4 MVA; la tarifa cobra 30 USD por kVA de demanda al año y 4
-centavos por kWh. La tarifa única que recauda lo mismo es el costo dividido por la energía.
+centavos por kWh. La tarifa única que recauda el mismo importe es el costo dividido por la energía.
 """
 
 import sys

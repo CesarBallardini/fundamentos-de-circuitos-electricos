@@ -1,7 +1,7 @@
 """Problema 11.62 (Alexander y Sadiku, 3.ª ed., sección 11.7): tensión de la fuente de una línea con dos cargas.
 
 Desde la fuente: una línea de 0.2 + j0.04 Ω, una carga de 10 W con fp 0.9 atrasado, otra línea de
-0.3 + j0.15 Ω y una carga de 15 W con fp 0.8 adelantado, que tiene 120∠0° V rms. Se va de la carga del extremo
+0.3 + j0.15 Ω y una carga de 15 W con fp 0.8 adelantado, que tiene 120∠0° V rms. Se procede de la carga del extremo
 hacia la fuente: I2 = (S2/V2)*, V1 = V2 + I2(0.3 + j0.15), I1 = (S1/V1)*, Vs = V1 + (I1 + I2)(0.2 + j0.04).
 """
 

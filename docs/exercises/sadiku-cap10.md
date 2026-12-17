@@ -1,7 +1,7 @@
 # Capítulo 10: Análisis senoidal en estado estable
 
 Ejemplos y problemas de práctica de las secciones 10.2 y 10.3 de Alexander y Sadiku, *Fundamentos de circuitos
-eléctricos*, 3.ª ed., resueltos en **SPICE** (ngspice, aquí mismo en el navegador), **Python** (NumPy/SciPy) y
+eléctricos*, 3.ª ed., resueltos en **SPICE** (ngspice, en esta misma página), **Python** (NumPy/SciPy) y
 **GNU Octave**. Son los métodos del [capítulo 3](sadiku-cap03.md) con fasores: la matriz y las incógnitas pasan a
 ser complejas, y el balance de potencia se verifica con la potencia compleja.
 
@@ -264,7 +264,7 @@ j2 & 4 - j4 & j2 \\
 $$
 
 **Resultado:** $\mathbf{I}_1 = 3.590\angle 55.01^\circ$ A, $\mathbf{I}_2 = 6.120\angle{-35.22^\circ}$ A e
-$\mathbf{I}_o = 6.12\angle 144.78^\circ$ A (como en el libro). Para el balance de potencia hace falta la tensión sobre
+$\mathbf{I}_o = 6.12\angle 144.78^\circ$ A (como en el libro). Para el balance de potencia se requiere la tensión sobre
 la fuente de corriente, que se obtiene de las tensiones de nodo reconstruidas a partir de las corrientes de lazo.
 
 === "SPICE (Interactivo)"
@@ -292,7 +292,7 @@ la fuente de corriente, que se obtiene de las tensiones de nodo reconstruidas a 
 
 ![Circuito del problema de práctica 10.3: fuente de 2∠0° A, −j2 Ω, 6 Ω, j4 Ω, 8 Ω y fuente de 10∠30° V; corriente I_o en el resistor de 8 Ω.](../libro/img/cap10/fig-10-08.png)
 
-**Planteo.** Tres lazos en sentido horario. La fuente de 2 A empuja contra el sentido del lazo 3, así que
+**Planteo.** Tres lazos en sentido horario. La fuente de 2 A se opone al sentido del lazo 3, así que
 $\mathbf{I}_3 = -2$; $\mathbf{I}_o$ baja por el resistor de 8 Ω, en sentido contrario a $\mathbf{I}_1$:
 
 $$

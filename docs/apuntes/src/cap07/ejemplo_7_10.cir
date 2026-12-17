@@ -1,5 +1,5 @@
 Ejemplo 7.10 - capacitor de 0.5 mF que pasa de la posicion A a la B en t = 0 (figura 7.43)
-* Llave de dos vias como dos llaves complementarias que conmutan en t = 1 ns; el capacitor cuelga de c.
+* Llave de dos vias como dos llaves complementarias que conmutan en t = 1 ns; el capacitor esta conectado a c.
 V24 s 0 24
 R3 s a 3k
 R5 a 0 5k

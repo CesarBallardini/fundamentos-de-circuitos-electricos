@@ -16,7 +16,7 @@ V3 s3 0 AC 1.11111111111 135
 R1_3 s3 a3 2
 L1_3 a3 o3 1
 C1_3 o3 0 0.5
-* barrido lineal desde 0 con paso f0: pasa justo por cada armonica (y una mas, de margen)
+* barrido lineal desde 0 con paso f0: pasa por cada armonica (y una mas, de margen)
 .ac lin 5 0 0.636619772367581
 .meas ac re1 find vr(o1) at=0.159154943091895
 .meas ac im1 find vi(o1) at=0.159154943091895

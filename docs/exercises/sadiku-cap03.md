@@ -1,8 +1,8 @@
 # Capítulo 3: Métodos de análisis
 
 Ejemplos y problemas de práctica de Alexander y Sadiku, *Fundamentos de circuitos eléctricos*, 3.ª ed., resueltos
-en tres entornos que deben coincidir: **SPICE** (ngspice, aquí mismo en el navegador), **Python** (NumPy/SciPy) y
-**GNU Octave**. Cada solución arma el mismo sistema matricial y verifica la conservación de la potencia: la suma de
+en tres entornos que deben coincidir: **SPICE** (ngspice, en esta misma página), **Python** (NumPy/SciPy) y
+**GNU Octave**. Cada solución plantea el mismo sistema matricial y verifica la conservación de la potencia: la suma de
 las potencias absorbidas por todos los elementos, con la convención pasiva de signos, es cero.
 
 ## Análisis nodal modificado (MNA)
@@ -20,7 +20,7 @@ $$
 \begin{bmatrix} \mathbf{i}_s \\ \mathbf{e} \end{bmatrix}
 $$
 
-Es la matriz que arma SPICE. Por eso las corrientes de las fuentes que reporta ngspice (`v1#branch`) son las
+Es la matriz que forma SPICE. Por eso las corrientes de las fuentes que reporta ngspice (`v1#branch`) son las
 mismas incógnitas $i_V$ de los programas en Python y Octave: la corriente que entra a la fuente por su terminal $+$
 y sale por el $-$. Una fuente que entrega potencia tiene $i_V < 0$.
 
@@ -174,7 +174,7 @@ resistores absorben la suma, $499.35\,\text{W}$.
 
 ![Circuito del problema de práctica 3.10: fuente de 2 A entre los nodos 1 y 2, resistores de 30, 60, 50, 25 y 100 ohm y fuente de 200 V.](../libro/img/cap03/fig-3-33.png)
 
-**Planteo.** Incógnitas $v_1$, $v_2$, $v_3$ e $i_V$. La fuente de 2 A saca corriente del nodo 1 y la inyecta en el
+**Planteo.** Incógnitas $v_1$, $v_2$, $v_3$ e $i_V$. La fuente de 2 A extrae corriente del nodo 1 y la inyecta en el
 nodo 2:
 
 $$

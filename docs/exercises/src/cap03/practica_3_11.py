@@ -18,12 +18,12 @@ from scipy import linalg
 
 
 def resolver():
-    """Arma el sistema MNA A·x = b, lo resuelve y calcula la potencia absorbida por cada elemento."""
+    """Plantea el sistema MNA A·x = b, lo resuelve y calcula la potencia absorbida por cada elemento."""
     # fmt: off
     #              vL           vLx    vR          vs     i10   i1
     A = np.array([[1/2 + 1,     0.0,   0.0,       -1/2,   0.0,  1.0],   # nodo L: ... + i1 = −2 (salen 2 A)
                   [0.0,         1/4,  -1/4,        0.0,   0.0, -1.0],   # nodo Lx
-                  [0.0,        -1/4,   1/4 + 1/2,  0.0,   0.0,  1.0],   # nodo R: F1 saca i1, entran 2 A
+                  [0.0,        -1/4,   1/4 + 1/2,  0.0,   0.0,  1.0],   # nodo R: F1 extrae i1, entran 2 A
                   [-1/2,        0.0,   0.0,        1/2,   1.0,  0.0],   # nodo s
                   [0.0,         0.0,   0.0,        1.0,   0.0,  0.0],   # vs = 10
                   [1.0,        -1.0,   0.0,        0.0,   0.0,  0.0]])  # Vsense: vL − vLx = 0

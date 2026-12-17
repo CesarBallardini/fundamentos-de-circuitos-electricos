@@ -1,4 +1,4 @@
-"""Ejemplo 12.3 (Alexander y Sadiku, 3.ª ed., sección 12.4, pp. 513–514): una carga en delta, por los dos caminos.
+"""Ejemplo 12.3 (Alexander y Sadiku, 3.ª ed., sección 12.4, pp. 513–514): una carga en delta, por los dos métodos.
 
 Fuente en estrella abc con Van = 100∠10° V y carga en delta de 8 + j4 Ω por fase, sin impedancia de línea.
 Por la delta: VAB = √3·Van∠30°, IAB = VAB/ZΔ y las corrientes de línea por la LCK en los vértices (Ia = IAB − ICA).

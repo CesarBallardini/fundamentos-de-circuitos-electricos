@@ -2,7 +2,7 @@
 
 Cada función problema_13_N() resuelve un problema y devuelve un dict con las magnitudes pedidas (la unidad va en la
 clave, entre corchetes), más 'metodo' y, si corresponde, 'nota'. Los circuitos se describen por sus nodos: 0 es la
-referencia, «a–b» un elemento entre los nodos a y b, y una fuente de corriente «0→a» empuja su corriente hacia a.
+referencia, «a–b» un elemento entre los nodos a y b, y una fuente de corriente «0→a» inyecta su corriente en a.
 
 Convención de fasores: referencia coseno, x(t) = Re{X·e^(jωt)}. Una función del tiempo como A cos ωt da el pico; como
 en el libro desde la sección 11.4, un fasor sin rótulo es eficaz (rms) y S = V·I∗. Cuando la elección cambia la
@@ -14,7 +14,7 @@ L (bobina acoplada), K (inductancia mutua entre dos bobinas L) y T (transformado
 
 Puntos: en una bobina ('Lx', punto, otro, jωL) el primer nodo es el terminal con punto, como en una netlist de SPICE;
 su corriente es la que entra por el punto, y su tensión, V(punto) − V(otro) = jωL·I + Σ jωM·I(otra). Así el signo de
-cada término mutuo sale solo de la lectura de los puntos: la nota de cada problema dice dónde está el punto de cada
+cada término mutuo se obtiene de la lectura de los puntos: la nota de cada problema dice dónde está el punto de cada
 bobina. En un transformador ideal ('Tx', d1, u1, d2, u2, n), d1 y d2 son los terminales con punto, n = N2/N1,
 V(d2) − V(u2) = n·(V(d1) − V(u1)) y N1·I1 + N2·I2 = 0 con las dos corrientes entrando por los puntos.
 """
@@ -781,7 +781,7 @@ def problema_13_22():
         'metodo': 'Nodal con las tres bobinas como ramas y sus tres mutuas (j20, j10, j30 Ω); Io = (Vs − Vr)/(−j50).',
         'nota': 'Los puntos de j40 (izquierda) y j60 (derecha) quedan en los extremos que no tocan el nodo central; '
         'el de j80 queda abajo, en la referencia. Con las corrientes entrando por los puntos, las tres mutuas suman; '
-        'cada signo de las ecuaciones de lazo sale de comparar el sentido de la malla con esos puntos.',
+        'cada signo de las ecuaciones de lazo se obtiene al comparar el sentido de la malla con esos puntos.',
     }
 
 
@@ -1026,7 +1026,7 @@ def problema_13_30():
         'Zent b) [Ω]': t,
         'metodo': 'a) Zent = j40 + 25 + j30 + ω²M²/(j20 + 8 − j6). b) T: j20 Ω y j10 Ω en serie y j10 Ω común: '
         'Zent = j40 + 25 + j20 + j10 ∥ (j10 + 8 − j6).',
-        'nota': 'Los dos puntos están arriba, así que la T lleva +M en la rama común; los dos caminos dan lo mismo.',
+        'nota': 'Los dos puntos están arriba, así que la T lleva +M en la rama común; los dos métodos coinciden.',
     }
 
 
@@ -1050,7 +1050,7 @@ def problema_13_32():
         'Zent [Ω]': '$\\dfrac{\\omega^2R(L_a^2 + L_aL_b - M_a^2) + j\\omega^3(L_a^2L_b + L_aL_b^2 - L_aM_b^2 - '
         'L_bM_a^2)}{\\omega^2(L_aL_b + L_b^2 - M_b^2) - j\\omega R(L_a + L_b)}$',
         'metodo': 'Se refleja dos veces: Z lazo medio = jωLa + jωLb + ω²Mb²/(R + jωLb) y Zent = jωLa + '
-        'ω²Ma²/Z lazo medio; al simplificar sale la expresión pedida.',
+        'ω²Ma²/Z lazo medio; al simplificar se obtiene la expresión pedida.',
         'nota': 'Las pruebas comparan la fórmula con ngspice para valores de ejemplo. Los puntos '
         'no influyen: Ma y Mb aparecen al cuadrado.',
     }
@@ -1449,7 +1449,8 @@ def problema_13_50():
     """8 Ω, j12 Ω, ideal 1:5, 24 Ω, ideal 4:1, 6 Ω y −j10 Ω."""
     return {
         'Zent [Ω]': entrada(_red_13_50(), 'a'),
-        'metodo': 'Se refleja dos veces: (6 − j10)·4² = 96 − j160; + 24; ÷ 5² → 4.8 − j6.4; Zent = 8 + j12 + eso.',
+        'metodo': 'Se refleja dos veces: (6 − j10)·4² = 96 − j160; + 24; ÷ 5² → 4.8 − j6.4; '
+        'Zent = 8 + j12 + ese valor.',
         'nota': 'Las impedancias reflejadas no dependen de los puntos.',
     }
 
@@ -1917,7 +1918,7 @@ def problema_13_73():
         'primario llevan la diferencia de dos corrientes de devanado; P = 3|Ia|²·8 (rms).',
         'nota': 'La figura no tiene puntos: se toma la polaridad que da un sistema equilibrado (el devanado conectado '
         'a las líneas 3 y 1 da la fase c con V3 − V1). Los 450 V se leen como tensiones de fase eficaces de la '
-        'fuente; el neutro de la estrella no está unido al de la carga, lo que no importa con carga equilibrada.',
+        'fuente; el neutro de la estrella no está unido al de la carga, lo que no influye con carga equilibrada.',
     }
 
 
@@ -2087,7 +2088,7 @@ def problema_13_81():
         'nota': 'Puntos: 8 H arriba; 4 H abajo y 2 H arriba, los dos en el nodo que los une. La figura no da mutua '
         'entre 4 H y 2 H: se toma nula. I2 recorre el 100 Ω hacia la derecha e I3 el conductor inferior hacia la '
         'izquierda (baja por el capacitor de 60 µF). Los dos lados no tienen conexión; se unen las referencias, lo '
-        'que no cambia nada.',
+        'que no cambia el resultado.',
     }
 
 

@@ -1,6 +1,6 @@
 function problema_15_43()
   % Problema 15.43 (Alexander y Sadiku, 3.ª ed., sección 15.5): tres convoluciones de la figura.
-  % Convolución numérica en t = 0.5, 1.5 y 2.5 s; las respuestas en texto salen del producto de transformadas.
+  % Convolución numérica en t = 0.5, 1.5 y 2.5 s; las respuestas en texto resultan del producto de transformadas.
   pulso_a = @(t) 1 * (t >= 0 & t < 1);          % a) pulso entre 0 y 1 s
   rampa = @(t) min(max(t, 0), 1);                % a) t u(t) - (t - 1) u(t - 1)
   escalon = @(t) 1 * (t >= 0);                   % b) u(t)

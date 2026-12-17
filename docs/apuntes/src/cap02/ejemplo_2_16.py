@@ -2,7 +2,7 @@
 
 Figura 2.56: la lámpara de 20 W está en paralelo con la batería; las de 15 W y 10 W, en serie entre sí, forman la
 otra rama. Sin conocer ninguna resistencia, la potencia total da la corriente de la batería, I = Σp/9; la lámpara
-de 20 W tiene los 9 V, así que I1 = 20/9; la rama serie lleva el resto (LCK), y cada resistencia sale de R = p/I².
+de 20 W tiene los 9 V, así que I1 = 20/9; la rama serie lleva el resto (LCK), y cada resistencia es R = p/I².
 
 Respuesta del libro (corregida, véase la errata en los apuntes): I = 5 A, I1 = 2.222 A, I2 = 2.778 A,
 R1 = 4.05 Ω, R2 = 1.944 Ω, R3 = 1.296 Ω.

@@ -1,7 +1,7 @@
 """Ejemplo 10.16 (Alexander y Sadiku, 3.ª ed., sección 10.9, p. 440): oscilador de Wien de 100 kHz.
 
 El oscilador de la figura 10.42 con R1 = R2 = R y C1 = C2 = C: para fo = 100 kHz, RC = 1/(2π fo); con
-R = 10 kΩ sale C, y para la ganancia 1 + Rf/Rg = 3 se eligen Rg = 10 kΩ y Rf = 2Rg. La red de Wien con esos valores
+R = 10 kΩ queda C, y para la ganancia 1 + Rf/Rg = 3 se eligen Rg = 10 kΩ y Rf = 2Rg. La red de Wien con esos valores
 da a fo V2/Vo = 1/3, real.
 
 Respuesta del libro: RC = 1.59 µs, C = 159 pF, Rf = 20 kΩ, Rg = 10 kΩ.

@@ -16,7 +16,7 @@ import numpy as np
 
 
 def resolver():
-    """Arma el sistema A·x = b, lo resuelve y devuelve las magnitudes, con la unidad en la clave."""
+    """Plantea el sistema A·x = b, lo resuelve y devuelve las magnitudes, con la unidad en la clave."""
     # fmt: off
     #              i1      i2
     A = np.array([[5 + 10, -10],          # lazo 1: −15 + 5i1 + 10(i1 − i2) + 10 = 0

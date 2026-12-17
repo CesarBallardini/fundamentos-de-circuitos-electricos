@@ -3,7 +3,7 @@
 Fuente de 50∠0° V; arriba, −j50 Ω (Io) hasta un nodo r con 100 Ω a tierra. Tres bobinas llegan a un nodo
 central m: j40 Ω desde la fuente (punto en el extremo de la fuente), j60 Ω desde r (punto en r) y j80 Ω desde
 tierra (punto abajo); mutuas j20 Ω (40–60), j10 Ω (40–80) y j30 Ω (60–80). Con las bobinas escritas desde su
-punto, cada mutua lleva su signo sola.
+punto, el signo de cada mutua queda determinado.
 """
 
 import sys

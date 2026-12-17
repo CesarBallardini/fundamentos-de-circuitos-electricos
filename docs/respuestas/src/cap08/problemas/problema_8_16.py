@@ -4,7 +4,7 @@
 1 mF y 2.5 H en serie (corriente i, hacia abajo).
 
 Antes, en cd, la rama del capacitor no lleva corriente y vC = 30·40/50 = 24 V. Después, la rama y el 40 Ω forman
-un lazo serie de 100 Ω con i(0) = 0; L·di/dt(0+) = −vC(0) porque el capacitor empuja la corriente hacia arriba.
+un lazo serie de 100 Ω con i(0) = 0; L·di/dt(0+) = −vC(0) porque el capacitor impulsa la corriente hacia arriba.
 """
 
 import math
@@ -50,7 +50,7 @@ def producto(s):
 class SegundoOrden:
     """Respuesta x(t) = final + natural, con la natural de s² + a1·s + a0 = 0, para t > 0.
 
-    Las constantes salen de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
+    Las constantes resultan de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
     A·e^(s1·t) + B·e^(s2·t) (raíces reales), (A + Bt)e^(−αt) (raíz doble) y e^(−αt)(A cos ωd·t + B sen ωd·t).
     """
 

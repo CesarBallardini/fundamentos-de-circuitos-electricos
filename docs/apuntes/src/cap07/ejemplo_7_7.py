@@ -1,7 +1,7 @@
 """Ejemplo 7.7 (Alexander y Sadiku, 3.ª ed., sección 7.4, pp. 270–272): un diente de sierra con rampas y escalones.
 
 Figura 7.35: la tensión sube en línea recta de 0 a 10 V entre t = 0 y t = 2 s (pendiente 5 V/s) y cae a cero en
-t = 2. Una rampa 5r(t) arranca la subida, otra −5r(t − 2) anula la pendiente en t = 2 y un escalón −10u(t − 2)
+t = 2. Una rampa 5r(t) inicia la subida, otra −5r(t − 2) anula la pendiente en t = 2 y un escalón −10u(t − 2)
 deshace el salto. Se evalúa la expresión en la subida y después del diente.
 
 Respuesta del libro: v(t) = 5r(t) − 5r(t − 2) − 10u(t − 2).

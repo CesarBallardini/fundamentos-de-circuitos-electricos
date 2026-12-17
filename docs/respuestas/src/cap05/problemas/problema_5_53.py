@@ -4,7 +4,7 @@ Figura 5.81. a) El básico, con R1 en cada entrada y R2 en la realimentación y 
 tierra: vo/vi = R2/R1. b) Cada R1 partida en dos mitades, con RG entre los puntos medios: por simetría, cada
 mitad de entrada ve RG/2 hasta el punto medio, y el equivalente de Thevenin da vo/vi = (R2/R1)/(1 + R1/(2RG)).
 c) R1 en cada entrada y cada R2 partida en dos mitades, con RG entre sus puntos medios: las LCK en los puntos
-medios y en las entradas dan vo/vi = −(R2/R1)(1 + R2/(2RG)); el signo menos sale de la polaridad de vi en la
+medios y en las entradas dan vo/vi = −(R2/R1)(1 + R2/(2RG)); el signo menos resulta de la polaridad de vi en la
 figura. Las respuestas son expresiones; el programa las escribe como texto.
 """
 

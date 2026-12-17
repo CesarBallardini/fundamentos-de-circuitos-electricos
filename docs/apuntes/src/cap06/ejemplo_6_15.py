@@ -3,7 +3,7 @@
 Circuito que resuelve vo'' + 2vo' + vo = 10 sen 4t con vo(0) = −4 V y vo'(0) = 1 V/s (figura 6.40, con la
 fuente −10 sen 4t de la parte a). Aquí se calcula la solución exacta, que el circuito debe reproducir: la raíz
 doble −1 da (c1 + c2·t)e^(−t), y la particular A sen 4t + B cos 4t cumple −15A − 8B = 10 y 8A − 15B = 0; c1 y c2
-salen de las condiciones iniciales. La netlist simula el circuito con amplificadores ideales.
+resultan de las condiciones iniciales. La netlist simula el circuito con amplificadores ideales.
 
 Respuesta del libro: el circuito de la figura 6.40c) (un integrador sumador que da vo', un integrador que da −vo y
 un inversor).

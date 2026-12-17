@@ -1,5 +1,5 @@
 Problema 7.15 - constantes de tiempo de dos redes RL (copias a y b)
-* Cada inductor arranca con 1 A (uic) y se descarga; Vma y Vmb miden sus corrientes.
+* Cada inductor parte con 1 A (uic) y se descarga; Vma y Vmb miden sus corrientes.
 * a) 5 H en un lazo con 12 ohm y con 10 ohm || 40 ohm.
 R10 a b 10
 R40 a b 40
@@ -13,7 +13,7 @@ Vmb m m2 0
 Lb m2 0 20m IC=1
 R160 c 0 160
 .options method=gear
-* Las dos corrientes decaen a cero: tau sale del cociente de dos puntos, x1/x2 = exp((t2 - t1)/tau).
+* Las dos corrientes decaen a cero: tau se obtiene del cociente de dos puntos, x1/x2 = exp((t2 - t1)/tau).
 .tran 1u 10m 0 5u uic
 .meas tran x1a find i(Vma) at=1m
 .meas tran x2a find i(Vma) at=4m

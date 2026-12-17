@@ -1,7 +1,7 @@
 """Problema 11.58 (Alexander y Sadiku, 3.ª ed., sección 11.7): potencia compleja del resistor de 10 kΩ.
 
 La fuente de 0.2∠0° V rms hace circular Io = 0.2/500 A por un resistor de 500 Ω a tierra. Una fuente de
-corriente controlada 20Io saca corriente del nodo c, que tiene 4 kΩ a tierra y, en serie, −j3 kΩ, j1 kΩ y 10 kΩ
+corriente controlada 20Io extrae corriente del nodo c, que tiene 4 kΩ a tierra y, en serie, −j3 kΩ, j1 kΩ y 10 kΩ
 hasta tierra. La fuente ve 4 kΩ ∥ (10 − j2) kΩ; S = Irms²·10 kΩ.
 """
 

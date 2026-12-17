@@ -3,7 +3,7 @@
 Figura 1.31, nodos 0, A, B y C. Fuente de 30 V entre A y 0 (+ en A); elemento de 12 V de A a B (+ en A); elemento
 Vo entre B y 0 (+ en B, 3 A hacia abajo); dos elementos de 28 V en paralelo de B a C (+ en B), con Io = 2 A y 1 A;
 fuente de tensión dependiente 5Io entre C y 0, con el − en C. LTK en la malla de la izquierda: 30 = 12 + Vo; la
-tensión del nodo C sale de la fuente dependiente.
+tensión del nodo C se obtiene de la fuente dependiente.
 """
 
 import sys

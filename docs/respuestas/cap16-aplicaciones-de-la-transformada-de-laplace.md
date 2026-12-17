@@ -1524,7 +1524,7 @@ V2/V1 = (s/(RC))/(s² + s/(RC) + 1/(LC)); se igualan 1/(RC) = 2 y 1/(LC) = 6 con
 
 **16.57** — R1 = 100 Ω; R2 = 12.5 Ω; C2 = 20 µF
 
-Vo/Vi = −Y1/Y2 = −(C1/C2)(s + 1/(R1C1))/(s + 1/(R2C2)); C1/C2 = 1/2, R1C1 = 1/1000 y R2C2 = 1/4000. *Nota: La figura rotula + la entrada del nodo de suma y − la de tierra; con el amplificador ideal la función de transferencia es la misma, pero el circuito funciona realimentado negativamente sólo con los rótulos al revés (− en el nodo de suma), como es lo habitual.*
+Vo/Vi = −Y1/Y2 = −(C1/C2)(s + 1/(R1C1))/(s + 1/(R2C2)); C1/C2 = 1/2, R1C1 = 1/1000 y R2C2 = 1/4000. *Nota: La figura rotula + la entrada del nodo de suma y − la de tierra; con el amplificador ideal la función de transferencia es la misma, pero el circuito tiene realimentación negativa sólo con los rótulos al revés (− en el nodo de suma), como es lo habitual.*
 
 ??? example "Código del problema 16.57"
 

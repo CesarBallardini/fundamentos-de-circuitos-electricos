@@ -1,7 +1,7 @@
 """Problema 2.77 (Alexander y Sadiku, 3.ª ed., problemas de mayor extensión): resistencias con resistores normalizados.
 
 Se buscan 5 Ω, 311.8 Ω, 40 kΩ y 52.32 kΩ combinando en serie y en paralelo resistores de 1.8 Ω, 20 Ω,
-300 Ω, 24 kΩ y 56 kΩ, con la menor cantidad posible. Una búsqueda exhaustiva arma todas las combinaciones
+300 Ω, 24 kΩ y 56 kΩ, con la menor cantidad posible. Una búsqueda exhaustiva forma todas las combinaciones
 serie-paralelo de 1, 2, … resistores y se detiene en la menor cantidad que alcanza cada meta; cada respuesta es
 una combinación con ese número mínimo. Hay otras con el mismo número.
 """

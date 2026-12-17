@@ -1,11 +1,11 @@
 """Ejemplo 2.13 (Alexander y Sadiku, 3.ª ed., sección 2.6): divisor de corriente y balance de potencia.
 
-Circuito de la figura 2.44a: fuente de 30 mA que empuja hacia el nodo t, resistor de 9 kΩ de t a la referencia
+Circuito de la figura 2.44a: fuente de 30 mA dirigida hacia el nodo t, resistor de 9 kΩ de t a la referencia
 (tensión vo, corriente i1) y la rama serie de 6 kΩ (de t a m) y 12 kΩ (de m a la referencia), con corriente i2.
 
 Planteo nodal: incógnitas vt y vm, en unidades del SI (siemens, amperes y volts). La reducción del libro
 (6 + 12 = 18 kΩ y divisor de corriente entre 9 kΩ y 18 kΩ) se calcula aparte y se imprime junto al resultado
-nodal: las dos dan lo mismo. La suma de las potencias absorbidas es cero.
+nodal: las dos coinciden. La suma de las potencias absorbidas es cero.
 
 Respuesta del libro: vo = 180 V; la fuente entrega 5.4 W; los resistores de 12 kΩ, 6 kΩ y 9 kΩ absorben 1.2 W,
 0.6 W y 3.6 W.
@@ -18,7 +18,7 @@ from scipy import linalg
 
 
 def resolver():
-    """Arma el sistema nodal A·x = b, lo resuelve, aplica el divisor de corriente y devuelve las magnitudes."""
+    """Plantea el sistema nodal A·x = b, lo resuelve, aplica el divisor de corriente y devuelve las magnitudes."""
     # fmt: off
     #              vt                vm
     A = np.array([[1/9e3 + 1/6e3,  -1/6e3],           # nodo t: (sale por 9k y 6k) = 30 mA
@@ -31,7 +31,7 @@ def resolver():
     p9k = vt**2 / 9e3
     p6k = (vt - vm) ** 2 / 6e3
     p12k = vm**2 / 12e3
-    p_fuente = vt * 30e-3  # potencia que entrega la fuente (empuja la corriente hacia t)
+    p_fuente = vt * 30e-3  # potencia que entrega la fuente (inyecta la corriente en t)
     suma = round(p9k + p6k + p12k - p_fuente, 9) + 0.0  # absorbidas; sin el ruido de redondeo (ni −0)
     # Reducción del libro: 6 kΩ + 12 kΩ = 18 kΩ y divisor de corriente con el de 9 kΩ.
     r_serie = 6e3 + 12e3

@@ -1,7 +1,7 @@
 """Problema 12.56 (Alexander y Sadiku, 3.ª ed., sección 12.8): estrella de 440 V con una delta de j10, 20 y −j5 Ω.
 
 Estrella de 440 V (abc) unida sin línea a una delta: AB j10 Ω, BC 20 Ω, CA −j5 Ω. Las tensiones de línea
-caen enteras sobre cada rama: IAB = Vab/ZAB, etc.; Ia = IAB − ICA; P sale del resistor y la fuente entrega
+quedan aplicadas a cada rama: IAB = Vab/ZAB, etc.; Ia = IAB − ICA; P se obtiene del resistor y la fuente entrega
 Σ Vfase·I*.
 """
 

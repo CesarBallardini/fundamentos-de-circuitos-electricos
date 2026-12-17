@@ -1074,7 +1074,7 @@ Amplificador ideal: vo = −(1/RC)∫vs dt, H = −1/(jωRC) con RC = 0.4 ms; ca
 
 **17.43** — V1 (60π rad/s) = 22.36∠18.43° V; a) Vrms = 33.91 V; b) Irms = 6.782 A; c) P = 224.2 W
 
-Los dos cosenos de v tienen la misma frecuencia y se suman como fasores: V1 = 20∠45° + 10∠−45°. Vrms² = V0² + ∣V1∣²/2; P = V0·I0 + (1/2)Re(V1·I1∗); la armónica de 120π rad/s de i no tiene tensión que la acompañe y no aporta potencia. *Nota: Como 45° y −45° difieren en 90°, ∣V1∣² = 20² + 10² y Vrms sale igual que si fueran armónicas distintas; la potencia, en cambio, necesita la suma fasorial.*
+Los dos cosenos de v tienen la misma frecuencia y se suman como fasores: V1 = 20∠45° + 10∠−45°. Vrms² = V0² + ∣V1∣²/2; P = V0·I0 + (1/2)Re(V1·I1∗); la armónica de 120π rad/s de i no tiene tensión de su frecuencia y no aporta potencia. *Nota: Como 45° y −45° difieren en 90°, ∣V1∣² = 20² + 10² y Vrms resulta igual que si fueran armónicas distintas; la potencia, en cambio, necesita la suma fasorial.*
 
 ??? example "Código del problema 17.43"
 
@@ -1456,7 +1456,7 @@ cn = (an − j·bn)/2; al cambiar n por −n el término en j cambia de signo, c
 
 **17.59** — h(t) = $\displaystyle\sum_{n=-\infty}^{\infty}\dfrac{4j\,e^{-j(2n+1)\pi t}}{(2n+1)\pi}$; ck (k impar) = $-\dfrac{4j}{k\pi}$; c1, c3 = 1.273∠−90.00°, 0.4244∠−90.00°
 
-h(t) = 4f(πt) − 2: el escalamiento cambia e^(−j(2n+1)t) por e^(−j(2n+1)πt), el factor 4 multiplica los coeficientes y el −2 anula la cd 4·(1/2). *Nota: La serie impresa de f, 1/2 − Σ j e^(−j(2n+1)t)/((2n+1)π), es la de f desplazada medio período (1 en π < t < 2π); la de la figura lleva +, porque c(−1) = (1/2π)∫e^(jt)dt de 0 a π = j/π. Con el signo impreso la serie de h saldría con el signo cambiado.*
+h(t) = 4f(πt) − 2: el escalamiento cambia e^(−j(2n+1)t) por e^(−j(2n+1)πt), el factor 4 multiplica los coeficientes y el −2 anula la cd 4·(1/2). *Nota: La serie impresa de f, 1/2 − Σ j e^(−j(2n+1)t)/((2n+1)π), es la de f desplazada medio período (1 en π < t < 2π); la de la figura lleva +, porque c(−1) = (1/2π)∫e^(jt)dt de 0 a π = j/π. Con el signo impreso la serie de h resultaría con el signo cambiado.*
 
 ??? example "Código del problema 17.59"
 
@@ -1574,7 +1574,7 @@ De la serie de 17.35: an = 2(−1)^n sen(nπ/3)/(nπ), bn = 0, ω0 = 2π/3; An =
 
 **17.64** — ω = 0, 6.283, 12.57, 18.85 rad/s; An = 3.183, 1.592, 2.122, 0.4244; φn = 0, 0, 0, 180°
 
-Se distribuye 10/π en cada término; el signo menos del término en 6πt se lleva a la fase, 180°. ω0 = 2π rad/s. *Nota: Se usa la serie tal como está impresa; los puntos suspensivos no dan términos de orden mayor que 3.*
+Se distribuye 10/π en cada término; el signo menos del término en 6πt se traslada a la fase, 180°. ω0 = 2π rad/s. *Nota: Se usa la serie tal como está impresa; los puntos suspensivos no dan términos de orden mayor que 3.*
 
 ??? example "Código del problema 17.64"
 
@@ -1866,7 +1866,7 @@ An∠φn = an − j·bn: 8 − j6 = 10∠−36.87° y −4 + j3 = 5∠143.13°; 
 
 **17.75** — cd = 0.1 V; A1 entrada = 0.1967 V; C = 78.27 µF
 
-Tabla 17.3 (fila 2): cd = Aτ/T y A1 = (2A/π)sen(πτ/T); el RC deja la cd y divide la fundamental por sqrt(1 + (ω0RC)²); se pide Aτ/T = 50·A1/sqrt(1 + (ω0RC)²), con ω0 = 2π/T. *Nota: Es el valor mínimo: cualquier C mayor da una relación mayor que 50. Hay otros diseños válidos (por ejemplo, el valor comercial de 82 µF).*
+Tabla 17.3 (fila 2): cd = Aτ/T y A1 = (2A/π)sen(πτ/T); el RC no altera la cd y divide la fundamental por sqrt(1 + (ω0RC)²); se pide Aτ/T = 50·A1/sqrt(1 + (ω0RC)²), con ω0 = 2π/T. *Nota: Es el valor mínimo: cualquier C mayor da una relación mayor que 50. Hay otros diseños válidos (por ejemplo, el valor comercial de 82 µF).*
 
 ??? example "Código del problema 17.75"
 

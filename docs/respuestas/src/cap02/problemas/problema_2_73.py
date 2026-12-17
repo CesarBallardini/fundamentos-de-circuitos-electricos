@@ -1,7 +1,7 @@
 """Problema 2.73 (Alexander y Sadiku, 3.ª ed., sección 2.8): la resistencia desconocida de un medidor.
 
 Figura 2.133: la fuente de corriente I alimenta un amperímetro de 20 Ω en serie con Rx; un potenciómetro
-R = 65 Ω conectado en paralelo hace caer la lectura a la mitad. Entonces R toma la misma corriente que la rama del
+R = 65 Ω conectado en paralelo reduce la lectura a la mitad. Entonces R toma la misma corriente que la rama del
 medidor: R = 20 + Rx.
 """
 

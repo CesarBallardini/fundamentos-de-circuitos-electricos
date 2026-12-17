@@ -1,6 +1,6 @@
 """Problema 4.85 (Alexander y Sadiku, 3.ª ed., sección 4.10): red lineal medida con dos cargas.
 
-Una red lineal da 6 V sobre 10 kΩ y 12 V sobre 30 kΩ. En cada medición v = VTh·R/(R + RTh), o sea
+Una red lineal da 6 V sobre 10 kΩ y 12 V sobre 30 kΩ. En cada medición v = VTh·R/(R + RTh), es decir
 VTh − (v/R)·RTh = v: un sistema lineal 2×2 en VTh y RTh. Luego, con 20 kΩ, un divisor de tensión.
 """
 

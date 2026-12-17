@@ -9,12 +9,12 @@ sirve de preparación para el curso *Power Grid Topology Optimization*.
 
 | Sección | Para qué sirve |
 |:--|:--|
-| **[Apuntes](apuntes/cap01-conceptos-basicos.md)** | Un resumen de cada capítulo y apéndice para leer junto al libro: las ideas, las fórmulas y las figuras. Trae todos los ejemplos del libro, con su resultado, su página y el dibujo de cada circuito, y ejemplos propios, la mitad de ellos aplicados a redes de potencia. Cada ejemplo del libro tiene una caja «Código del ejemplo» con su solución en Python y Octave, y en SPICE cuando tiene un circuito. |
+| **[Apuntes](apuntes/cap01-conceptos-basicos.md)** | Un resumen de cada capítulo y apéndice para leer junto al libro: las ideas, las fórmulas y las figuras. Incluye todos los ejemplos del libro, con su resultado, su página y el dibujo de cada circuito, y ejemplos propios, la mitad de ellos aplicados a redes de potencia. Cada ejemplo del libro tiene una caja «Código del ejemplo» con su solución en Python y Octave, y en SPICE cuando tiene un circuito. |
 | **[Diapositivas](https://cesarballardini.github.io/fundamentos-de-circuitos-electricos/diapositivas/)** | Un mazo por capítulo para repasar o exponer, en el teléfono, la tableta o la portátil, con notas del presentador (tecla <kbd>S</kbd>). Cada ejemplo del libro tiene su diapositiva, y al final del mazo de cada capítulo, en «Para practicar», están las figuras de los problemas, cada una enlazada a su respuesta. |
 | **[Respuestas](respuestas/cap01-conceptos-basicos.md)** | La solución paso a paso de todos los problemas de fin de capítulo, pares e impares, con la figura del libro cuando el problema tiene una. Cada problema tiene una caja «Código del problema» con su solución en Python y Octave, y en SPICE cuando tiene un circuito; las pruebas comparan esos programas con la respuesta publicada. Las respuestas impresas en el apéndice G que no coinciden con las de este sitio están reunidas en las [erratas del apéndice G](respuestas/erratas-del-apendice-g.md). |
 | **[Ejercicios resueltos](exercises/sadiku-cap01.md)** | Ejemplos de los capítulos 1, 2, 3 y 10 resueltos en SPICE, Python y Octave; los circuitos se simulan en la misma página. |
 
-El código de las cajas corre en el navegador, sin instalar nada: los circuitos SPICE se simulan con ngspice, y los
+El código de las cajas se ejecuta en el navegador, sin instalación: los circuitos SPICE se simulan con ngspice, y los
 programas de Python y Octave tienen los botones «Ejecutar» y «Editar». La primera vez se descargan unos 6 MB para
 Python y unos 75 MB para Octave. El [Simulador SPICE](simulador.md) muestra cómo editar y simular un circuito.
 
@@ -26,6 +26,6 @@ Python y unos 75 MB para Octave. El [Simulador SPICE](simulador.md) muestra cóm
   real.
 - En las respuestas, los fasores son valores pico hasta el capítulo 10 y las secciones 11.2 y 11.3, y eficaces
   desde la sección 11.4, como en el libro.
-- Cuando el enunciado de un problema es ambiguo o parece errado, la respuesta dice qué lectura usó; las
+- Cuando el enunciado de un problema es ambiguo o parece errado, la respuesta indica la lectura adoptada; las
   [erratas probables de los enunciados](respuestas/erratas-de-enunciados.md) están reunidas en una página. Si el
   enunciado admite dos lecturas, la respuesta da las dos, y la principal sigue al libro.

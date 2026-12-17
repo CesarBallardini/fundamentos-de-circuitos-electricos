@@ -1,7 +1,7 @@
 """Problema 8.26 (Alexander y Sadiku, 3.ª ed., sección 8.5): respuesta escalón dada por su ecuación.
 
 La corriente cumple d²i/dt² + 2di/dt + 5i = 10, con i(0) = 2 A y di(0)/dt = 4 A/s. La respuesta forzada es
-i(∞) = 10/5; la natural sale de las raíces de s² + 2s + 5 = 0, −1 ± j2, y sus constantes de i(0) y di(0)/dt.
+i(∞) = 10/5; la natural resulta de las raíces de s² + 2s + 5 = 0, −1 ± j2, y sus constantes de i(0) y di(0)/dt.
 """
 
 import math
@@ -47,7 +47,7 @@ def producto(s):
 class SegundoOrden:
     """Respuesta x(t) = final + natural, con la natural de s² + a1·s + a0 = 0, para t > 0.
 
-    Las constantes salen de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
+    Las constantes resultan de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
     A·e^(s1·t) + B·e^(s2·t) (raíces reales), (A + Bt)e^(−αt) (raíz doble) y e^(−αt)(A cos ωd·t + B sen ωd·t).
     """
 

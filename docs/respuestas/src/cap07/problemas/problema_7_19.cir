@@ -5,7 +5,7 @@ Vm a a2 0
 L1 a2 b 6 IC=2
 F1 b 0 Vm 0.5
 R40 b 0 40
-* Vt no forma parte del circuito: marca el instante 1 ns para que .meas mida justo despues de t = 0.
+* Vt no forma parte del circuito: marca el instante 1 ns para que .meas mida inmediatamente despues de t = 0.
 Vt tm 0 PWL(0 0 1n 1)
 .options method=gear
 .tran 0.1m 4 0 0.5m uic

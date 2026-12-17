@@ -1,7 +1,7 @@
 """Problema 5.33 (Alexander y Sadiku, 3.ª ed., sección 5.5): no inversor alimentado por una fuente de corriente.
 
 Figura 5.71: 1 mA sobre 4 kΩ fija 4 V en la entrada no inversora a; la entrada inversora n tiene 2 kΩ a
-tierra y 1 kΩ a la salida o (ganancia 1.5); 3 kΩ de carga. ix es la corriente del 1 kΩ de n hacia o (sale
+tierra y 1 kΩ a la salida o (ganancia 1.5); 3 kΩ de carga. ix es la corriente del 1 kΩ de n hacia o (resulta
 negativa: va de la salida hacia la entrada inversora) y p la potencia de la carga.
 """
 

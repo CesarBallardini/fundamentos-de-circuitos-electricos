@@ -2,7 +2,7 @@
 
 Figura 2.121: la fuente de 20 V y 4 Ω (con I) llegan a A; de A a la referencia, una escalera con dos lazos
 cruzados: 2 Ω (A–B), 6 Ω (A–C), 1 Ω (B–D), 12 Ω (C–D), 8 Ω (C–E), 2 Ω (D–F), 4 Ω (E–F), 10 Ω (E a la referencia),
-3 Ω (F–H) y 5 Ω (H a la referencia). La resistencia desde A sale por nodos, inyectando 1 A; I = 20/Req.
+3 Ω (F–H) y 5 Ω (H a la referencia). La resistencia desde A se obtiene por nodos, inyectando 1 A; I = 20/Req.
 """
 
 import sys

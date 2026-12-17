@@ -102,7 +102,7 @@ cos x = sen(x + 90°); −sen x = cos(x + 90°).
 
 **9.5** — v1 = $20\cos(\omega t - 30^\circ)$ V; relación = v1 se atrasa de v2; desfase = 20°
 
-Se lleva v1 a coseno (60° − 90° = −30°) y se restan las fases.
+Se expresa v1 en coseno (60° − 90° = −30°) y se restan las fases.
 
 ??? example "Código del problema 9.5"
 
@@ -2032,7 +2032,7 @@ cos ωt = sen(ωt + 90°): hace falta adelantar 90°. Dos etapas C serie y R en 
 
 **9.76** — a) relación = v1 se adelanta a v2; a) desfase = 70°; b) relación = v1 y v2 en oposición; b) desfase = 180°; c) relación = v1 se atrasa de v2; c) desfase = 90°
 
-Todo en coseno con amplitud positiva y se restan las fases. *Nota: En b) la diferencia es exactamente 180°: las dos están en oposición y da lo mismo decir que v1 adelanta o atrasa 180°.*
+Todo en coseno con amplitud positiva y se restan las fases. *Nota: En b) la diferencia es exactamente 180°: las dos están en oposición y es equivalente decir que v1 adelanta o atrasa 180°.*
 
 ??? example "Código del problema 9.76"
 
@@ -2400,7 +2400,7 @@ La susceptancia −1/(ωL) del inductor debe cancelar la de la carga: ωL = 1/B.
 
 **9.90** — R = 102.8 Ω; L = 378.9 mH
 
-I = 50/80 A; el módulo de 80 + R + jX es 145/I y el de R + jX es 110/I; restando los cuadrados sale R.
+I = 50/80 A; el módulo de 80 + R + jX es 145/I y el de R + jX es 110/I; restando los cuadrados resulta R.
 
 ??? example "Código del problema 9.90"
 

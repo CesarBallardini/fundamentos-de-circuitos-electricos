@@ -6,7 +6,7 @@ allí L2 de 3 H (punto a la izquierda) hasta la fuente de la derecha; del nodo c
 con 270 µF. Mutuas: 1 H (L1-L2), 1.5 H (L1-L3) y 2 H (L2-L3). i1 e i3 salen por el + de cada fuente.
 
 Respuesta del libro: I2 = 0.2114∠−75.75° A (con la errata del ángulo de i2(t) corregida). El libro da
-I1 = 0.4654∠−70.25° A e I3 = 0.1095∠17.15° A, que no salen de la figura 13.53: aquí, los de la figura.
+I1 = 0.4654∠−70.25° A e I3 = 0.1095∠17.15° A, que no se obtienen de la figura 13.53: aquí, los de la figura.
 """
 
 import cmath

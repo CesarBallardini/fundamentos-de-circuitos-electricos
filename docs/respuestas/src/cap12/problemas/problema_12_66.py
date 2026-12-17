@@ -1,7 +1,7 @@
 """Problema 12.66 (Alexander y Sadiku, 3.ª ed., sección 12.10): estrella resistiva con tres wattímetros.
 
 Red de cuatro hilos de 208 V de línea (abc, V1n a 0°) con una estrella resistiva de 48, 40 y 60 Ω y tres
-wattímetros con la bobina de tensión al neutro. Con neutro ideal cada resistencia ve Vp = 208/√3; cada
+wattímetros con la bobina de tensión al neutro. Con neutro ideal cada resistencia recibe Vp = 208/√3; cada
 wattímetro lee Re(V·I*) = Vp²/R de su fase; In, en el sentido de su flecha (hacia la carga), es −(I1 + I2 + I3).
 """
 

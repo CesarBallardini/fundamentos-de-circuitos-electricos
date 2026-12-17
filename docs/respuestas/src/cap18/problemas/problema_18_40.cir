@@ -1,5 +1,5 @@
 Problema 18.40 - triangulo de 1 V (pico en t = 1 s, base 2 s) sobre un RC serie de 2 ohm y 1 F
-* La fuente PWL arranca en 0 V: el capacitor parte descargado. Vm (0 V) mide la corriente de la malla.
+* La fuente PWL inicia en 0 V: el capacitor parte descargado. Vm (0 V) mide la corriente de la malla.
 V1 a 0 PWL(0 0 1 1 2 0)
 Vm a b DC 0
 R1 b c 2

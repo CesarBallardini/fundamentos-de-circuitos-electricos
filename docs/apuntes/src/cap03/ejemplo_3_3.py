@@ -4,7 +4,7 @@ Circuito de la figura 3.9: fuente de 2 A que entra al nodo 1, resistores de 2 Ω
 los nodos 1 y 2) y 4 Ω (nodo 2 a tierra), fuente de 7 A que sale del nodo 2 hacia tierra y fuente de 2 V entre
 los nodos 1 (−) y 2 (+), que forma el supernodo.
 
-Planteo por análisis nodal modificado (MNA), el mismo que arma SPICE: incógnitas v1, v2 y la corriente iV que
+Planteo por análisis nodal modificado (MNA), el mismo que plantea SPICE: incógnitas v1, v2 y la corriente iV que
 circula por la fuente de 2 V desde su terminal + (nodo 2) hacia su terminal − (nodo 1), por dentro. Sumar las
 dos primeras filas elimina iV y da la LCK del supernodo. La suma de las potencias absorbidas es cero.
 
@@ -17,7 +17,7 @@ import numpy as np
 
 
 def resolver():
-    """Arma el sistema A·x = b, lo resuelve y devuelve las magnitudes, con la unidad en la clave."""
+    """Plantea el sistema A·x = b, lo resuelve y devuelve las magnitudes, con la unidad en la clave."""
     # fmt: off
     #              v1          v2          iV
     A = np.array([[1/2 + 1/10, -1/10,      -1],  # nodo 1: v1/2 + (v1 − v2)/10 − iV = 2

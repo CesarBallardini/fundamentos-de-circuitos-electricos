@@ -1201,7 +1201,7 @@ def problema_18_42():
         'b) io(t) [A]': r'$4(1 - e^{-2t})u(t) - 4(1 - e^{-2(t - 1)})u(t - 1)$',
         'metodo': 'Divisor de corriente Io = 2I/(2 + jω). a) I = 2/jω: Io = 2/jω − 2/(2 + jω); b) I = '
         '4(1 − e^(−jω))U(ω), y 2U/(2 + jω) ⇔ (1 − e^(−2t))u(t).',
-        'nota': 'a) Como sgn(t) existe desde t = −∞, el inductor ya lleva −1 A en t = 0.',
+        'nota': 'a) Como sgn(t) existe desde t = −∞, el inductor ya conduce −1 A en t = 0.',
     }
 
 

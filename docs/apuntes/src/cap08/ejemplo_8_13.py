@@ -2,7 +2,7 @@
 
 Una fuente de 4 A con 5 Ω mantiene 4 A en un inductor de 7 H (corriente i, hacia abajo); un interruptor lo pasa,
 en t = 0, a un paralelo con el capacitor de 1/42 F descargado y 6 Ω. RLC paralelo sin fuente: α = 1/(2RC),
-ω0 = 1/√(LC), y como v(0) = 0 la corriente arranca con pendiente nula.
+ω0 = 1/√(LC), y como v(0) = 0 la corriente parte con pendiente nula.
 
 Respuesta del libro: i(t) = 4.8e^(−t) − 0.8e^(−6t) A (la curva de PSpice); i(1 s) es el valor de esa fórmula.
 """
@@ -31,7 +31,7 @@ def coeficientes(alfa, omega0, x0, dx0):
 def resolver():
     """Las magnitudes pedidas, con la unidad en la clave."""
     R, L, C = 6.0, 7.0, 1 / 42  # Ω, H, F
-    i0, v0 = 4.0, 0.0  # A, V: t < 0, el inductor se lleva los 4 A y el capacitor está descargado
+    i0, v0 = 4.0, 0.0  # A, V: t < 0, el inductor toma los 4 A y el capacitor está descargado
     alfa = 1 / (2 * R * C)
     omega0 = 1 / math.sqrt(L * C)
     raiz = math.sqrt(alfa**2 - omega0**2)

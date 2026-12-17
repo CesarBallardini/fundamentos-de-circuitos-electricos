@@ -1,10 +1,10 @@
 # Erratas probables de los enunciados
 
-Algunos problemas de fin de capítulo traen un dato, un rótulo o una fórmula que no cuadra con el resto del
+Algunos problemas de fin de capítulo tienen un dato, un rótulo o una fórmula que no concuerda con el resto del
 enunciado o con la figura. Esta página los reúne. Salvo el 12.22, ninguno está confirmado con otra edición del libro: cada
 respuesta resuelve el problema con la lectura que se indica aquí y lo explica en su nota.
 
-Las erratas del texto, de los ejemplos y de los problemas de práctica no van aquí: están en los recuadros de los
+Las erratas del texto, de los ejemplos y de los problemas de práctica no figuran aquí: están en los recuadros de los
 [Apuntes](../apuntes/cap01-conceptos-basicos.md) de cada capítulo.
 
 Cada número de problema lleva a su respuesta.
@@ -20,8 +20,8 @@ Cada número de problema lleva a su respuesta.
 | [4.38](cap04-teoremas-de-circuitos.md#p4-38) | Nombra una carga RL que la figura no tiene. | La carga es el 10 Ω, sobre el que está Vo. |
 | [4.69](cap04-teoremas-de-circuitos.md#p4-69) | Con los datos impresos, RTh resulta negativa y la potencia no tiene un máximo finito. | El valor formal de la fórmula con ∣RTh∣. |
 | [4.86](cap04-teoremas-de-circuitos.md#p4-86) | La tabla da 8 V para R = 2 Ω con 1.5 A. | 3 V (V = iR); se usan las filas de 8 Ω y 14 Ω. |
-| [4.87](cap04-teoremas-de-circuitos.md#p4-87) | Con el resistor de 2 kΩ en paralelo, las dos lecturas (9.975 y 9.876 mA) están tan cerca que su redondeo decide el resultado: con las cifras impresas, Rs resulta negativa. | El resistor en serie con el amperímetro. |
-| [5.84](cap05-amplificadores-operacionales.md#p5-84) | La escalera termina en R, pero los pesos 1/2, 1/4, 1/8, 1/16 piden 2R; la palabra de b) tiene seis bits. | Se dan las dos escaleras; la palabra de cuatro bits. |
+| [4.87](cap04-teoremas-de-circuitos.md#p4-87) | Con el resistor de 2 kΩ en paralelo, las dos lecturas (9.975 y 9.876 mA) son tan próximas que su redondeo determina el resultado: con las cifras impresas, Rs resulta negativa. | El resistor en serie con el amperímetro. |
+| [5.84](cap05-amplificadores-operacionales.md#p5-84) | La escalera termina en R, pero los pesos 1/2, 1/4, 1/8, 1/16 requieren 2R; la palabra de b) tiene seis bits. | Se dan las dos escaleras; la palabra de cuatro bits. |
 | [5.93](cap05-amplificadores-operacionales.md#p5-93) | La condición que independiza iL de RL es R1R2 = R3R4. | R1R4 = R2R3. |
 | [6.12](cap06-capacitores-e-inductores.md#p6-12) | El capacitor es de 100 mF; quizá sea 100 µF. | 100 mF; la nota da el resultado con 100 µF. |
 | [6.60](cap06-capacitores-e-inductores.md#p6-60) | El símbolo de fuente de corriente lleva un valor en volts. | Una fuente de tensión. |
@@ -33,7 +33,7 @@ Cada número de problema lleva a su respuesta.
 
 | Problema | Qué dice el libro | Lectura de la respuesta |
 |:--|:--|:--|
-| [10.4](cap10-analisis-senoidal-en-estado-estable.md#p10-4) | El paralelo de 0.5 H y 2 µF resuena a 10³ rad/s, y i1 = 0 exactamente; probablemente algún valor es otro. | La respuesta del circuito impreso, i1 = 0. |
+| [10.4](cap10-analisis-senoidal-en-estado-estable.md#p10-4) | El paralelo de 0.5 H y 2 µF resuena a 10³ rad/s, y i1 = 0 exactamente; probablemente algún valor es distinto. | La respuesta del circuito impreso, i1 = 0. |
 | [10.30](cap10-analisis-senoidal-en-estado-estable.md#p10-30) | El enunciado no nombra la incógnita. | vo, la tensión que marca la figura. |
 | [10.45](cap10-analisis-senoidal-en-estado-estable.md#p10-45) | Un rótulo «−j1 Ω» sin elemento dibujado. | Se ignora. |
 | [10.90](cap10-analisis-senoidal-en-estado-estable.md#p10-90) | f = ½π RC. | f = 1/(2πRC). |
@@ -78,6 +78,6 @@ Cada número de problema lleva a su respuesta.
 | [19.52](cap19-redes-de-dos-puertos.md#p19-52) | h11 = R1 + R2R3/(R1 + R3). | El denominador es R2 + R3. |
 | [19.83](cap19-redes-de-dos-puertos.md#p19-83) | El mismo defecto que el 19.47. | Los parámetros de transmisión no existen; se dan los z. |
 | [19.93](cap19-redes-de-dos-puertos.md#p19-93) | Con los datos impresos, Zsal resulta negativa. | El valor que da el modelo. |
-| [19.96](cap19-redes-de-dos-puertos.md#p19-96) | El polinomio de Butterworth trae 2.613s² en el segundo término. | 2.613s³. |
+| [19.96](cap19-redes-de-dos-puertos.md#p19-96) | El polinomio de Butterworth tiene 2.613s² en el segundo término. | 2.613s³. |
 | [19.97](cap19-redes-de-dos-puertos.md#p19-97) | El denominador es s³ + 6s + 12s + 24. | s³ + 6s² + 12s + 24. |
 | [19.99](cap19-redes-de-dos-puertos.md#p19-99) | Los rótulos Zb y Zc de la figura 19.135 quedan intercambiados respecto del capítulo 9. | Se siguen las letras de la figura. |

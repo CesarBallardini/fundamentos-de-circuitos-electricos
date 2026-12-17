@@ -4,7 +4,7 @@ Figura 10.132: puente de Wien: un brazo con R y C en serie sobre R ∥ C (tensi�
 salida se toma entre los puntos medios.
 
 VL/Vi = Zp/(Zs + Zp) = 1/[3 + j(ωRC − 1/ωRC)], real (desfase cero) cuando ωRC = 1, es decir en
-f0 = 1/(2πRC); allí vale 1/3, y hace falta una ganancia 3 para compensarlo. El programa escribe las
+f0 = 1/(2πRC); allí vale 1/3, y se requiere una ganancia 3 para compensarlo. El programa escribe las
 expresiones como texto y calcula VL/Vi en f0 con R = 1 kΩ y C = 1 µF.
 """
 

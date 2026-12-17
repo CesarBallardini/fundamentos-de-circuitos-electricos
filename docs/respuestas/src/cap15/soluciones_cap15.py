@@ -6,13 +6,13 @@ libro, toda función del tiempo es nula para t < 0 y f(t) significa f(t)u(t), sa
 tramos con retardo, que llevan su escalón u(t − T) escrito. Junto a cada función del tiempo va su valor en un
 instante, para que se pueda comprobar sin reescribir la fórmula.
 
-Las cuentas se hacen con tres piezas propias, sin álgebra simbólica:
+Los cálculos se hacen con tres piezas propias, sin álgebra simbólica:
 
 - Transformada: una suma de términos K·N(s)/D(s)·e^(−Ts), con N y D polinomios de coeficientes numéricos (D como
   producto de factores con su potencia), más un factor 1/(1 − e^(−Ps)) para las funciones periódicas. Da el texto
   de la transformada y su valor en cualquier s complejo.
 - inversa(): la transformada inversa por fracciones parciales. Cada polo p de multiplicidad m aporta los residuos
-  c_j de c_j/(s − p)^j, que salen de la serie de Taylor de (s − p)^m·F(s) alrededor de p; un término e^(−Ts)
+  c_j de c_j/(s − p)^j, que resultan de la serie de Taylor de (s − p)^m·F(s) alrededor de p; un término e^(−Ts)
   retarda su inversa T segundos (propiedad de desplazamiento en el tiempo) y la parte entera de una fracción
   impropia da impulsos y sus derivadas.
 - Senal: la función del tiempo resultante, como suma de impulsos, términos A·t^k·e^(pt) (polos reales) y
@@ -559,7 +559,7 @@ def _polo_texto(p):
     return f'{_numero(p.real)} ± j{_numero(abs(p.imag))}'.replace('-', '−')
 
 
-# --- Ayudas para armar las respuestas ---
+# --- Ayudas para formar las respuestas ---
 
 
 def fr(num, *den, retardo=0.0):
@@ -827,7 +827,7 @@ def problema_15_10():
     return {
         'G(s)': pares_15_10()[''].F.tex(),
         'metodo': '1) L[t·e^(−t)cos t] = (s² + 2s)/(s² + 2s + 2)², que vale 0 en t = 0, y derivación: G = s·F; '
-        '2) se deriva primero y se transforman los tres términos; los dos caminos dan lo mismo.',
+        '2) se deriva primero y se transforman los tres términos; los dos caminos dan el mismo resultado.',
     }
 
 
@@ -1007,7 +1007,7 @@ def problema_15_18():
 
 
 def pares_15_19():
-    """Tren de impulsos unitarios en t = 0, 2, 4 y así siguiendo."""
+    """Tren de impulsos unitarios en t = 0, 2, 4 y así sucesivamente."""
     return {
         '': Par(
             lambda t: 0 * np.asarray(t, dtype=float),
@@ -1065,7 +1065,7 @@ def problema_15_21():
     return {
         'F(s)': f.tex(),
         'metodo': 'Primer periodo f1 = u(t) − t·u(t)/(2π) + (t − 2π)u(t − 2π)/(2π), F1 = 1/s − (1 − '
-        'e^(−2πs))/(2πs²); al dividir por 1 − e^(−2πs) el segundo término pierde el factor.',
+        'e^(−2πs))/(2πs²); al dividir por 1 − e^(−2πs) en el segundo término se cancela el factor.',
     }
 
 
@@ -1200,9 +1200,9 @@ def problema_15_26():
     return {
         **resultado,
         'metodo': 'Valor inicial: lim s·F(s) con s → ∞ (F estrictamente propia, existe). Valor final: antes de '
-        'aplicar el teorema se buscan los polos; los de a) salen de numpy.roots.',
+        'aplicar el teorema se buscan los polos; los de a) se obtienen con numpy.roots.',
         'nota': 'En los dos incisos f(t) crece sin límite (polos con parte real positiva), así que no hay valor '
-        'final: el teorema daría 0 en los dos, un número sin sentido.',
+        'final: el teorema daría 0 en los dos, un resultado sin validez.',
     }
 
 

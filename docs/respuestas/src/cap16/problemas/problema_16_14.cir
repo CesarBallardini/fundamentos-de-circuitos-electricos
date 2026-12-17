@@ -1,5 +1,5 @@
 Problema 16.14 - fuente de 15 V (antes 5 V) con un inductor y una rama RC
-* Para t > 0: la fuente vale 15 V; el inductor arranca con io(0) = 5 A (IC=5) y el capacitor descargado.
+* Para t > 0: la fuente vale 15 V; el inductor comienza con io(0) = 5 A (IC=5) y el capacitor descargado.
 V1 1 0 15
 R1 1 a 1
 L1 a 0 2 IC=5

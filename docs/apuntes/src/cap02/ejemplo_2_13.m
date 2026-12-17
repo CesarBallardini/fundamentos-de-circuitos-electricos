@@ -1,6 +1,6 @@
 function ejemplo_2_13()
   % Ejemplo 2.13 (Alexander y Sadiku, 3.ª ed., sección 2.6): divisor de corriente y balance de potencia
-  % (figura 2.44a). Planteo nodal en unidades del SI: incógnitas [vt; vm]; el divisor del libro da lo mismo.
+  % (figura 2.44a). Planteo nodal en unidades del SI: incógnitas [vt; vm]; el divisor del libro da el mismo resultado.
   % Respuesta del libro: vo = 180 V; la fuente entrega 5.4 W; 12 kΩ: 1.2 W, 6 kΩ: 0.6 W, 9 kΩ: 3.6 W.
   A = [1/9e3 + 1/6e3, -1/6e3;            % nodo t
        -1/6e3,         1/6e3 + 1/12e3];  % nodo m

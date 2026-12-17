@@ -6,7 +6,7 @@ R1 sc ac 6k
 C1 ac 0 2000u IC=0
 C2 ad 0 2000u IC=240
 R2 ad 0 12
-* Vt no forma parte del circuito: marca el instante 1 ns para que .meas mida justo despues de t = 0.
+* Vt no forma parte del circuito: marca el instante 1 ns para que .meas mida inmediatamente despues de t = 0.
 Vt tm 0 PWL(0 0 1n 1)
 .options method=gear
 .tran 0.1m 0.48 0 0.1m uic

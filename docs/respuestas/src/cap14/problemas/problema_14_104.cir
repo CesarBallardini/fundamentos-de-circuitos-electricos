@@ -1,5 +1,5 @@
 Problema 14.104 - doble sintonia: 40 ohm, 1.24 mH y 0.2 uF en serie; 2 uF y (4 ohm + 0.124 mH) a la salida
-* Con 1 V de entrada, v(a) es Vo; su maximo cae cerca de 10.66 kHz.
+* Con 1 V de entrada, v(a) es Vo; su maximo esta cerca de 10.66 kHz.
 V1 in 0 dc 0 ac 1
 R1 in m 40
 L1 m n 1.24m

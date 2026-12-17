@@ -1,8 +1,8 @@
 """Ejemplo 1.8 (Alexander y Sadiku, 3.ª ed., sección 1.7, p. 18): la tensión que acelera el haz de un tubo de imagen.
 
 El haz de electrones de un tubo de televisor lleva 10¹⁵ electrones por segundo y debe recibir 4 W. La corriente es
-i = e·dn/dt, con la carga del electrón redondeada como en el libro (−1.6×10⁻¹⁹ C); el signo negativo dice que la
-corriente va al revés del movimiento de los electrones. La tensión de aceleración sale de p = Vo·|i|.
+i = e·dn/dt, con la carga del electrón redondeada como en el libro (−1.6×10⁻¹⁹ C); el signo negativo indica que la
+corriente tiene sentido opuesto al movimiento de los electrones. La tensión de aceleración se obtiene de p = Vo·|i|.
 
 Respuesta del libro: i = −1.6×10⁻⁴ A, Vo = 25 000 V.
 """

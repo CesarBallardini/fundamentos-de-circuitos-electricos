@@ -1,5 +1,5 @@
 Ejemplo 16.4 - RLC con dos condiciones iniciales
-* Escalon de 10 V (cd con uic); el inductor arranca con -1 A (de a hacia tierra) y el capacitor con 5 V.
+* Escalon de 10 V (cd con uic); el inductor comienza con -1 A (de a hacia tierra) y el capacitor con 5 V.
 V1 1 0 10
 R1 1 a {10/3}
 L1 a 0 5 IC=-1

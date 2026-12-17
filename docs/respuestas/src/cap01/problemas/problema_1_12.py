@@ -1,7 +1,7 @@
 """Problema 1.12 (Alexander y Sadiku, 3.ª ed., secciones 1.4 y 1.5): carga acumulada con una corriente por tramos.
 
 La corriente vale 3t A entre 0 y 6 s, 18 A entre 6 y 10 s, −12 A entre 10 y 15 s y 0 después; la carga parte de
-cero. q(t) = ∫₀ᵗ i dτ tramo por tramo: una parábola, dos rectas que arrancan en la carga del quiebre anterior y una
+cero. q(t) = ∫₀ᵗ i dτ tramo por tramo: una parábola, dos rectas que parten de la carga del quiebre anterior y una
 constante. El problema pide el gráfico; se da q(t) por tramos y sus valores en los quiebres, que lo definen.
 """
 

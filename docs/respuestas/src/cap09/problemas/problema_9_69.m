@@ -2,8 +2,8 @@ function problema_9_69()
   % Problema 9.69 (Alexander y Sadiku, 3.ª ed., sección 9.7): una escalera dada con admitancias.
   % En paralelo las admitancias se suman; en serie, la inversa de la suma de inversas.
   serie = @(y) 1 / sum(1 ./ y);   % admitancias en serie: serie([Y1 Y2 ...])
-  Yb = 1j + serie([-2j, 4]);        % lo que cuelga de b
-  Ya = 5j + serie([1, -3j, Yb]);    % lo que cuelga de a
+  Yb = 1j + serie([-2j, 4]);        % la admitancia conectada a b
+  Ya = 5j + serie([1, -3j, Yb]);    % la admitancia conectada a a
   imprimir_fasor('Yeq', serie([2, Ya]), ' S');
 end
 

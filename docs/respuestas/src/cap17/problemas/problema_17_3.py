@@ -2,7 +2,7 @@
 
 La onda vale 5 en 0 < t < 1, 10 en 1 < t < 2 y 0 en 2 < t < 4 (T = 4 s, ω0 = π/2). Integrando (17.8) y
 (17.9) por tramos constantes: a0 = (5 + 10)/4 = 3.75, an = −5 sen(nπ/2)/(nπ) y
-bn = 5(1 + cos(nπ/2) − 2 cos nπ)/(nπ). Los espectros salen de An∠φn = an − j·bn.
+bn = 5(1 + cos(nπ/2) − 2 cos nπ)/(nπ). Los espectros se obtienen de An∠φn = an − j·bn.
 """
 
 import sys

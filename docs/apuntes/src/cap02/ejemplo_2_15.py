@@ -5,7 +5,7 @@ a-c 12.5 Ω, a-n 10 Ω, c-n 5 Ω, c-b 15 Ω, n-b 20 Ω y a-b 30 Ω, que no se re
 
 Planteo MNA de la red completa: incógnitas va, vc, vn y la corriente iV por la fuente (de + a −, por dentro), así
 que i = −iV y Rab = 120/i. La transformación del libro (la estrella de 10, 20 y 5 Ω en n pasa a delta) se calcula
-aparte y se imprime junto al resultado del MNA: las dos dan lo mismo. La suma de las potencias absorbidas es cero.
+aparte y se imprime junto al resultado del MNA: las dos coinciden. La suma de las potencias absorbidas es cero.
 
 Respuesta del libro: Rab = 9.632 Ω, i = 12.458 A (con la comprobación delta-estrella, 9.631 Ω y 12.46 A).
 """
@@ -22,7 +22,7 @@ def paralelo(r1, r2):
 
 
 def resolver():
-    """Arma el sistema MNA A·x = b, lo resuelve, aplica la transformación del libro y devuelve las magnitudes."""
+    """Plantea el sistema MNA A·x = b, lo resuelve, aplica la transformación del libro y devuelve las magnitudes."""
     # fmt: off
     #              va                        vc                     vn                   iV
     A = np.array([[1/12.5 + 1/10 + 1/30,    -1/12.5,               -1/10,               1.0],   # nodo a

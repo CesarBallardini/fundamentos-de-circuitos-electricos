@@ -14,7 +14,7 @@ from scipy import linalg
 
 
 def resolver():
-    """Arma la matriz de conductancias de los nodos a y m y devuelve G_eq y R_eq, con la unidad en la clave."""
+    """Forma la matriz de conductancias de los nodos a y m y devuelve G_eq y R_eq, con la unidad en la clave."""
     # fmt: off
     #               a        m
     G = np.array([[6 + 5,   -5.0],          # nodo a: 6 S a b y 5 S a m

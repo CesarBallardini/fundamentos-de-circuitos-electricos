@@ -34,7 +34,7 @@ end
 
 function f = segundo_orden(a1, a0, inicial, derivada, final)
   % Respuesta x(t) = final + natural, con la natural de s^2 + a1*s + a0 = 0, para t > 0. Las constantes
-  % salen de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según alfa = a1/2 y omega0 = sqrt(a0):
+  % resultan de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según alfa = a1/2 y omega0 = sqrt(a0):
   % A*e^(s1*t) + B*e^(s2*t), (A + B*t)*e^(-alfa*t) y e^(-alfa*t)*(A*cos(wd*t) + B*sin(wd*t)).
   f.a1 = a1;
   f.a0 = a0;

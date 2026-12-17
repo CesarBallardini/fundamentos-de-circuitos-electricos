@@ -3,7 +3,7 @@ Problema 5.79 - dos amplificadores con un lazo de realimentacion positiva
 * amplificador; su entrada inversora (nodo x) recibe 1 V por 20 kohm y se une por 10 kohm a la salida y de un
 * inversor (40 kohm de realimentacion) que toma vo por 100 kohm. vx = 5/3 V, la LCK en x da vy = 2 V y el
 * inversor da vo = -vy/0.4. El lazo pasa por dos inversiones y llega a la entrada inversora: la realimentacion
-* es positiva y el punto hallado, inestable; un amplificador real se iria a la saturacion negativa. El libro
+* es positiva y el punto hallado, inestable; un amplificador real llegaria a la saturacion negativa. El libro
 * pide PSpice; aqui se simula con ngspice (la pestana SPICE).
 * Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-);
 * se aparta del ideal (v+ = v-) en una parte en 1e5 o menos.

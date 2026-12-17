@@ -1,7 +1,7 @@
 """Problema 4.91 (Alexander y Sadiku, 3.ª ed., sección 4.10): rango de un puente con un potenciómetro de 50 Ω.
 
 Figura 4.147: en equilibrio Rx = (R3/R1)·Rp, con Rp entre 0 y 50 Ω. Para que Rp = 50 Ω corresponda al extremo
-del rango, R3/R1 = Rx máx/50: a) de 0 a 10 Ω, b) de 0 a 100 Ω. Sirve cualquier par con esa razón; se elige
+del rango, R3/R1 = Rx máx/50: a) de 0 a 10 Ω, b) de 0 a 100 Ω. Es válido cualquier par con esa razón; se elige
 R1 = 1 kΩ.
 """
 
@@ -10,7 +10,7 @@ import sys
 
 def resolver():
     """Las magnitudes pedidas, con la unidad en la clave, como en la página de respuestas."""
-    r1 = 1000.0  # elegido: sirve cualquier par con la razón pedida
+    r1 = 1000.0  # elegido: es válido cualquier par con la razón pedida
     return {
         'a) R1 [Ω]': r1,
         'a) R3 [Ω]': r1 * 10.0 / 50.0,

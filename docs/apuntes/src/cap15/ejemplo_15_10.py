@@ -1,7 +1,7 @@
 """Ejemplo 15.10 (Alexander y Sadiku, 3.ª ed., sección 15.4, pp. 694–695): un polo doble.
 
 V(s) = (10s² + 4)/(s(s + 1)(s + 2)²) = A/s + B/(s + 1) + C/(s + 2)² + D/(s + 2). Los polos simples y la
-potencia más alta del doble salen tapando su factor: A = 1, B = −14 y C = 22; D = 13 (con la derivada o con
+potencia más alta del doble resultan tapando su factor: A = 1, B = −14 y C = 22; D = 13 (con la derivada o con
 v(0+) = A + B + D = 0). v(t) = 1 − 14e^(−t) + 13e^(−2t) + 22t·e^(−2t). (El libro imprime +14e^(−t) en la respuesta:
 errata, B = −14.)
 

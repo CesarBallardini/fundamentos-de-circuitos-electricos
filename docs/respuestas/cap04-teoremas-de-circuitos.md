@@ -106,7 +106,7 @@ Análisis nodal en b y d con vs = 1 V; luego linealidad y escalado de las resist
 
 **4.4** — io = 1.5 A
 
-Se supone io = 1 A: hace falta una fuente de 6 A; por linealidad io = 9/6.
+Se supone io = 1 A: se requiere una fuente de 6 A; por linealidad io = 9/6.
 
 ??? example "Código del problema 4.4"
 
@@ -2650,7 +2650,7 @@ Equilibrio del puente: R1/R2 = R3/Rx; la escala del potenciómetro es lineal.
 
 **4.91** — a) R1 = 1000 Ω; a) R3 = 200 Ω; b) R1 = 1000 Ω; b) R3 = 2000 Ω
 
-Equilibrio: Rx = Rp·R3/R1; R3/R1 = 10/50 en a) y 100/50 en b). *Nota: Sirve cualquier par con esa razón; se eligió R1 = 1 kΩ.*
+Equilibrio: Rx = Rp·R3/R1; R3/R1 = 10/50 en a) y 100/50 en b). *Nota: Es válido cualquier par con esa razón; se eligió R1 = 1 kΩ.*
 
 ??? example "Código del problema 4.91"
 

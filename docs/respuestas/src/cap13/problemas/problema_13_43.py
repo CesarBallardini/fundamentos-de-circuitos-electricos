@@ -30,7 +30,7 @@ def red(elementos):
 
     El tipo de cada elemento es la primera letra de su nombre:
     ('Zx', p, q, z): impedancia;
-    ('Ix', p, q, valor): fuente de corriente que empuja de p hacia q por dentro;
+    ('Ix', p, q, valor): fuente de corriente cuya corriente va de p hacia q por dentro;
     ('Vx', p, q, valor): fuente de tensión, V(p) − V(q) = valor;
     ('Tx', d1, u1, d2, u2, n): transformador ideal 1:n con los puntos en d1 y d2;
     v[nodo] es la tensión de cada nodo ('0' es la referencia) e i[nombre] la corriente de cada elemento, que entra
@@ -51,7 +51,7 @@ def red(elementos):
                 A[k[fila], k[columna]] += valor
         if e[0][0] == 'V':
             b[k[e[0]]] = e[3]
-        if e[0][0] == 'I':  # empuja su corriente de p hacia q por dentro
+        if e[0][0] == 'I':  # su corriente va de p hacia q por dentro
             for n, s in ((e[1], -1), (e[2], 1)):
                 if n != '0':
                     b[k[n]] += s * e[3]

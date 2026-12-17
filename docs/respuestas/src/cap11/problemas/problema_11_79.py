@@ -1,7 +1,7 @@
 """Problema 11.79 (Alexander y Sadiku, 3.ª ed., sección 11.9): wattímetro ante una red con fuente controlada.
 
 10 cos 100t V alimenta, por 40 Ω, la bobina de corriente (de b a c), con la de tensión en c; entre c y d van
-20 Ω (con io) y 10 mH (j1 Ω) en paralelo, una fuente controlada saca 2io de c hacia tierra y de d baja 500 µF
+20 Ω (con io) y 10 mH (j1 Ω) en paralelo, una fuente controlada extrae 2io de c hacia tierra y de d baja 500 µF
 (−j20 Ω). Fasores eficaces; nodal en c y d con io = (Vc − Vd)/20; P = Re(Vc Ibc*), con Ibc = (Vs − Vc)/40.
 """
 

@@ -4,7 +4,7 @@ function varargout = practica_3_11()
   % Respuesta del libro: i1 = -0.4286 A, i2 = 2.286 A, i3 = 2 A.
   A = [ 1/2 + 1,  0,     0,          -1/2, 0,  1;    % nodo L (salen 2 A por la fuente)
         0,        1/4,  -1/4,         0,   0, -1;    % nodo Lx
-        0,       -1/4,   1/4 + 1/2,   0,   0,  1;    % nodo R (F1 saca i1, entran 2 A)
+        0,       -1/4,   1/4 + 1/2,   0,   0,  1;    % nodo R (F1 extrae i1, entran 2 A)
        -1/2,      0,     0,           1/2, 1,  0;    % nodo s
         0,        0,     0,           1,   0,  0;    % vs = 10
         1,       -1,     0,           0,   0,  0];   % Vsense: vL - vLx = 0

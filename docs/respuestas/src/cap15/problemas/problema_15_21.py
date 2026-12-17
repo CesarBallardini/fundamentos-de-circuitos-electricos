@@ -2,7 +2,7 @@
 
 f(t) = 1 − t/(2π) en el primer periodo, que se repite cada 2π s. Primer periodo
 f1 = u(t) − t·u(t)/(2π) + (t − 2π)u(t − 2π)/(2π), F1 = 1/s − (1 − e^(−2πs))/(2πs²); al dividir por
-1 − e^(−2πs), el segundo término pierde el factor. Se comprueba en s = 3, integrando periodo a periodo.
+1 − e^(−2πs), en el segundo término se cancela el factor. Se comprueba en s = 3, integrando periodo a periodo.
 """
 
 import itertools

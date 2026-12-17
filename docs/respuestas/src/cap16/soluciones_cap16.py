@@ -5,7 +5,7 @@ corresponde, 'nota'. Las transformadas y las funciones del tiempo van como texto
 libro, una respuesta del tiempo vale para t > 0 (o t ≥ 0) y f(t) significa f(t)u(t). Junto a cada función del tiempo
 va su valor en uno o dos instantes, para que se pueda comprobar sin reescribir la fórmula.
 
-Las cuentas se hacen sin álgebra simbólica, con piezas propias:
+Los cálculos se hacen sin álgebra simbólica, con piezas propias:
 
 - Transformada, Termino, inversa() y Senal: la transformada como suma de términos K·N(s)/D(s)·e^(−Ts), su inversa por
   fracciones parciales (residuos con la serie de Taylor en cada polo) y la función del tiempo resultante, con su
@@ -518,7 +518,7 @@ def valores(senal, instantes):
     return [float(senal(t)) for t in instantes]
 
 
-# --- Ayudas para armar las transformadas ---
+# --- Ayudas para formar las transformadas ---
 
 
 def fr(num, *den, retardo=0.0):
@@ -2374,7 +2374,7 @@ def problema_16_57():
         'metodo': 'Vo/Vi = −Y1/Y2 = −(C1/C2)(s + 1/(R1C1))/(s + 1/(R2C2)); C1/C2 = 1/2, R1C1 = 1/1000 y '
         'R2C2 = 1/4000.',
         'nota': 'La figura rotula + la entrada del nodo de suma y − la de tierra; con el amplificador ideal la '
-        'función de transferencia es la misma, pero el circuito funciona realimentado negativamente sólo con los '
+        'función de transferencia es la misma, pero el circuito tiene realimentación negativa sólo con los '
         'rótulos al revés (− en el nodo de suma), como es lo habitual.',
     }
 

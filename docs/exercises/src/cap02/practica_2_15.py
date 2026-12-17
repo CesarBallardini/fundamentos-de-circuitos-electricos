@@ -21,7 +21,7 @@ def paralelo(r1, r2):
 
 
 def resolver():
-    """Arma el sistema MNA A·x = b, lo resuelve y lo compara con la transformación delta-estrella."""
+    """Plantea el sistema MNA A·x = b, lo resuelve y lo compara con la transformación delta-estrella."""
     # fmt: off
     #              va      vt                      vc                     vr                     iV
     A = np.array([[1/13,  -1/13,                   0.0,                   0.0,                   1.0],   # nodo a

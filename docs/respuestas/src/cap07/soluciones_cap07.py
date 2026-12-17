@@ -6,7 +6,7 @@ referencia, «X(+a)» indica el terminal positivo de una fuente de tensión y «
 va del nodo a al nodo b.
 
 Las respuestas que son funciones del tiempo van como texto entre signos de dólar, con t en segundos. La función
-numérica de cada una sale de senales_7_N(), que devuelve {nombre: función de t}; las pruebas la comparan con una
+numérica de cada una se obtiene de senales_7_N(), que devuelve {nombre: función de t}; las pruebas la comparan con una
 simulación .tran de ngspice y con la integración numérica de la ecuación diferencial del circuito.
 
 Casi todas las respuestas transitorias tienen la forma de la sección 7.6 del libro,
@@ -481,7 +481,7 @@ def problema_7_23():
     return {
         **_transitorio('vo', 'V', s['vo']),
         'vx(t) [V]': _formula(s['vx']),
-        'metodo': 'El inductor ve 2 Ω∥(3 + 1) Ω; vx sale del divisor 1/(3 + 1) aplicado a vo.',
+        'metodo': 'El inductor ve 2 Ω∥(3 + 1) Ω; vx se obtiene del divisor 1/(3 + 1) aplicado a vo.',
     }
 
 
@@ -1537,7 +1537,7 @@ def problema_7_80():
         'c) vo(∞) [V]': 0.0,
         'metodo': 'Antes, el inductor pone en cortocircuito 5 Ω y 6 Ω y toma 30/10 A. Después, la parte izquierda '
         'queda sola (30 V en 10 + 5 Ω) y el inductor se descarga en 6∥3 Ω; simulación de problema-7-80.cir.',
-        'nota': 'El enunciado no aclara si a) pide los valores justo antes o justo después de la maniobra; se dan '
+        'nota': 'El enunciado no aclara si a) pide los valores inmediatamente antes o después de la maniobra; se dan '
         'los dos.',
     }
 

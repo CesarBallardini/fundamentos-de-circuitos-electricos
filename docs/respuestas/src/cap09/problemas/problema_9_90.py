@@ -1,7 +1,7 @@
 """Problema 9.90 (Alexander y Sadiku, 3.ª ed., problemas de mayor extensión): una bobina medida con tres voltímetros.
 
 80 Ω en serie con una bobina (R + L); a 60 Hz, |Vs| = 145 V, |V1| = 50 V sobre el de 80 Ω y |Vo| = 110 V
-sobre la bobina. I = 50/80 A; el módulo de 80 + R + jX es 145/I y el de R + jX es 110/I; restando los cuadrados sale
+sobre la bobina. I = 50/80 A; el módulo de 80 + R + jX es 145/I y el de R + jX es 110/I; restando los cuadrados resulta
 R, y luego X.
 """
 

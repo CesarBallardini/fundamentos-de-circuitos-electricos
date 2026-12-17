@@ -1,6 +1,6 @@
 """Ejemplo 6.1 (Alexander y Sadiku, 3.ª ed., sección 6.2, p. 220): carga y energía de un capacitor.
 
-Un capacitor de 3 pF tiene 20 V entre sus terminales. La carga sale de q = Cv (6.1) y la energía almacenada,
+Un capacitor de 3 pF tiene 20 V entre sus terminales. La carga resulta de q = Cv (6.1) y la energía almacenada,
 de w = Cv²/2 (6.10).
 
 Respuesta del libro: q = 60 pC y w = 600 pJ.

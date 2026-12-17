@@ -1,7 +1,7 @@
 """Problema 6.67 (Alexander y Sadiku, 3.ª ed., sección 6.6): salida de un integrador con entrada senoidal.
 
 Integrador inversor con R = 50 kΩ y C = 0.04 µF; entrada 10 sen 50t mV. vo = −(1/RC)∫₀ᵗ vi dτ, con 1/RC = 500 s⁻¹:
-vo = −500·(10/50)(1 − cos 50t) mV. Si el capacitor arranca con vo(0) = 100 mV, queda sólo la parte alterna.
+vo = −500·(10/50)(1 − cos 50t) mV. Si el capacitor comienza con vo(0) = 100 mV, queda sólo la parte alterna.
 """
 
 import sys

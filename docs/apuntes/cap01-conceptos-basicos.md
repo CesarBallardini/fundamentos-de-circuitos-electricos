@@ -1,11 +1,11 @@
 # Capítulo 1: Conceptos básicos
 
-Este capítulo arma el vocabulario de todo el libro.
+Este capítulo establece el vocabulario de todo el libro.
 Todavía no aparecen leyes que relacionen los elementos de un circuito entre sí: lo que se aprende son las magnitudes con las que se trabaja (carga, corriente, tensión, potencia y energía), cómo se mide cada una y, sobre todo, cómo se le asigna un signo.
 También se presentan las fuentes ideales, independientes y controladas, que son los elementos activos con los que se modelan generadores, baterías y dispositivos electrónicos.
 
 En una red eléctrica de potencia estas mismas ideas aparecen a otra escala.
-Un generador es, en primera aproximación, una fuente de tensión; una carga es un elemento que absorbe potencia; y el estudio de flujo de potencia no es otra cosa que un balance de potencias como el de la ecuación (1.8), escrito para cada barra de la red.
+Un generador es, en primera aproximación, una fuente de tensión; una carga es un elemento que absorbe potencia; y el estudio de flujo de potencia es un balance de potencias como el de la ecuación (1.8), escrito para cada barra de la red.
 Por eso conviene dominar desde ahora la convención de signos: decidir si un elemento entrega o absorbe potencia es la pregunta que más se repite en todo el curso.
 
 ## Objetivos
@@ -88,7 +88,7 @@ Por ejemplo, $0.00047\,\text{A} = 470\,\mu\text{A}$, y una central de $1.2\times
 !!! warning "Errores típicos"
     - Confundir m (mili, $10^{-3}$) con M (mega, $10^{6}$): entre 5 mW y 5 MW hay nueve órdenes de magnitud.
     - Escribir el prefijo k en mayúscula: el símbolo de kilo es k; K es el kelvin.
-    - Mezclar prefijos dentro de una cuenta: conviene pasar todo a la unidad base, operar y recién al final elegir el prefijo del resultado.
+    - Mezclar prefijos dentro de un cálculo: conviene pasar todo a la unidad base, operar y sólo al final elegir el prefijo del resultado.
 
 *Libro: sección 1.2, tablas 1.1 y 1.2.*
 
@@ -103,15 +103,15 @@ $$
 e = -1.602\times10^{-19}\ \text{C}
 $$
 
-Tres hechos sobre la carga se usan constantemente:
+Tres hechos sobre la carga se usan con frecuencia:
 
-1. **El coulomb es enorme.** Hacen falta $1/(1.602\times10^{-19}) \approx 6.24\times10^{18}$ electrones para reunir 1 C; en un laboratorio las cargas típicas se miden en pC, nC o μC.
+1. **El coulomb es una unidad muy grande.** Hacen falta $1/(1.602\times10^{-19}) \approx 6.24\times10^{18}$ electrones para reunir 1 C; en un laboratorio las cargas típicas se miden en pC, nC o μC.
 2. **La carga está cuantizada.** Toda carga que aparece en la naturaleza es un múltiplo entero de la carga del electrón.
 3. **La carga se conserva.** Puede pasar de un cuerpo a otro, pero nunca aparece ni desaparece: el total de un sistema aislado no cambia.
 
 ### Corriente: carga en movimiento
 
-Una batería conectada a los extremos de un conductor pone en marcha sus cargas libres, y ese flujo ordenado es la corriente eléctrica.
+Una batería conectada a los extremos de un conductor pone en movimiento sus cargas libres, y ese flujo ordenado es la corriente eléctrica.
 La corriente es la rapidez con que la carga atraviesa una sección del conductor:
 
 $$
@@ -162,7 +162,7 @@ Hallar la corriente $i(t)$ y sus valores en $t = 0$ y en $t = 0.2\ \text{s}$; ca
 
 **Planteo.**
 La carga crece desde cero y se acerca a 4 mC, como la de un capacitor que se carga.
-Su pendiente es grande al principio y casi nula después, así que la corriente debería arrancar en un máximo y decaer.
+Su pendiente es grande al principio y casi nula después, así que la corriente debería comenzar en un máximo y decaer.
 
 **Solución.**
 Derivando con la ecuación (1.1), y recordando que mC/s es mA:
@@ -173,7 +173,7 @@ $$
 
 En los instantes pedidos, $i(0) = 20\ \text{mA}$ e $i(0.2) = 20\,e^{-1} \approx 7.36\ \text{mA}$.
 
-La carga transferida sale de la ecuación (1.2):
+La carga transferida se obtiene de la ecuación (1.2):
 
 $$
 Q = \int_{0}^{0.2} 20\,e^{-5t}\,dt = \left[-4\,e^{-5t}\right]_{0}^{0.2} = 4\left(1 - e^{-1}\right) \approx 2.53\ \text{mC}
@@ -247,7 +247,7 @@ Los tres primeros ejemplos del libro aplican las definiciones de esta sección c
 
 ### Definición
 
-Llevar cargas de un punto a otro cuesta energía, y en la figura 1.3 quien la aporta es la batería.
+Llevar cargas de un punto a otro requiere energía, y en la figura 1.3 la aporta la batería.
 La tensión (o diferencia de potencial) entre dos puntos $a$ y $b$ mide ese trabajo por unidad de carga:
 
 $$
@@ -268,7 +268,7 @@ $$
 
 ![Dos elementos entre los puntos a y b: a) tensión de 9 V con el + en a; b) tensión de −9 V con el + en b.](img/cap01/fig-1-07.png)
 
-En la figura 1.7 los dos dibujos dicen lo mismo: $a$ está 9 V por encima de $b$.
+En la figura 1.7 los dos dibujos describen la misma tensión: $a$ está 9 V por encima de $b$.
 Recorriendo de $a$ hacia $b$ hay una **caída** de 9 V; recorriendo de $b$ hacia $a$, una **subida** de 9 V.
 
 !!! warning "Corriente *por*, tensión *entre*"
@@ -349,12 +349,12 @@ Los cuatro casos de las figuras 1.9 y 1.10, con un elemento de 4 V y una corrien
 
 ![Figura 1.10: dos elementos de 4 V; en a) la corriente de 3 A sale por el terminal + de arriba; en b) entra por el − de arriba. En los dos casos entra por el −.](img/cap01/fig-1-10.png)
 
-En la figura 1.9b la flecha está junto al terminal $-$ pero apunta hacia afuera del elemento: la corriente sale por el $-$, o sea que entra por el $+$.
+En la figura 1.9b la flecha está junto al terminal $-$ pero apunta hacia afuera del elemento: la corriente sale por el $-$, es decir, entra por el $+$.
 
 En general, absorber una potencia negativa es lo mismo que entregar la potencia positiva correspondiente.
 
-!!! tip "Receta para aplicar la convención pasiva"
-    1. Mirar por qué terminal entra la flecha de la corriente.
+!!! tip "Procedimiento para aplicar la convención pasiva"
+    1. Observar por qué terminal entra la flecha de la corriente.
     2. Si entra por el $+$, escribir $p = vi$; si entra por el $-$, escribir $p = -vi$.
     3. Reemplazar los valores **con su signo** y leer el signo del resultado.
 
@@ -390,7 +390,7 @@ $$
 
 Si la potencia es constante, la integral se reduce a $w = p\,\Delta t$: una estufa de 2 kW encendida 3 h consume 6 kWh.
 
-Las unidades se combinan sin dificultad.
+Las unidades se combinan de manera directa.
 Una batería de teléfono de 3.85 V y 4000 mAh guarda $4\ \text{A} \times 3600\ \text{s} = 14\,400\ \text{C}$, y multiplicando por la tensión, unos $55.4\ \text{kJ} = 15.4\ \text{Wh}$.
 Con un consumo medio de 1.1 W duraría unas 14 h.
 
@@ -405,7 +405,7 @@ Por un elemento circula $i = 2\,\operatorname{sen}(\pi t)\ \text{A}$, que entra 
 Escribir $p(t)$, evaluarla en $t = 0.125\ \text{s}$ y en $t = 0.75\ \text{s}$, y calcular la energía absorbida entre 0 y 0.5 s y entre 0 y 1 s.
 
 **Planteo.**
-La corriente entra por el $+$, así que vale la convención pasiva tal cual: $p = vi$ es la potencia absorbida.
+La corriente entra por el $+$, así que se aplica la convención pasiva sin cambios: $p = vi$ es la potencia absorbida.
 La tensión y la corriente están desfasadas un cuarto de período (cuando una es máxima la otra vale cero), y eso hará que el producto cambie de signo.
 
 **Solución.**
@@ -431,7 +431,7 @@ $$
 **Interpretación.**
 Durante medio segundo el elemento acumula 1.59 J y durante el medio segundo siguiente los devuelve: en un período completo no consume nada.
 Así se comportan los inductores y los capacitores (capítulo 6); un resistor, en cambio, nunca tiene potencia negativa, como muestra el ejemplo siguiente.
-El ejemplo 1.5 del libro, más abajo, compara justamente un elemento con $v$ proporcional a $i$ y otro con $v$ proporcional a $di/dt$.
+El ejemplo 1.5 del libro, más abajo, compara un elemento con $v$ proporcional a $i$ y otro con $v$ proporcional a $di/dt$.
 
 ### Ejemplo: un resistor en la red de 50 Hz
 
@@ -553,7 +553,7 @@ Se dibujan con un rombo: con $+$ y $-$ si son de tensión, con una flecha si son
 
 ![Símbolos en forma de rombo: a) fuente de tensión dependiente, con + y −; b) fuente de corriente dependiente, con una flecha.](img/cap01/fig-1-13.png)
 
-Combinando lo que se controla (tensión o corriente) con lo que se impone (tensión o corriente) salen cuatro tipos:
+Combinando lo que se controla (tensión o corriente) con lo que se impone (tensión o corriente) resultan cuatro tipos:
 
 | Sigla | Nombre | Impone | Variable de control | Ganancia y unidad |
 |---|---|---|---|---|
@@ -562,12 +562,12 @@ Combinando lo que se controla (tensión o corriente) con lo que se impone (tensi
 | FCCT | fuente de corriente controlada por tensión | $i = g\,v_x$ | tensión $v_x$ | $g$, en S |
 | FCCC | fuente de corriente controlada por corriente | $i = \beta\,i_x$ | corriente $i_x$ | $\beta$, adimensional |
 
-Con ellas se arman los modelos lineales de transistores y amplificadores operacionales (capítulo 5).
+Con ellas se forman los modelos lineales de transistores y amplificadores operacionales (capítulo 5).
 
 ![Circuito con una batería de 5 V, elementos A, B y C, y a la derecha una fuente de tensión en rombo de valor 10i, donde i es la corriente que baja por C.](img/cap01/fig-1-14.png)
 
 En la figura 1.14 la fuente de la derecha impone una tensión de $10i$ volts, donde $i$ es la corriente por el elemento $C$: es una FTCC con $r = 10\ \Omega$.
-Que el control sea una corriente no convierte a la fuente en una fuente de corriente; lo que dice el tipo de fuente es el símbolo: polaridad $+/-$ indica tensión, flecha indica corriente.
+Que el control sea una corriente no convierte a la fuente en una fuente de corriente; lo que indica el tipo de fuente es el símbolo: polaridad $+/-$ indica tensión, flecha indica corriente.
 
 ### Ejemplo 1.7 del libro: balance de potencia con una fuente controlada
 
@@ -580,7 +580,7 @@ El PDF del libro muestra dos rótulos incompletos, «2» en lugar de $p_2$ y «0
 $I = 5\ \text{A}$ es la corriente del elemento 2, la misma que recorre la fuente de 20 V, que está en serie con él.
 
 **Planteo.**
-Para cada elemento se mira si la corriente entra por el $+$ o por el $-$.
+Para cada elemento se observa si la corriente entra por el $+$ o por el $-$.
 La fuente controlada y el elemento 3 están conectados a los mismos dos nodos, así que comparten la tensión de 8 V con el $+$ arriba.
 
 **Solución.**
@@ -637,7 +637,7 @@ Cuatro elementos están conectados entre los mismos dos nodos $a$ y $b$, de modo
 Hallar la potencia de cada elemento y la corriente de la fuente de tensión, y decir si esa fuente entrega o absorbe.
 
 **Planteo.**
-Todavía no se dispone de las leyes de Kirchhoff (capítulo 2), pero no hacen falta: con tres potencias conocidas, la cuarta sale de la ecuación (1.8).
+Todavía no se dispone de las leyes de Kirchhoff (capítulo 2), pero no hacen falta: con tres potencias conocidas, la cuarta se obtiene de la ecuación (1.8).
 Como en toda fuente de tensión ideal, su corriente no es un dato sino una consecuencia del resto del circuito.
 
 **Solución.**
@@ -679,7 +679,7 @@ $$
 |i| = 5\times10^{14} \times 1.602\times10^{-19} \approx 8.01\times10^{-5}\ \text{A} = 80.1\ \mu\text{A}, \qquad p = 20\,000 \times 8.01\times10^{-5} \approx 1.60\ \text{W}
 $$
 
-El ejemplo 1.8 del libro (p. 18) hace la cuenta al revés: parte de la potencia del haz y obtiene la tensión necesaria: con $10^{15}$ electrones por segundo, $|i| = 0.16\ \text{mA}$, y para 4 W hacen falta $V_o = 4/(1.6\times10^{-4}) = 25\ \text{kV}$.
+El ejemplo 1.8 del libro (p. 18) hace el cálculo inverso: parte de la potencia del haz y obtiene la tensión necesaria: con $10^{15}$ electrones por segundo, $|i| = 0.16\ \text{mA}$, y para 4 W hacen falta $V_o = 4/(1.6\times10^{-4}) = 25\ \text{kV}$.
 
 ??? example "Código del ejemplo 1.8"
 
@@ -701,7 +701,7 @@ El ejemplo 1.8 del libro (p. 18) hace la cuenta al revés: parte de la potencia 
 ### Factura de electricidad
 
 La factura tiene dos partes: un cargo fijo, que se paga aunque el consumo sea nulo porque la conexión a la red tiene su propio costo, y un cargo por la **energía** medida en kWh (el libro deja de lado, por ahora, los cargos por demanda y por factor de potencia).
-En la tabla 1.3 del libro, el calentador de agua es por lejos el mayor consumo mensual de un hogar típico.
+En la tabla 1.3 del libro, el calentador de agua es, con amplia diferencia, el mayor consumo mensual de un hogar típico.
 En una tarifa **por bloques** el precio del kWh depende del tramo de consumo: el consumo se reparte entre los bloques en orden, y cada parte se paga a su precio.
 
 ### Ejemplo: tarifa por bloques
@@ -770,10 +770,10 @@ El libro propone un procedimiento general, útil tanto en un examen como en un p
 
 1. **Definir el problema.** Entender qué se pide y detectar datos que faltan o son ambiguos; si hace falta, preguntar.
 2. **Reunir lo que se sabe.** Dibujar el circuito, rotular cada tensión y cada corriente con su referencia, anotar los datos.
-3. **Elegir el camino.** Enumerar los métodos posibles (y las herramientas, como un simulador) y elegir el que promete menos trabajo y menos riesgo de error.
+3. **Elegir el camino.** Enumerar los métodos posibles (y las herramientas, como un simulador) y elegir el que requiere menos trabajo y tiene menos riesgo de error.
 4. **Resolver.** Plantear las ecuaciones en forma literal antes de reemplazar números, y documentar el procedimiento.
 5. **Verificar.** Comprobar el resultado por otra vía: un balance de potencia, otra ley, un caso límite, las unidades.
-6. **Decidir.** Si el resultado convence, se presenta; si no, se vuelve al paso 3 con otro método.
+6. **Decidir.** Si el resultado es satisfactorio, se presenta; si no, se vuelve al paso 3 con otro método.
 
 ```mermaid
 flowchart TD
@@ -786,7 +786,7 @@ flowchart TD
     F -- "no" --> C
 ```
 
-!!! tip "La verificación más barata"
+!!! tip "La verificación de menor costo"
     En casi todos los problemas del libro, una vez conocidas las tensiones y corrientes, sumar las potencias de todos los elementos lleva un minuto y detecta la mayoría de los errores de signo.
 
 ### Ejemplo 1.10 del libro: el método aplicado
@@ -803,7 +803,7 @@ Se rotula el circuito: el nodo superior central tiene tensión $v_1$ respecto de
 ![Circuito con fuente de 5 V a la izquierda (+ arriba), resistor de 2 Ω, nodo central v1, resistor de 8 Ω hacia el nodo de referencia, resistor de 4 Ω y fuente de 3 V a la derecha con el + abajo; se indican las corrientes i1, i2, i3 que salen del nodo v1 y dos lazos.](img/cap01/fig-1-21.png)
 
 **Paso 3.**
-Hay una sola tensión desconocida, $v_1$, de modo que plantear una única ecuación en el nodo central es lo más corto.
+Hay una sola tensión desconocida, $v_1$, de modo que plantear una única ecuación en el nodo central es el camino más breve.
 Este método (análisis nodal) y las leyes que usa (ley de Ohm, $i = v/R$, y ley de corrientes de Kirchhoff) se estudian en los capítulos 2 y 3; aquí se adelantan para ilustrar el procedimiento.
 
 **Paso 4.**
@@ -834,11 +834,11 @@ El libro verifica además las tensiones de los dos lazos; aquí se verifica con 
 | Resistor de 4 Ω | $4\cdot 1.25^2$ | 6.25 W |
 | Fuente de 3 V | $i_3 = 1.25$ A entra por su $-$: $-3\cdot 1.25$ | $-3.75$ W (entrega) |
 
-Las fuentes entregan $7.5 + 3.75 = 11.25\ \text{W}$ y los resistores absorben $4.5 + 0.5 + 6.25 = 11.25\ \text{W}$: el balance cierra.
+Las fuentes entregan $7.5 + 3.75 = 11.25\ \text{W}$ y los resistores absorben $4.5 + 0.5 + 6.25 = 11.25\ \text{W}$: el balance se cumple.
 
 **Paso 6.**
 Resultado: $i_{8\Omega} = i_2 = 0.25\ \text{A}$, en el sentido de la flecha dibujada, de arriba hacia abajo.
-El signo negativo de $i_1$ dice que, por el resistor de 2 Ω, la corriente real va de la fuente de 5 V hacia el nodo central, al revés de la flecha dibujada.
+El signo negativo de $i_1$ indica que, por el resistor de 2 Ω, la corriente real va de la fuente de 5 V hacia el nodo central, en sentido contrario al de la flecha dibujada.
 
 ??? example "Código del ejemplo 1.10"
 

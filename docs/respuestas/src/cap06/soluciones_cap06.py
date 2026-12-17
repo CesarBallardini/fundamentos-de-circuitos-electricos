@@ -6,7 +6,7 @@ como texto (con la fórmula entre signos de dólar, para KaTeX) y, además, como
 corriente_6_5, …) que las pruebas comparan con derivadas e integrales numéricas y con simulaciones de ngspice.
 
 Los circuitos se describen por sus nodos: 0 es la referencia. Las formas de onda por tramos se guardan como listas
-de instantes y valores (T_6_5, V_6_5, …) leídas de las figuras; el texto de la respuesta se arma con esas mismas
+de instantes y valores (T_6_5, V_6_5, …) leídas de las figuras; el texto de la respuesta se forma con esas mismas
 listas.
 
 Para las capacitancias e inductancias equivalentes se reduce serie-paralelo con _serie_c, _paralelo_c (y sus
@@ -264,7 +264,7 @@ def problema_6_10():
     return {
         'i(t) [kA]': _tramos(T_6_10, corrientes, 'µs', 1e6),
         'metodo': 'i = C dv/dt con la pendiente de cada tramo (16 V/µs).',
-        'nota': 'Las corrientes de 32 kA salen de rampas de microsegundos sobre 2 mF; el dato es el impreso.',
+        'nota': 'Las corrientes de 32 kA resultan de rampas de microsegundos sobre 2 mF; el dato es el impreso.',
     }
 
 
@@ -785,7 +785,7 @@ def problema_6_44():
         'd) w(0) [µJ]': 0.5 * 100e-3 * 0.050**2 * 1e6,
         'metodo': 'vL = L di/dt; elementos en paralelo tienen la misma tensión; w = Li²/2.',
         'nota': 'Con vR = −2e^(−400t) V el resistor lleva −1e^(−400t) mA, que no anula la corriente del reactor: '
-        'para que el par sea un lazo aislado hace falta otro elemento; el problema sólo pide tensiones.',
+        'para que el par sea un lazo aislado se necesita otro elemento; el problema sólo pide tensiones.',
     }
 
 
@@ -907,7 +907,7 @@ def problema_6_54():
     """Figura 6.76 (H).
 
     Nodos: a–P 4; P–Q 10 en paralelo con un cable (queda en corto); Q–b 6; Q–b 12 (diagonal); P–T 9; T–b 3.
-    Planteo: el 10 H no cuenta; entre P y b quedan 6 ∥ 12 ∥ (9 + 3) = 3 H, en serie con 4 H.
+    Planteo: el 10 H no interviene; entre P y b quedan 6 ∥ 12 ∥ (9 + 3) = 3 H, en serie con 4 H.
     """
     return {
         'Leq [H]': _serie_l(4, _paralelo_l(6, 12, _serie_l(9, 3))),
@@ -1009,7 +1009,7 @@ def problema_6_60():
         'io(t) [A]': '$2.4-0.4e^{-2t}$',
         'metodo': 'Tensión impuesta por la fuente; io(t) = io(0) + (1/L)∫₀ᵗ v dτ.',
         'nota': 'La figura dibuja el símbolo de fuente de corriente con un valor en volts; se la toma como fuente de '
-        'tensión, que es lo que dice su valor (con una fuente de corriente faltaría la corriente inicial del 3 H).',
+        'tensión, que es lo que indica su valor (con una fuente de corriente faltaría la corriente inicial del 3 H).',
     }
 
 
@@ -1163,7 +1163,7 @@ def problema_6_67():
         'vo(t) con vo(0) = 100 mV [mV]': r'$100\cos 50t$',
         'metodo': 'vo = −(1/RC)∫₀ᵗ vi dτ, con 1/RC = 500 s⁻¹.',
         'nota': 'El enunciado no da vo(0). Con vo(0) = 0 aparece el término constante −100 mV; si el capacitor '
-        'arranca con vo(0) = 100 mV, queda sólo la parte alterna, 100 cos 50t mV.',
+        'comienza con vo(0) = 100 mV, queda sólo la parte alterna, 100 cos 50t mV.',
     }
 
 
@@ -1364,7 +1364,7 @@ def problema_6_81():
         'integrador A': "f por 500 kΩ y v por 200 kΩ; C = 1 µF: da v'",
         'integrador B': "v' por 1 MΩ; C = 1 µF: da −v",
         'inversor': '1 MΩ y 1 MΩ: da v',
-        'metodo': "v'' = −2f − 5v integrado dos veces; los pesos 2 y 5 salen de R = 1/(peso·C).",
+        'metodo': "v'' = −2f − 5v integrado dos veces; los pesos 2 y 5 resultan de R = 1/(peso·C).",
         'nota': 'Sin condiciones iniciales dadas, los capacitores parten descargados. '
         + NOTA_DISENO.format('problema-6-81.cir'),
     }
@@ -1393,7 +1393,7 @@ def problema_6_82():
 def problema_6_83():
     """Banco de 40 µF y 600 V con capacitores de 10 µF y 300 V.
 
-    Planteo: dos en serie aguantan 600 V y valen 5 µF; hacen falta 8 de esas ramas en paralelo.
+    Planteo: dos en serie soportan 600 V y valen 5 µF; se necesitan 8 de esas ramas en paralelo.
     """
     rama = _serie_c(10, 10)
     ramas = round(40 / rama)
@@ -1424,7 +1424,7 @@ def problema_6_84():
 def problema_6_85():
     """Onda cuadrada de ±5 V (semiperíodo 1 ms) que debe dar una corriente triangular de 0 a 4 A.
 
-    Planteo: una corriente que es la integral de la tensión pide un reactor: v = L di/dt con di/dt = 4 A/ms.
+    Planteo: una corriente que es la integral de la tensión requiere un reactor: v = L di/dt con di/dt = 4 A/ms.
     """
     return {
         'componente': 'reactor (inductor)',

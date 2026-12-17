@@ -1,7 +1,7 @@
 """Ejemplo 7.10 (Alexander y Sadiku, 3.ª ed., sección 7.5, p. 277): capacitor que pasa de una fuente a otra.
 
 Figura 7.43: en la posición A, el capacitor de 0.5 mF está sobre los 5 kΩ del divisor 3 kΩ–5 kΩ de 24 V; en t = 0
-pasa a la posición B, que lo une por 4 kΩ a una fuente de 30 V. v(0) sale del divisor, v(∞) = 30 V y
+pasa a la posición B, que lo une por 4 kΩ a una fuente de 30 V. v(0) se obtiene del divisor, v(∞) = 30 V y
 τ = 4 kΩ·0.5 mF; v(t) = v(∞) + [v(0) − v(∞)]e^(−t/τ).
 
 Respuesta del libro: v(t) = 30 − 15e^(−0.5t) V; v(1) = 20.902 V y v(4) = 27.97 V.

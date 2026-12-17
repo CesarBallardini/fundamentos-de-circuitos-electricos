@@ -1136,9 +1136,9 @@ def problema_17_43():
         'b) Irms [A]': math.sqrt(6**2 + (4**2 + 2**2) / 2),
         'c) P [W]': 30 * 6 + 0.5 * (v1 * i1.conjugate()).real,
         'metodo': 'Los dos cosenos de v tienen la misma frecuencia y se suman como fasores: V1 = 20∠45° + 10∠−45°. '
-        'Vrms² = V0² + ∣V1∣²/2; P = V0·I0 + (1/2)Re(V1·I1∗); la armónica de 120π rad/s de i no tiene tensión que '
-        'la acompañe y no aporta potencia.',
-        'nota': 'Como 45° y −45° difieren en 90°, ∣V1∣² = 20² + 10² y Vrms sale igual que si fueran armónicas '
+        'Vrms² = V0² + ∣V1∣²/2; P = V0·I0 + (1/2)Re(V1·I1∗); la armónica de 120π rad/s de i no tiene tensión de '
+        'su frecuencia y no aporta potencia.',
+        'nota': 'Como 45° y −45° difieren en 90°, ∣V1∣² = 20² + 10² y Vrms resulta igual que si fueran armónicas '
         'distintas; la potencia, en cambio, necesita la suma fasorial.',
     }
 
@@ -1410,7 +1410,7 @@ def problema_17_59():
         'multiplica los coeficientes y el −2 anula la cd 4·(1/2).',
         'nota': 'La serie impresa de f, 1/2 − Σ j e^(−j(2n+1)t)/((2n+1)π), es la de f desplazada medio período (1 en '
         'π < t < 2π); la de la figura lleva +, porque c(−1) = (1/2π)∫e^(jt)dt de 0 a π = j/π. Con el signo impreso '
-        'la serie de h saldría con el signo cambiado.',
+        'la serie de h resultaría con el signo cambiado.',
     }
 
 
@@ -1476,7 +1476,7 @@ def problema_17_64():
         'ω [rad/s]': [0.0, 2 * PI, 4 * PI, 6 * PI],
         'An': [10 / PI, 5 / PI, 20 / (3 * PI), 4 / (3 * PI)],
         'φn [°]': [0.0, 0.0, 0.0, 180.0],
-        'metodo': 'Se distribuye 10/π en cada término; el signo menos del término en 6πt se lleva a la fase, 180°. '
+        'metodo': 'Se distribuye 10/π en cada término; el signo menos del término en 6πt se traslada a la fase, 180°. '
         'ω0 = 2π rad/s.',
         'nota': 'Se usa la serie tal como está impresa; los puntos suspensivos no dan términos de orden mayor que 3.',
     }
@@ -1622,8 +1622,8 @@ def problema_17_75():
         'cd [V]': cd,
         'A1 entrada [V]': a1,
         'C [µF]': c * 1e6,
-        'metodo': 'Tabla 17.3 (fila 2): cd = Aτ/T y A1 = (2A/π)sen(πτ/T); el RC deja la cd y divide la fundamental '
-        'por sqrt(1 + (ω0RC)²); se pide Aτ/T = 50·A1/sqrt(1 + (ω0RC)²), con ω0 = 2π/T.',
+        'metodo': 'Tabla 17.3 (fila 2): cd = Aτ/T y A1 = (2A/π)sen(πτ/T); el RC no altera la cd y divide la '
+        'fundamental por sqrt(1 + (ω0RC)²); se pide Aτ/T = 50·A1/sqrt(1 + (ω0RC)²), con ω0 = 2π/T.',
         'nota': 'Es el valor mínimo: cualquier C mayor da una relación mayor que 50. Hay otros diseños válidos (por '
         'ejemplo, el valor comercial de 82 µF).',
     }
@@ -1640,7 +1640,7 @@ def potencia_17_76(rp):
 
 
 def problema_17_76():
-    """Pulsos de 10 V (1 s de 2) en 1 H en serie con 10 Ω ∥ R: R para que vo lleve el 70 % de la potencia."""
+    """Pulsos de 10 V (1 s de 2) en 1 H en serie con 10 Ω ∥ R: R para que vo tenga el 70 % de la potencia."""
     from scipy.optimize import brentq
 
     rp = brentq(lambda x: potencia_17_76(x) - 0.7 * 50, 0.1, 9.99)
@@ -1672,7 +1672,7 @@ def problema_17_77():
 
 
 def problema_17_78():
-    """Armónicas de 40, 20 y 10 V eficaces (1.ª, 3.ª y 5.ª) sobre 5 Ω; cd que sube la potencia 5 %."""
+    """Armónicas de 40, 20 y 10 V eficaces (1.ª, 3.ª y 5.ª) sobre 5 Ω; cd que aumenta la potencia 5 %."""
     p = (40**2 + 20**2 + 10**2) / 5
     return {
         'a) P [W]': p,

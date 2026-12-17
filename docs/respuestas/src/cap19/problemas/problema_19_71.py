@@ -3,7 +3,7 @@
 Figura 19.118: dos redes con las entradas en paralelo y las salidas en serie: arriba una T de 8 Ω, 10 Ω y 6 Ω; abajo 4
 Ω en serie, 5 Ω en derivación y el primario de un transformador 1:2 con 2 Ω en serie, cuyo secundario forma la parte
 inferior del puerto 2. Se calculan los g de cada red, se suman (paralelo-serie) y z = [1, −g12; g21, Δg]/g11. El
-análisis nodal del circuito completo (la netlist) da lo mismo, porque el transformador aísla el secundario.
+análisis nodal del circuito completo (la netlist) da el mismo resultado, porque el transformador aísla el secundario.
 """
 
 import sys

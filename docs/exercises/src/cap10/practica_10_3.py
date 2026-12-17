@@ -2,7 +2,7 @@
 
 Circuito de la figura 10.8 (dado con impedancias), con tres lazos en sentido horario: lazo 1 (8 Ω, −j2 Ω y j4 Ω),
 lazo 2 (j4 Ω, 6 Ω y la fuente de 10∠30° V, con su + arriba) y lazo 3 (la fuente de 2∠0° A y el 6 Ω). La fuente
-de corriente empuja de derecha a izquierda, contra el sentido del lazo 3: I3 = −2 A.
+de corriente va de derecha a izquierda, contra el sentido del lazo 3: I3 = −2 A.
 
 Io es la corriente que baja por el resistor de 8 Ω: Io = −I1.
 
@@ -21,7 +21,7 @@ def fasor(z):
 
 
 def resolver():
-    """Arma el sistema de lazos Z·I = V, lo resuelve y calcula la potencia compleja absorbida por cada elemento."""
+    """Plantea el sistema de lazos Z·I = V, lo resuelve y calcula la potencia compleja absorbida por cada elemento."""
     e = 10 * np.exp(1j * np.radians(30))
     # fmt: off
     #              I1       I2       I3

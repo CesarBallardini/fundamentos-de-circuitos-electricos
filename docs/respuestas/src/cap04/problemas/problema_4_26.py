@@ -2,7 +2,7 @@
 
 Figura 4.94: la fuente de 6 A entra al nodo l, del que bajan 2 Ω; 5 Ω de l a m y, en paralelo, la fuente de 3 A
 de l a m; 4 Ω de m a la fuente de 20 V (+ arriba), con io de m hacia la fuente. 6 A ∥ 2 Ω pasa a 12 V con 2 Ω, y
-3 A ∥ 5 Ω a 15 V con 5 Ω, que empuja hacia m; queda un lazo de 2 + 5 + 4 Ω con la fuente de 20 V.
+3 A ∥ 5 Ω a 15 V con 5 Ω, con el + hacia m; queda un lazo de 2 + 5 + 4 Ω con la fuente de 20 V.
 """
 
 import sys

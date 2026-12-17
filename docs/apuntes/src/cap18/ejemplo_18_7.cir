@@ -1,5 +1,5 @@
 Ejemplo 18.7 - RC serie (2 ohm, 1 F) con vi = 2 exp(-3t) u(t) V
-* La entrada es una fuente comportamental; uic arranca con el capacitor descargado,
+* La entrada es una fuente comportamental; uic inicia el analisis con el capacitor descargado,
 * como supone la transformada (la entrada vale 0 antes de t = 0).
 B1 i 0 V = 2*exp(-3*time)
 R1 i o 2

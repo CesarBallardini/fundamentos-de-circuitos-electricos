@@ -136,7 +136,7 @@ Modelo con Ri, Ro y A·vd; LCK en la salida (con vi = 1 V): vo/vi = (A + Ro/Ri)/
 
 **5.6** — vo = −1 mV; desvío del ideal = −5 ppm
 
-Modelo del 741: LCK en la entrada inversora y en la salida, con vn = vo + 1 mV. *Nota: Con el modelo ideal sale vo = −1 mV; A, Ri y Ro lo corrigen en la sexta cifra.*
+Modelo del 741: LCK en la entrada inversora y en la salida, con vn = vo + 1 mV. *Nota: Con el modelo ideal resulta vo = −1 mV; A, Ri y Ro lo corrigen en la sexta cifra.*
 
 ??? example "Código del problema 5.6"
 
@@ -500,7 +500,7 @@ Inversor: vo/vi = −Rf/5k; la carga de 10 kΩ no influye.
 
 **5.18** — VTh = −10 mV; RTh = 12 kΩ; p = 1.953 nW
 
-La salida ideal es una fuente de −10 mV (el 8 kΩ no cambia nada): VTh = vo, RTh = 12 kΩ.
+La salida ideal es una fuente de −10 mV (el 8 kΩ no influye): VTh = vo, RTh = 12 kΩ.
 
 ??? example "Código del problema 5.18"
 
@@ -1450,7 +1450,7 @@ vo = −(va + 5v3 + v4) = 2v1 + 4v2 − 5v3 − v4. *Nota: Diseño posible, comp
 
 **5.53** — a) vo/vi = $\dfrac{R_2}{R_1}$; b) vo/vi = $\dfrac{R_2}{R_1}\,\dfrac{1}{1+R_1/(2R_G)}$; c) vo/vi = $-\dfrac{R_2}{R_1}\left(1+\dfrac{R_2}{2R_G}\right)$
 
-a) diferencia con vn = vp; b) Thevenin de cada mitad de entrada con RG/2 al punto medio (simetría); c) LCK en los puntos medios de R2 y en las entradas. *Nota: En c) la figura pone el + de vi en la entrada que va a la entrada inversora, por eso sale el signo menos; con vi medida al revés (como en a y b) vale la expresión positiva.*
+a) diferencia con vn = vp; b) Thevenin de cada mitad de entrada con RG/2 al punto medio (simetría); c) LCK en los puntos medios de R2 y en las entradas. *Nota: En c) la figura pone el + de vi en la entrada que va a la entrada inversora, por eso resulta el signo menos; con vi medida al revés (como en a y b) vale la expresión positiva.*
 
 ??? example "Código del problema 5.53"
 
@@ -2194,7 +2194,7 @@ vo1 = 3 V; LCK en n2 (a 2 V): (3 − 2)/30k = (2 − vo)/40k. *Nota: El libro pi
 
 **5.79** — vo = −5 V
 
-vX = vp1 = 5/3 V; LCK en X da vY = 2 V; el inversor de salida da vo = −vY/0.4. *Nota: El lazo pasa por dos inversiones y llega a la entrada inversora: la realimentación total es positiva, así que el punto hallado es inestable en un circuito real: un amplificador real se va a la saturación negativa, cerca de −15 V con alimentación de ±15 V. El libro pide PSpice; se usa ngspice: la prueba simula la netlist problema-5-79.cir.*
+vX = vp1 = 5/3 V; LCK en X da vY = 2 V; el inversor de salida da vo = −vY/0.4. *Nota: El lazo pasa por dos inversiones y llega a la entrada inversora: la realimentación total es positiva, así que el punto hallado es inestable en un circuito real: un amplificador real llega a la saturación negativa, cerca de −15 V con alimentación de ±15 V. El libro pide PSpice; se usa ngspice: la prueba simula la netlist problema-5-79.cir.*
 
 ??? example "Código del problema 5.79"
 

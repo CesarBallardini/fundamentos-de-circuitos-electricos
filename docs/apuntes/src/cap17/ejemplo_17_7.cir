@@ -46,7 +46,7 @@ H4 x4 0 Vm4 1
 Rx4 x4 0 1
 R2_4 a4 c4 2
 R3_4 c4 0 2
-* barrido lineal desde 0 con paso f0: pasa justo por cada armonica (y una mas, de margen)
+* barrido lineal desde 0 con paso f0: pasa por cada armonica (y una mas, de margen)
 .ac lin 6 0 0.795774715459477
 .meas ac io0 find vr(x0) at=0
 .meas ac io1 find vr(x1) at=0.159154943091895

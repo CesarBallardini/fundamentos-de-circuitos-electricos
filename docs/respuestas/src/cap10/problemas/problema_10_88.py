@@ -1,7 +1,7 @@
 """Problema 10.88 (Alexander y Sadiku, 3.ª ed., sección 10.8): dos fuentes controladas que acoplan dos partes.
 
 Figura 10.130: con ω = 4 rad/s: la fuente de 6 cos 4t V, 4 Ω y 20 mF en serie llegan a una fuente controlada 0.5vo
-(corriente io por esa rama); aparte, una fuente controlada 4io saca corriente del nodo B hacia tierra; de B a
+(corriente io por esa rama); aparte, una fuente controlada 4io extrae corriente del nodo B hacia tierra; de B a
 tierra 10 Ω; de B a C 2 H, y de C a tierra 25 mF, con la tensión vo.
 
 Impedancias −j12.5, j8 y −j10 Ω. Incógnitas VB, VC e Io: LCK en B y en C, e Io = (6 − 0.5VC)/(4 − j12.5). Las

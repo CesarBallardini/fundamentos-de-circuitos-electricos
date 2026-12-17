@@ -1,7 +1,7 @@
 """Problema 6.83 (Alexander y Sadiku, 3.ª ed., problemas de mayor extensión): un banco de capacitores de 600 V.
 
-Banco de 40 µF y 600 V con capacitores de 10 µF y 300 V. Dos en serie aguantan 600 V (300 V cada uno) y valen
-5 µF; hacen falta 40/5 ramas de esas en paralelo.
+Banco de 40 µF y 600 V con capacitores de 10 µF y 300 V. Dos en serie soportan 600 V (300 V cada uno) y valen
+5 µF; se necesitan 40/5 ramas de esas en paralelo.
 """
 
 import sys

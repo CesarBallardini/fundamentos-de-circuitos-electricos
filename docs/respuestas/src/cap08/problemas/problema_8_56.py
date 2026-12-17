@@ -1,7 +1,7 @@
 """Problema 8.56 (Alexander y Sadiku, 3.ª ed., sección 8.7): lazo con un paralelo RC que se conecta a una fuente.
 
 20 V, una llave que se cierra en t = 0 y 6 Ω; después, 4 Ω en paralelo con 1/25 F, y ¼ H hasta la referencia. La
-corriente i sube por el cable de la derecha, contra el sentido en que la fuente empuja.
+corriente i sube por el cable de la derecha, contra el sentido que impone la fuente.
 
 Con la corriente del inductor iL en el sentido de la fuente: L·diL/dt = 20 − 6iL − vC y C·dvC/dt = iL − vC/4, con
 condiciones iniciales nulas; i = −iL.
@@ -52,7 +52,7 @@ def producto(s):
 class SegundoOrden:
     """Respuesta x(t) = final + natural, con la natural de s² + a1·s + a0 = 0, para t > 0.
 
-    Las constantes salen de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
+    Las constantes resultan de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
     A·e^(s1·t) + B·e^(s2·t) (raíces reales), (A + Bt)e^(−αt) (raíz doble) y e^(−αt)(A cos ωd·t + B sen ωd·t).
     """
 

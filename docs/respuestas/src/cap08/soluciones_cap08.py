@@ -6,7 +6,7 @@ referencia, «X(+a)» indica el terminal positivo de una fuente de tensión y «
 va del nodo a al nodo b.
 
 Las respuestas que son funciones del tiempo van como texto entre signos de dólar, con t en segundos. La función
-numérica de cada una sale de senales_8_N(), que devuelve {nombre: función de t}; las pruebas la comparan con una
+numérica de cada una resulta de senales_8_N(), que devuelve {nombre: función de t}; las pruebas la comparan con una
 simulación .tran de ngspice y con la integración numérica de las ecuaciones del circuito.
 
 Toda respuesta transitoria de este capítulo tiene la forma x(t) = x(∞) + respuesta natural, donde la respuesta
@@ -88,7 +88,7 @@ def _producto(s, variable='t'):
 class SegundoOrden:
     """Respuesta x(t) = final + natural, con la natural de s² + a1·s + a0 = 0, para t > 0.
 
-    Las constantes salen de x(0+) = inicial y dx/dt(0+) = derivada. Si una raíz es nula (a0 = 0), el valor final
+    Las constantes resultan de x(0+) = inicial y dx/dt(0+) = derivada. Si una raíz es nula (a0 = 0), el valor final
     que se pasa es el límite de x(t), y la constante de esa raíz queda en cero.
     """
 
@@ -1495,7 +1495,7 @@ def problema_8_71():
     return {
         **_amortiguamiento(f),
         **_transitorio('v', 'V', f),
-        'metodo': 'Estados vC e iL con vb eliminado por la LCK; v salta en 0+ porque las fuentes entran de golpe; '
+        'metodo': 'Estados vC e iL con vb eliminado por la LCK; v salta en 0+ porque las fuentes entran bruscamente; '
         'comprobado con ngspice (problema-8-71.cir).',
     }
 

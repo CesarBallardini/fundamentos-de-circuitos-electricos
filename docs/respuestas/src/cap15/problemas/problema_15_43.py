@@ -2,7 +2,7 @@
 
 a) Pulso unitario entre 0 y 1 s con una rampa que sube de 0 a 1 en 1 s y queda en 1; b) u(t) con 2e^(−t)u(t);
 c) pulso unitario entre −1 y 1 s (empieza antes del origen) con un triángulo de altura 1 entre 0 y 2 s. La integral
-de convolución se calcula numéricamente en t = 0.5, 1.5 y 2.5 s; las respuestas en texto salen del producto de
+de convolución se calcula numéricamente en t = 0.5, 1.5 y 2.5 s; las respuestas en texto resultan del producto de
 transformadas: a) (1 − e^(−s))²/s³, b) 2/(s(s + 1)), c) (e^(s) − e^(−s))(1 − e^(−s))²/s³ (en c, y va de −1 a 3 s).
 """
 

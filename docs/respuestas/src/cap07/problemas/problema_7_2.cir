@@ -1,6 +1,6 @@
 Problema 7.2 - constante de tiempo de 0.5 mF con 12 ohm + 120 ohm || 80 ohm
 * Fuente de 50 V en cortocircuito: 120 ohm y 80 ohm quedan en paralelo entre b y tierra.
-* Copia 1: el capacitor, cargado a 1 V (uic), se descarga; tau sale de dos puntos de la curva.
+* Copia 1: el capacitor, cargado a 1 V (uic), se descarga; tau se obtiene de dos puntos de la curva.
 * Copia 2: una fuente de prueba de 1 A en lugar del capacitor: v(t) en volts es RTh en ohms.
 R120 b 0 120
 R80 b 0 80

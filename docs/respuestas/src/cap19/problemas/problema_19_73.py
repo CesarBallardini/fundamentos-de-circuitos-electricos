@@ -1,7 +1,7 @@
 """Problema 19.73 (Alexander y Sadiku, 3.ª ed., sección 19.7): tres redes iguales en cascada.
 
 Figura 19.70: tres copias de la red de 19.6 (z = [25, 20; 24, 30] Ω) en cascada, cada fuente controlada por la
-corriente de entrada de su etapa. La matriz de transmisión total es T³, con T la de una etapa, y z sale de la tabla
+corriente de entrada de su etapa. La matriz de transmisión total es T³, con T la de una etapa, y z resulta de la tabla
 19.1: z = [A, ΔT; 1, D]/C.
 """
 

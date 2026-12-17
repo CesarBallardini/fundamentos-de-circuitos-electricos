@@ -1,7 +1,7 @@
 """Problema 12.62 (Alexander y Sadiku, 3.ª ed., sección 12.9): fuente en delta a 60 Hz y estrella de R, C y L.
 
 Fuente en delta de 110 V (abc) a 60 Hz, líneas de 1 Ω y 2 mH, estrella sin neutro de 16 Ω, 133 µF y 27 mH.
-Las corrientes de línea salen de la estrella equivalente de la fuente por análisis nodal (nodos 1, 2, 3 = a, b,
+Las corrientes de línea se obtienen de la estrella equivalente de la fuente por análisis nodal (nodos 1, 2, 3 = a, b,
 c; 4, 5, 6 = A, B, C; 7 = N). Dentro de la delta, con las tres fuentes iguales, la corriente que circula es nula
 e Iab = (IbB − IaA)/3.
 """

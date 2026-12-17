@@ -78,7 +78,7 @@ El campo del rotor barre las tres bobinas una tras otra, de modo que las tres te
 Cada bobina es por sí sola una fuente monofásica, y por eso el mismo generador alimenta cargas monofásicas y trifásicas.
 
 Las tres fuentes se pueden conectar en **estrella** (Y), con un extremo de cada bobina unido en el **neutro** $n$, o en **delta** (Δ, también llamada conexión en triángulo), con las tres bobinas en un lazo cerrado (figura 12.6).
-Las fuentes trifásicas de corriente son raras; en todo el capítulo las fuentes son de tensión.
+Las fuentes trifásicas de corriente son poco frecuentes; en todo el capítulo las fuentes son de tensión.
 
 ### Tensiones balanceadas y secuencia de fases
 
@@ -134,7 +134,7 @@ En el generador de la figura 12.4, la secuencia positiva corresponde al rotor gi
 
 !!! tip "La secuencia se invierte intercambiando dos conductores"
     Si se cruzan dos líneas cualesquiera entre la fuente y la carga, la carga ve la secuencia opuesta.
-    Un motor trifásico gira en el sentido que le impone la secuencia, y la manera práctica de invertir su giro es justamente intercambiar dos de sus tres conexiones.
+    Un motor trifásico gira en el sentido que le impone la secuencia, y la manera práctica de invertir su giro es intercambiar dos de sus tres conexiones.
     Por eso la secuencia de fases se verifica (con un secuencímetro) antes de conectar un motor o de poner en paralelo un generador con la red.
 
 ### Cargas en estrella y en delta
@@ -261,11 +261,11 @@ $$
 
 y, en secuencia positiva, cada tensión de línea **adelanta 30°** a la tensión de fase de su primer subíndice ($\mathbf{V}_{ab}$ a $\mathbf{V}_{an}$, $\mathbf{V}_{bc}$ a $\mathbf{V}_{bn}$, $\mathbf{V}_{ca}$ a $\mathbf{V}_{cn}$).
 Las tres tensiones de línea forman a su vez un conjunto balanceado de la misma secuencia, y también suman cero (figura 12.11 del libro).
-De ahí salen los pares de tensiones nominales, que aquí se citan como valores de referencia: 220/380 V en la red argentina ($220\sqrt3 = 381$, que se redondea a 380), 120/208 V en la de Estados Unidos, 7.62/13.2 kV en media tensión.
+De ahí se obtienen los pares de tensiones nominales, que aquí se citan como valores de referencia: 220/380 V en la red argentina ($220\sqrt3 = 381$, que se redondea a 380), 120/208 V en la de Estados Unidos, 7.62/13.2 kV en media tensión.
 
 ![Gráfica propia: diagrama fasorial de una red de 220/380 V en secuencia abc. Las tensiones de fase Van, Vbn y Vcn, de 220 V, salen del origen a 0°, −120° y 120°. Las tensiones de línea Vab, Vbc y Vca, de 381.1 V, forman un triángulo equilátero que une las puntas de las tensiones de fase; trasladadas al origen quedan a 30°, −90° y 150°. Un arco marca los 30° entre Van y Vab.](img/cap12/grafica-fasores-fase-linea.png)
 
-!!! warning "En secuencia negativa el giro es al revés"
+!!! warning "En secuencia negativa el giro es el opuesto"
     Con secuencia acb, $\mathbf{V}_{bn} = V_p\angle 120^\circ$ y $\mathbf{V}_{ab} = \mathbf{V}_{an} - \mathbf{V}_{bn} = \sqrt3\,V_p\angle{-30^\circ}$: la tensión de línea **atrasa** 30° respecto de la de fase.
     El módulo sigue siendo $\sqrt3\,V_p$; lo que cambia de signo es el ángulo.
     Lo mismo vale para las relaciones entre corrientes de fase y de línea de la delta (sección 12.4) y para la tabla 12.1, que el libro escribe sólo para la secuencia positiva.
@@ -303,7 +303,7 @@ $$
 $$
 
 El neutro de la carga queda al mismo potencial que el de la fuente, y el conductor de neutro se puede quitar sin que cambie nada.
-Las líneas de transmisión largas aprovechan esto: llevan sólo tres conductores (o múltiplos de tres, en las líneas de varios circuitos), y la tierra hace de retorno para lo poco que no se cancela; los neutros se ponen a tierra en los puntos críticos por seguridad.
+Las líneas de transmisión largas aprovechan esto: llevan sólo tres conductores (o múltiplos de tres, en las líneas de varios circuitos), y la tierra sirve de retorno para la pequeña parte que no se cancela; los neutros se ponen a tierra en los puntos críticos por seguridad.
 
 Conviene fijar los nombres: la **corriente de línea** es la que circula por cada conductor de línea, y la **corriente de fase**, la que circula por cada fase de la fuente o de la carga.
 En la estrella son la misma corriente.
@@ -319,11 +319,11 @@ $$
 \tag{12.18}
 $$
 
-Las otras dos corrientes salen girando $\mathbf{I}_a$ −120° y +120° (en secuencia positiva).
+Las otras dos corrientes se obtienen girando $\mathbf{I}_a$ −120° y +120° (en secuencia positiva).
 El método vale aunque el sistema no tenga neutro: el conductor de retorno del equivalente es ficticio, y representa la igualdad de potencial entre $n$ y $N$ de la ecuación (12.17b).
 
 !!! note "El equivalente por fase es el modelo de un flujo de potencia"
-    Un programa de flujo de potencia resuelve justamente este circuito, con una red de muchas barras en lugar de una sola fuente y una sola carga.
+    Un programa de flujo de potencia resuelve este circuito, con una red de muchas barras en lugar de una sola fuente y una sola carga.
     Cada tensión de barra es una tensión de fase; cada línea, una impedancia serie por fase (más, en las líneas largas, las admitancias en derivación); cada carga, la potencia de una fase o, lo que es igual, un tercio de la potencia trifásica.
     Lo que el modelo supone es lo que supone esta sección: fuentes balanceadas, cargas balanceadas y líneas iguales en las tres fases (en una línea real, transpuesta).
 
@@ -355,7 +355,7 @@ $$
 
 **Lo que el ejemplo no pregunta.**
 La tensión que queda en cada fase de la carga es $\mathbf{V}_{AN} = \mathbf{I}_a(10 + j8) = 87.20\angle 16.86^\circ\,\text{V}$: de los 110 V de la fuente llegan 87.2 V, y la tensión de línea en la carga es $\sqrt3 \cdot 87.20 = 151.0\,\text{V}$ en lugar de 190.5 V.
-La línea de este ejemplo es exageradamente mala (su resistencia es la mitad de la de la carga), pero muestra que las impedancias en serie se suman como números complejos y no por sus módulos: con una línea capacitiva y una carga inductiva, el módulo de $\mathbf{Z}_Y$ (16.16 Ω) es menor que la suma de los módulos de la carga (12.81 Ω) y de la línea (5.39 Ω), 18.20 Ω.
+La línea de este ejemplo no es realista (su resistencia es la mitad de la de la carga), pero muestra que las impedancias en serie se suman como números complejos y no por sus módulos: con una línea capacitiva y una carga inductiva, el módulo de $\mathbf{Z}_Y$ (16.16 Ω) es menor que la suma de los módulos de la carga (12.81 Ω) y de la línea (5.39 Ω), 18.20 Ω.
 
 **Verificación.**
 En ngspice, con las tres fuentes de 110 V a 0°, −120° y 120°, y las impedancias realizadas a $\omega = 1\,\text{rad/s}$ ($f = 1/2\pi$ Hz, 8 H para $j8$ y 0.5 F para $-j2$), la corriente de cada fuente es 6.809 A a −21.80°, −141.80° y 98.20°, y la tensión del nodo común de la carga respecto del neutro de la fuente es nula (del orden de $10^{-14}$ V) aunque no haya conductor que los una.
@@ -448,7 +448,7 @@ En ngspice, con las fuentes de 7621.0 V, la línea como 2.4 Ω en serie con 9.67
 !!! tip "La caída de tensión aproximada: $(RP + XQ)/V^2$"
     Para una línea corta, la caída relativa se estima con las potencias trifásicas de la carga y su tensión de línea: $\Delta V/V \approx (R_\ell P + X_\ell Q)/V_L^2$.
     Aquí da $(2.40 \cdot 2401.2\,\text{k} + 3.04 \cdot 1162.9\,\text{k})/12\,448^2 = 6.00\,\%$, frente al 6.04 % exacto referido a la carga.
-    La fórmula muestra por qué la potencia reactiva pesa tanto en la tensión de una red: en las líneas aéreas $X$ suele ser del orden de $R$ o mayor (en transmisión, varias veces mayor), y reducir $Q$ con capacitores junto a la carga (ejemplo de la sección 12.7) levanta la tensión.
+    La fórmula muestra por qué la potencia reactiva influye tanto en la tensión de una red: en las líneas aéreas $X$ suele ser del orden de $R$ o mayor (en transmisión, varias veces mayor), y reducir $Q$ con capacitores junto a la carga (ejemplo de la sección 12.7) eleva la tensión.
 
 *Libro: sección 12.3, ecuaciones (12.9)–(12.18), figuras 12.9–12.13, ejemplo 12.2, pp. 509–512.*
 
@@ -484,14 +484,14 @@ $$
 $$
 
 de igual módulo y a 120° entre sí.
-Lo mismo sale de la LTK en el lazo $aABbna$: $-\mathbf{V}_{an} + \mathbf{Z}_\Delta\mathbf{I}_{AB} + \mathbf{V}_{bn} = 0$, o sea
+Lo mismo se obtiene de la LTK en el lazo $aABbna$: $-\mathbf{V}_{an} + \mathbf{Z}_\Delta\mathbf{I}_{AB} + \mathbf{V}_{bn} = 0$, es decir
 
 $$
 \mathbf{I}_{AB} = \frac{\mathbf{V}_{an} - \mathbf{V}_{bn}}{\mathbf{Z}_\Delta} = \frac{\mathbf{V}_{ab}}{\mathbf{Z}_\Delta} = \frac{\mathbf{V}_{AB}}{\mathbf{Z}_\Delta}
 \tag{12.22}
 $$
 
-que es la forma que sigue sirviendo cuando la carga no está balanceada.
+que es la forma que sigue siendo válida cuando la carga no está balanceada.
 
 ### Corrientes de línea
 
@@ -513,7 +513,7 @@ $$
 \tag{12.24}
 $$
 
-Es la misma cuenta que la de las tensiones de la estrella, con el signo del ángulo cambiado: el módulo de la corriente de línea es $\sqrt3$ veces el de la de fase, y en secuencia positiva la corriente de línea **atrasa 30°** respecto de la corriente de fase correspondiente (figura 12.15 del libro):
+Es el mismo cálculo que el de las tensiones de la estrella, con el signo del ángulo cambiado: el módulo de la corriente de línea es $\sqrt3$ veces el de la de fase, y en secuencia positiva la corriente de línea **atrasa 30°** respecto de la corriente de fase correspondiente (figura 12.15 del libro):
 
 $$
 I_L = \sqrt3\,I_p
@@ -541,7 +541,7 @@ $$
 
 y resolver el equivalente por fase de la figura 12.16 del libro: $\mathbf{I}_a = \mathbf{V}_{an}/(\mathbf{Z}_\Delta/3)$.
 Así se obtienen sólo las corrientes de línea; las de fase de la delta se recuperan con la ecuación (12.25) y el adelanto de 30°.
-Si además hay impedancia de línea, este camino es el único sencillo: la tensión sobre la delta ya no es la de la fuente, y en el equivalente por fase la línea queda simplemente en serie con $\mathbf{Z}_\Delta/3$.
+Si además hay impedancia de línea, este camino es el único directo: la tensión sobre la delta ya no es la de la fuente, y en el equivalente por fase la línea queda en serie con $\mathbf{Z}_\Delta/3$.
 
 ### Ejemplo 12.3 del libro: una carga en delta, por los dos caminos
 
@@ -665,7 +665,7 @@ Si hay impedancias de línea, lo práctico es convertir la fuente y la carga en 
 ### Ejemplo del libro, resuelto en una línea
 
 - Ejemplo 12.4 (p. 515): una delta de $20 - j15 = 25\angle{-36.87^\circ}\,\Omega$ alimentada por una fuente en delta con $\mathbf{V}_{ab} = 330\angle 0^\circ$ V tiene $\mathbf{I}_{AB} = 13.2\angle 36.87^\circ$, $\mathbf{I}_{BC} = 13.2\angle{-83.13^\circ}$ e $\mathbf{I}_{CA} = 13.2\angle 156.87^\circ$ A (adelantadas, porque la carga es capacitiva), y $\mathbf{I}_a = 22.86\angle 6.87^\circ$, $\mathbf{I}_b = 22.86\angle{-113.13^\circ}$, $\mathbf{I}_c = 22.86\angle 126.87^\circ$ A.
-  En ngspice la delta de fuentes necesita los dos trucos de la sección 12.9 (1 µΩ en serie con cada fuente y tres resistores de 1 MΩ en estrella a tierra), y cada fuente lleva 13.2 A, la misma corriente que la rama de la carga conectada entre sus terminales.
+  En ngspice la delta de fuentes necesita los dos recursos de la sección 12.9 (1 µΩ en serie con cada fuente y tres resistores de 1 MΩ en estrella a tierra), y cada fuente lleva 13.2 A, la misma corriente que la rama de la carga conectada entre sus terminales.
   El libro no dibuja el circuito; el esquema es propio.
 
   ![Esquema propio del ejemplo 12.4: una fuente en delta dibujada en escalera, con Vab = 330∠0° V entre a y b (+ en a), Vbc = 330∠−120° V entre b y c (+ en b) y Vca = 330∠120° V por la izquierda entre c y a (+ en c); las líneas a, b y c, con Ia, Ib e Ic hacia la derecha, llegan a los vértices A, B y C de una delta de tres ramas iguales de 20 Ω en serie con un capacitor de −j15 Ω: AB baja de A a B con IAB, BC baja de B a C con IBC y CA sube por la derecha de C a A con ICA.](img/cap12/esquema-ejemplo-12-4.png)
@@ -761,7 +761,7 @@ $$
 $$
 
 El neutro de la estrella equivalente es un punto que no existe en la fuente real; es útil porque el neutro de una carga en estrella balanceada queda a su mismo potencial.
-El tercer camino, convertir la carga en delta y resolver un Δ-Δ, también funciona; la tensión de fase de la carga es entonces
+El tercer camino, convertir la carga en delta y resolver un Δ-Δ, también es válido; la tensión de fase de la carga es entonces
 
 $$
 \mathbf{V}_{AN} = \mathbf{I}_a\mathbf{Z}_Y = \frac{V_p}{\sqrt3}\angle{-30^\circ},
@@ -774,7 +774,7 @@ $$
 
 !!! tip "El giro de 30° no se pierde"
     Al pasar de una delta a una estrella (o de tensiones de línea a tensiones de fase) el ángulo cambia 30°.
-    En un sistema aislado da lo mismo elegir la referencia en $\mathbf{V}_{ab}$ o en $\mathbf{V}_{an}$, pero hay que elegir una y mantenerla: mezclar un ángulo medido respecto de una tensión de línea con otro medido respecto de una de fase es el error más común del capítulo.
+    En un sistema aislado es equivalente elegir la referencia en $\mathbf{V}_{ab}$ o en $\mathbf{V}_{an}$, pero hay que elegir una y mantenerla: mezclar un ángulo medido respecto de una tensión de línea con otro medido respecto de una de fase es el error más común del capítulo.
     El mismo desfase de 30° aparece entre los dos lados de un transformador Δ-Y, y los programas de flujo de potencia lo tienen en cuenta.
 
 ### Resumen de las cuatro conexiones
@@ -789,7 +789,7 @@ La tabla 12.1 del libro reúne las fórmulas; ésta es la misma información ord
 | Δ-Y | $\mathbf{V}_{ab} = V_p\angle 0^\circ$, $\mathbf{V}_{AN} = (V_p/\sqrt3)\angle{-30^\circ}$ | $\mathbf{I}_a$ de línea = de fase | $\mathbf{I}_a = \dfrac{(V_p/\sqrt3)\angle{-30^\circ}}{\mathbf{Z}_Y}$ |
 
 En todas las filas, $\mathbf{I}_b = \mathbf{I}_a\angle{-120^\circ}$ e $\mathbf{I}_c = \mathbf{I}_a\angle +120^\circ$, y lo mismo para las tensiones.
-El libro recomienda no memorizar la tabla: cada fila sale de la LTK y la LCK en una o dos líneas, o de pasar todo a Y-Y.
+El libro recomienda no memorizar la tabla: cada fila se obtiene de la LTK y la LCK en una o dos líneas, o de pasar todo a Y-Y.
 
 ### Ejemplo del libro, resuelto en una línea
 
@@ -927,9 +927,9 @@ El paso a magnitudes de línea vale para las dos conexiones porque el producto $
 $\mathbf{Z}_p$ es la impedancia por fase ($\mathbf{Z}_Y$ o $\mathbf{Z}_\Delta$).
 
 !!! warning "El ángulo θ es el de la impedancia de carga"
-    En (12.50)–(12.53), $\theta$ es el ángulo entre la tensión de **fase** y la corriente de **fase** de la carga, o sea el ángulo de $\mathbf{Z}_p$.
+    En (12.50)–(12.53), $\theta$ es el ángulo entre la tensión de **fase** y la corriente de **fase** de la carga, es decir, el ángulo de $\mathbf{Z}_p$.
     No es el ángulo entre una tensión de línea y una corriente de línea, que en un sistema balanceado difiere de $\theta$ en 30°.
-    Calcular $\sqrt3\,V_LI_L\cos(\angle\mathbf{V}_{ab} - \angle\mathbf{I}_a)$ da un resultado equivocado; el método de los dos wattímetros (sección 12.10) aprovecha justamente esa diferencia de 30°.
+    Calcular $\sqrt3\,V_LI_L\cos(\angle\mathbf{V}_{ab} - \angle\mathbf{I}_a)$ da un resultado equivocado; el método de los dos wattímetros (sección 12.10) aprovecha esa diferencia de 30°.
 
 ### Menos conductor para la misma potencia
 
@@ -1041,7 +1041,7 @@ El monofásico usa un 33 % más de conductor; dicho al revés, el trifásico usa
     Ejemplo 12.8, p. 524, dice que cada corriente de línea se atrasa 53.13° (y 36.87°) de la tensión de línea; debe decir de la tensión de fase $\mathbf{V}_{an}$, porque $\theta$ es el ángulo de la impedancia y respecto de $\mathbf{V}_{ab}$ el atraso es $\theta + 30^\circ$.
 
 !!! warning "Errata del libro"
-    Ejemplo 12.8, p. 525, dice $C = 13\,800/[(2\pi 60)(240\,000)]$; debe decir $(240\,000)^2$ en el denominador, porque $Q = \omega CV^2$ y los 635.5 pF del libro salen con el cuadrado.
+    Ejemplo 12.8, p. 525, dice $C = 13\,800/[(2\pi 60)(240\,000)]$; debe decir $(240\,000)^2$ en el denominador, porque $Q = \omega CV^2$ y los 635.5 pF del libro se obtienen con el cuadrado.
 
 !!! warning "Errata del libro"
     Figura 12.22a, p. 524, dice «Carga balanceada 1» en la caja de la derecha; debe decir «Carga balanceada 2», porque el ejemplo 12.8 tiene dos cargas distintas, la de 30 kW con fp 0.6 y la de 45 kvar con fp 0.8.
@@ -1096,7 +1096,7 @@ $$
 
 La estrella necesita el triple de capacitancia, como predice $\mathbf{Z}_Y = \mathbf{Z}_\Delta/3$, pero cada unidad soporta sólo la tensión de fase.
 Las dos versiones toman de la línea la misma corriente, 126.08 A, adelantada 90° respecto de la tensión de fase (en la delta, $\sqrt3 \cdot 72.79 = 126.08$ A).
-La cuenta muestra el compromiso entre las dos: la delta necesita un tercio de la capacitancia, pero cada unidad debe soportar la tensión de línea; la estrella la reduce a la de fase, lo que pesa más cuanto más alta es la tensión de la red.
+El cálculo muestra el compromiso entre las dos: la delta necesita un tercio de la capacitancia, pero cada unidad debe soportar la tensión de línea; la estrella la reduce a la de fase, lo que importa más cuanto más alta es la tensión de la red.
 
 La corriente de línea de la planta baja de
 
@@ -1114,7 +1114,7 @@ En ngspice, con la planta como tres ramas *RL* en estrella y el banco como tres 
 
 !!! note "El banco en el modelo de la red"
     En un flujo de potencia el banco es una susceptancia en derivación en la barra: $B = \omega C_Y = 1/X_Y = 0.5747\,\text{S}$ por fase, y su potencia trifásica es $Q = BV_L^2 = 0.5747 \cdot 380^2 = 82.98\,\text{kvar}$.
-    La fórmula muestra una propiedad que importa al operar una red: un banco entrega una potencia reactiva proporcional al cuadrado de la tensión, de modo que aporta menos justo cuando la tensión baja y más falta hace.
+    La fórmula muestra una propiedad que importa al operar una red: un banco entrega una potencia reactiva proporcional al cuadrado de la tensión, de modo que aporta menos cuando la tensión baja y más se la necesita.
 
 *Libro: sección 12.7, ecuaciones (12.41)–(12.58), figuras 12.21 y 12.22, ejemplos 12.6–12.8, pp. 519–525.*
 
@@ -1159,7 +1159,7 @@ $$
 con $\mathbf{Y}_k = 1/\mathbf{Z}_k$ (es el teorema de Millman; si hay un neutro de admitancia $\mathbf{Y}_n$, se suma en el denominador).
 Con la carga balanceada el numerador es $\mathbf{Y}(\mathbf{V}_{an} + \mathbf{V}_{bn} + \mathbf{V}_{cn}) = 0$ y se recupera $\mathbf{V}_{Nn} = 0$.
 Cada fase de la carga queda con $\mathbf{V}_{kN} = \mathbf{V}_{kn} - \mathbf{V}_{Nn}$, y su corriente es $\mathbf{Y}_k\mathbf{V}_{kN}$.
-Lo mismo se hace con las otras conexiones de tres conductores (Y-Δ, Δ-Δ, Δ-Y): las tensiones de línea las fija la fuente, y las corrientes salen por mallas o por nodos.
+Lo mismo se hace con las otras conexiones de tres conductores (Y-Δ, Δ-Δ, Δ-Y): las tensiones de línea las fija la fuente, y las corrientes se obtienen por mallas o por nodos.
 
 La potencia de un sistema desbalanceado es la suma de las potencias de las tres fases, calculadas una por una con (12.46) o (12.49); ya no es el triple de una de ellas.
 
@@ -1296,7 +1296,7 @@ es la corriente que vuelve al tablero por el neutro: del mismo orden que las de 
 La potencia total es $4400 + 2200 + (2640 + j1980) = 9240 + j1980\,\text{VA}$.
 
 **Solución con el neutro cortado.**
-Ahora $\mathbf{V}_{Nn}$ sale de Millman con $\mathbf{Y}_A = 1/11$, $\mathbf{Y}_B = 1/22$ e $\mathbf{Y}_C = 1/(11.73 + j8.80)\,\text{S}$:
+Ahora $\mathbf{V}_{Nn}$ se obtiene de Millman con $\mathbf{Y}_A = 1/11$, $\mathbf{Y}_B = 1/22$ e $\mathbf{Y}_C = 1/(11.73 + j8.80)\,\text{S}$:
 
 $$
 \mathbf{V}_{Nn} = 91.75\angle 32.45^\circ\,\text{V}
@@ -1312,7 +1312,7 @@ $$
 
 Las corrientes pasan a 13.71 A, 13.83 A y 16.00 A (ahora suman cero), y las potencias a 2068 W, 4210 W y 3005 W.
 La fase menos cargada (la de mayor impedancia, $b$) recibe la mayor tensión: 304 V, un 38 % más que la nominal, y sus artefactos disipan casi el doble de su potencia; la más cargada queda con 151 V.
-Las tensiones **entre líneas** no cambian (siguen siendo de 380 V), porque el corrimiento del neutro es el mismo para las tres fases y se cancela en las diferencias: sólo sufren las cargas conectadas entre fase y neutro.
+Las tensiones **entre líneas** no cambian (siguen siendo de 380 V), porque el corrimiento del neutro es el mismo para las tres fases y se cancela en las diferencias: sólo resultan afectadas las cargas conectadas entre fase y neutro.
 Por eso es práctica habitual que el neutro de una red de distribución no lleve fusibles ni interruptores que lo abran solo: un neutro cortado deja a los artefactos de las fases menos cargadas con una sobretensión que puede dañarlos.
 
 ![Gráfica propia: diagrama fasorial del ejemplo del neutro cortado. Desde el neutro de la fuente n salen las tensiones de fase de 220 V a 0°, −120° y 120°, cuyas puntas a, b y c forman el triángulo de las tensiones de línea de 381 V. El neutro de la carga N está corrido 91.75 V a 32.45° respecto de n; desde N, las tensiones de las cargas llegan a los mismos vértices: 150.8 V hacia a, 304.3 V hacia b y 234.7 V hacia c.](img/cap12/grafica-neutro-cortado.png)
@@ -1325,7 +1325,7 @@ La potencia total de la carga con el neutro cortado, $9282.9 + j2253.7\,\text{VA
 ### Más allá del libro: componentes simétricas
 
 Una nota al margen de la p. 525 menciona el método de las **componentes simétricas** como la técnica especial para los sistemas desbalanceados, fuera del alcance del libro.
-Es la herramienta con que la ingeniería de potencia calcula los cortocircuitos asimétricos y mide el desbalance, y su idea cabe en una página.
+Es la herramienta con que la ingeniería de potencia calcula los cortocircuitos asimétricos y mide el desbalance, y su fundamento se resume en una página.
 
 **El operador $a$.**
 Se define $a = 1\angle 120^\circ = -\tfrac12 + j\tfrac{\sqrt3}{2}$, el número que gira un fasor 120° sin cambiar su módulo.
@@ -1354,8 +1354,8 @@ $$
 \begin{bmatrix} \mathbf{I}_a \\ \mathbf{I}_b \\ \mathbf{I}_c \end{bmatrix}
 $$
 
-La inversa sale de $1 + a + a^2 = 0$: al multiplicar las dos matrices, los productos cruzados son sumas $1 + a + a^2$ y se anulan.
-Tres consecuencias se leen enseguida:
+La inversa se obtiene de $1 + a + a^2 = 0$: al multiplicar las dos matrices, los productos cruzados son sumas $1 + a + a^2$ y se anulan.
+Tres consecuencias son inmediatas:
 
 - $\mathbf{I}_0 = (\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c)/3$, de modo que la corriente de neutro es $3\mathbf{I}_0$: el neutro (o la tierra) es el único camino de la secuencia cero, y un sistema de tres conductores no puede llevarla;
 - un sistema balanceado de secuencia positiva sólo tiene $\mathbf{I}_1$; el equivalente por fase de la sección 12.3 es, en este lenguaje, la **red de secuencia positiva**;
@@ -1380,7 +1380,7 @@ $3\mathbf{I}_0 = 17.91\angle 20.36^\circ$ A es la corriente de neutro calculada 
 La componente positiva tiene una interpretación directa: como las tensiones de la fuente son puramente de secuencia positiva, sólo $\mathbf{I}_1$ transporta potencia, y $3\mathbf{V}_{an}\mathbf{I}_1^* = 3(220)(14 + j3) = 9240 + j1980\,\text{VA}$ es la potencia total de la carga.
 El desbalance de corriente es $|\mathbf{I}_2|/|\mathbf{I}_1| = 7.0\,\%$.
 
-La gráfica arma cada corriente de fase punta con cola: primero $\mathbf{I}_0$, igual en las tres fases; después $\mathbf{I}_1$, girada 0°, −120° o 120°; al final $\mathbf{I}_2$, girada en sentido opuesto y apenas visible.
+La gráfica forma cada corriente de fase punta con cola: primero $\mathbf{I}_0$, igual en las tres fases; después $\mathbf{I}_1$, girada 0°, −120° o 120°; al final $\mathbf{I}_2$, girada en sentido opuesto y apenas visible.
 
 ![Gráfica propia: las corrientes de la carga de cuatro hilos con neutro, Ia de 20 A, Ib de 10 A e Ic de 15 A, dibujadas a trazos desde el origen, y cada una reconstruida punta con cola como suma de tres fasores: la componente de secuencia cero I0 de 5.97 A a 20.36°, común a las tres fases; la de secuencia positiva I1 de 14.32 A, girada 0°, −120° o 120° según la fase; y la de secuencia negativa I2 de 1.01 A, muy corta, girada en sentido opuesto.](img/cap12/grafica-componentes-simetricas.png)
 
@@ -1390,10 +1390,10 @@ Las tensiones de las cargas, $\mathbf{V}_{AN}$, $\mathbf{V}_{BN}$, $\mathbf{V}_{
 
 **Verificación.**
 En Python, con la matriz de Fortescue y su inversa: $A^{-1}A$ es la identidad, la reconstrucción devuelve las tres corrientes originales, un conjunto abc de 10 A da $(0, 10, 0)$ y uno acb da $(0, 0, 10)$.
-Los valores de las componentes salen de las corrientes que ngspice confirmó en el ejemplo anterior.
+Los valores de las componentes se obtienen de las corrientes que ngspice confirmó en el ejemplo anterior.
 
 !!! note "Para qué sirven en una red"
-    En el análisis de fallas cada componente tiene su propia red: la de secuencia positiva es el modelo por fase de siempre, la negativa se le parece (las líneas tienen la misma impedancia para las dos secuencias, no así los generadores), y la de secuencia cero depende de cómo estén puestos a tierra los neutros y de las conexiones de los transformadores (una delta la bloquea).
+    En el análisis de fallas cada componente tiene su propia red: la de secuencia positiva es el modelo por fase habitual, la negativa es similar (las líneas tienen la misma impedancia para las dos secuencias, no así los generadores), y la de secuencia cero depende de cómo estén puestos a tierra los neutros y de las conexiones de los transformadores (una delta la bloquea).
     Un cortocircuito de una fase a tierra conecta las tres redes en serie; uno trifásico involucra sólo la positiva.
 
 *Libro: sección 12.8, ecuaciones (12.59) y (12.60), figuras 12.23–12.26, ejemplos 12.9 y 12.10, pp. 525–528; componentes simétricas, nota al margen de la p. 525 (el desarrollo es de estos apuntes).*
@@ -1401,16 +1401,16 @@ Los valores de las componentes salen de las corrientes que ngspice confirmó en 
 ## 12.9 PSpice para circuitos trifásicos
 
 Un circuito trifásico se simula como cualquier circuito de ca de una frecuencia: cada fuente de fase es una fuente de tensión senoidal con su módulo y su fase, y se hace un barrido de ca de un solo punto en la frecuencia de la red.
-En ngspice, que es el simulador de estos apuntes, la fuente de 100 V a −120° se escribe `Vb b 0 AC 100 -120`, y el análisis es `ac lin 1 60 60`; las tensiones y corrientes salen como números complejos (parte real e imaginaria).
+En ngspice, que es el simulador de estos apuntes, la fuente de 100 V a −120° se escribe `Vb b 0 AC 100 -120`, y el análisis es `ac lin 1 60 60`; las tensiones y corrientes se obtienen como números complejos (parte real e imaginaria).
 
-Una fuente en delta trae dos problemas, y el libro da la solución de cada uno:
+Una fuente en delta presenta dos problemas, y el libro da la solución de cada uno:
 
 - las tres fuentes forman un lazo de fuentes de tensión, que el simulador no admite (la corriente del lazo queda indeterminada); se pone en serie con cada fuente una resistencia despreciable, por ejemplo 1 µΩ;
 - la delta no tiene un nodo natural para la tierra (nodo 0); se agregan tres resistencias grandes en estrella, por ejemplo de 1 MΩ, desde los vértices hasta el nodo 0.
 
 !!! warning "Los nombres de nodos no distinguen mayúsculas"
     En SPICE el nodo `A` y el nodo `a` son el mismo.
-    La notación del libro ($a$ en la fuente, $A$ en la carga) cortocircuita las líneas si se copia tal cual en una netlist; hay que nombrar distinto los nodos de la carga (`xa`, `xb`, `xc`).
+    La notación del libro ($a$ en la fuente, $A$ en la carga) cortocircuita las líneas si se copia sin cambios en una netlist; hay que nombrar distinto los nodos de la carga (`xa`, `xb`, `xc`).
 
 Cuando las impedancias se dan como números y no como inductancias y capacitancias, el libro simula a $\omega = 1\,\text{rad/s}$ ($f = 1/2\pi = 0.159155$ Hz), donde $L = X_L$ en henrys y $C = 1/|X_C|$ en faradios.
 
@@ -1507,10 +1507,10 @@ La figura 12.30 del libro es una fuente en delta ($\mathbf{V}_{ab} = 208\angle 1
 
 ## 12.10 Aplicaciones
 
-Las dos conexiones tienen su lugar.
+Cada conexión tiene su campo de aplicación.
 La estrella se usa en la transmisión a distancia: para la misma tensión de las bobinas, da una tensión de línea $\sqrt3$ veces mayor que la delta, y con ella una corriente $\sqrt3$ veces menor para la misma potencia, lo que reduce las pérdidas $I^2R$ a un tercio; además ofrece un neutro para poner a tierra.
 La delta sirve cuando de una fuente trifásica se quieren tres circuitos monofásicos entre líneas, y el libro la asocia con la instalación domiciliaria; la potencia trifásica, a su vez, es la de la industria.
-En los motores de inducción las dos conexiones funcionan, y un mismo motor se puede preparar para dos tensiones cambiando la conexión de sus bobinas.
+En los motores de inducción se usan las dos conexiones, y un mismo motor se puede preparar para dos tensiones cambiando la conexión de sus bobinas.
 
 !!! warning "Errata del libro"
     Sección 12.10, p. 535, dice que hay fabricantes que preparan un mismo motor para 220 V en delta y para 440 V en estrella; debe decir en estrella para 380 V, porque cada bobina debe quedar con la misma tensión y al pasar de delta a estrella la tensión de línea admisible se multiplica por $\sqrt3$ ($220\sqrt3 = 381$ V), no por 2; una razón 1:2 entre las dos tensiones de un motor corresponde a otra reconexión, con las mitades de cada bobina en serie o en paralelo.
@@ -1531,8 +1531,8 @@ $$
 
 ![Figura 12.33: tres wattímetros W1, W2 y W3 en las líneas a, b y c que van a una carga trifásica (en estrella o en delta, balanceada o desbalanceada); la bobina de corriente de cada uno está en serie con su línea y la de tensión va desde su línea hasta un punto común o; los terminales ± marcan la polaridad.](img/cap12/fig-12-33.png)
 
-El método funciona con cualquier carga y en cualquier conexión, y el libro destaca que el punto $o$ se puede elegir libremente.
-La razón es corta: si $\mathbf{V}_{ko} = \mathbf{V}_{kn} - \mathbf{V}_{on}$, la suma de las lecturas es
+El método es válido con cualquier carga y en cualquier conexión, y el libro destaca que el punto $o$ se puede elegir libremente.
+La demostración es breve: si $\mathbf{V}_{ko} = \mathbf{V}_{kn} - \mathbf{V}_{on}$, la suma de las lecturas es
 
 $$
 \sum_k \operatorname{Re}(\mathbf{V}_{ko}\mathbf{I}_k^*) = \sum_k \operatorname{Re}(\mathbf{V}_{kn}\mathbf{I}_k^*) - \operatorname{Re}\Bigl(\mathbf{V}_{on}\sum_k\mathbf{I}_k^*\Bigr)
@@ -1542,7 +1542,7 @@ y el último término es nulo cuando las tres corrientes de línea suman cero, e
 En uno de cuatro conductores, $\sum\mathbf{I}_k$ es la corriente de neutro y el punto $o$ tiene que ser el neutro.
 
 **Dos wattímetros.**
-Si el punto común se pone sobre una de las líneas, por ejemplo $b$, el wattímetro de esa línea lee cero y sobra: en un sistema de tres conductores dos wattímetros miden la potencia total, cualquiera sea la carga (figura 12.34).
+Si el punto común se pone sobre una de las líneas, por ejemplo $b$, el wattímetro de esa línea lee cero y no es necesario: en un sistema de tres conductores dos wattímetros miden la potencia total, cualquiera sea la carga (figura 12.34).
 Cada uno lleva la corriente de una línea, y su bobina de tensión va de esa línea a la tercera, con el terminal ± del lado de la línea de su bobina de corriente:
 
 $$
@@ -1553,7 +1553,7 @@ $$
 ![Figura 12.34: dos wattímetros, W1 en la línea a y W2 en la línea c, entre la fuente y una carga trifásica (en estrella o en delta, balanceada o desbalanceada); las bobinas de tensión de los dos van a la línea b, que no tiene wattímetro.](img/cap12/fig-12-34.png)
 
 Las lecturas individuales ya no son las potencias de ninguna fase; sólo su suma tiene significado directo.
-Con carga balanceada, además, dicen más.
+Con carga balanceada, además, dan más información.
 En la carga en estrella de la figura 12.35, con secuencia abc e impedancia $Z_Y\angle\theta$, $\mathbf{I}_a$ atrasa $\theta$ respecto de $\mathbf{V}_{an}$ y $\mathbf{V}_{ab}$ adelanta 30° a $\mathbf{V}_{an}$, de modo que entre $\mathbf{V}_{ab}$ e $\mathbf{I}_a$ hay $\theta + 30^\circ$; en el otro wattímetro, entre $\mathbf{V}_{cb}$ e $\mathbf{I}_c$, hay $\theta - 30^\circ$:
 
 $$
@@ -1621,7 +1621,7 @@ $$
 
 Con esta disposición y secuencia abc, $P_2 = P_1$ indica carga resistiva, $P_2 > P_1$ carga inductiva y $P_2 < P_1$ carga capacitiva; el resultado vale igual para una carga balanceada en delta.
 Si el factor de potencia es menor que 0.5 ($\theta > 60^\circ$), $\cos(\theta + 30^\circ)$ es negativo y $P_1$ también: en un instrumento de aguja hay que invertir su bobina de tensión y restar la lectura.
-Con corriente por el neutro, en cambio, dos wattímetros no alcanzan (el ejemplo de la carga de cuatro hilos, más abajo, muestra cuánto se equivocan); en un sistema de cuatro conductores se usan tres, con el punto común en el neutro.
+Con corriente por el neutro, en cambio, dos wattímetros no son suficientes (el ejemplo de la carga de cuatro hilos, más abajo, muestra la magnitud del error); en un sistema de cuatro conductores se usan tres, con el punto común en el neutro.
 
 ### Ejemplos del libro, resueltos en una línea
 
@@ -1712,7 +1712,7 @@ P_1 = 115.47\cos 71.41^\circ = 36.81\,\text{kW},
 P_2 = 115.47\cos 11.41^\circ = 113.19\,\text{kW}
 $$
 
-La suma es 150.00 kW; $Q_T = \sqrt3(113.19 - 36.81) = 132.29\,\text{kvar}$ y $\tan\theta = 0.8819$, o sea fp 0.75, lo mismo que se había supuesto.
+La suma es 150.00 kW; $Q_T = \sqrt3(113.19 - 36.81) = 132.29\,\text{kvar}$ y $\tan\theta = 0.8819$, es decir fp 0.75, el valor supuesto.
 Con el banco en servicio, $V_LI_L = 380(239.90) = 91.16\,\text{kVA}$ y $\theta = 18.19^\circ$: $P_1 = 60.77$ kW, $P_2 = 89.23$ kW, la suma sigue siendo 150 kW (el banco no consume potencia activa) y $Q_T = \sqrt3(28.46) = 49.30\,\text{kvar}$.
 Las lecturas se acercan entre sí a medida que el factor de potencia sube; con fp 1 serían iguales.
 
@@ -1750,7 +1750,7 @@ $$
 \tag{12.72}
 $$
 
-Es el sistema monofásico de tres conductores de la sección 12.1: la iluminación y los artefactos chicos van entre un vivo y el neutro (120 V), repartidos entre las dos mitades, y los de gran consumo (acondicionadores de aire, hornos, lavarropas) entre los dos vivos (240 V); todos quedan en paralelo.
+Es el sistema monofásico de tres conductores de la sección 12.1: la iluminación y los artefactos pequeños van entre un vivo y el neutro (120 V), repartidos entre las dos mitades, y los de gran consumo (acondicionadores de aire, hornos, lavarropas) entre los dos vivos (240 V); todos quedan en paralelo.
 Si las dos mitades están igual de cargadas, la corriente de neutro es nula, igual que en un trifásico balanceado.
 
 ![Figura 12.38: el secundario de un transformador con derivación central; el conductor superior, marcado N y «Negro (vivo)», está a +120 V; la derivación central, marcada B y «Blanco (neutro)», está conectada a tierra; el inferior, marcado R y «Rojo (vivo)», está a +120 V en sentido opuesto; dentro de la casa, focos y aparatos de 120 V van entre cada vivo y el neutro, y un aparato de 240 V entre los dos vivos; los tres conductores siguen hacia otras casas.](img/cap12/fig-12-38.png)
@@ -1782,7 +1782,7 @@ El libro cierra con reglas prácticas de seguridad: comprobar siempre que un cir
 !!! note "Valores de referencia en la Argentina"
     Como valores de referencia, no tomados del libro: la red argentina de baja tensión es de 3 × 380/220 V y 50 Hz con neutro puesto a tierra; una vivienda recibe en general una fase y el neutro (220 V monofásico), y los consumos grandes las tres fases y el neutro; no se usa el esquema de 120/240 V con derivación central.
     El dispositivo de protección que cumple el papel del GFCI en las instalaciones argentinas es el **interruptor diferencial**, que se basa en el mismo principio: compara la corriente que entra por la fase con la que vuelve por el neutro.
-    Las cargas monofásicas repartidas entre las tres fases de un edificio son exactamente la situación del ejemplo de la carga de cuatro hilos de la sección 12.8.
+    Las cargas monofásicas repartidas entre las tres fases de un edificio son la situación del ejemplo de la carga de cuatro hilos de la sección 12.8.
 
 *Libro: sección 12.10.2, ecuaciones (12.72) y (12.73), figuras 12.37–12.40, pp. 540–542.*
 
@@ -1813,7 +1813,7 @@ Ideas que conviene retener:
 - Un sistema balanceado es tres copias de un circuito monofásico desfasadas 120°: se resuelve una fase y las demás se obtienen girando; el neutro no lleva corriente y puede faltar.
 - Las tensiones nominales son de línea; la de fase es $\sqrt3$ veces menor y está girada 30°, y el ángulo $\theta$ de las fórmulas de potencia es siempre el de fase.
 - La potencia instantánea total de un sistema balanceado no pulsa, y el sistema trifásico transmite la misma potencia con el 75 % del conductor de uno monofásico.
-- Con desbalance no hay atajo: se resuelve por nodos o mallas; sin neutro, el neutro de la carga se corre y las fases menos cargadas reciben sobretensión.
+- Con desbalance no hay simplificación por fase: se resuelve por nodos o mallas; sin neutro, el neutro de la carga se corre y las fases menos cargadas reciben sobretensión.
 - Las componentes simétricas convierten un desbalance en tres conjuntos balanceados; el equivalente por fase de un flujo de potencia es la red de secuencia positiva.
 - Dos wattímetros miden la potencia de cualquier carga de tres conductores; con carga balanceada dan también $Q$ y el factor de potencia; con neutro hacen falta tres.
 
@@ -1839,7 +1839,7 @@ Problemas del libro (pp. 544–554), con un recorrido corto sugerido y el rango 
 | 12.10 Aplicaciones | [12.66](../respuestas/cap12-circuitos-trifasicos.md#p12-66), [12.68](../respuestas/cap12-circuitos-trifasicos.md#p12-68), [12.71](../respuestas/cap12-circuitos-trifasicos.md#p12-71), [12.75](../respuestas/cap12-circuitos-trifasicos.md#p12-75) | 12.66 a 12.76 |
 | Problemas de mayor extensión | [12.79](../respuestas/cap12-circuitos-trifasicos.md#p12-79), [12.82](../respuestas/cap12-circuitos-trifasicos.md#p12-82), [12.86](../respuestas/cap12-circuitos-trifasicos.md#p12-86) | 12.77 a 12.87 |
 
-Los problemas marcados con asterisco, como difíciles, son el 12.67 (una línea de cuatro conductores con un motor balanceado y cargas de iluminación desiguales en cada fase: lecturas de tres wattímetros y corriente de neutro) y el 12.84 (un motor en delta, un capacitor entre dos líneas y una carga de iluminación entre una línea y el neutro: las cuatro corrientes, incluida la de neutro).
+Los problemas marcados con asterisco son el 12.67 (una línea de cuatro conductores con un motor balanceado y cargas de iluminación desiguales en cada fase: lecturas de tres wattímetros y corriente de neutro) y el 12.84 (un motor en delta, un capacitor entre dos líneas y una carga de iluminación entre una línea y el neutro: las cuatro corrientes, incluida la de neutro).
 Los más cercanos a los ejemplos originales de estos apuntes son el 12.36, el 12.44, el 12.45 y el 12.82 (una línea con impedancia que alimenta una carga, como el alimentador de 13.2 kV), el 12.47 y el 12.81 (varias cargas en paralelo sumadas por su potencia compleja), el 12.31 y el 12.78 (capacitores para corregir el factor de potencia, como el banco de la planta), el 12.52 y el 12.67 (corriente de neutro con carga desbalanceada) y el 12.70 y el 12.71 (dos wattímetros).
 Los sistemas de ecuaciones de mallas, como los del 12.12 y el 12.13, se pueden resolver con NumPy; los de la sección 12.9 se pueden simular en ngspice con la netlist de la sección 12.9 de estos apuntes como modelo, sin olvidar que los nodos $A$ y $a$ son el mismo para SPICE.
 Las preguntas de repaso de las pp. 543–544 sirven como autoevaluación rápida.

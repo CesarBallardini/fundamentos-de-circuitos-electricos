@@ -1,7 +1,7 @@
 """Problema 6.85 (Alexander y Sadiku, 3.ª ed., problemas de mayor extensión): el elemento que integra una onda.
 
 Una onda cuadrada de ±5 V (semiperíodo 1 ms) debe dar una corriente triangular de 0 a 4 A. Una corriente que es
-la integral de la tensión pide un inductor: v = L di/dt con di/dt = 4 A/1 ms.
+la integral de la tensión requiere un inductor: v = L di/dt con di/dt = 4 A/1 ms.
 """
 
 import sys

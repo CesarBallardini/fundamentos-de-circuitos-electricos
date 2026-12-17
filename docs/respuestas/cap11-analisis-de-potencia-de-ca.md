@@ -674,7 +674,7 @@ Vrms² = (1/3)·10²·1.
 
 **11.24** — Vrms = 5 V
 
-x² = 25 todo el tiempo: Vrms = 5.
+x² = 25 en todo instante: Vrms = 5.
 
 ??? example "Código del problema 11.24"
 
@@ -1326,7 +1326,7 @@ Z = Vrms²/S∗ cuando se conoce la tensión; Z = S/Irms² cuando se conoce la c
 
 **11.51** — a) fp = 0.9956; fp es = atrasado; b) P = 31.12 W; c) Q = 2.936 VAR; d) |S| = 31.26 VA; e) S = 31.26∠5.39° VA; con fasor de pico: b) P = 15.56 W; con fasor de pico: c) Q = 1.468 VAR; con fasor de pico: d) |S| = 15.63 VA; con fasor de pico: e) S = 15.63∠5.39° VA
 
-Z = 2 + (10 − j5) ∥ (8 + j6); S = Vrms²/Z∗ = Vs Is∗. *Nota: El enunciado no dice si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas. La respuesta principal lo toma eficaz, como hace el libro desde la sección 11.4 (S = VI∗); los valores marcados «con fasor de pico» lo toman de pico (S = ½VI∗), y entonces las potencias son la mitad.*
+Z = 2 + (10 − j5) ∥ (8 + j6); S = Vrms²/Z∗ = Vs Is∗. *Nota: El enunciado no indica si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas. La respuesta principal lo toma eficaz, como hace el libro desde la sección 11.4 (S = VI∗); los valores marcados «con fasor de pico» lo toman de pico (S = ½VI∗), y entonces las potencias son la mitad.*
 
 ??? example "Código del problema 11.51"
 
@@ -1380,7 +1380,7 @@ S = SA + SB + SC (conservación, sea cual sea la conexión); I = (S/V)∗.
 
 **11.53** — S total = 5640∠0.20° VA; a) I rms = 47∠29.80° A; con fasor de pico: a) I = 94∠29.80° A; b) fp = 1; fp es = atrasado
 
-S = SA + SB + SC; I = (S/V)∗. *Nota: El enunciado no dice si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas. La respuesta principal lo toma eficaz, como hace el libro desde la sección 11.4 (S = VI∗); los valores marcados «con fasor de pico» lo toman de pico (S = ½VI∗), y como las cargas fijan las mismas potencias, la corriente es el doble: I = (2S/V)∗.*
+S = SA + SB + SC; I = (S/V)∗. *Nota: El enunciado no indica si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas. La respuesta principal lo toma eficaz, como hace el libro desde la sección 11.4 (S = VI∗); los valores marcados «con fasor de pico» lo toman de pico (S = ½VI∗), y como las cargas fijan las mismas potencias, la corriente es el doble: I = (2S/V)∗.*
 
 ??? example "Código del problema 11.53"
 
@@ -1496,7 +1496,7 @@ Z vista = 5 ∥ [3 + j4 + (−j2 ∥ 6)]; S = Irms²·Z = Va Is∗. *Nota: El fa
 
 **11.57** — P entregada = 50.45 W; Q entregada = −33.64 VAR; S entregada = 60.64∠−33.69° VA; con fasor de pico: P entregada = 25.23 W; con fasor de pico: Q entregada = −16.82 VAR; con fasor de pico: S entregada = 30.32∠−33.69° VA
 
-Nodal en b, c y d; S entregada por la fuente controlada = Vd·(2Vo)∗. *Nota: El enunciado no dice si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas. La respuesta principal lo toma eficaz, como hace el libro desde la sección 11.4 (S = VI∗); los valores marcados «con fasor de pico» lo toman de pico (S = ½VI∗), y entonces las potencias son la mitad.*
+Nodal en b, c y d; S entregada por la fuente controlada = Vd·(2Vo)∗. *Nota: El enunciado no indica si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas. La respuesta principal lo toma eficaz, como hace el libro desde la sección 11.4 (S = VI∗); los valores marcados «con fasor de pico» lo toman de pico (S = ½VI∗), y entonces las potencias son la mitad.*
 
 ??? example "Código del problema 11.57"
 
@@ -1526,7 +1526,7 @@ Nodal en b, c y d; S entregada por la fuente controlada = Vd·(2Vo)∗. *Nota: E
 
 **11.58** — S 10 kΩ = 0.0512 VA
 
-Io = 0.2/500; la fuente 20Io alimenta 4 kΩ ∥ (10 − j2) kΩ; S = Irms²·10 kΩ. *Nota: En la figura el extremo derecho del 500 Ω baja directo a la línea inferior: Io es la corriente de cortocircuito de la fuente de 0.2 V a través del 500 Ω.*
+Io = 0.2/500; la fuente 20Io alimenta 4 kΩ ∥ (10 − j2) kΩ; S = Irms²·10 kΩ. *Nota: En la figura el extremo derecho del 500 Ω baja directamente a la línea inferior: Io es la corriente de cortocircuito de la fuente de 0.2 V a través del 500 Ω.*
 
 ??? example "Código del problema 11.58"
 
@@ -1556,7 +1556,7 @@ Io = 0.2/500; la fuente 20Io alimenta 4 kΩ ∥ (10 − j2) kΩ; S = Irms²·10 
 
 **11.59** — Q inductor = 339.2 VAR; Q capacitor = −1413 VAR; con fasor de pico: Q inductor = 169.6 VAR; con fasor de pico: Q capacitor = −706.6 VAR
 
-Nodal en b con fasores eficaces; Q = Irms²X del inductor, −Vrms²/|X| del capacitor. *Nota: El enunciado no dice si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas. La respuesta principal lo toma eficaz, como hace el libro desde la sección 11.4 (S = VI∗); los valores marcados «con fasor de pico» lo toman de pico (S = ½VI∗), y entonces las potencias son la mitad.*
+Nodal en b con fasores eficaces; Q = Irms²X del inductor, −Vrms²/|X| del capacitor. *Nota: El enunciado no indica si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas. La respuesta principal lo toma eficaz, como hace el libro desde la sección 11.4 (S = VI∗); los valores marcados «con fasor de pico» lo toman de pico (S = ½VI∗), y entonces las potencias son la mitad.*
 
 ??? example "Código del problema 11.59"
 
@@ -1610,7 +1610,7 @@ S = S1 + S2 = Vo I∗, con I = 6∠0°: Vo = S/6.
 
 **11.61** — Io rms = 66.2∠92.40° A; con fasor de pico: Io = 132.4∠92.40° A; S total = 6620∠−2.40° VA
 
-La potencia compleja se conserva sea cual sea la conexión: S = Σ Sk; Io = (S/V)∗. *Nota: El enunciado no dice si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas. La respuesta principal lo toma eficaz, como hace el libro desde la sección 11.4 (S = VI∗); los valores marcados «con fasor de pico» lo toman de pico (S = ½VI∗), y como las cargas fijan las mismas potencias, la corriente es el doble: I = (2S/V)∗.*
+La potencia compleja se conserva sea cual sea la conexión: S = Σ Sk; Io = (S/V)∗. *Nota: El enunciado no indica si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas. La respuesta principal lo toma eficaz, como hace el libro desde la sección 11.4 (S = VI∗); los valores marcados «con fasor de pico» lo toman de pico (S = ½VI∗), y como las cargas fijan las mismas potencias, la corriente es el doble: I = (2S/V)∗.*
 
 ??? example "Código del problema 11.61"
 
@@ -1658,7 +1658,7 @@ De la carga hacia la fuente: I2 = (S2/V2)∗, V1 = V2 + I2(0.3 + j0.15), I1 = (S
 
 **11.63** — Io rms = 221.6∠−28.13° A; con fasor de pico: Io = 443.3∠−28.13° A
 
-S = Σ Sk (la tercera: P = Q/tan θ = 15 kW); Io = (S/V)∗. *Nota: El enunciado no dice si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas. La respuesta principal lo toma eficaz, como hace el libro desde la sección 11.4 (S = VI∗); los valores marcados «con fasor de pico» lo toman de pico (S = ½VI∗), y como las cargas fijan las mismas potencias, la corriente es el doble: I = (2S/V)∗.*
+S = Σ Sk (la tercera: P = Q/tan θ = 15 kW); Io = (S/V)∗. *Nota: El enunciado no indica si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas. La respuesta principal lo toma eficaz, como hace el libro desde la sección 11.4 (S = VI∗); los valores marcados «con fasor de pico» lo toman de pico (S = ½VI∗), y como las cargas fijan las mismas potencias, la corriente es el doble: I = (2S/V)∗.*
 
 ??? example "Código del problema 11.63"
 
@@ -2204,7 +2204,7 @@ S = ½V I∗ con amplitudes de pico. *Nota: Un osciloscopio muestra amplitudes: 
 
 **11.84** — a) costo anual = $1.2\times 10^{5}$ USD; b) tarifa única = 0.1 USD/kWh
 
-Costo = 30·2400 + 0.04·1.2×10⁶; la tarifa única que recauda lo mismo es costo/energía.
+Costo = 30·2400 + 0.04·1.2×10⁶; la tarifa única que recauda el mismo importe es costo/energía.
 
 ??? example "Código del problema 11.84"
 

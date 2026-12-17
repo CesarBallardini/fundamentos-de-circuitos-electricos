@@ -341,7 +341,7 @@ def problema_1_18():
     Nodos: 0 (abajo), a, b, c. Fuente de 30 V entre a y 0 (+ en a) por la que salen I = 10 A hacia el elemento 2.
     Elemento 2 de a a b (10 V, + en a, 10 A de a a b); elemento 3 entre b y 0 (20 V, + en b, 14 A hacia abajo);
     elemento 4 de b a c (8 V, + en b) con 4 A que van de c a b; fuente dependiente de corriente 0.4I entre 0 y c
-    (empuja la corriente hacia c, 12 V con + en c). Planteo: p = v·i con la corriente entrando por el +.
+    (inyecta la corriente en c, 12 V con + en c). Planteo: p = v·i con la corriente entrando por el +.
     """
     corriente = 10.0
     p = {

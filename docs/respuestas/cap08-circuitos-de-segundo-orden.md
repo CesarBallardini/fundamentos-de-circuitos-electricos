@@ -1948,7 +1948,7 @@ LTK en la rama RL y LCK en a: s² + 3.833s + 3.75 = 0; comprobado con ngspice (p
 
 **8.71** — α = 5.356 Np/s; ω0 = 1.581 rad/s; caso = sobreamortiguado; v(0+) = 60 V; dv/dt(0+) = −102.7 V/s; v(∞) = 30 V; v(t) = $30 + 20.67e^{-0.2387t} + 9.335e^{-10.47t}$ V
 
-Estados vC e iL con vb eliminado por la LCK; v salta en 0+ porque las fuentes entran de golpe; comprobado con ngspice (problema-8-71.cir).
+Estados vC e iL con vb eliminado por la LCK; v salta en 0+ porque las fuentes entran bruscamente; comprobado con ngspice (problema-8-71.cir).
 
 ??? example "Código del problema 8.71"
 

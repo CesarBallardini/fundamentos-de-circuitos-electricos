@@ -1,7 +1,7 @@
 """Problema 11.51 (Alexander y Sadiku, 3.ª ed., sección 11.6): potencias que entrega una fuente.
 
 La fuente 16∠45° V alimenta, por 2 Ω, dos ramas en paralelo: 10 − j5 Ω y 8 + j6 Ω. Z = 2 + (10 − j5) ∥
-(8 + j6); I = Vs/Z. El enunciado no dice si el fasor es de pico o eficaz: con fasor eficaz, S = Vs I*; con
+(8 + j6); I = Vs/Z. El enunciado no indica si el fasor es de pico o eficaz: con fasor eficaz, S = Vs I*; con
 fasor de pico, S = ½Vs I*, la mitad.
 """
 

@@ -1,6 +1,6 @@
 """Problema 11.20 (Alexander y Sadiku, 3.ª ed., sección 11.3): resistencia de carga con una fuente controlada.
 
-Fasores de pico. La fuente 120∠0° V empuja Io por 40 Ω hasta el nodo b, del que bajan j20 Ω y −j10 Ω; una
+Fasores de pico. La fuente 120∠0° V hace circular Io por 40 Ω hasta el nodo b, del que bajan j20 Ω y −j10 Ω; una
 fuente de tensión controlada 4Io (+ en b) lleva al nodo c, con −j10 Ω a tierra, y la carga resistiva RL va entre c
 y tierra. Incógnitas Vb e Io (Vc = Vb − 4Io): con la fuente, Vc = VTh; con la fuente en cortocircuito y 1 A en c,
 Vc = ZTh. RL = |ZTh| y P = ½|VTh/(ZTh + RL)|²RL.

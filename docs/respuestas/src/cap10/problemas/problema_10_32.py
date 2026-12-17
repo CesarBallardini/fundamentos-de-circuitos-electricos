@@ -4,7 +4,7 @@ Figura 10.80: fuente de 4∠−30° A que entra en el nodo A; de A a tierra 2 Ω
 j4 Ω; en B una fuente controlada 3Vo con el − arriba, de modo que VB = −3Vo, y de B a tierra −j2 Ω (corriente
 Io, hacia abajo).
 
-Con VB fijado por la fuente, alcanza la LCK en A: Is = Vo/2 + (Vo + 3Vo)/(j4). Luego Io = VB/(−j2).
+Con VB fijado por la fuente, basta la LCK en A: Is = Vo/2 + (Vo + 3Vo)/(j4). Luego Io = VB/(−j2).
 """
 
 import cmath

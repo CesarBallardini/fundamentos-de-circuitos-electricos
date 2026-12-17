@@ -2,16 +2,16 @@
 
 Cada función problema_11_N() resuelve un problema y devuelve un dict con las magnitudes pedidas (la unidad va en la
 clave, entre corchetes), más 'metodo' y, si corresponde, 'nota'. Los circuitos se describen por sus nodos: 0 es la
-referencia, «a–b» un elemento entre los nodos a y b, y una fuente de corriente «0→a» empuja su corriente hacia a.
+referencia, «a–b» un elemento entre los nodos a y b, y una fuente de corriente «0→a» inyecta su corriente en a.
 
 Convención de fasores: referencia coseno, x(t) = Re{X·e^(jωt)}. Como en el libro, en las secciones 11.2 y 11.3 los
 fasores son de pico y la potencia compleja es S = ½·V·I∗; desde la sección 11.4 los fasores son eficaces (rms) y
-S = V·I∗. Cada respuesta que es una tensión o una corriente dice en la clave o en la nota si es de pico o eficaz.
+S = V·I∗. Cada respuesta que es una tensión o una corriente indica en la clave o en la nota si es de pico o eficaz.
 Los fasores son números complejos de Python; la página de respuestas los imprime en forma polar.
 
 Las redes se resuelven con resolver(), un análisis nodal modificado cuyos elementos se escriben como en SPICE (el tipo
 es la primera letra del nombre): Z (impedancia), I y V (fuentes independientes), E, G, F, H (fuentes controladas) y
-O (amplificador operacional ideal). Las potencias de cada elemento salen de potencias(), con la convención pasiva.
+O (amplificador operacional ideal). Las potencias de cada elemento resultan de potencias(), con la convención pasiva.
 """
 
 import cmath
@@ -562,7 +562,7 @@ def _red_11_17():
 def problema_11_17():
     """Puente alimentado por una fuente de 5∠90° A, con la carga en la diagonal horizontal.
 
-    −j10 Ω izquierda–arriba, 30 Ω arriba–derecha, 40 Ω izquierda–abajo, j20 Ω derecha–abajo; la fuente empuja de
+    −j10 Ω izquierda–arriba, 30 Ω arriba–derecha, 40 Ω izquierda–abajo, j20 Ω derecha–abajo; la fuente se orienta de
     abajo hacia arriba.
     """
     return _carga_maxima(_red_11_17(), 'l', 'r')
@@ -693,7 +693,7 @@ def problema_11_24():
     """Onda cuadrada de ±5 V, 1 s en cada valor; período 2 s."""
     return {
         'Vrms [V]': rms_tramos([(0, 1, [5]), (1, 2, [-5])], 2),
-        'metodo': 'x² = 25 todo el tiempo: Vrms = 5.',
+        'metodo': 'x² = 25 en todo instante: Vrms = 5.',
     }
 
 
@@ -893,7 +893,7 @@ NOTA_EFICAZ = 'El fasor sin rótulo se toma eficaz, como hace el libro desde la 
 NOTA_EFICAZ += 'las potencias serían la mitad.'
 
 _DOS_LECTURAS = (
-    'El enunciado no dice si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas. La respuesta '
+    'El enunciado no indica si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas. La respuesta '
     'principal lo toma eficaz, como hace el libro desde la sección 11.4 (S = VI∗); los valores marcados «con fasor de '
     'pico» lo toman de pico (S = ½VI∗), '
 )
@@ -1277,8 +1277,8 @@ def problema_11_58():
     return {
         'S 10 kΩ [VA]': s.potencia('Z10k', RMS),
         'metodo': 'Io = 0.2/500; la fuente 20Io alimenta 4 kΩ ∥ (10 − j2) kΩ; S = Irms²·10 kΩ.',
-        'nota': 'En la figura el extremo derecho del 500 Ω baja directo a la línea inferior: Io es la corriente de '
-        'cortocircuito de la fuente de 0.2 V a través del 500 Ω.',
+        'nota': 'En la figura el extremo derecho del 500 Ω baja directamente a la línea inferior: Io es la corriente '
+        'de cortocircuito de la fuente de 0.2 V a través del 500 Ω.',
     }
 
 
@@ -1736,7 +1736,7 @@ def problema_11_84():
     return {
         'a) costo anual [USD]': costo,
         'b) tarifa única [USD/kWh]': costo / energia_kwh,
-        'metodo': 'Costo = 30·2400 + 0.04·1.2×10⁶; la tarifa única que recauda lo mismo es costo/energía.',
+        'metodo': 'Costo = 30·2400 + 0.04·1.2×10⁶; la tarifa única que recauda el mismo importe es costo/energía.',
     }
 
 

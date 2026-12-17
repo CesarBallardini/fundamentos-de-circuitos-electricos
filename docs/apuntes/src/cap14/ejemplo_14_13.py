@@ -2,8 +2,8 @@
 
 Pasabanda de la figura 14.45: un pasabajas inversor (R a la entrada, R ∥ C1 en la realimentación, esquina
 ω2 = 1/RC1), un pasaaltas inversor (R y C2 en serie a la entrada, R en la realimentación, esquina ω1 = 1/RC2) y
-un inversor de ganancia Rf/Ri. Con R = 20 kΩ, f1 = 250 Hz y f2 = 3000 Hz salen C2 y C1; la ganancia K = 10 en el
-centro pide Rf/Ri = K(f1 + f2)/f2 (ecuación 14.73), y con Ri = 10 kΩ sale Rf. Las tres etapas dan
+un inversor de ganancia Rf/Ri. Con R = 20 kΩ, f1 = 250 Hz y f2 = 3000 Hz se obtienen C2 y C1; la ganancia K = 10 en el
+centro requiere Rf/Ri = K(f1 + f2)/f2 (ecuación 14.73), y con Ri = 10 kΩ se obtiene Rf. Las tres etapas dan
 H = −(Rf/Ri)·sRC2/((1 + sRC2)(1 + sRC1)), que se evalúa en 250 y en 3000 Hz.
 
 Respuesta del libro: C2 = 31.83 nF, C1 = 2.65 nF, Rf/Ri = 10.83 y Rf = 108.3 kΩ; |H| = 0.7071·10.829 en 250 Hz

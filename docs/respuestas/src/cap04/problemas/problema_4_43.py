@@ -1,7 +1,7 @@
 """Problema 4.43 (Alexander y Sadiku, 3.ª ed., secciones 4.5 y 4.6): corriente ix con el equivalente visto por el 6 Ω.
 
 Figura 4.110: 20 V (+ en p); 10 Ω de p a a; 10 Ω de a a tierra; 6 Ω de a a b, con ix de b hacia a; 5 Ω de b a
-tierra; la fuente de 2 A entra a b. Se saca el 6 Ω, se busca el equivalente entre a y b, y ix = −VTh/(RTh + 6). VTh
+tierra; la fuente de 2 A entra a b. Se retira el 6 Ω, se busca el equivalente entre a y b, y ix = −VTh/(RTh + 6). VTh
 es nulo (va = vb = 10 V): se redondea para no imprimir el residuo de redondeo.
 VTh es la tensión a circuito abierto entre los terminales; RTh, lo que sube esa tensión al inyectar 1 A en
 el terminal a con las fuentes encendidas (por linealidad, v_ab = VTh + RTh·i, también con fuentes
