@@ -3,12 +3,12 @@
 El capítulo 1 definió las magnitudes de un circuito: carga, corriente, tensión, potencia y energía.
 Este capítulo da las reglas que permiten calcularlas en un circuito concreto.
 Son tres: la ley de Ohm, que liga tensión y corriente dentro de un resistor, y las dos leyes de Kirchhoff, que imponen restricciones a cómo se reparten corrientes y tensiones según la forma en que los elementos están conectados.
-Con ellas se justifican las herramientas de cálculo rápido que se usan todo el tiempo: resistores en serie y en paralelo, divisores de tensión y de corriente, y la transformación entre redes en estrella y en delta.
+Con ellas se justifican las herramientas de cálculo rápido de uso frecuente: resistores en serie y en paralelo, divisores de tensión y de corriente, y la transformación entre redes en estrella y en delta.
 Todo se trabaja con circuitos resistivos alimentados por fuentes de valor constante o que varía en el tiempo, pero las leyes valen igual para capacitores, inductores y fasores, como se verá en los capítulos siguientes.
 
-Para el análisis de redes de potencia este capítulo es la base de todo.
+Para el análisis de redes de potencia este capítulo es la base.
 Una red eléctrica es un grafo: las barras (subestaciones) son los nodos, las líneas y transformadores son las ramas.
-La ley de corrientes de Kirchhoff en cada barra es el balance que resuelve un flujo de carga, y la cuenta de nodos, ramas y lazos de la sección 2.3 dice cuántos caminos cerrados tiene la red y, por lo tanto, cuántos grados de libertad hay al reconfigurar su topología.
+La ley de corrientes de Kirchhoff en cada barra es el balance que resuelve un flujo de carga, y el conteo de nodos, ramas y lazos de la sección 2.3 dice cuántos caminos cerrados tiene la red y, por lo tanto, cuántos grados de libertad hay al reconfigurar su topología.
 
 ## Objetivos
 
@@ -93,7 +93,7 @@ $$
 Por lo tanto $1\,\Omega = 1\,\text{V/A}$.
 La ecuación (2.3) supone la **convención pasiva**: la corriente entra por el terminal marcado $+$ de $v$.
 Si la referencia de corriente se eligió entrando por el terminal $-$, la ley se escribe $v = -iR$.
-No es que el resistor cambie: es que las flechas de referencia se dibujaron al revés.
+El resistor no cambia: las flechas de referencia se dibujaron en sentido opuesto.
 
 ![Tres esquemas de un resistor R con su tensión v, el + arriba y el − abajo. a) La flecha de la corriente i entra por el terminal de arriba, el +: v = iR. b) La flecha de i entra por el terminal de abajo, el −: v = −iR. c) Una batería Vs, con el + arriba, alimenta al resistor: la corriente i sale del + de la batería y entra al resistor por su +, así que v = Vs e i = Vs/R.](img/cap02/esquema-convencion-pasiva.png)
 
@@ -161,7 +161,7 @@ $$
 
 Dos consecuencias.
 La potencia es cuadrática: duplicar la corriente cuadruplica el calor, por eso las redes transmiten a alta tensión y baja corriente.
-Y como $R > 0$, $p \ge 0$ siempre: un resistor nunca entrega energía al circuito, sólo la convierte en calor.
+Además, como $R > 0$, $p \ge 0$ siempre: un resistor nunca entrega energía al circuito, sólo la convierte en calor.
 
 ### Ejemplos 2.1 a 2.3 del libro
 
@@ -185,7 +185,7 @@ No hay circuito que dibujar: es la ley de Ohm despejada.
 
 **Ejemplo 2.2 (p. 34).**
 Una fuente de $30\,\text{V}$ y un resistor de $5\,\text{k}\Omega$ están conectados al mismo par de nodos, así que el resistor tiene $30\,\text{V}$.
-Resulta $i = 30/5000 = 6\,\text{mA}$, $G = 1/5000 = 0.2\,\text{mS}$ y $p = 180\,\text{mW}$, que sale igual con $vi$, con $i^2R$ o con $v^2G$.
+Resulta $i = 30/5000 = 6\,\text{mA}$, $G = 1/5000 = 0.2\,\text{mS}$ y $p = 180\,\text{mW}$, que resulta igual con $vi$, con $i^2R$ o con $v^2G$.
 
 ![Figura 2.8 del libro: una fuente de 30 V, con el + arriba, conectada a un resistor de 5 kΩ; la corriente i baja por el resistor, cuya tensión v tiene el + arriba.](img/cap02/fig-2-08.png)
 
@@ -267,7 +267,7 @@ Pérdida: $i^2 R_c = 26.65\,\text{W}$.
 *Verificación.*
 El cálculo supuso que la corriente es la del calentador solo.
 Resolviendo el conjunto como dos resistores en serie (sección 2.5), $i = 220/(32.27 + 0.5733) = 6.699\,\text{A}$ y la pérdida en el cable es $25.73\,\text{W}$: la aproximación erraba en menos del 4 %.
-Con esa corriente el calentador recibe $216.2\,\text{V}$ y entrega $1448\,\text{W}$, un poco menos que su valor nominal.
+Con esa corriente el calentador recibe $216.2\,\text{V}$ y entrega $1448\,\text{W}$, menos que su valor nominal.
 
 *Libro: sección 2.2, ecuaciones (2.1)–(2.11), figuras 2.1–2.7, tabla 2.1, ejemplos 2.1–2.3, pp. 30–35.*
 
@@ -287,7 +287,7 @@ Un conjunto de lazos es **independiente** cuando cada uno agrega al menos una ra
 ![Circuito con fuente de 10 V en serie con un resistor de 5 Ω entre los nodos a y b, y entre los nodos b y c un resistor de 2 Ω, uno de 3 Ω y una fuente de corriente de 2 A en paralelo; los óvalos marcan los nodos b y c.](img/cap02/fig-2-10.png)
 
 En la figura 2.10 hay cinco ramas (dos fuentes y tres resistores) y sólo tres nodos: los óvalos muestran que los tres puntos de arriba a la derecha son el nodo $b$ y los cuatro puntos de abajo son el nodo $c$.
-La figura 2.11 dibuja el mismo circuito con cada nodo reducido a un solo punto, lo que hace evidente la cuenta.
+La figura 2.11 dibuja el mismo circuito con cada nodo reducido a un solo punto, lo que hace evidente el conteo.
 
 ![El circuito de la figura 2.10 redibujado con sólo tres puntos de conexión: a, b y c; entre b y c quedan el resistor de 2 Ω, el de 3 Ω y la fuente de 2 A, y entre a y c la fuente de 10 V.](img/cap02/fig-2-11.png)
 
@@ -343,7 +343,7 @@ Por la ecuación (2.12) hay $l = 4 - 3 + 1 = 2$ lazos independientes.
 ### Ejemplo: topología de una red de tres barras
 
 Ejemplo original.
-Una red de potencia muy simple tiene un nodo de referencia 0 (tierra) y tres barras, 1, 2 y 3.
+Una red de potencia simple tiene un nodo de referencia 0 (tierra) y tres barras, 1, 2 y 3.
 Sus elementos son:
 
 | Rama | Entre nodos | Representa |
@@ -368,7 +368,7 @@ Esta red no se puede resolver con reducciones serie-paralelo; hace falta la tran
 
 *Verificación.*
 Si se abre la línea $R_{13}$ (por mantenimiento, por ejemplo), quedan $b = 5$ ramas y $l = 5 - 4 + 1 = 2$ lazos: desapareció el triángulo de líneas.
-Abrir o cerrar líneas cambia $l$ sin cambiar $n$; es exactamente lo que hace la optimización de topología de una red.
+Abrir o cerrar líneas cambia $l$ sin cambiar $n$; es lo que hace la optimización de topología de una red.
 
 *Libro: sección 2.3, ecuación (2.12), figuras 2.10–2.15, ejemplo 2.4, pp. 35–37.*
 
@@ -388,7 +388,7 @@ $$
 $$
 
 La suma es algebraica: se elige un signo para las corrientes que entran (por ejemplo $+$) y el opuesto para las que salen, y se respeta en todo el nodo.
-La forma equivalente, más cómoda para escribir sin errores, es:
+La forma equivalente, más conveniente para escribir sin errores, es:
 
 $$
 \sum i_{\text{entran}} = \sum i_{\text{salen}}
@@ -403,10 +403,10 @@ Para el nodo de la figura 2.16, con $i_1$, $i_3$, $i_4$ entrando e $i_2$, $i_5$ 
 
 **Frontera cerrada.**
 La LCK vale para cualquier superficie cerrada que corte al circuito, no sólo para un punto: la corriente neta que atraviesa la frontera es cero.
-Es útil para obtener una corriente sin calcular lo que pasa adentro.
+Es útil para obtener una corriente sin calcular lo que ocurre en su interior.
 
 **Fuentes de corriente en paralelo.**
-Se suman algebraicamente: la equivalente es la suma de las que empujan en un sentido menos las que empujan en el otro; por ejemplo, $I_T = I_1 - I_2 + I_3$ en la ecuación (2.18).
+Se suman algebraicamente: la equivalente es la suma de las que apuntan en un sentido menos las que apuntan en el otro; por ejemplo, $I_T = I_1 - I_2 + I_3$ en la ecuación (2.18).
 Por el mismo motivo, dos fuentes de corriente distintas no pueden estar en serie: violarían la LCK en el nodo que comparten.
 
 ### Ley de tensiones (LTK)
@@ -438,14 +438,14 @@ Recorrer el lazo al revés cambia todos los signos a la vez y da la misma ecuaci
 Se suman algebraicamente, con el signo que corresponda a su polaridad; por ejemplo, $V_{ab} = V_1 + V_2 - V_3$ en la ecuación (2.23).
 Dos fuentes de tensión distintas no pueden estar en paralelo: violarían la LTK en el lazo que forman.
 
-!!! tip "Receta para plantear un circuito"
+!!! tip "Procedimiento para plantear un circuito"
     1. Asignar una tensión y una corriente a cada elemento, respetando la convención pasiva en los resistores.
     2. Escribir la ley de Ohm en cada resistor.
     3. Escribir la LCK en $n - 1$ nodos (el restante da una ecuación repetida).
     4. Escribir la LTK en $l$ lazos independientes.
     5. Resolver y comprobar con un balance de potencia: la suma de las potencias absorbidas por todos los elementos debe ser cero.
 
-El conteo cierra: con $b$ ramas hay $2b$ incógnitas ($v$ e $i$ de cada una), y la ley de Ohm (o la definición de cada fuente) da $b$ ecuaciones, la LCK $n - 1$ y la LTK $l = b - n + 1$; en total $2b$.
+El conteo es consistente: con $b$ ramas hay $2b$ incógnitas ($v$ e $i$ de cada una), y la ley de Ohm (o la definición de cada fuente) da $b$ ecuaciones, la LCK $n - 1$ y la LTK $l = b - n + 1$; en total $2b$.
 
 ### Ejemplo: lazo con una fuente dependiente
 
@@ -646,7 +646,7 @@ R_{\text{eq}} = R_1 + R_2 + \cdots + R_N = \sum_{n=1}^{N} R_n
 \tag{2.30}
 $$
 
-«Equivalente» significa que la relación entre $v$ e $i$ en los terminales es la misma; lo que pasa dentro (cuánta tensión tiene cada resistor) se pierde al reemplazar y se recupera después.
+«Equivalente» significa que la relación entre $v$ e $i$ en los terminales es la misma; lo que ocurre dentro (cuánta tensión tiene cada resistor) se pierde al reemplazar y se recupera después.
 La resistencia en serie siempre es mayor que la mayor de las resistencias sumadas.
 
 ### Divisor de tensión
@@ -665,7 +665,7 @@ v_n = \frac{R_n}{R_1 + R_2 + \cdots + R_N}\,v
 \tag{2.32}
 $$
 
-El resistor mayor se lleva la mayor tensión.
+El resistor mayor recibe la mayor tensión.
 Por ejemplo, con $10\,\Omega$ y $30\,\Omega$ en serie sobre $20\,\text{V}$, el de $30\,\Omega$ recibe tres cuartos: $15\,\text{V}$.
 
 !!! warning "Error típico"
@@ -710,7 +710,7 @@ Si los $N$ son iguales a $R$, $R_{\text{eq}} = R/N$ (ecuación 2.39): cuatro res
 La resistencia en paralelo siempre es menor que la menor de las resistencias combinadas: agregar un camino más nunca dificulta el paso de la corriente.
 Se usa el símbolo $\parallel$ para la combinación en paralelo: $6\,\Omega \parallel 3\,\Omega = 2\,\Omega$.
 
-### Con conductancias, al revés
+### Con conductancias, la forma inversa
 
 Las conductancias en paralelo se suman, igual que las resistencias en serie:
 
@@ -740,8 +740,8 @@ i_2 = \frac{R_1}{R_1 + R_2}\,i
 \tag{2.43}
 $$
 
-Atención a los índices cruzados: la corriente de $R_1$ lleva $R_2$ en el numerador.
-La rama de menor resistencia se lleva más corriente.
+Los índices están cruzados: la corriente de $R_1$ lleva $R_2$ en el numerador.
+La rama de menor resistencia recibe más corriente.
 Escrito con conductancias desaparece el cruce y la fórmula se generaliza a $N$ ramas:
 
 $$
@@ -819,7 +819,7 @@ Control de razonabilidad: el resultado debe superar los $12\,\Omega$ de los dos 
 El resistor de $6\,\Omega$ y el de $12\,\Omega$ se cruzan en diagonal sin conectarse (el libro dibuja un puente en el cruce): el de $6\,\Omega$ va de $c$ a $b$ y el de $12\,\Omega$, de $d$ a $b$.
 Agrupando por pares de nodos: entre $c$ y $b$, $3 \parallel 6 = 2\,\Omega$; entre $d$ y $b$, $12 \parallel 4 = 3\,\Omega$ en paralelo con la rama $1 + 5 = 6\,\Omega$, es decir $2\,\Omega$.
 Desde $c$, el camino por $d$ vale $1 + 2 = 3\,\Omega$, que en paralelo con los $2\,\Omega$ directos da $1.2\,\Omega$; con el de $10\,\Omega$ en serie, $R_{ab} = 11.2\,\Omega$.
-Una inyección de $1\,\text{A}$ resuelta por nodos da lo mismo.
+Una inyección de $1\,\text{A}$ resuelta por nodos da el mismo resultado.
 
 ![Figura 2.37 del libro: del terminal a sale un resistor de 10 Ω hasta el nodo c; de c, 1 Ω hasta el nodo d, y de d, 1 Ω y luego 5 Ω que bajan a la línea inferior b; de c baja un resistor de 3 Ω a b y de d uno de 4 Ω a b; en diagonal, 6 Ω une c con el extremo derecho de la línea b y 12 Ω une el extremo izquierdo de la línea b con d, cruzándose sin conexión. Toda la línea inferior es el nodo b.](img/cap02/fig-2-37.png)
 
@@ -845,7 +845,7 @@ Una inyección de $1\,\text{A}$ resuelta por nodos da lo mismo.
 
 **Ejemplo 2.11 (pp. 49–50): conductancias.**
 Con los valores en siemens se aplican las reglas al revés: $8$ y $12\,\text{S}$ en paralelo suman $20\,\text{S}$; en serie con $5\,\text{S}$ dan $20 \cdot 5/25 = 4\,\text{S}$; en paralelo con $6\,\text{S}$, $G_{\text{eq}} = 10\,\text{S}$.
-Repetido con resistencias ($1/6$, $1/5$, $1/8$ y $1/12\,\Omega$) sale $R_{\text{eq}} = 0.1\,\Omega$, el mismo resultado.
+Repetido con resistencias ($1/6$, $1/5$, $1/8$ y $1/12\,\Omega$) se obtiene $R_{\text{eq}} = 0.1\,\Omega$, el mismo resultado.
 
 ![Figura 2.40 del libro, con sus tres partes una al lado de la otra. a) Entre dos terminales, un resistor de 6 S; un resistor de 5 S en serie lleva a 8 S y 12 S en paralelo. b) El circuito reducido: 6 S y, en serie con 5 S, 20 S. c) El circuito a) con los valores en ohms: 1/6, 1/5, 1/8 y 1/12 Ω.](img/cap02/fig-2-40.png)
 
@@ -982,7 +982,7 @@ La fuente entrega $30 \cdot 3.75 = 112.5\,\text{W}$; los resistores absorben $3.
 
 En el puente de la figura 2.46 ningún par de resistores del rombo está en serie ni en paralelo: cada vértice tiene tres ramas.
 La red de tres barras de la sección 2.3 tiene el mismo problema.
-La salida es reemplazar un grupo de tres resistores por otro grupo de tres que sea equivalente visto desde sus tres terminales, elegido de modo que después sí aparezcan combinaciones serie y paralelo.
+La solución es reemplazar un grupo de tres resistores por otro grupo de tres que sea equivalente visto desde sus tres terminales, elegido de modo que después sí aparezcan combinaciones serie y paralelo.
 
 Los dos grupos de tres terminales son:
 
@@ -997,11 +997,11 @@ En las figuras 2.47 y 2.48 los terminales 2 y 4 están unidos por un cable, así
 
 ![Delta con lados Ra (entre b y c), Rb (entre a y c) y Rc (entre a y b), superpuesta con una estrella de nodo central n y ramas R1 hacia a, R2 hacia b y R3 hacia c.](img/cap02/fig-2-49.png)
 
-### De dónde salen las fórmulas
+### Origen de las fórmulas
 
 Para que las dos redes sean equivalentes, la resistencia vista entre cada par de terminales, con el tercero libre, debe ser la misma.
 Entre $a$ y $b$, por ejemplo, la estrella ofrece $R_1 + R_2$ y la delta ofrece $R_c$ en paralelo con el camino $R_a + R_b$.
-Igualando para los tres pares se obtienen tres ecuaciones; sumándolas y restándolas de a dos se despeja cada resistor.
+Igualando para los tres pares se obtienen tres ecuaciones; sumándolas y restándolas por pares se despeja cada resistor.
 No hace falta memorizar la deducción, pero conviene saber que se apoya sólo en esa condición.
 
 ### De delta a estrella
@@ -1067,7 +1067,7 @@ El numerador es el mismo en las tres; el denominador es la rama de la estrella *
 ### Caso equilibrado
 
 Si los tres resistores de cada red son iguales, $R_Y = R_\Delta/3$, es decir $R_\Delta = 3R_Y$ (ecuación 2.57).
-Que la estrella tenga resistores más chicos tiene sentido: entre dos terminales, la estrella pone dos resistores en serie, mientras que la delta ofrece dos caminos en paralelo.
+Que la estrella tenga resistores menores es razonable: entre dos terminales, la estrella pone dos resistores en serie, mientras que la delta ofrece dos caminos en paralelo.
 Este caso es el habitual en sistemas trifásicos equilibrados, donde cargas y bobinados se conectan en estrella o en delta y se pasa de una forma a la otra con este factor 3.
 
 !!! tip "Cómo elegir qué transformar"
@@ -1266,13 +1266,13 @@ El libro llama $I_{fs}$ a la corriente de plena escala del instrumento completo:
 Para los números de esta sección se usa un mecanismo de $50\,\mu\text{A}$ y $2\,\text{k}\Omega$; por sí solo llega a plena escala con apenas $50\,\mu\text{A} \cdot 2\,\text{k}\Omega = 0.1\,\text{V}$.
 
 El voltímetro se conecta **en paralelo** con el elemento cuya tensión mide y debe tener una resistencia muy grande, para no desviar corriente.
-El amperímetro se intercala **en serie** con la rama cuya corriente mide y debe tener una resistencia muy chica, para no agregar caída de tensión.
+El amperímetro se intercala **en serie** con la rama cuya corriente mide y debe tener una resistencia muy pequeña, para no agregar caída de tensión.
 
 **Voltímetro: resistor multiplicador.**
 
 ![Voltímetro de una escala: entre las sondas, un resistor multiplicador Rn en serie con el medidor de resistencia Rm, recorrido por la corriente Im.](img/cap02/fig-2-60.png)
 
-En serie con el mecanismo se agrega $R_n$, elegido para que la tensión de plena escala del rango, $V_{fs}$, haga circular justo la corriente de plena escala:
+En serie con el mecanismo se agrega $R_n$, elegido para que la tensión de plena escala del rango, $V_{fs}$, haga circular la corriente de plena escala:
 
 $$
 V_{fs} = I_{fs}\,(R_n + R_m)
@@ -1314,7 +1314,7 @@ La figura dibuja tres multiplicadores con rangos de 1, 10 y 100 V; el ejemplo us
 
 ![Amperímetro de una escala: la corriente I entra y se reparte entre el medidor Rm (corriente Im) y un resistor en derivación Rn (corriente In).](img/cap02/fig-2-61.png)
 
-En paralelo con el mecanismo se agrega un resistor chico $R_n$ (en derivación, o *shunt*).
+En paralelo con el mecanismo se agrega un resistor pequeño $R_n$ (en derivación, o *shunt*).
 Cuando entra por las sondas la corriente de plena escala del rango, $I_{fs} = I_m + I_n$, el divisor de corriente debe dejar pasar por el mecanismo exactamente su $I_m$:
 
 $$
@@ -1350,7 +1350,7 @@ R_x = \left(\frac{I_{fs}}{I_m} - 1\right)(R + R_m)
 $$
 
 donde ahora $I_m$ es la lectura.
-Con $E = 1.5\,\text{V}$ y el mecanismo de $50\,\mu\text{A}$: $R + R_m = 30\,\text{k}\Omega$ (o sea $R = 28\,\text{k}\Omega$).
+Con $E = 1.5\,\text{V}$ y el mecanismo de $50\,\mu\text{A}$: $R + R_m = 30\,\text{k}\Omega$ (es decir $R = 28\,\text{k}\Omega$).
 La aguja queda a media escala cuando $R_x = 30\,\text{k}\Omega$ y a un cuarto cuando $R_x = 90\,\text{k}\Omega$: la escala del óhmetro está invertida (cero a la derecha) y es fuertemente no lineal.
 
 Los multímetros digitales actuales usan circuitos activos en lugar del mecanismo de d'Arsonval, pero las ideas de conexión (voltímetro en paralelo con resistencia alta, amperímetro en serie con resistencia baja) son las mismas.
@@ -1382,8 +1382,8 @@ Ideas que conviene retener:
 
 - La ley de Ohm describe elementos; las leyes de Kirchhoff, conexiones. Ninguna alcanza sola.
 - Serie significa misma corriente; paralelo, misma tensión. Se decide por la topología, no por el dibujo.
-- Un equivalente conserva lo que se ve desde los terminales; lo de adentro se recupera volviendo con divisores o con tensiones de nodo.
-- Todo resultado se cierra con un balance de potencia.
+- Un equivalente conserva lo que se ve desde los terminales; el interior se recupera volviendo con divisores o con tensiones de nodo.
+- Todo resultado se comprueba con un balance de potencia.
 
 ## Para practicar
 

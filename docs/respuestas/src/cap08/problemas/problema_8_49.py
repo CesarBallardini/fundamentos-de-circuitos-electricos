@@ -3,7 +3,7 @@
 12 V, 4 Ω y una llave que se abre en t = 0 llegan al nodo a; de a a la referencia, 5 H (corriente i, hacia abajo),
 1/20 F, 5 Ω y una fuente de 3 A que entra en a.
 
-Antes, en cd, el inductor pone a en la referencia y se lleva los 12/4 A de la rama de la fuente y los 3 A. Después,
+Antes, en cd, el inductor pone a en la referencia y toma los 12/4 A de la rama de la fuente y los 3 A. Después,
 RLC paralelo de 5 Ω, 5 H y 1/20 F con 3 A: i(∞) = 3 A y di/dt(0+) = v(0)/L = 0.
 """
 
@@ -50,7 +50,7 @@ def producto(s):
 class SegundoOrden:
     """Respuesta x(t) = final + natural, con la natural de s² + a1·s + a0 = 0, para t > 0.
 
-    Las constantes salen de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
+    Las constantes resultan de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
     A·e^(s1·t) + B·e^(s2·t) (raíces reales), (A + Bt)e^(−αt) (raíz doble) y e^(−αt)(A cos ωd·t + B sen ωd·t).
     """
 

@@ -1030,7 +1030,7 @@ Ecuaciones h con la carga: I2 = h21·I1/(1 + h22·ZL), V2 = −ZL·I2, V1 = h11�
 
 **19.37** — h11 = 8 Ω; h12 = 0.6667; h21 = −0.6667; h22 = 0.4444 S; V (5 Ω) = 1.19 V; V por análisis directo = 1.19 V
 
-Ecuaciones h con V1 = 10 V y V2 = −5·I2; el análisis nodal directo da lo mismo.
+Ecuaciones h con V1 = 10 V y V2 = −5·I2; el análisis nodal directo da el mismo resultado.
 
 ??? example "Código del problema 19.37"
 
@@ -1488,7 +1488,7 @@ Se despejan V1 y V2 de las ecuaciones de transmisión en función de I1 e I2. *N
 
 **19.54** — A = $-\frac{\mathbf{y}_{22}}{\mathbf{y}_{21}}$; B = $-\frac{1}{\mathbf{y}_{21}}$ Ω; C = $-\frac{\Delta_y}{\mathbf{y}_{21}}$ S; D = $-\frac{\mathbf{y}_{11}}{\mathbf{y}_{21}}$
 
-De I2 = y21·V1 + y22·V2 sale V1 en función de V2 y −I2; se reemplaza en la de I1.
+De I2 = y21·V1 + y22·V2 se obtiene V1 en función de V2 y −I2; se reemplaza en la de I1.
 
 ??? example "Código del problema 19.54"
 
@@ -1774,7 +1774,7 @@ Análisis nodal a ω = 1000 rad/s con el AO ideal; se buscan los conjuntos que e
 
 **19.65** — y11 = 0.5 S; y12 = −0.5 S; y21 = −0.5 S; y22 = 0.8333 S
 
-Análisis nodal del circuito completo tal como está dibujado (puerto en corto, 1 V en el otro). *Nota: La suma de los z ([4, 2; 2, 2] + [2, 1; 1, 1]) daría y11 = 0.3333 S, y12 = −0.3333 S, y22 = 0.6667 S, pero no vale: el lazo une los dos bornes superiores de la red de abajo y cortocircuita su resistor serie de 1 Ω, de modo que la corriente que entra a esa red por un borne no sale por el otro del mismo puerto.*
+Análisis nodal del circuito completo tal como está dibujado (puerto en corto, 1 V en el otro). *Nota: La suma de los z ([4, 2; 2, 2] + [2, 1; 1, 1]) daría y11 = 0.3333 S, y12 = −0.3333 S, y22 = 0.6667 S, pero no es válida: el lazo une los dos bornes superiores de la red de abajo y cortocircuita su resistor serie de 1 Ω, de modo que la corriente que entra a esa red por un borne no sale por el otro del mismo puerto.*
 
 ??? example "Código del problema 19.65"
 
@@ -1942,7 +1942,7 @@ Conexión paralelo-serie: suma de los parámetros g de las dos redes (g desde z 
 
 **19.71** — z11 = 6 Ω; z12 = 10 Ω; z21 = 10 Ω; z22 = 44 Ω
 
-Suma de los g (entradas en paralelo, salidas en serie) y conversión a z; el análisis nodal del circuito completo da lo mismo, porque el transformador aísla el secundario.
+Suma de los g (entradas en paralelo, salidas en serie) y conversión a z; el análisis nodal del circuito completo da el mismo resultado, porque el transformador aísla el secundario.
 
 ??? example "Código del problema 19.71"
 
@@ -2580,7 +2580,7 @@ Modelo h del transistor con el resistor de emisor; red de dos puertos base-tierr
 
 **19.93** — Av = Vc/Vb = −17.74; Ai = Ic/Ib = 144.2; Zent = $3.09\times 10^{4}$ Ω; Zsal = $-6.036\times 10^{6}$ Ω; Vo/Vs = −17.18
 
-Modelo h del transistor con el resistor de emisor; red de dos puertos base-tierra y colector-tierra resuelta por análisis nodal, cargada con la fuente y la carga. *Nota: Como en la sección 19.9, Av = V2/V1 (colector/base), Ai = I2/I1 (corriente que entra al colector sobre la de base) y Zsal es la de Thevenin vista desde la carga con Vs anulada; Vo/Vs es la ganancia desde la fuente. Zsal sale negativa con estos datos: la realimentación interna hre·hfe = 0.0375 supera a (Rs + hie)·hoe = 0.03 (sin RE la fórmula del libro ya daría 3000/(0.03 − 0.0375) < 0), y el resistor de emisor no alcanza a compensarla. Es lo que dice el modelo con los valores impresos.*
+Modelo h del transistor con el resistor de emisor; red de dos puertos base-tierra y colector-tierra resuelta por análisis nodal, cargada con la fuente y la carga. *Nota: Como en la sección 19.9, Av = V2/V1 (colector/base), Ai = I2/I1 (corriente que entra al colector sobre la de base) y Zsal es la de Thevenin vista desde la carga con Vs anulada; Vo/Vs es la ganancia desde la fuente. Zsal resulta negativa con estos datos: la realimentación interna hre·hfe = 0.0375 supera a (Rs + hie)·hoe = 0.03 (sin RE la fórmula del libro ya daría 3000/(0.03 − 0.0375) < 0), y el resistor de emisor no alcanza a compensarla. Es el resultado del modelo con los valores impresos.*
 
 ??? example "Código del problema 19.93"
 
@@ -2706,7 +2706,7 @@ Se iguala la H de la escalera (transmisión en cascada, carga de 1 Ω) con la pe
 
 **19.98** — Vo/Vs = $3.446\times 10^{4}$; Vs = 0.0004643 V
 
-Cascada de los dos bloques (producto de matrices de transmisión) con la fuente de 1 Ω y la carga. *Nota: El signo de Vs sale de las dos inversiones de fase: la ganancia de cada etapa es negativa y la de las dos juntas, positiva.*
+Cascada de los dos bloques (producto de matrices de transmisión) con la fuente de 1 Ω y la carga. *Nota: El signo de Vs resulta de las dos inversiones de fase: la ganancia de cada etapa es negativa y la de las dos juntas, positiva.*
 
 ??? example "Código del problema 19.98"
 

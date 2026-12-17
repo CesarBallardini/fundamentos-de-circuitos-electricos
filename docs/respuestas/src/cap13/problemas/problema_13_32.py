@@ -3,7 +3,7 @@
 Dos transformadores en cascada: el primero con dos bobinas La acopladas por Ma, el segundo con dos Lb
 acopladas por Mb; el lazo del medio tiene La y Lb, y el segundo se carga con R (puntos arriba). Se refleja dos
 veces: Z del lazo medio = jωLa + jωLb + ω²Mb²/(R + jωLb) y Zent = jωLa + ω²Ma²/(Z del lazo medio); al simplificar
-sale la expresión. Los puntos no influyen: Ma y Mb aparecen al cuadrado.
+se obtiene la expresión. Los puntos no influyen: Ma y Mb aparecen al cuadrado.
 """
 
 import sys

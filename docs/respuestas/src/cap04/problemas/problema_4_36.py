@@ -1,7 +1,7 @@
 """Problema 4.36 (Alexander y Sadiku, 3.ª ed., secciones 4.5 y 4.6): corriente del resistor de 12 Ω.
 
 Figura 4.103: tres ramas en paralelo entre el nodo t y tierra: 10 Ω + 50 V, 12 Ω + 30 V (i hacia abajo) y 40 Ω.
-Se saca el 12 Ω y se busca el equivalente entre sus extremos: t y el + de la fuente de 30 V (nodo q, fijo en 30 V);
+Se retira el 12 Ω y se busca el equivalente entre sus extremos: t y el + de la fuente de 30 V (nodo q, fijo en 30 V);
 luego i = VTh/(RTh + 12).
 VTh es la tensión a circuito abierto entre los terminales; RTh, lo que sube esa tensión al inyectar 1 A en
 el terminal a con las fuentes encendidas (por linealidad, v_ab = VTh + RTh·i, también con fuentes

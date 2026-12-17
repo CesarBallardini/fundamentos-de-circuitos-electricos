@@ -1,6 +1,6 @@
 """Problema 9.52 (Alexander y Sadiku, 3.ª ed., sección 9.5): la fuente de corriente que da una tensión dada.
 
-Is (0→a); a–0 10 Ω; a–b −j5 Ω; b–0 5 Ω y j5 Ω, con Vo = 8∠30° V en b. La corriente de la rama b sale de
+Is (0→a); a–0 10 Ω; a–b −j5 Ω; b–0 5 Ω y j5 Ω, con Vo = 8∠30° V en b. La corriente de la rama b resulta de
 Vo, Va = Vo − j5·Ib, y la LCK en a da Is.
 """
 

@@ -1,7 +1,7 @@
 """Ejemplo 2.2 (Alexander y Sadiku, 3.ª ed., sección 2.2, p. 34): ley de Ohm y potencia en un resistor.
 
 Figura 2.8: una fuente de 30 V conectada a un resistor de 5 kΩ; los dos comparten el par de nodos, así que el
-resistor tiene los 30 V. Se piden la corriente, la conductancia y la potencia, que sale igual con v·i, i²R y v²G.
+resistor tiene los 30 V. Se piden la corriente, la conductancia y la potencia, que resulta igual con v·i, i²R y v²G.
 
 Respuesta del libro: i = 6 mA, G = 0.2 mS, p = 180 mW.
 """

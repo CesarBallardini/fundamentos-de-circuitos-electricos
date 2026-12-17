@@ -20,7 +20,7 @@ def fasor(z):
 
 
 def resolver():
-    """Arma el sistema MNA A·x = b, lo resuelve y calcula la potencia compleja absorbida por cada elemento."""
+    """Plantea el sistema MNA A·x = b, lo resuelve y calcula la potencia compleja absorbida por cada elemento."""
     y_4 = 1 / 4
     y_l = 1 / 4j
     y_c = 1 / (-1j)

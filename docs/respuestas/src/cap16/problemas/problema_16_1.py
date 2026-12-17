@@ -5,7 +5,7 @@ del lazo. En s, el escalón es 1/s, el capacitor 1/s y el inductor s:
 
     (1 + 1/s + s)·I = 1/s   →   I(s) = 1/(s² + s + 1)
 
-Los polos son −0.5 ± j0.866; i(t) sale de los residuos de esos polos.
+Los polos son −0.5 ± j0.866; i(t) resulta de los residuos de esos polos.
 """
 
 import cmath

@@ -3,7 +3,7 @@
 La fuente 60u(t) V y 30 Ω llegan al nodo a; de a a la referencia, 20 Ω; de a a b, 0.5 F (tensión v); de b, 0.25 H
 hasta la fuente 30u(t) V.
 
-Visto desde el capacitor, lo de la izquierda es un Thevenin de 60·20/50 = 24 V y 30 ∥ 20 = 12 Ω: lazo serie de
+Visto desde el capacitor, la parte izquierda es un Thevenin de 60·20/50 = 24 V y 30 ∥ 20 = 12 Ω: lazo serie de
 12 Ω, 0.5 F y 0.25 H entre 24 V y 30 V, con condiciones iniciales nulas y v(∞) = 24 − 30 V.
 """
 
@@ -55,7 +55,7 @@ def producto(s):
 class SegundoOrden:
     """Respuesta x(t) = final + natural, con la natural de s² + a1·s + a0 = 0, para t > 0.
 
-    Las constantes salen de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
+    Las constantes resultan de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
     A·e^(s1·t) + B·e^(s2·t) (raíces reales), (A + Bt)e^(−αt) (raíz doble) y e^(−αt)(A cos ωd·t + B sen ωd·t).
     """
 

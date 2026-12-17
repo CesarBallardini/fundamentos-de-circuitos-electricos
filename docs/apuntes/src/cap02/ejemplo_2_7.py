@@ -1,8 +1,8 @@
 """Ejemplo 2.7 (Alexander y Sadiku, 3.ª ed., sección 2.4): LCK en un nodo con una fuente dependiente.
 
 Circuito de la figura 2.25: entre el nodo a y la referencia hay tres ramas en paralelo: una fuente de corriente
-controlada por corriente que empuja 0.5·io hacia a, el resistor de 4 Ω (por el que baja io, con vo positiva arriba)
-y una fuente de 3 A que también empuja hacia a.
+controlada por corriente que inyecta 0.5·io en a, el resistor de 4 Ω (por el que baja io, con vo positiva arriba)
+y una fuente de 3 A que también inyecta en a.
 
 Planteo nodal (MNA) con la corriente de control io como incógnita más: una fila de LCK en a y una fila con la ley de
 Ohm del resistor, que define io. La suma de las potencias absorbidas por los tres elementos es cero.
@@ -17,7 +17,7 @@ from scipy import linalg
 
 
 def resolver():
-    """Arma el sistema A·x = b, lo resuelve y devuelve las magnitudes, con la unidad en la clave."""
+    """Plantea el sistema A·x = b, lo resuelve y devuelve las magnitudes, con la unidad en la clave."""
     # fmt: off
     #              vo     io
     A = np.array([[1/4,  -0.5],   # nodo a: vo/4 − 0.5·io = 3 (sale por R, entran las fuentes)
@@ -27,7 +27,7 @@ def resolver():
     vo, io = linalg.solve(A, b)
     potencias = [
         vo**2 / 4,  # R 4 Ω
-        vo * (-3.0),  # fuente de 3 A: empuja hacia a, sale por su terminal de arriba
+        vo * (-3.0),  # fuente de 3 A: inyecta en a, sale por su terminal de arriba
         vo * (-0.5 * io),  # fuente dependiente 0.5io
     ]
     suma = round(sum(potencias), 9) + 0.0  # sin el ruido de redondeo (ni −0)

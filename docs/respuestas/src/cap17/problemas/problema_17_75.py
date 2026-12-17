@@ -1,7 +1,7 @@
 """Problema 17.75 (Alexander y Sadiku, 3.ª ed., sección 17.8): capacitor de un pasabajas RC para un tren de pulsos.
 
 Tren de pulsos de 1 V, T = 10 ms y τ = 1 ms, en un RC con R = 2 kΩ; se pide que la cd de la salida sea 50
-veces la fundamental. Tabla 17.3 (fila 2): cd = Aτ/T y A1 = (2A/π)sen(πτ/T). El RC deja la cd y divide la
+veces la fundamental. Tabla 17.3 (fila 2): cd = Aτ/T y A1 = (2A/π)sen(πτ/T). El RC no altera la cd y divide la
 fundamental por sqrt(1 + (ω0RC)²), así que Aτ/T = 50·A1/sqrt(1 + (ω0RC)²), con ω0 = 2π/T. Es el valor mínimo:
 cualquier C mayor da una relación mayor que 50.
 """

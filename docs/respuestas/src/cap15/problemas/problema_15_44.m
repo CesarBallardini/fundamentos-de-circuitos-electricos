@@ -1,6 +1,6 @@
 function problema_15_44()
   % Problema 15.44 (Alexander y Sadiku, 3.ª ed., sección 15.5): dos convoluciones de señales por tramos.
-  % Convolución numérica; las respuestas en texto salen del producto de transformadas.
+  % Convolución numérica; las respuestas en texto resultan del producto de transformadas.
   pulso = @(t) 1 * (t >= 0 & t < 1);                 % a) pulso entre 0 y 1 s
   h = @(t) 1 * (t >= 0 & t < 1) - 1 * (t >= 1 & t < 2);   % a) 1 y después -1
   f1 = @(t) t .* (t >= 0 & t < 1);                    % b) t entre 0 y 1 s

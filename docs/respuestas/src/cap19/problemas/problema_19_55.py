@@ -1,6 +1,6 @@
 """Problema 19.55 (Alexander y Sadiku, 3.ª ed., sección 19.6): parámetros g desde los z.
 
-De V1 = z11·I1 + z12·I2 sale I1 = V1/z11 − (z12/z11)·I2, y en la segunda ecuación z, V2 = (z21/z11)·V1 + (Δz/z11)·I2.
+V1 = z11·I1 + z12·I2 da I1 = V1/z11 − (z12/z11)·I2, y en la segunda ecuación z, V2 = (z21/z11)·V1 + (Δz/z11)·I2.
 Las respuestas son las fórmulas.
 """
 

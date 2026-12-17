@@ -212,7 +212,7 @@ Desplazamiento en el tiempo: (t − 4)u(t − 2) = (t − 2)u(t − 2) − 2u(t 
 
 **15.10** — G(s) = $\frac{s^{3} + 2s^{2}}{(s^{2} + 2s + 2)^{2}}$
 
-1) L[t·e^(−t)cos t] = (s² + 2s)/(s² + 2s + 2)², que vale 0 en t = 0, y derivación: G = s·F; 2) se deriva primero y se transforman los tres términos; los dos caminos dan lo mismo.
+1) L[t·e^(−t)cos t] = (s² + 2s)/(s² + 2s + 2)², que vale 0 en t = 0, y derivación: G = s·F; 2) se deriva primero y se transforman los tres términos; los dos caminos dan el mismo resultado.
 
 ??? example "Código del problema 15.10"
 
@@ -470,7 +470,7 @@ Primer periodo g1 = sen πt·u(t) + sen π(t − 1)u(t − 1), G1 = π(1 + e^(�
 
 **15.21** — F(s) = $\frac{1}{s(1 - e^{-2\pi s})} - \frac{1}{2\pi s^{2}}$
 
-Primer periodo f1 = u(t) − t·u(t)/(2π) + (t − 2π)u(t − 2π)/(2π), F1 = 1/s − (1 − e^(−2πs))/(2πs²); al dividir por 1 − e^(−2πs) el segundo término pierde el factor.
+Primer periodo f1 = u(t) − t·u(t)/(2π) + (t − 2π)u(t − 2π)/(2π), F1 = 1/s − (1 − e^(−2πs))/(2πs²); al dividir por 1 − e^(−2πs) en el segundo término se cancela el factor.
 
 ??? example "Código del problema 15.21"
 
@@ -584,7 +584,7 @@ a) lim s·F(s) en ∞ y en 0 (polos en −2 y −3); b) residuos 5(s + 1)/(s + 3
 
 **15.26** — a) f(0+) = 1; a) f(∞) = no existe: polo(s) en 0.1607 ± j1.167; a) polos = −4.321, 0.1607 ± j1.167; b) f(0+) = 1; b) f(∞) = no existe: polo(s) en 2; b) polos = −1 ± j1.732, 2
 
-Valor inicial: lim s·F(s) con s → ∞ (F estrictamente propia, existe). Valor final: antes de aplicar el teorema se buscan los polos; los de a) salen de numpy.roots. *Nota: En los dos incisos f(t) crece sin límite (polos con parte real positiva), así que no hay valor final: el teorema daría 0 en los dos, un número sin sentido.*
+Valor inicial: lim s·F(s) con s → ∞ (F estrictamente propia, existe). Valor final: antes de aplicar el teorema se buscan los polos; los de a) se obtienen con numpy.roots. *Nota: En los dos incisos f(t) crece sin límite (polos con parte real positiva), así que no hay valor final: el teorema daría 0 en los dos, un resultado sin validez.*
 
 ??? example "Código del problema 15.26"
 

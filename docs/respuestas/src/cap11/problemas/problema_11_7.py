@@ -1,7 +1,7 @@
 """Problema 11.7 (Alexander y Sadiku, 3.ª ed., sección 11.2): potencia del resistor de 10 Ω.
 
-Fasores de pico. La fuente 8∠20° V empuja Io por un resistor de 4 Ω hacia una fuente de tensión controlada
-0.1Vo. A la derecha, la fuente de corriente controlada 8Io saca corriente del nodo c, del que bajan j5 Ω y, por
+Fasores de pico. La fuente 8∠20° V hace circular Io por un resistor de 4 Ω hacia una fuente de tensión controlada
+0.1Vo. A la derecha, la fuente de corriente controlada 8Io extrae corriente del nodo c, del que bajan j5 Ω y, por
 −j5 Ω, el nodo d con el resistor de 10 Ω (Vo = Vd). Con Io = (8∠20° − 0.1Vd)/4, nodal en c y d.
 """
 

@@ -1,5 +1,5 @@
 Problema 16.1 - RLC serie con un escalon de 1 V
-* Lazo: fuente, 1 ohm, 1 F y 1 H; uic arranca con C e L descargados, asi la fuente de cd es un escalon.
+* Lazo: fuente, 1 ohm, 1 F y 1 H; uic comienza con C e L descargados, asi la fuente de cd es un escalon.
 * i(L1) es la corriente del lazo (de 3 a 0 por el inductor).
 V1 1 0 1
 R1 1 2 1

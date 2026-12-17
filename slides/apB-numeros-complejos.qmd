@@ -6,7 +6,7 @@ subtitle: "Fundamentos de circuitos eléctricos"
 ## Objetivos
 
 - Pasar un complejo entre las formas rectangular, polar y exponencial, con el cuadrante correcto.
-- Operar con complejos y elegir la forma más cómoda para cada operación.
+- Operar con complejos y elegir la forma más conveniente para cada operación.
 - Racionalizar un cociente con el conjugado: la admitancia de una línea.
 - Usar la fórmula de Euler y el operador $a = 1\angle 120^\circ$.
 - Calcular $\mathbf{S} = \mathbf{V}\mathbf{I}^*$ y estimar el error de redondeo en una caída de tensión.
@@ -17,9 +17,9 @@ Apéndice B, pp. A-9–A-15 (pp. 911–917 en la numeración continua).
 
 ::: {.notes}
 Desde el capítulo 9, cada tensión, corriente, impedancia y potencia del libro es un número complejo.
-El apéndice B reúne en siete páginas la aritmética que hace falta para manejarlos a mano: las tres formas de escribirlos, las operaciones y la fórmula de Euler, que une los complejos con las senoides.
+El apéndice B reúne en siete páginas la aritmética necesaria para operar con ellos a mano: las tres formas de escribirlos, las operaciones y la fórmula de Euler, que une los complejos con las senoides.
 Para el curso de redes, los complejos no son una herramienta auxiliar sino el idioma de todos los días.
-Por eso cada operación del apéndice se ata a un uso: los fasores, la potencia compleja con su conjugado, la admitancia de una línea dentro de la matriz de admitancias de barra, el operador a de los sistemas trifásicos y, al final, un complemento sobre cuánto se pierde al redondear una caída de tensión entre dos barras.
+Por eso cada operación del apéndice se presenta con un uso: los fasores, la potencia compleja con su conjugado, la admitancia de una línea dentro de la matriz de admitancias de barra, el operador a de los sistemas trifásicos y, al final, un complemento sobre el error que introduce el redondeo en una caída de tensión entre dos barras.
 Los ejemplos propios usan la red de tres barras del capítulo 10 y la red de 132 kV de los capítulos 9 y 11, con sus datos supuestos.
 :::
 
@@ -48,9 +48,9 @@ Apéndice B, secciones B.1–B.3, pp. A-9–A-15; el redondeo es un complemento.
 
 ::: {.notes}
 El apéndice tiene tres secciones.
-La B.1 presenta las tres formas de escribir un complejo y cómo se pasa de una a otra, con la trampa del cuadrante del ángulo.
+La B.1 presenta las tres formas de escribir un complejo y cómo se pasa de una a otra, con la ambigüedad del cuadrante del ángulo.
 La B.2 recorre las operaciones: igualdad, conjugado, suma, resta, producto y cociente.
-La B.3 deduce la fórmula de Euler y cierra con una lista de identidades, de donde salen las potencias, las raíces y el logaritmo.
+La B.3 deduce la fórmula de Euler y cierra con una lista de identidades, de las que se obtienen las potencias, las raíces y el logaritmo.
 Agregamos un complemento que el libro no tiene: cómo se propaga el redondeo en un producto y en una resta.
 Las viñetas dicen dónde aparece cada cosa en una red: los fasores y el operador a viven en forma polar; las sumas de las leyes de Kirchhoff, en rectangular; y el conjugado está en la potencia compleja y en cada admitancia de la matriz de barras.
 :::
@@ -59,7 +59,7 @@ Las viñetas dicen dónde aparece cada cosa en una red: los fasores y el operado
 
 ::: {.notes}
 Tres maneras de escribir el mismo número: rectangular, polar y exponencial.
-Vemos las conversiones entre ellas y el ejemplo B.1 del libro, que pone un número en cada cuadrante para mostrar dónde falla el arco tangente.
+Se presentan las conversiones entre ellas y el ejemplo B.1 del libro, que ubica un número en cada cuadrante para mostrar dónde falla el arco tangente.
 :::
 
 ## Tres formas del mismo número
@@ -102,7 +102,7 @@ Sección B.1, ecuaciones (B.1)–(B.9), figura B.1, pp. A-9–A-10.
 ::: {.notes}
 Un complejo es un punto del plano, o una flecha desde el origen: la parte real en el eje horizontal y la imaginaria en el vertical.
 En circuitos la unidad imaginaria se llama j porque la i ya nombra a la corriente, y la parte imaginaria es y, un número real, no j y.
-La forma polar describe el mismo punto con su distancia al origen, la magnitud, y con el ángulo medido desde el semieje real positivo en sentido antihorario; las conversiones salen del triángulo rectángulo de la figura.
+La forma polar describe el mismo punto con su distancia al origen, la magnitud, y con el ángulo medido desde el semieje real positivo en sentido antihorario; las conversiones se obtienen del triángulo rectángulo de la figura.
 La exponencial usa la misma magnitud y el mismo ángulo como exponente; por ahora es una abreviatura, y la fórmula de Euler mostrará que es el mismo número.
 Las potencias de j se repiten cada cuatro: cada multiplicación gira un cuarto de vuelta.
 Para los fasores, la polar es la forma natural, porque guarda la amplitud y la fase.
@@ -140,7 +140,7 @@ Sección B.1, ejemplo B.1, figura B.2, pp. A-10–A-11.
 ::: {.notes}
 Se piden en forma polar y exponencial los cuatro números más o menos 6 más o menos j 8, uno por cuadrante.
 Los cuatro tienen la misma magnitud, 10, y el mismo ángulo de referencia, el arco tangente de 8 sobre 6, 53.13 grados; sólo cambia dónde cae el punto.
-La trampa: menos 6 más j 8 y 6 menos j 8 dan el mismo cociente y sobre x, y la calculadora devuelve para los dos menos 53.13 grados, que pondría al segundo número en el cuarto cuadrante.
+La ambigüedad: menos 6 más j 8 y 6 menos j 8 dan el mismo cociente y sobre x, y la calculadora devuelve para los dos menos 53.13 grados, que pondría al segundo número en el cuarto cuadrante.
 La regla práctica es calcular el ángulo de referencia con valores absolutos y ubicarlo mirando los signos.
 El libro escribe el cuarto cuadrante como 306.87 grados; para fasores es más habitual menos 53.13, y los dos son el mismo número.
 La forma exponencial lleva el mismo ángulo: 10 e a la j 126.87 grados para el segundo.
@@ -168,11 +168,11 @@ Sección B.1, ejemplo B.2, ecuación (B.6), p. A-11.
 
 ::: {.notes}
 El camino inverso del ejemplo anterior: cuatro números dados en forma polar o exponencial se pasan a rectangular con la ecuación B.6, la parte real es la magnitud por el coseno del ángulo y la imaginaria, la magnitud por el seno.
-Acá no hay que pensar en cuadrantes: el seno y el coseno ya traen el signo correcto.
+Aquí el cuadrante no interviene: el seno y el coseno ya traen el signo correcto.
 12 con menos 60 grados da 6 menos j 10.39; menos 60 grados es lo mismo que 300.
 8 e a la j 10 grados da 7.878 más j 1.389.
 En el último el ángulo viene en radianes, menos pi sobre 3, que son menos 60 grados: 10 menos j 17.32.
-El caso interesante es la magnitud negativa: menos 50 con 285 grados da menos 12.94 más j 48.30.
+El caso que requiere atención es la magnitud negativa: menos 50 con 285 grados da menos 12.94 más j 48.30.
 Un signo menos delante equivale a girar media vuelta, así que es el mismo número que 50 con 105 grados, en el segundo cuadrante.
 :::
 
@@ -180,7 +180,7 @@ Un signo menos delante equivale a girar media vuelta, así que es el mismo núme
 
 ::: {.notes}
 Las operaciones, y qué forma conviene para cada una.
-Vemos el conjugado, la suma y la resta, el producto y el cociente, la admitancia de una línea como aplicación, los ejemplos B.3 y B.4 del libro y un ejemplo propio sobre la potencia compleja de una barra.
+Se presentan el conjugado, la suma y la resta, el producto y el cociente, la admitancia de una línea como aplicación, los ejemplos B.3 y B.4 del libro y un ejemplo propio sobre la potencia compleja de una barra.
 :::
 
 ## Conjugado, suma y resta
@@ -196,7 +196,7 @@ z_1 \pm z_2 = (x_1 \pm x_2) + j(y_1 \pm y_2)
 $$
 
 - Igualdad: partes reales e imaginarias iguales; una ecuación compleja son dos reales.
-- En polar no hay atajo para sumar: la LCK y la LTK, en rectangular.
+- La suma no se hace en polar: la LCK y la LTK, en rectangular.
 
 ::: {.ref}
 Sección B.2, ecuaciones (B.10)–(B.13), p. A-12.
@@ -226,7 +226,7 @@ $$
 
 - Polar: una multiplicación y una suma de ángulos.
 - Rectangular: binomios con $j^2 = -1$; el cociente, con el conjugado.
-- Sumar en rectangular, multiplicar en polar; convertir también cuesta.
+- Sumar en rectangular, multiplicar en polar; convertir también requiere operaciones.
 
 ::: {.ref}
 Sección B.2, ecuaciones (B.14)–(B.18), p. A-12.
@@ -237,7 +237,7 @@ En polar, el producto multiplica magnitudes y suma ángulos; el cociente divide 
 Es la regla de los exponentes aplicada a la forma exponencial.
 En rectangular, el producto se desarrolla como dos binomios, cuatro multiplicaciones y dos sumas.
 El cociente se racionaliza: numerador y denominador se multiplican por el conjugado del denominador, que lo vuelve real.
-Cuando los datos vienen en formas mezcladas, cada conversión cuesta una raíz y un arco tangente, o un seno y un coseno, y conviene elegir la forma según la operación que domina.
+Cuando los datos vienen en formas mezcladas, cada conversión requiere una raíz y un arco tangente, o un seno y un coseno, y conviene elegir la forma según la operación que domina.
 El complemento del final muestra que la elección también decide cuánto error deja el redondeo.
 Errata del libro: (B.14), p. A-12, dice z₁z₂ = r₁r₂ /θ₁ + θ₂, con una barra suelta; debe decir z₁z₂ = r₁r₂∠(θ₁ + θ₂), porque el ángulo del producto es la suma de los dos ángulos y no una división.
 :::
@@ -263,7 +263,7 @@ En polar es más directo: el inverso de 33.409 con 73.30 grados es 29.932 milisi
 Dos lecturas para redes.
 La conductancia de la línea no es uno sobre R, porque la reactancia también limita la corriente: 8.6 milisiemens, no 104.
 Y el conjugado deja la parte imaginaria con el signo opuesto al de la reactancia: una línea inductiva tiene susceptancia negativa.
-La matriz de admitancias de barra se arma sumando y restando estas admitancias, y por eso sus elementos son complejos, con parte imaginaria negativa y dominante en la diagonal.
+La matriz de admitancias de barra se forma sumando y restando estas admitancias, y por eso sus elementos son complejos, con parte imaginaria negativa y dominante en la diagonal.
 Si se desprecia la resistencia, cada admitancia queda imaginaria pura, la aproximación del flujo de potencia de cd que usan las formulaciones de optimización de topología.
 :::
 
@@ -325,12 +325,12 @@ Sección B.2, ejemplo B.4, p. A-13.
 
 ::: {.notes}
 Se evalúan dos fracciones con datos en formas mezcladas.
-En a, el numerador es un producto, cómodo en polar: 5.3852 con 68.20 grados por 8 con 10 grados.
+En a, el numerador es un producto, que conviene calcular en polar: 5.3852 con 68.20 grados por 8 con 10 grados.
 El denominador es una suma, y obliga a pasar 2 con menos 40 grados a rectangular: queda 3.5321 más j 2.7144.
-El libro, con el denominador redondeado a tres decimales, da 9.672; con una cifra más sale 9.671, sin errata.
-En rectangular, con el conjugado del denominador, sale 7.337 más j 6.301, el mismo número.
+El libro, con el denominador redondeado a tres decimales, da 9.672; con una cifra más resulta 9.671, sin errata.
+En rectangular, con el conjugado del denominador, resulta 7.337 más j 6.301, el mismo número.
 En b todo está en rectangular: el conjugado de 3 menos j 4, por j, da menos 4 más j 3, y el denominador, menos 27 más j 14; se racionaliza con su conjugado.
-La lección: en a la mitad del trabajo fue convertir; en b, convertir habría costado más que la cuenta.
+La conclusión: en a la mitad del trabajo fue convertir; en b, convertir habría requerido más operaciones que el cálculo directo.
 :::
 
 ## Ejemplo resuelto 3: dónde está la barra 2
@@ -348,7 +348,7 @@ Antes de calcular, ubicamos la barra del ejemplo en la red de tres barras del ca
 La barra 1 tiene el generador, detrás de su reactancia de j 25 ohms, y la barra 3 se conecta a una red externa fuerte, detrás de j 8 ohms.
 La barra 2, abajo al centro, no tiene generación: le llegan la línea de 80 kilómetros desde la barra 1 y la de 50 kilómetros desde la barra 3.
 De ella cuelgan la carga de 200 más j 60 ohms y el banco de capacitores de j 1 milisiemens.
-La tensión de esta barra sale de resolver la red completa en el capítulo 10; en el ejemplo la tomamos como dato y miramos sólo lo que pasa en la barra, que es lo que muestra el esquema de la diapositiva siguiente.
+La tensión de esta barra se obtiene al resolver la red completa en el capítulo 10; en el ejemplo se toma como dato y se analiza sólo la barra, que es lo que muestra el esquema de la diapositiva siguiente.
 :::
 
 ## Ejemplo resuelto 3 (original): la potencia de una barra
@@ -363,7 +363,7 @@ La tensión de esta barra sale de resolver la red completa en el capítulo 10; e
 - Datos supuestos (capítulo 10), de pico por fase: $\mathbf{V}_2 = 106.274\angle{-2.844^\circ}$ kV.
 - $\mathbf{Z}_C = 208.806\angle 16.699^\circ\,\Omega$.
 - $\mathbf{I}_C = \mathbf{V}_2/\mathbf{Z}_C = 508.96\angle{-19.543^\circ}$ A.
-- ¿Dónde va el conjugado en $\mathbf{S}$?
+- La posición del conjugado en $\mathbf{S}$.
 :::
 
 ::::
@@ -377,8 +377,8 @@ Ejemplo propio, sobre la red de tres barras del capítulo 10, con sus datos supu
 La barra 2 quedó en 106.274 kilovolts con menos 2.844 grados: el valor del capítulo 10 con la cifra más que da ngspice, para que los resultados se reproduzcan.
 De ella cuelgan la carga de 200 más j 60 ohms y el banco de capacitores de j 1 milisiemens.
 El esquema muestra sólo la barra 2: el resto de la red llega por los bornes de la izquierda, y las corrientes de la carga y del banco bajan por sus ramas.
-Se pide la potencia compleja de la carga, qué pasa si el conjugado se pone en la tensión o se omite, y la potencia del banco y de la barra.
-La corriente de la carga es un cociente, cómodo en polar: la impedancia es 208.806 con 16.699 grados, y la corriente sale de 508.96 amperios con menos 19.543 grados.
+Se pide la potencia compleja de la carga, qué resulta si el conjugado se aplica a la tensión o se omite, y la potencia del banco y de la barra.
+La corriente de la carga es un cociente, que conviene calcular en polar: la impedancia es 208.806 con 16.699 grados, y la corriente resulta de 508.96 amperios con menos 19.543 grados.
 Como los fasores son de pico, la potencia compleja lleva un factor un medio; con fasores eficaces sería V por I conjugada, sin él.
 :::
 
@@ -403,9 +403,9 @@ Aplica la ecuación (B.11); potencia compleja, capítulo 11.
 ::: {.notes}
 Con los datos supuestos y el conjugado en la corriente, el ángulo de S es el de la tensión menos el de la corriente, 16.699 grados, el mismo de la impedancia: Q positiva, carga inductiva.
 En las tres fases son 77.71 más j 23.31 megavoltamperes.
-Con el conjugado en la tensión sale la misma P y la Q con el signo cambiado, que describiría una carga capacitiva.
+Con el conjugado en la tensión resulta la misma P y la Q con el signo cambiado, que describiría una carga capacitiva.
 Algunos textos de potencia escriben P menos j Q igual a V conjugada por I, que es la conjugada de lo mismo y da la misma Q; el error es mezclar las dos escrituras.
-Sin conjugado el resultado no significa nada: su ángulo suma los dos ángulos y cambia si se cambia la referencia.
+Sin conjugado el resultado no tiene significado físico: su ángulo suma los dos ángulos y cambia si se cambia la referencia.
 Para un elemento de admitancia Y, la potencia es un medio del módulo de V al cuadrado por Y conjugada, sin pasar por la corriente: el banco, con signo negativo, entrega reactiva.
 La barra toma 25.904 más j 2.124 por fase; el banco compensa el 73 % de la reactiva de la carga.
 En un flujo de potencia, la conjugada de cada fila de Y bus aparece en la ecuación de cada barra.
@@ -415,7 +415,7 @@ En un flujo de potencia, la conjugada de cada fila de Y bus aparece en la ecuaci
 
 ::: {.notes}
 La fórmula que une las tres formas y es la base de los fasores.
-Vemos su deducción por series, sus consecuencias, las identidades del final del apéndice y dos usos: el fasor como parte real de una exponencial y el operador a de los sistemas trifásicos.
+Se presentan su deducción por series, sus consecuencias, las identidades del final del apéndice y dos usos: el fasor como parte real de una exponencial y el operador a de los sistemas trifásicos.
 :::
 
 ## La fórmula de Euler
@@ -443,9 +443,9 @@ El libro escribe la serie de potencias de la exponencial con exponente j theta.
 Las potencias de j siguen el ciclo 1, j, menos 1, menos j, y al separar los términos aparecen exactamente la serie del coseno, en la parte real, y la del seno, en la imaginaria; theta va en radianes, como en toda serie.
 Un control: con theta igual a pi sobre 3, diez términos coinciden con 0.5 más j 0.866 en seis cifras.
 Euler justifica la forma exponencial y la regla del producto, porque los exponentes se suman.
-Cambiando theta por menos theta sale el conjugado; sumando y restando las dos fórmulas se despejan el coseno y el seno.
+Cambiando theta por menos theta se obtiene el conjugado; sumando y restando las dos fórmulas se despejan el coseno y el seno.
 Un coseno es la suma de dos flechas conjugadas que giran en sentidos opuestos.
-Errata del libro: p. A-15, dice que (B.27) sale de restar la ecuación (B.24) de la (B.23); debe decir la ecuación (B.25), porque es la que contiene e⁻ʲᶿ.
+Errata del libro: p. A-15, dice que (B.27) se obtiene al restar la ecuación (B.24) de la (B.23); debe decir la ecuación (B.25), porque es la que contiene e⁻ʲᶿ.
 :::
 
 ## De Euler a los fasores, potencias y raíces
@@ -472,7 +472,7 @@ Sección B.3, identidades útiles y ejemplo B.5, p. A-15; fasores, sección 9.3.
 ::: {.notes}
 Una senoide es la parte real de una exponencial compleja.
 El fasor guarda la amplitud y la fase; el factor e a la j omega t, común a todo el circuito, se sobreentiende.
-Derivar respecto del tiempo multiplica por j omega, y de ahí salen las impedancias del inductor y del capacitor.
+Derivar respecto del tiempo multiplica por j omega, y de ahí se obtienen las impedancias del inductor y del capacitor.
 La barra B del capítulo 9, 105.2 kilovolts con menos 12 grados, tiene derivada de fasor 33.05 megavolts por segundo con 78 grados.
 La potencia de un complejo eleva la magnitud y multiplica el ángulo, la fórmula de De Moivre; el ejemplo B.5 obtiene así la cuarta potencia de 6 más j 8.
 Hay n raíces enésimas repartidas en un círculo; con el ángulo en grados se suma 360 k sobre n.
@@ -555,7 +555,7 @@ Aplica las identidades de la p. A-15; componentes simétricas, capítulo 12.
 Seguimos con los datos supuestos: la fase b baja un 3 % de magnitud y conserva su ángulo.
 Las fórmulas de Fortescue del capítulo 12 se simplifican con a al cubo igual a 1 y uno más a más a al cuadrado igual a 0.
 Por ejemplo, en la secuencia positiva, a por la fase b da 0.97 veces la fase a, y a al cuadrado por la fase c da la fase a; la suma es 2.97 veces la fase a, y un tercio de eso es 0.99.
-Las secuencias cero y negativa salen iguales en magnitud, 0.762 kilovolts, con ángulos de más y menos 60 grados.
+Las secuencias cero y negativa resultan iguales en magnitud, 0.762 kilovolts, con ángulos de más y menos 60 grados.
 El desbalance, negativa sobre positiva, es del 1 %.
 Con cmath, la suma de las tres componentes devuelve la tensión de la fase a.
 El operador convierte cada giro de 120 grados en un producto exacto; por eso la matriz de componentes simétricas es tan simple, y las redes de secuencia de un cortocircuito usan esta misma aritmética.
@@ -564,15 +564,15 @@ El operador convierte cada giro de 120 grados en un producto exacto; por eso la 
 # Complemento: redondeo y caídas de tensión
 
 ::: {.notes}
-El libro dice qué forma conviene para cada operación, pero no qué pasa con el redondeo.
-Vemos que el producto lo tolera y la resta de fasores casi iguales lo amplifica, con la caída entre dos barras de la red del capítulo 10.
+El libro dice qué forma conviene para cada operación, pero no trata el efecto del redondeo.
+El producto lo tolera y la resta de fasores casi iguales lo amplifica; se muestra con la caída entre dos barras de la red del capítulo 10.
 :::
 
 ## Ejemplo resuelto 5 (original): la caída entre dos barras
 
 ![](img/apB/esquema-linea-2-3.png){fig-alt="Esquema propio: la línea 2-3 de la red de tres barras del capítulo 10, de 50 km, con 6 Ω y j20 Ω en serie entre los nodos 2 y 3, e y23 = 13.7615 − j45.8716 mS. La corriente I23 va del nodo 2 al nodo 3, y la caída V2 − V3 sobre la línea tiene el + del lado del nodo 2. Debajo de cada nodo, un borne de tierra y la tensión de la barra con el + arriba: V2 = 106.27∠−2.84° kV y V3 = 107.94∠−0.56° kV." style="max-height: 50vh"}
 
-- Datos supuestos: con $\mathbf{V}_2$ y $\mathbf{V}_3$ redondeados, ¿cuánto se equivocan la caída y $\mathbf{I}_{23} = \mathbf{y}_{23}(\mathbf{V}_2 - \mathbf{V}_3)$?
+- Datos supuestos: con $\mathbf{V}_2$ y $\mathbf{V}_3$ redondeados, error de la caída y de $\mathbf{I}_{23} = \mathbf{y}_{23}(\mathbf{V}_2 - \mathbf{V}_3)$.
 
 ::: {.ref}
 Complemento; línea 2-3 de la red de la sección 10.2 (capítulo 10).
@@ -591,7 +591,7 @@ Se pide esa caída y esa corriente calculadas con valores redondeados, en polar 
 ![](img/apB/grafica-redondeo-caida.png){fig-alt="Gráfica propia en dos paneles. A la izquierda, los fasores V2 = 106.27∠−2.84° kV y V3 = 107.94∠−0.56° kV desde el origen, casi superpuestos, y entre sus puntas la flecha corta de la caída V2 − V3, de 4.587 kV. A la derecha, barras horizontales con el error relativo del resultado: resta en polar con ángulos a 0.01°, 0.23 %; resta en polar con ángulos a 0.1°, 3.81 %; resta en rectangular con 0.1 kV, 0.47 %; producto V I* en polar con ángulos a 0.1°, 0.03 %." style="max-height: 50vh"}
 
 - Datos supuestos (capítulo 10): $\mathbf{V}_2 = 106.27\angle{-2.84^\circ}$ y $\mathbf{V}_3 = 107.94\angle{-0.56^\circ}$ kV.
-- Producto: errores relativos que se suman; resta: absolutos, divididos por una caída chica.
+- Producto: errores relativos que se suman; resta: absolutos, divididos por una caída pequeña.
 
 ::: {.ref}
 Complemento; aplica las ecuaciones (B.6), (B.13) y (B.14) a la red de la sección 10.2.
@@ -599,10 +599,10 @@ Complemento; aplica las ecuaciones (B.6), (B.13) y (B.14) a la red de la secció
 
 ::: {.notes}
 A la izquierda, los dos fasores casi superpuestos, y entre sus puntas la caída, una flecha corta.
-En un producto en polar, los errores relativos de las magnitudes se suman, y los de los ángulos también: con datos de cuatro cifras, el resultado sale con unas pocas partes en mil.
-En una resta se suman los errores absolutos, y el relativo es ese error dividido por la diferencia, que aquí es chica.
-La forma polar agrega un problema: redondear el ángulo a la décima de grado mueve la punta de un fasor de 106 kilovolts hasta 0.093 kilovolts, en dirección perpendicular, que es justamente la dirección de la caída.
-La barra verde de la gráfica es el contraste: la potencia de la carga, calculada con los mismos datos redondeados, sale con un 0.03 % de error.
+En un producto en polar, los errores relativos de las magnitudes se suman, y los de los ángulos también: con datos de cuatro cifras, el resultado tiene un error de unas pocas partes en mil.
+En una resta se suman los errores absolutos, y el relativo es ese error dividido por la diferencia, que aquí es pequeña.
+La forma polar agrega un problema: redondear el ángulo a la décima de grado mueve la punta de un fasor de 106 kilovolts hasta 0.093 kilovolts, en dirección perpendicular, que es la dirección de la caída.
+La barra verde de la gráfica es el contraste: la potencia de la carga, calculada con los mismos datos redondeados, tiene un 0.03 % de error.
 :::
 
 ## Ejemplo resuelto 5: el error según la forma
@@ -627,10 +627,10 @@ Complemento; $\mathbf{y}_{23} = 13.7615 - j45.8716$ mS, corriente de la línea 2
 ::: {.notes}
 Cada fila parte de las dos tensiones de los datos supuestos, redondeadas de otra manera; la corriente es la admitancia de la línea, 13.7615 menos j 45.8716 milisiemens, por la caída.
 El error es el del complejo: el módulo de la diferencia con la caída exacta, sobre el módulo de la caída exacta.
-Con cuatro cifras, la polar pierde casi el 4 % de la caída y de la corriente de la línea; la rectangular, con la misma cantidad de cifras, menos del 0.5 %.
-Separando las fuentes del caso polar con una décima: sólo los ángulos redondeados dan 3.5 %, sólo las magnitudes, 1.5 %; el culpable es el ángulo.
+Con cuatro cifras, la polar da la caída y la corriente de la línea con un error de casi el 4 %; la rectangular, con la misma cantidad de cifras, menos del 0.5 %.
+Separando las fuentes del caso polar con una décima: sólo los ángulos redondeados dan 3.5 %, sólo las magnitudes, 1.5 %; la causa es el ángulo.
 El factor de amplificación es la tensión de la barra sobre la caída, 23.2: un redondeo del orden de 0.1 % en la tensión aparece multiplicado unas 20 veces.
-Los programas no tienen el problema, porque guardan cada tensión en rectangular con unas 16 cifras; aparece al trabajar a mano o con valores copiados de un informe.
+En los programas el problema no aparece, porque guardan cada tensión en rectangular con unas 16 cifras; aparece al trabajar a mano o con valores copiados de un informe.
 :::
 
 # Resumen
@@ -653,7 +653,7 @@ Apéndice B, pp. A-9–A-15, y complemento.
 
 ::: {.notes}
 Las tres formas son el mismo número; la polar es la natural para fasores, y la rectangular, para las leyes de Kirchhoff.
-El ángulo del arco tangente hay que ubicarlo en su cuadrante, y atan2 lo hace solo.
+El ángulo del arco tangente se debe ubicar en su cuadrante, y atan2 lo hace directamente.
 La fórmula de Euler une las tres formas y es la razón por la que funcionan los fasores: derivar es multiplicar por j omega.
 El conjugado aparece dos veces en una red: en la potencia compleja, donde hace que la potencia no dependa de la referencia de ángulos y que una carga inductiva tenga Q positiva, y en la admitancia de cada línea, que da los elementos complejos de la matriz de barras.
 El operador a convierte los giros de 120 grados en productos.
@@ -680,7 +680,7 @@ Problemas de práctica B.1 a B.5; el apéndice no tiene problemas al final. Cap�
 
 ::: {.notes}
 El apéndice no tiene problemas al final; sus ejercicios son los cinco de práctica, con la respuesta impresa.
-Conviene resolverlos a mano en la forma más cómoda y comprobarlos con cmath o NumPy, cuidando el cuadrante.
+Conviene resolverlos a mano en la forma más conveniente y comprobarlos con cmath o NumPy, con atención al cuadrante.
 En el capítulo 9, el 9.7 pide demostrar la fórmula de Euler por otro camino, y el 9.92, la impedancia característica de una línea, que necesita raíces de complejos.
 Errata del libro: problema de práctica B.3, p. A-13, dice que el inciso b) es D2/C*; debe decir D²/C*, porque la respuesta impresa, −5.19 + j6.776, es la del cuadrado.
 Errata del libro: problema de práctica B.3, p. A-13, da para el inciso c) la respuesta 6.054 + j11.53; debe decir 6.045 + j11.53, porque 2CD/(C + D) = (538 + j1026)/89.

@@ -7,10 +7,10 @@ Con la excitación descompuesta así, cada término se resuelve con fasores a su
 El libro presenta la **serie trigonométrica** y su forma de amplitud y fase, el uso de la **simetría** para ahorrar cálculos, la respuesta de un circuito a una excitación periódica, la **potencia promedio** y el **valor rms** de una señal con muchas armónicas, la **serie exponencial**, el análisis de Fourier con **PSpice** y dos aplicaciones: los analizadores de espectro y los filtros.
 
 Para el curso de optimización de topología de redes, este capítulo es la teoría de las **armónicas**.
-Un convertidor electrónico (un rectificador, un variador de velocidad, un inversor fotovoltaico) toma de la red una corriente periódica pero no senoidal; su serie de Fourier es su **espectro armónico**, y de ella salen la **distorsión armónica total** (THD), el valor eficaz que calienta los conductores y el factor de potencia.
+Un convertidor electrónico (un rectificador, un variador de velocidad, un inversor fotovoltaico) toma de la red una corriente periódica pero no senoidal; su serie de Fourier es su **espectro armónico**, y de ella se obtienen la **distorsión armónica total** (THD), el valor eficaz que calienta los conductores y el factor de potencia.
 Un **flujo de potencia armónico** es la sección 17.4 aplicada a una red: un circuito fasorial por cada orden armónico, con la carga no lineal como fuente de corriente, y la potencia total como suma de las potencias de cada armónica (sección 17.5).
 Los apuntes anteriores ya usaron estas ideas sin demostrarlas: el [capítulo 10](cap10-analisis-senoidal-en-estado-estable.md) resolvió la quinta armónica en la red de tres barras, el [capítulo 11](cap11-analisis-de-potencia-de-ca.md) calculó el valor eficaz y la THD de una corriente con armónicos, el [capítulo 12](cap12-circuitos-trifasicos.md) trató el neutro de un sistema de cuatro hilos y el [capítulo 14](cap14-respuestas-en-frecuencia.md) diseñó un filtro sintonizado de quinta armónica.
-Aquí se ve de dónde salen esas armónicas y por qué tienen los órdenes que tienen.
+Aquí se muestra el origen de esas armónicas y la razón de sus órdenes.
 
 !!! note "Convenciones de estos apuntes"
     El libro usa $n$ para el orden armónico y escribe las amplitudes como valores de pico ($A_n$, $V_n$, $I_n$), con la potencia $\tfrac12 V_nI_n\cos(\theta_n - \phi_n)$; así se mantiene en los ejemplos del libro.
@@ -33,7 +33,7 @@ Al terminar el capítulo se puede:
 
 ## 17.1 Introducción
 
-La idea del capítulo cabe en un diagrama: la excitación periódica se descompone en senoides, cada senoide se resuelve con fasores y las respuestas se recomponen en el tiempo.
+El método del capítulo se resume en un diagrama: la excitación periódica se descompone en senoides, cada senoide se resuelve con fasores y las respuestas se recomponen en el tiempo.
 
 ```mermaid
 flowchart LR
@@ -73,13 +73,13 @@ Los términos de frecuencia $n\omega_0$ son la **armónica** $n$-ésima (impar o
 Las constantes $a_0$, $a_n$ y $b_n$ son los **coeficientes de Fourier**, y calcularlos se llama **análisis de Fourier**.
 El término $a_0$ es la componente de cd: como cada senoide promedia cero en un período, $a_0$ es el **valor promedio** de $f(t)$.
 
-Para que la serie converja alcanza con las **condiciones de Dirichlet**: $f(t)$ tiene un solo valor en cada punto, un número finito de discontinuidades finitas y de máximos y mínimos en cada período, y $\int_{t_0}^{t_0+T}|f(t)|\,dt$ es finita.
+Para que la serie converja bastan las **condiciones de Dirichlet**: $f(t)$ tiene un solo valor en cada punto, un número finito de discontinuidades finitas y de máximos y mínimos en cada período, y $\int_{t_0}^{t_0+T}|f(t)|\,dt$ es finita.
 Son condiciones suficientes, no necesarias, y las cumple cualquier tensión o corriente que se pueda medir.
 
 ### Cómo se aísla cada coeficiente
 
-La clave son las integrales de la (17.4) del libro: en un período, el seno y el coseno de cualquier armónica promedian cero, y el producto de dos senoides de **distinto** orden también.
-Sólo el cuadrado de una senoide deja algo: $\int_0^T \cos^2 n\omega_0t\,dt = \int_0^T \text{sen}^2\,n\omega_0t\,dt = T/2$.
+El fundamento son las integrales de la (17.4) del libro: en un período, el seno y el coseno de cualquier armónica promedian cero, y el producto de dos senoides de **distinto** orden también.
+Sólo el cuadrado de una senoide tiene integral no nula: $\int_0^T \cos^2 n\omega_0t\,dt = \int_0^T \text{sen}^2\,n\omega_0t\,dt = T/2$.
 Se dice que las funciones $\cos n\omega_0t$ y $\text{sen}\,n\omega_0t$ son **ortogonales** en un período.
 
 Por eso, para obtener un coeficiente se multiplica (17.3) por la senoide que lo acompaña y se integra en un período: todos los demás términos se anulan.
@@ -139,7 +139,7 @@ El gráfico de $A_n$ en función de $n\omega_0$ es el **espectro de amplitud**, 
 
 !!! tip "El cuadrante de la fase"
     $\tan^{-1}(b_n/a_n)$ no distingue $a_n - jb_n$ de $-a_n + jb_n$.
-    Con $a_n < 0$ hay que sumar 180°, como en el ejemplo 17.2 del libro; con una calculadora o con Python, `numpy.angle(a - 1j*b)` (o `atan2(-b, a)`) da el ángulo correcto sin pensar.
+    Con $a_n < 0$ hay que sumar 180°, como en el ejemplo 17.2 del libro; con una calculadora o con Python, `numpy.angle(a - 1j*b)` (o `atan2(-b, a)`) da el ángulo en el cuadrante correcto.
 
 ### Integrales y valores que se usan siempre
 
@@ -204,7 +204,7 @@ En esta onda el salto vale lo mismo que el pico, 1; en una onda de $\pm A$ el sa
 
 !!! note "Gibbs en las mediciones"
     Un instrumento que reconstruye una forma de onda con un número finito de armónicas (o un filtro que las corta) muestra este sobrepaso aunque la señal real no lo tenga.
-    Al revés, una corriente con saltos bruscos, como la de un rectificador, tiene armónicas de orden muy alto, y truncar su espectro en la armónica 25 o 50 subestima un poco su THD (el ejemplo del rectificador, en la sección 17.5, lo cuantifica).
+    A la inversa, una corriente con saltos bruscos, como la de un rectificador, tiene armónicas de orden muy alto, y truncar su espectro en la armónica 25 o 50 subestima levemente su THD (el ejemplo del rectificador, en la sección 17.5, lo cuantifica).
 
 ### Ejemplos del libro, resueltos en una línea
 
@@ -241,7 +241,7 @@ La rampa $f = t$ en $0 < t < 1$ y 0 en $1 < t < 2$ tiene $a_0 = 1/4$, $a_n = [(-
 
 ## 17.3 Consideraciones de simetría
 
-Antes de integrar conviene mirar la forma de onda: ciertas simetrías anulan coeficientes enteros, y lo que queda se calcula integrando sólo medio período.
+Antes de integrar conviene examinar la forma de onda: ciertas simetrías anulan coeficientes enteros, y lo que queda se calcula integrando sólo medio período.
 El libro estudia tres.
 
 ### Simetría par
@@ -297,7 +297,7 @@ Es una **serie de senos de Fourier**, sin cd.
 
 ### Partes par e impar
 
-Cualquier función se puede partir en una parte par y una impar:
+Cualquier función se puede descomponer en una parte par y una impar:
 
 $$
 f(t) = \underbrace{\tfrac12\left[f(t) + f(-t)\right]}_{f_e(t)} + \underbrace{\tfrac12\left[f(t) - f(-t)\right]}_{f_o(t)}
@@ -336,7 +336,7 @@ La demostración (17.34)–(17.39) usa el cambio $x = t + T/2$ y la identidad $\
 
 Esta simetría es la más importante en las redes de potencia.
 Un equipo que trata igual los dos semiciclos de la tensión (un puente rectificador trifásico, un transformador en régimen, una lámpara de descarga) toma una corriente con simetría de media onda, y por eso las armónicas de una red en estado normal son casi todas **impares**.
-La aparición de armónicas **pares** delata una asimetría: una componente de cd, un transformador que se está energizando (ejemplo de la sección 17.6), un rectificador de media onda o un convertidor con un disparo defectuoso.
+La aparición de armónicas **pares** indica una asimetría: una componente de cd, un transformador que se está energizando (ejemplo de la sección 17.6), un rectificador de media onda o un convertidor con un disparo defectuoso.
 
 ### Resumen de las simetrías
 
@@ -349,7 +349,7 @@ La tabla 17.2 del libro lo resume así:
 | Media onda | 0 | 0 si $n$ es par | 0 si $n$ es par | $\tfrac4T\int_0^{T/2}$, $n$ impar |
 
 Las simetrías se combinan.
-Una función par **y** de media onda (o impar y de media onda) tiene simetría de **cuarto de onda**, y entonces alcanza con integrar un cuarto de período: para la par, $a_n = \tfrac8T\int_0^{T/4}f(t)\cos n\omega_0t\,dt$ con $n$ impar.
+Una función par **y** de media onda (o impar y de media onda) tiene simetría de **cuarto de onda**, y entonces basta integrar un cuarto de período: para la par, $a_n = \tfrac8T\int_0^{T/4}f(t)\cos n\omega_0t\,dt$ con $n$ impar.
 El libro no la nombra, pero es la que se usa en el ejemplo del rectificador.
 
 ### Las series de las formas de onda más comunes
@@ -479,7 +479,7 @@ Con $I_d = 100$ A, la fundamental tiene $\tfrac{2\sqrt3}{\pi}100 = 110.27$ A de 
 
 *c) Por qué no hay armónicas triples.*
 La forma cerrada lo dice: $\text{sen}(n\pi/3) = 0$ para $n$ múltiplo de 3.
-La razón física es mejor: el puente no tiene conexión al neutro, así que en todo instante $i_a + i_b + i_c = 0$.
+La razón física es la siguiente: el puente no tiene conexión al neutro, así que en todo instante $i_a + i_b + i_c = 0$.
 Como se verá en la sección 17.4, las armónicas de orden múltiplo de 3 de las tres fases están en fase entre sí y no pueden sumar cero; por lo tanto no pueden existir en un equipo de tres hilos con las tres fases iguales.
 Las pares faltan por la simetría de media onda.
 
@@ -530,7 +530,7 @@ donde $\psi_n$ es el ángulo del fasor $\mathbf{I}_n = \mathbf{V}_n/\mathbf{Z}(n
 !!! warning "Errata del libro"
     P. 774, dice que el procedimiento «suele implicar tres pasos»; debe decir **cuatro**, porque el recuadro que sigue enumera cuatro pasos (expresar la excitación como serie, transformar el circuito, resolver cada componente y sumar).
 
-Dos cuidados:
+Dos precauciones:
 
 - Los fasores de frecuencias distintas **no se suman**: cada uno es una senoide de otra frecuencia, y la suma se hace en el tiempo, como en (17.41). Sumar $\mathbf{I}_1 + \mathbf{I}_3$ como números complejos no tiene sentido.
 - La impedancia cambia con la armónica: un inductor vale $jn\omega_0L$ y un capacitor $1/(jn\omega_0C)$. En una red de potencia esto es lo que hace que una armónica se amplifique o se atenúe, como mostraron los barridos de frecuencia de los capítulos [10](cap10-analisis-senoidal-en-estado-estable.md) y [14](cap14-respuestas-en-frecuencia.md).
@@ -548,7 +548,7 @@ $$
 \mathbf{V}_o = \frac{j\omega_nL}{R + j\omega_nL}\,\mathbf{V}_s = \frac{j2n\pi}{5 + j2n\pi}\,\mathbf{V}_s
 $$
 
-Es un pasaaltas con frecuencia de corte $\omega_c = R/L = 2.5$ rad/s, un poco por debajo de la fundamental, $\omega_0 = \pi$ rad/s.
+Es un pasaaltas con frecuencia de corte $\omega_c = R/L = 2.5$ rad/s, por debajo de la fundamental, $\omega_0 = \pi$ rad/s.
 
 *Cd.*
 Con $\omega = 0$ el inductor es un cortocircuito y $V_o = 0$: la cd de 0.5 V de la entrada no pasa.
@@ -571,13 +571,13 @@ $$
 El filtro deja la fundamental en el 78.2 % de su valor de entrada y la tercera en el 96.7 %: por eso los espectros de entrada y salida (figuras 17.4a y 17.21 del libro) se parecen tanto, salvo la cd, que desaparece.
 
 *Verificación en el tiempo.*
-La serie se puede controlar sin Fourier.
+La serie se puede verificar sin Fourier.
 En estado estable, la tensión del inductor salta lo mismo que la fuente en cada flanco (la corriente del inductor no salta) y decae con $\tau = L/R = 0.4$ s entre flancos; la condición de periodicidad da un salto de $+A$ a $-A$ con $A = 1/(1 + e^{-2.5}) = 0.9241$ V, y $v_o = 0.9241\,e^{-2.5t}$ en $0 < t < 1$ s.
 En $t = 0.5$ s esa expresión vale 0.26477 V, y la serie sumada con sus primeros 100 000 términos (hasta la armónica 199 999), también 0.26477 V.
 
 *Verificación con ngspice.*
 Con la fuente `pulse(0 1 0 1u 1u 1 2)`, un `.tran` de 40 s (20 períodos, cien constantes de tiempo) y `.four 0.5 v(2)`, ngspice da 0.49808, 0.20509, 0.12573 y 0.09035 V en las armónicas 1, 3, 5 y 7, y una cd de $-5 \times 10^{-7}$ V.
-Las fases salen referidas al seno (sección 17.7): 38.50°, 14.83°, 9.00° y 6.42°, que con el coseno como referencia son $-51.50^\circ$, $-75.17^\circ$, $-81.00^\circ$ y $-83.58^\circ$; frente a los valores exactos de la fórmula (38.512°, 14.856°, 9.043° y 6.486° en seno), el atraso crece de 0.009° en la fundamental a 0.063° en la séptima, es decir $180^\circ \cdot n/20\,000$, no cambia al achicar el paso de tiempo a 0.05 ms y se reduce a la mitad (0.0045° por orden) al duplicar `fourgridsize` a 40 000: es el atraso que introduce la grilla con que `.four` interpola la onda (sección 17.7).
+Las fases resultan referidas al seno (sección 17.7): 38.50°, 14.83°, 9.00° y 6.42°, que con el coseno como referencia son $-51.50^\circ$, $-75.17^\circ$, $-81.00^\circ$ y $-83.58^\circ$; frente a los valores exactos de la fórmula (38.512°, 14.856°, 9.043° y 6.486° en seno), el atraso crece de 0.009° en la fundamental a 0.063° en la séptima, es decir $180^\circ \cdot n/20\,000$, no cambia al reducir el paso de tiempo a 0.05 ms y se reduce a la mitad (0.0045° por orden) al duplicar `fourgridsize` a 40 000: es el atraso que introduce la grilla con que `.four` interpola la onda (sección 17.7).
 
 ??? example "Código del ejemplo 17.6"
 
@@ -603,7 +603,7 @@ Las fases salen referidas al seno (sección 17.7): 38.50°, 14.83°, 9.00° y 6.
 
 ### Ejemplos del libro, resueltos en una línea
 
-- Problema de práctica 17.6: el diente de sierra del problema 17.2 en un *RC* pasabajas (2 Ω en serie y 1 F a la salida) se multiplica, armónica por armónica, por $1/(1 + j4n\pi)$: $v_o = \tfrac12 - \tfrac1\pi\sum \dfrac{\text{sen}(2\pi nt - \tan^{-1}4n\pi)}{n\sqrt{1 + 16n^2\pi^2}}$ V; la cd pasa entera y la fundamental queda en el 7.9 %.
+- Problema de práctica 17.6: el diente de sierra del problema 17.2 en un *RC* pasabajas (2 Ω en serie y 1 F a la salida) se multiplica, armónica por armónica, por $1/(1 + j4n\pi)$: $v_o = \tfrac12 - \tfrac1\pi\sum \dfrac{\text{sen}(2\pi nt - \tan^{-1}4n\pi)}{n\sqrt{1 + 16n^2\pi^2}}$ V; la cd pasa sin atenuación y la fundamental queda en el 7.9 %.
 
 **Ejemplo 17.7 del libro (p. 776).**
 La fuente $v = 1 + \sum \tfrac{2(-1)^n}{1 + n^2}(\cos nt - n\,\text{sen}\,nt)$ alimenta 4 Ω en serie con el paralelo de 2 H y 4 Ω (los dos resistores de 2 Ω en serie), y la corriente del inductor es $\mathbf{I}_o = \mathbf{V}/(4 + j4n)$.
@@ -645,8 +645,8 @@ Las fases $b$ y $c$ toman la misma corriente atrasada y adelantada un tercio de 
 
 - a) Calcular el desfase de cada armónica entre las fases y clasificarlas por secuencia.
 - b) Calcular la corriente del neutro.
-- c) ¿Qué contenido de tercera armónica haría que el neutro lleve más corriente que cada fase?
-- d) ¿Qué llega al lado de alta de un transformador triángulo-estrella que alimenta estas cargas?
+- c) Determinar qué contenido de tercera armónica haría que el neutro lleve más corriente que cada fase.
+- d) Determinar qué llega al lado de alta de un transformador triángulo-estrella que alimenta estas cargas.
 
 *a) El desfase de cada armónica.*
 Atrasar una señal $T/3$ atrasa su fundamental 120°, pero atrasa la armónica $n$ en $n \cdot 120^\circ$, porque en ese tiempo la armónica recorre $n$ tercios de su propio ciclo:
@@ -657,8 +657,8 @@ Atrasar una señal $T/3$ atrasa su fundamental 120°, pero atrasa la armónica $
 | 5, 11, 17, … ($6k - 1$) | $600^\circ$, $1320^\circ$, … | $240^\circ = -120^\circ$ | negativa ($acb$) |
 | 3, 9, 15, … ($3k$) | $360^\circ$, $1080^\circ$, … | $0^\circ$ | cero: las tres en fase |
 
-Es la clasificación de las componentes simétricas del [capítulo 12](cap12-circuitos-trifasicos.md), que aquí sale de la serie de Fourier sin ningún desbalance: en una carga equilibrada, cada armónica es un sistema trifásico balanceado de una secuencia fija.
-La quinta, de secuencia negativa, produce en un motor un campo que gira al revés y frena; las triples, de secuencia cero, no producen campo giratorio pero sí calientan.
+Es la clasificación de las componentes simétricas del [capítulo 12](cap12-circuitos-trifasicos.md), que aquí se obtiene de la serie de Fourier sin ningún desbalance: en una carga equilibrada, cada armónica es un sistema trifásico balanceado de una secuencia fija.
+La quinta, de secuencia negativa, produce en un motor un campo que gira en sentido contrario y frena; las triples, de secuencia cero, no producen campo giratorio pero sí calientan.
 
 *b) El neutro.*
 En el neutro, $i_n = i_a + i_b + i_c$.
@@ -678,7 +678,7 @@ Lo que dice el capítulo 12 vale para la fundamental (y para cualquier armónica
 *c) El umbral.*
 Con la fundamental y las armónicas 5 y 7 dadas, el neutro supera a la fase cuando $9I_3^2 > 100^2 + I_3^2 + 20^2 + 10^2$, es decir $I_3 > \sqrt{10\,500/8} = 36.2$ A, un 36 % de la fundamental.
 Con $I_3 = 60$ A, por ejemplo, cada fase lleva 118.74 A y el neutro, 180 A.
-Las cargas monofásicas con rectificador y capacitor (fuentes de computadoras, iluminación electrónica) pueden superar ese porcentaje, y por eso en instalaciones con muchas de ellas el neutro no se dimensiona más chico que las fases (a veces, más grande).
+Las cargas monofásicas con rectificador y capacitor (fuentes de computadoras, iluminación electrónica) pueden superar ese porcentaje, y por eso en instalaciones con muchas de ellas el neutro no se dimensiona con menor sección que las fases (a veces, con mayor).
 
 *d) Del otro lado del transformador.*
 La diferencia de dos corrientes de fase, $i_a - i_b$, no tiene tercera armónica, porque las dos terceras son iguales: la suma numérica da 173.21 A de fundamental ($\sqrt3 \cdot 100$), 0 de tercera, 34.64 A de quinta y 17.32 A de séptima.
@@ -689,7 +689,7 @@ Con 65 536 muestras por período (NumPy), la corriente de cada fase tiene 106.77
 
 *Interpretación.*
 Por esto los estudios de armónicas no se hacen sólo con la red de secuencia positiva: las armónicas triples ven la red de secuencia cero (el neutro, las conexiones a tierra de los transformadores), que es otra red, con otras impedancias y otras resonancias.
-Y por esto también un rectificador trifásico sin neutro, como el de la sección 17.3, no puede inyectar terceras armónicas.
+Por esto también un rectificador trifásico sin neutro, como el de la sección 17.3, no puede inyectar terceras armónicas.
 
 *Libro: sección 17.4, ecuaciones (17.40) y (17.41), figuras 17.18–17.24, ejemplos 17.6 y 17.7, pp. 774–778.*
 
@@ -734,9 +734,9 @@ $$
 En valores eficaces, $F_\text{rms}^2 = F_0^2 + F_1^2 + F_2^2 + \cdots$: **los cuadrados de los valores eficaces se suman**, los valores eficaces no.
 Sobre un resistor, $P = RF_\text{rms}^2$ si $f$ es la corriente y $P = F_\text{rms}^2/R$ si es la tensión (17.51, 17.52); con $R = 1$ Ω, la (17.49) es el **teorema de Parseval** (17.53): lo que disipa la señal completa es lo que disiparían su cd y cada una de sus armónicas por separado, sumado.
 
-Parseval funciona en los dos sentidos.
+El teorema de Parseval se aplica en los dos sentidos.
 Si se conoce la forma de onda, el valor rms se calcula integrando en el tiempo, sin la serie; si se conocen las armónicas (un analizador de redes las da), se calcula sumando sus cuadrados.
-Comparar las dos cuentas dice cuánto se pierde al truncar el espectro, como se ve en el ejemplo del rectificador.
+La comparación de los dos cálculos indica cuánto se pierde al truncar el espectro, como se ve en el ejemplo del rectificador.
 
 ### THD, valor eficaz y factor de potencia
 
@@ -789,14 +789,14 @@ v(t) = 20 + 4.994\cos(t - 77.14^\circ) + 0.9999\cos(3t - 54.05^\circ)\ \text{V}
 $$
 
 *Potencia.*
-Con (17.46), cuidando los signos de los ángulos al comparar con (17.42) y (17.43) ($\theta_1 = 77.14^\circ$, $\phi_1 = -10^\circ$, $\theta_3 = 54.05^\circ$, $\phi_3 = -35^\circ$):
+Con (17.46), con atención a los signos de los ángulos al comparar con (17.42) y (17.43) ($\theta_1 = 77.14^\circ$, $\phi_1 = -10^\circ$, $\theta_3 = 54.05^\circ$, $\phi_3 = -35^\circ$):
 
 $$
 P = 20 \cdot 2 + \tfrac12(4.994)(10)\cos 87.14^\circ + \tfrac12(0.9999)(6)\cos 89.05^\circ = 40 + 1.247 + 0.050 = 41.30\ \text{W}
 $$
 
-El mismo valor sale de la potencia del resistor, el único elemento que disipa: $\tfrac{20^2}{10} + \tfrac12\tfrac{4.994^2}{10} + \tfrac12\tfrac{0.9999^2}{10} = 40 + 1.247 + 0.050 = 41.30$ W.
-Casi toda la potencia es de cd: el capacitor de 2 F deja pasar casi toda la corriente alterna y la tensión de ca sobre el resistor es chica.
+El mismo valor se obtiene de la potencia del resistor, el único elemento que disipa: $\tfrac{20^2}{10} + \tfrac12\tfrac{4.994^2}{10} + \tfrac12\tfrac{0.9999^2}{10} = 40 + 1.247 + 0.050 = 41.30$ W.
+Casi toda la potencia es de cd: el capacitor de 2 F deja pasar casi toda la corriente alterna y la tensión de ca sobre el resistor es pequeña.
 
 ??? example "Código del ejemplo 17.8"
 
@@ -833,7 +833,7 @@ Tres fuentes de corriente en paralelo (cd de 2 A y dos `sin` con fase de 100° y
 **Ejemplo 17.9 del libro (p. 781).**
 El valor rms de la tensión del ejemplo 17.7, con las cuatro primeras armónicas, es $\sqrt{1 + \tfrac12(2 + 0.8 + 0.4 + 0.2353)} = \sqrt{2.7176} = 1.649$ V.
 La función es $v = \pi e^t/\text{senh}\,\pi$ en $-\pi < t < \pi$, cuyo valor exacto, integrando en el tiempo, es $\sqrt{\pi\coth\pi} = 1.776$ V.
-La suma converge despacio porque la función salta en $t = \pm\pi$ y sus coeficientes decaen como $1/n$: con 10 armónicas da 1.722 V y con 100, 1.770 V.
+La suma converge lentamente porque la función salta en $t = \pm\pi$ y sus coeficientes decaen como $1/n$: con 10 armónicas da 1.722 V y con 100, 1.770 V.
 El ejemplo no tiene figura: la tensión es la de la fuente de la figura 17.23.
 
 ??? example "Código del ejemplo 17.9"
@@ -876,12 +876,12 @@ con $P_h = V_hI_{RL,h}\cos\angle\mathbf{Z}_{RL}$ (valores eficaces); el capacito
 
 *b) Potencia total.*
 $P = 3792.70 + 1.22 + 0.32 = 3794.24$ W.
-Con Parseval, $I_{RL} = \sqrt{19.475^2 + 0.3488^2 + 0.1785^2} = 19.4788$ A y $RI_{RL}^2 = 10 \cdot 19.4788^2 = 3794.24$ W: es la misma cuenta.
+Con Parseval, $I_{RL} = \sqrt{19.475^2 + 0.3488^2 + 0.1785^2} = 19.4788$ A y $RI_{RL}^2 = 10 \cdot 19.4788^2 = 3794.24$ W: es el mismo cálculo.
 Las armónicas aportan 1.5 W de casi 3.8 kW.
 
 *c) Las corrientes.*
 En la rama *RL* la inductancia hace crecer la impedancia con $h$: $\text{THD}_{I_{RL}} = 2.01\,\%$, menos que el $\text{THD}_V = \sqrt{5^2 + 3.5^2} = 6.10\,\%$ de la tensión.
-En el capacitor pasa lo contrario: su reactancia cae como $1/h$, así que $I_{C,h}/I_{C,1} = h\,V_h/V_1$, es decir $5 \cdot 5\,\% = 25\,\%$ en la quinta y $7 \cdot 3.5\,\% = 24.5\,\%$ en la séptima, y $\text{THD}_{I_C} = 35.0\,\%$.
+En el capacitor ocurre lo contrario: su reactancia cae como $1/h$, así que $I_{C,h}/I_{C,1} = h\,V_h/V_1$, es decir $5 \cdot 5\,\% = 25\,\%$ en la quinta y $7 \cdot 3.5\,\% = 24.5\,\%$ en la séptima, y $\text{THD}_{I_C} = 35.0\,\%$.
 El capacitor lleva $I_C = 10.838\sqrt{1 + 0.35^2} = 11.483$ A en lugar de 10.838 A ($230\,\omega_0C = 10.8385$ A), un 5.9 % más de corriente sin entregar más potencia reactiva útil a 50 Hz.
 
 *Verificación.*
@@ -890,14 +890,14 @@ Con ngspice (tres fuentes `sin` en serie, `.tran` de 0.2 s con paso de 5 µs, `.
 Los 0.33 W que separan $P_{RL}$ de 3794.24 W son del paso: con 1 µs, ngspice da 3794.17 W.
 
 *Interpretación.*
-Esto es un flujo de potencia armónico en miniatura: un circuito fasorial por armónica, potencias que se suman y corrientes que se suman en cuadratura.
-El capacitor es el elemento que más sufre las armónicas de tensión, y por eso las normas de capacitores de potencia admiten una sobrecorriente respecto de la nominal.
+Esto es un flujo de potencia armónico a escala reducida: un circuito fasorial por armónica, potencias que se suman y corrientes que se suman en cuadratura.
+El capacitor es el elemento más afectado por las armónicas de tensión, y por eso las normas de capacitores de potencia admiten una sobrecorriente respecto de la nominal.
 Aquí la red es ideal y su tensión no cambia; en una red real, con la inductancia de cortocircuito en serie, el capacitor y la red forman el circuito resonante paralelo del [capítulo 14](cap14-respuestas-en-frecuencia.md), y si su frecuencia de resonancia cae cerca de una armónica inyectada, la tensión armónica de la barra crece mucho (el ejemplo de la red de tres barras del capítulo 10).
 
 ### Ejemplo: THD, pérdidas y factor de potencia del rectificador
 
 Ejemplo original, continuación del rectificador de seis pulsos de la sección 17.3 (datos supuestos: 380 V, 50 Hz, $I_d = 100$ A, tensión de red senoidal).
-El circuito es el del esquema del puente de la sección 17.3, que se repite acá.
+El circuito es el del esquema del puente de la sección 17.3, que se repite aquí.
 
 ![Esquema propio, el mismo de la sección 17.3: las líneas a, b y c de la red de 380 V, 50 Hz llegan al punto medio de tres ramas de dos diodos cada una, entre la barra positiva y la negativa; entre las barras, la tensión Vd, y a la derecha la carga, una inductancia Ld en serie con un resistor; la corriente ia entra por la línea a e Id = 100 A circula por la barra positiva (datos supuestos).](img/cap17/esquema-rectificador.png)
 
@@ -915,7 +915,7 @@ $$
 
 *b) Truncada.*
 Sumando los cuadrados de las armónicas de la tabla de la sección 17.3, la THD vale 29.04 % hasta la 25 y 30.02 % hasta la 49.
-Las armónicas que faltan son chicas, pero son muchas: decaen sólo como $1/n$, y la cola entre la 51 y el infinito aporta lo que separa 30.02 % de 31.08 %.
+Las armónicas que faltan son pequeñas, pero son muchas: decaen sólo como $1/n$, y la cola entre la 51 y el infinito aporta lo que separa 30.02 % de 31.08 %.
 
 *c) Potencias.*
 La fundamental de $i_a$ está centrada en el pico de $v_a$, así que el factor de desplazamiento es 1 y
@@ -928,11 +928,11 @@ S = \sqrt3\,V_LI_\text{rms} = 53.74\ \text{kVA},
 \text{fp} = \frac{I_1}{I_\text{rms}} = \frac{3}{\pi} = 0.955
 $$
 
-Del lado de cd, la tensión media del puente es $V_d = \tfrac{3\sqrt2}{\pi}V_L = 513.18$ V y $V_dI_d = 51.32$ kW: el puente ideal no pierde nada, y las dos potencias coinciden.
+Del lado de cd, la tensión media del puente es $V_d = \tfrac{3\sqrt2}{\pi}V_L = 513.18$ V y $V_dI_d = 51.32$ kW: el puente ideal no tiene pérdidas, y las dos potencias coinciden.
 Una carga senoidal con la misma potencia y factor de potencia 1 tomaría 77.97 A; con la corriente del rectificador, las pérdidas en los cables son $(81.65/77.97)^2 = 1 + \text{THD}^2 = 1.0966$ veces mayores, un 9.7 % más.
 
 *Verificación.*
-`quad` sobre la onda ideal da $I_\text{rms} = 81.6497$ A y $I_1 = 77.9697$ A, iguales a las formas cerradas; las THD truncadas salen de sumar los coeficientes calculados con `quad`.
+`quad` sobre la onda ideal da $I_\text{rms} = 81.6497$ A y $I_1 = 77.9697$ A, iguales a las formas cerradas; las THD truncadas se obtienen al sumar los coeficientes calculados con `quad`.
 
 *Interpretación.*
 Un fp de 0.955 sin ninguna potencia reactiva a 50 Hz no se corrige con capacitores; se corrige reduciendo las armónicas: con un rectificador de doce pulsos (THD 15.2 %, sección 17.3), con filtros sintonizados como el del [capítulo 14](cap14-respuestas-en-frecuencia.md) o con un rectificador activo.
@@ -972,11 +972,11 @@ c_{-n} = c_n^*
 $$
 
 La última igualdad vale para toda $f$ real: $|c_n|$ es par en $n$ y la fase $\theta_n$ de $c_n$, impar, de modo que la información de las frecuencias negativas repite la de las positivas.
-El fasor de la armónica $n$ (sección 17.2) es simplemente $2c_n$.
+El fasor de la armónica $n$ (sección 17.2) es $2c_n$.
 Las gráficas de $|c_n|$ y de $\theta_n$ en función de $n\omega_0$, para $n$ positivo y negativo, son el **espectro complejo de amplitud** y el **espectro complejo de fase**.
 
 !!! tip "Por qué conviene la forma exponencial"
-    La integral (17.59) es una sola, en lugar de las dos de (17.8) y (17.9), y con exponenciales se integra más fácil que con senos y cosenos.
+    La integral (17.59) es una sola, en lugar de las dos de (17.8) y (17.9), y la integración con exponenciales requiere menos pasos que con senos y cosenos.
     Además, es la forma que calculan los programas: la transformada discreta de Fourier de la sección 17.7 da directamente los $c_n$.
 
 ### Parseval con los coeficientes complejos
@@ -1023,7 +1023,7 @@ La senc es la **envolvente** del espectro de amplitud (figura 17.28).
 ![Gráfica propia: espectro complejo de amplitud del tren de pulsos con A = 10, τ = 2 y T = 10, para n de −15 a 15. Líneas verticales de altura |cn| bajo la envolvente a trazos 2|senc(nπ/5)|: 2.00 en n = 0, 1.87, 1.51, 1.01 y 0.47 en n = 1 a 4, cero en n = 5, 0.31, 0.43, 0.38 y 0.21 en n = 6 a 9, cero en n = 10 y en 15; simétrico en n negativos.](img/cap17/grafica-senc.png)
 
 Sus ceros caen en los $n$ múltiplos de $T/\tau = 5$; cuanto más angosto el pulso, más lejos está el primer cero y más ancho es el espectro.
-Y la separación entre líneas es $\omega_0 = 2\pi/T$: con $\tau$ fijo, alargar el período acerca las líneas, sin cambiar la envolvente (sólo su altura, $A\tau/T$).
+La separación entre líneas es $\omega_0 = 2\pi/T$: con $\tau$ fijo, alargar el período acerca las líneas, sin cambiar la envolvente (sólo su altura, $A\tau/T$).
 En el límite $T \to \infty$ queda un pulso único y un espectro continuo, que es la transformada de Fourier del capítulo 18.
 
 !!! warning "Errata del libro"
@@ -1090,7 +1090,7 @@ La figura 17.32 dibuja los espectros de esa respuesta impresa, y tiene además d
 ### Ejemplo: la segunda armónica de la corriente de conexión de un transformador
 
 Ejemplo original, con datos supuestos y un modelo simplificado.
-Al energizar un transformador en vacío, el flujo del núcleo arranca con una componente de cd que depende del instante de conexión, y el núcleo se satura sólo en los semiciclos de un signo.
+Al energizar un transformador en vacío, el flujo del núcleo comienza con una componente de cd que depende del instante de conexión, y el núcleo se satura sólo en los semiciclos de un signo.
 La corriente de conexión (*inrush*) es entonces un pulso por ciclo, siempre del mismo signo: casi nula mientras el núcleo no está saturado y grande mientras lo está.
 Como la inductancia saturada es casi constante y el flujo es senoidal más una cd, cada pulso tiene forma de casquete de coseno:
 
@@ -1122,7 +1122,7 @@ Con $N = 65\,536$ y $A_n = 2|c_n|$:
 | 30° (60°) | 51.4 % | 91.99 % | 79.67 % |
 
 El caso $\alpha = 90^\circ$ es el coseno rectificado de media onda del ejemplo 17.4: $a_0 = 1/\pi$, $a_1 = 1/2$, $a_2 = 0.2122$, y $0.2122/0.5 = 42.44\,\%$.
-Cuanto más angosto es el pulso (más corto el tiempo de saturación), más se parece a un impulso y más parejo es su espectro: la segunda armónica se acerca a la fundamental.
+Cuanto más angosto es el pulso (más corto el tiempo de saturación), más se parece a un impulso y más uniforme es su espectro: la segunda armónica se acerca a la fundamental.
 
 *b) Con simetría de media onda.*
 La corriente simétrica es el pulso menos el mismo pulso corrido medio período, así que sus coeficientes son $c_n\left(1 - e^{-jn\pi}\right) = c_n\left[1 - (-1)^n\right]$: las armónicas impares se duplican y las pares (y la cd) se anulan.
@@ -1135,7 +1135,7 @@ Para $\alpha = 60^\circ$, la corriente de magnetización tiene $A_3/A_1 = 35.25\
 Un relé diferencial de transformador compara la corriente que entra con la que sale; al energizar, toda la corriente de conexión entra y no sale, y el relé la vería como una falla interna.
 Una corriente de falla, en cambio, es esencialmente senoidal (con una cd que decae) y tiene poca segunda armónica.
 Por eso el relé calcula $A_2/A_1$ de la corriente diferencial con una FFT como la de este ejemplo y bloquea el disparo si supera un umbral ajustable; con un umbral supuesto de 15 %, los cinco casos de la tabla quedan bloqueados.
-El modelo es simple (los núcleos modernos se saturan menos y la cd de la conexión decae en algunos ciclos), pero muestra el principio: la segunda armónica es la huella de una corriente sin simetría de media onda.
+El modelo es simple (los núcleos modernos se saturan menos y la cd de la conexión decae en algunos ciclos), pero muestra el principio: la segunda armónica es el indicio de una corriente sin simetría de media onda.
 
 *Verificación.*
 Las amplitudes de la FFT coinciden en cuatro decimales con las integrales (17.8) calculadas con `quad` (por ejemplo, para $\alpha = 60^\circ$, $A_1 = 0.3910\,I_p$ y $A_2 = 0.2757\,I_p$ por los dos caminos), y la de la corriente simétrica tiene cd y armónicas pares menores que $10^{-18}$.
@@ -1147,7 +1147,7 @@ Las amplitudes de la FFT coinciden en cuatro decimales con las integrales (17.8)
 ### Fourier a partir de un análisis transitorio
 
 Los simuladores no calculan las integrales (17.6)–(17.9) sobre una fórmula: simulan el circuito en el tiempo y después descomponen la forma de onda que obtuvieron.
-Para analizar una señal sola alcanza con una fuente cargada con un resistor de 1 Ω (figura 17.33); para analizar la respuesta de un circuito se pide el análisis sobre la tensión o la corriente que interese.
+Para analizar una señal sola basta una fuente cargada con un resistor de 1 Ω (figura 17.33); para analizar la respuesta de un circuito se pide el análisis sobre la tensión o la corriente que interese.
 PSpice informa la cd y las armónicas (nueve por omisión) en forma de **seno y ángulo**:
 
 $$
@@ -1159,7 +1159,7 @@ $$
 
 junto con las componentes normalizadas, $A_n/A_1$, y las fases normalizadas, $\psi_n - \psi_1$.
 Como $\text{sen}(x + 90^\circ) = \cos x$, el ángulo de seno es el de coseno más 90°: $\psi_n = \phi_n + 90^\circ$, con $\phi_n$ el de (17.13).
-Un coseno puro sale con $\psi = +90^\circ$ y un seno puro con $0^\circ$; con ngspice, una fuente $\cos 2\pi t$ da, efectivamente, 90°.
+Un coseno puro resulta con $\psi = +90^\circ$ y un seno puro con $0^\circ$; con ngspice, una fuente $\cos 2\pi t$ da, efectivamente, 90°.
 
 !!! warning "Errata del libro"
     Ecuación (17.74), p. 787, dice $\psi_n = \phi_n - \pi/2$ con $\phi_n = \tan^{-1}(b_n/a_n)$; debe decir $\psi_n = \pi/2 - \tan^{-1}(b_n/a_n)$, es decir $\psi_n = \phi_n + 90^\circ$ con el $\phi_n$ de (17.13), porque $a_n\cos x + b_n\,\text{sen}\,x = A_n\,\text{sen}(x + \psi_n)$ exige $\text{sen}\,\psi_n = a_n/A_n$ y $\cos\psi_n = b_n/A_n$.
@@ -1169,7 +1169,7 @@ Con $f = \cos\omega_0t$ ($a_1 = 1$, $b_1 = 0$) la fórmula impresa da $\psi_1 = 
 El libro describe dos herramientas:
 
 - la **DFT** (transformada discreta de Fourier), que se habilita en el análisis transitorio y deja una tabla en el archivo de salida (sección 17.7.1);
-- la **FFT** (transformada rápida de Fourier), un algoritmo eficiente para calcular la misma DFT, que en PSpice A/D muestra el espectro como gráfica (sección 17.7.2); se ve todo el espectro de un vistazo, pero las armónicas chicas no se distinguen.
+- la **FFT** (transformada rápida de Fourier), un algoritmo eficiente para calcular la misma DFT, que en PSpice A/D muestra el espectro como gráfica (sección 17.7.2); se ve todo el espectro en una sola gráfica, pero las armónicas pequeñas no se distinguen.
 
 Las dos aproximan la serie exponencial: con $N$ muestras por período, $c_n \approx \tfrac1N\sum_k f(t_k)\,e^{-j2\pi kn/N}$, como en el ejemplo de la corriente de conexión.
 
@@ -1190,11 +1190,11 @@ R1 1 0 1
 - `.four f0 v(1)` da la cd y `nfreqs` armónicas (nueve por omisión) de `v(1)`, con la misma forma de seno y ángulo de PSpice.
 - Analiza **el último período** de la simulación, y las fases se miden desde el comienzo de ese período: conviene que el tiempo final sea un número entero de períodos, así el origen coincide con el de la fuente.
 - Interpola la solución en una grilla de `fourgridsize` puntos por período (200 por omisión) y calcula la DFT sobre ella. En una onda con saltos esto agrega un **atraso de fase** de medio intervalo de grilla, unos $180^\circ\,n/N_g$: con la grilla por omisión, $0.9^\circ$ por orden armónico; con 20 000 puntos, $0.009^\circ$.
-- El tiempo final tiene que alcanzar el estado estable (varias constantes de tiempo, no sólo varios períodos), y el paso tiene que ser chico frente al período; si no, los resultados cambian mucho, como muestra el ejemplo 17.13.
+- El tiempo final tiene que alcanzar el estado estable (varias constantes de tiempo, no sólo varios períodos), y el paso tiene que ser pequeño frente al período; si no, los resultados cambian mucho, como muestra el ejemplo 17.13.
 
 ### Ejemplo 17.12 del libro: los coeficientes de la onda cuadrada
 
-La onda cuadrada de la figura 17.1 (0 a 1 V, $T = 2$ s, $f_0 = 0.5$ Hz) se pasa por PSpice para obtener sus coeficientes.
+La onda cuadrada de la figura 17.1 (0 a 1 V, $T = 2$ s, $f_0 = 0.5$ Hz) se analiza con PSpice para obtener sus coeficientes.
 
 ![Figura 17.36: esquema de PSpice: fuente de pulsos V3 con el + arriba, con los atributos V1=0, V2=1, TD=0, TF=1u, TR=1u, PW=1 y PER=2, entre la tierra 0 y el nodo 1; un resistor R1 de 1 Ω del nodo 1 a tierra y un marcador de tensión V en el nodo 1.](img/cap17/fig-17-36.png)
 
@@ -1214,7 +1214,7 @@ La serie del ejemplo 17.1 en forma de seno y ángulo es $\tfrac12 + \sum_{n\ \te
 
 ngspice reproduce los coeficientes exactos y no encuentra armónicas pares.
 Las que muestra la tabla del libro, de $2.0 \times 10^{-3}$, junto con la cd de 0.4990, son las de un pulso unos 2 ms más corto que el real (con ancho $\tau$, $A_2 = \tfrac1\pi|\text{sen}(2\pi\tau/T)|$, y 2 ms de diferencia dan 0.0020): un error numérico de la simulación, no una propiedad de la onda.
-Esa es la lección del ejemplo: antes de creer una armónica chica en un resultado de simulación, hay que ver si sobrevive a un paso y una grilla más finos.
+Esa es la conclusión del ejemplo: antes de aceptar una armónica pequeña en un resultado de simulación, hay que verificar si se mantiene con un paso y una grilla más finos.
 
 ??? example "Código del ejemplo 17.12"
 
@@ -1308,7 +1308,7 @@ Con el paréntesis impreso tampoco habría la cd de unos 9 mA que muestra la pro
 ### Ejemplos del libro, resueltos en una línea
 
 - Problema de práctica 17.13: una fuente de corriente $4\,\text{sen}(4000\pi t)$ A (2 kHz) sobre 10 Ω en paralelo con 2 F ve prácticamente sólo el capacitor ($1/(\omega C) = 39.8$ µΩ, frente a 10 Ω), y la tensión de régimen es $4/(\omega C) = 159.2$ µV de pico.
-  La fuente de la figura 17.41 inyecta la corriente en el nodo superior, el borne + de $v$, y el capacitor arranca descargado: $v \approx (4/\omega C)(1 - \cos\omega t)$, siempre positiva.
+  La fuente de la figura 17.41 inyecta la corriente en el nodo superior, el borne + de $v$, y el capacitor comienza descargado: $v \approx (4/\omega C)(1 - \cos\omega t)$, siempre positiva.
   ngspice (paso 1 µs, 5 ms simulados) da $v = 159.1 - 159.2\cos(4000\pi t)$ µV, es decir $159.1 + 159.2\,\text{sen}(4000\pi t - 90^\circ)$ µV, donde la cd es el resto de la conexión y decae con $\tau = RC = 20$ s; con 0.1 µs y con grillas de 200 a 100 000 puntos no cambia ninguna cifra.
 
 !!! warning "Errata del libro"
@@ -1317,8 +1317,8 @@ Con el paréntesis impreso tampoco habría la cd de unos 9 mA que muestra la pro
 !!! warning "Errata del libro"
     Problema de práctica 17.13, p. 792, dice $v(t) = -150.72 + 145.5\,\text{sen}(4\pi \cdot 10^3t + 90^\circ) + \cdots$ µV; debe decir $v(t) = 159.1 + 159.2\,\text{sen}(4\pi \cdot 10^3t - 90^\circ) + \cdots$ µV, porque la fuente de la figura 17.41 inyecta la corriente por el borne + de $v$ y carga el capacitor desde cero, así que el valor medio de $v$ es positivo.
 
-Los dos signos del libro cambian juntos, como si la fuente se hubiera simulado invertida (o $v$ se hubiera medido al revés); no es otro circuito, porque los módulos corresponden a los mismos 10 Ω y 2 F.
-Es un descuido fácil: en SPICE, una fuente `I n+ n-` hace circular su corriente por dentro de ella de `n+` a `n-`, así que la entrega al nodo `n-`.
+Los dos signos del libro cambian juntos, como si la fuente se hubiera simulado invertida (o $v$ se hubiera medido con la polaridad opuesta); no es otro circuito, porque los módulos corresponden a los mismos 10 Ω y 2 F.
+Es un descuido probable: en SPICE, una fuente `I n+ n-` hace circular su corriente por dentro de ella de `n+` a `n-`, así que la entrega al nodo `n-`.
 Que además los módulos sean entre 5 y 9 % menores (150.72 y 145.5 contra 159.1 y 159.2 µV) es un efecto del paso, no de la grilla.
 El libro no informa el paso, y ngspice, que controla el paso de otra manera, no reproduce sus números exactos; pero con 62.5 µs (ocho puntos por período) da una fundamental de 145.1 µV y una segunda armónica espuria del 1.0 %, parecidas al 145.5 µV y al 1.27 % del libro, y con 1 µs las dos diferencias desaparecen.
 
@@ -1343,17 +1343,17 @@ f(t) = \sum_{n=-N}^{N} c_n\,e^{jn\omega_0t} = a_0 + \sum_{n=1}^{N} A_n\cos(n\ome
 $$
 
 Con $\omega_0$ conocida, esa señal queda determinada por $2N + 1$ números: $a_0$, $A_1 \ldots A_N$ y $\phi_1 \ldots \phi_N$.
-De ahí sale el **teorema del muestreo**: alcanza con conocer $2N + 1$ valores de la señal en un período, porque son $2N + 1$ ecuaciones para esas $2N + 1$ incógnitas.
+De ahí se deduce el **teorema del muestreo**: basta conocer $2N + 1$ valores de la señal en un período, porque son $2N + 1$ ecuaciones para esas $2N + 1$ incógnitas.
 
 Un **analizador de espectro** muestra las amplitudes de las componentes en función de la frecuencia: es la vista en el dominio de la frecuencia de lo que un osciloscopio muestra en el dominio del tiempo.
 Un analizador de calidad de energía hace lo mismo con las tensiones y las corrientes de la red: muestrea una ventana de un número entero de ciclos de la fundamental, calcula la DFT y entrega la amplitud y la fase de cada armónica, la THD y las potencias.
 Las normas de medición fijan la ventana, la sincronización y el agrupamiento de las componentes (como referencia, la serie IEC 61000).
 
-El teorema tiene una condición que no hay que olvidar: la señal tiene que estar **limitada** a $N$ armónicas.
+El teorema tiene una condición que se debe verificar: la señal tiene que estar **limitada** a $N$ armónicas.
 Si no lo está, las armónicas de orden mayor se pliegan sobre las de orden menor (**aliasing**) y las falsean.
-La corriente ideal del rectificador de la sección 17.3, muestreada con 27 puntos por período (lo justo para 13 armónicas) y con la primera muestra medio intervalo después del centro del bloque positivo, da en la DFT $A_5 = 17.7$ A en lugar de 22.1 A y $A_{13} = 10.5$ A en lugar de 8.5 A, y además una cd y armónicas pares y triples que la onda no tiene; con 4096 puntos y la misma fase el error de $A_5$ baja a 0.15 %.
+La corriente ideal del rectificador de la sección 17.3, muestreada con 27 puntos por período (el mínimo para 13 armónicas) y con la primera muestra medio intervalo después del centro del bloque positivo, da en la DFT $A_5 = 17.7$ A en lugar de 22.1 A y $A_{13} = 10.5$ A en lugar de 8.5 A, y además una cd y armónicas pares y triples que la onda no tiene; con 4096 puntos y la misma fase el error de $A_5$ baja a 0.15 %.
 El resultado depende de dónde cae la primera muestra: con ella en el centro del bloque, la DFT da $A_5 = 22.37$ A y $A_{13} = 9.35$ A, sin cd, y con 4096 puntos el error de $A_5$ es 0.07 %.
-Con aliasing, la armónica medida cambia con la fase del muestreo, algo que no pasa con una señal limitada en banda.
+Con aliasing, la armónica medida cambia con la fase del muestreo, lo que no ocurre con una señal limitada en banda.
 
 ![Gráfica propia: barras de la cd y de las armónicas 2 a 13 de la corriente ideal del rectificador, en A de pico, exactas en gris y calculadas con una DFT de 27 muestras por período en naranja, con la primera muestra medio intervalo después del centro del bloque positivo. Las exactas sólo existen en 5 (22.1), 7 (15.8), 11 (10.0) y 13 (8.5). La DFT da 17.7 en la quinta, 18.6 en la séptima, 4.9 en la undécima y 10.5 en la decimotercera, y además una cd y armónicas 2, 3, 4, 6, 8, 9, 10 y 12 de entre 0.5 y 7.4 A que la onda no tiene. El título indica la fundamental: 110.3 A exacta, 113.8 A con 27 muestras.](img/cap17/grafica-aliasing.png)
 
@@ -1364,15 +1364,15 @@ Por eso un instrumento filtra la señal con un pasabajas antes de muestrearla (e
 Conocer el espectro de la entrada permite elegir un filtro que deje pasar las componentes que interesan y rechace las demás:
 
 - Un **pasabajas** con frecuencia de corte $\omega_c \ll \omega_0$ deja pasar sólo la cd: es el filtro de salida de una fuente de alimentación, que de una tensión rectificada conserva el valor promedio (figura 17.43).
-- Un **pasabanda** con frecuencia central $\omega_0$ y ancho de banda $B \ll \omega_0$ deja pasar sólo la fundamental: de una onda cuadrada saca una senoide de la misma frecuencia (figura 17.44).
+- Un **pasabanda** con frecuencia central $\omega_0$ y ancho de banda $B \ll \omega_0$ deja pasar sólo la fundamental: de una onda cuadrada extrae una senoide de la misma frecuencia (figura 17.44).
 - Un pasaaltas ya apareció en el ejemplo 17.6: rechaza la cd y deja pasar casi intactas las armónicas altas.
 
 El libro usa $\omega_c$ para la frecuencia central del pasabanda, en lugar del $\omega_0$ del capítulo 14, para no confundirla con la fundamental de la señal.
 
-En una red, el filtro de armónicas se usa al revés: no está en serie con la señal, sino en **derivación**, y lo que se busca es que la armónica **no** llegue a la red.
+En una red, el filtro de armónicas se usa de modo inverso: no está en serie con la señal, sino en **derivación**, y lo que se busca es que la armónica **no** llegue a la red.
 El filtro sintonizado del [capítulo 14](cap14-respuestas-en-frecuencia.md) es un *RLC* en serie de impedancia mínima cerca de la quinta armónica, conectado en la barra donde se inyecta: ofrece a la corriente de quinta armónica un camino de baja impedancia que la desvía de la red.
 En la red de tres barras, con los mismos 25 A de pico de quinta armónica, la impedancia de la barra a 250 Hz pasó de 121.23 Ω (con el banco de capacitores) a 20.55 Ω (con el filtro), y la tensión armónica, de 2.85 % a 0.48 %.
-Es la misma idea del pasabanda, vista desde la carga: la corriente de cada armónica se reparte entre la red y el filtro según sus impedancias a esa frecuencia, y el diseño consiste en que el filtro gane en las armónicas que inyecta la carga ($6k \pm 1$ para un rectificador de seis pulsos) sin crear una resonancia paralela en otra.
+Es la misma idea del pasabanda, vista desde la carga: la corriente de cada armónica se reparte entre la red y el filtro según sus impedancias a esa frecuencia, y el diseño consiste en que el filtro tenga la menor impedancia en las armónicas que inyecta la carga ($6k \pm 1$ para un rectificador de seis pulsos) sin crear una resonancia paralela en otra.
 
 ### Ejemplos del libro, resueltos en una línea
 
@@ -1421,12 +1421,12 @@ El diente de sierra de la figura 17.45a), el mismo de la figura 17.9 ($\omega_0 
 Ideas que conviene retener:
 
 - Una forma de onda periódica es una suma de una cd y senoides de frecuencias $n\omega_0$; el fasor de cada una es $a_n - jb_n = 2c_n$, y se calcula multiplicando por la senoide correspondiente y promediando.
-- Mirar la simetría antes de integrar ahorra la mitad del trabajo y anticipa qué armónicas hay: una forma de onda con simetría de media onda sólo tiene armónicas impares, y por eso en una red sana casi no hay pares.
+- Examinar la simetría antes de integrar reduce el trabajo a la mitad y anticipa qué armónicas hay: una forma de onda con simetría de media onda sólo tiene armónicas impares, y por eso en una red en condiciones normales casi no hay pares.
 - Un circuito lineal con excitación periódica se resuelve con un circuito fasorial por armónica; los fasores de distintas frecuencias no se suman entre sí, las senoides sí.
 - La potencia se suma armónica por armónica, y los valores eficaces se suman en cuadratura; una corriente armónica con tensión senoidal no transporta energía, pero calienta y baja el factor de potencia.
 - Los inductores atenúan las armónicas de corriente y los capacitores las amplifican, en proporción al orden armónico.
 - El orden de una armónica decide su secuencia: las triples se suman en el neutro y quedan atrapadas en un triángulo; un rectificador de seis pulsos sólo inyecta $6k \pm 1$, y uno de doce, $12k \pm 1$.
-- Un simulador o un instrumento calculan la serie con una DFT sobre muestras: la armónica que muestran es tan buena como el paso, la grilla y el filtro antialiasing que usaron; una armónica chica inesperada hay que confirmarla con una simulación más fina.
+- Un simulador o un instrumento calculan la serie con una DFT sobre muestras: la exactitud de la armónica que muestran depende del paso, la grilla y el filtro antialiasing que usaron; una armónica pequeña inesperada hay que confirmarla con una simulación más fina.
 
 ## Para practicar
 
@@ -1443,7 +1443,7 @@ Problemas del libro (pp. 798–807), con un recorrido corto sugerido y el rango 
 | 17.8 Aplicaciones | [17.73](../respuestas/cap17-las-series-de-fourier.md#p17-73), [17.74](../respuestas/cap17-las-series-de-fourier.md#p17-74), [17.75](../respuestas/cap17-las-series-de-fourier.md#p17-75) | 17.72 a 17.76 |
 | Problemas de mayor extensión | [17.78](../respuestas/cap17-las-series-de-fourier.md#p17-78), [17.81](../respuestas/cap17-las-series-de-fourier.md#p17-81), [17.82](../respuestas/cap17-las-series-de-fourier.md#p17-82) | 17.77 a 17.82 |
 
-Los problemas marcados con asterisco, como difíciles, son el 17.7, el 17.12, el 17.36 y el 17.40; el 17.70 repite el 17.40 con PSpice, y conviene resolver los dos y comparar.
+Los problemas marcados con asterisco son el 17.7, el 17.12, el 17.36 y el 17.40; el 17.70 repite el 17.40 con PSpice, y conviene resolver los dos y comparar.
 Llevan el ícono de MATLAB el 17.2, el 17.7, el 17.20, el 17.28 y el 17.46, y el de problema de diseño, el 17.75; todos se resuelven igual con NumPy y `scipy.integrate.quad`, como los ejemplos de estos apuntes.
 Los problemas de la sección 17.7 piden PSpice; con ngspice se usa `.four`, con un tiempo final que sea un número entero de períodos y una `fourgridsize` grande si la onda tiene saltos.
 El 17.50 es la serie exponencial del diente de sierra $f = t$ en $-1 < t < 1$, la que en realidad responde el problema de práctica 17.11.

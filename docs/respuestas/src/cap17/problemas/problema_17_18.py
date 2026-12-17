@@ -1,7 +1,7 @@
 """Problema 17.18 (Alexander y Sadiku, 3.ª ed., sección 17.3): frecuencia fundamental y simetría de tres ondas.
 
 f1: cuadrada de ±2 con T = 2 s; f2: 1 con pulsos de 2 en 1 < t < 2, T = 3 s; f3: tramos rectos de pendiente
-±1 con T = 4 s, par y de media onda. ω0 = 2π/T; la simetría sale de comparar f(−t) con ±f(t) y f(t + T/2) con
+±1 con T = 4 s, par y de media onda. ω0 = 2π/T; la simetría se deduce de comparar f(−t) con ±f(t) y f(t + T/2) con
 −f(t). f1 sólo tiene bn de n impar, 8/(nπ); f2 sólo an (y cd 4/3); f3 sólo an de n impar, sin cd.
 """
 

@@ -2,7 +2,7 @@
 
 Inversor con R y C en serie a la entrada y Rf: H = −(Rf/R)·sRC/(1 + sRC). a) 3 dB menos en 2 kHz que en 10 MHz:
 la esquina es 2 kHz, RC = 1/(2π·2000). b) En 100 MHz, muy por encima de la esquina, H ≈ −Rf/R, y una salida
-10 sen(…+180°) para una entrada 4 sen(…) pide Rf/R = 10/4. Se elige R = 10 kΩ (hay otros diseños válidos).
+10 sen(…+180°) para una entrada 4 sen(…) requiere Rf/R = 10/4. Se elige R = 10 kΩ (hay otros diseños válidos).
 """
 
 import math

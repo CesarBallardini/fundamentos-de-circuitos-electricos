@@ -1,6 +1,6 @@
 function problema_13_80()
   % Problema 13.80 (Alexander y Sadiku, 3.ª ed., sección 13.8): el circuito del problema 13.22, con ngspice.
-  % Análisis nodal modificado (lo mismo que el .ac de ngspice).
+  % Análisis nodal modificado (equivalente al .ac de ngspice).
   elementos = {{'Vs', 's', '0', 50}
                {'Zc', 's', 'r', -50j}
                {'L1', 's', 'm', 40j}   % punto del lado de la fuente

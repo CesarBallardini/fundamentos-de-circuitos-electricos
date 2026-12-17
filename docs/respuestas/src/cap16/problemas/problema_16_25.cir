@@ -1,5 +1,5 @@
 Problema 16.25 - RLC serie con fuente 2 cos 4t V y el capacitor a 2 V
-* B1 es 2 cos(4t) V desde t = 0; el capacitor arranca con 2 V y el inductor sin corriente.
+* B1 es 2 cos(4t) V desde t = 0; el capacitor comienza con 2 V y el inductor sin corriente.
 B1 1 0 V=2*cos(4*time)
 R1 1 2 6
 L1 2 3 1 IC=0

@@ -1,7 +1,7 @@
 """Problema 4.56 (Alexander y Sadiku, 3.ª ed., secciones 4.5 y 4.6): tensión Vo con el Norton visto por el 1 kΩ.
 
 Figura 4.122: 36 V (+ en p); 12 kΩ de p a m; 24 kΩ de m a tierra; 2 kΩ de m a n; la fuente de 3 mA va de n a
-tierra; 10 kΩ de n a r; 1 kΩ de r a tierra (Vo). Se saca el 1 kΩ, se busca el Norton entre r y tierra, y
+tierra; 10 kΩ de n a r; 1 kΩ de r a tierra (Vo). Se retira el 1 kΩ, se busca el Norton entre r y tierra, y
 Vo = IN·(RN ∥ 1 kΩ).
 VTh es la tensión a circuito abierto entre los terminales; RTh, lo que sube esa tensión al inyectar 1 A en
 el terminal a con las fuentes encendidas (por linealidad, v_ab = VTh + RTh·i, también con fuentes

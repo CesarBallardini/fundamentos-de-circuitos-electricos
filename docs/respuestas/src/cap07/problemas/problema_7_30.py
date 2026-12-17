@@ -1,7 +1,7 @@
 """Problema 7.30 (Alexander y Sadiku, 3.ª ed., sección 7.4): integrales con un impulso desplazado.
 
 a) La integral de 4t²δ(t − 1) vale 4t² en t = 1; b) la de 4t²cos(2πt)δ(t − 0.5) vale 4t²cos(2πt) en t = 0.5.
-Es la propiedad de selección: el impulso se queda con el valor del resto del integrando en su instante.
+Es la propiedad de selección: el impulso selecciona el valor del resto del integrando en su instante.
 """
 
 import math

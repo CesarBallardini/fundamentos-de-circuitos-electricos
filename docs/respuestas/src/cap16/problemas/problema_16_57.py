@@ -4,7 +4,7 @@ Un inversor con admitancias R1 ∥ C1 a la entrada y R2 ∥ C2 en la realimentac
 
     Vo/Vi = −Y1/Y2 = −(C1/C2)·(s + 1/(R1C1))/(s + 1/(R2C2))
 
-y la función pedida exige C1/C2 = 1/2, R1C1 = 1/1000 y R2C2 = 1/4000. Con C1 = 10 µF (elegido) salen los demás.
+y la función pedida exige C1/C2 = 1/2, R1C1 = 1/1000 y R2C2 = 1/4000. Con C1 = 10 µF (elegido) se obtienen los demás.
 """
 
 import sys

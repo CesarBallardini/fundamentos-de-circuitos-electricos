@@ -29,7 +29,7 @@ L1_5 b5 c5 100m
 Vm5 c5 0 0
 H5 x5 0 Vm5 1
 Rx5 x5 0 1
-* barrido lineal desde 0 con paso f0: pasa justo por cada armonica (y una mas, de margen)
+* barrido lineal desde 0 con paso f0: pasa por cada armonica (y una mas, de margen)
 .ac lin 7 0 3
 .meas ac re1 find vr(x1) at=0.5
 .meas ac im1 find vi(x1) at=0.5

@@ -147,6 +147,13 @@ uv run --frozen pytest -q docs/apuntes/src/capNN docs/exercises/src/capNN
 
 ## Convenciones comunes (apuntes, diapositivas, respuestas)
 
+- **Registro:** prosa profesional, descriptiva y sin carga emotiva, como la del libro. Voz impersonal («se
+  obtiene», «se presentan»), sin primera ni segunda persona. Un resultado «resulta» o «se obtiene», no «sale». Sin
+  personificaciones ni vocabulario moral («castiga», «engaña», «el culpable»), sin sustantivos figurados («truco»,
+  «trampa», «atajo», «receta», «la cuenta»), sin regionalismos («chico», «acá», «recién», «de golpe», «o sea»), sin
+  muletillas ni énfasis vacío («justo», «simplemente», «muy», «enorme»), sin adjetivos de valoración («interesante»,
+  «fácil», «cómodo»), sin exclamaciones y sin preguntas retóricas en el texto ni en las viñetas. Las notas del
+  presentador siguen el mismo registro.
 - **Páginas:** se citan las páginas impresas del libro, que son la página del PDF menos 28 (la página 109 del PDF es
   la 81 impresa). Los archivos `book/work/capNN/pages/pNNNN.*` usan la numeración del PDF.
 - **Erratas del libro:** se escribe el valor correcto y se señala con una admonición

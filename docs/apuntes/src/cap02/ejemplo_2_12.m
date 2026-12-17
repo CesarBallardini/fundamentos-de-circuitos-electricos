@@ -1,6 +1,6 @@
 function ejemplo_2_12()
   % Ejemplo 2.12 (Alexander y Sadiku, 3.ª ed., sección 2.6): serie, paralelo y divisores (figura 2.42a).
-  % Planteo MNA: incógnitas [vs; va; iV]; la reducción del libro se calcula aparte y da lo mismo.
+  % Planteo MNA: incógnitas [vs; va; iV]; la reducción del libro se calcula aparte y da el mismo resultado.
   % Respuesta del libro: vo = 4 V, io = 4/3 A, potencia en el resistor de 3 Ω: 5.333 W.
   A = [ 1/4, -1/4,             1;    % nodo s
        -1/4,  1/4 + 1/6 + 1/3, 0;    % nodo a

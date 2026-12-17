@@ -2,7 +2,7 @@
 
 El diagrama vale 40 dB hasta 50 rad/s, baja hasta 0 dB en 500 rad/s, queda plano hasta 2122 rad/s y después baja;
 las dos rectas en bajada llevan el rótulo «20 dB/década». Con las pendientes rotuladas: K = 10^(40/20) = 100, un
-polo en 50, un cero en 500 y un polo en 2122 rad/s (la figura no es coherente: de 40 a 0 dB en una década pide
+polo en 50, un cero en 500 y un polo en 2122 rad/s (la figura no es coherente: de 40 a 0 dB en una década exige
 −40 dB/década; véase la nota de la respuesta). La forma estándar, en s, se escribe como texto.
 """
 

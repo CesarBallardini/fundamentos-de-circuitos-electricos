@@ -1,6 +1,6 @@
 Problema 19.16 - salida de una red z con fuente de 15 V (pico) y 5 ohm y carga de 2 H
 * Analisis de ca a w = 2 rad/s (f = 1/pi Hz). La red z es reciproca (z12 = z21 = j6 ohm):
-* se arma su T equivalente, z11 - z12 = 10 - j6 (10 ohm y 1/12 F), z12 = j6 (3 H) en la
+* se forma su T equivalente, z11 - z12 = 10 - j6 (10 ohm y 1/12 F), z12 = j6 (3 H) en la
 * rama comun y z22 - z12 = 4 - j6 (4 ohm y 1/12 F). Nodos: n1 y n2 bornes +, m centro de la T.
 * Copia a: puerto 2 abierto (VTh); copia b: puerto 2 en corto (Icc); copia c: carga de 2 H.
 Vsa fa 0 AC 15

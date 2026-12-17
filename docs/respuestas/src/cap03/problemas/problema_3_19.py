@@ -10,7 +10,7 @@ import numpy as np
 
 
 def resolver():
-    """Arma el sistema A·x = b, lo resuelve y devuelve las magnitudes, con la unidad en la clave."""
+    """Plantea el sistema A·x = b, lo resuelve y devuelve las magnitudes, con la unidad en la clave."""
     # fmt: off
     #              v1               v2               v3
     A = np.array([[1/4 + 1/8 + 1/2, -1/8,            -1/2],              # nodo v1

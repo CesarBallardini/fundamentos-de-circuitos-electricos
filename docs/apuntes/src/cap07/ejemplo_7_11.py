@@ -2,7 +2,7 @@
 
 Figura 7.45: la fuente 30u(t) V con 10 Ω (corriente i hacia el nodo) alimenta el nodo del capacitor de 1/4 F
 (tensión v) y de 20 Ω; hasta t = 0 un interruptor une además ese nodo con una fuente de 10 V, y en t = 0 se abre.
-Antes, 30u(t) = 0: v = 10 V e i = (0 − 10)/10 A. Después, v(∞) sale del divisor 10 Ω–20 Ω de 30 V, τ = (10 ∥ 20)·C,
+Antes, 30u(t) = 0: v = 10 V e i = (0 − 10)/10 A. Después, v(∞) es el divisor 10 Ω–20 Ω de 30 V, τ = (10 ∥ 20)·C,
 i(0+) = (30 − 10)/10 A con el capacitor todavía en 10 V e i(∞) = 30/30 A.
 
 Respuesta del libro: v = 10 V e i = −1 A para t < 0; v = 20 − 10e^(−0.6t) V e i = 1 + e^(−0.6t) A para t > 0.

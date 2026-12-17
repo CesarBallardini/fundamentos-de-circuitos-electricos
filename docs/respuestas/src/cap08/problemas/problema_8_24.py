@@ -3,7 +3,7 @@
 4 A y 20 Ω en el contacto A; el polo común lleva a 10 Ω y 0.25 H (corriente i, hacia abajo) en paralelo; el
 contacto B, a 10 mF. En t = 0 la llave pasa de A a B sin interrumpir.
 
-Antes, en cd, el inductor se lleva los 4 A; el capacitor, desconectado, se toma descargado. Después queda un RLC
+Antes, en cd, el inductor toma los 4 A; el capacitor, desconectado, se toma descargado. Después queda un RLC
 paralelo sin fuente de 10 Ω, 0.25 H y 10 mF, con di/dt(0+) = v(0)/L = 0.
 """
 
@@ -50,7 +50,7 @@ def producto(s):
 class SegundoOrden:
     """Respuesta x(t) = final + natural, con la natural de s² + a1·s + a0 = 0, para t > 0.
 
-    Las constantes salen de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
+    Las constantes resultan de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
     A·e^(s1·t) + B·e^(s2·t) (raíces reales), (A + Bt)e^(−αt) (raíz doble) y e^(−αt)(A cos ωd·t + B sen ωd·t).
     """
 

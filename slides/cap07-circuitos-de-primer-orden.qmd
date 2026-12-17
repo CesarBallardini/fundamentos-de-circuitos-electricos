@@ -16,10 +16,10 @@ Capítulo 7, secciones 7.1 a 7.10 (pp. 254–300).
 :::
 
 ::: {.notes}
-El capítulo 6 presentó el capacitor y el inductor por separado; ahora los ponemos dentro de un circuito con resistores.
+El capítulo 6 presentó el capacitor y el inductor por separado; ahora se estudian dentro de un circuito con resistores.
 Si hay un solo elemento de almacenamiento, el circuito obedece a una ecuación diferencial de primer orden y su respuesta a una maniobra es siempre una exponencial que va de un valor inicial a uno final.
-Al terminar vamos a poder escribir esa respuesta con tres datos, sin resolver la ecuación cada vez.
-En el camino aparecen las funciones singulares, que describen las conmutaciones, los circuitos con amplificadores operacionales y la simulación transitoria.
+Al terminar se podrá escribir esa respuesta con tres datos, sin resolver la ecuación cada vez.
+También se presentan las funciones singulares, que describen las conmutaciones, los circuitos con amplificadores operacionales y la simulación transitoria.
 En una red de potencia cada maniobra produce un transitorio de este tipo: la descarga de un banco de capacitores, el tiempo de actuación de una bobina de disparo o la componente de cd de una corriente de cortocircuito.
 La optimización de topología trabaja con regímenes permanentes, pero cada cambio que propone pasa por uno de estos transitorios.
 :::
@@ -27,7 +27,7 @@ La optimización de topología trabaja con regímenes permanentes, pero cada cam
 # 7.1 Introducción
 
 ::: {.notes}
-Una sección corta que explica qué es un circuito de primer orden y cuáles son los cuatro casos que estudia el capítulo: *RC* y *RL*, cada uno sin fuente y con una fuente de cd que se conecta de golpe.
+Una sección corta que explica qué es un circuito de primer orden y cuáles son los cuatro casos que estudia el capítulo: *RC* y *RL*, cada uno sin fuente y con una fuente de cd que se conecta bruscamente.
 :::
 
 ## Mapa del capítulo
@@ -56,7 +56,7 @@ Con un solo resistor las leyes de Kirchhoff dan ecuaciones algebraicas; con un c
 «Un circuito de primer orden se caracteriza por una ecuación diferencial de primer orden.» — p. 254.
 Hay dos maneras de excitarlo: con energía guardada de antemano, que es el circuito sin fuente, o con una fuente independiente de cd que se conecta en un instante dado.
 Combinadas con los dos tipos de circuito dan los cuatro casos del diagrama.
-La sección 7.4 hace una pausa matemática para describir las conmutaciones, y los dos casos con fuente terminan en la misma fórmula.
+La sección 7.4 introduce las funciones que describen las conmutaciones, y los dos casos con fuente terminan en la misma fórmula.
 En todos conviene buscar primero la tensión del capacitor o la corriente del inductor, porque no pueden saltar; las demás variables se deducen de ellas.
 :::
 
@@ -64,7 +64,7 @@ En todos conviene buscar primero la tensión del capacitor o la corriente del in
 
 ::: {.notes}
 El primer caso: un capacitor cargado que se descarga sobre un resistor.
-Vemos la ecuación, la constante de tiempo, la energía disipada, el método general con dos ejemplos del libro y un ejemplo propio, el resistor de descarga de una unidad de capacitor.
+Se presentan la ecuación, la constante de tiempo, la energía disipada, el método general con dos ejemplos del libro y un ejemplo propio, el resistor de descarga de una unidad de capacitor.
 :::
 
 ## La ecuación y su solución
@@ -93,12 +93,12 @@ Sección 7.2, ecuaciones (7.1) a (7.7), figura 7.1, pp. 254–255.
 :::
 
 ::: {.notes}
-El capacitor arranca cargado a V sub cero, con una energía de un medio de C V sub cero al cuadrado.
+El capacitor está inicialmente cargado a V sub cero, con una energía de un medio de C V sub cero al cuadrado.
 La LCK en el nodo superior dice que la corriente que baja por el capacitor más la que baja por el resistor suman cero.
 Con i sub C igual a C dv/dt e i sub R igual a v sobre R se obtiene una ecuación lineal, homogénea y de primer orden.
 Se separan las variables, dv sobre v igual a menos dt sobre RC, se integra y la constante se fija con la condición inicial.
 El resultado es una exponencial decreciente.
-Se llama respuesta natural porque es lo que hace el circuito librado a sí mismo: su forma la fijan los elementos, y la energía inicial sólo fija la escala.
+Se llama respuesta natural porque es el comportamiento del circuito por sí solo: su forma la fijan los elementos, y la energía inicial sólo fija la escala.
 Otra manera de llegar es probar una solución A e a la st: la ecuación da s igual a menos uno sobre RC.
 Ese camino, el de la ecuación característica, es el que se generaliza a los circuitos de segundo orden del capítulo 8.
 :::
@@ -126,11 +126,11 @@ Sección 7.2, ecuaciones (7.8) y (7.9), tabla 7.1, figuras 7.3 y 7.4, p. 256.
 ::: {.notes}
 El producto RC se mide en segundos: ohm por farad es volt sobre ampere por ampere segundo sobre volt.
 En t igual a tau la tensión vale e a la menos uno de su valor inicial, 36.8 %, y así se define la constante de tiempo.
-Cada intervalo tau la respuesta se vuelve a multiplicar por 0.368, desde cualquier instante: la exponencial no recuerda cuándo empezó.
+Cada intervalo tau la respuesta se vuelve a multiplicar por 0.368, desde cualquier instante: el factor no depende del instante de partida.
 Cinco constantes de tiempo es una convención práctica para dar el transitorio por terminado, no una propiedad física, porque la exponencial nunca llega a cero.
 La tangente en el origen tiene pendiente menos V sub cero sobre tau, así que si la caída siguiera a su ritmo inicial terminaría en una constante de tiempo; así se mide tau en un osciloscopio.
-Un tau chico da una respuesta rápida.
-En el circuito *RC*, más resistencia hace la descarga más lenta, porque la corriente que vacía al capacitor es menor.
+Un tau pequeño da una respuesta rápida.
+En el circuito *RC*, más resistencia hace la descarga más lenta, porque la corriente que descarga al capacitor es menor.
 :::
 
 ## Corriente, potencia y energía
@@ -153,11 +153,11 @@ Sección 7.2, ecuaciones (7.10) a (7.12), pp. 256–257.
 :::
 
 ::: {.notes}
-Conocida la tensión, todo lo demás sale de ella.
+Conocida la tensión, las demás variables se obtienen de ella.
 La corriente del resistor es la tensión dividida por R, con la misma exponencial.
 La potencia es el producto de tensión y corriente, y como es cuadrática decae con el doble de rapidez, con constante tau medios.
 Integrando la potencia desde cero hasta t se obtiene la energía disipada en el resistor; cuando t tiende a infinito, tiende a un medio de C V sub cero al cuadrado, exactamente la energía que el capacitor tenía al principio.
-Es una buena verificación de cualquier problema de descarga.
+Sirve como verificación de cualquier problema de descarga.
 Todas las tensiones y corrientes del circuito cambian con la misma constante de tiempo.
 «La constante de tiempo es la misma sin importar cómo se defina la salida.» — p. 257.
 :::
@@ -166,18 +166,18 @@ Todas las tensiones y corrientes del circuito cambian con la misma constante de 
 
 - Dato 1: $v(0) = V_0$, del circuito **antes** de la maniobra.
 - Dato 2: $\tau = R_{\text{Th}}C$, con $R_{\text{Th}}$ vista desde el capacitor **después**.
-- Con los dos, $v(t) = V_0\,e^{-t/\tau}$; el resto del circuito sale de $v$.
+- Con los dos, $v(t) = V_0\,e^{-t/\tau}$; el resto del circuito se obtiene de $v$.
 
 ::: {.ref}
 Sección 7.2, ejemplos 7.1 y 7.2, pp. 257–259.
 :::
 
 ::: {.notes}
-Con un solo capacitor rodeado de resistores, con o sin fuentes dependientes, alcanzan dos datos.
-La tensión inicial sale del circuito antes de la maniobra, con el capacitor abierto si estaba en régimen de cd.
-La constante de tiempo sale del circuito después de la maniobra: se quita el capacitor y se calcula la resistencia de Thevenin entre sus terminales, combinando todo lo que queda conectado; el error típico es usar otra resistencia.
-Las demás tensiones y corrientes salen de la del capacitor con las leyes de Kirchhoff.
-Lo aplicamos a los ejemplos 7.1 y 7.2 del libro.
+Con un solo capacitor rodeado de resistores, con o sin fuentes dependientes, bastan dos datos.
+La tensión inicial se obtiene del circuito anterior a la maniobra, con el capacitor abierto si estaba en régimen de cd.
+La constante de tiempo se obtiene del circuito posterior a la maniobra: se quita el capacitor y se calcula la resistencia de Thevenin entre sus terminales, combinando todo lo que queda conectado; el error típico es usar otra resistencia.
+Las demás tensiones y corrientes se obtienen de la del capacitor con las leyes de Kirchhoff.
+Se aplica a los ejemplos 7.1 y 7.2 del libro.
 :::
 
 ## Ejemplo 7.1 del libro: descarga en una red de resistores
@@ -192,10 +192,10 @@ Sección 7.2, ejemplo 7.1, figuras 7.5 y 7.6, pp. 257–258.
 :::
 
 ::: {.notes}
-El capacitor de 0.1 F arranca con 15 V y no hay fuentes: es un circuito *RC* sin fuente.
+El capacitor de 0.1 F tiene inicialmente 15 V y no hay fuentes: es un circuito *RC* sin fuente.
 Para la constante de tiempo se quita el capacitor y se mira desde sus terminales: el resistor de 5 Ω queda en paralelo con la serie de 8 y 12 Ω, 20 Ω, y el paralelo da 4 Ω.
 La constante de tiempo es 4 por 0.1, 0.4 segundos, y la tensión del capacitor es 15 e a la menos 2.5 t.
-La tensión v sub x sale del divisor entre 8 y 12 Ω: 12 vigésimos de v sub C, 9 e a la menos 2.5 t; i sub x es esa tensión sobre 12, 0.75 e a la menos 2.5 t amperes.
+La tensión v sub x se obtiene del divisor entre 8 y 12 Ω: 12 vigésimos de v sub C, 9 e a la menos 2.5 t; i sub x es esa tensión sobre 12, 0.75 e a la menos 2.5 t amperes.
 Todas decaen con la misma constante de tiempo.
 :::
 
@@ -232,7 +232,7 @@ Aplica la sección 7.2; esquema propio.
 El esquema muestra el modelo: la red de 13.2 kV y 50 Hz, entre fase y neutro, alimenta la unidad de capacitor de 5 microfarads a través de un interruptor.
 El interruptor abre en t igual a cero, cuando la corriente pasa por cero y la tensión está en su pico, así que el capacitor queda cargado a 10.778 kV.
 Desde ese instante la unidad queda aislada de la red: el capacitor y su resistor de descarga interno, en paralelo, forman un circuito *RC* sin fuente, y la tensión decae con una constante de tiempo igual a R por C.
-La pregunta es qué valor de R cumple los requisitos de descarga de las normas.
+Se busca el valor de R que cumple los requisitos de descarga de las normas.
 :::
 
 ## Ejemplo resuelto 1: resistor máximo
@@ -258,7 +258,7 @@ Aplica la sección 7.2, ecuación (7.9).
 ::: {.notes}
 Es un ejemplo propio con la unidad de capacitor de 5 microfarads del capítulo 6, conectada entre fase y neutro de una red de 13.2 kV y 50 Hz.
 El interruptor la desconecta cuando la corriente pasa por cero, que es cuando la tensión está en su pico, así que queda cargada a raíz de 2 por 13.2 kV sobre raíz de 3, 10.778 kV.
-Cada unidad tiene un resistor de descarga interno en paralelo, y las normas de capacitores de potencia, no el libro, fijan cuánto puede tardar la descarga; tomamos sus valores como referencia.
+Cada unidad tiene un resistor de descarga interno en paralelo, y las normas de capacitores de potencia, no el libro, fijan cuánto puede tardar la descarga; sus valores se toman como referencia.
 Despejando el tiempo de la exponencial, la tensión llega a un valor residual V sub r en tau por el logaritmo de V sub cero sobre V sub r.
 El requisito de tiempo máximo se convierte en una constante de tiempo máxima, y dividiendo por C, en una resistencia máxima.
 El requisito de la IEEE es más exigente, sobre todo porque da la mitad del tiempo: pide menos de 11.2 megaohms.
@@ -279,17 +279,17 @@ Aplica la sección 7.2, ecuaciones (7.9) y (7.12).
 ::: {.notes}
 Con 20 megaohms la constante de tiempo es de 100 segundos y la tensión llega a 75 V en 497 segundos, unos 8.3 minutos: cumple el requisito de la IEC pero no el de la IEEE.
 Al minuto todavía quedan 10.778 kV por e a la menos 0.6, 5.91 kV, el 55 % de la tensión inicial.
-La corriente de descarga arranca en apenas medio miliampere, así que los 290.4 J de la unidad tardan minutos en convertirse en calor; la integral de v al cuadrado sobre R desde cero a infinito da justo esa energía.
-En servicio normal el resistor está siempre conectado a la tensión de fase y disipa 2.9 W, nada frente a los 91 kvar de la unidad.
-Ése es el compromiso: un resistor más chico descarga más rápido, pero disipa más todo el tiempo.
-Mientras queda tensión apreciable la unidad no se puede reconectar, porque la diferencia con la red puede duplicarse; por eso los bancos tienen un bloqueo de reconexión de varios minutos y nadie toca una unidad sin ponerla antes a tierra.
+La corriente de descarga comienza en apenas medio miliampere, así que los 290.4 J de la unidad tardan minutos en convertirse en calor; la integral de v al cuadrado sobre R desde cero a infinito da esa misma energía.
+En servicio normal el resistor está siempre conectado a la tensión de fase y disipa 2.9 W, despreciable frente a los 91 kvar de la unidad.
+Ése es el compromiso: un resistor menor descarga más rápido, pero disipa más de manera permanente.
+Mientras queda tensión apreciable la unidad no se puede reconectar, porque la diferencia con la red puede duplicarse; por eso los bancos tienen un bloqueo de reconexión de varios minutos y una unidad no se toca sin ponerla antes a tierra.
 :::
 
 # 7.3 Circuito RL sin fuente
 
 ::: {.notes}
 El dual del caso anterior: un inductor con corriente inicial que la entrega a un resistor.
-Vemos la ecuación, la comparación con el *RC*, el ejemplo 7.3 del libro, con una fuente dependiente, y dos ejemplos más del libro en los que la maniobra deja variables que saltan.
+Se presentan la ecuación, la comparación con el *RC*, el ejemplo 7.3 del libro, con una fuente dependiente, y dos ejemplos más del libro en los que la maniobra deja variables que saltan.
 :::
 
 ## La ecuación y su solución
@@ -324,7 +324,7 @@ Ahora la variable natural es la corriente del inductor, porque es la que no pued
 En t igual a cero el inductor lleva I sub cero y guarda un medio de L I sub cero al cuadrado.
 La LTK alrededor del único lazo dice que la tensión del inductor más la del resistor suman cero; con L di/dt y R por i queda una ecuación del mismo tipo que la del *RC*.
 Separando variables e integrando entre cero y t, la corriente decae exponencialmente con constante de tiempo L sobre R, que también se mide en segundos: henry sobre ohm es volt segundo sobre ampere, por ampere sobre volt.
-A partir de la corriente salen la tensión del resistor, la potencia, que decae con tau medios, y la energía disipada.
+A partir de la corriente se obtienen la tensión del resistor, la potencia, que decae con tau medios, y la energía disipada.
 Igual que en el *RC*, cuando t tiende a infinito el resistor termina disipando toda la energía que el inductor tenía al principio.
 :::
 
@@ -348,11 +348,11 @@ Sección 7.3, p. 261; comparar con la sección 7.2.
 
 ::: {.notes}
 La tabla resume la dualidad entre los dos circuitos sin fuente.
-La fila que más se confunde es la de la resistencia.
+La fila que da lugar a más errores es la de la resistencia.
 En el *RC*, el resistor limita la corriente que descarga al capacitor, y cuanto mayor es, más tarda.
-En el *RL*, el resistor es lo que se opone a que la corriente siga circulando, y cuanto mayor es, más rápido la frena.
-En los extremos, un inductor ideal en cortocircuito mantendría su corriente para siempre, y uno que se abre la cortaría en un instante, con la sobretensión del ejemplo del contactor del capítulo 6.
-El método general es el mismo que en el *RC*: la corriente inicial sale del circuito anterior a la maniobra, y la constante de tiempo, de la resistencia de Thevenin que ve el inductor en el circuito posterior.
+En el *RL*, el resistor es lo que se opone a que la corriente siga circulando, y cuanto mayor es, más rápido la reduce.
+En los extremos, un inductor ideal en cortocircuito mantendría su corriente indefinidamente, y uno que se abre la cortaría en un instante, con la sobretensión del ejemplo del contactor del capítulo 6.
+El método general es el mismo que en el *RC*: la corriente inicial se obtiene del circuito anterior a la maniobra, y la constante de tiempo, de la resistencia de Thevenin que ve el inductor en el circuito posterior.
 :::
 
 ## Ejemplo resuelto 2 (ejemplo 7.3 del libro)
@@ -363,7 +363,7 @@ El método general es el mismo que en el *RC*: la corriente inicial sale del cir
 :::
 ::: {.column width="55%"}
 - $i(0) = 10\,\text{A}$; se piden $i$ e $i_x$.
-- Fuente dependiente: $R_{\text{Th}}$ no sale de serie y paralelo.
+- Fuente dependiente: $R_{\text{Th}}$ no se obtiene por serie y paralelo.
 :::
 ::::
 
@@ -382,7 +382,7 @@ Sección 7.3, ejemplo 7.3, figura 7.13, p. 261.
 ::: {.notes}
 Un inductor de 0.5 H con 10 A iniciales está en paralelo con un resistor de 2 Ω y con una rama de 4 Ω en serie con una fuente de tensión controlada por la corriente del inductor, 3i.
 Con una fuente dependiente no se pueden combinar los resistores; hay que excitar los terminales del inductor y medir.
-El libro usa una fuente de prueba de 1 V y dos ecuaciones de lazo; aquí alcanza una ecuación de nodo.
+El libro usa una fuente de prueba de 1 V y dos ecuaciones de lazo; aquí basta una ecuación de nodo.
 Si V es la tensión del nodo superior, bajan i por el inductor, V sobre 2 por el resistor de 2 Ω, y V menos 3i sobre 4 por la rama derecha.
 La LCK da V igual a menos i sobre 3.
 Visto desde el inductor, el resto se comporta como un resistor de un tercio de ohm, porque la corriente que el inductor le entrega es menos i.
@@ -408,9 +408,9 @@ Sección 7.3, ejemplo 7.3, figuras 7.13 y 7.14, pp. 261–262.
 
 ::: {.notes}
 Con un tercio de ohm, la constante de tiempo es 1.5 segundos y la corriente decae como 10 e a la menos dos tercios de t.
-La tensión del inductor es menos diez tercios por la misma exponencial, e i sub x, la mitad de esa tensión: es negativa, sube por el resistor de 2 Ω, porque la corriente del inductor tiene que volver por algún lado.
+La tensión del inductor es menos diez tercios por la misma exponencial, e i sub x, la mitad de esa tensión: es negativa, sube por el resistor de 2 Ω, porque la corriente del inductor debe retornar por las otras ramas.
 Para verificar, se quita el inductor y se inyecta 1 A en el nodo superior; la variable de control vale entonces menos 1 A, y la LCK da un tercio de volt.
-También cierra el balance de energía: el resistor de 2 Ω disipa 4.17 J, el de 4 Ω 208.33 J, y la fuente dependiente entrega 187.5 J; la diferencia son los 25 J iniciales.
+También se cumple el balance de energía: el resistor de 2 Ω disipa 4.17 J, el de 4 Ω 208.33 J, y la fuente dependiente entrega 187.5 J; la diferencia son los 25 J iniciales.
 Sin la fuente dependiente, tau sería cuatro veces menor.
 Con una ganancia mayor, la resistencia equivalente podría volverse negativa y la respuesta crecería: los circuitos con elementos activos pueden ser inestables.
 :::
@@ -445,7 +445,7 @@ Sección 7.3, ejemplo 7.5, figuras 7.19 y 7.20, pp. 264–265.
 :::
 
 ::: {.notes}
-Con el interruptor abierto mucho tiempo, el inductor de 2 H es un cortocircuito que anula el resistor de 6 Ω: la fuente de 10 V empuja 2 A por 2 más 3 Ω, y v sub o vale 6 V.
+Con el interruptor abierto mucho tiempo, el inductor de 2 H es un cortocircuito que anula el resistor de 6 Ω: la fuente de 10 V hace circular 2 A por 2 más 3 Ω, y v sub o vale 6 V.
 Al cerrar el interruptor, la fuente con su resistor de 2 Ω queda en cortocircuito y el inductor ve 3 Ω en paralelo con 6 Ω, 2 Ω: constante de tiempo de un segundo e i igual a 2 e a la menos t.
 La corriente del inductor es continua, pero v sub o salta de 6 a 4 V e i sub o, de cero a menos dos tercios de ampere: las variables que no son de estado se calculan en cero más, no se copian de cero menos.
 Por último, si una maniobra deja al inductor sin otro camino, la tensión crece sin límite; en la práctica se forma un arco, y en un problema el modelo estaría incompleto.
@@ -454,8 +454,8 @@ Por último, si una maniobra deja al inductor sin otro camino, la tensión crece
 # 7.4 Funciones singulares
 
 ::: {.notes}
-Una pausa matemática antes de conectar fuentes.
-El escalón, el impulso y la rampa permiten escribir una maniobra con una sola fórmula; además, el impulso explica qué pasa cuando se fuerza a saltar una variable que no puede hacerlo.
+Las herramientas matemáticas previas a la conexión de fuentes.
+El escalón, el impulso y la rampa permiten escribir una maniobra con una sola fórmula; además, el impulso explica qué ocurre cuando se fuerza a saltar una variable que no puede hacerlo.
 :::
 
 ## Escalón unitario
@@ -481,7 +481,7 @@ Sección 7.4, ecuaciones (7.24) a (7.28), figuras 7.23 a 7.26, pp. 265–267.
 ::: {.notes}
 Las funciones singulares, también llamadas de conmutación, son discontinuas o tienen derivada discontinua, y por eso sirven para describir maniobras.
 El escalón unitario vale cero para tiempos negativos y uno para positivos; no está definido en cero y no tiene unidades.
-Reemplazando t por t menos t sub cero se lo retrasa, y por t más t sub cero, se lo adelanta: una regla para no confundirse es que el salto ocurre donde el argumento se hace cero.
+Reemplazando t por t menos t sub cero se lo retrasa, y por t más t sub cero, se lo adelanta: una regla práctica es que el salto ocurre donde el argumento se hace cero.
 Una tensión que vale cero hasta t sub cero y V sub cero después se escribe en una línea, V sub cero por el escalón retrasado.
 Lo que importa al calcular condiciones iniciales: una fuente de tensión escalón equivale, antes del salto, a un cortocircuito, y una fuente de corriente escalón, a un circuito abierto.
 Confundirlas cambia el valor inicial de todo el circuito.
@@ -502,7 +502,7 @@ a < t_0 < b
 $$
 
 - Fuerza = área: $-4\,\delta(t - 3)$ tiene fuerza $-4$ en $t = 3$.
-- **Filtrado**: el impulso se queda con el valor de $f$ en $t_0$.
+- **Filtrado**: el impulso selecciona el valor de $f$ en $t_0$.
 
 ::: {.ref}
 Sección 7.4, ecuaciones (7.29) a (7.33), figuras 7.27 y 7.28, pp. 267–268.
@@ -510,11 +510,11 @@ Sección 7.4, ecuaciones (7.29) a (7.33), figuras 7.27 y 7.28, pp. 267–268.
 
 ::: {.notes}
 La derivada del escalón es el impulso unitario o función delta: vale cero en todas partes salvo en el origen, donde no está definida.
-Conviene imaginarlo como un pulso muy angosto y muy alto cuya área vale uno, entre cero menos y cero más, los instantes inmediatamente anterior y posterior al origen.
+Conviene representarlo como un pulso de duración muy corta y amplitud muy grande cuya área vale uno, entre cero menos y cero más, los instantes inmediatamente anterior y posterior al origen.
 Esa área se llama fuerza del impulso.
 La propiedad más útil es el filtrado, o muestreo: integrado contra una función continua en t sub cero, el impulso devuelve sólo el valor de la función en ese punto.
 Si t sub cero queda fuera del intervalo de integración, la integral es cero.
-Más adelante, con la transformada de Laplace, esta propiedad se vuelve una herramienta de uso diario.
+Más adelante, con la transformada de Laplace, esta propiedad se vuelve una herramienta de uso frecuente.
 :::
 
 ## Rampa unitaria y la cadena
@@ -540,8 +540,8 @@ Sección 7.4, ecuaciones (7.34) a (7.39), figuras 7.29 y 7.30, pp. 268–269.
 Integrando el escalón se obtiene la rampa unitaria, que vale cero para tiempos negativos y crece con pendiente uno a partir del origen.
 Como el escalón, se la retrasa o adelanta cambiando el argumento, y empieza a crecer donde el argumento se anula.
 Las tres funciones forman una cadena: el impulso es la derivada del escalón y el escalón es la derivada de la rampa; recorriendo la cadena al revés, cada una es la integral de la anterior.
-Hay muchas más funciones singulares, pero estas tres alcanzan para el análisis de circuitos.
-La cadena sirve para escribir formas de onda y también para derivarlas sin pensar tramo por tramo, como vemos en la diapositiva siguiente.
+Hay muchas más funciones singulares, pero estas tres bastan para el análisis de circuitos.
+La cadena sirve para escribir formas de onda y también para derivarlas sin analizar tramo por tramo, como se muestra en la diapositiva siguiente.
 :::
 
 ## Formas de onda por tramos
@@ -559,7 +559,7 @@ Sección 7.4, ecuación (7.32), ejemplos 7.6 a 7.9, pp. 269–273.
 Para escribir una forma de onda se la recorre de izquierda a derecha: cada salto suma un escalón del tamaño del salto, con su signo, y cada cambio de pendiente suma una rampa con el cambio de pendiente.
 Un pulso aislado es la diferencia de dos escalones; el libro lo llama función de compuerta, porque multiplicado por otra señal la deja pasar sólo dentro del intervalo.
 Derivar es bajar un lugar en la cadena: cada escalón se vuelve un impulso del mismo tamaño y cada rampa, un escalón.
-Una integral con un impulso adentro no hace falta calcularla: el impulso elige el valor del resto del integrando en su instante, siempre que ese instante caiga dentro de los límites.
+Una integral que contiene un impulso no requiere cálculo: el impulso selecciona el valor del resto del integrando en su instante, siempre que ese instante caiga dentro de los límites.
 Las cuatro diapositivas siguientes aplican estas reglas a los ejemplos 7.6 a 7.9 del libro.
 :::
 
@@ -576,9 +576,9 @@ Sección 7.4, ejemplo 7.6, figuras 7.31 y 7.32, p. 269.
 
 ::: {.notes}
 El pulso de la figura vale cero hasta los 2 segundos, sube a 10 V, se mantiene hasta los 5 segundos y vuelve a cero.
-Se lo arma con dos escalones: uno de más 10 que empieza en 2 y otro de menos 10 que empieza en 5 y cancela al primero.
+Se lo forma con dos escalones: uno de más 10 que empieza en 2 y otro de menos 10 que empieza en 5 y cancela al primero.
 Con factor común, es 10 por la diferencia entre u de t menos 2 y u de t menos 5.
-Para derivarlo no hace falta mirar la expresión: donde la señal es constante la derivada es cero, y en cada salto aparece un impulso del tamaño del salto.
+Para derivarlo no es necesario usar la expresión: donde la señal es constante la derivada es cero, y en cada salto aparece un impulso del tamaño del salto.
 Queda un impulso de área 10 en t igual a 2 y otro de área menos 10 en t igual a 5, que es lo que dibuja la figura 7.32 del libro.
 :::
 
@@ -586,7 +586,7 @@ Queda un impulso de área 10 en t igual a 2 y otro de área menos 10 en t igual 
 
 ![](img/cap07/fig-7-35.png){fig-alt="Figura 7.35: diente de sierra v(t) que crece en línea recta desde cero en t = 0 hasta 10 en t = 2 y cae verticalmente a cero en t = 2." width="100%" style="max-height: 44vh"}
 
-- $5r(t)$ sube; $-5r(t - 2)$ anula la pendiente; $-10u(t - 2)$ deshace el salto.
+- $5r(t)$ sube; $-5r(t - 2)$ anula la pendiente; $-10u(t - 2)$ cancela el salto.
 - $v(t) = 5r(t) - 5r(t - 2) - 10u(t - 2) = 5t[u(t) - u(t - 2)]$.
 
 ::: {.ref}
@@ -594,10 +594,10 @@ Sección 7.4, ejemplo 7.7, figuras 7.35 a 7.38, pp. 270–272.
 :::
 
 ::: {.notes}
-El diente de sierra sube en línea recta de cero a 10 entre 0 y 2 segundos y cae de golpe a cero.
+El diente de sierra sube en línea recta de cero a 10 entre 0 y 2 segundos y cae bruscamente a cero.
 Recorriéndolo de izquierda a derecha, en el origen empieza una pendiente de 5: una rampa, 5 r de t.
-En 2 segundos pasan dos cosas: la pendiente vuelve a cero, lo que se logra sumando una rampa de menos 5 que arranca en 2, y la señal cae 10 unidades, lo que se logra con un escalón de menos 10 en 2.
-El libro llega a lo mismo de otras dos maneras, como la rampa 5 t multiplicada por una compuerta entre 0 y 2, o como la rampa por un escalón invertido.
+En 2 segundos ocurren dos cosas: la pendiente vuelve a cero, lo que se logra sumando una rampa de menos 5 que empieza en 2, y la señal cae 10 unidades, lo que se logra con un escalón de menos 10 en 2.
+El libro llega al mismo resultado de otras dos maneras, como la rampa 5 t multiplicada por una compuerta entre 0 y 2, o como la rampa por un escalón invertido.
 Desarrollando el producto, 5 t por u de t menos 2 es 5 r de t menos 2 más 10 u de t menos 2, y aparece el mismo resultado.
 :::
 
@@ -622,7 +622,7 @@ Sección 7.4, ejemplo 7.8, p. 272.
 ::: {.notes}
 La señal viene dada por tramos, sin dibujo: vale 3 para tiempos negativos, menos 2 entre 0 y 1, y 2 t menos 4 desde 1 en adelante.
 Conviene dibujarla a mano alzada y recorrerla de izquierda a derecha.
-Arranca en 3, una constante para todo t.
+Parte de 3, una constante para todo t.
 En el origen baja de 3 a menos 2: un salto de menos 5, es decir, menos 5 u de t.
 En t igual a 1 el tramo recto vale 2 menos 4, menos 2, lo mismo que el tramo anterior: no hay salto, sólo cambia la pendiente de 0 a 2, y eso es una rampa, 2 r de t menos 1.
 El libro parte de 3 u de menos t y usa que u de menos t es 1 menos u de t para llegar a la misma expresión.
@@ -638,7 +638,7 @@ $$
 \int_{-\infty}^{\infty}\bigl[\delta(t - 1)e^{-t}\cos t + \delta(t + 1)e^{-t}\,\text{sen}\,t\bigr]\,dt = -2.0886
 $$
 
-- Cada impulso elige su término: $e^{-1}\cos 1 + e\,\text{sen}(-1) = 0.1988 - 2.2874$.
+- Cada impulso selecciona su término: $e^{-1}\cos 1 + e\,\text{sen}(-1) = 0.1988 - 2.2874$.
 
 ::: {.ref}
 Sección 7.4, ejemplo 7.9, ecuación (7.32), p. 273.
@@ -647,8 +647,8 @@ Sección 7.4, ejemplo 7.9, ecuación (7.32), p. 273.
 ::: {.notes}
 La propiedad de filtrado dice que integrar una función multiplicada por un impulso en t sub cero da el valor de la función en t sub cero, siempre que ese instante esté dentro de los límites.
 En la primera integral el impulso está en 2, que cae entre 0 y 10: basta evaluar el polinomio en 2, 4 más 8 menos 2, que da 10.
-En la segunda hay dos impulsos, en 1 y en menos 1, y cada uno elige su término: e a la menos 1 por coseno de 1, 0.1988, y e a la 1 por seno de menos 1, menos 2.2874.
-La suma es menos 2.0886; el libro corta la cuarta cifra decimal en lugar de redondearla y escribe 2.2873 y menos 2.0885.
+En la segunda hay dos impulsos, en 1 y en menos 1, y cada uno selecciona su término: e a la menos 1 por coseno de 1, 0.1988, y e a la 1 por seno de menos 1, menos 2.2874.
+La suma es menos 2.0886; el libro trunca la cuarta cifra decimal en lugar de redondearla y escribe 2.2873 y menos 2.0885.
 :::
 
 ## Qué significa un impulso en un circuito
@@ -657,8 +657,8 @@ $$
 i = C\,\frac{d}{dt}\bigl[V\,u(t)\bigr] = CV\,\delta(t)
 $$
 
-- Cortar de golpe $I_0$ en un inductor: $v = -LI_0\,\delta(t)$.
-- En la práctica: pulsos finitos, muy altos y muy cortos.
+- Interrumpir bruscamente $I_0$ en un inductor: $v = -LI_0\,\delta(t)$.
+- En la práctica: pulsos finitos, de gran amplitud y muy cortos.
 - Continuidad: no hay impulsos de $i_C$ ni de $v_L$.
 
 ::: {.ref}
@@ -668,16 +668,16 @@ Aplica la sección 7.4, ecuación (7.29), y la sección 6.4.
 ::: {.notes}
 Los impulsos no son sólo una herramienta para escribir derivadas: aparecen cuando se fuerza a saltar una variable de estado.
 Si una fuente ideal de tensión se conecta directamente a un capacitor descargado, su tensión tendría que pasar de cero a V en un instante, y la corriente sería un impulso que transporta toda la carga C por V en tiempo nulo.
-Del mismo modo, cortar de golpe la corriente de un inductor produce un impulso de tensión.
-En los circuitos reales siempre hay alguna resistencia o inductancia que convierte el impulso en un pulso finito, muy alto y muy corto: es la corriente de conexión de un banco de capacitores, que sólo limita la inductancia de la red, y la sobretensión al abrir una bobina, del capítulo 6.
-Las reglas de continuidad dicen, en el fondo, que en un circuito físico no hay impulsos de corriente en un capacitor ni de tensión en un inductor.
+Del mismo modo, interrumpir bruscamente la corriente de un inductor produce un impulso de tensión.
+En los circuitos reales siempre hay alguna resistencia o inductancia que convierte el impulso en un pulso finito, de amplitud muy grande y duración muy corta: es la corriente de conexión de un banco de capacitores, que sólo limita la inductancia de la red, y la sobretensión al abrir una bobina, del capítulo 6.
+Las reglas de continuidad equivalen a afirmar que en un circuito físico no hay impulsos de corriente en un capacitor ni de tensión en un inductor.
 :::
 
 # 7.5 Respuesta escalón de un circuito RC
 
 ::: {.notes}
-Ahora se conecta de golpe una fuente de cd a un circuito *RC*.
-Llegamos a la respuesta completa, la partimos de dos maneras, obtenemos la fórmula de los tres datos y la aplicamos al ejemplo 7.11 del libro y a la precarga del enlace de cd de un convertidor.
+Ahora se conecta bruscamente una fuente de cd a un circuito *RC*.
+Se obtiene la respuesta completa, se la separa de dos maneras, se deduce la fórmula de los tres datos y se la aplica al ejemplo 7.11 del libro y a la precarga del enlace de cd de un convertidor.
 :::
 
 ## La ecuación con fuente
@@ -707,12 +707,12 @@ Sección 7.5, ecuaciones (7.40) a (7.46), figura 7.40, pp. 273–274.
 :::
 
 ::: {.notes}
-La respuesta escalón es la que da el circuito cuando una fuente de cd se conecta de golpe.
-En la figura, un interruptor conecta la fuente V sub s a un capacitor que estaba cargado a V sub cero; la parte b es lo mismo escrito con una fuente escalón.
+La respuesta escalón es la que da el circuito cuando una fuente de cd se conecta bruscamente.
+En la figura, un interruptor conecta la fuente V sub s a un capacitor que estaba cargado a V sub cero; la parte b es el mismo circuito representado con una fuente escalón.
 La tensión del capacitor no salta, así que en cero más sigue valiendo V sub cero.
 La LCK en el nodo superior da una ecuación como la del caso sin fuente, pero con un término independiente.
-El truco para separar variables es restar V sub s: la variable nueva, v menos V sub s, obedece a la ecuación sin fuente.
-Al integrar y aplicar la condición inicial queda la respuesta completa: arranca en V sub cero y tiende exponencialmente a V sub s, con la misma constante de tiempo RC.
+El recurso para separar variables es restar V sub s: la variable nueva, v menos V sub s, obedece a la ecuación sin fuente.
+Al integrar y aplicar la condición inicial queda la respuesta completa: parte de V sub cero y tiende exponencialmente a V sub s, con la misma constante de tiempo RC.
 Para t negativo, la tensión es V sub cero.
 :::
 
@@ -724,7 +724,7 @@ v(t) = V_s\left(1 - e^{-t/\tau}\right)u(t)
 i(t) = \frac{V_s}{R}\,e^{-t/\tau}\,u(t)
 $$
 
-- $v$ arranca en cero y sube sin saltos; $i$ salta de 0 a $V_s/R$.
+- $v$ parte de cero y sube sin saltos; $i$ salta de 0 a $V_s/R$.
 - En $t = 0^+$, un capacitor descargado es un **cortocircuito**.
 - En régimen de cd es un **circuito abierto**.
 
@@ -733,12 +733,12 @@ Sección 7.5, ecuaciones (7.47) a (7.49), figura 7.42, p. 275.
 :::
 
 ::: {.notes}
-Si el capacitor arranca descargado, V sub cero es cero y la respuesta se reduce a V sub s por uno menos la exponencial, que con el escalón vale para todo t.
-La corriente sale derivando y multiplicando por C: arranca en V sub s sobre R y decae a cero.
+Si el capacitor está inicialmente descargado, V sub cero es cero y la respuesta se reduce a V sub s por uno menos la exponencial, que con el escalón vale para todo t.
+La corriente se obtiene derivando y multiplicando por C: comienza en V sub s sobre R y decae a cero.
 La tensión del capacitor es continua, pero la corriente salta en t igual a cero.
 En ese instante el capacitor descargado tiene tensión nula, así que se comporta como un cortocircuito y toda la tensión de la fuente cae en el resistor.
 Después de unas cinco constantes de tiempo la corriente se anula y el capacitor se comporta como un circuito abierto, la regla de cd del capítulo 6.
-Estas dos reglas, para el primer instante y para el régimen, permiten anticipar los valores extremos de cualquier variable antes de hacer cuentas.
+Estas dos reglas, para el primer instante y para el régimen, permiten anticipar los valores extremos de cualquier variable antes de hacer cálculos.
 :::
 
 ## Dos maneras de partir la respuesta
@@ -763,8 +763,8 @@ La respuesta completa tiene dos sumandos y se los puede agrupar de dos formas.
 Por su origen: la parte natural es la descarga de la energía inicial como si la fuente no existiera, y la forzada es lo que produce la fuente sobre el capacitor descargado.
 Es un caso de superposición: una respuesta a la condición inicial con la fuente apagada y otra a la fuente con la condición inicial nula.
 Por su duración: la parte transitoria es la que tiende a cero, y la permanente, también llamada estado estable, es lo que queda cuando el transitorio terminó.
-Con fuentes de cd y circuitos con pérdidas, la respuesta natural es toda transitoria, pero la forzada tiene una parte permanente y un trozo transitorio, menos V sub s por la exponencial.
-Las dos particiones suman lo mismo; elegir una u otra es cuestión de comodidad.
+Con fuentes de cd y circuitos con pérdidas, la respuesta natural es toda transitoria, pero la forzada tiene una parte permanente y otra transitoria, menos V sub s por la exponencial.
+Las dos particiones suman lo mismo; elegir una u otra es cuestión de conveniencia.
 :::
 
 ## La fórmula de los tres datos
@@ -785,13 +785,13 @@ Sección 7.5, ecuaciones (7.53) y (7.54), ejemplo 7.10, pp. 276–277.
 
 ::: {.notes}
 Cualquiera sea la partición, la respuesta queda escrita con tres datos.
-El valor inicial sale del circuito anterior a la maniobra y de la continuidad de la tensión del capacitor.
-El valor final sale del circuito posterior en régimen de cd, con el capacitor abierto.
-La constante de tiempo sale del circuito posterior con las fuentes independientes apagadas; las dependientes quedan.
+El valor inicial se obtiene del circuito anterior a la maniobra y de la continuidad de la tensión del capacitor.
+El valor final se obtiene del circuito posterior en régimen de cd, con el capacitor abierto.
+La constante de tiempo se obtiene del circuito posterior con las fuentes independientes apagadas; las dependientes quedan.
 Si la maniobra ocurre en t sub cero, la exponencial se retrasa.
 La fórmula vale para cualquier tensión o corriente, porque todas tienen la misma constante de tiempo; pero si la variable no es de estado, su valor inicial es el de cero más, calculado con el capacitor reemplazado por una fuente igual a su tensión.
-Y vale sólo si las fuentes son constantes después de la maniobra.
-La aplicamos enseguida al ejemplo 7.10 del libro.
+Además, vale sólo si las fuentes son constantes después de la maniobra.
+Se aplica a continuación al ejemplo 7.10 del libro.
 :::
 
 ## Ejemplo 7.10 del libro: interruptor de dos posiciones
@@ -819,7 +819,7 @@ La tensión es 30 menos 15 e a la menos 0.5 t, que vale 20.90 V al segundo y 27.
 ![](img/cap07/fig-7-45.png){fig-alt="Figura 7.45: fuente 30u(t) V a la izquierda, resistor de 10 Ω con corriente i hacia la derecha, y luego en paralelo un resistor de 20 Ω, el capacitor de 1/4 F con tensión v y, a través de un interruptor que se abre en t = 0, una fuente de 10 V." width="100%"}
 :::
 ::: {.column width="45%"}
-- $t < 0$: $30u(t)$ es un corto y la fuente de 10 V fija $v(0^-) = 10\,\text{V}$.
+- $t < 0$: $30u(t)$ es un cortocircuito y la fuente de 10 V fija $v(0^-) = 10\,\text{V}$.
 - $i(0^-) = (0 - 10)/10 = -1\,\text{A}$.
 - $t > 0$: $v(\infty) = 20\,\text{V}$ y $\tau = 5/3\,\text{s}$.
 :::
@@ -866,11 +866,11 @@ Sección 7.5, ejemplo 7.11, figuras 7.45 y 7.46, pp. 278–279; gráfica propia.
 
 ::: {.notes}
 La tensión del capacitor va de 10 a 20 V con la exponencial de constante cinco tercios.
-El libro obtiene la corriente sumando las del resistor de 20 Ω y del capacitor; aquí aplicamos la fórmula de los tres datos directamente a i, con su propio valor inicial.
+El libro obtiene la corriente sumando las del resistor de 20 Ω y del capacitor; aquí se aplica la fórmula de los tres datos directamente a i, con su propio valor inicial.
 En cero más el capacitor sigue en 10 V pero la fuente ya vale 30, así que i vale 2 A; en régimen, 30 sobre 30, 1 A.
 Usar menos 1 A, el valor de cero menos, habría dado un resultado equivocado: la gráfica muestra el salto de la corriente mientras la tensión es continua.
 La LTK en la malla de la fuente se cumple en todo instante, y una simulación en ngspice da 14.512 V y 1.549 A en un segundo, los valores de las fórmulas.
-El balance de energía también cierra: la fuente entrega 50 J por encima de su régimen; 37.5 quedan en el capacitor y 12.5 se disipan.
+El balance de energía también se cumple: la fuente entrega 50 J por encima de su régimen; 37.5 quedan en el capacitor y 12.5 se disipan.
 :::
 
 ## Ejemplo resuelto 4 (original): precarga del enlace de cd
@@ -886,7 +886,7 @@ Aplica la sección 7.5; esquema propio.
 ::: {.notes}
 El esquema muestra el circuito de precarga: la batería de 800 V alimenta el banco de capacitores de 10 milifarads del enlace de cd a través del resistor de precarga de 20 Ω.
 En paralelo con el resistor hay un contactor, abierto durante la precarga, que se cierra cuando la tensión del enlace llega al 95 % y deja el resistor en cortocircuito.
-El capacitor arranca descargado, así que durante la precarga el circuito es un *RC* serie con fuente constante: la respuesta escalón de la sección 7.5.
+El capacitor está inicialmente descargado, así que durante la precarga el circuito es un *RC* serie con fuente constante: la respuesta escalón de la sección 7.5.
 La corriente i que marca la flecha es la misma en la batería, en el resistor y en el capacitor.
 :::
 
@@ -910,7 +910,7 @@ Aplica la sección 7.5, ecuaciones (7.48) y (7.49).
 Es un ejemplo propio: un sistema de almacenamiento con baterías se conecta a la red a través de un inversor, y el banco de capacitores de su enlace de cd hay que cargarlo antes de cerrar el contactor principal.
 Se lo carga desde la batería de 800 V a través de un resistor de 20 Ω, y cuando la tensión llega al 95 % un contactor pone el resistor en cortocircuito.
 La constante de tiempo es de 0.2 segundos.
-El capacitor arranca descargado, así que en cero más es un cortocircuito y la corriente es máxima, 40 A.
+El capacitor está inicialmente descargado, así que en cero más es un cortocircuito y la corriente es máxima, 40 A.
 La tensión llega al 95 % cuando la exponencial vale 0.05, después de tau por el logaritmo de 20, unos 0.6 segundos: tres constantes de tiempo, el 95 % de la tabla 7.1.
 Una simulación en ngspice da el cruce de 760 V en 0.5991 segundos.
 :::
@@ -938,7 +938,7 @@ Sin resistor, la corriente quedaría limitada por la resistencia interna de la b
 
 ::: {.notes}
 El dual de la sección anterior: una fuente de cd se conecta a un inductor en serie con un resistor.
-Llegamos a la misma fórmula sin integrar, y la aplicamos a dos maniobras sucesivas del ejemplo 7.13 y a la bobina de disparo de un interruptor.
+Se obtiene la misma fórmula sin integrar, y se la aplica a dos maniobras sucesivas del ejemplo 7.13 y a la bobina de disparo de un interruptor.
 :::
 
 ## Sin volver a integrar
@@ -987,9 +987,9 @@ Sección 7.6, ecuaciones (7.63) y (7.64), figura 7.50, p. 281.
 :::
 
 ::: {.notes}
-Si el inductor arranca sin corriente, la corriente crece desde cero hacia V sub s sobre R, y la tensión del inductor, L por la derivada, arranca en V sub s y decae a cero.
-Es el dual exacto de la carga de un capacitor: en el primer instante el inductor sin corriente se comporta como un circuito abierto y se lleva toda la tensión de la fuente; en régimen de cd es un cortocircuito.
-Enseguida, el ejemplo 7.12 del libro, con un inductor que sí arranca con corriente.
+Si el inductor no tiene corriente inicial, la corriente crece desde cero hacia V sub s sobre R, y la tensión del inductor, L por la derivada, comienza en V sub s y decae a cero.
+Es el dual exacto de la carga de un capacitor: en el primer instante el inductor sin corriente se comporta como un circuito abierto y recibe toda la tensión de la fuente; en régimen de cd es un cortocircuito.
+A continuación, el ejemplo 7.12 del libro, con un inductor que sí tiene corriente inicial.
 :::
 
 ## Ejemplo 7.12 del libro: se abre el puente de un resistor
@@ -1035,10 +1035,10 @@ Sección 7.6, ejemplo 7.13, figura 7.53, p. 283.
 ::: {.notes}
 En t igual a cero se cierra S sub 1, que conecta una fuente de 40 V con 4 Ω al nodo P; de P salen 6 Ω en serie con un inductor de 5 H.
 En t igual a 4 segundos se cierra S sub 2, que conecta al mismo nodo una fuente de 10 V a través de 2 Ω.
-Hay tres intervalos, y en cada maniobra la corriente del inductor es la que pasa de uno al siguiente.
+Hay tres intervalos, y en cada maniobra la corriente del inductor es la que se conserva de uno al siguiente.
 Antes de cero no hay fuente conectada, así que la corriente es nula y sigue nula en cero más.
 Entre cero y cuatro segundos el inductor ve 10 Ω en serie con la fuente de 40 V: valor final 4 A y constante de tiempo medio segundo.
-A los 2 segundos van 3.927 A, y a los 4 segundos, después de ocho constantes de tiempo, el primer transitorio terminó.
+A los 2 segundos la corriente vale 3.927 A, y a los 4 segundos, después de ocho constantes de tiempo, el primer transitorio terminó.
 :::
 
 ## Ejemplo resuelto 5: después de 4 s
@@ -1062,7 +1062,7 @@ Sección 7.6, ejemplo 7.13, figura 7.53, pp. 283–284.
 :::
 
 ::: {.notes}
-Con S sub 2 cerrado, el valor final sale de la LCK en P con el inductor en cortocircuito: v sub P vale 180 sobre 11 V y la corriente final, 30 sobre 11 A.
+Con S sub 2 cerrado, el valor final se obtiene de la LCK en P con el inductor en cortocircuito: v sub P vale 180 sobre 11 V y la corriente final, 30 sobre 11 A.
 Con las dos fuentes apagadas, el inductor ve 6 Ω en serie con el paralelo de 4 y 2 Ω, veintidós tercios de ohm, y la constante de tiempo es 0.682 segundos.
 La corriente inicial de este tramo es la que dejó el anterior, 3.9987 A; el libro la redondea a 4 A y por eso escribe 1.273 en lugar de 1.271.
 A los 5 segundos la corriente vale 3.021 A.
@@ -1083,7 +1083,7 @@ Aplica la sección 7.6; esquema propio.
 ::: {.notes}
 El esquema muestra el circuito de disparo: la batería de 110 V de la subestación, el contacto del relé de protección, que se cierra en t igual a cero, y la bobina de disparo del interruptor, representada por su resistencia de 22 Ω en serie con su inductancia de 0.11 henry.
 Es un circuito *RL* serie con fuente constante y sin corriente inicial: la respuesta escalón de la sección 7.6.
-La bobina libera el mecanismo de apertura cuando la corriente i llega a 3 A; la pregunta es cuánto tarda, con la batería a su tensión nominal y con la batería baja.
+La bobina libera el mecanismo de apertura cuando la corriente i llega a 3 A; se busca cuánto tarda, con la batería a su tensión nominal y con la batería baja.
 :::
 
 ## Ejemplo resuelto 6: tensión nominal
@@ -1102,10 +1102,10 @@ Aplica la sección 7.6, ecuación (7.63), y el ejemplo 7.21.
 
 ::: {.notes}
 Es un ejemplo propio.
-Cuando un relé de protección decide abrir un interruptor de potencia, cierra un contacto que conecta la bobina de disparo a la batería de 110 V de la subestación.
-La bobina arranca sin corriente, y para t positivo es un circuito *RL* serie con la batería: constante de tiempo de 5 milisegundos y corriente final de 5 A.
+Cuando un relé de protección ordena la apertura de un interruptor de potencia, cierra un contacto que conecta la bobina de disparo a la batería de 110 V de la subestación.
+La bobina no tiene corriente inicial, y para t positivo es un circuito *RL* serie con la batería: constante de tiempo de 5 milisegundos y corriente final de 5 A.
 Despejando el instante en que la corriente llega al umbral, con la misma fórmula que el libro usa para el relevador del ejemplo 7.21, se obtienen 4.58 milisegundos.
-En cero más toda la tensión cae sobre la inductancia y la corriente crece a mil amperes por segundo; a ese ritmo llegaría a 3 A en 3 milisegundos, pero la caída en la resistencia la va frenando.
+En cero más toda la tensión cae sobre la inductancia y la corriente crece a mil amperes por segundo; con esa pendiente llegaría a 3 A en 3 milisegundos, pero la caída en la resistencia reduce la pendiente.
 :::
 
 ## Ejemplo resuelto 6: batería baja
@@ -1126,17 +1126,17 @@ Aplica la sección 7.6, ecuación (7.62).
 ::: {.notes}
 La constante de tiempo no depende de la tensión de la batería; lo que cambia es la corriente final y, con ella, la fracción del recorrido que hay que cubrir para llegar al umbral.
 Con la batería al 70 % el tiempo se duplica.
-La corriente nunca pasa de V sobre R; si ese valor es menor que 3 A, el mecanismo no se libera por más que el contacto siga cerrado.
+La corriente nunca pasa de V sobre R; si ese valor es menor que 3 A, el mecanismo no se libera aunque el contacto siga cerrado.
 El límite es 66 V, el 60 % de la nominal, y cerca de ese valor el tiempo crece sin límite porque el logaritmo tiende a infinito.
 Como referencia fuera del libro, las normas de aparamenta de alta tensión piden en general que los disparadores de apertura funcionen entre el 70 y el 110 % de la tensión auxiliar de cd; esta bobina dispara en todo ese rango.
-Esos milisegundos se suman al tiempo del relé y al del interruptor, y el estudio de coordinación de protecciones tiene que contarlos.
+Esos milisegundos se suman al tiempo del relé y al del interruptor, y el estudio de coordinación de protecciones debe incluirlos.
 :::
 
 # 7.7 Circuitos de primer orden con amplificadores operacionales
 
 ::: {.notes}
 Un amplificador operacional con un solo capacitor forma un circuito de primer orden.
-Vemos las dos observaciones que evitan casi todos los errores y los tres ejemplos del libro, con el capacitor en la entrada, en la retroalimentación y en la salida.
+Se presentan las dos observaciones que evitan casi todos los errores y los tres ejemplos del libro, con el capacitor en la entrada, en la retroalimentación y en la salida.
 :::
 
 ## Capacitor y amplificador operacional
@@ -1153,8 +1153,8 @@ Sección 7.7, figuras 7.55 a 7.62, pp. 284–289.
 
 ::: {.notes}
 El integrador y el diferenciador del capítulo 6 ya eran circuitos de primer orden.
-Los inductores casi no se usan con amplificadores operacionales, así que la sección trata sólo circuitos *RC*.
-Las herramientas son las de siempre: análisis nodal con las dos reglas del amplificador ideal, o el equivalente de Thevenin visto desde el capacitor seguido de la fórmula de los tres datos.
+Los inductores rara vez se usan con amplificadores operacionales, por lo que la sección trata sólo circuitos *RC*.
+Las herramientas son las ya conocidas: análisis nodal con las dos reglas del amplificador ideal, o el equivalente de Thevenin visto desde el capacitor seguido de la fórmula de los tres datos.
 La continuidad vale sólo para la tensión del capacitor; la salida del amplificador puede saltar, y su valor en cero más se calcula con el capacitor reemplazado por una fuente igual a su tensión inicial.
 Al calcular la constante de tiempo el amplificador no se apaga: sigue imponiendo la tierra virtual y su salida sigue siendo una fuente ideal.
 Por eso el capacitor suele ver un solo resistor, el que lo une a un nodo cuya tensión fija el amplificador.
@@ -1196,7 +1196,7 @@ Sección 7.7, ejemplo 7.15, figura 7.57, pp. 286–287.
 :::
 
 ::: {.notes}
-Al cerrar el interruptor, el divisor de 10 y 20 kΩ lleva 2 V a la entrada no inversora; como en ese lazo no hay nada que almacene energía, esos 2 V son constantes.
+Al cerrar el interruptor, el divisor de 10 y 20 kΩ lleva 2 V a la entrada no inversora; como en ese lazo no hay elementos que almacenen energía, esos 2 V son constantes.
 El capacitor de 1 microfarad está en paralelo con los 50 kΩ de la retroalimentación, y como la entrada inversora tiene la tensión fija de la no inversora, el capacitor ve sólo esos 50 kΩ: constante de tiempo de 0.05 segundos.
 En cero más el capacitor está descargado, es un cortocircuito y el circuito es un seguidor, con 2 V a la salida; en régimen es un circuito abierto y queda un no inversor de ganancia 3.5, con 7 V.
 La salida es 7 menos 5 e a la menos 20 t.
@@ -1223,7 +1223,7 @@ La constante de tiempo es 5 kΩ por 2 microfarads, 0.01 segundos, y la salida es
 
 ::: {.notes}
 El simulador resuelve el circuito paso a paso en el tiempo y sirve para comprobar los cálculos a mano.
-Vemos el procedimiento del libro con *PSpice* y el ejemplo 7.18 resuelto a mano y con ngspice, el simulador libre que usan estos apuntes.
+Se presentan el procedimiento del libro con *PSpice* y el ejemplo 7.18 resuelto a mano y con ngspice, el simulador libre que usan estos apuntes.
 :::
 
 ## Qué hace el simulador
@@ -1257,7 +1257,7 @@ Sección 7.8, ejemplo 7.17, figuras 7.63 a 7.65, pp. 289–290.
 :::
 
 ::: {.notes}
-Antes de cerrar el interruptor el inductor está desconectado, así que arranca sin corriente.
+Antes de cerrar el interruptor el inductor está desconectado, así que no tiene corriente inicial.
 Al cerrarlo, la fuente de 6 A con su resistor de 2 Ω en paralelo alimenta la serie de 4 Ω y 3 H.
 En régimen el inductor es un cortocircuito y el divisor de corriente le deja 6 por 2 sextos, 2 A.
 Con la fuente de corriente apagada, que es un circuito abierto, el inductor ve 2 más 4 Ω, 6 Ω, y la constante de tiempo es 3 sobre 6, medio segundo.
@@ -1327,7 +1327,7 @@ Sección 7.8, ejemplo 7.18, figuras 7.67 a 7.70, pp. 290–292.
 El archivo reproduce el método del libro en el que los interruptores definen solos la condición inicial.
 Cada interruptor es una llave de ngspice, S1 y S2, controlada por una fuente auxiliar que cambia de valor en el primer microsegundo: la de la izquierda se cierra y la de la derecha se abre.
 El modelo de la llave tiene un microohm cerrada y un teraohm abierta, valores que no alteran el circuito.
-El simulador calcula primero el punto de operación con las llaves en su estado inicial, y de ahí sale la tensión de menos 8 V del capacitor, sin cargarla a mano.
+El simulador calcula primero el punto de operación con las llaves en su estado inicial, y de ahí se obtiene la tensión de menos 8 V del capacitor, sin cargarla a mano.
 El análisis transitorio de 5 segundos, cinco constantes de tiempo, da los valores de la fórmula en cada instante.
 Así se verificaron todas las simulaciones de los ejemplos de este capítulo.
 :::
@@ -1353,7 +1353,7 @@ Sección 7.9.1, figura 7.73, p. 293.
 :::
 
 ::: {.notes}
-La fórmula sale de despejar t en la fórmula de los tres datos, y sólo tiene solución si el umbral está entre el valor inicial y el final.
+La fórmula se obtiene al despejar t en la fórmula de los tres datos, y sólo tiene solución si el umbral está entre el valor inicial y el final.
 En el circuito de retraso una fuente de 110 V carga un capacitor de 0.1 microfarad a través de un resistor fijo y uno variable, con una lámpara de neón en paralelo que no conduce hasta los 70 V.
 Al encender, la lámpara descarga el capacitor, se apaga y el ciclo vuelve a empezar: un oscilador de relajación, como las balizas de una obra vial.
 Moviendo el resistor variable se cambia la constante de tiempo y, con ella, el ritmo.
@@ -1387,9 +1387,9 @@ Sección 7.9.2, ecuaciones (7.65) y (7.66), figura 7.75, pp. 295–296.
 :::
 
 ::: {.notes}
-El flash carga un capacitor desde una fuente de cd de alta tensión a través de un resistor grande, con el interruptor en la posición 1, y lo descarga sobre la lámpara, de resistencia chica, en la posición 2; cada proceso dura unas cinco constantes de tiempo.
+El flash carga un capacitor desde una fuente de cd de alta tensión a través de un resistor grande, con el interruptor en la posición 1, y lo descarga sobre la lámpara, de resistencia pequeña, en la posición 2; cada proceso dura unas cinco constantes de tiempo.
 Convierte poca corriente durante mucho tiempo en mucha corriente durante poco tiempo, como la soldadura por puntos.
-La misma energía, un medio de C por la tensión al cuadrado, entra en segundos o minutos y sale en una fracción de segundo; la diapositiva siguiente pone números.
+La misma energía, un medio de C por la tensión al cuadrado, entra en segundos o minutos y sale en una fracción de segundo; la diapositiva siguiente da los valores.
 :::
 
 ## Ejemplo 7.20 del libro: el flash
@@ -1413,7 +1413,7 @@ Sección 7.9.2, ejemplo 7.20, ecuaciones (7.65) y (7.66), figura 7.75, p. 296.
 ::: {.notes}
 Un flash con un resistor limitador de 6 kΩ, un capacitor de 2000 microfarads cargado a 240 V y una lámpara de 12 Ω.
 La corriente de carga es máxima al principio, con el capacitor descargado: 240 sobre 6000, 40 mA; la carga completa lleva cinco constantes de tiempo, 5 por 6 kΩ por 2 milifarads, 60 segundos.
-La descarga también arranca con toda la tensión, ahora sobre 12 Ω: 20 A de pico, y dura 5 por 12 Ω por 2 milifarads, 0.12 segundos.
+La descarga también comienza con toda la tensión, ahora sobre 12 Ω: 20 A de pico, y dura 5 por 12 Ω por 2 milifarads, 0.12 segundos.
 La energía guardada es un medio de 2 milifarads por 240 al cuadrado, 57.6 J, y repartida en la descarga da una potencia media de 480 W; al principio la lámpara recibe 240 al cuadrado sobre 12, 4.8 kW.
 :::
 
@@ -1428,7 +1428,7 @@ Sección 7.9.3, figura 7.77, pp. 296–297.
 :::
 
 ::: {.notes}
-Un relevador es un interruptor accionado por un electroimán: al cerrar S sub 1, la corriente de la bobina crece como en un circuito *RL*, y cuando el campo es bastante fuerte atrae el contacto móvil y cierra S sub 2.
+Un relevador es un interruptor accionado por un electroimán: al cerrar S sub 1, la corriente de la bobina crece como en un circuito *RL*, y cuando el campo alcanza la fuerza necesaria atrae el contacto móvil y cierra S sub 2.
 El tiempo entre los dos cierres es el tiempo de retardo del relevador.
 Es el mismo cálculo que la bobina de disparo de la sección 7.6, y la diapositiva siguiente lo hace con los números de un relevador.
 :::
@@ -1453,7 +1453,7 @@ Sección 7.9.3, ejemplo 7.21, figura 7.77, pp. 297–298.
 
 ::: {.notes}
 La bobina del relevador tiene 150 Ω y 30 milihenrys, se alimenta con 12 V, y el contacto se cierra cuando la corriente llega a 50 mA.
-Arranca sin corriente y tiende a 12 sobre 150, 80 mA, con una constante de tiempo de L sobre R, 0.2 milisegundos.
+Parte sin corriente y tiende a 12 sobre 150, 80 mA, con una constante de tiempo de L sobre R, 0.2 milisegundos.
 La corriente es 80 por uno menos e a la menos t sobre tau, en miliamperes; igualándola a 50 queda e a la menos t sub d sobre tau igual a tres octavos.
 Tomando logaritmo, t sub d es 0.2 por el logaritmo de ocho tercios, 0.196 milisegundos: menos de una constante de tiempo, porque 50 mA es el 62.5 % del valor final y en una constante se llega al 63.2 %.
 Es la misma fórmula del umbral que se usó en el circuito de retraso y en la bobina de disparo.
@@ -1466,7 +1466,7 @@ Es la misma fórmula del umbral que se usó en el circuito de retraso y en la bo
 ![](img/cap07/fig-7-78.png){fig-alt="Figura 7.78: batería Vs, interruptor y resistor R en serie, alimentando el inductor L (bobina de encendido, con corriente i y tensión v) que está conectado en paralelo con la bujía; una flecha señala el entrehierro entre los electrodos." width="100%"}
 :::
 ::: {.column width="50%"}
-- Carga en $t \approx 5L/R$; al abrir, $L\,di/dt$ enorme: chispa.
+- Carga en $t \approx 5L/R$; al abrir, $L\,di/dt$ muy grande: chispa.
 - La chispa dura hasta disipar $\tfrac{1}{2}LI^2$.
 
 $$
@@ -1482,8 +1482,8 @@ Sección 7.9.4, ecuación (7.67), figura 7.78, p. 298.
 ::: {.notes}
 La bujía necesita miles de volts entre sus electrodos y la batería da 12 V.
 La bobina de encendido resuelve la diferencia con la relación del inductor: con el interruptor cerrado, la corriente crece hasta V sub s sobre R en unas cinco constantes de tiempo.
-Al abrirlo, la corriente cae a cero en un tiempo muy corto, la tensión se dispara y salta la chispa, que dura hasta que se disipa la energía de la bobina.
-Es el cálculo del contactor del capítulo 6, aprovechado a propósito; la diapositiva siguiente le pone números.
+Al abrirlo, la corriente cae a cero en un tiempo muy corto, la tensión alcanza un valor muy alto y salta la chispa, que dura hasta que se disipa la energía de la bobina.
+Es el cálculo del contactor del capítulo 6, con la sobretensión usada deliberadamente; la diapositiva siguiente da los valores.
 En la red, el mismo mecanismo aparece cuando un interruptor corta antes del cero la corriente de magnetización de un transformador en vacío o de un reactor, el llamado corte de corriente; la sobretensión se controla con descargadores.
 :::
 
@@ -1556,9 +1556,9 @@ Aplica las secciones 7.3 y 7.6; la respuesta senoidal es del capítulo 9.
 Es un ejemplo propio.
 Cada fase, vista desde la falla, es una fuente senoidal en serie con R y L, que antes de la falla llevaba una corriente despreciable.
 La impedancia es 7621 V sobre 10 kA, 0.762 Ω, y X sobre R se eligió en 14.14 para que la constante de tiempo sea 45 milisegundos, el valor de referencia de la norma de interruptores IEC 62271-100; no es un dato del libro.
-La fuente no es constante, pero la idea de la sección 7.5 sigue valiendo: respuesta completa igual a forzada más natural.
+La fuente no es constante, pero la idea de la sección 7.5 sigue siendo válida: respuesta completa igual a forzada más natural.
 La forzada es la corriente de régimen senoidal, que se calcula en el capítulo 9 y aquí se toma como dato; la natural es la del *RL*.
-La corriente del inductor no salta, así que la natural tiene que compensar el valor de la forzada en t igual a cero: menos 14.11 kA.
+La corriente del inductor no salta, así que la natural debe compensar el valor de la forzada en t igual a cero: menos 14.11 kA.
 Si la falla ocurriera con alfa igual a theta, la componente de cd sería nula.
 :::
 
@@ -1566,7 +1566,7 @@ Si la falla ocurriera con alfa igual a theta, la componente de cd sería nula.
 
 :::: {.columns}
 ::: {.column width="68%"}
-![](img/cap07/grafica-cortocircuito.png){fig-alt="Gráfica de la corriente de cortocircuito durante 120 ms: la componente de ca oscila con 14.1 kA de amplitud, la componente de cd arranca en 14.1 kA y decae, y la corriente total arranca en cero, llega a un pico de 25.5 kA a los 9.59 ms y se vuelve simétrica; a los 50 ms la componente de cd vale 4.64 kA." width="100%"}
+![](img/cap07/grafica-cortocircuito.png){fig-alt="Gráfica de la corriente de cortocircuito durante 120 ms: la componente de ca oscila con 14.1 kA de amplitud, la componente de cd comienza en 14.1 kA y decae, y la corriente total comienza en cero, llega a un pico de 25.5 kA a los 9.59 ms y se vuelve simétrica; a los 50 ms la componente de cd vale 4.64 kA." width="100%"}
 :::
 ::: {.column width="32%"}
 - Pico: $I_m(1 + e^{-10/45}) \approx 25.5\,\text{kA}$.
@@ -1580,8 +1580,8 @@ Aplica las secciones 7.3 y 7.6; gráfica propia.
 :::
 
 ::: {.notes}
-La corriente total es máxima cerca de medio ciclo después de la falla, cuando la componente de ca llega a su pico y la de cd todavía no decayó mucho.
-El máximo exacto, donde se anula la derivada, es 25.52 kA a los 9.59 milisegundos, 1.804 veces la amplitud de ca; la fórmula empírica de kappa de la IEC 60909 da 1.813, muy cerca.
+La corriente total es máxima cerca de medio ciclo después de la falla, cuando la componente de ca llega a su pico y la de cd todavía ha decaído poco.
+El máximo exacto, donde se anula la derivada, es 25.52 kA a los 9.59 milisegundos, 1.804 veces la amplitud de ca; la fórmula empírica de kappa de la IEC 60909 da 1.813, un valor próximo.
 Ese pico fija los esfuerzos electrodinámicos sobre barras y aisladores y la capacidad de cierre de los interruptores.
 Cuando el interruptor separa sus contactos, a los 50 milisegundos, la componente de cd todavía vale el 33 % de la amplitud de ca, y el interruptor tiene que cortar una corriente asimétrica.
 Una simulación en ngspice da los mismos valores.
@@ -1591,7 +1591,7 @@ Las redes de transmisión, con X sobre R grande, tienen componentes de cd más l
 # 7.10 Resumen
 
 ::: {.notes}
-Repasamos lo esencial del capítulo en dos diapositivas y cerramos con los problemas recomendados por sección, antes del capítulo 8, donde aparecen dos elementos de almacenamiento.
+Se repasa lo esencial del capítulo en dos diapositivas y se cierra con los problemas recomendados por sección, antes del capítulo 8, donde aparecen dos elementos de almacenamiento.
 :::
 
 ## Resumen (1 de 2)
@@ -1609,7 +1609,7 @@ Sección 7.10, puntos 1 a 3, 5 a 7, pp. 299–300.
 ::: {.notes}
 Un circuito con un solo elemento de almacenamiento, reducido a su equivalente de Thevenin, es un *RC* o un *RL* simple, y todas sus variables cambian con la misma constante de tiempo.
 La constante de tiempo se calcula con las fuentes independientes apagadas, pero con las dependientes y los amplificadores en su lugar; una fuente dependiente puede alargar, acortar o incluso desestabilizar la respuesta.
-Primero se busca la variable que no salta; las demás salen de ella, y su valor inicial se calcula en cero más.
+Primero se busca la variable que no salta; las demás se deducen de ella, y su valor inicial se calcula en cero más.
 Con fuentes de cd, la fórmula de los tres datos resuelve casi todos los problemas del capítulo, incluidas las maniobras sucesivas.
 La respuesta completa se puede partir por su origen o por su duración.
 :::
@@ -1635,7 +1635,7 @@ Sección 7.10, puntos 4, 8 y 9, p. 300.
 La tabla resume el comportamiento de los dos elementos en los dos extremos de un transitorio: en el primer instante, sin energía previa, el capacitor es un cortocircuito y el inductor un circuito abierto; en régimen de cd, al revés.
 El escalón, el impulso y la rampa forman una cadena de derivadas, y el filtrado del impulso resuelve integrales sin calcularlas.
 Cargar un capacitor a través de un resistor desde una fuente constante tiene un rendimiento del 50 %, cualquiera sea la resistencia.
-Y en la red, la componente de cd de una corriente de cortocircuito es la respuesta natural de la red *RL*: su constante de tiempo fija el pico de la corriente y la asimetría que debe cortar el interruptor.
+En la red, la componente de cd de una corriente de cortocircuito es la respuesta natural de la red *RL*: su constante de tiempo fija el pico de la corriente y la asimetría que debe cortar el interruptor.
 :::
 
 ## Para practicar
@@ -1657,10 +1657,10 @@ Preguntas de repaso, pp. 300–301; problemas, pp. 301–312.
 ::: {.notes}
 La columna del medio propone un recorrido corto que cubre cada tema; la de la derecha da los rangos completos.
 En las filas que juntan dos grupos también conviene hacer el 7.68, el 7.73, el 7.78, el 7.84 y el 7.89.
-Los problemas 7.35 a 7.38 piden resolver directamente ecuaciones diferenciales, y el 7.51, deducir la respuesta escalón con la LTK: sirven para no depender de la receta.
-El 7.85 completa el oscilador de relajación con las tensiones de encendido y apagado de la lámpara, y el 7.87 es de la familia del resistor de descarga.
+Los problemas 7.35 a 7.38 piden resolver directamente ecuaciones diferenciales, y el 7.51, deducir la respuesta escalón con la LTK: sirven para no depender del procedimiento.
+El 7.85 completa el oscilador de relajación con las tensiones de encendido y apagado de la lámpara, y el 7.87 es del mismo tipo que el resistor de descarga.
 Los de la sección 7.8 se pueden hacer con ngspice siguiendo el archivo del ejemplo 7.18.
-Los problemas con asterisco, 7.50 y 7.57, son los más difíciles.
+Los problemas marcados con asterisco, 7.50 y 7.57, son los de mayor dificultad.
 Este capítulo todavía no tiene página de ejercicios resueltos; los ejemplos del mazo están desarrollados con más detalle en los [apuntes](../apuntes/cap07-circuitos-de-primer-orden/).
 :::
 
@@ -1715,7 +1715,7 @@ Problema 7.26, p. 304.
 Este grupo reúne problemas de «7.4 Funciones singulares».
 Cada problema, con su figura o sin ella, enlaza con su fila de la página de respuestas: resultado y método.
 7.26: formas de onda de una figura expresadas con escalones y rampas.
-La figura va sola en la diapositiva: más chica, sus rótulos no se leerían en una pantalla.
+La figura va sola en la diapositiva: más pequeña, sus rótulos no se leerían en una pantalla.
 Conviene resolver cada problema antes de abrir su respuesta y comparar también el método.
 :::
 

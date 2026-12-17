@@ -21,7 +21,7 @@ L1_5 o5 0 2
 V7 s7 0 AC 0.0909456817668 -90
 R1_7 s7 o7 5
 L1_7 o7 0 2
-* barrido lineal desde 0 con paso f0: pasa justo por cada armonica (y una mas, de margen)
+* barrido lineal desde 0 con paso f0: pasa por cada armonica (y una mas, de margen)
 .ac lin 9 0 4
 .meas ac vocd find vr(o0) at=0
 .meas ac a1 find vm(o1) at=0.5

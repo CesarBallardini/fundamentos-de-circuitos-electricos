@@ -5,7 +5,7 @@ La fuente 13u(t) A entra en el nodo a; de a a la referencia, 6 Ω; de a a b, 0.4
 
 Con estados vC (de a a b) e iL (de b hacia la fuente de 39 V), la LCK en a y b da
 vb = (60/13)·(13 − vC/6 − iL); entonces C·dvC/dt = vb/20 + iL y L·diL/dt = vb − 6iL − 39. v = vb salta en 0+
-porque las fuentes entran de golpe.
+porque las fuentes entran bruscamente.
 """
 
 import math
@@ -53,7 +53,7 @@ def producto(s):
 class SegundoOrden:
     """Respuesta x(t) = final + natural, con la natural de s² + a1·s + a0 = 0, para t > 0.
 
-    Las constantes salen de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
+    Las constantes resultan de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
     A·e^(s1·t) + B·e^(s2·t) (raíces reales), (A + Bt)e^(−αt) (raíz doble) y e^(−αt)(A cos ωd·t + B sen ωd·t).
     """
 

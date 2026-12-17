@@ -2,7 +2,7 @@
 
 Generador en delta con Vab = 330∠0° V en secuencia abc y carga en delta de 20 − j15 Ω por fase, sin
 impedancia de línea. Cada rama de la carga está en paralelo con una fuente: IAB = Vab/ZΔ; las corrientes de línea
-salen de la LCK en los vértices (Ia = IAB − ICA, √3 veces mayor y atrasada 30°).
+se obtienen de la LCK en los vértices (Ia = IAB − ICA, √3 veces mayor y atrasada 30°).
 
 Respuesta del libro: IAB = 13.2∠36.87°, IBC = 13.2∠−83.13°, ICA = 13.2∠156.87° A; Ia = 22.86∠6.87°, Ib =
 22.86∠−113.13°, Ic = 22.86∠126.87° A.

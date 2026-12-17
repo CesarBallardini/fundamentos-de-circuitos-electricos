@@ -1,7 +1,7 @@
 """Problema 6.54 (Alexander y Sadiku, 3.ª ed., sección 6.5): un inductor en cortocircuito.
 
 Figura 6.76 (en H): a–P 4; P–Q 10 con un cable en paralelo (queda en corto); Q–b 6; Q–b 12 (diagonal); P–T 9;
-T–b 3. El de 10 H no cuenta; entre P y b quedan 6 ∥ 12 ∥ (9 + 3) = 3 H, en serie con 4 H.
+T–b 3. El de 10 H no interviene; entre P y b quedan 6 ∥ 12 ∥ (9 + 3) = 3 H, en serie con 4 H.
 """
 
 import sys

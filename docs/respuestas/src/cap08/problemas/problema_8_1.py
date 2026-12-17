@@ -5,7 +5,7 @@ serie con 2 H (corriente i, hacia abajo) y 4 Ω en serie con 0.4 F (tensión v).
 
 Antes, con la llave cerrada y en cd, el inductor es un corto y el capacitor un abierto: i = 12/6 = 2 A y v = 12 V
 (sin corriente en el 4 Ω). Al abrir queda un lazo serie sin fuente de 6 + 4 Ω, 2 H y 0.4 F, en el que i baja por el
-inductor y sube por el capacitor: L·di/dt = v − 10i y C·dv/dt = −i. De ahí salen las derivadas en 0+ y la ecuación
+inductor y sube por el capacitor: L·di/dt = v − 10i y C·dv/dt = −i. De ahí resultan las derivadas en 0+ y la ecuación
 característica s² + (R/L)s + 1/(LC) = 0.
 """
 
@@ -52,7 +52,7 @@ def producto(s):
 class SegundoOrden:
     """Respuesta x(t) = final + natural, con la natural de s² + a1·s + a0 = 0, para t > 0.
 
-    Las constantes salen de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
+    Las constantes resultan de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
     A·e^(s1·t) + B·e^(s2·t) (raíces reales), (A + Bt)e^(−αt) (raíz doble) y e^(−αt)(A cos ωd·t + B sen ωd·t).
     """
 

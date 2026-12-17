@@ -3,7 +3,7 @@
 Figura 11.5, fasores de pico: la fuente de corriente de 4∠0° A (elemento 1) sube por la rama izquierda y su
 corriente llega al nodo central por el resistor de 20 Ω (elemento 2); del nodo central bajan el inductor de j10 Ω
 (elemento 3) y, por el capacitor de −j5 Ω (elemento 4), se llega a la fuente de 60∠30° V (elemento 5, + arriba).
-LCK en el nodo central: 4 = Va/j10 + (Va − Vs)/(−j5). Con Va salen la corriente del inductor, la del capacitor
+LCK en el nodo central: 4 = Va/j10 + (Va − Vs)/(−j5). Con Va se obtienen la corriente del inductor, la del capacitor
 (que entra a la fuente de tensión por su +) y la tensión de la fuente de corriente, V1 = 20·4 + Va. Cada potencia
 absorbida es ½Re(V I*) con la convención pasiva; la fuente de corriente entrega su corriente por el + de V1.
 

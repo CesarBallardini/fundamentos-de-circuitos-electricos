@@ -1,6 +1,6 @@
 function problema_15_42()
   % Problema 15.42 (Alexander y Sadiku, 3.ª ed., sección 15.5): convolución de un pulso de ancho 2 consigo mismo.
-  % Convolución numérica en t = 1, 2 y 3 s; la respuesta en texto sale de (1 - e^(-2s))^2/s^2.
+  % Convolución numérica en t = 1, 2 y 3 s; la respuesta en texto resulta de (1 - e^(-2s))^2/s^2.
   f = @(t) 1 * (t >= 0 & t < 2);   % u(t) - u(t - 2)
   printf('f(t) ∗ f(t) = %s\n', '$t\,u(t) - 2(t - 2)\,u(t - 2) + (t - 4)\,u(t - 4)$');
   printf('f ∗ f en t = 1, 2, 3 s = %s\n', numeros(arrayfun(@(t) convolucion(f, f, t, 2, 2, 0, 0), [1 2 3])));

@@ -158,7 +158,7 @@ def _estrella_balanceada(van, z_fase, secuencia='abc'):
 def problema_12_1():
     """Generador en estrella con tensión de línea Vab de 400 V: tensiones de fase en secuencia abc y en acb.
 
-    Planteo: Van = Vab/(√3∠30°) en abc y Van = Vab/(√3∠−30°) en acb; las otras dos salen girando ±120°.
+    Planteo: Van = Vab/(√3∠30°) en abc y Van = Vab/(√3∠−30°) en acb; las otras dos, giradas ±120°.
     """
     vab = fasor(400, 0)
     a = terna(fase_de_linea(vab, 'abc'), 'abc')
@@ -956,7 +956,7 @@ def problema_12_45():
 def problema_12_46():
     """Tres resistencias de 100 Ω en estrella o en delta a 110 V de línea: cuál absorbe más potencia.
 
-    Planteo: en estrella cada resistencia ve VL/√3 y en delta VL: P = 3·V²/R.
+    Planteo: en estrella cada resistencia recibe VL/√3 y en delta VL: P = 3·V²/R.
     """
     p_y = 3 * (110 / RAIZ3) ** 2 / 100
     p_d = 3 * 110**2 / 100
@@ -964,7 +964,7 @@ def problema_12_46():
         'P estrella [W]': p_y,
         'P delta [W]': p_d,
         'mayor': 'delta (3 veces la de la estrella)' if p_d > p_y else 'estrella',
-        'metodo': 'Valores rms. P = 3·V²/R con la tensión que ve cada resistencia.',
+        'metodo': 'Valores rms. P = 3·V²/R con la tensión aplicada a cada resistencia.',
     }
 
 
@@ -1053,7 +1053,7 @@ def problema_12_51():
     """Fuente en delta de 240 V unida sin línea a una delta con Z1 (AB) = 8 + j6, Z2 (BC) = 4.2 − j2.2, Z3 (CA) = 10 Ω.
 
     Planteo: cada rama de la carga está en paralelo con una fuente: IAB = Vab/Z1, IBC = Vbc/Z2, ICA = Vca/Z3; las
-    corrientes de línea salen de la LCK en los vértices.
+    corrientes de línea se obtienen de la LCK en los vértices.
     """
     vab, vbc, vca = V_51
     iab, ibc, ica = vab / Z1_51, vbc / Z2_51, vca / Z3_51
@@ -1164,7 +1164,7 @@ def problema_12_55():
 def problema_12_56():
     """Estrella de 440 V (abc) unida sin línea a una delta: AB j10 Ω, BC 20 Ω, CA −j5 Ω.
 
-    Planteo: las tensiones de línea caen enteras sobre cada rama; Ia = IAB − ICA, etc.; P sale del resistor y
+    Planteo: las tensiones de línea quedan aplicadas a cada rama; Ia = IAB − ICA, etc.; P se obtiene del resistor y
     S de la fuente es Σ Vfase·I*.
     """
     vf = terna(fasor(440, 0))
@@ -1328,7 +1328,7 @@ def _circuito_12_62():
 def problema_12_62():
     """Fuente en delta de 110 V (abc) a 60 Hz, líneas de 1 Ω y 2 mH, estrella de 16 Ω, 133 µF y 27 mH sin neutro.
 
-    Planteo: las corrientes de línea salen de la estrella equivalente de la fuente; dentro de la delta, con las
+    Planteo: las corrientes de línea se obtienen de la estrella equivalente de la fuente; dentro de la delta, con las
     tres fuentes iguales, la corriente que circula es nula y Iab = (IbB − IaA)/3.
     """
     _, i = mna(_circuito_12_62())
@@ -1414,7 +1414,7 @@ R_66 = (48.0, 40.0, 60.0)
 def problema_12_66():
     """Red de cuatro hilos de 208 V de línea con una estrella resistiva (48, 40 y 60 Ω) y tres wattímetros.
 
-    Planteo: con neutro ideal cada resistencia ve la tensión de fase, 208/√3; cada wattímetro lee V²/R de su fase.
+    Planteo: con neutro ideal cada resistencia recibe Vp = 208/√3; cada wattímetro lee V²/R de su fase.
     """
     vp = 208 / RAIZ3
     v = terna(fasor(vp, 0))
@@ -1605,7 +1605,7 @@ def problema_12_75():
 def problema_12_76():
     """Pérdidas por efecto Joule de un aparato de 120 V frente a uno de 240 V de la misma potencia.
 
-    Planteo: con la misma potencia, I = P/V; las pérdidas I²R en un mismo conductor van como 1/V².
+    Planteo: con la misma potencia, I = P/V; las pérdidas I²R en un mismo conductor son proporcionales a 1/V².
     """
     return {
         'pérdidas (120 V)/(240 V)': (240 / 120) ** 2,

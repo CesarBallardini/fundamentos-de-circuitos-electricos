@@ -2,8 +2,8 @@
 
 v = 30 + 20 cos(60πt + 45°) + 10 cos(60πt − 45°) V e i = 6 + 4 cos(60πt + 10°) − 2 cos(120πt − 60°) A.
 Los dos cosenos de v tienen la misma frecuencia y se suman como fasores: V1 = 20∠45° + 10∠−45°. Vrms² = V0² +
-∣V1∣²/2; Irms² = I0² + Σ In²/2; P = V0·I0 + (1/2)Re(V1·I1∗): la armónica de 120π rad/s de i no tiene tensión que la
-acompañe y no aporta potencia.
+∣V1∣²/2; Irms² = I0² + Σ In²/2; P = V0·I0 + (1/2)Re(V1·I1∗): la armónica de 120π rad/s de i no tiene tensión de su
+frecuencia y no aporta potencia.
 """
 
 import cmath

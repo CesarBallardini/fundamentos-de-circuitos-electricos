@@ -1,8 +1,8 @@
 """Problema 13.50 (Alexander y Sadiku, 3.ª ed., sección 13.5): impedancia de entrada con dos transformadores.
 
 8 Ω, j12 Ω, un ideal 1:5, 24 Ω, un ideal 4:1 (n = 1/4), 6 Ω y −j10 Ω. Se refleja dos veces:
-(6 − j10)·4² = 96 − j160; + 24; ÷ 5² → 4.8 − j6.4; Zent = 8 + j12 + eso. Las reflejadas no dependen de los puntos;
-el programa resuelve la red con 1 V aplicado.
+(6 − j10)·4² = 96 − j160; + 24; ÷ 5² → 4.8 − j6.4; Zent = 8 + j12 + ese valor. Las reflejadas no dependen de los
+puntos; el programa resuelve la red con 1 V aplicado.
 """
 
 import sys

@@ -1,6 +1,6 @@
 function varargout = practica_10_3()
   % Problema de practica 10.3 (Alexander y Sadiku, 3.a ed., seccion 10.3): analisis de lazo en ca (figura 10.8).
-  % Planteo: Z I = V; la fuente de 2 A empuja contra el lazo 3: I3 = -2. Io = -I1.
+  % Planteo: Z I = V; la fuente de 2 A es opuesta al lazo 3: I3 = -2. Io = -I1.
   % Respuesta del libro: Io = 1.194 /65.45 grados A.
   E = 10*exp(1j*30*pi/180);
   Z = [8 + 2j, -4j,     0;    % lazo 1

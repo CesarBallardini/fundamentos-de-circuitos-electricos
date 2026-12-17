@@ -12,7 +12,7 @@ ecuación más por cada fuente de tensión). Sobre esa base:
   en cortocircuito, las de corriente abiertas) y las dependientes siempre presentes;
 - _thevenin da la tensión de circuito abierto entre dos terminales y la resistencia de Thevenin, que mide
   inyectando 1 A entre ellos con todas las fuentes encendidas: por linealidad, el aumento de la tensión es R_Th. Así
-  sirve también con fuentes dependientes. La corriente de Norton es I_N = V_Th/R_Th y sale por el terminal a.
+  se aplica también con fuentes dependientes. La corriente de Norton es I_N = V_Th/R_Th y sale por el terminal a.
 """
 
 import numpy as np
@@ -228,7 +228,7 @@ def problema_4_4():
     i_s = i_2 + vb / 4.0
     return {
         'io [A]': 9.0 / i_s * io_sup,
-        'metodo': f'Se supone io = 1 A: hace falta una fuente de {i_s:g} A; por linealidad io = 9/{i_s:g}.',
+        'metodo': f'Se supone io = 1 A: se requiere una fuente de {i_s:g} A; por linealidad io = 9/{i_s:g}.',
     }
 
 
@@ -555,7 +555,7 @@ def problema_4_25():
 
 def problema_4_26():
     """Figura 4.94: 6 A que entra a L; 2 Ω L–0; 5 Ω L–M; 3 A L→M; 4 Ω M–R (io); 20 V(+R)."""
-    # 6 A ∥ 2 Ω → 12 V con 2 Ω; 3 A ∥ 5 Ω → 15 V con 5 Ω (que empuja hacia M). Un solo lazo con 2 + 5 + 4 Ω.
+    # 6 A ∥ 2 Ω → 12 V con 2 Ω; 3 A ∥ 5 Ω → 15 V con 5 Ω (con el + hacia M). Un solo lazo con 2 + 5 + 4 Ω.
     io = (12.0 + 15.0 - 20.0) / (2.0 + 5.0 + 4.0)
     return {
         'io [A]': io,
@@ -654,7 +654,7 @@ def circuito_4_32():
 
 def problema_4_32():
     """Corriente ix de la fuente de 60 V de la figura 4.100."""
-    # 0.5ix ∥ 10 Ω → 5ix en serie con 10 Ω (empuja hacia c); con el 40 Ω, una rama b–0 de 50 Ω y fuente 5ix.
+    # 0.5ix ∥ 10 Ω → 5ix en serie con 10 Ω (+ hacia c); con el 40 Ω, una rama b–0 de 50 Ω y fuente 5ix.
     # LCK en b: ix = vb/50 + (vb + 5ix)/50, con ix = (60 − vb)/15.
     a = np.array([[2.0 / 50.0, 5.0 / 50.0 - 1.0], [1.0 / 15.0, 1.0]])
     vb, ix = np.linalg.solve(a, np.array([0.0, 4.0]))
@@ -719,7 +719,7 @@ def problema_4_35():
 def problema_4_36():
     """Figura 4.103: tres ramas en paralelo entre T y tierra: 10 Ω + 50 V, 12 Ω + 30 V (i hacia abajo) y 40 Ω.
 
-    Planteo: se saca el 12 Ω y se calcula el equivalente de Thevenin entre sus extremos (el nodo T y el borne + de la
+    Planteo: se retira el 12 Ω y se calcula el equivalente de Thevenin entre sus extremos (el nodo T y el borne + de la
     fuente de 30 V, que queda fijo en 30 V).
     """
     sin_carga = [('V', 'p', '0', 50.0), ('R', 't', 'p', 10.0), ('R', 't', '0', 40.0), ('V', 'q', '0', 30.0)]
@@ -1546,7 +1546,7 @@ def problema_4_91():
         'b) R1 [Ω]': 1000.0,
         'b) R3 [Ω]': 2000.0,
         'metodo': 'Equilibrio: Rx = Rp·R3/R1; R3/R1 = 10/50 en a) y 100/50 en b).',
-        'nota': 'Sirve cualquier par con esa razón; se eligió R1 = 1 kΩ.',
+        'nota': 'Es válido cualquier par con esa razón; se eligió R1 = 1 kΩ.',
     }
 
 

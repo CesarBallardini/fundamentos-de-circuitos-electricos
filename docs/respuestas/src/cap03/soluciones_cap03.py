@@ -5,7 +5,7 @@ clave, entre corchetes), más 'metodo' y, si corresponde, 'nota'. Los circuitos 
 referencia, «X(+a, −b)» indica la polaridad marcada de una fuente de tensión y «a→b» una fuente de corriente cuya
 flecha va del nodo a al nodo b (la corriente sale de a y entra a b).
 
-Los problemas de análisis nodal arman sus ecuaciones con _nodal, que escribe la LCK en cada nodo y agrega una
+Los problemas de análisis nodal plantean sus ecuaciones con _nodal, que escribe la LCK en cada nodo y agrega una
 ecuación por cada fuente de tensión (la forma matricial del análisis nodal con supernodos). Los de análisis de lazo
 (también llamado análisis de mallas) escriben su matriz de resistencias de lazo a mano y la resuelven con
 _lazos; el signo de cada corriente de lazo es el del sentido horario salvo que se diga otra cosa.
@@ -1236,7 +1236,7 @@ def problema_3_74():
 
 
 # --- Sección 3.8: análisis con PSpice (aquí, ngspice) ---
-# Las netlists están en esta carpeta (problema_3_NN.cir); la prueba las corre en ngspice y compara con estos valores,
+# Las netlists están en esta carpeta (problema_3_NN.cir); la prueba las ejecuta en ngspice y compara con estos valores,
 # calculados por análisis nodal.
 
 

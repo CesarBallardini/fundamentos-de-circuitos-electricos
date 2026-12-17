@@ -2,7 +2,7 @@
 
 Figura 3.78, con conductancias en siemens: 1 S de V1 a V4 y de V4 a V3; 2 A que entran a V4 y 3 S de V4 a tierra;
 5 A que salen de V1; 2 S de V1 y de V2 a tierra; 1 S de V1 a V2; 4 S de V2 a V3; 6 A que entran a V3. LCK en los
-cuatro nodos: G·v = i de 4 × 4, armada por inspección.
+cuatro nodos: G·v = i de 4 × 4, formada por inspección.
 """
 
 import sys
@@ -11,7 +11,7 @@ import numpy as np
 
 
 def resolver():
-    """Arma el sistema A·x = b, lo resuelve y devuelve las magnitudes, con la unidad en la clave."""
+    """Plantea el sistema A·x = b, lo resuelve y devuelve las magnitudes, con la unidad en la clave."""
     # fmt: off
     #              V1         V2         V3     V4
     A = np.array([[1 + 2 + 1, -1,        0,     -1],          # nodo V1

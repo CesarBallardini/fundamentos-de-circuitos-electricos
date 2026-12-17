@@ -2,9 +2,9 @@
 
 Cada función problema_14_N() resuelve un problema y devuelve un dict con las magnitudes pedidas (la unidad va en la
 clave, entre corchetes), más 'metodo' y, si corresponde, 'nota'. Los circuitos se describen por sus nodos: 0 es la
-referencia, «a–b» un elemento entre los nodos a y b, y una fuente de corriente «0→a» empuja su corriente hacia a.
+referencia, «a–b» un elemento entre los nodos a y b, y una fuente de corriente «0→a» inyecta su corriente en a.
 
-Funciones de transferencia: se obtienen en forma exacta. Red arma el análisis nodal modificado de la red con
+Funciones de transferencia: se obtienen en forma exacta. Red plantea el análisis nodal modificado de la red con
 matrices G + sC de números racionales (Fraction), calcula por la regla de Cramer los determinantes, que son
 polinomios en s (eliminación de Bareiss, sin divisiones inexactas), y simplifica el cociente con el máximo común
 divisor de numerador y denominador. El resultado es un Racional: un cociente de polinomios en s con coeficientes
@@ -956,7 +956,7 @@ def problema_14_24():
     return {
         'H(s)': bode_14_24().latex('s'),
         'metodo': 'Esquinas leídas del diagrama y pendientes según los rótulos (−20 dB/década).',
-        'nota': 'La figura no es coherente: bajar de 40 a 0 dB entre 50 y 500 (una década) pide −40 dB/década, '
+        'nota': 'La figura no es coherente: bajar de 40 a 0 dB entre 50 y 500 (una década) exige −40 dB/década, '
         'no 20. Con los rótulos (es la forma de un preamplificador de fonocaptor) el tramo medio queda en 20 dB; '
         'si se respetan los niveles, H = 100(1 + s/500)²/((1 + s/50)²(1 + s/2122)). La esquina impresa «2,122» '
         'se lee 2122.',
@@ -1179,7 +1179,7 @@ def problema_14_39():
         'f0 [Hz]': hz(omega0),
         'Z(ω0) [Ω]': (r**2 + (omega0 * ind) ** 2) / r,
         'metodo': 'Parte imaginaria de la admitancia igual a cero (factor de potencia unitario).',
-        'nota': 'El máximo de |Z| (y de la tensión) cae un poco más arriba; ver el problema 14.91.',
+        'nota': 'El máximo de |Z| (y de la tensión) está a una frecuencia algo mayor; véase el problema 14.91.',
     }
 
 
@@ -1204,7 +1204,7 @@ def problema_14_41():
     """Entre los bornes, 20 µF y 25 kΩ en paralelo con la rama de 5 mH y 10 mH en serie (L = 15 mH).
 
     b) Un capacitor Cs en serie con el de 20 µF reduce la capacidad total; B = 1/RC se duplica si C se reduce a la
-    mitad, 10 µF, lo que pide Cs = 20 µF.
+    mitad, 10 µF, lo que requiere Cs = 20 µF.
     """
     r, ind, c = 25e3, 15e-3, 20e-6
     omega0, q, b = paralelo_rlc(r, ind, c)
@@ -1336,7 +1336,7 @@ def red_14_48():
 def problema_14_48():
     """1 H en serie; 0.25 Ω y 1 F en paralelo a la salida.
 
-    H = 1/(s² + 4s + 1): H(0) = 1 y H(∞) = 0, un pasabajas. Su corte sale de (1 − ω²)² + 16ω² = 2.
+    H = 1/(s² + 4s + 1): H(0) = 1 y H(∞) = 0, un pasabajas. Su corte se obtiene de (1 − ω²)² + 16ω² = 2.
     """
     h = red_14_48().tension('a')
     return {
@@ -1615,7 +1615,7 @@ def problema_14_66():
         'a) H(s)': r'$\frac{R_4}{R_3 + R_4}\cdot\frac{s + (1/R_1C)(R_1/R_2 - R_3/R_4)}{s + 1/R_2C}$',
         'b) pasaaltas si': '$R_1R_4 = R_2R_3$',
         'c) pasabajas si': r'$R_4 = 0$ (o $R_3 \to \infty$)',
-        'metodo': 'Nodo inversor con V(−) = V(+); se pide H(0) = 0 para el pasaaltas y H(∞) = 0 para el pasabajas.',
+        'metodo': 'Nodo inversor con V(−) = V(+); se impone H(0) = 0 para el pasaaltas y H(∞) = 0 para el pasabajas.',
         'nota': 'En c) la entrada no inversora queda a tierra y H = −(R2/R1)/(1 + sR2C), un pasabajas inversor.',
     }
 
@@ -1656,7 +1656,7 @@ def problema_14_69():
     """Inversor con R y C en serie a la entrada y Rf: H = −(Rf/R)·sRC/(1 + sRC).
 
     a) 3 dB menos en 2 kHz que en 10 MHz: la esquina es 2 kHz, RC = 1/(2π·2000). b) A 100 MHz, muy por encima de
-    la esquina, H ≈ −Rf/R, y la salida 10 sen(…+180°) para una entrada 4 sen(…) pide Rf/R = 2.5.
+    la esquina, H ≈ −Rf/R, y la salida 10 sen(…+180°) para una entrada 4 sen(…) requiere Rf/R = 2.5.
     """
     r = 10e3
     return {
@@ -1949,7 +1949,7 @@ def problema_14_82():
         "Cf' [F]": 1e-6,
         'metodo': "Kf = 200/1; Km de C' = C/(KmKf).",
         'nota': 'El circuito dibujado tiene su esquina en 1/(RfCf) = 0.5 rad/s, no en 1 rad/s; con Kf = 200 pasa a '
-        "100 rad/s. Para llegar de verdad a 200 rad/s haría falta Kf = 400 y Km = 2500 (Ri' = 2.5 kΩ, Rf' = 5 kΩ).",
+        "100 rad/s. Para alcanzar 200 rad/s se requieren Kf = 400 y Km = 2500 (Ri' = 2.5 kΩ, Rf' = 5 kΩ).",
     }
 
 
@@ -2165,7 +2165,8 @@ def problema_14_91():
         'f del máximo [Hz]': hz(omega_max),
         '|V/Io| máximo [Ω]': maximo,
         'metodo': 'Z de entrada del tanque; barrido de ca en ngspice.',
-        'nota': 'Con Q ≈ 4 las dos «resonancias» difieren: fase nula en 4841 rad/s y máximo de |V| más arriba.',
+        'nota': 'Con Q ≈ 4 las dos «resonancias» difieren: fase nula en 4841 rad/s y máximo de |V| a mayor '
+        'frecuencia.',
     }
 
 

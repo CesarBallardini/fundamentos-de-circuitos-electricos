@@ -1,7 +1,7 @@
 """Problema 17.64 (Alexander y Sadiku, 3.ª ed., sección 17.6): espectros de (10/π)[1 + (1/2)cos 2πt + …].
 
 v = (10/π)[1 + (1/2)cos 2πt + (2/3)cos 4πt − (2/15)cos 6πt + …]: se distribuye 10/π en cada término, y el
-signo menos del término en 6πt se lleva a la fase, 180°. ω0 = 2π rad/s; se usa la serie tal como está impresa.
+signo menos del término en 6πt se traslada a la fase, 180°. ω0 = 2π rad/s; se usa la serie tal como está impresa.
 """
 
 import sys

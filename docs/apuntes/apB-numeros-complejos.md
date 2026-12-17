@@ -1,16 +1,16 @@
 # Apéndice B: Números complejos
 
 Desde el [capítulo 9](cap09-senoides-y-fasores.md), cada tensión, corriente, impedancia y potencia del libro es un número complejo.
-Este apéndice reúne en siete páginas la aritmética que hace falta para manejarlos a mano: las tres formas de escribirlos (rectangular, polar y exponencial), las operaciones entre ellos y la fórmula de Euler, que es la que une los complejos con las senoides.
+Este apéndice reúne en siete páginas la aritmética necesaria para operar con ellos a mano: las tres formas de escribirlos (rectangular, polar y exponencial), las operaciones entre ellos y la fórmula de Euler, que es la que une los complejos con las senoides.
 Las páginas están foliadas A-9 a A-15; en la numeración continua del libro son las pp. 911–917, que en el PDF son las 939–945 (página del PDF menos 28).
 
 En el análisis de redes de potencia los complejos no son una herramienta auxiliar sino el idioma de todos los días, y estos apuntes muestran dónde aparece cada operación:
 
-- los **fasores** de tensión y de corriente del capítulo 9 son complejos, casi siempre escritos en forma polar, y la fórmula de Euler es la razón por la que funcionan;
+- los **fasores** de tensión y de corriente del capítulo 9 son complejos, casi siempre escritos en forma polar, y la fórmula de Euler es su fundamento;
 - la **potencia compleja** $\mathbf{S} = \mathbf{V}\mathbf{I}^*$ del [capítulo 11](cap11-analisis-de-potencia-de-ca.md) usa el conjugado, y de ese conjugado depende el signo de la potencia reactiva;
 - la **admitancia** de una línea es el inverso de su impedancia, y racionalizar ese cociente explica por qué los elementos de $\mathbf{Y}_{\text{bus}}$ ([capítulo 10](cap10-analisis-senoidal-en-estado-estable.md)) son complejos, con parte imaginaria negativa en la diagonal;
 - el **operador** $a = 1\angle 120^\circ$ genera las tres fases y las componentes simétricas ([capítulo 12](cap12-circuitos-trifasicos.md));
-- el **redondeo** castiga distinto a cada forma: la polar conviene para multiplicar, pero una diferencia entre dos fasores casi iguales (la caída de tensión entre dos barras) calculada con valores polares redondeados puede perder varios por ciento.
+- el **redondeo** afecta de manera distinta a cada forma: la polar conviene para multiplicar, pero una diferencia entre dos fasores casi iguales (la caída de tensión entre dos barras) calculada con valores polares redondeados puede tener un error de varios por ciento.
 
 La sección 9.3 de los apuntes del capítulo 9 ya resume las fórmulas en una tabla; aquí se las desarrolla, se corrigen las erratas del apéndice y se agregan los usos en redes.
 
@@ -19,7 +19,7 @@ La sección 9.3 de los apuntes del capítulo 9 ya resume las fórmulas en una ta
 Al terminar el apéndice se puede:
 
 - pasar un número complejo entre las formas rectangular, polar y exponencial, eligiendo bien el cuadrante del ángulo;
-- sumar, restar, multiplicar, dividir y conjugar complejos, y elegir la forma más cómoda para cada operación;
+- sumar, restar, multiplicar, dividir y conjugar complejos, y elegir la forma más conveniente para cada operación;
 - racionalizar un cociente con el conjugado y usarlo para obtener la admitancia de una línea;
 - deducir la fórmula de Euler y usarla para escribir senos y cosenos como exponenciales complejas;
 - calcular potencias, raíces y logaritmos de complejos, y reconocer las raíces cúbicas de la unidad en el operador $a$;
@@ -88,8 +88,8 @@ $$
 
 ### El cuadrante del ángulo
 
-La fórmula $\theta = \tan^{-1}(y/x)$ de (B.5a) tiene una trampa: la tangente se repite cada 180°, así que $-6 + j8$ y $6 - j8$ dan el mismo cociente $y/x = -4/3$ y la calculadora devuelve para los dos $-53.13^\circ$.
-El libro resuelve la ambigüedad con cuatro casos, uno por cuadrante, escritos con $x$ e $y$ **positivos** y el signo puesto a mano (B.7):
+La fórmula $\theta = \tan^{-1}(y/x)$ de (B.5a) es ambigua: la tangente se repite cada 180°, así que $-6 + j8$ y $6 - j8$ dan el mismo cociente $y/x = -4/3$ y la calculadora devuelve para los dos $-53.13^\circ$.
+El libro resuelve la ambigüedad con cuatro casos, uno por cuadrante, escritos con $x$ e $y$ **positivos** y el signo agregado en cada caso (B.7):
 
 | Número | Cuadrante | Ángulo |
 |:--|:--|:--|
@@ -201,7 +201,7 @@ z^* = x - jy = r\angle{-\theta} = re^{-j\theta}
 $$
 
 En el plano complejo es la imagen de $z$ reflejada en el eje real.
-Para conjugar una expresión armada con coeficientes reales basta con cambiar cada $j$ por $-j$; de ahí salen tres propiedades que se usan todo el tiempo:
+Para conjugar una expresión armada con coeficientes reales basta con cambiar cada $j$ por $-j$; de ahí se deducen tres propiedades de uso frecuente:
 
 $$
 (z_1 \pm z_2)^* = z_1^* \pm z_2^*,
@@ -230,7 +230,7 @@ z_1 - z_2 = (x_1 - x_2) + j(y_1 - y_2)
 $$
 
 Gráficamente es la suma de flechas punta con cola, o la regla del paralelogramo.
-En forma polar no hay atajo: para sumar $r_1\angle\theta_1 + r_2\angle\theta_2$ hay que pasar los dos a rectangular, sumar y, si hace falta, volver.
+La forma polar no admite la suma directa: para sumar $r_1\angle\theta_1 + r_2\angle\theta_2$ se pasan los dos a rectangular, se suman y, si es necesario, se vuelve a la forma polar.
 Por eso la LCK y la LTK, que son sumas de fasores, se trabajan en rectangular.
 
 !!! warning "Errata del libro"
@@ -269,8 +269,8 @@ $$
 $$
 
 El libro lo resume en una frase: «Si bien resulta más conveniente efectuar la suma y la resta de números complejos en forma rectangular, su producto y su cociente se llevan a cabo de mejor modo en la forma polar o exponencial» (p. A-12).
-La razón es la cuenta de operaciones: en polar, un producto es una multiplicación y una suma de ángulos; en rectangular son cuatro multiplicaciones y dos sumas, y un cociente, seis multiplicaciones, dos divisiones y tres sumas.
-Cuando los datos vienen en formas mezcladas, pasar de una forma a la otra también cuesta (una raíz y un arco tangente, o un seno y un coseno), y conviene elegir la forma según la operación que domina; el complemento del final muestra que esa elección también importa para el redondeo.
+La razón es el número de operaciones: en polar, un producto es una multiplicación y una suma de ángulos; en rectangular son cuatro multiplicaciones y dos sumas, y un cociente, seis multiplicaciones, dos divisiones y tres sumas.
+Cuando los datos vienen en formas mezcladas, pasar de una forma a la otra también requiere operaciones (una raíz y un arco tangente, o un seno y un coseno), y conviene elegir la forma según la operación que domina; el complemento del final muestra que esa elección también importa para el redondeo.
 
 !!! warning "Errata del libro"
     (B.14), p. A-12, dice $z_1z_2 = r_1r_2\,/\theta_1 + \theta_2$, con una barra suelta; debe decir $z_1z_2 = r_1r_2\angle(\theta_1 + \theta_2)$, porque el ángulo del producto es la suma de los dos ángulos y no una división.
@@ -289,7 +289,7 @@ Dos lecturas para las redes.
 Primero, la conductancia de la línea no es $1/R$: $1/9.6\,\Omega$ serían 104 mS, y la conductancia real es $R/(R^2 + X^2) = 8.6$ mS, porque la reactancia también limita la corriente.
 Segundo, el conjugado del denominador deja la parte imaginaria con el signo opuesto al de la reactancia, $-X/(R^2 + X^2)$: una línea inductiva tiene susceptancia negativa.
 
-La matriz $\mathbf{Y}_{\text{bus}}$ se arma sumando y restando estas admitancias (capítulo 10), y por eso sus elementos son complejos: los de la diagonal, sumas de admitancias, tienen parte real positiva y parte imaginaria negativa y dominante; los de fuera de la diagonal, admitancias cambiadas de signo, tienen los signos opuestos ($-\mathbf{y}_{12} = -8.6009 + j28.6697$ mS).
+La matriz $\mathbf{Y}_{\text{bus}}$ se forma sumando y restando estas admitancias (capítulo 10), y por eso sus elementos son complejos: los de la diagonal, sumas de admitancias, tienen parte real positiva y parte imaginaria negativa y dominante; los de fuera de la diagonal, admitancias cambiadas de signo, tienen los signos opuestos ($-\mathbf{y}_{12} = -8.6009 + j28.6697$ mS).
 Si se desprecia la resistencia, cada admitancia queda imaginaria pura, $-j/X$; es la aproximación que usa el flujo de potencia de cd de las formulaciones de optimización de topología.
 Cómo se resuelve el sistema $\mathbf{Y}_{\text{bus}}\mathbf{V} = \mathbf{I}$ con estos coeficientes complejos es el tema del [apéndice A](apA-ecuaciones-simultaneas-e-inversion-de-matrices.md).
 
@@ -332,7 +332,7 @@ $-4 + j3 = 5\angle 143.13^\circ$ y $-27 + j14 = 30.414\angle 152.59^\circ$; el c
 
 *Interpretación.*
 En a) la mitad del trabajo se fue en convertir: el producto fue trivial en polar, pero la suma del denominador obligó a pasar por rectangular.
-En b) todos los datos estaban en rectangular y los productos fueron cortos; las conversiones habrían costado más que la cuenta.
+En b) todos los datos estaban en rectangular y los productos fueron breves; las conversiones habrían requerido más operaciones que el cálculo directo.
 
 ??? example "Código del ejemplo B.4"
 
@@ -387,7 +387,7 @@ La barra 2 quedó en $\mathbf{V}_2 = 106.274\angle{-2.844^\circ}$ kV (el $106.27
 ![Esquema propio: la barra 2 de la red de tres barras del capítulo 10. Por la izquierda llegan desde el resto de la red el conductor superior, con la corriente I_C + I_B hacia la derecha, y el conductor inferior, que es la tierra; entre esos dos bornes abiertos está la tensión V2, con el + arriba. Del nodo 2 bajan en paralelo la carga, 200 Ω y j60 Ω en serie, con la corriente I_C hacia abajo, y el banco de capacitores de j1 mS, con la corriente I_B hacia abajo.](img/apB/esquema-potencia-barra-2.png)
 
 *a) La carga.*
-La corriente es un cociente, cómodo en polar: $\mathbf{I}_C = \mathbf{V}_2/\mathbf{Z}_C = 106.274\angle{-2.844^\circ}\,\text{kV}/208.806\angle 16.699^\circ\,\Omega = 508.96\angle{-19.543^\circ}$ A.
+La corriente es un cociente, que conviene calcular en polar: $\mathbf{I}_C = \mathbf{V}_2/\mathbf{Z}_C = 106.274\angle{-2.844^\circ}\,\text{kV}/208.806\angle 16.699^\circ\,\Omega = 508.96\angle{-19.543^\circ}$ A.
 Con fasores de pico la potencia compleja lleva el factor $\tfrac12$ (con fasores eficaces sería $\mathbf{S} = \mathbf{V}\mathbf{I}^*$, sin él), y el conjugado de la corriente cambia el signo de su ángulo:
 
 $$
@@ -402,7 +402,7 @@ El ángulo lleva tres decimales porque $Q$ es sensible a él: con $27.045\angle 
 Con el conjugado en la tensión, $\tfrac12\mathbf{V}_2^*\mathbf{I}_C = 25.904 - j7.771$ MVA: la misma $P$ y la $Q$ con el signo cambiado, que describiría a una carga capacitiva.
 El libro, y estos apuntes, usan $\mathbf{V}\mathbf{I}^*$.
 Algunos textos de sistemas de potencia escriben la ecuación de una barra como $P - jQ = \mathbf{V}^*\mathbf{I}$, que es la conjugada de $\mathbf{S} = \mathbf{V}\mathbf{I}^*$ y da el mismo $Q$; el error está en mezclar las dos escrituras.
-Sin conjugado, $\tfrac12\mathbf{V}_2\mathbf{I}_C = 25.01 - j10.30$ MVA no significa nada: su ángulo es $\theta_v + \theta_i$, que cambia si se cambia la referencia de ángulos.
+Sin conjugado, $\tfrac12\mathbf{V}_2\mathbf{I}_C = 25.01 - j10.30$ MVA no tiene significado físico: su ángulo es $\theta_v + \theta_i$, que cambia si se cambia la referencia de ángulos.
 En cambio, girar los dos fasores un mismo ángulo $\phi$ no altera $\mathbf{V}\mathbf{I}^*$, porque $e^{j\phi}$ y $e^{-j\phi}$ se cancelan: ésa es la razón de fondo del conjugado.
 
 *c) El banco y la barra.*
@@ -420,7 +420,7 @@ La barra toma de la red $\mathbf{S}_C + \mathbf{S}_B = 25.904 + j2.124$ MVA por 
 La misma fórmula aplicada a la carga, con $\mathbf{Y}_C^* = (1/\mathbf{Z}_C)^* = 4.5872 + j1.3761$ mS, da otra vez $5647 \times (4.5872 + j1.3761) \times 10^{-3} = 25.904 + j7.771$ MVA, y también $\tfrac12|\mathbf{I}_C|^2\mathbf{Z}_C = \tfrac12(508.96)^2(200 + j60)$ VA; NumPy confirma los tres valores con las tensiones del capítulo 10 recalculadas.
 
 *Interpretación.*
-En un flujo de potencia los datos de cada barra son justamente $P$ y $Q$, y la ecuación de la barra $k$ es $\mathbf{S}_k = \mathbf{V}_k\mathbf{I}_k^*$ con $\mathbf{I}_k = \sum_m Y_{km}\mathbf{V}_m$ (valores eficaces): el conjugado de la fila $k$ de $\mathbf{Y}_{\text{bus}}$ aparece en cada una de esas ecuaciones.
+En un flujo de potencia los datos de cada barra son $P$ y $Q$, y la ecuación de la barra $k$ es $\mathbf{S}_k = \mathbf{V}_k\mathbf{I}_k^*$ con $\mathbf{I}_k = \sum_m Y_{km}\mathbf{V}_m$ (valores eficaces): el conjugado de la fila $k$ de $\mathbf{Y}_{\text{bus}}$ aparece en cada una de esas ecuaciones.
 El conjugado hace que la ecuación no sea analítica en $\mathbf{V}$ (no se puede derivar como una función de una variable compleja), y por eso los programas la separan en partes real e imaginaria, con (B.10), antes de aplicar el método de Newton.
 
 *Libro: sección B.2, ecuaciones (B.10)–(B.18), ejemplos B.3–B.4, problemas de práctica B.3–B.4, pp. A-12–A-14.*
@@ -452,7 +452,7 @@ $$
 \operatorname{sen}\theta = \theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \frac{\theta^7}{7!} + \cdots
 $$
 
-Armando $\cos\theta + j\operatorname{sen}\theta$ con esas dos series (B.22) se obtiene término a término (B.20), y queda la **fórmula de Euler**:
+Al formar $\cos\theta + j\operatorname{sen}\theta$ con esas dos series (B.22) se obtiene término a término (B.20), y queda la **fórmula de Euler**:
 
 $$
 e^{j\theta} = \cos\theta + j\operatorname{sen}\theta
@@ -498,7 +498,7 @@ $$
 Un coseno es la suma de dos flechas que giran en sentidos opuestos, conjugadas entre sí, cuya suma queda siempre sobre el eje real.
 
 !!! warning "Errata del libro"
-    p. A-15, dice que (B.27) sale de restar la ecuación (B.24) de la (B.23); debe decir la ecuación (B.25), porque es la que contiene $e^{-j\theta}$.
+    p. A-15, dice que (B.27) se obtiene al restar la ecuación (B.24) de la (B.23); debe decir la ecuación (B.25), porque es la que contiene $e^{-j\theta}$.
 
 ### Identidades útiles
 
@@ -570,7 +570,7 @@ $$
 $$
 
 Otra forma de verlo: $(1 - a)(1 + a + a^2) = 1 - a^3 = 0$, y como $a \neq 1$, el segundo factor es nulo.
-Del mismo cálculo salen otras identidades útiles: $a^3 = 1$, $a^2 = a^* = 1/a$ (el conjugado de un número de magnitud 1 es su inverso), $a - a^2 = j\sqrt3$ y $1 - a^2 = \tfrac32 + j\tfrac{\sqrt3}{2} = \sqrt3\angle 30^\circ$.
+Del mismo cálculo se obtienen otras identidades útiles: $a^3 = 1$, $a^2 = a^* = 1/a$ (el conjugado de un número de magnitud 1 es su inverso), $a - a^2 = j\sqrt3$ y $1 - a^2 = \tfrac32 + j\tfrac{\sqrt3}{2} = \sqrt3\angle 30^\circ$.
 
 ![Gráfica propia en dos paneles. A la izquierda, el círculo unitario con tres flechas desde el origen: 1 sobre el eje real, a = 1∠120° y a² = 1∠240°. A la derecha, las mismas tres flechas puestas punta con cola, 1, luego +a y luego +a², que forman un triángulo equilátero y vuelven al origen: 1 + a + a² = 0.](img/apB/grafica-operador-a.png)
 
@@ -595,7 +595,7 @@ $$
 Es la relación del capítulo 12: la tensión de línea es $\sqrt3$ veces la de fase y la adelanta 30°.
 Del mismo modo, $\mathbf{V}_{bc} = a^2\mathbf{V}_{ab} = 132.0\angle{-90^\circ}$ y $\mathbf{V}_{ca} = a\mathbf{V}_{ab} = 132.0\angle 150^\circ$ kV.
 
-*c) Componentes simétricas de un desbalance chico.*
+*c) Componentes simétricas de un desbalance pequeño.*
 Con $\mathbf{V}_{bn} = 0.97\,a^2\mathbf{V}_{an}$, las fórmulas de Fortescue del capítulo 12 dan, usando $a^3 = 1$ y $1 + a + a^2 = 0$ para simplificar:
 
 $$
@@ -618,7 +618,7 @@ Con `cmath`, $1 + a + a^2$ da $10^{-16}$ (cero de máquina), $|1 - a^2| = 1.7321
 
 *Interpretación.*
 El operador $a$ convierte cada giro de 120° en una multiplicación, y sus identidades reemplazan restas de fasores por productos exactos.
-Por eso la matriz de componentes simétricas es tan simple, y por eso las redes de secuencia de un estudio de cortocircuito se arman con la misma aritmética de esta sección.
+Por eso la matriz de componentes simétricas es tan simple, y por eso las redes de secuencia de un estudio de cortocircuito se forman con la misma aritmética de esta sección.
 
 *Libro: sección B.3, ecuaciones (B.19)–(B.27), identidades útiles, ejemplo B.5, problema de práctica B.5, pp. A-14–A-15.*
 
@@ -630,12 +630,12 @@ En un **producto** o un cociente en polar, las magnitudes se multiplican y los �
 Si cada dato tiene un error de una parte en mil, el resultado tiene un error de unas pocas partes en mil: el producto no amplifica el redondeo.
 
 En una **resta**, en cambio, se suman los errores **absolutos**, y el error relativo del resultado es ese error absoluto dividido por la diferencia.
-Si los dos fasores son casi iguales, la diferencia es chica y el error relativo crece en la proporción $|\mathbf{V}|/|\Delta\mathbf{V}|$.
-Es lo que pasa con las tensiones de dos barras vecinas de una red: magnitudes cercanas al nominal y ángulos que difieren en pocos grados, cuya diferencia es justamente la que mueve la corriente de la línea que las une.
+Si los dos fasores son casi iguales, la diferencia es pequeña y el error relativo crece en la proporción $|\mathbf{V}|/|\Delta\mathbf{V}|$.
+Es el caso de las tensiones de dos barras vecinas de una red: magnitudes cercanas al nominal y ángulos que difieren en pocos grados, cuya diferencia es la que determina la corriente de la línea que las une.
 
 La forma polar agrega un problema propio.
 Redondear un ángulo en $\delta\theta$ mueve la punta del fasor $r\,\delta\theta$ (en radianes) en dirección perpendicular a él: en una barra de 106 kV, redondear el ángulo a la décima de grado (un error de hasta 0.05°) la mueve hasta 0.093 kV, más que redondear la magnitud a la décima de kV.
-Y en dos barras con ángulos distintos, la caída de tensión es casi perpendicular a los fasores, que es justamente la dirección en que el ángulo redondeado deja su error.
+En dos barras con ángulos distintos, la caída de tensión es casi perpendicular a los fasores, que es la dirección en que actúa el error del ángulo redondeado.
 
 ### Ejemplo: la caída de tensión entre dos barras
 
@@ -647,7 +647,7 @@ Se pide la caída $\mathbf{V}_2 - \mathbf{V}_3$ y la corriente $\mathbf{I}_{23} 
 
 *Planteo.*
 La resta exige pasar a rectangular, con (B.6); lo que cambia de un caso a otro es con cuántas cifras se escribieron los datos.
-El valor de referencia sale de resolver la red con NumPy, sin redondear nada.
+El valor de referencia se obtiene al resolver la red con NumPy, sin redondeo.
 
 *Solución.*
 
@@ -662,13 +662,13 @@ El valor de referencia sale de resolver la red con NumPy, sin redondear nada.
 El error relativo es el del complejo, $|\Delta\mathbf{V}_{\text{aprox}} - \Delta\mathbf{V}|/|\Delta\mathbf{V}|$.
 La primera fila es la diferencia de las tensiones en rectangular con cuatro decimales del capítulo 10 ($106.1429 - j5.2738$ y $107.9378 - j1.0527$ kV), que se apartan de la solución exacta menos de 0.0001 kV.
 Las caídas llevan cuatro decimales para que la corriente se reproduzca a partir de ellas: con $|\mathbf{y}_{23}| = 47.891$ mS, $4.577 \times 47.891 = 219.20$ y no $219.21$.
-Con datos de cuatro cifras, la forma polar pierde casi el 4 % de la caída y de la corriente de la línea; la rectangular, con la misma cantidad de cifras, menos del 0.5 %.
+Con datos de cuatro cifras, la forma polar da la caída y la corriente de la línea con un error de casi el 4 %; la rectangular, con la misma cantidad de cifras, menos del 0.5 %.
 
 Separando las dos fuentes de error del caso polar con una décima: con las magnitudes exactas y sólo los ángulos redondeados, el error es del 3.5 %; con los ángulos exactos y sólo las magnitudes redondeadas, del 1.5 %.
-El culpable principal es el ángulo.
-Y si además se redondean a tres decimales el seno y el coseno de la conversión (B.6), el caso polar con 0.01°, que daba 0.23 %, pasa a 0.50 %.
+La causa principal es el ángulo.
+Si además se redondean a tres decimales el seno y el coseno de la conversión (B.6), el caso polar con 0.01°, que daba 0.23 %, pasa a 0.50 %.
 
-Como contraste, el producto con los mismos datos de cuatro cifras sale bien: la potencia de la carga del ejemplo de la sección B.2, calculada con $106.3\angle{-2.8^\circ}$ kV y $509.0\angle{-19.5^\circ}$ A, da $25.912 + j7.774$ MVA, un 0.03 % del valor exacto.
+Como contraste, el producto con los mismos datos de cuatro cifras conserva la precisión: la potencia de la carga del ejemplo de la sección B.2, calculada con $106.3\angle{-2.8^\circ}$ kV y $509.0\angle{-19.5^\circ}$ A, da $25.912 + j7.774$ MVA, un 0.03 % del valor exacto.
 
 ![Gráfica propia en dos paneles. A la izquierda, los fasores V2 = 106.27∠−2.84° kV y V3 = 107.94∠−0.56° kV desde el origen, casi superpuestos, y entre sus puntas la flecha corta de la caída V2 − V3, de 4.587 kV. A la derecha, barras horizontales con el error relativo del resultado: resta en polar con ángulos a 0.01°, 0.23 %; resta en polar con ángulos a 0.1°, 3.81 %; resta en rectangular con 0.1 kV, 0.47 %; producto V I* en polar con ángulos a 0.1°, 0.03 %.](img/apB/grafica-redondeo-caida.png)
 
@@ -678,8 +678,8 @@ Es lo mismo que señala el [apéndice A](apA-ecuaciones-simultaneas-e-inversion-
 El factor de amplificación es $|\mathbf{V}_2|/|\mathbf{V}_2 - \mathbf{V}_3| = 106.27/4.587 = 23.2$: un redondeo que en la tensión es del orden de 0.1 % aparece multiplicado por unas 20 veces en la caída.
 
 *Interpretación.*
-En el flujo por una línea manda la diferencia de tensiones, y esa diferencia es la parte más frágil de cualquier cálculo hecho con datos redondeados.
-Los programas no tienen el problema, porque guardan cada tensión como un complejo en rectangular con unas 16 cifras y la amplificación de 23 deja más de 14; el problema aparece al trabajar a mano o con valores copiados de un informe.
+El flujo por una línea depende de la diferencia de tensiones, y esa diferencia es la parte más frágil de cualquier cálculo hecho con datos redondeados.
+En los programas el problema no aparece, porque guardan cada tensión como un complejo en rectangular con unas 16 cifras y la amplificación de 23 deja más de 14; aparece al trabajar a mano o con valores copiados de un informe.
 Los apuntes del capítulo 11 encuentran el mismo efecto en la potencia reactiva de una línea, que también es una diferencia de dos números grandes.
 Reglas prácticas: guardar los valores intermedios con todas sus cifras, hacer las restas en rectangular, dar los ángulos con al menos dos decimales cuando se los vaya a restar, y redondear sólo el resultado final.
 
@@ -704,7 +704,7 @@ Reglas prácticas: guardar los valores intermedios con todas sus cifras, hacer l
 Ideas que conviene retener:
 
 - Sumar y restar en rectangular, multiplicar y dividir en polar; las conversiones también cuestan, y se elige la forma por la operación que domina.
-- El ángulo que devuelve $\tan^{-1}(y/x)$ hay que ubicarlo en su cuadrante; `atan2` lo hace solo.
+- El ángulo que devuelve $\tan^{-1}(y/x)$ se debe ubicar en su cuadrante; `atan2` lo hace directamente.
 - La fórmula de Euler une las tres formas y es la base de los fasores.
 - El conjugado de la corriente en $\mathbf{S} = \mathbf{V}\mathbf{I}^*$ hace que la potencia no dependa de la referencia de ángulos y que una carga inductiva tenga $Q > 0$.
 - Una caída de tensión entre barras es la resta de dos fasores casi iguales: se calcula en rectangular y con todas las cifras.
@@ -721,7 +721,7 @@ El apéndice no tiene problemas al final; sus ejercicios son los cinco problemas
 | Práctica B.4, p. A-14 | dos fracciones en formas mezcladas | la respuesta de b), $2.759\angle{-287.6^\circ}$, es el mismo número que $2.759\angle 72.4^\circ$ |
 | Práctica B.5, p. A-15 | tres raíces cúbicas y el logaritmo | el logaritmo usa el ángulo $306.87^\circ = 5.356$ rad; con $-53.13^\circ$ queda $1.609 - j0.927 + j2n\pi$, que es lo mismo |
 
-Conviene resolver cada uno a mano en la forma que convenga y comprobarlo con `cmath` o NumPy, cuidando el cuadrante de cada ángulo.
+Conviene resolver cada uno a mano en la forma que convenga y comprobarlo con `cmath` o NumPy, con atención al cuadrante de cada ángulo.
 
 En el capítulo 9, los problemas de la sección 9.3 (pp. 404–405) ejercitan esta aritmética:
 

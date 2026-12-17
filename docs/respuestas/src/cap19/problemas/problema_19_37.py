@@ -2,7 +2,7 @@
 
 Figura 19.79: la red de 19.18 (6 Ω en serie, 6 Ω en derivación, 3 Ω en serie y 3 Ω en derivación) con 10 V de cd en el
 puerto 1 y 5 Ω en el puerto 2. Con V1 = 10 V y V2 = −5·I2, las ecuaciones h dan I1, I2 y V2. El análisis nodal directo
-de los dos nodos (el intermedio y el de salida) da lo mismo.
+de los dos nodos (el intermedio y el de salida) da el mismo resultado.
 """
 
 import sys

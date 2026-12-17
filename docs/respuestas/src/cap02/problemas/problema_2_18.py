@@ -1,7 +1,7 @@
 """Problema 2.18 (Alexander y Sadiku, 3.ª ed., sección 2.4): corriente y tensión en una malla.
 
 Figura 2.82: una malla con 30 V, un resistor de 3 Ω, una fuente de 10 V (+ hacia a), un resistor de 5 Ω y una
-fuente de 8 V (+ arriba), por la que baja I. LTK: 30 + 10 − 8 = (3 + 5)I; Vab sale de la rama de 5 Ω y 8 V.
+fuente de 8 V (+ arriba), por la que baja I. LTK: 30 + 10 − 8 = (3 + 5)I; Vab se obtiene de la rama de 5 Ω y 8 V.
 """
 
 import sys

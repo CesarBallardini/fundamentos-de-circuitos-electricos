@@ -1,6 +1,6 @@
 function problema_13_81()
   % Problema 13.81 (Alexander y Sadiku, 3.ª ed., sección 13.8): bobinas acopladas a 100 Hz.
-  % Análisis nodal modificado a 100 Hz (lo mismo que el .ac de ngspice).
+  % Análisis nodal modificado a 100 Hz (equivalente al .ac de ngspice).
   omega = 2 * pi * 100;
   elementos = {{'Vs', 's', '0', 120}
                {'Z70', 's', 'p', 70}

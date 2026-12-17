@@ -76,7 +76,7 @@ def _nodal(elementos):
     - ('V', a, b, volt): fuente de tensión con v_a − v_b = volt;
     - ('I', a, b, amp): fuente de corriente que sale del nodo a y entra al nodo b;
     - ('E', a, b, {x: g}): fuente de tensión controlada, v_a − v_b = Σ g·v_x;
-    - ('OA', p, n, o): amplificador ideal; impone v_p = v_n y entrega por o la corriente que haga falta;
+    - ('OA', p, n, o): amplificador ideal; impone v_p = v_n y entrega por o la corriente necesaria;
     - ('AO', p, n, o, A, Ri, Ro): amplificador con ganancia A, resistencia de entrada Ri y de salida Ro.
 
     Se escribe la LCK (corrientes que salen) en cada nodo y una ecuación por fuente de tensión o amplificador ideal.
@@ -190,7 +190,7 @@ def problema_5_6():
         'vo [mV]': v['o'] * 1e3,
         'desvío del ideal [ppm]': _ppm(v['o'], -1e-3),
         'metodo': 'Modelo del 741: LCK en la entrada inversora y en la salida, con vn = vo + 1 mV.',
-        'nota': 'Con el modelo ideal sale vo = −1 mV; A, Ri y Ro lo corrigen en la sexta cifra.',
+        'nota': 'Con el modelo ideal resulta vo = −1 mV; A, Ri y Ro lo corrigen en la sexta cifra.',
     }
 
 
@@ -354,7 +354,7 @@ def problema_5_18():
         'VTh [mV]': vth * 1e3,
         'RTh [kΩ]': rth * 1e-3,
         'p [nW]': potencia * 1e9,
-        'metodo': 'La salida ideal es una fuente de −10 mV (el 8 kΩ no cambia nada): VTh = vo, RTh = 12 kΩ.',
+        'metodo': 'La salida ideal es una fuente de −10 mV (el 8 kΩ no influye): VTh = vo, RTh = 12 kΩ.',
     }
 
 
@@ -808,8 +808,8 @@ def problema_5_53():
         'c) vo/vi': '$-\\dfrac{R_2}{R_1}\\left(1+\\dfrac{R_2}{2R_G}\\right)$',
         'metodo': 'a) diferencia con vn = vp; b) Thevenin de cada mitad de entrada con RG/2 al punto medio '
         '(simetría); c) LCK en los puntos medios de R2 y en las entradas.',
-        'nota': 'En c) la figura pone el + de vi en la entrada que va a la entrada inversora, por eso sale el signo '
-        'menos; con vi medida al revés (como en a y b) vale la expresión positiva.',
+        'nota': 'En c) la figura pone el + de vi en la entrada que va a la entrada inversora, por eso resulta el '
+        'signo menos; con vi medida al revés (como en a y b) vale la expresión positiva.',
     }
 
 
@@ -1138,7 +1138,7 @@ def problema_5_79():
         'vo [V]': v['o'],
         'metodo': 'vX = vp1 = 5/3 V; LCK en X da vY = 2 V; el inversor de salida da vo = −vY/0.4.',
         'nota': 'El lazo pasa por dos inversiones y llega a la entrada inversora: la realimentación total es '
-        'positiva, así que el punto hallado es inestable en un circuito real: un amplificador real se va a la '
+        'positiva, así que el punto hallado es inestable en un circuito real: un amplificador real llega a la '
         'saturación negativa, cerca de −15 V con alimentación de ±15 V. '
         f'{NOTA_PSPICE.format("problema-5-79.cir")}',
     }

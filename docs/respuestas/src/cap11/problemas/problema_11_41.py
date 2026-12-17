@@ -1,7 +1,7 @@
 """Problema 11.41 (Alexander y Sadiku, 3.ª ed., sección 11.5): factor de potencia de dos redes.
 
 a) 4 Ω en serie con el paralelo de −j2 Ω y (j5 − j2) Ω; b) 1 Ω en paralelo con −j1 Ω + (j2 ∥ (4 + j1)) Ω.
-Con la corriente que sea, S = |I|²Z tiene el ángulo de Z: fp = cos(∠Z), adelantado si la reactancia es
+Con cualquier corriente, S = |I|²Z tiene el ángulo de Z: fp = cos(∠Z), adelantado si la reactancia es
 capacitiva.
 """
 

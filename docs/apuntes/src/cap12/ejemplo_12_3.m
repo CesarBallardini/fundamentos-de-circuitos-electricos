@@ -1,5 +1,5 @@
 function ejemplo_12_3()
-  % Ejemplo 12.3 (Alexander y Sadiku, 3.ª ed., sección 12.4, pp. 513–514): una carga en delta, por los dos caminos.
+  % Ejemplo 12.3 (Alexander y Sadiku, 3.ª ed., sección 12.4, pp. 513–514): una carga en delta, por los dos métodos.
   % Por la delta: VAB = sqrt(3) Van a 30°, IAB = VAB/ZΔ, Ia = IAB - ICA. Por fase: Ia = Van/(ZΔ/3).
   % Respuesta del libro: IAB = 19.36∠13.43°, IBC = 19.36∠−106.57°, ICA = 19.36∠133.43° A; Ia = 33.54∠−16.57°, Ib = 33.53∠−136.57°, Ic = 33.53∠103.43° A.
   van = fasor(100, 10);

@@ -16,17 +16,17 @@ Apéndice A, pp. A–A-8 (pp. 902–910 en la numeración continua).
 :::
 
 ::: {.notes}
-El análisis nodal y el de lazo del capítulo 3 terminan siempre en lo mismo: un sistema de ecuaciones lineales con tantas incógnitas como nodos o lazos.
+El análisis nodal y el de lazo del capítulo 3 conducen siempre a un sistema de ecuaciones lineales con tantas incógnitas como nodos o lazos.
 El apéndice reúne las dos herramientas que el libro usa para resolverlo a mano, la regla de Cramer y la inversión de matrices por la adjunta.
-Para el curso de redes, esta álgebra está debajo de cada cálculo: las ecuaciones nodales de una red son Y bus por V igual a I, y una red real tiene miles de barras.
-Ahí ni Cramer ni la inversa sirven, y por eso agregamos dos complementos que el libro no desarrolla: la factorización LU de una matriz dispersa, con su costo, y la actualización de rango uno, que evalúa la apertura de una línea sin factorizar de nuevo.
+Para el curso de redes, esta álgebra es la base de cada cálculo: las ecuaciones nodales de una red son Y bus por V igual a I, y una red real tiene miles de barras.
+En ese caso ni Cramer ni la inversa son aplicables, y por eso se agregan dos complementos que el libro no desarrolla: la factorización LU de una matriz dispersa, con su costo, y la actualización de rango uno, que evalúa la apertura de una línea sin factorizar de nuevo.
 Los ejemplos propios usan la red de tres barras del capítulo 10.
 :::
 
 # Introducción
 
 ::: {.notes}
-Una sección corta: qué forma tiene el problema, de dónde salen sus matrices en un circuito y qué camino recorre el apéndice, desde los métodos del libro hasta los que usa un programa de redes.
+Una sección corta: qué forma tiene el problema, de dónde provienen sus matrices en un circuito y qué camino recorre el apéndice, desde los métodos del libro hasta los que usa un programa de redes.
 :::
 
 ## Mapa del apéndice
@@ -50,9 +50,9 @@ Introducción del apéndice, ecuaciones (A.1)–(A.4), p. A.
 
 ::: {.notes}
 Un conjunto de n ecuaciones lineales con n incógnitas se escribe en forma compacta como A por X igual a B: A es la matriz cuadrada de coeficientes, con el primer índice para el renglón, también llamado fila, y el segundo para la columna.
-En un circuito, cada renglón es una ecuación de nodo o de lazo, A es la matriz de conductancias o de resistencias armada por inspección, o la de admitancias de barra en una red, X son las tensiones o las corrientes de lazo y B las fuentes.
+En un circuito, cada renglón es una ecuación de nodo o de lazo, A es la matriz de conductancias o de resistencias formada por inspección, o la de admitancias de barra en una red, X son las tensiones o las corrientes de lazo y B las fuentes.
 El libro enumera cinco caminos: sustitución, eliminación gaussiana, Cramer, inversión y análisis numérico, y desarrolla sólo el tercero y el cuarto.
-Nosotros seguimos hasta lo que hace un programa de redes.
+Aquí se continúa hasta lo que hace un programa de redes.
 Errata del libro: (A.2), p. A, dice que el vector de la derecha empieza b₂, b₂; debe decir b₁, b₂, porque el primer renglón de (A.1) tiene término independiente b₁.
 :::
 
@@ -60,7 +60,7 @@ Errata del libro: (A.2), p. A, dice que el vector de la derecha empieza b₂, b�
 
 ::: {.notes}
 La regla de Cramer escribe cada incógnita como un cociente de determinantes.
-Vemos la regla, cómo se calculan los determinantes por cofactores, cuánto cuesta, y los ejemplos A.1 y A.2 del libro, de dos y tres ecuaciones.
+Se presentan la regla, cómo se calculan los determinantes por cofactores, cuánto cuesta, y los ejemplos A.1 y A.2 del libro, de dos y tres ecuaciones.
 :::
 
 ## La regla de Cramer
@@ -78,13 +78,13 @@ Sección A.1, ecuaciones (A.5), (A.6) y (A.12), pp. A–A-2.
 :::
 
 ::: {.notes}
-Para la incógnita k se arma una copia de A en la que la columna k se reemplaza por el vector de términos independientes; su determinante, dividido por el de A, es x sub k.
+Para la incógnita k se forma una copia de A en la que la columna k se reemplaza por el vector de términos independientes; su determinante, dividido por el de A, es x sub k.
 La condición delta distinto de cero es la de solución única.
 Si delta vale cero, alguna ecuación es combinación de las otras y el sistema tiene infinitas soluciones o ninguna.
 En un circuito eso tiene un significado físico preciso.
 O se escribió la LCK también en el nodo de referencia, y la suma de todas las ecuaciones de nodo da cero igual a cero, o una parte del circuito no tiene ningún camino hacia la referencia y su tensión queda indefinida.
 Por eso un determinante nulo no es un problema numérico sino un error de planteo, y conviene buscarlo en el circuito antes que en la aritmética.
-El ejemplo A.1 del libro, dos diapositivas más adelante, aplica la regla al caso más chico, de 2 por 2.
+El ejemplo A.1 del libro, dos diapositivas más adelante, aplica la regla al caso más pequeño, de 2 por 2.
 :::
 
 ## Determinantes por cofactores
@@ -106,10 +106,10 @@ Sección A.1, ecuaciones (A.7)–(A.11), pp. A-1–A-2.
 :::
 
 ::: {.notes}
-El determinante se desarrolla por un renglón o una columna, con signos alternados en damero; conviene elegir la línea con más ceros, porque cada cero ahorra un determinante entero.
+El determinante se desarrolla por un renglón o una columna, con signos alternados en damero; conviene elegir la línea con más ceros, porque cada cero evita el cálculo de un determinante.
 Para 3 por 3 el libro usa una regla gráfica: se copian los dos primeros renglones debajo y se multiplican tres diagonales con signo más y tres con signo menos.
 Sólo vale para 3 por 3; un 4 por 4 tiene 24 productos.
-El libro justifica estas cuentas a mano así: «En cualquier caso, es importante conocer las bases matemáticas de aquellas calculadoras y paquetes de software» — p. A-2.
+El libro justifica estos cálculos a mano así: «En cualquier caso, es importante conocer las bases matemáticas de aquellas calculadoras y paquetes de software» — p. A-2.
 Con n factorial productos, y n más uno determinantes, Cramer sirve para 2 o 3 incógnitas o para despejar una fórmula cerrada, no para un programa.
 Errata del libro: (A.7), p. A-1, dice que el último término es (−1)¹⁺ⁿ aₗₙ Mₗₙ, con la letra «l»; debe decir (−1)¹⁺ⁿ a₁ₙ M₁ₙ, porque el desarrollo recorre el primer renglón.
 Errata del libro: (A.8), p. A-1, dice que el último término es (−1)ⁿ⁺¹ aₗₙ Mₗₙ; debe decir (−1)ⁿ⁺¹ aₙ₁ Mₙ₁, porque el desarrollo por la primera columna termina en el renglón n de esa columna.
@@ -134,12 +134,12 @@ Sección A.1, ejemplo A.1, ecuación (A.9), pp. A-2–A-3.
 :::
 
 ::: {.notes}
-Es el caso más chico de la regla: dos ecuaciones con dos incógnitas, sin un circuito detrás.
+Es el caso más pequeño de la regla: dos ecuaciones con dos incógnitas, sin un circuito asociado.
 Primero se escribe el sistema en forma matricial.
-El determinante de la matriz, con la regla de 2 por 2, es 4 por 5 menos el producto de los dos menos 3, o sea 11.
+El determinante de la matriz, con la regla de 2 por 2, es 4 por 5 menos el producto de los dos menos 3, es decir 11.
 Para delta sub 1 se cambia la primera columna por el vector 17, menos 21, y da 22; para delta sub 2 se cambia la segunda columna, y da menos 33.
 Los cocientes dan x sub 1 igual a 2 y x sub 2 igual a menos 3.
-El control más barato es reemplazar en las dos ecuaciones: 8 más 9 da 17, y menos 6 menos 15 da menos 21.
+El control de menor costo es reemplazar en las dos ecuaciones: 8 más 9 da 17, y menos 6 menos 15 da menos 21.
 :::
 
 ## Ejemplo resuelto 1 (ejemplo A.2 del libro)
@@ -162,11 +162,11 @@ Sección A.1, ejemplo A.2, pp. A-3–A-4.
 
 ::: {.notes}
 Tres ecuaciones con un único término independiente distinto de cero.
-El libro calcula los cuatro determinantes con la regla de las diagonales; aquí tomamos un atajo.
-Al desarrollar delta sub k por su columna k, la que contiene a B, sobrevive un solo término: 50 por el cofactor del renglón 1 y la columna k.
-Bastan entonces los tres cofactores del primer renglón, y con ellos también sale el determinante como control: 25 por 74, menos 5 por 65, menos 20 por 70, da 125.
+El libro calcula los cuatro determinantes con la regla de las diagonales; aquí se usa un método abreviado.
+Al desarrollar delta sub k por su columna k, la que contiene a B, queda un solo término: 50 por el cofactor del renglón 1 y la columna k.
+Bastan entonces los tres cofactores del primer renglón, y con ellos también se obtiene el determinante como control: 25 por 74, menos 5 por 65, menos 20 por 70, da 125.
 La verificación reemplaza la solución en las tres ecuaciones.
-La lectura para redes: con una sola inyección, la solución es esa corriente por una columna de la inversa, como las tensiones de una red cuando se inyecta corriente en una sola barra.
+La interpretación para redes: con una sola inyección, la solución es esa corriente por una columna de la inversa, como las tensiones de una red cuando se inyecta corriente en una sola barra.
 Errata del libro: ejemplo A.2, p. A-4, dice x₃ = Δ₂/Δ; debe decir x₃ = Δ₃/Δ, porque la tercera incógnita usa la matriz con B en la tercera columna.
 El valor que da el libro, 3500 sobre 125 igual a 28, es correcto.
 :::
@@ -175,7 +175,7 @@ El valor que da el libro, 3500 sobre 125 igual a 28, es correcto.
 
 ::: {.notes}
 El segundo método del libro: multiplicar por la inversa.
-Vemos la fórmula de la adjunta, la regla corta de 2 por 2 con el ejemplo A.3, el ejemplo A.4 de 3 por 3 y el significado de la inversa en una red, la matriz de impedancias de barra.
+Se presentan la fórmula de la adjunta, la regla corta de 2 por 2 con el ejemplo A.3, el ejemplo A.4 de 3 por 3 y el significado de la inversa en una red, la matriz de impedancias de barra.
 :::
 
 ## La inversa con la adjunta
@@ -200,8 +200,8 @@ Sección A.2, ecuaciones (A.13)–(A.23), pp. A-4–A-6.
 ::: {.notes}
 Si A tiene inversa, multiplicar por ella a la izquierda deja la incógnita sola.
 La inversa conviene cuando hay que resolver con la misma matriz y muchos lados derechos: se calcula una vez y cada solución es un producto.
-Por qué funciona la adjunta: un renglón de A por los cofactores de ese mismo renglón da el determinante, y por los de otro renglón da cero, porque es el determinante de una matriz con dos renglones iguales.
-El error típico es olvidar la transpuesta.
+La justificación de la adjunta: un renglón de A por los cofactores de ese mismo renglón da el determinante, y por los de otro renglón da cero, porque es el determinante de una matriz con dos renglones iguales.
+El error frecuente es omitir la transpuesta.
 En 2 por 2 queda la regla corta: intercambiar la diagonal, cambiar el signo del resto y dividir por el determinante; el ejemplo A.3 del libro, en la diapositiva siguiente, la aplica.
 En una red, el elemento Z sub kj es la tensión en la barra k por cada amperio inyectado en la barra j.
 Errata del libro: (A.18), p. A-5, dice c₁₁ = (−1)² = |⋯|; debe decir c₁₁ = (−1)²|⋯|, sin el segundo signo igual, porque el cofactor es el producto del signo por el menor; con el signo igual, c₁₁ y el menor valdrían 1.
@@ -256,9 +256,9 @@ Sección A.2, ejemplo A.4, pp. A-7–A-8.
 Se pide resolver el sistema con la inversa.
 Primero los nueve cofactores, cada uno un determinante de 2 por 2 con su signo; por ejemplo, c sub 12 es menos el determinante de menos 1, 0, 4, menos 1, que da menos 1, y c sub 23 da 3.
 Ordenados como en A, se transponen: ésa es la adjunta.
-El determinante sale de los mismos cofactores; conviene el segundo renglón, porque su cero elimina un término.
+El determinante se obtiene de los mismos cofactores; conviene el segundo renglón, porque su cero elimina un término.
 Multiplicando la adjunta por B se obtiene menos 12 por menos 1, 4 y 2, y dividiendo por menos 12 queda la solución.
-En la diapositiva siguiente la verificamos por otro camino, la eliminación gaussiana, que el libro no usa y que resulta ser el método de todos los programas.
+En la diapositiva siguiente se verifica por otro camino, la eliminación gaussiana, que el libro no usa y que es el método de todos los programas.
 Errata del libro: ejemplo A.4, p. A-8, dice |A| = −1(2) + 2(5−5) = −12; debe decir −1(2) + 2(−5) = −12, porque c₂₂ = −5; la expresión impresa vale −2.
 :::
 
@@ -267,7 +267,7 @@ Errata del libro: ejemplo A.4, p. A-8, dice |A| = −1(2) + 2(5−5) = −12; de
 ::: {.notes}
 El libro nombra la eliminación gaussiana pero no la desarrolla.
 Es, sin embargo, el método de todos los programas, desde la función solve de NumPy hasta los de flujo de carga.
-Vemos la factorización LU, su costo frente a Cramer y la inversa, las matrices dispersas y la red de tres barras resuelta por los tres métodos.
+Se presentan la factorización LU, su costo frente a Cramer y la inversa, las matrices dispersas y la red de tres barras resuelta por los tres métodos.
 :::
 
 ## De la eliminación a $\mathbf{A} = \mathbf{L}\mathbf{U}$
@@ -281,20 +281,20 @@ $$
 
 - $\mathbf{L}$: los multiplicadores; $\mathbf{U}$: lo que queda al eliminar.
 - $\mathbf{L}\mathbf{W} = \mathbf{B}$ hacia adelante, $\mathbf{U}\mathbf{X} = \mathbf{W}$ hacia atrás: $\mathbf{X} = (-1,\ 4,\ 2)$.
-- $1 \cdot 3 \cdot (-4) = -12 = \det\mathbf{A}$: la eliminación lo da gratis.
+- $1 \cdot 3 \cdot (-4) = -12 = \det\mathbf{A}$: la eliminación lo da sin más cálculo.
 
 ::: {.ref}
 Complemento; verifica el ejemplo A.4 (p. A-7). El libro sólo nombra la eliminación (p. A).
 :::
 
 ::: {.notes}
-Verificamos el ejemplo A.4 por eliminación.
+Se verifica el ejemplo A.4 por eliminación.
 Sumando el renglón 1 al 2 y restando cuatro veces el renglón 1 al 3 desaparece x sub 1 de abajo; sumando después el nuevo renglón 2 al 3 desaparece x sub 2.
-Queda la matriz triangular U, y de abajo hacia arriba salen x sub 3 igual a 2, x sub 2 igual a 4 y x sub 1 igual a menos 1.
+Queda la matriz triangular U, y de abajo hacia arriba se obtienen x sub 3 igual a 2, x sub 2 igual a 4 y x sub 1 igual a menos 1.
 Si se anotan los multiplicadores, menos 1, 4 y menos 1, forman la matriz triangular inferior L con unos en la diagonal, y A es L por U.
-Así se separa el trabajo sobre A, que se hace una vez, del trabajo sobre B, que son dos sustituciones baratas; aquí W vale 5, 14 y menos 8.
-Si un pivote es cero o muy chico se intercambian renglones; una matriz de admitancias con diagonal dominante normalmente no lo necesita.
-Y si la matriz es simétrica, basta guardar la mitad.
+Así se separa el trabajo sobre A, que se hace una vez, del trabajo sobre B, que son dos sustituciones de bajo costo; aquí W vale 5, 14 y menos 8.
+Si un pivote es cero o muy pequeño se intercambian renglones; una matriz de admitancias con diagonal dominante normalmente no lo necesita.
+Además, si la matriz es simétrica, basta guardar la mitad.
 :::
 
 ## Cuánto cuesta cada método
@@ -316,12 +316,12 @@ Complemento; multiplicaciones, sólo el término de mayor orden.
 :::
 
 ::: {.notes}
-Contamos multiplicaciones con n incógnitas, quedándonos con el término que domina.
-Con 3 incógnitas todo es instantáneo, y por eso el libro puede elegir el método más fácil de explicar.
-Con 1000, Cramer por cofactores da un número de operaciones de más de 2500 cifras: imposible.
-Aun calculando cada determinante por eliminación, Cramer hace n más uno veces el trabajo de resolver una vez.
+Se cuentan multiplicaciones con n incógnitas, y se conserva el término que domina.
+Con 3 incógnitas todo es instantáneo, y por eso el libro puede elegir el método de explicación más directa.
+Con 1000, Cramer por cofactores da un número de operaciones de más de 2500 cifras: irrealizable.
+Aun calculando cada determinante por eliminación, Cramer requiere n más uno veces el trabajo de resolver una vez.
 La inversa cuesta tres veces más que factorizar y acumula más error de redondeo; por eso la regla práctica es no invertir nunca para resolver un sistema.
-La última fila es la clave para el curso: con la factorización hecha, cada vector de inyecciones nuevo cuesta sólo n al cuadrado.
+La última fila es la más importante para el curso: con la factorización hecha, cada vector de inyecciones nuevo cuesta sólo n al cuadrado.
 Es lo que se aprovecha cuando hay que resolver la misma red muchas veces.
 :::
 
@@ -364,7 +364,7 @@ Red de la sección 10.2 (capítulo 10); gráfica propia.
 :::
 
 ::: {.notes}
-Antes de resolverla, miramos la red del ejemplo como la dibuja un ingeniero de redes: un diagrama unifilar, con datos supuestos tomados del capítulo 10.
+Antes de resolverla, se muestra la red del ejemplo como la dibuja un ingeniero de redes: un diagrama unifilar, con datos supuestos tomados del capítulo 10.
 Son tres barras de 132 kV a 50 Hz unidas por tres líneas de 80, 50 y 120 kilómetros, cada una con su impedancia serie.
 En la barra 1 hay un generador detrás de su reactancia, en la barra 3 una red externa más fuerte, con una reactancia menor, y en la barra 2 una carga con un banco de capacitores.
 Los valores son por fase y de pico.
@@ -384,9 +384,9 @@ Aplica las secciones A.1 y A.2; red de la sección 10.2, datos supuestos; esquem
 ::: {.notes}
 Es un ejemplo propio, sobre la red de tres barras de 132 kV del capítulo 10, con sus datos supuestos: tres líneas, un generador en la barra 1, una red externa en la barra 3, y una carga y un banco de capacitores en la barra 2.
 El dibujo es el circuito por fase de allí.
-Pasando las ramas del generador y de la red externa a su forma de Norton, sus admitancias se suman a la diagonal de la matriz de admitancias de barra y aparecen las corrientes inyectadas, E sub G sobre j 25 y E sub R sobre j 8; la barra 2 no inyecta nada.
-Con las admitancias en milisiemens y las corrientes en amperios, las tensiones salen directamente en kilovolts.
-Se pide resolver el mismo sistema complejo de 3 por 3 por Cramer, por la inversa y por LU, comprobar que dan lo mismo y, sobre todo, ver qué deja hecho cada uno, que es lo que importa cuando la red crece.
+Pasando las ramas del generador y de la red externa a su forma de Norton, sus admitancias se suman a la diagonal de la matriz de admitancias de barra y aparecen las corrientes inyectadas, E sub G sobre j 25 y E sub R sobre j 8; la barra 2 no tiene inyección.
+Con las admitancias en milisiemens y las corrientes en amperios, las tensiones resultan directamente en kilovolts.
+Se pide resolver el mismo sistema complejo de 3 por 3 por Cramer, por la inversa y por LU, comprobar que dan el mismo resultado y, sobre todo, mostrar qué deja calculado cada uno, que es lo que importa cuando la red crece.
 :::
 
 ## Ejemplo resuelto 3: Cramer e inversa
@@ -415,11 +415,11 @@ Aplica las ecuaciones (A.12) y (A.13); $\mathbf{Z}_{\text{bus}}$ de la sección 
 :::
 
 ::: {.notes}
-Por Cramer, los cuatro determinantes son números complejos y salen con cualquier desarrollo, por ejemplo los seis productos de la regla de las diagonales.
+Por Cramer, los cuatro determinantes son números complejos y se obtienen con cualquier desarrollo, por ejemplo los seis productos de la regla de las diagonales.
 Para V sub 1, el módulo es el cociente de los módulos, 110.02 kilovolts, y el ángulo la diferencia de ángulos, 1.50 grados; los ángulos llevan cuatro decimales porque, con dos, esa resta daría 1.49.
 Lo mismo con delta sub 2 y delta sub 3 se obtienen V sub 2 igual a 106.27 con menos 2.84 grados y V sub 3 igual a 107.94 con menos 0.56 grados.
 Por inversión, la inversa es la matriz de impedancias de barra del capítulo 10; como la barra 2 no inyecta, sólo hacen falta dos de sus columnas.
-Z sub 11 vale 1.6240 más j 14.3340 ohms y Z sub 13, menos 0.2516 más j 3.3595; con tres decimales, el segundo término saldría 45.47 con 4.29 grados.
+Z sub 11 vale 1.6240 más j 14.3340 ohms y Z sub 13, menos 0.2516 más j 3.3595; con tres decimales, el segundo término resultaría 45.47 con 4.29 grados.
 La suma de fasores muestra que el generador aporta algo más de la mitad de la tensión de su barra y la red externa el resto.
 :::
 
@@ -436,7 +436,7 @@ $$
 - $\ell_{21} = -0.3337 - j0.0435$, $\ell_{31} = -0.2225 - j0.0290$.
 - $\ell_{32} = -0.7838 + j0.0212$; sin intercambio de renglones.
 - $U_{33} = 5.828 - j144.790$ mS; $\mathbf{V}_3 = W_3/U_{33} = 107.94\angle{-0.56^\circ}$ kV.
-- $U_{11}U_{22}U_{33} = \Delta$: el determinante de Cramer sale gratis.
+- $U_{11}U_{22}U_{33} = \Delta$: el determinante de Cramer, sin más cálculo.
 
 ::: {.ref}
 Complemento; aplica la ecuación (A.3) a la red de la sección 10.2.
@@ -444,19 +444,19 @@ Complemento; aplica la ecuación (A.3) a la red de la sección 10.2.
 
 ::: {.notes}
 La diagonal de la matriz de admitancias domina en cada renglón, así que la eliminación no necesita intercambiar renglones.
-El primer renglón de U es el de la matriz; los multiplicadores del primer paso son Y sub 21 y Y sub 31 divididos por Y sub 11, y el del segundo paso, ele sub 32, sale de la matriz ya reducida.
+El primer renglón de U es el de la matriz; los multiplicadores del primer paso son Y sub 21 y Y sub 31 divididos por Y sub 11, y el del segundo paso, ele sub 32, se obtiene de la matriz ya reducida.
 U sub 22 vale 22.833 menos j 65.724 milisiemens.
 La sustitución hacia adelante da W igual a 468.29 menos j 4455.46, 350.02 menos j 1466.42 y 476.67 menos j 15 634.45 amperios, y la sustitución hacia atrás empieza por V sub 3 y sube.
-Salen los mismos tres fasores: con NumPy y SciPy las tres soluciones difieren en menos de 3 por 10 a la menos 13 kilovolts, el redondeo de la doble precisión.
-Con tres barras los métodos cuestan lo mismo; lo que cambia es lo que dejan hecho: Cramer, sólo la respuesta; la inversa, una matriz llena; la LU, una factorización dispersa que resuelve cualquier otra inyección con dos sustituciones.
+Se obtienen los mismos tres fasores: con NumPy y SciPy las tres soluciones difieren en menos de 3 por 10 a la menos 13 kilovolts, el redondeo de la doble precisión.
+Con tres barras los métodos tienen el mismo costo; difieren en lo que dejan calculado: Cramer, sólo la respuesta; la inversa, una matriz llena; la LU, una factorización dispersa que resuelve cualquier otra inyección con dos sustituciones.
 :::
 
 # Complemento: abrir una línea sin factorizar de nuevo
 
 ::: {.notes}
 Una optimización de topología prueba muchas aperturas y cierres de líneas.
-Factorizar la red de nuevo para cada una desperdiciaría la factorización que ya tenemos.
-Vemos que abrir una línea es un cambio de rango uno, la fórmula que lo aprovecha, y un ejemplo con la línea 2-3.
+Factorizar la red de nuevo para cada una no aprovecharía la factorización ya disponible.
+Se muestra que abrir una línea es un cambio de rango uno, la fórmula que lo aprovecha, y un ejemplo con la línea 2-3.
 :::
 
 ## Actualización de rango uno
@@ -473,7 +473,7 @@ $$
 \mathbf{V}' = \mathbf{V} + \alpha\,\mathbf{z}
 $$
 
-- $\mathbf{e}$: $+1$ en la barra $k$, $-1$ en la $m$; $\mathbf{z}$ sale de dos sustituciones.
+- $\mathbf{e}$: $+1$ en la barra $k$, $-1$ en la $m$; $\mathbf{z}$ se obtiene con dos sustituciones.
 - $y\,\mathbf{e}^{T}\mathbf{V}$: corriente previa de la línea; $\mathbf{e}^{T}\mathbf{z}$: Thevenin entre $k$ y $m$.
 - Denominador nulo: la línea era el único camino y la red queda en dos islas.
 
@@ -504,8 +504,8 @@ Complemento; red de la sección 10.2, datos supuestos; esquema propio.
 Ejemplo propio, sobre la red del capítulo 10 con sus datos supuestos, ya factorizada en el ejemplo anterior.
 Se abre la línea 2-3 y se piden las tensiones nuevas sin factorizar de nuevo.
 El dibujo muestra la idea: la línea sigue en su lugar y en paralelo con ella se agrega una fuente de corriente alfa, que inyecta en la barra 2 y saca de la barra 3.
-Si alfa es justamente la corriente que la línea saca de la barra 2 con las tensiones nuevas, la fuente la devuelve y entre las dos no pasa nada de una barra a la otra: es como si la línea no estuviera.
-La matriz sigue siendo la de la red completa, y su factorización sirve tal cual; sólo cambia el vector de inyecciones, con alfa como única incógnita extra.
+Si alfa es la corriente que la línea saca de la barra 2 con las tensiones nuevas, la fuente la devuelve y entre las dos no circula corriente neta de una barra a la otra: es como si la línea no estuviera.
+La matriz sigue siendo la de la red completa, y su factorización se usa sin cambios; sólo cambia el vector de inyecciones, con alfa como única incógnita extra.
 :::
 
 ## Ejemplo resuelto 4: el escalar $\alpha$
@@ -527,12 +527,12 @@ Complemento; aplica el ejemplo 3 y la sección 10.6 (Thevenin de una barra).
 :::
 
 ::: {.notes}
-Seguimos con los datos supuestos del capítulo 10.
+Se continúa con los datos supuestos del capítulo 10.
 Con los L y U ya hechos, dos sustituciones dan z igual a 1.1090 más j 4.0147, 4.7522 más j 12.4018 y 0.0859 menos j 1.4964 ohms.
 La diferencia entre la segunda y la tercera componente es la impedancia vista entre las barras 2 y 3 con la línea conectada.
 La línea llevaba 219.67 amperios de la barra 2 a la 3 con 173.66 grados, es decir, en realidad de la 3 a la 2.
 El denominador, uno menos y sub 23 por esa impedancia, vale 0.29825 más j 0.0228.
-Alfa, 734 amperios, es más de tres veces la corriente que llevaba la línea: es la que llevaría con las tensiones nuevas, inyectada en la red completa para simular el hueco.
+Alfa, 734 amperios, es más de tres veces la corriente que llevaba la línea: es la que llevaría con las tensiones nuevas, inyectada en la red completa para reproducir el efecto de quitar la línea.
 :::
 
 ## Ejemplo resuelto 4: las tensiones sin la línea
@@ -554,19 +554,19 @@ Complemento; compara con la tabla de la sección 10.6 (red sin la línea 2-3).
 :::
 
 ::: {.notes}
-Sumando las correcciones a las tensiones de la red completa salen las tres tensiones nuevas.
+Sumando las correcciones a las tensiones de la red completa se obtienen las tres tensiones nuevas.
 La verificación resuelve desde cero la red con la admitancia de la línea quitada de los cuatro elementos: la diferencia es de unos 3 por 10 a la menos 14 kilovolts, y V sub 2 prima coincide con la de la tabla del capítulo 10.
 Lo mismo con la línea 1-3 da V sub 2 prima igual a 106.36 con menos 2.72 grados, también como allí.
 La línea 1-2 pasa de 269.5 a 469.1 amperios, como en el capítulo 19.
-El denominador, 0.30 en módulo, mide cuánto dependía la conexión entre las barras 2 y 3 de esa línea: por los otros caminos la impedancia entre ellas es unas 2.3 veces la de la línea, y la corriente tiene que dar un rodeo largo por la barra 1.
-Con tres barras ahorrar una factorización no importa; con decenas de miles de barras y miles de líneas candidatas, es lo que permite evaluar cada maniobra.
+El denominador, 0.30 en módulo, mide cuánto dependía la conexión entre las barras 2 y 3 de esa línea: por los otros caminos la impedancia entre ellas es unas 2.3 veces la de la línea, y la corriente se desvía por un camino más largo a través de la barra 1.
+Con tres barras ahorrar una factorización no tiene efecto apreciable; con decenas de miles de barras y miles de líneas candidatas, es lo que permite evaluar cada maniobra.
 :::
 
 # Resumen
 
 ::: {.notes}
-Repasamos lo esencial del apéndice, desde los métodos del libro hasta lo que hace un programa de redes.
-Cerramos con los problemas de práctica y los lugares del capítulo 3 donde se usan estos métodos.
+Se repasa lo esencial del apéndice, desde los métodos del libro hasta lo que hace un programa de redes.
+Se cierra con los problemas de práctica y los lugares del capítulo 3 donde se usan estos métodos.
 :::
 
 ## Resumen
@@ -583,11 +583,11 @@ Apéndice A, pp. A–A-8, y complementos.
 
 ::: {.notes}
 Cramer y la adjunta son las herramientas del libro y sirven para 2 o 3 incógnitas a mano y para despejar fórmulas cerradas, pero su costo crece como un factorial.
-Todo programa resuelve con eliminación gaussiana organizada como factorización LU: el trabajo caro se hace una vez y cada lado derecho nuevo cuesta dos sustituciones.
+Todo programa resuelve con eliminación gaussiana organizada como factorización LU: el trabajo de mayor costo se hace una vez y cada lado derecho nuevo cuesta dos sustituciones.
 Invertir para resolver cuesta tres veces más, pierde precisión y, en una red, convierte una matriz dispersa en una llena.
 La dispersión, con un buen orden de eliminación, es lo que hace posible resolver redes de decenas de miles de barras.
-Y para la optimización de topología, la observación clave es que abrir o cerrar una línea es un cambio de rango uno, que se evalúa con la factorización que ya se tiene.
-Por último, el control más barato que existe es reemplazar la solución en las ecuaciones.
+Para la optimización de topología, la observación principal es que abrir o cerrar una línea es un cambio de rango uno, que se evalúa con la factorización que ya se tiene.
+Por último, el control de menor costo es reemplazar la solución en las ecuaciones.
 :::
 
 ## Para practicar
@@ -610,7 +610,7 @@ Problemas de práctica A.1 a A.4; el apéndice no tiene problemas al final. [Eje
 ::: {.notes}
 El apéndice no tiene problemas al final; sus ejercicios son los cuatro problemas de práctica.
 Conviene resolver cada uno dos veces, con el método que pide el libro y por eliminación, y comprobar con la función solve de NumPy.
-En el capítulo 3 estos métodos aparecen en los ejemplos resueltos por Cramer y en los problemas con MATLAB, que con NumPy se resuelven igual; el 3.67 y el 3.71 piden además armar la matriz por inspección.
+En el capítulo 3 estos métodos aparecen en los ejemplos resueltos por Cramer y en los problemas con MATLAB, que con NumPy se resuelven del mismo modo; el 3.67 y el 3.71 piden además formar la matriz por inspección.
 Errata del libro: problema de práctica A.2, p. A-4, dice que la respuesta es x₁ = x₃ = 3, x₂ = 2; debe decir x₁ = −7/11, x₂ = −2/3, x₃ = −37/33, porque la respuesta impresa no cumple la tercera ecuación: −2(3) + 3(2) − 6(3) = −18 ≠ 6.
 La respuesta del libro resulta si la tercera ecuación es −2x₁ − 3x₂ + 6x₃ = 6: es la única que sólo cambia signos y hace simétrica la matriz, pero hay otras correcciones posibles, así que es probable, no seguro.
 :::

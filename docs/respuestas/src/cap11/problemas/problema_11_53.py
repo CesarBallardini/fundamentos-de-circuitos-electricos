@@ -1,7 +1,7 @@
 """Problema 11.53 (Alexander y Sadiku, 3.ª ed., sección 11.6): tres cargas en una alimentación.
 
 Tres cargas con 120∠30° V: A, 4 kVA con fp 0.8 adelantado; B, 2.4 kVA con fp 0.6 atrasado; C, 1 kW y
-500 VAR inductivos. S = SA + SB + SC. El enunciado no dice si el fasor es de pico o eficaz: con fasor eficaz,
+500 VAR inductivos. S = SA + SB + SC. El enunciado no indica si el fasor es de pico o eficaz: con fasor eficaz,
 I = (S/V)*; con fasor de pico, como las cargas fijan las mismas potencias, I = (2S/V)*, el doble.
 """
 

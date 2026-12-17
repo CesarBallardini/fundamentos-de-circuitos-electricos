@@ -3,7 +3,7 @@
 j40 Ω, 25 Ω y una bobina de j30 Ω a tierra (punto arriba), acoplada (j10 Ω) con una de j20 Ω (punto arriba)
 cargada con 8 Ω y −j6 Ω. a) Zent = j40 + 25 + j30 + ω²M²/(j20 + 8 − j6). b) Con la T equivalente (puntos del
 mismo lado: +M en la rama común): j20 Ω y j10 Ω en serie y j10 Ω común, Zent = j40 + 25 + j20 + j10 ∥ (j10 + 8 −
-j6). Los dos caminos dan lo mismo.
+j6). Los dos métodos dan el mismo resultado.
 """
 
 import sys

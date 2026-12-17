@@ -1,7 +1,7 @@
 """Ejemplo 4.3 (Alexander y Sadiku, 3.ª ed., sección 4.3, p. 131): superposición con dos fuentes.
 
 Figura 4.6: una fuente de 6 V (+ arriba) en serie con 8 Ω llega al nodo n, del que bajan un resistor de 4 Ω
-(tensión v, + arriba) y una fuente de 3 A que inyecta hacia arriba. Con la fuente de 3 A abierta, v1 sale del
+(tensión v, + arriba) y una fuente de 3 A que inyecta hacia arriba. Con la fuente de 3 A abierta, v1 resulta del
 divisor de tensión 4/(4 + 8)·6; con la de 6 V en corto, el divisor de corriente lleva 8/(4 + 8)·3 por el 4 Ω.
 
 Respuesta del libro: v1 = 2 V, v2 = 8 V, v = 10 V.

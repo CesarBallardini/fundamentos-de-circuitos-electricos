@@ -1,7 +1,7 @@
 """Ejemplo 19.14 (Alexander y Sadiku, 3.ª ed., sección 19.7, p. 876): parámetros de transmisión de una escalera.
 
-Figura 19.46: 4 Ω en serie, 1 Ω en derivación, 8 Ω en serie, 2 Ω en derivación y 6 Ω en serie. El libro la corta en dos
-T, Ta = [5, 44; 1, 9] y Tb = [1, 6; 0.5, 4], y multiplica; aquí se calcula con la salida abierta y en corto.
+Figura 19.46: 4 Ω en serie, 1 Ω en derivación, 8 Ω en serie, 2 Ω en derivación y 6 Ω en serie. El libro la divide en
+dos T, Ta = [5, 44; 1, 9] y Tb = [1, 6; 0.5, 4], y multiplica; aquí se calcula con la salida abierta y en corto.
 
  Respuesta del libro: A = 27, B = 206 Ω, C = 5.5 S, D = 42.
 """

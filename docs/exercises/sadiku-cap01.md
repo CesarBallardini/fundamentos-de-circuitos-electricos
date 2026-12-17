@@ -1,14 +1,14 @@
 # Capítulo 1: Conceptos básicos
 
 Ejemplos y problemas de práctica de Alexander y Sadiku, *Fundamentos de circuitos eléctricos*, 3.ª ed., resueltos
-en tres entornos que deben coincidir: **SPICE** (ngspice, aquí mismo en el navegador), **Python** (NumPy/SciPy) y
+en tres entornos que deben coincidir: **SPICE** (ngspice, en esta misma página), **Python** (NumPy/SciPy) y
 **GNU Octave**, con el mismo formato que los del [capítulo 3](sadiku-cap03.md).
 
 ## Qué ejercicios se eligieron
 
-Casi todos los ejemplos del capítulo 1 son cuentas con una sola fórmula: la carga que pasa a partir de una
-corriente, la corriente como derivada de la carga, la energía que consume un aparato o lo que cuesta en la factura.
-No hay en ellos un circuito que simular, y un netlist de SPICE no agregaría nada a la cuenta. Por eso esta página
+Casi todos los ejemplos del capítulo 1 son cálculos con una sola fórmula: la carga que pasa a partir de una
+corriente, la corriente como derivada de la carga, la energía que consume un aparato o su costo en la factura.
+No hay en ellos un circuito que simular, y un netlist de SPICE no agregaría nada al cálculo. Por eso esta página
 reúne sólo los tres ejercicios del capítulo que son circuitos con varios elementos, donde se puede comprobar la
 idea central del capítulo: **la potencia se conserva**.
 
@@ -37,7 +37,7 @@ El libro razona con las leyes de Kirchhoff y la de Ohm. Aquí esas mismas leyes 
 $\mathbf{A}\,\mathbf{x} = \mathbf{b}$, con dos planteos que se estudian en el capítulo 3:
 
 - **Análisis nodal modificado (MNA):** una fila de LCK por nodo (corrientes que salen = corrientes que inyectan las
-  fuentes) y una fila por cada fuente de tensión, cuya corriente es una incógnita más. Es lo que arma SPICE, así que
+  fuentes) y una fila por cada fuente de tensión, cuya corriente es una incógnita más. Es lo que usa SPICE, así que
   la corriente `v1#branch` de ngspice es la incógnita $i_V$ de los programas: entra a la fuente por su terminal $+$.
 - **Análisis de lazo** (también llamado análisis de mallas): una fila de LTK por lazo, con las corrientes de lazo
   como incógnitas.
@@ -47,8 +47,8 @@ fila. En SPICE, una fuente de 0 V en serie mide la corriente de control.
 
 !!! note "Elementos dados sólo por su tensión y su corriente"
     En el ejemplo 1.7 y en su problema de práctica, algunos elementos son cajas de las que sólo se conocen $v$ e $i$.
-    Para simularlos hay que elegir un modelo que reproduzca ese punto de trabajo y deje el sistema con solución
-    única. Un elemento que absorbe potencia puede ser un resistor $R = v/i$; uno que la entrega tiene que ser una
+    Para simularlos se debe elegir un modelo que reproduzca ese punto de trabajo y deje el sistema con solución
+    única. Un elemento que absorbe potencia puede ser un resistor $R = v/i$; uno que la entrega debe ser una
     fuente. Cada ejercicio explica su elección.
 
 !!! tip "Cómo usar esta página"
@@ -185,7 +185,7 @@ $$
 **Resultado:** $i_A = 1.5\,\text{A}$, $i_B = 1.25\,\text{A}$, así que por el resistor de 8 Ω baja
 $i_A - i_B = 0.25\,\text{A}$ y $v_1 = 2\,\text{V}$ (como en el libro). Las corrientes de la verificación del libro
 son $i_1 = -i_A = -1.5\,\text{A}$ e $i_3 = i_B = 1.25\,\text{A}$. Las dos fuentes entregan 7.5 W y 3.75 W; los
-resistores absorben 4.5 W, 0.5 W y 6.25 W. El mismo circuito vuelve en el problema de práctica 2.8.
+resistores absorben 4.5 W, 0.5 W y 6.25 W. El mismo circuito reaparece en el problema de práctica 2.8.
 
 === "SPICE (Interactivo)"
 

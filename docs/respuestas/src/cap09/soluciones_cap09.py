@@ -2,7 +2,7 @@
 
 Cada función problema_9_N() resuelve un problema y devuelve un dict con las magnitudes pedidas (la unidad va en la
 clave, entre corchetes), más 'metodo' y, si corresponde, 'nota'. Los circuitos se describen por sus nodos: 0 es la
-referencia, «a–b» un elemento entre los nodos a y b, y una fuente de corriente «0→a» empuja su corriente hacia a.
+referencia, «a–b» un elemento entre los nodos a y b, y una fuente de corriente «0→a» inyecta su corriente en a.
 
 Convención de fasores: valor pico y referencia coseno, x(t) = Re{X·e^(jωt)} = |X| cos(ωt + ∠X). Los fasores son
 números complejos de Python; la página de respuestas los imprime en forma polar. Las funciones del tiempo van además
@@ -258,7 +258,7 @@ def problema_9_5():
     return {
         'v1 [V]': s['v1'].texto(),
         **_adelanto('v1', s['v1'].fasor, 'v2', s['v2'].fasor),
-        'metodo': 'Se lleva v1 a coseno (60° − 90° = −30°) y se restan las fases.',
+        'metodo': 'Se expresa v1 en coseno (60° − 90° = −30°) y se restan las fases.',
     }
 
 
@@ -1270,7 +1270,7 @@ def problema_9_76():
         'c) relación': c['relación'],
         'c) desfase [°]': c['desfase [°]'],
         'metodo': 'Todo en coseno con amplitud positiva y se restan las fases.',
-        'nota': 'En b) la diferencia es exactamente 180°: las dos están en oposición y da lo mismo decir que '
+        'nota': 'En b) la diferencia es exactamente 180°: las dos están en oposición y es equivalente decir que '
         'v1 adelanta o atrasa 180°.',
     }
 
@@ -1421,7 +1421,7 @@ def problema_9_90():
         'R [Ω]': r,
         'L [mH]': x / (2 * math.pi * 60) * 1e3,
         'metodo': 'I = 50/80 A; el módulo de 80 + R + jX es 145/I y el de R + jX es 110/I; restando los cuadrados '
-        'sale R.',
+        'resulta R.',
     }
 
 

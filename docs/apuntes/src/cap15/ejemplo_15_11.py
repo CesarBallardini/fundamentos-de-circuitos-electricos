@@ -1,7 +1,7 @@
 """Ejemplo 15.11 (Alexander y Sadiku, 3.ª ed., sección 15.4, pp. 695–696): un par de polos complejos.
 
 H(s) = 20/((s + 3)(s² + 8s + 25)) = A/(s + 3) + (Bs + C)/(s² + 8s + 25): A = 20/10 = 2 por residuo; con s = 0 y
-s = 1 salen C = −10 y B = −2. Con residue, el par −4 ± j3 tiene residuos r y r̄: B = 2 Re r y C = −2 Re(r·p̄). Con
+s = 1 resultan C = −10 y B = −2. Con residue, el par −4 ± j3 tiene residuos r y r̄: B = 2 Re r y C = −2 Re(r·p̄). Con
 (s + 4)² + 9, h(t) = 2e^(−3t) − 2e^(−4t)cos 3t − (2/3)e^(−4t)sen 3t = 2e^(−3t) − 2.108e^(−4t)cos(3t − 18.43°),
 con 2.108 = 2∣r∣ y −18.43° = ∠r − 180°.
 

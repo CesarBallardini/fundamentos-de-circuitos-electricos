@@ -1,7 +1,7 @@
 """Problema 15.44 (Alexander y Sadiku, 3.ª ed., sección 15.5): dos convoluciones de señales por tramos.
 
 a) Pulso unitario entre 0 y 1 s con h = 1 entre 0 y 1 s y −1 entre 1 y 2 s; b) f1 = t entre 0 y 1 s con f2 = 1
-entre 2 y 5 s. La integral de convolución se calcula numéricamente; las respuestas en texto salen del producto de
+entre 2 y 5 s. La integral de convolución se calcula numéricamente; las respuestas en texto resultan del producto de
 transformadas: a) (1 − e^(−s))³/s², triángulos de signo alterno entre 0 y 3 s; b)
 [1 − (1 + s)e^(−s)]·(e^(−2s) − e^(−5s))/s³, entre 2 y 6 s.
 """

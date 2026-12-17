@@ -2,7 +2,7 @@
 
 Figuras 2.12 y 2.13: una fuente de 10 V en serie con un resistor de 5 Ω alimenta un resistor de 6 Ω y una fuente
 de corriente de 2 A en paralelo. Cada elemento es una rama, descrita por los dos nodos que une: 1 entre la fuente y
-el resistor de 5 Ω, 2 arriba del paralelo y 3 toda la línea inferior. Los lazos independientes salen de la
+el resistor de 5 Ω, 2 arriba del paralelo y 3 toda la línea inferior. Los lazos independientes resultan de la
 ecuación (2.12), b = l + n − 1.
 
 Respuesta del libro: 4 ramas, 3 nodos y 2 lazos independientes.

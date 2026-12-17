@@ -3,7 +3,7 @@
 Figura 2.69, en una grilla: x = 0…3 a lo ancho; y = 0 abajo, 1 en el techo de los tres cuadros y 2 en el vértice
 del triángulo. El primer y el tercer cuadro tienen una diagonal; el triángulo se apoya sobre el segundo y el tercero
 y una línea vertical baja desde su vértice. Cada segmento entre dos vértices es una rama; todo vértice del dibujo
-es un nodo, incluida la esquina inferior izquierda. Los lazos independientes salen de l = b − n + 1.
+es un nodo, incluida la esquina inferior izquierda. Los lazos independientes resultan de l = b − n + 1.
 """
 
 import sys

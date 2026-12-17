@@ -2,7 +2,7 @@
 
 Figura 4.90: la fuente de 2 A sale del nodo t hacia tierra; 5 Ω de t a tierra; 5 Ω de t a m; 4 Ω de m a tierra
 (i hacia abajo); 10 Ω de m a la fuente de 20 V (+ arriba). Izquierda: 2 A ∥ 5 Ω pasa a −10 V en serie con 5 Ω; con
-el otro 5 Ω, −10 V con 10 Ω, o sea −1 A ∥ 10 Ω. Derecha: 20 V con 10 Ω pasa a 2 A ∥ 10 Ω. En m quedan 1 A sobre
+el otro 5 Ω, −10 V con 10 Ω, es decir −1 A ∥ 10 Ω. Derecha: 20 V con 10 Ω pasa a 2 A ∥ 10 Ω. En m quedan 1 A sobre
 10 ∥ 10 ∥ 4 Ω.
 """
 

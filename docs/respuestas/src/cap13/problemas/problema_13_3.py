@@ -1,7 +1,7 @@
 """Problema 13.3 (Alexander y Sadiku, 3.ª ed., sección 13.2): inductancias a partir de las conexiones en serie.
 
 Dos bobinas acopladas dan 250 mH en serie aditiva y 150 mH en serie opuesta, y L1 = 3L2. Como
-L1 + L2 ± 2M valen 250 y 150 mH, la diferencia da 4M = 100 mH y la suma L1 + L2 = 200 mH; con L1 = 3L2 sale cada
+L1 + L2 ± 2M valen 250 y 150 mH, la diferencia da 4M = 100 mH y la suma L1 + L2 = 200 mH; con L1 = 3L2 se obtiene cada
 una, y k = M/√(L1L2).
 """
 

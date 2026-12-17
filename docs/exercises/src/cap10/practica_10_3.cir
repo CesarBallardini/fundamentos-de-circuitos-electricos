@@ -7,7 +7,7 @@ C1 p m 0.5
 L1 m 0 4
 R2 m r 6
 V1 r 0 AC 10 30
-* Fuente de 2 /0 A que empuja de r hacia m
+* Fuente de 2 /0 A con la corriente de r hacia m
 I1 r m AC 2 0
 .ac lin 1 0.159154943 0.159154943
 .end

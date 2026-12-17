@@ -7,8 +7,8 @@ Con esas dos herramientas el libro estudia el **transformador**: primero el line
 
 Para el curso de optimización de topología de redes, éste es el capítulo del elemento que une los niveles de tensión.
 Una red de transmisión y distribución es una sucesión de subredes de 500, 220, 132, 66, 33 o 13.2 kV unidas por transformadores, y en el modelo de flujo de potencia cada uno de ellos queda reducido a dos piezas: una impedancia serie y un transformador ideal (sección 13.5).
-La **impedancia reflejada** es la razón por la que esa reducción funciona: una impedancia vista a través de un transformador ideal se multiplica o divide por el cuadrado de la relación de vueltas.
-De esa misma regla sale el **sistema por unidad**, que elige las bases de tensión de cada nivel de modo que el transformador ideal desaparezca del modelo; estos apuntes lo presentan como extensión, junto con la impedancia de cortocircuito $u_k$ de los datos de placa y el desfase de 30° de las conexiones estrella-delta.
+La **impedancia reflejada** es el fundamento de esa reducción: una impedancia vista a través de un transformador ideal se multiplica o divide por el cuadrado de la relación de vueltas.
+De esa misma regla se deduce el **sistema por unidad**, que elige las bases de tensión de cada nivel de modo que el transformador ideal desaparezca del modelo; estos apuntes lo presentan como extensión, junto con la impedancia de cortocircuito $u_k$ de los datos de placa y el desfase de 30° de las conexiones estrella-delta.
 Un transformador que se conecta o desconecta, o cuya toma cambia, es una de las decisiones que un problema de optimización de topología puede tomar.
 
 !!! note "Convención de estos apuntes: valores eficaces"
@@ -21,14 +21,14 @@ Un transformador que se conecta o desconecta, o cuya toma cambia, es una de las 
 
 Al terminar el capítulo se puede:
 
-- explicar de dónde sale la tensión mutua $M\,di/dt$ y por qué $M$ es la misma vista desde cualquiera de las dos bobinas;
+- explicar el origen de la tensión mutua $M\,di/dt$ y por qué $M$ es la misma vista desde cualquiera de las dos bobinas;
 - aplicar la convención de los puntos para dar signo a cada tensión mutua, y escribir las ecuaciones de lazo de un circuito con bobinas acopladas, incluso cuando una corriente de lazo recorre las dos;
 - calcular la inductancia de dos bobinas acopladas en serie, la energía almacenada y el coeficiente de acoplamiento $k$, y justificar que $k \le 1$;
 - calcular la impedancia de entrada de un transformador lineal con su impedancia reflejada, y reemplazar dos bobinas acopladas por su equivalente T o Π;
 - usar las relaciones del transformador ideal ($\mathbf{V}_2 = n\mathbf{V}_1$, $\mathbf{I}_2 = \mathbf{I}_1/n$, $\mathbf{Z}_{\text{ent}} = \mathbf{Z}_L/n^2$) con los signos que dictan los puntos, y reflejar un circuito entero de un lado al otro;
 - reconocer cuándo no se puede reflejar (una conexión directa entre primario y secundario) y resolver ese caso por lazos;
 - obtener la impedancia serie de un transformador de potencia a partir de su $u_k$, y pasar un circuito con transformadores al sistema por unidad;
-- calcular tensiones, corrientes y potencia de los devanados de un autotransformador, y explicar por qué es más chico que un transformador de dos devanados de la misma potencia;
+- calcular tensiones, corrientes y potencia de los devanados de un autotransformador, y explicar por qué es más pequeño que un transformador de dos devanados de la misma potencia;
 - relacionar tensiones y corrientes de línea en las cuatro conexiones trifásicas, y calcular el desfase de 30° de una conexión estrella-delta;
 - simular bobinas acopladas y transformadores ideales en ngspice (o PSpice);
 - dimensionar un transformador de aislamiento, de acoplamiento de impedancias o de distribución.
@@ -142,12 +142,12 @@ La figura 13.5 del libro recorre los cuatro casos.
 En c), $i_2$ entra por el terminal de arriba de la bobina 2, que no tiene punto: es lo mismo que si saliera por el punto, y la tensión mutua es positiva en el terminal **sin** punto de la bobina 1; con la referencia $+$ en el punto, lleva signo menos.
 En d), $i_2$ también entra por el terminal sin punto, pero ahora el $+$ de $v_1$ está en el terminal sin punto de la bobina 1, y el signo es positivo.
 
-!!! tip "Receta para el signo de la tensión mutua"
-    1. Mirar la corriente que **produce** la tensión mutua: ¿entra por el punto de su bobina o sale?
+!!! tip "Procedimiento para el signo de la tensión mutua"
+    1. Determinar si la corriente que **produce** la tensión mutua entra por el punto de su bobina o sale.
     2. Si entra, la tensión mutua en la otra bobina tiene el $+$ en el punto; si sale, en el terminal sin punto.
     3. Comparar con la referencia de tensión (o con el sentido en que se recorre la LTK): si coinciden, $+M\,di/dt$ (en fasores, $+j\omega M\mathbf{I}$); si no, con signo menos.
 
-    Cuando el diagrama confunde, conviene redibujar sólo las dos bobinas con la corriente que interesa, como hace el libro en la figura 13.12.
+    Cuando el diagrama resulta confuso, conviene redibujar sólo las dos bobinas con la corriente que interesa, como hace el libro en la figura 13.12.
 
 ### Bobinas acopladas en serie
 
@@ -190,8 +190,8 @@ $$
 $$
 
 Cada bobina se comporta como su impedancia propia $j\omega L$ más una **fuente de tensión controlada por la corriente** de la otra bobina, de valor $\pm j\omega M\mathbf{I}$.
-Con esa lectura, un circuito con acoplamientos se resuelve con el análisis de lazo del capítulo 10 sin nada nuevo, salvo el cuidado con los signos.
-El análisis de lazo es más cómodo que el nodal, porque las tensiones mutuas dependen de corrientes de rama, que en el análisis de lazo ya son incógnitas.
+Con esa lectura, un circuito con acoplamientos se resuelve con el análisis de lazo del capítulo 10 sin elementos nuevos, salvo la atención a los signos.
+El análisis de lazo conviene más que el nodal, porque las tensiones mutuas dependen de corrientes de rama, que en el análisis de lazo ya son incógnitas.
 
 En el circuito de la figura 13.8 del libro, una fuente con impedancia $\mathbf{Z}_1$ alimenta la bobina 1 y la bobina 2 cierra sobre una carga $\mathbf{Z}_L$; con las dos corrientes de lazo en sentido horario, $\mathbf{I}_1$ entra por el punto de su bobina y $\mathbf{I}_2$ sale del suyo, así que la mutua lleva signo menos:
 
@@ -235,12 +235,12 @@ $\mathbf{I}_1$ baja por la bobina de $j5\,\Omega$ y entra por su punto; la $\mat
 ### Ejemplo 13.2 del libro: una corriente de lazo que recorre las dos bobinas
 
 Se piden las corrientes de lazo del circuito de la figura 13.11.
-Es el caso difícil: la bobina de $j6\,\Omega$ está en la rama común a los dos lazos, y la de $j8\,\Omega$ sólo en el lazo 2, así que $\mathbf{I}_2$ pasa por las dos bobinas y se induce tensión a sí misma a través de la mutua.
+Es el caso que requiere más atención: la bobina de $j6\,\Omega$ está en la rama común a los dos lazos, y la de $j8\,\Omega$ sólo en el lazo 2, así que $\mathbf{I}_2$ pasa por las dos bobinas y se induce tensión a sí misma a través de la mutua.
 
 ![Figura 13.11: fuente de 100∠0° V a la izquierda; arriba, resistor de 4 Ω y capacitor de −j3 Ω hasta el nodo central. Del nodo central baja la bobina de j6 Ω, con el punto en su terminal superior. Del nodo central sale hacia la derecha la bobina de j8 Ω, con el punto en su terminal derecho, y después baja un resistor de 5 Ω. Una flecha curva marca la mutua j2 Ω entre las dos bobinas. Corrientes de lazo I1 e I2 en sentido horario.](img/cap13/fig-13-11.png)
 
 *Planteo.*
-En lugar de seguir el razonamiento del libro (una tensión mutua por cada corriente de lazo), conviene escribir primero la tensión de cada **bobina** en función de las corrientes de **rama**, y recién después recorrer los lazos.
+En lugar de seguir el razonamiento del libro (una tensión mutua por cada corriente de lazo), conviene escribir primero la tensión de cada **bobina** en función de las corrientes de **rama**, y sólo después recorrer los lazos.
 Sean $\mathbf{I}_A = \mathbf{I}_1 - \mathbf{I}_2$ la corriente de la bobina de $j6\,\Omega$, que baja y por lo tanto entra por su punto, e $\mathbf{I}_B = \mathbf{I}_2$ la de la bobina de $j8\,\Omega$, que va de izquierda a derecha y por lo tanto **sale** por su punto (equivale a una corriente $-\mathbf{I}_2$ entrando por el punto).
 Con la referencia $+$ en el punto de cada bobina, (13.21) da
 
@@ -280,7 +280,7 @@ $$
 
 *Verificación.*
 Un análisis `.ac` en ngspice con $\omega = 1$ rad/s ($L_A = 6$ H, $L_B = 8$ H, $C = 1/3$ F y una línea `K` con $k = 2/\sqrt{48} = 0.2887$) da $\mathbf{I}_1 = 20.262 + j1.240$ A e $\mathbf{I}_2 = 8.218 + j2.834$ A, los mismos valores.
-El balance de potencia también cierra: la fuente entrega $\operatorname{Re}(100\,\mathbf{I}_1^*) = 2026.2$ W, y los resistores disipan $4\,|\mathbf{I}_1|^2 + 5\,|\mathbf{I}_2|^2 = 1648.4 + 377.9 = 2026.2$ W; las bobinas acopladas, como el capacitor, no se quedan con potencia promedio.
+El balance de potencia también cierra: la fuente entrega $\operatorname{Re}(100\,\mathbf{I}_1^*) = 2026.2$ W, y los resistores disipan $4\,|\mathbf{I}_1|^2 + 5\,|\mathbf{I}_2|^2 = 1648.4 + 377.9 = 2026.2$ W; las bobinas acopladas, como el capacitor, no absorben potencia promedio.
 
 ??? example "Código del ejemplo 13.2"
 
@@ -311,7 +311,7 @@ El balance de potencia también cierra: la fuente entrega $\operatorname{Re}(100
 Un inductor solo guarda $w = \tfrac12 Li^2$ (ecuación 13.23, del capítulo 6).
 Para dos bobinas acopladas (figura 13.14 del libro), el libro calcula la energía llevando las corrientes desde cero hasta sus valores finales $I_1$ e $I_2$ en dos etapas, con las dos corrientes entrando por los puntos:
 
-- primero sube $i_1$ con $i_2 = 0$; la bobina 2 no lleva corriente, así que no absorbe nada, y la 1 acumula $\tfrac12 L_1I_1^2$, igual que un inductor aislado (ecuaciones 13.24 y 13.25);
+- primero sube $i_1$ con $i_2 = 0$; la bobina 2 no lleva corriente, así que no absorbe energía, y la 1 acumula $\tfrac12 L_1I_1^2$, igual que un inductor aislado (ecuaciones 13.24 y 13.25);
 - después, con $i_1 = I_1$ fija, sube $i_2$; la bobina 2 acumula $\tfrac12 L_2I_2^2$, pero además la variación de $i_2$ induce en la bobina 1 la tensión $M_{12}\,di_2/dt$, y la fuente que mantiene $I_1$ tiene que entregar contra ella la energía $\int I_1M_{12}\,di_2 = M_{12}I_1I_2$ (ecuaciones 13.26 y 13.27).
 
 En total, $w = \tfrac12 L_1I_1^2 + \tfrac12 L_2I_2^2 + M_{12}I_1I_2$ (ecuación 13.28).
@@ -330,7 +330,7 @@ con el signo $+$ si las dos corrientes entran por los puntos (o salen por los do
 ### Un límite para $M$: el coeficiente de acoplamiento
 
 Un par de bobinas es un elemento pasivo: la energía que guarda no puede ser negativa para ninguna combinación de corrientes.
-El caso peligroso es el signo menos de (13.32).
+El caso crítico es el signo menos de (13.32).
 Completando el cuadrado,
 
 $$
@@ -380,7 +380,7 @@ En $t = 1$ s, $i_1 = -3.389$ A, $i_2 = 2.824$ A y, con el signo $+$ porque las d
 
 La gráfica muestra $w(t)$ completa.
 Como en la potencia instantánea del capítulo 11, la energía tiene un término constante (13.76 J) y otro al doble de la frecuencia, de amplitud 13.76 J.
-Que el mínimo sea exactamente cero no es casualidad: la segunda ecuación de lazo da $\mathbf{I}_1 = -1.2\,\mathbf{I}_2$, una razón **real**, de modo que las dos corrientes pasan por cero en el mismo instante y en ese instante las bobinas no guardan nada.
+Que el mínimo sea exactamente cero tiene una explicación: la segunda ecuación de lazo da $\mathbf{I}_1 = -1.2\,\mathbf{I}_2$, una razón **real**, de modo que las dos corrientes pasan por cero en el mismo instante y en ese instante las bobinas no almacenan energía.
 El término mutuo es negativo durante todo el ciclo ($i_1$ e $i_2$ tienen siempre signos opuestos), y aun así $w \ge 0$, como garantiza $k < 1$.
 
 ??? example "Código del ejemplo 13.3"
@@ -491,12 +491,12 @@ $$
 
 Las fórmulas suponen las referencias de la figura 13.21; si en el circuito real una corriente sale por su punto (o los puntos están en extremos opuestos), hay que usar $-M$ en su lugar.
 Eso puede dar inductancias **negativas** en el equivalente: no se pueden construir, pero el modelo sigue siendo correcto para el análisis.
-Las redes equivalentes no tienen acoplamiento, y en ellas ya no hay que pensar en los puntos.
+Las redes equivalentes no tienen acoplamiento, y en ellas ya no intervienen los puntos.
 
 !!! note "Más allá del libro: el circuito equivalente de un transformador de potencia"
     En las máquinas eléctricas se usa la misma red T, pero después de referir el secundario al primario con la relación de vueltas $a = N_1/N_2$ ($\mathbf{V}_2' = a\mathbf{V}_2$, $\mathbf{I}_2' = \mathbf{I}_2/a$).
     La matriz (13.43) se convierte en $\begin{bmatrix} j\omega L_1 & j\omega aM \\ j\omega aM & j\omega a^2L_2 \end{bmatrix}$ y la red T queda con $L_1 - aM$, $a^2L_2 - aM$ y $aM$.
-    Como $L_1 \propto N_1^2$, $L_2 \propto N_2^2$ y $k \approx 1$, las dos ramas serie son chicas (son las **inductancias de dispersión**) y la rama común es muy grande (es la **inductancia de magnetización**).
+    Como $L_1 \propto N_1^2$, $L_2 \propto N_2^2$ y $k \approx 1$, las dos ramas serie son pequeñas (son las **inductancias de dispersión**) y la rama común es muy grande (es la **inductancia de magnetización**).
     Si se desprecia la corriente de magnetización, queda sólo la impedancia serie: el modelo de las secciones siguientes.
 
 ### Ejemplos del libro, resueltos en una línea
@@ -632,7 +632,7 @@ $$
 \tag{13.55}
 $$
 
-La misma relación sale del núcleo: con permeabilidad infinita, la fuerza magnetomotriz neta tiene que ser nula, y los amperes-vuelta de un devanado compensan exactamente los del otro ($N_1\mathbf{I}_1 = N_2\mathbf{I}_2$ con las referencias de la figura 13.31).
+La misma relación se deduce del núcleo: con permeabilidad infinita, la fuerza magnetomotriz neta tiene que ser nula, y los amperes-vuelta de un devanado compensan exactamente los del otro ($N_1\mathbf{I}_1 = N_2\mathbf{I}_2$ con las referencias de la figura 13.31).
 Despejadas,
 
 $$
@@ -658,7 +658,7 @@ Los datos de placa dan las tensiones nominales como $V_1/V_2$, en valores **efic
 En una red, los elevadores están a la salida de las centrales y los reductores en las subestaciones y en los centros de distribución (sección 13.9.3).
 
 !!! warning "El transformador ideal sólo vale para ca"
-    Las relaciones (13.52) y (13.55) salen de $d\phi/dt$: con tensiones y corrientes constantes no hay inducción.
+    Las relaciones (13.52) y (13.55) se deducen de $d\phi/dt$: con tensiones y corrientes constantes no hay inducción.
     Un transformador real excitado con cd en estado estable no transmite nada al secundario, y su primario es un cortocircuito (sólo queda la resistencia del devanado).
     El modelo con fuentes controladas que se usa en los simuladores (sección 13.8), en cambio, transmitiría la cd: no debe usarse para un análisis de cd.
 
@@ -670,7 +670,7 @@ El libro lo resume en dos reglas:
 1. Si $\mathbf{V}_1$ y $\mathbf{V}_2$ tienen las dos el $+$ en el punto (o las dos en el terminal sin punto), se usa $+n$ en (13.52); si no, $-n$.
 2. Si $\mathbf{I}_1$ e $\mathbf{I}_2$ **entran** las dos por los puntos (o salen las dos), se usa $-n$ en (13.55); si una entra y la otra sale, $+n$.
 
-La regla 2 tiene una justificación física sencilla: dos corrientes que entran por los puntos producen flujos que se suman, y el núcleo ideal no admite fuerza magnetomotriz neta; la única salida es $N_1\mathbf{I}_1 + N_2\mathbf{I}_2 = 0$, es decir, $\mathbf{I}_2 = -\mathbf{I}_1/n$.
+La regla 2 tiene una justificación física directa: dos corrientes que entran por los puntos producen flujos que se suman, y el núcleo ideal no admite fuerza magnetomotriz neta; la única posibilidad es $N_1\mathbf{I}_1 + N_2\mathbf{I}_2 = 0$, es decir, $\mathbf{I}_2 = -\mathbf{I}_1/n$.
 La figura 13.32 del libro muestra los cuatro casos.
 
 ![Figura 13.32: cuatro transformadores ideales N1:N2. a) Puntos arriba en los dos devanados, V1 y V2 con el + arriba, I1 entra por el punto e I2 sale por el punto: V2/V1 = N2/N1 e I2/I1 = N1/N2. b) Igual, pero I2 entra por el punto del secundario: V2/V1 = N2/N1 e I2/I1 = −N1/N2. c) El punto del primario está abajo, V1 con el + arriba, e I2 entra por el punto superior del secundario: V2/V1 = −N2/N1 e I2/I1 = N1/N2. d) Punto del primario arriba y del secundario abajo, I1 entra por el punto e I2 sale por el terminal superior sin punto: V2/V1 = −N2/N1 e I2/I1 = −N1/N2.](img/cap13/fig-13-32.png)
@@ -678,7 +678,7 @@ La figura 13.32 del libro muestra los cuatro casos.
 !!! warning "Dos convenciones para la relación de transformación"
     El libro define $n = N_2/N_1$ (secundario sobre primario), de modo que $\mathbf{V}_2 = n\mathbf{V}_1$.
     En los textos de máquinas y de sistemas de potencia es más común $a = N_1/N_2$ (primario sobre secundario), y en los programas de flujo de potencia la relación se expresa como una **toma** $t$ cercana a 1 respecto de las tensiones nominales.
-    Antes de usar una fórmula de otra fuente conviene fijarse cuál de las relaciones usa: con la otra, $n$ y $1/n$ se intercambian.
+    Antes de usar una fórmula de otra fuente conviene verificar cuál de las relaciones usa: con la otra, $n$ y $1/n$ se intercambian.
 
 ### La potencia y la impedancia reflejada
 
@@ -741,13 +741,13 @@ La potencia de cada elemento es la misma en el circuito original y en el refleja
 Dos condiciones limitan el método:
 
 - **No debe haber conexiones entre los dos lados** fuera del propio transformador (como el resistor de 30 Ω del ejemplo 13.9): si las hay, se resuelve por lazos o nodos, con (13.56)–(13.57) como ecuaciones adicionales.
-- **Los puntos mandan:** si un punto cambia de extremo, la fuente reflejada cambia de signo (se usa $-n$ en lugar de $n$); las impedancias reflejadas no cambian.
+- **Los puntos determinan el signo:** si un punto cambia de extremo, la fuente reflejada cambia de signo (se usa $-n$ en lugar de $n$); las impedancias reflejadas no cambian.
 
 ### Ejemplos del libro, resueltos en una línea
 
 **Ejemplo 13.7 del libro (p. 578).**
 Un transformador de 2 400/120 V y 9.6 kVA tiene $n = 120/2400 = 0.05$; con 50 vueltas en el secundario, el primario tiene $50/0.05 = 1000$; las corrientes nominales son $9600/2400 = 4$ A y $9600/120 = 80$ A (y, en efecto, $80 = 4/0.05$).
-Es una cuenta con los datos de placa, sin circuito.
+Es un cálculo con los datos de placa, sin circuito.
 
 ??? example "Código del ejemplo 13.7"
 
@@ -765,7 +765,7 @@ Es una cuenta con los datos de placa, sin circuito.
 
 ### Ejemplo 13.8 del libro: reflejar y no olvidar los puntos
 
-Se piden la corriente de la fuente, la tensión de salida y la potencia compleja de la fuente del circuito de la figura 13.37 (pp. 578–579); el libro refleja la carga al primario, y aquí se refleja el primario al secundario, que obliga a mirar el signo de la fuente reflejada.
+Se piden la corriente de la fuente, la tensión de salida y la potencia compleja de la fuente del circuito de la figura 13.37 (pp. 578–579); el libro refleja la carga al primario, y aquí se refleja el primario al secundario, que obliga a considerar el signo de la fuente reflejada.
 
 ![Figura 13.37: fuente de 120∠0° V rms; resistor de 4 Ω y capacitor de −j6 Ω en serie hasta el terminal superior del primario de un transformador ideal 1:2. El punto del primario está en su terminal inferior y el del secundario en su terminal superior. V1 y V2 tienen el + arriba; I1 entra por el terminal superior del primario e I2 sale por el terminal superior del secundario hacia una carga de 20 Ω con tensión Vo.](img/cap13/fig-13-37.png)
 
@@ -787,7 +787,7 @@ $$
 $$
 
 El libro escribe $\mathbf{V}_o = 110.9\angle 213.69^\circ$ V, el mismo fasor ($213.69^\circ - 360^\circ = -146.31^\circ$).
-Por su camino, la impedancia de entrada es $4 - j6 + 20/4 = 9 - j6 = 10.82\angle{-33.69^\circ}\,\Omega$, y da la misma $\mathbf{I}_1$.
+Por el camino del libro, la impedancia de entrada es $4 - j6 + 20/4 = 9 - j6 = 10.82\angle{-33.69^\circ}\,\Omega$, y da la misma $\mathbf{I}_1$.
 
 *Potencia.*
 
@@ -797,7 +797,7 @@ $$
 
 (el libro da 1330.8 VA porque redondea la corriente a 11.09 A).
 El balance cierra: el resistor de 4 Ω disipa $4\,(11.09)^2 = 492.3$ W, la carga $20\,(5.547)^2 = 615.4$ W, y la suma es 1107.7 W; el capacitor aporta $-6\,(11.09)^2 = -738.5$ var, toda la reactiva.
-El transformador no aparece en el balance: no absorbe nada.
+El transformador no aparece en el balance: no absorbe potencia.
 
 *Verificación.*
 En ngspice, con $\omega = 1$ rad/s ($C = 1/6$ F) y el transformador ideal modelado con un par de fuentes controladas (sección 13.8), la corriente de la fuente es $9.231 + j6.154$ A, $\mathbf{V}_o = -92.31 - j61.54$ V y la potencia de la fuente $1107.7 - j738.5$ VA.
@@ -825,7 +825,7 @@ En ngspice, con $\omega = 1$ rad/s ($C = 1/6$ F) y el transformador ideal modela
 ### Ejemplo 13.9 del libro: cuando no se puede reflejar
 
 Se pide la potencia del resistor de 10 Ω de la figura 13.39 (pp. 579–580).
-El resistor de 30 Ω une los terminales inferiores del primario y del secundario con la línea común: hay una conexión entre los dos lados y la reflexión no sirve.
+El resistor de 30 Ω une los terminales inferiores del primario y del secundario con la línea común: hay una conexión entre los dos lados y la reflexión no es aplicable.
 
 ![Figura 13.39: fuente de 120∠0° V rms a la izquierda, resistor de 20 Ω arriba hasta el terminal superior del primario de un transformador ideal 2:1. El punto del primario está arriba y el del secundario abajo; V1 y V2 tienen el + arriba. Los terminales inferiores de los dos devanados están unidos y bajan por un resistor de 30 Ω a la línea inferior. Del terminal superior del secundario sale un conductor hacia la derecha y baja por un resistor de 10 Ω a la línea inferior. Corrientes de lazo I1 e I2 en sentido horario.](img/cap13/fig-13-39.png)
 
@@ -861,7 +861,7 @@ $$
 *Verificación.*
 Las demás magnitudes son $\mathbf{I}_1 = 0.3636$ A, $\mathbf{V}_1 = 80$ V y $\mathbf{V}_2 = -40$ V.
 La fuente entrega $120 \times 0.3636 = 43.64$ W; los resistores disipan $20(0.3636)^2 + 30(1.0909)^2 + 10(0.7273)^2 = 2.64 + 35.70 + 5.29 = 43.64$ W.
-El primario absorbe $\mathbf{V}_1\mathbf{I}_1 = 29.09$ W y el secundario entrega $(-40)(-0.7273) = 29.09$ W: el transformador pasa la potencia sin quedarse con nada.
+El primario absorbe $\mathbf{V}_1\mathbf{I}_1 = 29.09$ W y el secundario entrega $(-40)(-0.7273) = 29.09$ W: el transformador transfiere la potencia sin absorber nada.
 ngspice, con el transformador ideal de fuentes controladas, da $\mathbf{I}_1 = 0.3636$ A, $\mathbf{I}_2 = -0.7273$ A y 5.289 W.
 
 ??? example "Código del ejemplo 13.9"
@@ -885,7 +885,7 @@ ngspice, con el transformador ideal de fuentes controladas, da $\mathbf{I}_1 = 0
         ```
 
 !!! warning "Errata del libro"
-    Ejemplo 13.9, p. 580, dice que la LTK del lazo 2 es $-\mathbf{V}_2 + (10 + 30)\mathbf{I}_2 + 30\mathbf{I}_2 = 0$, o sea $-30\mathbf{I}_1 + 40\mathbf{I}_2 + \mathbf{V}_2 = 0$ (13.9.2), con $\mathbf{I}_2 = 2\mathbf{I}_1$ (13.9.4) y $-55\mathbf{I}_1 - 2\mathbf{V}_2 = 120$ (13.9.5); debe decir $-\mathbf{V}_2 + (10 + 30)\mathbf{I}_2 - 30\mathbf{I}_1 = 0$, es decir $-30\mathbf{I}_1 + 40\mathbf{I}_2 - \mathbf{V}_2 = 0$, con $\mathbf{I}_2 = -2\mathbf{I}_1$ y $-55\mathbf{I}_2 - 2\mathbf{V}_2 = 120$, porque el término compartido con el lazo 1 lleva $\mathbf{I}_1$, el lazo sube por $\mathbf{V}_2$ y las dos corrientes entran por los puntos.
+    Ejemplo 13.9, p. 580, dice que la LTK del lazo 2 es $-\mathbf{V}_2 + (10 + 30)\mathbf{I}_2 + 30\mathbf{I}_2 = 0$, es decir $-30\mathbf{I}_1 + 40\mathbf{I}_2 + \mathbf{V}_2 = 0$ (13.9.2), con $\mathbf{I}_2 = 2\mathbf{I}_1$ (13.9.4) y $-55\mathbf{I}_1 - 2\mathbf{V}_2 = 120$ (13.9.5); debe decir $-\mathbf{V}_2 + (10 + 30)\mathbf{I}_2 - 30\mathbf{I}_1 = 0$, es decir $-30\mathbf{I}_1 + 40\mathbf{I}_2 - \mathbf{V}_2 = 0$, con $\mathbf{I}_2 = -2\mathbf{I}_1$ y $-55\mathbf{I}_2 - 2\mathbf{V}_2 = 120$, porque el término compartido con el lazo 1 lleva $\mathbf{I}_1$, el lazo sube por $\mathbf{V}_2$ y las dos corrientes entran por los puntos.
 
 Desde (13.9.6) el libro usa los signos correctos y su resultado, 5.3 W, es correcto; con las ecuaciones tal como están impresas se obtendría $\mathbf{I}_2 = 2.67$ A.
 
@@ -898,7 +898,7 @@ La barra de 132 kV se mantiene a su tensión nominal.
 
 - a) Calcular la impedancia de la carga y la del alimentador vistas desde 132 kV.
 - b) Calcular las corrientes de los dos lados y la tensión en la carga.
-- c) Hacer el balance de potencia y comprobar que da lo mismo resolver del lado de 13.2 kV.
+- c) Hacer el balance de potencia y comprobar que se obtiene el mismo resultado al resolver del lado de 13.2 kV.
 
 ![Esquema propio, por fase: la barra de 132 kV es una fuente de 76.21∠0° kV, con el + arriba, conectada al primario de un transformador ideal 1:n con n = 0.1 y los puntos arriba; la corriente I1 va de la barra al primario. Del secundario sale la corriente I2 por el alimentador, Za = 0.4 + j0.8 Ω, hasta la carga Zc = 10.454 + j5.063 Ω, que vuelve al terminal inferior del secundario; Vc es la tensión de la carga, con el + arriba.](img/cap13/esquema-alimentador-132kv.png)
 
@@ -921,7 +921,7 @@ $$
 \mathbf{Z}_{\text{ent}} = 1085.4 + j586.3 = 1233.7\angle 28.38^\circ\,\Omega
 $$
 
-Un alimentador de menos de un ohm en 13.2 kV pesa, visto desde 132 kV, más que la línea de 132 kV y 80 km de los ejemplos de los capítulos 9 y 11 ($9.6 + j32\,\Omega$): las impedancias referidas a un mismo nivel se suman directamente con las de la red de ese nivel.
+Un alimentador de menos de un ohm en 13.2 kV representa, visto desde 132 kV, una impedancia mayor que la de la línea de 132 kV y 80 km de los ejemplos de los capítulos 9 y 11 ($9.6 + j32\,\Omega$): las impedancias referidas a un mismo nivel se suman directamente con las de la red de ese nivel.
 
 *b) Corrientes y tensión.*
 Con $\mathbf{V}_1 = 132/\sqrt3 = 76.21\angle 0^\circ$ kV,
@@ -956,7 +956,7 @@ Un análisis `.ac` a 50 Hz en ngspice, por fase, con el transformador ideal de f
 
 ### Más allá del libro: el transformador real y su impedancia de cortocircuito $u_k$
 
-Un transformador de potencia se aparta del ideal en tres cosas: la resistencia de los devanados, el flujo de dispersión (sección 13.3) y la corriente de magnetización.
+Un transformador de potencia se aparta del ideal en tres aspectos: la resistencia de los devanados, el flujo de dispersión (sección 13.3) y la corriente de magnetización.
 Las dos primeras se agrupan en una **impedancia serie** $\mathbf{Z}_T = R_T + jX_T$, que es lo que queda del circuito T de la sección 13.4 cuando se desprecia la rama de magnetización; el modelo de red de un transformador es, entonces, esa impedancia en serie con un transformador ideal.
 
 La placa no da $\mathbf{Z}_T$ en ohms, sino la **tensión de cortocircuito** $u_k$ (también llamada impedancia porcentual): con un devanado en cortocircuito, se aplica al otro la tensión que hace circular la corriente nominal, y $u_k$ es esa tensión como fracción de la nominal.
@@ -988,7 +988,7 @@ Z_b = \frac{V_b^2}{S_b}
 $$
 
 (con $V_b$ entre fases y $S_b$ trifásica; en monofásico, $I_b = S_b/V_b$).
-La clave es elegir las tensiones base de los dos lados de cada transformador **en la misma proporción que sus tensiones nominales**: $V_{b2}/V_{b1} = n$.
+Lo esencial es elegir las tensiones base de los dos lados de cada transformador **en la misma proporción que sus tensiones nominales**: $V_{b2}/V_{b1} = n$.
 Entonces $Z_{b2}/Z_{b1} = n^2$, y para cualquier impedancia del secundario,
 
 $$
@@ -996,7 +996,7 @@ z_{\text{vista desde 1}} = \frac{\mathbf{Z}_2/n^2}{Z_{b1}} = \frac{\mathbf{Z}_2}
 $$
 
 La impedancia reflejada en por unidad es el **mismo número** que la impedancia original en por unidad.
-Lo mismo pasa con tensiones ($n\mathbf{V}_1/V_{b2} = \mathbf{V}_1/V_{b1}$) y corrientes: en por unidad, el transformador ideal se convierte en uno de relación 1:1, es decir, en un cable, y desaparece del modelo.
+Lo mismo ocurre con tensiones ($n\mathbf{V}_1/V_{b2} = \mathbf{V}_1/V_{b1}$) y corrientes: en por unidad, el transformador ideal se convierte en uno de relación 1:1, es decir, en un cable, y desaparece del modelo.
 Una red con muchos niveles de tensión queda como un solo circuito de impedancias, sin transformadores ideales; es la forma en que trabajan los programas de flujo de potencia y los modelos de optimización.
 
 Tres consecuencias prácticas:
@@ -1039,7 +1039,7 @@ $$
 $$
 
 El cociente es 100, el $n^2$ de la reflexión.
-En el ensayo de cortocircuito desde el lado de 132 kV, harían falta 13.2 kV entre fases para que circulen los 174.95 A nominales de ese lado.
+En el ensayo de cortocircuito desde el lado de 132 kV, se necesitarían 13.2 kV entre fases para que circulen los 174.95 A nominales de ese lado.
 
 *b) El circuito en por unidad.*
 Con $S_b = 40$ MVA y tensiones base de 132 y 13.2 kV, el transformador ideal desaparece y queda un solo lazo por fase: la barra ($v = 1\angle 0^\circ$), el transformador, el alimentador y la carga en serie.
@@ -1078,7 +1078,7 @@ El transformador agrega casi dos puntos de caída de tensión y consume 0.48 Mva
 Con la barra de 132 kV de impedancia nula, sólo $z_T$ limita la corriente: $i_{cc} = 1/0.10 = 10$ por unidad, es decir, $10 \times 1749.5 = 17.5$ kA en 13.2 kV (una potencia de cortocircuito de 400 MVA).
 
 *Verificación.*
-La misma cuenta en ohms referidos a 132 kV ($\mathbf{Z}_T + 100\,\mathbf{Z}_a + 100\,\mathbf{Z}_c$) da 60.65 A en 132 kV y 12.20 kV en la carga.
+El mismo cálculo en ohms referidos a 132 kV ($\mathbf{Z}_T + 100\,\mathbf{Z}_a + 100\,\mathbf{Z}_c$) da 60.65 A en 132 kV y 12.20 kV en la carga.
 En ngspice, con $\mathbf{Z}_T$ en el lado de 132 kV ($1.960\,\Omega$ en serie con 138.5 mH) antes del transformador ideal, la tensión de la carga es 7044.6 V por fase (12.20 kV entre fases), la de bornes de 13.2 kV es 7481.8 V (12.96 kV) y la potencia trifásica entregada es $11.998 + j6.950$ MVA.
 
 *Libro: sección 13.5, ecuaciones (13.49)–(13.62), figuras 13.30–13.40, ejemplos 13.7–13.9, pp. 573–580.*
@@ -1120,7 +1120,7 @@ $$
 !!! warning "Errata del libro"
     Ecuación (13.68), p. 582, dice $\mathbf{I}_1/\mathbf{I}_2 = (N_1 + N_2)/N_1 = 1 + N_1/N_2$; debe decir $1 + N_2/N_1$, porque $(N_1 + N_2)/N_1 = 1 + N_2/N_1$; el ejemplo 13.11 del libro usa el valor correcto, $200/80 = 2.5 = 1 + 120/80$.
 
-### Por qué es más chico: la potencia que no pasa por inducción
+### Por qué es más pequeño: la potencia que no pasa por inducción
 
 Primario y secundario están unidos **eléctricamente** además de magnéticamente.
 Parte de la potencia pasa de la entrada a la salida por conducción, a través de la toma, y sólo el resto tiene que ser transformada por el núcleo.
@@ -1142,13 +1142,13 @@ $$
 Un transformador de dos devanados que transfiere $S$ tiene que manejar $S$ en cada devanado; el autotransformador, sólo la fracción $1 - V_L/V_H$ (tensión menor sobre tensión mayor).
 El tamaño del núcleo y del cobre depende, en primera aproximación, de la potencia de los devanados, así que el ahorro es grande cuando las dos tensiones son parecidas y casi nulo cuando son muy distintas.
 
-La contracara es la falta de **aislamiento eléctrico**: el lado de menor tensión queda unido al de mayor, y una falla o una sobretensión de un lado llega directamente al otro.
-Por eso se usa un autotransformador sólo donde no hace falta aislar los dos circuitos.
+La desventaja es la falta de **aislamiento eléctrico**: el lado de menor tensión queda unido al de mayor, y una falla o una sobretensión de un lado llega directamente al otro.
+Por eso se usa un autotransformador sólo donde no es necesario aislar los dos circuitos.
 
 ### Ejemplos del libro, resueltos en una línea
 
 **Ejemplo 13.10 del libro (p. 582).**
-Los devanados de un transformador de 240/12 V y 48 VA (0.2 A y 4 A) se conectan en serie como autotransformador de 252/240 V; cada devanado sigue con su tensión y su corriente, pero la potencia transferida pasa a ser $4.2 \times 240 = 4 \times 252 = 1008$ VA, 21 veces la original; es la fórmula anterior al revés: $48 = 1008\,(1 - 240/252)$.
+Los devanados de un transformador de 240/12 V y 48 VA (0.2 A y 4 A) se conectan en serie como autotransformador de 252/240 V; cada devanado sigue con su tensión y su corriente, pero la potencia transferida pasa a ser $4.2 \times 240 = 4 \times 252 = 1008$ VA, 21 veces la original; es la fórmula anterior aplicada en sentido inverso: $48 = 1008\,(1 - 240/252)$.
 
 ![Figura 13.43: a) transformador de dos devanados, con 240 V y 0.2 A en el primario, Vp con el + arriba, y 12 V en el secundario, Vs con el + arriba; la corriente del secundario está rotulada 4.2 A (es de 4 A, ver la errata). b) Los mismos devanados en serie como autotransformador: entran 4.2 A por la toma a 240 V; 0.2 A bajan por el devanado de 240 V y 4 A suben por el de 12 V hacia la salida de 252 V.](img/cap13/fig-13-43.png)
 
@@ -1236,7 +1236,7 @@ Entre niveles de tensión parecidos, en cambio, el autotransformador es la soluc
 Los niveles de 500, 220, 132 y 66 kV son tensiones nominales de transmisión habituales en redes de 50 Hz (por ejemplo, la argentina), y se citan como valores de referencia.
 
 !!! note "Más allá del libro: la impedancia de un autotransformador es menor"
-    La impedancia de cortocircuito de un autotransformador también es más chica que la de un transformador de dos devanados de la misma potencia pasante.
+    La impedancia de cortocircuito de un autotransformador también es menor que la de un transformador de dos devanados de la misma potencia pasante.
     Con los terminales de baja tensión en cortocircuito, el devanado común queda cortocircuitado y la tensión de ensayo se aplica sólo al devanado serie: es el ensayo de un transformador de dos devanados de potencia $S_w = S(1 - 1/a)$, con $a = V_H/V_L$, visto desde su devanado de $V_H - V_L$.
     Si ese par de devanados tiene impedancia $z_w$ en su propia base, la del autotransformador en la base de su potencia pasante y de $V_H$ es
     $$
@@ -1255,7 +1255,7 @@ Un análisis `.ac` en ngspice, por fase, con un transformador ideal de relación
 ### Bancos y unidades trifásicas
 
 Para transformar un sistema trifásico hay dos caminos: un **banco** de tres transformadores monofásicos, uno por fase, o un **transformador trifásico** con los tres pares de devanados sobre un mismo núcleo.
-Para la misma potencia, la unidad trifásica es más chica y más barata; el banco tiene la ventaja de que una unidad de reserva reemplaza a cualquiera de las tres.
+Para la misma potencia, la unidad trifásica es más pequeña y de menor costo; el banco tiene la ventaja de que una unidad de reserva reemplaza a cualquiera de las tres.
 En un banco, las tres unidades deben tener la misma relación de vueltas $n$, o el sistema transformado queda desbalanceado.
 
 Primario y secundario pueden conectarse cada uno en estrella o en delta, lo que da cuatro conexiones: Y-Y, Δ-Δ, Y-Δ y Δ-Y.
@@ -1336,7 +1336,7 @@ El banco alimenta una carga resistiva balanceada de 30 MW.
 - a) Calcular la relación de vueltas de cada unidad monofásica.
 - b) Calcular las tensiones de línea de los dos lados y el desfase entre ellas.
 - c) Calcular las corrientes de línea de los dos lados.
-- d) Explicar qué pasaría si este banco se pusiera en paralelo con uno estrella-estrella de la misma relación.
+- d) Explicar qué ocurriría si este banco se conectara en paralelo con uno estrella-estrella de la misma relación.
 
 ![Esquema propio del banco: tres transformadores 1:n apilados. Cada primario va del terminal de su fase, A, B o C, con el punto, a un neutro común N conectado a tierra; la corriente IA entra por el terminal A. Los secundarios forman la delta: el de la fase A va de a, con el punto, a b; el de la B, de b a c; el de la C, de c a a, por un conductor que rodea el banco. Los terminales a, b y c llevan a la carga de 30 MW, y la corriente Ia sale por a.](img/cap13/esquema-banco-yd1.png)
 
@@ -1371,7 +1371,7 @@ Por eso sólo se ponen en paralelo transformadores con el mismo desfase.
 
 ![Gráfica propia: corriente que circula en vacío entre dos bancos en paralelo con u_k = 10 % cada uno, en por unidad, en función de la diferencia de desfase entre ellos, de 0° a 35°. La curva, 2 sen(θ/2)/0.2, crece casi en línea recta; cruza la corriente nominal, 1 pu (línea a trazos), en 11.5°, y vale 2.59 pu en 30°, el caso de un Yd1 en paralelo con un Yy0.](img/cap13/grafica-corriente-circulante.png)
 
-La gráfica generaliza el inciso: la corriente circulante vale $2\operatorname{sen}(\theta/2)/\lvert z_1 + z_2\rvert$ para una diferencia de desfase $\theta$, y con dos bancos de $u_k = 10$ % alcanza con 11.48° para que circule la corriente nominal; con 30°, la cuenta exacta da 2.588 por unidad, los 2.6 del inciso.
+La gráfica generaliza el inciso: la corriente circulante vale $2\operatorname{sen}(\theta/2)/\lvert z_1 + z_2\rvert$ para una diferencia de desfase $\theta$, y con dos bancos de $u_k = 10$ % basta con 11.48° para que circule la corriente nominal; con 30°, el cálculo exacto da 2.588 por unidad, los 2.6 del inciso.
 
 *Verificación.*
 Un análisis `.ac` a 50 Hz en ngspice con tres transformadores ideales de fuentes controladas (primarios en estrella, secundarios en delta, cada devanado de 13.2 kV con 1 µΩ en serie para que la delta no sea un lazo de fuentes de tensión) y la carga en estrella de $13.2^2/30 = 5.808\,\Omega$ por fase da $\mathbf{V}_{AB} = 132\angle 30^\circ$ kV, $\mathbf{V}_{ab} = 13.2\angle 0^\circ$ kV, $\mathbf{I}_a = 1312.16\angle{-30^\circ}$ A, $\mathbf{I}_A = 131.22\angle 0^\circ$ A y 30.0 MW.
@@ -1402,7 +1402,7 @@ En una netlist de ngspice (o SPICE en general) las mismas ideas se escriben así
 
 - cada inductor es una línea `L` con dos nodos, y **el primer nodo es el terminal con punto**;
 - el acoplamiento es una línea `K` que nombra dos inductores y da $k$ (una línea por cada par);
-- un transformador ideal no necesita inductancias: se arma con una fuente de tensión controlada por tensión (que impone $\mathbf{V}_2 = n\mathbf{V}_1$) y una fuente de corriente controlada por corriente (que impone $\mathbf{I}_1 = n\mathbf{I}_2$), con una fuente de 0 V para medir $\mathbf{I}_2$.
+- un transformador ideal no necesita inductancias: se forma con una fuente de tensión controlada por tensión (que impone $\mathbf{V}_2 = n\mathbf{V}_1$) y una fuente de corriente controlada por corriente (que impone $\mathbf{I}_1 = n\mathbf{I}_2$), con una fuente de 0 V para medir $\mathbf{I}_2$.
 
 ```spice
 * Transformador ideal 1:n. d1/u1: terminal con punto y sin punto del primario;
@@ -1496,17 +1496,17 @@ $\mathbf{I}_2$ coincide con el libro, y se puede comprobar a mano: la rama de 70
 !!! warning "Errata del libro"
     Esquema de la figura 13.54, p. 588, dice que K2 acopla L2 con L3 con COUPLING = 0.433 y que K3 acopla L1 con L3 con COUPLING = 0.5774; debe decir K2 con 0.5774 y K3 con 0.433, porque la mutua de 2 H une la bobina de la derecha (L2) con la de 4 H y la de 1.5 H une la de la izquierda (L1) con la de 4 H, como el propio libro calcula en $k_{23} = 0.5774$ y $k_{13} = 0.433$.
 
-!!! note "De dónde salen los valores del libro"
-    El libro da $\mathbf{I}_1 = 0.4654\angle{-70.25^\circ}$ A e $\mathbf{I}_3 = 0.1095\angle 17.15^\circ$ A, que no salen de la figura 13.53 (los resultados de arriba).
+!!! note "Origen de los valores del libro"
+    El libro da $\mathbf{I}_1 = 0.4654\angle{-70.25^\circ}$ A e $\mathbf{I}_3 = 0.1095\angle 17.15^\circ$ A, que no se obtienen de la figura 13.53 (los resultados de arriba).
     Se reproducen si en el circuito simulado hay dos diferencias con la figura: el capacitor está en cortocircuito (como si valiera varios faradios en lugar de 270 µF) y el punto de la bobina de 4 H está en su terminal de arriba, el del nodo central.
     Con esos dos cambios y los $k$ del libro, ngspice da $\mathbf{I}_1 = 0.4654\angle{-70.25^\circ}$ A y, en la rama de la fuente de 40 V, una corriente de $0.1095\angle 17.15^\circ$ A que **entra** por el $+$ de la fuente (el sentido opuesto a $i_3$).
-    Ninguno de los dos cambios por separado alcanza, y con los acoplamientos intercambiados del esquema los valores tampoco coinciden: la simulación del libro usó los $k$ bien asignados, y el intercambio de la figura 13.54 es sólo de impresión.
-    Los valores de estos apuntes salen de la figura 13.53.
+    Ninguno de los dos cambios por separado es suficiente, y con los acoplamientos intercambiados del esquema los valores tampoco coinciden: la simulación del libro usó los $k$ correctamente asignados, y el intercambio de la figura 13.54 es sólo de impresión.
+    Los valores de estos apuntes se obtienen de la figura 13.53.
 
 ### Ejemplos del libro, resueltos en una línea
 
 **Ejemplo 13.14 del libro (p. 589).**
-En el circuito de la figura 13.56 (transformador ideal 4:1 con los terminales inferiores unidos y a tierra por 20 Ω, como en el ejemplo 13.9), $\mathbf{V}_2 = -\mathbf{V}_1/4$ e $\mathbf{I}_2 = -4\mathbf{I}_1$, y las ecuaciones de lazo dan $\mathbf{V}_1 = 91.09\angle 37.81^\circ$ V y $\mathbf{V}_2 = 22.77\angle{-142.19^\circ}$ V; el subcircuito ideal de ngspice da lo mismo. El PSpice del libro da $91.12\angle 37.92^\circ$ V porque su transformador «ideal» tiene $k = 0.99999$ e inductancias finitas; la comprobación por lazos del propio libro da el valor exacto.
+En el circuito de la figura 13.56 (transformador ideal 4:1 con los terminales inferiores unidos y a tierra por 20 Ω, como en el ejemplo 13.9), $\mathbf{V}_2 = -\mathbf{V}_1/4$ e $\mathbf{I}_2 = -4\mathbf{I}_1$, y las ecuaciones de lazo dan $\mathbf{V}_1 = 91.09\angle 37.81^\circ$ V y $\mathbf{V}_2 = 22.77\angle{-142.19^\circ}$ V; el subcircuito ideal de ngspice da el mismo resultado. El PSpice del libro da $91.12\angle 37.92^\circ$ V porque su transformador «ideal» tiene $k = 0.99999$ e inductancias finitas; la comprobación por lazos del propio libro da el valor exacto.
 
 ![Figura 13.56: fuente de 120∠30° V con el + arriba; arriba, un resistor de 80 Ω y un capacitor de −j40 Ω hasta el terminal superior del primario de un transformador ideal 4:1. El punto del primario está arriba y el del secundario abajo; V1 y V2 tienen el + arriba. Los terminales inferiores de los dos devanados están unidos y bajan por un resistor de 20 Ω a la línea inferior. Del terminal superior del secundario, un resistor de 6 Ω y una bobina de j10 Ω en serie bajan a la línea inferior.](img/cap13/fig-13-56.png)
 
@@ -1534,7 +1534,7 @@ En el circuito de la figura 13.56 (transformador ideal 4:1 con los terminales in
 
 ## 13.9 Aplicaciones
 
-Los transformadores son de los equipos más grandes, pesados y caros de un circuito, y también de las máquinas más eficientes (el libro da un 95 % como valor común, que puede llegar al 99 %).
+Los transformadores son de los equipos más grandes, pesados y costosos de un circuito, y también de las máquinas más eficientes (el libro da un 95 % como valor común, que puede llegar al 99 %).
 El libro destaca tres usos: aislar, acoplar impedancias y distribuir la energía.
 
 ### 13.9.1 El transformador como dispositivo de aislamiento
@@ -1549,7 +1549,7 @@ El libro da tres usos:
 En las redes de potencia, este último uso es el de los **transformadores de medición** (de tensión y de corriente), que alimentan los medidores y los relés de protección con 110 V o 5 A (o 1 A) nominales, aislados de la alta tensión (son valores nominales habituales, citados como referencia).
 
 - Ejemplo 13.15 (p. 593): en la figura 13.62, una fuente de 12 V de cd y otra de 120 V de ca alimentan el primario de un transformador 3:1; por superposición, la cd no induce nada ($v_{L1} = 0$) y la ca llega como $120/3 = 40$ V (el libro toma los 120 V sobre el primario, sin caída en $R_s$): el transformador deja pasar sólo la componente alterna.
-- Problema de práctica 13.15: para llevar 13.2 kV a 120 V hace falta una relación $13\,200/120 = 110$.
+- Problema de práctica 13.15: para llevar 13.2 kV a 120 V se necesita una relación $13\,200/120 = 110$.
 
 ![Figura 13.62: en el primario, una fuente de 120 V de ca, con el + arriba, en serie con una batería de 12 V de cd, con el + arriba, y un resistor Rs, alimentan un transformador 3:1 con núcleo; el secundario alimenta una carga RL = 5 kΩ.](img/cap13/fig-13-62.png)
 
@@ -1572,7 +1572,7 @@ En las redes de potencia, este último uso es el de los **transformadores de med
 
 ### 13.9.2 El transformador como dispositivo de acoplamiento
 
-La máxima transferencia de potencia del capítulo 11 pide una carga igual a la resistencia de la fuente, pero las dos suelen estar fijas.
+La máxima transferencia de potencia del capítulo 11 requiere una carga igual a la resistencia de la fuente, pero las dos suelen estar fijas.
 Un transformador ideal intercalado (figura 13.64 del libro) hace que la fuente vea $R_L/n^2$, y basta elegir $n$ para que
 
 $$
@@ -1580,7 +1580,7 @@ R_s = \frac{R_L}{n^2}
 \tag{13.73}
 $$
 
-Si $R_s > R_L$ hace falta un reductor ($n < 1$); si $R_s < R_L$, un elevador.
+Si $R_s > R_L$ se necesita un reductor ($n < 1$); si $R_s < R_L$, un elevador.
 El ejemplo clásico es un altavoz de pocos ohms conectado a un amplificador de salida de alta impedancia.
 
 - Ejemplo 13.16 (p. 594): para acoplar un altavoz de 12 Ω a un amplificador de impedancia de Thevenin 192 Ω, $n^2 = 12/192 = 1/16$ y $n = 0.25$; sin transformador el altavoz recibe $12\,V_{\text{Th}}^2/204^2 = 288\,\mu\text{W}$ por cada volt al cuadrado de $V_{\text{Th}}$, y con él, $V_{\text{Th}}^2/(4 \cdot 192) = 1302\,\mu\text{W}$ por volt al cuadrado, el máximo posible.
@@ -1616,7 +1616,7 @@ La energía eléctrica recorre tres etapas: se genera, se transmite y se distrib
 Los generadores producen a tensiones del orden de 18 kV (el valor que da el libro); transformadores trifásicos **elevadores** llevan esa tensión a la de transmisión, y en las subestaciones transformadores **reductores** la bajan, en etapas, hasta la de distribución y finalmente a la de los usuarios (figura 13.67 del libro).
 
 La razón es la de la sección 13.5: para transmitir la misma potencia, una tensión diez veces mayor implica una corriente diez veces menor y pérdidas $I^2R$ cien veces menores.
-El libro lo muestra con 100 kVA: a 1000 V hacen falta 100 A, y a 10 000 V, 10 A.
+El libro lo muestra con 100 kVA: a 1000 V se necesitan 100 A, y a 10 000 V, 10 A.
 La cd no admite un cambio de nivel tan simple, y por eso las redes se construyeron en ca.
 El libro da como referencia 120/240 V para los usuarios residenciales y tensiones como 460/208 V para los industriales en los Estados Unidos; en la Argentina, como valor de referencia, los usuarios reciben 220/380 V.
 
@@ -1673,16 +1673,16 @@ El libro da como referencia 120/240 V para los usuarios residenciales y tensione
 Ideas que conviene retener:
 
 - La tensión mutua depende de la corriente de la **otra** bobina; su signo lo dan los puntos y las referencias, y conviene escribir primero la tensión de cada bobina y después la LTK.
-- La energía de dos bobinas acopladas no puede ser negativa: de ahí sale $M \le \sqrt{L_1L_2}$.
+- La energía de dos bobinas acopladas no puede ser negativa: de ahí se deduce $M \le \sqrt{L_1L_2}$.
 - En el transformador lineal, la carga se ve desde el primario con el ángulo **invertido** y escalada por $\omega^2M^2$; en el ideal, con el **mismo** ángulo y dividida por $n^2$.
 - El transformador ideal no absorbe potencia: cambia la tensión, la corriente y la impedancia, nunca la potencia compleja.
-- Reflejar un lado entero elimina el transformador, siempre que no haya otra conexión entre los dos lados; los puntos deciden el signo de las fuentes reflejadas.
+- Reflejar un lado entero elimina el transformador, siempre que no haya otra conexión entre los dos lados; los puntos determinan el signo de las fuentes reflejadas.
 - Un transformador real es, en el modelo de red, una impedancia serie (dada por su $u_k$) más un transformador ideal; con tensiones base en la relación de vueltas, el ideal desaparece y queda sólo la impedancia en por unidad.
-- El autotransformador es más chico y tiene menos impedancia que un transformador de dos devanados entre tensiones parecidas, pero no aísla los dos circuitos.
+- El autotransformador es más pequeño y tiene menos impedancia que un transformador de dos devanados entre tensiones parecidas, pero no aísla los dos circuitos.
 - Las conexiones estrella-delta desfasan 30° las tensiones de los dos lados; en una red mallada, la suma de los desfases a lo largo de un lazo debe ser cero.
 
 !!! warning "Errata del libro"
-    Resumen, p. 597, ítem 8, dice que el transformador «sirve como dispositivo acoplador cuando $n = 1$»; debe decir dispositivo **de aislamiento**, porque con $n = 1$ no cambia la tensión ni la impedancia y lo único que aporta es la separación eléctrica (sección 13.9.1); el acoplamiento de impedancias (sección 13.9.2) pide justamente $n \ne 1$.
+    Resumen, p. 597, ítem 8, dice que el transformador «sirve como dispositivo acoplador cuando $n = 1$»; debe decir dispositivo **de aislamiento**, porque con $n = 1$ no cambia la tensión ni la impedancia y lo único que aporta es la separación eléctrica (sección 13.9.1); el acoplamiento de impedancias (sección 13.9.2) pide $n \ne 1$.
 
 ## Para practicar
 
@@ -1700,11 +1700,11 @@ Problemas del libro (pp. 599–611), con un recorrido corto sugerido y el rango 
 | 13.9 Aplicaciones | [13.85](../respuestas/cap13-circuitos-magneticamente-acoplados.md#p13-85), [13.89](../respuestas/cap13-circuitos-magneticamente-acoplados.md#p13-89), [13.91](../respuestas/cap13-circuitos-magneticamente-acoplados.md#p13-91), [13.92](../respuestas/cap13-circuitos-magneticamente-acoplados.md#p13-92) | 13.85 a 13.92 |
 | Problemas de mayor extensión | [13.93](../respuestas/cap13-circuitos-magneticamente-acoplados.md#p13-93), [13.95](../respuestas/cap13-circuitos-magneticamente-acoplados.md#p13-95) | 13.93 a 13.95 |
 
-Los problemas marcados con asterisco, como difíciles, son el 13.22, el 13.28, el 13.32, el 13.35, el 13.44, el 13.61, el 13.65, el 13.69 y el 13.94.
-Entre ellos, el 13.32 (dos transformadores lineales en cascada) y el 13.94 (un transformador de 440/110 V conectado como autotransformador, como el ejemplo 13.10) son los que más enseñan sobre el modelo.
+Los problemas marcados con asterisco son el 13.22, el 13.28, el 13.32, el 13.35, el 13.44, el 13.61, el 13.65, el 13.69 y el 13.94.
+Entre ellos, el 13.32 (dos transformadores lineales en cascada) y el 13.94 (un transformador de 440/110 V conectado como autotransformador, como el ejemplo 13.10) son los más ilustrativos del modelo.
 Llevan el ícono de problema de diseño, entre otros, el 13.69, el 13.72 y el 13.77.
 Los problemas de la sección 13.8 piden PSpice; se resuelven igual en ngspice con las líneas `K` y el subcircuito `ideal` de la sección 13.8 de estos apuntes.
 
-Los más cercanos a los ejemplos originales de estos apuntes: el 13.38 y el 13.39 (transformador con su impedancia referida a un lado, como el ejemplo de la impedancia de cortocircuito); el 13.37 y el 13.89 a 13.91 (relaciones de vueltas y corrientes nominales); el 13.67 (autotransformador reductor con una carga en kVA); el 13.72, el 13.75 y el 13.76 (bancos trifásicos; el 13.76 con un alimentador entre el transformador y la carga, como el ejemplo de 132 kV); el 13.77 (transformador de poste alimentado desde una red de 13.2 kV); y el 13.26 (cambiar un punto y ver qué cambia).
+Los más cercanos a los ejemplos originales de estos apuntes: el 13.38 y el 13.39 (transformador con su impedancia referida a un lado, como el ejemplo de la impedancia de cortocircuito); el 13.37 y el 13.89 a 13.91 (relaciones de vueltas y corrientes nominales); el 13.67 (autotransformador reductor con una carga en kVA); el 13.72, el 13.75 y el 13.76 (bancos trifásicos; el 13.76 con un alimentador entre el transformador y la carga, como el ejemplo de 132 kV); el 13.77 (transformador de poste alimentado desde una red de 13.2 kV); y el 13.26 (efecto de cambiar un punto).
 
 Las preguntas de repaso de la p. 598 sirven como autoevaluación rápida.

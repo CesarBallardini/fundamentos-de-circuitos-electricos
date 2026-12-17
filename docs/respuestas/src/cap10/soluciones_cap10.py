@@ -2,7 +2,7 @@
 
 Cada función problema_10_N() resuelve un problema y devuelve un dict con las magnitudes pedidas (la unidad va en la
 clave, entre corchetes), más 'metodo' y, si corresponde, 'nota'. Los circuitos se describen por sus nodos: 0 es la
-referencia, «a–b» un elemento entre los nodos a y b, y una fuente de corriente «0→a» empuja su corriente hacia a.
+referencia, «a–b» un elemento entre los nodos a y b, y una fuente de corriente «0→a» dirige su corriente hacia a.
 
 Convención de fasores: valor pico y referencia coseno, x(t) = Re{X·e^(jωt)} = |X| cos(ωt + ∠X); una fuente
 sen(ωt + θ) es el fasor 1∠(θ − 90°). Los fasores son números complejos de Python; la página de respuestas los imprime
@@ -163,10 +163,10 @@ def resolver(elementos, referencia='0'):  # noqa: C901 (un caso por tipo de elem
 
     Cada elemento es una tupla cuyo nombre empieza con su tipo, como en SPICE:
     ('Z…', a, b, z) impedancia; ('V…', a, b, v) fuente de tensión con Va − Vb = v; ('I…', a, b, i) fuente de
-    corriente que lleva i de a hacia b por dentro (empuja i hacia b); ('G…', a, b, c, d, g) corriente g(Vc − Vd) de a
+    corriente que lleva i de a hacia b por dentro (inyecta i en b); ('G…', a, b, c, d, g) corriente g(Vc − Vd) de a
     hacia b; ('E…', a, b, c, d, k) Va − Vb = k(Vc − Vd); ('F…', a, b, 'V…', k) corriente k·I(V…) de a hacia b;
     ('H…', a, b, 'V…', r) Va − Vb = r·I(V…); ('O…', p, m, s) amplificador operacional ideal: Vp = Vm y la salida s
-    entrega la corriente que haga falta.
+    entrega la corriente que sea necesaria.
     La corriente que se devuelve con el nombre de una impedancia va de a hacia b; la de una fuente de tensión, de a
     hacia b por dentro de la fuente (como en SPICE); la de un amplificador operacional, la que sale por su salida.
     """
@@ -826,7 +826,7 @@ def problema_10_30():
         'Vo [V]': vo.fasor,
         'vo(t) [V]': vo.texto(),
         'metodo': 'j30, j40, −j200 y j20 Ω; tres mallas con V = [120∠90°, 0, −80]; vo = −j200(I2 − I3).',
-        'nota': 'El enunciado no nombra la incógnita; la figura marca vo sobre el capacitor, y eso se calcula.',
+        'nota': 'El enunciado no nombra la incógnita; la figura marca vo sobre el capacitor: se calcula esa tensión.',
     }
 
 
@@ -2100,7 +2100,7 @@ def problema_10_88():
         'vo(t) [V]': s['vo'].texto(),
         'io(t) [A]': s['io'].texto(),
         'metodo': 'Simulación .ac de un punto (ω = 4 rad/s) con una fuente E para 0.5vo y una F para 4io.',
-        'nota': 'La fuente 4io saca corriente del nodo B hacia tierra (flecha hacia abajo).',
+        'nota': 'La fuente 4io extrae corriente del nodo B hacia tierra (flecha hacia abajo).',
     }
 
 
@@ -2148,8 +2148,8 @@ def problema_10_90():
         'f0': r'$\dfrac{1}{2\pi RC}$',
         'VL/Vi en f0': 1 / 3,
         'Av': 3,
-        'metodo': 'El brazo RC da 1/(3 + j(ωRC − 1/ωRC)), real (desfase cero) cuando ωRC = 1; allí vale 1/3 y hace '
-        'falta una ganancia 3 para compensarlo.',
+        'metodo': 'El brazo RC da 1/(3 + j(ωRC − 1/ωRC)), real (desfase cero) cuando ωRC = 1; allí vale 1/3 y se '
+        'requiere una ganancia 3 para compensarlo.',
         'nota': 'El enunciado imprime f = ½π RC; la frecuencia correcta es f = 1/(2πRC). Vo = VL − VR2 también queda '
         'en fase con Vi en esa frecuencia, porque el brazo R1–R2 es resistivo.',
     }
@@ -2212,7 +2212,7 @@ def problema_10_94():
         'metodo': 'Se eligen C1 = C2 = 20 nF (CT = 10 nF) y L = 1/((2π·50 kHz)²CT); Ri = 100 kΩ ≫ XC2 = 159 Ω y '
         'Rf/Ri = 1.2 > C2/C1 = 1 para que arranque.',
         'nota': 'Es un diseño posible entre muchos; cualquier L, C1, C2 con LCT = 1/(2π·50 kHz)² sirve. Ri debe ser '
-        'mucho mayor que XC2: con Ri = 10 kΩ la carga ya corre la frecuencia cerca de un 1 %.',
+        'mucho mayor que XC2: con Ri = 10 kΩ la carga ya desplaza la frecuencia cerca de un 1 %.',
     }
 
 

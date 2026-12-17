@@ -1,7 +1,7 @@
 """Problema 12.1 (Alexander y Sadiku, 3.ª ed., sección 12.2): tensiones de fase de un generador en estrella.
 
 Generador en estrella con tensión de línea Vab = 400∠0° V (referencia). En secuencia abc, Vab = √3·Van∠30°;
-en acb, Vab = √3·Van∠−30°. Las otras dos tensiones de fase salen girando ∓120° según la secuencia.
+en acb, Vab = √3·Van∠−30°. Las otras dos tensiones de fase se obtienen girando ∓120° según la secuencia.
 """
 
 import cmath

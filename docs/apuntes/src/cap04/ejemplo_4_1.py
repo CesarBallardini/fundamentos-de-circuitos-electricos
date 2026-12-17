@@ -3,7 +3,7 @@
 Figura 4.2: dos mallas con corrientes horarias i1 e i2. La malla 1 tiene un resistor de 6 Ω a la izquierda, uno
 de 2 Ω arriba (vx, + a la izquierda) y la rama central, un resistor de 4 Ω en serie con vs (+ arriba). La malla 2
 tiene un resistor de 8 Ω arriba, la rama derecha (4 Ω y la fuente controlada 3vx, con el + abajo, por donde baja
-Io = i2) y la rama central. LTK: 12i1 − 4i2 + vs = 0 y −4i1 + 16i2 − 3vx − vs = 0, con vx = 2i1, o sea
+Io = i2) y la rama central. LTK: 12i1 − 4i2 + vs = 0 y −4i1 + 16i2 − 3vx − vs = 0, con vx = 2i1, es decir
 −10i1 + 16i2 = vs. Se resuelve con vs = 12 V y con vs = 24 V: Io se duplica, aunque haya una fuente controlada.
 
 Respuesta del libro: Io = 24/76 A con 24 V; con 12 V imprime 12/16 A, errata de 12/76 A = 0.158 A.

@@ -12,7 +12,7 @@ import sys
 
 def resolver():
     """Las magnitudes pedidas, con la unidad en la clave, como en la página de respuestas."""
-    R, Vs = 1e3, 1.0  # Ω, V (cualquier valor da lo mismo)
+    R, Vs = 1e3, 1.0  # Ω, V (cualquier valor da el mismo resultado)
     V_seguidor = Vs  # salida del seguidor
     Vn = Vs  # entrada − del segundo: cortocircuito virtual con su entrada +
     Vo2 = 2 * Vn - V_seguidor  # LCK en la entrada −: (V_seguidor − Vn)/R + (Vo2 − Vn)/R = 0

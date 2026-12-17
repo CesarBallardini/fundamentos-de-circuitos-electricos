@@ -3,7 +3,7 @@
 Una fuente 3u(t) A entra al nodo a, con 2 Ω a tierra (tensión vR); 4 Ω de a a b; de b a tierra, el capacitor de
 1/2 F (tensión vC) en serie con una fuente de 20 V, y el inductor de 0.6 H (corriente iL). Antes, el inductor pone
 b a tierra y el capacitor compensa la fuente de 20 V. En 0+, vb = vC + 20 = 0 y los 3 A se reparten entre los
-dos resistores; la corriente que llega a b entra al capacitor. La LCK en a da vR = (3 + vb/4)/(3/4), de donde sale
+dos resistores; la corriente que llega a b entra al capacitor. La LCK en a da vR = (3 + vb/4)/(3/4), de donde resulta
 dvR/dt. Al final, el inductor vuelve a poner b a tierra.
 
 Respuesta del libro: iL(0+) = 0, vC(0+) = −20 V, vR(0+) = 4 V; diL/dt = 0, dvC/dt = 2 V/s, dvR/dt = 2/3 V/s;

@@ -3,7 +3,7 @@
 Del nodo T a la referencia, 1 Ω y ¼ F (tensión v); 1 H (corriente i) de T a M; de M a la referencia, 2 Ω en serie
 con 6 V, y una llave que se cierra en t = 0.
 
-Antes, en cd, los 6 V empujan 6/(2 + 1) = 2 A que suben por el inductor hacia T: i = −2 A y v = 2 V. Después, la
+Antes, en cd, los 6 V impulsan 6/(2 + 1) = 2 A que suben por el inductor hacia T: i = −2 A y v = 2 V. Después, la
 llave pone M en la referencia y deja un RLC paralelo sin fuente de 1 Ω, 1 H y ¼ F: L·di/dt = v y
 C·dv/dt = −v/R − i.
 """
@@ -51,7 +51,7 @@ def producto(s):
 class SegundoOrden:
     """Respuesta x(t) = final + natural, con la natural de s² + a1·s + a0 = 0, para t > 0.
 
-    Las constantes salen de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
+    Las constantes resultan de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
     A·e^(s1·t) + B·e^(s2·t) (raíces reales), (A + Bt)e^(−αt) (raíz doble) y e^(−αt)(A cos ωd·t + B sen ωd·t).
     """
 

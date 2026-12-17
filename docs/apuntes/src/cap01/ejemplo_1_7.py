@@ -2,14 +2,14 @@
 
 Circuito de la figura 1.15: fuente de 20 V (elemento 1, nodo a), elemento 2 entre los nodos a y b (12 V con 5 A),
 elemento 3 del nodo b a tierra (8 V con 6 A) y una fuente de corriente controlada por corriente (elemento 4) que
-empuja 0.2·I de tierra al nodo b, con I la corriente del elemento 2.
+hace circular 0.2·I de tierra al nodo b, con I la corriente del elemento 2.
 
 El libro da los elementos 2 y 3 sólo por su tensión y su corriente. Para tener un circuito que se pueda resolver,
 cada uno se modela con el resistor que fija ese punto de trabajo, R = v/i: R2 = 12/5 = 2.4 Ω y R3 = 8/6 = 4/3 Ω.
 
-Planteo por análisis nodal modificado (MNA), el mismo que arma SPICE: incógnitas va, vb, la corriente de control I
+Planteo por análisis nodal modificado (MNA), el mismo que plantea SPICE: incógnitas va, vb, la corriente de control I
 (de a a b por R2) y la corriente iV de la fuente de 20 V (de + a −, por dentro). La potencia absorbida por cada
-elemento sale con la convención pasiva, y su suma es cero: la potencia se conserva.
+elemento se obtiene con la convención pasiva, y su suma es cero: la potencia se conserva.
 
 Respuesta del libro: p1 = −100 W, p2 = 60 W, p3 = 48 W, p4 = −8 W.
 """
@@ -21,7 +21,7 @@ from scipy import linalg
 
 
 def resolver():
-    """Arma el sistema MNA A·x = b, lo resuelve y devuelve las potencias, con la unidad en la clave."""
+    """Plantea el sistema MNA A·x = b, lo resuelve y devuelve las potencias, con la unidad en la clave."""
     R2 = 12 / 5  # Ω
     R3 = 8 / 6  # Ω
     # fmt: off

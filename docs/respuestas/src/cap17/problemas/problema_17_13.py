@@ -2,7 +2,7 @@
 
 h = 10 sen t en 0 < t < π y 20 sen(t − π) en π < t < 2π (T = 2π). Es h = 15∣sen t∣ − 5 sen t, y 15∣sen t∣
 es la rectificada de onda completa de la tabla 17.3 con A = 15: a0 = 30/π, an = −60/(π(n² − 1)) para n par,
-b1 = −5 y nada más.
+b1 = −5 y los demás bn nulos.
 """
 
 import sys

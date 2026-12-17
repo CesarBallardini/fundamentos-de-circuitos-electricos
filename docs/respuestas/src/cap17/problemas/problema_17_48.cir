@@ -13,7 +13,7 @@ C1_1 t1 0 100u
 I2 0 t2 AC 0.012 -60
 R1_2 t2 0 2k
 C1_2 t2 0 100u
-* barrido lineal desde 0 con paso f0: pasa justo por cada armonica (y una mas, de margen)
+* barrido lineal desde 0 con paso f0: pasa por cada armonica (y una mas, de margen)
 .ac lin 4 0 4.77464829275686
 .meas ac re0 find vr(t0) at=0
 .meas ac re1 find vr(t1) at=1.59154943091895

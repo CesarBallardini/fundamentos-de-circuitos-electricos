@@ -1,5 +1,5 @@
 Problema 16.41 - RL paralelo con iL(0) = -2 A
-* B1 inyecta 2 exp(-t) A en a; el inductor arranca con -2 A (de a hacia tierra).
+* B1 inyecta 2 exp(-t) A en a; el inductor comienza con -2 A (de a hacia tierra).
 B1 0 a I=2*exp(-time)
 R1 a 0 4
 L1 a 0 1 IC=-2

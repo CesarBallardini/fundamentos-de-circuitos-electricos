@@ -1,8 +1,8 @@
 # Capítulo 2: Leyes básicas
 
 Ejemplos y problemas de práctica de Alexander y Sadiku, *Fundamentos de circuitos eléctricos*, 3.ª ed., resueltos
-en tres entornos que deben coincidir: **SPICE** (ngspice, aquí mismo en el navegador), **Python** (NumPy/SciPy) y
-**GNU Octave**. Cada solución arma un sistema matricial con las leyes de Kirchhoff y la de Ohm, y verifica la
+en tres entornos que deben coincidir: **SPICE** (ngspice, en esta misma página), **Python** (NumPy/SciPy) y
+**GNU Octave**. Cada solución plantea un sistema matricial con las leyes de Kirchhoff y la de Ohm, y verifica la
 conservación de la potencia: la suma de las potencias absorbidas por todos los elementos, con la convención pasiva
 de signos, es cero.
 
@@ -27,7 +27,7 @@ dos formas ordenadas de elegir las incógnitas, que el capítulo 3 desarrolla:
 - **Lazos** (análisis de lazo, también llamado análisis de mallas): una corriente de lazo por lazo y una fila de LTK
   por lazo. Conviene en los circuitos de un solo lazo o de pocos lazos (ejemplos 2.6 y 2.8).
 - **Nodos (análisis nodal modificado, MNA):** una tensión por nodo y una fila de LCK por nodo; cada fuente de tensión
-  agrega su corriente como incógnita y una fila con su ecuación. Es lo que arma SPICE, así que la corriente
+  agrega su corriente como incógnita y una fila con su ecuación. Es el sistema que forma SPICE, así que la corriente
   `v1#branch` de ngspice es la incógnita $i_V$ de los programas: la que entra a la fuente por su terminal $+$. Una
   fuente que entrega potencia tiene $i_V < 0$.
 
@@ -39,7 +39,7 @@ fuente de 0 V en serie que mida esa corriente.
 **Reducciones.** En las secciones 2.5 a 2.7 el libro simplifica el circuito antes de resolverlo: resistores en serie
 ($R_1 + R_2$) y en paralelo ($R_1 R_2 / (R_1 + R_2)$), divisores de tensión y de corriente y transformaciones
 estrella-delta. Los programas de esos ejercicios resuelven el circuito **original** con el sistema completo, calculan
-aparte la reducción del libro y las pruebas exigen que las dos den lo mismo.
+aparte la reducción del libro y las pruebas exigen que las dos den el mismo resultado.
 
 Con la notación del libro (sección 2.7): la estrella tiene ramas $R_1$, $R_2$ y $R_3$, y la delta equivalente,
 lados $R_a$, $R_b$ y $R_c$, donde $R_a$ es el lado opuesto a la rama $R_1$ (y lo mismo con 2 y $b$, 3 y $c$):
@@ -193,7 +193,7 @@ y dos resistores de 3 Ω y 6 Ω en paralelo.
 
 **Planteo.** El libro combina la LCK en el nodo $a$ con la LTK en los dos lazos. Por lazos, con $i_A$ en el lazo 1
 e $i_B$ en el lazo 2 (las dos horarias), $i_1 = i_A$, $i_2 = i_A - i_B$ e $i_3 = i_B$, y la LCK del nodo $a$ se
-cumple sola:
+cumple automáticamente:
 
 $$
 \begin{bmatrix} 8 + 3 & -3 \\ -3 & 3 + 6 \end{bmatrix}
@@ -248,7 +248,7 @@ $$
 \begin{bmatrix} 0 \\ 0 \\ 12 \end{bmatrix}
 $$
 
-La reducción del libro da lo mismo: $6 \parallel 3 = 2\,\Omega$, el divisor de tensión
+La reducción del libro da el mismo resultado: $6 \parallel 3 = 2\,\Omega$, el divisor de tensión
 $v_o = \frac{2}{2 + 4}\,12 = 4\,\text{V}$ y, con $i = 12/(4 + 2) = 2\,\text{A}$, el divisor de corriente
 $i_o = \frac{6}{6 + 3}\,i = \tfrac43\,\text{A}$.
 **Resultado:** $v_o = 4\,\text{V}$, $i_o = 1.333\,\text{A}$ y $p_o = v_o i_o = 5.333\,\text{W}$ (como en el libro).
@@ -281,7 +281,7 @@ La fuente entrega 24 W.
 ![Circuito del ejemplo 2.13: a) fuente de 30 mA, resistor de 9 kilohm y rama serie de 6 y 12 kilohm; b) el circuito con la rama serie reducida a 18 kilohm.](../libro/img/cap02/fig-2-44.png)
 
 **Planteo.** Análisis nodal con los nodos $t$ (arriba, tensión $v_o$) y $m$ (entre los resistores de 6 kΩ y
-12 kΩ). Con las conductancias en mS y las corrientes en mA, las tensiones salen en volts (los programas usan las
+12 kΩ). Con las conductancias en mS y las corrientes en mA, las tensiones resultan en volts (los programas usan las
 unidades del SI):
 
 $$

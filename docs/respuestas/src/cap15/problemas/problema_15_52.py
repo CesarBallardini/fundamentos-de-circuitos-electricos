@@ -2,7 +2,7 @@
 
 i'' + 3i' + 2i = −δ(t), con i(0) = 0 e i'(0) = 3, tomadas en 0⁻ como en la definición de la transformada:
 (s² + 3s + 2)I − s·i(0) − i'(0) − 3i(0) = −1, e I = 2/((s + 1)(s + 2)). El impulso cambia la derivada: i'(0+) = 2,
-que sale de los residuos, mientras i(0+) = 0.
+que resulta de los residuos, mientras i(0+) = 0.
 """
 
 import math

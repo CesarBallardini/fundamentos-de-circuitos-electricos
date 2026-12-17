@@ -1,5 +1,5 @@
 function problema_17_76()
-  % Problema 17.76 (Alexander y Sadiku, 3.ª ed., sección 17.8): R para que la salida lleve el 70 % de la potencia.
+  % Problema 17.76 (Alexander y Sadiku, 3.ª ed., sección 17.8): R para que la salida tenga el 70 % de la potencia.
   % Potencia de vo: 50 - 50 tanh(Rp/2)/Rp = 35; R = 10 Rp/(10 - Rp).
   potencia = @(rp) 50 - 50 * tanh(rp / 2) ./ rp;   % valor medio de vo^2
   rp = fzero(@(x) potencia(x) - 0.7 * 50, [0.1 9.99]);

@@ -23,7 +23,7 @@ def fasor(z):
 
 
 def resolver():
-    """Arma el sistema de lazos Z·I = V, lo resuelve y calcula la potencia compleja absorbida por cada elemento."""
+    """Plantea el sistema de lazos Z·I = V, lo resuelve y calcula la potencia compleja absorbida por cada elemento."""
     # fmt: off
     #              I1        I2     I3
     Z = np.array([[15 - 4j,  4j,   -5],        # lazo 1: 10·I1 − j4(I1 − I2) + 5(I1 − I3) = 50

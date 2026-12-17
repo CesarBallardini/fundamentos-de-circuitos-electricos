@@ -4,7 +4,7 @@ Figura 5.102: un divisor de 5 V (20 kΩ, 10 kΩ) fija 5/3 V en la entrada no inv
 su entrada inversora (nodo x) recibe 1 V por 20 kΩ y se une por 10 kΩ a la salida y de un inversor (40 kΩ de
 realimentación) que toma vo por 100 kΩ. vx = 5/3 V, la LCK en x da vy = 2 V y el inversor da vo = −vy/0.4. El
 lazo pasa por dos inversiones y llega a la entrada inversora: la realimentación es positiva y el punto hallado,
-inestable; un amplificador real se iría a la saturación negativa.
+inestable; un amplificador real llegaría a la saturación negativa.
 El libro pide PSpice; aquí se simula con ngspice (la pestaña SPICE).
 """
 

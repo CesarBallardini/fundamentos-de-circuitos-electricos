@@ -3,7 +3,7 @@
 40 Ω, 1.24 mH y 0.2 µF en serie; a la salida, 2 µF en paralelo con la rama de 4 Ω y 0.124 mH. Con
 A = s²L1C1 + sR1C1 + 1 (la rama en serie por sC1), B = sL2 + R2 y E = s²C2L2 + sC2R2 + 1, la salida es
 Zout = B/E y H = Zout/(Zs + Zout) = sC1·B/(A·E + sC1·B). Los máximos de |Vo| y la banda de media potencia (la
-del máximo mayor) salen de polinomios en x = ω².
+del máximo mayor) se obtienen de polinomios en x = ω².
 """
 
 import math

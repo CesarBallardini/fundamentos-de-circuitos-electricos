@@ -1,7 +1,7 @@
 """Ejemplo 12.12 (Alexander y Sadiku, 3.ª ed., sección 12.9, pp. 530–534): Δ-Δ desbalanceado y corriente de la fuente.
 
 Figura 12.30: fuente en delta con Vab = 208∠10°, Vbc = 208∠−110°, Vca = 208∠130° V, líneas de 2 + j5 Ω y
-delta desbalanceada de 50 Ω (AB), j30 Ω (BC) y −j40 Ω (CA). Las corrientes de línea y de la carga salen del
+delta desbalanceada de 50 Ω (AB), j30 Ω (BC) y −j40 Ω (CA). Las corrientes de línea y de la carga se obtienen del
 análisis nodal con la estrella equivalente de la fuente (Van = (Vab − Vca)/3, etc.). La corriente Iab dentro de la
 fuente queda fijada si las tres fuentes tienen la misma impedancia interna: entonces Iab + Ibc + Ica = 0 y, con la
 LCK en a y en b, Iab = (IbB − IaA)/3.

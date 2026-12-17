@@ -1,7 +1,7 @@
 """Problema 3.57 (Alexander y Sadiku, 3.ª ed., secciones 3.4 y 3.5): un resistor desconocido.
 
 Figura 3.102: 100 V alimentan R ∥ 3 kΩ (V1) en serie con 4 kΩ (V2); la corriente de la serie es io = 18 mA. Un solo
-lazo: V2 = 4k·io, V1 = 100 − V2 y R ∥ 3k = V1/io, de donde sale R.
+lazo: V2 = 4k·io, V1 = 100 − V2 y R ∥ 3k = V1/io, de donde se obtiene R.
 """
 
 import sys

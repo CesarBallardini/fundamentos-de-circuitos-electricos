@@ -18,7 +18,7 @@ from scipy import linalg
 
 
 def resolver():
-    """Arma el sistema A·x = b, lo resuelve y devuelve las magnitudes, con la unidad en la clave."""
+    """Plantea el sistema A·x = b, lo resuelve y devuelve las magnitudes, con la unidad en la clave."""
     # fmt: off
     #              i       vo
     A = np.array([[4 + 6,  2.0],   # lazo: −12 + 4i + 2vo − 4 + 6i = 0

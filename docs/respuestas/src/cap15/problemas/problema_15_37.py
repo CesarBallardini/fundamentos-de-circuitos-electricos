@@ -1,7 +1,7 @@
 """Problema 15.37 (Alexander y Sadiku, 3.ª ed., sección 15.4): polos reales, par complejo, retardo y eje jω.
 
 a) H = (s + 4)/(s(s + 2)), b) G = (s² + 4s + 5)/((s + 3)(s² + 2s + 2)), c) F = e^(−4s)/(s + 2) (e^(−2t),
-retardada 4 s) y d) D = 10s/((s² + 1)(s² + 4)), con dos pares imaginarios: dos cosenos que no se apagan. Se evalúa
+retardada 4 s) y d) D = 10s/((s² + 1)(s² + 4)), con dos pares imaginarios: dos cosenos que no se atenúan. Se evalúa
 en t = 5 s.
 """
 

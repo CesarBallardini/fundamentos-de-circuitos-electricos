@@ -1,6 +1,6 @@
 """Problema 11.24 (Alexander y Sadiku, 3.ª ed., sección 11.4): valor eficaz de una onda cuadrada.
 
-Onda cuadrada de ±5 V, 1 s en cada valor, período 2 s: x² = 25 todo el tiempo, así que Vrms = 5 V.
+Onda cuadrada de ±5 V, 1 s en cada valor, período 2 s: x² = 25 en todo instante, por lo que Vrms = 5 V.
 """
 
 import math

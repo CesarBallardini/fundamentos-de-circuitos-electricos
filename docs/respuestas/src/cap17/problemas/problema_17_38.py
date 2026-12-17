@@ -1,7 +1,7 @@
 """Problema 17.38 (Alexander y Sadiku, 3.ª ed., sección 17.4): cuadrada de 0 a 1 V en 1 Ω + 1 H, vo en la bobina.
 
 vs vale 1 V en 0 < t < 1 y 0 en 1 < t < 2 (T = 2 s): vs = 1/2 + Σ 2/(nπ) sen nπt con n impar. Con
-H = jω/(1 + jω), la cd no pasa y cada armónica impar sale multiplicada por jnπ/(1 + jnπ).
+H = jω/(1 + jω), la cd no pasa y cada armónica impar queda multiplicada por jnπ/(1 + jnπ).
 """
 
 import sys

@@ -2,7 +2,7 @@
 
 Figura 5.73: no inversor con vs en la entrada no inversora, R1 de la inversora a tierra y R2 de
 realimentación; el terminal a es la salida y b, tierra. VTh es la salida en vacío, (1 + R2/R1)vs. Para RTh se
-anula vs y se inyecta 1 A en a: la salida ideal se queda en 0 V (el amplificador absorbe la corriente), así que
+anula vs y se inyecta 1 A en a: la salida ideal permanece en 0 V (el amplificador absorbe la corriente), así que
 RTh = 0. Se comprueba con R1 = 1 kΩ y R2 = 3 kΩ (datos supuestos; el resultado no depende de ellos).
 """
 

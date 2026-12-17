@@ -642,7 +642,7 @@ Energía Li²/2 = 1 J da i = 1 A; Thevenin en a y el inductor en cortocircuito e
 
 **7.23** — τ = 0.25 s; vo(0+) = 2 V; vo(∞) = 0 V; vo(t) = $2e^{-4t}$ V; vx(t) = $0.5e^{-4t}$ V
 
-El inductor ve 2 Ω∥(3 + 1) Ω; vx sale del divisor 1/(3 + 1) aplicado a vo.
+El inductor ve 2 Ω∥(3 + 1) Ω; vx se obtiene del divisor 1/(3 + 1) aplicado a vo.
 
 ??? example "Código del problema 7.23"
 
@@ -2232,7 +2232,7 @@ Simulación .tran de problema-7-79.cir; a mano: io(0) = 12/3 A (L en cortocircui
 
 **7.80** — a) i1(0−) = 0 A; a) i2(0−) = 0 A; a) vo(0−) = 0 V; a) i1(0+) = 2 A; a) i2(0+) = −1 A; a) vo(0+) = −6 V; b) τ = 2 s; b) iL(t) = $3e^{-t/2}$ A; c) i1(∞) = 2 A; c) i2(∞) = 0 A; c) vo(∞) = 0 V
 
-Antes, el inductor pone en cortocircuito 5 Ω y 6 Ω y toma 30/10 A. Después, la parte izquierda queda sola (30 V en 10 + 5 Ω) y el inductor se descarga en 6∥3 Ω; simulación de problema-7-80.cir. *Nota: El enunciado no aclara si a) pide los valores justo antes o justo después de la maniobra; se dan los dos.*
+Antes, el inductor pone en cortocircuito 5 Ω y 6 Ω y toma 30/10 A. Después, la parte izquierda queda sola (30 V en 10 + 5 Ω) y el inductor se descarga en 6∥3 Ω; simulación de problema-7-80.cir. *Nota: El enunciado no aclara si a) pide los valores inmediatamente antes o después de la maniobra; se dan los dos.*
 
 ??? example "Código del problema 7.80"
 

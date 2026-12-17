@@ -3,7 +3,7 @@
 Figura 1.29, nodos 0 (abajo), a, b y c. Fuente de 30 V entre a y 0 (+ en a), de la que salen I = 10 A por el +
 hacia el elemento 2; elemento 2 de a a b (10 V, + en a, recorrido por I de a a b); elemento 3 entre b y 0 (20 V,
 + en b, 14 A hacia abajo); elemento 4 de b a c (8 V, + en b) con 4 A que van de c a b; fuente dependiente de
-corriente 0.4I entre 0 y c, que empuja la corriente hacia c (12 V, + en c). Convención pasiva: p = v·i si la
+corriente 0.4I entre 0 y c, que inyecta la corriente en c (12 V, + en c). Convención pasiva: p = v·i si la
 corriente entra por el +, p = −v·i si sale por él.
 """
 

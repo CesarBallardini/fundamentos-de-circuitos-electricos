@@ -1,6 +1,6 @@
 """Ejemplo B.1 (Alexander y Sadiku, 3.ª ed., sección B.1, pp. A-10 y A-11): un número en cada cuadrante.
 
-Los números z1 = 6 + j8, z2 = 6 − j8, z3 = −6 + j8 y z4 = −6 − j8 caen uno en cada cuadrante (figura B.2). Su
+Los números z1 = 6 + j8, z2 = 6 − j8, z3 = −6 + j8 y z4 = −6 − j8 se ubican uno en cada cuadrante (figura B.2). Su
 magnitud es r = √(x² + y²) y su ángulo, el de la ecuación (B.5a) con el cuadrante corregido: atan2(y, x) lo
 corrige solo, mientras que tan⁻¹(y/x) pondría a z3 en el cuarto cuadrante. El ángulo se da entre 0° y 360°, como el
 libro; z2 = 10∠306.87° es el mismo número que 10∠−53.13°, y z4 = 10∠233.13°, el mismo que 10∠−126.87°.

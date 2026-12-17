@@ -17,7 +17,7 @@ import numpy as np
 
 
 def resolver():
-    """Arma el sistema A·x = b, lo resuelve y devuelve las magnitudes, con la unidad en la clave."""
+    """Plantea el sistema A·x = b, lo resuelve y devuelve las magnitudes, con la unidad en la clave."""
     # fmt: off
     #              i1  i2 i3     i4
     A = np.array([[2,  6, 4 + 8, -8],      # superlazo: 2i1 + 4i3 + 8(i3 − i4) + 6i2 = 0

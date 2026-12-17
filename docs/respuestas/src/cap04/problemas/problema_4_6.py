@@ -1,7 +1,7 @@
 """Problema 4.6 (Alexander y Sadiku, 3.ª ed., sección 4.2): tabla de un circuito lineal.
 
 Un circuito lineal sin fuentes internas da Vo = 4 V con Vs = 12 V: por linealidad Vo = k·Vs con k = 4/12, y
-cada fila de la tabla sale de esa recta. El encabezado de la tercera columna repite «Vs»; es la salida Vo.
+cada fila de la tabla se obtiene de esa recta. El encabezado de la tercera columna repite «Vs»; es la salida Vo.
 """
 
 import sys

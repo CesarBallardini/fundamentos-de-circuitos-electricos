@@ -5,7 +5,7 @@ referencia b, los resistores de 6 Ω y 3 Ω en paralelo; io es la corriente por 
 
 Planteo MNA del circuito original: incógnitas vs, va y la corriente iV por la fuente (de + a −, por dentro).
 La reducción del libro (6 ∥ 3 = 2 Ω, divisor de tensión y divisor de corriente) se calcula aparte y se imprime
-junto al resultado del MNA: las dos dan lo mismo. La suma de las potencias absorbidas es cero.
+junto al resultado del MNA: las dos coinciden. La suma de las potencias absorbidas es cero.
 
 Respuesta del libro: vo = 4 V, io = 4/3 A, potencia en el resistor de 3 Ω: 5.333 W.
 """
@@ -17,7 +17,7 @@ from scipy import linalg
 
 
 def resolver():
-    """Arma el sistema MNA A·x = b, lo resuelve, aplica la reducción del libro y devuelve las magnitudes."""
+    """Plantea el sistema MNA A·x = b, lo resuelve, aplica la reducción del libro y devuelve las magnitudes."""
     # fmt: off
     #              vs     va                 iV
     A = np.array([[1/4,  -1/4,               1.0],   # nodo s

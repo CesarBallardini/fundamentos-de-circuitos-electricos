@@ -5,7 +5,7 @@ Figura 10.90: un solo lazo: la fuente de 16 cos(10t + 30°) V, un resistor de 20
 
 Para cada pulsación, con la otra fuente en corto: I = (V1 − V2)/(20 + jωL), es decir 16∠30°/(20 + j3) a
 10 rad/s y −6∠−90°/(20 + j1.2) a 4 rad/s; las dos respuestas se suman en el tiempo. La etiqueta «−j1 Ω» que
-la figura pone junto a la fuente de la derecha no tiene elemento dibujado y se ignora.
+la figura muestra junto a la fuente de la derecha no tiene elemento dibujado y se ignora.
 """
 
 import cmath

@@ -10,8 +10,8 @@ y pulsar **Simular** (o <kbd>Ctrl</kbd>+<kbd>Enter</kbd>). Los resultados aparec
   logarítmico y se elige entre magnitud en dB y fase en grados.
 - **Consola**: la salida de ngspice, con los errores y advertencias primero.
 
-El motor se descarga recién al pulsar **Simular** por primera vez y lo comparten todos los ejemplos de la página.
-Si una simulación tarda más de 5 s, el motor se reinicia solo.
+El motor se descarga sólo al pulsar **Simular** por primera vez y lo comparten todos los ejemplos de la página.
+Si una simulación tarda más de 5 s, el motor se reinicia automáticamente.
 
 !!! tip "Pestañas sincronizadas"
     Cada ejemplo tiene la misma solución en SPICE, Python y Octave. Al elegir una pestaña en un ejemplo, todos
@@ -69,7 +69,7 @@ V_2 = 10\,\text{V}\cdot\frac{1\,\text{k}\Omega}{1\,\text{k}\Omega + 1\,\text{k}\
     printf("V(2) = %.4f V, I(V1) = %.4f mA\n", x(2), x(3) * 1e3);
     ```
 
-La corriente de la fuente sale negativa en SPICE: por convención, la corriente de rama de una fuente se mide
+La corriente de la fuente resulta negativa en SPICE: por convención, la corriente de rama de una fuente se mide
 entrando por su terminal positivo.
 
 ## 2. Barrido de continua (`.dc`): diodo con resistencia serie
@@ -218,12 +218,12 @@ y de Octave tiene debajo los botones **Ejecutar**, **Editar** y **Restaurar orig
 por un editor, y **Ejecutar** (o <kbd>Ctrl</kbd>+<kbd>Enter</kbd>) corre lo que muestra el editor.
 
 - **Python** corre con Pyodide, CPython compilado a WebAssembly, y muestra la salida debajo del programa. La primera
-  vez se descargan unos 6 MB; NumPy y SciPy se bajan sólo si el programa los importa (unos 3 MB más con NumPy y
+  vez se descargan unos 6 MB; NumPy y SciPy se descargan sólo si el programa los importa (unos 3 MB más con NumPy y
   17 MB con NumPy y SciPy).
 - **Octave** abre debajo una consola de GNU Octave en WebAssembly, que corre el programa y queda abierta para seguir
   escribiendo órdenes. La primera vez se descargan unos 75 MB.
 
-El contenido de cada caja se carga recién al abrirla. Python y Octave quedan en la caché del navegador después de
+El contenido de cada caja se carga sólo al abrirla. Python y Octave quedan en la caché del navegador después de
 la primera descarga, para todas las páginas.
 
 ## Cómo escribir un ejemplo nuevo

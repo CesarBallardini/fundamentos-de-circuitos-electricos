@@ -1,7 +1,7 @@
 """Problema 19.92 (Alexander y Sadiku, 3.ª ed., sección 19.9): amplificador de emisor común con resistor de emisor.
 
 Figura 19.131: transistor con hie = 4000 Ω, hre = 0.0001, hfe = 100 y hoe = 30 µS; Rs = 1200 Ω, RE = 240 Ω sin
-desacoplar y carga de 4000 Ω. La red de dos puertos es base-tierra y colector-tierra: su matriz h sale del análisis
+desacoplar y carga de 4000 Ω. La red de dos puertos es base-tierra y colector-tierra: su matriz h resulta del análisis
 nodal del modelo h del transistor con el resistor de emisor, y después se carga con la fuente y la carga. Av = V2/V1 y
 Ai = I2/I1, con I2 la corriente que entra al colector; Zsal es la vista desde la carga con Vs anulada.
 """

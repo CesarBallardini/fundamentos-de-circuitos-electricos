@@ -1,6 +1,6 @@
 """Problema 2.60 (Alexander y Sadiku, 3.ª ed., sección 2.8): las tres lámparas en paralelo.
 
-Las tres lámparas del problema 2.59 en paralelo con 100 V. Sus resistencias salen del problema 2.59: con la
+Las tres lámparas del problema 2.59 en paralelo con 100 V. Sus resistencias se obtienen del problema 2.59: con la
 corriente en serie, I = 1.2 A, R = p/I²; en paralelo cada una recibe 100 V e I = 100/R.
 """
 

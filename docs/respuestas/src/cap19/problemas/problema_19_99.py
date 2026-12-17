@@ -2,7 +2,7 @@
 
 Figura 19.135: T (Z1, Z2 y Z3 en la rama común) y π (Zb entre los puertos, Zc del lado del puerto 1 y Za del lado del
 puerto 2), equivalentes. z de la T: [Z1 + Z3, Z3; Z3, Z2 + Z3]. z de la π, con Σ = Za + Zb + Zc: z11 = Zc(Za + Zb)/Σ,
-z12 = z21 = ZaZc/Σ y z22 = Za(Zb + Zc)/Σ. Igualando salen las ecuaciones (9.67) y (9.68). Las respuestas son las
+z12 = z21 = ZaZc/Σ y z22 = Za(Zb + Zc)/Σ. Igualando resultan las ecuaciones (9.67) y (9.68). Las respuestas son las
 fórmulas.
 """
 

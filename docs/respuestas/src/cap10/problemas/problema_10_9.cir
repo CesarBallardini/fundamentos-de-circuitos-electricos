@@ -1,5 +1,5 @@
 Problema 10.9 - fuente de corriente controlada por corriente (figura 10.58), omega = 1000 rad/s
-* Vm (0 V) mide io; F1 saca 4 io del nodo b hacia tierra.
+* Vm (0 V) mide io; F1 extrae 4 io del nodo b hacia tierra.
 V1 s 0 AC 10 0
 R1 s a 20
 Vm a m 0

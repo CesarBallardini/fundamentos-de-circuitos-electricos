@@ -18,16 +18,16 @@ Capítulo 12, secciones 12.1 a 12.11 (pp. 504–543).
 ::: {.notes}
 Hasta ahora cada circuito tuvo una sola fuente senoidal; las redes reales generan, transmiten y distribuyen con tres tensiones de igual amplitud y frecuencia, desfasadas 120 grados.
 El mensaje central del capítulo es que, mientras el sistema esté balanceado, ese triple circuito se resuelve con el trabajo de uno solo: se analiza una fase y las otras dos se obtienen girando los fasores.
-Ese circuito de una fase es exactamente el modelo que usa un flujo de potencia, y por eso este capítulo fija el modelo de todas las redes del curso de optimización de topología.
-También vamos a ver dónde se rompe: con cargas desbalanceadas, con corriente por el neutro o con el neutro cortado.
-Para esos casos presentamos las componentes simétricas, la herramienta con la que se estudian las fallas asimétricas.
-Cerramos con la medición de la potencia trifásica.
+Ese circuito de una fase es el modelo que usa un flujo de potencia, y por eso este capítulo fija el modelo de todas las redes del curso de optimización de topología.
+También se muestra dónde deja de valer: con cargas desbalanceadas, con corriente por el neutro o con el neutro cortado.
+Para esos casos se presentan las componentes simétricas, la herramienta con la que se estudian las fallas asimétricas.
+El capítulo cierra con la medición de la potencia trifásica.
 :::
 
 # 12.1 Introducción
 
 ::: {.notes}
-Vemos el recorrido del capítulo, por qué casi toda la energía eléctrica se maneja en forma trifásica y un cambio de convención importante: desde aquí, todos los fasores son eficaces.
+Se presentan el recorrido del capítulo, por qué casi toda la energía eléctrica se maneja en forma trifásica y un cambio de convención importante: desde aquí, todos los fasores son eficaces.
 :::
 
 ## Mapa del capítulo
@@ -50,9 +50,9 @@ Sección 12.1, p. 504.
 ::: {.notes}
 El libro define primero las tensiones trifásicas balanceadas y la secuencia de fases.
 Después recorre las cuatro maneras de conectar la fuente y la carga, en estrella o en delta en cada extremo.
-La conexión estrella-estrella va primero porque todas las demás se reducen a ella, transformando las deltas en estrellas equivalentes; de ahí sale el circuito monofásico equivalente, o equivalente por fase.
+La conexión estrella-estrella va primero porque todas las demás se reducen a ella, transformando las deltas en estrellas equivalentes; de ahí se obtiene el circuito monofásico equivalente, o equivalente por fase.
 La sección 12.7 calcula la potencia, que en un sistema balanceado resulta constante en el tiempo.
-La 12.8 abandona la simetría: con una carga desbalanceada ya no hay atajo y el circuito se resuelve entero; ahí agregamos las componentes simétricas, que el libro sólo menciona.
+La 12.8 abandona la simetría: con una carga desbalanceada ya no hay simplificación por fase y el circuito se resuelve entero; ahí se agregan las componentes simétricas, que el libro sólo menciona.
 El capítulo termina con la simulación en ngspice y con la medición de la potencia con dos o tres wattímetros.
 :::
 
@@ -70,8 +70,8 @@ Sección 12.1, figuras 12.1 a 12.3, pp. 504–505; nota al margen de la p. 507.
 
 ::: {.notes}
 El libro da tres razones para el sistema trifásico.
-La primera es práctica: así se genera y transporta casi toda la energía, y las cargas monofásicas toman simplemente una fase.
-La segunda es mecánica: la suma de las potencias de las tres fases no pulsa, de modo que un generador o un motor recibe un par constante; lo demostramos en la sección 12.7.
+La primera es práctica: así se genera y transporta casi toda la energía, y las cargas monofásicas toman una fase.
+La segunda es mecánica: la suma de las potencias de las tres fases no pulsa, de modo que un generador o un motor recibe un par constante; se demuestra en la sección 12.7.
 La tercera es económica: para transmitir la misma potencia con la misma tensión de línea, el trifásico necesita menos cobre o aluminio.
 Hay además un cambio de convención.
 «Por una costumbre común en sistemas de potencia, en este capítulo la tensión y la corriente están en valores rms, a menos que se indique otra cosa.» — p. 507.
@@ -81,7 +81,7 @@ En los capítulos 9 y 10 el módulo del fasor era el pico; ahora es el valor efi
 # 12.2 Tensiones trifásicas balanceadas
 
 ::: {.notes}
-Definimos qué es un conjunto balanceado de tensiones, las dos secuencias de fases posibles y las dos maneras de conectar una carga trifásica: en estrella y en delta.
+Se definen un conjunto balanceado de tensiones, las dos secuencias de fases posibles y las dos maneras de conectar una carga trifásica: en estrella y en delta.
 :::
 
 ## Tensiones balanceadas y secuencia de fases
@@ -134,10 +134,10 @@ Sección 12.2, ecuaciones (12.6) a (12.8), figura 12.8, pp. 507–508.
 Una carga trifásica se conecta de dos maneras.
 En estrella, cada impedancia va de una línea a un nodo común, el neutro de la carga, que puede estar unido o no al neutro de la fuente.
 En delta, cada impedancia está entre dos líneas, y no existe un nodo neutro.
-La transformación estrella-delta del capítulo 9, aplicada a tres impedancias iguales, da una relación muy simple: la delta equivale a una estrella con un tercio de la impedancia por rama.
+La transformación estrella-delta del capítulo 9, aplicada a tres impedancias iguales, da una relación simple: la delta equivale a una estrella con un tercio de la impedancia por rama.
 Esa relación es la que permite llevar cualquier sistema balanceado a uno estrella-estrella.
 En la práctica predominan las fuentes en estrella, con el neutro accesible, y las cargas en delta, porque en la delta se agrega o se quita una carga entre dos líneas sin llegar a un neutro.
-Las fuentes en delta son raras: si las tres tensiones no suman exactamente cero, circula una corriente por el lazo de la propia fuente.
+Las fuentes en delta son poco frecuentes: si las tres tensiones no suman exactamente cero, circula una corriente por el lazo de la propia fuente.
 :::
 
 ## Ejemplo 12.1 del libro: ¿qué secuencia es?
@@ -161,10 +161,10 @@ Sección 12.2, ejemplo 12.1, p. 508.
 
 ::: {.notes}
 El ejemplo 12.1 del libro da tres senoides de 200 voltios con fases de 10, menos 230 y menos 110 grados, y pregunta su secuencia.
-No hay circuito: es una cuenta con ángulos.
+No hay circuito: es un cálculo con ángulos.
 El primer paso es llevar los tres ángulos al mismo intervalo: menos 230 grados es lo mismo que 130 grados.
 Ordenados de mayor a menor, 130, 10 y menos 110, cada uno está 120 grados detrás del anterior, así que el conjunto es balanceado.
-Para leer la secuencia conviene preguntarse quién sigue a la fase a: la tensión que adelanta 120 grados a V a n es V b n, y la que la atrasa 120 grados es V c n.
+Para leer la secuencia conviene determinar qué fase sigue a la a: la tensión que adelanta 120 grados a V a n es V b n, y la que la atrasa 120 grados es V c n.
 Entonces, después de a llega al máximo c, y después b: la secuencia es a c b, la negativa.
 Un error frecuente es leer los ángulos sin normalizarlos y concluir otra cosa.
 :::
@@ -173,7 +173,7 @@ Un error frecuente es leer los ángulos sin normalizarlos y concluir otra cosa.
 
 ::: {.notes}
 Es la sección central del capítulo.
-Relacionamos tensiones de fase y de línea, mostramos que el neutro no lleva corriente y construimos el equivalente por fase, el mismo modelo que usa un flujo de potencia.
+Se relacionan tensiones de fase y de línea, se muestra que el neutro no lleva corriente y se construye el equivalente por fase, el mismo modelo que usa un flujo de potencia.
 :::
 
 ## El sistema Y-Y y la impedancia por fase
@@ -198,7 +198,7 @@ Sección 12.3, ecuación (12.9), figuras 12.9 y 12.10, p. 509.
 
 ::: {.notes}
 El sistema estrella-estrella de cuatro conductores tiene en cada fase tres impedancias en serie: la interna del devanado del generador, la de la línea y la de la carga.
-El neutro tiene su propia impedancia, Z sub n, que enseguida vamos a ver que no importa.
+El neutro tiene su propia impedancia, Z sub n, que, como se verá enseguida, no influye.
 Como las tres impedancias de cada fase están en serie, se agrupan en una sola, la impedancia total por fase Z sub Y.
 Cuando el enunciado no da la impedancia del devanado ni la de la línea, se las supone nulas y Z sub Y es la de la carga.
 Con las impedancias agrupadas, el circuito queda como tres fuentes en estrella, tres impedancias en estrella y el conductor de neutro: es el circuito de la figura 12.10 del libro, y el punto de partida de todo lo que sigue.
@@ -227,7 +227,7 @@ Sección 12.3, ecuaciones (12.10) a (12.14), figura 12.11, pp. 509–510.
 Las tensiones de fase van de cada línea al neutro; las de línea, entre dos líneas, y son diferencias de tensiones de fase.
 Restando V p con ángulo cero menos V p con menos 120 grados queda V p por uno más un medio más j raíz de tres sobre dos, que es raíz de tres por V p con 30 grados.
 Las tres tensiones de línea forman otro conjunto balanceado de la misma secuencia.
-En secuencia negativa la cuenta da menos 30 grados: conviene rehacerla y no memorizar el signo.
+En secuencia negativa el cálculo da menos 30 grados: conviene rehacerlo y no memorizar el signo.
 Las tensiones nominales de una red son siempre de línea; como valores de referencia de la red argentina, 380 V en baja tensión, con 220 V de fase, y 13.2 kV en media tensión, con 7.62 kV de fase.
 Errata del libro: (12.11a), p. 510, dice V_bc = V_an + V_nb = …; debe decir V_ab en el primer miembro, porque la expresión que sigue es V_an − V_bn, la tensión entre a y b, y su resultado √3 V_p∠30° es el de V_ab.
 :::
@@ -254,8 +254,8 @@ La gráfica dibuja las tensiones de una red de baja tensión de 220 voltios de f
 Los fasores azules son las tensiones de fase; los naranjas a trazos unen sus puntas y forman un triángulo equilátero: cada lado es una tensión de línea.
 Trasladadas al origen, las tensiones de línea son los fasores naranjas llenos, de 381.1 V, que en la práctica se redondea a 380.
 La de línea entre a y b adelanta 30 grados a la de fase a, como marca el arco.
-El dibujo muestra de dónde sale el factor raíz de tres: es el lado de un triángulo equilátero inscripto en una circunferencia de radio V p.
-También muestra que las tensiones de línea no dependen de dónde esté el neutro: son los lados del triángulo, y eso va a importar cuando el neutro de una carga se corra.
+El dibujo muestra el origen del factor raíz de tres: es el lado de un triángulo equilátero inscripto en una circunferencia de radio V p.
+También muestra que las tensiones de línea no dependen de dónde esté el neutro: son los lados del triángulo, y eso es relevante cuando el neutro de una carga se corre.
 :::
 
 ## El equivalente por fase: por qué funciona
@@ -277,7 +277,7 @@ Sección 12.3, ecuaciones (12.15) a (12.18), figura 12.12, pp. 510–511.
 
 ::: {.notes}
 Cada fase tiene su fuente y su impedancia, y las tres corrientes de línea tienen el mismo módulo y están a 120 grados: suman cero.
-Por la ley de corrientes, la corriente del neutro es menos esa suma, o sea cero, y la tensión entre los dos neutros también, cualquiera sea la impedancia del neutro.
+Por la ley de corrientes, la corriente del neutro es menos esa suma, es decir, cero, y la tensión entre los dos neutros también, cualquiera sea la impedancia del neutro.
 «Se examina una fase, la fase a por ejemplo, y se analiza el circuito monofásico equivalente de la figura 12.12.» — p. 511.
 El conductor de retorno de ese equivalente es ficticio: representa que los dos neutros están al mismo potencial, y por eso el método vale aunque el sistema no tenga neutro.
 Un programa de flujo de potencia resuelve este mismo circuito con muchas barras: cada tensión de barra es una tensión de fase, cada línea una impedancia por fase y cada carga un tercio de la potencia trifásica.
@@ -290,19 +290,19 @@ Lo que supone es lo que supone esta diapositiva: fuentes, cargas y líneas igual
 - Carga desbalanceada con neutro: $\mathbf{I}_n \neq 0$; las fases dejan de ser copias.
 - Neutro cortado: $\mathbf{V}_{Nn} \neq 0$ y sobretensión en las fases menos cargadas.
 - Falla de una fase a tierra: no hay una fase «típica» que resolver.
-- Remedio: componentes simétricas; el equivalente por fase es la red de secuencia positiva.
+- Solución: componentes simétricas; el equivalente por fase es la red de secuencia positiva.
 
 ::: {.ref}
 Secciones 12.3 y 12.8, pp. 511 y 525; el análisis de los límites es de los apuntes.
 :::
 
 ::: {.notes}
-El equivalente por fase descansa en una sola hipótesis: las tres fases son copias desfasadas.
-Si la carga es desbalanceada, cosa habitual en distribución porque las cargas monofásicas nunca se reparten exactamente igual, las corrientes ya no suman cero y el neutro lleva la diferencia.
-Si además el neutro se corta, el neutro de la carga se corre y las fases quedan con tensiones muy distintas de la nominal; lo calculamos en la sección 12.8.
+El equivalente por fase se basa en una sola hipótesis: las tres fases son copias desfasadas.
+Si la carga es desbalanceada, situación habitual en distribución porque las cargas monofásicas nunca se reparten exactamente igual, las corrientes ya no suman cero y el neutro lleva la diferencia.
+Si además el neutro se corta, el neutro de la carga se corre y las fases quedan con tensiones muy distintas de la nominal; se calcula en la sección 12.8.
 Un cortocircuito entre una fase y tierra rompe la simetría en un punto de la red, y tampoco se puede resolver con una sola fase.
 Para esos casos la ingeniería de potencia usa las componentes simétricas: el desbalance se descompone en tres sistemas balanceados, cada uno con su propia red.
-El equivalente por fase de siempre resulta ser una de ellas, la de secuencia positiva; por eso sigue siendo el modelo de los estudios de flujo de potencia en operación normal.
+El equivalente por fase habitual resulta ser una de ellas, la de secuencia positiva; por eso sigue siendo el modelo de los estudios de flujo de potencia en operación normal.
 :::
 
 ## Ejemplo resuelto 1 (ejemplo 12.2 del libro)
@@ -325,10 +325,10 @@ Sección 12.3, ejemplo 12.2, figura 12.13, p. 511.
 ::: {.notes}
 El ejemplo 12.2 del libro es un sistema estrella-estrella de tres conductores con impedancia de línea.
 Cada fase tiene una fuente de 110 voltios eficaces, una línea de 5 menos j 2 ohms y una carga de 10 más j 8 ohms, en secuencia positiva.
-No hay conductor de neutro, y la pregunta natural es si el equivalente por fase sigue valiendo.
-La respuesta es sí: el sistema está balanceado, así que los dos neutros quedan al mismo potencial aunque no haya un conductor que los una.
-Por eso alcanza con dibujar la fase a sola, con su fuente, la línea y la carga en serie, y un retorno ficticio.
-La línea de este ejemplo es exageradamente mala: su resistencia es la mitad de la de la carga.
+No hay conductor de neutro, y la cuestión es si el equivalente por fase sigue valiendo.
+La respuesta es afirmativa: el sistema está balanceado, así que los dos neutros quedan al mismo potencial aunque no haya un conductor que los una.
+Por eso basta dibujar la fase a sola, con su fuente, la línea y la carga en serie, y un retorno ficticio.
+La línea de este ejemplo no es realista: su resistencia es la mitad de la de la carga.
 Eso la hace útil para ver la caída de tensión que una línea produce.
 :::
 
@@ -353,7 +353,7 @@ Sección 12.3, ejemplo 12.2, p. 511.
 La impedancia por fase es la suma de la de la línea y la de la carga: 15 más j 6 ohms, 16.155 ohms con 21.80 grados.
 La corriente de la fase a es 110 voltios dividido por esa impedancia: 6.809 amperes atrasados 21.80 grados.
 Las otras dos se obtienen girando menos 120 y más 120 grados.
-Lo que el ejemplo no pregunta es cuánto llega a la carga: 87.2 voltios de fase de los 110 de la fuente, 151 voltios de línea.
+Lo que el ejemplo no pregunta es la tensión que llega a la carga: 87.2 voltios de fase de los 110 de la fuente, 151 voltios de línea.
 En ngspice las tres corrientes de fuente coinciden, y el nodo común de la carga queda a unos diez a la menos catorce voltios del neutro de la fuente, aunque no haya conductor entre ellos.
 Errata del libro: problema de práctica 12.2, p. 512, dice que la tercera corriente de línea es 3.75∠−111.34° A; debe decir 3.75∠+111.34° A, porque en secuencia positiva I_c = I_a∠120° con I_a = 3.75∠−8.66° A; con −111.34° las tres corrientes no sumarían cero.
 :::
@@ -379,7 +379,7 @@ Aplica la sección 12.3, ecuación (12.18); ejemplo propio.
 Es un ejemplo propio, con datos supuestos del orden de los de un alimentador industrial de media tensión.
 La barra de la subestación se mantiene en 13.2 kilovoltios de línea, y la línea aérea de 8 kilómetros tiene 0.30 más j 0.38 ohms por kilómetro y por fase.
 La planta se modela como una impedancia constante que, a la tensión nominal, tomaría 3 megavoltamperes con factor de potencia 0.9 inductivo.
-El primer paso de todo cálculo con tensiones nominales es pasar a la tensión de fase: 13 200 dividido raíz de tres, 7621 voltios, que tomamos como referencia.
+El primer paso de todo cálculo con tensiones nominales es pasar a la tensión de fase: 13 200 dividido raíz de tres, 7621 voltios, que se toma como referencia.
 Para la carga, cada fase toma un tercio de la potencia con la tensión de fase; el cociente V p al cuadrado sobre S tercios es igual a V L al cuadrado sobre S, 58.08 ohms.
 El ángulo es el arco coseno de 0.9, 25.84 grados.
 :::
@@ -396,7 +396,7 @@ Aplica la sección 12.3, ecuación (12.18), figura 12.12; ejemplo propio, esquem
 
 ::: {.notes}
 El esquema es el equivalente por fase del alimentador, el mismo circuito que resuelve un flujo de potencia con una sola barra y una sola carga.
-A la izquierda, la fuente representa la barra de la subestación con su tensión de fase, 7621 voltios, que tomamos como referencia.
+A la izquierda, la fuente representa la barra de la subestación con su tensión de fase, 7621 voltios, que se toma como referencia.
 La línea de 8 kilómetros queda como un resistor de 2.40 ohms en serie con una reactancia de 3.04 ohms.
 La planta, que tomaría 3 megavoltamperes con factor de potencia 0.9 a la tensión nominal, es un resistor de 52.27 ohms en serie con una reactancia de 25.32 ohms.
 El conductor de abajo es el neutro: en el sistema real puede no existir, pero con las tres fases balanceadas los dos neutros quedan al mismo potencial y el retorno del equivalente no lleva error.
@@ -422,7 +422,7 @@ Aplica la sección 12.3, ecuación (12.18); ejemplo propio.
 :::
 
 ::: {.notes}
-La impedancia total por fase es la de la línea más la de la carga, 54.67 más j 28.36 ohms, o sea 61.59 ohms con 27.41 grados.
+La impedancia total por fase es la de la línea más la de la carga, 54.67 más j 28.36 ohms, es decir 61.59 ohms con 27.41 grados.
 La corriente de línea es la tensión de fase de la barra dividida por esa impedancia: 123.74 amperes atrasados 27.41 grados.
 La tensión de fase en la planta es esa corriente por la impedancia de la carga: 7186.9 voltios, girada 1.57 grados respecto de la barra.
 Multiplicada por raíz de tres da la tensión de línea, 12 448 voltios, un 5.7 por ciento menos que en la barra.
@@ -442,7 +442,7 @@ $$
 
 - Línea: $3|\mathbf{I}_a|^2\mathbf{Z}_\ell = 110.2 + j139.6$ kVA; rendimiento 95.6 %.
 - Caída aproximada: $\Delta V/V \approx (R_\ell P + X_\ell Q)/V_L^2 = 6.00\,\%$.
-- $Q$ pesa en la tensión porque $X_\ell$ es del orden de $R_\ell$ o mayor.
+- $Q$ influye en la tensión porque $X_\ell$ es del orden de $R_\ell$ o mayor.
 
 ::: {.ref}
 Aplica las secciones 12.3 y 12.7, ecuación (12.52); ejemplo propio.
@@ -450,12 +450,12 @@ Aplica las secciones 12.3 y 12.7, ecuación (12.52); ejemplo propio.
 
 ::: {.notes}
 La potencia trifásica es el triple de la de una fase, con la tensión de fase y la corriente conjugada.
-La barra entrega 2511.4 kilowatts y la planta recibe 2401.2: la diferencia, 110.2 kilowatts, es exactamente la pérdida en la resistencia de las tres fases de la línea, y lo mismo pasa con la reactiva.
+La barra entrega 2511.4 kilowatts y la planta recibe 2401.2: la diferencia, 110.2 kilowatts, es exactamente la pérdida en la resistencia de las tres fases de la línea, y lo mismo ocurre con la reactiva.
 El rendimiento de la transmisión es del 95.6 por ciento.
 La fórmula aproximada de la caída de tensión, R por P más X por Q sobre la tensión de línea al cuadrado, da 6.00 por ciento frente al 6.04 exacto.
-Muestra por qué la potencia reactiva pesa tanto en la tensión de una red: en las líneas aéreas la reactancia es del orden de la resistencia o mayor, y en transmisión varias veces mayor.
-Reducir Q con capacitores junto a la carga levanta la tensión; es el ejemplo de la sección 12.7.
-Recordemos que son datos supuestos.
+Muestra por qué la potencia reactiva influye tanto en la tensión de una red: en las líneas aéreas la reactancia es del orden de la resistencia o mayor, y en transmisión varias veces mayor.
+Reducir Q con capacitores junto a la carga eleva la tensión; es el ejemplo de la sección 12.7.
+Los datos son supuestos.
 :::
 
 # 12.4 Conexión estrella-delta balanceada
@@ -495,10 +495,10 @@ Sección 12.4, ecuaciones (12.20) a (12.28), figuras 12.14 a 12.16, pp. 512–51
 ::: {.notes}
 Sin impedancia de línea, cada rama de la delta tiene aplicada una tensión de línea completa, y la ley de Ohm da las corrientes de fase de la carga.
 La ley de corrientes en cada vértice da las corrientes de línea como diferencia de dos corrientes de fase.
-La cuenta es la misma que la de las tensiones de la estrella, con el signo del ángulo cambiado: la corriente de línea es raíz de tres veces la de fase y, en secuencia positiva, atrasa 30 grados.
+El cálculo es el mismo que el de las tensiones de la estrella, con el signo del ángulo cambiado: la corriente de línea es raíz de tres veces la de fase y, en secuencia positiva, atrasa 30 grados.
 El camino más corto, sin embargo, es reemplazar la delta por su estrella equivalente, con un tercio de la impedancia, y resolver el equivalente por fase.
-Así salen las corrientes de línea; las de fase de la delta se recuperan dividiendo por raíz de tres y adelantando 30 grados.
-Si hay impedancia de línea, éste es el único camino sencillo, porque la tensión sobre la delta ya no es la de la fuente.
+Así se obtienen las corrientes de línea; las de fase de la delta se recuperan dividiendo por raíz de tres y adelantando 30 grados.
+Si hay impedancia de línea, éste es el único camino directo, porque la tensión sobre la delta ya no es la de la fuente.
 :::
 
 ## Ejemplo resuelto 3 (ejemplo 12.3 del libro): el circuito
@@ -555,7 +555,7 @@ Por la delta, el primer paso es la tensión de línea: raíz de tres veces la de
 Dividida por la impedancia de la rama da la corriente de fase, 19.36 amperes a 13.43 grados; las otras dos se obtienen girando 120 grados en cada sentido.
 La corriente de línea es raíz de tres veces la de fase, atrasada 30 grados: 33.54 amperes a menos 16.57 grados.
 Las de las líneas b y c están a menos 136.57 y a 103.43 grados.
-Conviene observar que cada paso es una multiplicación por raíz de tres con un giro de 30 grados; el signo del giro es lo que más se equivoca.
+Conviene observar que cada paso es una multiplicación por raíz de tres con un giro de 30 grados; el signo del giro es el error más frecuente.
 :::
 
 ## Ejemplo resuelto 3: por fase, y verificación
@@ -580,10 +580,10 @@ Sección 12.4, ejemplo 12.3, p. 513; verificación propia.
 
 ::: {.notes}
 Por fase, la delta se reemplaza por una estrella de un tercio de la impedancia: 2.981 ohms con 26.57 grados.
-Dividiendo la tensión de fase de la fuente por esa impedancia sale directamente la corriente de línea, la misma que antes, sin calcular ninguna tensión de línea.
-La verificación por potencia compara dos cuentas independientes.
+Dividiendo la tensión de fase de la fuente por esa impedancia se obtiene directamente la corriente de línea, la misma que antes, sin calcular ninguna tensión de línea.
+La verificación por potencia compara dos cálculos independientes.
 La potencia de las tres ramas de la delta, tres veces el cuadrado de la corriente de fase por la impedancia de rama, da 9000 watts y 4500 vars.
-La que entrega la fuente según el equivalente por fase, tres veces la tensión de fase por la corriente de línea conjugada, da lo mismo.
+La que entrega la fuente según el equivalente por fase, tres veces la tensión de fase por la corriente de línea conjugada, da el mismo resultado.
 En ngspice las impedancias se realizan a una frecuencia angular de un radián por segundo, donde j 4 ohms son 4 henrys, y las corrientes coinciden con las calculadas.
 :::
 
@@ -623,7 +623,7 @@ Sección 12.5, ecuaciones (12.29) a (12.33), figura 12.17, pp. 514–515.
 
 ::: {.notes}
 En la delta cada bobina de la fuente está entre dos líneas, así que su tensión de fase es una tensión de línea.
-Sin impedancia de línea, cada rama de la carga recibe la tensión de la bobina conectada entre los mismos dos conductores, y su corriente sale por la ley de Ohm.
+Sin impedancia de línea, cada rama de la carga recibe la tensión de la bobina conectada entre los mismos dos conductores, y su corriente se obtiene por la ley de Ohm.
 La carga es la misma delta de la sección anterior: la corriente de línea es raíz de tres veces la de fase y atrasa 30 grados.
 En el ejemplo 12.4 del libro una delta capacitiva de 20 menos j 15 ohms con 330 voltios toma 13.2 amperes por rama y 22.86 por línea.
 Errata del libro: (12.29), p. 515, dice V_ca = ∠+120°; debe decir V_ca = V_p∠+120°, porque las tres tensiones de una fuente balanceada tienen el mismo módulo V_p; falta el módulo, el ángulo es correcto.
@@ -652,7 +652,7 @@ En ngspice, la delta de fuentes necesita 1 microohm en serie y tres resistencias
 
 ::: {.notes}
 Una fuente en delta alimenta una carga en estrella.
-Aprendemos a reemplazar la fuente en delta por una estrella equivalente, el paso que faltaba para llevar cualquier sistema balanceado al equivalente por fase.
+Se reemplaza la fuente en delta por una estrella equivalente, el paso que faltaba para llevar cualquier sistema balanceado al equivalente por fase.
 :::
 
 ## Δ-Y: la fuente en delta como estrella
@@ -733,7 +733,7 @@ Errata del libro: ejemplo 12.5, p. 519, dice I_a = 121.2∠−30°/47.12∠32° 
 # 12.7 Potencia en un sistema balanceado
 
 ::: {.notes}
-Calculamos la potencia instantánea total, que resulta constante, escribimos la potencia compleja con magnitudes de línea y comparamos el conductor que necesitan un sistema monofásico y uno trifásico.
+Se calcula la potencia instantánea total, que resulta constante, se escribe la potencia compleja con magnitudes de línea y se compara el conductor que necesitan un sistema monofásico y uno trifásico.
 :::
 
 ## La potencia instantánea total es constante
@@ -869,7 +869,7 @@ El ejemplo 12.7 del libro no tiene circuito: un motor trifásico, que se puede t
 La potencia aparente se calcula con las magnitudes de línea, que son las que se miden: raíz de tres por 220 por 18.2, 6935.1 voltamperes.
 El factor de potencia es el cociente entre la activa y la aparente, 0.8075.
 El dato no dice si es inductivo o capacitivo; en un motor de inducción es atrasado.
-La misma cuenta vale si el motor está conectado en delta: raíz de tres por V L por I L es la potencia aparente de cualquier carga balanceada.
+El mismo cálculo vale si el motor está conectado en delta: raíz de tres por V L por I L es la potencia aparente de cualquier carga balanceada.
 :::
 
 ## Ejemplo 12.8 del libro: dos cargas y un banco en delta
@@ -894,9 +894,9 @@ Sección 12.7, ejemplo 12.8, figura 12.22, pp. 523–525.
 ::: {.notes}
 Las dos cargas, ambas atrasadas, suman 90 kilowatts y 85 kilovars; la corriente de línea es de apenas 297.8 miliamperes, porque son cargas muy pequeñas para 240 kilovoltios.
 El ángulo de la corriente se mide respecto de la tensión de fase V a n.
-El banco, en delta, tiene cada capacitor a la tensión de línea; con 13.80 kilovars por capacitor sale 635.7 picofaradios.
+El banco, en delta, tiene cada capacitor a la tensión de línea; con 13.80 kilovars por capacitor resultan 635.7 picofaradios.
 Errata del libro: ejemplo 12.8, p. 524, dice que cada corriente de línea se atrasa 53.13° (y 36.87°) de la tensión de línea; debe decir de la tensión de fase Vₐₙ, porque θ es el ángulo de la impedancia y respecto de V_ab el atraso es θ + 30°.
-Errata del libro: ejemplo 12.8, p. 525, dice C = 13 800/[(2π60)(240 000)]; debe decir (240 000)² en el denominador, porque Q = ωCV² y los 635.5 pF del libro salen con el cuadrado.
+Errata del libro: ejemplo 12.8, p. 525, dice C = 13 800/[(2π60)(240 000)]; debe decir (240 000)² en el denominador, porque Q = ωCV² y los 635.5 pF del libro se obtienen con el cuadrado.
 Errata del libro: Figura 12.22a, p. 524, dice «Carga balanceada 1» en la caja de la derecha; debe decir «Carga balanceada 2», porque el ejemplo 12.8 tiene dos cargas distintas, la de 30 kW con fp 0.6 y la de 45 kvar con fp 0.8.
 :::
 
@@ -924,7 +924,7 @@ Se quiere llevar el factor de potencia a 0.95 con un banco trifásico conectado 
 La potencia reactiva a compensar se calcula como en el capítulo 11, con potencias trifásicas.
 Con factor de potencia 0.75 el ángulo es 41.41 grados y la reactiva es 132.29 kilovars; con 0.95, 18.19 grados y 49.30 kilovars.
 El banco debe entregar la diferencia, 82.98 kilovars, un tercio en cada rama.
-La clave de las dos conexiones posibles es que la potencia de un capacitor depende del cuadrado de la tensión que tiene aplicada, y esa tensión no es la misma en delta que en estrella.
+La diferencia entre las dos conexiones posibles es que la potencia de un capacitor depende del cuadrado de la tensión que tiene aplicada, y esa tensión no es la misma en delta que en estrella.
 :::
 
 ## Ejemplo resuelto 4: el circuito por fase
@@ -938,7 +938,7 @@ Aplica las secciones 12.3 y 12.7; ejemplo propio, esquema propio.
 :::
 
 ::: {.notes}
-El equivalente por fase del ejemplo tiene la tensión de fase de la barra, 219.4 voltios, que tomamos como referencia.
+El equivalente por fase del ejemplo tiene la tensión de fase de la barra, 219.4 voltios, que se toma como referencia.
 La planta de 150 kilowatts con factor de potencia 0.75 queda como una impedancia en estrella: 0.5415 ohms en serie con una reactancia de 0.4776 ohms, que toma 303.87 amperes.
 El banco, visto por fase, es un capacitor entre la línea y el neutro, el de la conexión en estrella, de 1829 microfaradios.
 Si el banco está en delta, el equivalente por fase es el mismo capacitor, porque la delta se reemplaza por su estrella equivalente.
@@ -985,7 +985,7 @@ Aplica las secciones 12.2 y 12.7, ecuación (12.8); ejemplo propio.
 En delta cada capacitor está entre dos líneas, a 380 voltios; para 27.66 kilovars a 50 hertz necesita 609.8 microfaradios, una reactancia de 5.22 ohms y 72.79 amperes.
 En estrella cada capacitor está entre una línea y el neutro del banco, a 219.4 voltios, y necesita 1829 microfaradios, el triple: es la relación Z estrella igual a Z delta sobre tres, ahora para capacitores.
 Las dos versiones toman de la línea la misma corriente, 126.08 amperes adelantados 90 grados respecto de la tensión de fase.
-Ése es el compromiso entre las dos: la delta necesita un tercio de la capacitancia, pero cada unidad soporta la tensión de línea; la estrella la reduce a la de fase, lo que pesa más cuanto más alta es la tensión de la red.
+Ése es el compromiso entre las dos: la delta necesita un tercio de la capacitancia, pero cada unidad soporta la tensión de línea; la estrella la reduce a la de fase, lo que importa más cuanto más alta es la tensión de la red.
 Son datos supuestos de un ejemplo propio.
 :::
 
@@ -1001,7 +1001,7 @@ B = \omega C_Y = 0.5747\,\text{S},
 Q = BV_L^2 = 82.98\,\text{kvar}
 $$
 
-- $Q \propto V^2$: el banco aporta menos justo cuando la tensión baja.
+- $Q \propto V^2$: el banco aporta menos cuando la tensión baja.
 
 ::: {.ref}
 Aplica la sección 12.7; ejemplo propio.
@@ -1011,9 +1011,9 @@ Aplica la sección 12.7; ejemplo propio.
 Sin el banco, la planta toma 200 kilovoltamperes y 303.87 amperes por línea; con el banco, 157.89 kilovoltamperes y 239.90 amperes.
 Las pérdidas del alimentador, proporcionales al cuadrado de la corriente, bajan un 38 por ciento sin que cambie la potencia útil.
 En el equivalente por fase, la planta toma 303.87 amperes con menos 41.41 grados y el banco suma j 126.08; el total tiene el factor de potencia buscado.
-ngspice da lo mismo con el banco en delta o en estrella.
+ngspice da el mismo resultado con el banco en delta o en estrella.
 En un flujo de potencia el banco no es una corriente sino una susceptancia en derivación en la barra, 0.5747 siemens por fase.
-Su potencia es proporcional al cuadrado de la tensión, una propiedad que importa al operar una red: aporta menos justo cuando más falta hace.
+Su potencia es proporcional al cuadrado de la tensión, una propiedad que importa al operar una red: aporta menos cuando más se lo necesita.
 Son datos supuestos.
 :::
 
@@ -1021,7 +1021,7 @@ Son datos supuestos.
 
 ::: {.notes}
 Sin simetría no hay equivalente por fase.
-Resolvemos cargas desbalanceadas con y sin neutro, vemos qué pasa cuando el neutro se corta y presentamos las componentes simétricas como puente al análisis de fallas.
+Se resuelven cargas desbalanceadas con y sin neutro, se analiza el efecto del corte del neutro y se presentan las componentes simétricas como introducción al análisis de fallas.
 :::
 
 ## Carga desbalanceada: el neutro y su corrimiento
@@ -1097,9 +1097,9 @@ Sección 12.8, ejemplo 12.10, figura 12.25, p. 527.
 El ejemplo 12.10 del libro es una estrella de tres conductores con una rama inductiva de j 5 ohms, una resistiva de 10 ohms y una capacitiva de menos j 10 ohms, alimentada con 120 voltios eficaces en secuencia positiva.
 Pide las corrientes de línea, la potencia compleja de la carga y la de las fuentes.
 El libro plantea dos ecuaciones de malla, con las corrientes I 1 e I 2 de la figura.
-Aquí lo resolvemos por nodos: la única incógnita es la tensión del neutro de la carga respecto del de la fuente.
+Aquí se resuelve por nodos: la única incógnita es la tensión del neutro de la carga respecto del de la fuente.
 Las admitancias son menos j 0.2, 0.1 y j 0.1 siemens, y suman 0.1 menos j 0.1.
-El resultado tiene que coincidir con el de mallas, y es una buena verificación hacer las dos cuentas.
+El resultado debe coincidir con el de mallas, y hacer los dos cálculos sirve de verificación.
 :::
 
 ## Ejemplo resuelto 5: corrimiento y potencias
@@ -1121,7 +1121,7 @@ El neutro de la carga se corre 308 voltios, más que la tensión de la fuente.
 Con esa tensión, cada corriente de línea es la diferencia entre la tensión de fase de la fuente y la del neutro, por la admitancia de la rama; son las corrientes que el libro obtiene por mallas.
 La carga absorbe 6480 watts en la resistencia, y la reactiva de la bobina y la del capacitor casi se cancelan.
 Las tres ramas quedan con 284, 255 y 428 voltios, en lugar de 120: la bobina y el capacitor forman con la resistencia un circuito casi resonante.
-Y la fuente de la fase b recibe potencia activa mientras las otras dos la entregan.
+Además, la fuente de la fase b recibe potencia activa mientras las otras dos la entregan.
 ngspice confirma las tres corrientes y el corrimiento.
 Errata del libro: ejemplo 12.10, p. 528, dice S_c = −V_bn I_c*; debe decir S_c = −V_cn I_c*, porque es la potencia de la fuente de la fase c; el valor que usa, 120∠120°, es el de V_cn, y el resultado es correcto.
 :::
@@ -1144,12 +1144,12 @@ Aplica la sección 12.8, ecuaciones (12.59) y (12.60); ejemplo propio.
 
 ::: {.notes}
 Es un ejemplo propio, con datos supuestos: un tablero de baja tensión de cuatro conductores alimenta tres grupos de cargas monofásicas, conectadas entre fase y neutro.
-Las impedancias salen de la tensión de fase al cuadrado dividida por la potencia de cada grupo.
+Las impedancias se obtienen de la tensión de fase al cuadrado dividida por la potencia de cada grupo.
 Con el neutro conectado y sin impedancias de conductores, cada carga tiene su tensión de fase de 220 voltios, y la ley de Ohm da las corrientes: 20, 10 y 15 amperes.
 La suma no es cero: 17.91 amperes vuelven al tablero por el neutro, del mismo orden que las corrientes de fase.
 Por eso el neutro de baja tensión no puede tratarse como un conductor auxiliar de menor sección.
 La potencia total es la suma de las tres: 9240 watts y 1980 vars.
-Hasta aquí, nada grave: cada carga funciona con su tensión nominal.
+Hasta aquí no hay inconveniente: cada carga funciona con su tensión nominal.
 :::
 
 ## Ejemplo resuelto 6: el circuito y el corte del neutro
@@ -1202,7 +1202,7 @@ Son datos supuestos de un ejemplo propio, pero la situación es real: la sobrete
 - Potencias: 2068, 4210 y 3005 W; la fase $b$ disipa casi el doble.
 - Las tensiones de línea siguen en 380 V: el corrimiento se cancela.
 - Práctica habitual: el neutro sin fusibles ni interruptores que lo abran solo.
-- El equivalente por fase no ve nada de esto.
+- El equivalente por fase no representa este efecto.
 
 ::: {.ref}
 Aplica la sección 12.8; ejemplo propio.
@@ -1210,12 +1210,12 @@ Aplica la sección 12.8; ejemplo propio.
 
 ::: {.notes}
 Con el neutro cortado, las corrientes cambian a 13.71, 13.83 y 16 amperes, y ahora suman cero porque no tienen otro camino.
-Los artefactos de la fase b, previstos para 2200 watts, disipan 4210: casi el doble, y se queman.
+Los artefactos de la fase b, previstos para 2200 watts, disipan 4210: casi el doble, y se dañan.
 Los de la fase a funcionan con dos tercios de la tensión.
-Las tensiones entre líneas no cambian: el corrimiento del neutro es el mismo para las tres fases y se cancela en las diferencias; sólo sufren las cargas conectadas entre fase y neutro, que en una red de distribución son casi todas las domiciliarias.
+Las tensiones entre líneas no cambian: el corrimiento del neutro es el mismo para las tres fases y se cancela en las diferencias; sólo resultan afectadas las cargas conectadas entre fase y neutro, que en una red de distribución son casi todas las domiciliarias.
 Por eso es práctica habitual que el neutro no lleve fusibles propios.
 En ngspice, con el nodo neutro de la carga unido a tierra por un gigaohm, el corrimiento coincide.
-El mensaje para el curso: un flujo de potencia balanceado no puede mostrar este fenómeno.
+La conclusión para el curso: un flujo de potencia balanceado no puede mostrar este fenómeno.
 Son datos supuestos.
 :::
 
@@ -1243,11 +1243,11 @@ Nota al margen de la p. 525; el desarrollo es de los apuntes.
 :::
 
 ::: {.notes}
-El libro sólo menciona las componentes simétricas, en una nota al margen, como la técnica especial para sistemas desbalanceados; su idea cabe en una diapositiva.
+El libro sólo menciona las componentes simétricas, en una nota al margen, como la técnica especial para sistemas desbalanceados; su fundamento se resume en una diapositiva.
 El operador a gira un fasor 120 grados sin cambiar su módulo; a al cubo es uno, y uno más a más a al cuadrado es cero, la misma suma nula de las tensiones balanceadas.
 El teorema de Fortescue dice que tres fasores cualesquiera son, de una sola manera, la suma de tres conjuntos simétricos.
 El de secuencia cero tiene tres fasores iguales; el positivo es un conjunto abc y el negativo uno acb.
-La matriz de la diapositiva calcula las componentes a partir de las corrientes de fase; su inversa las reconstruye, y sale de que uno más a más a al cuadrado es cero.
+La matriz de la diapositiva calcula las componentes a partir de las corrientes de fase; su inversa las reconstruye, y se obtiene de que uno más a más a al cuadrado es cero.
 Lo mismo vale para las tensiones.
 :::
 
@@ -1292,10 +1292,10 @@ Aplica la nota al margen de la p. 525; ejemplo propio, gráfica propia.
 :::
 
 ::: {.notes}
-Descomponemos las corrientes del ejemplo anterior, con el neutro conectado.
+Se descomponen las corrientes del ejemplo anterior, con el neutro conectado.
 La componente de secuencia cero es 5.971 amperes con 20.36 grados, y tres veces ese valor es exactamente la corriente de neutro calculada antes.
 La componente positiva es 14 menos j 3 amperes, 14.318 amperes con menos 12.09 grados, y la negativa es pequeña: 1.006 amperes.
-En la gráfica, cada corriente de fase se arma punta con cola: primero la secuencia cero, igual en las tres; después la positiva, girada según la fase; al final la negativa, apenas visible.
+En la gráfica, cada corriente de fase se forma punta con cola: primero la secuencia cero, igual en las tres; después la positiva, girada según la fase; al final la negativa, apenas visible.
 El desbalance de corriente, negativa sobre positiva, es del 7 por ciento.
 Los valores de las componentes se calcularon en Python con la matriz de Fortescue, y su reconstrucción devuelve las tres corrientes originales.
 Es un ejemplo propio, sobre los datos supuestos del ejemplo 6.
@@ -1330,7 +1330,7 @@ Son datos supuestos.
 
 ::: {.notes}
 Un circuito trifásico se simula como cualquier circuito de ca de una sola frecuencia.
-Lo hacemos en ngspice con el ejemplo 12.11 del libro, y vemos dos trampas de las netlists trifásicas.
+Se hace en ngspice con el ejemplo 12.11 del libro, y se señalan dos dificultades de las netlists trifásicas.
 :::
 
 ## Ejemplo resuelto 8 (ejemplo 12.11 del libro): el circuito
@@ -1356,7 +1356,7 @@ Las fuentes son de 100 voltios a 0, menos 120 y 120 grados, con el negativo en e
 Cada línea tiene un resistor de 1 ohm, y cada rama de la delta, 100 ohms en serie con 0.2 henrys, que a 60 hertz son 75.40 ohms de reactancia.
 La delta está dibujada en escalera: la rama de A a C va por la derecha, sin cruzar la línea b.
 Se piden la corriente de la línea a, la tensión entre A y B y la corriente de la rama que va de A a C.
-Como el sistema está balanceado, también se puede resolver a mano por fase, y lo usamos para verificar la simulación.
+Como el sistema está balanceado, también se puede resolver a mano por fase, y ese cálculo se usa para verificar la simulación.
 :::
 
 ## Ejemplo resuelto 8 (ejemplo 12.11 del libro): ngspice
@@ -1429,7 +1429,7 @@ Errata del libro: ejemplo 12.12, p. 532, dice I_ab = 5.595∠−177.2° A; debe 
 
 ::: {.notes}
 La aplicación central es la medición de la potencia trifásica con dos o tres wattímetros.
-Cerramos con la instalación domiciliaria y el papel del neutro y de la tierra de protección.
+La sección cierra con la instalación domiciliaria y el papel del neutro y de la tierra de protección.
 :::
 
 ## Medición: tres y dos wattímetros
@@ -1456,7 +1456,7 @@ Sección 12.10.1, ecuaciones (12.61) y (12.62), figuras 12.33 y 12.34, p. 535.
 Con tres wattímetros, cada uno lleva la corriente de una línea y su bobina de tensión va de esa línea a un punto común.
 La suma de las lecturas es la potencia total con cualquier carga, y el punto común puede elegirse libremente siempre que las tres corrientes de línea sumen cero.
 El término que depende del punto común es su tensión por la suma conjugada de las corrientes, nula en un sistema de tres conductores.
-Si el punto común se pone sobre una de las líneas, el wattímetro de esa línea lee cero y sobra: dos wattímetros alcanzan.
+Si el punto común se pone sobre una de las líneas, el wattímetro de esa línea lee cero y no es necesario: dos wattímetros bastan.
 Cada lectura por separado no es la potencia de ninguna fase; sólo la suma tiene significado.
 En un sistema de cuatro conductores, la suma de corrientes es la del neutro, y hacen falta tres wattímetros con el común en el neutro.
 :::
@@ -1518,7 +1518,7 @@ El ejemplo 12.13 del libro mide con tres wattímetros la carga desbalanceada del
 Cada wattímetro lleva la corriente de una línea y su bobina de tensión va de esa línea al neutro, así que lee la parte real de la tensión de fase por la corriente conjugada.
 W1 lee 666.7 watts, W2 100 por 8.944 por el coseno de 26.57 grados, 800 watts, y W3 100 por 10 por el coseno de 53.13 grados, 600 watts.
 La suma, 2066.7 watts, es la potencia de los tres resistores, que se comprueba con la corriente al cuadrado por la resistencia de cada fase.
-Con neutro, éste es el método correcto; dos wattímetros fallarían.
+Con neutro, éste es el método correcto; dos wattímetros darían un resultado incorrecto.
 :::
 
 ## Ejemplo 12.14 del libro: de las lecturas a la carga
@@ -1593,7 +1593,7 @@ Aplica la sección 12.10.1, ecuaciones (12.63) a (12.71); ejemplo propio.
 :::
 
 ::: {.notes}
-Medimos con dos wattímetros la planta del ejemplo 4, de datos supuestos.
+Se mide con dos wattímetros la planta del ejemplo 4, de datos supuestos.
 Sin el banco, la tensión de línea por la corriente de línea es 115.47 kilovoltamperes y el ángulo 41.41 grados: W1 lee 36.81 y W2 113.19 kilowatts.
 La suma es 150 kilowatts; la diferencia por raíz de tres, 132.29 kilovars, y el factor de potencia, 0.75.
 Con el banco, las lecturas se acercan: la suma no cambia, porque el banco no consume activa, y la reactiva baja a 49.30.
@@ -1615,11 +1615,11 @@ Aplica la sección 12.10.1, figura 12.34; ejemplo propio, esquema propio.
 Cada wattímetro es un círculo con la letra W en serie con su línea: por él pasa la corriente de la línea a o de la c.
 Su bobina de tensión sale del instrumento y va a la línea b, la común; las marcas más o menos indican los terminales que deben quedar del mismo lado.
 El neutro está dibujado a trazos porque sólo existe en la carga de cuatro hilos; la planta del ejemplo 4 se mide con la misma disposición, sin neutro.
-Con el neutro, parte de la corriente vuelve por un camino que los wattímetros no ven, y la suma de las dos lecturas deja de ser la potencia: es lo que muestra la diapositiva siguiente.
+Con el neutro, parte de la corriente vuelve por un camino que los wattímetros no miden, y la suma de las dos lecturas deja de ser la potencia: es lo que muestra la diapositiva siguiente.
 Son datos supuestos.
 :::
 
-## Ejemplo resuelto 9: con neutro, dos no alcanzan
+## Ejemplo resuelto 9: con neutro, dos no bastan
 
 $$
 \begin{aligned}
@@ -1638,11 +1638,11 @@ Aplica la sección 12.10.1; ejemplo propio.
 :::
 
 ::: {.notes}
-Ahora medimos con la misma disposición la carga desbalanceada de cuatro hilos del ejemplo 6, con datos supuestos.
-Con el neutro conectado, W1 lee 6600 y W2 5674.7 watts; la suma pasa en más de 3000 watts la potencia de la carga.
+Ahora se mide con la misma disposición la carga desbalanceada de cuatro hilos del ejemplo 6, con datos supuestos.
+Con el neutro conectado, W1 lee 6600 y W2 5674.7 watts; la suma excede en más de 3000 watts la potencia de la carga.
 El error es exactamente el término que la demostración del método anulaba: la tensión de la línea común respecto del neutro por la suma conjugada de las corrientes de línea, que ahora no es cero porque una parte vuelve por el neutro.
 Tres wattímetros con el punto común en el neutro leen la potencia de cada fase, que sí suma 9240 watts.
-Con el neutro cortado la carga vuelve a ser de tres conductores, y los dos wattímetros miden bien la nueva potencia, 9282.9 watts.
+Con el neutro cortado la carga vuelve a ser de tres conductores, y los dos wattímetros miden correctamente la nueva potencia, 9282.9 watts.
 Las lecturas se calcularon con las tensiones y corrientes que confirmó ngspice.
 :::
 
@@ -1678,7 +1678,7 @@ Errata del libro: sección 12.10.2, p. 541, dice «Como el conductor neutro, el 
 # 12.11 Resumen
 
 ::: {.notes}
-Juntamos en una tabla las relaciones que se usan todos los días con redes trifásicas, y cerramos con los problemas recomendados de cada sección del libro.
+Se reúnen en una tabla las relaciones de uso habitual con redes trifásicas, y se cierra con los problemas recomendados de cada sección del libro.
 :::
 
 ## Resumen
@@ -1704,7 +1704,7 @@ Sección 12.11, p. 543.
 Un sistema balanceado es tres copias de un circuito monofásico desfasadas 120 grados: se resuelve una fase y las demás se obtienen girando; el neutro no lleva corriente.
 Las tensiones nominales son de línea; la de fase es raíz de tres veces menor y está girada 30 grados, y el ángulo theta de la potencia es siempre el de fase.
 La potencia total no pulsa, y el trifásico usa el 75 por ciento del conductor de un monofásico.
-Con desbalance no hay atajo; sin neutro, las fases menos cargadas reciben sobretensión.
+Con desbalance no hay simplificación por fase; sin neutro, las fases menos cargadas reciben sobretensión.
 Las componentes simétricas convierten un desbalance en tres sistemas balanceados; el flujo de potencia usa la red positiva.
 Errata del libro: resumen, p. 543, punto 10, dice «120/240° V»; debe decir 120/240 V, porque son dos tensiones y no un ángulo.
 :::

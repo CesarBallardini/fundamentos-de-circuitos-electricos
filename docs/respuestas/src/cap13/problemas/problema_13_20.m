@@ -25,7 +25,7 @@ function [v, i] = red(elementos)
   % Análisis nodal modificado (el de SPICE) de una red de fasores. Cada elemento es una celda cuyo
   % nombre empieza con su tipo:
   %   {'Zx', p, q, z}: impedancia
-  %   {'Ix', p, q, valor}: fuente de corriente que empuja de p hacia q por dentro
+  %   {'Ix', p, q, valor}: fuente de corriente cuya corriente va de p hacia q por dentro
   %   {'Vx', p, q, valor}: fuente de tensión, V(p) - V(q) = valor
   %   {'Lx', punto, otro, jwL}: bobina; su tensión es jwL I más la mutua de cada K
   %   {'Kx', 'La', 'Lb', jwM}: inductancia mutua entre dos bobinas

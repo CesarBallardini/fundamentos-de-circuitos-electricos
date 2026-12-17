@@ -862,7 +862,7 @@ Mallas horarias: (5 + j5)I1 − (2 + j1)I2 = 30∠20°; −(2 + j1)I1 + (5 − j
 
 **10.30** — Vo = 56.25∠33.93° V; vo(t) = $56.25\cos(100t + 33.93^\circ)$ V
 
-j30, j40, −j200 y j20 Ω; tres mallas con V = [120∠90°, 0, −80]; vo = −j200(I2 − I3). *Nota: El enunciado no nombra la incógnita; la figura marca vo sobre el capacitor, y eso se calcula.*
+j30, j40, −j200 y j20 Ω; tres mallas con V = [120∠90°, 0, −80]; vo = −j200(I2 − I3). *Nota: El enunciado no nombra la incógnita; la figura marca vo sobre el capacitor: se calcula esa tensión.*
 
 ??? example "Código del problema 10.30"
 
@@ -2548,7 +2548,7 @@ Simulación .ac a ω = 1 rad/s (reactancias como L y C de ese valor).
 
 **10.88** — vo(t) = $34.96\cos(4t + 12.62^\circ)$ V; io(t) = $0.8912\cos(4t - 88.69^\circ)$ A
 
-Simulación .ac de un punto (ω = 4 rad/s) con una fuente E para 0.5vo y una F para 4io. *Nota: La fuente 4io saca corriente del nodo B hacia tierra (flecha hacia abajo).*
+Simulación .ac de un punto (ω = 4 rad/s) con una fuente E para 0.5vo y una F para 4io. *Nota: La fuente 4io extrae corriente del nodo B hacia tierra (flecha hacia abajo).*
 
 ??? example "Código del problema 10.88"
 
@@ -2604,7 +2604,7 @@ Las entradas − copian Ven; nodo n1: Ven/R1 = (V2 − Ven)/R2; nodo n3: (V2 −
 
 **10.90** — VL/Vi = $\dfrac{1}{3+j(\omega RC-1/\omega RC)}$; f0 = $\dfrac{1}{2\pi RC}$; VL/Vi en f0 = 0.3333; Av = 3
 
-El brazo RC da 1/(3 + j(ωRC − 1/ωRC)), real (desfase cero) cuando ωRC = 1; allí vale 1/3 y hace falta una ganancia 3 para compensarlo. *Nota: El enunciado imprime f = ½π RC; la frecuencia correcta es f = 1/(2πRC). Vo = VL − VR2 también queda en fase con Vi en esa frecuencia, porque el brazo R1–R2 es resistivo.*
+El brazo RC da 1/(3 + j(ωRC − 1/ωRC)), real (desfase cero) cuando ωRC = 1; allí vale 1/3 y se requiere una ganancia 3 para compensarlo. *Nota: El enunciado imprime f = ½π RC; la frecuencia correcta es f = 1/(2πRC). Vo = VL − VR2 también queda en fase con Vi en esa frecuencia, porque el brazo R1–R2 es resistivo.*
 
 ??? example "Código del problema 10.90"
 
@@ -2716,7 +2716,7 @@ La parte imaginaria de la red de realimentación se anula cuando jωL + 1/jωC1 
 
 **10.94** — C1 = 20 nF; C2 = 20 nF; L = 1.013 mH; Ri = 100 kΩ; Rf = 120 kΩ; f0 = 50 kHz
 
-Se eligen C1 = C2 = 20 nF (CT = 10 nF) y L = 1/((2π·50 kHz)²CT); Ri = 100 kΩ ≫ XC2 = 159 Ω y Rf/Ri = 1.2 > C2/C1 = 1 para que arranque. *Nota: Es un diseño posible entre muchos; cualquier L, C1, C2 con LCT = 1/(2π·50 kHz)² sirve. Ri debe ser mucho mayor que XC2: con Ri = 10 kΩ la carga ya corre la frecuencia cerca de un 1 %.*
+Se eligen C1 = C2 = 20 nF (CT = 10 nF) y L = 1/((2π·50 kHz)²CT); Ri = 100 kΩ ≫ XC2 = 159 Ω y Rf/Ri = 1.2 > C2/C1 = 1 para que arranque. *Nota: Es un diseño posible entre muchos; cualquier L, C1, C2 con LCT = 1/(2π·50 kHz)² sirve. Ri debe ser mucho mayor que XC2: con Ri = 10 kΩ la carga ya desplaza la frecuencia cerca de un 1 %.*
 
 ??? example "Código del problema 10.94"
 

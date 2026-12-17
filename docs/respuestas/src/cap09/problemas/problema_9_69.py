@@ -16,8 +16,8 @@ def serie(*admitancias):
 
 def resolver():
     """Las magnitudes pedidas, con la unidad en la clave, como en la página de respuestas."""
-    Yb = 1j + serie(-2j, 4)  # lo que cuelga de b
-    Ya = 5j + serie(1, -3j, Yb)  # lo que cuelga de a
+    Yb = 1j + serie(-2j, 4)  # la admitancia conectada a b
+    Ya = 5j + serie(1, -3j, Yb)  # la admitancia conectada a a
     return {'Yeq [S]': serie(2, Ya)}
 
 

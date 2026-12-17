@@ -12,7 +12,7 @@ import sys
 def resolver():
     """Las magnitudes pedidas, con la unidad en la clave, como en la página de respuestas."""
     v0, a = 0.05, 200.0  # V, 1/s
-    d1, d2 = v0 / a / 5, v0 / a / 20  # A, lo que pierde cada corriente
+    d1, d2 = v0 / a / 5, v0 / a / 20  # A, disminución de cada corriente
     i_inf = (4 - d1) + (-2 - d2)  # A, corriente final hacia la caja
     caja = v0 * i_inf / a + v0 * (2 - i_inf) / (2 * a)  # J
     return {

@@ -1,8 +1,8 @@
 """Problema 19.54 (Alexander y Sadiku, 3.ª ed., sección 19.6): parámetros de transmisión desde los y.
 
 Se despeja V1 de la segunda ecuación y, V1 = −(y22/y21)·V2 + (1/y21)·I2, y se reemplaza en la primera, I1 =
-−(Δy/y21)·V2 + (y11/y21)·I2. Comparando con V1 = A·V2 − B·I2 e I1 = C·V2 − D·I2 salen los cuatro. Las respuestas son
-las fórmulas.
+−(Δy/y21)·V2 + (y11/y21)·I2. Comparando con V1 = A·V2 − B·I2 e I1 = C·V2 − D·I2 resultan los cuatro. Las respuestas
+son las fórmulas.
 """
 
 import sys

@@ -560,7 +560,7 @@ Pendiente inicial de +20: cero en el origen; −20 en 1 (polo) y −40 en 10 (po
 
 **14.24** — H(s) = $\frac{100(1 + s/500)}{(1 + s/50)(1 + s/2122)}$
 
-Esquinas leídas del diagrama y pendientes según los rótulos (−20 dB/década). *Nota: La figura no es coherente: bajar de 40 a 0 dB entre 50 y 500 (una década) pide −40 dB/década, no 20. Con los rótulos (es la forma de un preamplificador de fonocaptor) el tramo medio queda en 20 dB; si se respetan los niveles, H = 100(1 + s/500)²/((1 + s/50)²(1 + s/2122)). La esquina impresa «2,122» se lee 2122.*
+Esquinas leídas del diagrama y pendientes según los rótulos (−20 dB/década). *Nota: La figura no es coherente: bajar de 40 a 0 dB entre 50 y 500 (una década) exige −40 dB/década, no 20. Con los rótulos (es la forma de un preamplificador de fonocaptor) el tramo medio queda en 20 dB; si se respetan los niveles, H = 100(1 + s/500)²/((1 + s/50)²(1 + s/2122)). La esquina impresa «2,122» se lee 2122.*
 
 ??? example "Código del problema 14.24"
 
@@ -966,7 +966,7 @@ Parte imaginaria de la admitancia de entrada igual a cero. *Nota: Existe sólo s
 
 **14.39** — ω0 = 4841 rad/s; f0 = 770.5 Hz; Z(ω0) = 800 Ω
 
-Parte imaginaria de la admitancia igual a cero (factor de potencia unitario). *Nota: El máximo de |Z| (y de la tensión) cae un poco más arriba; ver el problema 14.91.*
+Parte imaginaria de la admitancia igual a cero (factor de potencia unitario). *Nota: El máximo de |Z| (y de la tensión) está a una frecuencia algo mayor; véase el problema 14.91.*
 
 ??? example "Código del problema 14.39"
 
@@ -1684,7 +1684,7 @@ Divisor CR en la entrada no inversora por la ganancia del no inversor. *Nota: Co
 
 **14.66** — a) H(s) = $\frac{R_4}{R_3 + R_4}\cdot\frac{s + (1/R_1C)(R_1/R_2 - R_3/R_4)}{s + 1/R_2C}$; b) pasaaltas si = $R_1R_4 = R_2R_3$; c) pasabajas si = $R_4 = 0$ (o $R_3 \to \infty$)
 
-Nodo inversor con V(−) = V(+); se pide H(0) = 0 para el pasaaltas y H(∞) = 0 para el pasabajas. *Nota: En c) la entrada no inversora queda a tierra y H = −(R2/R1)/(1 + sR2C), un pasabajas inversor.*
+Nodo inversor con V(−) = V(+); se impone H(0) = 0 para el pasaaltas y H(∞) = 0 para el pasabajas. *Nota: En c) la entrada no inversora queda a tierra y H = −(R2/R1)/(1 + sR2C), un pasabajas inversor.*
 
 ??? example "Código del problema 14.66"
 
@@ -2072,7 +2072,7 @@ Se iguala Z(s) de la red con la dada; b) Kf = 1000 (R y G no cambian).
 
 **14.82** — Km = 5000; Ri' = 5000 Ω; Rf' = $1\times 10^{4}$ Ω; Cf' = $1\times 10^{-6}$ F
 
-Kf = 200/1; Km de C' = C/(KmKf). *Nota: El circuito dibujado tiene su esquina en 1/(RfCf) = 0.5 rad/s, no en 1 rad/s; con Kf = 200 pasa a 100 rad/s. Para llegar de verdad a 200 rad/s haría falta Kf = 400 y Km = 2500 (Ri' = 2.5 kΩ, Rf' = 5 kΩ).*
+Kf = 200/1; Km de C' = C/(KmKf). *Nota: El circuito dibujado tiene su esquina en 1/(RfCf) = 0.5 rad/s, no en 1 rad/s; con Kf = 200 pasa a 100 rad/s. Para alcanzar 200 rad/s se requieren Kf = 400 y Km = 2500 (Ri' = 2.5 kΩ, Rf' = 5 kΩ).*
 
 ??? example "Código del problema 14.82"
 
@@ -2320,7 +2320,7 @@ Pasaaltas: H = (R2/(R1 + R2))·s/(s + ωc), ωc = R1R2/((R1 + R2)L) = 25 krad/s.
 
 **14.91** — V/Io(s) = $\frac{1\times 10^{6} s + 1.25\times 10^{9}}{s^{2} + 1250s + 2.5\times 10^{7}}$ Ω; ω de fase nula = 4841 rad/s; ω del máximo de |V| = 4995 rad/s; f del máximo = 795 Hz; |V/Io| máximo = 824.6 Ω
 
-Z de entrada del tanque; barrido de ca en ngspice. *Nota: Con Q ≈ 4 las dos «resonancias» difieren: fase nula en 4841 rad/s y máximo de |V| más arriba.*
+Z de entrada del tanque; barrido de ca en ngspice. *Nota: Con Q ≈ 4 las dos «resonancias» difieren: fase nula en 4841 rad/s y máximo de |V| a mayor frecuencia.*
 
 ??? example "Código del problema 14.91"
 

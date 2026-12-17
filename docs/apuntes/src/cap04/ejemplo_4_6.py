@@ -3,7 +3,7 @@
 Figura 4.17: a la izquierda, un resistor de 4 Ω y una fuente de 3 A que apunta hacia abajo, en paralelo; un
 resistor de 2 Ω los une con el nodo de vo, del que baja un resistor de 8 Ω; un resistor de 3 Ω llega a la fuente de
 12 V (+ arriba). Transformaciones: 3 A ∥ 4 Ω pasa a 12 V (+ abajo) en serie con 4 Ω, que con el 2 Ω es −12 V en serie
-con 6 Ω, o sea −2 A ∥ 6 Ω; la fuente de 12 V con 3 Ω pasa a 4 A ∥ 3 Ω. Queda 2 A sobre 6 ∥ 3 ∥ 8 Ω.
+con 6 Ω, es decir −2 A ∥ 6 Ω; la fuente de 12 V con 3 Ω pasa a 4 A ∥ 3 Ω. Queda 2 A sobre 6 ∥ 3 ∥ 8 Ω.
 
 Respuesta del libro: i = 0.4 A por el resistor de 8 Ω, vo = 3.2 V.
 """

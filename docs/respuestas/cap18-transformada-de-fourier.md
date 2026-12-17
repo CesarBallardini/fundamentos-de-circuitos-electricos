@@ -962,7 +962,7 @@ Nodo: (V − Vs)/2 + jωV + V/(j0.5ω) = 2, con Vs = 1/(2 + jω) y la fuente de 
 
 **18.42** — a) io(t) = $\operatorname{sgn}(t) - 2e^{-2t}u(t)$ A; b) io(t) = $4(1 - e^{-2t})u(t) - 4(1 - e^{-2(t - 1)})u(t - 1)$ A
 
-Divisor de corriente Io = 2I/(2 + jω). a) I = 2/jω: Io = 2/jω − 2/(2 + jω); b) I = 4(1 − e^(−jω))U(ω), y 2U/(2 + jω) ⇔ (1 − e^(−2t))u(t). *Nota: a) Como sgn(t) existe desde t = −∞, el inductor ya lleva −1 A en t = 0.*
+Divisor de corriente Io = 2I/(2 + jω). a) I = 2/jω: Io = 2/jω − 2/(2 + jω); b) I = 4(1 − e^(−jω))U(ω), y 2U/(2 + jω) ⇔ (1 − e^(−2t))u(t). *Nota: a) Como sgn(t) existe desde t = −∞, el inductor ya conduce −1 A en t = 0.*
 
 ??? example "Código del problema 18.42"
 

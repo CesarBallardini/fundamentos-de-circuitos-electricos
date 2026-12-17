@@ -1,6 +1,6 @@
 function ejemplo_13_14()
   % Ejemplo 13.14 (Alexander y Sadiku, 3.ª ed., sección 13.8, p. 589): un ideal con los bornes inferiores unidos.
-  % Análisis nodal modificado con el transformador ideal (lo mismo que el subcircuito de ngspice).
+  % Análisis nodal modificado con el transformador ideal (equivalente al subcircuito de ngspice).
   % Respuesta del libro: V1 = 91.1/37.81° V y V2 = 22.78/-142.19° V.
   elementos = {{'Vs', 's', '0', 120 * exp(1j * 30 * pi / 180)}
                {'Z80', 's', 'x', 80}

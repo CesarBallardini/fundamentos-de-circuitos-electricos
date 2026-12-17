@@ -4,9 +4,9 @@ a) Por la propiedad de selección, ∫ δ(t − t0)e^(−jωt) dt = e^(−jωt0)
 b) La inversa de δ(ω − ω0) es e^(jω0t)/2π, así que F[e^(jω0t)] = 2πδ(ω − ω0) y, con ω0 = 0, F[1] = 2πδ(ω).
 c) cos ω0t = (e^(jω0t) + e^(−jω0t))/2 da dos impulsos de peso π, en ±ω0.
 
-Las respuestas son expresiones con impulsos y el programa las escribe como texto. Para ver de dónde sale el
+Las respuestas son expresiones con impulsos y el programa las escribe como texto. Para mostrar el origen del
 impulso de b) se calcula, con quad, el área de la transformada de e^(jω0t)e^(−ε|t|), que es el pico
-2ε/(ε² + (ω − ω0)²): vale 2π para todo ε, y al achicar ε el pico se angosta hasta ser 2πδ(ω − ω0)
+2ε/(ε² + (ω − ω0)²): vale 2π para todo ε, y al reducir ε el pico se estrecha hasta ser 2πδ(ω − ω0)
 (ω0 = 3 rad/s y ε = 0.1, datos supuestos de la comprobación).
 
 Respuesta del libro: a) e^(−jωt0) y 1; b) 2πδ(ω − ω0) y 2πδ(ω); c) πδ(ω − ω0) + πδ(ω + ω0).

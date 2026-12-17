@@ -1,7 +1,7 @@
 """Problema 7.33 (Alexander y Sadiku, 3.ª ed., sección 7.4): corriente de un inductor con un impulso de tensión.
 
 Un inductor de 10 mH, sin corriente inicial, recibe v = 20δ(t − 2) mV. i = (1/L)∫v dt, y la integral de un
-impulso es un escalón: la corriente salta en t = 2 s a 20 mV·s/10 mH y se queda ahí.
+impulso es un escalón: la corriente salta en t = 2 s a 20 mV·s/10 mH y permanece en ese valor.
 """
 
 import sys

@@ -1,6 +1,6 @@
 Problema 16.19 - fuente 2i controlada por la corriente del inductor
 * B1 es 4 exp(-2t) V; VL (0 V) mide i, la corriente del inductor hacia abajo (i(0) = 1 A).
-* H1 vale v(b) - v(a) = 2 i; el capacitor arranca con 2 V.
+* H1 vale v(b) - v(a) = 2 i; el capacitor comienza con 2 V.
 B1 1 0 V=4*exp(-2*time)
 R1 1 a 2
 VL a x 0

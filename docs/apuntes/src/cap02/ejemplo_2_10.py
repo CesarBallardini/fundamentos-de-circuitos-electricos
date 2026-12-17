@@ -18,7 +18,7 @@ RAMAS = [('a', 'c', 10.0), ('c', 'd', 1.0), ('d', 'e', 1.0), ('e', 'b', 5.0), ('
 
 
 def resolver():
-    """Arma la matriz de conductancias, inyecta 1 A en a y devuelve R_ab, con la unidad en la clave."""
+    """Forma la matriz de conductancias, inyecta 1 A en a y devuelve R_ab, con la unidad en la clave."""
     nodos = sorted({n for a, b, _ in RAMAS for n in (a, b)} - {'b'})
     k = {n: j for j, n in enumerate(nodos)}
     G = np.zeros((len(nodos), len(nodos)))

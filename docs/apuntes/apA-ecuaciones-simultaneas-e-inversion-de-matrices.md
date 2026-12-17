@@ -1,12 +1,12 @@
 # Apéndice A: Ecuaciones simultáneas e inversión de matrices
 
-El análisis nodal y el de lazo del [capítulo 3](cap03-metodos-de-analisis.md) terminan siempre en lo mismo: un sistema de ecuaciones lineales con tantas incógnitas como nodos o lazos.
+El análisis nodal y el de lazo del [capítulo 3](cap03-metodos-de-analisis.md) conducen siempre a un sistema de ecuaciones lineales con tantas incógnitas como nodos o lazos.
 Este apéndice del libro reúne las dos herramientas que usa para resolverlo a mano, la **regla de Cramer** (cocientes de determinantes) y la **inversión de matrices** (adjunta dividida por el determinante), con cuatro ejemplos de 2 × 2 y 3 × 3.
 Son nueve páginas, foliadas A y A-1 a A-8 (pp. 902–910 en la numeración continua del libro).
 
-Para el análisis de redes de potencia, esta álgebra es la que está debajo de cada cálculo.
+Para el análisis de redes de potencia, esta álgebra es la base de cada cálculo.
 Las ecuaciones nodales de una red son $\mathbf{Y}_{\text{bus}}\mathbf{V} = \mathbf{I}$ (capítulo 10), y una red real tiene miles de barras.
-Ahí ni Cramer ni la inversa sirven: lo que se usa es la **eliminación gaussiana** organizada como **factorización LU** de una matriz dispersa, que el libro sólo nombra.
+En ese caso ni Cramer ni la inversa son aplicables: se usa la **eliminación gaussiana** organizada como **factorización LU** de una matriz dispersa, que el libro sólo nombra.
 Estos apuntes explican los dos métodos del libro, muestran por qué no escalan, y agregan dos complementos que el curso de optimización de topología necesita: la factorización LU con su costo, y la **actualización de rango uno** (fórmula de Sherman–Morrison) que permite evaluar la apertura de una línea sin factorizar de nuevo.
 
 ## Objetivos
@@ -17,7 +17,7 @@ Al terminar el apéndice se puede:
 - calcular determinantes de 2 × 2 y 3 × 3 por desarrollo en cofactores o por productos diagonales, y aplicar la regla de Cramer;
 - calcular la inversa de una matriz de 2 × 2 o 3 × 3 con la adjunta y usarla para resolver el sistema;
 - resolver el mismo sistema por eliminación gaussiana y leer el resultado como una factorización $\mathbf{A} = \mathbf{L}\mathbf{U}$ (complemento, fuera del libro);
-- estimar cuántas operaciones cuesta cada método según el número de incógnitas, y explicar por qué una red de miles de barras se resuelve con LU dispersa y no con la inversa (complemento);
+- estimar cuántas operaciones requiere cada método según el número de incógnitas, y explicar por qué una red de miles de barras se resuelve con LU dispersa y no con la inversa (complemento);
 - calcular el efecto de abrir una línea con una actualización de rango uno, a partir de la factorización de la red completa (complemento).
 
 ## El problema: un sistema lineal en forma matricial
@@ -43,7 +43,7 @@ $$
 
 con $\mathbf{A}$ la matriz cuadrada $n \times n$ de los coeficientes $a_{ij}$ (el primer índice es el renglón, también llamado fila; el segundo, la columna), $\mathbf{X}$ la matriz columna de las incógnitas y $\mathbf{B}$ la de los términos independientes (ecuaciones (A.2) y (A.4) del libro).
 
-En un circuito, cada renglón es una ecuación de nodo o de lazo, $\mathbf{A}$ es la matriz de conductancias $\mathbf{G}$ o de resistencias $\mathbf{R}$ armada por inspección, $\mathbf{X}$ son las tensiones de nodo o las corrientes de lazo, y $\mathbf{B}$ son las fuentes.
+En un circuito, cada renglón es una ecuación de nodo o de lazo, $\mathbf{A}$ es la matriz de conductancias $\mathbf{G}$ o de resistencias $\mathbf{R}$ formada por inspección, $\mathbf{X}$ son las tensiones de nodo o las corrientes de lazo, y $\mathbf{B}$ son las fuentes.
 
 El libro enumera cinco caminos para resolverlo: sustitución, eliminación gaussiana, regla de Cramer, inversión de matrices y análisis numérico; desarrolla sólo el tercero y el cuarto.
 
@@ -88,7 +88,7 @@ $$
 
 donde el **menor** $M_{ij}$ es el determinante de $(n-1) \times (n-1)$ que queda al tachar el renglón $i$ y la columna $j$.
 Los signos se alternan en damero, $(-1)^{i+j}$; el menor con su signo es el **cofactor** $c_{ij} = (-1)^{i+j}M_{ij}$, que reaparece en la sección A.2.
-Conviene desarrollar por el renglón o la columna con más ceros: cada cero ahorra un determinante entero.
+Conviene desarrollar por el renglón o la columna con más ceros: cada cero evita el cálculo de un determinante.
 
 !!! warning "Errata del libro"
     (A.7), p. A-1, dice que el último término es $(-1)^{1+n}a_{\text{ln}}M_{\text{ln}}$, con la letra «l»; debe decir $(-1)^{1+n}a_{1n}M_{1n}$, porque el desarrollo recorre el primer renglón.
@@ -121,7 +121,7 @@ $$
 El libro los obtiene con una regla gráfica (más conocida como regla de Sarrus): se copian los dos primeros renglones debajo de la matriz y se multiplican las tres diagonales que bajan hacia la derecha (con signo $+$) y las tres que bajan hacia la izquierda (con signo $-$).
 Sólo vale para 3 × 3; para 4 × 4 hay 24 productos, no 8.
 
-- **Ejemplo A.1 del libro** (pp. A-2–A-3): aplica (A.9) al caso más chico, el sistema de 2 × 2 $4x_1 - 3x_2 = 17$, $-3x_1 + 5x_2 = -21$.
+- **Ejemplo A.1 del libro** (pp. A-2–A-3): aplica (A.9) al caso más pequeño, el sistema de 2 × 2 $4x_1 - 3x_2 = 17$, $-3x_1 + 5x_2 = -21$.
   Los tres determinantes son $\Delta = 4 \cdot 5 - (-3)(-3) = 11$, $\Delta_1 = 17 \cdot 5 - (-3)(-21) = 22$ y $\Delta_2 = 4(-21) - 17(-3) = -33$, es decir $x_1 = 2$ y $x_2 = -3$.
   Se comprueba en las dos ecuaciones: $4(2) - 3(-3) = 17$ y $-3(2) + 5(-3) = -21$.
 
@@ -146,8 +146,8 @@ El libro justifica el apéndice con una frase que vale también para estos apunt
 El desarrollo por cofactores de un determinante de $n \times n$ tiene $n!$ productos de $n$ factores.
 Con 3 incógnitas son 6 productos; con 10, unos 3.6 millones; con 20, más de $2 \times 10^{18}$.
 Cramer necesita además $n + 1$ determinantes.
-Por eso la regla es buena para 2 o 3 incógnitas a mano, y para despejar una fórmula cerrada (una función de transferencia, una impedancia de entrada), pero ningún programa la usa para resolver un sistema numérico.
-Aun calculando cada determinante de la forma eficiente (por eliminación, sección siguiente), Cramer hace $n + 1$ veces el trabajo de resolver el sistema una vez.
+Por eso la regla es adecuada para 2 o 3 incógnitas a mano, y para despejar una fórmula cerrada (una función de transferencia, una impedancia de entrada), pero ningún programa la usa para resolver un sistema numérico.
+Aun calculando cada determinante de la forma eficiente (por eliminación, sección siguiente), Cramer requiere $n + 1$ veces el trabajo de resolver el sistema una vez.
 
 ### Ejemplo A.2 del libro: tres ecuaciones con un solo término independiente
 
@@ -162,7 +162,7 @@ $$
 
 *Planteo.*
 El libro calcula los cuatro determinantes con la regla de las diagonales.
-Aquí se aprovecha que $\mathbf{B}$ tiene un solo elemento no nulo: al desarrollar $\Delta_k$ por su columna $k$ (la que contiene a $\mathbf{B}$) sobrevive un único término, $\Delta_k = 50\,c_{1k}$, con $c_{1k}$ el cofactor del renglón 1 y la columna $k$ de $\mathbf{A}$.
+Aquí se aprovecha que $\mathbf{B}$ tiene un solo elemento no nulo: al desarrollar $\Delta_k$ por su columna $k$ (la que contiene a $\mathbf{B}$) queda un único término, $\Delta_k = 50\,c_{1k}$, con $c_{1k}$ el cofactor del renglón 1 y la columna $k$ de $\mathbf{A}$.
 
 *Solución.*
 El determinante, por los seis productos de (A.11):
@@ -217,14 +217,14 @@ En una red es la situación de inyectar corriente en una sola barra: las tension
 !!! warning "Errata del libro"
     ejemplo A.2, p. A-4, dice $x_3 = \Delta_2/\Delta$; debe decir $x_3 = \Delta_3/\Delta$, porque la tercera incógnita usa la matriz con $\mathbf{B}$ en la tercera columna.
 
-El valor numérico que da el libro, $3500/125 = 28$, es el correcto: sólo el subíndice está mal.
+El valor numérico que da el libro, $3500/125 = 28$, es el correcto: sólo el subíndice es incorrecto.
 
 !!! warning "Errata del libro"
     problema de práctica A.2, p. A-4, dice que la respuesta es $x_1 = x_3 = 3$, $x_2 = 2$; debe decir $x_1 = -7/11$, $x_2 = -2/3$, $x_3 = -37/33$, porque la respuesta impresa no cumple la tercera ecuación: $-2(3) + 3(2) - 6(3) = -18 \neq 6$.
 
 Con los datos impresos, $\Delta = -99$, $\Delta_1 = 63$, $\Delta_2 = 66$ y $\Delta_3 = 111$.
 La respuesta del libro sí resulta si la tercera ecuación es $-2x_1 - 3x_2 + 6x_3 = 6$ ($\Delta = 39$).
-Es la única ecuación que se obtiene cambiando sólo signos de la impresa, y además hace simétrica la matriz, como las de nodo y de lazo armadas por inspección.
+Es la única ecuación que se obtiene cambiando sólo signos de la impresa, y además hace simétrica la matriz, como las de nodo y de lazo formadas por inspección.
 No es la única corrección posible: cambiar sólo el coeficiente de $x_3$ por $2$, o sólo el término independiente por $-18$, también da $(3, 2, 3)$.
 Por eso esa lectura es probable, pero el libro no permite confirmarla.
 
@@ -255,20 +255,20 @@ $$
 $$
 
 donde $\mathbf{C} = \operatorname{cof}(\mathbf{A})$ es la matriz de los cofactores $c_{ij} = (-1)^{i+j}M_{ij}$ (A.17) y la **adjunta** es su transpuesta, $\operatorname{adj}\mathbf{A} = \mathbf{C}^{T}$ (A.19).
-Ojo con la transpuesta: el cofactor del renglón $i$ y la columna $j$ va al lugar $(j, i)$ de la inversa.
-El determinante sale de los mismos cofactores, desarrollando por cualquier renglón $i$:
+Se debe tener en cuenta la transpuesta: el cofactor del renglón $i$ y la columna $j$ va al lugar $(j, i)$ de la inversa.
+El determinante se obtiene de los mismos cofactores, desarrollando por cualquier renglón $i$:
 
 $$
 \lvert\mathbf{A}\rvert = \sum_{j=1}^{n} a_{ij}c_{ij}
 \tag{A.20}
 $$
 
-Por qué funciona: el producto de un renglón de $\mathbf{A}$ por los cofactores de ese mismo renglón es el determinante, y por los cofactores de otro renglón es cero (es el determinante de una matriz con dos renglones iguales); así, $\mathbf{A}\,\mathbf{C}^{T} = \lvert\mathbf{A}\rvert\,\mathbf{I}$.
+La justificación es la siguiente: el producto de un renglón de $\mathbf{A}$ por los cofactores de ese mismo renglón es el determinante, y por los cofactores de otro renglón es cero (es el determinante de una matriz con dos renglones iguales); así, $\mathbf{A}\,\mathbf{C}^{T} = \lvert\mathbf{A}\rvert\,\mathbf{I}$.
 
 !!! warning "Errata del libro"
     (A.18), p. A-5, dice $c_{11} = (-1)^2 = \lvert\cdots\rvert$; debe decir $c_{11} = (-1)^2\lvert\cdots\rvert$, sin el segundo signo igual, porque el cofactor es el producto del signo por el menor; con el signo igual, $c_{11}$ y el menor valdrían 1.
 
-Para 2 × 2 la fórmula se reduce a una regla fácil de recordar: se intercambian los elementos de la diagonal, se cambia el signo de los otros dos y se divide por el determinante:
+Para 2 × 2 la fórmula se reduce a una regla breve: se intercambian los elementos de la diagonal, se cambia el signo de los otros dos y se divide por el determinante:
 
 $$
 \begin{bmatrix} a & b \\ c & d \end{bmatrix}^{-1} = \frac{1}{ad - bc}\begin{bmatrix} d & -b \\ -c & a \end{bmatrix}
@@ -344,7 +344,7 @@ $$
 $$
 
 De abajo hacia arriba: $x_3 = -8/(-4) = 2$, $x_2 = (14 - 2)/3 = 4$, $x_1 = 5 - 4 - 2 = -1$, lo mismo que con la inversa.
-El producto de los elementos de la diagonal final, $1 \cdot 3 \cdot (-4) = -12$, es el determinante: la eliminación lo da gratis.
+El producto de los elementos de la diagonal final, $1 \cdot 3 \cdot (-4) = -12$, es el determinante: la eliminación lo da sin cálculo adicional.
 
 ??? example "Código del ejemplo A.4"
 
@@ -384,7 +384,7 @@ $$
 \begin{bmatrix} 1 & 1 & 1 \\ 0 & 3 & 1 \\ 0 & 0 & -4 \end{bmatrix}
 $$
 
-Con la factorización hecha, resolver $\mathbf{L}\mathbf{U}\mathbf{X} = \mathbf{B}$ son dos pasos baratos: **sustitución hacia adelante** en $\mathbf{L}\mathbf{W} = \mathbf{B}$ (de arriba hacia abajo) y **sustitución hacia atrás** en $\mathbf{U}\mathbf{X} = \mathbf{W}$ (de abajo hacia arriba).
+Con la factorización hecha, resolver $\mathbf{L}\mathbf{U}\mathbf{X} = \mathbf{B}$ son dos pasos de bajo costo de cálculo: **sustitución hacia adelante** en $\mathbf{L}\mathbf{W} = \mathbf{B}$ (de arriba hacia abajo) y **sustitución hacia atrás** en $\mathbf{U}\mathbf{X} = \mathbf{W}$ (de abajo hacia arriba).
 
 ```mermaid
 flowchart LR
@@ -396,9 +396,9 @@ flowchart LR
     R --> X["Solución X<br/>(tensiones)"]
 ```
 
-Dos detalles que los programas resuelven solos.
-Si un pivote es cero o muy chico, se intercambian renglones (**pivoteo**); una $\mathbf{Y}_{\text{bus}}$ con diagonal dominante normalmente no lo necesita.
-Y si la matriz es simétrica, como la $\mathbf{Y}_{\text{bus}}$ sin transformadores desfasadores, $\mathbf{U} = \mathbf{D}\mathbf{L}^{T}$, con $\mathbf{D}$ la matriz diagonal de los pivotes, y basta guardar la mitad.
+Los programas resuelven dos detalles en forma automática.
+Si un pivote es cero o muy pequeño, se intercambian renglones (**pivoteo**); una $\mathbf{Y}_{\text{bus}}$ con diagonal dominante normalmente no lo necesita.
+Además, si la matriz es simétrica, como la $\mathbf{Y}_{\text{bus}}$ sin transformadores desfasadores, $\mathbf{U} = \mathbf{D}\mathbf{L}^{T}$, con $\mathbf{D}$ la matriz diagonal de los pivotes, y basta guardar la mitad.
 
 ### Cuánto cuesta cada método
 
@@ -412,18 +412,18 @@ Contando multiplicaciones, con $n$ incógnitas y sólo el término de mayor orde
 | Factorización LU | $n^3/3$ | 9 | $3.3 \times 10^{8}$ |
 | Sustituciones, con la LU ya hecha | $n^2$ | 9 | $10^{6}$ |
 
-Con 3 incógnitas todos los métodos son instantáneos, y por eso el libro puede elegir el más fácil de explicar.
-Con 1000, la diferencia entre Cramer y LU es la diferencia entre lo imposible y una fracción de segundo.
+Con 3 incógnitas todos los métodos son instantáneos, y por eso el libro puede elegir el de explicación más directa.
+Con 1000, la diferencia entre Cramer y LU es la diferencia entre un cálculo irrealizable y una fracción de segundo.
 Calcular la inversa cuesta tres veces más que factorizar y además acumula más error de redondeo; por eso la recomendación habitual es no invertir nunca para resolver un sistema (en NumPy, `solve` y no `inv(A) @ b`).
 
 ### Matrices dispersas: por qué una red de miles de barras se puede resolver
 
 La tabla anterior supone una matriz **densa**, con todos sus elementos distintos de cero.
-La $\mathbf{Y}_{\text{bus}}$ de una red real es **dispersa** (o rala): cada barra se conecta con pocas vecinas, así que cada renglón tiene un puñado de elementos no nulos sin importar cuántas barras tenga la red.
+La $\mathbf{Y}_{\text{bus}}$ de una red real es **dispersa** (o rala): cada barra se conecta con pocas vecinas, así que cada renglón tiene pocos elementos no nulos, cualquiera sea el número de barras de la red.
 Una factorización que sólo guarda y opera los no nulos cuesta mucho menos que $n^3/3$.
 
-El precio es el **relleno**: al restar un renglón de otro aparecen no nulos donde $\mathbf{Y}_{\text{bus}}$ tenía ceros, y cuántos aparecen depende del orden en que se eliminan las barras.
-Elegir ese orden es la mitad del método: los programas de redes usan desde fines de los años sesenta ordenamientos que eliminan primero las barras con menos conexiones, propuestos por W. F. Tinney y J. W. Walker en un artículo de 1967 de los *Proceedings of the IEEE* (como referencia histórica).
+La contrapartida es el **relleno**: al restar un renglón de otro aparecen no nulos donde $\mathbf{Y}_{\text{bus}}$ tenía ceros, y cuántos aparecen depende del orden en que se eliminan las barras.
+Elegir ese orden es una parte esencial del método: los programas de redes usan desde fines de los años sesenta ordenamientos que eliminan primero las barras con menos conexiones, propuestos por W. F. Tinney y J. W. Walker en un artículo de 1967 de los *Proceedings of the IEEE* (como referencia histórica).
 
 La tabla muestra el efecto en una red sintética en forma de grilla cuadrada (datos supuestos: barras en una cuadrícula, cada una unida a sus vecinas por líneas de conductancia elegida al azar entre 1 y 5 S con una semilla fija, y una pequeña rama a tierra en cada barra), factorizada con `scipy.sparse.linalg.splu`.
 Los conteos no dependen de la semilla: con esta matriz de diagonal dominante la factorización no intercambia renglones, y los no nulos dependen sólo de qué barras están conectadas.
@@ -437,27 +437,27 @@ Los conteos no dependen de la semilla: con esta matriz de diagonal dominante la 
 
 ![Gráfica propia, en escala logarítmica: números que hay que guardar en función del número de barras, de 100 a 40 000, para la red en grilla cuadrada con datos supuestos. De arriba hacia abajo: la matriz de impedancias de barra llena, n al cuadrado, que llega a 1.6 × 10⁹; los factores L más U con las barras numeradas renglón por renglón, que llegan a 1.6 × 10⁷; los factores L más U con el orden COLAMD, que llegan a 3.4 × 10⁶; y la matriz de admitancias de barra, que llega a 199 200.](img/apA/grafica-almacenamiento.png)
 
-Tres lecturas.
+De la tabla se deducen tres observaciones.
 Primero, $\mathbf{Y}$ tiene unos 5 no nulos por renglón para cualquier tamaño: con 40 000 barras, el 0.012 % de la matriz.
 Segundo, numerar las barras renglón por renglón de la cuadrícula ya limita el relleno a una banda, pero un buen orden (aquí COLAMD, el que `splu` usa por omisión) lo reduce otras 4.6 veces en la red más grande.
-Tercero, la inversa no tiene esa suerte: en una red conexa, una corriente inyectada en cualquier barra cambia la tensión de todas, así que $\mathbf{Z}_{\text{bus}}$ es **llena**.
+Tercero, la inversa no es dispersa: en una red conexa, una corriente inyectada en cualquier barra cambia la tensión de todas, así que $\mathbf{Z}_{\text{bus}}$ es **llena**.
 Para 40 000 barras serían $1.6 \times 10^{9}$ números complejos, unos 25.6 GB a 16 bytes cada uno, frente a unos 55 MB de los factores $\mathbf{L}$ y $\mathbf{U}$; y la LU densa necesitaría unas $2 \times 10^{13}$ multiplicaciones, frente a unas $2.5 \times 10^{8}$ de la dispersa.
 
-El costo de la LU dispersa crece mucho más despacio que $n^3$: en esta grilla, al pasar de 10 000 a 40 000 barras las multiplicaciones de la factorización (contadas sobre los $\mathbf{L}$ y $\mathbf{U}$ que devuelve `splu`) se multiplican por 10, no por 64.
+El costo de la LU dispersa crece mucho más lentamente que $n^3$: en esta grilla, al pasar de 10 000 a 40 000 barras las multiplicaciones de la factorización (contadas sobre los $\mathbf{L}$ y $\mathbf{U}$ que devuelve `splu`) se multiplican por 10, no por 64.
 Como valor de referencia, para grillas y, en general, para redes planas, el orden de disección anidada lleva el costo de la factorización a crecer como $n^{1.5}$ (A. George, 1973, para grillas; R. J. Lipton, D. J. Rose y R. E. Tarjan, 1979, para grafos planos); con ese crecimiento, cuadruplicar las barras multiplicaría el costo por 8.
 Una vez factorizada la matriz, cada resolución con un $\mathbf{B}$ nuevo cuesta del orden de los no nulos de $\mathbf{L} + \mathbf{U}$: en la red de 40 000 barras, unas 70 veces menos que factorizar.
 
 ### Ejemplo: la red de tres barras por Cramer, por inversión y por LU
 
 Ejemplo original.
-Se resuelve la red de tres barras de 132 kV de los apuntes del [capítulo 10](cap10-analisis-senoidal-en-estado-estable.md) (datos supuestos allí: tres líneas, un generador en la barra 1, una red externa en la barra 3, una carga y un banco de capacitores en la barra 2) por los tres métodos, para comprobar que dan lo mismo y ver qué hace cada uno.
+Se resuelve la red de tres barras de 132 kV de los apuntes del [capítulo 10](cap10-analisis-senoidal-en-estado-estable.md) (datos supuestos allí: tres líneas, un generador en la barra 1, una red externa en la barra 3, una carga y un banco de capacitores en la barra 2) por los tres métodos, para comprobar que dan el mismo resultado y mostrar qué produce cada uno.
 
 ![Esquema propio: circuito por fase de la red de tres barras (datos supuestos). Los nodos 1, 2 y 3 están en una fila; la línea 1-2 (9.6 Ω y j32 Ω en serie) une 1 con 2, la línea 2-3 (6 Ω y j20 Ω) une 2 con 3 y la línea 1-3 (14.4 Ω y j48 Ω) pasa por arriba de 1 a 3. Del nodo 1 baja a la tierra el generador: la reactancia j25 Ω y la fuente E_G = 112∠6° kV con el + arriba; del nodo 3, la red externa: j8 Ω y la fuente E_R = 108∠0° kV con el + arriba. Del nodo 2 bajan en paralelo la carga, 200 Ω y j60 Ω en serie, y el banco de capacitores de j1 mS. La tierra común es el nodo 0.](img/cap10/esquema-red-tres-barras.png)
 
-Las ramas del generador y de la red externa, pasadas a su forma de Norton como en el capítulo 10, dan las inyecciones $\mathbf{I}_1 = \mathbf{E}_G/j25$ e $\mathbf{I}_3 = \mathbf{E}_R/j8$, y sus admitancias, $1/j25$ y $1/j8$, se suman a la diagonal de $\mathbf{Y}_{\text{bus}}$; la barra 2 no inyecta nada.
+Las ramas del generador y de la red externa, pasadas a su forma de Norton como en el capítulo 10, dan las inyecciones $\mathbf{I}_1 = \mathbf{E}_G/j25$ e $\mathbf{I}_3 = \mathbf{E}_R/j8$, y sus admitancias, $1/j25$ y $1/j8$, se suman a la diagonal de $\mathbf{Y}_{\text{bus}}$; la barra 2 no tiene inyección.
 
 *Planteo.*
-Con las admitancias en mS y las corrientes en A, las tensiones salen en kV.
+Con las admitancias en mS y las corrientes en A, las tensiones resultan en kV.
 La matriz y el vector de inyecciones son los del capítulo 10, con los cuatro decimales con que ese capítulo imprime la matriz:
 
 $$
@@ -472,8 +472,8 @@ $$
 \begin{bmatrix} 468.29 - j4455.46 \\ 0 \\ -j13\,500 \end{bmatrix}\text{A}
 $$
 
-El decimal extra no es un capricho.
-Las tensiones de barra difieren entre sí en pocos kV sobre unos 108 kV, y la corriente de una línea es la diferencia de dos de ellas: con la matriz redondeada a tres decimales, el ángulo de $\mathbf{V}_2$ sale $-2.85^\circ$ y la corriente de la línea 2-3, 219.73 A, en lugar de los $-2.84^\circ$ y 219.67 A de la matriz exacta.
+El decimal adicional es necesario.
+Las tensiones de barra difieren entre sí en pocos kV sobre unos 108 kV, y la corriente de una línea es la diferencia de dos de ellas: con la matriz redondeada a tres decimales, el ángulo de $\mathbf{V}_2$ resulta $-2.85^\circ$ y la corriente de la línea 2-3, 219.73 A, en lugar de los $-2.84^\circ$ y 219.67 A de la matriz exacta.
 Con cuatro decimales, los resultados que siguen se reproducen con la precisión con que se publican.
 
 *a) Cramer.*
@@ -502,7 +502,7 @@ $$
 $$
 
 Por ejemplo, $\mathbf{V}_1 = \Delta_1/\Delta$: el módulo es $9.8659 \times 10^{7}/8.9677 \times 10^{5} = 110.02$ y el ángulo $122.2337^\circ - 120.7368^\circ = 1.50^\circ$.
-Los ángulos de los determinantes llevan cuatro decimales porque el de cada tensión es una resta de dos números cercanos a 120°: con dos decimales, el de $\mathbf{V}_1$ saldría $1.49^\circ$.
+Los ángulos de los determinantes llevan cuatro decimales porque el de cada tensión es una resta de dos números cercanos a 120°: con dos decimales, el de $\mathbf{V}_1$ resultaría $1.49^\circ$.
 
 *b) Inversión.*
 La inversa es la matriz de impedancias de barra del capítulo 10, también con cuatro decimales y calculada, como allí, con la $\mathbf{Y}_{\text{bus}}$ sin redondear (invertir la de arriba cambia en una unidad la cuarta cifra decimal de $Z_{12}$ y $Z_{22}$: $0.8574$ y $j17.8008$),
@@ -552,7 +552,7 @@ En el cálculo con NumPy y SciPy (`numpy.linalg.det`, `numpy.linalg.inv` y `scip
 Además, el producto de la diagonal de $\mathbf{U}$ es $\Delta$: la eliminación da el determinante que Cramer necesitaba.
 
 *Interpretación.*
-Con tres barras los tres métodos cuestan lo mismo; lo que cambia es lo que dejan hecho.
+Con tres barras los tres métodos tienen el mismo costo; difieren en lo que dejan calculado.
 Cramer deja sólo la respuesta.
 La inversa deja $\mathbf{Z}_{\text{bus}}$, útil para el cortocircuito y el equivalente de Thevenin de cada barra, pero llena.
 La LU deja una factorización dispersa con la que cualquier otro vector de inyecciones, o cualquier columna de $\mathbf{Z}_{\text{bus}}$ que se necesite, se obtiene con dos sustituciones.
@@ -569,7 +569,7 @@ $$
 $$
 
 Una matriz de la forma $\mathbf{e}\mathbf{e}^{T}$ tiene rango uno (todas sus columnas son múltiplos de $\mathbf{e}$), por eso se habla de una **actualización de rango uno**.
-Una optimización de topología prueba muchas aperturas y cierres, y factorizar de nuevo la red para cada una sería desperdiciar la factorización que ya se tiene.
+Una optimización de topología prueba muchas aperturas y cierres, y factorizar de nuevo la red para cada una no aprovecharía la factorización ya disponible.
 
 ### La fórmula de Sherman–Morrison
 
@@ -582,7 +582,7 @@ $$
 \alpha = y\,\mathbf{e}^{T}\mathbf{V}' = y\,(V_k' - V_m')
 $$
 
-Es decir: la red **completa** con una inyección extra $\alpha$ en la barra $k$ y $-\alpha$ en la barra $m$ tiene las mismas tensiones que la red sin la línea, si $\alpha$ es justamente la corriente que la línea llevaría con las tensiones nuevas.
+Es decir: la red **completa** con una inyección extra $\alpha$ en la barra $k$ y $-\alpha$ en la barra $m$ tiene las mismas tensiones que la red sin la línea, si $\alpha$ es la corriente que la línea llevaría con las tensiones nuevas.
 Por superposición, $\mathbf{V}' = \mathbf{V} + \alpha\,\mathbf{z}$, con $\mathbf{z} = \mathbf{Y}^{-1}\mathbf{e}$.
 Multiplicando por $y\,\mathbf{e}^{T}$ se despeja el escalar $\alpha$:
 
@@ -620,12 +620,12 @@ Se abre la línea 2-3, de admitancia $y_{23} = 13.7615 - j45.8716$ mS; se pide l
 
 ![Esquema propio: el mismo circuito por fase de la red de tres barras (datos supuestos), con la línea 2-3 todavía conectada y, en paralelo con ella, una fuente de corriente α entre el conductor de la barra 3 y el de la barra 2, tendida por encima de la línea 2-3 y por debajo de la 1-3, con la flecha hacia la barra 2: inyecta α en la barra 2 y la saca de la barra 3. El resto no cambia: la línea 1-2 (9.6 Ω y j32 Ω), la 2-3 (6 Ω y j20 Ω), la 1-3 (14.4 Ω y j48 Ω), el generador (j25 Ω y E_G = 112∠6° kV, + arriba) en el nodo 1, la red externa (j8 Ω y E_R = 108∠0° kV, + arriba) en el nodo 3, y la carga (200 Ω y j60 Ω) y el banco de j1 mS en el nodo 2; la tierra común es el nodo 0.](img/apA/esquema-compensacion-linea-2-3.png)
 
-El dibujo es la idea de la sección anterior: la red completa, con la línea 2-3 en su lugar y una fuente $\alpha$ que inyecta en la barra 2 y saca de la barra 3, tiene las mismas tensiones que la red sin esa línea cuando $\alpha$ vale $y_{23}(\mathbf{V}_2' - \mathbf{V}_3')$.
-Ésa es la corriente que la línea saca de la barra 2 con las tensiones nuevas; la fuente la devuelve, y entre las dos no pasa nada de la barra 2 a la 3, como si la línea no estuviera.
+El dibujo representa la idea de la sección anterior: la red completa, con la línea 2-3 en su lugar y una fuente $\alpha$ que inyecta en la barra 2 y saca de la barra 3, tiene las mismas tensiones que la red sin esa línea cuando $\alpha$ vale $y_{23}(\mathbf{V}_2' - \mathbf{V}_3')$.
+Ésa es la corriente que la línea saca de la barra 2 con las tensiones nuevas; la fuente la devuelve, y entre las dos no circula corriente neta de la barra 2 a la 3, como si la línea no estuviera.
 
 *Planteo.*
 Aquí $\mathbf{e} = (0, 1, -1)$.
-Se necesita $\mathbf{z} = \mathbf{Y}^{-1}\mathbf{e}$, que sale de dos sustituciones con los $\mathbf{L}$ y $\mathbf{U}$ del ejemplo anterior, y las tensiones $\mathbf{V}$ de la red completa.
+Se necesita $\mathbf{z} = \mathbf{Y}^{-1}\mathbf{e}$, que se obtiene con dos sustituciones con los $\mathbf{L}$ y $\mathbf{U}$ del ejemplo anterior, y las tensiones $\mathbf{V}$ de la red completa.
 
 *Solución.*
 Las dos sustituciones dan, en Ω (mS en la matriz y A en el lado derecho dan kΩ; aquí se pasan a Ω),
@@ -641,7 +641,7 @@ $$
 $$
 
 La corriente que llevaba la línea, de la barra 2 a la 3, es $y_{23}(\mathbf{V}_2 - \mathbf{V}_3) = 219.67\angle 173.66^\circ$ A, la misma del capítulo 10 (circula en realidad de 3 a 2).
-Para reproducirla hacen falta las tensiones con tres decimales, en la forma rectangular de c): es la diferencia de dos tensiones casi iguales, y con las formas polares de dos decimales sale 219.21 A.
+Para reproducirla hacen falta las tensiones con tres decimales, en la forma rectangular de c): es la diferencia de dos tensiones casi iguales, y con las formas polares de dos decimales resulta 219.21 A.
 El denominador vale $1 - y_{23}\,\mathbf{e}^{T}\mathbf{z} = 1 - (0.70175 - j0.0228) = 0.29825 + j0.0228 = 0.29912\angle 4.37^\circ$, y
 
 $$
@@ -661,13 +661,13 @@ $$
 *Verificación.*
 Resolviendo desde cero la red con $\pm y_{23}$ quitada de los cuatro elementos de $\mathbf{Y}_{\text{bus}}$ se obtienen los mismos fasores (con NumPy, `numpy.linalg.solve` y la actualización difieren en unos $3 \times 10^{-14}$ kV), y $\mathbf{V}_2'$ coincide con la tensión de la barra 2 sin la línea 2-3 de la tabla del capítulo 10.
 Lo mismo con la línea 1-3: la actualización da $\mathbf{V}_2' = 106.36\angle{-2.72^\circ}$ kV, también como en esa tabla.
-Y la $\mathbf{Z}_{\text{bus}}$ actualizada con la fórmula de Sherman–Morrison coincide con la inversa de la matriz nueva.
+Además, la $\mathbf{Z}_{\text{bus}}$ actualizada con la fórmula de Sherman–Morrison coincide con la inversa de la matriz nueva.
 
 *Interpretación.*
-El denominador, 0.30 en módulo, mide cuánto depende la conexión entre las barras 2 y 3 de esa línea: por los otros caminos, la impedancia entre ellas es unas 2.3 veces la de la línea, así que abrirla obliga a la corriente a dar un rodeo largo por la barra 1, y la tensión de la barra 2, la de la carga, cae al 94.6 % de la nominal (107.78 kV de pico por fase).
-El rodeo se ve en la línea 1-2, cuya corriente pasa de 269.5 A a 469.1 A, como en el ejemplo de la apertura de la línea 2-3 de los apuntes del [capítulo 19](cap19-redes-de-dos-puertos.md).
-La corrección $\alpha = 734$ A, más de tres veces la corriente que llevaba la línea, es la corriente que la línea llevaría con las tensiones nuevas: inyectada en la red completa, simula el hueco que deja la línea.
-Con tres barras ahorrar una factorización no importa; con decenas de miles de barras y miles de líneas candidatas, es lo que hace posible evaluar cada maniobra.
+El denominador, 0.30 en módulo, mide cuánto depende la conexión entre las barras 2 y 3 de esa línea: por los otros caminos, la impedancia entre ellas es unas 2.3 veces la de la línea, así que abrirla desvía la corriente por un camino más largo a través de la barra 1, y la tensión de la barra 2, la de la carga, cae al 94.6 % de la nominal (107.78 kV de pico por fase).
+El desvío se observa en la línea 1-2, cuya corriente pasa de 269.5 A a 469.1 A, como en el ejemplo de la apertura de la línea 2-3 de los apuntes del [capítulo 19](cap19-redes-de-dos-puertos.md).
+La corrección $\alpha = 734$ A, más de tres veces la corriente que llevaba la línea, es la corriente que la línea llevaría con las tensiones nuevas: inyectada en la red completa, reproduce el efecto de quitar la línea.
+Con tres barras ahorrar una factorización no tiene efecto apreciable; con decenas de miles de barras y miles de líneas candidatas, es lo que hace posible evaluar cada maniobra.
 
 ## Resumen
 
@@ -686,10 +686,10 @@ Con tres barras ahorrar una factorización no importa; con decenas de miles de b
 Ideas que conviene retener:
 
 - Cramer y la adjunta sirven para 2 o 3 incógnitas a mano y para fórmulas cerradas; su costo crece como un factorial.
-- Toda solución numérica es una eliminación gaussiana: se factoriza una vez y se resuelve con sustituciones tantas veces como haga falta.
+- Toda solución numérica es una eliminación gaussiana: se factoriza una vez y se resuelve con sustituciones tantas veces como sea necesario.
 - No se invierte una matriz para resolver un sistema: cuesta tres veces más, pierde precisión y, en una red, convierte una matriz dispersa en una llena.
 - Una línea es un término de rango uno en $\mathbf{Y}_{\text{bus}}$; abrirla o cerrarla se evalúa con la factorización que ya se tiene.
-- Una respuesta equivocada se detecta sustituyéndola en las ecuaciones (así aparece la errata del problema de práctica A.2): es el control más barato que existe.
+- Una respuesta equivocada se detecta sustituyéndola en las ecuaciones (así aparece la errata del problema de práctica A.2): es el control de menor costo.
 
 ## Para practicar
 
@@ -708,7 +708,7 @@ Conviene resolver cada uno dos veces, con el método que pide el libro y por eli
 En el capítulo 3, estos métodos se usan en:
 
 - los ejemplos 3.1, 3.2, 3.4, 3.5 y 3.6 del libro, que resuelven por la regla de Cramer (el 3.2, con la regla de las diagonales de 3 × 3, y también con MATLAB);
-- los problemas 3.24, 3.25, 3.28 y 3.29 (análisis nodal con MATLAB) y 3.65 y 3.66 (análisis de lazo con MATLAB), que con NumPy se resuelven igual;
-- los problemas 3.67 y 3.71, que piden armar la matriz por inspección y después resolver el sistema.
+- los problemas 3.24, 3.25, 3.28 y 3.29 (análisis nodal con MATLAB) y 3.65 y 3.66 (análisis de lazo con MATLAB), que con NumPy se resuelven del mismo modo;
+- los problemas 3.67 y 3.71, que piden formar la matriz por inspección y después resolver el sistema.
 
 Ejercicios resueltos del capítulo 3: [Sadiku, capítulo 3](../exercises/sadiku-cap03.md).

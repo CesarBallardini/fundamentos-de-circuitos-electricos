@@ -626,7 +626,7 @@ Mallas horarias: (7 + j6)I1 − 2I2 − jI2 = 36∠30° y −2I1 − jI1 + (6 + 
 
 **13.22** — Io = 1.304∠62.98° A
 
-Nodal con las tres bobinas como ramas y sus tres mutuas (j20, j10, j30 Ω); Io = (Vs − Vr)/(−j50). *Nota: Los puntos de j40 (izquierda) y j60 (derecha) quedan en los extremos que no tocan el nodo central; el de j80 queda abajo, en la referencia. Con las corrientes entrando por los puntos, las tres mutuas suman; cada signo de las ecuaciones de lazo sale de comparar el sentido de la malla con esos puntos.*
+Nodal con las tres bobinas como ramas y sus tres mutuas (j20, j10, j30 Ω); Io = (Vs − Vr)/(−j50). *Nota: Los puntos de j40 (izquierda) y j60 (derecha) quedan en los extremos que no tocan el nodo central; el de j80 queda abajo, en la referencia. Con las corrientes entrando por los puntos, las tres mutuas suman; cada signo de las ecuaciones de lazo se obtiene al comparar el sentido de la malla con esos puntos.*
 
 ??? example "Código del problema 13.22"
 
@@ -856,7 +856,7 @@ P20 = |jωM·I1/(20 + j15)|²·20 crece con |I1|: se anula la reactancia de Zent
 
 **13.30** — Zent a) = 70.45∠66.51° Ω; Zent b) = 70.45∠66.51° Ω
 
-a) Zent = j40 + 25 + j30 + ω²M²/(j20 + 8 − j6). b) T: j20 Ω y j10 Ω en serie y j10 Ω común: Zent = j40 + 25 + j20 + j10 ∥ (j10 + 8 − j6). *Nota: Los dos puntos están arriba, así que la T lleva +M en la rama común; los dos caminos dan lo mismo.*
+a) Zent = j40 + 25 + j30 + ω²M²/(j20 + 8 − j6). b) T: j20 Ω y j10 Ω en serie y j10 Ω común: Zent = j40 + 25 + j20 + j10 ∥ (j10 + 8 − j6). *Nota: Los dos puntos están arriba, así que la T lleva +M en la rama común; los dos métodos coinciden.*
 
 ??? example "Código del problema 13.30"
 
@@ -910,7 +910,7 @@ T: La = L1 − M, Lb = L2 − M, Lc = M. Π: LA = (L1L2 − M²)/(L2 − M), LB 
 
 **13.32** — Zent = $\dfrac{\omega^2R(L_a^2 + L_aL_b - M_a^2) + j\omega^3(L_a^2L_b + L_aL_b^2 - L_aM_b^2 - L_bM_a^2)}{\omega^2(L_aL_b + L_b^2 - M_b^2) - j\omega R(L_a + L_b)}$ Ω
 
-Se refleja dos veces: Z lazo medio = jωLa + jωLb + ω²Mb²/(R + jωLb) y Zent = jωLa + ω²Ma²/Z lazo medio; al simplificar sale la expresión pedida. *Nota: Las pruebas comparan la fórmula con ngspice para valores de ejemplo. Los puntos no influyen: Ma y Mb aparecen al cuadrado.*
+Se refleja dos veces: Z lazo medio = jωLa + jωLb + ω²Mb²/(R + jωLb) y Zent = jωLa + ω²Ma²/Z lazo medio; al simplificar se obtiene la expresión pedida. *Nota: Las pruebas comparan la fórmula con ngspice para valores de ejemplo. Los puntos no influyen: Ma y Mb aparecen al cuadrado.*
 
 ??? example "Código del problema 13.32"
 
@@ -1420,7 +1420,7 @@ A ω = 2, 1/20 F es −j10 Ω; nodal con V2 = −3V1 (el + del secundario arriba
 
 **13.50** — Zent = 13.97∠23.63° Ω
 
-Se refleja dos veces: (6 − j10)·4² = 96 − j160; + 24; ÷ 5² → 4.8 − j6.4; Zent = 8 + j12 + eso. *Nota: Las impedancias reflejadas no dependen de los puntos.*
+Se refleja dos veces: (6 − j10)·4² = 96 − j160; + 24; ÷ 5² → 4.8 − j6.4; Zent = 8 + j12 + ese valor. *Nota: Las impedancias reflejadas no dependen de los puntos.*
 
 ??? example "Código del problema 13.50"
 
@@ -2060,7 +2060,7 @@ Cada unidad lleva 20 MVA: I = 20 MVA/V del devanado; delta: IL = √3·Ifase; es
 
 **13.73** — conexión = Δ-Y; I2 = 15∠−83.13° A; Ic = 25.98∠−173.13° A; P carga = $1.62\times 10^{4}$ W
 
-Cada secundario da (VLp)/3: Van = (450√3∠30°)/3 = 259.8∠30° V; Ia = Van/(8 − j6); las líneas del primario llevan la diferencia de dos corrientes de devanado; P = 3|Ia|²·8 (rms). *Nota: La figura no tiene puntos: se toma la polaridad que da un sistema equilibrado (el devanado conectado a las líneas 3 y 1 da la fase c con V3 − V1). Los 450 V se leen como tensiones de fase eficaces de la fuente; el neutro de la estrella no está unido al de la carga, lo que no importa con carga equilibrada.*
+Cada secundario da (VLp)/3: Van = (450√3∠30°)/3 = 259.8∠30° V; Ia = Van/(8 − j6); las líneas del primario llevan la diferencia de dos corrientes de devanado; P = 3|Ia|²·8 (rms). *Nota: La figura no tiene puntos: se toma la polaridad que da un sistema equilibrado (el devanado conectado a las líneas 3 y 1 da la fase c con V3 − V1). Los 450 V se leen como tensiones de fase eficaces de la fuente; el neutro de la estrella no está unido al de la carga, lo que no influye con carga equilibrada.*
 
 ??? example "Código del problema 13.73"
 
@@ -2278,7 +2278,7 @@ ngspice a ω = 1 con L = 40, 60 y 80 H y K = 20/√2400, 10/√3200 y 30/√4800
 
 **13.81** — I1 = 0.02761∠−87.37° A; I2 = 0.007738∠101.02° A; I3 = 0.01379∠−73.03° A
 
-ngspice .ac a 100 Hz con K = 2/√(8·4) entre 8 H y 4 H y K = 1/√(8·2) entre 8 H y 2 H. *Nota: Puntos: 8 H arriba; 4 H abajo y 2 H arriba, los dos en el nodo que los une. La figura no da mutua entre 4 H y 2 H: se toma nula. I2 recorre el 100 Ω hacia la derecha e I3 el conductor inferior hacia la izquierda (baja por el capacitor de 60 µF). Los dos lados no tienen conexión; se unen las referencias, lo que no cambia nada.*
+ngspice .ac a 100 Hz con K = 2/√(8·4) entre 8 H y 4 H y K = 1/√(8·2) entre 8 H y 2 H. *Nota: Puntos: 8 H arriba; 4 H abajo y 2 H arriba, los dos en el nodo que los une. La figura no da mutua entre 4 H y 2 H: se toma nula. I2 recorre el 100 Ω hacia la derecha e I3 el conductor inferior hacia la izquierda (baja por el capacitor de 60 µF). Los dos lados no tienen conexión; se unen las referencias, lo que no cambia el resultado.*
 
 ??? example "Código del problema 13.81"
 

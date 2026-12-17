@@ -16,7 +16,7 @@ def par(*impedancias):
 
 def resolver():
     """Las magnitudes pedidas, con la unidad en la clave, como en la página de respuestas."""
-    Zc = par(-2j, 2)  # lo que cuelga de c
+    Zc = par(-2j, 2)  # la impedancia conectada a c
     I_rama = 5 * -2j / (-2j + 4j + Zc)  # la parte de los 5 A que va de b hacia c
     return {'Io [A]': I_rama * -2j / (-2j + 2)}
 

@@ -17,17 +17,17 @@ Capítulo 14, secciones 14.1 a 14.13 (pp. 614–664).
 
 ::: {.notes}
 Hasta el capítulo 13 cada análisis de ca se hacía a una sola frecuencia.
-Ahora la amplitud de la fuente queda fija y la frecuencia recorre de cero a infinito: lo que se obtiene es la respuesta en frecuencia, el retrato completo del comportamiento senoidal del circuito.
+Ahora la amplitud de la fuente queda fija y la frecuencia recorre de cero a infinito: lo que se obtiene es la respuesta en frecuencia, la descripción completa del comportamiento senoidal del circuito.
 La herramienta es la función de transferencia; con ella vienen los decibeles, los diagramas de Bode, la resonancia en serie y en paralelo, los filtros pasivos y activos, el escalamiento y el barrido de ca en el simulador.
 Para el curso de optimización de topología éste es el capítulo de los estudios de armónicas.
-Una red vista desde una barra es una impedancia que cambia con la frecuencia; un banco de capacitores puede entrar en resonancia con ella, y un filtro sintonizado es un RLC en serie ajustado un poco por debajo de la armónica que debe absorber.
-Cada maniobra de la red mueve esas resonancias.
+Una red vista desde una barra es una impedancia que cambia con la frecuencia; un banco de capacitores puede entrar en resonancia con ella, y un filtro sintonizado es un RLC en serie ajustado ligeramente por debajo de la armónica que debe absorber.
+Cada maniobra de la red desplaza esas resonancias.
 :::
 
 # 14.1 Introducción
 
 ::: {.notes}
-Vemos el recorrido del capítulo: de la función de transferencia a los diagramas de Bode, de ahí a la resonancia y a los filtros, y al final su lectura en una red de potencia.
+Se presenta el recorrido del capítulo: de la función de transferencia a los diagramas de Bode, de ahí a la resonancia y a los filtros, y al final su lectura en una red de potencia.
 :::
 
 ## Mapa del capítulo
@@ -52,13 +52,13 @@ Sección 14.1, p. 614.
 Las secciones 14.2 a 14.4 dan el lenguaje: la función de transferencia, la escala de decibeles y los diagramas de Bode, que se dibujan casi sin cálculo sumando rectas.
 Las 14.5 y 14.6 estudian el fenómeno central, la resonancia, con su factor de calidad y su ancho de banda.
 Las 14.7 a 14.9 la usan para construir filtros, pasivos y activos, y muestran cómo escalar sus valores; las 14.10 y 14.11 obtienen la respuesta con un simulador.
-La última caja es lo que agregamos para el curso: la resonancia de un banco de capacitores con la red de tres barras del capítulo 10, el filtro sintonizado que la corrige y el barrido de frecuencia que los compara.
+La última caja es lo que se agrega para el curso: la resonancia de un banco de capacitores con la red de tres barras del capítulo 10, el filtro sintonizado que la corrige y el barrido de frecuencia que los compara.
 :::
 
 # 14.2 Función de transferencia
 
 ::: {.notes}
-Definimos la función de transferencia, sus cuatro variantes según qué sean la entrada y la salida, y sus polos y ceros, que son los que después dibujan el diagrama de Bode.
+Se define la función de transferencia, sus cuatro variantes según qué sean la entrada y la salida, y sus polos y ceros, que después determinan el diagrama de Bode.
 :::
 
 ## Salida sobre entrada
@@ -82,11 +82,11 @@ Sección 14.2, ecuaciones (14.1) y (14.2), figura 14.1, pp. 614–615.
 Una red lineal con una entrada y una salida se dibuja como un bloque.
 La entrada es el fasor de la fuente, tensión o corriente; la salida, el fasor de la tensión o la corriente de algún elemento, con condiciones iniciales nulas.
 El cociente es la función de transferencia, también llamada función de red.
-La idea no es nueva: una impedancia ya es un cociente entre tensión y corriente.
+El concepto no es nuevo: una impedancia ya es un cociente entre tensión y corriente.
 Según qué sean entrada y salida hay cuatro casos; los dos primeros son adimensionales, y son los únicos que se pueden expresar en decibeles sin una referencia.
 Para obtenerla se pasa el circuito al dominio de la frecuencia y se usa cualquier método del capítulo 10: división de tensión, nodos, Thevenin.
 Como H es compleja, la respuesta en frecuencia son dos curvas: el módulo y la fase en función de omega.
-Ojo: aquí X e Y son entrada y salida, no reactancia ni admitancia.
+Nótese que aquí X e Y son entrada y salida, no reactancia ni admitancia.
 :::
 
 ## Polos, ceros y los dos extremos
@@ -108,8 +108,8 @@ Sección 14.2, ecuación (14.3), figuras 14.2–14.7, ejemplos 14.1 y 14.2, pp. 
 ::: {.notes}
 En un circuito de elementos concentrados la función de transferencia es un cociente de polinomios en j omega, ya simplificado.
 Donde se anula el numerador la salida es nula: son los ceros; donde se anula el denominador, la función se hace infinita: son los polos.
-Conviene escribir s en lugar de j omega mientras se opera, para no arrastrar el álgebra compleja; en el capítulo 15 s será la variable de Laplace.
-Antes de graficar, dos controles baratos: en cd el inductor es un corto y el capacitor un abierto, y a frecuencia infinita al revés.
+Conviene escribir s en lugar de j omega mientras se opera, para simplificar el álgebra compleja; en el capítulo 15 s será la variable de Laplace.
+Antes de graficar, dos verificaciones inmediatas: en cd el inductor es un corto y el capacitor un abierto, y a frecuencia infinita a la inversa.
 En el ejemplo 14.1, la división de tensión da uno sobre uno más j omega RC: vale 1 en cd, 0.707 con desfase de menos 45 grados en omega igual a 1 sobre RC, y tiende a cero; es un pasabajas.
 En el ejemplo 14.2, la división de corriente da dos ceros y un polo doble, porque el denominador es un cuadrado perfecto.
 :::
@@ -150,13 +150,13 @@ Por división de corriente, la corriente del capacitor es la de la fuente por la
 Multiplicando arriba y abajo por j0.5 omega y escribiendo s en lugar de j omega, queda s por s más 2 sobre s cuadrado más 2 s más 1.
 El numerador se anula en s igual a 0 y en menos 2: son los ceros.
 El denominador es un cuadrado perfecto, s más 1 al cuadrado, así que hay un único polo, repetido, en menos 1.
-Control de extremos: en cd el capacitor está abierto y la ganancia es cero, como dice el cero en el origen; a frecuencia infinita el capacitor es un corto y se lleva toda la corriente, con ganancia 1.
+Control de extremos: en cd el capacitor está abierto y la ganancia es cero, como indica el cero en el origen; a frecuencia infinita el capacitor es un corto y recibe toda la corriente, con ganancia 1.
 :::
 
 # 14.3 La escala de decibeles
 
 ::: {.notes}
-Los diagramas de Bode trabajan con logaritmos; repasamos el decibel, cuándo se usa diez y cuándo veinte por el logaritmo, y los valores que conviene saber de memoria.
+Los diagramas de Bode trabajan con logaritmos; se repasa el decibel, cuándo se usa diez y cuándo veinte por el logaritmo, y los valores que conviene saber de memoria.
 :::
 
 ## Decibeles: 10 log y 20 log
@@ -197,14 +197,14 @@ El bel mide un cociente de potencias con su logaritmo decimal; en la práctica s
 Duplicar la potencia son más 3 decibeles y reducirla a la mitad, menos 3.
 Si las potencias se escriben con tensiones sobre resistencias iguales, el cuadrado sale del logaritmo como un factor 2, y por eso para tensiones y corrientes se usa 20 por el logaritmo.
 La tabla conviene saberla de memoria: un factor 10 son 20 decibeles, un factor 2 son 6 y un factor raíz de 2 son 3; el inverso cambia el signo.
-Dos cuidados: el decibel compara magnitudes del mismo tipo, así que una transferencia de impedancia necesita una referencia; y sólo entra el módulo.
-En las redes de potencia los decibeles se usan poco para tensiones, que van en por unidad; la amplificación de una armónica por una resonancia se da como un simple cociente.
+Dos precauciones: el decibel compara magnitudes del mismo tipo, así que una transferencia de impedancia necesita una referencia; y sólo entra el módulo.
+En las redes de potencia los decibeles se usan poco para tensiones, que van en por unidad; la amplificación de una armónica por una resonancia se da como un cociente.
 :::
 
 # 14.4 Diagramas de Bode
 
 ::: {.notes}
-El corazón de la primera mitad del capítulo: cada factor de la función de transferencia aporta una recta, y las rectas se suman. Comparamos siempre las asíntotas con la curva exacta.
+El tema central de la primera mitad del capítulo: cada factor de la función de transferencia aporta una recta, y las rectas se suman. Se comparan en cada caso las asíntotas con la curva exacta.
 :::
 
 ## Del producto a la suma
@@ -228,7 +228,7 @@ Sección 14.4, ecuaciones (14.12)–(14.15), pp. 619–621.
 
 ::: {.notes}
 «Los diagramas de Bode son gráficas semilogarítmicas de la magnitud (en decibeles) y de la fase (en grados) de una función de transferencia en función de la frecuencia.» — p. 619.
-El truco es el logaritmo: la parte real del logaritmo de H depende sólo del módulo y la imaginaria es la fase.
+El recurso es el logaritmo: la parte real del logaritmo de H depende sólo del módulo y la imaginaria es la fase.
 Un producto de factores se convierte así en una suma, y cada factor se dibuja por separado.
 Para eso se lleva H a la forma estándar: se saca factor común de cada paréntesis de modo que cada factor valga 1 en cd, salvo la constante y los del origen.
 Las frecuencias que quedan a la vista, z, p, omega n, son las frecuencias de esquina, también llamadas de quiebre.
@@ -254,11 +254,11 @@ Sección 14.4, ecuaciones (14.16)–(14.21), tabla 14.3, figuras 14.9–14.12, p
 
 ::: {.notes}
 Sólo hay cuatro clases de factores, y cada una puede ser cero o polo.
-La constante corre todo el diagrama hacia arriba o hacia abajo y, si es negativa, suma 180 grados de fase.
+La constante desplaza todo el diagrama hacia arriba o hacia abajo y, si es negativa, suma 180 grados de fase.
 Un cero en el origen es una recta de 20 decibeles por década que pasa por cero decibeles en omega igual a 1, con 90 grados constantes.
 Un cero simple es plano hasta su esquina y sube 20 por década después; su fase sube 90 grados a lo largo de dos décadas centradas en la esquina.
 El cuadrático hace lo mismo con el doble: 40 por década y 180 grados.
-Una vez practicada la suma hay un atajo: se arranca con la asíntota de baja frecuencia y se avanza hacia la derecha cambiando la pendiente en cada esquina.
+Una vez practicada la suma hay un método abreviado: se parte de la asíntota de baja frecuencia y se avanza hacia la derecha cambiando la pendiente en cada esquina.
 El mismo razonamiento al revés sirve para leer la función de transferencia en un diagrama dado.
 :::
 
@@ -272,22 +272,22 @@ $$
 
 - En la esquina el valor exacto está 3.01 dB sobre las asíntotas.
 - En $z_1/2$ y $2z_1$, a una octava, el error es 0.97 dB.
-- Fase: 45° en $z_1$; la recta se equivoca 5.7° en $z_1/10$ y $10z_1$.
+- Fase: 45° en $z_1$; la recta difiere 5.7° en $z_1/10$ y $10z_1$.
 
 ::: {.ref}
 Sección 14.4, ecuaciones (14.16)–(14.18), figura 14.11, pp. 621–622.
 :::
 
 ::: {.notes}
-Las dos rectas salen de los dos extremos del módulo: muy por debajo de la esquina el uno domina y el logaritmo es cero; muy por encima domina el término imaginario, y queda 20 por el logaritmo de omega sobre z, una recta de 20 decibeles por década que corta el cero en la esquina.
+Las dos rectas se obtienen de los dos extremos del módulo: muy por debajo de la esquina el uno domina y el logaritmo es cero; muy por encima domina el término imaginario, y queda 20 por el logaritmo de omega sobre z, una recta de 20 decibeles por década que corta el cero en la esquina.
 El error de la aproximación se concentra en la esquina: allí el módulo es raíz de 2, es decir 3 decibeles por encima de las dos rectas, que valen cero.
 A una octava de distancia, en la mitad o el doble de la esquina, el error ya baja a menos de un decibel.
 La fase exacta es el arco tangente de omega sobre z: cero, 45 y 90 grados en cero, la esquina e infinito.
-La recta de 45 grados por década entre un décimo y diez veces la esquina falla en unos 6 grados en sus extremos.
+La recta de 45 grados por década entre un décimo y diez veces la esquina tiene un error de unos 6 grados en sus extremos.
 Para un polo, todo con el signo cambiado.
 :::
 
-## El polo cuadrático: decide $\zeta$
+## El polo cuadrático: lo determina $\zeta$
 
 ![](img/cap14/fig-14-12.png){fig-alt="Figura 14.12: diagramas de Bode del polo cuadrático. a) Magnitud en dB entre 0.01 ωn y 100 ωn, con la asíntota de 0 dB hasta ωn y de −40 dB/década después; las curvas exactas para ζ2 = 0.05, 0.2 y 0.4 tienen un pico cerca de ωn (casi 20 dB con 0.05), la de 0.707 queda apenas debajo de la asíntota y la de 1.5 bien debajo. b) Fase de 0° a −180°, con la recta de −90°/década entre 0.1 ωn y 10 ωn; todas las curvas pasan por −90° en ωn, más bruscas cuanto menor es ζ2."}
 
@@ -300,10 +300,10 @@ Sección 14.4, ecuaciones (14.19)–(14.21), figura 14.12, pp. 622–623.
 
 ::: {.notes}
 Las asíntotas del polo cuadrático son las del polo doble: cero decibeles antes de omega n y menos 40 por década después; la fase baja de cero a menos 180, pasando por menos 90 exactamente en omega n.
-Pero la curva real depende mucho del factor de amortiguamiento, el zeta del capítulo 8.
-Con zeta igual a 0.707 queda 3 decibeles debajo de la asíntota; con zeta chico aparece un pico, de 14 decibeles con 0.1 y de 20 con 0.05, y el salto de fase se vuelve brusco.
+Sin embargo, la curva real depende fuertemente del factor de amortiguamiento, el zeta del capítulo 8.
+Con zeta igual a 0.707 queda 3 decibeles debajo de la asíntota; con zeta pequeño aparece un pico, de 14 decibeles con 0.1 y de 20 con 0.05, y el salto de fase se vuelve brusco.
 Zeta menor que uno es el caso subamortiguado, un par de polos complejos conjugados: es el que produce resonancia.
-Ésta es la advertencia para todo lo que sigue: cerca de un polo poco amortiguado la asíntota no dice nada del pico, y el pico es lo que importa en un estudio de armónicas.
+Ésta es la advertencia para todo lo que sigue: cerca de un polo poco amortiguado la asíntota no informa sobre el pico, y el pico es lo relevante en un estudio de armónicas.
 Un cero cuadrático da las mismas curvas invertidas.
 :::
 
@@ -330,7 +330,7 @@ De izquierda a derecha: la constante y el cero en el origen son una sola recta, 
 En la esquina 2 el primer polo anula esa pendiente y la magnitud queda plana en 26 decibeles.
 En 10 el segundo polo la vuelve negativa.
 La fase parte de 90 grados por el cero en el origen; cada polo resta 90 grados repartidos en dos décadas centradas en su esquina, y entre 1 y 20 los dos actúan a la vez.
-Multiplicando, H es 200 s sobre s cuadrado más 12 s más 20: un pasabanda de segundo orden, como veremos en 14.7.
+Multiplicando, H es 200 s sobre s cuadrado más 12 s más 20: un pasabanda de segundo orden, como se verá en 14.7.
 :::
 
 ## Ejemplo 14.3 del libro: asíntota y curva exacta
@@ -358,7 +358,7 @@ Las dos esquinas están cerca, así que la curva exacta nunca llega a la meseta 
 Allí H vale 200 sobre 12, es decir 16.67.
 Leído como pasabanda, el ancho de banda es 12 radianes por segundo y las frecuencias de media potencia, 1.483 y 13.483.
 La comprobación se hizo en ngspice con una fuente de transferencia de numerador 200, 0 y denominador 1, 12, 20, barrida con veinte mil puntos por década.
-La lección: con esquinas próximas, las asíntotas exageran la meseta.
+La conclusión: con esquinas próximas, las asíntotas sobrestiman la meseta.
 :::
 
 ## Ejemplo 14.4 del libro: un polo doble y un cero
@@ -393,7 +393,7 @@ Sección 14.4, ejemplo 14.5, figura 14.17, pp. 626–628.
 
 ::: {.notes}
 El denominador s cuadrado más 60 s más 100 tiene omega n igual a 10, y el término lineal da zeta igual a 3: no es un par complejo, son dos polos reales, en menos 1.716 y menos 58.28.
-El libro lo dibuja igual como un polo cuadrático en 10, y por eso la asíntota es una aproximación pobre cerca de esa esquina.
+El libro lo dibuja igual como un polo cuadrático en 10, y por eso la asíntota es una aproximación deficiente cerca de esa esquina.
 Errata del libro: ejemplo 14.5, p. 628, dice H_dB = 20 log₁₀100 − 20 log₁₀9900 = 39.91 dB; debe decir −39.91 dB, porque 20 log₁₀100 = 40 y 20 log₁₀9900 = 79.91.
 Errata del libro: ejemplo 14.5, p. 628, dice «puesto que ζ = 6»; debe decir ζ = 3, porque en s² + 60s + 100 el término lineal es 2ζωn = 60, con ωn = 10.
 Errata del libro: Figura 14.17, p. 627, rotula los dos paneles con b); el primero debe decir a), porque el pie de la figura llama a) al diagrama de magnitud y b) al de fase.
@@ -406,7 +406,7 @@ Errata del libro: Figura 14.17, p. 627, rotula los dos paneles con b); el primer
 ![](img/cap14/fig-14-19.png){fig-alt="Figura 14.19: diagrama de Bode de magnitud dado en el ejemplo 14.6, con ω de 0.1 a 100 en escala logarítmica. Sube con +20 dB/década hasta 40 dB en ω = 1, queda plano en 40 dB entre 1 y 5, baja con −20 dB/década entre 5 y 20 y con −40 dB/década desde 20." width="100%" style="max-height: 55vh"}
 :::
 ::: {.column width="55%"}
-- +20 dB/década corrida 40 dB: cero en el origen, $K = 100$.
+- +20 dB/década desplazada 40 dB: cero en el origen, $K = 100$.
 - Cada quiebre hacia abajo, en 1, 5 y 20 rad/s, es un polo simple.
 
 $$
@@ -472,10 +472,10 @@ Aplica la sección 14.4; ejemplo propio, datos supuestos.
 
 ::: {.notes}
 Con los datos supuestos del ejemplo, a 50 hertz el cociente de frecuencias es 0.125: la ganancia es prácticamente 1, pero la fase es menos 10.18 grados.
-El diagrama asintótico diría cero grados por debajo de 40 hertz y menos 8.72 en 50; el valor exacto es mayor, y en una unidad de medición fasorial importa.
+El diagrama asintótico diría cero grados por debajo de 40 hertz y menos 8.72 en 50; el valor exacto es mayor, y en una unidad de medición fasorial la diferencia es significativa.
 Como valor de referencia, la norma de sincrofasores admite un error vectorial total del 1 por ciento, que equivale a poco más de medio grado: el desfase del filtro tiene que compensarse en el cálculo.
-Y la compensación depende de la frecuencia de la red: entre 49.5 y 50.5 hertz la fase cambia 0.21 grados, más de un tercio del margen.
-Que la ganancia a 50 hertz sea casi exactamente 1 no basta: en medición fasorial, la fase cerca de la fundamental pesa tanto como la atenuación lejos de ella.
+Además, la compensación depende de la frecuencia de la red: entre 49.5 y 50.5 hertz la fase cambia 0.21 grados, más de un tercio del margen.
+Que la ganancia a 50 hertz sea casi exactamente 1 no basta: en medición fasorial, la fase cerca de la fundamental es tan importante como la atenuación lejos de ella.
 :::
 
 ## Ejemplo propio: el filtro como $RLC$ en serie
@@ -507,14 +507,14 @@ Aplica la sección 14.4; ejemplo propio, datos supuestos; esquema propio; proble
 El polo cuadrático del Butterworth se puede realizar con el circuito más simple de segundo orden: un RLC en serie con la salida tomada sobre el capacitor; sus valores son datos supuestos de este ejemplo.
 Su función de transferencia es uno sobre uno menos omega cuadrado LC más j omega RC, exactamente la forma estándar: omega n es uno sobre raíz de LC, y RC es dos zeta sobre omega n.
 Eligiendo el capacitor de 1 microfarad, la esquina de 400 hertz fija la bobina en 158.31 milihenrys, y zeta igual a uno sobre raíz de 2 fija la resistencia en 562.70 ohms.
-Un barrido de ngspice de este circuito da menos 3.0103 decibeles justo en 400 hertz y los mismos valores de atenuación y de fase de la gráfica.
+Un barrido de ngspice de este circuito da menos 3.0103 decibeles en 400 hertz y los mismos valores de atenuación y de fase de la gráfica.
 Un equipo real usaría un filtro activo, sin inductor, como el Butterworth del problema 14.70.
 :::
 
 # 14.5 Resonancia en serie
 
 ::: {.notes}
-El fenómeno más notable de la respuesta en frecuencia: cuando las dos reactancias se compensan, la impedancia queda resistiva. Definimos la frecuencia resonante, el factor de calidad y el ancho de banda.
+El fenómeno más notable de la respuesta en frecuencia: cuando las dos reactancias se compensan, la impedancia queda resistiva. Se definen la frecuencia resonante, el factor de calidad y el ancho de banda.
 :::
 
 ## Resonancia en serie
@@ -545,9 +545,9 @@ Sección 14.5, ecuaciones (14.22)–(14.30), figura 14.21, pp. 629–631.
 
 ::: {.notes}
 «La resonancia es una condición en un circuito RLC en el cual las reactancias capacitiva e inductiva son de igual magnitud, por lo cual dan lugar a una impedancia resistiva.» — p. 630.
-Hace falta al menos un inductor y un capacitor.
+Se requieren al menos un inductor y un capacitor.
 La parte imaginaria de la impedancia se anula en omega cero, uno sobre raíz de LC; allí la impedancia es mínima, la corriente máxima, el factor de potencia uno, y toda la tensión de la fuente cae sobre R.
-Pero el inductor y el capacitor no desaparecen: sus tensiones son iguales y opuestas, y pueden ser muchas veces la de la fuente, Q veces.
+Sin embargo, el inductor y el capacitor no desaparecen: sus tensiones son iguales y opuestas, y pueden ser muchas veces la de la fuente, Q veces.
 Es la primera advertencia para las redes: un circuito en serie resonante sobrecarga sus elementos reactivos.
 Errata del libro: pie de figura, p. 630, dice «Figura 14.2 Circuito resonante en serie»; debe decir «Figura 14.21», porque la figura 14.2 es el circuito RC del ejemplo 14.1 y el texto llama figura 14.21 al circuito RLC en serie.
 :::
@@ -582,7 +582,7 @@ Cuanto más alto Q, más selectivo el circuito y más angosta la banda.
 Con Q de 10 o más las dos frecuencias quedan casi simétricas alrededor de omega cero.
 Cinco parámetros, omega uno, omega dos, omega cero, B y Q: con dos se calculan los demás.
 En estas diapositivas la potencia reactiva de un banco lleva subíndice, Q C; Q sola es el factor de calidad.
-En un RLC en serie resonante, Q es justamente el cociente entre la potencia reactiva de la bobina y la activa de la resistencia.
+En un RLC en serie resonante, Q es el cociente entre la potencia reactiva de la bobina y la activa de la resistencia.
 :::
 
 ## Ejemplo 14.7 del libro: un circuito de alta $Q$
@@ -598,9 +598,9 @@ Sección 14.5, ejemplo 14.7, figura 14.24, p. 633.
 
 ::: {.notes}
 Es el circuito resonante en serie de la figura 14.21 con valores numéricos: una fuente senoidal de 20 volts de amplitud, una resistencia de 2 ohms, una bobina de 1 milihenry y un capacitor de 0.4 microfarads, todos recorridos por la misma corriente.
-La resistencia es chica frente a la reactancia de la bobina en la resonancia, 50 ohms, así que conviene esperar un factor de calidad alto y una banda angosta.
+La resistencia es pequeña frente a la reactancia de la bobina en la resonancia, 50 ohms, así que conviene esperar un factor de calidad alto y una banda angosta.
 El libro pide tres cosas: la frecuencia resonante y las dos de media potencia; el factor de calidad y el ancho de banda; y la amplitud de la corriente en cada una de esas tres frecuencias.
-En la diapositiva siguiente se resuelve con las fórmulas de la sección, y después se mira qué tensión soportan la bobina y el capacitor.
+En la diapositiva siguiente se resuelve con las fórmulas de la sección, y después se examina qué tensión soportan la bobina y el capacitor.
 :::
 
 ## Ejemplo 14.7 del libro: frecuencias, $Q$ y corriente
@@ -626,7 +626,7 @@ Ejemplo 14.7 del libro, figura 14.24, p. 633.
 
 ::: {.notes}
 Se piden las tres frecuencias, el factor de calidad, el ancho de banda y la corriente en cada frecuencia.
-Omega cero sale de la fórmula directa: 50 kilorradianes por segundo, unos 7958 hertz.
+Omega cero se obtiene de la fórmula directa: 50 kilorradianes por segundo, unos 7958 hertz.
 Para las de media potencia, R sobre 2L vale mil, y la raíz da 50 010; restando y sumando mil quedan 49 010 y 51 010.
 El libro redondea a 49 y 51 krad/s; la media geométrica de los valores exactos es 50 000, y la aritmética 50 010.
 El ancho de banda es R sobre L, dos mil, y Q es 25; como Q pasa de 10, la aproximación omega cero menos y más B medios da 49 y 51 mil, con un error de 10 radianes por segundo.
@@ -655,7 +655,7 @@ Ejemplo 14.7 del libro, p. 633; gráfica propia.
 La curva azul es la del ejemplo; las otras dos usan 1 y 5 ohms, con la tensión de la fuente ajustada para que todas lleguen a 10 amperes en el pico, de modo que sólo se compara el ancho.
 Con 1 ohm, Q es 50 y la campana es la mitad de ancha; con 5 ohms, Q es 10 y es más del doble.
 Lo que el libro no calcula: en resonancia cada elemento reactivo soporta Q por la tensión de la fuente, 500 voltios, con una fuente de 20.
-El máximo de la tensión del capacitor no está exactamente en omega cero sino un poco antes, en omega cero por la raíz de uno menos uno sobre 2 Q cuadrado: 49 980 radianes por segundo y 500.1 voltios.
+El máximo de la tensión del capacitor no está exactamente en omega cero sino ligeramente antes, en omega cero por la raíz de uno menos uno sobre 2 Q cuadrado: 49 980 radianes por segundo y 500.1 voltios.
 Un barrido lineal de ngspice entre 7 y 9 kilohertz confirma los cruces de 7.071 amperes y ese máximo.
 En un filtro de potencia, esa sobretensión es la que fija la tensión nominal de los capacitores.
 :::
@@ -717,9 +717,9 @@ Sección 14.6, ecuación (14.48), tabla 14.4, p. 636.
 
 ::: {.notes}
 La tabla 14.4 del libro resume la dualidad.
-Las dos resonancias ocurren en la misma frecuencia, pero se comportan al revés: el circuito en serie ofrece un camino de impedancia mínima, y el paralelo una impedancia máxima.
+Las dos resonancias ocurren en la misma frecuencia, pero se comportan de manera opuesta: el circuito en serie ofrece un camino de impedancia mínima, y el paralelo una impedancia máxima.
 El serie amplifica tensiones en los elementos reactivos y el paralelo, corrientes.
-Ésta es la clave de los dos ejemplos propios que siguen.
+Ésta es la base de los dos ejemplos propios que siguen.
 Un banco de capacitores conectado a una red inductiva forma un resonante en paralelo, visto desde una fuente de corriente armónica: en su resonancia la tensión armónica de la barra es máxima y circula una corriente grande entre el banco y la red.
 Un filtro sintonizado es un resonante en serie: en su sintonía ofrece un camino de impedancia casi nula a la corriente armónica.
 La fórmula de las frecuencias de media potencia en función de Q vale para los dos circuitos, cada uno con su propio Q.
@@ -738,8 +738,8 @@ Sección 14.6, ejemplo 14.8, figura 14.27, p. 636.
 
 ::: {.notes}
 Con 8 kilohms, 0.2 milihenrys y 8 microfarads en paralelo, la frecuencia resonante es 25 kilorradianes por segundo.
-El factor de calidad del paralelo es R sobre omega cero L: 1600, enorme, y el ancho de banda queda en 15.6 radianes por segundo; por eso basta la aproximación omega cero menos y más B medios.
-Pero la fuente de la figura es de tensión y está conectada directamente sobre la resistencia: la potencia en R es la amplitud al cuadrado sobre 2R, 6.25 milivatios, a cualquier frecuencia.
+El factor de calidad del paralelo es R sobre omega cero L: 1600, muy alto, y el ancho de banda queda en 15.6 radianes por segundo; por eso basta la aproximación omega cero menos y más B medios.
+Sin embargo, la fuente de la figura es de tensión y está conectada directamente sobre la resistencia: la potencia en R es la amplitud al cuadrado sobre 2R, 6.25 milivatios, a cualquier frecuencia.
 La caída a la mitad en las frecuencias de media potencia es la del circuito alimentado por una fuente de corriente, como el de la figura 14.25, con 1.25 miliamperes de amplitud.
 Errata del libro: Ejemplo 14.8, p. 636, dice que la potencia disipada en ω1 y ω2 es Vm²/4R = 3.125 mW; debe decir Vm²/2R = 6.25 mW, porque la fuente de tensión de la figura 14.27 está conectada directamente sobre R; los 3.125 mW valen si el circuito se alimenta con una fuente de corriente, como el de la figura 14.25.
 :::
@@ -749,7 +749,7 @@ Errata del libro: Ejemplo 14.8, p. 636, dice que la potencia disipada en ω1 y �
 ![](img/cap14/fig-14-28.png){fig-alt="Figura 14.28: circuito del ejemplo 14.9. Una fuente de corriente Im cos ωt, con la flecha hacia arriba, alimenta tres ramas en paralelo: un capacitor de 0.1 F, una resistencia de 10 Ω y una rama con una bobina de 2 H en serie con una resistencia de 2 Ω." width="100%" style="max-height: 40vh"}
 
 - $\operatorname{Im}\mathbf{Y} = 0.1\,\omega - 2\omega/(4 + 4\omega^2) = 0$ da $\omega_0 = 2$ rad/s, con $\mathbf{Z} = 5\,\Omega$.
-- $1/\sqrt{LC} = 2.236$ rad/s: la $R$ en serie con $L$ corre la resonancia.
+- $1/\sqrt{LC} = 2.236$ rad/s: la $R$ en serie con $L$ desplaza la resonancia.
 
 ::: {.ref}
 Sección 14.6, ejemplo 14.9, figura 14.28, p. 637.
@@ -759,9 +759,9 @@ Sección 14.6, ejemplo 14.9, figura 14.28, p. 637.
 Aquí la bobina tiene una resistencia en serie, y el circuito ya no es el paralelo ideal.
 La admitancia de entrada suma la del capacitor, j omega por 0.1, la de la resistencia de 10 ohms, 0.1, y la de la rama de 2 ohms y 2 henrys, uno sobre 2 más j2 omega.
 Racionalizando esa última, su parte imaginaria es menos 2 omega sobre 4 más 4 omega cuadrado.
-La resonancia es donde la admitancia es real: igualando a cero la parte imaginaria sale omega cero igual a 2 radianes por segundo, y no 2.236, que sería uno sobre raíz de LC.
+La resonancia es donde la admitancia es real: igualando a cero la parte imaginaria resulta omega cero igual a 2 radianes por segundo, y no 2.236, que sería uno sobre raíz de LC.
 En ese punto la admitancia vale 0.2 siemens y la impedancia, 5 ohms resistivos.
-Es la misma topología que un banco de capacitores conectado a una red con resistencia: por eso, en el ejemplo propio que sigue, la fase nula y el máximo del barrido no caen en el mismo lugar.
+Es la misma topología que un banco de capacitores conectado a una red con resistencia: por eso, en el ejemplo propio que sigue, la fase nula y el máximo del barrido no coinciden.
 :::
 
 ## Ejemplo propio: el banco y la red de tres barras
@@ -795,7 +795,7 @@ Aplica la sección 14.6 (figura 14.25); ejemplo propio, datos supuestos; esquema
 :::
 
 ::: {.notes}
-El esquema muestra lo que ve la barra 2 a una armónica h, con datos supuestos y por fase.
+El esquema muestra lo que se ve desde la barra 2 a una armónica h, con datos supuestos y por fase.
 La carga no lineal es una fuente de corriente que inyecta en la barra.
 Entre la barra y tierra quedan tres ramas en paralelo: la red, reducida a su equivalente de Thevenin a 50 hertz, 3.74 ohms en serie con una reactancia que a la armónica h vale h por 18.66; la carga lineal, 200 ohms y h por 60; y el banco, cuya reactancia de 1000 ohms se divide por h.
 Es el resonante en paralelo de la figura 14.25 con resistencias en serie con las inductancias, como en el ejemplo 14.9.
@@ -829,19 +829,19 @@ Con los datos supuestos, la impedancia de Thevenin de la red sola vista desde la
 Si se desprecia la resistencia, el resonante en paralelo entre esa reactancia y la del banco ocurre donde se igualan: h por la reactancia de la red igual a la del banco sobre h.
 La segunda forma es la de los estudios de armónicas: la potencia de cortocircuito trifásica de la barra, 933.7 megavoltamperes con la tensión eficaz de línea, sobre la potencia reactiva del banco, 17.4 megavares.
 Da 7.32, el mismo valor que el capítulo 10 obtuvo como uno sobre raíz de X por B.
-La regla dice algo útil sin cálculo: cuanto más débil es la red en esa barra o más grande el banco, más baja queda la resonancia, y más cerca de la quinta y la séptima armónica, que son las que más abundan.
+De la regla se deduce una conclusión útil sin cálculo: cuanto más débil es la red en esa barra o más grande el banco, más baja queda la resonancia, y más cerca de la quinta y la séptima armónica, que son las que más abundan.
 :::
 
 ## Ejemplo propio: el barrido con y sin carga
 
 :::: {.columns}
 ::: {.column width="64%"}
-![](img/cap14/grafica-resonancia-banco-red.png){fig-alt="Gráfica propia: módulo de la impedancia vista desde la barra 2 con el banco de 1 mS, en función del orden armónico h entre 1 y 15. Sin la carga, un pico agudo de 4988 Ω en h = 7.32, justo sobre la línea vertical de la estimación √(Scc/QC) = 7.32. Con la carga de 200 + j60 Ω, un pico más bajo y ancho, de 1166 Ω en h = 8.28."}
+![](img/cap14/grafica-resonancia-banco-red.png){fig-alt="Gráfica propia: módulo de la impedancia vista desde la barra 2 con el banco de 1 mS, en función del orden armónico h entre 1 y 15. Sin la carga, un pico agudo de 4988 Ω en h = 7.32, exactamente sobre la línea vertical de la estimación √(Scc/QC) = 7.32. Con la carga de 200 + j60 Ω, un pico más bajo y ancho, de 1166 Ω en h = 8.28."}
 :::
 ::: {.column width="36%"}
 - Sin carga: 4988 Ω en $h = 7.321$.
 - Con carga: 1166.08 Ω en $h = 8.2815$ (414.08 Hz).
-- La carga corre el pico y lo amortigua.
+- La carga desplaza el pico y lo amortigua.
 - Fase nula en $h = 8.240$, no en el pico.
 :::
 ::::
@@ -852,9 +852,9 @@ Aplica la sección 14.6 y el ejemplo 14.9 del libro (p. 637); ejemplo propio, da
 
 ::: {.notes}
 El barrido resuelve la red completa, con los datos supuestos, en cada orden armónico: la matriz de admitancias a la frecuencia h por 50 hertz, como en el capítulo 10.
-Sin la carga, el pico está en 7.321: la estimación es prácticamente exacta, porque la resistencia de la red es chica.
+Sin la carga, el pico está en 7.321: la estimación es prácticamente exacta, porque la resistencia de la red es pequeña.
 Con la carga, la rama inductiva queda en paralelo con la de la red y baja la inductancia equivalente, lo que sube la resonancia a 8.28; su resistencia absorbe energía y baja el pico más de cuatro veces, el papel de R en el resonante en paralelo.
-Por eso una red vacía, de madrugada, resuena más fuerte que una cargada.
+Por eso una red vacía, de madrugada, resuena con más intensidad que una cargada.
 Como en el ejemplo 14.9 del libro, un capacitor en paralelo con una rama R-L, la frecuencia de fase nula y la del máximo ya no coinciden ni son uno sobre raíz de LC.
 Un barrido de ngspice entre 50 y 750 hertz da 1166.085 ohms en 414.075 hertz.
 :::
@@ -876,15 +876,15 @@ Aplica la sección 14.6; ejemplo propio, datos supuestos.
 ::: {.notes}
 En el pico, con los datos supuestos, un ampere inyectado produce 1166 voltios en la barra; la corriente del banco es esa tensión sobre su reactancia a 414 hertz, 1000 sobre 8.28, unos 121 ohms.
 La corriente armónica circula amplificada casi diez veces entre el banco y la red: calienta el banco y puede hacer actuar sus fusibles, aunque la carga no lineal inyecte poco.
-A la quinta armónica la red está todavía debajo de la resonancia, pero en su flanco: la impedancia sube un 60 por ciento respecto de la red sin banco, el aumento de tensión armónica que encontró el capítulo 10.
-Para la optimización de topología: un banco bien elegido a 50 hertz no dice nada de su comportamiento a 250 o a 400.
-Abrir o cerrar una línea cambia la potencia de cortocircuito de las barras vecinas y mueve la resonancia de cada banco; a cada configuración candidata le corresponde un barrido, o al menos la estimación con la raíz.
+A la quinta armónica la red está todavía debajo de la resonancia, pero en su flanco: la impedancia sube un 60 por ciento respecto de la red sin banco, el aumento de tensión armónica obtenido en el capítulo 10.
+Para la optimización de topología: un banco bien elegido a 50 hertz no informa sobre su comportamiento a 250 o a 400.
+Abrir o cerrar una línea cambia la potencia de cortocircuito de las barras vecinas y desplaza la resonancia de cada banco; a cada configuración candidata le corresponde un barrido, o al menos la estimación con la raíz.
 :::
 
 # 14.7 Filtros pasivos
 
 ::: {.notes}
-Los cuatro tipos de filtro y sus circuitos básicos, que salen del RC y del RLC en serie. En las redes de potencia, el filtro sintonizado: un resonante en serie conectado a la barra, en lugar del banco.
+Los cuatro tipos de filtro y sus circuitos básicos, que se obtienen del RC y del RLC en serie. En las redes de potencia, el filtro sintonizado: un resonante en serie conectado a la barra, en lugar del banco.
 :::
 
 ## Cuatro tipos de filtro
@@ -897,7 +897,7 @@ Los cuatro tipos de filtro y sus circuitos básicos, que salen del RC y del RLC 
 | Rechazabanda | fuera de $\omega_1$ a $\omega_2$ | 1 | 1 | 0 |
 
 - $\omega_c$: frecuencia de corte; $\omega_0$: frecuencia central.
-- Mirar $H(0)$ y $H(\infty)$ alcanza para clasificar un filtro.
+- Evaluar $H(0)$ y $H(\infty)$ basta para clasificar un filtro.
 
 ::: {.ref}
 Sección 14.7, figura 14.30, tabla 14.5, ejemplo 14.10, pp. 637–641.
@@ -907,7 +907,7 @@ Sección 14.7, figura 14.30, tabla 14.5, ejemplo 14.10, pp. 637–641.
 «Un filtro es un circuito que se diseña para dejar pasar señales con frecuencias deseadas y rechazar o atenuar otras.» — p. 637.
 Es pasivo si sólo tiene R, L y C, y activo si además tiene amplificadores operacionales.
 Según la banda que deja pasar hay cuatro tipos; la tabla da los valores que los identifican en los filtros de primer y segundo orden.
-El atajo del ejemplo 14.10: con un inductor en serie y R y C en paralelo a la salida, H vale 1 en cd y 0 a frecuencia infinita, así que es un pasabajas, de segundo orden; su corte, 742 radianes por segundo, sale de igualar H al cuadrado a un medio.
+El método abreviado del ejemplo 14.10: con un inductor en serie y R y C en paralelo a la salida, H vale 1 en cd y 0 a frecuencia infinita, así que es un pasabajas, de segundo orden; su corte, 742 radianes por segundo, se obtiene al igualar H al cuadrado a un medio.
 El rechazabanda también se llama de muesca.
 Errata del libro: recuadro de la p. 639, dice que un filtro pasabajas deja pasar «únicamente las frecuencias de cd superiores a la frecuencia de corte»; debe decir las frecuencias desde cd hasta la frecuencia de corte, porque un pasabajas tiene H(0) = 1 y atenúa por encima de ωc; tal como está, la frase describe un pasaaltas.
 :::
@@ -931,13 +931,13 @@ Sección 14.7, ecuaciones (14.50)–(14.57), figuras 14.31–14.38, ejemplo 14.1
 :::
 
 ::: {.notes}
-Todos salen del RC y del RLC en serie, eligiendo de qué elementos se toma la salida.
+Todos se obtienen del RC y del RLC en serie, eligiendo de qué elementos se toma la salida.
 La frecuencia de corte es la de media potencia, donde H cae al 70.7 por ciento de su máximo, y en el diagrama de Bode es la esquina.
-Con un RL también se arman: salida en R da un pasabajas y salida en L, un pasaaltas.
+Con un RL también se forman: salida en R da un pasabajas y salida en L, un pasaaltas.
 El pasabanda y el rechazabanda son el circuito resonante en serie, y sus salidas son las dos partes de la misma tensión de entrada: suman exactamente 1 a toda frecuencia.
 En el ejemplo 14.11, un rechazabanda para 200 hertz con 100 hertz de ancho de rechazo y 150 ohms lleva L igual a R sobre B, 0.2387 henrys, y C de 2.653 microfarads.
-Un pasabanda también se puede armar con un pasabajas y un pasaaltas en cascada, pero en un circuito pasivo la segunda etapa carga a la primera.
-Para tener ganancia hacen falta elementos activos.
+Un pasabanda también se puede formar con un pasabajas y un pasaaltas en cascada, pero en un circuito pasivo la segunda etapa carga a la primera.
+Para tener ganancia se requieren elementos activos.
 :::
 
 ## Ejemplo 14.10 del libro: clasificar por los extremos
@@ -954,7 +954,7 @@ Sección 14.7, ejemplo 14.10, figura 14.39, pp. 640–641.
 ::: {.notes}
 Se pide reconocer el tipo de filtro y su frecuencia de corte.
 La bobina va en serie y, a la salida, la resistencia y el capacitor en paralelo: la división de tensión con R en paralelo con uno sobre sC da R sobre s cuadrado RLC más sL más R.
-El atajo de la tabla de tipos son los extremos: en cd la bobina es un corto y el capacitor un abierto, y la salida es toda la entrada; a frecuencia infinita la bobina se abre y la salida se anula. Es un pasabajas, y de segundo orden.
+El método abreviado de la tabla de tipos son los extremos: en cd la bobina es un corto y el capacitor un abierto, y la salida es toda la entrada; a frecuencia infinita la bobina se abre y la salida se anula. Es un pasabajas, y de segundo orden.
 Para el corte se iguala el cuadrado del módulo a un medio; con los valores del libro, y omega en kilorradianes por segundo, queda una ecuación bicuadrada, 16 omega a la cuarta menos 7 omega cuadrado menos 1 igual a cero, cuya raíz positiva da 742 radianes por segundo.
 :::
 
@@ -984,8 +984,8 @@ Sección 14.7, ejemplo 14.11 (circuito de la figura 14.37), p. 642; esquema prop
 ::: {.notes}
 El libro pide los elementos de un rechazabanda como el de la figura 14.37 que elimine una senoide de 200 hertz y deje pasar las demás, con 150 ohms y 100 hertz de ancho de banda; no lo dibuja con valores, y el esquema propio lo hace.
 El rechazabanda es el RLC en serie con la salida tomada sobre la bobina y el capacitor juntos, así que valen las fórmulas de la resonancia en serie.
-El ancho de banda en radianes por segundo es 200 pi; como B es R sobre L, la bobina sale de 0.2387 henrys.
-La frecuencia de rechazo es la resonante, 400 pi radianes por segundo, y de uno sobre raíz de LC sale el capacitor de 2.653 microfarads.
+El ancho de banda en radianes por segundo es 200 pi; como B es R sobre L, la bobina resulta de 0.2387 henrys.
+La frecuencia de rechazo es la resonante, 400 pi radianes por segundo, y de uno sobre raíz de LC se obtiene el capacitor de 2.653 microfarads.
 En 200 hertz la combinación de L y C es un corto, y la salida se anula.
 :::
 
@@ -1010,12 +1010,12 @@ Aplica la sección 14.7, figura 14.37, y la ecuación (14.38); más allá del li
 
 ::: {.notes}
 En las redes de potencia el filtro pasivo más común es el sintonizado simple: una rama R-L-C en serie conectada entre la barra y tierra, cuya resonancia en serie se ubica en la armónica que se quiere absorber.
-Cumple dos papeles a la vez.
+Cumple dos funciones a la vez.
 La corriente que inyecta la carga encuentra en la sintonía un camino de impedancia mínima, casi R: la corriente del filtro es la salida de un pasabanda.
 La tensión de la barra, con la impedancia de la red en serie, es la salida de un rechazabanda: en la sintonía la rama casi la cortocircuita.
 A la frecuencia fundamental la rama es capacitiva, y muchos filtros son bancos a los que se agregó un reactor en serie.
 El diseño usa tres datos: la reactancia a 50 hertz, que fija la potencia reactiva; el orden de sintonía; y el factor de calidad.
-Las fórmulas salen de que a 50 hertz la reactancia neta es X C menos X L, y en la sintonía las dos se igualan.
+Las fórmulas se deducen de que a 50 hertz la reactancia neta es X C menos X L, y en la sintonía las dos se igualan.
 :::
 
 ## Ejemplo propio: un filtro de quinta en lugar del banco
@@ -1044,7 +1044,7 @@ Aplica la sección 14.7 y la ecuación (14.38); ejemplo propio, datos supuestos.
 ::: {.notes}
 Ejemplo propio, con datos supuestos: la misma red, la misma carga y la misma inyección de quinta armónica, 25 amperes de pico en la barra 2, que en el capítulo 10; el orden de sintonía y el factor de calidad son valores típicos elegidos para el ejemplo.
 Se reemplaza el banco por un filtro que entregue la misma potencia reactiva a 50 hertz, es decir con mil ohms de reactancia neta.
-Con h t al cuadrado igual a 22.09 salen las dos reactancias a 50 hertz y la resistencia; pasadas a elementos, 3.039 microfarads y 150.9 milihenrys, sintonizados en 235 hertz.
+Con h t al cuadrado igual a 22.09 se obtienen las dos reactancias a 50 hertz y la resistencia; pasadas a elementos, 3.039 microfarads y 150.9 milihenrys, sintonizados en 235 hertz.
 Con Q igual a 40 el ancho de banda es menos de 6 hertz: el filtro es muy selectivo.
 A 50 hertz la tensión del capacitor es la de la barra por X C sobre X f: el reactor la eleva un 4.7 por ciento, en general h t cuadrado sobre h t cuadrado menos uno, y los capacitores se eligen con esa tensión nominal.
 :::
@@ -1086,9 +1086,9 @@ Aplica la sección 14.5; ejemplo propio, datos supuestos; gráfica propia.
 
 ::: {.notes}
 El módulo de la impedancia del filtro, en escala logarítmica, sigue a la reactancia capacitiva a la izquierda de la sintonía y a la inductiva a la derecha; en el cruce, 4.7, sólo queda la resistencia, 5.57 ohms.
-A 50 hertz vale mil ohms: el filtro es un capacitor algo más chico que el banco.
+A 50 hertz vale mil ohms: el filtro es un capacitor algo más pequeño que el banco.
 En la quinta armónica, la reactancia inductiva es 237.08 ohms y la capacitiva 209.48: la diferencia, 27.6 ohms, deja una impedancia de 28.15 ohms a 78.6 grados, inductiva.
-Eso es deliberado: la sintonía queda debajo de la armónica, y la quinta ve al filtro del lado inductivo.
+Eso es deliberado: la sintonía queda debajo de la armónica, y para la quinta el filtro queda del lado inductivo.
 Las frecuencias de media potencia, donde el módulo es raíz de 2 por R, son 232.08 y 237.96 hertz.
 Un barrido lineal de ngspice de la rama sola, con los datos supuestos, confirma el mínimo y esos dos cruces.
 :::
@@ -1117,7 +1117,7 @@ Con el filtro, la impedancia tiene un mínimo casi en la sintonía, apenas por d
 El pico de 1166 ohms en 8.28 desapareció, pero apareció otro, de 251 ohms en 4.06, unos 203 hertz.
 Ese pico es inevitable: por debajo de su sintonía el filtro es capacitivo y forma, con la reactancia de la red, otra resonancia en paralelo.
 Un filtro no elimina la resonancia: la baja a una zona sin armónicas importantes y la deja mucho más amortiguada.
-Desde la sintonía hasta h igual a 15 la curva del filtro queda debajo incluso de la red sin compensación: la séptima ve 66 ohms en lugar de 353.
+Desde la sintonía hasta h igual a 15 la curva del filtro queda debajo incluso de la red sin compensación: a la séptima corresponden 66 ohms en lugar de 353.
 Un barrido de ngspice de la red completa da 251.217 ohms en 202.98 hertz y 20.547 ohms en 250 hertz.
 :::
 
@@ -1146,7 +1146,7 @@ Con el banco eran 3030.6 voltios, el 2.85 por ciento de la fundamental; sin comp
 El filtro baja la armónica seis veces respecto del banco.
 Como valor de referencia, la norma IEEE 519 recomienda no pasar de 1.5 por ciento por armónica en barras de 69 a 161 kilovoltios: el banco y la red sin compensación lo superan, y sólo el filtro queda por debajo.
 De los 25 amperes, el filtro absorbe 18.25; el resto va a la red y a la carga.
-El pico paralelo se estima como el del banco, con la inductancia del filtro sumada a la de la red, porque por debajo de la sintonía la rama equivale a un capacitor más chico: 3.98, que la carga corre a 4.06.
+El pico paralelo se estima como el del banco, con la inductancia del filtro sumada a la de la red, porque por debajo de la sintonía la rama equivale a un capacitor más pequeño: 3.98, que la carga desplaza a 4.06.
 :::
 
 ## Ejemplo propio: por qué 4.7 y no 5
@@ -1162,7 +1162,7 @@ Aplica las secciones 14.5 a 14.7; ejemplo propio, datos supuestos.
 :::
 
 ::: {.notes}
-Las dos razones salen de la respuesta en frecuencia.
+Las dos razones se deducen de la respuesta en frecuencia.
 La primera es la deriva: los capacitores pierden capacidad con la temperatura, el envejecimiento o la falla de elementos internos, y la sintonía, que va con uno sobre raíz de LC, sube.
 Si el filtro estuviera sintonizado en 5 exacto, una deriva dejaría la quinta por debajo de la sintonía, del lado capacitivo, en el flanco que lleva al pico paralelo; sintonizado en 4.7, la quinta queda siempre del lado inductivo.
 La segunda es el pico paralelo: con la sintonía en 5 se acercaría a la armónica que se quiere filtrar.
@@ -1174,7 +1174,7 @@ Para la topología: si una maniobra baja la potencia de cortocircuito, el pico p
 # 14.8 Filtros activos
 
 ::: {.notes}
-Con amplificadores operacionales se evitan los inductores y se logra ganancia. Vemos los de primer orden, el pasabanda en cascada del ejemplo 14.13, cuyas esquinas no son sus puntos de media potencia, y el rechazabanda.
+Con amplificadores operacionales se evitan los inductores y se logra ganancia. Se presentan los de primer orden, el pasabanda en cascada del ejemplo 14.13, cuyas esquinas no son sus puntos de media potencia, y el rechazabanda.
 :::
 
 ## Primer orden: el inversor con impedancias
@@ -1203,9 +1203,9 @@ Sección 14.8, ecuaciones (14.58)–(14.64), figuras 14.41–14.43, ejemplo 14.1
 :::
 
 ::: {.notes}
-Los filtros pasivos no dan ganancia mayor que 1, necesitan inductores grandes y andan mal a baja frecuencia.
+Los filtros pasivos no dan ganancia mayor que 1, necesitan inductores grandes y tienen un desempeño deficiente a baja frecuencia.
 Los activos, con resistencias, capacitores y amplificadores operacionales, evitan los inductores, pueden amplificar y aíslan cada etapa: se diseñan por separado y se conectan en cascada, y sus diagramas de Bode se suman.
-Su contra es que dependen de una fuente de alimentación.
+Su desventaja es que dependen de una fuente de alimentación.
 La base es el inversor del capítulo 5, con impedancias.
 Con la retroalimentación Rf en paralelo con Cf queda un pasabajas con ganancia de cd menos Rf sobre Ri y corte en uno sobre Rf Cf, independiente de Ri.
 Con Ri en serie con Ci en la entrada queda un pasaaltas, con corte en uno sobre Ri Ci y la misma ganancia a alta frecuencia.
@@ -1236,8 +1236,8 @@ Sección 14.8, ejemplo 14.12, ecuación (14.61), figura 14.42, p. 646; esquema p
 ::: {.notes}
 Se pide un pasabajas activo con ganancia de cd 4 y frecuencia de corte de 500 hertz.
 Es el inversor de la figura 14.42: la frecuencia de corte depende sólo de la retroalimentación, uno sobre Rf Cf, y la ganancia de cd es Rf sobre Ri, con signo menos.
-Hay tres incógnitas y dos condiciones, así que se elige una: con Cf de 0.2 microfarads, Rf sale de 1.59 kilohms y Ri, de un cuarto de eso, 397.9 ohms.
-El libro arma el circuito con valores normalizados, 1.6 kilohms y 400 ohms, que es lo que dibuja el esquema propio: la ganancia sigue siendo 4 y el corte se corre a 497.4 hertz, una diferencia sin importancia.
+Hay tres incógnitas y dos condiciones, así que se elige una: con Cf de 0.2 microfarads, Rf resulta de 1.59 kilohms y Ri, de un cuarto de eso, 397.9 ohms.
+El libro forma el circuito con valores normalizados, 1.6 kilohms y 400 ohms, que es lo que dibuja el esquema propio: la ganancia sigue siendo 4 y el corte se desplaza a 497.4 hertz, una diferencia despreciable.
 El signo menos de la ganancia es una inversión de fase, que no cambia el módulo.
 :::
 
@@ -1270,8 +1270,8 @@ Sección 14.8, ecuaciones (14.65)–(14.73), figuras 14.44 y 14.45, pp. 644–64
 Un pasabajas que fija la esquina superior, un pasaaltas que fija la inferior y un inversor que da la ganancia, en cascada.
 Cada etapa invierte; tres inversiones dejan un signo menos en el total.
 La frecuencia central es la media geométrica de las dos esquinas, y el ancho de banda y Q se definen como en la resonancia.
-En la frecuencia central el módulo no es Rf sobre Ri: cada etapa todavía atenúa algo en la banda de la otra, y la ganancia en la banda K lleva el factor omega 2 sobre omega 1 más omega 2.
-Ojo con los nombres: omega 1 y omega 2 son las esquinas de cada etapa, no las frecuencias de media potencia del conjunto.
+En la frecuencia central el módulo no es Rf sobre Ri: cada etapa todavía atenúa levemente en la banda de la otra, y la ganancia en la banda K lleva el factor omega 2 sobre omega 1 más omega 2.
+Se debe tener en cuenta la notación: omega 1 y omega 2 son las esquinas de cada etapa, no las frecuencias de media potencia del conjunto.
 Coinciden aproximadamente sólo si las dos esquinas están muy separadas; si no, cada factor de primer orden sigue atenuando en la esquina del otro.
 El ejemplo siguiente lo muestra con números.
 :::
@@ -1291,7 +1291,7 @@ Sección 14.8, ejemplo 14.13, figura 14.45, p. 647.
 El ejemplo usa el circuito de tres etapas de la figura 14.45 y pide los valores para que deje pasar de 250 a 3000 hertz con ganancia 10 en la banda, usando resistencias de 20 kilohms en las dos primeras etapas.
 La primera etapa es un pasabajas inversor: su capacitor C1, en paralelo con R en la retroalimentación, fija la esquina superior.
 La segunda es un pasaaltas inversor: C2, en serie con R en la entrada, fija la esquina inferior.
-La tercera es un inversor sin capacitores; el cociente Rf sobre Ri ajusta la ganancia, que no es simplemente ese cociente, porque cada etapa atenúa un poco en la banda de la otra.
+La tercera es un inversor sin capacitores; el cociente Rf sobre Ri ajusta la ganancia, que no es sólo ese cociente, porque cada etapa atenúa levemente en la banda de la otra.
 Las tres inversiones dan un signo menos en total.
 :::
 
@@ -1368,9 +1368,9 @@ Sección 14.8, ecuaciones (14.74)–(14.77), figuras 14.46 y 14.47, pp. 645–64
 :::
 
 ::: {.notes}
-Un sumador junta las salidas de un pasabajas que fija la esquina inferior y de un pasaaltas que fija la superior: entre las dos esquinas ninguna señal pasa del todo.
+Un sumador junta las salidas de un pasabajas que fija la esquina inferior y de un pasaaltas que fija la superior: entre las dos esquinas ninguna señal pasa por completo.
 En la frecuencia central el numerador se reduce y la ganancia cae al factor 2 omega 1 sobre la suma; la muesca es más profunda cuanto más separadas están las esquinas.
-Una muesca angosta y profunda, de Q alto, no se logra así: hace falta un segundo orden, como el RLC de la sección 14.7.
+Una muesca angosta y profunda, de Q alto, no se logra así: se requiere un segundo orden, como el RLC de la sección 14.7.
 En el problema de práctica 14.13, con Q igual a 10, los capacitores de la respuesta ponen el pasabajas en 21 y el pasaaltas en 19 kilorradianes por segundo: en omega cero la ganancia es 1.05 K, un realce.
 Errata del libro: ecuación (14.75) y primer paso de (14.77), p. 646, ponen el pasabajas en ω2 y el pasaaltas en ω1, con (jω)²/ω1ω1 en el numerador; debe decir el pasabajas en ω1 y el pasaaltas en ω2, con (jω)²/ω1ω2, porque así lo fija la figura 14.46, y con las esquinas impresas la ganancia en ω0 sería 2ω2/(ω1 + ω2) > K, un pico y no el resultado 2ω1/(ω1 + ω2) de (14.77).
 :::
@@ -1396,7 +1396,7 @@ C' = \frac{C}{K_mK_f},
 $$
 
 - Magnitud: impedancias por $K_m$; $\omega_0$, $Q$, $B$ y las ganancias no cambian.
-- Frecuencia: la respuesta se corre por $K_f$; $Q$ no cambia.
+- Frecuencia: la respuesta se desplaza por $K_f$; $Q$ no cambia.
 - Por unidad: $K_m = 1/Z_{\text{base}}$; con 132 kV y 100 MVA, $Z_{\text{base}} = 174.24\,\Omega$.
 
 ::: {.ref}
@@ -1406,7 +1406,7 @@ Sección 14.9, ecuaciones (14.78)–(14.86), pp. 648–650.
 ::: {.notes}
 «El escalamiento de magnitud es el proceso de incrementar todas las impedancias en una red por un factor y permanece invariable la respuesta en frecuencia.» — p. 649.
 Para multiplicar todas las impedancias por Km, R y L se multiplican y C se divide.
-El de frecuencia mantiene las impedancias y corre la respuesta: L y C se dividen por Kf, R no cambia, y las frecuencias de resonancia, de esquina y los anchos de banda se multiplican por Kf.
+El de frecuencia mantiene las impedancias y desplaza la respuesta: L y C se dividen por Kf, R no cambia, y las frecuencias de resonancia, de esquina y los anchos de banda se multiplican por Kf.
 Los filtros se tabulan así, como prototipos de un radián por segundo y un ohm.
 Expresar una red en por unidad es dividir todas las impedancias por la impedancia base: un escalamiento de magnitud, que no altera ninguna resonancia ni ningún cociente de tensiones; el banco de mil ohms vale 5.739 por unidad.
 Errata del libro: problema de práctica 14.14, p. 651, da en la respuesta «R₁′ = R₂′ = 1 061 kΩ»; debe decir 1.061 kΩ, porque con capacitores de 1 F que pasan a 15 nF y K_f = 2π × 10⁴ resulta K_m = 1/(15 × 10⁻⁹ · 2π × 10⁴) = 1061, y las resistencias de 1 Ω pasan a 1061 Ω.
@@ -1428,7 +1428,7 @@ El prototipo es un pasabajas Butterworth de cuarto orden normalizado: corte en u
 Se pide llevarlo a 50 kilohertz con resistencias de 10 kilohms.
 El factor de frecuencia es 2 pi por 50 mil, y el de magnitud, 10 mil.
 Cada bobina se multiplica por Km sobre Kf y cada capacitor se divide por el producto.
-Resolviendo la escalera, el prototipo tiene ganancia 0.5 en cd, por el divisor entre las dos resistencias, y en un radián por segundo está 3.01 decibeles más abajo; el circuito escalado da lo mismo en 50 kilohertz.
+Resolviendo la escalera, el prototipo tiene ganancia 0.5 en cd, por el divisor entre las dos resistencias, y en un radián por segundo está 3.01 decibeles más abajo; el circuito escalado da el mismo resultado en 50 kilohertz.
 Errata del libro: ejemplo 14.14, p. 651, compara el circuito escalado con el prototipo de la «figura 1.48a)»; debe decir figura 14.48a), porque el prototipo de este ejemplo es el de la figura 14.48a), como dice su enunciado.
 Errata del libro: figura 14.48b), p. 651, rotula la segunda bobina con «24.35 H»; debe decir 24.35 mH, porque L₂′ = 0.765 × 10⁴/(π × 10⁵) = 0.02435 H, como calcula el texto del ejemplo.
 :::
@@ -1453,9 +1453,9 @@ Aplica la sección 14.9, ecuación (14.86); ejemplo propio, datos supuestos.
 
 ::: {.notes}
 Ejemplo propio, con datos supuestos: se parte del filtro de quinta de la sección 14.7.
-Para una red de 60 hertz con el mismo orden de sintonía, toda la respuesta se corre por 1.2: la sintonía pasa de 235 a 282 hertz, R no cambia y L y C se dividen por 1.2; las reactancias a la nueva fundamental son las mismas, así que la potencia reactiva no cambia.
+Para una red de 60 hertz con el mismo orden de sintonía, toda la respuesta se desplaza por 1.2: la sintonía pasa de 235 a 282 hertz, R no cambia y L y C se dividen por 1.2; las reactancias a la nueva fundamental son las mismas, así que la potencia reactiva no cambia.
 Para una barra de 13.2 kilovoltios con la misma potencia reactiva, las impedancias se dividen por el cuadrado de la relación de tensiones, 100.
-Las dos juntas salen de la fórmula general.
+Las dos juntas se obtienen de la fórmula general.
 Recalculando cada circuito desde sus elementos, la sintonía da 282, 235 y 282 hertz, y Q da 40 en los tres.
 En un estudio de armónicas el escalamiento es implícito: por unidad y orden h; por eso la regla de la raíz de la potencia de cortocircuito sobre la del banco vale igual a cualquier nivel de tensión.
 :::
@@ -1472,13 +1472,13 @@ Aplica la sección 14.9, ecuación (14.86); ejemplo propio, datos supuestos; esq
 Los mismos cuatro filtros de la tabla, con datos supuestos, dibujados como la rama que se conecta entre la barra y tierra.
 De izquierda a derecha: el original de 132 kilovoltios y 50 hertz; el escalado en frecuencia a 60 hertz, con la misma resistencia y la bobina y el capacitor divididos por 1.2; el escalado en magnitud a 13.2 kilovoltios, con las impedancias divididas por 100, es decir R y L divididas y C multiplicado por 100; y el que combina los dos.
 El dibujo es el mismo en los cuatro casos: sólo cambian los valores.
-Eso es lo que dice el escalamiento: la forma de la respuesta, la sintonía en h igual a 4.7, el factor de calidad de 40 y la potencia reactiva de 17.424 megavares no cambian.
+Eso es lo que establece el escalamiento: la forma de la respuesta, la sintonía en h igual a 4.7, el factor de calidad de 40 y la potencia reactiva de 17.424 megavares no cambian.
 :::
 
 # 14.10 y 14.11 PSpice y MATLAB
 
 ::: {.notes}
-El barrido de ca obtiene la respuesta en frecuencia en el simulador; lo hacemos en ngspice, que lee la misma descripción de circuito que PSpice, y vemos que un barrido grueso puede perder un pico agudo.
+El barrido de ca obtiene la respuesta en frecuencia en el simulador; se hace en ngspice, que lee la misma descripción de circuito que PSpice, y se muestra que un barrido grueso puede perder un pico agudo.
 :::
 
 ## El barrido de ca
@@ -1494,7 +1494,7 @@ Secciones 14.10 y 14.11, figuras 14.50–14.61, ejemplo 14.15, pp. 652–657.
 :::
 
 ::: {.notes}
-PSpice resuelve el estado senoidal en cada frecuencia de una lista; el barrido lineal amontona los puntos en un extremo, el logarítmico los reparte como el eje de Bode.
+PSpice resuelve el estado senoidal en cada frecuencia de una lista; el barrido lineal concentra los puntos en un extremo, el logarítmico los reparte como el eje de Bode.
 En ngspice: la línea .ac, lecturas con vm, vp y vdb, y meas para máximos y cruces.
 MATLAB usa los coeficientes de numerador y denominador; step y lsim adelantan los capítulos 15 y 16.
 El ejemplo 14.15, un pasabajas barrido en forma lineal, está en la diapositiva siguiente.
@@ -1518,7 +1518,7 @@ La entrada pasa por 8 kilohms y la salida queda sobre 1 kilohm en paralelo con 1
 En cd el capacitor está abierto y el circuito es un divisor resistivo: la ganancia es 1 sobre 9, 0.111.
 Con el capacitor, la función es mil sobre nueve mil más j omega por 8, que en hertz es uno sobre 9 más j 16 pi por 10 a la menos 3 por f: un pasabajas de primer orden con corte en 179 hertz.
 El libro lo barre en forma lineal de 1 a 1000 hertz con 50 puntos.
-Errata del libro: ejemplo 14.15, p. 653, dice H(ω) = 1/(9 + j16π × 10⁻³); debe decir 1/(9 + j16π × 10⁻³f), porque sin la frecuencia la expresión es una constante; sale de la línea anterior del libro, 1000/(9000 + jω8), con ω = 2πf.
+Errata del libro: ejemplo 14.15, p. 653, dice H(ω) = 1/(9 + j16π × 10⁻³); debe decir 1/(9 + j16π × 10⁻³f), porque sin la frecuencia la expresión es una constante; se obtiene de la línea anterior del libro, 1000/(9000 + jω8), con ω = 2πf.
 Errata del libro: ejemplo 14.15, p. 652, dice «la tensión de salida vs»; debe decir de entrada, porque vs es la fuente que excita el circuito, mientras que la salida es vo, la tensión del capacitor.
 :::
 
@@ -1541,7 +1541,7 @@ Por eso el libro barre por década entre 300 y 3000 hertz, un intervalo que cont
 La diapositiva siguiente muestra la netlist de ngspice y qué se pierde con ese barrido.
 :::
 
-## Ejemplo 14.16 del libro: lo que el barrido no ve
+## Ejemplo 14.16 del libro: lo que el barrido no muestra
 
 :::: {.columns}
 ::: {.column width="56%"}
@@ -1570,7 +1570,7 @@ Ejemplo 14.16 del libro, figuras 14.55–14.58, pp. 654–655; netlist propia.
 Se piden los diagramas de Bode de la tensión del capacitor en un RLC en serie de 2 ohms, 10 milihenrys y 4 microfarads, con una fuente de 10 voltios de ca.
 La resonancia está en 5 kilorradianes por segundo, 795.8 hertz, con Q igual a 25: el capacitor llega a 250 voltios, casi 48 decibeles.
 La netlist es la del libro, con su barrido por década de 300 a 3000 hertz y 50 puntos por década.
-Pero dos puntos vecinos están a un factor 1.047: junto al pico, entre 789.1 y 826.3 hertz, hay 37.2 hertz, más que el ancho de banda del circuito.
+Sin embargo, dos puntos vecinos están a un factor 1.047: junto al pico, entre 789.1 y 826.3 hertz, hay 37.2 hertz, más que el ancho de banda del circuito.
 La muestra más alta queda en 789.1 hertz con 47.32 decibeles: el pico dibujado está 0.64 decibeles por debajo del real.
 Con un barrido lineal de 700 a 900 hertz y doscientos mil puntos, ngspice da 250.05 voltios en 795.46 hertz y la fase de menos 90 grados en 795.77.
 Regla: el paso del barrido debe ser menor que el ancho de banda de cualquier resonancia.
@@ -1579,7 +1579,7 @@ Regla: el paso del barrido debe ser menor que el ancho de banda de cualquier res
 # 14.12 Aplicaciones
 
 ::: {.notes}
-El libro desarrolla un receptor de radio, un teléfono de tonos y una red de separación de altavoces; agregamos dónde aparecen las mismas ideas en una red de potencia.
+El libro desarrolla un receptor de radio, un teléfono de tonos y una red de separación de altavoces; se agrega dónde aparecen las mismas ideas en una red de potencia.
 :::
 
 ## Aplicaciones
@@ -1617,7 +1617,7 @@ C = \frac{1}{4\pi^2f_0^2L}
 $$
 
 - 1600 kHz: 9.9 nF; 540 kHz: 86.9 nF.
-- Frecuencia × 2.96 pide capacidad × 8.8.
+- Frecuencia × 2.96 requiere capacidad × 8.8.
 :::
 ::::
 
@@ -1629,7 +1629,7 @@ Sección 14.12.1, ejemplo 14.17, figura 14.63, p. 659.
 El sintonizador de un receptor de AM es un resonante en paralelo: la bobina, el capacitor variable y, en paralelo, la resistencia de entrada del amplificador de radiofrecuencia.
 Con la bobina fija de 1 microhenry, la frecuencia resonante se ajusta con el capacitor, que despejado de uno sobre raíz de LC es uno sobre 4 pi cuadrado f cero cuadrado L.
 Para cubrir de 540 a 1600 kilohertz el capacitor tiene que ir de 9.9 nanofarads, en el extremo alto, a 86.9, en el bajo.
-Como la frecuencia va con la inversa de la raíz de la capacidad, un factor de 2.96 en frecuencia pide un factor de 8.8 en capacidad: por eso los capacitores de sintonía tienen un rango tan amplio.
+Como la frecuencia va con la inversa de la raíz de la capacidad, un factor de 2.96 en frecuencia requiere un factor de 8.8 en capacidad: por eso los capacitores de sintonía tienen un rango tan amplio.
 La resistencia R no cambia la frecuencia, pero fija el factor de calidad y con él la selectividad.
 :::
 
@@ -1660,8 +1660,8 @@ Sección 14.12.2, ejemplo 14.18 (circuito de la figura 14.35), p. 661; esquema p
 El detector de tonos tiene un pasabanda por cada tono; el BP2 es el de 770 hertz, y debe dejar pasar de 697 a 852 hertz.
 El libro lo diseña como el RLC en serie de la figura 14.35, con la salida sobre la resistencia de 600 ohms de los circuitos telefónicos, sin dibujarlo con valores; el esquema propio lo hace.
 El ancho de banda en radianes por segundo es 2 pi por la diferencia, 973.9; como en el circuito en serie B es R sobre L, la bobina es de 0.616 henrys.
-El capacitor sale de la frecuencia central: 69.36 nanofarads.
-Una comprobación: la media geométrica de 697 y 852 es 770.6 hertz, casi el centro pedido; el factor de calidad, 770 sobre 155, es menor que 5, así que las fórmulas aproximadas de alta Q no servirían aquí.
+El capacitor se obtiene de la frecuencia central: 69.36 nanofarads.
+Una comprobación: la media geométrica de 697 y 852 es 770.6 hertz, casi el centro pedido; el factor de calidad, 770 sobre 155, es menor que 5, así que las fórmulas aproximadas de alta Q no serían válidas aquí.
 :::
 
 ## Ejemplo 14.19 del libro: la red de separación
@@ -1692,14 +1692,14 @@ Sección 14.12.3, ejemplo 14.19, ecuaciones (14.87) y (14.88), figura 14.66, p. 
 ::: {.notes}
 La red de separación reparte la señal del amplificador: el altavoz de agudos la recibe por un capacitor, un pasaaltas RC, y el de graves por una bobina, un pasabajas RL.
 En el modelo equivalente cada altavoz es una resistencia, aquí de 6 ohms.
-Para que los dos cortes coincidan en el cruce de 2.5 kilohertz, el capacitor sale de uno sobre 2 pi fc R1, 10.61 microfarads, y la bobina de R2 sobre 2 pi fc, 382 microhenrys.
+Para que los dos cortes coincidan en el cruce de 2.5 kilohertz, el capacitor se obtiene de uno sobre 2 pi fc R1, 10.61 microfarads, y la bobina de R2 sobre 2 pi fc, 382 microhenrys.
 Con resistencias iguales y el mismo corte, las dos funciones de transferencia suman exactamente 1, y los cuadrados de sus módulos también: en el cruce cada altavoz recibe la mitad de la potencia, y entre los dos reproducen todo el espectro sin hueco ni realce.
 :::
 
 # 14.13 Resumen
 
 ::: {.notes}
-Juntamos las fórmulas del capítulo y las dos reglas que agregamos para la red, y cerramos con los problemas recomendados de cada sección.
+Se reúnen las fórmulas del capítulo y las dos reglas agregadas para la red, y se cierra con los problemas recomendados de cada sección.
 :::
 
 ## Resumen
@@ -1722,11 +1722,11 @@ Sección 14.13, pp. 663–664.
 :::
 
 ::: {.notes}
-Una función de transferencia se arma con los métodos del capítulo 10; lo nuevo es mirarla en función de omega y verificar sus extremos.
+Una función de transferencia se obtiene con los métodos del capítulo 10; lo nuevo es considerarla en función de omega y verificar sus extremos.
 En un diagrama de Bode cada polo o cero aporta una recta, y los errores de las asíntotas se concentran en las esquinas, sobre todo en los polos poco amortiguados.
 La resonancia en serie amplifica tensiones y la paralela corrientes, en un factor Q.
-Fuera de los RLC ideales, la fase nula y el máximo no coinciden: el barrido los encuentra sin suponer nada.
-Un banco forma con la red un resonante en paralelo; un filtro sintonizado es un resonante en serie, sintonizado un poco abajo, que deja un pico paralelo debajo de su sintonía.
+Fuera de los RLC ideales, la fase nula y el máximo no coinciden: el barrido los encuentra sin hipótesis previas.
+Un banco forma con la red un resonante en paralelo; un filtro sintonizado es un resonante en serie, sintonizado ligeramente abajo, que deja un pico paralelo debajo de su sintonía.
 Errata del libro: resumen, p. 664, ítem 11, dice que un rechazabanda deja pasar las frecuencias fuera de un rango «(ω₁ > ω > ω₂)»; debe decir ω < ω₁ u ω > ω₂, porque con ω₁ < ω₂ ninguna frecuencia cumple esa desigualdad.
 :::
 

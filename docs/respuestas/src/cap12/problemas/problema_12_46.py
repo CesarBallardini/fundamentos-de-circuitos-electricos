@@ -1,6 +1,6 @@
 """Problema 12.46 (Alexander y Sadiku, 3.ª ed., sección 12.7): tres resistencias de 100 Ω en estrella o en delta.
 
-Tres resistencias de 100 Ω a 110 V de línea, en estrella o en delta. En estrella cada una ve VL/√3 y en delta
+Tres resistencias de 100 Ω a 110 V de línea, en estrella o en delta. En estrella cada una recibe VL/√3 y en delta
 VL: P = 3·V²/R.
 """
 

@@ -1,7 +1,7 @@
 """Problema 14.48 (Alexander y Sadiku, 3.ª ed., sección 14.7): pasabajas LC de segundo orden.
 
 1 H en serie y, a la salida, 0.25 Ω y 1 F en paralelo. Con Zp = R/(1 + sRC), H = Zp/(sL + Zp) =
-R/(s²RLC + sL + R) = 1/(s² + 4s + 1): H(0) = 1 y H(∞) = 0, un pasabajas. El corte sale de |H|² = 1/2, es decir
+R/(s²RLC + sL + R) = 1/(s² + 4s + 1): H(0) = 1 y H(∞) = 0, un pasabajas. El corte se obtiene de |H|² = 1/2, es decir
 (1 − ω²)² + 16ω² = 2, o ω⁴ + 14ω² − 1 = 0: ωc² = −7 + √50.
 """
 

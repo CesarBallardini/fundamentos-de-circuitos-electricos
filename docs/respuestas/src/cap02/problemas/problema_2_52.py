@@ -1,8 +1,8 @@
 """Problema 2.52 (Alexander y Sadiku, 3.ª ed., sección 2.7): una red de resistores de 1 Ω.
 
 Figura 2.116: una red de resistores de 1 Ω entre los terminales t1 y t2, con nodos A, C, D, E, F y G:
-t1–A; A–C y A–D; C–D (diagonal); C–E; D–E; D–F; E–F (diagonal); E–G; F–G; F–t2. Sin reducción serie-paralelo a la
-vista, se inyecta 1 A en t1 con t2 como referencia y se resuelve G·v = i.
+t1–A; A–C y A–D; C–D (diagonal); C–E; D–E; D–F; E–F (diagonal); E–G; F–G; F–t2. Sin reducción serie-paralelo
+evidente, se inyecta 1 A en t1 con t2 como referencia y se resuelve G·v = i.
 """
 
 import sys

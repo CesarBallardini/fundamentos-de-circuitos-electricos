@@ -3,7 +3,7 @@
 Fuente de corriente i(t) sobre 2 Ω en paralelo con 1 H; io es la corriente del inductor.
 
 Planteo: Divisor de corriente Io = 2I/(2 + jω). a) I = 2/jω: Io = 2/jω − 2/(2 + jω); b) I = 4(1 − e^(−jω))U(ω), y
-2U/(2 + jω) ⇔ (1 − e^(−2t))u(t). Nota: a) Como sgn(t) existe desde t = −∞, el inductor ya lleva −1 A en t = 0.
+2U/(2 + jω) ⇔ (1 − e^(−2t))u(t). Nota: a) Como sgn(t) existe desde t = −∞, el inductor ya conduce −1 A en t = 0.
 
 Las respuestas son expresiones; el programa las escribe como texto.
 """

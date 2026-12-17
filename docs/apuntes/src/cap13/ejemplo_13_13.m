@@ -1,7 +1,7 @@
 function ejemplo_13_13()
   % Ejemplo 13.13 (Alexander y Sadiku, 3.ª ed., sección 13.8, p. 587): tres bobinas acopladas entre dos fuentes.
-  % Análisis nodal modificado a w = 12 pi rad/s (lo mismo que el .ac de ngspice a 6 Hz).
-  % Respuesta del libro: I2 = 0.2114/-75.75° A; I1 e I3 del libro no salen de la figura 13.53.
+  % Análisis nodal modificado a w = 12 pi rad/s (equivalente al .ac de ngspice a 6 Hz).
+  % Respuesta del libro: I2 = 0.2114/-75.75° A; I1 e I3 del libro no se obtienen de la figura 13.53.
   omega = 12 * pi;
   elementos = {{'V1', 'a', '0', 60 * exp(-1j * 10 * pi / 180)}
                {'Z70', 'a', 't', 70}

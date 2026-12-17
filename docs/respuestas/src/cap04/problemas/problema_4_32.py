@@ -1,7 +1,7 @@
 """Problema 4.32 (Alexander y Sadiku, 3.ª ed., sección 4.4): fuente de corriente controlada por ix entre dos nodos.
 
 Figura 4.100: 60 V (+ en a); 15 Ω de a a b (ix); 50 Ω de b a tierra; 10 Ω de b a c y, en paralelo, la fuente
-dependiente 0.5ix de b a c; 40 Ω de c a tierra. 0.5ix ∥ 10 Ω pasa a 5ix en serie con 10 Ω (empuja hacia c); con el
+dependiente 0.5ix de b a c; 40 Ω de c a tierra. 0.5ix ∥ 10 Ω pasa a 5ix en serie con 10 Ω (+ hacia c); con el
 40 Ω, una rama de b a tierra de 50 Ω y fuente 5ix. LCK en b: ix = vb/50 + (vb + 5ix)/50, con ix = (60 − vb)/15.
 """
 

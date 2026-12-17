@@ -786,7 +786,7 @@ def problema_2_61():
         'lámparas': ' y '.join(eleccion),
         'I [A]': i,
         'costo [USD]': costo,
-        'metodo': 'Seis pares posibles: I = √(70/(Rx ∥ Ry)) debe quedar entre 1.14 y 1.26 A; gana el más barato.',
+        'metodo': 'Seis pares posibles: I = √(70/(Rx ∥ Ry)) debe quedar entre 1.14 y 1.26 A; se elige el más barato.',
         'nota': 'La fuente se toma como de potencia fija, 70 W. También cumplen R2 y R3, dos R2 o dos R3, pero '
         'cuestan más; la elección incluye la lámpara de tamaño no estándar.',
     }

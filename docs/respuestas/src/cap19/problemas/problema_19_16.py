@@ -1,8 +1,8 @@
 """Problema 19.16 (Alexander y Sadiku, 3.ª ed., sección 19.2): tensión de salida de una red z cargada con una bobina.
 
 Figura 19.77: fuente de 15 cos 2t V con 5 Ω; z11 = 10 Ω, z12 = z21 = j6 Ω, z22 = 4 Ω a ω = 2 rad/s; carga de 2 H, jωL =
-j4 Ω. Con las fórmulas de 19.14, ZTh = 4 − (j6)²/15 = 6.4 Ω y VTh = j6·15/15 = j6 V; vo sale del divisor entre ZTh y j4
-Ω. Fasores de pico, porque la fuente se da como función del tiempo.
+j4 Ω. Con las fórmulas de 19.14, ZTh = 4 − (j6)²/15 = 6.4 Ω y VTh = j6·15/15 = j6 V; vo resulta del divisor entre ZTh y
+j4 Ω. Fasores de pico, porque la fuente se da como función del tiempo.
 """
 
 import cmath

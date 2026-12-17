@@ -1,4 +1,4 @@
-"""Problema 17.76 (Alexander y Sadiku, 3.ª ed., sección 17.8): R para que la salida lleve el 70 % de la potencia.
+"""Problema 17.76 (Alexander y Sadiku, 3.ª ed., sección 17.8): R para que la salida tenga el 70 % de la potencia.
 
 vs = pulsos de 10 V durante 1 s de cada 2 s = 5 + Σ 20/(nπ) sen nπt (n impar), aplicados a 1 H en serie con
 10 Ω ∥ R; vo está sobre el paralelo Rp, H = Rp/(Rp + jω). La potencia de la señal es el valor medio de v²: la de vs

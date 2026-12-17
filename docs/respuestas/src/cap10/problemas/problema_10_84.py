@@ -3,7 +3,7 @@
 Figura 10.126: de T a A −j2 Ω; una fuente de 3∠0° A que entra en A; de A a B j4 Ω; una fuente controlada 2Vx que va
 de T hacia B; de B a tierra 1 Ω (tensión Vx), y de T a tierra 2 Ω (tensión Vo).
 
-Análisis nodal en T, A y B; la fuente controlada saca 2VB de T y la pone en B.
+Análisis nodal en T, A y B; la fuente controlada extrae 2VB de T y la inyecta en B.
 """
 
 import sys

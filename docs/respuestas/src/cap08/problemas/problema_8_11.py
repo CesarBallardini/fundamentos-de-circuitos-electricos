@@ -1,8 +1,8 @@
 """Problema 8.11 (Alexander y Sadiku, 3.ª ed., sección 8.3): respuesta críticamente amortiguada dada por su ecuación.
 
 La tensión cumple d²v/dt² + 2dv/dt + 1v = 0, con v(0) = 10 V y
-dv(0)/dt = 0 V/s. Las raíces de la ecuación característica dicen la forma de la respuesta; sus dos
-constantes salen de v(0) y de dv(0)/dt.
+dv(0)/dt = 0 V/s. Las raíces de la ecuación característica determinan la forma de la respuesta; sus dos
+constantes resultan de v(0) y de dv(0)/dt.
 """
 
 import math
@@ -48,7 +48,7 @@ def producto(s):
 class SegundoOrden:
     """Respuesta x(t) = final + natural, con la natural de s² + a1·s + a0 = 0, para t > 0.
 
-    Las constantes salen de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
+    Las constantes resultan de x(0+) = inicial y dx/dt(0+) = derivada. Tres formas, según α = a1/2 y ω0 = √a0:
     A·e^(s1·t) + B·e^(s2·t) (raíces reales), (A + Bt)e^(−αt) (raíz doble) y e^(−αt)(A cos ωd·t + B sen ωd·t).
     """
 

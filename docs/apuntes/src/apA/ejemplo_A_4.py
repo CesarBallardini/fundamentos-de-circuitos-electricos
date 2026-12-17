@@ -2,7 +2,7 @@
 
 Sistema x1 + x2 + x3 = 5, −x1 + 2x2 = 9, 4x1 + x2 − x3 = −2, en forma matricial A·x = b. Como el libro, se calculan
 los nueve cofactores cij = (−1)^(i+j)·Mij (A.17), con Mij el determinante de A sin el renglón i ni la columna j; el
-determinante sale del segundo renglón, el que tiene un cero (A.20), y x = (Cᵀ/|A|)·b (A.21). Como verificación, el
+determinante resulta del segundo renglón, el que tiene un cero (A.20), y x = (Cᵀ/|A|)·b (A.21). Como verificación, el
 mismo sistema por eliminación gaussiana (numpy.linalg.solve, que factoriza A = LU).
 
 Respuesta del libro: c11 = −2, c12 = −1, c13 = −9, c21 = 2, c22 = −5, c23 = 3, c31 = −2, c32 = −1, c33 = 3;

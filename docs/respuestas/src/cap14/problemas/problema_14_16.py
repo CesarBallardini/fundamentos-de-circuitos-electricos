@@ -2,7 +2,7 @@
 
 H(s) = 10/(s(s² + s + 16)): un polo en el origen y un polo cuadrático con ωn = √16 = 4 rad/s y 2ζωn = 1,
 es decir ζ = 1/8; H = 0.625/(jω[1 + j0.0625ω + (jω/4)²]), con K = 10/16. El cuadrático resta 40 dB/década
-desde ωn y 180° a la fase; con ζ tan chico, la curva real tiene un pico cerca de 4 rad/s.
+desde ωn y 180° a la fase; con ζ tan pequeño, la curva real tiene un pico cerca de 4 rad/s.
 
 En la forma estándar, cada polo simple (n = −1) resta 20 dB/década a la pendiente de la asíntota desde su esquina
 y 90° a la fase, y cada cero los suma; un factor (jω)^N da 20N dB/década y 90N° desde el comienzo. Se dan las

@@ -1,6 +1,6 @@
 function problema_13_84()
   % Problema 13.84 (Alexander y Sadiku, 3.ª ed., sección 13.8): primarios en serie de dos transformadores.
-  % Análisis nodal modificado con los dos ideales (lo mismo que el .ac de ngspice).
+  % Análisis nodal modificado con los dos ideales (equivalente al .ac de ngspice).
   elementos = {{'Vs', 's', '0', 440}
                {'Z50', 's', 'p', 50}
                {'Zl', 'p', 'q', 80j}

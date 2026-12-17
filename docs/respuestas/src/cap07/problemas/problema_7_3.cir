@@ -1,5 +1,5 @@
 Problema 7.3 - constante de tiempo de 100 pF con 10 kohm + 40 kohm || (20 kohm + 30 kohm)
-* Copia 1: el capacitor, cargado a 1 V (uic), se descarga; tau sale de dos puntos de la curva.
+* Copia 1: el capacitor, cargado a 1 V (uic), se descarga; tau se obtiene de dos puntos de la curva.
 * Copia 2: una fuente de prueba de 1 A en lugar del capacitor: v(t) en volts es RTh en ohms.
 C1 a 0 100p IC=1
 R10 a b 10k

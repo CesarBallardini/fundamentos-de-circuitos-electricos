@@ -1,7 +1,7 @@
 """Problema 12.76 (Alexander y Sadiku, 3.ª ed., sección 12.10): pérdidas de un aparato de 120 V frente a uno de 240 V.
 
 Dos aparatos de la misma potencia, uno de 120 V y otro de 240 V, con la misma resistencia del cableado. Con la
-misma potencia, I = P/V; las pérdidas I²R van como 1/V².
+misma potencia, I = P/V; las pérdidas I²R son proporcionales a 1/V².
 """
 
 import math

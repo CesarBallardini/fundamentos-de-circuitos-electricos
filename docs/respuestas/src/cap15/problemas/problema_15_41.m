@@ -1,6 +1,6 @@
 function problema_15_41()
   % Problema 15.41 (Alexander y Sadiku, 3.ª ed., sección 15.5): convolución de un pulso con una señal de tres tramos.
-  % Convolución numérica en t = 2, 4, ..., 14 s; la respuesta en texto sale de Z = X Y.
+  % Convolución numérica en t = 2, 4, ..., 14 s; la respuesta en texto resulta de Z = X Y.
   senal_x = @(t) 2 * (t >= 0 & t < 6);                                     % figura 15.36
   senal_y = @(t) 4 * (t >= 0 & t < 2) - 4 * (t >= 2 & t < 6) + 4 * (t >= 6 & t < 8);
   printf('z(t) = %s\n', '$8t\,u(t) - 16(t - 2)\,u(t - 2) + 8(t - 6)\,u(t - 6) + 8(t - 8)\,u(t - 8) - 16(t - 12)\,u(t - 12) + 8(t - 14)\,u(t - 14)$');
