@@ -357,7 +357,7 @@ wheels = [
 [[package]]
 name = "fundamentos-de-circuitos-electricos"
 version = "0.0.0"
-source = { virtual = "." }
+source = { editable = "." }
 
 [package.dev-dependencies]
 book = [

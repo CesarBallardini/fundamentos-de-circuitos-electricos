@@ -262,13 +262,13 @@ El problema de práctica A.1 (p. A-3) repite el procedimiento con otro sistema d
     === "Python"
 
         ```python title="ejemplo_A_1.py"
-        --8<-- "docs/apuntes/src/apA/ejemplo_A_1.py"
+        --8<-- "src/course/apuntes/apA/ejemplo_A_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_A_1.m"
-        --8<-- "docs/apuntes/src/apA/ejemplo_A_1.m"
+        --8<-- "src/course/apuntes/apA/ejemplo_A_1.m"
         ```
 
 El libro justifica el apéndice con una frase que vale también para estos apuntes: «En cualquier caso, es importante conocer las bases matemáticas de aquellas calculadoras y paquetes de software» (p. A-2).
@@ -384,13 +384,13 @@ En una red es la situación de inyectar corriente en una sola barra: las tension
     === "Python"
 
         ```python title="ejemplo_A_2.py"
-        --8<-- "docs/apuntes/src/apA/ejemplo_A_2.py"
+        --8<-- "src/course/apuntes/apA/ejemplo_A_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_A_2.m"
-        --8<-- "docs/apuntes/src/apA/ejemplo_A_2.m"
+        --8<-- "src/course/apuntes/apA/ejemplo_A_2.m"
         ```
 
 !!! warning "Errata del libro"
@@ -570,13 +570,13 @@ El problema de práctica A.3 (p. A-7) pide lo mismo con otro sistema de 2 × 2.
     === "Python"
 
         ```python title="ejemplo_A_3.py"
-        --8<-- "docs/apuntes/src/apA/ejemplo_A_3.py"
+        --8<-- "src/course/apuntes/apA/ejemplo_A_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_A_3.m"
-        --8<-- "docs/apuntes/src/apA/ejemplo_A_3.m"
+        --8<-- "src/course/apuntes/apA/ejemplo_A_3.m"
         ```
 
 ### Ejemplo A.4 del libro: inversa de 3 × 3 por cofactores
@@ -660,13 +660,13 @@ El problema de práctica A.4 (p. A-8) tiene determinante 1, de modo que su inver
     === "Python"
 
         ```python title="ejemplo_A_4.py"
-        --8<-- "docs/apuntes/src/apA/ejemplo_A_4.py"
+        --8<-- "src/course/apuntes/apA/ejemplo_A_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_A_4.m"
-        --8<-- "docs/apuntes/src/apA/ejemplo_A_4.m"
+        --8<-- "src/course/apuntes/apA/ejemplo_A_4.m"
         ```
 
 !!! warning "Errata del libro"

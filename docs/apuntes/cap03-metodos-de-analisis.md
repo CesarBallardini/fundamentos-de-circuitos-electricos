@@ -335,19 +335,19 @@ Entregado neto: $200 - 33.33 = 166.67\,\text{W}$, igual a lo absorbido.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_1.cir"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_1.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_3_1.py"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_1.py"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_3_1.m"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_1.m"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_1.m"
         ```
 
 ### Ejemplo 3.2 del libro: tres nodos y una fuente de corriente controlada
@@ -431,19 +431,19 @@ La tensión negativa del nodo 3 tiene esa explicación: la fuente controlada ret
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_2.cir"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_2.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_3_2.py"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_2.py"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_3_2.m"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_2.m"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_2.m"
         ```
 
 Los problemas de práctica 3.1 y 3.2 del libro (pp. 85 y 88) repiten estos dos casos con otros valores y son adecuados para practicar el procedimiento antes de pasar a las fuentes de tensión.
@@ -579,19 +579,19 @@ Con el análisis nodal modificado de la nota anterior, la corriente de la fuente
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_3.cir"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_3.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_3_3.py"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_3.py"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_3_3.m"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_3.m"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_3.m"
         ```
 
 !!! warning "Errata del libro"
@@ -671,19 +671,19 @@ Las potencias son grandes porque la fuente controlada tiene ganancia 3 sobre una
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_4.cir"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_4.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_3_4.py"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_4.py"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_3_4.m"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_4.m"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_4.m"
         ```
 
 !!! warning "Errata del libro"
@@ -880,19 +880,19 @@ Balance de potencia: la fuente de 15 V entrega $15 \cdot 1 = 15\,\text{W}$ y la 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_5.cir"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_5.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_3_5.py"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_5.py"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_3_5.m"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_5.m"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_5.m"
         ```
 
 !!! warning "Error típico"
@@ -966,19 +966,19 @@ Para este circuito el análisis nodal resultó más corto: una ecuación contra 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_6.cir"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_6.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_3_6.py"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_6.py"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_3_6.m"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_6.m"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_6.m"
         ```
 
 *Libro: sección 3.4, ecuaciones (3.13)–(3.16), figuras 3.15–3.21, ejemplos 3.5–3.6, pp. 93–98.*
@@ -1145,19 +1145,19 @@ Con el análisis nodal este circuito pediría tres ecuaciones (cuatro nodos meno
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_7.cir"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_7.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_3_7.py"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_7.py"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_3_7.m"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_7.m"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_7.m"
         ```
 
 ### Ejemplo: tres lazos con un superlazo
@@ -1409,19 +1409,19 @@ El neto entregado es $69.44\,\text{W}$, igual a lo que absorben los siete resist
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_8.cir"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_8.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_3_8.py"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_8.py"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_3_8.m"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_8.m"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_8.m"
         ```
 
 ### Ejemplo 3.9 del libro: la matriz de resistencias por inspección
@@ -1514,19 +1514,19 @@ El total, $17.64\,\text{W}$, es lo que absorben los diez resistores:
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_9.cir"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_9.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_3_9.py"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_9.py"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_3_9.m"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_9.m"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_9.m"
         ```
 
 Los problemas de práctica 3.8 y 3.9 (pp. 103–104) piden lo mismo para otros dos circuitos y traen la matriz como respuesta: sirven para comprobar la lectura del circuito, que es donde se cometen los errores.
@@ -1846,19 +1846,19 @@ Balance de potencia: la fuente de 120 V entrega $120 \cdot 1.935 = 232.3\,\text{
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_10.cir"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_10.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_3_10.py"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_10.py"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_3_10.m"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_10.m"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_10.m"
         ```
 
 ### Ejemplo 3.11 del libro: fuente de tensión controlada por tensión
@@ -1936,19 +1936,19 @@ El problema 3.93 del libro pide este mismo cálculo a mano.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_11.cir"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_11.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_3_11.py"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_11.py"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_3_11.m"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_11.m"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_11.m"
         ```
 
 !!! warning "Errata del libro"
@@ -2115,19 +2115,19 @@ El ejemplo original del final de la sección muestra cómo un resistor en el emi
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_12.cir"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_12.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_3_12.py"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_12.py"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_3_12.m"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_12.m"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_12.m"
         ```
 
 ### Ejemplo 3.13 del libro: base alimentada por un divisor
@@ -2196,19 +2196,19 @@ Los resistores absorben $0.0169 + 0.00245 + 2.0306\,\text{mW}$ (100 kΩ, 200 kΩ
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_13.cir"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_13.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_3_13.py"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_13.py"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_3_13.m"
-        --8<-- "docs/apuntes/src/cap03/ejemplo_3_13.m"
+        --8<-- "src/course/apuntes/cap03/ejemplo_3_13.m"
         ```
 
 ### Ejemplo: amplificador con resistor de emisor, por los dos métodos

@@ -275,13 +275,13 @@ Los dos errores típicos son tomar el 50 por la frecuencia en hertz (es $\omega$
     === "Python"
 
         ```python title="ejemplo_9_1.py"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_1.py"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_9_1.m"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_1.m"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_1.m"
         ```
 
 ### Ejemplo 9.2 del libro: cuál de dos senoides adelanta
@@ -335,13 +335,13 @@ En tiempo, 30° son un doceavo de período: a 50 Hz, 1.67 ms.
     === "Python"
 
         ```python title="ejemplo_9_2.py"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_2.py"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_9_2.m"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_2.m"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_2.m"
         ```
 
 Para ejercitar la sección, los problemas de práctica 9.1 y 9.2 del libro (pp. 375–376) repiten estos dos ejemplos con una senoide en seno y con un desfase mayor que 90°.
@@ -736,13 +736,13 @@ Dos de los tres ángulos del inciso caen fuera del intervalo que devuelve $\tan^
     === "Python"
 
         ```python title="ejemplo_9_3.py"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_3.py"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_9_3.m"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_3.m"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_3.m"
         ```
 
 ### Ejemplo 9.4 del libro: de la senoide al fasor
@@ -785,13 +785,13 @@ Como son distintas, estos dos fasores no pueden sumarse, dividirse ni dibujarse 
     === "Python"
 
         ```python title="ejemplo_9_4.py"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_4.py"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_9_4.m"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_4.m"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_4.m"
         ```
 
 ### Ejemplo 9.5 del libro: del fasor a la senoide
@@ -838,13 +838,13 @@ La parte imaginaria de un fasor no es un valor que se observe en $t = 0$: es el 
     === "Python"
 
         ```python title="ejemplo_9_5.py"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_5.py"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_9_5.m"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_5.m"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_5.m"
         ```
 
 ### Ejemplo 9.6 del libro: la suma de dos corrientes
@@ -908,13 +908,13 @@ Los dos fasores están separados $30^\circ - (-110^\circ) = 140^\circ$, casi en 
     === "Python"
 
         ```python title="ejemplo_9_6.py"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_6.py"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_9_6.m"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_6.m"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_6.m"
         ```
 
 ### Ejemplo 9.7 del libro: una ecuación integrodiferencial
@@ -978,13 +978,13 @@ En cada término se ve la regla de la sección: el término proporcional a $i$ c
     === "Python"
 
         ```python title="ejemplo_9_7.py"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_7.py"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_9_7.m"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_7.m"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_7.m"
         ```
 
 Los problemas de práctica 9.3 a 9.7 del libro (pp. 382–384) repiten estos cinco ejemplos con otros datos; el 9.4 y el 9.6 son los que más ejercitan la conversión de signos y de seno a coseno.
@@ -1144,19 +1144,19 @@ El resultado es sólo la respuesta forzada: al conectar la fuente aparece ademá
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_8.cir"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_8.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_9_8.py"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_8.py"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_9_8.m"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_8.m"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_8.m"
         ```
 
 El problema de práctica 9.8 del libro (p. 386) es el caso dual: la corriente de un capacitor con una tensión dada.
@@ -1371,19 +1371,19 @@ Un análisis `.ac` en ngspice a $f = 4/2\pi = 0.6366\,\text{Hz}$ da $\mathbf{V} 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_9.cir"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_9.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_9_9.py"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_9.py"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_9_9.m"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_9.m"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_9.m"
         ```
 
 ### Ejemplo: la impedancia serie de una línea de 132 kV
@@ -1676,19 +1676,19 @@ La parte real, 3.22 Ω, no es ninguno de los resistores del circuito: es la $R(\
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_10.cir"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_10.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_9_10.py"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_10.py"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_9_10.m"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_10.m"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_10.m"
         ```
 
 ### Ejemplo 9.11 del libro: un divisor de tensión
@@ -1753,19 +1753,19 @@ La salida adelanta 30.96° a la fuente, con el 86 % de su amplitud.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_11.cir"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_11.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_9_11.py"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_11.py"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_9_11.m"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_11.m"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_11.m"
         ```
 
 ### Ejemplo 9.12 del libro: una delta dentro de la red
@@ -1844,19 +1844,19 @@ En una red de ca, a diferencia de una de cd con resistores, una tensión interna
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_12.cir"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_12.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_9_12.py"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_12.py"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_9_12.m"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_12.m"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_12.m"
         ```
 
 ### Ejemplo: una carga con un banco de capacitores en derivación
@@ -2053,19 +2053,19 @@ El libro deja el diseño en ohms; para una frecuencia de trabajo de 1 kHz (dato 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_13.cir"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_13.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_9_13.py"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_13.py"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_9_13.m"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_13.m"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_13.m"
         ```
 
 ### Ejemplo 9.14 del libro: un desfasador *RL* de dos etapas
@@ -2124,19 +2124,19 @@ Si además se conecta una carga de 100 Ω en la salida, el desfase a 2 kHz cae a
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_14.cir"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_14.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_9_14.py"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_14.py"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_9_14.m"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_14.m"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_14.m"
         ```
 
 ### Ejemplo: el transformador desfasador como rotación de fasores
@@ -2359,13 +2359,13 @@ La disposición que simuló el libro es también aquella a la que se refiere su 
     === "Python"
 
         ```python title="ejemplo_9_15.py"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_15.py"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_9_15.m"
-        --8<-- "docs/apuntes/src/cap09/ejemplo_9_15.m"
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_15.m"
         ```
 
 !!! warning "Errata del libro"

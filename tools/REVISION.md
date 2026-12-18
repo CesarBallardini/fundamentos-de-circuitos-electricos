@@ -118,7 +118,7 @@ escribió ninguno de los dos: lee todo con ojos nuevos, contra el libro, y corri
 
 - **Erratas por omisión:** el texto extraído del PDF no delata un símbolo que falta o está cambiado (v_s por v_x, un
   subíndice perdido). En las ecuaciones de los ejemplos, mirar la imagen de la página a 300–400 ppp
-  (`tools/crop_figure.py … salida.png 400`) y rehacer el paso: si la ecuación impresa no lleva a la siguiente, hay una errata.
+  (`python -m coursetools.crop_figure … salida.png 400`) y rehacer el paso: si la ecuación impresa no lleva a la siguiente, hay una errata.
 - **ngspice:** la imagen `fundamentos/ngspice-cli` ya corre `ngspice -b` y espera la carpeta montada en `/w`:
   `MSYS_NO_PATHCONV=1 docker run --rm -v "$(cygpath -m <carpeta>):/w" fundamentos/ngspice-cli archivo.cir`.
 - **Resultados citados:** todo número que el material atribuye a ngspice o a Python se vuelve a calcular, aunque el

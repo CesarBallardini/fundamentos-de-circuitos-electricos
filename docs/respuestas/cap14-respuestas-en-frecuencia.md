@@ -1,7 +1,7 @@
 # Respuestas del capítulo 14: Respuestas en frecuencia
 
 Respuestas de todos los problemas de fin de capítulo, calculadas con las soluciones de
-`src/cap14/soluciones_cap14.py` y verificadas por sus pruebas.
+`src/course/respuestas/cap14/soluciones_cap14.py` y verificadas por sus pruebas.
 No provienen del apéndice de respuestas del libro.
 Las magnitudes van en unidades del SI y los fasores en forma polar (módulo∠ángulo).
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
@@ -23,13 +23,13 @@ Divisor de tensión entre C y R; es un pasaaltas con esquina en ω0 = 1/RC.
     === "Python"
 
         ```python title="problema_14_1.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_1.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_1.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_1.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_1.m"
         ```
 
 </div>
@@ -47,19 +47,19 @@ Divisor de tensión: Vo = 2·I con I = Vi/(12 + 8/s). *Nota: La figura rotula la
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_2.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_2.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_2.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_2.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_2.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_2.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_2.m"
         ```
 
 </div>
@@ -77,19 +77,19 @@ Análisis nodal en s (exacto).
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_3.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_3.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_3.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_3.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_3.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_3.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_3.m"
         ```
 
 </div>
@@ -107,13 +107,13 @@ Divisores de tensión; a) es un pasabajas de segundo orden y b) un pasaaltas.
     === "Python"
 
         ```python title="problema_14_4.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_4.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_4.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_4.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_4.m"
         ```
 
 </div>
@@ -131,13 +131,13 @@ Divisores de tensión con las impedancias en s.
     === "Python"
 
         ```python title="problema_14_5.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_5.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_5.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_5.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_5.m"
         ```
 
 </div>
@@ -155,19 +155,19 @@ Análisis nodal en s; Io = Vb/1 Ω.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_6.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_6.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_6.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_6.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_6.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_6.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_6.m"
         ```
 
 </div>
@@ -185,13 +185,13 @@ Definición del decibel para tensiones: HdB = 20·log10|H|. *Nota: En c) se enti
     === "Python"
 
         ```python title="problema_14_7.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_7.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_7.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_7.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_7.m"
         ```
 
 </div>
@@ -207,13 +207,13 @@ Se evalúa cada H en jω = j y se toma 20·log10|H| y el ángulo.
     === "Python"
 
         ```python title="problema_14_8.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_8.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_8.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_8.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_8.m"
         ```
 
 </div>
@@ -231,13 +231,13 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
     === "Python"
 
         ```python title="problema_14_9.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_9.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_9.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_9.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_9.m"
         ```
 
 </div>
@@ -253,13 +253,13 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
     === "Python"
 
         ```python title="problema_14_10.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_10.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_10.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_10.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_10.m"
         ```
 
 </div>
@@ -275,13 +275,13 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
     === "Python"
 
         ```python title="problema_14_11.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_11.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_11.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_11.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_11.m"
         ```
 
 </div>
@@ -297,13 +297,13 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
     === "Python"
 
         ```python title="problema_14_12.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_12.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_12.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_12.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_12.m"
         ```
 
 </div>
@@ -319,13 +319,13 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
     === "Python"
 
         ```python title="problema_14_13.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_13.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_13.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_13.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_13.m"
         ```
 
 </div>
@@ -341,13 +341,13 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
     === "Python"
 
         ```python title="problema_14_14.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_14.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_14.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_14.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_14.m"
         ```
 
 </div>
@@ -363,13 +363,13 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
     === "Python"
 
         ```python title="problema_14_15.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_15.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_15.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_15.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_15.m"
         ```
 
 </div>
@@ -385,13 +385,13 @@ Polo en el origen y polo cuadrático (ωn = 4 rad/s, ζ = 0.125): −40 dB/déca
     === "Python"
 
         ```python title="problema_14_16.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_16.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_16.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_16.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_16.m"
         ```
 
 </div>
@@ -407,13 +407,13 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
     === "Python"
 
         ```python title="problema_14_17.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_17.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_17.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_17.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_17.m"
         ```
 
 </div>
@@ -429,13 +429,13 @@ Se evalúa H(jω) (en lugar de MATLAB, con Python); el mínimo, en una grilla fi
     === "Python"
 
         ```python title="problema_14_18.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_18.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_18.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_18.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_18.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_18.m"
         ```
 
 </div>
@@ -451,13 +451,13 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
     === "Python"
 
         ```python title="problema_14_19.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_19.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_19.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_19.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_19.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_19.m"
         ```
 
 </div>
@@ -473,13 +473,13 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
     === "Python"
 
         ```python title="problema_14_20.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_20.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_20.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_20.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_20.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_20.m"
         ```
 
 </div>
@@ -495,13 +495,13 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
     === "Python"
 
         ```python title="problema_14_21.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_21.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_21.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_21.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_21.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_21.m"
         ```
 
 </div>
@@ -519,13 +519,13 @@ Cada cambio de pendiente es un cero (+20) o un polo (−20); el nivel de cd da K
     === "Python"
 
         ```python title="problema_14_22.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_22.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_22.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_22.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_22.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_22.m"
         ```
 
 </div>
@@ -543,13 +543,13 @@ Pendiente inicial de +20: cero en el origen; −20 en 1 (polo) y −40 en 10 (po
     === "Python"
 
         ```python title="problema_14_23.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_23.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_23.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_23.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_23.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_23.m"
         ```
 
 </div>
@@ -567,13 +567,13 @@ Esquinas leídas del diagrama y pendientes según los rótulos (−20 dB/década
     === "Python"
 
         ```python title="problema_14_24.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_24.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_24.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_24.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_24.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_24.m"
         ```
 
 </div>
@@ -591,19 +591,19 @@ Z = R + j(ωL − 1/ωC) con ω0 = 1/√(LC) = 5000 rad/s.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_25.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_25.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_25.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_25.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_25.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_25.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_25.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_25.m"
         ```
 
 </div>
@@ -619,19 +619,19 @@ R total = 3 + 6 Ω; ω0 = 1/√(LC), Q = ω0L/R, B = R/L.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_26.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_26.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_26.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_26.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_26.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_26.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_26.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_26.m"
         ```
 
 </div>
@@ -647,19 +647,19 @@ B = R/L da L con la R elegida; ω0 = 1/√(LC) da C. *Nota: Diseño posible con 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_27.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_27.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_27.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_27.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_27.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_27.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_27.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_27.m"
         ```
 
 </div>
@@ -675,19 +675,19 @@ L = R/B, C = 1/(ω0²L), Q = ω0/B.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_28.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_28.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_28.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_28.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_28.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_28.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_28.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_28.m"
         ```
 
 </div>
@@ -705,19 +705,19 @@ Thevenin de la fuente: RLC en paralelo con R = 12 k ∥ 45 k; ω0 = 1/√(LC), Q
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_29.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_29.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_29.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_29.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_29.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_29.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_29.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_29.m"
         ```
 
 </div>
@@ -733,19 +733,19 @@ En resonancia las reactancias se anulan: I = V/R; C = 1/(ω0²L), Q = ω0L/R.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_30.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_30.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_30.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_30.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_30.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_30.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_30.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_30.m"
         ```
 
 </div>
@@ -763,19 +763,19 @@ Q = ω0RC da C; ω0 = 1/√(LC) da L; B = ω0/Q.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_31.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_31.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_31.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_31.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_31.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_31.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_31.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_31.m"
         ```
 
 </div>
@@ -791,19 +791,19 @@ Q = ω0RC da C; ω0 = 1/√(LC) da L; B = ω0/Q.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_32.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_32.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_32.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_32.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_32.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_32.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_32.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_32.m"
         ```
 
 </div>
@@ -819,13 +819,13 @@ B = ω0/Q; ω1,2 = ∓B/2 + √(ω0² + (B/2)²).
     === "Python"
 
         ```python title="problema_14_33.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_33.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_33.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_33.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_33.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_33.m"
         ```
 
 </div>
@@ -841,13 +841,13 @@ Q = R/(ω0L) = ω0RC.
     === "Python"
 
         ```python title="problema_14_34.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_34.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_34.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_34.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_34.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_34.m"
         ```
 
 </div>
@@ -863,19 +863,19 @@ Q = R/(ω0L) = ω0RC.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_35.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_35.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_35.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_35.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_35.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_35.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_35.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_35.m"
         ```
 
 </div>
@@ -891,19 +891,19 @@ En resonancia Y = 1/R; Q = ω0RC; L = 1/(ω0²C); B = ω0/Q. *Nota: Se entiende 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_36.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_36.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_36.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_36.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_36.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_36.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_36.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_36.m"
         ```
 
 </div>
@@ -919,19 +919,19 @@ Y = 1/R + j(ωC − 1/ωL) y Z = 1/Y.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_37.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_37.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_37.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_37.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_37.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_37.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_37.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_37.m"
         ```
 
 </div>
@@ -949,13 +949,13 @@ Parte imaginaria de la admitancia de entrada igual a cero. *Nota: Existe sólo s
     === "Python"
 
         ```python title="problema_14_38.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_38.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_38.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_38.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_38.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_38.m"
         ```
 
 </div>
@@ -973,19 +973,19 @@ Parte imaginaria de la admitancia igual a cero (factor de potencia unitario). *N
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_39.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_39.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_39.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_39.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_39.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_39.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_39.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_39.m"
         ```
 
 </div>
@@ -1001,19 +1001,19 @@ B = ω2 − ω1 = 1/RC; ω0 = √(ω1ω2); L = 1/(ω0²C); Q = ω0/B.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_40.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_40.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_40.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_40.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_40.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_40.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_40.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_40.m"
         ```
 
 </div>
@@ -1031,19 +1031,19 @@ RLC en paralelo con L = 5 + 10 mH; B = 1/RC.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_41.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_41.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_41.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_41.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_41.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_41.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_41.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_41.m"
         ```
 
 </div>
@@ -1061,19 +1061,19 @@ a) RLC en serie con R = 8 Ω; b) RLC en paralelo con C = 3 ∥ 6 µF en serie = 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_42.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_42.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_42.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_42.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_42.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_42.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_42.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_42.m"
         ```
 
 </div>
@@ -1091,13 +1091,13 @@ Parte imaginaria de la admitancia (o impedancia) de entrada igual a cero. *Nota:
     === "Python"
 
         ```python title="problema_14_43.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_43.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_43.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_43.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_43.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_43.m"
         ```
 
 </div>
@@ -1115,19 +1115,19 @@ Im Y = 0 en ω0 = 1/√(LC − R²C²); Zen = 1/Re Y. *Nota: Zen(ω0) = 0.999955
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_44.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_44.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_44.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_44.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_44.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_44.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_44.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_44.m"
         ```
 
 </div>
@@ -1145,19 +1145,19 @@ Thevenin de la fuente: R = 30 k ∥ 50 k = 18.75 kΩ; ω0 = 1/√(LC), B = 1/RC.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_45.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_45.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_45.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_45.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_45.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_45.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_45.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_45.m"
         ```
 
 </div>
@@ -1175,19 +1175,19 @@ Análisis nodal en s; H = Vo/I.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_46.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_46.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_46.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_46.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_46.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_46.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_46.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_46.m"
         ```
 
 </div>
@@ -1205,19 +1205,19 @@ H(0) = 1 y H(∞) = 0: pasabajas; |H| = 1/√2 en ωc = R/L.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_47.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_47.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_47.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_47.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_47.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_47.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_47.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_47.m"
         ```
 
 </div>
@@ -1235,19 +1235,19 @@ Divisor de tensión en s; ωc de |H|² = 1/2, es decir ω⁴ + 14ω² − 1 = 0.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_48.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_48.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_48.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_48.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_48.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_48.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_48.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_48.m"
         ```
 
 </div>
@@ -1263,13 +1263,13 @@ Forma 2/(1 + jω/ωc) con ωc = 0.2 rad/s; se evalúa en ω = 2.
     === "Python"
 
         ```python title="problema_14_49.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_49.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_49.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_49.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_49.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_49.m"
         ```
 
 </div>
@@ -1287,19 +1287,19 @@ H(0) = 0 y H(∞) = 1; ωc = R/L = 2000 rad/s.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_50.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_50.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_50.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_50.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_50.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_50.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_50.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_50.m"
         ```
 
 </div>
@@ -1315,13 +1315,13 @@ H(0) = 0 y H(∞) = 1; ωc = R/L = 2000 rad/s.
     === "Python"
 
         ```python title="problema_14_51.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_51.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_51.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_51.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_51.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_51.m"
         ```
 
 </div>
@@ -1337,13 +1337,13 @@ H(0) = 0 y H(∞) = 1; ωc = R/L = 2000 rad/s.
     === "Python"
 
         ```python title="problema_14_52.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_52.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_52.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_52.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_52.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_52.m"
         ```
 
 </div>
@@ -1359,19 +1359,19 @@ H(0) = 0 y H(∞) = 1; ωc = R/L = 2000 rad/s.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_53.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_53.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_53.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_53.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_53.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_53.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_53.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_53.m"
         ```
 
 </div>
@@ -1387,13 +1387,13 @@ H = (s² + ω0²)/(s² + sR/L + ω0²); B = R/L = ω0/Q. *Nota: Diseño posible 
     === "Python"
 
         ```python title="problema_14_54.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_54.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_54.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_54.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_54.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_54.m"
         ```
 
 </div>
@@ -1409,19 +1409,19 @@ H = (s² + ω0²)/(s² + sR/L + ω0²); B = R/L = ω0/Q. *Nota: Diseño posible 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_55.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_55.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_55.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_55.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_55.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_55.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_55.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_55.m"
         ```
 
 </div>
@@ -1437,13 +1437,13 @@ Divisor de tensión del RLC en serie, multiplicando por s/L; B = R/L y ω0² = 1
     === "Python"
 
         ```python title="problema_14_56.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_56.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_56.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_56.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_56.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_56.m"
         ```
 
 </div>
@@ -1461,19 +1461,19 @@ Análisis nodal en s; con H = ks/(s² + as + b), ω0 = √b y B = a.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_57.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_57.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_57.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_57.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_57.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_57.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_57.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_57.m"
         ```
 
 </div>
@@ -1489,19 +1489,19 @@ Análisis nodal en s; con H = ks/(s² + as + b), ω0 = √b y B = a.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_58.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_58.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_58.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_58.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_58.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_58.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_58.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_58.m"
         ```
 
 </div>
@@ -1519,19 +1519,19 @@ Thevenin: 0.4Vi y 2.4 Ω; H = 0.4(s² + ω0²)/(s² + sB + ω0²) con B = 2.4/L.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_59.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_59.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_59.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_59.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_59.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_59.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_59.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_59.m"
         ```
 
 </div>
@@ -1549,13 +1549,13 @@ H = K·s/(s + ωc), con H(∞) = K y |H| = K/√2 en ωc. *Nota: Un pasaaltas in
     === "Python"
 
         ```python title="problema_14_60.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_60.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_60.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_60.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_60.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_60.m"
         ```
 
 </div>
@@ -1573,13 +1573,13 @@ El seguidor no carga al divisor RC: Vo = V(+).
     === "Python"
 
         ```python title="problema_14_61.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_61.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_61.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_61.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_61.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_61.m"
         ```
 
 </div>
@@ -1597,13 +1597,13 @@ El seguidor no carga al divisor RC: Vo = V(+).
     === "Python"
 
         ```python title="problema_14_62.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_62.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_62.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_62.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_62.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_62.m"
         ```
 
 </div>
@@ -1619,13 +1619,13 @@ Amplificador inversor con Zi = Ri + 1/sC y Zf = Rf.
     === "Python"
 
         ```python title="problema_14_63.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_63.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_63.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_63.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_63.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_63.m"
         ```
 
 </div>
@@ -1643,13 +1643,13 @@ H = −Zf/Zi con Zi = Ri + 1/sCi y Zf = Rf ∥ 1/sCf; H(0) = H(∞) = 0.
     === "Python"
 
         ```python title="problema_14_64.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_64.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_64.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_64.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_64.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_64.m"
         ```
 
 </div>
@@ -1667,13 +1667,13 @@ Divisor CR en la entrada no inversora por la ganancia del no inversor. *Nota: Co
     === "Python"
 
         ```python title="problema_14_65.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_65.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_65.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_65.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_65.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_65.m"
         ```
 
 </div>
@@ -1691,13 +1691,13 @@ Nodo inversor con V(−) = V(+); se impone H(0) = 0 para el pasaaltas y H(∞) =
     === "Python"
 
         ```python title="problema_14_66.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_66.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_66.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_66.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_66.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_66.m"
         ```
 
 </div>
@@ -1713,13 +1713,13 @@ Nodo inversor con V(−) = V(+); se impone H(0) = 0 para el pasaaltas y H(∞) =
     === "Python"
 
         ```python title="problema_14_67.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_67.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_67.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_67.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_67.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_67.m"
         ```
 
 </div>
@@ -1735,13 +1735,13 @@ Nodo inversor con V(−) = V(+); se impone H(0) = 0 para el pasaaltas y H(∞) =
     === "Python"
 
         ```python title="problema_14_68.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_68.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_68.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_68.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_68.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_68.m"
         ```
 
 </div>
@@ -1759,13 +1759,13 @@ Esquina 1/RC en 2 kHz; ganancia de alta frecuencia −Rf/R = −2.5 (el signo da
     === "Python"
 
         ```python title="problema_14_69.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_69.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_69.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_69.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_69.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_69.m"
         ```
 
 </div>
@@ -1783,13 +1783,13 @@ Nodal en a y b con el seguidor; H(0) = 1 y H(∞) = 0: pasabajas de segundo orde
     === "Python"
 
         ```python title="problema_14_70.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_70.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_70.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_70.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_70.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_70.m"
         ```
 
 </div>
@@ -1809,19 +1809,19 @@ L' = (Km/Kf)L y C' = C/(KmKf), resueltas juntas. *Nota: El enunciado remite a la
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_71.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_71.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_71.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_71.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_71.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_71.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_71.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_71.m"
         ```
 
 </div>
@@ -1837,13 +1837,13 @@ KmKf = 10⁻⁵ y Km/Kf = 250.
     === "Python"
 
         ```python title="problema_14_72.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_72.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_72.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_72.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_72.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_72.m"
         ```
 
 </div>
@@ -1859,13 +1859,13 @@ Se invierten R' = KmR, L' = (Km/Kf)L y C' = C/(KmKf).
     === "Python"
 
         ```python title="problema_14_73.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_73.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_73.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_73.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_73.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_73.m"
         ```
 
 </div>
@@ -1881,13 +1881,13 @@ R' = KmR, L' = (Km/Kf)L, C' = C/(KmKf).
     === "Python"
 
         ```python title="problema_14_74.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_74.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_74.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_74.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_74.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_74.m"
         ```
 
 </div>
@@ -1903,13 +1903,13 @@ R' = KmR, L' = (Km/Kf)L, C' = C/(KmKf).
     === "Python"
 
         ```python title="problema_14_75.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_75.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_75.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_75.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_75.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_75.m"
         ```
 
 </div>
@@ -1925,13 +1925,13 @@ R' = KmR, L' = (Km/Kf)L, C' = C/(KmKf).
     === "Python"
 
         ```python title="problema_14_76.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_76.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_76.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_76.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_76.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_76.m"
         ```
 
 </div>
@@ -1947,13 +1947,13 @@ L = R/B, C = 1/(ω0²L); L' = (Km/Kf)L, C' = C/(KmKf).
     === "Python"
 
         ```python title="problema_14_77.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_77.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_77.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_77.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_77.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_77.m"
         ```
 
 </div>
@@ -1971,13 +1971,13 @@ R' = KmR, L' = (Km/Kf)L, C' = C/(KmKf); la respuesta queda igual en ω' = Kfω. 
     === "Python"
 
         ```python title="problema_14_78.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_78.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_78.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_78.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_78.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_78.m"
         ```
 
 </div>
@@ -1995,19 +1995,19 @@ Zen = (8s² + 5s + 10)/s; escalado: R×10, L×0.1, C×10⁻³; ω0 donde Im Zen 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_79.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_79.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_79.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_79.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_79.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_79.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_79.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_79.m"
         ```
 
 </div>
@@ -2025,19 +2025,19 @@ Escalamiento de cada elemento; ZTh con una fuente de prueba en a-b.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_80.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_80.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_80.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_80.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_80.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_80.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_80.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_80.m"
         ```
 
 </div>
@@ -2055,13 +2055,13 @@ Se iguala Z(s) de la red con la dada; b) Kf = 1000 (R y G no cambian).
     === "Python"
 
         ```python title="problema_14_81.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_81.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_81.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_81.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_81.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_81.m"
         ```
 
 </div>
@@ -2079,13 +2079,13 @@ Kf = 200/1; Km de C' = C/(KmKf). *Nota: El circuito dibujado tiene su esquina en
     === "Python"
 
         ```python title="problema_14_82.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_82.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_82.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_82.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_82.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_82.m"
         ```
 
 </div>
@@ -2103,13 +2103,13 @@ R' = KmR, C' = C/(KmKf); el amplificador no cambia.
     === "Python"
 
         ```python title="problema_14_83.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_83.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_83.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_83.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_83.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_83.m"
         ```
 
 </div>
@@ -2129,19 +2129,19 @@ Divisor de tensión en s; barrido de ca en ngspice como comprobación.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_84.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_84.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_84.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_84.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_84.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_84.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_84.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_84.m"
         ```
 
 </div>
@@ -2159,19 +2159,19 @@ Nodal en s y forma estándar de Bode; ωc donde |H| = H(∞)/√2, confirmado co
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_85.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_85.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_85.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_85.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_85.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_85.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_85.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_85.m"
         ```
 
 </div>
@@ -2189,13 +2189,13 @@ Nodal en s con la fuente controlada; barrido lineal de 1 Hz a 10 kHz en ngspice.
     === "Python"
 
         ```python title="problema_14_86.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_86.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_86.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_86.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_86.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_86.m"
         ```
 
 </div>
@@ -2213,19 +2213,19 @@ Nodal en s; H(0) = 0 y H(∞) = 1; ω0 donde |H| = 1/√2.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_87.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_87.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_87.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_87.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_87.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_87.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_87.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_87.m"
         ```
 
 </div>
@@ -2243,19 +2243,19 @@ Nodal en s; forma estándar de Bode y máximo de |H| buscado numéricamente.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_88.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_88.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_88.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_88.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_88.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_88.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_88.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_88.m"
         ```
 
 </div>
@@ -2273,13 +2273,13 @@ Nodal en s; |Vo| crece con f en todo el intervalo.
     === "Python"
 
         ```python title="problema_14_89.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_89.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_89.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_89.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_89.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_89.m"
         ```
 
 </div>
@@ -2297,19 +2297,19 @@ Pasaaltas: H = (R2/(R1 + R2))·s/(s + ωc), ωc = R1R2/((R1 + R2)L) = 25 krad/s.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_90.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_90.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_90.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_90.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_90.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_90.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_90.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_90.m"
         ```
 
 </div>
@@ -2327,19 +2327,19 @@ Z de entrada del tanque; barrido de ca en ngspice. *Nota: Con Q ≈ 4 las dos «
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_91.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_91.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_91.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_91.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_91.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_91.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_91.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_91.m"
         ```
 
 </div>
@@ -2357,19 +2357,19 @@ Nodal en s; máximo y media potencia de |H|, confirmados con ngspice.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_92.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_92.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_92.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_92.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_92.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_92.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_92.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_92.m"
         ```
 
 </div>
@@ -2389,19 +2389,19 @@ Dos divisores; |H| = 1 a toda frecuencia y la fase es −2·arctan(ωRC): un des
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_93.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_93.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_93.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_93.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_93.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_93.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_93.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_93.m"
         ```
 
 </div>
@@ -2417,19 +2417,19 @@ fc = 1/(2πRC) es máxima con el menor RC: resistores en paralelo y capacitores 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_94.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_94.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_94.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_94.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_94.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_94.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_94.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_94.m"
         ```
 
 </div>
@@ -2445,13 +2445,13 @@ f0 = 1/(2π√(LC)) con cada extremo de C; Q = ω0L/R.
     === "Python"
 
         ```python title="problema_14_95.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_95.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_95.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_95.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_95.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_95.m"
         ```
 
 </div>
@@ -2469,13 +2469,13 @@ Nodal en los dos nodos: Va = Vo(1 + sL/RL + s²LC2) y (Vi − Va)/Ri = sC1Va + V
     === "Python"
 
         ```python title="problema_14_96.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_96.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_96.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_96.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_96.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_96.m"
         ```
 
 </div>
@@ -2493,13 +2493,13 @@ Nodal en los dos nodos, con s = jω; H(0) = 0 y H(∞) = RL/(Ri + RL).
     === "Python"
 
         ```python title="problema_14_97.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_97.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_97.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_97.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_97.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_97.m"
         ```
 
 </div>
@@ -2517,13 +2517,13 @@ B = f2 − f1 = 22 Hz y f0 = QB. *Nota: Los datos no son del todo coherentes: �
     === "Python"
 
         ```python title="problema_14_98.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_98.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_98.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_98.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_98.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_98.m"
         ```
 
 </div>
@@ -2539,19 +2539,19 @@ XL ∝ f y XC ∝ 1/f: f0 = f·√(XC/XL); L = XL/ω y B = R/L.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_99.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_99.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_99.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_99.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_99.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_99.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_99.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_99.m"
         ```
 
 </div>
@@ -2567,13 +2567,13 @@ XL ∝ f y XC ∝ 1/f: f0 = f·√(XC/XL); L = XL/ω y B = R/L.
     === "Python"
 
         ```python title="problema_14_100.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_100.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_100.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_100.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_100.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_100.m"
         ```
 
 </div>
@@ -2589,13 +2589,13 @@ XL ∝ f y XC ∝ 1/f: f0 = f·√(XC/XL); L = XL/ω y B = R/L.
     === "Python"
 
         ```python title="problema_14_101.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_101.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_101.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_101.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_101.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_101.m"
         ```
 
 </div>
@@ -2613,19 +2613,19 @@ Pasabajas de primer orden: ωc = 1/(RTh·C). *Nota: En b) la ganancia de cd baja
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_102.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_102.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_102.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_102.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_102.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_102.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_102.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_102.m"
         ```
 
 </div>
@@ -2643,13 +2643,13 @@ Divisor de tensión con Z = R1/(1 + sR1C) contra R2. *Nota: Cero en 1/(R1C) y po
     === "Python"
 
         ```python title="problema_14_103.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_103.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_103.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_103.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_103.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_103.m"
         ```
 
 </div>
@@ -2667,19 +2667,19 @@ Nodal en s; máximos y cruces de |Vo| buscados numéricamente y confirmados con 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_104.cir"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_104.cir"
         ```
 
     === "Python"
 
         ```python title="problema_14_104.py"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_104.py"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_104.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_14_104.m"
-        --8<-- "docs/respuestas/src/cap14/problemas/problema_14_104.m"
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_104.m"
         ```
 
 </div>

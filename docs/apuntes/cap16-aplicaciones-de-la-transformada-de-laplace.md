@@ -231,19 +231,19 @@ $$
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_1.cir"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_1.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_16_1.py"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_1.py"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_16_1.m"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_1.m"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_1.m"
         ```
 
 Problema de práctica 16.1: la fuente de 2 A entra como $2/s$, el divisor de corriente entre el capacitor ($4/s$) y la rama de $s + 4$ da $V_o = 32/[s(s + 2)^2]$, y $v_o = 8(1 - e^{-2t} - 2te^{-2t})$ V; el valor final, $8\,\text{V} = 2\,\text{A} \cdot 4\,\Omega$, es el de la fuente de corriente entera por la carga.
@@ -296,19 +296,19 @@ $$
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_2.cir"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_2.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_16_2.py"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_2.py"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_16_2.m"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_2.m"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_2.m"
         ```
 
 Problema de práctica 16.2: el paralelo de 2 H y 2 Ω vale $2s/(s + 1)$, el divisor de tensión da $V_o = 2s/[(s + 2)(3s + 1)]$ y $v_o = \tfrac45e^{-2t} - \tfrac{2}{15}e^{-t/3}$ V.
@@ -363,19 +363,19 @@ El problema de práctica 16.3 es el dual, con un capacitor: $v = (V_o - I_oR)\,e
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_3.cir"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_3.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_16_3.py"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_3.py"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_16_3.m"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_3.m"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_3.m"
         ```
 
 !!! warning "Errata del libro"
@@ -449,19 +449,19 @@ La tensión sube primero (llega a 10.21 V en $t = \ln(12/7) = 0.539$ s) y despu�
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_4.cir"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_4.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_16_4.py"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_4.py"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_16_4.m"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_4.m"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_4.m"
         ```
 
 *La corriente del inductor (problemas de práctica 16.4 y 16.5).*
@@ -528,19 +528,19 @@ $$
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_5.cir"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_5.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_16_5.py"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_5.py"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_16_5.m"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_5.m"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_5.m"
         ```
 
 !!! warning "Errata del libro"
@@ -610,19 +610,19 @@ El problema de práctica 16.6 repite el método con otra fuente dependiente y da
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_6.cir"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_6.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_16_6.py"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_6.py"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_16_6.m"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_6.m"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_6.m"
         ```
 
 !!! warning "Errata del libro"
@@ -853,13 +853,13 @@ Los polos están en $-1 \pm j4$ y hay un cero doble en $-1$; uno de esos ceros c
     === "Python"
 
         ```python title="ejemplo_16_7.py"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_7.py"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_16_7.m"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_7.m"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_7.m"
         ```
 
 !!! warning "Errata del libro"
@@ -931,13 +931,13 @@ La función tiene ceros en 0 y en $-4$, y polos reales en $-5.915$ y $-0.0845$.
     === "Python"
 
         ```python title="ejemplo_16_8.py"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_8.py"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_16_8.m"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_8.m"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_8.m"
         ```
 
 ### Ejemplo 16.9 del libro: una función de transferencia y tres respuestas
@@ -992,19 +992,19 @@ La integración numérica del circuito con la fuente coseno (`solve_ivp`, DOP853
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_9.cir"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_9.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_16_9.py"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_9.py"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_16_9.m"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_9.m"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_9.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1158,13 +1158,13 @@ La respuesta al escalón unitario (que es lo que pide el problema 16.51, con est
     === "Python"
 
         ```python title="ejemplo_16_10.py"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_10.py"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_16_10.m"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_10.m"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_10.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1260,13 +1260,13 @@ Las dos de la diagonal tienen numerador de segundo grado, el del denominador: so
     === "Python"
 
         ```python title="ejemplo_16_11.py"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_11.py"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_16_11.m"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_11.m"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_11.m"
         ```
 
 Problema de práctica 16.11: en un circuito alimentado por dos fuentes de corriente, la LCK en el nodo del capacitor y la LTK en el inductor dan $\mathbf{A} = \begin{bmatrix}-2 & -2 \\ 4 & -8\end{bmatrix}$, con $i_o = i + i_2$ como salida que depende directamente de una entrada.
@@ -1333,13 +1333,13 @@ El procedimiento vale para cualquier orden: con $x_1 = y$, $x_2 = \dot y$, …, 
     === "Python"
 
         ```python title="ejemplo_16_12.py"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_12.py"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_16_12.m"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_12.m"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_12.m"
         ```
 
 Problema de práctica 16.12: la ecuación de tercer orden con coeficientes 6, 11 y 6 da la misma estructura con tres estados, y los autovalores $-1$, $-2$ y $-3$.
@@ -1550,13 +1550,13 @@ Con $k = 2R$ el polo está en el origen, en el límite; con $k > 2R$ es positivo
     === "Python"
 
         ```python title="ejemplo_16_13.py"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_13.py"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_16_13.m"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_13.m"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_13.m"
         ```
 
 Problema de práctica 16.13: con una fuente de corriente controlada $\beta V_o$ entre dos celdas *RC*, el polo es $-(1/R + \beta)/C$, y el circuito es estable si $\beta > -1/R$.
@@ -1608,13 +1608,13 @@ En $k = 4$ el denominador es $s^2 + 1$, la forma (16.33) de un oscilador con $\o
     === "Python"
 
         ```python title="ejemplo_16_14.py"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_14.py"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_16_14.m"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_14.m"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_14.m"
         ```
 
 Problema de práctica 16.14: con $H = 1/[s^2 + (10 + \alpha)s + 25]$, estable si $\alpha > -10$; con $\alpha = -10$ oscila a 5 rad/s.
@@ -1839,13 +1839,13 @@ El libro lo comprueba con un análisis de lazos para un escalón.
     === "Python"
 
         ```python title="ejemplo_16_15.py"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_15.py"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_16_15.m"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_15.m"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_15.m"
         ```
 
 Problema de práctica 16.15: el *RLC* serie con la salida sobre $R$ da $(R/L)\,s/[s^2 + (R/L)s + 1/(LC)]$; para $4s/(s^2 + 4s + 20)$ con $R = 2\,\Omega$, $L = 0.5$ H y $C = 0.1$ F.
@@ -1906,13 +1906,13 @@ Los dos coeficientes del denominador son positivos para cualquier elección de r
     === "Python"
 
         ```python title="ejemplo_16_16.py"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_16.py"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_16_16.m"
-        --8<-- "docs/apuntes/src/cap16/ejemplo_16_16.m"
+        --8<-- "src/course/apuntes/cap16/ejemplo_16_16.m"
         ```
 
 *Libro: sección 16.6, ecuaciones (16.26)–(16.33), figuras 16.26–16.34, ejemplos 16.13–16.16, pp. 737–745.*

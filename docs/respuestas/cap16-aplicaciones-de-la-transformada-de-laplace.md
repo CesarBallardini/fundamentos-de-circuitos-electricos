@@ -1,7 +1,7 @@
 # Respuestas del capítulo 16: Aplicaciones de la transformada de Laplace
 
 Respuestas de todos los problemas de fin de capítulo, calculadas con las soluciones de
-`src/cap16/soluciones_cap16.py` y verificadas por sus pruebas.
+`src/course/respuestas/cap16/soluciones_cap16.py` y verificadas por sus pruebas.
 No provienen del apéndice de respuestas del libro.
 Las magnitudes van en unidades del SI.
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
@@ -23,19 +23,19 @@ I = (1/s)/(1 + s + 1/s); polos complejos −0.5 ± j0.866. *Nota: Se supone el c
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_1.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_1.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_1.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_1.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_1.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_1.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_1.m"
         ```
 
 </div>
@@ -53,19 +53,19 @@ Circuito transformado (condiciones iniciales como fuentes), nodos en s y fraccio
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_2.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_2.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_2.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_2.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_2.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_2.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_2.m"
         ```
 
 </div>
@@ -83,19 +83,19 @@ Divisor de corriente en s, I = 10·Is/(s + 15), con Is = 4/s + 2 (mA); equivale 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_3.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_3.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_3.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_3.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_3.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_3.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_3.m"
         ```
 
 </div>
@@ -113,19 +113,19 @@ Nodo o: i + 4i = s·Vo con i = (5 − Vo)/2; Vo = 12.5/(s + 2.5). El impulso dej
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_4.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_4.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_4.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_4.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_4.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_4.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_4.m"
         ```
 
 </div>
@@ -143,19 +143,19 @@ Divisor de corriente: Io = (s/2)/(1/s + 1/2 + s/2)·Is. *Nota: Se supone el circ
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_5.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_5.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_5.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_5.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_5.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_5.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_5.m"
         ```
 
 </div>
@@ -173,19 +173,19 @@ v(0) = vs = 20 V; modelo del capacitor con la fuente v(0)/s en serie; τ = RC = 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_6.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_6.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_6.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_6.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_6.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_6.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_6.m"
         ```
 
 </div>
@@ -203,19 +203,19 @@ Circuito transformado (condiciones iniciales como fuentes), nodos en s y fraccio
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_7.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_7.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_7.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_7.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_7.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_7.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_7.m"
         ```
 
 </div>
@@ -233,19 +233,19 @@ Nodo o: (3/s − Vo) + (4/s − Vo) = 0.5·s·Vo + 0.5 (la fuente C·v(0) = −0
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_8.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_8.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_8.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_8.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_8.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_8.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_8.m"
         ```
 
 </div>
@@ -263,13 +263,13 @@ a) (s + 1/s) ∥ 2; b) s ∥ [1 + 2 ∥ (2/s + 1)]; se reducen a un cociente de 
     === "Python"
 
         ```python title="problema_16_9.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_9.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_9.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_9.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_9.m"
         ```
 
 </div>
@@ -287,19 +287,19 @@ Thevenin visto por la rama 1 H + 2 Ω: Vth = 4Vs/(s + 4), Zth = 4/(s + 4); Vo = 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_10.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_10.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_10.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_10.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_10.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_10.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_10.m"
         ```
 
 </div>
@@ -317,19 +317,19 @@ Mallas en s: (1 + s/4)I1 − (s/4)I2 = 10/s y −(s/4)I1 + (4 + 5s/4)I2 = 0. *No
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_11.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_11.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_11.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_11.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_11.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_11.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_11.m"
         ```
 
 </div>
@@ -347,19 +347,19 @@ Nodo o: (Vs − Vo)/s + 3/s = 2s·Vo + Vo/4. *Nota: Sin energía inicial.*
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_12.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_12.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_12.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_12.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_12.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_12.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_12.m"
         ```
 
 </div>
@@ -377,19 +377,19 @@ Io = Is·(2 + 1/s)/(2 + 1/s + 2s + 1) = Is/(s + 1): el factor 2s + 1 se cancela.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_13.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_13.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_13.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_13.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_13.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_13.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_13.m"
         ```
 
 </div>
@@ -407,19 +407,19 @@ Para t < 0 (cd con 5 V): el inductor es un cortocircuito, io(0) = 5 A y vC(0) = 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_14.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_14.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_14.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_14.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_14.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_14.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_14.m"
         ```
 
 </div>
@@ -437,19 +437,19 @@ Nodo a con Va = Vx + Vb: Vx = −Vb·(s² + 20)/(s² + 0.5s − 40), Vb = 5/(s +
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_15.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_15.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_15.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_15.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_15.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_15.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_15.m"
         ```
 
 </div>
@@ -467,19 +467,19 @@ Para t < 0 (cd con 3 V): inductor en cortocircuito y capacitor abierto, Va = 2 V
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_16.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_16.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_16.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_16.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_16.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_16.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_16.m"
         ```
 
 </div>
@@ -497,19 +497,19 @@ Supernodo p–q (Vp − Vq = 2/(s + 1)) y nodo m, en s. *Nota: Sin energía inic
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_17.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_17.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_17.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_17.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_17.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_17.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_17.m"
         ```
 
 </div>
@@ -527,19 +527,19 @@ vs = 3u(t) − 3u(t − 1); H = 1/(s² + 0.5s + 1), y el término con e^(−s) s
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_18.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_18.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_18.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_18.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_18.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_18.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_18.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_18.m"
         ```
 
 </div>
@@ -557,19 +557,19 @@ Circuito transformado (condiciones iniciales como fuentes), nodos en s y fraccio
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_19.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_19.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_19.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_19.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_19.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_19.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_19.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_19.m"
         ```
 
 </div>
@@ -587,19 +587,19 @@ Circuito transformado (condiciones iniciales como fuentes), nodos en s y fraccio
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_20.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_20.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_20.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_20.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_20.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_20.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_20.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_20.m"
         ```
 
 </div>
@@ -617,19 +617,19 @@ Circuito transformado (condiciones iniciales como fuentes), nodos en s y fraccio
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_21.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_21.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_21.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_21.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_21.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_21.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_21.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_21.m"
         ```
 
 </div>
@@ -647,19 +647,19 @@ Dos nodos en s: Is = V1 + (V1 − V2)/(4s) y (V1 − V2)/(4s) = V2/2 + s·V2/3.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_22.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_22.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_22.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_22.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_22.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_22.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_22.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_22.m"
         ```
 
 </div>
@@ -677,19 +677,19 @@ Nodo en s: 4/s = V/10 + (V/(4s) − 2/s) + (s·V/80 − 5/80); polos −4 ± j2.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_23.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_23.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_23.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_23.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_23.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_23.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_23.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_23.m"
         ```
 
 </div>
@@ -707,19 +707,19 @@ v(0) = 12 V (el capacitor estaba conectado a la fuente); LC sin pérdidas: V = 1
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_24.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_24.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_24.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_24.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_24.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_24.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_24.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_24.m"
         ```
 
 </div>
@@ -737,19 +737,19 @@ Lazo: I = (Vs − 2/s)/(6 + s + 9/s), V = 9I/s + 2/s; polo doble en −3 y par �
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_25.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_25.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_25.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_25.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_25.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_25.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_25.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_25.m"
         ```
 
 </div>
@@ -767,19 +767,19 @@ Vo/Vs = −Zf/R1 = −1/(s + 2), con Zf = 10 kΩ ∥ 1/(50 µF·s). *Nota: Ampli
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_26.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_26.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_26.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_26.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_26.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_26.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_26.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_26.m"
         ```
 
 </div>
@@ -797,19 +797,19 @@ Mallas en s con i1 e i2 entrando por los puntos: Vs = 2sI1 + sI2 + (I1 − I2) y
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_27.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_27.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_27.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_27.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_27.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_27.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_27.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_27.m"
         ```
 
 </div>
@@ -827,19 +827,19 @@ Mallas en s con la inductancia mutua (los puntos en extremos opuestos de las bob
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_28.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_28.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_28.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_28.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_28.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_28.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_28.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_28.m"
         ```
 
 </div>
@@ -857,19 +857,19 @@ La carga reflejada al primario es (8 ∥ 4/s)/n² = 2/(2s + 1); Io = Vs/(1 + 2/(
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_29.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_29.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_29.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_29.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_29.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_29.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_29.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_29.m"
         ```
 
 </div>
@@ -887,13 +887,13 @@ Y = H·X = (4/3)s²/(s + 1/3)²; la división deja una constante, que es un impu
     === "Python"
 
         ```python title="problema_16_30.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_30.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_30.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_30.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_30.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_30.m"
         ```
 
 </div>
@@ -909,13 +909,13 @@ La entrada es 1/s, así que H = Y/X = s·10s/(s² + 4).
     === "Python"
 
         ```python title="problema_16_31.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_31.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_31.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_31.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_31.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_31.m"
         ```
 
 </div>
@@ -931,13 +931,13 @@ Y = H·X con X = 1/s y X = 6/(s + 2)²; fracciones parciales con el par −2 ± 
     === "Python"
 
         ```python title="problema_16_32.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_32.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_32.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_32.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_32.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_32.m"
         ```
 
 </div>
@@ -953,13 +953,13 @@ Y(s) = 4/s + 0.5/(s + 3) − (2s + 16)/(s² + 4s + 20) (el seno se escribe con s
     === "Python"
 
         ```python title="problema_16_33.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_33.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_33.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_33.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_33.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_33.m"
         ```
 
 </div>
@@ -977,13 +977,13 @@ Divisor de tensión: H = Zp/(2 + s + Zp), Zp = 4 ∥ 10/s = 4/(1 + 0.4s).
     === "Python"
 
         ```python title="problema_16_34.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_34.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_34.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_34.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_34.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_34.m"
         ```
 
 </div>
@@ -1001,13 +1001,13 @@ Nodo m: i + 2i = Vm/(s + 3), con i = 0.5s(Vs − Vm); Vo = 3Vm/(s + 3).
     === "Python"
 
         ```python title="problema_16_35.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_35.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_35.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_35.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_35.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_35.m"
         ```
 
 </div>
@@ -1023,13 +1023,13 @@ h(t) = L⁻¹{H(s)}, término por término: 1/(s + a) ⇔ e^(−at).
     === "Python"
 
         ```python title="problema_16_36.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_36.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_36.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_36.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_36.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_36.m"
         ```
 
 </div>
@@ -1047,13 +1047,13 @@ I2 = (Vx − 4Vx)/(2s) da b) directamente; el nodo x con esa I2 da Vx y luego I1
     === "Python"
 
         ```python title="problema_16_37.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_37.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_37.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_37.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_37.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_37.m"
         ```
 
 </div>
@@ -1071,13 +1071,13 @@ Reducción de la escalera: Va/Vs = (s² + s + 1)/(s³ + 2s² + 3s + 2) y Vo/Va =
     === "Python"
 
         ```python title="problema_16_38.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_38.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_38.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_38.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_38.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_38.m"
         ```
 
 </div>
@@ -1095,13 +1095,13 @@ Ganancia no inversora 1 + Zf/Zg con Zf = R (de la salida a la entrada −) y Zg 
     === "Python"
 
         ```python title="problema_16_39.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_39.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_39.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_39.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_39.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_39.m"
         ```
 
 </div>
@@ -1119,13 +1119,13 @@ Divisor de tensión H = R/(R + sL) = (R/L)/(s + R/L); la respuesta al escalón e
     === "Python"
 
         ```python title="problema_16_40.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_40.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_40.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_40.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_40.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_40.m"
         ```
 
 </div>
@@ -1141,19 +1141,19 @@ Is = V/4 + IL con V = s·IL − L·iL(0) = s·IL + 2: IL = (6 − 2s)/((s + 1)(s
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_41.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_41.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_41.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_41.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_41.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_41.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_41.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_41.m"
         ```
 
 </div>
@@ -1169,13 +1169,13 @@ Fracciones parciales: 3/(s + 1) − 3/(s + 2) − 2/(s + 2)²; 1/(s + a)² ⇔ t
     === "Python"
 
         ```python title="problema_16_42.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_42.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_42.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_42.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_42.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_42.m"
         ```
 
 </div>
@@ -1193,19 +1193,19 @@ x1 = vC, x2 = i: dvC/dt = i/C y di/dt = (vs − Ri − vC)/L, con R = 1 Ω, L = 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_43.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_43.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_43.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_43.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_43.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_43.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_43.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_43.m"
         ```
 
 </div>
@@ -1221,19 +1221,19 @@ x1 = iL, x2 = vC (+ del lado de x). Nodo x: iL = vx/2 + (vx − vC)/4, así vx =
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_44.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_44.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_44.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_44.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_44.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_44.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_44.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_44.m"
         ```
 
 </div>
@@ -1251,13 +1251,13 @@ x1 = vC (+ del lado de v1), x2 = iL (del nodo o hacia v2); vo = v1 − vC; nodo 
     === "Python"
 
         ```python title="problema_16_45.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_45.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_45.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_45.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_45.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_45.m"
         ```
 
 </div>
@@ -1275,13 +1275,13 @@ x1 = iL, x2 = vo: diL/dt = vs − vo; 2·dvo/dt = iL − vo/4 + is; entradas z =
     === "Python"
 
         ```python title="problema_16_46.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_46.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_46.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_46.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_46.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_46.m"
         ```
 
 </div>
@@ -1299,13 +1299,13 @@ El mismo estado de 16.45 (x1 = vC, x2 = iL = i2); i1 = vo/2 + iL = (v1 − vC)/2
     === "Python"
 
         ```python title="problema_16_47.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_47.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_47.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_47.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_47.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_47.m"
         ```
 
 </div>
@@ -1321,13 +1321,13 @@ x1 = y, x2 = dy/dt: dx1/dt = x2, dx2/dt = −3x1 − 4x2 + z; y = x1.
     === "Python"
 
         ```python title="problema_16_48.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_48.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_48.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_48.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_48.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_48.m"
         ```
 
 </div>
@@ -1343,13 +1343,13 @@ H = (s + 1)/(s² + 5s + 6); con x1″ + 5x1′ + 6x1 = z y x2 = x1′, la salida
     === "Python"
 
         ```python title="problema_16_49.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_49.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_49.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_49.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_49.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_49.m"
         ```
 
 </div>
@@ -1365,13 +1365,13 @@ x1 = y, x2 = y′, x3 = y″: dx3/dt = −6x1 − 11x2 − 6x3 + z; y = x1.
     === "Python"
 
         ```python title="problema_16_50.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_50.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_50.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_50.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_50.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_50.m"
         ```
 
 </div>
@@ -1387,13 +1387,13 @@ H = C(sI − A)⁻¹B = 8/(s² + 4s + 8); Y = H/s y fracciones parciales. *Nota:
     === "Python"
 
         ```python title="problema_16_51.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_51.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_51.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_51.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_51.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_51.m"
         ```
 
 </div>
@@ -1409,13 +1409,13 @@ Las entradas son z = [1, 2]u(t): B·z = [3, 4]u(t) y D·z = [2, −2]u(t); Y = [
     === "Python"
 
         ```python title="problema_16_52.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_52.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_52.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_52.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_52.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_52.m"
         ```
 
 </div>
@@ -1435,13 +1435,13 @@ Divisor de corriente: Io/Is = (1/(sL))/(1/R + sC + 1/(sL)). Routh–Hurwitz de s
     === "Python"
 
         ```python title="problema_16_53.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_53.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_53.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_53.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_53.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_53.m"
         ```
 
 </div>
@@ -1459,13 +1459,13 @@ En cascada, H = H1·H2 (h = h1 ∗ h2) con H1 = 3/(s + 1) y H2 = 1/(s + 4); frac
     === "Python"
 
         ```python title="problema_16_54.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_54.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_54.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_54.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_54.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_54.m"
         ```
 
 </div>
@@ -1483,13 +1483,13 @@ Cada integrador inversor da −1/(sRC); en cascada, H = 1/(sRC)².
     === "Python"
 
         ```python title="problema_16_55.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_55.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_55.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_55.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_55.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_55.m"
         ```
 
 </div>
@@ -1507,13 +1507,13 @@ V2/V1 = (s/(RC))/(s² + s/(RC) + 1/(LC)); se igualan 1/(RC) = 2 y 1/(LC) = 6 con
     === "Python"
 
         ```python title="problema_16_56.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_56.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_56.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_56.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_56.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_56.m"
         ```
 
 </div>
@@ -1531,13 +1531,13 @@ Vo/Vi = −Y1/Y2 = −(C1/C2)(s + 1/(R1C1))/(s + 1/(R2C2)); C1/C2 = 1/2, R1C1 = 
     === "Python"
 
         ```python title="problema_16_57.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_57.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_57.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_57.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_57.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_57.m"
         ```
 
 </div>
@@ -1555,13 +1555,13 @@ Vo/Vs = −Y3/(Y1 + Y2) = −sC2/(sC1 + 1/R1) = −(C2/C1)·s/(s + 1/(R1C1)); C2
     === "Python"
 
         ```python title="problema_16_58.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_58.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_58.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_58.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_58.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_58.m"
         ```
 
 </div>
@@ -1579,13 +1579,13 @@ Vo/Vent = Y1Y2/(Y1Y2 + Y3(Y1 + Y2 + Y4)) = (1/(R1R2C1C2))/(s² + s(1/R1 + 1/R2)/
     === "Python"
 
         ```python title="problema_16_59.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_59.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_59.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_59.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_59.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_59.m"
         ```
 
 </div>
@@ -1605,13 +1605,13 @@ Tierra virtual en la entrada −: Va = −sR·C2·Vo; nodo a: sC1(Vi − Va) = (
     === "Python"
 
         ```python title="problema_16_60.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_60.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_60.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_60.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_60.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_60.m"
         ```
 
 </div>
@@ -1627,19 +1627,19 @@ Y = K(s + 1)/(s + 3) con K = Y(∞) = 0.25 S; I = Y·8/s y fracciones parciales.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_61.cir"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_61.cir"
         ```
 
     === "Python"
 
         ```python title="problema_16_61.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_61.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_61.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_61.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_61.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_61.m"
         ```
 
 </div>
@@ -1657,13 +1657,13 @@ El primer amplificador invierte (−Vi); el integrador da Vo = Vi/(sRC); Io = Vo
     === "Python"
 
         ```python title="problema_16_62.py"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_62.py"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_62.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_16_62.m"
-        --8<-- "docs/respuestas/src/cap16/problemas/problema_16_62.m"
+        --8<-- "src/course/respuestas/cap16/problemas/problema_16_62.m"
         ```
 
 </div>

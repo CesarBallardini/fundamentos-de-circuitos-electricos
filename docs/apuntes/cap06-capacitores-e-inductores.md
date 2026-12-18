@@ -229,13 +229,13 @@ Con el doble de tensión, 40 V, la carga se duplica (120 pC) y la energía se cu
     === "Python"
 
         ```python title="ejemplo_6_1.py"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_1.py"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_6_1.m"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_1.m"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_1.m"
         ```
 
 !!! warning "Errata del libro"
@@ -285,19 +285,19 @@ La potencia es $p = v\,i = -1.5\,\text{sen}\,12\,000t$ W, de valor medio nulo, y
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_2.cir"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_2.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_6_2.py"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_2.py"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_6_2.m"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_2.m"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_2.m"
         ```
 
 ### Ejemplo 6.3 del libro: tensión a partir de la corriente
@@ -336,19 +336,19 @@ Por la energía: la que entra por los terminales es $\int_0^\infty v\,i\,dt = 6 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_3.cir"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_3.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_6_3.py"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_3.py"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_6_3.m"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_3.m"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_3.m"
         ```
 
 ### Ejemplo 6.4 del libro: tensión triangular, corriente rectangular
@@ -404,19 +404,19 @@ La energía almacenada alcanza su máximo, $\tfrac{1}{2} \cdot 200 \times 10^{-6
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_4.cir"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_4.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_6_4.py"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_4.py"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_6_4.m"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_4.m"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_4.m"
         ```
 
 ### Ejemplo 6.5 del libro: energía de dos capacitores en cd
@@ -485,19 +485,19 @@ Las energías de los capacitores no entran en ese balance: se acumularon durante
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_5.cir"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_5.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_6_5.py"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_5.py"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_6_5.m"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_5.m"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_5.m"
         ```
 
 ### Ejemplo: una unidad de un banco de capacitores a 50 Hz
@@ -701,19 +701,19 @@ La energía confirma el resultado: capacitor por capacitor, $12 + 4.8 + 16 + 0.6
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_6.cir"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_6.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_6_6.py"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_6.py"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_6_6.m"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_6.m"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_6.m"
         ```
 
 ### Ejemplo 6.7 del libro: tensiones en una red serie-paralelo
@@ -776,19 +776,19 @@ De ahí $v_1 = 30 - v_a = 15\,\text{V}$, $v_2 = v_a - v_b = 10\,\text{V}$ y $v_3
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_7.cir"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_7.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_6_7.py"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_7.py"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_6_7.m"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_7.m"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_7.m"
         ```
 
 ### Ejemplo: desbalance en un banco de capacitores de 33 kV
@@ -983,19 +983,19 @@ Por el área de la tensión: $\int_0^{0.2} v\,dt = 73.58\,\text{mV·s}$, igual a
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_8.cir"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_8.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_6_8.py"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_8.py"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_6_8.m"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_8.m"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_8.m"
         ```
 
 ### Ejemplo 6.9 del libro: corriente y energía a partir de la tensión
@@ -1044,19 +1044,19 @@ La corriente y la energía crecen sin límite porque la tensión aplicada no dej
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_9.cir"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_9.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_6_9.py"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_9.py"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_6_9.m"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_9.m"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_9.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1104,19 +1104,19 @@ Un análisis `.op` en ngspice del circuito original (sin abrir ni cortocircuitar
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_10.cir"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_10.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_6_10.py"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_10.py"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_6_10.m"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_10.m"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_10.m"
         ```
 
 ### Ejemplo: la bobina de un contactor en un sistema de 110 V cd
@@ -1308,19 +1308,19 @@ Por la energía: cuando la corriente de los terminales llega a 1 A desde cero, p
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_11.cir"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_11.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_6_11.py"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_11.py"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_6_11.m"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_11.m"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_11.m"
         ```
 
 ### Ejemplo 6.12 del libro: inductores con corrientes iniciales
@@ -1368,19 +1368,19 @@ Los inductores ideales no tienen pérdidas.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_12.cir"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_12.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_6_12.py"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_12.py"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_6_12.m"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_12.m"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_12.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1507,19 +1507,19 @@ Si la rampa continuara, el término parabólico llevaría la salida a 12 V, una 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_13.cir"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_13.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_6_13.py"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_13.py"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_6_13.m"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_13.m"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_13.m"
         ```
 
 ### Ejemplo: el integrador de una bobina de Rogowski
@@ -1642,19 +1642,19 @@ La carga del capacitor en el pico, $0.2\,\mu\text{F} \cdot 4\,\text{V} = 0.8\,\m
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_14.cir"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_14.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_6_14.py"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_14.py"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_6_14.m"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_14.m"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_14.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1749,19 +1749,19 @@ En $t = 0$ las baterías se desconectan y la integración comienza.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_15.cir"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_15.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_6_15.py"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_15.py"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_6_15.m"
-        --8<-- "docs/apuntes/src/cap06/ejemplo_6_15.m"
+        --8<-- "src/course/apuntes/cap06/ejemplo_6_15.m"
         ```
 
 !!! warning "Errata del libro"

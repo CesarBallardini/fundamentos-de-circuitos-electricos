@@ -36,17 +36,17 @@ jobs:
         with:
           sync-args: "--group doc --frozen"
 
-      # Octave en el navegador: el sitio de JupyterLite con xeus-octave que tools/octave_lite_hook.py copia en
-      # octave/. Construirlo lleva unos 2 min; la caché lo guarda mientras su configuración no cambie (el script
+      # Octave en el navegador: el sitio de JupyterLite con xeus-octave que el hook coursetools.hooks.octave_lite
+      # copia en octave/. Construirlo lleva unos 2 min; la caché lo guarda mientras su configuración no cambie (el script
       # compara además su propia huella y lo reconstruye si no coincide).
       - name: Configurar la caché de Octave en el navegador
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/octave-lite/dist
-          key: octave-lite|${{ hashFiles('tools/octave-lite/*', 'tools/construir_octave_lite.py') }}
+          key: octave-lite|${{ hashFiles('tools/octave-lite/*', 'src/coursetools/construir_octave_lite.py') }}
 
       - name: Construir Octave en el navegador
-        run: uv run --frozen python -I -X utf8 tools/construir_octave_lite.py
+        run: uv run --frozen python -I -X utf8 -m coursetools.construir_octave_lite
 
       - name: Construir el sitio
         env:

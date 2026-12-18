@@ -1,7 +1,7 @@
 # Respuestas del capítulo 9: Senoides y fasores
 
 Respuestas de todos los problemas de fin de capítulo, calculadas con las soluciones de
-`src/cap09/soluciones_cap09.py` y verificadas por sus pruebas.
+`src/course/respuestas/cap09/soluciones_cap09.py` y verificadas por sus pruebas.
 No provienen del apéndice de respuestas del libro.
 Las magnitudes van en unidades del SI y los fasores en forma polar (módulo∠ángulo).
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
@@ -21,13 +21,13 @@ T = 2π/ω, f = 1/T; en t = 10 ms el argumento es 0.3 rad + 10° = 27.19°.
     === "Python"
 
         ```python title="problema_9_1.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_1.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_1.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_1.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_1.m"
         ```
 
 </div>
@@ -43,13 +43,13 @@ f = ω/2π; en t = 2 ms el argumento es π rad − 25° = 155°.
     === "Python"
 
         ```python title="problema_9_2.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_2.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_2.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_2.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_2.m"
         ```
 
 </div>
@@ -65,13 +65,13 @@ sen x = cos(x − 90°); un signo menos suma o resta 180° a la fase.
     === "Python"
 
         ```python title="problema_9_3.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_3.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_3.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_3.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_3.m"
         ```
 
 </div>
@@ -87,13 +87,13 @@ cos x = sen(x + 90°); −sen x = cos(x + 90°).
     === "Python"
 
         ```python title="problema_9_4.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_4.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_4.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_4.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_4.m"
         ```
 
 </div>
@@ -109,13 +109,13 @@ Se expresa v1 en coseno (60° − 90° = −30°) y se restan las fases.
     === "Python"
 
         ```python title="problema_9_5.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_5.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_5.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_5.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_5.m"
         ```
 
 </div>
@@ -131,13 +131,13 @@ Todas en coseno con amplitud positiva; el desfase es la diferencia de fases en (
     === "Python"
 
         ```python title="problema_9_6.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_6.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_6.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_6.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_6.m"
         ```
 
 </div>
@@ -155,13 +155,13 @@ f(0) = 1 y df/dφ = j·f, la ecuación de e^(jφ); se confirma numéricamente co
     === "Python"
 
         ```python title="problema_9_7.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_7.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_7.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_7.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_7.m"
         ```
 
 </div>
@@ -177,13 +177,13 @@ Polar a rectangular con cos y sen; producto y cociente en polar, suma en rectang
     === "Python"
 
         ```python title="problema_9_8.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_8.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_8.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_8.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_8.m"
         ```
 
 </div>
@@ -199,13 +199,13 @@ Sumas en rectangular; productos y cocientes multiplicando módulos y sumando án
     === "Python"
 
         ```python title="problema_9_9.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_9.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_9.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_9.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_9.m"
         ```
 
 </div>
@@ -221,13 +221,13 @@ Suma en forma rectangular; producto y cociente en forma polar.
     === "Python"
 
         ```python title="problema_9_10.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_10.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_10.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_10.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_10.m"
         ```
 
 </div>
@@ -243,13 +243,13 @@ Cada señal en la forma Am cos(ωt + φ) con Am > 0; el fasor es Am∠φ.
     === "Python"
 
         ```python title="problema_9_11.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_11.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_11.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_11.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_11.m"
         ```
 
 </div>
@@ -265,13 +265,13 @@ Suma y resta en rectangular; el conjugado cambia el signo del ángulo.
     === "Python"
 
         ```python title="problema_9_12.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_12.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_12.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_12.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_12.m"
         ```
 
 </div>
@@ -287,13 +287,13 @@ Suma y resta en rectangular; el conjugado cambia el signo del ángulo.
     === "Python"
 
         ```python title="problema_9_13.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_13.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_13.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_13.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_13.m"
         ```
 
 </div>
@@ -309,13 +309,13 @@ Suma y resta en rectangular; el conjugado cambia el signo del ángulo.
     === "Python"
 
         ```python title="problema_9_14.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_14.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_14.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_14.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_14.m"
         ```
 
 </div>
@@ -331,13 +331,13 @@ Determinante 2×2 como ad − bc; el 3×3 por cofactores de la primera fila.
     === "Python"
 
         ```python title="problema_9_15.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_15.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_15.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_15.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_15.m"
         ```
 
 </div>
@@ -353,13 +353,13 @@ Coseno con amplitud positiva; en c) 4 cos 2t ↔ 4 y 3 sen 2t ↔ −j3, y se su
     === "Python"
 
         ```python title="problema_9_16.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_16.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_16.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_16.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_16.m"
         ```
 
 </div>
@@ -375,13 +375,13 @@ Suma de fasores 10∠−60° + 12∠30° (están en cuadratura).
     === "Python"
 
         ```python title="problema_9_17.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_17.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_17.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_17.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_17.m"
         ```
 
 </div>
@@ -397,13 +397,13 @@ Cada fasor en forma polar Am∠φ da Am cos(ωt + φ).
     === "Python"
 
         ```python title="problema_9_18.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_18.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_18.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_18.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_18.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_18.m"
         ```
 
 </div>
@@ -419,13 +419,13 @@ Cada término a fasor (sen x = cos(x − 90°)), suma de complejos y vuelta al t
     === "Python"
 
         ```python title="problema_9_19.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_19.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_19.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_19.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_19.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_19.m"
         ```
 
 </div>
@@ -441,13 +441,13 @@ Z = V/I = 10∠110°/4∠20°: una reactancia inductiva pura, j2.5 Ω.
     === "Python"
 
         ```python title="problema_9_20.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_20.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_20.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_20.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_20.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_20.m"
         ```
 
 </div>
@@ -463,13 +463,13 @@ Suma de fasores; integrar es dividir el fasor por jω. *Nota: En c) la integral 
     === "Python"
 
         ```python title="problema_9_21.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_21.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_21.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_21.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_21.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_21.m"
         ```
 
 </div>
@@ -485,13 +485,13 @@ Derivar es multiplicar por jω y la integral es dividir por jω: V(10 + j20 + j0
     === "Python"
 
         ```python title="problema_9_22.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_22.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_22.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_22.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_22.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_22.m"
         ```
 
 </div>
@@ -507,13 +507,13 @@ Suma de fasores; sen(ωt + 45°) tiene fasor 1∠−45°.
     === "Python"
 
         ```python title="problema_9_23.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_23.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_23.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_23.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_23.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_23.m"
         ```
 
 </div>
@@ -529,13 +529,13 @@ Con fasores la ecuación queda V(jω + 5 + 4/jω) = fuente; se despeja V. *Nota:
     === "Python"
 
         ```python title="problema_9_24.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_24.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_24.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_24.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_24.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_24.m"
         ```
 
 </div>
@@ -551,13 +551,13 @@ I = fuente/(coeficientes con d/dt → jω y ∫ → 1/jω). *Nota: Respuesta de 
     === "Python"
 
         ```python title="problema_9_25.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_25.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_25.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_25.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_25.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_25.m"
         ```
 
 </div>
@@ -573,13 +573,13 @@ I(j2 + 2 + 1/j2) = 1, es decir I = 1/(2 + j1.5).
     === "Python"
 
         ```python title="problema_9_26.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_26.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_26.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_26.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_26.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_26.m"
         ```
 
 </div>
@@ -595,13 +595,13 @@ V(j377 + 50 + 100/j377) = 110∠−10°.
     === "Python"
 
         ```python title="problema_9_27.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_27.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_27.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_27.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_27.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_27.m"
         ```
 
 </div>
@@ -619,19 +619,19 @@ Ley de Ohm: en un resistor la corriente está en fase con la tensión.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_28.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_28.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_28.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_28.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_28.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_28.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_28.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_28.m"
         ```
 
 </div>
@@ -647,19 +647,19 @@ V = I/(jωC) con I = 4∠−65° A y ωC = 2 S: la tensión se atrasa 90° de la
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_29.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_29.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_29.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_29.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_29.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_29.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_29.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_29.m"
         ```
 
 </div>
@@ -675,19 +675,19 @@ Cada rama ve toda la tensión: IR = V/R e IC = jωC·V.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_30.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_30.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_30.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_30.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_30.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_30.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_30.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_30.m"
         ```
 
 </div>
@@ -703,19 +703,19 @@ Z = R + jωL + 1/(jωC) = 80 + j0.48 − j100 Ω; I = V/Z.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_31.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_31.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_31.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_31.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_31.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_31.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_31.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_31.m"
         ```
 
 </div>
@@ -733,19 +733,19 @@ Ley de Ohm fasorial: IL = V/Z.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_32.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_32.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_32.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_32.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_32.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_32.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_32.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_32.m"
         ```
 
 </div>
@@ -761,13 +761,13 @@ VR y VL están en cuadratura, así que sus módulos cumplen V² = VR² + VL². *
     === "Python"
 
         ```python title="problema_9_33.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_33.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_33.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_33.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_33.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_33.m"
         ```
 
 </div>
@@ -785,13 +785,13 @@ vo es la tensión de la rama LC serie: es nula cuando jωL + 1/(jωC) = 0, ω = 
     === "Python"
 
         ```python title="problema_9_34.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_34.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_34.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_34.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_34.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_34.m"
         ```
 
 </div>
@@ -811,19 +811,19 @@ Z = 10 − j1 + j4 Ω; I = Vs/Z.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_35.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_35.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_35.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_35.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_35.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_35.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_35.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_35.m"
         ```
 
 </div>
@@ -841,19 +841,19 @@ Reducción serie-paralelo: Z = 2k + 1k ∥ (j20 + (−j500 ∥ 1k)) Ω; I = Vs/Z
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_36.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_36.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_36.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_36.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_36.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_36.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_36.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_36.m"
         ```
 
 </div>
@@ -871,19 +871,19 @@ Las admitancias en paralelo se suman: 0.25 − j0.125 + j0.1 S.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_37.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_37.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_37.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_37.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_37.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_37.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_37.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_37.m"
         ```
 
 </div>
@@ -901,19 +901,19 @@ a) V = Is·(4 ∥ −j2) e i = V/4; b) cada rama ve toda la fuente: i = 50/(4 �
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_38.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_38.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_38.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_38.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_38.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_38.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_38.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_38.m"
         ```
 
 </div>
@@ -931,19 +931,19 @@ Zeq = 4 + j20 + 16 ∥ j11 Ω; I = V/Zeq.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_39.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_39.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_39.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_39.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_39.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_39.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_39.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_39.m"
         ```
 
 </div>
@@ -961,19 +961,19 @@ Z(ω) = jω + 2 ∥ 1/(j0.05ω) para cada ω; io = 4/Z.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_40.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_40.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_40.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_40.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_40.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_40.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_40.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_40.m"
         ```
 
 </div>
@@ -991,19 +991,19 @@ Divisor de tensión entre 1 Ω y (1 + j) ∥ (−j) Ω.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_41.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_41.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_41.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_41.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_41.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_41.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_41.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_41.m"
         ```
 
 </div>
@@ -1021,19 +1021,19 @@ Divisor de tensión con 50 ∥ −j100 Ω y j20 Ω; la fuente es 60∠−90° V.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_42.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_42.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_42.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_42.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_42.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_42.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_42.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_42.m"
         ```
 
 </div>
@@ -1051,19 +1051,19 @@ Io = V/[50 + j80 ∥ (100 − j40)].
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_43.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_43.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_43.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_43.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_43.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_43.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_43.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_43.m"
         ```
 
 </div>
@@ -1081,19 +1081,19 @@ Z = 5 + 4 ∥ j2 ∥ (3 − j1) Ω; i = Vs/Z.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_44.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_44.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_44.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_44.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_44.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_44.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_44.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_44.m"
         ```
 
 </div>
@@ -1111,19 +1111,19 @@ Dos divisores de corriente; el 2 Ω en serie con la fuente de corriente no influ
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_45.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_45.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_45.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_45.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_45.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_45.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_45.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_45.m"
         ```
 
 </div>
@@ -1141,19 +1141,19 @@ Divisor de corriente entre 4 ∥ j2 Ω y 3 − j1 Ω.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_46.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_46.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_46.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_46.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_46.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_46.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_46.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_46.m"
         ```
 
 </div>
@@ -1171,19 +1171,19 @@ Z = 2 + (−j10) ∥ (20 + j4) Ω; Is = V/Z.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_47.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_47.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_47.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_47.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_47.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_47.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_47.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_47.m"
         ```
 
 </div>
@@ -1201,19 +1201,19 @@ Divisor de tensión hasta b (j20 ∥ (30 − j20) Ω) y luego Ix = Vb/(30 − j2
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_48.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_48.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_48.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_48.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_48.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_48.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_48.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_48.m"
         ```
 
 </div>
@@ -1231,19 +1231,19 @@ Se recorre hacia atrás: Vb = Ix(1 − j), I = Ix + Vb/j2, Vs = Vb + 2I.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_49.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_49.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_49.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_49.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_49.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_49.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_49.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_49.m"
         ```
 
 </div>
@@ -1261,19 +1261,19 @@ Divisor de corriente entre −j10 Ω y j10 + 20 Ω; vx = 20·I. *Nota: La «ñ»
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_50.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_50.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_50.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_50.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_50.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_50.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_50.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_50.m"
         ```
 
 </div>
@@ -1291,19 +1291,19 @@ La rama de salida lleva 5 A; Va = 5(2 + j1 − j5) V; Is = Va/1 + 5.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_51.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_51.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_51.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_51.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_51.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_51.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_51.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_51.m"
         ```
 
 </div>
@@ -1321,19 +1321,19 @@ Corriente de la rama b desde Vo, Va = Vo − j5·Ib y LCK en a.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_52.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_52.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_52.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_52.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_52.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_52.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_52.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_52.m"
         ```
 
 </div>
@@ -1351,19 +1351,19 @@ Análisis nodal con la fuente y su 2 Ω pasados a equivalente de Norton.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_53.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_53.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_53.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_53.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_53.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_53.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_53.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_53.m"
         ```
 
 </div>
@@ -1381,19 +1381,19 @@ Desde la carga hacia la fuente: Vc = Io(1 − j1), LCK en c, y en b la corriente
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_54.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_54.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_54.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_54.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_54.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_54.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_54.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_54.m"
         ```
 
 </div>
@@ -1411,19 +1411,19 @@ IZ = Vo/j8; LCK en b da Vb; Z = (Vb − Vo)/IZ.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_55.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_55.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_55.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_55.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_55.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_55.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_55.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_55.m"
         ```
 
 </div>
@@ -1443,19 +1443,19 @@ Z = 12 − j53.05 + (j22.62 ∥ 40) Ω.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_56.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_56.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_56.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_56.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_56.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_56.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_56.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_56.m"
         ```
 
 </div>
@@ -1473,19 +1473,19 @@ Zen = 1 + j2 ∥ (2 − j1) Ω; Yen = 1/Zen.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_57.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_57.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_57.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_57.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_57.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_57.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_57.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_57.m"
         ```
 
 </div>
@@ -1503,19 +1503,19 @@ Paralelo de 400 − j50 Ω y 1000 + j1000 Ω.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_58.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_58.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_58.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_58.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_58.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_58.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_58.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_58.m"
         ```
 
 </div>
@@ -1533,19 +1533,19 @@ Paralelo de j5 Ω y 5 − j0.4 Ω.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_59.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_59.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_59.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_59.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_59.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_59.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_59.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_59.m"
         ```
 
 </div>
@@ -1563,19 +1563,19 @@ Reducción serie-paralelo. *Nota: La impedancia del capacitor aparece impresa co
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_60.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_60.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_60.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_60.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_60.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_60.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_60.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_60.m"
         ```
 
 </div>
@@ -1593,19 +1593,19 @@ Suma de las cuatro admitancias. *Nota: El terminal superior llega al marco exter
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_61.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_61.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_61.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_61.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_61.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_61.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_61.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_61.m"
         ```
 
 </div>
@@ -1623,19 +1623,19 @@ Con una corriente de prueba I: v = 50I y V = I(50 + j20 − j100) + 2v, así que
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_62.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_62.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_62.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_62.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_62.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_62.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_62.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_62.m"
         ```
 
 </div>
@@ -1653,19 +1653,19 @@ Análisis nodal con 1 A inyectado en el terminal: ZT es la tensión resultante. 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_63.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_63.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_63.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_63.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_63.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_63.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_63.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_63.m"
         ```
 
 </div>
@@ -1683,19 +1683,19 @@ ZT = 4 + (−j10) ∥ (6 + j8) Ω; I = V/ZT.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_64.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_64.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_64.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_64.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_64.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_64.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_64.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_64.m"
         ```
 
 </div>
@@ -1713,19 +1713,19 @@ ZT = 2 + (4 − j6) ∥ (3 + j4) Ω; I = V/ZT.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_65.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_65.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_65.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_65.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_65.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_65.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_65.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_65.m"
         ```
 
 </div>
@@ -1743,19 +1743,19 @@ Dos divisores de tensión; Vab = Va − Vb.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_66.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_66.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_66.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_66.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_66.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_66.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_66.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_66.m"
         ```
 
 </div>
@@ -1773,19 +1773,19 @@ a) 60 + j20 ∥ (60 − j80) Ω; b) −j50 + 30 ∥ 60 ∥ (40 + j10) Ω; Y = 1/
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_67.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_67.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_67.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_67.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_67.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_67.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_67.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_67.m"
         ```
 
 </div>
@@ -1803,19 +1803,19 @@ Suma de las admitancias de las ramas.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_68.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_68.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_68.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_68.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_68.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_68.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_68.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_68.m"
         ```
 
 </div>
@@ -1833,19 +1833,19 @@ Con admitancias, en paralelo se suman y en serie se combinan como resistencias e
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_69.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_69.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_69.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_69.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_69.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_69.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_69.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_69.m"
         ```
 
 </div>
@@ -1863,19 +1863,19 @@ Análisis nodal con 1 A inyectado entre terminales.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_70.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_70.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_70.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_70.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_70.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_70.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_70.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_70.m"
         ```
 
 </div>
@@ -1893,19 +1893,19 @@ Análisis nodal con 1 A inyectado entre terminales. *Nota: En el cruce del lado 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_71.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_71.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_71.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_71.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_71.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_71.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_71.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_71.m"
         ```
 
 </div>
@@ -1923,19 +1923,19 @@ Análisis nodal con 1 A inyectado entre a y b. *Nota: Los −j9 Ω de t–u y u�
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_72.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_72.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_72.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_72.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_72.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_72.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_72.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_72.m"
         ```
 
 </div>
@@ -1953,19 +1953,19 @@ Análisis nodal con 1 A inyectado entre a y b.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_73.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_73.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_73.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_73.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_73.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_73.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_73.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_73.m"
         ```
 
 </div>
@@ -1983,19 +1983,19 @@ Dos etapas R serie y L en derivación (salida en la segunda L) con R = ωL: Vo/V
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_74.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_74.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_74.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_74.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_74.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_74.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_74.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_74.m"
         ```
 
 </div>
@@ -2011,19 +2011,19 @@ cos ωt = sen(ωt + 90°): hace falta adelantar 90°. Dos etapas C serie y R en 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_75.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_75.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_75.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_75.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_75.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_75.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_75.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_75.m"
         ```
 
 </div>
@@ -2039,13 +2039,13 @@ Todo en coseno con amplitud positiva y se restan las fases. *Nota: En b) la dife
     === "Python"
 
         ```python title="problema_9_76.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_76.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_76.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_76.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_76.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_76.m"
         ```
 
 </div>
@@ -2063,19 +2063,19 @@ Vo/Vi = 1/(1 + jωRC): la salida se atrasa arctan(ωRC); 45° cuando ωRC = 1.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_77.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_77.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_77.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_77.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_77.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_77.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_77.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_77.m"
         ```
 
 </div>
@@ -2091,13 +2091,13 @@ Yeq = 1/R + 1/(8 + j(6 − X)) = 0.2 S, real: X = 6 Ω y 1/R = 0.2 − 0.125 S.
     === "Python"
 
         ```python title="problema_9_78.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_78.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_78.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_78.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_78.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_78.m"
         ```
 
 </div>
@@ -2115,19 +2115,19 @@ Se recorre la escalera desde la salida (Vo = 1) hacia la entrada.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_79.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_79.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_79.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_79.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_79.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_79.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_79.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_79.m"
         ```
 
 </div>
@@ -2145,19 +2145,19 @@ Divisor de tensión Vo = Vi·jωL/(R + 50 + jωL); el adelanto es 90° − arcta
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_80.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_80.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_80.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_80.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_80.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_80.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_80.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_80.m"
         ```
 
 </div>
@@ -2175,13 +2175,13 @@ Equilibrio Zx = Z3·Z2/Z1 = 3(600 + 1/jωC2): una resistencia de 1.8 kΩ en seri
     === "Python"
 
         ```python title="problema_9_81.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_81.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_81.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_81.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_81.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_81.m"
         ```
 
 </div>
@@ -2197,13 +2197,13 @@ Equilibrio R1/(jωCx) = R2/(jωCs): Cx = (R1/R2)·Cs.
     === "Python"
 
         ```python title="problema_9_82.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_82.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_82.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_82.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_82.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_82.m"
         ```
 
 </div>
@@ -2219,13 +2219,13 @@ Equilibrio R1·jωLx = R2·jωLs: Lx = (R2/R1)·Ls.
     === "Python"
 
         ```python title="problema_9_83.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_83.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_83.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_83.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_83.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_83.m"
         ```
 
 </div>
@@ -2243,13 +2243,13 @@ Equilibrio Rx + jωLx = R2·R3·(1/R1 + jωCs): se igualan partes real e imagina
     === "Python"
 
         ```python title="problema_9_84.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_84.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_84.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_84.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_84.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_84.m"
         ```
 
 </div>
@@ -2267,13 +2267,13 @@ Equilibrio (R2 + 1/jωC2)(1/R4 + jωC4) = R1/R3; la parte imaginaria se anula co
     === "Python"
 
         ```python title="problema_9_85.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_85.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_85.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_85.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_85.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_85.m"
         ```
 
 </div>
@@ -2293,19 +2293,19 @@ Suma de admitancias e inversa.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_86.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_86.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_86.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_86.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_86.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_86.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_86.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_86.m"
         ```
 
 </div>
@@ -2323,19 +2323,19 @@ Paralelo de 50 − j39.79 Ω, 80 + j125.7 Ω y 100 Ω.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_87.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_87.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_87.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_87.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_87.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_87.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_87.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_87.m"
         ```
 
 </div>
@@ -2353,19 +2353,19 @@ A mitad de frecuencia las reactancias inductivas se reducen a la mitad y las cap
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_88.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_88.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_88.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_88.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_88.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_88.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_88.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_88.m"
         ```
 
 </div>
@@ -2383,13 +2383,13 @@ La susceptancia −1/(ωL) del inductor debe cancelar la de la carga: ωL = 1/B.
     === "Python"
 
         ```python title="problema_9_89.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_89.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_89.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_89.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_89.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_89.m"
         ```
 
 </div>
@@ -2407,13 +2407,13 @@ I = 50/80 A; el módulo de 80 + R + jX es 145/I y el de R + jX es 110/I; restand
     === "Python"
 
         ```python title="problema_9_90.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_90.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_90.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_90.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_90.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_90.m"
         ```
 
 </div>
@@ -2431,13 +2431,13 @@ La reactancia del capacitor, −1/(ωC), cancela la parte imaginaria del paralel
     === "Python"
 
         ```python title="problema_9_91.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_91.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_91.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_91.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_91.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_91.m"
         ```
 
 </div>
@@ -2453,13 +2453,13 @@ Raíz de un complejo: raíz del módulo y mitad del ángulo. *Nota: Se toma la r
     === "Python"
 
         ```python title="problema_9_92.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_92.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_92.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_92.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_92.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_92.m"
         ```
 
 </div>
@@ -2477,19 +2477,19 @@ Todo en serie: IL = Vs/(Zs + 2Zl + ZL).
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_93.cir"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_93.cir"
         ```
 
     === "Python"
 
         ```python title="problema_9_93.py"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_93.py"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_93.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_9_93.m"
-        --8<-- "docs/respuestas/src/cap09/problemas/problema_9_93.m"
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_93.m"
         ```
 
 </div>

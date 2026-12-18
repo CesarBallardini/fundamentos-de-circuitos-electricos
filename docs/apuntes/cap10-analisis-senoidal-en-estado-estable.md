@@ -307,19 +307,19 @@ La fuente independiente aporta toda la potencia activa, 2 W, que se disipa en el
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_1.cir"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_1.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_10_1.py"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_1.py"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_10_1.m"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_1.m"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_1.m"
         ```
 
 !!! warning "Errata del libro"
@@ -385,19 +385,19 @@ El resistor de 4 Ω no modifica $\mathbf{V}_1$ ni $\mathbf{V}_2$, pero sí la co
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_2.cir"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_2.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_10_2.py"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_2.py"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_10_2.m"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_2.m"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_2.m"
         ```
 
 ### Ejemplo: una red de tres barras como $\mathbf{Y}_{\text{bus}}\mathbf{V} = \mathbf{I}$
@@ -663,19 +663,19 @@ El ejemplo 10.5 resuelve el mismo circuito por superposición y da una tercera c
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_3.cir"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_3.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_10_3.py"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_3.py"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_10_3.m"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_3.m"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_3.m"
         ```
 
 ### Ejemplo 10.4 del libro: un superlazo
@@ -760,19 +760,19 @@ La fuente de tensión aporta poco más de 1 W: casi toda la potencia activa prov
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_4.cir"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_4.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_10_4.py"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_4.py"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_10_4.m"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_4.m"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_4.m"
         ```
 
 *Libro: sección 10.3, ejemplos 10.3 y 10.4, figuras 10.7–10.11, pp. 417–421.*
@@ -876,19 +876,19 @@ Si la fuente de tensión se invirtiera, su aporte cambiaría de signo y la corri
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_5.cir"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_5.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_10_5.py"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_5.py"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_10_5.m"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_5.m"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_5.m"
         ```
 
 ### Fuentes de frecuencias distintas
@@ -968,19 +968,19 @@ El último término también se escribe $2.328\operatorname{sen}(5t + 12.09^\cir
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_6.cir"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_6.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_10_6.py"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_6.py"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_10_6.m"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_6.m"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_6.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1191,19 +1191,19 @@ La tensión $\mathbf{V}_x$, que está fuera de la parte transformada, es la mism
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_7.cir"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_7.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_10_7.py"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_7.py"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_10_7.m"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_7.m"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_7.m"
         ```
 
 ### Ejemplo: el generador como fuente de corriente
@@ -1343,19 +1343,19 @@ En ngspice, con $\omega = 1$ rad/s ($-j6\,\Omega \to 1/6$ F, $j12\,\Omega \to 12
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_8.cir"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_8.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_10_8.py"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_8.py"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_10_8.m"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_8.m"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_8.m"
         ```
 
 ### Ejemplo 10.9 del libro: Thevenin con una fuente dependiente
@@ -1435,19 +1435,19 @@ La corriente de control vale 10 A a circuito abierto, 2 A con la fuente de prueb
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_9.cir"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_9.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_10_9.py"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_9.py"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_10_9.m"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_9.m"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_9.m"
         ```
 
 ### Ejemplo 10.10 del libro: Norton con una fuente de corriente en el medio
@@ -1483,19 +1483,19 @@ El equivalente de Thevenin correspondiente es $\mathbf{V}_{\text{Th}} = 5\,\math
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_10.cir"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_10.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_10_10.py"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_10.py"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_10_10.m"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_10.m"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_10.m"
         ```
 
 ### Ejemplo: el equivalente de Thevenin de una barra y su nivel de cortocircuito
@@ -1706,19 +1706,19 @@ En ngspice, con el amplificador como fuente de tensión controlada de ganancia $
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_11.cir"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_11.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_10_11.py"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_11.py"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_10_11.m"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_11.m"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_11.m"
         ```
 
 ### Ejemplo 10.12 del libro: un inversor que no invierte del todo
@@ -1790,19 +1790,19 @@ El circuito deja pasar una banda de frecuencias y atenúa las demás: es un filt
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_12.cir"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_12.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_10_12.py"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_12.py"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_10_12.m"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_12.m"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_12.m"
         ```
 
 *Libro: sección 10.7, ejemplos 10.11 y 10.12, figuras 10.31–10.34, pp. 431–432.*
@@ -1925,19 +1925,19 @@ Se escriben con cinco decimales porque la corriente del resistor de salida es la
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_13.cir"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_13.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_10_13.py"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_13.py"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_10_13.m"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_13.m"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_13.m"
         ```
 
 !!! warning "Errata del libro"
@@ -2018,19 +2018,19 @@ Para validar un sistema hay que comprobar todas sus ecuaciones, o al menos una e
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_14.cir"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_14.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_10_14.py"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_14.py"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_10_14.m"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_14.m"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_14.m"
         ```
 
 !!! warning "Errata del libro"
@@ -2131,19 +2131,19 @@ Es el compromiso que señala el libro: cuanto mayor es la multiplicación, menor
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_15.cir"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_15.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_10_15.py"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_15.py"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_10_15.m"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_15.m"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_15.m"
         ```
 
 ### 10.9.2 Osciladores
@@ -2280,19 +2280,19 @@ Con el capacitor redondeado a 159 pF, la frecuencia resulta $1/(2\pi \cdot 10^4 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_16.cir"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_16.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_10_16.py"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_16.py"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_10_16.m"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_16.m"
+        --8<-- "src/course/apuntes/cap10/ejemplo_10_16.m"
         ```
 
 El problema de práctica 10.16 hace el cálculo inverso: con $R = 2.5$ kΩ y $C = 1$ nF, $f_o = 1/(2\pi \cdot 2.5 \times 10^{-6}) = 63.66$ kHz.

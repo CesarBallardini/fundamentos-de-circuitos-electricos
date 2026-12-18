@@ -1,7 +1,7 @@
 # Respuestas del capítulo 18: Transformada de Fourier
 
 Respuestas de todos los problemas de fin de capítulo, calculadas con las soluciones de
-`src/cap18/soluciones_cap18.py` y verificadas por sus pruebas.
+`src/course/respuestas/cap18/soluciones_cap18.py` y verificadas por sus pruebas.
 No provienen del apéndice de respuestas del libro.
 Las magnitudes van en unidades del SI y los fasores en forma polar (módulo∠ángulo).
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
@@ -23,13 +23,13 @@ La señal es impar: F = −2j ∫ f(t) sen ωt dt sobre t > 0, con f = −1 entr
     === "Python"
 
         ```python title="problema_18_1.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_1.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_1.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_1.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_1.m"
         ```
 
 </div>
@@ -47,13 +47,13 @@ Integración por partes de t·e^(−jωt) entre 0 y 1.
     === "Python"
 
         ```python title="problema_18_2.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_2.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_2.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_2.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_2.m"
         ```
 
 </div>
@@ -71,13 +71,13 @@ Señal impar: F = −2j ∫ (t/2) sen ωt dt entre 0 y 2, por partes.
     === "Python"
 
         ```python title="problema_18_3.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_3.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_3.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_3.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_3.m"
         ```
 
 </div>
@@ -95,13 +95,13 @@ Señal par: G = 2 ∫ 2t cos ωt dt entre 0 y 1, por partes.
     === "Python"
 
         ```python title="problema_18_4.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_4.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_4.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_4.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_4.m"
         ```
 
 </div>
@@ -119,13 +119,13 @@ Señal impar: H = −2j ∫ (t − 1) sen ωt dt entre 0 y 1.
     === "Python"
 
         ```python title="problema_18_5.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_5.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_5.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_5.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_5.m"
         ```
 
 </div>
@@ -143,13 +143,13 @@ Cada escalón de altura A entre a y b da A(e^(−jωa) − e^(−jωb))/jω; la 
     === "Python"
 
         ```python title="problema_18_6.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_6.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_6.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_6.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_6.m"
         ```
 
 </div>
@@ -167,13 +167,13 @@ Suma de pulsos rectangulares; la rampa 5t, por partes entre 0 y 2.
     === "Python"
 
         ```python title="problema_18_7.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_7.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_7.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_7.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_7.m"
         ```
 
 </div>
@@ -191,13 +191,13 @@ a) escalón más rampa, por partes; b) señal par: 2 ∫ g cos ωt dt entre 0 y 
     === "Python"
 
         ```python title="problema_18_8.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_8.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_8.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_8.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_8.m"
         ```
 
 </div>
@@ -215,13 +215,13 @@ a) suma de dos pulsos centrados, 2 sen(ωτ/2)/ω cada uno; b) la rampa del 18.2
     === "Python"
 
         ```python title="problema_18_9.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_9.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_9.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_9.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_9.m"
         ```
 
 </div>
@@ -239,13 +239,13 @@ a) ∫ e^(−(1 + jω)t) dt de 0 a ∞; b) señal par: 2 Re ∫ e^(−(1 − jω
     === "Python"
 
         ```python title="problema_18_10.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_10.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_10.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_10.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_10.m"
         ```
 
 </div>
@@ -263,13 +263,13 @@ sen πt = (e^(jπt) − e^(−jπt))/2j; se integra cada exponencial entre 0 y 2
     === "Python"
 
         ```python title="problema_18_11.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_11.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_11.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_11.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_11.m"
         ```
 
 </div>
@@ -285,13 +285,13 @@ Corrimiento en frecuencia: sen ω0t u(t) y cos ω0t u(t) amortiguadas por e^(−
     === "Python"
 
         ```python title="problema_18_12.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_12.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_12.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_12.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_12.m"
         ```
 
 </div>
@@ -307,13 +307,13 @@ a) y c) senoides eternas: cada e^(jω0t) da 2πδ(ω − ω0); b) sen πt u(t + 
     === "Python"
 
         ```python title="problema_18_13.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_13.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_13.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_13.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_13.m"
         ```
 
 </div>
@@ -329,13 +329,13 @@ a) cos(3t + π) = −cos 3t; b) señal impar, −2j ∫ sen πt sen ωt dt entre
     === "Python"
 
         ```python title="problema_18_14.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_14.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_14.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_14.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_14.m"
         ```
 
 </div>
@@ -351,13 +351,13 @@ a) cos(3t + π) = −cos 3t; b) señal impar, −2j ∫ sen πt sen ωt dt entre
     === "Python"
 
         ```python title="problema_18_15.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_15.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_15.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_15.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_15.m"
         ```
 
 </div>
@@ -373,13 +373,13 @@ Dualidad: e^(−a|t|) ⇔ 2a/(a² + ω²) da 2a/(a² + t²) ⇔ 2πe^(−a|ω|),
     === "Python"
 
         ```python title="problema_18_16.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_16.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_16.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_16.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_16.m"
         ```
 
 </div>
@@ -395,13 +395,13 @@ Modulación del escalón: cos ω0t u(t) ⇔ ½[U(ω − ω0) + U(ω + ω0)] con 
     === "Python"
 
         ```python title="problema_18_17.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_17.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_17.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_17.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_17.m"
         ```
 
 </div>
@@ -417,13 +417,13 @@ Cambio de variable o derivación bajo el signo integral en F(ω) = ∫ f(t)e^(�
     === "Python"
 
         ```python title="problema_18_18.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_18.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_18.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_18.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_18.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_18.m"
         ```
 
 </div>
@@ -439,13 +439,13 @@ cos 2πt = (e^(j2πt) + e^(−j2πt))/2; cada exponencial se integra entre 0 y 1
     === "Python"
 
         ```python title="problema_18_19.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_19.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_19.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_19.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_19.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_19.m"
         ```
 
 </div>
@@ -463,13 +463,13 @@ a) cada término cn e^(jnω0t) se transforma en 2πcn δ(ω − nω0), como 1 �
     === "Python"
 
         ```python title="problema_18_20.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_20.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_20.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_20.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_20.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_20.m"
         ```
 
 </div>
@@ -485,13 +485,13 @@ Parseval con f = u(t + a) − u(t − a): ∫ f² dt = 2a y F = 2a senc(aω); 2a
     === "Python"
 
         ```python title="problema_18_21.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_21.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_21.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_21.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_21.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_21.m"
         ```
 
 </div>
@@ -507,13 +507,13 @@ sen ω0t = (e^(jω0t) − e^(−jω0t))/2j y corrimiento en frecuencia: (1/2j)[F
     === "Python"
 
         ```python title="problema_18_22.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_22.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_22.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_22.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_22.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_22.m"
         ```
 
 </div>
@@ -529,13 +529,13 @@ a) escalamiento con a = −3: (1/3)F(−ω/3); b) f(2(t − ½)): ½e^(−jω/2)
     === "Python"
 
         ```python title="problema_18_23.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_23.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_23.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_23.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_23.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_23.m"
         ```
 
 </div>
@@ -551,13 +551,13 @@ a) 3 ⇔ 6πδ(ω); b) corrimiento de 2 s; c) jωF; d) f(at) ⇔ F(ω/a)/|a| con
     === "Python"
 
         ```python title="problema_18_24.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_24.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_24.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_24.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_24.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_24.m"
         ```
 
 </div>
@@ -573,13 +573,13 @@ Pares e^(−a|t|) ⇔ 2a/(a² + ω²) y e^(at)u(−t) ⇔ 1/(a − jω) (a > 0);
     === "Python"
 
         ```python title="problema_18_25.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_25.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_25.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_25.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_25.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_25.m"
         ```
 
 </div>
@@ -595,13 +595,13 @@ a) corrimiento de 2 s de e^(−t)u(t); b) t e^(−at)u(t) ⇔ 1/(a + jω)²; c) 
     === "Python"
 
         ```python title="problema_18_26.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_26.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_26.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_26.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_26.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_26.m"
         ```
 
 </div>
@@ -617,13 +617,13 @@ Fracciones parciales en jω: a) 10/jω − 10/(jω + 10), con 1/jω ⇔ ½ sgn(t
     === "Python"
 
         ```python title="problema_18_27.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_27.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_27.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_27.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_27.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_27.m"
         ```
 
 </div>
@@ -639,13 +639,13 @@ G(ω)δ(ω − ω0) = G(ω0)δ(ω − ω0) y δ(ω − ω0) ⇔ e^(jω0t)/2π; d
     === "Python"
 
         ```python title="problema_18_28.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_28.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_28.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_28.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_28.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_28.m"
         ```
 
 </div>
@@ -661,13 +661,13 @@ a) δ(ω ∓ ω0) ⇔ e^(±jω0t)/2π; b) integral inversa entre −2 y 2; c) 6 
     === "Python"
 
         ```python title="problema_18_29.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_29.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_29.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_29.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_29.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_29.m"
         ```
 
 </div>
@@ -683,13 +683,13 @@ H = Y/X: a) Y = 2/jω (sgn) y X = 1/(a + jω), H = 2 + 2a/jω; b) H = (1 + jω)/
     === "Python"
 
         ```python title="problema_18_30.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_30.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_30.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_30.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_30.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_30.m"
         ```
 
 </div>
@@ -705,13 +705,13 @@ X = Y/H: a) (1/(a + jω)²)/(1/(a + jω)); b) H = 1; c) H = 2/jω (sgn), X = jω
     === "Python"
 
         ```python title="problema_18_31.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_31.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_31.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_31.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_31.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_31.m"
         ```
 
 </div>
@@ -727,13 +727,13 @@ a) e^(t)u(−t) ⇔ 1/(1 − jω) y adelanto de 1 s; b) dualidad con e^(−|t|) 
     === "Python"
 
         ```python title="problema_18_32.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_32.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_32.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_32.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_32.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_32.m"
         ```
 
 </div>
@@ -749,13 +749,13 @@ a) F es impar: f = (j/π) ∫ sen πω sen ωt dω entre −1 y 1, con producto 
     === "Python"
 
         ```python title="problema_18_33.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_33.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_33.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_33.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_33.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_33.m"
         ```
 
 </div>
@@ -773,13 +773,13 @@ F = 10·[rectángulo |ω| < 2] + 10·[rectángulo |ω| < 1]; por dualidad con el
     === "Python"
 
         ```python title="problema_18_34.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_34.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_34.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_34.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_34.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_34.m"
         ```
 
 </div>
@@ -795,13 +795,13 @@ a) f(3(t − 1/3)): (1/3)e^(−jω/3)F(ω/3); b) modulación; c) jωF; d) convol
     === "Python"
 
         ```python title="problema_18_35.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_35.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_35.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_35.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_35.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_35.m"
         ```
 
 </div>
@@ -819,13 +819,13 @@ Vo = H·Vs = 2/((jω + 2)(jω + 4)) = 1/(jω + 2) − 1/(jω + 4).
     === "Python"
 
         ```python title="problema_18_36.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_36.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_36.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_36.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_36.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_36.m"
         ```
 
 </div>
@@ -843,13 +843,13 @@ Divisor de corriente: Io = Is·(1/4)/(1/2 + 1/jω + 1/4).
     === "Python"
 
         ```python title="problema_18_37.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_37.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_37.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_37.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_37.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_37.m"
         ```
 
 </div>
@@ -867,13 +867,13 @@ Vs = πδ(ω) + 1/jω; I = Vs/(1 + jω) = πδ(ω) + 1/jω − 1/(1 + jω). *Not
     === "Python"
 
         ```python title="problema_18_38.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_38.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_38.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_38.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_38.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_38.m"
         ```
 
 </div>
@@ -891,13 +891,13 @@ Vs = ∫ (1 − t)e^(−jωt) dt entre 0 y 1; I = Vs/(1000 + j0.001ω).
     === "Python"
 
         ```python title="problema_18_39.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_39.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_39.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_39.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_39.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_39.m"
         ```
 
 </div>
@@ -915,19 +915,19 @@ V = (1 − e^(−jω))²/(jω)²; I = jωV/(1 + j2ω) = (1 − e^(−jω))²[1/j
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_40.cir"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_40.cir"
         ```
 
     === "Python"
 
         ```python title="problema_18_40.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_40.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_40.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_40.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_40.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_40.m"
         ```
 
 </div>
@@ -945,13 +945,13 @@ Nodo: (V − Vs)/2 + jωV + V/(j0.5ω) = 2, con Vs = 1/(2 + jω) y la fuente de 
     === "Python"
 
         ```python title="problema_18_41.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_41.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_41.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_41.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_41.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_41.m"
         ```
 
 </div>
@@ -969,13 +969,13 @@ Divisor de corriente Io = 2I/(2 + jω). a) I = 2/jω: Io = 2/jω − 2/(2 + jω)
     === "Python"
 
         ```python title="problema_18_42.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_42.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_42.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_42.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_42.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_42.m"
         ```
 
 </div>
@@ -993,13 +993,13 @@ Vo = Is/(1/40 + j0.02ω) = 250/((1 + jω)(1.25 + jω)), fracciones parciales.
     === "Python"
 
         ```python title="problema_18_43.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_43.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_43.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_43.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_43.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_43.m"
         ```
 
 </div>
@@ -1017,19 +1017,19 @@ Thévenin: Vth = Vs/2, Rth = 1 Ω; Vo = Vth·jω/(1 + jω) con Vs = 10(1 − e^(
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_44.cir"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_44.cir"
         ```
 
     === "Python"
 
         ```python title="problema_18_44.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_44.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_44.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_44.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_44.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_44.m"
         ```
 
 </div>
@@ -1047,13 +1047,13 @@ Thévenin de la fuente con los dos resistores: Vth = Vs/2, Rth = 1 Ω; I = 5/((2
     === "Python"
 
         ```python title="problema_18_45.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_45.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_45.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_45.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_45.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_45.m"
         ```
 
 </div>
@@ -1071,13 +1071,13 @@ Nodo: (V − 1/(1 + jω))/2 + (jω/4)(V − 3) + V/(j2ω) = 0; Io = V/(j2ω).
     === "Python"
 
         ```python title="problema_18_46.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_46.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_46.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_46.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_46.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_46.m"
         ```
 
 </div>
@@ -1095,13 +1095,13 @@ El resistor en serie con la fuente de corriente no cambia la corriente; Vo = Is/
     === "Python"
 
         ```python title="problema_18_47.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_47.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_47.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_47.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_47.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_47.m"
         ```
 
 </div>
@@ -1119,13 +1119,13 @@ Vo = −Vs/(jωRC) + πδ(ω)·(−Vs(0)/RC) (integración), con RC = 0.4 s: vo 
     === "Python"
 
         ```python title="problema_18_48.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_48.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_48.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_48.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_48.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_48.m"
         ```
 
 </div>
@@ -1143,19 +1143,19 @@ Mallas a ω = 1: (2 + j2)I1 − (2 + j)I2 = 1 y −(2 + j)I1 + (3 + j)I2 = 0 (la
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_49.cir"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_49.cir"
         ```
 
     === "Python"
 
         ```python title="problema_18_49.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_49.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_49.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_49.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_49.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_49.m"
         ```
 
 </div>
@@ -1173,13 +1173,13 @@ Mallas: 2 = (1 + jω)I1 + j0.5ωI2 y 0 = (1 + jω)I2 + j0.5ωI1 (ambas corriente
     === "Python"
 
         ```python title="problema_18_50.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_50.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_50.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_50.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_50.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_50.m"
         ```
 
 </div>
@@ -1197,19 +1197,19 @@ I = 10/((1 + jω)(2 + jω)), i = 10(e^(−t) − e^(−2t))u(t); W = 2 ∫ i² d
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_51.cir"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_51.cir"
         ```
 
     === "Python"
 
         ```python title="problema_18_51.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_51.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_51.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_51.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_51.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_51.m"
         ```
 
 </div>
@@ -1227,13 +1227,13 @@ Parseval: J = (1/2π) ∫ dω/(9 + ω²) = (1/2π)(π/3) = 1/6 (o f = e^(−3t)u
     === "Python"
 
         ```python title="problema_18_52.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_52.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_52.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_52.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_52.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_52.m"
         ```
 
 </div>
@@ -1249,13 +1249,13 @@ Parseval: J = 2π ∫ f² dt = 2π·2 ∫ e^(−4t) dt de 0 a ∞ = π (F = 4/(4
     === "Python"
 
         ```python title="problema_18_53.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_53.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_53.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_53.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_53.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_53.m"
         ```
 
 </div>
@@ -1271,13 +1271,13 @@ W = ∫ 16e^(−2t) dt = 8 = (1/π) ∫ 16/(1 + ω²) dω de 0 a ∞.
     === "Python"
 
         ```python title="problema_18_54.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_54.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_54.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_54.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_54.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_54.m"
         ```
 
 </div>
@@ -1293,13 +1293,13 @@ La señal es 5e² e^(−t)u(t), una exponencial que empieza en t = 0 (el escaló
     === "Python"
 
         ```python title="problema_18_55.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_55.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_55.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_55.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_55.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_55.m"
         ```
 
 </div>
@@ -1315,13 +1315,13 @@ W = ∫ t²e^(−4t) dt = 2/4³; |V|² = 1/(4 + ω²)², y (1/π) ∫ dω/(4 + �
     === "Python"
 
         ```python title="problema_18_56.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_56.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_56.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_56.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_56.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_56.m"
         ```
 
 </div>
@@ -1337,13 +1337,13 @@ W = ∫ 4e^(2t) dt de −∞ a 0 = 2; |I|² = 4/(1 + ω²), (1/π) ∫ 4/(1 + ω
     === "Python"
 
         ```python title="problema_18_57.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_57.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_57.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_57.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_57.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_57.m"
         ```
 
 </div>
@@ -1361,13 +1361,13 @@ W = ∫ 4e^(2t) dt de −∞ a 0 = 2; |I|² = 4/(1 + ω²), (1/π) ∫ 4/(1 + ω
     === "Python"
 
         ```python title="problema_18_58.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_58.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_58.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_58.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_58.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_58.m"
         ```
 
 </div>
@@ -1385,13 +1385,13 @@ H = Vo/Vi = 5/(2 + jω) − 3/(4 + jω); con Vi = 4/(1 + jω), fracciones parcia
     === "Python"
 
         ```python title="problema_18_59.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_59.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_59.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_59.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_59.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_59.m"
         ```
 
 </div>
@@ -1409,19 +1409,19 @@ Divisor de corriente: IL = Is/(1 + jω)² y V = jωIL; cada armónica con su ω 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_60.cir"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_60.cir"
         ```
 
     === "Python"
 
         ```python title="problema_18_60.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_60.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_60.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_60.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_60.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_60.m"
         ```
 
 </div>
@@ -1437,13 +1437,13 @@ Linealidad y propiedad de modulación: cos ω0t·x(t) ⇔ ½[X(ω − ω0) + X(�
     === "Python"
 
         ```python title="problema_18_61.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_61.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_61.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_61.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_61.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_61.m"
         ```
 
 </div>
@@ -1459,13 +1459,13 @@ Cada componente f de la voz aparece en fc ± f: superior de fc + 0.4 kHz a fc + 
     === "Python"
 
         ```python title="problema_18_62.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_62.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_62.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_62.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_62.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_62.m"
         ```
 
 </div>
@@ -1481,13 +1481,13 @@ Cada estación ocupa 10 kHz (dos laterales de 5 kHz, la separación de portadora
     === "Python"
 
         ```python title="problema_18_63.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_63.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_63.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_63.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_63.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_63.m"
         ```
 
 </div>
@@ -1503,13 +1503,13 @@ Cada estación ocupa 10 kHz (dos laterales de 5 kHz, la separación de portadora
     === "Python"
 
         ```python title="problema_18_64.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_64.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_64.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_64.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_64.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_64.m"
         ```
 
 </div>
@@ -1525,13 +1525,13 @@ fs mínima = 2W = 2·3.4 kHz.
     === "Python"
 
         ```python title="problema_18_65.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_65.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_65.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_65.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_65.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_65.m"
         ```
 
 </div>
@@ -1547,13 +1547,13 @@ fs ≥ 2W = 9 MHz, así que Ts ≤ 1/(9 MHz) = 111.1 ns.
     === "Python"
 
         ```python title="problema_18_66.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_66.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_66.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_66.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_66.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_66.m"
         ```
 
 </div>
@@ -1569,13 +1569,13 @@ senc(Wt) ⇔ (π/W)·[rectángulo |ω| < W]: con W = 200π rad/s la señal llega
     === "Python"
 
         ```python title="problema_18_67.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_67.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_67.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_67.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_67.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_67.m"
         ```
 
 </div>
@@ -1593,13 +1593,13 @@ V = 200/(4 + ω²); W = 2500 ∫ e^(−4|t|) dt = 1250 J; la banda, (1/π) ∫ 4
     === "Python"
 
         ```python title="problema_18_68.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_68.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_68.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_68.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_68.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_68.m"
         ```
 
 </div>
@@ -1615,13 +1615,13 @@ V = 200/(4 + ω²); W = 2500 ∫ e^(−4|t|) dt = 1250 J; la banda, (1/π) ∫ 4
     === "Python"
 
         ```python title="problema_18_69.py"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_69.py"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_69.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_18_69.m"
-        --8<-- "docs/respuestas/src/cap18/problemas/problema_18_69.m"
+        --8<-- "src/course/respuestas/cap18/problemas/problema_18_69.m"
         ```
 
 </div>

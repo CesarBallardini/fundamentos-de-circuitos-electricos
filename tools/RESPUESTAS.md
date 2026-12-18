@@ -7,25 +7,26 @@ Recién con el capítulo resuelto se comparan sus respuestas con las del apéndi
 
 ## Archivos
 
-- `docs/respuestas/src/capNN/soluciones_capNN.py`: una función por problema, `problema_2_17()`, que resuelve el
+- `src/course/respuestas/capNN/soluciones_capNN.py`: una función por problema, `problema_2_17()`, que resuelve el
   problema con NumPy/SciPy y devuelve un `dict` con las magnitudes pedidas (nombre → valor, en unidades SI salvo que
   se indique), más las claves `'metodo'` (una línea: cómo se resolvió) y, si corresponde, `'nota'`. El docstring de
   cada función describe el circuito o los datos **con palabras propias** (no el enunciado del libro) y el planteo.
-- `docs/respuestas/src/capNN/test_soluciones_capNN.py`: corre todas las funciones y verifica, en cada problema donde
+- `tests/course/respuestas/capNN/test_soluciones_capNN.py`: corre todas las funciones y verifica, en cada problema donde
   se pueda, una comprobación independiente del método usado (balance de potencia, LCK/LTK en los nodos, otra forma de
-  resolver, una simulación SPICE con el fixture `spice`, que `docs/respuestas/src/conftest.py` toma de los
+  resolver, una simulación SPICE con el fixture `spice`, que `tests/course/conftest.py` toma de los
   ejercicios resueltos).
 - `docs/respuestas/capNN-<tema>.md`: la página de respuestas, **generada** desde el módulo con
-  `tools/generar_respuestas.py` (no se edita a mano): por sección, un bloque por problema,
+  `src/coursetools/generar_respuestas.py` (no se edita a mano): por sección, un bloque por problema,
   `<div class="problema" id="pN-M" markdown>`, con la miniatura de la figura, el número y la respuesta (valores con
   unidades, 4 cifras significativas, fasores en forma polar), el método en una línea con la nota y, si existen los
   archivos sueltos del problema, la caja plegada «Código del problema N.M». El ancla es el `id` del bloque, no un
   encabezado: cientos de `####` llenarían la tabla de contenidos. El estilo del bloque (separador y miniatura
   flotante) está en `docs/assets/stylesheets/respuestas.css`.
-- `docs/respuestas/src/capNN/problemas/problema_N_M.{py,m,cir}` y `test_problemas_capNN.py`: los programas sueltos
-  de cada problema (sección «Código de cada problema»).
-- `docs/respuestas/src/capNN/figuras.json` y `docs/respuestas/img/capNN/fig-N-MM.png`: las figuras del libro que usa
-  cada problema, recortadas sin el pie por `tools/recortar_figuras_problemas.py capNN` (necesita `book/`, que no se
+- `src/course/respuestas/capNN/problemas/problema_N_M.{py,m,cir}` y
+  `tests/course/respuestas/capNN/test_problemas_capNN.py`: los programas sueltos de cada problema (sección
+  «Código de cada problema»).
+- `src/course/respuestas/capNN/figuras.json` y `docs/respuestas/img/capNN/fig-N-MM.png`: las figuras del libro que usa
+  cada problema, recortadas sin el pie por `python -m coursetools.recortar_figuras_problemas capNN` (necesita `book/`, que no se
   versiona). Si el JSON existe, el generador pone debajo del número de cada problema la miniatura de su figura,
   enlazada a la imagen completa. Un problema sin figura propia cuyo enunciado empieza «Resuelva el problema X» o
   «Repita el problema X» (o «el problema anterior») hereda la figura de X. Lo que el recorte automático no resuelve se corrige en
@@ -51,7 +52,7 @@ Recién con el capítulo resuelto se comparan sus respuestas con las del apéndi
 - Si el enunciado es ambiguo o la figura es ilegible, se elige la interpretación más razonable y se explica en la
   `'nota'`; si un dato del libro parece erróneo, se resuelve con el dato impreso y se señala.
 - Las figuras se leen de las páginas escaneadas (`book/work/capNN/pages/pNNNN.png`; recortes más nítidos con
-  `tools/crop_figure.py`). Antes de resolver, se anotan en el archivo de progreso los nodos y elementos de cada
+  `src/coursetools/crop_figure.py`). Antes de resolver, se anotan en el archivo de progreso los nodos y elementos de cada
   circuito, para que otro agente pueda auditarlos.
 
 ## Convenciones de las respuestas
@@ -91,7 +92,7 @@ Recién con el capítulo resuelto se comparan sus respuestas con las del apéndi
 
 ## Código de cada problema
 
-Cada problema tiene sus programas sueltos en `docs/respuestas/src/capNN/problemas/`, para copiar y correr por
+Cada problema tiene sus programas sueltos en `src/course/respuestas/capNN/problemas/`, para copiar y correr por
 separado: `problema_N_M.py` y `problema_N_M.m` siempre, y `problema_N_M.cir` si tiene circuito (regla abajo). El
 generador los muestra en la caja «Código del problema N.M» con pestañas «SPICE (Interactivo)», «Python» y «Octave»
 (snippets `--8<--`; la pestaña SPICE es el simulador del navegador). `soluciones_capNN.py` sigue siendo la fuente de
@@ -128,7 +129,7 @@ las respuestas: los archivos sueltos la repiten de otra forma y las pruebas comp
   (`round(sum(P), 9) + 0.0` en Python, `round(sum(P)*1e9)/1e9 + 0` en Octave).
   El Octave del navegador no es el paquete `octave` de emscripten-forge sino ese mismo paquete vuelto a compilar
   con todo LAPACK en `-O1` (`octave-10.3.0-hc286ada_100`, un archivo de la versión `octave-wasm-10.3.0-100` de este
-  repositorio, que `tools/construir_octave_lite.py` baja con suma SHA-256 fija). En el publicado, `rcond` de toda
+  repositorio, que `src/coursetools/construir_octave_lite.py` baja con suma SHA-256 fija). En el publicado, `rcond` de toda
   matriz compleja de 2×2 o más da basura (~1e-27 o menor, distinta en cada llamada) y cada sistema con fasores
   avisaba «matrix singular to machine precision», aunque la solución era la de la máquina. La causa: flang 20.1.7
   compila mal con `-O2` y `-O3` `DZSUM1` e `IZMAX1` en el paquete `lapack`, las dos ayudas de `ZLACN2`, el
@@ -164,7 +165,7 @@ las respuestas: los archivos sueltos la repiten de otra forma y las pruebas comp
 - **Linealidad y sustitución**: una fuente desconocida se pone en 1 y una fuente aparte `Vref` lleva el valor dado
   (la respuesta es `v(r)/medida`); una impedancia desconocida se reemplaza por una fuente de corriente igual a su
   corriente.
-- **Unidades de las claves**: la conversión a SI (`factor_si` en `docs/exercises/src/conftest.py`) conoce las
+- **Unidades de las claves**: la conversión a SI (`factor_si` en `tests/course/conftest.py`) conoce las
   unidades SI con prefijo, `var`, `1/s`, `Np/s`, `A/s`, `V/s`, `dB`, `dB/década` y `ppm`; una unidad nueva se agrega
   allí. Una clave sin unidad no termina en `]`, y `main()` separa la unidad con
   `nombre, _, unidad = clave.partition(' [')` y `unidad = unidad.removesuffix(']')`. Dos claves de igual nombre y
@@ -184,13 +185,14 @@ las respuestas: los archivos sueltos la repiten de otra forma y las pruebas comp
   salida del `.m` (rel 1e-5) y `cajas.spice` evalúa las líneas `* respuesta:` (rel 1e-6, convirtiendo la clave a SI
   por su unidad: `[mA]`, `[kΩ]`). Una prueba aparte exige `.py` y `.m` para cada número de `PROBLEMAS` y ningún
   archivo sobrante. Los `.m` de una carpeta corren en **un solo proceso de Octave** (`lote_octave` en
-  `docs/exercises/src/conftest.py`): Octave tarda casi 1 s en arrancar, y un error nombra el archivo.
+  `tests/course/conftest.py`): Octave tarda casi 1 s en arrancar, y un error nombra el archivo.
 - **Varios agentes a la vez**: el fixture `spice` escribe cada netlist en un archivo temporal propio y el lote de
   Octave corre en una carpeta temporal propia, así que dos `pytest` de capítulos distintos pueden correr juntos.
   Los nombres de los archivos de prueba tienen que ser únicos en todo el repositorio (pytest importa en modo
-  `prepend`): `test_problemas_capNN.py`, no `test_problemas.py`.
+  `prepend`): `test_problemas_capNN.py`, no `test_problemas.py`. Los de los módulos de `src/course/` también:
+  `tests/course/conftest.py` pone cada carpeta de capítulo en el `sys.path`, y las pruebas los importan por nombre.
 - **Ruff**: E741 prohíbe una variable `I` (usar `I_malla`, `I_total`); N803 prohíbe argumentos en mayúscula (una
-  función auxiliar recibe `r1`, no `R1`); las mayúsculas locales (`R1 = …`) están permitidas en `docs/**/src`.
+  función auxiliar recibe `r1`, no `R1`); las mayúsculas locales (`R1 = …`) están permitidas en `src/course/` y `tests/course/`.
   Matrices alineadas a mano entre `# fmt: off` y `# fmt: on`.
 - **Escribirlos en serie**: para muchos problemas conviene un script de trabajo (fuera del repositorio) que tome,
   por problema, el docstring, el cuerpo de `resolver()`, las líneas de Octave, las salidas y la netlist, y escriba
@@ -200,12 +202,12 @@ las respuestas: los archivos sueltos la repiten de otra forma y las pruebas comp
 ## Verificación
 
 ```sh
-uv run --frozen pytest -q docs/respuestas/src/capNN
-uv run --frozen python -I -X utf8 tools/recortar_figuras_problemas.py capNN   # figuras de los problemas
-uv run --frozen python -I tools/generar_respuestas.py capNN     # regenera docs/respuestas/capNN-<tema>.md
+uv run --frozen pytest -q tests/course/respuestas/capNN
+uv run --frozen python -I -X utf8 -m coursetools.recortar_figuras_problemas capNN   # figuras de los problemas
+uv run --frozen python -I -m coursetools.generar_respuestas capNN     # regenera docs/respuestas/capNN-<tema>.md
 tools/check_markdown.sh docs/respuestas/capNN-<tema>.md
-uv run --frozen ruff format docs/respuestas/src/capNN
-uv run --frozen ruff check docs/respuestas/src/capNN
+uv run --frozen ruff format src/course/respuestas/capNN tests/course/respuestas/capNN
+uv run --frozen ruff check src/course/respuestas/capNN tests/course/respuestas/capNN
 ```
 
 - No correr `make format` ni `make lint` mientras otros agentes escriben: recorren todo el repositorio y

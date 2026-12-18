@@ -154,19 +154,19 @@ Los extremos se leen en el circuito: en cd el capacitor es un circuito abierto, 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_1.cir"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_1.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_14_1.py"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_1.py"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_14_1.m"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_1.m"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_1.m"
         ```
 
 !!! warning "Errata del libro"
@@ -220,13 +220,13 @@ La ley de corrientes deja para la otra rama $\mathbf{I}_1 = \mathbf{I}_i - \math
     === "Python"
 
         ```python title="ejemplo_14_2.py"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_2.py"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_14_2.m"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_2.m"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_2.m"
         ```
 
 El problema de práctica 14.2 (figura 14.7 del libro) pide una transferencia de impedancia cuyos polos son complejos conjugados, $-2 \pm j$: conviene resolverlo para ver el caso que el ejemplo no cubre.
@@ -448,13 +448,13 @@ Una fuente de transferencia `s_xfer` de ngspice con numerador $[200,\ 0]$ y deno
     === "Python"
 
         ```python title="ejemplo_14_3.py"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_3.py"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_14_3.m"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_3.m"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_3.m"
         ```
 
 Los tres ejemplos que siguen no tienen circuito: parten de una función de transferencia (14.4 y 14.5) o de un diagrama de Bode (14.6), y lo que se muestra es la gráfica del libro.
@@ -516,13 +516,13 @@ En la primera esquina, con números complejos: $\mathbf{H}(5) = (10 + j5)/\big[j
     === "Python"
 
         ```python title="ejemplo_14_4.py"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_4.py"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_14_4.m"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_4.m"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_4.m"
         ```
 
 ### Ejemplo 14.5 del libro: un «polo cuadrático» con $\zeta = 3$
@@ -584,13 +584,13 @@ En $\omega = 10$ esta asíntota difiere sólo 0.21 dB del valor exacto, contra l
     === "Python"
 
         ```python title="ejemplo_14_5.py"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_5.py"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_14_5.m"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_5.m"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_5.m"
         ```
 
 !!! warning "Errata del libro"
@@ -642,13 +642,13 @@ La curva exacta de esa función vale 19.95, 36.81, 36.56, 24.67 y $-0.18$ dB en 
     === "Python"
 
         ```python title="ejemplo_14_6.py"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_6.py"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_14_6.m"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_6.m"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_6.m"
         ```
 
 ### Ejemplo: el filtro antialiasing de una unidad de medición fasorial
@@ -891,19 +891,19 @@ Un barrido `.ac lin` de ngspice entre 7 y 9 kHz da 10.000 A en $f_0$, los cruces
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_7.cir"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_7.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_14_7.py"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_7.py"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_14_7.m"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_7.m"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_7.m"
         ```
 
 El problema de práctica 14.7 recorre el camino inverso, de $Q$ a los elementos: con $R = 4\,\Omega$, $L = 25$ mH y $Q = 50$ resulta $\omega_0 = QR/L = 8000$ rad/s y $C = 1/\omega_0^2L = 0.625\,\mu\text{F}$; $B = 160$ rad/s, $\omega_{1,2} \simeq 7920$ y 8080 rad/s, y con $V_m = 100$ V la potencia es 1.25 kW en $\omega_0$ y la mitad en las otras dos.
@@ -1029,19 +1029,19 @@ Con la fuente de tensión, la corriente que entrega sube a 1.768 mA y la potenci
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_8.cir"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_8.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_14_8.py"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_8.py"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_14_8.m"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_8.m"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_8.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1097,19 +1097,19 @@ Fase nula, $1/\sqrt{LC}$ y módulo máximo son aquí tres frecuencias distintas.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_9.cir"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_9.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_14_9.py"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_9.py"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_14_9.m"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_9.m"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_9.m"
         ```
 
 Esa topología (un capacitor en paralelo con una rama $R$-$L$) es la de un banco de capacitores conectado a una red, el caso del ejemplo que sigue.
@@ -1301,19 +1301,19 @@ Sustituyendo la raíz en la condición de corte: $(1 - 4 \cdot 0.55094)^2 + 0.55
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_10.cir"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_10.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_14_10.py"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_10.py"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_14_10.m"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_10.m"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_10.m"
         ```
 
 El problema de práctica 14.10 aplica el mismo método a un filtro de primer orden: con $R_1 = R_2 = 100\,\Omega$ y $L = 2$ mH, el circuito de la figura 14.40 es un pasaaltas con ganancia $R_2/(R_1 + R_2) = 0.5$ a alta frecuencia y $\omega_c = R_1R_2/(R_1 + R_2)L = 25$ krad/s.
@@ -1356,13 +1356,13 @@ En 150 y 250 Hz, las frecuencias que daría la aproximación simétrica, $H$ val
     === "Python"
 
         ```python title="ejemplo_14_11.py"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_11.py"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_14_11.m"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_11.m"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_11.m"
         ```
 
 El problema de práctica 14.11 es el caso opuesto, de alta $Q$: un pasabanda entre 20.1 y 20.3 kHz con $R = 20$ kΩ tiene $B = 2\pi \cdot 200$ rad/s, $L = R/B = 15.92$ H, $f_0 = \sqrt{20.1 \cdot 20.3} = 20.20$ kHz, $C = 3.9$ pF y $Q = 101$.
@@ -1562,19 +1562,19 @@ Lejos del corte, el módulo es 3.980 en 50 Hz y 0.396 en 5 kHz, una década más
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_12.cir"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_12.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_14_12.py"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_12.py"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_14_12.m"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_12.m"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_12.m"
         ```
 
 El problema de práctica 14.12 es el diseño dual: un pasaaltas con ganancia 5 a alta frecuencia y corte en 2 kHz, con $C_i = 0.1\,\mu\text{F}$, lleva $R_i = 1/(2\pi \cdot 2000 \cdot 10^{-7}) = 796 \approx 800\,\Omega$ y $R_f = 5R_i \approx 4$ kΩ.
@@ -1657,19 +1657,19 @@ Las tres etapas en ngspice, con amplificadores operacionales ideales (fuentes co
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_13.cir"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_13.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_14_13.py"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_13.py"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_14_13.m"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_13.m"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_13.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1817,13 +1817,13 @@ Los 3.013 dB, y no 3.010, se deben a que los valores del prototipo están dados 
     === "Python"
 
         ```python title="ejemplo_14_14.py"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_14.py"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_14_14.m"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_14.m"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_14.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1931,19 +1931,19 @@ La resistencia de carga de 1 kΩ baja la ganancia de 1 a $1/9$ y sube el corte n
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_15.cir"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_15.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_14_15.py"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_15.py"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_14_15.m"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_15.m"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_15.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1990,19 +1990,19 @@ Un barrido `.ac lin 200001 700 900` (un punto cada milésimo de hertz) da 250.00
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_16.cir"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_16.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_14_16.py"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_16.py"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_14_16.m"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_16.m"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_16.m"
         ```
 
 !!! warning "Errata del libro"
@@ -2077,13 +2077,13 @@ En el otro sentido, los valores redondeados a 9.9 y 86.9 nF resuenan en 1599.6 y
     === "Python"
 
         ```python title="ejemplo_14_17.py"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_17.py"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_14_17.m"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_17.m"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_17.m"
         ```
 
 El problema de práctica 14.17 repite el cálculo dos órdenes de magnitud más arriba: para la banda de FM, de 88 a 108 MHz, con 4 µH, el capacitor va de 0.543 pF a 0.818 pF.
@@ -2136,13 +2136,13 @@ Los tonos vecinos se atenúan sólo 3 dB: con el ancho de banda elegido por el l
     === "Python"
 
         ```python title="ejemplo_14_18.py"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_18.py"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_18.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_14_18.m"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_18.m"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_18.m"
         ```
 
 El problema de práctica 14.18 pide lo mismo para otro tono: el BP6 (1336 Hz, de 1209 a 1477 Hz) lleva $L = 0.356$ H y $C = 39.83$ nF.
@@ -2206,13 +2206,13 @@ La potencia se reparte sin pérdida, porque $H_1^2 + H_2^2 = 0.0099 + 0.9901 = 1
     === "Python"
 
         ```python title="ejemplo_14_19.py"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_19.py"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_19.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_14_19.m"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_19.m"
+        --8<-- "src/course/apuntes/cap14/ejemplo_14_19.m"
         ```
 
 El problema de práctica 14.19 parte del capacitor y no de la frecuencia: con 8 Ω y $C = 10\,\mu\text{F}$, el cruce queda en 1.989 kHz y $L = 0.64$ mH.

@@ -209,19 +209,19 @@ Con $v_s = 24\,\text{V}$ todas las corrientes se duplican y todas las potencias 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_1.cir"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_1.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_4_1.py"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_1.py"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_4_1.m"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_1.m"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_1.m"
         ```
 
 !!! warning "Errata del libro"
@@ -267,19 +267,19 @@ Sí interviene en la potencia: la fuente tiene en sus bornes $V_2 + 6 \cdot 15 =
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_2.cir"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_2.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_4_2.py"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_2.py"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_4_2.m"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_2.m"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_2.m"
         ```
 
 *Libro: sección 4.2, ecuaciones (4.1)–(4.4), figuras 4.1–4.5, ejemplos 4.1–4.2, pp. 128–130.*
@@ -408,19 +408,19 @@ La potencia del resistor de 4 Ω no se obtiene de las partes: $2^2/4 + 8^2/4 = 1
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_3.cir"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_3.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_4_3.py"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_3.py"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_4_3.m"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_3.m"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_3.m"
         ```
 
 ### Ejemplo 4.4 del libro: superposición con una fuente controlada
@@ -506,19 +506,19 @@ Los resistores de 2 Ω, 3 Ω, 5 Ω, 1 Ω y 4 Ω absorben $(3200 + 2352 + 320 + 1
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_4.cir"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_4.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_4_4.py"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_4.py"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_4_4.m"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_4.m"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_4.m"
         ```
 
 ### Ejemplo 4.5 del libro: tres fuentes
@@ -608,19 +608,19 @@ Los resistores absorben $9 + 1 + 12 + 50 = 72\,\text{W}$ (4 Ω entre $l$ y $c$, 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_5.cir"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_5.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_4_5.py"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_5.py"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_4_5.m"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_5.m"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_5.m"
         ```
 
 ### Ejemplo: dos generadores y la corriente de una línea
@@ -823,19 +823,19 @@ El resistor de 2 Ω del circuito reducido disiparía $3.2^2/2 = 5.12\,\text{W}$,
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_6.cir"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_6.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_4_6.py"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_6.py"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_4_6.m"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_6.m"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_6.m"
         ```
 
 !!! warning "Errata del libro"
@@ -903,19 +903,19 @@ La suma de lo absorbido, $4.5 + 19.6875 + 56.8125$, da los $81\,\text{W}$.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_7.cir"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_7.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_4_7.py"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_7.py"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_4_7.m"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_7.m"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_7.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1143,19 +1143,19 @@ En el equivalente, $R_{\text{Th}}$ disiparía $4 \cdot 3^2 = 36\,\text{W}$, mien
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_8.cir"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_8.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_4_8.py"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_8.py"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_4_8.m"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_8.m"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_8.m"
         ```
 
 ### Ejemplo 4.9 del libro: Thevenin con una fuente controlada
@@ -1223,19 +1223,19 @@ Balance: la fuente de 5 A entrega $22.22\,\text{W}$; la fuente controlada, que l
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_9.cir"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_9.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_4_9.py"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_9.py"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_4_9.m"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_9.m"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_9.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1314,19 +1314,19 @@ Entre $a$ y $b$, el circuito original entrega a la carga $64 - 16 - 32 = 16\,\te
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_10.cir"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_10.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_4_10.py"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_10.py"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_4_10.m"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_10.m"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_10.m"
         ```
 
 *Libro: sección 4.5, ecuaciones (4.6)–(4.8), figuras 4.23–4.36, ejemplos 4.8–4.10, pp. 139–145.*
@@ -1479,19 +1479,19 @@ En el circuito completo, la carga en paralelo con el resistor de 5 Ω da $20/9 =
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_11.cir"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_11.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_4_11.py"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_11.py"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_4_11.m"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_11.m"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_11.m"
         ```
 
 ### Ejemplo 4.12 del libro: Norton con una fuente controlada
@@ -1542,19 +1542,19 @@ Balance de potencia con esa carga: del terminal $+$ de la fuente de 10 V salen $
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_12.cir"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_12.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_4_12.py"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_12.py"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_4_12.m"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_12.m"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_12.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1916,19 +1916,19 @@ El rendimiento real es del 46.9 %, no del 50 % del equivalente.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_13.cir"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_13.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_4_13.py"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_13.py"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_4_13.m"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_13.m"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_13.m"
         ```
 
 *Libro: sección 4.8, ecuaciones (4.21)–(4.24), figuras 4.48–4.52, ejemplo 4.13, pp. 150–152.*
@@ -2005,19 +2005,19 @@ El libro obtiene lo mismo con PSpice; sus valores para Norton, $I_N = 3.335\,\te
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_14.cir"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_14.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_4_14.py"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_14.py"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_4_14.m"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_14.m"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_14.m"
         ```
 
 ### Ejemplo 4.15 del libro: barrido de la carga
@@ -2059,19 +2059,19 @@ En el máximo, la corriente es de 0.5 mA y la fuente entrega $1 \cdot 0.5\,\text
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_15.cir"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_15.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_4_15.py"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_15.py"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_4_15.m"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_15.m"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_15.m"
         ```
 
 *Libro: sección 4.9, figuras 4.53–4.57, ejemplos 4.14–4.15, pp. 152–155; apéndice D.*
@@ -2176,19 +2176,19 @@ El efecto de carga crece con la corriente: con 72 Ω la tensión cae un 3.2 % re
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_16.cir"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_16.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_4_16.py"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_16.py"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_4_16.m"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_16.m"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_16.m"
         ```
 
 !!! warning "Errata del libro"
@@ -2280,13 +2280,13 @@ Si la resistencia medida fuera de 51 Ω, un 2 % mayor, $v_2 = 10 \cdot 51/251 = 
     === "Python"
 
         ```python title="ejemplo_4_17.py"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_17.py"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_4_17.m"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_17.m"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_17.m"
         ```
 
 ### Ejemplo 4.18 del libro: un puente desequilibrado
@@ -2356,19 +2356,19 @@ Balance de potencia: la fuente entrega $220 \cdot (36.311 + 264.854)\,\text{mA} 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_18.cir"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_18.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_4_18.py"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_18.py"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_18.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_4_18.m"
-        --8<-- "docs/apuntes/src/cap04/ejemplo_4_18.m"
+        --8<-- "src/course/apuntes/cap04/ejemplo_4_18.m"
         ```
 
 ### Ejemplo: sensibilidad de un puente casi equilibrado

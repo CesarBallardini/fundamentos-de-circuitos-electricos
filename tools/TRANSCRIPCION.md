@@ -88,7 +88,7 @@ slug en minúsculas, sin tildes, con guiones). Las imágenes que usa quedan en `
   `fig-3-10b.png`; en apéndices `fig-A-01.png`). Si una figura no tiene número, use `img-pNNNN-K.png`.
 - Revise cada recorte contra la página: si le falta un rótulo, incluye texto que no es de la figura, o la
   figura no fue detectada, recórtela de nuevo con
-  `.venv/Scripts/python -I tools/crop_figure.py book/work/sadiku-unicode.pdf <página PDF> x0 y0 x1 y1 docs/libro/img/<clave>/<nombre>.png`
+  `.venv/Scripts/python -I -m coursetools.crop_figure book/work/sadiku-unicode.pdf <página PDF> x0 y0 x1 y1 docs/libro/img/<clave>/<nombre>.png`
   (coordenadas en puntos PDF; en las imágenes de 150 ppp, puntos = píxeles × 72 / 150).
 - Al terminar, borre de `docs/libro/img/<clave>/` los recortes `pNNNN-K.png` que no usó (decoraciones, texto
   recortado por error). No toque carpetas de otros capítulos.

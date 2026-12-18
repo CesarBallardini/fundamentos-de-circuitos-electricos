@@ -184,13 +184,13 @@ El error que el ejemplo quiere evitar: con la calculadora, $\tan^{-1}(8/(-6)) = 
     === "Python"
 
         ```python title="ejemplo_B_1.py"
-        --8<-- "docs/apuntes/src/apB/ejemplo_B_1.py"
+        --8<-- "src/course/apuntes/apB/ejemplo_B_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_B_1.m"
-        --8<-- "docs/apuntes/src/apB/ejemplo_B_1.m"
+        --8<-- "src/course/apuntes/apB/ejemplo_B_1.m"
         ```
 
 ### Ejemplo B.2 del libro: de polar y exponencial a rectangular
@@ -243,13 +243,13 @@ Además, a) y d) tienen el mismo ángulo, de modo que d) es a) multiplicado por 
     === "Python"
 
         ```python title="ejemplo_B_2.py"
-        --8<-- "docs/apuntes/src/apB/ejemplo_B_2.py"
+        --8<-- "src/course/apuntes/apB/ejemplo_B_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_B_2.m"
-        --8<-- "docs/apuntes/src/apB/ejemplo_B_2.m"
+        --8<-- "src/course/apuntes/apB/ejemplo_B_2.m"
         ```
 
 *Libro: sección B.1, ecuaciones (B.1)–(B.9), ejemplos B.1–B.2, figuras B.1–B.2, pp. A-9–A-11.*
@@ -481,13 +481,13 @@ Además, el cociente multiplicado por el denominador devuelve el numerador: $(-0
     === "Python"
 
         ```python title="ejemplo_B_3.py"
-        --8<-- "docs/apuntes/src/apB/ejemplo_B_3.py"
+        --8<-- "src/course/apuntes/apB/ejemplo_B_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_B_3.m"
-        --8<-- "docs/apuntes/src/apB/ejemplo_B_3.m"
+        --8<-- "src/course/apuntes/apB/ejemplo_B_3.m"
         ```
 
 !!! warning "Errata del libro"
@@ -554,13 +554,13 @@ En b) todos los datos estaban en rectangular y los productos fueron breves; las 
     === "Python"
 
         ```python title="ejemplo_B_4.py"
-        --8<-- "docs/apuntes/src/apB/ejemplo_B_4.py"
+        --8<-- "src/course/apuntes/apB/ejemplo_B_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_B_4.m"
-        --8<-- "docs/apuntes/src/apB/ejemplo_B_4.m"
+        --8<-- "src/course/apuntes/apB/ejemplo_B_4.m"
         ```
 
 ### Ejemplo: la potencia compleja de una barra y el signo de $Q$
@@ -806,13 +806,13 @@ Los dos cuadrados se desarrollan con (B.15): $(6 + j8)^2 = 36 + j96 - 64$ y $(-2
     === "Python"
 
         ```python title="ejemplo_B_5.py"
-        --8<-- "docs/apuntes/src/apB/ejemplo_B_5.py"
+        --8<-- "src/course/apuntes/apB/ejemplo_B_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_B_5.m"
-        --8<-- "docs/apuntes/src/apB/ejemplo_B_5.m"
+        --8<-- "src/course/apuntes/apB/ejemplo_B_5.m"
         ```
 
 ### De la fórmula de Euler a los fasores

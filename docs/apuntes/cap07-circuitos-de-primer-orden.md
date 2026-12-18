@@ -281,19 +281,19 @@ Las potencias iniciales de los resistores de 5 Ω, 8 Ω y 12 Ω son $15^2/5 = 45
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_1.cir"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_1.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_7_1.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_1.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_1.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_1.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_1.m"
         ```
 
 ### Ejemplo 7.2 del libro: carga previa y descarga
@@ -342,19 +342,19 @@ La tensión del resistor de 9 Ω no es una variable de estado y salta en la mani
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_2.cir"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_2.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_7_2.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_2.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_2.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_2.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_2.m"
         ```
 
 ### Ejemplo: el resistor de descarga de una unidad de capacitor
@@ -582,19 +582,19 @@ Con una ganancia mayor, $R_{\text{Th}}$ podría hacerse negativa y la «respuest
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_3.cir"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_3.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_7_3.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_3.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_3.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_3.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_3.m"
         ```
 
 ### Ejemplo 7.4 del libro: corriente inicial por divisor
@@ -649,19 +649,19 @@ Las corrientes de los resistores saltan en la maniobra: la del resistor de 12 Ω
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_4.cir"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_4.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_7_4.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_4.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_4.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_4.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_4.m"
         ```
 
 ### Ejemplo 7.5 del libro: la fuente queda en cortocircuito
@@ -723,19 +723,19 @@ La fuente no interviene en la descarga: para $t > 0$ entrega $10/2 = 5\,\text{A}
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_5.cir"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_5.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_7_5.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_5.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_5.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_5.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_5.m"
         ```
 
 !!! warning "Abrir un circuito inductivo"
@@ -973,13 +973,13 @@ Integrar la derivada desde $-\infty$ recupera la señal: hasta un instante entre
     === "Python"
 
         ```python title="ejemplo_7_6.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_6.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_6.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_6.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_6.m"
         ```
 
 ### Ejemplo 7.7 del libro: diente de sierra
@@ -1026,13 +1026,13 @@ La derivada, $5\,u(t) - 5\,u(t - 2) - 10\,\delta(t - 2)$, es una compuerta de al
     === "Python"
 
         ```python title="ejemplo_7_7.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_7.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_7.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_7.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_7.m"
         ```
 
 ### Ejemplo 7.8 del libro: una señal en tres tramos
@@ -1064,13 +1064,13 @@ La derivada, $-5\,\delta(t) + 2\,u(t - 1)$, tiene un impulso donde la señal sal
     === "Python"
 
         ```python title="ejemplo_7_8.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_8.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_8.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_8.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_8.m"
         ```
 
 ### Ejemplo 7.9 del libro: la propiedad de filtrado
@@ -1108,13 +1108,13 @@ Si el límite superior de la primera integral fuera 1 en lugar de 10, el impulso
     === "Python"
 
         ```python title="ejemplo_7_9.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_9.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_9.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_9.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_9.m"
         ```
 
 ### Qué significa un impulso en un circuito
@@ -1369,19 +1369,19 @@ El capacitor gana $\tfrac{1}{2}(0.5 \times 10^{-3})(30^2 - 15^2) = 168.75\,\text
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_10.cir"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_10.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_7_10.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_10.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_10.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_10.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_10.m"
         ```
 
 ### Ejemplo 7.11 del libro: dos fuentes y una corriente que salta
@@ -1435,19 +1435,19 @@ De ellos, $\tfrac{1}{2}(0.25)(20^2 - 10^2) = 37.5\,\text{J}$ quedan en el capaci
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_11.cir"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_11.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_7_11.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_11.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_11.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_11.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_11.m"
         ```
 
 ### Ejemplo: la precarga del enlace de cd de un convertidor
@@ -1652,19 +1652,19 @@ La integración numérica de la ecuación diferencial da $i(0.1) = 2.669\,\text{
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_12.cir"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_12.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_7_12.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_12.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_12.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_12.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_12.m"
         ```
 
 ### Ejemplo 7.13 del libro: dos maniobras sucesivas
@@ -1733,19 +1733,19 @@ Una simulación `.tran` en ngspice con dos llaves controladas da los mismos valo
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_13.cir"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_13.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_7_13.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_13.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_13.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_13.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_13.m"
         ```
 
 ### Ejemplo: el tiempo de actuación de una bobina de disparo
@@ -1876,19 +1876,19 @@ El resistor $R_f$ disipa además $(12^2/80\,000)(0.05) = 90\,\mu\text{J}$, que n
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_14.cir"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_14.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_7_14.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_14.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_14.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_14.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_14.m"
         ```
 
 ### Ejemplo 7.15 del libro: capacitor en la retroalimentación
@@ -1951,19 +1951,19 @@ En $t = \tau = 0.05\,\text{s}$, por ejemplo, $v_o = 5.161\,\text{V}$ y las dos c
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_15.cir"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_15.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_7_15.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_15.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_15.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_15.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_15.m"
         ```
 
 ### Ejemplo 7.16 del libro: capacitor en la salida
@@ -2014,19 +2014,19 @@ En régimen circulan $-250\,\mu\text{A}$ por $R_2$ y por $R_3$, y ninguna corrie
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_16.cir"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_16.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_7_16.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_16.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_16.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_16.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_16.m"
         ```
 
 !!! note "Para la red"
@@ -2092,19 +2092,19 @@ En $t = 0^+$ el inductor sin corriente es un circuito abierto: los 6 A circulan 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_17.cir"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_17.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_7_17.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_17.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_17.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_17.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_17.m"
         ```
 
 ### Ejemplo 7.18 del libro en ngspice
@@ -2150,19 +2150,19 @@ Todas las simulaciones de los ejemplos de estos apuntes se hicieron así.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_18.cir"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_18.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_7_18.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_18.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_18.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_18.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_18.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_18.m"
         ```
 
 *Libro: sección 7.8, figuras 7.63–7.72, ejemplos 7.17 y 7.18, pp. 289–293.*
@@ -2238,19 +2238,19 @@ La corriente de carga es de decenas de microamperes: va de $110/4\,\text{M}\Omeg
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_19.cir"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_19.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_7_19.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_19.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_19.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_19.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_19.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_19.m"
         ```
 
 !!! warning "Errata del libro"
@@ -2344,19 +2344,19 @@ A los 60 s el capacitor tiene $240(1 - e^{-5}) = 238.4\,\text{V}$, el 99.3 %, y 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_20.cir"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_20.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_7_20.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_20.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_20.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_20.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_20.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_20.m"
         ```
 
 ### 7.9.3 Circuitos relevadores
@@ -2407,19 +2407,19 @@ La bobina de disparo de la sección 7.6 es el mismo problema, con valores de pot
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_21.cir"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_21.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_7_21.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_21.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_21.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_21.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_21.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_21.m"
         ```
 
 ### 7.9.4 Circuito de encendido de un automóvil
@@ -2478,19 +2478,19 @@ En la red, el mismo mecanismo aparece cuando un interruptor corta antes de su pa
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_22.cir"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_22.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_7_22.py"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_22.py"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_22.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_7_22.m"
-        --8<-- "docs/apuntes/src/cap07/ejemplo_7_22.m"
+        --8<-- "src/course/apuntes/cap07/ejemplo_7_22.m"
         ```
 
 ### Ejemplo: la componente de cd de una corriente de cortocircuito

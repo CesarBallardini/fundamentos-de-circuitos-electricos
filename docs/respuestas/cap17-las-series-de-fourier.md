@@ -1,7 +1,7 @@
 # Respuestas del capítulo 17: Las series de Fourier
 
 Respuestas de todos los problemas de fin de capítulo, calculadas con las soluciones de
-`src/cap17/soluciones_cap17.py` y verificadas por sus pruebas.
+`src/course/respuestas/cap17/soluciones_cap17.py` y verificadas por sus pruebas.
 No provienen del apéndice de respuestas del libro.
 Las magnitudes van en unidades del SI y los fasores en forma polar (módulo∠ángulo).
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
@@ -21,13 +21,13 @@ Una suma de senoides es periódica si sus frecuencias son múltiplos enteros de 
     === "Python"
 
         ```python title="problema_17_1.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_1.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_1.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_1.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_1.m"
         ```
 
 </div>
@@ -43,13 +43,13 @@ Es la onda triangular de la tabla 17.3 con A = 1 y T = 2π: vale 0 en t = 0 y 1 
     === "Python"
 
         ```python title="problema_17_2.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_2.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_2.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_2.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_2.m"
         ```
 
 </div>
@@ -67,13 +67,13 @@ T = 4, ω0 = π/2; integrales de (17.8) y (17.9) por tramos constantes, ∫cos =
     === "Python"
 
         ```python title="problema_17_3.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_3.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_3.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_3.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_3.m"
         ```
 
 </div>
@@ -91,13 +91,13 @@ f = 10 − 5t en 0 < t < 2 (ω0 = π): es 10 menos el diente de sierra de la tab
     === "Python"
 
         ```python title="problema_17_4.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_4.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_4.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_4.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_4.m"
         ```
 
 </div>
@@ -115,13 +115,13 @@ a0 = (1 − 2)/2; an = 0; bn = (1/π)[(1 − cos nπ)/n + 2(1 − cos nπ)/n] = 
     === "Python"
 
         ```python title="problema_17_5.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_5.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_5.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_5.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_5.m"
         ```
 
 </div>
@@ -137,13 +137,13 @@ a0 = (5 + 10)/2; an = 0; bn = (1/π)[5(1 − cos nπ) − 10(1 − cos nπ)]/n =
     === "Python"
 
         ```python title="problema_17_6.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_6.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_6.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_6.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_6.m"
         ```
 
 </div>
@@ -161,13 +161,13 @@ T = 3, ω0 = 2π/3; a0 = (2·2 − 1)/3; an y bn por tramos, con sen 2nω0 = sen
     === "Python"
 
         ```python title="problema_17_7.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_7.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_7.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_7.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_7.m"
         ```
 
 </div>
@@ -185,13 +185,13 @@ cn = (1/2)∫ 5(1 − t)e^(−jnπt) dt de 0 a 1, por partes: ∫(1 − t)e^(−
     === "Python"
 
         ```python title="problema_17_8.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_8.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_8.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_8.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_8.m"
         ```
 
 </div>
@@ -209,13 +209,13 @@ Función par (bn = 0), ω0 = π/4; an = (4/T)∫ 10 cos(πt/4) cos(nπt/4) dt de
     === "Python"
 
         ```python title="problema_17_9.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_9.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_9.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_9.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_9.m"
         ```
 
 </div>
@@ -233,13 +233,13 @@ cn = (1/2π)∫ Vo e^(−jnt) dt de 0 a π = Vo(1 − e^(−jnπ))/(j2πn); la s
     === "Python"
 
         ```python title="problema_17_10.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_10.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_10.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_10.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_10.m"
         ```
 
 </div>
@@ -257,13 +257,13 @@ cn = (1/2π)∫ Vo e^(−jnt) dt de 0 a π = Vo(1 − e^(−jnπ))/(j2πn); la s
     === "Python"
 
         ```python title="problema_17_11.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_11.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_11.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_11.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_11.m"
         ```
 
 </div>
@@ -279,13 +279,13 @@ a0 = (1/2π)∫(2πt − t²)dt = 2π²/3; con ∫t cos nt = 0, ∫t² cos nt = 
     === "Python"
 
         ```python title="problema_17_12.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_12.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_12.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_12.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_12.m"
         ```
 
 </div>
@@ -301,13 +301,13 @@ h = 15∣sen t∣ − 5 sen t (en 0 < t < π da 10 sen t y en π < t < 2π, −2
     === "Python"
 
         ```python title="problema_17_13.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_13.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_13.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_13.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_13.m"
         ```
 
 </div>
@@ -323,13 +323,13 @@ cos(x + θ) = cos θ cos x − sen θ sen x, con x = 2nt y θ = nπ/4.
     === "Python"
 
         ```python title="problema_17_14.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_14.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_14.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_14.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_14.m"
         ```
 
 </div>
@@ -345,13 +345,13 @@ an cos x + bn sen x = An cos(x + φn) con An∠φn = an − j·bn, y = An sen(x 
     === "Python"
 
         ```python title="problema_17_15.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_15.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_15.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_15.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_15.m"
         ```
 
 </div>
@@ -369,13 +369,13 @@ v2(t) = 2·v1((t + 1)/2) − 1 (doble amplitud, doble período, corrida un segun
     === "Python"
 
         ```python title="problema_17_16.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_16.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_16.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_16.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_16.m"
         ```
 
 </div>
@@ -393,13 +393,13 @@ Se compara f(−t) con f(t) y con −f(t); c) es (1/2) sen 2nπt, impar; a) y e)
     === "Python"
 
         ```python title="problema_17_17.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_17.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_17.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_17.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_17.m"
         ```
 
 </div>
@@ -417,13 +417,13 @@ Se compara f(−t) con f(t) y con −f(t); c) es (1/2) sen 2nπt, impar; a) y e)
     === "Python"
 
         ```python title="problema_17_18.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_18.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_18.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_18.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_18.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_18.m"
         ```
 
 </div>
@@ -441,13 +441,13 @@ Se desplaza el origen al vértice: g(u) = A(1 − ∣u∣) es par y tiene an = 4
     === "Python"
 
         ```python title="problema_17_19.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_19.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_19.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_19.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_19.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_19.m"
         ```
 
 </div>
@@ -465,13 +465,13 @@ Par (bn = 0), ω0 = π/3; an = (4/T)[∫4(t − 1)cos ωt de 1 a 2 + ∫4 cos ω
     === "Python"
 
         ```python title="problema_17_20.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_20.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_20.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_20.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_20.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_20.m"
         ```
 
 </div>
@@ -489,13 +489,13 @@ Par, ω0 = π/2: a0 = área/T = 2/4; an = (4/T)∫2(1 − t)cos ωt dt de 0 a 1 
     === "Python"
 
         ```python title="problema_17_21.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_21.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_21.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_21.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_21.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_21.m"
         ```
 
 </div>
@@ -513,13 +513,13 @@ Par, ω0 = π/2; an = (4/T)∫4t cos ωt dt de 0 a 1 = 4[sen ω/ω + (cos ω −
     === "Python"
 
         ```python title="problema_17_22.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_22.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_22.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_22.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_22.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_22.m"
         ```
 
 </div>
@@ -537,13 +537,13 @@ Impar (a0 = an = 0), ω0 = π; bn = (4/T)∫t sen nπt dt de 0 a 1 = −2 cos n�
     === "Python"
 
         ```python title="problema_17_23.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_23.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_23.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_23.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_23.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_23.m"
         ```
 
 </div>
@@ -561,13 +561,13 @@ Impar, ω0 = 1; bn = (2/π)∫(1 + t/π)sen nt dt de 0 a π. b) n = 10: b10 sen 
     === "Python"
 
         ```python title="problema_17_24.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_24.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_24.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_24.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_24.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_24.m"
         ```
 
 </div>
@@ -585,13 +585,13 @@ Impar, ω0 = 1; bn = (2/π)∫(1 + t/π)sen nt dt de 0 a π. b) n = 10: b10 sen 
     === "Python"
 
         ```python title="problema_17_25.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_25.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_25.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_25.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_25.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_25.m"
         ```
 
 </div>
@@ -609,13 +609,13 @@ Par (bn = 0), ω0 = 2π/5; an = (2/T)Σ altura·(sen ω·t1 − sen ω·t0)/ω p
     === "Python"
 
         ```python title="problema_17_26.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_26.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_26.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_26.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_26.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_26.m"
         ```
 
 </div>
@@ -633,13 +633,13 @@ Impar, ω0 = π/2; bn = (4/T)∫t sen ωt dt de 0 a 1. c) Parseval con las cinco
     === "Python"
 
         ```python title="problema_17_27.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_27.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_27.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_27.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_27.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_27.m"
         ```
 
 </div>
@@ -657,13 +657,13 @@ Media onda (a0 = 0, sólo n impar), ω0 = π; an = (4/T)∫2(1 − t)cos nπt dt
     === "Python"
 
         ```python title="problema_17_28.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_28.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_28.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_28.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_28.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_28.m"
         ```
 
 </div>
@@ -681,13 +681,13 @@ f(t + π) = −f(t): media onda, a0 = 0 y sólo n impar; an = (2/π)∫(−t)cos
     === "Python"
 
         ```python title="problema_17_29.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_29.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_29.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_29.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_29.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_29.m"
         ```
 
 </div>
@@ -703,13 +703,13 @@ cn = (1/T)∫f(cos nω0t − j sen nω0t)dt sobre un período centrado; si f es 
     === "Python"
 
         ```python title="problema_17_30.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_30.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_30.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_30.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_30.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_30.m"
         ```
 
 </div>
@@ -725,13 +725,13 @@ f(αt) = a0 + Σ[an cos(nω0αt) + bn sen(nω0αt)]: los coeficientes no cambian
     === "Python"
 
         ```python title="problema_17_31.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_31.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_31.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_31.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_31.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_31.m"
         ```
 
 </div>
@@ -751,19 +751,19 @@ Divisor de corriente armónica por armónica: I = Is·1/(1 + 2 + j2ω) con ω = 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_32.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_32.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_32.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_32.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_32.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_32.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_32.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_32.m"
         ```
 
 </div>
@@ -781,19 +781,19 @@ H = Zp/(10 + Zp) con Zp = j2ω/(1 − 0.5ω²): H(s) = 2s/(5s² + 2s + 10); en c
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_33.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_33.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_33.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_33.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_33.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_33.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_33.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_33.m"
         ```
 
 </div>
@@ -811,19 +811,19 @@ Divisor de tensión: H = (1/(jωC))/(R + jωL + 1/(jωC)) = 2/(2 − ω² + j2ω
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_34.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_34.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_34.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_34.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_34.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_34.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_34.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_34.m"
         ```
 
 </div>
@@ -841,19 +841,19 @@ f2 es par: cd 4/3 más un pulso de ancho 1 centrado en t = 1.5 (fila 2 de la tab
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_35.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_35.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_35.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_35.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_35.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_35.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_35.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_35.m"
         ```
 
 </div>
@@ -871,19 +871,19 @@ Y = 1/(5 + jω + 10/(jω)) = jω/(10 − ω² + j5ω) con ω = 2nπ; el capacito
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_36.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_36.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_36.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_36.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_36.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_36.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_36.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_36.m"
         ```
 
 </div>
@@ -901,19 +901,19 @@ IL = Is·1/(3 + j3ω) y vo = j3ω·IL = Is·jω/(1 + jω); en cd la bobina es un
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_37.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_37.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_37.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_37.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_37.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_37.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_37.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_37.m"
         ```
 
 </div>
@@ -931,19 +931,19 @@ vs = 1/2 + Σ 2/(nπ) sen nπt (n impar); H = jω/(1 + jω), que anula la cd.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_38.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_38.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_38.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_38.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_38.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_38.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_38.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_38.m"
         ```
 
 </div>
@@ -961,19 +961,19 @@ Nodal en el nodo del capacitor: Io/Vs = 1/[(40 + jωL)(1 + 20jωC) + 20] = 1/(60
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_39.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_39.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_39.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_39.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_39.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_39.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_39.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_39.m"
         ```
 
 </div>
@@ -991,19 +991,19 @@ LCK en el nodo del capacitor: vs − vx = 0.25 s·vx + vo/3, con vo = vx + 2vx =
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_40.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_40.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_40.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_40.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_40.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_40.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_40.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_40.m"
         ```
 
 </div>
@@ -1021,19 +1021,19 @@ Rectificada de onda completa de la tabla 17.3 (A = 1, T = π, ω0 = 2); H = Zp/(
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_41.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_41.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_41.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_41.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_41.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_41.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_41.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_41.m"
         ```
 
 </div>
@@ -1051,19 +1051,19 @@ Amplificador ideal: vo = −(1/RC)∫vs dt, H = −1/(jωRC) con RC = 0.4 ms; ca
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_42.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_42.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_42.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_42.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_42.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_42.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_42.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_42.m"
         ```
 
 </div>
@@ -1081,13 +1081,13 @@ Los dos cosenos de v tienen la misma frecuencia y se suman como fasores: V1 = 20
     === "Python"
 
         ```python title="problema_17_43.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_43.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_43.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_43.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_43.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_43.m"
         ```
 
 </div>
@@ -1103,13 +1103,13 @@ P = Σ (1/2)Vn·In·cos(θn − φn) por armónica: 25° − 0° en la fundament
     === "Python"
 
         ```python title="problema_17_44.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_44.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_44.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_44.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_44.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_44.m"
         ```
 
 </div>
@@ -1125,19 +1125,19 @@ Superposición de las tres armónicas: In = Vn/[R + j(nωL − 1/(nωC))]; Ief =
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_45.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_45.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_45.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_45.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_45.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_45.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_45.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_45.m"
         ```
 
 </div>
@@ -1153,13 +1153,13 @@ Suma fasorial con referencia coseno: sen x = cos(x − 90°), así que 8 sen(πt
     === "Python"
 
         ```python title="problema_17_46.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_46.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_46.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_46.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_46.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_46.m"
         ```
 
 </div>
@@ -1177,19 +1177,19 @@ Irms² = (4² + 2²)/2 = 10 A² por integración directa; la cd es (4 − 2)/2 =
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_47.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_47.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_47.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_47.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_47.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_47.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_47.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_47.m"
         ```
 
 </div>
@@ -1207,19 +1207,19 @@ Z = R/(1 + jωRC) por armónica, con RC = 0.2 s: en cd sólo la resistencia; P =
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_48.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_48.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_48.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_48.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_48.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_48.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_48.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_48.m"
         ```
 
 </div>
@@ -1235,13 +1235,13 @@ a) integración directa: z² vale 1 y 4 durante medio período cada uno. b) Pars
     === "Python"
 
         ```python title="problema_17_49.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_49.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_49.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_49.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_49.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_49.m"
         ```
 
 </div>
@@ -1259,13 +1259,13 @@ cn = (1/2)∫t e^(−jnπt) dt de −1 a 1, por partes; los términos con sen n�
     === "Python"
 
         ```python title="problema_17_50.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_50.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_50.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_50.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_50.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_50.m"
         ```
 
 </div>
@@ -1281,13 +1281,13 @@ cn = (1/2)∫t e^(−jnπt) dt de −1 a 1, por partes; los términos con sen n�
     === "Python"
 
         ```python title="problema_17_51.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_51.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_51.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_51.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_51.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_51.m"
         ```
 
 </div>
@@ -1303,13 +1303,13 @@ cn = (1/2π)∫e^((1 − jn)t)dt de −π a π = [e^((1−jn)π) − e^(−(1−
     === "Python"
 
         ```python title="problema_17_52.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_52.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_52.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_52.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_52.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_52.m"
         ```
 
 </div>
@@ -1325,13 +1325,13 @@ cn = ∫e^(−(1 + j2nπ)t)dt de 0 a 1 = (1 − e^(−1)e^(−j2nπ))/(1 + j2nπ
     === "Python"
 
         ```python title="problema_17_53.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_53.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_53.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_53.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_53.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_53.m"
         ```
 
 </div>
@@ -1349,13 +1349,13 @@ cn = ∫e^(−(1 + j2nπ)t)dt de 0 a 1 = (1 − e^(−1)e^(−j2nπ))/(1 + j2nπ
     === "Python"
 
         ```python title="problema_17_54.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_54.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_54.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_54.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_54.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_54.m"
         ```
 
 </div>
@@ -1373,13 +1373,13 @@ cn = (1/2π)∫sen t·e^(−jnt)dt de 0 a π = (1 + e^(−jnπ))/(2π(1 − n²)
     === "Python"
 
         ```python title="problema_17_55.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_55.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_55.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_55.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_55.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_55.m"
         ```
 
 </div>
@@ -1395,13 +1395,13 @@ cn = (an − j·bn)/2 y c(−n) = conj(cn); la misma fórmula vale para n negati
     === "Python"
 
         ```python title="problema_17_56.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_56.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_56.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_56.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_56.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_56.m"
         ```
 
 </div>
@@ -1417,13 +1417,13 @@ Con bn = 0, cn = c(−n) = an/2; la cd es el término n = 0 de la fórmula, a0 =
     === "Python"
 
         ```python title="problema_17_57.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_57.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_57.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_57.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_57.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_57.m"
         ```
 
 </div>
@@ -1439,13 +1439,13 @@ cn = (an − j·bn)/2; al cambiar n por −n el término en j cambia de signo, c
     === "Python"
 
         ```python title="problema_17_58.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_58.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_58.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_58.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_58.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_58.m"
         ```
 
 </div>
@@ -1463,13 +1463,13 @@ h(t) = 4f(πt) − 2: el escalamiento cambia e^(−j(2n+1)t) por e^(−j(2n+1)π
     === "Python"
 
         ```python title="problema_17_59.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_59.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_59.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_59.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_59.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_59.m"
         ```
 
 </div>
@@ -1487,13 +1487,13 @@ Función impar: cn = −j·bn/2 con bn = 2(1 − 2(−1)^n)/(nπ) del problema 1
     === "Python"
 
         ```python title="problema_17_60.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_60.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_60.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_60.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_60.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_60.m"
         ```
 
 </div>
@@ -1511,13 +1511,13 @@ Forma de amplitud y fase (17.10) leída de las gráficas; an = An cos φn y bn =
     === "Python"
 
         ```python title="problema_17_61.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_61.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_61.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_61.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_61.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_61.m"
         ```
 
 </div>
@@ -1535,13 +1535,13 @@ v = A0 + Σ An cos(nω0t + φn) (17.10), con cos(x ± 90°) = ∓sen x.
     === "Python"
 
         ```python title="problema_17_62.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_62.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_62.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_62.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_62.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_62.m"
         ```
 
 </div>
@@ -1559,13 +1559,13 @@ De la serie de 17.35: an = 2(−1)^n sen(nπ/3)/(nπ), bn = 0, ω0 = 2π/3; An =
     === "Python"
 
         ```python title="problema_17_63.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_63.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_63.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_63.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_63.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_63.m"
         ```
 
 </div>
@@ -1581,13 +1581,13 @@ Se distribuye 10/π en cada término; el signo menos del término en 6πt se tra
     === "Python"
 
         ```python title="problema_17_64.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_64.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_64.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_64.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_64.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_64.m"
         ```
 
 </div>
@@ -1603,13 +1603,13 @@ An∠φn = an − j·bn = 20/(n²π²) + j3/(nπ), en ω = 2n rad/s (n = 1, 3, 5
     === "Python"
 
         ```python title="problema_17_65.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_65.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_65.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_65.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_65.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_65.m"
         ```
 
 </div>
@@ -1629,19 +1629,19 @@ Fuente PWL periódica sobre 1 Ω; serie exacta 5 + Σ 10/(nπ) sen nπt (problem
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_66.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_66.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_66.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_66.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_66.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_66.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_66.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_66.m"
         ```
 
 </div>
@@ -1659,19 +1659,19 @@ Fuente PWL periódica sobre 1 Ω; serie exacta del problema 17.20 (sólo cosenos
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_67.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_67.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_67.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_67.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_67.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_67.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_67.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_67.m"
         ```
 
 </div>
@@ -1687,19 +1687,19 @@ Fuente PWL periódica sobre 1 Ω; serie exacta del problema 17.7 (las armónicas
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_68.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_68.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_68.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_68.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_68.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_68.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_68.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_68.m"
         ```
 
 </div>
@@ -1717,19 +1717,19 @@ Fuente PWL periódica sobre 1 Ω; serie exacta 1/2 − (4/π²)Σ cos nπt/n² (
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_69.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_69.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_69.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_69.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_69.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_69.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_69.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_69.m"
         ```
 
 </div>
@@ -1747,19 +1747,19 @@ Fuente PWL de la rampa y una fuente E para 2vx; .tran de 20 s (la constante de t
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_70.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_70.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_70.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_70.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_70.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_70.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_70.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_70.m"
         ```
 
 </div>
@@ -1775,19 +1775,19 @@ Fuente PULSE de 2.5 a 7.5 V; .tran largo frente a la constante de tiempo más le
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_71.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_71.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_71.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_71.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_71.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_71.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_71.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_71.m"
         ```
 
 </div>
@@ -1807,13 +1807,13 @@ Impar (a0 = an = 0), ω0 = 2π/5; bn = (4/T)∫10 sen nω0t dt de 0 a 1 = 8(1 �
     === "Python"
 
         ```python title="problema_17_72.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_72.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_72.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_72.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_72.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_72.m"
         ```
 
 </div>
@@ -1829,13 +1829,13 @@ Las tres frecuencias son distintas (todas múltiplos de 4 kHz): P = Σ Vn²/(2R)
     === "Python"
 
         ```python title="problema_17_73.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_73.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_73.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_73.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_73.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_73.m"
         ```
 
 </div>
@@ -1851,13 +1851,13 @@ An∠φn = an − j·bn: 8 − j6 = 10∠−36.87° y −4 + j3 = 5∠143.13°; 
     === "Python"
 
         ```python title="problema_17_74.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_74.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_74.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_74.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_74.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_74.m"
         ```
 
 </div>
@@ -1873,19 +1873,19 @@ Tabla 17.3 (fila 2): cd = Aτ/T y A1 = (2A/π)sen(πτ/T); el RC no altera la cd
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_75.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_75.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_75.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_75.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_75.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_75.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_75.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_75.m"
         ```
 
 </div>
@@ -1903,13 +1903,13 @@ vs = 5 + Σ 20/(nπ) sen nπt (n impar), H = Rp/(Rp + jω). Potencia de la seña
     === "Python"
 
         ```python title="problema_17_76.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_76.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_76.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_76.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_76.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_76.m"
         ```
 
 </div>
@@ -1927,13 +1927,13 @@ vs = 5 + Σ 20/(nπ) sen nπt (n impar), H = Rp/(Rp + jω). Potencia de la seña
     === "Python"
 
         ```python title="problema_17_77.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_77.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_77.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_77.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_77.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_77.m"
         ```
 
 </div>
@@ -1949,13 +1949,13 @@ Con valores eficaces, P = Σ Vn²/R; la cd agrega Vcd²/R = 0.05·P.
     === "Python"
 
         ```python title="problema_17_78.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_78.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_78.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_78.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_78.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_78.m"
         ```
 
 </div>
@@ -1971,13 +1971,13 @@ El programa integra (17.8) y (17.9) con scipy.integrate.quad, separando las inte
     === "Python"
 
         ```python title="problema_17_79.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_79.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_79.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_79.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_79.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_79.m"
         ```
 
 </div>
@@ -1993,13 +1993,13 @@ El programa integra cn = (1/2π)∫sen t·e^(−jnt) dt de 0 a π con quad (part
     === "Python"
 
         ```python title="problema_17_80.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_80.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_80.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_80.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_80.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_80.m"
         ```
 
 </div>
@@ -2015,19 +2015,19 @@ P = Irms²·R = (A²/2)(1 Ω); cn = an/2 con an = −4A/(π(4n² − 1)); la cd 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_81.cir"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_81.cir"
         ```
 
     === "Python"
 
         ```python title="problema_17_81.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_81.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_81.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_81.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_81.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_81.m"
         ```
 
 </div>
@@ -2043,13 +2043,13 @@ Parseval: Vrms² = c0² + 2Σ∣cn∣² (cada armónica aparece en n y −n); P 
     === "Python"
 
         ```python title="problema_17_82.py"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_82.py"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_82.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_17_82.m"
-        --8<-- "docs/respuestas/src/cap17/problemas/problema_17_82.m"
+        --8<-- "src/course/respuestas/cap17/problemas/problema_17_82.m"
         ```
 
 </div>

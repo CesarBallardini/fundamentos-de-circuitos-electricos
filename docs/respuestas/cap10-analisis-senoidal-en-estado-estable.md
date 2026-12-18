@@ -1,7 +1,7 @@
 # Respuestas del capítulo 10: Análisis senoidal en estado estable
 
 Respuestas de todos los problemas de fin de capítulo, calculadas con las soluciones de
-`src/cap10/soluciones_cap10.py` y verificadas por sus pruebas.
+`src/course/respuestas/cap10/soluciones_cap10.py` y verificadas por sus pruebas.
 No provienen del apéndice de respuestas del libro.
 Las magnitudes van en unidades del SI y los fasores en forma polar (módulo∠ángulo).
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
@@ -23,19 +23,19 @@ Nodo b: (2 − Vb)/1 = Vb(j10 + 1/j10 + 1); i = (2 − Vb)/1.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_1.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_1.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_1.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_1.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_1.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_1.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_1.m"
         ```
 
 </div>
@@ -53,19 +53,19 @@ Nodo o: (4 − Vo)/2 = Vo/(−j5) + Vo/(j4).
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_2.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_2.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_2.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_2.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_2.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_2.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_2.m"
         ```
 
 </div>
@@ -83,19 +83,19 @@ Fasores 16∠−90° V y 2∠0° A, −j3 Ω y j8 Ω; nodo A: (Vs − Vo)/(4 −
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_3.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_3.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_3.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_3.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_3.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_3.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_3.m"
         ```
 
 </div>
@@ -113,19 +113,19 @@ j500 Ω y −j500 Ω; nodo A: (50 − VA)/2000 = VA/j500 + (VA − 30I1)/(−j50
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_4.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_4.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_4.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_4.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_4.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_4.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_4.m"
         ```
 
 </div>
@@ -143,19 +143,19 @@ j1000 Ω y −j125 Ω; nodo A con Io = (25 − VA)/2000 y la fuente controlada V
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_5.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_5.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_5.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_5.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_5.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_5.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_5.m"
         ```
 
 </div>
@@ -173,19 +173,19 @@ VB = Vx(20 + j10)/20; nodo B: (4Vx − VB)/20 + 3 = Vx/20.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_6.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_6.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_6.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_6.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_6.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_6.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_6.m"
         ```
 
 </div>
@@ -203,19 +203,19 @@ Nodo V: (120∠−15° − V)/(40 + j20) = 6∠30° + V/(−j30) + V/50.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_7.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_7.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_7.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_7.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_7.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_7.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_7.m"
         ```
 
 </div>
@@ -233,19 +233,19 @@ Nodos A y B con −j100 Ω y j20 Ω; la fuente 0.1vo sale de B y entra en A; io 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_8.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_8.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_8.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_8.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_8.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_8.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_8.m"
         ```
 
 </div>
@@ -263,19 +263,19 @@ Nodos A y B con −j20 Ω y j10 Ω, e io = VA/20; vo = VB·30/(30 + j10).
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_9.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_9.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_9.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_9.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_9.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_9.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_9.m"
         ```
 
 </div>
@@ -293,19 +293,19 @@ Fuente 36∠−90° A, j100 Ω y −j250 Ω; nodos A y B con la fuente 0.1VA sal
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_10.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_10.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_10.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_10.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_10.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_10.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_10.m"
         ```
 
 </div>
@@ -323,19 +323,19 @@ Nodos B y C con Io = (4 − VC)/(−j5): (4 − VB)/2 + 2Io = (VB − VC)/2, e I
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_11.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_11.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_11.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_11.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_11.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_11.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_11.m"
         ```
 
 </div>
@@ -353,19 +353,19 @@ Fuente 20∠−90° A, −j20 Ω y j10 Ω; nodos A y B con io = VB/j10.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_12.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_12.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_12.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_12.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_12.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_12.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_12.m"
         ```
 
 </div>
@@ -383,19 +383,19 @@ Análisis nodal en B y C.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_13.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_13.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_13.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_13.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_13.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_13.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_13.m"
         ```
 
 </div>
@@ -413,19 +413,19 @@ Matriz de admitancias 2×2: nodo 1 con −20∠30° A y nodo 2 con +20∠30° A.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_14.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_14.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_14.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_14.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_14.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_14.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_14.m"
         ```
 
 </div>
@@ -443,19 +443,19 @@ Nodos A y B con I = VA/(−j2); la fuente 2I entra en B.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_15.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_15.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_15.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_15.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_15.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_15.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_15.m"
         ```
 
 </div>
@@ -473,19 +473,19 @@ Nodos A y B; Vx es la tensión del inductor j4 Ω, VA − VB. *Nota: Las marcas 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_16.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_16.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_16.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_16.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_16.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_16.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_16.m"
         ```
 
 </div>
@@ -503,19 +503,19 @@ Nodos B y C (puente); Io = (VB − VC)/2.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_17.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_17.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_17.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_17.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_17.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_17.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_17.m"
         ```
 
 </div>
@@ -533,19 +533,19 @@ Nodos A, B y C con la fuente controlada 2VA entrando en B.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_18.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_18.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_18.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_18.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_18.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_18.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_18.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_18.m"
         ```
 
 </div>
@@ -563,19 +563,19 @@ Supernodo L–M (VL − VM = 12) y nodo R con la fuente 0.2VL entrando en R.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_19.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_19.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_19.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_19.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_19.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_19.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_19.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_19.m"
         ```
 
 </div>
@@ -593,13 +593,13 @@ L ∥ C = jωL/(1 − ω²LC); divisor de tensión; A es el módulo de Vm·Vo/Vs
     === "Python"
 
         ```python title="problema_10_20.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_20.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_20.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_20.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_20.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_20.m"
         ```
 
 </div>
@@ -617,13 +617,13 @@ Divisor de tensión; en la resonancia jωL + 1/(jωC) = 0 y sólo queda R en el 
     === "Python"
 
         ```python title="problema_10_21.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_21.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_21.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_21.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_21.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_21.m"
         ```
 
 </div>
@@ -641,13 +641,13 @@ Z = (R2 + jωL) ∥ 1/(jωC) = (R2 + jωL)/(1 − ω²LC + jωR2C); Vo/Vs = Z/(R
     === "Python"
 
         ```python title="problema_10_22.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_22.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_22.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_22.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_22.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_22.m"
         ```
 
 </div>
@@ -665,13 +665,13 @@ Nodo V: (Vs − V)/R = jωC·V + V/(jωL + 1/jωC), y 1/(jωL + 1/jωC) = jωC/(
     === "Python"
 
         ```python title="problema_10_23.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_23.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_23.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_23.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_23.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_23.m"
         ```
 
 </div>
@@ -689,19 +689,19 @@ Malla 1: (2 − j5)I1 + j5I2 = 4; malla 2: j5I1 − j1I2 = 0; Vo = j4I2.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_24.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_24.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_24.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_24.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_24.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_24.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_24.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_24.m"
         ```
 
 </div>
@@ -719,19 +719,19 @@ Mallas horarias con −j2 Ω y j4 Ω: (4 − j2)I1 + j2I2 = 10, j2I1 + j2I2 = �
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_25.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_25.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_25.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_25.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_25.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_25.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_25.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_25.m"
         ```
 
 </div>
@@ -749,19 +749,19 @@ j400 Ω y −j1000 Ω; mallas: (2000 + j400)I1 − j400I2 = 10, −j400I1 − j6
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_26.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_26.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_26.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_26.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_26.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_26.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_26.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_26.m"
         ```
 
 </div>
@@ -779,19 +779,19 @@ Malla 1: −j10I1 + j20I2 = 40∠30°; malla 2: j20I1 + (40 − j20)I2 = −50.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_27.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_27.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_27.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_27.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_27.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_27.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_27.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_27.m"
         ```
 
 </div>
@@ -809,19 +809,19 @@ Ramas 1 + j4, 1 − j0.25 (común) y 1 + j4 Ω; matriz de mallas 2×2 con V = [v
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_28.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_28.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_28.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_28.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_28.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_28.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_28.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_28.m"
         ```
 
 </div>
@@ -839,19 +839,19 @@ Mallas horarias: (5 + j5)I1 − (2 + j1)I2 = 30∠20°; −(2 + j1)I1 + (5 − j
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_29.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_29.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_29.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_29.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_29.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_29.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_29.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_29.m"
         ```
 
 </div>
@@ -869,19 +869,19 @@ j30, j40, −j200 y j20 Ω; tres mallas con V = [120∠90°, 0, −80]; vo = −
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_30.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_30.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_30.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_30.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_30.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_30.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_30.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_30.m"
         ```
 
 </div>
@@ -899,19 +899,19 @@ Tres mallas horarias; Io es la corriente de la malla central.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_31.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_31.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_31.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_31.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_31.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_31.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_31.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_31.m"
         ```
 
 </div>
@@ -929,19 +929,19 @@ I1 = 4∠−30° (fuente de corriente); malla 2: 2(I2 − I1) + j4I2 − 3Vo = 0
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_32.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_32.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_32.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_32.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_32.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_32.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_32.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_32.m"
         ```
 
 </div>
@@ -957,19 +957,19 @@ I2 = 5 A; malla 1: 2I1 − j2(I1 − I3) = 20∠−90°; supermalla 3–4: −j2
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_33.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_33.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_33.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_33.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_33.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_33.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_33.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_33.m"
         ```
 
 </div>
@@ -987,19 +987,19 @@ Malla 1: (8 − j2)(I1 − I2) + (10 + j4)(I1 − I3) = j40; supermalla 2–3: 5
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_34.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_34.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_34.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_34.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_34.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_34.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_34.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_34.m"
         ```
 
 </div>
@@ -1017,19 +1017,19 @@ Malla superior: (4 + j2)I1 + (1 − j3)(I1 − I3) + 8(I1 − I2) = 0; supermall
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_35.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_35.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_35.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_35.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_35.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_35.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_35.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_35.m"
         ```
 
 </div>
@@ -1047,19 +1047,19 @@ Las fuentes de corriente fijan I1 = j4 e I3 = −2; malla 2: −j3I2 + 12 + 2(I2
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_36.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_36.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_36.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_36.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_36.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_36.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_36.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_36.m"
         ```
 
 </div>
@@ -1077,19 +1077,19 @@ Mallas horarias IA, IB (izquierda) e IC (derecha); las corrientes de los cables 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_37.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_37.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_37.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_37.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_37.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_37.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_37.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_37.m"
         ```
 
 </div>
@@ -1107,19 +1107,19 @@ I1 = 2 A; malla 2: 2(I2 − 2) + j10 − j4(I2 − I4) = 0; supermalla 3–4: j2
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_38.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_38.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_38.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_38.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_38.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_38.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_38.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_38.m"
         ```
 
 </div>
@@ -1137,19 +1137,19 @@ Tres mallas horarias (izquierda, derecha y superior); Ix = I1 − I2.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_39.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_39.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_39.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_39.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_39.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_39.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_39.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_39.m"
         ```
 
 </div>
@@ -1169,13 +1169,13 @@ Continua: el inductor es un corto, io = 8/2 = 4 A. Alterna (ω = 4): nodo A con 
     === "Python"
 
         ```python title="problema_10_40.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_40.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_40.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_40.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_40.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_40.m"
         ```
 
 </div>
@@ -1193,13 +1193,13 @@ Vo/Vs = jωRC/(1 + jωRC) = j0.5ω/(1 + j0.5ω); se aplica a cada término y se 
     === "Python"
 
         ```python title="problema_10_41.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_41.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_41.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_41.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_41.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_41.m"
         ```
 
 </div>
@@ -1217,19 +1217,19 @@ Superposición: cada fuente con la otra en corto; Io es la corriente que entra e
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_42.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_42.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_42.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_42.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_42.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_42.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_42.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_42.m"
         ```
 
 </div>
@@ -1247,19 +1247,19 @@ j8 Ω y 3 − j4 Ω; superposición: división de corriente con la fuente de ten
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_43.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_43.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_43.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_43.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_43.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_43.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_43.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_43.m"
         ```
 
 </div>
@@ -1277,13 +1277,13 @@ j8 Ω y 3 − j4 Ω; superposición: división de corriente con la fuente de ten
     === "Python"
 
         ```python title="problema_10_44.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_44.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_44.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_44.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_44.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_44.m"
         ```
 
 </div>
@@ -1301,13 +1301,13 @@ I = (V1 − V2)/(20 + jωL) para cada pulsación: 16∠30°/(20 + j3) y −6∠�
     === "Python"
 
         ```python title="problema_10_45.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_45.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_45.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_45.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_45.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_45.m"
         ```
 
 </div>
@@ -1325,13 +1325,13 @@ Continua: vo = 10 V (inductor en corto). ω = 3: nodo A con −j4 y j6 Ω. ω = 
     === "Python"
 
         ```python title="problema_10_46.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_46.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_46.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_46.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_46.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_46.m"
         ```
 
 </div>
@@ -1349,13 +1349,13 @@ Continua: io = 24/(2 + 4) = 4 A. ω = 1 (10∠−120° V) y ω = 3 (2∠0° A): 
     === "Python"
 
         ```python title="problema_10_47.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_47.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_47.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_47.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_47.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_47.m"
         ```
 
 </div>
@@ -1373,13 +1373,13 @@ Continua: io = 24/(100 + 80 + 60) = 0.1 A. ω = 2000 (−j25, j80 Ω) y ω = 400
     === "Python"
 
         ```python title="problema_10_48.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_48.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_48.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_48.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_48.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_48.m"
         ```
 
 </div>
@@ -1399,19 +1399,19 @@ La fuente 8∠−60° A con 5 Ω en paralelo pasa a 40∠−60° V con 5 Ω en s
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_49.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_49.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_49.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_49.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_49.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_49.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_49.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_49.m"
         ```
 
 </div>
@@ -1429,19 +1429,19 @@ La fuente 8∠−60° A con 5 Ω en paralelo pasa a 40∠−60° V con 5 Ω en s
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_50.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_50.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_50.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_50.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_50.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_50.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_50.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_50.m"
         ```
 
 </div>
@@ -1457,19 +1457,19 @@ Cada fuente de tensión con su impedancia serie pasa a fuente de corriente (−j
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_51.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_51.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_51.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_51.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_51.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_51.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_51.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_51.m"
         ```
 
 </div>
@@ -1487,19 +1487,19 @@ Cada fuente de tensión con su impedancia serie pasa a fuente de corriente (−j
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_52.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_52.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_52.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_52.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_52.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_52.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_52.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_52.m"
         ```
 
 </div>
@@ -1517,19 +1517,19 @@ Transformaciones sucesivas: 5 A ∥ 4 ∥ j2 Ω, fuente de tensión con −j3 Ω
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_53.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_53.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_53.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_53.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_53.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_53.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_53.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_53.m"
         ```
 
 </div>
@@ -1547,19 +1547,19 @@ Transformaciones sucesivas: 5 A ∥ 4 ∥ j2 Ω, fuente de tensión con −j3 Ω
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_54.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_54.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_54.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_54.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_54.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_54.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_54.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_54.m"
         ```
 
 </div>
@@ -1579,19 +1579,19 @@ Vth a circuito abierto (divisor de tensión o de corriente); Zth con las fuentes
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_55.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_55.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_55.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_55.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_55.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_55.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_55.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_55.m"
         ```
 
 </div>
@@ -1609,19 +1609,19 @@ a) Zth = 6 + j4 ∥ (−j2) = 6 − j4 Ω y Vth = 2Zth. b) Zth = −j5 ∥ (j10 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_56.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_56.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_56.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_56.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_56.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_56.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_56.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_56.m"
         ```
 
 </div>
@@ -1639,19 +1639,19 @@ Zth = 2 + (5 − j10) ∥ j20; Vth = 60∠120°·j20/(5 + j10); IN = Vth/Zth.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_57.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_57.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_57.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_57.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_57.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_57.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_57.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_57.m"
         ```
 
 </div>
@@ -1669,19 +1669,19 @@ Zth = (8 − j6) ∥ j10; Vth = 5∠45°·Zth.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_58.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_58.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_58.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_58.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_58.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_58.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_58.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_58.m"
         ```
 
 </div>
@@ -1699,19 +1699,19 @@ Con 1 A entrando por la salida: Vo = j2 (sobre el capacitor), VA = j40(1 + 0.2Vo
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_59.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_59.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_59.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_59.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_59.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_59.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_59.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_59.m"
         ```
 
 </div>
@@ -1729,19 +1729,19 @@ Análisis nodal en c y a para las tensiones a circuito abierto; Zth con las fuen
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_60.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_60.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_60.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_60.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_60.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_60.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_60.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_60.m"
         ```
 
 </div>
@@ -1759,19 +1759,19 @@ A circuito abierto la corriente de los 4 Ω es −1.5Ix y la LCK en A da Ix = 2 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_61.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_61.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_61.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_61.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_61.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_61.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_61.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_61.m"
         ```
 
 </div>
@@ -1789,19 +1789,19 @@ Thevenin visto por los 2 Ω (−j4, j2 y −j8 Ω, con la fuente 3io); vo = Vth�
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_62.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_62.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_62.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_62.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_62.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_62.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_62.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_62.m"
         ```
 
 </div>
@@ -1819,19 +1819,19 @@ j2000 ∥ 2000 Ω en serie con −j1000 Ω; IN es la corriente de cortocircuito 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_63.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_63.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_63.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_63.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_63.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_63.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_63.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_63.m"
         ```
 
 </div>
@@ -1849,19 +1849,19 @@ Con la fuente abierta, entre a y b quedan 60 + 40 Ω en paralelo con j80 − j30
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_64.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_64.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_64.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_64.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_64.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_64.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_64.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_64.m"
         ```
 
 </div>
@@ -1879,19 +1879,19 @@ Norton visto por el inductor: ZN = (2 − j2) ∥ (−j1), IN = corriente de cor
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_65.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_65.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_65.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_65.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_65.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_65.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_65.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_65.m"
         ```
 
 </div>
@@ -1909,19 +1909,19 @@ Fasores 2∠−90° A y 12∠0° V, −j10 Ω y j5 Ω; Vth por análisis nodal c
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_66.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_66.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_66.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_66.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_66.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_66.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_66.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_66.m"
         ```
 
 </div>
@@ -1939,19 +1939,19 @@ Vth = Va − Vb con dos divisores de tensión; Zth = (13 − j5) ∥ 10 + 12 ∥
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_67.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_67.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_67.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_67.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_67.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_67.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_67.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_67.m"
         ```
 
 </div>
@@ -1969,19 +1969,19 @@ Las dos partes se acoplan sólo por las fuentes controladas: io = (Vs − vo/3)/
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_68.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_68.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_68.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_68.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_68.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_68.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_68.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_68.m"
         ```
 
 </div>
@@ -2001,13 +2001,13 @@ Vo/Vs = −R/(1/jωC) = −jωRC; con ωRC = 1 y Vs = Vm∠−90°, Vo = −j·V
     === "Python"
 
         ```python title="problema_10_69.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_69.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_69.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_69.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_69.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_69.m"
         ```
 
 </div>
@@ -2025,19 +2025,19 @@ Inversor: Vo = −(Zf/50k)·Vs con Zf = 100k ∥ (−j2.5k) Ω.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_70.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_70.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_70.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_70.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_70.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_70.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_70.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_70.m"
         ```
 
 </div>
@@ -2055,19 +2055,19 @@ Vo = (1 + Zf/2k)·Vs con Zf = 10k ∥ (−j10⁶) Ω; a 2 rad/s el capacitor cas
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_71.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_71.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_71.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_71.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_71.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_71.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_71.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_71.m"
         ```
 
 </div>
@@ -2085,19 +2085,19 @@ El seguidor copia VA = Vs·(−j10⁵)/(50k − j10⁵) sin cargar el RC; io = V
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_72.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_72.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_72.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_72.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_72.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_72.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_72.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_72.m"
         ```
 
 </div>
@@ -2115,19 +2115,19 @@ Con Vs = 1 V: VP = Vo (seguidor), nodo P: (VM − Vo)/R2 = jωC2·Vo, nodo M con
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_73.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_73.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_73.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_73.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_73.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_73.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_73.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_73.m"
         ```
 
 </div>
@@ -2145,13 +2145,13 @@ Av = −(R2 + 1/jωC2)/(R1 + 1/jωC1); se multiplica arriba y abajo por jω y se
     === "Python"
 
         ```python title="problema_10_74.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_74.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_74.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_74.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_74.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_74.m"
         ```
 
 </div>
@@ -2169,19 +2169,19 @@ Análisis nodal en M y P con VN = VP y Vo = 3VP; con estos valores Vo/Vs = 3s²/
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_75.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_75.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_75.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_75.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_75.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_75.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_75.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_75.m"
         ```
 
 </div>
@@ -2199,19 +2199,19 @@ VP = Vo; nodo P: (VM − Vo)/10k = Vo/(−j2k); nodo M: (Vs − VM)/(−j4k) = (
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_76.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_76.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_76.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_76.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_76.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_76.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_76.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_76.m"
         ```
 
 </div>
@@ -2229,13 +2229,13 @@ VP = Vs/(1 + jωR1C1); Vo = VP(1 + Zf/R3) con Zf = R2/(1 + jωR2C2).
     === "Python"
 
         ```python title="problema_10_77.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_77.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_77.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_77.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_77.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_77.m"
         ```
 
 </div>
@@ -2253,19 +2253,19 @@ Fuente 2∠−90° V, −j10 kΩ y −j5 kΩ; Vo = 3VP; análisis nodal en A y P
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_78.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_78.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_78.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_78.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_78.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_78.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_78.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_78.m"
         ```
 
 </div>
@@ -2283,19 +2283,19 @@ Vo1 = −(20k ∥ −j10k)/10k·Vs; Vo = −40k/(−j5k)·Vo1.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_79.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_79.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_79.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_79.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_79.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_79.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_79.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_79.m"
         ```
 
 </div>
@@ -2313,19 +2313,19 @@ Entrada − del segundo: Vo1/10k + jωC2·Vo = 0, Vo1 = −j2Vo; entrada − del
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_80.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_80.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_80.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_80.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_80.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_80.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_80.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_80.m"
         ```
 
 </div>
@@ -2345,19 +2345,19 @@ Análisis .ac de un punto en ngspice; aquí, nodal modificado.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_81.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_81.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_81.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_81.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_81.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_81.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_81.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_81.m"
         ```
 
 </div>
@@ -2375,19 +2375,19 @@ Simulación .ac a ω = 1 rad/s (j2 Ω → 2 H, −j4 Ω → 0.25 F); coincide co
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_82.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_82.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_82.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_82.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_82.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_82.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_82.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_82.m"
         ```
 
 </div>
@@ -2405,19 +2405,19 @@ Simulación .ac de un punto a 159.2 Hz; j10 Ω y −j250 Ω.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_83.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_83.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_83.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_83.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_83.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_83.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_83.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_83.m"
         ```
 
 </div>
@@ -2435,19 +2435,19 @@ Simulación .ac a ω = 1 rad/s con una fuente G para 2Vx.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_84.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_84.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_84.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_84.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_84.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_84.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_84.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_84.m"
         ```
 
 </div>
@@ -2465,19 +2465,19 @@ Simulación .ac a ω = 1 rad/s; Vo es la tensión del resistor de 1 Ω.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_85.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_85.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_85.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_85.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_85.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_85.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_85.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_85.m"
         ```
 
 </div>
@@ -2495,19 +2495,19 @@ Simulación .ac a ω = 1 rad/s; V1 es la propia fuente.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_86.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_86.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_86.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_86.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_86.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_86.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_86.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_86.m"
         ```
 
 </div>
@@ -2525,19 +2525,19 @@ Simulación .ac a ω = 1 rad/s (reactancias como L y C de ese valor).
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_87.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_87.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_87.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_87.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_87.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_87.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_87.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_87.m"
         ```
 
 </div>
@@ -2555,13 +2555,13 @@ Simulación .ac de un punto (ω = 4 rad/s) con una fuente E para 0.5vo y una F p
     === "Python"
 
         ```python title="problema_10_88.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_88.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_88.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_88.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_88.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_88.m"
         ```
 
 </div>
@@ -2581,19 +2581,19 @@ Las entradas − copian Ven; nodo n1: Ven/R1 = (V2 − Ven)/R2; nodo n3: (V2 −
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_89.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_89.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_89.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_89.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_89.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_89.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_89.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_89.m"
         ```
 
 </div>
@@ -2611,19 +2611,19 @@ El brazo RC da 1/(3 + j(ωRC − 1/ωRC)), real (desfase cero) cuando ωRC = 1; 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_90.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_90.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_90.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_90.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_90.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_90.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_90.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_90.m"
         ```
 
 </div>
@@ -2641,19 +2641,19 @@ El brazo RC da 1/(3 + j(ωRC − 1/ωRC)), real (desfase cero) cuando ωRC = 1; 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_91.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_91.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_91.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_91.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_91.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_91.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_91.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_91.m"
         ```
 
 </div>
@@ -2671,19 +2671,19 @@ El tanque LC ∥ 10 kΩ es resistivo (10 kΩ) en ω = 1/√(LC); oscila si 11·1
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_92.cir"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_92.cir"
         ```
 
     === "Python"
 
         ```python title="problema_10_92.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_92.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_92.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_92.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_92.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_92.m"
         ```
 
 </div>
@@ -2701,13 +2701,13 @@ La parte imaginaria de la red de realimentación se anula cuando jωL + 1/jωC1 
     === "Python"
 
         ```python title="problema_10_93.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_93.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_93.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_93.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_93.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_93.m"
         ```
 
 </div>
@@ -2723,13 +2723,13 @@ Se eligen C1 = C2 = 20 nF (CT = 10 nF) y L = 1/((2π·50 kHz)²CT); Ri = 100 kΩ
     === "Python"
 
         ```python title="problema_10_94.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_94.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_94.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_94.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_94.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_94.m"
         ```
 
 </div>
@@ -2747,13 +2747,13 @@ La red se vuelve resistiva cuando jω(L1 + L2) + 1/jωC = 0, ω² = 1/(C(L1 + L2
     === "Python"
 
         ```python title="problema_10_95.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_95.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_95.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_95.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_95.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_95.m"
         ```
 
 </div>
@@ -2771,13 +2771,13 @@ Con x = jωL: VM/Vo = R(R + x)/(R² + 3Rx + x²) y V2/VM = x/(R + x), de donde V
     === "Python"
 
         ```python title="problema_10_96.py"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_96.py"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_96.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_10_96.m"
-        --8<-- "docs/respuestas/src/cap10/problemas/problema_10_96.m"
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_96.m"
         ```
 
 </div>

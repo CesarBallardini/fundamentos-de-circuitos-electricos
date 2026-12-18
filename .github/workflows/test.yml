@@ -25,7 +25,7 @@ jobs:
 
       - uses: ./.github/actions/setup-python
         with:
-          # doc: las pruebas de los hooks de MkDocs (tests/test_cajas_diferidas.py, tests/test_octave_lite.py).
+          # doc: las pruebas de los hooks de MkDocs (tests/coursetools/).
           sync-args: "--group dev --group doc --group book --group exercises --frozen"
 
       - name: Instalar Octave y ngspice
