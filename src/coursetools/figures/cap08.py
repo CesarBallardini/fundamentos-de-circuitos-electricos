@@ -142,7 +142,7 @@ def conexion_banco(destinos: list[pathlib.Path]) -> None:
         f'v max {v_max / 1000:.2f} kV = {v_max / V_M:.3f} Vm en {t_v * 1000:.3f} ms'
     )
 
-    fig, (ax_i, ax_v) = plt.subplots(2, 1, figsize=(10, 6.4), sharex=True)
+    fig, (ax_i, ax_v) = plt.subplots(2, 1, figsize=(9.5, 6.1), sharex=True)
     ax_i.plot(t_ms, i_amperes / 1000, color=NARANJA, lw=2.5)
     ax_i.axhline(0, color=TEXTO_2, lw=1)
     ax_i.axhline(0.371, color=TEXTO_2, lw=1.2, ls='--')

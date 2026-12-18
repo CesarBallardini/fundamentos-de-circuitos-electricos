@@ -163,38 +163,27 @@ def redondeo_caida(destinos: list[pathlib.Path]) -> None:
     v2, v3 = tensiones_red()
     caida = v2 - v3
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5.4), gridspec_kw={'width_ratios': [1, 1.1]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 4.9), gridspec_kw={'width_ratios': [1.7, 1]})
 
     flecha(ax1, 0j, v2, AZUL)
     flecha(ax1, 0j, v3, NARANJA)
     flecha(ax1, v3, v2, TEXTO, ancho=2.5, cabeza=16)
-    ax1.annotate(
-        r'$\mathbf{V}_2 = 106.27\angle{-2.84^\circ}$',
-        (v2.real, v2.imag),
-        textcoords='offset points',
-        xytext=(-10, -34),
-        ha='right',
-        color=AZUL,
-    )
-    ax1.annotate(
-        r'$\mathbf{V}_3 = 107.94\angle{-0.56^\circ}$',
-        (v3.real, v3.imag),
-        textcoords='offset points',
-        xytext=(-10, 14),
-        ha='right',
-        color=NARANJA,
-    )
+    # Rótulos a media flecha, V3 (la de arriba) por encima y V2 por debajo, lejos de las puntas.
+    ax1.text(48, 3, r'$\mathbf{V}_3 = 107.94\angle{-0.56^\circ}$', ha='center', va='bottom', color=NARANJA)
+    ax1.text(48, -7.5, r'$\mathbf{V}_2 = 106.27\angle{-2.84^\circ}$', ha='center', va='top', color=AZUL)
     ax1.annotate(
         r'$\mathbf{V}_2 - \mathbf{V}_3$' + '\n4.587 kV',
         (v2.real, (v2.imag + v3.imag) / 2),
         textcoords='offset points',
-        xytext=(14, 0),
+        xytext=(12, 0),
         va='center',
         color=TEXTO,
         fontsize=15,
     )
-    ax1.set_xlim(0, 122)
+    ax1.set_xlim(0, 140)
     ax1.set_ylim(-20, 14)
+    ax1.set_xticks([0, 50, 100])
+    ax1.set_yticks([-10, 0, 10])
     ax1.set_aspect('equal')
     ax1.set_xlabel('Re (kV)')
     ax1.set_ylabel('Im (kV)')
@@ -217,7 +206,7 @@ def redondeo_caida(destinos: list[pathlib.Path]) -> None:
     ax2.set_xlim(0, 4.8)
     ax2.set_xlabel('error relativo del resultado (%)')
     ax2.grid(axis='y', visible=False)
-    ax2.set_title('Error con datos redondeados')
+    ax2.set_title('Error con datos redondeados', loc='right')
     fig.tight_layout()
     guardar(fig, destinos, 'grafica-redondeo-caida.png')
 

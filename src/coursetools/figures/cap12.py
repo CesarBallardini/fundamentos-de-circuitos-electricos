@@ -119,7 +119,7 @@ def fasores_fase_linea(destinos: list[pathlib.Path]) -> None:
     for nombre, v in lineas.items():
         print(f'fasores: V{nombre} = {abs(v):.2f} V a {math.degrees(cmath.phase(v)):.1f}°')
 
-    fig, ax = plt.subplots(figsize=(8.5, 8.5))
+    fig, ax = plt.subplots(figsize=(6.7, 6.7))
     plano(ax, 430)
     puntas = {'a': V_AN, 'b': V_BN, 'c': V_CN}
     # Triángulo de las tensiones de línea entre las puntas de las de fase.
@@ -127,7 +127,7 @@ def fasores_fase_linea(destinos: list[pathlib.Path]) -> None:
         flecha(ax, puntas[inicio], puntas[fin], NARANJA, ancho=1.8, estilo='--')
     for nombre, v in fases.items():
         flecha(ax, 0j, v, AZUL)
-        desplazamiento = v / abs(v) * 38
+        desplazamiento = v / abs(v) * 50
         ax.text(
             (v + desplazamiento).real,
             (v + desplazamiento).imag,
@@ -138,18 +138,21 @@ def fasores_fase_linea(destinos: list[pathlib.Path]) -> None:
         )
     for nombre, v in lineas.items():
         flecha(ax, 0j, v, NARANJA)
-        desplazamiento = v / abs(v) * 40
+        # V_bc apunta hacia abajo: su rótulo va al costado de la punta, lejos del borde.
+        lugar = v + 40 + 30j if nombre == 'bc' else v + v / abs(v) * 55
         ax.text(
-            (v + desplazamiento).real,
-            (v + desplazamiento).imag,
+            lugar.real,
+            lugar.imag,
             f'$\\mathbf{{V}}_{{{nombre}}}$',
             color=NARANJA,
-            ha='center',
+            ha='left' if nombre == 'bc' else 'center',
             va='center',
         )
     ax.add_patch(Arc((0, 0), 260, 260, theta1=0, theta2=30, color=TEXTO_2, lw=1.5))
     ax.text(150, 38, '30°', color=TEXTO_2, fontsize=16)
-    ax.set_title('220/380 V, secuencia abc: fase 220 V, línea 381.1 V', fontsize=16, color=TEXTO)
+    ax.set_xticks([-400, -200, 0, 200, 400])
+    ax.set_yticks([-400, -200, 0, 200, 400])
+    ax.set_title('220/380 V, secuencia abc:\nfase 220 V, línea 381.1 V', fontsize=16, color=TEXTO)
     fig.tight_layout()
     guardar(fig, destinos, 'grafica-fasores-fase-linea.png')
 
@@ -169,7 +172,7 @@ def potencia_instantanea(destinos: list[pathlib.Path]) -> None:
     )
 
     t = np.linspace(0, 0.04, 2000)
-    fig, (ax_v, ax_p) = plt.subplots(2, 1, figsize=(12, 8.5), sharex=True)
+    fig, (ax_v, ax_p) = plt.subplots(2, 1, figsize=(8.9, 6.3), sharex=True)
     colores = (AZUL, NARANJA, AGUA)
     total = np.zeros_like(t)
     for k, (nombre, color) in enumerate(zip('abc', colores, strict=True)):
@@ -187,12 +190,21 @@ def potencia_instantanea(destinos: list[pathlib.Path]) -> None:
     ax_v.set_ylim(-1.25 * v_pico, 1.6 * v_pico)
     ax_v.legend(loc='upper center', ncol=3, fontsize=15)
     ax_p.set_ylabel('potencia (kW)')
-    ax_p.set_yticks([p_min / 1e3, 0, 50, p_max / 1e3, 150])
-    ax_p.set_yticklabels([f'{p_min / 1e3:.2f}', '0', '50', f'{p_max / 1e3:.2f}', '150'])
+    ax_p.set_yticks([0, 50, 150])
     ax_p.set_xlabel('t (ms)')
     ax_p.legend(loc='upper center', ncol=4, fontsize=15)
     ax_p.set_ylim(-30, 215)
+    # Los extremos de cada fase, en el eje de la derecha: a la izquierda chocarían con el 0 y el 150.
+    extremos = [p_min / 1e3, p_max / 1e3]
+    ax_p.set_yticks(extremos, minor=True)
+    ax_p.grid(True, which='minor', axis='y')
+    ax_p.tick_params(axis='y', which='minor', length=0)
+    ax_extremos = ax_p.twinx()
+    ax_extremos.set_ylim(ax_p.get_ylim())
+    ax_extremos.set_yticks(extremos, [f'{e:.2f}' for e in extremos])
+    ax_extremos.grid(False)
     ax_v.set_title('Carga balanceada de 150 kW, fp 0.75, en 220/380 V, 50 Hz', fontsize=16, color=TEXTO)
+    fig.align_ylabels()
     fig.tight_layout()
     guardar(fig, destinos, 'grafica-potencia-instantanea.png')
 
@@ -207,8 +219,13 @@ def neutro_cortado(destinos: list[pathlib.Path]) -> None:
         carga = v - v_nn
         print(f'  V{nombre}N = {abs(carga):.1f} V a {math.degrees(cmath.phase(carga)):.2f}°')
 
-    fig, ax = plt.subplots(figsize=(8.5, 8.5))
+    fig, ax = plt.subplots(figsize=(6.3, 6.3))
     plano(ax, 300)
+    # Ventana ajustada al triángulo de las fuentes, para que los rótulos tengan lugar.
+    ax.set_xlim(-160, 290)
+    ax.set_ylim(-225, 225)
+    ax.set_xticks([-100, 0, 100, 200])
+    ax.set_yticks([-200, -100, 0, 100, 200])
     puntas = dict(zip('abc', fuentes, strict=True))
     for inicio, fin in (('a', 'b'), ('b', 'c'), ('c', 'a')):
         ax.plot(
@@ -223,7 +240,7 @@ def neutro_cortado(destinos: list[pathlib.Path]) -> None:
         desplazamiento = v / abs(v) * 22
         ax.text((v + desplazamiento).real, (v + desplazamiento).imag, nombre, color=TEXTO, ha='center', va='center')
     # Desplazamiento de cada rótulo para que no tape las flechas.
-    rotulos = {'a': (0, 14), 'b': (28, -4), 'c': (8, 16)}
+    rotulos = {'a': (16, 22), 'b': (28, -4), 'c': (8, 26)}
     for nombre, v in puntas.items():
         flecha(ax, v_nn, v, NARANJA, ancho=2.6)
         medio = (v_nn + v) / 2
@@ -237,10 +254,11 @@ def neutro_cortado(destinos: list[pathlib.Path]) -> None:
     flecha(ax, 0j, v_nn, AGUA, ancho=2.6)
     ax.plot([0], [0], 'o', color=AZUL, ms=8)
     ax.plot([v_nn.real], [v_nn.imag], 'o', color=NARANJA, ms=8)
-    ax.text(-30, -28, 'n', color=AZUL)
-    ax.text(v_nn.real + 10, v_nn.imag + 14, 'N', color=NARANJA)
-    ax.text(v_nn.real / 2 - 105, v_nn.imag / 2 + 18, f'{abs(v_nn):.2f} V', color=AGUA, fontsize=15)
-    ax.set_title('Neutro cortado: tensiones de fuente (azul) y de carga (naranja)', fontsize=15, color=TEXTO)
+    ax.text(-36, -24, 'n', color=AZUL)
+    ax.text(v_nn.real + 10, v_nn.imag + 8, 'N', color=NARANJA)
+    # Debajo de la flecha verde, entre ella y la de la fase a.
+    ax.text(68, 6, f'{abs(v_nn):.2f} V', color=AGUA, fontsize=15)
+    ax.set_title('Neutro cortado: tensiones de fuente (azul)\ny de carga (naranja)', fontsize=15, color=TEXTO)
     fig.tight_layout()
     guardar(fig, destinos, 'grafica-neutro-cortado.png')
 
@@ -258,9 +276,9 @@ def componentes_simetricas(destinos: list[pathlib.Path]) -> None:
     giros = {'a': (1, 1), 'b': (A**2, A), 'c': (A, A**2)}
 
     # Rótulo de cada corriente, puesto a mano para que no tape las puntas.
-    rotulos = {'a': (18.5, -2.6), 'b': (-4.5, -11.0), 'c': (2.0, 17.3)}
+    rotulos = {'a': (18.5, -2.6), 'b': (-3.6, -11.0), 'c': (7.5, 15.3)}
 
-    fig, ax = plt.subplots(figsize=(8.5, 8.5))
+    fig, ax = plt.subplots(figsize=(6.3, 6.3))
     plano(ax, 23, unidad='A')
     ax.set_xlim(-8, 24)
     ax.set_ylim(-14, 18)
@@ -288,7 +306,7 @@ def componentes_simetricas(destinos: list[pathlib.Path]) -> None:
         ax.plot([], [], color=color, lw=3.2, label=rotulo)
     ax.legend(loc='lower right', fontsize=15)
     ax.set_title(
-        'Carga de cuatro hilos: cada corriente es $\\mathbf{I}_0 + \\mathbf{I}_1 + \\mathbf{I}_2$ (girados)',
+        'Carga de cuatro hilos: cada corriente\nes $\\mathbf{I}_0 + \\mathbf{I}_1 + \\mathbf{I}_2$ (girados)',
         fontsize=16,
         color=TEXTO,
     )

@@ -163,14 +163,14 @@ def bode_ejemplo_14_3(destinos: list[pathlib.Path]) -> None:
         f'fase en w = 2: {math.degrees(np.angle(h(2.0))):.2f}°'
     )
 
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12, 9.5), sharex=True)
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8.9, 7), sharex=True)
     ax1.semilogx(w, asintota, color=TEXTO_2, lw=2.0, ls='--', label='asintótico')
     ax1.semilogx(w, magnitud, color=AZUL, lw=3.0, label='exacto')
     ax1.plot([2, 10], [g_2, g_2], 'o', color=AZUL, ms=8)
     ax1.plot([w_pico], [g_pico], 'o', color=NARANJA, ms=9)
-    anotar(ax1, f'{g_pico:.2f} dB en ω = √20', (w_pico, g_pico), (12, 31))
-    anotar(ax1, f'{g_2:.2f} dB en ω = 2 y 10\n(3.18 dB bajo la asíntota)', (2, g_2), (0.12, 27.5))
-    ax1.set_ylim(-5, 35)
+    anotar(ax1, f'{g_pico:.2f} dB\nen ω = √20', (w_pico, g_pico), (0.13, 31))
+    anotar(ax1, f'{g_2:.2f} dB en ω = 2 y 10\n(3.18 dB bajo la asíntota)', (10, g_2), (14, 26.5))
+    ax1.set_ylim(-5, 41)
     ax1.set_ylabel('$H_{dB}$ (dB)')
     ax1.legend(loc='lower center', fontsize=17, ncol=2)
     ax2.semilogx(w, fase_a, color=TEXTO_2, lw=2.0, ls='--', label='asintótico')
@@ -208,7 +208,7 @@ def resonancia_serie(destinos: list[pathlib.Path]) -> None:
         f'I(w0) = {i_0:.3f} A, I(w1) = {corriente(w_1, R_7):.4f} A'
     )
 
-    fig, ax = plt.subplots(figsize=(12, 6.2))
+    fig, ax = plt.subplots(figsize=(9.8, 5.1))
     # Las otras dos curvas usan una fuente de 10 V/Ω · R, para que todas tengan 10 A en la resonancia.
     for r, color, rotulo in (
         (1.0, AGUA, 'R = 1 Ω, $V_m$ = 10 V (Q = 50)'),
@@ -222,17 +222,18 @@ def resonancia_serie(destinos: list[pathlib.Path]) -> None:
         ax.plot([x / 1e3], [i_0 / math.sqrt(2)], 'o', color=AZUL, ms=8)
     ax.plot([w0 / 1e3], [i_0], 'o', color=AZUL, ms=9)
     anotar(ax, '10 A en ω0 = 50 krad/s', (w0 / 1e3, i_0), (51.6, 10.3))
-    anotar(ax, f'7.071 A en ω1 = {w_1 / 1e3:.2f} krad/s', (w_1 / 1e3, i_0 / math.sqrt(2)), (44.2, 8.4))
+    anotar(ax, f'7.071 A en\nω1 = {w_1 / 1e3:.2f} krad/s', (w_1 / 1e3, i_0 / math.sqrt(2)), (44.2, 8.1))
     anotar(ax, f'ω2 = {w_2 / 1e3:.2f} krad/s', (w_2 / 1e3, i_0 / math.sqrt(2)), (52.9, 8.9))
     ax.annotate(
         '', xy=(w_1 / 1e3, 1.0), xytext=(w_2 / 1e3, 1.0), arrowprops={'arrowstyle': '<->', 'color': TEXTO, 'lw': 1.5}
     )
-    ax.text(w0 / 1e3, 1.3, 'B = 2 krad/s', ha='center', va='bottom', fontsize=16, color=TEXTO)
+    ax.text(w_2 / 1e3 + 0.2, 1.0, 'B = 2 krad/s', ha='left', va='center', fontsize=16, color=TEXTO)
     ax.set_xlim(44, 56)
-    ax.set_ylim(0, 11.5)
+    ax.set_ylim(0, 14)
+    ax.set_yticks([0, 2, 4, 6, 8, 10, 12])
     ax.set_xlabel('ω (krad/s)')
     ax.set_ylabel('I (A)')
-    ax.legend(loc='upper left', fontsize=15)
+    ax.legend(loc='upper left', fontsize=15, handlelength=1.5)
     fig.tight_layout()
     guardar(fig, destinos, 'grafica-resonancia-serie.png')
 
@@ -257,7 +258,7 @@ def pasabanda_activo(destinos: list[pathlib.Path]) -> None:
         f'|H(3000)| = {abs(h(F2_13)):.4f}; -3 dB reales {f_a:.2f} y {f_b:.2f} Hz'
     )
     f = np.logspace(1, 5, 2001)
-    fig, ax = plt.subplots(figsize=(12, 6.2))
+    fig, ax = plt.subplots(figsize=(10.5, 5.4))
     ax.semilogx(f, np.abs(h(f)), color=AZUL, lw=3.0)
     ax.axhline(k_real, color=TEXTO_2, lw=1.2, ls='--')
     ax.axhline(k_real / math.sqrt(2), color=TEXTO_2, lw=1.2, ls='--')
@@ -322,7 +323,7 @@ def filtro_sintonizado(destinos: list[pathlib.Path]) -> None:
         f'mínimo {z_t:.4f} ohm en h = {h_t:.4f}; '
         f'media potencia h = {h_a:.5f} y {h_b:.5f}; |Zf(1)| = {abs(z_filtro(1)):.3f}, |Zf(5)| = {abs(z_filtro(5)):.3f}'
     )
-    fig, ax = plt.subplots(figsize=(12, 6.2))
+    fig, ax = plt.subplots(figsize=(10.5, 5.4))
     ax.semilogy(h, z, color=AGUA, lw=3.0)
     ax.semilogy(h, X_C_FILTRO / h, color=TEXTO_2, lw=1.6, ls='--', label='$X_C/h$')
     ax.semilogy(h, X_L_FILTRO * h, color=TEXTO_2, lw=1.6, ls=':', label='$hX_L$')
@@ -356,7 +357,7 @@ def resonancia_banco_red(destinos: list[pathlib.Path]) -> None:
         f'banco-red: Zred(50 Hz) = {z_red.real:.4f} + j{z_red.imag:.4f}; estimación h = {h_est:.4f}; '
         f'sin carga pico h = {hv:.4f} ({zv:.1f} ohm); con carga pico h = {hc:.4f} ({zc:.2f} ohm)'
     )
-    fig, ax = plt.subplots(figsize=(12, 6.2))
+    fig, ax = plt.subplots(figsize=(10.5, 5.4))
     ax.plot(h, vacia, color=NARANJA, lw=2.6, label='banco, red sin carga')
     ax.plot(h, cargada, color=AZUL, lw=3.0, label='banco, red con la carga')
     ax.axvline(h_est, color=TEXTO_2, lw=1.2, ls='--')
@@ -397,7 +398,7 @@ def barrido_banco_filtro(destinos: list[pathlib.Path]) -> None:
         f'mínimo h = {hm:.4f} ({zm:.4f} ohm); h = 5: {z_22(5):.2f} sin, {z_22(5, banco=True):.2f} banco, '
         f'{z_22(5, filtro=True):.3f} filtro'
     )
-    fig, ax = plt.subplots(figsize=(12, 6.4))
+    fig, ax = plt.subplots(figsize=(10.5, 5.6))
     ax.plot(h, sin, color=AZUL, lw=2.2, label='sin compensación')
     ax.plot(h, con_banco, color=NARANJA, lw=2.6, label='banco de 1 mS')
     ax.plot(h, con_filtro, color=AGUA, lw=3.0, label='filtro sintonizado en 4.7')
@@ -446,7 +447,7 @@ def bode_antialiasing(destinos: list[pathlib.Path]) -> None:
         f'antialiasing: -3 dB en {f_3:.3f} Hz; fase a 50 Hz {p_50:.3f}°; {g_nyq:.3f} dB en {FS_PMU / 2:.0f} Hz; '
         f'{g_alias:.3f} dB en {f_alias:.0f} Hz'
     )
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12, 9.5), sharex=True)
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8.9, 7), sharex=True)
     ax1.semilogx(f, asintota, color=TEXTO_2, lw=2.0, ls='--', label='asintótico')
     ax1.semilogx(f, magnitud, color=AZUL, lw=3.0, label='exacto')
     ax1.plot([FC_PMU, FS_PMU / 2, f_alias], [-3.0103, g_nyq, g_alias], 'o', color=AZUL, ms=8)
