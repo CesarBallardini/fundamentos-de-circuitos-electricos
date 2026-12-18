@@ -6,6 +6,7 @@ uv run --frozen --group graficas python -X utf8 -I -m coursetools.figures.cap17 
 
 import math
 import pathlib
+import shutil
 import sys
 from typing import TYPE_CHECKING, Any
 
@@ -60,9 +61,13 @@ I_CAP11 = {1: (100.0, -20.0), 3: (30.0, 40.0), 5: (20.0, -70.0), 7: (10.0, 15.0)
 
 
 def guardar(fig: Figure, destinos: list[pathlib.Path], nombre: str) -> None:
-    """Guarda la figura en cada carpeta de salida y la cierra."""
-    for carpeta in destinos:
-        fig.savefig(carpeta / nombre, dpi=150)
+    """Guarda la figura en la primera carpeta de salida, la copia en las demás y la cierra."""
+    # Se dibuja una sola vez: con layout='constrained' cada dibujo reajusta la disposición en fracciones de píxel
+    # y dos guardados seguidos podrían no salir idénticos.
+    primero = destinos[0] / nombre
+    fig.savefig(primero, dpi=150)
+    for carpeta in destinos[1:]:
+        shutil.copyfile(primero, carpeta / nombre)
     plt.close(fig)
 
 
@@ -113,7 +118,7 @@ def gibbs(destinos: list[pathlib.Path]) -> None:
 
     t = np.linspace(-0.5, 2.5, 6001)
     cuadrada = np.where((t % 2) < 1, 1.0, 0.0)
-    fig, ax = plt.subplots(figsize=(12, 6.5))
+    fig, ax = plt.subplots(figsize=(10.2, 5.5), layout='constrained')
     ax.plot(t, cuadrada, color=TEXTO_2, lw=2.0, ls='--', label='f(t)')
     for n_max, color, ancho in ((1, AGUA, 2.2), (5, NARANJA, 2.2), (11, AZUL, 2.6)):
         ax.plot(t, suma(t, n_max), color=color, lw=ancho, label=f'hasta n = {n_max}')
@@ -121,11 +126,11 @@ def gibbs(destinos: list[pathlib.Path]) -> None:
     ax.plot([t_11], [v_11], 'o', color=AZUL, ms=8)
     anotar(ax, f'{v_11:.4f} en t = {t_11:.4f} s', (t_11, v_11), (0.18, 1.25))
     ax.set_xlim(-0.5, 2.5)
-    ax.set_ylim(-0.25, 1.35)
+    ax.set_ylim(-0.2, 1.35)
     ax.set_xlabel('t (s)')
     ax.set_ylabel('f(t) y sumas parciales')
-    ax.legend(loc='lower center', fontsize=16, ncol=4, bbox_to_anchor=(0.5, -0.02))
-    fig.tight_layout()
+    # La leyenda va sobre los ejes: abajo, dentro, tocaba las curvas cerca de -0.15.
+    ax.legend(loc='lower center', fontsize=16, ncol=4, bbox_to_anchor=(0.5, 1.0))
     guardar(fig, destinos, 'grafica-gibbs.png')
 
 
@@ -157,15 +162,17 @@ def rectificador(destinos: list[pathlib.Path]) -> None:
     t = np.linspace(-T_RED / 2, T_RED / 2, 8001)
     th = W_RED * t
     ideal = np.where(np.abs(th) < math.pi / 3, I_D, np.where(np.abs(th) > 2 * math.pi / 3, -I_D, 0.0))
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6.5), gridspec_kw={'width_ratios': [1.15, 1]})
+    fig, (ax1, ax2) = plt.subplots(
+        1, 2, figsize=(10.2, 4.4), gridspec_kw={'width_ratios': [1.6, 1]}, layout='constrained'
+    )
     ax1.plot(1e3 * t, ideal, color=TEXTO_2, lw=2.0, ls='--', label='ideal')
     ax1.plot(1e3 * t, parcial(t), color=AZUL, lw=2.6, label='hasta n = 13')
     ax1.plot([1e3 * t_p], [v_p], 'o', color=AZUL, ms=8)
-    anotar(ax1, f'{v_p:.2f} A en {1e3 * t_p:.3f} ms', (1e3 * t_p, v_p), (2.5, 128))
+    anotar(ax1, f'{v_p:.2f} A en {1e3 * t_p:.3f} ms', (1e3 * t_p, v_p), (-9.5, 120))
     ax1.set_xlim(-10, 10)
     ax1.set_ylim(-140, 145)
     ax1.set_xticks([-10, -6.667, -3.333, 0, 3.333, 6.667, 10])
-    ax1.set_xticklabels(['−10', '−6.67', '−3.33', '0', '3.33', '6.67', '10'], fontsize=15)
+    ax1.set_xticklabels(['−10', '−6.67', '−3.33', '0', '3.33', '6.67', '10'], fontsize=14)
     ax1.set_xlabel('t (ms)')
     ax1.set_ylabel('$i_a$ (A)')
     ax1.legend(loc='lower center', fontsize=16)
@@ -173,16 +180,17 @@ def rectificador(destinos: list[pathlib.Path]) -> None:
     visibles = [n for n in ordenes if n <= 25]
     relativo = [100 * abs(coef_rectificador(n) / coef_rectificador(1)) for n in visibles]
     ax2.bar(visibles, relativo, width=0.9, color=AZUL)
-    for n, r in zip(visibles[1:3], relativo[1:3], strict=True):
-        ax2.text(n, r + 2, f'{r:.1f}', ha='center', fontsize=14, color=TEXTO)
+    # 20.0 sobre su barra y 14.3 a la derecha de la suya, para que no se toquen.
+    ax2.text(visibles[1], relativo[1] + 2, f'{relativo[1]:.1f}', ha='center', fontsize=14, color=TEXTO)
+    ax2.text(visibles[2] + 0.7, relativo[2], f'{relativo[2]:.1f}', ha='left', va='center', fontsize=14, color=TEXTO)
     ax2.set_xlim(0, 26)
     ax2.set_ylim(0, 110)
+    # Los órdenes van de a pares (6k ± 1), a 2 de distancia: el segundo de cada par va en una segunda fila.
     ax2.set_xticks(visibles)
-    ax2.tick_params(axis='x', labelsize=14)
+    ax2.set_xticklabels([str(n) if n % 6 != 1 or n == 1 else f'\n{n}' for n in visibles], fontsize=14)
     ax2.set_xlabel('orden armónico n')
     ax2.set_ylabel('$I_n/I_1$ (%)')
-    ax2.set_title(f'THD = {100 * thd:.2f} % (todas las armónicas)', fontsize=17)
-    fig.tight_layout()
+    ax2.set_title(f'THD = {100 * thd:.2f} %\n(todas las armónicas)', fontsize=17)
     guardar(fig, destinos, 'grafica-rectificador.png')
 
 
@@ -203,7 +211,7 @@ def neutro(destinos: list[pathlib.Path]) -> None:
         f'neutro: Irms fase = {rms_fase:.2f} A, Irms neutro = {3 * I_CAP11[3][0]:.2f} A, '
         f'pico del neutro {pico_n:.3f} A en t = {1e3 * t_n:.4f} ms (comprobación {np.max(i_n):.3f} A)'
     )
-    fig, ax = plt.subplots(figsize=(12, 6.5))
+    fig, ax = plt.subplots(figsize=(10.2, 5.5))
     for curva, nombre, color in ((ia, '$i_a$', AZUL), (ib, '$i_b$', NARANJA), (ic, '$i_c$', AGUA)):
         ax.plot(1e3 * t, curva, color=color, lw=1.8, label=nombre)
     ax.plot(1e3 * t, i_n, color=TEXTO, lw=3.0, label='$i_n = i_a + i_b + i_c$')
@@ -243,7 +251,9 @@ def conexion(destinos: list[pathlib.Path]) -> None:
         + ' % (cd/A1, A1..A7 relativos a A1)'
     )
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6.5), gridspec_kw={'width_ratios': [1.1, 1]})
+    fig, (ax1, ax2) = plt.subplots(
+        1, 2, figsize=(10.2, 4.4), gridspec_kw={'width_ratios': [1.1, 1]}, layout='constrained'
+    )
     t = np.linspace(0, 2 * T_RED, 4001)
     ax1.plot(1e3 * t, casquete(W_RED * t, alfa), color=NARANJA, lw=2.6, label='conexión (un signo)')
     ax1.plot(
@@ -255,10 +265,11 @@ def conexion(destinos: list[pathlib.Path]) -> None:
         label='magnetización (simétrica)',
     )
     ax1.set_xlim(0, 40)
-    ax1.set_ylim(-1.25, 1.45)
+    ax1.set_ylim(-1.2, 1.2)
     ax1.set_xlabel('t (ms)')
     ax1.set_ylabel('$i/I_p$')
-    ax1.legend(loc='upper center', fontsize=15, ncol=1)
+    # Las leyendas van sobre los ejes: dentro tapaban las curvas y las barras.
+    ax1.legend(loc='lower center', bbox_to_anchor=(0.5, 1.0), fontsize=15)
 
     ordenes = np.arange(0, 8)
     ax2.bar(ordenes - 0.2, espectros['unipolar'], width=0.4, color=NARANJA, label='conexión')
@@ -270,9 +281,8 @@ def conexion(destinos: list[pathlib.Path]) -> None:
     ax2.set_xticklabels(['cd', '1', '2', '3', '4', '5', '6', '7'])
     ax2.set_ylim(0, 112)
     ax2.set_xlabel('orden armónico n')
-    ax2.set_ylabel('respecto de la fundamental (%)')
-    ax2.legend(loc='upper right', fontsize=15)
-    fig.tight_layout()
+    ax2.set_ylabel('respecto de la\nfundamental (%)')
+    ax2.legend(loc='lower center', bbox_to_anchor=(0.5, 1.0), fontsize=15)
     guardar(fig, destinos, 'grafica-conexion.png')
 
 
@@ -283,7 +293,7 @@ def senc(destinos: list[pathlib.Path]) -> None:
     x = np.linspace(-15.5, 15.5, 3001)
     print('senc: |cn| para n = 0 a 10: ' + ', '.join(f'{v:.3f}' for v in cn[15:26]))
 
-    fig, ax = plt.subplots(figsize=(12, 6.5))
+    fig, ax = plt.subplots(figsize=(8.3, 4.5), layout='constrained')
     ax.plot(
         x,
         2 * np.abs(np.sinc(x / 5)),
@@ -297,17 +307,17 @@ def senc(destinos: list[pathlib.Path]) -> None:
     ax.text(0, cn[15] + 0.08, f'{cn[15]:.2f}', ha='center', fontsize=14, color=TEXTO)
     for k in (1, 2, 3, 4, 7, 9):
         ax.text(k + 0.2, cn[k + 15] + 0.04, f'{cn[k + 15]:.2f}', ha='left', fontsize=14, color=TEXTO)
-    # La etiqueta de n = 6 va a la izquierda de su línea, para no tapar la de n = 7.
-    ax.text(5.8, cn[21] + 0.04, f'{cn[21]:.2f}', ha='right', fontsize=14, color=TEXTO)
+    # La etiqueta de n = 6 va arriba, con una línea: junto a su punto tocaría las de n = 4 y n = 7.
+    anotar(ax, f'{cn[21]:.2f}', (6, cn[21]), (6.4, 0.8), fontsize=14, ha='center')
     for k in (-10, -5, 5, 10, 15):
         ax.text(k, -0.2, 'cero', ha='center', fontsize=13, color=NARANJA)
     ax.set_xlim(-15.8, 15.8)
-    ax.set_ylim(-0.3, 2.4)
+    ax.set_ylim(-0.3, 2.3)
     ax.set_xticks(range(-15, 16, 5))
     ax.set_xlabel('orden n (frecuencia $n\\omega_0$, $\\omega_0 = 0.2\\pi$ rad/s)')
     ax.set_ylabel('$|c_n|$')
-    ax.legend(loc='upper right', fontsize=16)
-    fig.tight_layout()
+    # La leyenda va sobre los ejes: dentro tapaba las etiquetas de n = 0 y n = 1.
+    ax.legend(loc='lower center', bbox_to_anchor=(0.5, 1.0), fontsize=16, ncol=2)
     guardar(fig, destinos, 'grafica-senc.png')
 
 
@@ -338,7 +348,7 @@ def aliasing(destinos: list[pathlib.Path]) -> None:
     )
 
     visibles = [k for k in ordenes if k != 1]
-    fig, ax = plt.subplots(figsize=(12, 6.5))
+    fig, ax = plt.subplots(figsize=(8.3, 4.5), layout='constrained')
     ax.bar(np.array(visibles) - 0.2, exacto[visibles], width=0.4, color=TEXTO_2, label='exacto')
     ax.bar(np.array(visibles) + 0.2, dft[visibles], width=0.4, color=NARANJA, label='DFT con 27 muestras')
     for k in (5, 7, 13):
@@ -349,13 +359,13 @@ def aliasing(destinos: list[pathlib.Path]) -> None:
     ax.set_ylim(0, 26)
     ax.set_xlabel('orden armónico n')
     ax.set_ylabel('$A_n$ (A de pico)')
-    ax.set_title(
+    # Título y leyenda en la figura, sobre los ejes: el título es más ancho que los ejes y la leyenda taparía barras.
+    fig.suptitle(
         f'fundamental: {exacto[1]:.1f} A exacta, {dft[1]:.1f} A con 27 muestras\n'
         'primera muestra medio intervalo después del centro del bloque positivo',
-        fontsize=16,
+        fontsize=15,
     )
-    ax.legend(loc='upper left', fontsize=16)
-    fig.tight_layout()
+    ax.legend(loc='lower center', bbox_to_anchor=(0.5, 1.0), fontsize=16, ncol=2)
     guardar(fig, destinos, 'grafica-aliasing.png')
 
 

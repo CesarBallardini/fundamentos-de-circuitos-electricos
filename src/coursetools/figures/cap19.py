@@ -108,7 +108,7 @@ def tension_receptor(p_w: float, fp: float, capacitiva: bool = False, v_s: float
 
 def linea_pi(destinos: list[pathlib.Path]) -> None:
     """Tensión del receptor en función de la carga y efecto Ferranti en función del largo."""
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.6))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.62))
     potencias = np.linspace(0, 80e6, 161)
     for fp, cap, color, rotulo in (
         (0.95, True, AGUA, 'fp 0.95 capacitivo'),
@@ -127,15 +127,15 @@ def linea_pi(destinos: list[pathlib.Path]) -> None:
     ax1.annotate(
         f'vacío: {v_vacio:.2f} kV\n(efecto Ferranti)',
         xy=(0, v_vacio),
-        xytext=(8, 135.6),
+        xytext=(6, 136.4),
         fontsize=15,
         color=TEXTO,
         arrowprops={'arrowstyle': '-|>', 'color': TEXTO, 'lw': 1.4},
     )
     ax1.set_xlabel('potencia de la carga (MW)')
-    ax1.set_ylabel('tensión del receptor (kV entre fases)')
+    ax1.set_ylabel('tensión del receptor\n(kV entre fases)')
     ax1.set_xlim(0, 80)
-    ax1.set_ylim(104, 141)
+    ax1.set_ylim(104, 142)
     ax1.legend(loc='lower left', fontsize=15)
     ax1.set_title('línea de 120 km, emisor fijo', fontsize=17)
 
@@ -150,9 +150,11 @@ def linea_pi(destinos: list[pathlib.Path]) -> None:
         rd = (1 / abs(cmath.cosh(gamma * km)) - 1) * 100
         print(f'Ferranti {km} km: π nominal {r:.3f} %, distribuida {rd:.3f} %')
         ax2.plot([km], [r], 'o', color=TEXTO, ms=7)
-        ax2.annotate(f'{km} km: {r:.2f} %', xy=(km, r), xytext=(km - 105, r + 1.6), fontsize=15, color=TEXTO)
+        # El rótulo de 300 km va a la izquierda del punto, debajo de la leyenda.
+        xytext = (km - 105, r + 1.6) if km == 120 else (km - 175, r + 0.7)
+        ax2.annotate(f'{km} km: {r:.2f} %', xy=(km, r), xytext=xytext, fontsize=15, color=TEXTO)
     ax2.set_xlabel('largo de la línea (km)')
-    ax2.set_ylabel('subida de tensión en vacío (%)')
+    ax2.set_ylabel('subida de tensión\nen vacío (%)')
     ax2.set_xlim(0, 400)
     ax2.set_ylim(0, 10.5)
     ax2.legend(loc='upper left', fontsize=15)
@@ -163,10 +165,10 @@ def linea_pi(destinos: list[pathlib.Path]) -> None:
         'datos supuestos: 0.12 + j0.40 Ω/km, 2.8 µS/km, 50 Hz',
         ha='right',
         va='bottom',
-        fontsize=13,
+        fontsize=15,
         color=TEXTO_2,
     )
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
     guardar(fig, destinos, 'grafica-linea-pi.png')
 
 
@@ -204,7 +206,7 @@ def diagrama(
     ax.set_ylim(0.3, 6.0)
     ax.set_aspect('equal')
     ax.axis('off')
-    barras = {0: (2.0, 4.6), 1: (5.0, 1.6), 2: (8.0, 4.6)}
+    barras = {0: (1.2, 4.6), 1: (5.0, 1.6), 2: (8.8, 4.6)}
     for (k, m), _ in LINEAS.items():
         (x1, y1), (x2, y2) = barras[k], barras[m]
         abierta = (k, m) == sin
@@ -224,27 +226,31 @@ def diagrama(
             texto = f'{abs(corrientes[(k, m)]):.0f} A'
             color = AZUL
         if (k, m) == (0, 2):
-            ax.text(xm, ym + 0.22, texto, ha='center', va='bottom', fontsize=20, color=color)
+            # Debajo de la línea: arriba quedan los rótulos de las barras 1 y 3.
+            ax.text(xm, ym - 0.22, texto, ha='center', va='top', fontsize=20, color=color)
         elif (k, m) == (0, 1):
-            ax.text(xm - 0.25, ym, texto, ha='right', va='center', fontsize=20, color=color)
+            ax.text(xm - 0.6, ym, texto, ha='right', va='center', fontsize=20, color=color)
         else:
-            ax.text(xm + 0.25, ym, texto, ha='left', va='center', fontsize=20, color=color)
+            ax.text(xm + 0.6, ym, texto, ha='left', va='center', fontsize=20, color=color)
     for k, (x, y) in barras.items():
         ax.plot([x - 0.55, x + 0.55], [y, y], color=TEXTO, lw=7, solid_capstyle='butt', zorder=3)
         mod = abs(v[k])
         ang = math.degrees(cmath.phase(v[k]))
         # Signo menos tipográfico (U+2212) en los ángulos, como en el texto de los apuntes.
         rot = f'{k + 1}: {mod / 1e3:.2f}∠{ang:.2f}° kV\n({mod / V_PICO_NOM * 100:.1f} %)'.replace('-', '−')
+        # Los rótulos de las barras 1 y 3 se alinean con el extremo exterior de la barra, para que no se toquen.
         if k == 1:
-            ax.text(x, y - 0.3, rot, ha='center', va='top', fontsize=19, color=TEXTO)
+            ax.text(x, y - 0.3, rot, ha='center', va='top', fontsize=16, color=TEXTO)
+        elif k == 0:
+            ax.text(x - 0.55, y + 0.3, rot, ha='left', va='bottom', fontsize=16, color=TEXTO, multialignment='center')
         else:
-            ax.text(x, y + 0.3, rot, ha='center', va='bottom', fontsize=19, color=TEXTO)
+            ax.text(x + 0.55, y + 0.3, rot, ha='right', va='bottom', fontsize=16, color=TEXTO, multialignment='center')
     ax.set_title(titulo, fontsize=21)
 
 
 def apertura_linea(destinos: list[pathlib.Path]) -> None:
     """La red de tres barras antes y después de abrir la línea 2-3."""
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 5.8))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.7))
     v0, c0 = estado()
     v1, c1 = estado((1, 2))
     for k in range(3):

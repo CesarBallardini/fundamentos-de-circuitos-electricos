@@ -115,7 +115,7 @@ def superposicion(destinos: list[pathlib.Path]) -> None:
     t_min, v_min = extremo(v_o, t[k_min] - paso, t[k_min] + paso, -1.0)
     print(f'superposicion: maximo {v_max:.3f} V en t = {t_max:.4f} s; minimo {v_min:.3f} V en t = {t_min:.4f} s')
 
-    fig, ax = plt.subplots(figsize=(12, 5.8))
+    fig, ax = plt.subplots(figsize=(11.1, 5.4))
     ax.plot(t, np.full_like(t, -1.0), color=TEXTO_2, lw=1.6, ls='--', label='$v_1$ (cd)')
     ax.plot(t, abs(v_2) * np.cos(2 * t + cmath.phase(v_2)), color=AZUL, lw=1.8, label='$v_2$ (2 rad/s)')
     ax.plot(t, abs(v_3) * np.cos(5 * t + cmath.phase(v_3)), color=AGUA, lw=1.8, label='$v_3$ (5 rad/s)')
@@ -183,7 +183,7 @@ def barrido_armonico(destinos: list[pathlib.Path]) -> None:
         f'h = 1: {con[0]:.2f} y {sin[0]:.2f} ohm; h = 15: {con[-1]:.1f} y {sin[-1]:.1f} ohm'
     )
 
-    fig, ax = plt.subplots(figsize=(12, 5.8))
+    fig, ax = plt.subplots(figsize=(11.1, 5.4))
     ax.plot(h, con, color=NARANJA, lw=3.0, label='con el banco de 1 mS')
     ax.plot(h, sin, color=AZUL, lw=2.6, label='sin el banco')
     ax.axvline(5, color=TEXTO_2, lw=1.2, ls='--')
@@ -233,7 +233,7 @@ def fuente(ax: Axes, x: float, y: float, radio: float = 0.32) -> None:
 
 def red_tres_barras(destinos: list[pathlib.Path]) -> None:
     """Diagrama unifilar de la red de tres barras de los ejemplos originales, con sus datos."""
-    fig, ax = plt.subplots(figsize=(12, 4.9))
+    fig, ax = plt.subplots(figsize=(9.8, 4))
     ax.set_xlim(0, 12)
     ax.set_ylim(0.3, 5.2)
     ax.set_aspect('equal')
@@ -244,8 +244,8 @@ def red_tres_barras(destinos: list[pathlib.Path]) -> None:
         (x1, y1), (x2, y2) = barras[i + 1], barras[j + 1]
         ax.plot([x1, x2], [y1, y2], color=AZUL, lw=3.0, zorder=1)
     ax.text(6.0, 4.62, '1-3: 120 km, 14.4 + j48 Ω', ha='center', va='bottom', fontsize=17, color=AZUL)
-    ax.text(4.45, 3.0, '1-2: 80 km\n9.6 + j32 Ω', ha='right', va='center', fontsize=17, color=AZUL)
-    ax.text(7.55, 3.0, '2-3: 50 km\n6 + j20 Ω', ha='left', va='center', fontsize=17, color=AZUL)
+    ax.text(5.0, 2.45, '1-2: 80 km\n9.6 + j32 Ω', ha='right', va='center', fontsize=17, color=AZUL)
+    ax.text(7.0, 2.45, '2-3: 50 km\n6 + j20 Ω', ha='left', va='center', fontsize=17, color=AZUL)
     # Barras: trazos gruesos horizontales.
     for k, (x, y) in barras.items():
         ax.plot([x - 0.55, x + 0.55], [y, y], color=TEXTO, lw=7, solid_capstyle='butt', zorder=3)
@@ -266,7 +266,7 @@ def red_tres_barras(destinos: list[pathlib.Path]) -> None:
         (3, 1, 'red externa\n$\\mathbf{E}_R = 108\\angle 0°$ kV\ndetrás de j8 Ω'),
     ):
         x, y = barras[k]
-        xf = x + lado * 1.55
+        xf = x + lado * 2.0
         ax.plot([x + lado * 0.3, x + lado * 0.3, xf - lado * 0.32], [y, y - 0.9, y - 0.9], color=TEXTO, lw=2.0)
         fuente(ax, xf, y - 0.9)
         ax.text(xf, y - 1.38, rotulo, ha='center', va='top', fontsize=16, color=TEXTO)

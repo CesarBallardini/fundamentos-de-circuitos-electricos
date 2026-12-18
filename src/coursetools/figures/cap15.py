@@ -98,15 +98,15 @@ def valor_final(destinos: list[pathlib.Path]) -> None:
 
     t_seconds = np.linspace(0, 20e-3, 4000)
     t_ms = t_seconds * 1000
-    fig, ax = plt.subplots(figsize=(10, 5.2))
+    fig, ax = plt.subplots(figsize=(9.2, 4.8))
     ax.plot(t_ms, sin_rd(t_seconds), color=NARANJA, lw=2.2, label='sin $R_d$: polos en $\\pm j\\omega_0$')
     ax.plot(t_ms, con_rd(t_seconds), color=AZUL, lw=3, label='con $R_d = 0.5\\ \\Omega$')
     ax.axhline(100, color=TEXTO, lw=1.4, ls='--', label='$\\lim_{s \\to 0} sI_L(s) = 100$ A')
     ax.set_xlabel('$t$ (ms)')
     ax.set_ylabel('$i_L$ (A)')
     ax.set_xlim(0, 20)
-    ax.set_ylim(-5, 275)
-    ax.legend(loc='upper left', fontsize=15, ncol=3)
+    ax.set_ylim(-5, 290)
+    ax.legend(loc='upper left', fontsize=15, ncol=2)
     fig.tight_layout()
     guardar(fig, destinos, 'grafica-valor-final.png')
 
@@ -142,7 +142,7 @@ def banco_dos_pares(destinos: list[pathlib.Path]) -> None:
 
     t_seconds = np.linspace(0, 10e-3, 5000)
     t_ms = t_seconds * 1000
-    fig, (ax_t, ax_c) = plt.subplots(2, 1, figsize=(10, 6.6), sharex=True)
+    fig, (ax_t, ax_c) = plt.subplots(2, 1, figsize=(9.2, 6.1), sharex=True)
     ax_t.plot(t_ms, total(t_seconds) / 1000, color=NARANJA, lw=2.5)
     ax_t.plot([t_pico * 1000], [i_pico / 1000], 'o', color=NARANJA, ms=8)
     ax_t.annotate(
@@ -189,7 +189,7 @@ def ttr_convolucion(destinos: list[pathlib.Path]) -> None:
     v_pico = float(ttr(t_pico))
     print(f'TTR: pico {v_pico:.1f} V = {v_pico / V_M:.4f} Vm en {t_pico * 1e6:.3f} µs')
 
-    fig, (ax_z, ax_v) = plt.subplots(1, 2, figsize=(13, 5.2))
+    fig, (ax_z, ax_v) = plt.subplots(1, 2, figsize=(11.9, 4.8))
     lam = np.linspace(0, t_pico, 1500)
     z_ohm_us = z_de_t(lam) * 1e-6  # Ω/µs
     rampa = pendiente * (t_pico - lam)  # A, invertida y desplazada
@@ -260,7 +260,7 @@ def cortocircuito_angulo(destinos: list[pathlib.Path]) -> None:
 
     t_seconds = np.linspace(0, 100e-3, 6000)
     t_ms = t_seconds * 1000
-    fig, ax = plt.subplots(figsize=(10, 5.6))
+    fig, ax = plt.subplots(figsize=(9.2, 5.2))
     ax.plot(t_ms, corriente(t_seconds, theta) / 1000, color=AGUA, lw=2.2, label='$\\alpha = \\theta$: $k = 0$')
     ax.plot(t_ms, corriente(t_seconds, 0.0) / 1000, color=AZUL, lw=2.6, label='$\\alpha = 0$')
     ax.plot(

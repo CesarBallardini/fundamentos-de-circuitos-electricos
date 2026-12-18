@@ -125,7 +125,7 @@ def potencia_instantanea(destinos: list[pathlib.Path]) -> None:
     i = I_M * np.cos(OMEGA_1 * t_s + THETA_I)
     p = v * i
 
-    fig, (ax_vi, ax_p) = plt.subplots(2, 1, figsize=(11, 8.4), sharex=True, gridspec_kw={'height_ratios': [1, 1.3]})
+    fig, (ax_vi, ax_p) = plt.subplots(2, 1, figsize=(9.9, 7.6), sharex=True, gridspec_kw={'height_ratios': [1, 1.3]})
     ax_vi.plot(t_ms, v, color=AZUL, lw=2.6)
     ax_vi.set_ylim(-140, 140)
     ax_vi.set_yticks([-120, 0, 120])
@@ -260,7 +260,7 @@ def correccion_fp(destinos: list[pathlib.Path]) -> None:
         f'{perdidas_kw(FP_FINAL):.1f} kW y {perdidas_kw(1.0):.1f} kW con fp 1'
     )
 
-    fig, (ax_t, ax_c) = plt.subplots(1, 2, figsize=(14, 6.2), gridspec_kw={'width_ratios': [1, 1.25]})
+    fig, (ax_t, ax_c) = plt.subplots(1, 2, figsize=(13, 5.8), gridspec_kw={'width_ratios': [1, 1.25]})
     ax_t.grid(False)
     ax_t.set_aspect('equal')
     flecha(ax_t, (0, 0), (p_mw, 0), TEXTO)
@@ -352,7 +352,7 @@ def flujo_dos_barras(destinos: list[pathlib.Path]) -> None:
         f'Q_A = 0 con R = {r_q_nula:.2f} Ω (X/R = {X_LINEA / r_q_nula:.2f})'
     )
 
-    fig, (ax_d, ax_r) = plt.subplots(1, 2, figsize=(14, 6.2))
+    fig, (ax_d, ax_r) = plt.subplots(1, 2, figsize=(13, 5.8))
     delta = np.linspace(0, 90, 400)
     ax_d.plot(delta, potencia_envio(0.0, delta).real, color=AZUL, lw=2.8, label='sin $R$: $V_AV_B$ sen $\\delta/X$')
     ax_d.plot(delta, potencia_envio(R_LINEA, delta).real, color=NARANJA, lw=2.8, ls='--', label='con $R$ (exacta)')

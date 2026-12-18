@@ -136,7 +136,7 @@ def superposicion(destinos: list[pathlib.Path]) -> None:
     t_p, v_p = maximo(total, 0.1, 2.0)
     print(f'superposición: pico de v1 {v_p:.4f} V en {t_p:.4f} s (ln(12/7) = {math.log(12 / 7):.4f} s)')
     t_seconds = np.linspace(0, 6, 2000)
-    fig, ax = plt.subplots(figsize=(11, 6))
+    fig, ax = plt.subplots(figsize=(9.5, 5.2))
     for num, rotulo, color in partes:
         ax.plot(t_seconds, suma_residuos(num, den)(t_seconds), color=color, lw=2, ls='--', label=rotulo)
     ax.plot(t_seconds, total(t_seconds), color=TEXTO, lw=3, label='$v_1$, la suma')
@@ -164,7 +164,7 @@ def carga_atrapada(destinos: list[pathlib.Path]) -> None:
     casos = [(0.0, 'banco descargado', AZUL), (-V_M, 'carga atrapada $-V_m$', NARANJA), (V_M, 'carga $+V_m$', AGUA)]
     den = np.polymul([1, 0, OMEGA_RED**2], [L_RED * C_BANCO, R_RED * C_BANCO, 1])
     t_seconds = np.linspace(0, 5e-3, 4000)
-    fig, (ax_i, ax_v) = plt.subplots(2, 1, figsize=(10, 7.4), sharex=True)
+    fig, (ax_i, ax_v) = plt.subplots(2, 1, figsize=(7.9, 5.8), sharex=True)
     for v_0, rotulo, color in casos:
         # I(s) = [Vm s/(s² + ω²) − v0/s] / (R + sL + 1/(sC)); V_C(s) = I/(sC) + v0/s
         num_i = np.polymul([V_M - v_0, 0, -v_0 * OMEGA_RED**2], [C_BANCO])
@@ -182,24 +182,26 @@ def carga_atrapada(destinos: list[pathlib.Path]) -> None:
                 f'pico de v_C {v_p:.1f} V = {v_p / V_M:.4f} Vm en {t_v * 1000:.4f} ms'
             )
             ax_v.plot([t_v * 1000], [v_p / 1000], 'o', color=color, ms=8)
+            # Rótulo naranja a la izquierda del pico; el azul, a la derecha y por encima de la curva naranja.
+            dx, dy = (-1.15, 2.5) if v_0 < 0 else (0.55, 5.5)
             ax_v.annotate(
                 f'{v_p / 1000:.2f} kV',
                 xy=(t_v * 1000, v_p / 1000),
-                xytext=(t_v * 1000 + 0.35, v_p / 1000 + 1.5),
+                xytext=(t_v * 1000 + dx, v_p / 1000 + dy),
                 fontsize=16,
                 color=TEXTO,
                 arrowprops={'arrowstyle': '-', 'color': TEXTO_2, 'lw': 1},
             )
     ax_i.axhline(0, color=TEXTO_2, lw=1)
     ax_i.set_ylabel('$i$ (kA)')
-    ax_i.set_ylim(-5.5, 8)
-    ax_i.legend(loc='upper center', fontsize=15, ncol=3)
+    ax_i.set_ylim(-5.5, 6)
+    fig.legend(loc='upper center', fontsize=15, ncol=3, handlelength=1.2, columnspacing=0.8, bbox_to_anchor=(0.5, 1.0))
     ax_v.axhline(0, color=TEXTO_2, lw=1)
     ax_v.set_ylabel('$v_C$ (kV)')
-    ax_v.set_ylim(-20, 37)
+    ax_v.set_ylim(-20, 40)
     ax_v.set_xlabel('$t$ (ms)')
     ax_v.set_xlim(0, 5)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0, 1, 0.94))
     guardar(fig, destinos, 'grafica-carga-atrapada.png')
 
 
@@ -230,13 +232,13 @@ def alimentador_estado(destinos: list[pathlib.Path]) -> None:
     diferencia = np.max(np.abs(y[antes, 0] - tension(t_seconds[antes])))
     print(f'alimentador: lsim (paso de 2 µs) frente a la forma cerrada antes de 40 ms: {diferencia * 1000:.2f} mV')
 
-    fig, (ax_v, ax_i) = plt.subplots(2, 1, figsize=(11, 7.4), sharex=True)
+    fig, (ax_v, ax_i) = plt.subplots(2, 1, figsize=(8.7, 5.9), sharex=True)
     ax_v.plot(t_seconds * 1000, y[:, 0] / 1000, color=AZUL, lw=2)
     ax_v.plot([t_v * 1000], [v_p / 1000], 'o', color=AZUL, ms=8)
     ax_v.annotate(
         f'{v_p / 1000:.2f} kV en {t_v * 1000:.2f} ms',
         xy=(t_v * 1000, v_p / 1000),
-        xytext=(8, 14.5),
+        xytext=(3.5, 14.5),
         fontsize=16,
         color=TEXTO,
         arrowprops={'arrowstyle': '-', 'color': TEXTO_2, 'lw': 1},
@@ -248,17 +250,18 @@ def alimentador_estado(destinos: list[pathlib.Path]) -> None:
     ax_i.annotate(
         f'{i_p:.0f} A en {t_i * 1000:.2f} ms',
         xy=(t_i * 1000, i_p),
-        xytext=(8, 470),
+        xytext=(3.5, 470),
         fontsize=16,
         color=TEXTO,
         arrowprops={'arrowstyle': '-', 'color': TEXTO_2, 'lw': 1},
     )
     ax_i.set_ylabel('$i$ (A)')
     ax_i.set_ylim(-420, 560)
+    ax_i.set_yticks([-400, -200, 0, 200, 400])
     for ax in (ax_v, ax_i):
         ax.axhline(0, color=TEXTO_2, lw=1)
         ax.axvline(T_EXTRA * 1000, color=TEXTO_2, lw=1.2, ls='--')
-    ax_v.text(T_EXTRA * 1000 + 1, 14.5, 'carga extra', fontsize=15, color=TEXTO_2)
+    ax_v.text(T_EXTRA * 1000 + 1.5, 14.5, 'carga extra', fontsize=15, color=TEXTO_2)
     ax_i.set_xlabel('$t$ (ms)')
     ax_i.set_xlim(0, 100)
     fig.tight_layout()
@@ -272,7 +275,7 @@ def polos_regulador(destinos: list[pathlib.Path]) -> None:
     omega_cruce = math.sqrt(den_abierto[2] / den_abierto[0])
     print(f'regulador: K crítico {k_critico:.4f}, cruce en ±j{omega_cruce:.4f} rad/s')
 
-    fig, (ax_p, ax_y) = plt.subplots(1, 2, figsize=(14, 5.8))
+    fig, (ax_p, ax_y) = plt.subplots(1, 2, figsize=(11, 4.6))
     ganancias = np.linspace(0, 30, 3001)
     lugar = np.array([np.sort_complex(np.roots(np.polyadd(den_abierto, [k]))) for k in ganancias])
     for rama in range(3):
@@ -313,7 +316,7 @@ def polos_regulador(destinos: list[pathlib.Path]) -> None:
 
 def compensacion_serie(destinos: list[pathlib.Path]) -> None:
     """Polos de la línea compensada (y su corrimiento con una resistencia negativa) y la corriente de falla."""
-    fig, (ax_p, ax_i) = plt.subplots(1, 2, figsize=(14, 5.8), gridspec_kw={'width_ratios': [1, 1.5]})
+    fig, (ax_p, ax_i) = plt.subplots(1, 2, figsize=(9.8, 4.1), gridspec_kw={'width_ratios': [1, 1.5]})
     for r_neg, color in ((0, AZUL), (5, AGUA), (10, TEXTO_2), (15, NARANJA)):
         polos = np.roots([L_LAZO, R_LAZO - r_neg, 1 / C_SERIE])
         ax_p.plot(polos.real, polos.imag, 'x', color=color, ms=12, mew=3, label=f'$R_n = {r_neg}$ Ω')
@@ -323,9 +326,11 @@ def compensacion_serie(destinos: list[pathlib.Path]) -> None:
     ax_p.axhline(0, color=TEXTO_2, lw=1)
     ax_p.set_xlim(-12, 6)
     ax_p.set_ylim(-360, 360)
+    ax_p.set_yticks([-300, -200, -100, 0, 100, 200, 300])
     ax_p.set_xlabel('$\\sigma$ (1/s)')
     ax_p.set_ylabel('$j\\omega$ (rad/s)')
-    ax_p.legend(loc='center left', fontsize=13, bbox_to_anchor=(0.0, 0.5))
+    # Fuera del plano s, a su derecha: adentro taparía los polos.
+    ax_p.legend(loc='center left', fontsize=13, bbox_to_anchor=(1.0, 0.5), handlelength=1.0, handletextpad=0.4)
 
     # Falla en el cruce por cero: I(s) = Vm ω s / [(s² + ω²)(L s² + R s + 1/C)]
     den = np.polymul([1, 0, OMEGA_RED**2], [L_LAZO, R_LAZO, 1 / C_SERIE])
@@ -351,8 +356,9 @@ def compensacion_serie(destinos: list[pathlib.Path]) -> None:
     ax_i.set_xlabel('$t$ (ms)')
     ax_i.set_ylabel('$i$ (kA)')
     ax_i.set_xlim(0, 300)
-    ax_i.set_ylim(-6.3, 6.3)
-    ax_i.legend(loc='upper right', fontsize=14, ncol=2)
+    ax_i.set_ylim(-6.3, 9.5)
+    ax_i.set_yticks([-6, -4, -2, 0, 2, 4, 6])
+    ax_i.legend(loc='upper right', fontsize=14)
     fig.tight_layout()
     guardar(fig, destinos, 'grafica-compensacion-serie.png')
 

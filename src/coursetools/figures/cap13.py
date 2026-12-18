@@ -191,12 +191,12 @@ def desfase_yd(destinos: list[pathlib.Path]) -> None:
             f'V_{k.lower()} = {abs(v_bt):.3f}∠{math.degrees(cmath.phase(v_bt)):.1f}° pu'
         )
 
-    fig, ax = plt.subplots(figsize=(8.6, 8.6))
+    fig, ax = plt.subplots(figsize=(6.2, 6.2))
     ax.set_aspect('equal')
     ax.axhline(0, color=TEXTO_2, lw=1)
     ax.axvline(0, color=TEXTO_2, lw=1)
-    desplazamientos_at = {'AB': (0.03, 0.04), 'BC': (0.04, -0.06), 'CA': (-0.14, 0.07)}
-    desplazamientos_bt = {'ab': (0.04, -0.09), 'bc': (-0.26, -0.13), 'ca': (-0.30, 0.04)}
+    desplazamientos_at = {'AB': (0.03, 0.04), 'BC': (0.07, -0.08), 'CA': (-0.14, 0.07)}
+    desplazamientos_bt = {'ab': (0.04, -0.09), 'bc': (-0.36, -0.2), 'ca': (-0.36, 0.06)}
     for k, v in tensiones_at.items():
         flecha(ax, v, AZUL, f'$\\mathbf{{V}}_{{{k}}}$', desplazamientos_at[k])
     for k, v in tensiones_bt.items():
@@ -205,7 +205,8 @@ def desfase_yd(destinos: list[pathlib.Path]) -> None:
     angulos = np.radians(np.linspace(0, 30, 50))
     ax.plot(0.42 * np.cos(angulos), 0.42 * np.sin(angulos), color=TEXTO, lw=1.5)
     ax.text(0.45, 0.1, '30°', fontsize=19, color=TEXTO)
-    ax.text(-1.15, -1.12, 'azul: AT (132 kV)\nnaranja: BT (13.2 kV)', fontsize=16, color=TEXTO_2, va='bottom')
+    # La referencia de colores, arriba a la derecha, por encima de V_AB: ahí no llega ningún fasor.
+    ax.text(1.19, 1.15, 'azul: AT (132 kV)\nnaranja: BT (13.2 kV)', fontsize=16, color=TEXTO_2, ha='right', va='top')
     ax.set_xlim(-1.2, 1.2)
     ax.set_ylim(-1.2, 1.2)
     ax.set_xticks([-1, -0.5, 0, 0.5, 1])

@@ -113,7 +113,7 @@ def fasor_giratorio(destinos: list[pathlib.Path]) -> None:
         f'pico {amplitud_kv:.1f} kV en {t_pico_ms:.3f} ms'
     )
 
-    fig, (ax_p, ax_t) = plt.subplots(1, 2, figsize=(13, 5.4), gridspec_kw={'width_ratios': [1, 1.45]})
+    fig, (ax_p, ax_t) = plt.subplots(1, 2, figsize=(11.4, 4.7), gridspec_kw={'width_ratios': [1, 1.45]})
     plano_complejo(ax_p, (-125, 125), (-125, 125))
     ax_p.grid(False)
     angulos = np.linspace(0, 2 * math.pi, 400)
