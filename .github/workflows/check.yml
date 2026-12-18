@@ -26,7 +26,7 @@ jobs:
       - uses: ./.github/actions/setup-python
         with:
           # pyright (un hook) necesita las bibliotecas que importan las herramientas de tools/.
-          sync-args: "--group dev --group book --group exercises --group graficas --frozen"
+          sync-args: "--group dev --group doc --group book --group exercises --group graficas --frozen"
 
       - name: Configurar la caché de pre-commit
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

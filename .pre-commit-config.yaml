@@ -61,7 +61,7 @@ repos:
       # cambiados: un cambio de firma rompe a quien la llama en otro archivo.
       - id: pyright
         name: pyright (tipos de tools/ y tests/)
-        entry: uv run --frozen --group book --group exercises --group graficas pyright
+        entry: uv run --frozen --group doc --group book --group exercises --group graficas pyright
         language: system
         types: [python]
         pass_filenames: false
