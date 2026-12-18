@@ -170,8 +170,9 @@ def amplificador_resistor_emisor(destinos: list[pathlib.Path]) -> None:
         corriente(d, (q.base[0] - 1, q.base[1]), 'right', '$I_B$', loc='bot')
         corriente(d, (q.collector[0], q.collector[1] + 0.9), 'down', '$I_C$')
         corriente(d, (q.emitter[0], q.emitter[1] - 0.1), 'down', '$I_E$')
-        secundario(q.center[0] + 2.2, q.center[1] - 0.3, '$\\beta = 100$')
-        secundario(q.center[0] + 2.2, q.center[1] - 1.0, '$V_{BE} = 0.7\\,\\text{V}$')
+        # A 18 pt y no a 16: el esquema se muestra chico en el mazo y la nota debe medir 16 px en el portátil.
+        secundario(q.center[0] + 2.35, q.center[1] - 0.3, '$\\beta = 100$', fontsize=18)
+        secundario(q.center[0] + 2.35, q.center[1] - 1.0, '$V_{BE} = 0.7\\,\\text{V}$', fontsize=18)
     guardar(d, destinos, 'esquema-amplificador-resistor-emisor')
 
 

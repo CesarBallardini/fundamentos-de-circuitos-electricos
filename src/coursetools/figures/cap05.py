@@ -82,17 +82,20 @@ def tension_residual(destinos: list[pathlib.Path]) -> None:
     guardar(d, destinos, 'esquema-tension-residual')
 
 
-def shunt_con_modo_comun(d: schemdraw.Drawing, x: float) -> tuple[tuple[float, float], tuple[float, float]]:
+def shunt_con_modo_comun(
+    d: schemdraw.Drawing, x: float, letra_nota: float = NOTA['fontsize']
+) -> tuple[tuple[float, float], tuple[float, float]]:
     """El shunt de 0.75 mΩ con v2 abajo y v1 arriba, la corriente de 100 A y los 2 V de modo común en v1.
 
     Devuelve los puntos (x, 3) de v1 y (x, 0) de v2, de donde salen los conductores hacia el amplificador.
+    letra_nota es el tamaño de las notas grises; un esquema ancho, que se muestra más chico, pide más.
     """
     v1, v2 = (x, 3), (x, 0)
     elm.Resistor().up().at(v2).to(v1).label('0.75 mΩ', loc='top', fontsize=18)
-    elm.Label().at((x - 1.3, 0.8)).label('shunt', **NOTA)
+    elm.Label().at((x - 1.3, 0.8)).label('shunt', color=NOTA['color'], fontsize=letra_nota)
     # La corriente llega desde el circuito de cd por abajo y recorre el shunt hacia arriba.
     elm.Line().down().at(v2).length(2.4)
-    elm.Dot(open=True).label('del circuito de cd', loc='bot', **NOTA)
+    elm.Dot(open=True).label('del circuito de cd', loc='bot', color=NOTA['color'], fontsize=letra_nota)
     corriente(d, (x, -1.9), 'up', '100 A', loc='bot')
     # Sale por v1 hacia el retorno, cuya caída deja a v1 a 2 V de la tierra de la electrónica.
     elm.Line().up().at(v1).length(1)
@@ -100,7 +103,7 @@ def shunt_con_modo_comun(d: schemdraw.Drawing, x: float) -> tuple[tuple[float, f
     elm.Line().down().toy(0.5)
     elm.SourceV().down().reverse().label('2 V', loc='top')
     elm.Ground()
-    elm.Label().at((x - 1.75, 4.45)).label('caída en el retorno', **NOTA)
+    elm.Label().at((x - 1.75, 4.45)).label('caída en el retorno', color=NOTA['color'], fontsize=letra_nota)
     nodo(v1, '$v_1$', loc='right', ofst=(0.1, 0.35), fontsize=22)
     nodo(v2, '$v_2$', loc='right', ofst=(0.1, 0.35), fontsize=22)
     return v1, v2
@@ -201,7 +204,9 @@ def cadena_rele(destinos: list[pathlib.Path]) -> None:
 def shunt_ai(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 5.10: el mismo shunt medido con un amplificador de instrumentación."""
     with dibujo() as d:
-        v1, v2 = shunt_con_modo_comun(d, 0)
+        # El esquema es ancho y se muestra chico en el mazo: las notas van a 18 pt para medir 16 px en el portátil.
+        letra_nota = 18
+        v1, v2 = shunt_con_modo_comun(d, 0, letra_nota)
         letra_r = 18  # tamaño de los rótulos de los resistores
         xj = 6.2  # columna de RG y de las uniones con los resistores R de la primera etapa
         # Conductores: 50 Ω del lado de v1 hasta la entrada + del amplificador 1, 20 Ω del lado de v2 hasta el 2.
@@ -215,7 +220,7 @@ def shunt_ai(destinos: list[pathlib.Path]) -> None:
         elm.Line().down().toy(a2.in2[1])
         elm.Resistor().right().label('20 Ω', loc='bot', fontsize=letra_r)
         elm.Line().right().tox(a2.in2[0])
-        elm.Label().at((4.1, 1.5)).label('conductores', **NOTA)
+        elm.Label().at((3.9, 1.5)).label('conductores', color=NOTA['color'], fontsize=letra_nota)
         # Primera etapa: R de cada salida a su entrada inversora y RG entre las dos entradas inversoras.
         salida_x = a1.out[0] + 0.6
         j1, j2 = (xj, 3.5), (xj, -0.5)
@@ -262,8 +267,9 @@ def shunt_ai(destinos: list[pathlib.Path]) -> None:
         elm.Resistor().down().at(vb3).label('$R$', loc='bot', fontsize=letra_r)
         elm.Ground()
         for op, numero in ((a1, '1'), (a2, '2'), (a3, '3')):
-            elm.Label().at((op.center[0] - 0.25, op.center[1])).label(numero, **NOTA)
-        elm.Label().at((salida_x + 2, -4.6)).label('$R = 25$ kΩ, resistores internos del AI', **NOTA)
+            elm.Label().at((op.center[0] - 0.25, op.center[1])).label(numero, color=NOTA['color'], fontsize=letra_nota)
+        nota_r = '$R = 25$ kΩ, resistores internos del AI'
+        elm.Label().at((salida_x + 2, -4.6)).label(nota_r, color=NOTA['color'], fontsize=letra_nota)
     guardar(d, destinos, 'esquema-shunt-ai')
 
 
