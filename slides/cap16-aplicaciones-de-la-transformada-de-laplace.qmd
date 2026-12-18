@@ -94,10 +94,10 @@ La propiedad de derivación del capítulo 15 resuelve el problema: la condición
 ## Inductor: dos formas equivalentes
 
 :::: {.columns}
-::: {.column width="38%"}
-![](img/cap16/fig-16-01.png){fig-alt="Figura 16.1: a) un inductor L con la corriente i(t) que entra por el borne +, y una flecha hacia abajo que indica la corriente inicial i(0). b) El modelo en serie: una impedancia sL en serie con una fuente de tensión Li(0−) cuyo borne − está arriba. c) El modelo en paralelo: la impedancia sL en paralelo con una fuente de corriente i(0−)/s cuya flecha apunta hacia abajo." style="max-height: 60vh"}
+::: {.column width="34%"}
+![](img/cap16/fig-16-01.png){fig-alt="Figura 16.1: a) un inductor L con la corriente i(t) que entra por el borne +, y una flecha hacia abajo que indica la corriente inicial i(0). b) El modelo en serie: una impedancia sL en serie con una fuente de tensión Li(0−) cuyo borne − está arriba. c) El modelo en paralelo: la impedancia sL en paralelo con una fuente de corriente i(0−)/s cuya flecha apunta hacia abajo." style="max-height: 64vh"}
 :::
-::: {.column width="62%"}
+::: {.column width="66%"}
 $$
 V(s) = sL\,I(s) - L\,i(0^-)
 $$
@@ -107,8 +107,8 @@ I(s) = \frac{V(s)}{sL} + \frac{i(0^-)}{s}
 $$
 
 - Serie: fuente de tensión $L\,i(0^-)$, opuesta a la caída en $sL$.
-- Paralelo: fuente de corriente $i(0^-)/s$ en el sentido de la corriente.
-- $L\,i(0^-)$ es el flujo inicial; $i(0^-)/s$, la corriente que ya circulaba.
+- Paralelo: fuente de corriente $i(0^-)/s$ en el sentido de $i$.
+- $L\,i(0^-)$ es el flujo inicial; $i(0^-)/s$, la corriente previa.
 :::
 ::::
 
@@ -127,7 +127,7 @@ Errata del libro: figura 16.1, p. 717, rotula «b)» el tercer circuito, el mode
 
 ## Capacitor: dos formas equivalentes
 
-![](img/cap16/fig-16-02.png){fig-alt="Figura 16.2: a) un capacitor C con la tensión inicial v(0), positiva arriba. b) El modelo en serie: una impedancia 1/sC en serie con una fuente de tensión v(0)/s con el borne + arriba. c) El modelo en paralelo: la impedancia 1/sC en paralelo con una fuente de corriente Cv(0) cuya flecha apunta hacia arriba, hacia el borne +." style="max-height: 34vh"}
+![](img/cap16/fig-16-02.png){fig-alt="Figura 16.2: a) un capacitor C con la tensión inicial v(0), positiva arriba. b) El modelo en serie: una impedancia 1/sC en serie con una fuente de tensión v(0)/s con el borne + arriba. c) El modelo en paralelo: la impedancia 1/sC en paralelo con una fuente de corriente Cv(0) cuya flecha apunta hacia arriba, hacia el borne +." style="max-height: 40vh"}
 
 - Serie (16.8): $V = I/(sC) + v(0^-)/s$, un escalón con la polaridad de $v$.
 - Paralelo (16.7): $I = sC\,V - C\,v(0^-)$, una fuente constante hacia el borne $+$.
@@ -171,44 +171,120 @@ Una fuente controlada conserva su forma, con la tensión o la corriente que la c
 Los tres ejemplos del libro que siguen aplican estos modelos.
 :::
 
+## Las dos formas: una transformación de fuentes
+
+$$
+\frac{L\,i(0^-)}{sL} = \frac{i(0^-)}{s},
+\qquad
+\frac{v(0^-)/s}{1/(sC)} = C\,v(0^-)
+$$
+
+- Una fuente de tensión $V_f$ en serie con $Z$ equivale a $V_f/Z$ en paralelo con $Z$.
+- Serie: la corriente de la impedancia es la del elemento; su tensión, no.
+- Paralelo: la tensión de la impedancia es la del elemento; su corriente, no.
+
+::: {.ref}
+Sección 16.2, figuras 16.1 y 16.2, pp. 717–718; transformación de fuentes, sección 4.4.
+:::
+
+::: {.notes}
+La equivalencia entre las dos formas de cada elemento se comprueba con la transformación de fuentes del capítulo 4, que en s vale sin cambios.
+Para el inductor, la fuente de tensión L por i en cero dividida por la impedancia s L da i en cero sobre s, la fuente del modelo en paralelo.
+Para el capacitor, v en cero sobre s dividida por uno sobre s C da C por v en cero.
+Los dos modelos dan la misma tensión y la misma corriente en los bornes, pero no en su interior.
+En el modelo en serie, la tensión del elemento se mide sobre la impedancia y la fuente juntas; en el modelo en paralelo, la corriente del elemento es la de la impedancia más la de la fuente.
+Un error típico es tomar la tensión de uno sobre s C sola como la tensión del capacitor en el modelo en serie: le falta el escalón de la condición inicial.
+:::
+
 ## Ejemplo 16.1 del libro: dos lazos con condiciones nulas
 
 ![](img/cap16/fig-16-04.png){fig-alt="Figura 16.4: una fuente de tensión u(t), con el + arriba, en serie con un resistor de 1 Ω llega a un nodo del que baja un capacitor de 1/3 F; de ese nodo, un resistor de 5 Ω lleva a un inductor de 1 H que baja a la referencia, sobre el que se mide vo(t), positiva arriba." width="100%" style="max-height: 40vh"}
 
-- En $s$: $u(t) \to 1/s$, $1\,\text{H} \to s$, $\tfrac13\,\text{F} \to 3/s$; lazos con $I_1$ e $I_2$.
-- $V_o = sI_2 = 3/(s^2 + 8s + 18)$: $v_o = 2.121\,e^{-4t}\,\text{sen}\,1.414t$ V.
+- En $s$: $u(t) \to 1/s$, $1\,\text{H} \to s$, $\tfrac13\,\text{F} \to 3/s$; sin fuentes de condición inicial.
+- Lazos $I_1$ e $I_2$, en sentido horario; la salida es $V_o = sI_2$.
 
 ::: {.ref}
 Sección 16.2, ejemplo 16.1, figuras 16.4 y 16.5, p. 719.
 :::
 
 ::: {.notes}
+Un escalón unitario de tensión alimenta, a través de un ohm, un nodo con un capacitor; de ahí, un resistor de cinco ohms lleva al inductor, cuya tensión es la salida.
 El circuito parte descargado, así que cada elemento se reemplaza sólo por su impedancia: el escalón unitario es uno sobre s, el inductor de un henry es s y el capacitor de un tercio de faradio es tres sobre s.
-Con dos corrientes de lazo, la primera ecuación vincula la fuente con I uno e I dos a través del capacitor compartido, y la segunda no tiene fuente.
-Despejando I uno de la segunda y llevándola a la primera queda I dos igual a tres sobre s por s cuadrado más ocho s más dieciocho.
-La salida es la tensión del inductor, s por I dos.
-Completando el cuadrado, el denominador es s más cuatro al cuadrado más dos: polos complejos, y una respuesta senoidal amortiguada que comienza en cero.
+El circuito tiene dos lazos que comparten el capacitor, y se toman dos corrientes de lazo en sentido horario, como en la figura 16.5 del libro.
+La salida es la tensión del inductor, s por I dos, de modo que alcanza con despejar I dos.
 Errata del libro: figura 16.6, p. 719, rotula «2u(t) V» la fuente del problema de práctica 16.1; debe decir 2u(t) A, porque el símbolo es de fuente de corriente y la respuesta del libro termina en 8 V = 2 A · 4 Ω; una fuente de tensión de 2 V llevaría la salida a 2 V.
+:::
+
+## Ejemplo 16.1: ecuaciones, solución y verificación
+
+$$
+\begin{aligned}
+\frac1s &= \left(1 + \frac3s\right)I_1 - \frac3s\,I_2 \\
+0 &= -\frac3s\,I_1 + \left(s + 5 + \frac3s\right)I_2
+\end{aligned}
+$$
+
+- $I_1 = \tfrac13(s^2 + 5s + 3)\,I_2$, y $V_o = sI_2 = 3/[(s + 4)^2 + 2]$.
+- $v_o = 2.121\,e^{-4t}\,\text{sen}\,1.414t$ V, para $t \ge 0$.
+- Verificación: un nodo da la misma $V_o$; la pendiente inicial es 3 V/s.
+
+::: {.ref}
+Sección 16.2, ejemplo 16.1, ecuaciones (16.1.1) y (16.1.2), p. 719.
+:::
+
+::: {.notes}
+La primera ecuación vincula la fuente con las dos corrientes a través del capacitor compartido, que conduce la diferencia; la segunda no tiene fuente.
+De la segunda, multiplicada por s sobre tres, se despeja I uno en función de I dos; llevada a la primera y multiplicando por tres s, queda I dos igual a tres sobre s cubo más ocho s cuadrado más dieciocho s.
+La salida es s por I dos.
+Completando el cuadrado, el denominador es s más cuatro al cuadrado más dos: polos complejos en menos cuatro más y menos j raíz de dos, y una senoide amortiguada de amplitud tres sobre raíz de dos, 2.121.
+La verificación usa otro método: un análisis nodal con la tensión del capacitor y un divisor dan la misma función.
+Además, en cero más el capacitor descargado recibe un ampere y su tensión crece a tres voltios por segundo, el límite de s cuadrado por V o.
+El máximo es 0.2704 voltios a los 0.24 segundos.
 :::
 
 ## Ejemplo 16.2 del libro: un impulso y una tensión inicial
 
 ![](img/cap16/fig-16-07.png){fig-alt="Figura 16.7: una fuente de tensión 10e^(−t)u(t) V, con el + arriba, en serie con un resistor de 10 Ω llega al nodo superior; de él bajan un resistor de 10 Ω, un capacitor de 0.1 F con la tensión vo(t), positiva arriba, y una fuente de corriente 2δ(t) A cuya flecha apunta hacia arriba, hacia el nodo." width="100%" style="max-height: 30vh"}
 
-- Un nodo: $10/(s + 1)$, $Cv_o(0) = 0.5$ A y el impulso como 2 A.
-- $V_o = \dfrac{25s + 35}{(s + 1)(s + 2)}$: $v_o = (10e^{-t} + 15e^{-2t})\,u(t)$ V.
-- $v_o(0^+) = 25$ V: el impulso agrega 20 V a los 5 iniciales.
+- Un nodo: el capacitor entra con su modelo en paralelo, $10/s$ y $C\,v_o(0) = 0.5$ A.
+- Las fuentes: $10e^{-t}u(t) \to 10/(s + 1)$ y $2\delta(t) \to 2$.
 
 ::: {.ref}
 Sección 16.2, ejemplo 16.2, figuras 16.7 y 16.8, p. 720.
 :::
 
 ::: {.notes}
-Hay un solo nodo con tensión desconocida, así que conviene el modelo en paralelo del capacitor: su condición inicial de cinco voltios entra como una fuente constante de C por v cero, 0.5 amperes, que inyecta en el nodo.
+Una fuente de tensión exponencial, en serie con diez ohms, alimenta un nodo del que bajan un resistor de diez ohms, un capacitor de 0.1 faradios con cinco voltios iniciales y una fuente de corriente impulsiva.
+Hay un solo nodo con tensión desconocida, así que conviene el modelo en paralelo del capacitor: su impedancia, diez sobre s, y una fuente constante de C por v cero, 0.5 amperes, que inyecta en el nodo.
 La fuente de tensión, diez e a la menos t, se transforma en diez sobre s más uno, y el impulso de dos amperes en la constante dos.
-Sumando las corrientes del nodo y multiplicando por diez queda V o por s más dos igual a diez sobre s más uno más veinticinco.
-Los residuos son diez y quince.
+En s, el impulso y la condición inicial tienen la misma forma, una constante: los dos entregan carga al capacitor en el instante inicial.
+Con el modelo en serie el circuito tendría un nodo más; por eso la elección del modelo depende del método.
+:::
+
+## Ejemplo 16.2: ecuación del nodo, solución y verificación
+
+$$
+\frac{10/(s + 1) - V_o}{10} + 2 + 0.5 = \frac{V_o}{10} + \frac{sV_o}{10}
+$$
+
+$$
+V_o = \frac{25s + 35}{(s + 1)(s + 2)} = \frac{10}{s + 1} + \frac{15}{s + 2}
+$$
+
+- $v_o = (10e^{-t} + 15e^{-2t})\,u(t)$ V.
+- Verificación: $v_o(0^+) = 25$ V; el impulso agrega $2\,\text{C}/0.1\,\text{F} = 20$ V a los 5 V.
+
+::: {.ref}
+Sección 16.2, ejemplo 16.2, p. 720.
+:::
+
+::: {.notes}
+Las corrientes que entran al nodo, la del resistor de la fuente, el impulso y la fuente de la condición inicial, igualan a las que salen por el resistor y por la impedancia del capacitor.
+Multiplicando por diez queda V o por s más dos igual a diez sobre s más uno más veinticinco.
+Los residuos se obtienen tapando cada factor: diez en el polo menos uno y quince en el polo menos dos.
 El control del valor inicial requiere atención: la respuesta comienza en veinticinco voltios, no en cinco, porque el impulso entrega dos coulombs al capacitor de 0.1 faradios en el instante cero, veinte voltios en forma de escalón.
+Por superposición se llega a lo mismo: la fuente sola da diez e a la menos t menos diez e a la menos dos t, el impulso veinte e a la menos dos t y la condición inicial cinco e a la menos dos t.
+El término e a la menos t es la respuesta forzada; el otro tiene la constante de tiempo de la red, medio segundo.
 :::
 
 ## Ejemplo 16.3 del libro: un inductor con corriente inicial
@@ -222,20 +298,48 @@ El control del valor inicial requiere atención: la respuesta comienza en veinti
 :::
 ::::
 
+- $i(0^-) = I_o$; para $t > 0$, un lazo con $V_o/s$, $R$ y el modelo en serie del inductor.
 - Lazo en $s$: $(R + sL)\,I = V_o/s + LI_o$.
-- $i(t) = (I_o - V_o/R)\,e^{-t/\tau} + V_o/R$, con $\tau = L/R$.
 
 ::: {.ref}
-Sección 16.2, ejemplo 16.3, figura 16.10, p. 721.
+Sección 16.2, ejemplo 16.3, figura 16.10, ecuación (16.3.1), p. 721.
 :::
 
 ::: {.notes}
 El inductor conducía I o desde la fuente de corriente; en cero el interruptor lo pasa a un lazo con R y la fuente de cd V o.
-Con el modelo en serie, la condición inicial es una fuente de L por I o en el lazo, y la ecuación es una sola.
-Cada término de I(s) viene de una fuente: I o sobre s más R sobre L es la energía inicial que se disipa, y el resto es la respuesta al escalón.
-Resulta la fórmula general del capítulo 7 sin proponerla, con el valor final V o sobre R.
+Para un lazo conviene el modelo en serie: la impedancia s L más una fuente de tensión L por I o, con el borne positivo del lado por el que la corriente sale del inductor, de modo que al recorrer el lazo se suma a la fuente de cd.
+La ecuación es una sola, la ley de tensiones en el lazo.
 Errata del libro: ejemplo 16.3, p. 721, dice «donde τ = R/L»; debe decir τ = L/R, porque el polo de (16.3.3) está en s = −R/L, así que la exponencial se apaga con la constante de tiempo L/R, y R/L se mide en 1/s.
 Errata del libro: el recuadro de la p. 722 dice «Problema de práctica 15.4»; debe decir 16.3, porque es el problema de la figura 16.11, cuyo pie dice «Para el problema de práctica 16.3».
+:::
+
+## Ejemplo 16.3: solución y verificación
+
+$$
+I(s) = \frac{I_o}{s + R/L} + \frac{V_o/R}{s} - \frac{V_o/R}{s + R/L}
+$$
+
+$$
+i(t) = \left(I_o - \frac{V_o}{R}\right)e^{-t/\tau} + \frac{V_o}{R},
+\qquad
+\tau = \frac{L}{R}
+$$
+
+- Verificación: $i(0^+) = I_o$ e $i(\infty) = V_o/R$, la fórmula general del capítulo 7.
+- Datos supuestos, $R = 2\,\Omega$, $L = 1$ H, $I_o = 1$ A, $V_o = 10$ V: de 1 A a 5 A con $\tau = 0.5$ s.
+
+::: {.ref}
+Sección 16.2, ejemplo 16.3, ecuaciones (16.3.2) a (16.3.7), p. 721.
+:::
+
+::: {.notes}
+Dividiendo la ecuación del lazo por L, la corriente tiene dos términos, uno por cada fuente del circuito transformado.
+El de la condición inicial, I o sobre s más R sobre L, es la energía inicial que se disipa.
+El de la fuente de cd se separa en fracciones parciales, con residuos V o sobre R en el origen y menos V o sobre R en el polo de la red.
+Invertida, es la fórmula general del capítulo 7, valor final más la diferencia entre el inicial y el final por la exponencial, obtenida sin proponerla.
+Las verificaciones son tres: el valor inicial es la corriente que el inductor ya conducía; el valor final es el de cd con el inductor en cortocircuito, igual al límite de s por I; y la fórmula satisface la ecuación del lazo en el tiempo.
+Los números de la última viñeta usan datos supuestos, los de la caja de código de los apuntes: a los 0.5 segundos la corriente vale 3.528 amperes.
+El problema de práctica 16.3 es el dual, con un capacitor.
 :::
 
 # 16.3 Análisis de circuitos
@@ -265,14 +369,15 @@ Además, la superposición vale también para las fuentes de las condiciones ini
 ## Ejemplo 16.4 del libro: dos condiciones iniciales
 
 :::: {.columns}
-::: {.column width="38%"}
-![](img/cap16/fig-16-12.png){fig-alt="Figura 16.12: a) una fuente vs(t) en serie con un resistor de 10/3 Ω alimenta un inductor de 5 H y un capacitor de 0.1 F en paralelo. b) El mismo circuito en s: la fuente 10/s, el resistor de 10/3 Ω, el inductor 5s en paralelo con una fuente de corriente i(0)/s que apunta hacia abajo, y el capacitor 10/s en serie con una fuente v(0)/s; la tensión del nodo superior es V1." style="max-height: 60vh"}
+::: {.column width="36%"}
+![](img/cap16/fig-16-12.png){fig-alt="Figura 16.12: a) una fuente vs(t) en serie con un resistor de 10/3 Ω alimenta un inductor de 5 H y un capacitor de 0.1 F en paralelo. b) El mismo circuito en s: la fuente 10/s, el resistor de 10/3 Ω, el inductor 5s en paralelo con una fuente de corriente i(0)/s que apunta hacia abajo, y el capacitor 10/s en serie con una fuente v(0)/s; la tensión del nodo superior es V1." style="max-height: 64vh"}
 :::
-::: {.column width="62%"}
-- $v_s = 10\,u(t)$ V a través de $10/3\,\Omega$; $L = 5$ H y $C = 0.1$ F en paralelo.
-- En $t = 0$: $i(0) = -1$ A, medida hacia abajo; $v(0) = 5$ V.
+::: {.column width="64%"}
+- $v_s = 10\,u(t)$ V a través de $10/3\,\Omega$.
+- $L = 5$ H y $C = 0.1$ F, en paralelo.
+- En $t = 0$: $i(0) = -1$ A, medida hacia abajo; ${v(0) = 5\,\text{V}}$.
 - Se pide la tensión del capacitor, $V_1$ en la figura b).
-- Un solo nodo: conviene el modelo en paralelo de $L$ y de $C$.
+- Un solo nodo: conviene el modelo en paralelo de $L$ y $C$.
 :::
 ::::
 
@@ -360,8 +465,8 @@ La tensión sube primero hasta 10.21 voltios a los 0.539 segundos y después dec
 :::
 ::::
 
-- Con $D = (s + 1)(s + 2)$: a) $V_1 = 30/D$; b) $V_2 = 10/D$; c) $V_3 = 5s/D$.
-- $v = v_1 + v_2 + v_3 = (35e^{-t} - 30e^{-2t})\,u(t)$ V, como en el ejemplo 16.4.
+- El circuito del ejemplo 16.4 tiene tres fuentes en $s$: se enciende una por vez.
+- En los tres, el nodo tiene la admitancia $Y(s) = (s + 1)(s + 2)/(10s)$.
 
 ::: {.ref}
 Sección 16.3, ejemplo 16.5, figura 16.13, p. 723.
@@ -369,11 +474,40 @@ Sección 16.3, ejemplo 16.5, figura 16.13, p. 723.
 
 ::: {.notes}
 El circuito en s del ejemplo 16.4 tiene tres fuentes independientes: la de entrada y las dos de las condiciones iniciales.
-El libro lo resuelve tres veces, cada una con una sola fuente encendida y las otras dos en cero, y en los tres casos el análisis es un nodo.
-Con la entrada sola, el nodo da treinta sobre D; con la fuente del inductor sola, diez sobre D; con la del capacitor sola, cinco s sobre D.
-Las tres partes tienen el mismo denominador porque los polos son de la red, no de la fuente.
-Invertidas, dan treinta, diez y menos cinco por e a la menos t, y menos treinta, menos diez y diez por e a la menos dos t; la suma es la respuesta del ejemplo 16.4.
+El libro lo resuelve tres veces, cada una con una sola fuente encendida y las otras dos anuladas: una fuente de tensión anulada es un cortocircuito y una de corriente, un circuito abierto.
+En los tres casos, del nodo salen las mismas tres ramas, el resistor, el inductor y el capacitor, así que la admitancia del nodo es siempre la misma: tres décimos más uno sobre cinco s más s sobre diez.
+Sólo cambia la corriente que la fuente encendida inyecta en el nodo.
+Por eso las tres respuestas parciales tienen el mismo denominador: los polos son de la red, no de la fuente.
 Errata del libro: figura 16.13c), p. 723, rotula «v(0)» la fuente del capacitor; debe decir v(0)/s, como en la figura 16.12b), porque la ecuación que el libro escribe para ese circuito usa 5/s, un escalón; una fuente v(0) = 5 constante en s sería un impulso de tensión.
+:::
+
+## Ejemplo 16.5: una ecuación por fuente
+
+- Con $D = (s + 1)(s + 2)$, cada circuito cumple $Y(s)\,V_k = I_k$:
+
+| Fuente encendida | Inyecta $I_k$ | $V_k(s)$ | $v_k(t)$, en V |
+|:--|:--|:--|:--|
+| a) entrada, $10/s$ | $3/s$ | $30/D$ | $30e^{-t} - 30e^{-2t}$ |
+| b) inductor, $i(0)/s$ | $1/s$ | $10/D$ | $10e^{-t} - 10e^{-2t}$ |
+| c) capacitor, $v(0)/s$ | $0.5$ | $5s/D$ | $-5e^{-t} + 10e^{-2t}$ |
+
+: {tbl-colwidths="[32,18,16,34]"}
+
+- Entrada cero, b) más c): $5/(s + 1)$, sólo el modo más lento.
+
+::: {.ref}
+Sección 16.3, ejemplo 16.5, ecuaciones (16.5.1) a (16.5.3), pp. 723–724.
+:::
+
+::: {.notes}
+Cada fila es un análisis de un nodo con la misma admitancia.
+La fuente de entrada inyecta, a través de su resistor de diez tercios de ohm, tres sobre s.
+La fuente del inductor vale menos uno sobre s y apunta hacia abajo, es decir, inyecta uno sobre s.
+La fuente del capacitor, cinco sobre s en serie con la impedancia diez sobre s, inyecta 0.5 amperes, el valor C por v cero del modelo en paralelo.
+Dividiendo por la admitancia quedan treinta, diez y cinco s sobre el mismo denominador, y las fracciones parciales dan las tres funciones del tiempo.
+Las dos primeras comienzan en cero; la tercera, en los cinco voltios del capacitor.
+La primera es la respuesta de estado cero.
+La suma de las otras dos es la de entrada cero, y vale cinco e a la menos t: con estas condiciones iniciales el numerador cancela el factor s más dos, y la energía inicial sólo excita el modo más lento.
 :::
 
 ## Ejemplo 16.5 del libro: la misma respuesta por superposición
@@ -383,23 +517,24 @@ Errata del libro: figura 16.13c), p. 723, rotula «v(0)» la fuente del capacito
 ![](img/cap16/grafica-superposicion.png){fig-alt="Gráfica de la tensión del capacitor del ejemplo 16.4 durante 6 s y sus tres partes. La fuente sola sube desde cero hasta 7.5 V y decae; la corriente inicial del inductor sola sube hasta 2.5 V y decae; la tensión inicial del capacitor sola parte de 5 V, baja a un mínimo de −0.63 V y vuelve a cero. La suma, v1, parte de 5 V y llega a 10.21 V en 0.539 s." width="100%" style="max-height: 60vh"}
 :::
 ::: {.column width="38%"}
-- Con $D = (s + 1)(s + 2)$:
-- Fuente sola: $30/D$.
-- $i(0)$ sola: $10/D$.
-- $v(0)$ sola: $5s/D$.
-- Los numeradores suman $5s + 40$.
+- $v = v_1 + v_2 + v_3$.
+- En $e^{-t}$: $30 + 10 - 5 = 35$.
+- En $e^{-2t}$: ${-30 - 10 + 10 = -30}$.
+- $v = 35e^{-t} - 30e^{-2t}$ V.
+- Los numeradores suman ${5s + 40}$.
 :::
 ::::
 
 ::: {.ref}
-Sección 16.3, ejemplo 16.5, figura 16.13, p. 723; gráfica propia.
+Sección 16.3, ejemplo 16.5, figura 16.13, p. 724; gráfica propia.
 :::
 
 ::: {.notes}
-El ejemplo 16.5 resuelve el mismo circuito con una fuente por vez.
-En s hay tres fuentes: la de diez voltios y las dos de las condiciones iniciales.
-Las tres respuestas parciales tienen el mismo denominador, el de la red, y sólo cambia el numerador; la suma reproduce el resultado del nodo.
-Las dos primeras partes comienzan en cero y la tercera en cinco voltios: la superposición reparte la respuesta entre la entrada y cada condición inicial.
+La suma de las tres respuestas parciales reproduce el resultado del ejemplo 16.4: treinta y cinco e a la menos t menos treinta e a la menos dos t.
+En s, los numeradores treinta, diez y cinco s suman cinco s más cuarenta, el numerador del ejemplo 16.4.
+La gráfica muestra las tres partes y la suma.
+La de la fuente sube hasta 7.5 voltios y la del inductor hasta 2.5, las dos a los 0.693 segundos; la del capacitor parte de cinco voltios y pasa por un mínimo de menos 0.625.
+La superposición reparte la respuesta entre la entrada y cada condición inicial.
 De la misma solución se obtiene la corriente del inductor, tres menos siete e a la menos t más tres e a la menos dos t amperes, que empieza en menos uno y termina en los tres amperes de cd de la fuente: son los problemas de práctica 16.4 y 16.5.
 :::
 
@@ -410,24 +545,77 @@ De la misma solución se obtiene la corriente del inductor, tres menos siete e a
 ![](img/cap16/fig-16-14.png){fig-alt="Figura 16.14: a la izquierda, la fuente de corriente is con la flecha hacia arriba; en el centro, una rama con la fuente de tensión controlada 2ix, con el + arriba, en serie con un resistor de 5 Ω; arriba, el inductor de 2 H, por el que circula Ix hacia la derecha, lleva a la rama derecha, un resistor de 5 Ω sobre el que se mide vo(t), positiva arriba." width="100%"}
 :::
 ::: {.column width="55%"}
-- $i_s = 10u(t)$ A, sin energía inicial.
-- Sin carga $I_x = 0$: $V_{Th} = 5 \cdot 10/s = 50/s$.
-- $I_{sc} = 50/[s(2s + 3)]$: $Z_{Th} = 2s + 3$.
-- $V_o = \dfrac{125}{s(s + 4)}$: $v_o = 31.25\,(1 - e^{-4t})$ V.
+- $i_s = 10u(t)$ A, sin energía inicial; se pide $v_o$ en la carga de 5 Ω.
+- Se retira la carga: los bornes abiertos dan $V_{Th}$.
+- Los bornes en cortocircuito dan $I_{sc}$.
+- Con una fuente controlada, $Z_{Th} = V_{Th}/I_{sc}$.
 :::
 ::::
 
 ::: {.ref}
-Sección 16.3, ejemplo 16.6, figuras 16.14 a 16.16, pp. 724–725.
+Sección 16.3, ejemplo 16.6, figuras 16.14 a 16.16, p. 724.
 :::
 
 ::: {.notes}
-Se pide la tensión de la carga de cinco ohms por Thevenin.
-Sin la carga, por el inductor no circula corriente, la fuente controlada vale cero y toda la corriente de la fuente pasa por el resistor de la rama central: la tensión de Thevenin es cincuenta sobre s.
-Con los bornes en cortocircuito, el nodo superior da la corriente de cortocircuito, y el cociente da una impedancia de Thevenin de dos s más tres, que con la fuente controlada no es la de los elementos sueltos.
-Con la carga, el divisor da ciento veinticinco sobre s por s más cuatro.
-Los teoremas del valor inicial y final dan cero y 31.25 voltios antes de invertir, y la inversa los confirma.
+Una fuente de corriente de diez amperes alimenta dos ramas en paralelo: una fuente de tensión controlada por la corriente de la carga, en serie con cinco ohms, y un inductor de dos henrys en serie con la carga de cinco ohms.
+Se pide la tensión de la carga por Thevenin, sus valores inicial y final, y su expresión en el tiempo.
+Se retira la carga y se hacen dos ensayos sobre lo que queda: con los bornes abiertos se mide la tensión de Thevenin, y con los bornes en cortocircuito, la corriente de cortocircuito.
+Con una fuente controlada no se puede obtener la impedancia anulando fuentes y combinando elementos: se calcula como el cociente de los dos ensayos.
 Errata del libro: pie de la figura 16.15, p. 725, dice «Para el ejemplo 16.16»; debe decir ejemplo 16.6, porque la figura muestra los dos circuitos de Thevenin de ese ejemplo, y el ejemplo 16.16 es la síntesis con un amplificador operacional de la p. 743.
+:::
+
+## Ejemplo 16.6: los dos ensayos
+
+- Abierto: $I_x = 0$, la fuente controlada vale cero y $V_{Th} = 5 \cdot 10/s = 50/s$.
+- Cortocircuito: $I_x = I_{sc} = V_1/(2s)$, y la LCK en el nodo de $V_1$:
+
+$$
+-\frac{10}{s} + \frac{V_1 - 2I_x}{5} + \frac{V_1}{2s} = 0
+$$
+
+$$
+V_1 = \frac{100}{2s + 3},
+\qquad
+I_{sc} = \frac{50}{s\,(2s + 3)}
+$$
+
+- $Z_{Th} = V_{Th}/I_{sc} = 2s + 3$: un resistor de 3 Ω en serie con 2 H.
+
+::: {.ref}
+Sección 16.3, ejemplo 16.6, figura 16.15, pp. 724–725.
+:::
+
+::: {.notes}
+Sin la carga, por el inductor no circula corriente, la fuente controlada vale cero y toda la corriente de la fuente pasa por el resistor de la rama central: la tensión de Thevenin es cincuenta sobre s.
+Con los bornes en cortocircuito, el inductor queda entre el nodo superior y la referencia, y su corriente es a la vez la de control y la de cortocircuito.
+En la ecuación del nodo se reemplaza I x por V uno sobre dos s y se multiplica por diez s: queda V uno igual a cien sobre dos s más tres.
+El cociente de los dos ensayos da una impedancia de dos s más tres.
+Se comprueba con una fuente de prueba: una corriente que entra por el borne de la carga recorre el inductor y la rama central, y la fuente controlada resta dos ohms a los cinco de su rama.
+En este caso el equivalente se puede construir, con tres ohms y dos henrys; con otra ganancia de la fuente controlada la resistencia podría resultar negativa.
+:::
+
+## Ejemplo 16.6: solución y verificación
+
+$$
+V_o = \frac{5}{5 + Z_{Th}}\,V_{Th} = \frac{125}{s\,(s + 4)}
+$$
+
+- Antes de invertir: $v_o(0^+) = 0$ y $v_o(\infty) = 125/4 = 31.25$ V.
+- $v_o = 31.25\,(1 - e^{-4t})\,u(t)$ V; $\tau = 2/(3 + 5) = 0.25$ s.
+- Verificación en cd: $I_x = 6.25$ A y 3.75 A en la rama central suman 10 A.
+
+::: {.ref}
+Sección 16.3, ejemplo 16.6, figura 16.16, p. 725.
+:::
+
+::: {.notes}
+Con la carga conectada al equivalente, un divisor de tensión da ciento veinticinco sobre s por s más cuatro.
+Los teoremas del valor inicial y del valor final dan cero y 31.25 voltios antes de invertir; el segundo vale porque el polo, menos cuatro, está a la izquierda.
+Los residuos son 31.25 en el origen y menos 31.25 en menos cuatro, y la inversa confirma los dos valores.
+La constante de tiempo, un cuarto de segundo, es la inductancia sobre la resistencia total del lazo equivalente, tres más cinco ohms.
+La verificación en cd no usa el teorema: con el inductor en cortocircuito, la carga lleva 6.25 amperes, el nodo queda a 31.25 voltios, la fuente controlada vale 12.5 voltios y la rama central lleva la diferencia sobre cinco ohms, 3.75 amperes; las dos ramas suman los diez amperes de la fuente.
+El análisis nodal directo, con la carga conectada, da la misma función.
+El problema de práctica 16.6 repite el método.
 :::
 
 ## Ejemplo A (original): reconexión con carga atrapada
@@ -464,7 +652,12 @@ La tensión del banco es la caída en uno sobre s C más la fuente de la condici
 ![](img/cap16/esquema-carga-atrapada.png){fig-alt="Esquema propio del circuito en s de la reconexión del banco, por fase: a la izquierda, la fuente de la red E(s), con el + arriba; arriba, la corriente I(s) hacia la derecha, el resistor Rs de 0.0697 Ω y la impedancia sLs, con Ls de 2.2185 mH; a la derecha, bajando, la impedancia 1/(sC) del banco, con C de 109.61 µF, y la fuente v0/s de la condición inicial, con el + arriba; la tensión del banco, VC(s), se mide sobre las dos, con el + arriba. Abajo, la nota: banco con v0 = vC(0−) = −Vm (datos supuestos)." width="100%" style="max-height: 62vh"}
 :::
 ::: {.column width="34%"}
-- Un solo lazo: $E(s) = Z(s)\,I(s) + v_0/s$.
+- Un solo lazo:
+
+$$
+E(s) = Z(s)\,I(s) + \frac{v_0}{s}
+$$
+
 - $L_s$ parte sin corriente: no lleva fuente.
 :::
 ::::
@@ -676,15 +869,50 @@ El valor en el origen es la relación entre salida y entrada en régimen de cd, 
 El valor sobre el eje imaginario es la función de transferencia senoidal del capítulo 14: la respuesta de régimen a una senoide es el módulo de H por la amplitud, con la fase de H sumada.
 :::
 
+## Origen de la respuesta de régimen senoidal
+
+$$
+Y(s) = H(s)\,\frac{X_m\,s}{(s - j\omega)(s + j\omega)},
+\qquad
+K = \frac{X_m}{2}\,H(j\omega)
+$$
+
+$$
+y_{ss}(t) = X_m\,|H(j\omega)|\cos\left(\omega t + \angle H(j\omega)\right)
+$$
+
+- El análisis fasorial es el residuo del polo de la fuente.
+- Los demás términos se apagan sólo si los polos de $H(s)$ están a la izquierda.
+
+::: {.ref}
+Sección 16.4, ecuación (16.17); regla del par complejo, sección 15.4.3.
+:::
+
+::: {.notes}
+La relación entre la función de transferencia y la respuesta en frecuencia se demuestra con fracciones parciales.
+Con una entrada coseno de amplitud X m, la salida es H por X m s sobre s cuadrado más omega cuadrado, y tiene los polos de H más el par de la fuente, en más y menos j omega.
+El residuo en j omega se obtiene tapando el factor correspondiente: H evaluada en j omega por X m sobre dos.
+Con la regla del par complejo del capítulo 15, ese par aporta un coseno de amplitud dos veces el módulo del residuo y con su fase: la amplitud de la entrada por el módulo de H, con la fase de H sumada.
+Es lo que calcula el análisis fasorial de los capítulos 9 a 14.
+Los demás términos tienen los polos de H y forman el transitorio.
+Si algún polo está a la derecha, el transitorio no se apaga y la red no tiene régimen permanente, aunque H en j omega se pueda evaluar.
+:::
+
 ## Ejemplo 16.7 del libro: de un par entrada–salida a $h(t)$
 
-- La entrada $e^{-t}$ produce $10e^{-t}\cos 4t$: no hay circuito, sólo el cociente.
+- La entrada $e^{-t}u(t)$ produce $10e^{-t}\cos 4t\,u(t)$; no hay circuito.
 
 $$
-H(s) = \frac{10(s + 1)^2}{(s + 1)^2 + 16} = 10 - \frac{160}{(s + 1)^2 + 16}
+X(s) = \frac{1}{s + 1},
+\qquad
+Y(s) = \frac{10\,(s + 1)}{(s + 1)^2 + 16}
 $$
 
-- $h(t) = 10\,\delta(t) - 40\,e^{-t}\,\text{sen}\,4t$: $H$ no es estrictamente propia.
+$$
+H(s) = \frac{Y(s)}{X(s)} = \frac{10\,(s + 1)^2}{(s + 1)^2 + 16}
+$$
+
+- Numerador y denominador de igual grado: se divide antes de invertir.
 
 ::: {.ref}
 Sección 16.4, ejemplo 16.7, p. 727.
@@ -692,10 +920,35 @@ Sección 16.4, ejemplo 16.7, p. 727.
 
 ::: {.notes}
 El ejemplo no tiene circuito: da una entrada y la salida que produce, y pide la función de transferencia y la respuesta al impulso.
-La transformada de la salida, diez por s más uno sobre s más uno al cuadrado más dieciséis, dividida por la de la entrada, uno sobre s más uno, da H.
-Numerador y denominador tienen el mismo grado, así que hay que dividir antes de invertir: queda la constante diez, que en el tiempo es un impulso, y un resto que es una senoide amortiguada.
-Una H que no es estrictamente propia deja pasar parte de la entrada sin demora, y su respuesta al impulso contiene un impulso.
+Por la definición, la función es el cociente de las dos transformadas, siempre que el par se haya medido con el sistema en reposo.
+La transformada de la entrada es uno sobre s más uno; la de la salida, con el par del coseno amortiguado, diez por s más uno sobre s más uno al cuadrado más dieciséis.
+El cociente tiene un cero doble en menos uno y polos en menos uno más y menos j cuatro.
+Uno de los ceros cancela el polo de la entrada, y por eso la salida medida no contiene un término e a la menos t sin coseno.
 Errata del libro: ejemplo 16.7, p. 727, dice «De la tabla 16.2, se obtiene»; debe decir tabla 15.2, porque el capítulo 16 no tiene tabla 16.2 (su única tabla es la 16.1, de impedancias) y el par de la senoide amortiguada que se usa está en la tabla 15.2.
+:::
+
+## Ejemplo 16.7: la división, $h(t)$ y la verificación
+
+$$
+H(s) = 10 - \frac{160}{(s + 1)^2 + 16} = 10 - 40\,\frac{4}{(s + 1)^2 + 4^2}
+$$
+
+- $h(t) = 10\,\delta(t) - 40\,e^{-t}\,\text{sen}\,4t\,u(t)$.
+- $H$ no es estrictamente propia: $h(t)$ tiene un impulso de peso $H(\infty) = 10$.
+- Verificación: la convolución $h * x$ devuelve $10e^{-t}\cos 4t$.
+
+::: {.ref}
+Sección 16.4, ejemplo 16.7, p. 727; convolución, sección 15.5.
+:::
+
+::: {.notes}
+El numerador, diez por s cuadrado más dos s más uno, es diez veces el denominador menos ciento sesenta.
+Queda la constante diez, que en el tiempo es un impulso, y un resto que, escrito con un cuatro en el numerador, es el par del seno amortiguado.
+Una función que no es estrictamente propia deja pasar parte de la entrada sin demora, y su respuesta al impulso contiene un impulso; por eso la salida salta a diez cuando la entrada salta a uno.
+La verificación se hace en el tiempo, con la integral de convolución de la respuesta al impulso con la entrada.
+El impulso aporta diez e a la menos t; el otro término, menos diez e a la menos t por uno menos coseno de cuatro t.
+La suma es la salida dada, y la misma integral evaluada numéricamente coincide con ella.
+El problema de práctica 16.7 hace el camino en el otro sentido: da la función y la entrada, y pide la salida.
 :::
 
 ## Ejemplo 16.8 del libro: una impedancia de transferencia
@@ -705,14 +958,10 @@ Errata del libro: ejemplo 16.7, p. 727, dice «De la tabla 16.2, se obtiene»; d
 ![](img/cap16/fig-16-18.png){fig-alt="Figura 16.18, ya en s: una fuente V(s), con el + arriba, entrega Io a través de un resistor de 1 Ω a un nodo superior; de ese nodo baja I1 por una rama con la impedancia s y un resistor de 4 Ω, y sigue I2 por un capacitor de impedancia 1/(2s) hacia un resistor de 2 Ω que baja a la referencia, sobre el que se mide Vo, positiva arriba." width="100%"}
 :::
 ::: {.column width="58%"}
-- $V_o = 1$ V: $I_2 = 0.5$ A, $V_1 = 1 + 1/(4s)$.
+- $H = V_o/I_o$, en ohms; el resistor de 1 Ω no interviene.
+- Escalera, con $V_o = 1$ V: $I_2 = 0.5$ A.
+- $V_1 = I_2\,(2 + 1/(2s)) = (4s + 1)/(4s)$.
 - $I_1 = V_1/(s + 4)$ e $I_o = I_1 + I_2$.
-
-$$
-H(s) = \frac{V_o}{I_o} = \frac{4s(s + 4)}{2s^2 + 12s + 1}
-$$
-
-- Divisor de corriente: el mismo resultado.
 :::
 ::::
 
@@ -722,9 +971,39 @@ Sección 16.4, ejemplo 16.8, figura 16.18, p. 728.
 
 ::: {.notes}
 La salida es una tensión y la entrada una corriente, la que entrega la fuente, así que H es una impedancia de transferencia, en ohms.
-Por la escalera, con un volt en el resistor de dos ohms, la rama de salida lleva medio ampere, y la tensión del nodo superior es ese medio ampere por dos más uno sobre dos s.
-Esa misma tensión está sobre la rama de s más cuatro, que lleva I uno; la suma de las dos ramas es la corriente de entrada, y H es su inversa.
-El libro llega al mismo resultado con un divisor de corriente entre las dos ramas.
+El resistor de un ohm en serie con la fuente no interviene: conduce la corriente de entrada cualquiera sea su valor.
+El libro aplica los dos métodos de la sección; aquí se muestra primero la escalera, que supone la salida y recorre el circuito hacia la fuente.
+Con un volt en el resistor de dos ohms, la rama de salida lleva medio ampere, y la tensión del nodo superior es ese medio ampere por dos más uno sobre dos s.
+Esa misma tensión está sobre la otra rama, de impedancia s más cuatro, que lleva I uno.
+La suma de las dos corrientes de rama es la corriente de entrada que hace falta para tener un volt a la salida.
+Ningún paso requiere resolver un sistema de ecuaciones.
+:::
+
+## Ejemplo 16.8: resultado y verificación
+
+$$
+I_o = \frac{4s + 1}{4s\,(s + 4)} + \frac12 = \frac{2s^2 + 12s + 1}{4s\,(s + 4)}
+$$
+
+$$
+H(s) = \frac{V_o}{I_o} = \frac{4s\,(s + 4)}{2s^2 + 12s + 1}
+$$
+
+- Divisor de corriente: $V_o = 2\,(s + 4)\,I_o/(s + 6 + 1/(2s))$, la misma función.
+- Verificación: $H(0) = 0$, capacitor abierto; $H(\infty) = 2\,\Omega$, inductor abierto.
+
+::: {.ref}
+Sección 16.4, ejemplo 16.8, p. 728.
+:::
+
+::: {.notes}
+Sumando las dos corrientes con denominador común queda dos s cuadrado más doce s más uno sobre cuatro s por s más cuatro; como la salida es un volt, H es la inversa.
+El otro método, suponer la entrada, usa un divisor de corriente: la rama de salida recibe la parte de la corriente que fija la impedancia de la otra rama, y la tensión es dos ohms por esa corriente.
+Multiplicando numerador y denominador por dos s se llega a la misma función.
+Los límites la confirman sin cálculo.
+En cd el capacitor es un circuito abierto y la rama de salida no conduce: H vale cero, el cero en el origen.
+En alta frecuencia el inductor es un circuito abierto y toda la corriente pasa por la rama de salida: H tiende a dos ohms.
+El segundo cero, en menos cuatro, es el valor de s que anula la impedancia de la otra rama.
 El problema de práctica 16.8 pide la otra rama: I uno sobre I o, cuatro s más uno sobre el mismo denominador.
 :::
 
@@ -735,7 +1014,7 @@ El problema de práctica 16.8 pide la otra rama: I uno sobre I o, cuatro s más 
 ![](img/cap16/fig-16-19.png){fig-alt="Figura 16.19: una fuente Vi en serie con un resistor de 1 Ω llega al nodo a; entre a y el nodo inferior b hay otro resistor de 1 Ω; desde a, un inductor de impedancia s lleva a un resistor de carga de 1 Ω, sobre el que se mide Vo." width="100%"}
 :::
 ::: {.column width="60%"}
-- $V_o = 1$ V: la carga y el inductor llevan 1 A, y $V_a = s + 1$.
+- $V_o = 1$ V: la carga y el inductor llevan 1 A, y ${V_a = s + 1}$.
 - El resistor de $a$ lleva $s + 1$ A; el de entrada, $s + 2$ A.
 - La fuente: $V_i = (s + 1) + (s + 2) = 2s + 3$.
 
@@ -743,7 +1022,7 @@ $$
 H(s) = \frac{V_o}{V_i} = \frac{1/2}{s + 3/2}
 $$
 
-- $H(0) = 1/3$: con el inductor en corto, el divisor de cd.
+- $H(0) = 1/3$: inductor en corto, divisor resistivo.
 :::
 ::::
 
@@ -845,8 +1124,8 @@ Las ecuaciones del circuito se escriben como un sistema de primer orden, una ecu
 x es el vector de estado con n componentes, z el de entradas y y el de salidas; el punto indica derivada respecto del tiempo.
 El libro llama a las matrices del sistema, de acoplamiento de entrada, de salida y de alimentación hacia delante.
 Esta forma importa para el curso porque es la de todos los programas de estabilidad de una red: cada generador, regulador, convertidor y carga dinámica agrega sus estados, y la red los acopla.
-La matriz A de toda la red, con miles de filas, se forma con el mismo procedimiento que se usa aquí con dos o tres estados.
 Un sistema descrito por una ecuación diferencial de orden n también entra en esta forma, tomando como estado la salida y sus derivadas, como en el ejemplo 16.12.
+Errata del libro: definición que sigue a (16.20), p. 731, dice ẋ(t) para el vector de componentes x₁(t), …, xₙ(t); debe decir x(t), porque es el vector de estado sin derivar, y el libro define a continuación ẋ(t) como el vector de las derivadas ẋ₁(t), …, ẋₙ(t).
 :::
 
 ## Del modelo de estado a la función de transferencia
@@ -941,34 +1220,89 @@ Errata del libro: ejemplo 16.10, p. 733, escribe (sI − A)⁻¹ como «adjunto 
 
 ## Ejemplo 16.11 del libro: dos entradas y dos salidas
 
-![](img/cap16/fig-16-24.png){fig-alt="Figura 16.24: a la izquierda, la fuente vs, con el + arriba, entrega i1 a través de un resistor de 1 Ω al nodo 1; del nodo 1 baja el inductor de 1/6 H con la corriente i hacia abajo; entre los nodos 1 y 2 hay un resistor de 2 Ω con la tensión vo, + a la izquierda; del nodo 2 baja el capacitor de 1/3 F con la tensión v, positiva arriba; del nodo 2, un resistor de 3 Ω, por el que sale io hacia la derecha, llega a la fuente vi, con el + arriba." width="100%" style="max-height: 36vh"}
+![](img/cap16/fig-16-24.png){fig-alt="Figura 16.24: a la izquierda, la fuente vs, con el + arriba, entrega i1 a través de un resistor de 1 Ω al nodo 1; del nodo 1 baja el inductor de 1/6 H con la corriente i hacia abajo; entre los nodos 1 y 2 hay un resistor de 2 Ω con la tensión vo, + a la izquierda; del nodo 2 baja el capacitor de 1/3 F con la tensión v, positiva arriba; del nodo 2, un resistor de 3 Ω, por el que sale io hacia la derecha, llega a la fuente vi, con el + arriba." width="100%" style="max-height: 40vh"}
 
-$$
-\mathbf{A} = \begin{bmatrix}-2 & -1 \\ 2 & -4\end{bmatrix},
-\quad
-\mathbf{B} = \begin{bmatrix}1 & 1 \\ 4 & 0\end{bmatrix},
-\quad
-\mathbf{D} = \begin{bmatrix}2/3 & 0 \\ 0 & -1/3\end{bmatrix}
-$$
-
-- Estado $[v,\ i]$; autovalores $-3 \pm j1$, el denominador $s^2 + 6s + 10$ de las cuatro $H_{kj}$.
+- Entradas $v_s$ y $v_i$; salidas $v_o$ e $i_o$; estado $[v,\ i]$, del capacitor y del inductor.
+- Kirchhoff introduce $i_1$, $v_o$ e $i_o$: hay que eliminarlas.
 
 ::: {.ref}
-Sección 16.5, ejemplo 16.11, figura 16.24, pp. 734–735.
+Sección 16.5, ejemplo 16.11, figura 16.24, p. 734.
 :::
 
 ::: {.notes}
 Las entradas son las dos fuentes, v s y v i, y las salidas, la tensión v o del resistor de dos ohms y la corriente i o del de tres.
-El estado es la tensión del capacitor y la corriente del inductor.
-Hay que eliminar la corriente i uno de la fuente: la ley de tensiones en la malla exterior y la de corrientes en el nodo 1 la dejan en función del estado y de v s.
-Con eso se obtienen las dos filas de A y de B.
+El estado es la tensión del capacitor de un tercio de faradio, que es la del nodo 2, y la corriente del inductor de un sexto de henry, que baja del nodo 1 a la referencia.
+Cada ecuación de estado tiene que expresar la tensión del inductor o la corriente del capacitor en función del estado y de las entradas, sin otras variables.
+Las leyes de Kirchhoff, sin embargo, introducen tres variables auxiliares: la corriente i uno que entrega la fuente v s, y las dos salidas.
+Eliminarlas es el paso laborioso del procedimiento, y se muestra en la diapositiva siguiente.
+Con dos entradas y dos salidas, una descripción con funciones de transferencia necesitaría cuatro; el modelo de estado las contiene todas.
+:::
+
+## Ejemplo 16.11: de Kirchhoff a las ecuaciones de estado
+
+- Lazos: $v_s = i_1 + \tfrac16\,\dot{\imath}$ y $v_s = i_1 + v_o + v$.
+- Nodos: $i_1 = i + \tfrac12\,v_o$ y $\tfrac12\,v_o = \tfrac13\,\dot v + i_o$; rama: $i_o = \tfrac13\,(v - v_i)$.
+
+$$
+i_1 = \frac{2i - v + v_s}{3},
+\qquad
+v_o = -\frac23\,(v + i - v_s)
+$$
+
+$$
+\dot{\imath} = 2v - 4i + 4v_s,
+\qquad
+\dot v = -2v - i + v_s + v_i
+$$
+
+::: {.ref}
+Sección 16.5, ejemplo 16.11, ecuaciones (16.11.1) a (16.11.9), pp. 734–735.
+:::
+
+::: {.notes}
+Cinco relaciones describen el circuito: la ley de tensiones en el lazo de la fuente v s y el inductor, y en el lazo que llega hasta el capacitor; la ley de corrientes en los nodos 1 y 2; y la ley de Ohm en la rama de la fuente v i.
+De la ecuación del nodo 1 se despeja v o como dos por i uno menos i; llevada al lazo del capacitor, da i uno en función del estado y de v s.
+Con ese valor, v o queda como menos dos tercios de v más i menos v s, que ya es una de las ecuaciones de salida.
+Reemplazando i uno en el lazo del inductor se obtiene la derivada de la corriente; reemplazando v o e i o en el nodo 2, la derivada de la tensión.
+En las dos ecuaciones finales sólo aparecen el estado y las entradas.
+La fuente v i no interviene en la ecuación del inductor: sólo llega al estado a través del capacitor.
+:::
+
+## Ejemplo 16.11: las matrices y la verificación
+
+$$
+\mathbf{A} = \begin{bmatrix}-2 & -1 \\ 2 & -4\end{bmatrix},
+\qquad
+\mathbf{B} = \begin{bmatrix}1 & 1 \\ 4 & 0\end{bmatrix}
+$$
+
+$$
+\mathbf{C} = \begin{bmatrix}-2/3 & -2/3 \\ 1/3 & 0\end{bmatrix},
+\qquad
+\mathbf{D} = \begin{bmatrix}2/3 & 0 \\ 0 & -1/3\end{bmatrix}
+$$
+
+- Autovalores $-3 \pm j1$: el denominador $s^2 + 6s + 10$ de las cuatro $H_{kj}$.
+- Verificación en cd: $v_o = -0.4\,v_i$, $i_o = -0.2\,v_i$, y $v_s$ no llega a las salidas.
+
+::: {.ref}
+Sección 16.5, ejemplo 16.11, ecuación (16.11.10), p. 735.
+:::
+
+::: {.notes}
+Con el estado ordenado como tensión y corriente, las entradas como v s y v i, y las salidas como v o e i o, las cuatro ecuaciones dan las cuatro matrices.
 Las dos salidas dependen directamente de las fuentes, no sólo del estado, y por eso D no es nula: es la parte de cada entrada que llega a la salida sin pasar por el estado.
-La matriz de transferencia tiene cuatro elementos, uno por par salida–entrada, y todos comparten el denominador s cuadrado más seis s más diez.
+El determinante de s I menos A es s más dos por s más cuatro, más dos: s cuadrado más seis s más diez, con raíces en menos tres más y menos j uno.
+Las cuatro funciones de transferencia comparten ese denominador; los apuntes dan los cuatro numeradores.
+La verificación usa el circuito en cd: el inductor en cortocircuito deja el nodo 1 en la referencia, así que v s no llega a ninguna salida, y v i se reparte en el divisor de tres y dos ohms.
+Los valores coinciden con la matriz de transferencia evaluada en s igual a cero.
+En alta frecuencia la matriz tiende a D.
 :::
 
 ## Ejemplo 16.12 del libro: de una ecuación diferencial al estado
 
-- $\ddot y + 3\dot y + 2y = 5z$, con $x_1 = y$ y $x_2 = \dot y$; no hay circuito.
+- $\ddot y + 3\dot y + 2y = 5z$, sin circuito; estado $x_1 = y$ y $x_2 = \dot y$.
+- $\dot x_1 = x_2$, y la ecuación despejada: $\dot x_2 = -2x_1 - 3x_2 + 5z$.
 
 $$
 \dot{\mathbf{x}} = \begin{bmatrix}0 & 1 \\ -2 & -3\end{bmatrix}\mathbf{x} + \begin{bmatrix}0 \\ 5\end{bmatrix} z,
@@ -976,7 +1310,32 @@ $$
 y = \begin{bmatrix}1 & 0\end{bmatrix}\mathbf{x}
 $$
 
-- $H(s) = 5/[(s + 1)(s + 2)]$, igual que transformar la ecuación.
+- La última fila de $\mathbf{A}$: los coeficientes de la ecuación con el signo cambiado.
+
+::: {.ref}
+Sección 16.5, ejemplo 16.12, ecuaciones (16.12.1) a (16.12.6), p. 736.
+:::
+
+::: {.notes}
+El ejemplo no tiene circuito: parte de una ecuación diferencial de segundo orden y la lleva a la forma estándar.
+Como la ecuación es de segundo orden, hacen falta dos variables de estado, y se toman la salida y su derivada.
+La primera ecuación de estado es la definición de la segunda variable: la derivada de x uno es x dos.
+La segunda es la propia ecuación diferencial despejada para su derivada más alta, que es la derivada de x dos.
+Por eso la última fila de A lleva los coeficientes de la ecuación con el signo cambiado, y B lleva el cinco de la entrada.
+La salida es el primer estado, así que C es uno y cero.
+El procedimiento vale para cualquier orden: las primeras filas de A tienen un uno a la derecha de la diagonal y la última, los coeficientes.
+:::
+
+## Ejemplo 16.12: función de transferencia y verificación
+
+$$
+(s\mathbf{I} - \mathbf{A})^{-1}\mathbf{B} = \frac{1}{(s + 1)(s + 2)}\begin{bmatrix}5 \\ 5s\end{bmatrix},
+\qquad
+H(s) = \frac{5}{(s + 1)(s + 2)}
+$$
+
+- Igual que transformar la ecuación: $(s^2 + 3s + 2)\,Y = 5Z$.
+- Escalón: $y = 2.5 - 5e^{-t} + 2.5e^{-2t}$; el valor final es $H(0) = 2.5$.
 - Problema de práctica 16.12: tercer orden, autovalores $-1$, $-2$ y $-3$.
 
 ::: {.ref}
@@ -984,11 +1343,13 @@ Sección 16.5, ejemplo 16.12, p. 736.
 :::
 
 ::: {.notes}
-El ejemplo no tiene circuito: parte de una ecuación diferencial de segundo orden y la lleva a la forma estándar.
-Se toman como estado la salida y su derivada.
-La primera ecuación de estado es inmediata, la derivada de x uno es x dos; la segunda es la propia ecuación despejada, así que la última fila de A son los coeficientes de la ecuación con el signo cambiado, y B lleva el cinco de la entrada.
-La salida es el primer estado.
-Con la fórmula de la matriz de transferencia resulta cinco sobre s más uno por s más dos, lo mismo que transformar la ecuación con condiciones nulas, y los autovalores de A son menos uno y menos dos.
+La matriz s I menos A tiene s y s más tres en la diagonal, y su determinante es s por s más tres, más dos: s más uno por s más dos.
+La inversa por B da una columna con cinco y cinco s sobre ese determinante, y C toma el primer elemento.
+El segundo elemento es s veces el primero, como corresponde a que el segundo estado sea la derivada del primero.
+La función coincide con la que se obtiene al transformar la ecuación con condiciones nulas, y los autovalores de A, menos uno y menos dos, son las raíces del denominador.
+Ante un escalón unitario, los residuos son 2.5, menos cinco y 2.5.
+El valor final es el que deja la ecuación con las derivadas anuladas, dos por y igual a cinco; la salida y su derivada parten de cero.
+La integración numérica del modelo de estado coincide con esa fórmula.
 El problema de práctica 16.12 hace lo mismo con tres estados.
 :::
 
@@ -1100,10 +1461,11 @@ Los cuatro tienen el mismo denominador, como anticipaba la adjunta.
 ![](img/cap16/grafica-alimentador-estado.png){fig-alt="Gráfica de la simulación del tramo de alimentador durante 100 ms. Arriba, la tensión al final del tramo: sube a 14.72 kV a los 1.41 ms, oscila amortiguada unos milisegundos y se asienta en una senoide de 10.54 kV de pico; en t = 40 ms, marcado con una línea de trazos y el rótulo carga extra, aparece un pequeño transitorio y la amplitud baja a unos 9.98 kV. Abajo, la corriente del tramo: un pico de 499 A a los 0.77 ms, oscilaciones que se apagan, unos 195 A de pico en régimen y unos 260 A después de los 40 ms." width="100%" style="max-height: 60vh"}
 :::
 ::: {.column width="42%"}
-- Energización: 14.72 kV ($1.366\,V_m$) y 499 A.
+- Energización: 14.72 kV ($1.366\,V_m$).
+- Corriente al energizar: 499 A.
 - Régimen: 10.54 kV de pico; con 150 A extra desde 40 ms, 9.98 kV.
 - En una red: miles de estados; cada autovalor es un modo.
-- La topología cambia $\mathbf{A}$, y con ella los modos.
+- La topología fija $\mathbf{A}$ y sus modos.
 :::
 ::::
 
@@ -1169,18 +1531,18 @@ Sección 16.6.1, ecuaciones (16.31) a (16.33), p. 738.
 ::: {.notes}
 Un circuito formado sólo por resistores, inductores y capacitores no puede tener una respuesta que crezca con las fuentes apagadas: no hay un elemento que aporte la energía.
 El libro lo muestra con el RLC serie: con elementos positivos, los dos polos tienen parte real negativa.
-Una fuente dependiente o un amplificador operacional, en cambio, pueden comportarse como una resistencia negativa; los dos ejemplos del libro que siguen buscan la ganancia en la que eso ocurre.
-La regla del segundo orden se deduce de que la suma de las raíces es menos b y el producto es c; desde el tercer orden ya no es suficiente.
+Una fuente dependiente o un amplificador operacional, en cambio, pueden comportarse como una resistencia negativa.
 Errata del libro: ecuación (16.31), p. 738, dice 1/L en el numerador; debe decir 1/(LC), porque se obtiene al multiplicar por sC el numerador y el denominador de (1/sC)/(R + sL + 1/sC) y dividir por LC; con 1/L la ganancia de cd, H(0), valdría C en lugar de 1, y con el capacitor abierto en cd la salida tiene que ser igual a la entrada.
+Errata del libro: definición que sigue a (16.32), p. 738, dice ω₀ = 1/LC; debe decir ω₀ = 1/√(LC), porque el término independiente del denominador de (16.31) es ω₀² = 1/(LC), como en el capítulo 8, y 1/(LC) se mide en 1/s², no en rad/s.
 :::
 
 ## Ejemplo 16.13 del libro: una fuente controlada que desestabiliza
 
 ![](img/cap16/fig-16-28.png){fig-alt="Figura 16.28, en s: a la izquierda, la fuente Vi, con el + arriba; arriba, dos resistores R; en la rama central, un capacitor de impedancia 1/sC; a la derecha, la fuente de tensión controlada kI1, en rombo, con el + abajo; las corrientes de lazo I1 e I2 circulan en sentido horario." width="100%" style="max-height: 30vh"}
 
-- Lazos: $\Delta = (R + 1/sC)^2 - (k + 1/sC)/(sC) = (sR^2C + 2R - k)/(sC)$.
-- Un solo polo, $p = (k - 2R)/(R^2C)$: estable si $k < 2R$.
-- Problema de práctica 16.13: con $\beta V_o$, estable si $\beta > -1/R$.
+- Se pide para qué valores de $k$ es estable: sólo importan los polos.
+- Los polos son los ceros del determinante $\Delta$ de las ecuaciones de lazo.
+- Un solo capacitor: primer orden, un solo polo.
 
 ::: {.ref}
 Sección 16.6.1, ejemplo 16.13, figura 16.28, p. 739.
@@ -1188,24 +1550,51 @@ Sección 16.6.1, ejemplo 16.13, figura 16.28, p. 739.
 
 ::: {.notes}
 El circuito tiene dos lazos que comparten el capacitor, y en el de la derecha hay una fuente de tensión controlada por la corriente del primero.
-La matriz de lazos deja de ser simétrica por la fuente controlada: en la segunda fila aparece k más uno sobre s C.
-Su determinante, desarrollado, pierde los términos en uno sobre s cuadrado C cuadrado, que se cancelan, y queda un numerador de primer grado: un solo polo.
+La estabilidad depende sólo de los polos, y no hace falta elegir una salida.
+Al resolver las ecuaciones de lazo por determinantes, cualquier corriente es un cofactor dividido por el determinante del sistema, de modo que los polos de todas las funciones de transferencia son los ceros de ese determinante.
+Como el circuito tiene un solo elemento almacenador, es de primer orden y se espera un solo polo, aunque tenga dos lazos.
+La pregunta es dónde queda ese polo según el valor de k, que tiene unidades de ohm porque convierte una corriente en una tensión.
+Con k igual a cero la fuente es un cortocircuito y el circuito es pasivo: ese caso tiene que resultar estable.
+:::
+
+## Ejemplo 16.13: determinante, polo y verificación
+
+$$
+\begin{aligned}
+V_i &= \left(R + \frac{1}{sC}\right)I_1 - \frac{1}{sC}\,I_2 \\
+0 &= -\left(k + \frac{1}{sC}\right)I_1 + \left(R + \frac{1}{sC}\right)I_2
+\end{aligned}
+$$
+
+- $\Delta = (sR^2C + 2R - k)/(sC)$: los términos en $1/(sC)^2$ se cancelan.
+- Polo $p = (k - 2R)/(R^2C)$: estable si $k < 2R$.
+- Verificación: con $k = 0$, $p = -2/(RC)$, el de $C$ con $R/2$.
+
+::: {.ref}
+Sección 16.6.1, ejemplo 16.13, ecuaciones (16.13.1) a (16.13.3), p. 739.
+:::
+
+::: {.notes}
+En el segundo lazo, la fuente controlada, con el borne positivo abajo, aporta menos k por I uno al recorrerla en sentido horario.
+Por eso la matriz de lazos deja de ser simétrica: en la segunda fila aparece k más uno sobre s C.
+Al desarrollar el determinante, los términos en uno sobre s cuadrado C cuadrado se cancelan y queda un numerador de primer grado: un solo polo.
 El polo es k menos dos R sobre R cuadrado C, negativo mientras k sea menor que dos R.
 Con k mayor, la fuente controlada entrega más energía de la que disipan los dos resistores y la respuesta crece.
-Con k igual a cero el circuito es pasivo y el polo, menos dos sobre R C, está a la izquierda, como debe ser.
+Con k igual a cero el capacitor ve los dos resistores en paralelo, y el polo es menos dos sobre R C, como da la fórmula.
+Un análisis nodal da el mismo denominador.
+Con datos supuestos, R de un ohm y C de un faradio, el polo está en menos uno con k igual a uno y en más uno con k igual a tres.
+El problema de práctica 16.13, con una fuente de corriente controlada beta V o, es estable si beta es mayor que menos uno sobre R.
 :::
 
 ## Ejemplo 16.14 del libro: el borde de un filtro activo
-
-- El filtro, sin circuito en el libro:
 
 $$
 H(s) = \frac{k}{s^2 + (4 - k)\,s + 1}
 $$
 
-- $b = 4 - k$ y $c = 1$: estable si $k < 4$.
-- $k = 4$: polos en $\pm j1$, oscila; $k = 5$: $0.5 \pm j0.866$, inestable.
-- Problema de práctica 16.14: estable si $\alpha > -10$; con $\alpha = -10$ oscila a 5 rad/s.
+- $b = 4 - k$ y $c = 1$: la suma de los polos es $-b$ y su producto, $c$.
+- Producto positivo: los dos polos tienen parte real del mismo signo.
+- A la izquierda si y sólo si $b > 0$: estable si $k < 4$.
 
 ::: {.ref}
 Sección 16.6.1, ejemplo 16.14, pp. 739–740.
@@ -1213,11 +1602,41 @@ Sección 16.6.1, ejemplo 16.14, pp. 739–740.
 
 ::: {.notes}
 El libro da directamente la función de transferencia de un filtro activo de segundo orden, sin dibujar el circuito.
-Como el denominador es de segundo orden, basta con la regla de los signos: los dos coeficientes tienen que ser positivos.
-El término independiente vale uno siempre, así que la condición es sólo sobre el término en s: cuatro menos k mayor que cero.
-En el borde, con k igual a cuatro, el término en s desaparece y los polos quedan sobre el eje en más y menos j uno: el filtro se convierte en un oscilador de un radián por segundo.
-Con k igual a cinco, el par pasa a la derecha y la respuesta crece.
-El problema de práctica 16.14 repite el razonamiento con el parámetro en otra posición.
+El parámetro k aparece en el numerador y en el denominador, pero en el numerador sólo cambia la ganancia: los polos son las raíces del denominador.
+Como el denominador es de segundo orden, alcanza con la suma y el producto de las raíces.
+El producto es el término independiente, que vale uno siempre: si las raíces son reales tienen el mismo signo, y si son complejas comparten la parte real, menos b sobre dos.
+En los dos casos están a la izquierda si y sólo si b es positivo, es decir, cuatro menos k mayor que cero.
+El libro llega a la misma condición con la fórmula de las raíces.
+La diapositiva siguiente muestra cómo se mueven los polos cuando k crece.
+:::
+
+## Ejemplo 16.14: los polos al variar $k$
+
+| $k$ | Polos | Respuesta al impulso |
+|:--|:--|:--|
+| 1 | $-2.618$ y $-0.382$ | dos exponenciales que se apagan |
+| 2 | $-1$, doble | críticamente amortiguada |
+| 3 | $-0.5 \pm j0.866$ | senoide amortiguada |
+| 4 | $\pm j1$ | oscila a 1 rad/s sin apagarse |
+| 5 | $+0.5 \pm j0.866$ | crece: se duplica cada 1.386 s |
+| 6 | $+1$, doble | crece sin oscilar |
+
+: {tbl-colwidths="[12,36,52]"}
+
+- Problema de práctica 16.14: estable si $\alpha > -10$; con $\alpha = -10$ oscila a 5 rad/s.
+
+::: {.ref}
+Sección 16.6.1, ejemplo 16.14, p. 740; tabla propia.
+:::
+
+::: {.notes}
+La tabla recorre seis valores de k, calculados con las raíces del denominador; en cada fila la suma de los polos es k menos cuatro y su producto es uno.
+Con k igual a uno los polos son reales y negativos.
+Con k igual a dos se juntan en menos uno, y a partir de ahí forman un par complejo cuya parte real, k menos cuatro sobre dos, crece con k.
+En el borde, con k igual a cuatro, el término en s desaparece y los polos quedan sobre el eje en más y menos j uno: el filtro se convierte en un oscilador de un radián por segundo, la forma de la ecuación 16.33.
+Con k igual a cinco el par pasa a la derecha y la oscilación duplica su amplitud cada 1.386 segundos.
+Con k igual a seis los polos vuelven a ser reales, los dos en más uno, y la respuesta crece sin oscilar.
+El problema de práctica 16.14 repite el razonamiento con el parámetro sumado en lugar de restado.
 :::
 
 ## Ejemplo D (original): el lazo
@@ -1373,7 +1792,7 @@ Sin el capacitor, es el cortocircuito del capítulo 15.
 
 ![](img/cap16/grafica-compensacion-serie.png){fig-alt="Gráfica en dos paneles. A la izquierda, el plano s: un cero en el origen, los polos de la fuente en ±j314 marcados con cuadrados, y los polos de la línea compensada en −8.8 ± j174 para Rn = 0, que se corren hacia la derecha a −5.1 para Rn = 5 Ω, a −1.3 para Rn = 10 Ω y a +2.5 para Rn = 15 Ω, ya en el semiplano derecho. A la derecha, la corriente de falla durante 300 ms: sin compensación, una senoide de unos 2 kA desplazada por una componente de cd que se apaga; con compensación del 50 %, una senoide mayor modulada por una oscilación de 27.7 Hz que tarda en apagarse, con un mínimo de −5.07 kA a los 19.2 ms." style="max-height: 48vh"}
 
-- Régimen: 2825.7 A de pico (sin capacitor, 1959.6 A); un modo de 27.7 Hz ocupa el lugar de la cd.
+- Régimen: 2825.7 A de pico (sin capacitor, 1959.6 A); un modo de 27.7 Hz reemplaza a la cd.
 - $|i|$ máximo: 5069.4 A a 19.23 ms (sin compensar, 3606.6 A); capacitor serie: −430.1 kV.
 
 ::: {.ref}
@@ -1400,7 +1819,8 @@ Un análisis transitorio en ngspice con los valores de seis cifras da los mismos
 | 12 | $+0.227 \pm j174.26$ | inestable: la oscilación crece |
 | 15 | $+2.492 \pm j174.25$ | inestable (el de la gráfica) |
 
-- Simplificación: la máquina como $-R_n$ en serie; parte real $-(R - R_n)/(2L)$, umbral $R_n = R$.
+- Simplificación: la máquina como $-R_n$ en serie.
+- Parte real $-(R - R_n)/(2L)$: umbral en $R_n = R$.
 - El modo, $f\sqrt{X_C/X_L}$, depende de qué está conectado: es un problema de topología.
 
 ::: {.ref}
@@ -1438,16 +1858,15 @@ Como casi siempre hay más elementos que ecuaciones, algunos valores se fijan de
 
 :::: {.columns}
 ::: {.column width="50%"}
-![](img/cap16/fig-16-30.png){fig-alt="Circuito a) de la figura 16.30: una fuente vi(t), con el + arriba, alimenta a través de un inductor L un nodo del que bajan a tierra un capacitor C y un resistor R, sobre el que se mide vo(t), positiva arriba." style="height: 252px; max-height: 252px; width: 400px; max-width: none; object-fit: cover; object-position: top"}
+![](img/cap16/fig-16-30.png){fig-alt="Circuito a) de la figura 16.30: una fuente vi(t), con el + arriba, alimenta a través de un inductor L un nodo del que bajan a tierra un capacitor C y un resistor R, sobre el que se mide vo(t), positiva arriba." style="height: 340px; max-height: 340px; width: 540px; max-width: none; object-fit: cover; object-position: top"}
 :::
 ::: {.column width="50%"}
-![](img/cap16/fig-16-30.png){fig-alt="Circuito b) de la figura 16.30: el mismo circuito en s, con la impedancia sL, el capacitor 1/sC y el resistor R, y las corrientes de lazo i1 e i2 en sentido horario." style="height: 252px; max-height: 252px; width: 400px; max-width: none; object-fit: cover; object-position: bottom"}
+![](img/cap16/fig-16-30.png){fig-alt="Circuito b) de la figura 16.30: el mismo circuito en s, con la impedancia sL, el capacitor 1/sC y el resistor R, y las corrientes de lazo i1 e i2 en sentido horario." style="height: 340px; max-height: 340px; width: 540px; max-width: none; object-fit: cover; object-position: bottom"}
 :::
 ::::
 
-- Nodo: $V_o/V_i = [1/(LC)]/[s^2 + s/(RC) + 1/(LC)]$.
-- Para $10/(s^2 + 3s + 10)$: $LC = 0.1$ y $RC = 1/3$.
-- $R = 5\,\Omega$: $C = 66.67$ mF, $L = 1.5$ H; $R = 1\,\Omega$: $C = 333.3$ mF, $L = 0.3$ H.
+- Se pide $H(s) = 10/(s^2 + 3s + 10)$ con $R = 5\,\Omega$ y con $R = 1\,\Omega$.
+- Un nodo, la salida: $(V_o - V_i)/(sL) + sC\,V_o + V_o/R = 0$.
 
 ::: {.ref}
 Sección 16.6.2, ejemplo 16.15, figura 16.30, p. 741.
@@ -1455,10 +1874,34 @@ Sección 16.6.2, ejemplo 16.15, figura 16.30, p. 741.
 
 ::: {.notes}
 El libro da la topología: un inductor en serie desde la fuente y, a la salida, un capacitor y un resistor en paralelo.
-Un solo nodo basta para obtener su función de transferencia en forma general, con uno sobre L C en el numerador y en el término independiente, y uno sobre R C en el término en s.
+Quedan los otros dos pasos de la síntesis: obtener la función de transferencia de esa topología con los elementos como símbolos, e igualar sus coeficientes con los de la función pedida.
+El circuito tiene un solo nodo con tensión desconocida, que además es la salida, y por eso el análisis nodal es el más breve.
+La ley de corrientes en ese nodo suma la corriente que llega por el inductor, la del capacitor y la del resistor.
+Multiplicando por s L R y agrupando, queda un polinomio de segundo grado en s por la tensión de salida, igual a R por la tensión de entrada.
+El libro pide dos diseños, con resistores de cinco y de un ohm, para mostrar que la respuesta no es única.
+:::
+
+## Ejemplo 16.15: igualar coeficientes
+
+$$
+\frac{V_o}{V_i} = \frac{1/(LC)}{s^2 + s/(RC) + 1/(LC)}
+$$
+
+- $1/(LC) = 10$ y $1/(RC) = 3$: $C = 1/(3R)$ y $L = 0.3R$.
+- $R = 5\,\Omega$: $C = 66.67$ mF, $L = 1.5$ H; $R = 1\,\Omega$: $C = 333.3$ mF, $L = 0.3$ H.
+- Verificación: en $s = j2$ los dos diseños dan $1.1785\angle{-45^\circ}$, como $10/(6 + j6)$.
+
+::: {.ref}
+Sección 16.6.2, ejemplo 16.15, pp. 741–743; escalamiento, sección 14.9.
+:::
+
+::: {.notes}
+Dividiendo la ecuación del nodo por R L C, la función de la topología tiene uno sobre L C en el numerador y en el término independiente, y uno sobre R C en el término en s.
 Igualando con la función pedida quedan dos ecuaciones, L C igual a 0.1 y R C igual a un tercio, para tres incógnitas: hay que fijar una.
 Con R de cinco ohms resultan un capacitor de 66.67 milifaradios y un inductor de 1.5 henrys; con R de un ohm, 333.3 milifaradios y 0.3 henrys.
-Las dos soluciones son igual de válidas, y eso es lo que distingue a la síntesis del análisis.
+La verificación evalúa el divisor de tensión con los elementos de cada diseño en s igual a j dos: los dos dan el mismo número complejo que la función pedida.
+Las dos soluciones son igual de válidas.
+Una es la otra con todas las impedancias multiplicadas por cinco, el escalamiento de magnitud del capítulo 14, que no altera un cociente de tensiones; cada valor de R da un circuito distinto de la misma familia.
 El libro comprueba el resultado con un análisis de lazos del circuito b para un escalón.
 :::
 
@@ -1509,7 +1952,8 @@ $$
 $$
 
 - $R_1 = R_2 = 10$ kΩ: $C_1 = 2\,\mu$F y $C_2 = 5$ nF.
-- $\omega_0 = 1000$ rad/s, $\zeta = 0.05$, $Q = 10$: polos $-50 \pm j998.7$.
+- $\omega_0 = 1000$ rad/s, $\zeta = 0.05$, $Q = 10$.
+- Polos en $-50 \pm j998.7$.
 - $C_1/C_2 = 400 = (2Q)^2$: un filtro selectivo exige capacitores muy distintos.
 :::
 ::::

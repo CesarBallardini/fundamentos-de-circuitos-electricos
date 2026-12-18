@@ -115,6 +115,11 @@ Hay dos «frecuencias» y conviene no mezclarlas: $\omega$ en rad/s, que es la q
 Una red de 50 Hz tiene $\omega = 100\pi = 314.16\,\text{rad/s}$ y $T = 20\,\text{ms}$; una de 60 Hz, $\omega = 376.99\,\text{rad/s}$ y $T = 16.67\,\text{ms}$.
 El 377 que aparece en tantos problemas del libro es la frecuencia angular de las redes de 60 Hz.
 
+La figura 9.1 del libro dibuja la misma curva con dos ejes horizontales.
+En función del argumento $\omega t$, un ciclo ocupa $2\pi$ rad, cualquiera sea la frecuencia; en función del tiempo, ocupa $T$ segundos.
+Las dos lecturas se relacionan por una proporción que se usa en todo el capítulo: un ángulo $\alpha$ del ciclo equivale a un tiempo $(\alpha/360^\circ)\,T$ o, con $\alpha$ en radianes, $\alpha/\omega$.
+A 50 Hz, un cuarto de ciclo (90°) son 5 ms y un grado son 0.0556 ms.
+
 ### Fase, adelanto y atraso
 
 La forma general agrega una **fase** $\phi$:
@@ -137,6 +142,10 @@ $$
 
 con $\phi > 0$, $v_2$ pasa por cada máximo, cada cero y cada mínimo $\phi/\omega$ segundos antes que $v_1$: $v_2$ **adelanta** a $v_1$ en $\phi$ o, lo que es igual, $v_1$ **se atrasa** $\phi$ respecto de $v_2$.
 Si $\phi = 0$ están **en fase**; si no, están **desfasadas**.
+
+El adelanto se justifica al escribir $v_2(t) = V_m\operatorname{sen}\omega(t + \phi/\omega)$: es la curva de $v_1$ desplazada $\phi/\omega$ segundos hacia tiempos anteriores.
+En la gráfica en función del tiempo (figura 9.2 del libro), la senoide adelantada es entonces la que queda corrida hacia la **izquierda**; tomar por adelantada la que está más a la derecha es un error de lectura frecuente.
+Como la senoide se repite cada 360°, un adelanto de $\phi$ es también un atraso de $360^\circ - \phi$; se informa el desfase de módulo menor que 180°.
 La comparación sólo tiene sentido entre senoides de igual frecuencia (las amplitudes pueden ser distintas): con frecuencias distintas, la diferencia de fase cambia con el tiempo.
 
 ### Pasar de seno a coseno
@@ -163,6 +172,19 @@ $$
 \end{aligned}
 \tag{9.10}
 $$
+
+Cada línea de (9.10) resulta de (9.9) con $A = \omega t$ y $B$ igual a 180° o a 90°, porque $\cos 180^\circ = -1$, $\operatorname{sen}180^\circ = 0$, $\cos 90^\circ = 0$ y $\operatorname{sen}90^\circ = 1$.
+Por ejemplo,
+
+$$
+\cos(\omega t - 90^\circ) = \cos\omega t\cos 90^\circ + \operatorname{sen}\omega t\operatorname{sen}90^\circ = \operatorname{sen}\omega t
+$$
+
+$$
+\cos(\omega t \pm 180^\circ) = \cos\omega t\cos 180^\circ \mp \operatorname{sen}\omega t\operatorname{sen}180^\circ = -\cos\omega t
+$$
+
+En la gráfica, sumar o restar 180° al argumento desplaza la curva medio ciclo, lo que la invierte; restar 90° la atrasa un cuarto de ciclo, que es la distancia entre el máximo del coseno y el del seno.
 
 En la práctica bastan tres reglas, que se deducen de (9.10):
 
@@ -193,6 +215,16 @@ C = \sqrt{A^2 + B^2},
 \tag{9.12}
 $$
 
+La identidad se demuestra también sin el dibujo, al desarrollar el miembro derecho con (9.9):
+
+$$
+C\cos(\omega t - \theta) = C\cos\theta\,\cos\omega t + C\operatorname{sen}\theta\,\operatorname{sen}\omega t
+$$
+
+Para que esta expresión coincida con $A\cos\omega t + B\operatorname{sen}\omega t$ en todo instante deben cumplirse $A = C\cos\theta$ y $B = C\operatorname{sen}\theta$.
+Al elevar las dos igualdades al cuadrado y sumarlas se obtiene $C^2 = A^2 + B^2$; al dividir la segunda por la primera, $\tan\theta = B/A$.
+$A$ y $B$ son entonces los catetos de un triángulo rectángulo de hipotenusa $C$, que es el triángulo de la figura 9.4 del libro.
+
 Por ejemplo,
 
 $$
@@ -202,37 +234,101 @@ $$
 
 porque $C = \sqrt{9 + 16} = 5$ y $\theta = \tan^{-1}(-4/3) = -53.1^\circ$.
 El arcotangente devuelve ángulos entre $-90^\circ$ y $90^\circ$: si $A < 0$, el ángulo correcto es el que da la calculadora más 180°, y el dibujo muestra en qué cuadrante cae.
+Así, en $-3\cos\omega t + 4\operatorname{sen}\omega t$ la calculadora da $\tan^{-1}\bigl(4/(-3)\bigr) = -53.13^\circ$, pero como $A = C\cos\theta$ es negativo y $B = C\operatorname{sen}\theta$ positivo, $\theta$ está en el segundo cuadrante: $\theta = -53.13^\circ + 180^\circ = 126.87^\circ$, y la suma es $5\cos(\omega t - 126.87^\circ)$.
 
 !!! tip "El método gráfico es un adelanto de los fasores"
     La identidad (9.11) dice que $A\cos\omega t + B\operatorname{sen}\omega t$ es la parte real de $(A - jB)\,e^{j\omega t}$, y $C\angle{-\theta}$ es el número complejo $A - jB$ en forma polar.
     Los ejes de la figura 9.3, con el seno hacia abajo, son el plano complejo con el eje imaginario invertido: por eso el libro advierte que no hay que confundirlos con los ejes de los números complejos de la sección siguiente.
     Con fasores se hace el mismo cálculo sin dibujos ni ejes invertidos (ejemplo 9.6 del libro).
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 9.1 del libro: los parámetros de una senoide
 
-- Ejemplo 9.1 (p. 375): en $12\cos(50t + 10^\circ)$ se leen $V_m = 12\,\text{V}$, $\phi = 10^\circ$ y $\omega = 50\,\text{rad/s}$, de donde $T = 2\pi/50 = 0.1257\,\text{s}$ y $f = 1/T = 7.958\,\text{Hz}$.
+De la tensión $v(t) = 12\cos(50t + 10^\circ)$ V se piden la amplitud, la fase, el período y la frecuencia (p. 375).
 
-    ??? example "Código del ejemplo 9.1"
+*Planteo.*
+La expresión ya tiene la forma general $V_m\cos(\omega t + \phi)$, con amplitud positiva, de modo que cada parámetro se lee por su posición: el factor que multiplica al coseno, el coeficiente de $t$ y el ángulo que se suma.
+El período y la frecuencia no figuran en la expresión: se calculan a partir de $\omega$.
 
-        === "Python"
+*Ecuaciones.*
+Las de la sección: $T = 2\pi/\omega$ (9.2) y $f = 1/T$ (9.5).
 
-            ```python title="ejemplo_9_1.py"
-            --8<-- "docs/apuntes/src/cap09/ejemplo_9_1.py"
-            ```
+*Solución.*
+Se leen $V_m = 12\,\text{V}$, $\phi = 10^\circ$ y $\omega = 50\,\text{rad/s}$, y de ellos
 
-        === "Octave"
+$$
+T = \frac{2\pi}{50} = 0.12566\,\text{s} \approx 0.1257\,\text{s},
+\qquad
+f = \frac{1}{T} = \frac{1}{0.12566} = 7.958\,\text{Hz}
+$$
 
-            ```matlab title="ejemplo_9_1.m"
-            --8<-- "docs/apuntes/src/cap09/ejemplo_9_1.m"
-            ```
+*Verificación.*
+La frecuencia se obtiene también sin pasar por el período, con (9.6): $f = \omega/2\pi = 50/6.2832 = 7.958\,\text{Hz}$.
+La periodicidad se comprueba en dos instantes: $v(0) = 12\cos 10^\circ = 11.82\,\text{V}$ y $v(T) = 12\cos(360^\circ + 10^\circ) = 11.82\,\text{V}$; medio período después del origen, $v(T/2) = 12\cos 190^\circ = -11.82\,\text{V}$.
 
-- Ejemplo 9.2 (pp. 375–376): se comparan $v_1 = -10\cos(\omega t + 50^\circ)$ y $v_2 = 12\operatorname{sen}(\omega t - 10^\circ)$.
-  En coseno con amplitud positiva, $v_1 = 10\cos(\omega t - 130^\circ)$ (se restaron 180° para absorber el signo) y $v_2 = 12\cos(\omega t - 100^\circ)$ (se restaron 90° para pasar de seno a coseno).
-  Las fases son $-130^\circ$ y $-100^\circ$: **$v_2$ adelanta a $v_1$ en 30°**.
-  Con fasores se resuelve en una línea: $\mathbf{V}_2/\mathbf{V}_1 = (12\angle{-100^\circ})/(10\angle{-130^\circ}) = 1.2\angle 30^\circ$, y el ángulo del cociente es el adelanto de $v_2$ sobre $v_1$.
-  El libro lo resuelve también con el método gráfico (figura 9.5): $v_1$ es $-\cos\omega t$ girado $+50^\circ$ y $v_2$ es $\operatorname{sen}\omega t$ girado $-10^\circ$; entre las dos flechas quedan $90^\circ - 50^\circ - 10^\circ = 30^\circ$, y la de $v_2$ está más adelante en el sentido antihorario.
+*Interpretación.*
+La fase no interviene en $T$ ni en $f$: desplaza la curva en el tiempo.
+El máximo de 12 V no ocurre en $t = 0$, sino cuando el argumento se anula, $50t + 10^\circ = 0$: como 10° son $10/360$ de período, eso sucede $(10/360) \cdot 125.66\,\text{ms} = 3.49\,\text{ms}$ antes del origen.
+Los dos errores típicos son tomar el 50 por la frecuencia en hertz (es $\omega$, en rad/s) y evaluar el argumento sumando $50t$ en radianes con los 10 grados sin convertirlos.
+
+??? example "Código del ejemplo 9.1"
+
+    === "Python"
+
+        ```python title="ejemplo_9_1.py"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_9_1.m"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_1.m"
+        ```
+
+### Ejemplo 9.2 del libro: cuál de dos senoides adelanta
+
+Se pide el ángulo de fase entre $v_1 = -10\cos(\omega t + 50^\circ)$ y $v_2 = 12\operatorname{sen}(\omega t - 10^\circ)$, y cuál de las dos adelanta (pp. 375–376).
+
+*Planteo.*
+Las dos tensiones tienen la misma frecuencia, así que la comparación tiene sentido, pero no se pueden restar las fases tal como están escritas: $v_1$ tiene amplitud negativa y es un coseno; $v_2$ es un seno.
+Primero hay que llevarlas a la misma función con amplitud positiva.
+El libro lo hace de tres maneras: las dos en coseno, las dos en seno, y con el método gráfico.
+
+*Ecuaciones.*
+Las reglas que se deducen de (9.10): $-\cos x = \cos(x \pm 180^\circ)$, $\operatorname{sen}x = \cos(x - 90^\circ)$ y $-\cos x = \operatorname{sen}(x - 90^\circ)$.
+
+*Solución.*
+En coseno, el signo de $v_1$ se absorbe restando 180° y el seno de $v_2$ se convierte restando 90°:
+
+$$
+v_1 = 10\cos(\omega t + 50^\circ - 180^\circ) = 10\cos(\omega t - 130^\circ)
+$$
+
+$$
+v_2 = 12\cos(\omega t - 10^\circ - 90^\circ) = 12\cos(\omega t - 100^\circ)
+$$
+
+Las fases son $-130^\circ$ y $-100^\circ$, y su diferencia, $-100^\circ - (-130^\circ) = 30^\circ$: **$v_2$ adelanta a $v_1$ en 30°**.
+En seno, sólo hay que convertir $v_1$:
+
+$$
+v_1 = 10\operatorname{sen}(\omega t + 50^\circ - 90^\circ) = 10\operatorname{sen}(\omega t - 40^\circ)
+$$
+
+y frente a $v_2 = 12\operatorname{sen}(\omega t - 10^\circ)$ la diferencia vuelve a ser $-10^\circ - (-40^\circ) = 30^\circ$ a favor de $v_2$.
+Si para $v_1$ se hubiera elegido sumar 180°, $v_1 = 10\cos(\omega t + 230^\circ)$, la resta daría $-100^\circ - 230^\circ = -330^\circ$, que es el mismo adelanto de 30° más una vuelta completa: por eso conviene mantener las fases entre $-180^\circ$ y $180^\circ$.
+
+Con el método gráfico (figura 9.5), $v_1$ es $-\cos\omega t$ girado $+50^\circ$ y $v_2$ es $\operatorname{sen}\omega t$ girado $-10^\circ$.
+Entre el semieje de $-\cos\omega t$ y el de $\operatorname{sen}\omega t$ hay 90°; la flecha de $v_1$ ocupa 50° de ese cuadrante y la de $v_2$ otros 10°, de modo que entre las dos quedan $90^\circ - 50^\circ - 10^\circ = 30^\circ$, y la de $v_2$ está más adelante en el sentido antihorario.
 
 ![Figura 9.5: ejes del método gráfico, con cos ωt hacia la derecha y sen ωt hacia abajo; la flecha v1 está 50° por debajo del semieje horizontal izquierdo, el de −cos ωt, y la flecha v2, 10° a la izquierda del eje sen ωt; entre ambas hay 30°.](img/cap09/fig-9-05.png)
+
+*Verificación.*
+Con los fasores de la sección 9.3, la comparación es un cociente: $\mathbf{V}_2/\mathbf{V}_1 = (12\angle{-100^\circ})/(10\angle{-130^\circ}) = 1.2\angle 30^\circ$, y el ángulo del cociente es el adelanto de $v_2$ sobre $v_1$.
+Sin transformar nada, muestreando las dos expresiones originales en un ciclo (Python, NumPy), el máximo de $v_2$ se encuentra en $\omega t = 100^\circ$ y el de $v_1$ en $\omega t = 130^\circ$: $v_2$ llega a su máximo 30° antes.
+
+*Interpretación.*
+Las amplitudes, 10 V y 12 V, no intervienen en el desfase.
+En tiempo, 30° son un doceavo de período: a 50 Hz, 1.67 ms.
 
 ??? example "Código del ejemplo 9.2"
 
@@ -247,6 +343,8 @@ El arcotangente devuelve ángulos entre $-90^\circ$ y $90^\circ$: si $A < 0$, el
         ```matlab title="ejemplo_9_2.m"
         --8<-- "docs/apuntes/src/cap09/ejemplo_9_2.m"
         ```
+
+Para ejercitar la sección, los problemas de práctica 9.1 y 9.2 del libro (pp. 375–376) repiten estos dos ejemplos con una senoide en seno y con un desfase mayor que 90°.
 
 *Libro: sección 9.2, ecuaciones (9.1)–(9.13), figuras 9.1–9.5, ejemplos 9.1 y 9.2, pp. 371–376.*
 
@@ -318,6 +416,19 @@ Con $z_1 = x_1 + jy_1 = r_1\angle\phi_1$ y $z_2 = x_2 + jy_2 = r_2\angle\phi_2$:
 | Conjugado | $z^* = x - jy = r\angle{-\phi} = re^{-j\phi}$ | (9.18g) |
 | Inverso de $j$ | $\dfrac{1}{j} = -j$ | (9.18h) |
 
+Las fórmulas del producto, el cociente, el inverso y la raíz resultan de la forma exponencial y de las reglas de los exponentes:
+
+$$
+z_1 z_2 = r_1 e^{j\phi_1}\,r_2 e^{j\phi_2} = r_1 r_2\,e^{j(\phi_1 + \phi_2)},
+\qquad
+\sqrt{z} = \bigl(re^{j\phi}\bigr)^{1/2} = \sqrt{r}\,e^{j\phi/2}
+$$
+
+Los módulos se multiplican y los ángulos se suman; en el cociente, los módulos se dividen y los ángulos se restan.
+Para la suma no existe una regla equivalente en polar: se suman las partes reales y las imaginarias, como las componentes de dos vectores.
+La (9.18h) es el caso $z = j = 1\angle 90^\circ$ de (9.18e), $1/j = 1\angle{-90^\circ} = -j$, y se comprueba también al multiplicar numerador y denominador por $j$: $1/j = j/j^2 = -j$.
+La (9.18f) da una de las dos raíces cuadradas de $z$, la principal; la otra es su opuesta, girada 180°.
+
 Dos hechos de uso frecuente: multiplicar por $j = 1\angle 90^\circ$ gira 90° en sentido antihorario sin cambiar el módulo, y multiplicar por $-j$ gira 90° en sentido horario.
 Multiplicar por $e^{j\alpha} = 1\angle\alpha$ gira un ángulo $\alpha$ cualquiera: es exactamente lo que hace un transformador desfasador ideal (sección 9.8).
 
@@ -371,6 +482,7 @@ La figura 9.7 da la imagen geométrica.
 El complejo $\mathbf{V}e^{j\omega t}$ (el libro lo llama **sinor**) es una flecha de largo $V_m$ que gira en sentido antihorario a $\omega$ rad/s; su proyección sobre el eje real, en cada instante, es el valor de $v(t)$.
 El fasor es esa flecha en el instante $t = 0$.
 En la figura el plano está girado (el eje real vertical y el imaginario horizontal hacia la izquierda) para que la proyección se pueda dibujar al lado como una gráfica en función del tiempo.
+Cada vez que se escribe un fasor, el factor $e^{j\omega t}$ queda implícito: el fasor no registra la frecuencia, que debe anotarse aparte, y dos fasores de frecuencias distintas no pueden sumarse ni dibujarse en un mismo diagrama.
 
 ![Figura 9.7: a) en el plano complejo, con el eje Re vertical y el eje Im horizontal apuntando a la izquierda, una flecha de largo Vm forma un ángulo φ con el eje real y gira en sentido antihorario a ω rad/s sobre un círculo; se marca también su posición en t = t0. b) A la derecha, la proyección sobre el eje real dibujada en función de t: una senoide v(t) = Re(V e^{jωt}) que oscila entre Vm y −Vm, con líneas punteadas que unen la flecha con su valor en t = 0 y en t0.](img/cap09/fig-9-07.png)
 
@@ -430,7 +542,9 @@ j\omega\mathbf{V}
 \tag{9.27}
 $$
 
-y el de la integral, el cociente por $j\omega$ (la constante de integración se descarta, porque en estado estable senoidal no hay términos constantes):
+El mismo resultado se obtiene en un paso si se deriva dentro de la parte real, lo que es válido porque $\mathbf{V}$ es constante y $\operatorname{Re}$ es lineal: $\dfrac{d}{dt}\operatorname{Re}(\mathbf{V}e^{j\omega t}) = \operatorname{Re}(j\omega\mathbf{V}e^{j\omega t})$.
+
+El fasor de la integral es el cociente por $j\omega$ (la constante de integración se descarta, porque en estado estable senoidal no hay términos constantes):
 
 $$
 \int v\,dt
@@ -439,10 +553,25 @@ $$
 \tag{9.28}
 $$
 
+El libro lo enuncia sin desarrollarlo; los pasos son los de (9.26), con un atraso de 90° en lugar de un adelanto:
+
+$$
+\int v\,dt = \frac{V_m}{\omega}\operatorname{sen}(\omega t + \phi) = \frac{V_m}{\omega}\cos(\omega t + \phi - 90^\circ) = \operatorname{Re}\Bigl(\frac{V_m}{\omega}\,e^{j\phi}e^{-j90^\circ}e^{j\omega t}\Bigr) = \operatorname{Re}\Bigl(\frac{\mathbf{V}}{j\omega}\,e^{j\omega t}\Bigr)
+$$
+
+porque $e^{-j90^\circ} = -j = 1/j$.
+
 En el plano complejo, derivar es multiplicar el módulo por $\omega$ y girar $+90^\circ$; integrar es dividir el módulo por $\omega$ y girar $-90^\circ$.
 Con (9.27) y (9.28), una ecuación integrodiferencial lineal con excitación senoidal se convierte en una ecuación **algebraica** con coeficientes complejos, y su solución es directamente la respuesta de estado estable, sin condiciones iniciales (ejemplo 9.7 del libro).
 
 El otro uso inmediato es **sumar senoides de la misma frecuencia**: como $\operatorname{Re}$ es lineal, el fasor de una suma es la suma de los fasores.
+
+$$
+v_1 + v_2 = \operatorname{Re}(\mathbf{V}_1 e^{j\omega t}) + \operatorname{Re}(\mathbf{V}_2 e^{j\omega t}) = \operatorname{Re}\bigl[(\mathbf{V}_1 + \mathbf{V}_2)\,e^{j\omega t}\bigr]
+$$
+
+El paso exige que el factor $e^{j\omega t}$ sea el mismo en los dos términos, es decir, la misma frecuencia.
+La suma es otra senoide de esa frecuencia, cuya amplitud no es, en general, la suma de las amplitudes (ejemplo 9.6 del libro).
 Esto es lo que hace que las leyes de Kirchhoff valgan para fasores (sección 9.6).
 
 ### Tres diferencias entre $v(t)$ y $\mathbf{V}$
@@ -526,76 +655,323 @@ En una red de transmisión los módulos de las tensiones de barra se mantienen c
 Como el ejemplo muestra, la corriente de una línea la determina sobre todo la diferencia de ángulos y no la de módulos; con la potencia compleja del capítulo 11 se puede demostrar que, en una línea de reactancia $X$ y resistencia despreciable, la potencia activa transportada es $V_A V_B\operatorname{sen}\delta/X$ (con valores eficaces), donde $\delta$ es esa diferencia de ángulos.
 Las PMU tienen por función medir esos ángulos en tiempo real, y lo que miden son fasores en el sentido de esta sección, pero con módulo eficaz (como referencia, la norma IEEE C37.118 define así el sincrofasor, con referencia coseno).
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 9.3 del libro: operaciones con números complejos
 
-- Ejemplo 9.3 (pp. 381–382): $40\angle 50^\circ + 20\angle{-30^\circ} = (25.71 + j30.64) + (17.32 - j10) = 43.03 + j20.64 = 47.72\angle 25.63^\circ$, cuya raíz es $6.91\angle 12.81^\circ$ (se extrae la raíz del módulo y se divide el ángulo por dos).
-  En la parte b), $(3 - j5)^* = 3 + j5$, el denominador es $(2 + j4)(3 + j5) = -14 + j22 = 26.08\angle 122.47^\circ$, el numerador $10\angle{-30^\circ} + 3 - j4 = 11.66 - j9 = 14.73\angle{-37.66^\circ}$, y el cociente, $0.565\angle{-160.13^\circ}$.
+Se piden dos números complejos (pp. 381–382):
 
-    ??? example "Código del ejemplo 9.3"
+- a) $\bigl(40\angle 50^\circ + 20\angle{-30^\circ}\bigr)^{1/2}$;
+- b) $\dfrac{10\angle{-30^\circ} + (3 - j4)}{(2 + j4)(3 - j5)^*}$.
 
-        === "Python"
+*Planteo.*
+Cada operación se hace en la forma que le conviene.
+En a) hay una suma, que se hace en rectangular, y después una raíz, que se extrae en polar: son dos conversiones.
+En b) el numerador es una suma (rectangular); el denominador es un producto de dos números dados en rectangular con partes enteras, que se multiplica directamente con $j^2 = -1$; el cociente final se hace en polar.
 
-            ```python title="ejemplo_9_3.py"
-            --8<-- "docs/apuntes/src/cap09/ejemplo_9_3.py"
-            ```
+*Ecuaciones.*
+Las conversiones (9.16a) y (9.16b) y las operaciones (9.18a), (9.18d), (9.18f) y (9.18g).
 
-        === "Octave"
+*Solución.*
+a) Los dos sumandos pasan a rectangular con (9.16b):
 
-            ```matlab title="ejemplo_9_3.m"
-            --8<-- "docs/apuntes/src/cap09/ejemplo_9_3.m"
-            ```
+$$
+40\angle 50^\circ = 40\cos 50^\circ + j40\operatorname{sen}50^\circ = 25.71 + j30.64,
+\qquad
+20\angle{-30^\circ} = 17.32 - j10
+$$
 
-- Ejemplo 9.4 (p. 382): $6\cos(50t - 40^\circ)$ A ya está en coseno, $\mathbf{I} = 6\angle{-40^\circ}$ A; $-4\operatorname{sen}(30t + 50^\circ)$ V requiere absorber el signo y pasar a coseno: $-\operatorname{sen}x = \cos(x + 90^\circ)$, así que $\mathbf{V} = 4\angle 140^\circ$ V.
+$$
+40\angle 50^\circ + 20\angle{-30^\circ} = 43.03 + j20.64
+$$
 
-    ??? example "Código del ejemplo 9.4"
+La suma está en el primer cuadrante, de modo que el arcotangente no necesita corrección:
 
-        === "Python"
+$$
+r = \sqrt{43.03^2 + 20.64^2} = 47.72,
+\qquad
+\phi = \tan^{-1}\frac{20.64}{43.03} = 25.63^\circ
+$$
 
-            ```python title="ejemplo_9_4.py"
-            --8<-- "docs/apuntes/src/cap09/ejemplo_9_4.py"
-            ```
+La raíz se obtiene con (9.18f), raíz del módulo y mitad del ángulo:
 
-        === "Octave"
+$$
+\bigl(47.72\angle 25.63^\circ\bigr)^{1/2} = \sqrt{47.72}\,\angle\frac{25.63^\circ}{2} = 6.91\angle 12.81^\circ
+$$
 
-            ```matlab title="ejemplo_9_4.m"
-            --8<-- "docs/apuntes/src/cap09/ejemplo_9_4.m"
-            ```
+b) En el numerador, $10\angle{-30^\circ} = 8.66 - j5$, y
 
-- Ejemplo 9.5 (p. 383): $-3 + j4 = 5\angle 126.87^\circ$ (segundo cuadrante), $i = 5\cos(\omega t + 126.87^\circ)$ A; y $j8e^{-j20^\circ} = (1\angle 90^\circ)(8\angle{-20^\circ}) = 8\angle 70^\circ$, $v = 8\cos(\omega t + 70^\circ)$ V.
+$$
+10\angle{-30^\circ} + (3 - j4) = 11.66 - j9 = 14.73\angle{-37.66^\circ}
+$$
 
-    ??? example "Código del ejemplo 9.5"
+en el cuarto cuadrante.
+En el denominador, el conjugado cambia el signo de la parte imaginaria, $(3 - j5)^* = 3 + j5$, y
 
-        === "Python"
+$$
+(2 + j4)(3 + j5) = 6 + j10 + j12 + j^2\,20 = -14 + j22 = 26.08\angle 122.47^\circ
+$$
 
-            ```python title="ejemplo_9_5.py"
-            --8<-- "docs/apuntes/src/cap09/ejemplo_9_5.py"
-            ```
+Este número está en el segundo cuadrante: la calculadora da $\tan^{-1}(22/(-14)) = -57.53^\circ$, y hay que sumarle 180°.
+El cociente, con (9.18d):
 
-        === "Octave"
+$$
+\frac{14.73\angle{-37.66^\circ}}{26.08\angle 122.47^\circ} = \frac{14.73}{26.08}\angle(-37.66^\circ - 122.47^\circ) = 0.565\angle{-160.13^\circ}
+$$
 
-            ```matlab title="ejemplo_9_5.m"
-            --8<-- "docs/apuntes/src/cap09/ejemplo_9_5.m"
-            ```
+*Verificación.*
+a) En rectangular, la raíz es $6.91\angle 12.81^\circ = 6.736 + j1.532$, y su cuadrado, $(6.736^2 - 1.532^2) + j(2 \cdot 6.736 \cdot 1.532) = 43.03 + j20.64$, devuelve la suma.
+b) El mismo cociente sin pasar por la forma polar, multiplicando numerador y denominador por el conjugado del denominador:
 
-- Ejemplo 9.6 (pp. 383–384): $4\cos(\omega t + 30^\circ) + 5\operatorname{sen}(\omega t - 20^\circ)$ es la suma de fasores $4\angle 30^\circ + 5\angle{-110^\circ} = 1.754 - j2.698 = 3.218\angle{-56.97^\circ}$, es decir $3.218\cos(\omega t - 56.97^\circ)$ A.
-  Muestreada en el tiempo, la suma de las dos funciones originales coincide con este coseno hasta el redondeo de la máquina.
+$$
+\frac{(11.66 - j9)(-14 - j22)}{14^2 + 22^2} = \frac{-361.24 - j130.52}{680} = -0.5312 - j0.1919
+$$
 
-    ??? example "Código del ejemplo 9.6"
+un número del tercer cuadrante, de módulo $\sqrt{0.5312^2 + 0.1919^2} = 0.565$ y ángulo $19.86^\circ - 180^\circ = -160.14^\circ$, que coincide con el resultado salvo el redondeo de las partes.
 
-        === "Python"
+*Interpretación.*
+El resultado de b) se puede escribir también con ángulo $199.87^\circ$; se prefiere el valor entre $-180^\circ$ y $180^\circ$.
+Dos de los tres ángulos del inciso caen fuera del intervalo que devuelve $\tan^{-1}$: la identificación del cuadrante es el paso donde se producen la mayoría de los errores.
 
-            ```python title="ejemplo_9_6.py"
-            --8<-- "docs/apuntes/src/cap09/ejemplo_9_6.py"
-            ```
+??? example "Código del ejemplo 9.3"
 
-        === "Octave"
+    === "Python"
 
-            ```matlab title="ejemplo_9_6.m"
-            --8<-- "docs/apuntes/src/cap09/ejemplo_9_6.m"
-            ```
+        ```python title="ejemplo_9_3.py"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_3.py"
+        ```
 
-- Ejemplo 9.7 (p. 384): en $4i + 8\int i\,dt - 3\,di/dt = 50\cos(2t + 75^\circ)$ se reemplaza la integral por $\mathbf{I}/(j2)$, de modo que $8\int i\,dt$ pasa a $-j4\mathbf{I}$, y la derivada por $j2\mathbf{I}$: $\mathbf{I}(4 - j4 - j6) = 50\angle 75^\circ$, $\mathbf{I} = 50\angle 75^\circ/10.77\angle{-68.2^\circ} = 4.642\angle 143.2^\circ$ A, $i = 4.642\cos(2t + 143.2^\circ)$ A.
-  Sustituida en la ecuación original, esta $i(t)$ la cumple en todo instante; es sólo la solución de estado estable.
+    === "Octave"
+
+        ```matlab title="ejemplo_9_3.m"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_3.m"
+        ```
+
+### Ejemplo 9.4 del libro: de la senoide al fasor
+
+Se piden los fasores de $i = 6\cos(50t - 40^\circ)$ A y de $v = -4\operatorname{sen}(30t + 50^\circ)$ V (p. 382).
+
+*Planteo.*
+El procedimiento de la tabla 9.1 tiene dos pasos: llevar la senoide a coseno con amplitud positiva, y leer el módulo y el ángulo.
+La corriente ya está en esa forma.
+La tensión reúne las dos dificultades: el signo menos y el seno.
+
+*Ecuaciones.*
+De (9.10), $-\operatorname{sen}x = \cos(x + 90^\circ)$, que absorbe el signo y cambia la función en un solo paso.
+
+*Solución.*
+a) El fasor de la corriente se lee directamente:
+
+$$
+\mathbf{I} = 6\angle{-40^\circ}\,\text{A}
+$$
+
+b) Con $x = 30t + 50^\circ$,
+
+$$
+v = -4\operatorname{sen}(30t + 50^\circ) = 4\cos(30t + 50^\circ + 90^\circ) = 4\cos(30t + 140^\circ)\,\text{V}
+\qquad\Rightarrow\qquad
+\mathbf{V} = 4\angle 140^\circ\,\text{V}
+$$
+
+*Verificación.*
+Por el otro camino, en dos pasos: el seno resta 90° y el signo menos suma 180°, $50^\circ - 90^\circ + 180^\circ = 140^\circ$.
+Además, el fasor debe reproducir la función en $t = 0$, donde $e^{j\omega t} = 1$: la parte real de $\mathbf{V}$ es $4\cos 140^\circ = -3.064\,\text{V}$, y la expresión original da $v(0) = -4\operatorname{sen}50^\circ = -3.064\,\text{V}$.
+
+*Interpretación.*
+Las frecuencias, 50 rad/s y 30 rad/s, no quedan en los fasores.
+Como son distintas, estos dos fasores no pueden sumarse, dividirse ni dibujarse en un mismo diagrama fasorial: el ejemplo sólo ejercita la conversión.
+
+??? example "Código del ejemplo 9.4"
+
+    === "Python"
+
+        ```python title="ejemplo_9_4.py"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_9_4.m"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_4.m"
+        ```
+
+### Ejemplo 9.5 del libro: del fasor a la senoide
+
+Se piden las senoides que corresponden a $\mathbf{I} = -3 + j4$ A y a $\mathbf{V} = j8e^{-j20^\circ}$ V (p. 383).
+
+*Planteo.*
+Es el camino inverso del ejemplo 9.4.
+Hace falta el fasor en forma polar, porque el módulo es la amplitud y el ángulo es la fase del coseno.
+La frecuencia no está en el fasor; como el enunciado no la da, el resultado queda en función de $\omega$.
+
+*Ecuaciones.*
+La conversión (9.16a) para a), el producto (9.18c) para b) y la transformación (9.25) de vuelta al tiempo.
+
+*Solución.*
+a) El módulo es $\sqrt{3^2 + 4^2} = 5$.
+La parte real es negativa y la imaginaria positiva: el número está en el segundo cuadrante, y al valor $\tan^{-1}(4/(-3)) = -53.13^\circ$ de la calculadora se le suman 180°:
+
+$$
+\mathbf{I} = 5\angle 126.87^\circ\,\text{A}
+\qquad\Rightarrow\qquad
+i(t) = 5\cos(\omega t + 126.87^\circ)\,\text{A}
+$$
+
+b) La $j$ que multiplica es $1\angle 90^\circ$, un giro de 90°:
+
+$$
+\mathbf{V} = (1\angle 90^\circ)(8\angle{-20^\circ}) = 8\angle 70^\circ\,\text{V}
+\qquad\Rightarrow\qquad
+v(t) = 8\cos(\omega t + 70^\circ)\,\text{V}
+$$
+
+*Verificación.*
+a) La senoide debe valer $\operatorname{Re}(\mathbf{I}e^{j\omega t})$ en cada instante.
+En $\omega t = 0$, $5\cos 126.87^\circ = -3.000\,\text{A}$, la parte real de $\mathbf{I}$; un cuarto de ciclo después, en $\omega t = 90^\circ$, $5\cos 216.87^\circ = -4.000\,\text{A}$, que es la parte real de $j\,\mathbf{I} = -4 - j3$.
+b) En rectangular, $j8(\cos 20^\circ - j\operatorname{sen}20^\circ) = 8\operatorname{sen}20^\circ + j8\cos 20^\circ = 2.736 + j7.518$, y $8\angle 70^\circ = 8\cos 70^\circ + j8\operatorname{sen}70^\circ$ es el mismo número.
+
+*Interpretación.*
+Con el ángulo sin corregir, $-53.13^\circ$, la senoide de a) sería la del fasor $3 - j4$, que es la opuesta de la pedida.
+La parte imaginaria de un fasor no es un valor que se observe en $t = 0$: es el valor, cambiado de signo, que la senoide toma un cuarto de ciclo después.
+
+??? example "Código del ejemplo 9.5"
+
+    === "Python"
+
+        ```python title="ejemplo_9_5.py"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_9_5.m"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_5.m"
+        ```
+
+### Ejemplo 9.6 del libro: la suma de dos corrientes
+
+Se pide la suma de $i_1(t) = 4\cos(\omega t + 30^\circ)$ A e $i_2(t) = 5\operatorname{sen}(\omega t - 20^\circ)$ A (pp. 383–384).
+
+*Planteo.*
+Las dos corrientes tienen la misma frecuencia, de modo que el fasor de la suma es la suma de los fasores.
+Antes hay que llevar $i_2$ a coseno; después se suma en rectangular y se vuelve al tiempo.
+
+*Ecuaciones.*
+
+$$
+\mathbf{I} = \mathbf{I}_1 + \mathbf{I}_2,
+\qquad
+\mathbf{I}_1 = 4\angle 30^\circ\,\text{A},
+\qquad
+i_2 = 5\cos(\omega t - 20^\circ - 90^\circ)
+\;\Rightarrow\;
+\mathbf{I}_2 = 5\angle{-110^\circ}\,\text{A}
+$$
+
+*Solución.*
+
+$$
+\mathbf{I}_1 = 4\cos 30^\circ + j4\operatorname{sen}30^\circ = 3.464 + j2,
+\qquad
+\mathbf{I}_2 = 5\cos 110^\circ - j5\operatorname{sen}110^\circ = -1.710 - j4.698
+$$
+
+$$
+\mathbf{I} = 1.754 - j2.698 = 3.218\angle{-56.97^\circ}\,\text{A}
+\qquad\Rightarrow\qquad
+i(t) = 3.218\cos(\omega t - 56.97^\circ)\,\text{A}
+$$
+
+La suma está en el cuarto cuadrante, donde el arcotangente no necesita corrección.
+
+*Verificación.*
+Sin fasores, con las identidades (9.9) y la suma (9.11) de la sección 9.2.
+Al desarrollar cada corriente,
+
+$$
+i_1 = 4\cos 30^\circ\cos\omega t - 4\operatorname{sen}30^\circ\operatorname{sen}\omega t = 3.464\cos\omega t - 2\operatorname{sen}\omega t
+$$
+
+$$
+i_2 = 5\cos 20^\circ\operatorname{sen}\omega t - 5\operatorname{sen}20^\circ\cos\omega t = 4.698\operatorname{sen}\omega t - 1.710\cos\omega t
+$$
+
+la suma es $1.754\cos\omega t + 2.698\operatorname{sen}\omega t$, y con (9.12), $C = \sqrt{1.754^2 + 2.698^2} = 3.218$ y $\theta = \tan^{-1}(2.698/1.754) = 56.97^\circ$: el mismo coseno, $3.218\cos(\omega t - 56.97^\circ)$.
+Los coeficientes $A$ y $B$ son la parte real de $\mathbf{I}$ y su parte imaginaria cambiada de signo, como anticipa la nota sobre el método gráfico de la sección 9.2.
+Muestreada en un ciclo (Python, NumPy), la suma de las dos funciones originales tiene un máximo de 3.218 A.
+
+*Interpretación.*
+Las amplitudes no se suman: $4 + 5 = 9\,\text{A}$, y el resultado tiene 3.218 A, menos que cualquiera de las dos corrientes.
+Los dos fasores están separados $30^\circ - (-110^\circ) = 140^\circ$, casi en oposición, y se cancelan en parte; es el mismo fenómeno por el que un banco de capacitores reduce la corriente de un alimentador (sección 9.7).
+
+??? example "Código del ejemplo 9.6"
+
+    === "Python"
+
+        ```python title="ejemplo_9_6.py"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_9_6.m"
+        --8<-- "docs/apuntes/src/cap09/ejemplo_9_6.m"
+        ```
+
+### Ejemplo 9.7 del libro: una ecuación integrodiferencial
+
+Se pide, con el método fasorial, la corriente $i(t)$ de un circuito descrito por $4i + 8\int i\,dt - 3\,di/dt = 50\cos(2t + 75^\circ)$ (p. 384).
+
+*Planteo.*
+La excitación es un coseno de $\omega = 2\,\text{rad/s}$, con fasor $50\angle 75^\circ$.
+En estado estable, $i(t)$ es otro coseno de la misma frecuencia, con un fasor $\mathbf{I}$ desconocido.
+Cada término de la ecuación se traduce con (9.27) y (9.28), y queda una ecuación algebraica en $\mathbf{I}$.
+
+*Ecuaciones.*
+
+$$
+4\mathbf{I} + \frac{8\mathbf{I}}{j\omega} - 3j\omega\,\mathbf{I} = 50\angle 75^\circ
+$$
+
+Con $\omega = 2$, $8/(j2) = -j4$ (porque $1/j = -j$) y $-3 \cdot j2 = -j6$:
+
+$$
+\mathbf{I}\,(4 - j4 - j6) = 50\angle 75^\circ
+$$
+
+*Solución.*
+El coeficiente es $4 - j10 = 10.77\angle{-68.2^\circ}$, en el cuarto cuadrante, y
+
+$$
+\mathbf{I} = \frac{50\angle 75^\circ}{10.77\angle{-68.2^\circ}} = \frac{50}{10.77}\angle(75^\circ + 68.2^\circ) = 4.642\angle 143.2^\circ\,\text{A}
+$$
+
+$$
+i(t) = 4.642\cos(2t + 143.2^\circ)\,\text{A}
+$$
+
+*Verificación.*
+Se sustituye $i(t)$ en la ecuación original, en el dominio del tiempo.
+Los tres términos del miembro izquierdo son
+
+$$
+4i = 18.57\cos(2t + 143.2^\circ)
+$$
+
+$$
+8\int i\,dt = \frac{8 \cdot 4.642}{2}\operatorname{sen}(2t + 143.2^\circ) = 18.57\cos(2t + 53.2^\circ)
+$$
+
+$$
+-3\frac{di}{dt} = 3 \cdot 2 \cdot 4.642\operatorname{sen}(2t + 143.2^\circ) = 27.85\cos(2t + 53.2^\circ)
+$$
+
+Los dos últimos están en fase y suman $46.42\cos(2t + 53.2^\circ)$; el primero está adelantado 90° respecto de ellos.
+Dos cosenos en cuadratura se combinan como los catetos de un triángulo: la amplitud es $\sqrt{18.57^2 + 46.42^2} = 50.00$ y la fase, $53.2^\circ + \tan^{-1}(18.57/46.42) = 53.2^\circ + 21.8^\circ = 75.0^\circ$, que es el miembro derecho, $50\cos(2t + 75^\circ)$.
+Evaluada numéricamente en varios instantes (Python, NumPy), la diferencia entre los dos miembros es nula hasta el redondeo de la máquina.
+
+*Interpretación.*
+No hizo falta ninguna condición inicial, porque el método sólo da la respuesta forzada; la respuesta natural del circuito, que depende de esas condiciones, queda fuera.
+En cada término se ve la regla de la sección: el término proporcional a $i$ conserva la fase, y los de la integral y la derivada quedan a 90° de él.
 
 ??? example "Código del ejemplo 9.7"
 
@@ -610,6 +986,8 @@ Las PMU tienen por función medir esos ángulos en tiempo real, y lo que miden s
         ```matlab title="ejemplo_9_7.m"
         --8<-- "docs/apuntes/src/cap09/ejemplo_9_7.m"
         ```
+
+Los problemas de práctica 9.3 a 9.7 del libro (pp. 382–384) repiten estos cinco ejemplos con otros datos; el 9.4 y el 9.6 son los que más ejercitan la conversión de signos y de seno a coseno.
 
 *Libro: sección 9.3, ecuaciones (9.14)–(9.28), figuras 9.6–9.8, tabla 9.1, ejemplos 9.3–9.7, pp. 376–384.*
 
@@ -677,6 +1055,15 @@ i = C\frac{dv}{dt}
 \tag{9.36}
 $$
 
+El libro remite a los pasos del inductor; son los mismos, con los papeles de la tensión y la corriente intercambiados.
+Al derivar y aplicar $-\operatorname{sen}A = \cos(A + 90^\circ)$,
+
+$$
+i = -\omega CV_m\operatorname{sen}(\omega t + \phi) = \omega CV_m\cos(\omega t + \phi + 90^\circ)
+$$
+
+cuyo fasor es $\omega CV_m e^{j\phi}e^{j90^\circ}$, es decir, $j\omega C$ veces el de la tensión:
+
 $$
 \mathbf{I} = j\omega C\,\mathbf{V}
 \quad\Rightarrow\quad
@@ -684,7 +1071,11 @@ $$
 \tag{9.37}
 $$
 
-La corriente está **adelantada 90°** respecto de la tensión.
+La corriente está **adelantada 90°** respecto de la tensión, y su amplitud es $\omega C$ veces la de la tensión.
+La frecuencia actúa en sentido opuesto en los dos elementos: para una misma tensión, la corriente del capacitor crece con $\omega$ ($I_m = \omega CV_m$) y la del inductor decrece ($I_m = V_m/\omega L$).
+Las dos cantidades $\omega L$ y $1/(\omega C)$ se miden en ohms, como una resistencia, pero relacionan amplitudes de senoides que no están en fase: de ahí la $j$ que las acompaña.
+
+Los diagramas fasoriales de las figuras 9.10, 9.12 y 9.14 del libro resumen los tres casos: en el resistor, $\mathbf{V}$ e $\mathbf{I}$ son colineales; en el inductor, $\mathbf{I}$ está 90° detrás de $\mathbf{V}$ en el sentido de giro antihorario; en el capacitor, 90° delante.
 
 ### Resumen de los tres elementos
 
@@ -705,13 +1096,48 @@ Para no confundir cuál adelanta en cada caso basta recordar la ecuación tempor
 En los sistemas de potencia el inductor como equipo se llama **reactor**: hay reactores en serie, que limitan corrientes de cortocircuito, y reactores en derivación, que absorben el exceso de reactivo de las líneas largas en vacío.
 Un reactor ideal en derivación conectado a una barra toma una corriente $\mathbf{I} = \mathbf{V}/(j\omega L)$, atrasada exactamente 90°, y no consume potencia activa: en cada ciclo guarda energía en su campo magnético y la devuelve.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 9.8 del libro: la corriente de un inductor
 
-- Ejemplo 9.8 (p. 386): $12\cos(60t + 45^\circ)$ V sobre un inductor de 0.1 H; $j\omega L = j6\,\Omega$ e $\mathbf{I} = 12\angle 45^\circ/6\angle 90^\circ = 2\angle{-45^\circ}$ A, es decir $i = 2\cos(60t - 45^\circ)$ A, atrasada 90° respecto de la tensión.
-
-El ejemplo 9.8 no tiene figura en el libro; éste es su circuito:
+La tensión $v = 12\cos(60t + 45^\circ)$ V se aplica a un inductor de 0.1 H; se pide la corriente de estado estable (p. 386).
+El ejemplo no tiene figura en el libro; éste es su circuito:
 
 ![Esquema propio: una fuente senoidal de 12 cos(60t + 45°) V, con el + arriba, conectada a un inductor de 0.1 H; la tensión v del inductor tiene el + arriba, y la corriente i sale por el + de la fuente y entra al inductor por arriba.](img/cap09/esquema-inductor.png)
+
+*Planteo.*
+La tensión ya está en coseno con amplitud positiva: su fasor es $\mathbf{V} = 12\angle 45^\circ$ V, y la frecuencia, $\omega = 60\,\text{rad/s}$.
+Con la convención pasiva, la corriente $i$ entra al inductor por el terminal marcado con el $+$ de $v$.
+
+*Ecuaciones.*
+La relación fasorial del inductor (9.35), despejada para la corriente:
+
+$$
+\mathbf{I} = \frac{\mathbf{V}}{j\omega L},
+\qquad
+j\omega L = j\,60 \cdot 0.1 = j6\,\Omega = 6\angle 90^\circ\,\Omega
+$$
+
+*Solución.*
+
+$$
+\mathbf{I} = \frac{12\angle 45^\circ}{6\angle 90^\circ} = 2\angle{-45^\circ}\,\text{A}
+\qquad\Rightarrow\qquad
+i(t) = 2\cos(60t - 45^\circ)\,\text{A}
+$$
+
+*Verificación.*
+En el dominio del tiempo, sin fasores, la corriente obtenida debe reproducir la tensión aplicada al derivarla:
+
+$$
+v = L\frac{di}{dt} = 0.1 \cdot \bigl[-2 \cdot 60\operatorname{sen}(60t - 45^\circ)\bigr] = -12\operatorname{sen}(60t - 45^\circ) = 12\cos(60t + 45^\circ)\,\text{V}
+$$
+
+que es la tensión del enunciado.
+El análisis `.ac` de la caja de código, a $f = 60/2\pi = 9.549\,\text{Hz}$, da el mismo fasor.
+
+*Interpretación.*
+La amplitud de la corriente es la de la tensión dividida por $\omega L = 6\,\Omega$, y su fase está 90° detrás: un cuarto del período $T = 2\pi/60 = 104.7\,\text{ms}$, es decir, 26.2 ms.
+Con el doble de frecuencia, la misma tensión produciría la mitad de la corriente.
+El resultado es sólo la respuesta forzada: al conectar la fuente aparece además un término transitorio que depende del instante de conexión (capítulo 7), y que en un inductor ideal, sin resistencia, no se extingue.
 
 ??? example "Código del ejemplo 9.8"
 
@@ -732,6 +1158,8 @@ El ejemplo 9.8 no tiene figura en el libro; éste es su circuito:
         ```matlab title="ejemplo_9_8.m"
         --8<-- "docs/apuntes/src/cap09/ejemplo_9_8.m"
         ```
+
+El problema de práctica 9.8 del libro (p. 386) es el caso dual: la corriente de un capacitor con una tensión dada.
 
 *Libro: sección 9.4, ecuaciones (9.29)–(9.37), figuras 9.9–9.14, tabla 9.2, ejemplo 9.8, pp. 385–386.*
 
@@ -828,6 +1256,16 @@ X = |\mathbf{Z}|\operatorname{sen}\theta
 \tag{9.45}
 $$
 
+$R$ y $X$ son los catetos de un triángulo rectángulo cuya hipotenusa es $|\mathbf{Z}|$ y cuyo ángulo en el origen es $\theta$: el triángulo de impedancias.
+El módulo y el ángulo tienen cada uno su significado, que resulta de escribir $\mathbf{V} = \mathbf{Z}\mathbf{I}$ en polar, con $\mathbf{V} = V_m\angle\phi_v$ e $\mathbf{I} = I_m\angle\phi_i$:
+
+$$
+V_m = |\mathbf{Z}|\,I_m,
+\qquad
+\phi_v = \phi_i + \theta
+$$
+
+El módulo de la impedancia es el cociente de las amplitudes, y su ángulo, el adelanto de la tensión sobre la corriente.
 Si $X > 0$ la impedancia es **inductiva** (o de retardo): la corriente se atrasa respecto de la tensión un ángulo $\theta$ entre 0 y 90°.
 Si $X < 0$ es **capacitiva** (o de adelanto).
 La reactancia de un inductor es $X_L = \omega L$ y la de un capacitor $X_C = -1/(\omega C)$; muchos textos de potencia llaman $X_C$ al valor positivo $1/(\omega C)$ y escriben $-jX_C$, así que conviene verificar qué signo usa cada fuente.
@@ -872,6 +1310,10 @@ Dos consecuencias:
 - **$G \ne 1/R$** salvo que $X = 0$: la conductancia de una impedancia depende también de su reactancia;
 - **la susceptancia tiene el signo opuesto al de la reactancia**: una carga inductiva tiene $B < 0$ y un capacitor, $B = \omega C > 0$.
 
+Por ejemplo, la impedancia $\mathbf{Z} = 5 - j2.5\,\Omega$ del ejemplo 9.9 tiene $R^2 + X^2 = 31.25\,\Omega^2$, de modo que $G = 5/31.25 = 0.16\,\text{S}$ y $B = +2.5/31.25 = 0.08\,\text{S}$.
+La conductancia no es $1/R = 0.2\,\text{S}$, y la susceptancia es positiva porque la reactancia es negativa.
+En polar la inversión es directa con (9.18e): el módulo se invierte y el ángulo cambia de signo, $\mathbf{Y} = (1/5.590)\angle{+26.57^\circ} = 0.1789\angle 26.57^\circ\,\text{S}$.
+
 La admitancia es la magnitud natural para todo lo que está **en paralelo** (sección 9.7), y en los sistemas de potencia lo está casi todo: cargas, bancos de capacitores y reactores se conectan a las barras, y las barras se describen con la matriz de admitancias.
 
 ### Ejemplo 9.9 del libro: un circuito *RC* serie
@@ -889,6 +1331,15 @@ $$
 $$
 
 capacitiva: la corriente adelantará a la fuente 26.57°.
+
+*Ecuaciones.*
+La LTK del lazo, con la ley de Ohm fasorial en cada elemento, da la corriente; la tensión pedida es la del capacitor:
+
+$$
+\mathbf{V}_s = (5 - j2.5)\,\mathbf{I},
+\qquad
+\mathbf{V} = \mathbf{Z}_C\,\mathbf{I} = -j2.5\,\mathbf{I}
+$$
 
 *Solución.*
 
@@ -1161,19 +1612,64 @@ $$
 \tag{9.69}
 $$
 
+El factor 3 resulta de cualquiera de las dos conversiones: con las tres ramas de la delta iguales a $\mathbf{Z}_\Delta$, (9.68) da $\mathbf{Z}_1 = \mathbf{Z}_\Delta^2/(3\mathbf{Z}_\Delta) = \mathbf{Z}_\Delta/3$; con las tres de la estrella iguales a $\mathbf{Z}_Y$, (9.67) da $\mathbf{Z}_a = 3\mathbf{Z}_Y^2/\mathbf{Z}_Y = 3\mathbf{Z}_Y$.
+Como el factor es real, la conversión equilibrada no cambia el ángulo de la impedancia; en el caso general, en cambio, cada rama convertida combina las tres originales y su ángulo es otro (en el ejemplo 9.12, la rama $\mathbf{Z}_{an} = 1.6 + j0.8\,\Omega$ de la estrella proviene de las ramas $j4\,\Omega$ y $2 - j4\,\Omega$ de la delta, divididas por la suma de las tres).
+
 Este caso equilibrado es el de casi todas las cargas y bancos trifásicos del capítulo 12: un banco de capacitores conectado en delta equivale a uno en estrella con un tercio de la impedancia por rama, es decir, con el triple de capacitancia.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 9.10 del libro: impedancia de entrada
 
-- Ejemplo 9.10 (p. 393): a 50 rad/s, el capacitor de 2 mF es $-j10\,\Omega$, la rama de 3 Ω con 10 mF es $3 - j2\,\Omega$ y la de 0.2 H con 8 Ω es $8 + j10\,\Omega$; las dos últimas en paralelo dan $(3 - j2)(8 + j10)/(11 + j8) = 3.22 - j1.07\,\Omega$, y con el capacitor en serie, $\mathbf{Z}_{\text{ent}} = 3.22 - j11.07\,\Omega$.
-- Ejemplo 9.11 (p. 394): a 4 rad/s, el capacitor de 10 mF ($-j25\,\Omega$) en paralelo con el inductor de 5 H ($j20\,\Omega$) da $(-j25)(j20)/(-j5) = j100\,\Omega$: la combinación es inductiva porque domina la rama de menor impedancia.
-  El divisor con el resistor de 60 Ω da $\mathbf{V}_o = j100/(60 + j100) \cdot 20\angle{-15^\circ} = 17.15\angle 15.96^\circ$ V.
-
-El circuito del ejemplo 9.10 es el de la figura 9.23, y el del ejemplo 9.11, el de la figura 9.25:
+Se pide la impedancia de entrada del circuito de la figura 9.23 a $\omega = 50\,\text{rad/s}$ (p. 393).
 
 ![Figura 9.23: entre los terminales de entrada, por donde se mide Z_ent, un capacitor de 2 mF en serie; después, en derivación, la rama de un resistor de 3 Ω en serie con un capacitor de 10 mF, y en paralelo con ella la rama de un inductor de 0.2 H en serie con un resistor de 8 Ω.](img/cap09/fig-9-23.png)
 
-![Figura 9.25: la fuente 20 cos(4t − 15°), con el + arriba, alimenta por un resistor de 60 Ω en serie un capacitor de 10 mF y un inductor de 5 H en paralelo; la salida v_o se toma sobre el inductor, con el + arriba.](img/cap09/fig-9-25.png)
+*Planteo.*
+El circuito se reduce desde el extremo opuesto a los terminales, como una red de resistores.
+Se distinguen tres bloques: $\mathbf{Z}_1$, el capacitor de 2 mF, en serie con la entrada; $\mathbf{Z}_2$, la rama del resistor de 3 Ω con el capacitor de 10 mF; y $\mathbf{Z}_3$, la rama del inductor de 0.2 H con el resistor de 8 Ω.
+Las ramas 2 y 3 están en paralelo, y su combinación, en serie con $\mathbf{Z}_1$:
+
+$$
+\mathbf{Z}_{\text{ent}} = \mathbf{Z}_1 + \mathbf{Z}_2 \parallel \mathbf{Z}_3
+$$
+
+*Ecuaciones.*
+Las impedancias de cada elemento a 50 rad/s (tabla 9.3) y la serie dentro de cada rama (9.59):
+
+$$
+\mathbf{Z}_1 = \frac{1}{j50 \cdot 2 \times 10^{-3}} = -j10\,\Omega,
+\qquad
+\mathbf{Z}_2 = 3 + \frac{1}{j50 \cdot 10 \times 10^{-3}} = 3 - j2\,\Omega,
+\qquad
+\mathbf{Z}_3 = 8 + j50 \cdot 0.2 = 8 + j10\,\Omega
+$$
+
+*Solución.*
+El paralelo es el producto sobre la suma (9.65).
+El producto es $(3 - j2)(8 + j10) = 24 + j30 - j16 + 20 = 44 + j14$, y la suma, $11 + j8$; el cociente se hace real en el denominador al multiplicar por el conjugado:
+
+$$
+\mathbf{Z}_2 \parallel \mathbf{Z}_3 = \frac{44 + j14}{11 + j8} = \frac{(44 + j14)(11 - j8)}{11^2 + 8^2} = \frac{596 - j198}{185} = 3.22 - j1.07\,\Omega
+$$
+
+$$
+\mathbf{Z}_{\text{ent}} = -j10 + 3.22 - j1.07 = 3.22 - j11.07\,\Omega = 11.53\angle{-73.77^\circ}\,\Omega
+$$
+
+*Verificación.*
+El paralelo se calcula de nuevo con admitancias, que en paralelo se suman (9.64).
+Con (9.49), $\mathbf{Y}_2 = (3 + j2)/13 = 0.2308 + j0.1538\,\text{S}$ e $\mathbf{Y}_3 = (8 - j10)/164 = 0.0488 - j0.0610\,\text{S}$; la suma es $0.2796 + j0.0928\,\text{S}$, y su inversa,
+
+$$
+\frac{0.2796 - j0.0928}{0.2796^2 + 0.0928^2} = \frac{0.2796 - j0.0928}{0.08679} = 3.22 - j1.07\,\Omega
+$$
+
+el mismo valor.
+La netlist de la caja de código lo comprueba de una tercera manera: inyecta una corriente de prueba de $1\angle 0^\circ$ A por los terminales y lee la tensión, que en volts es $\mathbf{Z}_{\text{ent}}$ en ohms.
+
+*Interpretación.*
+La impedancia de entrada es capacitiva, con un ángulo de $-73.77^\circ$: la corriente que tome el circuito adelantará 73.77° a la tensión aplicada.
+A esta frecuencia, y sólo a ella, el circuito equivale a un resistor de 3.22 Ω en serie con un capacitor de $1/(50 \cdot 11.07) = 1.807\,\text{mF}$.
+La parte real, 3.22 Ω, no es ninguno de los resistores del circuito: es la $R(\omega)$ de la red completa.
 
 ??? example "Código del ejemplo 9.10"
 
@@ -1194,6 +1690,63 @@ El circuito del ejemplo 9.10 es el de la figura 9.23, y el del ejemplo 9.11, el 
         ```matlab title="ejemplo_9_10.m"
         --8<-- "docs/apuntes/src/cap09/ejemplo_9_10.m"
         ```
+
+### Ejemplo 9.11 del libro: un divisor de tensión
+
+Se pide $v_o(t)$, la tensión sobre el inductor del circuito de la figura 9.25, cuya fuente es $20\cos(4t - 15^\circ)$ V (p. 394).
+
+![Figura 9.25: la fuente 20 cos(4t − 15°), con el + arriba, alimenta por un resistor de 60 Ω en serie un capacitor de 10 mF y un inductor de 5 H en paralelo; la salida v_o se toma sobre el inductor, con el + arriba.](img/cap09/fig-9-25.png)
+
+*Planteo.*
+El primer paso es pasar el circuito al dominio fasorial (figura 9.26 del libro): la fuente es $\mathbf{V}_s = 20\angle{-15^\circ}$ V, con $\omega = 4\,\text{rad/s}$, y cada elemento se reemplaza por su impedancia.
+El capacitor y el inductor están en paralelo, y la salida es la tensión de ese paralelo; con el resistor en serie forman un divisor de tensión.
+
+*Ecuaciones.*
+
+$$
+10\,\text{mF}:\; \frac{1}{j4 \cdot 10 \times 10^{-3}} = -j25\,\Omega,
+\qquad
+5\,\text{H}:\; j4 \cdot 5 = j20\,\Omega
+$$
+
+$$
+\mathbf{Z}_1 = 60\,\Omega,
+\qquad
+\mathbf{Z}_2 = \frac{(-j25)(j20)}{-j25 + j20} = \frac{500}{-j5} = j100\,\Omega,
+\qquad
+\mathbf{V}_o = \frac{\mathbf{Z}_2}{\mathbf{Z}_1 + \mathbf{Z}_2}\,\mathbf{V}_s
+$$
+
+*Solución.*
+El factor del divisor se calcula en polar, con $60 + j100 = 116.62\angle 59.04^\circ\,\Omega$:
+
+$$
+\frac{j100}{60 + j100} = \frac{100\angle 90^\circ}{116.62\angle 59.04^\circ} = 0.8575\angle 30.96^\circ
+$$
+
+$$
+\mathbf{V}_o = (0.8575\angle 30.96^\circ)(20\angle{-15^\circ}) = 17.15\angle 15.96^\circ\,\text{V}
+\qquad\Rightarrow\qquad
+v_o(t) = 17.15\cos(4t + 15.96^\circ)\,\text{V}
+$$
+
+*Verificación.*
+Con una ecuación de nodo en lugar del divisor.
+La LCK en el nodo de salida, con las corrientes que salen por el resistor, el capacitor y el inductor, es
+
+$$
+\frac{\mathbf{V}_o - \mathbf{V}_s}{60} + \frac{\mathbf{V}_o}{-j25} + \frac{\mathbf{V}_o}{j20} = 0
+$$
+
+Como $1/(-j25) = j0.04\,\text{S}$ y $1/(j20) = -j0.05\,\text{S}$, al multiplicar por 60 queda $\mathbf{V}_o(1 - j0.6) = \mathbf{V}_s$, y $1/(1 - j0.6) = 1/(1.1662\angle{-30.96^\circ}) = 0.8575\angle 30.96^\circ$, el factor del divisor.
+Las corrientes de las ramas confirman la LCK: por el resistor entra $(\mathbf{V}_s - \mathbf{V}_o)/60 = 0.1715\angle{-74.04^\circ}$ A; por el capacitor sale $0.6860\angle 105.96^\circ$ A y por el inductor, $0.8575\angle{-74.04^\circ}$ A.
+Las dos últimas están en oposición, y su suma es $(0.8575 - 0.6860)\angle{-74.04^\circ} = 0.1715\angle{-74.04^\circ}$ A.
+
+*Interpretación.*
+El paralelo de un capacitor y un inductor resulta inductivo porque domina la rama de menor impedancia, la del inductor.
+Su impedancia, $j100\,\Omega$, es mayor que la de cualquiera de las dos ramas: las reactancias, de signos opuestos, casi se cancelan en el denominador de (9.65), lo que anticipa la resonancia en paralelo del capítulo 14.
+Por la misma razón, las corrientes del capacitor y del inductor son cuatro y cinco veces la de la fuente: circulan sobre todo entre los dos elementos.
+La salida adelanta 30.96° a la fuente, con el 86 % de su amplitud.
 
 ??? example "Código del ejemplo 9.11"
 
@@ -1225,6 +1778,16 @@ Se pide la corriente $\mathbf{I}$ de la fuente.
 *Planteo.*
 No hay ningún par de impedancias en serie o en paralelo para combinar: las tres ramas entre $a$, $b$ y $c$ forman una delta.
 Convertida en estrella con (9.68), el circuito se reduce con serie y paralelo (figura 9.29 del libro).
+
+*Ecuaciones.*
+La estrella tiene un nodo nuevo, el centro $n$, y tres ramas, $\mathbf{Z}_{an}$, $\mathbf{Z}_{bn}$ y $\mathbf{Z}_{cn}$.
+Después de la conversión, la fuente ve el resistor de 12 Ω en serie con $\mathbf{Z}_{an}$ y con el paralelo de los dos caminos que van de $n$ a la línea inferior, uno por $b$ y otro por $c$:
+
+$$
+\mathbf{Z} = 12 + \mathbf{Z}_{an} + (\mathbf{Z}_{bn} - j3) \parallel (\mathbf{Z}_{cn} + j6 + 8),
+\qquad
+\mathbf{I} = \frac{50\angle 0^\circ}{\mathbf{Z}}
+$$
 
 *Solución con la conversión.*
 La suma de las tres ramas de la delta es $j4 + (2 - j4) + 8 = 10\,\Omega$, y cada rama de la estrella es el producto de las dos ramas que llegan a su vértice dividido por 10:
@@ -1393,12 +1956,97 @@ En los dos casos el desfase depende de $R$, $C$ **y la frecuencia**, y cuanto m�
 Por eso una sola etapa sirve para desfases moderados, y para más de unos 60° se conectan etapas en cascada.
 Los desfases de las etapas se suman sólo aproximadamente, porque cada etapa carga a la anterior; con un amplificador operacional de separador entre etapas la suma es exacta.
 
-- Ejemplo 9.13 (p. 397): dos etapas iguales de $R = |X_C| = 20\,\Omega$ (salida sobre el resistor) dan $\mathbf{V}_o = \tfrac{1}{3}\angle 90^\circ\,\mathbf{V}_i$.
-  La primera etapa, cargada por la segunda, entrega $\mathbf{V}_1 = (\sqrt{2}/3)\angle 45^\circ\,\mathbf{V}_i$: conserva los 45° de una etapa aislada pero su módulo baja de $1/\sqrt{2} = 0.707$ a $0.471$, y la salida es un tercio de la entrada en lugar de la mitad que darían dos etapas separadas.
+Los módulos y los ángulos de las dos salidas se deducen del factor del divisor.
+Para la salida sobre el resistor, numerador y denominador se pasan a polar:
 
-El circuito del ejemplo 9.13 es el de la figura 9.33:
+$$
+\frac{\mathbf{V}_o}{\mathbf{V}_i} = \frac{j\omega RC}{1 + j\omega RC} = \frac{\omega RC}{\sqrt{1 + (\omega RC)^2}}\,\angle\bigl(90^\circ - \tan^{-1}\omega RC\bigr)
+$$
+
+Como $\tan\theta = 1/(\omega RC)$, el ángulo $\tan^{-1}\omega RC$ es el complemento de $\theta$, y el ángulo de la salida es $\theta$.
+En el triángulo rectángulo de catetos $\omega RC$ y 1, el cateto adyacente a $\theta$ es $\omega RC$ y la hipotenusa $\sqrt{1 + (\omega RC)^2}$: el módulo es $\cos\theta$.
+La salida sobre el capacitor se obtiene igual, con módulo $1/\sqrt{1 + (\omega RC)^2} = \operatorname{sen}\theta$ y ángulo $-\tan^{-1}\omega RC = -(90^\circ - \theta)$.
+
+| Adelanto $\theta$ de la salida sobre $R$ | $\omega RC$ | $\lvert\mathbf{V}_o/\mathbf{V}_i\rvert = \cos\theta$ |
+|:--|:--|:--|
+| 45° | 1 | 0.707 |
+| 60° | 0.577 | 0.500 |
+| 80° | 0.176 | 0.174 |
+
+Con 60° de adelanto queda la mitad de la amplitud, y con 80°, menos de la quinta parte: de ahí el límite práctico de unos 60° por etapa.
+
+### Ejemplo 9.13 del libro: un adelanto de 90° con dos etapas *RC*
+
+Se pide diseñar un circuito *RC* cuya salida adelante 90° a la entrada (p. 397).
 
 ![Figura 9.33: entre los terminales de entrada, con V_i y el + arriba, un capacitor de −j20 Ω en serie hasta el nodo V_1, un resistor de 20 Ω de V_1 a la línea inferior, otro capacitor de −j20 Ω en serie y un resistor de 20 Ω en derivación, sobre el que se toma la salida V_o, con el + arriba; una flecha marca la impedancia Z vista desde V_1 hacia la derecha.](img/cap09/fig-9-33.png)
+
+*Planteo.*
+Una sola etapa no alcanza: con $\theta = 90^\circ$ su salida sería nula.
+El libro reparte el desfase en dos etapas de 45°, del tipo de la figura 9.31a (salida sobre el resistor).
+Una etapa adelanta 45° cuando $\omega RC = 1$, es decir, cuando $R = |X_C|$; se elige $R = |X_C| = 20\,\Omega$ a la frecuencia de trabajo, y queda el circuito de la figura 9.33.
+La segunda etapa carga a la primera, de modo que la suma de 45° más 45° no está garantizada: hay que calcularla.
+
+*Ecuaciones.*
+Desde el nodo $\mathbf{V}_1$ hacia la derecha se ve el resistor de 20 Ω en paralelo con toda la segunda etapa, $20 - j20\,\Omega$; esa impedancia $\mathbf{Z}$ forma el primer divisor con el capacitor de entrada, y el segundo divisor es la segunda etapa:
+
+$$
+\mathbf{Z} = 20 \parallel (20 - j20),
+\qquad
+\mathbf{V}_1 = \frac{\mathbf{Z}}{\mathbf{Z} - j20}\,\mathbf{V}_i,
+\qquad
+\mathbf{V}_o = \frac{20}{20 - j20}\,\mathbf{V}_1
+$$
+
+*Solución.*
+
+$$
+\mathbf{Z} = \frac{20(20 - j20)}{40 - j20} = \frac{20(20 - j20)(40 + j20)}{40^2 + 20^2} = \frac{24\,000 - j8000}{2000} = 12 - j4\,\Omega
+$$
+
+$$
+\frac{\mathbf{V}_1}{\mathbf{V}_i} = \frac{12 - j4}{12 - j24} = \frac{12.649\angle{-18.43^\circ}}{26.833\angle{-63.43^\circ}} = 0.4714\angle 45^\circ = \frac{\sqrt{2}}{3}\angle 45^\circ
+$$
+
+$$
+\frac{\mathbf{V}_o}{\mathbf{V}_1} = \frac{20}{20 - j20} = \frac{1}{1 - j} = \frac{\sqrt{2}}{2}\angle 45^\circ
+$$
+
+$$
+\frac{\mathbf{V}_o}{\mathbf{V}_i} = \Bigl(\frac{\sqrt{2}}{2}\angle 45^\circ\Bigr)\Bigl(\frac{\sqrt{2}}{3}\angle 45^\circ\Bigr) = \frac{1}{3}\angle 90^\circ
+$$
+
+La salida adelanta exactamente 90° a la entrada, con un tercio de su amplitud.
+
+*Verificación.*
+Por análisis nodal, sin calcular $\mathbf{Z}$, con $\mathbf{V}_i = 1\angle 0^\circ$ V.
+La admitancia de cada capacitor es $1/(-j20) = j0.05\,\text{S}$ y la de cada resistor, 0.05 S.
+La LCK en el nodo de salida, $j0.05(\mathbf{V}_o - \mathbf{V}_1) + 0.05\,\mathbf{V}_o = 0$, da $\mathbf{V}_1 = (1 - j)\,\mathbf{V}_o$.
+La LCK en el nodo $\mathbf{V}_1$ es
+
+$$
+j0.05(\mathbf{V}_1 - 1) + 0.05\,\mathbf{V}_1 + j0.05(\mathbf{V}_1 - \mathbf{V}_o) = 0
+\quad\Rightarrow\quad
+(0.05 + j0.1)\,\mathbf{V}_1 - j0.05\,\mathbf{V}_o = j0.05
+$$
+
+Al sustituir $\mathbf{V}_1$, el coeficiente de $\mathbf{V}_o$ es $(0.05 + j0.1)(1 - j) - j0.05 = 0.15$, real, y
+
+$$
+\mathbf{V}_o = \frac{j0.05}{0.15} = \frac{j}{3}\,\text{V},
+\qquad
+\mathbf{V}_1 = (1 - j)\frac{j}{3} = \frac{1 + j}{3} = 0.4714\angle 45^\circ\,\text{V}
+$$
+
+los mismos dos fasores.
+
+*Interpretación.*
+Aislada, cada etapa daría $(\sqrt{2}/2)\angle 45^\circ$, y dos etapas con un separador entre ellas, $0.5\angle 90^\circ$.
+Cargada por la segunda, la primera conserva sus 45° pero su módulo baja de 0.707 a 0.471, y la salida es un tercio de la entrada en lugar de la mitad.
+Que los 45° se conserven es una propiedad de estos valores, no una regla: el ejemplo 9.14 muestra dos etapas cuyos desfases cargados no son los de las etapas aisladas.
+El diseño vale para una sola frecuencia.
+Si la frecuencia baja a la mitad, $|X_C|$ sube a 40 Ω y la salida es $0.149\angle 116.57^\circ$ de la entrada; si sube al doble, $|X_C| = 10\,\Omega$ y la salida es $0.596\angle 63.43^\circ$.
+El libro deja el diseño en ohms; para una frecuencia de trabajo de 1 kHz (dato supuesto), $|X_C| = 20\,\Omega$ corresponde a $C = 1/(2\pi \cdot 1000 \cdot 20) = 7.96\,\mu\text{F}$.
 
 ??? example "Código del ejemplo 9.13"
 
@@ -1429,6 +2077,17 @@ El circuito del ejemplo 9.14 del libro (p. 398), el de la figura 9.35a), tiene d
 *Planteo.*
 A 2 kHz, $\omega = 4000\pi$ rad/s, y las reactancias son $X_1 = 4000\pi \cdot 0.01 = 40\pi = 125.7\,\Omega$ y $X_2 = 20\pi = 62.83\,\Omega$ (figura 9.35b).
 Cada etapa es un divisor con un resistor en serie y un inductor en derivación; aislada, daría $j\omega L/(R + j\omega L)$, con un adelanto de $90^\circ - \tan^{-1}(\omega L/R)$, y las dos juntas pueden superar los 90°.
+
+*Ecuaciones.*
+La segunda etapa carga a la primera, de modo que el primer divisor se plantea con la impedancia $\mathbf{Z}$ que se ve desde el nodo $\mathbf{V}_1$ hacia la derecha, y el segundo, con la segunda etapa sola:
+
+$$
+\mathbf{Z} = j125.7 \parallel (100 + j62.83),
+\qquad
+\frac{\mathbf{V}_1}{\mathbf{V}_i} = \frac{\mathbf{Z}}{\mathbf{Z} + 150},
+\qquad
+\frac{\mathbf{V}_o}{\mathbf{V}_1} = \frac{j62.83}{100 + j62.83}
+$$
 
 *Solución.*
 Desde el nodo $\mathbf{V}_1$ hacia la derecha se ven $j125.7\,\Omega$ en paralelo con la segunda etapa completa:
@@ -1596,6 +2255,8 @@ $$
 \tag{9.73}
 $$
 
+El paso de (9.71) a (9.72) es un producto cruzado: $\mathbf{Z}_2(\mathbf{Z}_3 + \mathbf{Z}_x) = \mathbf{Z}_x(\mathbf{Z}_1 + \mathbf{Z}_2)$, y el término $\mathbf{Z}_2\mathbf{Z}_x$ se cancela en los dos miembros.
+La fuente $\mathbf{V}_s$ también se cancela: el equilibrio no depende de su amplitud ni de su fase.
 Es la condición del puente de resistencias con impedancias en lugar de resistencias, con una diferencia importante: (9.73) es una igualdad entre complejos, es decir, **dos** condiciones reales (partes real e imaginaria, o módulo y ángulo).
 En general hacen falta dos ajustes para equilibrar un puente de ca, y el equilibrio puede depender de la frecuencia.
 
@@ -1611,20 +2272,87 @@ C_x = \frac{R_1}{R_2}\,C_s
 \tag{9.75}
 $$
 
+Las dos fórmulas resultan de (9.73) al identificar las ramas de la figura 9.38 con las de la figura 9.37: una rama tiene los dos resistores, $\mathbf{Z}_1 = R_1$ y $\mathbf{Z}_2 = R_2$, y la otra, el patrón ($\mathbf{Z}_3$) seguido de la incógnita ($\mathbf{Z}_x$).
+En el puente de inductancias, $\mathbf{Z}_3 = j\omega L_s$ y $\mathbf{Z}_x = j\omega L_x$:
+
+$$
+j\omega L_x = \frac{j\omega L_s}{R_1}\,R_2
+\quad\Rightarrow\quad
+L_x = \frac{R_2}{R_1}\,L_s
+$$
+
+En el de capacitancias, $\mathbf{Z}_3 = 1/(j\omega C_s)$ y $\mathbf{Z}_x = 1/(j\omega C_x)$:
+
+$$
+\frac{1}{j\omega C_x} = \frac{R_2}{R_1}\cdot\frac{1}{j\omega C_s}
+\quad\Rightarrow\quad
+C_x = \frac{R_1}{R_2}\,C_s
+$$
+
+El cociente de resistores aparece invertido en el segundo caso porque la impedancia de un capacitor es inversamente proporcional a su capacitancia.
+Por ejemplo, con $R_1 = 1\,\text{k}\Omega$ y $R_2 = 2.5\,\text{k}\Omega$ en el equilibrio (datos supuestos), un patrón de 10 mH indica $L_x = 25\,\text{mH}$, y uno de 100 nF, $C_x = 40\,\text{nF}$.
 Como los dos elementos comparados son del mismo tipo, los factores $j\omega$ se cancelan y el equilibrio no depende de la frecuencia.
 Los puentes reales tienen que equilibrar también la resistencia de la bobina o las pérdidas del capacitor; para eso se usan el puente de Maxwell (problema 9.84) y otros, y el de Wien (problema 9.85) aprovecha un equilibrio que depende de la frecuencia para medirla.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 9.15 del libro: un puente equilibrado a 2 kHz
 
-- Ejemplo 9.15 (pp. 400–401): un puente con $\mathbf{Z}_1 = 1\,\text{k}\Omega$, $\mathbf{Z}_2 = 4.2\,\text{k}\Omega$ y $\mathbf{Z}_3$ = 1.5 MΩ en paralelo con 12 pF se equilibra a 2 kHz.
-  Con $\omega R_3C_3 = 0.2262$, $\mathbf{Z}_3 = 1.427 - j0.3228\,\text{M}\Omega$ y $\mathbf{Z}_x = 4.2\,\mathbf{Z}_3 = 5.993 - j1.356\,\text{M}\Omega$.
-  Como serie, son 5.993 MΩ con un capacitor de $1/(\omega \cdot 1.356\,\text{M}\Omega) = 58.69\,\text{pF}$; como paralelo, $R_p = |\mathbf{Z}_x|^2/R_x = 6.30\,\text{M}\Omega$ y $C_p = 2.857\,\text{pF}$.
-  El paralelo se obtiene también sin cálculos: si $\mathbf{Z}_x = 4.2\,\mathbf{Z}_3$ y $\mathbf{Z}_3$ es un *RC* paralelo, $\mathbf{Z}_x$ es el *RC* paralelo de $4.2 \cdot 1.5 = 6.3\,\text{M}\Omega$ y $12/4.2 = 2.857\,\text{pF}$.
-  En ngspice, con 10 V a 2 kHz y el puente dispuesto como en la figura 9.37, los dos puntos medios quedan a $10 \cdot 4.2/5.2 = 8.0769$ V con ángulo nulo, tanto con la incógnita en serie como en paralelo: el puente está equilibrado.
-  El listado de PSpice del libro (p. 401) muestra en cambio 9.993 V con $-0.0086^\circ$ en los dos puntos.
-  No es una errata: el libro simuló otra disposición de las mismas cuatro impedancias, con $\mathbf{Z}_1$ sobre $\mathbf{Z}_3$ en una rama y $\mathbf{Z}_2$ sobre $\mathbf{Z}_x$ en la otra, que también queda equilibrada porque su condición es la misma, $\mathbf{Z}_2\mathbf{Z}_3 = \mathbf{Z}_1\mathbf{Z}_x$.
-  En ella, $10\,\mathbf{Z}_3/(\mathbf{Z}_1 + \mathbf{Z}_3) = 9.993\angle{-0.0086^\circ}$ V, y ngspice da los mismos números que el listado (9.9933 V y $-8.634 \times 10^{-3}$ grados).
-  Es también la disposición a la que se refiere el comentario del libro sobre el tamaño de las impedancias: las de arriba son de kΩ y las de abajo de MΩ, una diferencia demasiado grande para un puente real, cuyas impedancias deben ser del mismo orden.
+El puente de la figura 9.37 se equilibra a 2 kHz con $\mathbf{Z}_1 = 1\,\text{k}\Omega$, $\mathbf{Z}_2 = 4.2\,\text{k}\Omega$ y $\mathbf{Z}_3$ formada por 1.5 MΩ en paralelo con 12 pF; se piden los componentes de $\mathbf{Z}_x$ si se la construye a) en serie y b) en paralelo (pp. 400–401).
+
+*Planteo.*
+El equilibrio (9.73) da el valor complejo de $\mathbf{Z}_x$ a la frecuencia de la medición.
+Como $\mathbf{Z}_1$ y $\mathbf{Z}_2$ son resistores, $\mathbf{Z}_x$ es $\mathbf{Z}_3$ multiplicada por el número real $4200/1000 = 4.2$: tiene el mismo ángulo que $\mathbf{Z}_3$ y es, como ella, capacitiva.
+Un mismo número complejo se puede construir de dos maneras: un resistor y un capacitor en serie, que se leen de la impedancia, o en paralelo, que se leen de la admitancia.
+
+*Ecuaciones.*
+Para el paralelo de $R_3$ y $C_3$, con (9.65),
+
+$$
+\mathbf{Z}_3 = \frac{R_3\cdot\dfrac{1}{j\omega C_3}}{R_3 + \dfrac{1}{j\omega C_3}} = \frac{R_3}{1 + j\omega R_3 C_3},
+\qquad
+\mathbf{Z}_x = \frac{\mathbf{Z}_2}{\mathbf{Z}_1}\,\mathbf{Z}_3 = 4.2\,\mathbf{Z}_3
+$$
+
+En serie, $\mathbf{Z}_x = R_s + 1/(j\omega C_s) = R_s - j/(\omega C_s)$, de donde $R_s = \operatorname{Re}\mathbf{Z}_x$ y $C_s = -1/(\omega\operatorname{Im}\mathbf{Z}_x)$.
+En paralelo, $\mathbf{Y}_x = 1/R_p + j\omega C_p$, y con (9.50), $R_p = |\mathbf{Z}_x|^2/\operatorname{Re}\mathbf{Z}_x$ y $C_p = -\operatorname{Im}\mathbf{Z}_x/(\omega|\mathbf{Z}_x|^2)$.
+
+*Solución.*
+A 2 kHz, $\omega = 2\pi \cdot 2000 = 12\,566\,\text{rad/s}$ y $\omega R_3 C_3 = 12\,566 \cdot 1.5 \times 10^6 \cdot 12 \times 10^{-12} = 0.2262$.
+Con las impedancias en MΩ,
+
+$$
+\mathbf{Z}_3 = \frac{1.5}{1 + j0.2262} = \frac{1.5\,(1 - j0.2262)}{1 + 0.2262^2} = \frac{1.5 - j0.3393}{1.05116} = 1.427 - j0.3228\,\text{M}\Omega
+$$
+
+$$
+\mathbf{Z}_x = 4.2\,(1.427 - j0.3228) = 5.993 - j1.356\,\text{M}\Omega
+$$
+
+a) Como serie, $R_s = 5.993\,\text{M}\Omega$ y
+
+$$
+C_s = \frac{1}{12\,566 \cdot 1.356 \times 10^6} = 58.69\,\text{pF}
+$$
+
+b) Como paralelo, con una cifra más en los datos intermedios, $\mathbf{Z}_x = 5.9934 - j1.3557\,\text{M}\Omega$ y $|\mathbf{Z}_x|^2 = 5.9934^2 + 1.3557^2 = 37.759\,\text{M}\Omega^2$:
+
+$$
+R_p = \frac{37.759}{5.9934} = 6.30\,\text{M}\Omega,
+\qquad
+C_p = \frac{1.3557 \times 10^6}{12\,566 \cdot 37.759 \times 10^{12}} = 2.857\,\text{pF}
+$$
+
+*Verificación.*
+El paralelo se obtiene también sin cálculos: si $\mathbf{Z}_x = 4.2\,\mathbf{Z}_3$ y $\mathbf{Z}_3$ es un *RC* paralelo, $\mathbf{Z}_x$ es el *RC* paralelo de $4.2 \cdot 1.5 = 6.3\,\text{M}\Omega$ y $12/4.2 = 2.857\,\text{pF}$.
+La razón es que la admitancia se divide por 4.2 término a término: $\mathbf{Y}_x = \mathbf{Y}_3/4.2 = 1/(4.2R_3) + j\omega(C_3/4.2)$.
+En ngspice, con 10 V a 2 kHz y el puente dispuesto como en la figura 9.37, los dos puntos medios quedan a $10 \cdot 4.2/5.2 = 8.0769$ V con ángulo nulo, tanto con la incógnita en serie como en paralelo: el puente está equilibrado.
+El listado de PSpice del libro (p. 401) muestra en cambio 9.993 V con $-0.0086^\circ$ en los dos puntos.
+No es una errata: el libro simuló otra disposición de las mismas cuatro impedancias, con $\mathbf{Z}_1$ sobre $\mathbf{Z}_3$ en una rama y $\mathbf{Z}_2$ sobre $\mathbf{Z}_x$ en la otra, que también queda equilibrada porque su condición es la misma, $\mathbf{Z}_2\mathbf{Z}_3 = \mathbf{Z}_1\mathbf{Z}_x$.
+En ella, $10\,\mathbf{Z}_3/(\mathbf{Z}_1 + \mathbf{Z}_3) = 9.993\angle{-0.0086^\circ}$ V, y ngspice da los mismos números que el listado (9.9933 V y $-8.634 \times 10^{-3}$ grados).
+
+*Interpretación.*
+Las dos construcciones son equivalentes sólo a 2 kHz.
+La forma en paralelo no depende de la frecuencia, porque es $\mathbf{Z}_3$ con otra escala; la forma en serie sí: a otra frecuencia harían falta otros $R_s$ y $C_s$ para equilibrar el puente.
+La disposición que simuló el libro es también aquella a la que se refiere su comentario sobre el tamaño de las impedancias: las de arriba son de kΩ y las de abajo de MΩ, una diferencia demasiado grande para un puente real, cuyas impedancias deben ser del mismo orden.
 
 ??? example "Código del ejemplo 9.15"
 

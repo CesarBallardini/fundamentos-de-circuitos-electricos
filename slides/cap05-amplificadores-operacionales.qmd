@@ -179,6 +179,62 @@ La ganancia de lazo abierto varía con la temperatura, el lote y la frecuencia, 
 Se cambia ganancia sobrante por precisión.
 :::
 
+## Origen de la ganancia de lazo cerrado
+
+$$
+\frac{v_s - v_1}{R_1} = \frac{v_1 - v_o}{R_f},
+\qquad
+v_o = -A\,v_1
+$$
+
+- Dos incógnitas, $v_1$ y $v_o$: LCK en la entrada $-$ y ecuación de la fuente.
+- Se reemplaza $v_1 = -v_o/A$ y se despeja:
+
+$$
+\frac{v_o}{v_s} = -\frac{R_f}{R_1}\;\frac{1}{1 + (1 + R_f/R_1)/A}
+$$
+
+- $1 + R_f/R_1 = 1/\beta$: el denominador es $1 + 1/(A\beta)$.
+
+::: {.ref}
+Sección 5.2, p. 178, figura 5.6a); deducción de los apuntes, con $R_i = \infty$ y $R_o = 0$.
+:::
+
+::: {.notes}
+El libro enuncia que la ganancia de lazo cerrado casi no depende de A, sin demostrarlo; la deducción ocupa tres pasos.
+Con resistencia de entrada infinita no entra corriente al amplificador, así que la corriente que llega por R1 sigue completa por Rf: es la primera ecuación.
+La entrada no inversora está a tierra, la tensión diferencial es menos v1 y, sin resistencia de salida, la salida es directamente la fuente controlada: menos A por v1.
+De la segunda ecuación se obtiene v1 igual a menos vo sobre A, que se reemplaza en la primera.
+Al reunir los términos con vo y multiplicar por Rf queda la ganancia ideal, menos Rf sobre R1, por un factor de corrección.
+El paréntesis, uno más Rf sobre R1, es el inverso de beta, la fracción del divisor.
+La fórmula deja de valer si la salida que predice supera la alimentación.
+:::
+
+## Cuánto influye $A$
+
+| $A$ | $A\beta$ | $v_o/v_s$ | Diferencia con $-2$ |
+|:-----|:-----|:------|:------|
+| $10$ | 3.33 | $-1.5385$ | 23 % |
+| $10^2$ | 33.3 | $-1.9417$ | 2.9 % |
+| $10^3$ | 333 | $-1.99402$ | 0.30 % |
+| $10^5$ | 33 333 | $-1.999940$ | 0.0030 % |
+| $2 \times 10^5$ | 66 667 | $-1.999970$ | 0.0015 % |
+
+- Inversor con $R_f/R_1 = 2$, $\beta = 1/3$: $A$ se duplica y la ganancia cambia 15 ppm.
+
+::: {.ref}
+Sección 5.2, p. 178; cálculo de los apuntes con la fórmula de lazo cerrado.
+:::
+
+::: {.notes}
+La tabla evalúa la fórmula para el inversor del ejemplo 5.1, con Rf sobre R1 igual a 2 y beta igual a un tercio.
+Con una ganancia de lazo abierto de sólo 10, la ganancia de lazo cerrado queda 23 % por debajo de 2: el amplificador no tiene ganancia sobrante.
+Con 100 el defecto es de 2.9 %, y con mil, de 0.3 %.
+En las dos últimas filas A pasa de cien mil a doscientos mil, el doble, y la ganancia de lazo cerrado cambia en la sexta cifra: 15 partes por millón.
+El defecto es, en todos los casos, del orden de uno sobre A beta.
+La misma deducción da la tensión entre las entradas: vo sobre A, unos 50 microvoltios para una salida de 10 V.
+:::
+
 ## Ejemplo resuelto 1 (ejemplo 5.1 del libro)
 
 ![](img/cap05/fig-5-06.png){fig-alt="a) Inversor con un 741: fuente vs, resistor de 10 kΩ al nodo 1, la entrada inversora, y resistor de 20 kΩ del nodo 1 a la salida O; entrada no inversora a tierra. b) El mismo circuito con el modelo: Ri de 2 MΩ del nodo 1 a tierra y fuente controlada A por vd en serie con Ro de 50 Ω hasta el nodo O."}
@@ -314,36 +370,17 @@ En total, cada amplificador aporta una incógnita y una ecuación, y el sistema 
 Un simulador hace lo mismo cuando representa un amplificador ideal.
 :::
 
-## El error de idealizar
-
-- Ejemplo 5.2: no inversor con 40 kΩ y 5 kΩ, y carga de 20 kΩ.
-- Los dos resistores son un divisor: la entrada $-$ recibe $v_o/9$.
-- Ganancia ideal 9; con $v_s = 1\,\text{V}$, $i_o = \tfrac{9}{45} + \tfrac{9}{20} = 0.65\,\text{mA}$.
-- Modelo del 741: ganancia $8.99959$, $i_o = 0.650\,\text{mA}$.
-
-::: {.ref}
-Sección 5.3, ejemplo 5.2, figura 5.9, pp. 180–181; problema de práctica 5.1, p. 179.
-:::
-
-::: {.notes}
-El ejemplo 5.2 del libro repite con las reglas el circuito de su problema de práctica 5.1.
-Como no entra corriente al amplificador, los resistores de 40 y 5 kΩ forman un divisor y la entrada inversora recibe un noveno de la salida; igualándola con la fuente resulta una ganancia de 9.
-La salida alimenta el divisor, 9 V sobre 45 kΩ, y la carga, 9 V sobre 20 kΩ: en total 0.65 mA.
-Con el modelo del 741 la diferencia aparece en la cuarta cifra decimal.
-Errata del libro: problema de práctica 5.1, p. 179, dice que con el modelo no ideal la ganancia es 9.00041 y la corriente 0.657 mA; debe decir 8.99959 y 0.650 mA, porque con A finita la ganancia queda por debajo de la ideal: el factor 1/(1 + 1/(Aβ)) es menor que 1.
-Errata del libro: ejemplo 5.2, p. 181, dice iₒ = 0.2 + 0.45 + 0.65 mA; debe decir iₒ = 0.2 + 0.45 = 0.65 mA, porque la corriente es la suma de dos términos.
-:::
-
-## Ejemplo 5.2 del libro: el circuito
+## Ejemplo 5.2 del libro: no inversor con las dos reglas
 
 :::: {.columns}
 ::: {.column width="50%"}
 ![](img/cap05/fig-5-09.png){fig-alt="Ejemplo 5.2: la fuente vs, con el más arriba, va de tierra a la entrada no inversora, v2; la entrada inversora, v1, está unida a la salida O por 40 kΩ y a tierra por 5 kΩ; la carga de 20 kΩ va de O a tierra, con vo positiva arriba; las corrientes de entrada i1 e i2 valen cero y la corriente i0 sale del amplificador." width="100%"}
 :::
 ::: {.column width="50%"}
-- $v_2 = v_s$; divisor: $v_1 = v_o/9$.
-- $v_1 = v_2$: $v_o = 9\,v_s$.
-- Con $v_s = 1\,\text{V}$: $i_o = 0.2 + 0.45 = 0.65\,\text{mA}$.
+- Se piden $v_o/v_s$ e $i_o$ con $v_s = 1\,\text{V}$.
+- La fuente fija $v_2$; la regla 2 fija $v_1$.
+- Incógnita: $v_o$; ecuación: LCK en la entrada $-$.
+- La LCK en $O$ sólo sirve al final, para $i_o$.
 :::
 ::::
 
@@ -352,13 +389,67 @@ Ejemplo 5.2, figura 5.9, pp. 180–181.
 :::
 
 ::: {.notes}
-La figura 5.9 es el circuito del ejemplo 5.2.
-La fuente vs llega a la entrada no inversora, así que v2 es igual a vs.
-La salida vuelve a la entrada inversora por el resistor de 40 kΩ, y esa entrada va a tierra por el de 5 kΩ.
-Como i1 vale cero, los dos resistores están en serie y forman un divisor: la entrada inversora recibe un noveno de la salida.
-Igualando v1 con v2 resulta vo igual a 9 vs.
+La figura 5.9 es el circuito del ejemplo 5.2, el mismo del problema de práctica 5.1, ahora con el amplificador ideal.
+La fuente vs llega a la entrada no inversora, la salida vuelve a la entrada inversora por el resistor de 40 kΩ, y esa entrada va a tierra por el de 5 kΩ.
+La carga es de 20 kΩ.
+El procedimiento de la diapositiva anterior se aplica paso por paso.
+Los nodos son tres: v2, v1 y la salida O.
+La fuente fija v2 y la regla de las entradas iguales fija v1, de modo que queda una sola incógnita, vo.
+Se obtiene de la LCK en la entrada inversora, sin corriente hacia el amplificador.
+La LCK en el nodo de salida no interviene en la ganancia: tiene una incógnita más, la corriente io, y se usa sólo para hallarla.
+:::
+
+## Ejemplo 5.2 del libro: solución y comprobación
+
+$$
+v_1 = v_2 = v_s,
+\qquad
+\frac{v_o - v_1}{40\,\text{k}\Omega} = \frac{v_1}{5\,\text{k}\Omega}
+\;\Rightarrow\;
+v_1 = \frac{v_o}{9}
+$$
+
+- Ganancia: $v_o/v_s = 9$; con $v_s = 1\,\text{V}$, $v_o = 9\,\text{V}$.
+- $i_o = 9/45 + 9/20 = 0.2 + 0.45 = 0.65\,\text{mA}$.
+- Potencia: el amplificador entrega $9 \cdot 0.65 = 5.85\,\text{mW}$.
+- Los resistores disipan $1.6 + 0.2 + 4.05 = 5.85\,\text{mW}$.
+
+::: {.ref}
+Ejemplo 5.2, ecuaciones (5.2.1) a (5.2.5), p. 181.
+:::
+
+::: {.notes}
+Como i1 vale cero, la corriente que llega desde la salida por el resistor de 40 kΩ sigue completa a tierra por el de 5 kΩ.
+Los dos resistores están en serie y forman un divisor: la entrada inversora recibe un noveno de la salida.
+Igualando v1 con vs resulta vo igual a 9 vs.
 La carga de 20 kΩ no cambia la ganancia; sólo agrega corriente.
-Con 1 V en la entrada, el amplificador entrega 0.2 mA al divisor y 0.45 mA a la carga, 0.65 mA en total.
+Con 1 V en la entrada, el amplificador entrega 0.2 mA al divisor, que tiene 45 kΩ en total, y 0.45 mA a la carga: 0.65 mA.
+La comprobación es un balance de potencia: la fuente no entrega nada, porque su corriente es cero, y los 5.85 mW que disipan los tres resistores provienen de la salida del amplificador, es decir, de su alimentación.
+Errata del libro: ejemplo 5.2, p. 181, dice iₒ = 0.2 + 0.45 + 0.65 mA; debe decir iₒ = 0.2 + 0.45 = 0.65 mA, porque la corriente es la suma de dos términos.
+:::
+
+## El error de idealizar
+
+| Magnitud ($v_s = 1\,\text{V}$) | Ideal | Modelo del 741 |
+|:-----------|:------|:--------|
+| $v_1$ | 1 V | 0.999955 V |
+| $v_d = v_2 - v_1$ | 0 | 45.2 µV |
+| $v_o/v_s$ | 9 | 8.99959 |
+| $i_o$ | 0.65 mA | 0.650 mA |
+
+- Con $A$ finita la ganancia queda **por debajo** de la ideal.
+- Defecto $\approx 9 \cdot 9/A = 4.1 \times 10^{-4}$: la cuarta cifra decimal.
+
+::: {.ref}
+Sección 5.3, ejemplo 5.2, pp. 180–181; problema de práctica 5.1, p. 179.
+:::
+
+::: {.notes}
+El mismo circuito se resuelve con el modelo del 741, por análisis nodal como en el ejemplo 5.1, y se compara con el resultado ideal.
+La entrada inversora queda 45.2 microvoltios por debajo de la fuente: es la tensión diferencial que la fuente controlada necesita para sostener la salida.
+La ganancia baja de 9 a 8.99959 y la corriente no cambia en las cifras que se escriben.
+La diferencia aparece en la cuarta cifra decimal y coincide con la fórmula de lazo cerrado, con beta igual a un noveno.
+Errata del libro: problema de práctica 5.1, p. 179, dice que con el modelo no ideal la ganancia es 9.00041 y la corriente 0.657 mA; debe decir 8.99959 y 0.650 mA, porque con A finita la ganancia queda por debajo de la ideal: el factor 1/(1 + 1/(Aβ)) es menor que 1.
 :::
 
 # 5.4 Amplificador inversor
@@ -408,10 +499,10 @@ No hay que confundir dos ganancias: A es la de lazo abierto, del componente, que
 - Invierte el signo; $|A_v|$ puede ser mayor o menor que 1.
 - Resistencia de entrada $R_1$: la fuente ve $R_1$ hacia 0 V.
 - Resistencia de salida nula: $v_o$ no depende de la carga.
-- Ejemplo 5.3: 10 kΩ y 25 kΩ, $v_i = 0.5\,\text{V}$, da $v_o = -1.25\,\text{V}$ y $i = 50\,\mu\text{A}$.
+- Equivale a $R_1$ en la entrada y a una fuente $-(R_f/R_1)\,v_i$ en la salida.
 
 ::: {.ref}
-Sección 5.4, figura 5.11, ejemplo 5.3, p. 182.
+Sección 5.4, figura 5.11, p. 182.
 :::
 
 ::: {.notes}
@@ -420,25 +511,21 @@ Su principal limitación es la entrada: la fuente ve R1 conectado a una tierra v
 Si la fuente tiene resistencia interna, ésta queda en serie con R1 y cambia la ganancia.
 La salida, en cambio, no depende de la carga mientras el amplificador pueda entregar la corriente.
 Visto desde afuera, el inversor equivale a R1 en la entrada y a una fuente controlada en la salida, que es la figura 5.11.
-En el ejemplo 5.3, la fuente entrega 50 microamperes, que atraviesan el resistor de 25 kΩ y dejan la salida en menos 1.25 V.
+El ejemplo 5.3, en las dos diapositivas que siguen, aplica estas propiedades con números.
 Errata del libro: figura 5.11, p. 182, dice «ñ» en el signo superior de la fuente controlada; debe decir −, porque con el − arriba y el + abajo la fuente de valor (R_f/R₁)vᵢ deja la salida en −(R_f/R₁)vᵢ.
-Errata del libro: ejemplo 5.3, p. 182, dice «Si vᵢ − 0.5 V»; debe decir vᵢ = 0.5 V, porque es el dato que usa la solución.
 :::
 
-## Ejemplo 5.3 del libro: el circuito
+## Ejemplo 5.3 del libro: un inversor de ganancia −2.5
 
 :::: {.columns}
 ::: {.column width="50%"}
 ![](img/cap05/fig-5-12.png){fig-alt="Ejemplo 5.3: la fuente vi, con el más arriba, alimenta por 10 kΩ la entrada inversora; 25 kΩ une esa entrada con la salida vo; la entrada no inversora va a tierra." width="100%"}
 :::
 ::: {.column width="50%"}
-- Inversor de ganancia $-25/10 = -2.5$, con $v_i = 0.5\,\text{V}$:
-
-$$
-v_o = -2.5 \cdot 0.5 = -1.25\,\text{V}
-$$
-
-- $i = 0.5\,\text{V}/10\,\text{k}\Omega = 50\,\mu\text{A}$, la misma en los dos resistores.
+- $v_i = 0.5\,\text{V}$; se piden $v_o$ y la corriente del resistor de 10 kΩ.
+- Entrada $+$ a tierra: la entrada $-$ es una tierra virtual.
+- La corriente de 10 kΩ depende sólo de la fuente.
+- Esa corriente sigue completa por 25 kΩ.
 :::
 ::::
 
@@ -448,11 +535,39 @@ Ejemplo 5.3, figura 5.12, p. 182.
 
 ::: {.notes}
 La figura 5.12 es un inversor con un resistor de entrada de 10 kΩ y uno de retroalimentación de 25 kΩ, alimentado con medio volt.
+Se piden la tensión de salida y la corriente del resistor de 10 kΩ.
 La entrada no inversora está a tierra, así que la inversora es una tierra virtual.
+Con esa tensión conocida, la corriente del resistor de entrada depende sólo de la fuente.
+La LCK en la entrada inversora, sin corriente hacia el amplificador, la lleva completa al resistor de 25 kΩ.
+El libro aplica la ecuación (5.9) y calcula después la corriente; aquí se sigue el camino de la corriente, que da las dos respuestas en el orden en que se producen en el circuito.
+Errata del libro: ejemplo 5.3, p. 182, dice «Si vᵢ − 0.5 V»; debe decir vᵢ = 0.5 V, porque es el dato que usa la solución.
+:::
+
+## Ejemplo 5.3 del libro: solución y comprobación
+
+$$
+i = \frac{0.5\,\text{V}}{10\,\text{k}\Omega} = 50\,\mu\text{A},
+\qquad
+v_o = -25\,\text{k}\Omega \cdot 50\,\mu\text{A} = -1.25\,\text{V}
+$$
+
+- Ganancia: $-1.25/0.5 = -2.5 = -R_f/R_1$.
+- La fuente entrega $25\,\mu\text{W}$, que disipa el resistor de 10 kΩ.
+- El de 25 kΩ disipa $1.25\,\text{V} \cdot 50\,\mu\text{A} = 62.5\,\mu\text{W}$.
+- Esos $62.5\,\mu\text{W}$ los entrega el amplificador: $(-1.25\,\text{V})(-50\,\mu\text{A})$.
+
+::: {.ref}
+Ejemplo 5.3, ecuación (5.9), p. 182.
+:::
+
+::: {.notes}
 La corriente del resistor de 10 kΩ es la tensión de la fuente dividida por 10 kΩ: 50 microamperes.
 Esa corriente no entra al amplificador; circula completa por el resistor de 25 kΩ, sobre el que caen 1.25 V.
-Como su extremo izquierdo está a cero, la salida queda en menos 1.25 V.
-Es la ecuación del inversor con ganancia menos 2.5.
+Como su extremo izquierdo está a cero, la salida queda en menos 1.25 V, y la ganancia es menos 2.5, la de la ecuación (5.9).
+La comprobación es un balance de potencia.
+La fuente entrega 25 microwatts, que disipa el resistor de entrada.
+El de retroalimentación disipa 62.5 microwatts, que no provienen de la fuente: los 50 microamperes entran al amplificador por su salida, que está a tensión negativa, y el producto de las dos cantidades negativas es una potencia entregada.
+La señal aporta menos de un tercio de la potencia; el resto proviene de la alimentación.
 :::
 
 ## Dos variantes del inversor
@@ -469,7 +584,7 @@ $$
 v_o = \left(1 + \frac{R_f}{R_1}\right) v_b - \frac{R_f}{R_1}\,v_i
 $$
 
-- Ejemplo 5.4: 20 kΩ y 40 kΩ, $v_i = 6\,\text{V}$, $v_b = 2\,\text{V}$: $v_o = 3 \cdot 2 - 2 \cdot 6 = -6\,\text{V}$.
+- Contiene al inversor ($v_b = 0$) y al no inversor ($v_i = 0$).
 
 ::: {.ref}
 Sección 5.4, ejemplo 5.4, figura 5.14, problema de práctica 5.4, p. 183.
@@ -484,21 +599,48 @@ La segunda variante se obtiene de la misma LCK, pero con la entrada inversora a 
 Conviene tenerla presente porque contiene varios casos: con vb igual a cero es el inversor, con vi igual a cero es el no inversor de la sección siguiente, y con un divisor delante de la entrada no inversora es el amplificador diferencial.
 :::
 
-## Ejemplo 5.4 del libro: el circuito
+## Origen de la fórmula con la entrada $+$ a $v_b$
+
+$$
+\frac{v_i - v_b}{R_1} = \frac{v_b - v_o}{R_f}
+$$
+
+- La entrada $-$ queda a $v_b$: ya no es una tierra virtual.
+- Multiplicando por $R_f$: la salida está por debajo de $v_b$ en la caída de $R_f$.
+
+$$
+v_o = v_b - \frac{R_f}{R_1}\,(v_i - v_b)
+$$
+
+- Agrupando los términos con $v_b$ resulta la fórmula anterior.
+
+::: {.ref}
+Sección 5.4, ecuación (5.8), pp. 181–183; deducción de los apuntes.
+:::
+
+::: {.notes}
+La deducción repite la del inversor con un solo cambio.
+La regla de las entradas iguales deja la entrada inversora a vb, la tensión de la no inversora, y no a cero.
+La LCK en ese nodo es la ecuación (5.8) con v1 igual a vb: la corriente que llega por R1 sigue por Rf.
+Al multiplicar por Rf queda una forma que se lee en el circuito: la salida está por debajo de vb en la caída de Rf, que es Rf por la corriente de R1.
+Al agrupar los términos con vb aparece la otra forma, una superposición: vi se amplifica con la ganancia del inversor y vb con uno más Rf sobre R1.
+El error típico es aplicar la ecuación (5.9) a un circuito con esta forma: (5.9) supone v1 igual a cero y sólo vale con la entrada no inversora a tierra.
+:::
+
+## Ejemplo 5.4 del libro: la entrada no inversora a 2 V
 
 :::: {.columns}
 ::: {.column width="50%"}
 ![](img/cap05/fig-5-14.png){fig-alt="Ejemplo 5.4: la fuente de 6 V, con el más arriba, alimenta por 20 kΩ la entrada inversora, nodo a; 40 kΩ une el nodo a con la salida vo; la entrada no inversora, nodo b, está a 2 V por una fuente con el más arriba, referida a tierra." width="100%"}
 :::
 ::: {.column width="50%"}
-- $v_a = v_b = 2\,\text{V}$.
-- LCK en $a$:
+- Se pide $v_o$.
+- La fuente de 2 V fija $v_b$; la regla 2, $v_a = v_b$.
+- Incógnita: $v_o$; ecuación: LCK en $a$.
 
 $$
 \frac{6 - v_a}{20\,\text{k}\Omega} = \frac{v_a - v_o}{40\,\text{k}\Omega}
 $$
-
-- $v_o = 2v_a - 12 = -6\,\text{V}$.
 :::
 ::::
 
@@ -508,11 +650,35 @@ Ejemplo 5.4, figura 5.14, p. 183.
 
 ::: {.notes}
 La figura 5.14 es el inversor con la entrada no inversora conectada a una fuente de 2 V en lugar de tierra.
-La entrada inversora, el nodo a, queda a esos 2 V.
-La LCK en el nodo a dice que la corriente que llega desde la fuente de 6 V por el resistor de 20 kΩ circula completa por el de 40 kΩ: 4 V sobre 20 kΩ son 0.2 mA, y 0.2 mA por 40 kΩ son 8 V.
+Los nodos son tres: a, la entrada inversora; b, la no inversora; y la salida.
+La fuente de 2 V fija la tensión del nodo b, y la regla de las entradas iguales deja el nodo a también en 2 V.
+Queda una sola incógnita, vo, y una ecuación, la LCK en el nodo a: la corriente que llega desde la fuente de 6 V por el resistor de 20 kΩ circula completa por el de 40 kΩ, porque el amplificador no toma corriente.
+Es la ecuación de la diapositiva anterior con R1 de 20 kΩ, Rf de 40 kΩ, vi de 6 V y vb de 2 V.
+:::
+
+## Ejemplo 5.4 del libro: solución y comprobación
+
+- Corriente de 20 kΩ: $(6 - 2)/20\,\text{k}\Omega = 0.2\,\text{mA}$.
+- Caída en 40 kΩ: $0.2\,\text{mA} \cdot 40\,\text{k}\Omega = 8\,\text{V}$.
+
+$$
+v_o = v_a - 8 = 2 - 8 = -6\,\text{V}
+$$
+
+- Fórmula general: $3 \cdot 2 - 2 \cdot 6 = -6\,\text{V}$.
+- Potencia: la fuente de 6 V y el amplificador entregan 1.2 mW cada uno; se disipan 2.4 mW.
+
+::: {.ref}
+Ejemplo 5.4, figura 5.14, p. 183.
+:::
+
+::: {.notes}
+Con el nodo a en 2 V, el resistor de 20 kΩ tiene 4 V entre sus extremos y lleva 0.2 mA hacia el nodo a.
+Esa corriente sigue por el resistor de 40 kΩ y produce en él 8 V, con el extremo del nodo a a mayor potencial.
 La salida queda 8 V por debajo de los 2 V del nodo a: menos 6 V.
-Es la fórmula de la diapositiva anterior con ganancia 2 y vb igual a 2 V.
-Si la fuente del nodo b fuera cero, la salida sería menos 12 V, el inversor básico.
+Si la fuente del nodo b fuera cero, la salida sería menos 12 V, el inversor básico; los 2 V de la entrada no inversora suben la salida 6 V.
+La fórmula general da el mismo valor como suma de dos aportes, más 6 y menos 12.
+El balance de potencia también cierra: la fuente de 2 V no entrega nada, porque no circula corriente por la entrada no inversora; la de 6 V y el amplificador entregan 1.2 mW cada uno, y los dos resistores disipan 2.4 mW.
 :::
 
 # 5.5 Amplificador no inversor
@@ -576,8 +742,35 @@ La resistencia de entrada infinita es la ventaja principal del no inversor: la f
 La contrapartida es que las dos entradas del amplificador siguen a la señal.
 Un amplificador real sólo admite eso dentro de un rango de tensión de modo común que da el fabricante, algo que el modelo ideal no muestra.
 En el inversor, las entradas quedan siempre en cero.
-El ejemplo resuelto 2, después del seguidor y de la superposición, lo comprueba con el modelo del 741 y una carga de 2 kΩ.
+El ejemplo resuelto 2, después del seguidor y del ejemplo 5.5, lo comprueba con el modelo del 741 y una carga de 2 kΩ.
 Allí se observa que la retroalimentación multiplica la resistencia de entrada y divide la de salida por A beta.
+:::
+
+## No inversor con ganancia finita
+
+$$
+v_o = A\,(v_i - \beta\,v_o)
+\;\Rightarrow\;
+\frac{v_o}{v_i} = \frac{A}{1 + A\beta} = \frac{1}{\beta}\;\frac{1}{1 + 1/(A\beta)}
+$$
+
+- La entrada $-$ recibe $\beta\,v_o$; el amplificador multiplica la diferencia por $A$.
+- Ganancia ideal $1/\beta$ por el mismo factor de corrección del inversor.
+- Ejemplo 5.2 ($\beta = 1/9$, $A = 2 \times 10^5$): $9/(1 + 9/A) = 8.99960$.
+- Seguidor ($\beta = 1$): $A/(1 + A) = 0.999995$.
+
+::: {.ref}
+Sección 5.5, ecuación (5.11), p. 184; deducción de los apuntes, con $R_i = \infty$ y $R_o = 0$.
+:::
+
+::: {.notes}
+La deducción de la sección 5.2 se repite para el no inversor con menos pasos.
+Como no entra corriente al amplificador, la entrada inversora es la toma del divisor y recibe beta por la salida.
+La tensión diferencial es la entrada menos esa fracción, y la salida es A veces la tensión diferencial.
+Al despejar resulta A sobre uno más A beta, que se escribe como la ganancia ideal, uno sobre beta, por el factor de corrección que ya apareció en el inversor.
+Con A infinita se recupera la ecuación (5.11).
+Para el no inversor del ejemplo 5.2 la fórmula da 8.99960, que coincide con el análisis nodal del modelo completo salvo en la última cifra.
+La primera ecuación describe además el mecanismo de la retroalimentación: el amplificador compara la entrada con una fracción de su propia salida y amplifica la diferencia.
 :::
 
 ## El seguidor de tensión
@@ -610,12 +803,73 @@ Si se le conecta cualquier carga, su tensión cambia; con un seguidor intercalad
 El libro lo llama amplificador de etapa intermedia; en inglés, buffer, y también se dice separador.
 :::
 
-## Superposición con dos entradas
+## El seguidor como separador: un divisor con carga
 
-- Ejemplo 5.5: 6 V por 4 kΩ a la entrada $-$, 4 V en la entrada $+$, $R_f = 10\,\text{k}\Omega$.
-- Sólo 6 V: inversor, $-(10/4) \cdot 6 = -15\,\text{V}$.
-- Sólo 4 V: no inversor, $(1 + 10/4) \cdot 4 = 14\,\text{V}$.
-- Total: $v_o = -1\,\text{V}$; la fórmula con $v_b$ da el mismo resultado.
+| Conexión de la carga de 10 kΩ | Tensión en la toma | Tensión en la carga |
+|:---------------|:--------|:--------|
+| Sin carga | 5 V | — |
+| Directa a la toma | 2.55 V | 2.55 V |
+| A través de un seguidor | 5 V | 5 V |
+
+- Barra de 125 V de cd, divisor de 240 kΩ y 10 kΩ (datos supuestos).
+- Carga directa: $10 \parallel 10 = 5\,\text{k}\Omega$ y $125 \cdot 5/245 = 2.55\,\text{V}$.
+- Con seguidor: los 0.5 mA de la carga provienen de la alimentación.
+
+::: {.ref}
+Sección 5.5, figura 5.18, p. 184; valores de los apuntes.
+:::
+
+::: {.notes}
+El ejemplo pone números al caso de la diapositiva anterior; son datos supuestos.
+Una barra de 125 V de cd se reduce con un divisor de 240 kΩ y 10 kΩ, que sin carga entrega 5 V.
+Si a la toma se conecta directamente un circuito de medición de 10 kΩ, éste queda en paralelo con el resistor inferior: el conjunto vale 5 kΩ y la tensión cae a 2.55 V, un 49 % menos.
+Con un seguidor entre la toma y el circuito de medición, la toma no entrega corriente y conserva sus 5 V.
+La salida del seguidor reproduce esos 5 V y entrega el medio miliampere que toma la carga, que proviene de la alimentación del amplificador y no del divisor.
+Es lo que el libro describe como eliminar la carga entre dos etapas, en la figura 5.18.
+:::
+
+## Ejemplo 5.5 del libro: una fuente en cada entrada
+
+:::: {.columns}
+::: {.column width="50%"}
+![](img/cap05/fig-5-19.png){fig-alt="Ejemplo 5.5: la fuente de 6 V, con el más arriba, alimenta por 4 kΩ la entrada inversora, nodo a; 10 kΩ une el nodo a con la salida vo; la entrada no inversora, nodo b, está a 4 V por una fuente con el más arriba, referida a tierra." width="100%"}
+:::
+::: {.column width="50%"}
+- Se pide $v_o$.
+- Forma de la sección 5.4: $R_1 = 4\,\text{k}\Omega$, $R_f = 10\,\text{k}\Omega$, $v_b = 4\,\text{V}$.
+- Dos caminos: superposición, o LCK en el nodo $a$.
+- Una fuente de tensión anulada es un cortocircuito.
+:::
+::::
+
+::: {.ref}
+Ejemplo 5.5, figura 5.19, pp. 184–185.
+:::
+
+::: {.notes}
+La figura 5.19 tiene la misma configuración que la del ejemplo 5.4, con otros valores: 6 V por 4 kΩ a la entrada inversora, 4 V en la no inversora y 10 kΩ de retroalimentación.
+Se pide la tensión de salida.
+El libro la obtiene de dos maneras, y las dos diapositivas que siguen las recorren.
+La primera es la superposición: con amplificadores ideales el circuito es lineal, así que la salida es la suma de lo que produce cada fuente con la otra anulada, es decir, reemplazada por un cortocircuito.
+La segunda es la LCK en el nodo a, con el nodo a a la tensión del nodo b.
+Los dos métodos deben coincidir, y conviene usar uno para verificar el otro.
+:::
+
+## Ejemplo 5.5 del libro: por superposición
+
+- Sólo 6 V (entrada $+$ a tierra): inversor.
+
+$$
+v_{o1} = -\frac{10}{4} \cdot 6 = -15\,\text{V}
+$$
+
+- Sólo 4 V (el resistor de 4 kΩ va a tierra): no inversor.
+
+$$
+v_{o2} = \left(1 + \frac{10}{4}\right) \cdot 4 = 14\,\text{V}
+$$
+
+- Total: $v_o = -15 + 14 = -1\,\text{V}$.
 
 ::: {.ref}
 Sección 5.5, ejemplo 5.5, figura 5.19, pp. 184–185.
@@ -626,39 +880,36 @@ Con amplificadores ideales el circuito sigue siendo lineal, así que cuando hay 
 Apagando la fuente de 4 V, la entrada no inversora queda a tierra y el circuito es un inversor, que aporta menos 15 V.
 Apagando la de 6 V, el resistor de 4 kΩ queda conectado a tierra y el circuito es un no inversor, que aporta 14 V.
 La suma es menos 1 V.
+Los dos aportes son grandes y de signo opuesto; la condición de no saturar se aplica a la salida real, que es la suma.
 La fórmula de la entrada no inversora a una tensión vb, de la sección anterior, da el mismo resultado directamente: 3.5 por 4 menos 2.5 por 6.
-Los dos métodos deben coincidir, y conviene usar una para verificar la otra.
 Errata del libro: pie de la figura 5.19, p. 185, dice «Para el ejemplo 5.9»; debe decir «Para el ejemplo 5.5», porque es el circuito que resuelve ese ejemplo, y el del ejemplo 5.9 es la figura 5.29.
 :::
 
-## Ejemplo 5.5 del libro: el circuito
-
-:::: {.columns}
-::: {.column width="50%"}
-![](img/cap05/fig-5-19.png){fig-alt="Ejemplo 5.5: la fuente de 6 V, con el más arriba, alimenta por 4 kΩ la entrada inversora, nodo a; 10 kΩ une el nodo a con la salida vo; la entrada no inversora, nodo b, está a 4 V por una fuente con el más arriba, referida a tierra." width="100%"}
-:::
-::: {.column width="50%"}
-- Por partes: $-15 + 14 = -1\,\text{V}$.
-- Directo, con $v_a = v_b = 4\,\text{V}$:
+## Ejemplo 5.5 del libro: LCK directa y comprobación
 
 $$
+v_a = v_b = 4\,\text{V},
+\qquad
 \frac{6 - 4}{4\,\text{k}\Omega} = \frac{4 - v_o}{10\,\text{k}\Omega}
 $$
 
-- $v_o = -1\,\text{V}$.
-:::
-::::
+- Corriente: 0.5 mA; caída en 10 kΩ: 5 V; $v_o = 4 - 5 = -1\,\text{V}$.
+- Potencia entregada: 3 mW la fuente de 6 V y 0.5 mW el amplificador.
+- Potencia disipada: $1 + 2.5 = 3.5\,\text{mW}$.
 
 ::: {.ref}
-Ejemplo 5.5, figura 5.19, pp. 184–185.
+Ejemplo 5.5, figura 5.19, p. 185.
 :::
 
 ::: {.notes}
-La figura 5.19 tiene la misma configuración que la del ejemplo 5.4, con otros valores: 6 V por 4 kΩ a la entrada inversora, 4 V en la no inversora y 10 kΩ de retroalimentación.
-La diapositiva anterior lo resolvió por superposición.
-El método directo da el mismo resultado: el nodo a queda a los 4 V del nodo b, por el resistor de 4 kΩ circula medio miliampere, y esa corriente produce 5 V en el resistor de 10 kΩ.
+El método directo da el mismo resultado que la superposición.
+El nodo a queda a los 4 V del nodo b, por el resistor de 4 kΩ circula medio miliampere, y esa corriente produce 5 V en el resistor de 10 kΩ.
 La salida queda 5 V por debajo de los 4 V del nodo a: menos 1 V.
-En el libro, el pie de esta figura la atribuye al ejemplo 5.9; es la errata anotada en la diapositiva anterior.
+La tercera comprobación es un balance de potencia.
+La fuente de 6 V entrega 3 mW; la de 4 V no entrega nada, porque por la entrada no inversora no circula corriente.
+El amplificador recibe medio miliampere por su salida, que está a menos 1 V, y entrega 0.5 mW.
+Los resistores disipan 1 mW y 2.5 mW, en total 3.5 mW, igual a lo entregado.
+En el libro, el pie de la figura la atribuye al ejemplo 5.9; es la errata anotada en la diapositiva anterior.
 :::
 
 ## Ejemplo resuelto 2 (original): no inversor real con carga
@@ -765,37 +1016,57 @@ Errata del libro: p. 186, entre (5.14) y (5.15), dice «Nótese que vₒ = 0»; 
 - $R_k = R_f$: $v_o = -(v_1 + v_2 + v_3)$.
 - $n$ entradas, $R_k = R$ y $R_f = R/n$: **promediador**.
 - Pesos en potencias de 2: el CDA de la sección 5.10.
-- Ejemplo 5.6: 2 V por 5 kΩ, 1 V por 2.5 kΩ, $R_f = 10\,\text{k}\Omega$: $v_o = -8\,\text{V}$.
 
 ::: {.ref}
-Sección 5.6, ejemplo 5.6, figura 5.22, p. 186.
+Sección 5.6, ecuación (5.15), p. 186.
 :::
 
 ::: {.notes}
 Si las señales se unieran con resistores en un nodo común sin amplificador, la tensión de ese nodo dependería de todas ellas y cada fuente cargaría a las demás.
 Con la tierra virtual, cada fuente ve sólo su propio resistor hacia cero voltios, y su aporte no cambia aunque cambien las otras.
-Eligiendo los resistores se obtienen casos útiles: la suma simple, el promedio y, con pesos que se duplican, el convertidor digital-analógico.
-En el ejemplo 5.6 los pesos son 2 y 4, y la salida es menos 8 V.
-La salida alimenta la carga de 2 kΩ y el resistor de retroalimentación, ambos con menos 8 V en un extremo y cero en el otro: 4.8 mA que entran al amplificador por la salida.
-Errata del libro: recuadro del problema de práctica, p. 187, dice «Problema de práctica 5.5»; debe decir 5.6, porque así lo numera el pie de la figura 5.23.
+Eligiendo los resistores se obtienen casos útiles.
+Con todos los resistores de entrada iguales al de retroalimentación, la salida es la suma simple con el signo cambiado.
+Con n entradas iguales y un resistor de retroalimentación n veces menor, la salida es el promedio.
+Con pesos que se duplican de una entrada a la siguiente se obtiene el convertidor digital-analógico de la sección 5.10.
+La diapositiva siguiente compara, con números, la suma con tierra virtual y la suma en un nodo pasivo.
 :::
 
-## Ejemplo 5.6 del libro: el circuito
+## Suma pasiva y suma con tierra virtual
+
+| | Nodo pasivo (10 kΩ a tierra) | Tierra virtual |
+|:-----------|:--------|:--------|
+| Tensión del nodo común | 1.143 V | 0 V |
+| Corriente de la fuente de 2 V | 0.171 mA | 0.4 mA |
+| Con la otra fuente en 0 V | 0.286 mA | 0.4 mA |
+
+- Fuentes del ejemplo 5.6: 2 V por 5 kΩ y 1 V por 2.5 kΩ.
+- Nodo pasivo: $v = (2/5 + 1/2.5)/(1/5 + 1/2.5 + 1/10) = 1.143\,\text{V}$.
+
+::: {.ref}
+Sección 5.6, pp. 185–186; cálculo de los apuntes.
+:::
+
+::: {.notes}
+La tabla compara dos maneras de reunir las dos fuentes del ejemplo 5.6.
+En la primera, los resistores de 5 y de 2.5 kΩ se unen en un nodo que va a tierra por 10 kΩ, sin amplificador.
+La LCK de ese nodo da 1.143 V, una tensión que depende de las dos fuentes.
+La fuente de 2 V entrega 0.171 mA, y la de 1 V, que queda por debajo de la tensión del nodo, recibe corriente en lugar de entregarla.
+Si la segunda fuente baja a cero, el nodo pasa a 0.571 V y la corriente de la primera sube a 0.286 mA, aunque su tensión no cambió.
+En la segunda, el nodo común es la tierra virtual del sumador: la primera fuente entrega 2 V sobre 5 kΩ, 0.4 mA, cualquiera sea el valor de la otra.
+Eso es lo que permite hablar de pesos fijos.
+:::
+
+## Ejemplo 5.6 del libro: sumador de dos entradas con carga
 
 :::: {.columns}
 ::: {.column width="55%"}
 ![](img/cap05/fig-5-22.png){fig-alt="Ejemplo 5.6: una fuente de 2 V por 5 kΩ y una de 1 V por 2.5 kΩ, ambas con el más arriba y referidas a tierra, llegan a la entrada inversora, nodo a; 10 kΩ une el nodo a con la salida; la entrada no inversora, nodo b, va a tierra; la carga de 2 kΩ va de la salida a tierra, con vo positiva arriba, y la corriente io sale del amplificador." width="100%"}
 :::
 ::: {.column width="45%"}
-$$
-v_o = -\left(\tfrac{10}{5} \cdot 2 + \tfrac{10}{2.5} \cdot 1\right) = -8\,\text{V}
-$$
-
-$$
-i_o = \tfrac{-8}{10} + \tfrac{-8}{2} = -4.8\,\text{mA}
-$$
-
-- 4.8 mA **entran** al amplificador por la salida.
+- Se piden $v_o$ e $i_o$.
+- Nodo $b$ a tierra: $v_a = 0$.
+- LCK en $a$: da $v_o$.
+- LCK en la salida: da $i_o$.
 :::
 ::::
 
@@ -804,12 +1075,43 @@ Ejemplo 5.6, figura 5.22, p. 186.
 :::
 
 ::: {.notes}
-La figura 5.22 es un sumador de dos entradas.
-La fuente de 2 V llega por 5 kΩ y la de 1 V por 2.5 kΩ al nodo a, la entrada inversora; la no inversora, el nodo b, va a tierra.
-Con 10 kΩ de retroalimentación los pesos son 2 y 4, y la salida es menos 8 V.
-La corriente io sale del amplificador y se reparte entre el resistor de retroalimentación y la carga de 2 kΩ.
-Los dos tienen menos 8 V en un extremo y cero en el otro, así que toman menos 0.8 y menos 4 mA.
+La figura 5.22 es un sumador de dos entradas con una carga en la salida.
+La fuente de 2 V llega por 5 kΩ y la de 1 V por 2.5 kΩ al nodo a, la entrada inversora; la no inversora, el nodo b, va a tierra, así que el nodo a es una tierra virtual.
+El resistor de retroalimentación es de 10 kΩ y la carga, de 2 kΩ.
+Se piden la tensión de salida y la corriente io, que la figura dibuja saliendo del amplificador.
+La LCK en el nodo a, con las corrientes de las dos entradas, da la tensión de salida.
+La LCK en el nodo de salida no sirve para hallar tensiones, pero da después la corriente io como suma de la del resistor de retroalimentación y la de la carga.
+:::
+
+## Ejemplo 5.6 del libro: solución y comprobación
+
+$$
+i_1 = \frac{2}{5} = 0.4\,\text{mA},
+\quad
+i_2 = \frac{1}{2.5} = 0.4\,\text{mA},
+\quad
+v_o = -10\,\text{k}\Omega \cdot 0.8\,\text{mA} = -8\,\text{V}
+$$
+
+$$
+i_o = \frac{-8}{10} + \frac{-8}{2} = -4.8\,\text{mA}
+$$
+
+- 4.8 mA **entran** al amplificador por la salida.
+- Potencia entregada: 1.2 mW las fuentes y 38.4 mW el amplificador.
+- Potencia disipada: $0.8 + 0.4 + 6.4 + 32 = 39.6\,\text{mW}$.
+
+::: {.ref}
+Ejemplo 5.6, ecuación (5.15), p. 186.
+:::
+
+::: {.notes}
+Cada entrada inyecta 0.4 mA en la tierra virtual; la suma, 0.8 mA, atraviesa el resistor de 10 kΩ y deja la salida en menos 8 V.
+Es lo que da la ecuación (5.15) con los pesos 2 y 4: las dos entradas aportan 4 V cada una, aunque una fuente es el doble de la otra, porque el peso lo fija el resistor de entrada.
+El resistor de retroalimentación y la carga tienen menos 8 V en un extremo y cero en el otro, así que toman menos 0.8 y menos 4 mA.
 El signo negativo indica que 4.8 mA entran al amplificador por su salida.
+El balance de potencia cierra en 39.6 mW; casi toda la potencia la entrega el amplificador.
+Errata del libro: recuadro del problema de práctica, p. 187, dice «Problema de práctica 5.5»; debe decir 5.6, porque así lo numera el pie de la figura 5.23.
 :::
 
 ## Ejemplo resuelto 3 (original): tensión residual
@@ -983,6 +1285,39 @@ Con resistores de 1 %, en el peor caso los cuatro errores se suman.
 Otro defecto: la fuente v2 ve R3 más R4, y la corriente que toma v1 depende también de v2.
 :::
 
+## Origen de la aproximación de la CMRR
+
+$$
+v_o = c_2\,v_2 - G\,v_1
+\;\Rightarrow\;
+A_d = \frac{c_2 + G}{2},
+\quad
+A_{\text{cm}} = c_2 - G
+$$
+
+- $c_2 = (1 + G)\,R_4/(R_3 + R_4)$; con (5.19), $c_2 = G$.
+- Cociente desviado, $R_3/R_4 = (1 + \delta)/G$:
+
+$$
+A_{\text{cm}} = -\frac{G\,\delta}{1 + G + \delta} \approx -\frac{G\,\delta}{1 + G}
+$$
+
+- Con $A_d \approx G$: $\text{CMRR} \approx (1 + G)/\delta$.
+
+::: {.ref}
+Sección 5.7, ecuaciones (5.18) y (5.19), p. 188; deducción de los apuntes.
+:::
+
+::: {.notes}
+La salida del amplificador de diferencia es un coeficiente c2 por v2 menos G por v1, con G igual a R2 sobre R1.
+Al escribir v1 y v2 con sus partes común y diferencial y agrupar, la ganancia diferencial resulta el promedio de los dos coeficientes y la de modo común, su diferencia.
+El coeficiente c2 es uno más G por la fracción del divisor de la entrada no inversora.
+Si se cumple la condición de los cocientes, esa fracción vale G sobre uno más G y c2 es igual a G: no pasa modo común.
+Si el cociente R3 sobre R4 se aparta en una fracción delta, la fracción del divisor cambia y queda una ganancia de modo común de menos G delta sobre uno más G más delta.
+Despreciar delta en el denominador es válido para tolerancias de unos pocos por ciento.
+El resultado indica además que una ganancia mayor mejora el rechazo con el mismo apareamiento.
+:::
+
 ## Ejemplo resuelto 4 (ejemplo 5.7 del libro): el circuito
 
 ![](img/cap05/fig-5-24.png){fig-alt="El circuito del diseño con un amplificador, el de la figura 5.24: v1 llega a la entrada inversora, va, por R1, y R2 une esa entrada con la salida vo; v2 llega a la entrada no inversora, vb, por R3, y R4 une esa entrada con tierra."}
@@ -1143,10 +1478,10 @@ $$
 - Salida ideal de resistencia nula: la etapa siguiente no la carga.
 - Sí interviene la resistencia de entrada de la primera etapa.
 - Hay que revisar la saturación en la salida de **cada** etapa.
-- Ejemplo 5.9: dos no inversores llevan 20 mV a 100 mV y a 350 mV.
+- Origen del producto: $v_o = A_3\,(A_2\,(A_1\,v_i))$.
 
 ::: {.ref}
-Sección 5.8, ecuación (5.22), ejemplo 5.9, figura 5.29, p. 191.
+Sección 5.8, ecuación (5.22), figura 5.28, p. 191.
 :::
 
 ::: {.notes}
@@ -1155,24 +1490,20 @@ Como la salida de un amplificador ideal tiene resistencia nula, su tensión no c
 Cada etapa se analiza sola y sus ganancias se multiplican; aquí A es la ganancia de la cascada, no la de lazo abierto.
 La cascada no garantiza tres cosas: que la primera etapa no cargue a la fuente, que ninguna etapa intermedia se sature y que cada amplificador pueda entregar la corriente requerida.
 Una etapa intermedia saturada invalida todo lo que sigue aunque la ganancia total parezca razonable.
-En el ejemplo 5.9, las ganancias son 5 y 3.5.
-La corriente del resistor de 10 kΩ de la segunda etapa es 25 microamperes, porque su entrada inversora está a 100 mV, no a cero.
+El producto se obtiene al encadenar las relaciones de las etapas, y vale porque cada salida es una fuente de tensión ideal; dos divisores pasivos en cascada no cumplen esa regla, porque el segundo carga al primero.
 :::
 
-## Ejemplo 5.9 del libro: el circuito
+## Ejemplo 5.9 del libro: dos no inversores en cascada
 
 :::: {.columns}
 ::: {.column width="50%"}
 ![](img/cap05/fig-5-29.png){fig-alt="Ejemplo 5.9: la fuente de 20 mV, con el más arriba, va a la entrada no inversora del primer amplificador, con 12 kΩ de su salida, nodo a, a su entrada inversora y 3 kΩ de ésta a tierra; el nodo a va a la entrada no inversora del segundo, con 10 kΩ de su salida a su entrada inversora, nodo b, y 4 kΩ del nodo b a tierra; la salida es vo y la corriente io baja desde la salida hacia el resistor de 10 kΩ." width="100%"}
 :::
 ::: {.column width="50%"}
-- $v_a = (1 + 12/3) \cdot 20 = 100\,\text{mV}$.
-- $v_o = (1 + 10/4) \cdot 100 = 350\,\text{mV}$.
-- $v_b = v_a = 100\,\text{mV}$:
-
-$$
-i_o = \frac{350 - 100}{10\,\text{k}\Omega}\,\text{mV} = 25\,\mu\text{A}
-$$
+- Se piden $v_o$ e $i_o$, la corriente del resistor de 10 kΩ.
+- Cada etapa es un no inversor: se analiza sola.
+- La segunda no carga a la primera.
+- Para $i_o$ hace falta $v_b$, no sólo la ganancia.
 :::
 ::::
 
@@ -1182,11 +1513,43 @@ Ejemplo 5.9, figura 5.29, p. 191.
 
 ::: {.notes}
 La figura 5.29 tiene dos amplificadores no inversores en cascada.
-El primero recibe los 20 mV de la fuente en su entrada no inversora y tiene 12 kΩ de retroalimentación y 3 kΩ a tierra: ganancia 5, así que el nodo a queda en 100 mV.
-El segundo toma el nodo a en su entrada no inversora, con 10 kΩ y 4 kΩ: ganancia 3.5 y salida de 350 mV.
-La ganancia total es 5 por 3.5, 17.5.
-La corriente io baja por el resistor de 10 kΩ hacia el nodo b, que no está a cero sino a 100 mV, porque sigue a la entrada no inversora del segundo amplificador.
-Son 250 mV sobre 10 kΩ: 25 microamperes.
+El primero recibe los 20 mV de la fuente en su entrada no inversora y tiene 12 kΩ de retroalimentación y 3 kΩ a tierra; su salida es el nodo a.
+El segundo toma el nodo a en su entrada no inversora, con 10 kΩ de retroalimentación y 4 kΩ a tierra; su entrada inversora es el nodo b.
+Cada etapa se analiza por separado con la ecuación del no inversor.
+La segunda etapa recibe la señal en una entrada que no toma corriente, así que no carga a la primera ni siquiera con un amplificador real.
+La corriente pedida, io, baja por el resistor de 10 kΩ hacia el nodo b; para hallarla no alcanza con la ganancia: hace falta la tensión de ese nodo.
+:::
+
+## Ejemplo 5.9 del libro: solución y comprobación
+
+$$
+v_a = \left(1 + \tfrac{12}{3}\right) \cdot 20\,\text{mV} = 100\,\text{mV},
+\qquad
+v_o = \left(1 + \tfrac{10}{4}\right) v_a = 350\,\text{mV}
+$$
+
+$$
+v_b = v_a
+\;\Rightarrow\;
+i_o = \frac{(350 - 100)\,\text{mV}}{10\,\text{k}\Omega} = 25\,\mu\text{A}
+$$
+
+- Ganancia total: $5 \cdot 3.5 = 17.5$.
+- Comprobación: por 4 kΩ pasan $100\,\text{mV}/4\,\text{k}\Omega = 25\,\mu\text{A}$, la misma corriente.
+
+::: {.ref}
+Ejemplo 5.9, figura 5.29, pp. 191–192.
+:::
+
+::: {.notes}
+La primera etapa tiene ganancia 5, así que el nodo a queda en 100 mV.
+La segunda tiene ganancia 3.5 y entrega 350 mV; la ganancia total es 5 por 3.5, 17.5.
+El nodo b no está a cero sino a 100 mV, porque sigue a la entrada no inversora del segundo amplificador.
+La corriente io corresponde entonces a 250 mV sobre 10 kΩ: 25 microamperes.
+El error típico es dividir los 350 mV por 10 kΩ, como si el nodo b fuera una tierra virtual.
+La comprobación usa el otro resistor de la misma etapa: como la entrada inversora no toma corriente, la corriente de 10 kΩ sigue completa por el de 4 kΩ, que tiene 100 mV, y resulta también 25 microamperes.
+En la primera etapa ocurre lo mismo, con 6.67 microamperes en los dos resistores.
+Ninguna salida se acerca a la alimentación.
 :::
 
 ## Ejemplo resuelto 6 (ejemplo 5.10 del libro)
@@ -1344,7 +1707,7 @@ X1  0 n o opamp
 - `E1` es la fuente $A\,v_d$; `X1` usa el subcircuito.
 - $v(o) = -3.99994\,\text{V}$, $v(n) = 20.05\,\mu\text{V}$.
 - Con `A=1e9` se acerca al ideal.
-- Ejemplo 5.11, con `uA741` a ±15 V: $-3.9983\,\text{V}$.
+- El ejemplo 5.11 repite el circuito con el macromodelo `uA741`.
 :::
 ::::
 
@@ -1357,26 +1720,50 @@ Un subcircuito se define una vez, con sus nodos externos y sus parámetros, y se
 La línea E1 es la fuente de la figura 5.4: aplica entre el nodo x y tierra A veces la tensión de la entrada no inversora respecto de la inversora.
 El amplificador X1 tiene la entrada no inversora a tierra, la inversora en n y la salida en o.
 El netlist está escrito para ngspice y da los mismos valores que el análisis nodal del ejemplo resuelto 1.
-El ejemplo 5.11 del libro simula el mismo inversor con el macromodelo del 741 en PSpice y mide con VIEWPOINT e IPROBE: obtiene menos 3.9983 V y 0.1999 mA.
-La diferencia en la cuarta cifra proviene de efectos de cd que el modelo simple no tiene; la tolerancia de los resistores tiene un efecto mucho mayor.
+El ejemplo 5.11 del libro simula el mismo inversor con el macromodelo del 741 en PSpice; las dos diapositivas que siguen muestran su esquema y comparan los resultados de los tres modelos.
 :::
 
 ## Ejemplo 5.11 del libro: el esquema de PSpice
 
 ![](img/cap05/fig-5-35.png){fig-alt="Ejemplo 5.11, esquema de PSpice: la fuente VS de 2 V va por R1 de 10 kΩ a la terminal 2, inversora, del uA741 U1, cuya terminal 3, no inversora, va a tierra; R2 de 20 kΩ une la terminal 2 con la salida, terminal 6, donde VIEWPOINT marca menos 3.9983; IPROBE, en serie con R2, marca 1.999E−04; V2 y V3, de 15 V, alimentan las terminales 7 y 4."}
 
-- $v_o = -3.9983\,\text{V}$ (ganancia $-1.99915$) e $i = 0.1999\,\text{mA}$.
+- Macromodelo `uA741` con ±15 V; VIEWPOINT lee $v_o$ e IPROBE, la corriente de R2.
 
 ::: {.ref}
 Ejemplo 5.11, figura 5.35, p. 195.
 :::
 
 ::: {.notes}
-La figura 5.35 es el circuito del ejemplo 5.1 dibujado en el editor de esquemas de PSpice.
+La figura 5.35 es el circuito del ejemplo 5.1 dibujado en el editor de esquemas de PSpice; se piden otra vez la ganancia de lazo cerrado y la corriente del resistor de 20 kΩ.
 La fuente VS de 2 V llega por R1, de 10 kΩ, a la terminal 2 del uA741, la entrada inversora; la terminal 3, la no inversora, va a tierra; R2, de 20 kΩ, cierra la retroalimentación hasta la salida, terminal 6.
 A diferencia del modelo simple, el macromodelo necesita sus alimentaciones: V2 y V3, de 15 V, en las terminales 7 y 4.
 Las terminales 1 y 5, de ajuste del cero, quedan libres.
-VIEWPOINT muestra la tensión de salida, menos 3.9983 V, e IPROBE, en serie con R2, la corriente de 0.1999 mA.
+Las dos magnitudes pedidas se leen con seudocomponentes: VIEWPOINT, apoyado en la salida, muestra su tensión, e IPROBE, intercalado en serie con R2, su corriente.
+El simulador plantea y resuelve las ecuaciones nodales; no se escriben a mano.
+:::
+
+## Ejemplo 5.11 del libro: resultado y comparación
+
+| Representación | $v_o$ (V) | $v_o/v_s$ | $i$ (mA) |
+|:---------------|:------|:------|:------|
+| Ideal (dos reglas) | $-4$ | $-2$ | 0.2 |
+| Modelo de la figura 5.4 | $-3.99994$ | $-1.999970$ | 0.199998 |
+| Macromodelo `uA741` (libro) | $-3.9983$ | $-1.99915$ | 0.1999 |
+
+- Ganancia del libro: $-3.9983/2 = -1.99915$.
+- Diferencia entre modelos: 1.6 mV, es decir, 82 nA en 20 kΩ.
+
+::: {.ref}
+Ejemplo 5.11, figura 5.35, p. 195; ejemplo 5.1, p. 179.
+:::
+
+::: {.notes}
+El libro lee en VIEWPOINT menos 3.9983 V, que dividido por los 2 V de la fuente da una ganancia de menos 1.99915, y en IPROBE 0.1999 mA.
+La comprobación consiste en comparar el mismo inversor con tres representaciones del amplificador: las dos reglas del ideal, el modelo de la figura 5.4 resuelto en el ejemplo 5.1 y el macromodelo de PSpice.
+Las tres coinciden en las tres primeras cifras.
+El macromodelo difiere del modelo simple en 1.6 mV, porque incluye efectos de cd que la figura 5.4 no tiene, como la corriente de polarización de las entradas.
+Esa diferencia equivale a 82 nanoamperes en el resistor de 20 kΩ.
+La tolerancia de los resistores tiene un efecto mucho mayor que cualquiera de estas diferencias.
 :::
 
 # 5.10 Aplicaciones
@@ -1397,23 +1784,23 @@ $$
 -V_o = \sum_{k=1}^{4} \frac{R_f}{R_k}\,V_k
 $$
 
-- Ejemplo 5.12: $R_f = R_1 = 10\,\text{k}\Omega$; 20, 40 y 80 kΩ.
-- $-V_o = V_1 + 0.5V_2 + 0.25V_3 + 0.125V_4$.
-- Escalones de 0.125 V, de 0 a 1.875 V.
+- Cada entrada vale 0 o $V_{\text{ref}}$ según su bit.
+- $R_k = 2^{k-1}R_1$: cada bit pesa la mitad que el anterior.
 - $V_1$ es el MSB; $V_4$, el LSB.
+- $-V_o = (R_f/R_n)\,V_{\text{ref}}\,N$: un escalón por unidad de $N$.
 :::
 ::::
 
 ::: {.ref}
-Sección 5.10.1, ecuación (5.23), figura 5.36, ejemplo 5.12, pp. 196–197.
+Sección 5.10.1, ecuación (5.23), figura 5.36, p. 196.
 :::
 
 ::: {.notes}
 Un convertidor digital-analógico recibe una palabra de n bits y entrega una tensión proporcional al número que representa.
 La realización más directa es un sumador inversor con pesos que se duplican: cada bit pesa la mitad que el anterior.
-Cada entrada vale cero o 1 V según su bit.
-La salida sube en escalones de 0.125 V, desde la palabra 0000 hasta la 1111; ninguna tensión entre dos escalones se puede representar, y esa resolución sólo mejora agregando bits.
-El problema de fabricación es que los resistores van de R a 2 a la n menos uno por R, y el del bit más significativo debe ser muy preciso; por eso se usa la escalera R-2R del problema 5.84.
+Cada entrada vale cero o la tensión de referencia, 1 V en el libro, según su bit.
+Sacando factor común, la suma ponderada es el número entero N que la palabra representa, multiplicado por un escalón: Rf sobre el resistor del bit menos significativo, por la tensión de referencia.
+El ejemplo 5.12, en las dos diapositivas que siguen, lo aplica a cuatro bits.
 Errata del libro: p. 196, dice «Ejemplo 4.12» en el rótulo del ejemplo del CDA; debe decir «Ejemplo 5.12», porque sigue al ejemplo 5.11 del mismo capítulo.
 Errata del libro: p. 196, dice que «la entrada V₁ es el bit menos significativo»; debe decir V₄, porque así lo marca la figura 5.36b), donde V₁ es el MSB y V₄ el LSB.
 :::
@@ -1421,13 +1808,37 @@ Errata del libro: p. 196, dice que «la entrada V₁ es el bit menos significati
 ## Ejemplo 5.12 del libro: un CDA de cuatro bits
 
 :::: {.columns}
-::: {.column width="38%"}
+::: {.column width="42%"}
 ![](img/cap05/fig-5-36.png){fig-alt="Ejemplo 5.12, figura 5.36: a) bloque de un CDA de cuatro bits, con entrada digital de 0000 a 1111 y salida analógica; b) las tensiones de bit V1 a V4 llegan por R1 a R4 a la entrada inversora de un amplificador, con retroalimentación Rf, entrada no inversora a tierra y salida Vo; V1 está marcado MSB y V4 LSB." width="100%"}
 :::
-::: {.column width="62%"}
+::: {.column width="58%"}
 - $R_f = R_1 = 10$ kΩ; $R_2$, $R_3$, $R_4$: 20, 40 y 80 kΩ.
-- Pesos 1, 0.5, 0.25 y 0.125: $-V_o = 0.125\,\text{V} \cdot N$.
-- $-V_o$ en V (fila $V_1V_2$, columna $V_3V_4$):
+- Niveles de 0 y 1 V; se pide $-V_o$ de 0000 a 1111.
+- Pesos $R_f/R_k$: 1, 0.5, 0.25 y 0.125.
+
+$$
+-V_o = V_1 + 0.5V_2 + 0.25V_3 + 0.125V_4
+$$
+:::
+::::
+
+::: {.ref}
+Ejemplo 5.12, figura 5.36b), ecuación (5.23), p. 196.
+:::
+
+::: {.notes}
+El ejemplo 5.12 usa el sumador inversor de la figura 5.36b) con 10 kΩ de retroalimentación y resistores de entrada de 10, 20, 40 y 80 kΩ.
+Se pide la salida analógica de las dieciséis palabras de cuatro bits.
+La entrada inversora es una tierra virtual, así que cada bit en uno inyecta una corriente de 1 V sobre su resistor, que no depende de los demás bits.
+Por eso no hace falta resolver dieciséis circuitos: basta calcular el peso de cada bit y sumar los de los bits que valen uno.
+Los pesos quedan en 1, un medio, un cuarto y un octavo.
+Con la forma general, el escalón es 10 sobre 80 por 1 V, 0.125 V, y menos Vo es ese escalón por el número N.
+En el libro este ejemplo aparece rotulado 4.12; es la errata anotada en la diapositiva anterior.
+:::
+
+## Ejemplo 5.12 del libro: solución y comprobación
+
+- $-V_o = 0.125\,\text{V} \cdot N$, en V (fila $V_1V_2$, columna $V_3V_4$):
 
 |    | 00  | 01    | 10   | 11    |
 |:---|----:|------:|-----:|------:|
@@ -1435,41 +1846,56 @@ Errata del libro: p. 196, dice que «la entrada V₁ es el bit menos significati
 | 01 | 0.5 | 0.625 | 0.75 | 0.875 |
 | 10 | 1   | 1.125 | 1.25 | 1.375 |
 | 11 | 1.5 | 1.625 | 1.75 | 1.875 |
-:::
-::::
+
+- Comprobación, 1011: $100 + 25 + 12.5 = 137.5\,\mu\text{A}$ por 10 kΩ dan 1.375 V.
 
 ::: {.ref}
-Ejemplo 5.12, figura 5.36b), tabla 5.2, pp. 196–197.
+Ejemplo 5.12, tabla 5.2, pp. 196–197.
 :::
 
 ::: {.notes}
-El ejemplo 5.12 usa el sumador inversor de la figura 5.36b) con 10 kΩ de retroalimentación y resistores de entrada de 10, 20, 40 y 80 kΩ.
-Los pesos quedan en 1, un medio, un cuarto y un octavo: cada bit vale la mitad que el anterior.
-Como cada entrada vale cero o 1 V, menos Vo es un octavo de volt por el número N que representa la palabra.
 La tabla ordena las dieciséis palabras: la fila da los dos bits más significativos, que suman en pasos de medio volt, y la columna los dos menos significativos, que suman en pasos de 0.125 V.
-Por ejemplo, la palabra 1011 vale 11 y da 1.375 V.
-La salida es negativa, porque el sumador invierte; el libro tabula menos Vo.
-En el libro este ejemplo aparece rotulado 4.12; es la errata anotada en la diapositiva anterior.
+La salida sube en escalones de 0.125 V desde cero hasta 1.875 V, que son quince escalones, dos a la cuarta menos uno.
+La salida real es negativa, porque el sumador invierte; el libro tabula menos Vo.
+La comprobación sigue las corrientes de una palabra.
+En 1011, que vale 11, los bits 1, 3 y 4 inyectan 100, 25 y 12.5 microamperes; la suma, 137.5 microamperes, atraviesa el resistor de 10 kΩ y deja la salida en menos 1.375 V, que es 0.125 por 11.
+El análisis nodal del circuito completo, repetido para las dieciséis palabras, da los mismos valores.
+:::
+
+## Resolución y tolerancia de la escalera ponderada
+
+$$
+\varepsilon\,2^{n-1} < \frac{1}{2}
+\;\Rightarrow\;
+\varepsilon < \frac{1}{2^{n}}
+$$
+
+- Ninguna tensión entre dos escalones se puede representar: sólo mejora con más bits.
+- El MSB aporta $2^{n-1}$ escalones: su error $\varepsilon$ debe quedar bajo medio escalón.
+- 4 bits: 6.25 %; 8 bits: 0.39 %; 12 bits: 0.024 %.
+- Resistores de $R$ a $2^{n-1}R$: por eso se usa la escalera R-2R.
+
+::: {.ref}
+Sección 5.10.1, p. 197; problema 5.84; cálculo de los apuntes.
+:::
+
+::: {.notes}
+El convertidor del ejemplo no puede representar una tensión de 1.06 V: sólo la aproxima con 1.000 o con 1.125 V.
+Esa resolución finita es el límite de toda conversión, y sólo mejora agregando bits; cada bit más divide el escalón por dos.
+La escalera ponderada tiene además un problema de fabricación.
+Con n bits, los resistores van de R a dos a la n menos uno por R, una relación de 2048 a 1 para 12 bits.
+El bit más significativo aporta dos a la n menos uno escalones; si su resistor tiene un error relativo épsilon, ese aporte se desvía en épsilon por esa cantidad de escalones.
+Para que el desvío no supere medio escalón, épsilon debe ser menor que uno sobre dos a la n.
+Con 4 bits alcanza un resistor de 6.25 %; con 12 bits hace falta 0.024 %.
+Por eso los convertidores reales usan la escalera R-2R, con sólo dos valores de resistencia.
 :::
 
 ## Amplificador de instrumentación
 
-:::: {.columns}
-::: {.column width="68%"}
-![](img/cap05/fig-5-38.png){fig-alt="a) Las entradas v1 y v2 van a las entradas no inversoras de los amplificadores 1 y 2; cada uno tiene un resistor R de su salida a su entrada inversora, y entre las dos entradas inversoras va el resistor externo RG; las salidas alimentan un amplificador diferencial de cuatro resistores R, cuya salida es vo. b) Símbolo con RG entre dos terminales." width="100%"}
-:::
-::: {.column width="32%"}
-$$
-v_o = A_v\,(v_2 - v_1)
-$$
+![](img/cap05/fig-5-38.png){fig-alt="a) Las entradas v1 y v2 van a las entradas no inversoras de los amplificadores 1 y 2; cada uno tiene un resistor R de su salida a su entrada inversora, y entre las dos entradas inversoras va el resistor externo RG; las salidas alimentan un amplificador diferencial de cuatro resistores R, cuya salida es vo. b) Símbolo con RG entre dos terminales." style="max-height: 48vh"}
 
-$$
-A_v = 1 + \frac{2R}{R_G}
-$$
-
+- $v_o = A_v\,(v_2 - v_1)$, con $A_v = 1 + 2R/R_G$.
 - $R_G$ es el único resistor externo.
-:::
-::::
 
 ::: {.ref}
 Sección 5.10.2, ecuaciones (5.24) y (5.25), figura 5.38, p. 198.
@@ -1491,10 +1917,10 @@ El libro cita el LH0036, cuya ganancia va de 1 a 1000 con un RG entre 100 Ω y 1
 - Esa corriente recorre $R$, $R_G$ y $R$: la diferencia resulta multiplicada.
 - El modo común no hace circular corriente: pasa con ganancia 1.
 - Ganancia con un solo resistor; entradas de resistencia muy alta.
-- Ejemplo 5.13: $R = 10\,\text{k}\Omega$, $R_G = 500\,\Omega$: ganancia 41; 6 mV dan 246 mV.
+- Sin $R_G$: dos seguidores y un restador, ganancia 1.
 
 ::: {.ref}
-Sección 5.10.2, ejemplos 5.8 y 5.13, figura 5.26, pp. 189–190 y 198–199.
+Sección 5.10.2, figuras 5.26 y 5.38, pp. 198–199.
 :::
 
 ::: {.notes}
@@ -1503,25 +1929,21 @@ Su corriente no puede entrar a los amplificadores: recorre en serie los dos R y 
 Si las entradas son iguales, por RG no circula corriente y las salidas reproducen el modo común.
 La primera etapa amplifica la diferencia y deja pasar el modo común sin amplificar; la etapa final lo quita.
 Cada señal llega a la entrada no inversora de un amplificador, así que la fuente ve una resistencia muy grande, la misma de los dos lados, y elegir otro RG no la cambia.
-En el ejemplo 5.13, 2.011 y 2.017 V dan 246 mV: los 2 V comunes no aparecen en la salida.
-El ejemplo 5.8 hace la misma deducción con resistores distintos en cada lugar.
-Errata del libro: ejemplo 5.8, p. 190, dice «y vₒ = v₁, v_b = v₂»; debe decir vₐ = v₁, v_b = v₂, porque son las entradas inversoras de A1 y A2 las que siguen a las tensiones de entrada.
+Los dos extremos ayudan a recordar la fórmula: sin resistor externo no circula corriente, los dos amplificadores de entrada son seguidores y la ganancia es uno; cuanto menor es RG, mayor es la ganancia.
+Los ejemplos 5.8 y 5.13 del libro, que siguen, hacen la deducción y la aplican con números.
 :::
 
-## Ejemplo 5.8 del libro: el circuito
+## Ejemplo 5.8 del libro: la ganancia del amplificador de instrumentación
 
 :::: {.columns}
 ::: {.column width="50%"}
 ![](img/cap05/fig-5-26.png){fig-alt="Ejemplo 5.8: amplificadores A1 y A2 con las fuentes v1 y v2, con el más arriba, en sus entradas no inversoras; entre sus salidas vo1 y vo2, la serie R3, R4, R3, con las entradas inversoras de A1 y A2 en los nodos va y vb; la corriente i recorre la serie hacia abajo; A3 es un amplificador de diferencia con resistores R1 y R2: vo1 entra por la inversora y vo2 por la no inversora." width="100%"}
 :::
 ::: {.column width="50%"}
-- $v_a = v_1$, $v_b = v_2$: $i = (v_1 - v_2)/R_4$.
-- $v_{o1} - v_{o2} = \left(1 + \dfrac{2R_3}{R_4}\right)(v_1 - v_2)$
-- Etapa de diferencia, ganancia $R_2/R_1$:
-
-$$
-v_o = \frac{R_2}{R_1}\left(1 + \frac{2R_3}{R_4}\right)(v_2 - v_1)
-$$
+- Se pide demostrar la fórmula de $v_o$.
+- Dos etapas en cascada: A1 y A2; después A3.
+- A3: amplificador de diferencia que cumple (5.19).
+- Incógnitas de la primera etapa: $v_{o1}$, $v_{o2}$ e $i$.
 :::
 ::::
 
@@ -1530,20 +1952,78 @@ Ejemplo 5.8, figura 5.26, pp. 189–190.
 :::
 
 ::: {.notes}
-La figura 5.26 es el amplificador de instrumentación con un resistor distinto en cada lugar.
-Las entradas inversoras de A1 y A2, los nodos va y vb, siguen a v1 y v2, así que el resistor central R4 tiene v1 menos v2 entre sus extremos.
-Su corriente i no puede entrar a los amplificadores: recorre la serie completa, R3, R4 y R3, entre las salidas vo1 y vo2.
-Entre esas salidas hay entonces la diferencia de entrada multiplicada por uno más dos R3 sobre R4.
-A3 es un amplificador de diferencia de ganancia R2 sobre R1, que quita el modo común.
-Con R3 igual a R, R4 igual a RG y R1 igual a R2 se recupera la ecuación (5.25).
+La figura 5.26 es el amplificador de instrumentación con un resistor distinto en cada lugar; R4 es el resistor central, el que la figura 5.38 llama RG.
+El ejemplo pide demostrar la relación entre la salida y las dos entradas.
+El circuito se separa en dos etapas en cascada.
+La segunda, A3, es un amplificador de diferencia que usa el mismo par de resistores, R1 y R2, en los dos lados, de modo que cumple la condición de los cocientes y su salida depende sólo de la diferencia entre vo2 y vo1.
+La primera, A1 y A2, se resuelve con las dos reglas; sus incógnitas son las dos salidas y la corriente i de la serie R3, R4, R3.
+Los resistores de A3 toman corriente de las salidas de A1 y A2, pero una salida ideal la entrega sin cambiar su tensión: la segunda etapa no altera la primera.
 :::
 
-## Ejemplo 5.13 del libro: un AI con números
+## Ejemplo 5.8 del libro: las ecuaciones
+
+$$
+v_a = v_1, \quad v_b = v_2
+\;\Rightarrow\;
+i = \frac{v_1 - v_2}{R_4}
+$$
+
+$$
+v_{o1} = v_a + R_3\,i, \qquad v_{o2} = v_b - R_3\,i
+$$
+
+$$
+v_o = \frac{R_2}{R_1}\,(v_{o2} - v_{o1})
+$$
+
+- La misma $i$ recorre los dos $R_3$: las entradas $-$ no toman corriente.
+
+::: {.ref}
+Ejemplo 5.8, ecuaciones (5.8.1) a (5.8.3), pp. 189–190.
+:::
+
+::: {.notes}
+Las entradas inversoras de A1 y A2, los nodos va y vb, siguen a v1 y v2 por la regla de las entradas iguales.
+El resistor central R4 tiene entonces v1 menos v2 entre sus extremos, y su corriente i, tomada de arriba hacia abajo, es esa diferencia sobre R4.
+Por la otra regla, las entradas inversoras no toman corriente, así que la misma corriente recorre el R3 de arriba, desde vo1 hasta el nodo a, y el de abajo, desde el nodo b hasta vo2.
+Cada salida es la tensión de su nodo más o menos la caída en R3.
+La tercera ecuación es la del amplificador de diferencia A3, con ganancia R2 sobre R1.
+Errata del libro: ejemplo 5.8, p. 190, dice «y vₒ = v₁, v_b = v₂»; debe decir vₐ = v₁, v_b = v₂, porque son las entradas inversoras de A1 y A2 las que siguen a las tensiones de entrada.
+:::
+
+## Ejemplo 5.8 del libro: solución y comprobación
+
+$$
+v_{o1} - v_{o2} = \left(1 + \frac{2R_3}{R_4}\right)(v_1 - v_2)
+$$
+
+$$
+v_o = \frac{R_2}{R_1}\left(1 + \frac{2R_3}{R_4}\right)(v_2 - v_1)
+$$
+
+- Datos supuestos: 10, 20, 10 y 2 kΩ; $v_1 = 1\,\text{V}$, $v_2 = 1.1\,\text{V}$.
+- $i = -50\,\mu\text{A}$, $v_{o1} = 0.5\,\text{V}$, $v_{o2} = 1.6\,\text{V}$, $v_o = 2.2\,\text{V}$.
+- Fórmula: $2 \cdot 11 \cdot 0.1 = 2.2\,\text{V}$.
+
+::: {.ref}
+Ejemplo 5.8, figura 5.26, p. 190; valores de prueba de los apuntes.
+:::
+
+::: {.notes}
+Al restar las dos salidas de la primera etapa y reemplazar la corriente, entre ellas aparece la diferencia de entrada multiplicada por uno más dos R3 sobre R4; es la tensión de la serie completa.
+Al sustituir en la ecuación de A3, el cambio de signo pasa a la diferencia de entradas y queda la fórmula pedida.
+Con R3 igual a R, R4 igual a RG y R1 igual a R2 se recupera la ecuación (5.25).
+La comprobación usa datos supuestos: R1 de 10 kΩ, R2 de 20, R3 de 10 y R4 de 2 kΩ, con entradas de 1 y 1.1 V.
+La corriente es de 50 microamperes hacia arriba, las salidas intermedias quedan en 0.5 y 1.6 V, y la salida final en 2.2 V, igual que la fórmula.
+Con las dos entradas en 1 V las salidas intermedias quedan en 1 V y la final en cero: el modo común pasa por la primera etapa con ganancia uno y la segunda lo quita.
+:::
+
+## Ejemplo 5.13 del libro: un AI con ganancia 41
 
 ![](img/cap05/fig-5-38.png){fig-alt="El amplificador de instrumentación de la figura 5.38: las entradas v1 y v2 van a las entradas no inversoras de los amplificadores 1 y 2; cada uno tiene un resistor R de su salida a su entrada inversora, y RG une las dos entradas inversoras; las salidas alimentan un amplificador de diferencia de cuatro resistores R, cuya salida es vo. A la derecha, el símbolo con RG entre dos terminales." style="max-height: 48vh"}
 
-- $R = 10\,\text{k}\Omega$, $R_G = 500\,\Omega$: $A_v = 1 + 20\,000/500 = 41$.
-- $v_1 = 2.011\,\text{V}$, $v_2 = 2.017\,\text{V}$: $v_o = 41 \cdot 6\,\text{mV} = 246\,\text{mV}$.
+- $R = 10\,\text{k}\Omega$, $R_G = 500\,\Omega$; $v_1 = 2.011\,\text{V}$, $v_2 = 2.017\,\text{V}$.
+- Se piden $A_v$ y $v_o$: parte común de 2.014 V y diferencia de 6 mV.
 
 ::: {.ref}
 Ejemplo 5.13, figura 5.38, pp. 198–199.
@@ -1551,10 +2031,36 @@ Ejemplo 5.13, figura 5.38, pp. 198–199.
 
 ::: {.notes}
 El ejemplo 5.13 usa el amplificador de instrumentación de la figura 5.38, con resistores internos de 10 kΩ y un RG externo de 500 Ω.
+Se piden la ganancia y la tensión de salida.
+Las entradas, 2.011 y 2.017 V, tienen una parte común grande, 2.014 V, y una diferencia pequeña, 6 mV.
+La ganancia se obtiene de la ecuación (5.25) y la salida de la (5.24).
+El libro no calcula las tensiones internas; aquí se obtienen como en el ejemplo 5.8, con la corriente de RG, y sirven para verificar el resultado y para revisar que las salidas de la primera etapa no se saturen.
+La primera etapa amplifica sólo la diferencia y deja pasar la parte común con ganancia uno; la etapa final la quita.
+:::
+
+## Ejemplo 5.13 del libro: solución y comprobación
+
+$$
+A_v = 1 + \frac{2 \cdot 10\,000}{500} = 41,
+\qquad
+v_o = 41 \cdot 6\,\text{mV} = 246\,\text{mV}
+$$
+
+- Por $R_G$: $-6\,\text{mV}/500\,\Omega = -12\,\mu\text{A}$; caída en cada $R$: 0.12 V.
+- $v_{o1} = 2.011 - 0.12 = 1.891\,\text{V}$; $v_{o2} = 2.017 + 0.12 = 2.137\,\text{V}$.
+- $v_{o2} - v_{o1} = 0.246\,\text{V}$; el promedio, 2.014 V, es el modo común.
+
+::: {.ref}
+Ejemplo 5.13, ecuaciones (5.24) y (5.25), p. 199.
+:::
+
+::: {.notes}
 La ganancia es uno más dos R sobre RG: 41.
-Las entradas, 2.011 y 2.017 V, tienen 2 V en común y 6 mV de diferencia.
-La primera etapa amplifica sólo la diferencia y deja pasar los 2 V con ganancia uno; la etapa final los quita.
-La salida es 41 por 6 mV, 246 mV, sin contribución de los 2 V.
+La salida es 41 por 6 mV, 246 mV, sin contribución de los 2 V comunes.
+La comprobación recorre el circuito por dentro.
+Por RG circulan 12 microamperes, que producen 0.12 V en cada resistor R de la primera etapa.
+La salida del amplificador 1 baja a 1.891 V y la del 2 sube a 2.137 V; la etapa final, de ganancia uno, entrega la diferencia, 0.246 V.
+El promedio de las dos salidas intermedias es 2.014 V, el modo común de entrada sin amplificar, y ninguna se acerca a la alimentación.
 El problema de práctica 5.13 pide lo inverso: con R de 25 kΩ y ganancia 142, RG debe valer 50 000 sobre 141, unos 354.6 Ω.
 :::
 

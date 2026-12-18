@@ -18,8 +18,8 @@ Las mismas reglas de originalidad de `tools/DIAPOSITIVAS.md`, sin excepciones:
 - Citas textuales: como en las notas del presentador, sólo frases cortas (una o dos oraciones), entre « », con la
   página, y como máximo una o dos por sección del libro.
 - Los ejemplos tomados del libro se citan («Ejemplo 2.5 del libro»), con el enunciado resumido en una línea con otras
-  palabras, y se resuelven de nuevo con razonamiento propio. Al menos la mitad de los ejemplos desarrollados (los
-  `###`) son originales; los demás ejemplos del libro van resumidos (ítem 4 de «Estructura de la página»).
+  palabras, y se resuelven de nuevo con razonamiento propio. Todos se desarrollan (ítem 4 de «Estructura de la
+  página»); los ejemplos originales se mantienen junto a ellos y ninguno se quita.
 - `docs/libro/` contiene transcripciones del libro: **no** se usan como fuente de texto. La fuente son las páginas
   escaneadas (`book/work/capNN/pages/pNNNN.png`) y su texto (`pNNNN.txt`), para entender y verificar.
 
@@ -33,9 +33,13 @@ Las mismas reglas de originalidad de `tools/DIAPOSITIVAS.md`, sin excepciones:
 4. Ejemplos resueltos junto a la sección que aplican, como
    `### Ejemplo: <tema>` (original) o `### Ejemplo 2.5 del libro: <tema>`, con enunciado, planteo, solución paso a
    paso y verificación (por ejemplo, el balance de potencia). Cada número se verifica con un cálculo en Python.
-   **Todos los ejemplos del libro** están en los apuntes, con su página: los que no se desarrollan, en un párrafo o
-   un ítem «Ejemplo 2.5 del libro (pp. 40–41)» con el resultado en pocas líneas y, si tiene circuito, el recorte de
-   su figura. Nombrarlo sólo en la línea *Libro:* no alcanza.
+   **Todos los ejemplos del libro** están en los apuntes, cada uno desarrollado bajo su propio encabezado
+   `### Ejemplo 2.5 del libro: <tema>`: enunciado en una línea con la página, la figura si tiene circuito, y los
+   pasos rotulados *Planteo.*, *Ecuaciones.*, *Solución.* y *Verificación.*, con los valores intermedios (con las
+   cifras que hagan falta para que el resultado se reproduzca) y su caja de código. No quedan listas de ejemplos
+   «resueltos en una línea». El modelo es el ejemplo 10.3 de los apuntes del capítulo 10.
+   Cada resultado que el libro deduce o justifica se explica con su deducción, sus condiciones de validez y los
+   errores típicos, bajo un encabezado «Origen de …» cuando ocupa más de un párrafo.
    Al resolver de nuevo un ejemplo del libro conviene verificarlo de otra forma que el libro (un balance de
    potencia, otro método), lo que además deja claro que la solución es propia.
    Si las diapositivas del capítulo ya existen, se reutilizan sus ejemplos originales con los mismos valores.
@@ -117,7 +121,7 @@ docstring.
 
   Sin `.cir`, la caja tiene sólo las pestañas Python y Octave. La pestaña SPICE no lleva `title`: el simulador del
   navegador reemplaza el bloque.
-  Si el ejemplo es una viñeta de una lista («Ejemplos del libro, resueltos en una línea»), la caja va dentro de la
+  Si un ejemplo queda como viñeta de una lista, la caja va dentro de la
   viñeta, con cuatro espacios más (las pestañas con ocho, los bloques con doce), para no partir la lista. Lo que la
   viñeta tenga después de una línea en blanco (otro párrafo, la figura) también lleva cuatro espacios: con dos,
   Markdown cierra la lista ahí y la caja indentada se vuelve un bloque de código.

@@ -164,7 +164,7 @@ def cadena_rele(destinos):
     """El ejemplo original de la sección 5.8: transformador auxiliar, resistor de carga y dos inversores en cascada."""
     with dibujo() as d:
         alto = 3
-        elm.SourceI().up().at((0, 0)).label('7.071 mA\n(pico)', loc='top', fontsize=18)
+        elm.SourceI().up().at((0, 0)).label('7.071 mA\n(pico)', loc='top', ofst=0.35, fontsize=18)
         elm.Line().right().length(2.5)
         vb = (2.5, alto)
         elm.Resistor().down().label('$R_b = 100$ Ω', loc='bot', fontsize=18)

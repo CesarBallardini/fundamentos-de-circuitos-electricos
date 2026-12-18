@@ -36,6 +36,17 @@ En el otro extremo están circuitos como el receptor de radio de la figura 1.2 d
 El libro no se ocupa de diseñar aparatos sino de *analizar* circuitos: dado un circuito y sus excitaciones, encontrar las tensiones y corrientes de cada elemento.
 Para eso hace falta primero un lenguaje común: las unidades (sección 1.2) y las magnitudes básicas (secciones 1.3 a 1.5).
 
+El análisis responde dos preguntas.
+La primera es cómo responde el circuito a una entrada dada: la entrada (o excitación) es lo que imponen las fuentes, y la respuesta es cualquier tensión o corriente que resulta de ella.
+La segunda es cómo interactúan los elementos: la tensión de uno condiciona la corriente de otro, porque están conectados.
+El capítulo 1 se ocupa de cada elemento por separado, con sus magnitudes y sus signos; las leyes que describen la interconexión se presentan en el capítulo 2.
+
+| Etapa | Qué se conoce | Qué se obtiene |
+|---|---|---|
+| Modelo | el aparato real | un esquema de elementos ideales conectados |
+| Análisis | el esquema y sus fuentes | tensión, corriente y potencia de cada elemento |
+| Verificación | todas las tensiones y corrientes | el balance de potencia, que debe cerrar |
+
 !!! note "Por qué importa fuera de la electrónica"
     Un circuito es un modelo de cómo se transfiere energía entre partes de un sistema.
     Esa misma abstracción se usa para la red de transmisión: las líneas, los transformadores y las cargas se reemplazan por elementos de circuito, y la red entera se analiza con las técnicas de este libro.
@@ -68,6 +79,18 @@ Las demás unidades eléctricas del capítulo son derivadas:
 | Tensión | volt (V) | 1 V = 1 J/C |
 | Potencia | watt (W) | 1 W = 1 J/s = 1 V·A |
 
+### Origen de las unidades derivadas
+
+Cada equivalencia de la tabla anterior se obtiene de la definición de la magnitud, leída con sus unidades.
+
+- La corriente es carga por unidad de tiempo, ecuación (1.1): de A = C/s resulta C = A·s.
+- La tensión es energía por unidad de carga, ecuación (1.3): V = J/C.
+- La potencia es energía por unidad de tiempo, ecuación (1.5): W = J/s.
+- El producto de las dos anteriores confirma la última columna: V·A = (J/C)·(C/s) = J/s = W.
+
+La comprobación de unidades sirve como control de cualquier fórmula del capítulo: si los dos miembros no tienen la misma unidad, la fórmula está mal escrita.
+Por ejemplo, la energía de la ecuación (1.9) es una potencia por un tiempo, W·s = J, y por eso el watt-hora de las facturas es también una unidad de energía.
+
 ### Prefijos
 
 Los prefijos multiplican la unidad por una potencia de 10 y evitan escribir muchos ceros.
@@ -84,6 +107,27 @@ Los prefijos multiplican la unidad por una potencia de 10 y evitan escribir much
 | deca | da | $10^{1}$ | | atto | a | $10^{-18}$ |
 
 Por ejemplo, $0.00047\,\text{A} = 470\,\mu\text{A}$, y una central de $1.2\times10^{9}\,\text{W}$ es una central de 1.2 GW.
+
+Una misma cantidad admite varias escrituras, todas correctas.
+El libro da el caso de una distancia (p. 5):
+
+$$
+600\,000\,000\ \text{mm} = 600\,000\ \text{m} = 600\ \text{km}
+$$
+
+La primera forma es la más difícil de leer y la última, la más breve: el prefijo se elige para que el número quede, en lo posible, entre 1 y 1000.
+
+### Procedimiento para cambiar de prefijo
+
+1. Escribir la cantidad en la unidad sin prefijo, reemplazando el prefijo por su potencia de 10: $600\ \text{km} = 600\times10^{3}\ \text{m}$.
+2. Dividir por la potencia de 10 del prefijo de destino: $600\times10^{3}\ \text{m} / 10^{-3} = 600\times10^{6}\ \text{mm}$.
+3. Comprobar el sentido del cambio: hacia una unidad más pequeña el número crece, y hacia una más grande disminuye.
+
+En un producto o un cociente, los prefijos se operan como las potencias de 10 que representan.
+En el ejemplo 1.8, una tensión de 25 kV por una corriente de 0.16 mA da $25\times10^{3} \times 0.16\times10^{-3} = 4\ \text{W}$: el kilo y el mili se cancelan.
+Del mismo modo, mA por kΩ da volts, y V dividido por kΩ da mA.
+
+En los prefijos de uso corriente en circuitos, los exponentes son múltiplos de 3 (de pico a giga); hecto, deca, deci y centi casi no se usan con unidades eléctricas.
 
 !!! warning "Errores típicos"
     - Confundir m (mili, $10^{-3}$) con M (mega, $10^{6}$): entre 5 mW y 5 MW hay nueve órdenes de magnitud.
@@ -109,6 +153,16 @@ Tres hechos sobre la carga se usan con frecuencia:
 2. **La carga está cuantizada.** Toda carga que aparece en la naturaleza es un múltiplo entero de la carga del electrón.
 3. **La carga se conserva.** Puede pasar de un cuerpo a otro, pero nunca aparece ni desaparece: el total de un sistema aislado no cambia.
 
+Un átomo tiene tantos protones como electrones y por eso es neutro; un cuerpo queda cargado cuando gana o pierde electrones.
+De ahí se obtiene la regla para contar: la carga de $n$ partículas iguales es $n$ veces la carga de una, con el signo de la partícula,
+
+$$
+q = n\,e \quad \text{(electrones)}, \qquad q = n\,|e| \quad \text{(protones)}
+$$
+
+y, a la inversa, una carga $q$ equivale a $n = |q|/|e|$ cargas elementales.
+La conservación tiene una consecuencia que se usa desde el capítulo 2: como un punto de unión de conductores no puede acumular ni crear carga, toda la que llega a él por unos conductores se va por los otros (ley de corrientes de Kirchhoff).
+
 ### Corriente: carga en movimiento
 
 Una batería conectada a los extremos de un conductor pone en movimiento sus cargas libres, y ese flujo ordenado es la corriente eléctrica.
@@ -131,12 +185,38 @@ $$
     Si el dato es $i(t)$ y se pide la carga, se integra, y hace falta conocer la carga en algún instante (o el intervalo) para fijar la constante.
     Si $i(t)$ es una gráfica a tramos, la integral es la suma de áreas de rectángulos y triángulos, con su signo.
 
+### Origen de la ecuación (1.2)
+
+La ecuación (1.2) es la (1.1) leída al revés.
+En un intervalo $dt$ lo bastante corto para que la corriente no cambie de manera apreciable, la carga que pasa es $dq = i\,dt$.
+Sumando esas porciones desde $t_0$ hasta $t$:
+
+$$
+\int_{q(t_0)}^{q(t)} dq = \int_{t_0}^{t} i\,dt
+\quad\Longrightarrow\quad
+q(t) - q(t_0) = \int_{t_0}^{t} i\,dt
+$$
+
+El miembro izquierdo es la carga **transferida** en el intervalo, que el libro llama $Q$.
+De esta forma de escribirla se obtienen tres consecuencias:
+
+- **La integral da una diferencia, no un total.** Para conocer la carga acumulada $q(t)$ hace falta además el valor inicial: $q(t) = q(t_0) + Q$.
+- **Con corriente constante la integral es un producto.** Si $i = I$, entonces $Q = I\,(t - t_0) = I\,\Delta t$; una corriente de 2 A durante 10 s transfiere 20 C (es el primer paso del ejemplo 1.4).
+- **El signo de $Q$ tiene significado.** Un resultado negativo indica que la carga positiva neta pasó en sentido contrario al de referencia; los tramos en los que $i < 0$ restan.
+
+La ecuación (1.1) tampoco exige que la corriente sea constante: si $q(t)$ es una recta, la corriente es su pendiente, la misma en todo instante; si es una curva, la pendiente cambia y la corriente también.
+Una carga que vale cero en un instante puede tener, en ese mismo instante, una corriente distinta de cero (ejemplo 1.2): lo que cuenta es la pendiente, no el valor.
+
 ### Sentido de la corriente
 
 En un metal los portadores que se mueven son electrones, pero por convención el sentido de la corriente es el que tendrían cargas *positivas*, es decir, el opuesto al del movimiento de los electrones (figura 1.3).
 El libro lo resume así: «Por convención se considera al flujo de corriente como el movimiento de cargas positivas» (p. 6).
 
 ![Conductor conectado a una batería: dentro del conductor los electrones avanzan hacia la izquierda, mientras que la corriente I se indica hacia la derecha en el cable superior.](img/cap01/fig-1-03.png)
+
+La convención es anterior al descubrimiento del electrón (el libro la atribuye a Benjamin Franklin) y se mantiene porque para el análisis no importa qué portador se mueve.
+Un electrón que cruza una sección hacia la izquierda produce el mismo cambio de carga a cada lado que una carga positiva igual que la cruza hacia la derecha: en los dos casos el lado derecho gana $+|e|$.
+Lo que la corriente mide es esa transferencia neta.
 
 La flecha que se dibuja junto a un elemento es un **sentido de referencia**, no una afirmación sobre hacia dónde circula la carga.
 Si el cálculo da una corriente negativa, la carga positiva circula en sentido contrario a la flecha.
@@ -151,6 +231,7 @@ Por eso una corriente de $-5\,\text{A}$ con la flecha en un sentido describe exa
 
 La minúscula se usa, en general, para cualquier magnitud que dependa del tiempo; la mayúscula queda reservada para valores constantes.
 La red eléctrica domiciliaria es de ca (50 Hz en la Argentina, 60 Hz en otros países); las baterías entregan cd.
+El libro reserva el nombre de ca para la variación senoidal; una corriente puede variar también de otras maneras (una exponencial, un pulso, una rampa), y esas formas, que aparecen desde este capítulo en ejemplos y problemas, se escriben igualmente con minúscula.
 
 ![Dos gráficas de corriente en función del tiempo: a) una recta horizontal de valor constante I; b) una senoide i que oscila alrededor de cero.](img/cap01/fig-1-04.png)
 
@@ -189,43 +270,133 @@ $$
 El resultado coincide con $q(0.2) - q(0) = 4(1 - e^{-1})$ mC, como debe ser: integrar la derivada devuelve la diferencia de la función original.
 Integrando hasta $t \to \infty$ se obtiene 4 mC, el valor final de $q(t)$.
 
-### Ejemplos 1.1 a 1.3 del libro
+### Ejemplo 1.1 del libro: la carga de 4600 electrones
 
-Los tres primeros ejemplos del libro aplican las definiciones de esta sección con otros números; ninguno tiene figura.
+Se pide la carga total de un grupo de 4600 electrones (p. 8).
 
-- **Ejemplo 1.1 (p. 8): la carga de 4600 electrones.** Cada electrón aporta $-1.602\times10^{-19}$ C, así que entre todos suman $4600 \times (-1.602\times10^{-19}) = -7.369\times10^{-16}\ \text{C}$, menos de un femtocoulomb.
+*Planteo.*
+La única incógnita es la carga $q$ del conjunto.
+Todos los electrones llevan la misma carga, $e = -1.602\times10^{-19}$ C, de modo que se aplica la regla $q = n\,e$ con $n = 4600$.
+El resultado debe ser negativo y, como el coulomb es una unidad grande, de un orden de magnitud pequeño.
 
-    ??? example "Código del ejemplo 1.1"
+*Ecuaciones.*
 
-        === "Python"
+$$
+q = n\,e
+$$
 
-            ```python title="ejemplo_1_1.py"
-            --8<-- "docs/apuntes/src/cap01/ejemplo_1_1.py"
-            ```
+*Solución.*
 
-        === "Octave"
+$$
+q = 4600 \times \left(-1.602\times10^{-19}\ \text{C}\right) = -7369.2\times10^{-19}\ \text{C} = -7.369\times10^{-16}\ \text{C}
+$$
 
-            ```matlab title="ejemplo_1_1.m"
-            --8<-- "docs/apuntes/src/cap01/ejemplo_1_1.m"
-            ```
+Con prefijos, $q \approx -0.737\ \text{fC}$: menos de un femtocoulomb.
 
-- **Ejemplo 1.2 (p. 8): de la carga a la corriente.** Con $q = 5t\operatorname{sen}(4\pi t)$ mC, la regla del producto da $i = 5\operatorname{sen}(4\pi t) + 20\pi t\cos(4\pi t)$ mA. En $t = 0.5$ s el seno vale 0 y el coseno 1, de modo que $i = 10\pi \approx 31.42\ \text{mA}$.
+*Comprobación.*
+El cálculo inverso recupera la cantidad de partículas: $|q|/|e| = 7.3692\times10^{-16} / 1.602\times10^{-19} = 4600$.
+El orden de magnitud también es coherente: 1 C reúne unos $6.24\times10^{18}$ electrones, y 4600 son una fracción $4600 / 6.24\times10^{18} \approx 7.37\times10^{-16}$ de esa cantidad.
 
-    ??? example "Código del ejemplo 1.2"
+??? example "Código del ejemplo 1.1"
 
-        === "Python"
+    === "Python"
 
-            ```python title="ejemplo_1_2.py"
-            --8<-- "docs/apuntes/src/cap01/ejemplo_1_2.py"
-            ```
+        ```python title="ejemplo_1_1.py"
+        --8<-- "docs/apuntes/src/cap01/ejemplo_1_1.py"
+        ```
 
-        === "Octave"
+    === "Octave"
 
-            ```matlab title="ejemplo_1_2.m"
-            --8<-- "docs/apuntes/src/cap01/ejemplo_1_2.m"
-            ```
+        ```matlab title="ejemplo_1_1.m"
+        --8<-- "docs/apuntes/src/cap01/ejemplo_1_1.m"
+        ```
 
-- **Ejemplo 1.3 (p. 9): de la corriente a la carga.** Con $i = 3t^2 - t$ A, la carga que entra entre 1 s y 2 s es $\left[t^3 - t^2/2\right]_1^2 = 6 - 0.5 = 5.5\ \text{C}$.
+### Ejemplo 1.2 del libro: de la carga a la corriente
+
+La carga total que entró por un terminal es $q = 5t\operatorname{sen}(4\pi t)$ mC y se pide la corriente en $t = 0.5$ s (p. 8).
+
+*Planteo.*
+El dato es la carga y la incógnita es la corriente, así que se deriva con la ecuación (1.1).
+La carga es el producto de dos funciones del tiempo, una rampa ($5t$) y una senoide ($\operatorname{sen}4\pi t$), y la derivada requiere la regla del producto.
+Como $q$ está en mC y $t$ en s, la derivada resulta en mC/s, es decir, en mA.
+
+*Ecuaciones.*
+Con $u = 5t$ y $w = \operatorname{sen}(4\pi t)$, las derivadas son $u' = 5$ y $w' = 4\pi\cos(4\pi t)$, y la regla del producto $(uw)' = u'w + uw'$ da
+
+$$
+i = \frac{dq}{dt} = 5\operatorname{sen}(4\pi t) + 5t\cdot4\pi\cos(4\pi t) = 5\operatorname{sen}(4\pi t) + 20\pi t\cos(4\pi t)\ \text{mA}
+$$
+
+*Solución.*
+En $t = 0.5$ s el argumento vale $4\pi \times 0.5 = 2\pi$, con $\operatorname{sen}2\pi = 0$ y $\cos 2\pi = 1$:
+
+$$
+i(0.5) = 5 \times 0 + 20\pi \times 0.5 \times 1 = 10\pi \approx 31.42\ \text{mA}
+$$
+
+En ese instante la carga acumulada es nula, $q(0.5) = 5 \times 0.5 \times \operatorname{sen}2\pi = 0$, y sin embargo la corriente no lo es: la carga cruza por cero con pendiente positiva.
+La expresión de $i(t)$ sirve para cualquier otro instante; por ejemplo, $i(0.125) = 5\operatorname{sen}(\pi/2) + 2.5\pi\cos(\pi/2) = 5$ mA.
+
+*Comprobación.*
+La derivada se aproxima por un cociente incremental centrado, sin usar la fórmula obtenida.
+Con un paso de 1 ms, $q(0.501) = 0.031478$ mC y $q(0.499) = -0.031352$ mC, de modo que
+
+$$
+i(0.5) \approx \frac{q(0.501) - q(0.499)}{0.002} = \frac{0.062830}{0.002} \approx 31.42\ \text{mA}
+$$
+
+que coincide con $10\pi$ en las cuatro cifras.
+
+!!! warning "Error típico"
+    Derivar sólo la rampa y dejar el seno, $i = 5\operatorname{sen}(4\pi t)$, da $i(0.5) = 0$: se pierde el término que en este instante aporta toda la corriente.
+
+??? example "Código del ejemplo 1.2"
+
+    === "Python"
+
+        ```python title="ejemplo_1_2.py"
+        --8<-- "docs/apuntes/src/cap01/ejemplo_1_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_1_2.m"
+        --8<-- "docs/apuntes/src/cap01/ejemplo_1_2.m"
+        ```
+
+### Ejemplo 1.3 del libro: de la corriente a la carga
+
+Por un terminal circula $i = 3t^2 - t$ A y se pide la carga total que entra entre $t = 1$ s y $t = 2$ s (p. 9).
+
+*Planteo.*
+Es el camino inverso del ejemplo 1.2: el dato es la corriente y la incógnita, la carga transferida $Q$, que se obtiene con la ecuación (1.2).
+El intervalo está dado, así que la integral es definida y no hace falta ninguna carga inicial.
+La corriente es positiva en todo el intervalo ($i(1) = 2$ A, $i(2) = 10$ A), de modo que la carga debe resultar positiva y, para un intervalo de 1 s, estar entre 2 C y 10 C.
+
+*Ecuaciones.*
+
+$$
+Q = \int_{1}^{2} \left(3t^2 - t\right) dt, \qquad \int \left(3t^2 - t\right) dt = t^3 - \frac{t^2}{2}
+$$
+
+*Solución.*
+La primitiva vale $8 - 2 = 6$ C en $t = 2$ s y $1 - 0.5 = 0.5$ C en $t = 1$ s:
+
+$$
+Q = \left[t^3 - \frac{t^2}{2}\right]_{1}^{2} = 6 - 0.5 = 5.5\ \text{C}
+$$
+
+Por separado, el término $3t^2$ aporta $8 - 1 = 7$ C y el término $-t$ resta $(4 - 1)/2 = 1.5$ C.
+
+*Comprobación.*
+La regla de Simpson calcula el área con tres valores de la corriente y es exacta para un polinomio de segundo grado.
+Con $i(1) = 2$ A, $i(1.5) = 5.25$ A e $i(2) = 10$ A, y un intervalo de 1 s:
+
+$$
+Q = \frac{1}{6}\left(2 + 4 \times 5.25 + 10\right) = \frac{33}{6} = 5.5\ \text{C}
+$$
+
+La corriente media del intervalo es $5.5\ \text{C} / 1\ \text{s} = 5.5$ A, entre los valores extremos de 2 A y 10 A, como se anticipó.
 
 ??? example "Código del ejemplo 1.3"
 
@@ -240,6 +411,8 @@ Los tres primeros ejemplos del libro aplican las definiciones de esta sección c
         ```matlab title="ejemplo_1_3.m"
         --8<-- "docs/apuntes/src/cap01/ejemplo_1_3.m"
         ```
+
+Para practicar esta sección con las respuestas del libro a la vista: el problema de práctica 1.2 (derivar una exponencial) y el 1.3 (integrar una corriente definida por tramos).
 
 *Libro: sección 1.3, ecuaciones (1.1) y (1.2), figuras 1.3–1.5, ejemplos 1.1–1.3.*
 
@@ -256,6 +429,22 @@ $$
 
 con $w$ en joules y $q$ en coulombs, de modo que $1\,\text{V} = 1\,\text{J/C}$.
 Una tensión de 12 V significa que cada coulomb que pasa de un punto al otro intercambia 12 J de energía.
+Como el joule es un newton-metro, también $1\,\text{V} = 1\,\text{N·m/C}$: la tensión es un trabajo mecánico por unidad de carga.
+
+El origen de esa energía es la fuerza electromotriz (fem) de la fuente, que el libro presenta como otro nombre de la tensión.
+La batería realiza trabajo sobre las cargas, y las cargas lo entregan a los elementos por los que pasan.
+
+### De la definición al cálculo
+
+La ecuación (1.3) es una derivada, pero en la mayoría de los cálculos se usa en una de estas dos formas.
+
+- **Tensión constante.** Si $v$ no cambia mientras pasa la carga, la energía es proporcional a la carga: $\Delta w = v\,\Delta q$, y a la inversa $v = \Delta w / \Delta q$. Con 12 V, una carga de 3 C intercambia $12 \times 3 = 36$ J.
+- **Tensión variable.** Cada porción de carga $dq$ intercambia $dw = v\,dq$, y la energía total es la suma (la integral) de esas porciones; como $dq = i\,dt$, resulta $dw = v\,i\,dt$, que es el punto de partida de la sección 1.5.
+
+El signo de la energía indica quién la recibe.
+Si una carga positiva recorre un elemento desde el terminal de mayor potencial hacia el de menor, pierde energía, y esa energía la recibe el elemento.
+Si lo recorre desde el de menor potencial hacia el de mayor, gana energía a expensas del elemento, que entonces se comporta como una fuente.
+Con una carga negativa los dos resultados se invierten: por eso el problema de práctica 1.4 del libro, que mueve una carga positiva y una negativa con la misma energía, obtiene tensiones de signo opuesto.
 
 ### Polaridad de referencia
 
@@ -271,6 +460,18 @@ $$
 En la figura 1.7 los dos dibujos describen la misma tensión: $a$ está 9 V por encima de $b$.
 Recorriendo de $a$ hacia $b$ hay una **caída** de 9 V; recorriendo de $b$ hacia $a$, una **subida** de 9 V.
 
+La ecuación (1.4) se obtiene de las dos lecturas de $v_{ab}$ que da el libro: el potencial de $a$ supera al de $b$ en $v_{ab}$ volts, o bien el potencial de $a$ medido desde $b$ vale $v_{ab}$.
+Si se mide en el otro orden, el potencial de $b$ visto desde $a$, la diferencia es la misma con el signo cambiado.
+En la figura 1.7, $v_{ab} = 9$ V y $v_{ba} = -9$ V.
+
+Para leer una tensión rotulada basta este procedimiento:
+
+1. Ubicar el signo $+$ de la referencia: ése es el terminal desde el que se mide.
+2. Leer el número con su signo.
+3. Si el número es positivo, el terminal $+$ es el de mayor potencial; si es negativo, el de mayor potencial es el terminal $-$.
+
+Igual que con la flecha de una corriente, la polaridad se elige al plantear el problema y no hace falta acertar cuál es el terminal de mayor potencial: el signo del resultado lo indica.
+
 !!! warning "Corriente *por*, tensión *entre*"
     La corriente circula *por* un elemento (entra por un terminal y sale por el otro).
     La tensión existe *entre* dos puntos, por ejemplo entre los dos terminales de un elemento.
@@ -285,7 +486,30 @@ Se mantiene la misma convención de notación que para la corriente: $V$ para un
 
 Una fuente hace circular 2 A constantes durante 10 s por una lámpara, que convierte 2.3 kJ en luz y calor; se pide la tensión de la lámpara (p. 12).
 El libro lo ubica en la sección 1.5, pero lo que aplica es la definición (1.3).
-Por la lámpara pasan $\Delta q = 2 \times 10 = 20\ \text{C}$, y cada coulomb entrega $\Delta w / \Delta q = 2300 / 20 = 115\ \text{J}$: la tensión es de 115 V.
+
+*Planteo.*
+La incógnita es la tensión $v$ entre los terminales de la lámpara.
+Los datos son una corriente, un tiempo y una energía; la definición (1.3) pide una energía y una carga, de modo que primero hace falta la carga que pasó por la lámpara.
+La corriente es constante, así que la integral de (1.2) se reduce a un producto, y la tensión se supone constante durante los 10 s, con lo que la derivada de (1.3) se reduce a un cociente.
+
+*Ecuaciones.*
+
+$$
+\Delta q = i\,\Delta t, \qquad v = \frac{\Delta w}{\Delta q}
+$$
+
+*Solución.*
+
+$$
+\Delta q = 2\ \text{A} \times 10\ \text{s} = 20\ \text{C}, \qquad v = \frac{2.3\times10^{3}\ \text{J}}{20\ \text{C}} = 115\ \text{V}
+$$
+
+Cada coulomb que atraviesa la lámpara le entrega 115 J.
+La energía abandona el circuito como luz y calor, de modo que la lámpara la absorbe: el terminal por el que entra la corriente es el de mayor potencial, y la tensión es una caída en el sentido de la corriente.
+
+*Comprobación.*
+Por otro camino, con la potencia de la sección 1.5: la lámpara convierte 2300 J en 10 s, es decir, $p = 2300/10 = 230$ W, y de $p = vi$ se obtiene $v = 230/2 = 115$ V.
+Los dos caminos coinciden porque son la misma operación en otro orden: $\Delta w/(i\,\Delta t)$ agrupado como $(\Delta w/\Delta t)/i$.
 
 ??? example "Código del ejemplo 1.4"
 
@@ -327,6 +551,15 @@ $$
 Basta multiplicar dos lecturas, la de un voltímetro conectado entre los terminales y la de un amperímetro intercalado en el camino de la corriente, para conocer la potencia del elemento.
 Como $v$ e $i$ pueden variar con el tiempo, $p$ es la **potencia instantánea**.
 
+Los pasos de (1.6) se justifican así:
+
+1. $p = dw/dt$ es la definición (1.5): en un intervalo $dt$ el elemento intercambia la energía $dw$.
+2. Esa energía la transporta la carga $dq$ que atraviesa el elemento en ese mismo intervalo, de modo que se puede multiplicar y dividir por $dq$ (regla de la cadena, con la energía como función de la carga y la carga como función del tiempo).
+3. El primer factor, $dw/dq$, es la tensión entre los terminales del elemento, ecuación (1.3); el segundo, $dq/dt$, es la corriente que lo recorre, ecuación (1.1).
+
+La fórmula vale para cualquier elemento de dos terminales y para cualquier forma de variación en el tiempo, con una condición: $v$ es la tensión entre los terminales **de ese elemento** e $i$ es la corriente que circula **por ese elemento**, las dos en el mismo instante.
+Multiplicar la tensión de un elemento por la corriente de otro no da la potencia de ninguno de los dos.
+
 ### Convención pasiva de signos
 
 El producto $vi$ sólo tiene sentido si se fija cómo están orientadas las referencias de $v$ y de $i$.
@@ -337,6 +570,27 @@ La **convención pasiva** elige la corriente de modo que entre al elemento por e
 - Si la corriente de referencia entra por el $+$ (figura 1.8a): $p = +vi$.
 - Si la corriente de referencia entra por el $-$, o sale por el $+$ (figura 1.8b): $p = -vi$.
 - Si el resultado es positivo, el elemento absorbe potencia; si es negativo, la entrega al resto del circuito.
+
+### Por qué la corriente que entra por el + indica absorción
+
+La regla se obtiene del significado de la tensión.
+Con $v > 0$, el terminal $+$ está a mayor potencial que el terminal $-$.
+Si $i > 0$ entra por el $+$, en un intervalo $dt$ una carga positiva $dq = i\,dt$ entra al elemento por el terminal de mayor potencial y otra igual lo abandona por el de menor.
+Cada coulomb que hace ese recorrido pierde $v$ joules, ecuación (1.3), y la energía que pierde la carga, $dw = v\,dq = v\,i\,dt$, queda en el elemento: se disipa como calor, se almacena o se convierte en otra forma.
+Dividiendo por $dt$, el elemento recibe $p = vi > 0$.
+
+Si la corriente positiva entra por el $-$, la carga recorre el elemento del menor potencial al mayor y gana $v$ joules por coulomb; esa energía la aporta el elemento, que entrega $vi$ y, por lo tanto, absorbe $-vi$.
+
+El mismo razonamiento cubre los valores negativos.
+Si con las referencias de la figura 1.8a la tensión o la corriente resultan negativas (una de las dos), el producto $vi$ es negativo y el elemento entrega; si las dos son negativas, el terminal de mayor potencial es el $-$ y la carga positiva entra por él, de modo que el elemento absorbe y $vi$ es positivo.
+La fórmula $p = vi$ con los valores y sus signos resuelve todos los casos sin analizarlos por separado.
+
+| Signo de $v$ | Signo de $i$ (entra por el $+$) | $p = vi$ | El elemento |
+|---|---|---|---|
+| $+$ | $+$ | $+$ | absorbe |
+| $+$ | $-$ | $-$ | entrega |
+| $-$ | $+$ | $-$ | entrega |
+| $-$ | $-$ | $+$ | absorbe |
 
 Los cuatro casos de las figuras 1.9 y 1.10, con un elemento de 4 V y una corriente de 3 A, se resumen así:
 
@@ -374,6 +628,14 @@ $$
 Dicho de otro modo, la potencia que entregan unos elementos es exactamente la que absorben los demás.
 Esta ecuación es la verificación más útil del curso: si al final de un ejercicio las potencias no suman cero, hay un error.
 
+Para usarla hay que respetar tres condiciones:
+
+- **Todos los elementos.** La suma incluye las fuentes, independientes y dependientes, además de los elementos pasivos; si falta uno, la suma da su potencia con el signo cambiado, y así se calcula a veces una potencia desconocida (ejemplo «una fuente que absorbe potencia», sección 1.6).
+- **Una sola convención.** Todas las potencias se escriben como absorbidas, cada una con el signo que le da la convención pasiva; también puede escribirse como «suma de las entregadas = suma de las absorbidas», con todos los términos positivos.
+- **El mismo instante.** La ecuación vale instante por instante, no sólo en promedio: en un circuito con señales variables, lo que un elemento entrega en $t$ lo absorben los demás en ese mismo $t$.
+
+El balance detecta errores de signo y de aritmética, pero no todos los errores: un conjunto de tensiones y corrientes mal calculado puede cumplirlo si el error se compensa, y por eso en el capítulo 2 se agregan las comprobaciones con las leyes de Kirchhoff.
+
 ### Energía
 
 La energía que absorbe un elemento entre $t_0$ y $t$ es la integral de su potencia:
@@ -389,6 +651,19 @@ $$
 $$
 
 Si la potencia es constante, la integral se reduce a $w = p\,\Delta t$: una estufa de 2 kW encendida 3 h consume 6 kWh.
+
+La ecuación (1.9) se obtiene de (1.5) del mismo modo que (1.2) de (1.1).
+En un intervalo $dt$ el elemento absorbe $dw = p\,dt$; sumando desde $t_0$ hasta $t$ resulta la energía absorbida en el intervalo, y al reemplazar $p = vi$ queda la segunda forma.
+Las mismas tres observaciones de la carga valen aquí:
+
+- la integral da la energía intercambiada **en el intervalo**, no la energía almacenada en el elemento, para la que haría falta conocer su valor inicial;
+- los tramos con $p < 0$ restan: una energía total nula en un intervalo no implica que la potencia haya sido nula (ejemplo «una potencia que cambia de signo»);
+- gráficamente, $w$ es el área bajo la curva de $p(t)$, con su signo.
+
+Dividiendo la energía de un intervalo por su duración se obtiene la **potencia media** de ese intervalo, $P = w/\Delta t$, que es el valor constante que habría transferido la misma energía en el mismo tiempo.
+
+Las equivalencias del watt-hora se obtienen de la definición: una potencia de 1 W sostenida durante 1 h, es decir, 3600 s, transfiere $1 \times 3600 = 3600$ J; con 1 kW, mil veces más, $3.6\times10^{6}$ J.
+El kWh es, entonces, una unidad de energía aunque su nombre contenga una unidad de potencia; el cociente kW/h, que a veces se escribe por error, no mide energía.
 
 Las unidades se combinan de manera directa.
 Una batería de teléfono de 3.85 V y 4000 mAh guarda $4\ \text{A} \times 3600\ \text{s} = 14\,400\ \text{C}$, y multiplicando por la tensión, unos $55.4\ \text{kJ} = 15.4\ \text{Wh}$.
@@ -472,10 +747,52 @@ El valor medio, 600 W, es la mitad del pico de 1200 W; esta relación entre valo
 ### Ejemplo 1.5 del libro: la misma corriente con dos leyes
 
 Por un elemento entra $i = 5\cos(60\pi t)$ A por el terminal $+$, y se pide la potencia en $t = 3$ ms para dos leyes distintas del elemento (pp. 12–13).
-En ese instante el ángulo vale $60\pi \times 0.003 = 0.18\pi$, es decir, 32.4°.
 
-- **a) $v = 3i$**, un resistor de 3 Ω: $p = 3i^2 = 75\cos^2(60\pi t)$ W, que en $t = 3$ ms vale $75\cos^2(0.18\pi) \approx 53.47\ \text{W}$ (el libro redondea la última cifra y escribe 53.48 W), positiva como en todo resistor.
-- **b) $v = 3\,di/dt$**, un inductor de 3 H (capítulo 6): $v = -900\pi\operatorname{sen}(60\pi t)$ V y $p = -4500\pi\operatorname{sen}(60\pi t)\cos(60\pi t) = -2250\pi\operatorname{sen}(120\pi t)$ W, que en $t = 3$ ms vale $-2250\pi\operatorname{sen}(0.36\pi) \approx -6.396\ \text{kW}$: en ese instante el elemento devuelve energía, como el del ejemplo «una potencia que cambia de signo».
+*Planteo.*
+La incógnita es la potencia instantánea en un instante dado.
+La corriente entra por el terminal $+$, de modo que se cumple la convención pasiva y $p = vi$ es la potencia absorbida, sin cambio de signo.
+En cada caso la tensión se obtiene primero de la corriente, con la ley indicada, y después se multiplica.
+El argumento de las funciones trigonométricas está en radianes: en $t = 3$ ms vale $60\pi \times 0.003 = 0.18\pi$ rad, es decir, 32.4°.
+En ese instante,
+
+$$
+\cos(0.18\pi) = 0.84433, \qquad \operatorname{sen}(0.18\pi) = 0.53583, \qquad i = 5 \times 0.84433 = 4.2216\ \text{A}
+$$
+
+*Ecuaciones.*
+
+- a) Con $v = 3i$, la tensión es proporcional a la corriente, como en un resistor de 3 Ω:
+
+$$
+v = 15\cos(60\pi t)\ \text{V}, \qquad p = vi = 3i^2 = 75\cos^2(60\pi t)\ \text{W}
+$$
+
+- b) Con $v = 3\,di/dt$, la tensión es proporcional a la derivada de la corriente, como en un inductor de 3 H (capítulo 6). La derivada del coseno aporta el factor $60\pi$ y cambia el coseno por un seno con signo menos:
+
+$$
+\frac{di}{dt} = -300\pi\operatorname{sen}(60\pi t)\ \text{A/s}, \qquad v = -900\pi\operatorname{sen}(60\pi t)\ \text{V}
+$$
+
+$$
+p = vi = -4500\pi\operatorname{sen}(60\pi t)\cos(60\pi t) = -2250\pi\operatorname{sen}(120\pi t)\ \text{W}
+$$
+
+El último paso usa la identidad $\operatorname{sen}x\cos x = \tfrac12\operatorname{sen}2x$.
+
+*Solución.*
+
+- a) $p = 75\cos^2(0.18\pi) = 75 \times 0.71289 \approx 53.47\ \text{W}$ (el libro redondea la última cifra y escribe 53.48 W), positiva como en todo resistor.
+- b) Con $2250\pi = 7068.58$ y $\operatorname{sen}(0.36\pi) = 0.90483$, $p = -7068.58 \times 0.90483 \approx -6396\ \text{W} = -6.396\ \text{kW}$: en ese instante el elemento devuelve energía, como el del ejemplo «una potencia que cambia de signo».
+
+*Comprobación.*
+Se calculan la tensión y la corriente en el instante pedido y se multiplican los dos números, sin pasar por la expresión de $p(t)$.
+
+- a) $v = 3 \times 4.2216 = 12.665$ V y $p = 12.665 \times 4.2216 \approx 53.47$ W.
+- b) $v = -900\pi \times 0.53583 = -2827.43 \times 0.53583 = -1515.0$ V y $p = -1515.0 \times 4.2216 \approx -6396$ W.
+
+Los signos también concuerdan con la física de cada elemento.
+En a) la potencia es un cuadrado y no puede ser negativa: oscila entre 0 y 75 W, con una media de 37.5 W.
+En b) la potencia es una senoide de media nula y amplitud $2250\pi \approx 7069$ W: en $t = 3$ ms la corriente es positiva y está disminuyendo, la tensión es negativa y el elemento entrega la energía que absorbió antes.
 
 ??? example "Código del ejemplo 1.5"
 
@@ -496,8 +813,35 @@ En ese instante el ángulo vale $60\pi \times 0.003 = 0.18\pi$, es decir, 32.4°
 
 ### Ejemplo 1.6 del libro: la energía de una lámpara
 
-Una lámpara de 100 W encendida 2 h consume $w = p\,\Delta t = 100 \times 7200 = 720\,000\ \text{J} = 720\ \text{kJ}$; sin pasar a segundos, $100\ \text{W} \times 2\ \text{h} = 200\ \text{Wh} = 0.2\ \text{kWh}$ (p. 13).
-Las dos cifras son la misma energía, porque 1 Wh son 3600 J.
+Se pide la energía que consume una lámpara de 100 W encendida durante 2 h (p. 13).
+
+*Planteo.*
+La incógnita es la energía $w$ absorbida por la lámpara.
+Los 100 W son su potencia nominal, que se toma constante mientras está encendida; con potencia constante, la integral de (1.9) se reduce a un producto.
+La única decisión es la unidad del tiempo: en segundos el resultado queda en joules, y en horas, en watts-hora.
+
+*Ecuaciones.*
+
+$$
+w = \int_{t_0}^{t} p\,dt = p\,\Delta t
+$$
+
+*Solución.*
+Con el tiempo en segundos, $\Delta t = 2\ \text{h} \times 60\ \text{min/h} \times 60\ \text{s/min} = 7200\ \text{s}$:
+
+$$
+w = 100\ \text{W} \times 7200\ \text{s} = 720\,000\ \text{J} = 720\ \text{kJ}
+$$
+
+Con el tiempo en horas:
+
+$$
+w = 100\ \text{W} \times 2\ \text{h} = 200\ \text{Wh} = 0.2\ \text{kWh}
+$$
+
+*Comprobación.*
+Las dos cifras son la misma energía: $200\ \text{Wh} \times 3600\ \text{J/Wh} = 720\,000\ \text{J}$, o bien $0.2\ \text{kWh} \times 3.6\ \text{MJ/kWh} = 0.72\ \text{MJ}$.
+Como referencia de escala, la batería de teléfono de 15.4 Wh citada más arriba guarda menos del 8 % de esa energía.
 
 ??? example "Código del ejemplo 1.6"
 
@@ -513,6 +857,8 @@ Las dos cifras son la misma energía, porque 1 Wh son 3600 J.
         --8<-- "docs/apuntes/src/cap01/ejemplo_1_6.m"
         ```
 
+De los problemas de práctica de esta sección, el 1.5 repite el ejemplo 1.5 con una tensión que incluye una integral de la corriente, y el 1.6 despeja el tiempo en lugar de la energía.
+
 *Libro: sección 1.5, ecuaciones (1.5)–(1.9), figuras 1.8–1.10, ejemplos 1.5 y 1.6.*
 
 ## 1.6 Elementos de circuito
@@ -523,6 +869,10 @@ Las dos cifras son la misma energía, porque 1 Wh son 3600 J.
 - Un elemento **activo** puede aportar energía neta al circuito: generadores, baterías, amplificadores operacionales.
 
 De los elementos activos, los que más se usan en los modelos son las fuentes, que pueden ser independientes o dependientes.
+
+La clasificación se refiere a la energía neta, no a la potencia de un instante.
+Un inductor o un capacitor pueden tener potencia negativa durante un intervalo (ejemplo 1.5, caso b), pero sólo devuelven energía que absorbieron antes: siguen siendo pasivos.
+A la inversa, un elemento activo puede absorber potencia en un circuito dado, como la fuente del ejemplo «una fuente que absorbe potencia»: es activo por lo que puede hacer, no por lo que hace en cada caso.
 
 ### Fuentes independientes ideales
 
@@ -540,6 +890,24 @@ La fuente de corriente se dibuja con una flecha que marca el sentido de referenc
 
 Baterías y generadores reales se aproximan bien con fuentes de tensión ideales mientras la corriente que entregan no sea demasiado grande.
 Como una fuente ideal sostiene su valor frente a cualquier carga, en el modelo puede entregar una potencia ilimitada; el libro lo señala: «Así, en teoría una fuente ideal podría suministrar un monto infinito de energía» (p. 16).
+
+El razonamiento es directo con $p = vi$.
+En una fuente de tensión, $v$ está fijada y la corriente es la que pida el circuito conectado: si esa corriente crece sin límite, la potencia $vi$ también.
+En una fuente de corriente ocurre lo mismo con los papeles cambiados: $i$ está fijada y la tensión es la que haga falta para sostenerla.
+Ninguna fuente real se comporta así; el modelo ideal es válido mientras la corriente (o la tensión) que resulta del análisis esté dentro de lo que el aparato real puede dar sin que su valor nominal cambie de manera apreciable.
+
+### Qué se conoce y qué no de cada fuente
+
+| Fuente | Dato | Incógnita | Cómo se obtiene la incógnita |
+|---|---|---|---|
+| de tensión (independiente o dependiente) | la tensión entre sus terminales | la corriente que la recorre, en valor y en sentido | del resto del circuito |
+| de corriente (independiente o dependiente) | la corriente que la recorre | la tensión entre sus terminales, en valor y en polaridad | del resto del circuito |
+
+Tres consecuencias prácticas:
+
+- La potencia de una fuente no puede calcularse mirando sólo la fuente: hace falta la magnitud que no fija, y esa magnitud depende de todo lo demás.
+- Una fuente de corriente tiene tensión entre sus terminales aunque no esté rotulada. En el ejemplo 1.7 esa tensión se lee en el elemento conectado a los mismos dos puntos.
+- El signo de la potencia de una fuente no está determinado de antemano: depende del sentido de la corriente (o de la polaridad de la tensión) que resulte.
 
 !!! warning "Las fuentes también absorben"
     Una fuente no siempre entrega potencia.
@@ -564,6 +932,20 @@ Combinando lo que se controla (tensión o corriente) con lo que se impone (tensi
 
 Con ellas se forman los modelos lineales de transistores y amplificadores operacionales (capítulo 5).
 
+La unidad de cada ganancia se obtiene de exigir que los dos miembros de la ley tengan la misma unidad.
+En $v = \mu\,v_x$ hay volts a ambos lados, y $\mu$ no tiene unidad; lo mismo ocurre con $\beta$ en $i = \beta\,i_x$.
+En $v = r\,i_x$ el miembro izquierdo está en volts y $i_x$ en amperes, así que $r$ está en V/A, que es el ohm (capítulo 2).
+En $i = g\,v_x$, $g$ está en A/V, que es el siemens.
+
+Una fuente dependiente se lee en tres pasos:
+
+1. **Qué impone:** el símbolo. Un rombo con $+$ y $-$ fija una tensión; un rombo con flecha fija una corriente.
+2. **Qué la controla:** la letra de su rótulo ($v_x$, $i$, $I$) y el lugar del circuito donde esa letra está definida, con su polaridad o su sentido.
+3. **Cuánto vale:** la ganancia por el valor de la variable de control, con su signo. Si la variable de control resulta negativa, la fuente impone un valor negativo respecto de su propia referencia.
+
+Mientras la variable de control no se conozca, el valor de la fuente tampoco: en los circuitos de los capítulos 2 y 3 la variable de control es una incógnita más, y su definición aporta la ecuación que falta.
+Si la variable de control vale cero, la fuente impone cero; en eso se diferencia de una fuente independiente, cuyo valor no depende de nada de lo que ocurra en el circuito.
+
 ![Circuito con una batería de 5 V, elementos A, B y C, y a la derecha una fuente de tensión en rombo de valor 10i, donde i es la corriente que baja por C.](img/cap01/fig-1-14.png)
 
 En la figura 1.14 la fuente de la derecha impone una tensión de $10i$ volts, donde $i$ es la corriente por el elemento $C$: es una FTCC con $r = 10\ \Omega$.
@@ -571,19 +953,31 @@ Que el control sea una corriente no convierte a la fuente en una fuente de corri
 
 ### Ejemplo 1.7 del libro: balance de potencia con una fuente controlada
 
-**Enunciado (resumido).**
-En el circuito de la figura 1.15 se conocen todas las tensiones y corrientes; hay que hallar la potencia de cada uno de sus cuatro elementos y decir cuáles entregan (pp. 16–17).
+En el circuito de la figura 1.15 se conocen todas las tensiones y corrientes; se pide la potencia de cada uno de sus cuatro elementos y cuáles la entregan (pp. 16–17).
 
 ![Circuito con una fuente de tensión de 20 V (p1), un elemento superior con 12 V (+ a la izquierda) recorrido por I = 5 A hacia la derecha (p2), un elemento vertical con 8 V (+ arriba) por el que bajan 6 A (p3) y una fuente de corriente dependiente de valor 0.2I con flecha hacia arriba (p4).](img/cap01/fig-1-15.png)
 
 El PDF del libro muestra dos rótulos incompletos, «2» en lugar de $p_2$ y «0.2» en lugar de $0.2I$; en la figura se restituyeron a partir del texto del ejemplo.
 $I = 5\ \text{A}$ es la corriente del elemento 2, la misma que recorre la fuente de 20 V, que está en serie con él.
 
-**Planteo.**
-Para cada elemento se observa si la corriente entra por el $+$ o por el $-$.
-La fuente controlada y el elemento 3 están conectados a los mismos dos nodos, así que comparten la tensión de 8 V con el $+$ arriba.
+*Planteo.*
+Las incógnitas son las cuatro potencias, $p_1$ a $p_4$, todas escritas como potencias absorbidas.
+Para cada elemento hacen falta tres datos: su tensión con la polaridad, su corriente con el sentido, y el terminal por el que esa corriente entra.
+Dos de esos datos no están rotulados en la figura y se deducen de las conexiones:
 
-**Solución.**
+- la corriente de la fuente de 20 V es $I = 5$ A, porque la fuente y el elemento 2 están uno a continuación del otro, sin derivación entre ellos; sale de la fuente por su terminal $+$;
+- la tensión de la fuente dependiente es de 8 V con el $+$ arriba, porque está conectada a los mismos dos puntos que el elemento 3.
+
+La fuente dependiente es de corriente (rombo con flecha) y está controlada por una corriente: es una FCCC con ganancia 0.2, que impone $0.2I = 0.2 \times 5 = 1$ A hacia arriba.
+
+*Ecuaciones.*
+Con la convención pasiva, $p = +vi$ si la corriente entra por el $+$ y $p = -vi$ si entra por el $-$:
+
+$$
+p_1 = -20\,I, \qquad p_2 = 12\,I, \qquad p_3 = 8 \times 6, \qquad p_4 = -8\,(0.2\,I)
+$$
+
+*Solución.*
 
 | Elemento | Tensión | Corriente y terminal | Potencia absorbida | Estado |
 |---|---|---|---|---|
@@ -592,13 +986,19 @@ La fuente controlada y el elemento 3 están conectados a los mismos dos nodos, a
 | 3: elemento vertical | 8 V | 6 A, entra por el $+$ | $8\cdot6 = 48$ W | absorbe |
 | 4: fuente $0.2I$ | 8 V | $0.2\cdot5 = 1$ A, sale por el $+$ | $-8\cdot1 = -8$ W | entrega 8 W |
 
-**Verificación.**
+*Comprobación.*
+El balance de potencia, que es la comprobación del libro:
 
 $$
 p_1 + p_2 + p_3 + p_4 = -100 + 60 + 48 - 8 = 0
 $$
 
 Las dos fuentes entregan 108 W y los dos elementos pasivos absorben 108 W, como exige la ecuación (1.8).
+
+Una segunda comprobación, independiente de las potencias, adelanta las leyes del capítulo 2 y controla los datos de la figura.
+Al punto de unión superior derecho llegan los 5 A del elemento 2 y el ampere de la fuente dependiente, y de él parten los 6 A que bajan por el elemento 3: $5 + 1 = 6$.
+Recorriendo el lazo de la izquierda, la subida de 20 V de la fuente es igual a la suma de las caídas en los elementos 2 y 3: $20 = 12 + 8$.
+Los datos son, entonces, coherentes entre sí, y ésa es la razón de fondo por la que el balance de potencia cierra.
 
 ??? example "Código del ejemplo 1.7"
 
@@ -659,6 +1059,8 @@ La potencia es positiva, así que la fuente de 10 V absorbe 40 W; su corriente e
 Adelantando la ley de corrientes de Kirchhoff: al nodo $a$ llegan $6 + 2 = 8\ \text{A}$ desde las dos fuentes de corriente, y salen $4 + 4 = 8\ \text{A}$ hacia el resistor y la fuente de tensión.
 La fuente de tensión se comporta como una batería en carga: es un elemento activo que, en este circuito, recibe energía.
 
+El problema de práctica 1.7 del libro (figura 1.16) repite el balance del ejemplo 1.7 con otro circuito de cuatro elementos y sirve para ejercitar la lectura de los terminales.
+
 *Libro: sección 1.6, figuras 1.11–1.15, ejemplo 1.7 (p. 16).*
 
 ## 1.7 Aplicaciones
@@ -673,13 +1075,65 @@ La potencia que la fuente de aceleración entrega al haz es el producto de esa c
 
 ![Esquema simplificado de un tubo de rayos catódicos: la flecha q indica el avance de la carga del haz hacia la pantalla, la flecha i apunta en sentido contrario y una fuente Vo acelera el haz.](img/cap01/fig-1-18.png)
 
+Las dos fórmulas se obtienen de las definiciones del capítulo.
+Si por una sección del tubo pasaron $N(t)$ electrones hasta el instante $t$, la carga que la atravesó es $q = N\,e$, y como $e$ es constante,
+
+$$
+i = \frac{dq}{dt} = e\,\frac{dN}{dt}
+$$
+
+donde $dN/dt$ es el número de electrones por segundo (el libro llama $n$ a la cantidad de electrones y escribe $dn/dt$).
+El signo de $e$ pasa a la corriente: una corriente negativa en el sentido en que avanza el haz equivale a una positiva en el sentido contrario, y así se dibuja la flecha $i$ de la figura 1.18.
+
+Para la potencia, cada electrón que recorre la tensión de aceleración $V_o$ gana una energía $|e|\,V_o$, ecuación (1.3) con la carga de un electrón.
+Con $dN/dt$ electrones por segundo, la energía que la fuente entrega al haz por unidad de tiempo es
+
+$$
+p = |e|\,V_o\,\frac{dN}{dt} = V_o\,|i|
+$$
+
+que es $p = vi$ aplicada al haz.
+La fórmula deja de lado todo lo demás que consume el tubo (el filamento que calienta el cañón, las placas de deflexión): es la potencia del haz, no la del aparato.
+
 Por ejemplo, con $5\times10^{14}$ electrones por segundo y 20 kV de aceleración:
 
 $$
 |i| = 5\times10^{14} \times 1.602\times10^{-19} \approx 8.01\times10^{-5}\ \text{A} = 80.1\ \mu\text{A}, \qquad p = 20\,000 \times 8.01\times10^{-5} \approx 1.60\ \text{W}
 $$
 
-El ejemplo 1.8 del libro (p. 18) hace el cálculo inverso: parte de la potencia del haz y obtiene la tensión necesaria: con $10^{15}$ electrones por segundo, $|i| = 0.16\ \text{mA}$, y para 4 W hacen falta $V_o = 4/(1.6\times10^{-4}) = 25\ \text{kV}$.
+### Ejemplo 1.8 del libro: la tensión que acelera el haz
+
+El haz de un tubo de imagen lleva $10^{15}$ electrones por segundo y se pide la tensión $V_o$ necesaria para que su potencia sea de 4 W (p. 18).
+Es el cálculo inverso del anterior: se parte de la potencia y se obtiene la tensión.
+
+*Planteo.*
+La incógnita es $V_o$, la tensión entre el cañón y la pantalla (figura 1.18).
+Los datos son el flujo de electrones y la potencia del haz.
+Primero se obtiene la corriente del haz a partir del flujo de electrones, y después la tensión a partir de $p = V_o\,|i|$.
+El libro redondea la carga del electrón a $-1.6\times10^{-19}$ C, y aquí se usa el mismo valor para reproducir su resultado.
+
+*Ecuaciones.*
+
+$$
+i = e\,\frac{dN}{dt}, \qquad V_o = \frac{p}{|i|}
+$$
+
+*Solución.*
+
+$$
+i = \left(-1.6\times10^{-19}\ \text{C}\right) \times 10^{15}\ \text{s}^{-1} = -1.6\times10^{-4}\ \text{A} = -0.16\ \text{mA}
+$$
+
+El signo negativo indica que la corriente tiene sentido opuesto al del avance del haz.
+Para la potencia cuenta el valor absoluto:
+
+$$
+V_o = \frac{4\ \text{W}}{1.6\times10^{-4}\ \text{A}} = 25\,000\ \text{V} = 25\ \text{kV}
+$$
+
+*Comprobación.*
+Por otro camino, con la energía de cada electrón: al recorrer 25 kV un electrón gana $1.6\times10^{-19} \times 25\,000 = 4\times10^{-15}$ J, y $10^{15}$ electrones por segundo transportan $4\times10^{-15} \times 10^{15} = 4$ J cada segundo, es decir, 4 W.
+Con el valor más preciso de la carga, $1.602\times10^{-19}$ C, la corriente es de 0.1602 mA y la tensión, de 24.97 kV: el redondeo del libro cambia el resultado en poco más de una parte en mil.
 
 ??? example "Código del ejemplo 1.8"
 
@@ -703,6 +1157,21 @@ El ejemplo 1.8 del libro (p. 18) hace el cálculo inverso: parte de la potencia 
 La factura tiene dos partes: un cargo fijo, que se paga aunque el consumo sea nulo porque la conexión a la red tiene su propio costo, y un cargo por la **energía** medida en kWh (el libro deja de lado, por ahora, los cargos por demanda y por factor de potencia).
 En la tabla 1.3 del libro, el calentador de agua es, con amplia diferencia, el mayor consumo mensual de un hogar típico.
 En una tarifa **por bloques** el precio del kWh depende del tramo de consumo: el consumo se reparte entre los bloques en orden, y cada parte se paga a su precio.
+
+La tabla 1.3 da el consumo mensual medio de catorce aparatos en una familia de cinco personas.
+Los mayores son el calentador de agua (500 kWh), la lavadora (120 kWh) y, con 100 kWh cada uno, el refrigerador, la iluminación y la estufa eléctrica; los menores, el tostador (4 kWh) y el reloj (2 kWh).
+Sumados, los catorce dan 1111 kWh por mes, de los que el calentador es el 45 %.
+Un consumo en kWh no dice cuánta potencia tiene el aparato: el refrigerador, de poca potencia pero conectado todo el día, consume lo mismo que la estufa, de mucha potencia y uso breve.
+La energía es el producto de las dos cosas, $w = p\,\Delta t$.
+
+Para calcular una factura por bloques:
+
+1. Obtener la energía del período en kWh; si los datos son potencias y horas de uso, $w\,[\text{kWh}] = P\,[\text{kW}] \times t\,[\text{h}]$ para cada aparato, y se suman.
+2. Repartir esa energía entre los bloques, en orden, llenando cada uno hasta su tope antes de pasar al siguiente.
+3. Multiplicar la energía de cada bloque por su precio y sumar los importes.
+4. Agregar el cargo fijo.
+
+En la tarifa del libro el precio del kWh disminuye con el consumo; hay tarifas con el orden inverso, en las que los bloques altos cuestan más, y el procedimiento es el mismo.
 
 ### Ejemplo: tarifa por bloques
 
@@ -737,8 +1206,47 @@ Los kWh de los tres bloques suman $150 + 250 + 120 = 520$.
 
 ### Ejemplo 1.9 del libro: una factura de 700 kWh
 
-Una casa consume 700 kWh en un mes con un cargo fijo de USD 12.00, los primeros 100 kWh a 16 centavos, los 200 siguientes a 10 centavos y lo que pasa de 300 kWh a 6 centavos (p. 19).
-Los bloques reciben 100, 200 y 400 kWh e importan $16 + 20 + 24 = 60$ USD; con el cargo fijo la factura es de USD 72.00, y el costo medio, $72/700 \approx 0.103$ USD/kWh, unos 10.3 centavos, mientras que un kWh más costaría 6 centavos.
+Una casa consume 700 kWh en un mes con un cargo fijo de USD 12.00, los primeros 100 kWh a 16 centavos, los 200 siguientes a 10 centavos y lo que pasa de 300 kWh a 6 centavos; se pide el importe de la factura (p. 19).
+
+*Planteo.*
+Las incógnitas son el importe total y, como dato derivado, el costo medio del kWh.
+El consumo se reparte entre los bloques en orden, hasta agotarlo: el primer bloque recibe sus 100 kWh, el segundo sus 200 kWh, y el tercero, que no tiene tope, el resto, $700 - 100 - 200 = 400$ kWh.
+Cada parte se paga al precio de su bloque, y el cargo fijo se suma una sola vez.
+Los precios se pasan a dólares (16 centavos son USD 0.16) para sumar todo en la misma unidad.
+
+*Ecuaciones.*
+Con $E_k$ la energía asignada al bloque $k$ y $c_k$ su precio:
+
+$$
+\text{factura} = \text{cargo fijo} + \sum_k c_k\,E_k, \qquad \text{costo medio} = \frac{\text{factura}}{\sum_k E_k}
+$$
+
+*Solución.*
+
+| Concepto | kWh | Precio (USD/kWh) | Importe (USD) |
+|---|---|---|---|
+| Cargo fijo | — | — | 12.00 |
+| Bloque 1 | 100 | 0.16 | 16.00 |
+| Bloque 2 | 200 | 0.10 | 20.00 |
+| Bloque 3 | 400 | 0.06 | 24.00 |
+| **Total** | **700** | | **72.00** |
+
+La energía importa $16 + 20 + 24 = 60$ USD y, con el cargo fijo, la factura es de USD 72.00.
+El costo medio es $72/700 \approx 0.103$ USD/kWh, unos 10.3 centavos, mientras que un kWh más costaría 6 centavos.
+
+*Comprobación.*
+Por otro camino: se valúa todo el consumo al precio del último bloque y se agregan los recargos de los dos primeros.
+Los 700 kWh a 6 centavos importan USD 42.00; los primeros 100 kWh pagan 10 centavos más cada uno, USD 10.00, y los 200 siguientes, 4 centavos más, USD 8.00.
+
+$$
+42 + 10 + 8 + 12 = 72\ \text{USD}
+$$
+
+La diferencia con el error típico de aplicar el último precio a todo el consumo ($700 \times 0.06 + 12 = 54$ USD) son esos USD 18.00 de recargo.
+Los kWh de los tres bloques suman $100 + 200 + 400 = 700$.
+
+El costo medio baja a medida que el consumo crece, por dos razones: el cargo fijo se reparte entre más kWh y los kWh adicionales son los de menor precio.
+El problema de práctica 1.9 del libro lo muestra con la misma tarifa y un consumo menor.
 
 ??? example "Código del ejemplo 1.9"
 
@@ -789,29 +1297,63 @@ flowchart TD
 !!! tip "La verificación de menor costo"
     En casi todos los problemas del libro, una vez conocidas las tensiones y corrientes, sumar las potencias de todos los elementos lleva un minuto y detecta la mayoría de los errores de signo.
 
+### Qué aporta cada paso
+
+| Paso | Qué se hace | Qué evita |
+|---|---|---|
+| 1. Definir | se reescribe el enunciado con las dudas resueltas | resolver bien un problema distinto del pedido |
+| 2. Reunir | esquema rotulado, datos, incógnita con nombre y referencia | signos ambiguos al escribir las ecuaciones |
+| 3. Elegir | lista de métodos, con el número de incógnitas de cada uno | un sistema de ecuaciones más grande de lo necesario |
+| 4. Resolver | ecuaciones con símbolos, después los números | arrastrar un error numérico sin poder ubicarlo |
+| 5. Verificar | un segundo cálculo que no repite el primero | presentar un resultado con un error de signo |
+| 6. Decidir | se presenta, o se vuelve al paso 3 | dar por bueno un resultado que no cierra |
+
+El libro insiste en dos de ellos.
+El primero es el que más tiempo ahorra, porque los demás se apoyan en él: un enunciado suele estar incompleto, y las preguntas que deja abiertas se contestan antes de calcular, consultando a quien lo planteó o, si no es posible, eligiendo un supuesto y dejándolo escrito.
+El tercero pide registrar las alternativas descartadas, porque a ellas se vuelve si el método elegido no da resultado.
+
+El paso 5 exige un camino distinto del usado para resolver: repetir las mismas cuentas repite los mismos errores.
+En este capítulo los caminos disponibles son el balance de potencia, la comprobación de unidades y el cálculo en otro orden; a partir del capítulo 2 se agregan las leyes de Kirchhoff y, para circuitos más grandes, la simulación.
+El lazo del diagrama no vuelve al paso 1 sino al 3, pero el libro advierte que presentar una solución lleva con frecuencia a precisar mejor el problema, y entonces el proceso recomienza desde la definición.
+
 ### Ejemplo 1.10 del libro: el método aplicado
 
-**Enunciado (resumido).**
-Encontrar la corriente por el resistor de 8 Ω de un circuito con dos fuentes de tensión (5 V y 3 V) y resistores de 2 Ω, 8 Ω y 4 Ω (figuras 1.19 a 1.21).
+Se pide la corriente por el resistor de 8 Ω de un circuito con dos fuentes de tensión (5 V y 3 V) y resistores de 2 Ω, 8 Ω y 4 Ω (figuras 1.19 a 1.21, pp. 21–22).
+El ejemplo se desarrolla con los seis pasos del método: los pasos 1 a 3 son el planteo, el paso 4 reúne las ecuaciones y la solución, y el paso 5 es la comprobación.
 
 **Paso 1.**
 En el enunciado original no se indica la polaridad de la fuente de 3 V; el libro la fija con el $+$ abajo, y así se resuelve aquí.
+Frente a un dato que falta hay tres salidas, en este orden de preferencia: consultar; resolver con las dos polaridades, si el tiempo alcanza; o suponer una y dejar constancia del supuesto.
+El dato no es menor: al final del ejemplo se muestra que con la otra polaridad la corriente pedida casi se duplica.
 
 **Paso 2.**
 Se rotula el circuito: el nodo superior central tiene tensión $v_1$ respecto del nodo inferior (referencia), y desde ese nodo salen tres corrientes, $i_1$ hacia la izquierda, $i_2$ hacia abajo por el resistor de 8 Ω e $i_3$ hacia la derecha.
+La incógnita pedida recibe un nombre, $i_{8\Omega}$, y un sentido de referencia, hacia abajo; con ese sentido, $i_{8\Omega} = i_2$.
 
 ![Circuito con fuente de 5 V a la izquierda (+ arriba), resistor de 2 Ω, nodo central v1, resistor de 8 Ω hacia el nodo de referencia, resistor de 4 Ω y fuente de 3 V a la derecha con el + abajo; se indican las corrientes i1, i2, i3 que salen del nodo v1 y dos lazos.](img/cap01/fig-1-21.png)
 
 **Paso 3.**
+El libro compara tres caminos, que se distinguen por el número de incógnitas:
+
+| Método | Incógnitas | Ecuaciones simultáneas |
+|---|---|---|
+| Leyes de Kirchhoff y ley de Ohm, aplicadas directamente | las tres corrientes de rama | tres |
+| Análisis de lazo (también llamado análisis de mallas) | las dos corrientes de lazo de la figura 1.21 | dos |
+| Análisis nodal | la tensión $v_1$ | una |
+
 Hay una sola tensión desconocida, $v_1$, de modo que plantear una única ecuación en el nodo central es el camino más breve.
 Este método (análisis nodal) y las leyes que usa (ley de Ohm, $i = v/R$, y ley de corrientes de Kirchhoff) se estudian en los capítulos 2 y 3; aquí se adelantan para ilustrar el procedimiento.
 
 **Paso 4.**
 Cada corriente que sale del nodo es la diferencia de tensión sobre su resistor dividida por la resistencia.
+La diferencia se toma en el sentido de la corriente: la tensión del extremo por el que la corriente entra al resistor, $v_1$ en los tres casos, menos la del otro extremo.
+El extremo izquierdo del resistor de 2 Ω está en 5 V, la tensión de la fuente de la izquierda; el extremo inferior del de 8 Ω está en 0 V, la referencia.
 El extremo derecho del resistor de 4 Ω está en $-3\ \text{V}$, porque la fuente de 3 V tiene el $+$ en el nodo de referencia.
 La suma de las tres corrientes que salen del nodo es cero:
 
 $$
+\underbrace{\frac{v_1 - 5}{2}}_{i_1} + \underbrace{\frac{v_1 - 0}{8}}_{i_2} + \underbrace{\frac{v_1 - (-3)}{4}}_{i_3} = 0
+\quad\Longrightarrow\quad
 \frac{v_1 - 5}{2} + \frac{v_1}{8} + \frac{v_1 + 3}{4} = 0
 $$
 
@@ -824,7 +1366,32 @@ $$
 
 **Paso 5.**
 Las tres corrientes suman $-1.5 + 0.25 + 1.25 = 0$, como se impuso.
-El libro verifica además las tensiones de los dos lazos; aquí se verifica con un balance de potencia, con la convención pasiva:
+El libro verifica además las tensiones de los dos lazos de la figura 1.21, recorridos en sentido horario y contando como positivas las caídas.
+El resistor de 2 Ω tiene $3\ \text{V}$ con el $+$ a la izquierda, el de 8 Ω tiene $2\ \text{V}$ con el $+$ arriba y el de 4 Ω tiene $5\ \text{V}$ con el $+$ a la izquierda:
+
+$$
+\text{lazo 1:}\ -5 + 3 + 2 = 0, \qquad \text{lazo 2:}\ -2 + 5 - 3 = 0
+$$
+
+Aquí se agregan dos comprobaciones que el libro no hace.
+La primera resuelve el circuito de nuevo con el segundo método de la tabla, el análisis de lazo, con una corriente $i_A$ en el lazo izquierdo y otra $i_B$ en el derecho, ambas en sentido horario:
+
+$$
+\begin{aligned}
+-5 + 2\,i_A + 8\,(i_A - i_B) &= 0 \\
+8\,(i_B - i_A) + 4\,i_B - 3 &= 0
+\end{aligned}
+\quad\Longrightarrow\quad
+\begin{aligned}
+10\,i_A - 8\,i_B &= 5 \\
+-8\,i_A + 12\,i_B &= 3
+\end{aligned}
+$$
+
+El determinante es $10 \times 12 - 8 \times 8 = 56$, y resultan $i_A = (5 \times 12 + 8 \times 3)/56 = 1.5\ \text{A}$ e $i_B = (10 \times 3 + 8 \times 5)/56 = 1.25\ \text{A}$.
+Por el resistor de 8 Ω baja $i_A - i_B = 0.25\ \text{A}$, el mismo valor, y además $i_A = -i_1$ e $i_B = i_3$.
+
+La segunda es un balance de potencia, con la convención pasiva:
 
 | Elemento | Cálculo | Potencia absorbida |
 |---|---|---|
@@ -839,6 +1406,17 @@ Las fuentes entregan $7.5 + 3.75 = 11.25\ \text{W}$ y los resistores absorben $4
 **Paso 6.**
 Resultado: $i_{8\Omega} = i_2 = 0.25\ \text{A}$, en el sentido de la flecha dibujada, de arriba hacia abajo.
 El signo negativo de $i_1$ indica que, por el resistor de 2 Ω, la corriente real va de la fuente de 5 V hacia el nodo central, en sentido contrario al de la flecha dibujada.
+
+**Con la otra polaridad.**
+Si la fuente de 3 V tuviera el $+$ arriba, el extremo derecho del resistor de 4 Ω estaría en $+3\ \text{V}$ y la ecuación del nodo cambiaría en un solo signo:
+
+$$
+\frac{v_1 - 5}{2} + \frac{v_1}{8} + \frac{v_1 - 3}{4} = 0
+\quad\Longrightarrow\quad
+7v_1 = 26, \qquad v_1 = 3.714\ \text{V}, \qquad i_{8\Omega} = \frac{3.714}{8} = 0.464\ \text{A}
+$$
+
+La corriente pedida sería 1.86 veces mayor: la polaridad que el enunciado omite cambia el resultado, y por eso el paso 1 la resuelve antes de calcular.
 
 ??? example "Código del ejemplo 1.10"
 
@@ -874,6 +1452,8 @@ El signo negativo de $i_1$ indica que, por el resistor de 2 Ω, la corriente rea
 | Energía | $w = \int_{t_0}^{t} p\,dt$ (1.9) | J; 1 kWh = 3.6 MJ | lo que se factura |
 
 - Mayúsculas ($I$, $V$) para valores constantes; minúsculas ($i$, $v$, $p$) para valores que dependen del tiempo.
+- Con valores constantes, las integrales y las derivadas se reducen a productos y cocientes: $Q = I\,\Delta t$, $v = \Delta w/\Delta q$, $w = p\,\Delta t$; la potencia media de un intervalo es $P = w/\Delta t$.
+- Las integrales (1.2) y (1.9) dan la carga y la energía intercambiadas en el intervalo; para el valor acumulado hace falta el valor inicial.
 - Convención pasiva: si la corriente de referencia entra por el $+$, $p = vi$ es la potencia absorbida; si entra por el $-$, $p = -vi$.
 - Una fuente de tensión ideal fija la tensión y no la corriente; una fuente de corriente ideal fija la corriente y no la tensión. Ambas pueden entregar o absorber potencia.
 - Hay cuatro fuentes dependientes (FTCT, FTCC, FCCT, FCCC); el símbolo ($+/-$ o flecha) indica qué impone, no qué la controla.

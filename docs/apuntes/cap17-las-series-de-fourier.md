@@ -78,21 +78,56 @@ Son condiciones suficientes, no necesarias, y las cumple cualquier tensión o co
 
 ### Cómo se aísla cada coeficiente
 
-El fundamento son las integrales de la (17.4) del libro: en un período, el seno y el coseno de cualquier armónica promedian cero, y el producto de dos senoides de **distinto** orden también.
+El fundamento son las integrales de la (17.4) del libro, válidas para dos enteros positivos $m$ y $n$ cualesquiera: en un período, el seno y el coseno de cualquier armónica promedian cero, y el producto de dos senoides de **distinto** orden también.
 Sólo el cuadrado de una senoide tiene integral no nula: $\int_0^T \cos^2 n\omega_0t\,dt = \int_0^T \text{sen}^2\,n\omega_0t\,dt = T/2$.
 Se dice que las funciones $\cos n\omega_0t$ y $\text{sen}\,n\omega_0t$ son **ortogonales** en un período.
 
-Por eso, para obtener un coeficiente se multiplica (17.3) por la senoide que lo acompaña y se integra en un período: todos los demás términos se anulan.
+Las (17.4) se obtienen de las identidades que convierten un producto de senoides en una suma.
+Para dos cosenos,
 
 $$
+\cos n\omega_0t\,\cos m\omega_0t = \tfrac12\left[\cos(n - m)\omega_0t + \cos(n + m)\omega_0t\right]
+$$
+
+Si $m \ne n$, los dos términos de la derecha son cosenos de frecuencias $(n - m)\omega_0$ y $(n + m)\omega_0$, que completan un número entero de ciclos en $T$ y por eso integran cero: es la (17.4e).
+Si $m = n$, el primer término vale $\cos 0 = 1$ y su integral, con el factor $\tfrac12$, es $T/2$, mientras que el segundo sigue integrando cero: es la (17.4g).
+Con $\text{sen}\,\alpha\,\text{sen}\,\beta = \tfrac12[\cos(\alpha - \beta) - \cos(\alpha + \beta)]$ resultan del mismo modo la (17.4d) y la (17.4f).
+Con $\text{sen}\,\alpha\cos\beta = \tfrac12[\text{sen}(\alpha + \beta) + \text{sen}(\alpha - \beta)]$ resulta la (17.4c): aquí no queda ningún término constante, ni siquiera con $m = n$, porque $\text{sen}\,0 = 0$, y por eso un seno y un coseno son ortogonales siempre.
+
+Con estas integrales, cada coeficiente se obtiene en tres pasos: se multiplica (17.3) por la función que acompaña al coeficiente, se integra en un período y se descartan los términos que la ortogonalidad anula.
+
+*El coeficiente $a_0$.*
+Lo acompaña la constante 1, así que se integra (17.3) tal como está.
+Cada término de ca integra cero por (17.4a) y (17.4b), y sólo queda la constante:
+
+$$
+\int_0^T f(t)\,dt = a_0T
+\qquad\Longrightarrow\qquad
 a_0 = \frac{1}{T}\int_0^T f(t)\,dt
 \tag{17.6}
 $$
+
+*Los coeficientes $a_n$.*
+Se multiplica (17.3) por $\cos m\omega_0t$, con $m$ un entero fijo, y se integra (17.7):
+
+$$
+\begin{aligned}
+\int_0^T f(t)\cos m\omega_0t\,dt ={}& a_0\int_0^T\cos m\omega_0t\,dt + \sum_{n=1}^{\infty} a_n\int_0^T\cos n\omega_0t\,\cos m\omega_0t\,dt \\
+&+ \sum_{n=1}^{\infty} b_n\int_0^T\text{sen}\,n\omega_0t\,\cos m\omega_0t\,dt
+\end{aligned}
+$$
+
+La integral que multiplica a $a_0$ se anula por (17.4b), y todas las de la segunda suma, por (17.4c).
+De la primera suma queda un solo término, el de $n = m$, que vale $a_m\,T/2$ por (17.4g); los demás se anulan por (17.4e).
+Entonces $\int_0^T f(t)\cos m\omega_0t\,dt = a_m\,T/2$, y al llamar $n$ al entero $m$,
 
 $$
 a_n = \frac{2}{T}\int_0^T f(t)\cos n\omega_0t\,dt
 \tag{17.8}
 $$
+
+*Los coeficientes $b_n$.*
+El mismo procedimiento con $\text{sen}\,m\omega_0t$ anula el término de $a_0$ por (17.4a), toda la suma de los $a_n$ por (17.4c) y todos los $b_n$ menos el de $n = m$ por (17.4d); el que queda vale $b_m\,T/2$ por (17.4f):
 
 $$
 b_n = \frac{2}{T}\int_0^T f(t)\,\text{sen}\,n\omega_0t\,dt
@@ -101,9 +136,10 @@ $$
 
 El intervalo de integración puede ser cualquier período, de $t_0$ a $t_0 + T$; muchas veces conviene el simétrico, de $-T/2$ a $T/2$.
 El 2 de (17.8) y (17.9) compensa el $T/2$ de la integral del cuadrado; en (17.6) no hay cuadrado y el factor es $1/T$.
+La deducción intercambia la integral con la suma infinita, lo que es válido para las funciones que cumplen las condiciones de Dirichlet.
 
 Es la misma idea que la de medir la potencia promedio en el capítulo 11: multiplicar dos señales y promediar «filtra» la componente común a las dos.
-Un instrumento que mide armónicas hace exactamente esto, con muestras en lugar de integrales.
+Un instrumento que mide armónicas hace esto mismo, con muestras en lugar de integrales.
 
 ### Forma de amplitud y fase
 
@@ -114,7 +150,14 @@ f(t) = a_0 + \sum_{n=1}^{\infty} A_n\cos(n\omega_0t + \phi_n)
 \tag{17.10}
 $$
 
-con
+La relación entre las dos formas se obtiene al desarrollar el coseno de (17.10) con la identidad $\cos(\alpha + \beta) = \cos\alpha\cos\beta - \text{sen}\,\alpha\,\text{sen}\,\beta$ (17.11):
+
+$$
+A_n\cos(n\omega_0t + \phi_n) = (A_n\cos\phi_n)\cos n\omega_0t - (A_n\,\text{sen}\,\phi_n)\,\text{sen}\,n\omega_0t
+\tag{17.12}
+$$
+
+Al comparar con (17.3), el factor de $\cos n\omega_0t$ es $a_n$ y el de $\text{sen}\,n\omega_0t$ es $b_n$:
 
 $$
 a_n = A_n\cos\phi_n,
@@ -126,6 +169,9 @@ A_n = \sqrt{a_n^2 + b_n^2},
 \phi_n = -\tan^{-1}\frac{b_n}{a_n}
 \tag{17.13}
 $$
+
+La amplitud resulta de sumar los cuadrados de las dos primeras igualdades, y la fase, de dividirlas.
+El signo menos de $b_n$ tiene una lectura directa: un seno es un coseno atrasado 90°, $\text{sen}\,x = \cos(x - 90^\circ)$, de modo que un $b_n$ positivo corresponde a una fase negativa.
 
 La forma más segura de no equivocar el cuadrante es la compleja:
 
@@ -153,28 +199,52 @@ El libro reúne en (17.15) las primitivas de $\cos at$, $\text{sen}\,at$, $t\cos
 | $\cos(n\pi/2)$ | $(-1)^{n/2}$ si $n$ es par; 0 si es impar |
 | $\text{sen}(n\pi/2)$ | $(-1)^{(n-1)/2}$ si $n$ es impar; 0 si es par |
 
-### Ejemplo 17.1 del libro y el fenómeno de Gibbs
+### Ejemplo 17.1 del libro: la onda cuadrada y el fenómeno de Gibbs
 
-La onda cuadrada de la figura 17.1 vale 1 durante medio período y 0 durante el otro medio, con $T = 2$ s, así que $\omega_0 = \pi$ rad/s (pp. 760–762).
+La onda cuadrada de la figura 17.1 vale 1 durante medio período y 0 durante el otro medio, con $T = 2$ s; se piden su serie de Fourier y sus espectros de amplitud y de fase (pp. 760–762).
 
 ![Figura 17.1: onda cuadrada f(t) que vale 1 entre 0 y 1, 0 entre 1 y 2, y se repite con período 2; se muestran los pulsos entre −2 y 3 en el eje t.](img/cap17/fig-17-01.png)
 
-El promedio es $a_0 = 1/2$.
-Los cosenos dan $a_n = \tfrac{2}{2}\int_0^1\cos n\pi t\,dt = \text{sen}(n\pi)/(n\pi) = 0$, y los senos
+*Planteo.*
+En un período, $f(t) = 1$ para $0 < t < 1$ y $f(t) = 0$ para $1 < t < 2$, y la frecuencia fundamental es $\omega_0 = 2\pi/T = \pi$ rad/s.
+Las integrales (17.6), (17.8) y (17.9) se reducen al tramo de 0 a 1, porque en el otro la función es nula.
+La forma de onda permite anticipar el resultado: al restarle su promedio queda una onda de $\pm\tfrac12$ que es impar y tiene simetría de media onda (sección 17.3), de modo que, además de la cd, sólo puede haber senos de orden impar.
+
+*Ecuaciones.*
+El promedio es el área del pulso dividida por el período:
 
 $$
-b_n = \int_0^1 \text{sen}\,n\pi t\,dt = \frac{1 - \cos n\pi}{n\pi} =
+a_0 = \frac12\int_0^1 1\,dt = \frac12
+$$
+
+Para los cosenos y los senos, $2/T = 1$ y las primitivas son las (17.15a) y (17.15b):
+
+$$
+a_n = \int_0^1\cos n\pi t\,dt = \left.\frac{\text{sen}\,n\pi t}{n\pi}\right|_0^1 = \frac{\text{sen}\,n\pi}{n\pi} = 0
+$$
+
+$$
+b_n = \int_0^1 \text{sen}\,n\pi t\,dt = \left.-\frac{\cos n\pi t}{n\pi}\right|_0^1 = \frac{1 - \cos n\pi}{n\pi} =
 \begin{cases} 2/(n\pi), & n \text{ impar} \\ 0, & n \text{ par} \end{cases}
 $$
 
-de modo que
+porque $\cos n\pi = (-1)^n$ (tabla 17.1).
+
+*Solución.*
+Al reemplazar los coeficientes en (17.3),
 
 $$
 f(t) = \frac12 + \frac{2}{\pi}\left(\text{sen}\,\pi t + \frac13\,\text{sen}\,3\pi t + \frac15\,\text{sen}\,5\pi t + \cdots\right)
 $$
 
 Los fasores son $A_n\angle\phi_n = 0 - j\,2/(n\pi) = \tfrac{2}{n\pi}\angle{-90^\circ}$: el espectro de amplitud decae como $1/n$ (0.637, 0.212, 0.127, 0.091…) y la fase vale $-90^\circ$ en todas las armónicas impares.
+En las pares la amplitud es nula y la fase no está definida; la (17.1.9) del libro le asigna 0°.
+
+*Verificación.*
 El cálculo numérico de (17.6)–(17.9) con `scipy.integrate.quad` reproduce estos valores con error menor que $10^{-6}$.
+Otras dos comprobaciones no requieren integrar.
+En $t = 0.5$ s, el centro del pulso, los senos valen $+1$ y $-1$ en forma alternada, y la serie da $\tfrac12 + \tfrac2\pi\left(1 - \tfrac13 + \tfrac15 - \cdots\right) = \tfrac12 + \tfrac2\pi \cdot \tfrac\pi4 = 1$, el valor de la onda (la suma alternada es la serie de Leibniz de $\pi/4$).
+Con el teorema de Parseval de la sección 17.5, el valor cuadrático medio de la onda, $\tfrac12\int_0^1 1^2\,dt = 0.5$, tiene que ser igual a $a_0^2 + \tfrac12\sum A_n^2$: la cd aporta 0.25, la fundamental 0.20264, la tercera 0.02252 y la quinta 0.00811, que suman 0.4833, el 96.65 % del total; con las armónicas hasta la 99 la suma llega a 0.4990.
 
 *Sumas parciales.*
 En la práctica la serie se corta en algún orden $N$.
@@ -206,14 +276,68 @@ En esta onda el salto vale lo mismo que el pico, 1; en una onda de $\pm A$ el sa
     Un instrumento que reconstruye una forma de onda con un número finito de armónicas (o un filtro que las corta) muestra este sobrepaso aunque la señal real no lo tenga.
     A la inversa, una corriente con saltos bruscos, como la de un rectificador, tiene armónicas de orden muy alto, y truncar su espectro en la armónica 25 o 50 subestima levemente su THD (el ejemplo del rectificador, en la sección 17.5, lo cuantifica).
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 17.2 del libro: una rampa sin simetría
 
-- Problema de práctica 17.1: la onda cuadrada de $\pm1$ con $T = 2$ s es la del ejemplo 17.1 multiplicada por 2 y desplazada hacia abajo en 1: $f = 2f_{17.1} - 1 = \tfrac4\pi\sum_{n\ \text{impar}}\tfrac1n\,\text{sen}\,n\pi t$, sin cd.
-
-**Ejemplo 17.2 del libro (p. 763).**
-La rampa $f = t$ en $0 < t < 1$ y 0 en $1 < t < 2$ tiene $a_0 = 1/4$, $a_n = [(-1)^n - 1]/(n^2\pi^2)$ y $b_n = (-1)^{n+1}/(n\pi)$; para $n$ par el fasor es $j/(n\pi)$ (fase 90°), y para $n$ impar, $-2/(n^2\pi^2) - j/(n\pi)$, en el tercer cuadrante: $A_1 = 0.3773$, $\phi_1 = 180^\circ + \tan^{-1}(\pi/2) = 237.52^\circ$, $\phi_3 = 258.0^\circ$, $\phi_5 = 262.7^\circ$.
+La función de la figura 17.7 es una rampa, $f(t) = t$, durante el primer segundo de cada período de 2 s, y vale cero durante el segundo; se piden su serie y sus espectros (pp. 763–764).
 
 ![Figura 17.7: rampa f(t) que sube de 0 a 1 entre t = 0 y t = 1, vale 0 entre 1 y 2 y se repite con período 2; se muestran los dientes que empiezan en −2, 0 y 2.](img/cap17/fig-17-07.png)
+
+*Planteo.*
+Con $T = 2$ s, la frecuencia fundamental es $\omega_0 = \pi$ rad/s, como en el ejemplo 17.1.
+La onda no es par ni impar, ni tiene simetría de media onda, de modo que hay que calcular las tres familias de coeficientes.
+Las integrales se extienden sólo de 0 a 1, y como el integrando es $t$ por una senoide, se resuelven con las primitivas (17.15c) y (17.15d), que resultan de integrar por partes.
+
+*Ecuaciones.*
+El promedio es el área del triángulo, $\tfrac12$, dividida por el período:
+
+$$
+a_0 = \frac12\int_0^1 t\,dt = \frac12 \cdot \frac12 = \frac14
+$$
+
+Con $2/T = 1$,
+
+$$
+a_n = \int_0^1 t\cos n\pi t\,dt = \left[\frac{\cos n\pi t}{n^2\pi^2} + \frac{t\,\text{sen}\,n\pi t}{n\pi}\right]_0^1 = \frac{\cos n\pi - 1}{n^2\pi^2} = \frac{(-1)^n - 1}{n^2\pi^2}
+$$
+
+$$
+b_n = \int_0^1 t\,\text{sen}\,n\pi t\,dt = \left[\frac{\text{sen}\,n\pi t}{n^2\pi^2} - \frac{t\cos n\pi t}{n\pi}\right]_0^1 = -\frac{\cos n\pi}{n\pi} = \frac{(-1)^{n+1}}{n\pi}
+$$
+
+En $a_n$, el término con $\text{sen}\,n\pi t$ se anula en los dos límites; en $b_n$ se anula el primero, y el segundo sólo aporta en $t = 1$.
+
+*Solución.*
+Los $a_n$ se anulan para $n$ par y valen $-2/(n^2\pi^2)$ para $n$ impar; los $b_n$ alternan de signo:
+
+$$
+f(t) = \frac14 - \frac{2}{\pi^2}\left(\cos\pi t + \frac19\cos 3\pi t + \cdots\right) + \frac1\pi\left(\text{sen}\,\pi t - \frac12\,\text{sen}\,2\pi t + \frac13\,\text{sen}\,3\pi t - \cdots\right)
+$$
+
+Para los espectros se forma el fasor $a_n - jb_n$ de (17.14).
+Para $n$ par vale $0 + j/(n\pi)$: amplitud $1/(n\pi)$ y fase 90°.
+Para $n$ impar vale $-2/(n^2\pi^2) - j/(n\pi)$, con las dos partes negativas, en el tercer cuadrante:
+
+$$
+A_n = \frac{\sqrt{4 + n^2\pi^2}}{n^2\pi^2},
+\qquad
+\phi_n = 180^\circ + \tan^{-1}\frac{n\pi}{2},
+\qquad n \text{ impar}
+$$
+
+| $n$ | $a_n$ | $b_n$ | $A_n$ | $\phi_n$ |
+|:--|:--|:--|:--|:--|
+| 1 | $-0.2026$ | 0.3183 | 0.3773 | 237.52° |
+| 2 | 0 | $-0.1592$ | 0.1592 | 90° |
+| 3 | $-0.0225$ | 0.1061 | 0.1085 | 258.02° |
+| 4 | 0 | $-0.0796$ | 0.0796 | 90° |
+| 5 | $-0.0081$ | 0.0637 | 0.0642 | 262.74° |
+
+La fundamental muestra por qué conviene la forma compleja: $-\tan^{-1}(b_1/a_1) = -\tan^{-1}(-1.5708) = 57.52^\circ$ es el ángulo del fasor opuesto, y el correcto es $57.52^\circ + 180^\circ = 237.52^\circ$.
+
+*Verificación.*
+La integración numérica con `quad` da los mismos coeficientes.
+En $t = 1$ s la onda salta de 1 a 0, y en un salto la serie converge al punto medio, 0.5: allí todos los senos se anulan y $\cos n\pi = (-1)^n$, de modo que $f(1) = \tfrac14 + \sum_{n\ \text{impar}}\tfrac{2}{n^2\pi^2} = \tfrac14 + \tfrac{2}{\pi^2} \cdot \tfrac{\pi^2}{8} = \tfrac12$ (la suma de los inversos de los cuadrados impares es $\pi^2/8$).
+Con el teorema de Parseval (sección 17.5), el valor cuadrático medio, $\tfrac12\int_0^1 t^2\,dt = 1/6 = 0.1667$, tiene que ser $a_0^2 + \tfrac12\sum A_n^2$: con las cinco armónicas de la tabla, $0.0625 + \tfrac12(0.3773^2 + 0.1592^2 + 0.1085^2 + 0.0796^2 + 0.0642^2) = 0.1575$, el 94.5 %, y con cien armónicas, 0.1662.
 
 ??? example "Código del ejemplo 17.2"
 
@@ -229,13 +353,18 @@ La rampa $f = t$ en $0 < t < 1$ y 0 en $1 < t < 2$ tiene $a_0 = 1/4$, $a_n = [(-
         --8<-- "docs/apuntes/src/cap17/ejemplo_17_2.m"
         ```
 
+!!! warning "Errata del libro"
+    Figura 17.8b), p. 764, rotula 237.8° la fase de la fundamental; debe decir **237.5°**, porque $\phi_1 = 180^\circ + \tan^{-1}(\pi/2) = 180^\circ + 57.52^\circ$ según la (17.2.8) del propio ejemplo; las otras dos (258° y 262.7°) sí coinciden con esa fórmula.
+
+### Problemas de práctica 17.1 y 17.2
+
+Los dos problemas de práctica de la sección se resuelven con los resultados anteriores y conviene hacerlos, porque sus ondas vuelven más adelante.
+
+- Problema de práctica 17.1: la onda cuadrada de $\pm1$ con $T = 2$ s es la del ejemplo 17.1 multiplicada por 2 y desplazada hacia abajo en 1: $f = 2f_{17.1} - 1 = \tfrac4\pi\sum_{n\ \text{impar}}\tfrac1n\,\text{sen}\,n\pi t$, sin cd.
 - Problema de práctica 17.2: el diente de sierra $f = t$ en $0 < t < 1$, con $T = 1$, tiene $a_0 = 1/2$, $a_n = 0$ y $b_n = -1/(n\pi)$: $f = \tfrac12 - \tfrac1\pi\sum \tfrac1n\,\text{sen}\,2\pi nt$.
   Es la onda de la figura 17.9, que vuelve en los ejemplos 17.11 y 17.14.
 
 ![Figura 17.9: diente de sierra f(t) que sube de 0 a 1 en cada intervalo de un segundo y cae a 0 en cada entero; se muestran los dientes entre t = −2 y t = 3.](img/cap17/fig-17-09.png)
-
-!!! warning "Errata del libro"
-    Figura 17.8b), p. 764, rotula 237.8° la fase de la fundamental; debe decir **237.5°**, porque $\phi_1 = 180^\circ + \tan^{-1}(\pi/2) = 180^\circ + 57.52^\circ$ según la (17.2.8) del propio ejemplo; las otras dos (258° y 262.7°) sí coinciden con esa fórmula.
 
 *Libro: sección 17.2, ecuaciones (17.1)–(17.15), tabla 17.1, figuras 17.1–17.9, ejemplos 17.1 y 17.2, pp. 756–764.*
 
@@ -267,7 +396,22 @@ b_n = 0
 $$
 
 La serie es una **serie de cosenos de Fourier**.
-El libro lo demuestra con el cambio de variable $t = -x$ en la mitad negativa del intervalo (17.19)–(17.25): en $a_0$ y $a_n$ las dos mitades se suman, y en $b_n$ se cancelan porque $\text{sen}(-x) = -\text{sen}\,x$.
+
+La (17.18) se demuestra partiendo la integral de $-T/2$ a $T/2$ en sus dos mitades y cambiando la variable $t = -x$ en la mitad negativa, con $dt = -dx$ y los límites $T/2$ y 0 (17.19)–(17.25).
+Para $a_n$, como $f(-x) = f(x)$ y $\cos(-n\omega_0x) = \cos n\omega_0x$,
+
+$$
+\int_{-T/2}^{0} f(t)\cos n\omega_0t\,dt = \int_{T/2}^{0} f(-x)\cos(-n\omega_0x)\,(-dx) = \int_0^{T/2} f(x)\cos n\omega_0x\,dx
+$$
+
+La mitad negativa aporta lo mismo que la positiva, y el $2/T$ de (17.8) pasa a ser $4/T$ sobre medio período; sin el coseno, el mismo cambio da el $a_0$ de (17.18).
+Para $b_n$ el seno cambia de signo, $\text{sen}(-n\omega_0x) = -\text{sen}\,n\omega_0x$, y la mitad negativa aporta lo opuesto de la positiva:
+
+$$
+\int_{-T/2}^{0} f(t)\,\text{sen}\,n\omega_0t\,dt = -\int_0^{T/2} f(x)\,\text{sen}\,n\omega_0x\,dx
+\qquad\Longrightarrow\qquad
+b_n = 0
+$$
 
 ### Simetría impar
 
@@ -291,6 +435,9 @@ b_n = \frac{4}{T}\int_0^{T/2} f(t)\,\text{sen}\,n\omega_0t\,dt
 $$
 
 Es una **serie de senos de Fourier**, sin cd.
+La demostración repite el cambio $t = -x$, ahora con $f(-x) = -f(x)$.
+En $a_0$ y en $a_n$ la mitad negativa cambia de signo y cancela a la positiva.
+En $b_n$ cambian de signo la función y el seno, su producto no cambia, y las dos mitades se suman: de ahí el $4/T$ sobre medio período (17.29).
 
 !!! warning "Errata del libro"
     P. 767, dice que en la demostración de (17.28) la función es impar, «por lo que $f(t) = -f(t)$»; debe decir $f(-t) = -f(t)$, porque esa es la definición (17.26), y la igualdad impresa sólo la cumple la función nula.
@@ -332,7 +479,27 @@ a_n, b_n = \begin{cases}
 \tag{17.33}
 $$
 
-La demostración (17.34)–(17.39) usa el cambio $x = t + T/2$ y la identidad $\cos n\omega_0(x - T/2) = (-1)^n\cos n\omega_0x$: el factor $1 - (-1)^n$ vale 2 para $n$ impar y 0 para $n$ par.
+La demostración (17.34)–(17.39) parte otra vez la integral en dos mitades, pero ahora desplaza la mitad negativa medio período en lugar de reflejarla: con $x = t + T/2$, $dx = dt$ y los límites pasan a ser 0 y $T/2$.
+Por (17.32), $f(x - T/2) = -f(x)$, y como $\omega_0T/2 = \pi$,
+
+$$
+\cos n\omega_0\!\left(x - \frac{T}{2}\right) = \cos(n\omega_0x - n\pi) = \cos n\omega_0x\cos n\pi + \text{sen}\,n\omega_0x\,\text{sen}\,n\pi = (-1)^n\cos n\omega_0x
+\tag{17.38}
+$$
+
+Entonces la mitad negativa vale $-(-1)^n$ veces la positiva, y
+
+$$
+a_n = \frac{2}{T}\left[1 - (-1)^n\right]\int_0^{T/2} f(t)\cos n\omega_0t\,dt
+\tag{17.39}
+$$
+
+El factor $1 - (-1)^n$ vale 2 para $n$ impar y 0 para $n$ par.
+El libro no desarrolla la deducción de $b_n$; es la misma, porque $\text{sen}\,n\omega_0(x - T/2) = \text{sen}\,n\omega_0x\cos n\pi - \cos n\omega_0x\,\text{sen}\,n\pi = (-1)^n\,\text{sen}\,n\omega_0x$.
+En $a_0$ no hay senoide: la mitad negativa vale menos la positiva y el promedio es cero (17.35).
+
+!!! warning "Errata del libro"
+    Ecuación (17.38), p. 769, dice $\cos n\omega_0(x - T/2) = \cos(n\omega_0t - n\pi)$ y sigue con $t$ en los dos renglones siguientes; debe decir $\cos(n\omega_0x - n\pi)$, con $x$ en los tres renglones, porque la variable de la integral (17.37) en la que se sustituye es $x$.
 
 Esta simetría es la más importante en las redes de potencia.
 Un equipo que trata igual los dos semiciclos de la tensión (un puente rectificador trifásico, un transformador en régimen, una lámpara de descarga) toma una corriente con simetría de media onda, y por eso las armónicas de una red en estado normal son casi todas **impares**.
@@ -350,7 +517,10 @@ La tabla 17.2 del libro lo resume así:
 
 Las simetrías se combinan.
 Una función par **y** de media onda (o impar y de media onda) tiene simetría de **cuarto de onda**, y entonces basta integrar un cuarto de período: para la par, $a_n = \tfrac8T\int_0^{T/4}f(t)\cos n\omega_0t\,dt$ con $n$ impar.
-El libro no la nombra, pero es la que se usa en el ejemplo del rectificador.
+La razón es que el integrando se repite a uno y otro lado de $t = T/4$.
+Una función par y de media onda cumple $f(T/2 - t) = f(t - T/2) = -f(t)$, y para $n$ impar $\cos n\omega_0(T/2 - t) = \cos(n\pi - n\omega_0t) = -\cos n\omega_0t$: el producto $f(t)\cos n\omega_0t$ vale lo mismo en $t$ y en $T/2 - t$, y la integral de 0 a $T/2$ es el doble de la de 0 a $T/4$.
+Para una función impar y de media onda, $f(T/2 - t) = -f(t - T/2) = f(t)$ y $\text{sen}\,n\omega_0(T/2 - t) = \text{sen}\,n\omega_0t$ con $n$ impar, de modo que $b_n = \tfrac8T\int_0^{T/4}f(t)\,\text{sen}\,n\omega_0t\,dt$.
+El libro no la nombra, pero es la que se usa en el ejemplo 17.5 y en el ejemplo del rectificador.
 
 ### Las series de las formas de onda más comunes
 
@@ -373,12 +543,44 @@ La velocidad con que decaen los coeficientes dice cuán «suave» es la onda: co
 
 Con $A = 1$, $T = 1$ y $\tau = 0.3$, la integral numérica da $a_1 = 0.515$, lo mismo que $2A/\pi$, mientras que $2A/T$ daría 1.618; además, $A/T$ tiene unidades de amplitud por segundo, no de amplitud.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 17.3 del libro: una onda impar sin simetría de media onda
 
-**Ejemplo 17.3 del libro (p. 771).**
-La onda de la figura 17.13 ($T = 4$, vale 1 en $0 < t < 1$, 0 en $1 < t < 2$ y es impar) tiene sólo senos, $b_n = \tfrac{2}{n\pi}\left(1 - \cos\tfrac{n\pi}{2}\right)$: $b_1 = b_2 = 2/\pi$, $b_3 = 2/(3\pi)$, $b_4 = 0$; tiene armónicas pares porque no tiene simetría de media onda.
+La onda de la figura 17.13 tiene un período de 4 s: vale 1 durante el primer segundo, $-1$ durante el segundo anterior al origen y 0 el resto del período; se pide su serie (p. 771).
 
 ![Figura 17.13: onda f(t) de período 4 que vale 1 entre 0 y 1, −1 entre −1 y 0, y 0 en el resto del período; se muestran los pulsos entre t = −5 y t = 5.](img/cap17/fig-17-13.png)
+
+*Planteo.*
+Con $T = 4$ s, $\omega_0 = 2\pi/T = \pi/2$ rad/s.
+La onda es impar, $f(-t) = -f(t)$, así que $a_0 = 0$ y $a_n = 0$, y sólo hay que calcular $b_n$ con (17.28), integrando medio período, de 0 a 2 s, donde $f = 1$ hasta $t = 1$ s y $f = 0$ después.
+No tiene simetría de media onda: medio período después del pulso positivo ($0 < t < 1$) la onda vale 0 ($2 < t < 3$) y no $-1$, de modo que nada anula las armónicas pares.
+
+*Ecuaciones.*
+Con $4/T = 1$ y la primitiva (17.15b),
+
+$$
+b_n = \int_0^1 \text{sen}\frac{n\pi t}{2}\,dt = \left.-\frac{2}{n\pi}\cos\frac{n\pi t}{2}\right|_0^1 = \frac{2}{n\pi}\left(1 - \cos\frac{n\pi}{2}\right)
+$$
+
+*Solución.*
+Según la tabla 17.1, $\cos(n\pi/2)$ recorre los valores 0, $-1$, 0 y 1 cuando $n$ vale 1, 2, 3 y 4, y después se repite; el paréntesis vale entonces 1, 2, 1 y 0:
+
+| $n$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+| $1 - \cos(n\pi/2)$ | 1 | 2 | 1 | 0 | 1 | 2 | 1 | 0 |
+| $b_n$ | 0.6366 | 0.6366 | 0.2122 | 0 | 0.1273 | 0.2122 | 0.0909 | 0 |
+
+$$
+f(t) = \frac2\pi\sum_{n=1}^{\infty}\frac1n\left(1 - \cos\frac{n\pi}{2}\right)\text{sen}\frac{n\pi t}{2}
+= \frac2\pi\left(\text{sen}\frac{\pi t}{2} + \text{sen}\,\pi t + \frac13\,\text{sen}\frac{3\pi t}{2} + \frac15\,\text{sen}\frac{5\pi t}{2} + \cdots\right)
+$$
+
+La segunda armónica tiene la misma amplitud que la fundamental ($b_1 = b_2 = 2/\pi$), y sólo faltan las armónicas de orden múltiplo de 4.
+
+*Verificación.*
+La integración numérica de (17.8) y (17.9) sobre el período completo, con `quad`, da los mismos $b_n$ y coeficientes $a_n$ nulos.
+Por otro camino: la onda es la diferencia de dos trenes de pulsos de altura 1 y ancho $\tau = 1$ s, uno centrado en $t = 0.5$ s y otro en $t = -0.5$ s.
+Según la fila 2 de la tabla anterior, un tren centrado en el origen tiene $a_n = \tfrac{2}{n\pi}\,\text{sen}\tfrac{n\pi}{4}$; al desplazarlo y restar, las cd se cancelan y $\cos n\omega_0(t - 0.5) - \cos n\omega_0(t + 0.5) = 2\,\text{sen}\tfrac{n\pi}{4}\,\text{sen}\,n\omega_0t$, de modo que $b_n = \tfrac{4}{n\pi}\,\text{sen}^2\tfrac{n\pi}{4}$, que es la misma expresión porque $2\,\text{sen}^2x = 1 - \cos 2x$.
+Con el teorema de Parseval (sección 17.5), el valor cuadrático medio es $\tfrac14(1 + 1) = 0.5$, y $\tfrac12\sum b_n^2$ da 0.463 con las ocho armónicas de la tabla (el 92.5 %) y 0.497 con cien.
 
 ??? example "Código del ejemplo 17.3"
 
@@ -394,13 +596,67 @@ La onda de la figura 17.13 ($T = 4$, vale 1 en $0 < t < 1$, 0 en $1 < t < 2$ y e
         --8<-- "docs/apuntes/src/cap17/ejemplo_17_3.m"
         ```
 
-- Problema de práctica 17.3: la cuadrada de la figura 17.14 es impar y de media onda, y vale $-1$ en el primer semiperíodo: $f = -\tfrac4\pi\sum_{n\ \text{impar}}\tfrac1n\,\text{sen}\,nt$.
+### Ejemplo 17.4 del libro: el coseno rectificado de media onda
 
-**Ejemplo 17.4 del libro (p. 772).**
-El coseno rectificado de media onda de la figura 17.15 ($T = 4$) es par: $a_0 = 1/\pi$, $a_1 = 1/2$ y, para $n$ par, $a_n = -2(-1)^{n/2}/[\pi(n^2 - 1)]$, es decir $a_2 = 2/(3\pi) = 0.2122$ y $a_4 = -0.0424$; las armónicas impares mayores que 1 se anulan.
-Es la fila 5 de la tabla con el origen corrido un cuarto de período, y vuelve en el ejemplo de la corriente de conexión.
+La onda de la figura 17.15 conserva los semiciclos positivos de un coseno de amplitud 1 y período 4 s, y vale cero durante los negativos; se pide su serie (pp. 772–773).
 
 ![Figura 17.15: coseno rectificado de media onda f(t) de período 4: un arco de coseno de altura 1 entre t = −1 y t = 1, centrado en 0, y 0 entre 1 y 3; se muestran los arcos centrados en −4, 0 y 4.](img/cap17/fig-17-15.png)
+
+*Planteo.*
+Con $T = 4$ s, $\omega_0 = \pi/2$ rad/s; en un período, $f(t) = \cos(\pi t/2)$ para $-1 < t < 1$ y $f(t) = 0$ para $1 < |t| < 2$.
+La onda es par, así que $b_n = 0$, y $a_0$ y $a_n$ se calculan con (17.18), integrando de 0 a 2 s; el integrando sólo es distinto de cero hasta $t = 1$ s.
+No tiene simetría de media onda (a un arco le sigue un tramo nulo, no un arco invertido), de modo que puede tener cd y armónicas pares.
+
+*Ecuaciones.*
+El promedio es
+
+$$
+a_0 = \frac24\int_0^1\cos\frac{\pi t}{2}\,dt = \frac12 \cdot \left.\frac2\pi\,\text{sen}\frac{\pi t}{2}\right|_0^1 = \frac1\pi
+$$
+
+Para $a_n$, con $4/T = 1$, el producto de cosenos se convierte en una suma con $\cos A\cos B = \tfrac12[\cos(A + B) + \cos(A - B)]$:
+
+$$
+a_n = \int_0^1\cos\frac{\pi t}{2}\cos\frac{n\pi t}{2}\,dt = \frac12\int_0^1\left[\cos\frac{(n + 1)\pi t}{2} + \cos\frac{(n - 1)\pi t}{2}\right]dt
+$$
+
+El caso $n = 1$ se trata aparte, porque el segundo coseno es la constante 1:
+
+$$
+a_1 = \frac12\left[\frac{\text{sen}\,\pi t}{\pi} + t\right]_0^1 = \frac12
+$$
+
+Para $n > 1$,
+
+$$
+a_n = \frac{1}{\pi(n + 1)}\,\text{sen}\frac{(n + 1)\pi}{2} + \frac{1}{\pi(n - 1)}\,\text{sen}\frac{(n - 1)\pi}{2}
+$$
+
+*Solución.*
+Si $n$ es impar (3, 5, …), $n + 1$ y $n - 1$ son pares y los dos senos se anulan: $a_n = 0$.
+Si $n$ es par, $\text{sen}\tfrac{(n + 1)\pi}{2} = \cos\tfrac{n\pi}{2} = (-1)^{n/2}$ y $\text{sen}\tfrac{(n - 1)\pi}{2} = -(-1)^{n/2}$, de modo que
+
+$$
+a_n = \frac{(-1)^{n/2}}{\pi}\left[\frac{1}{n + 1} - \frac{1}{n - 1}\right] = \frac{-2(-1)^{n/2}}{\pi(n^2 - 1)},
+\qquad n \text{ par}
+$$
+
+| $n$ | 0 | 1 | 2 | 4 | 6 | 8 |
+|:--|:--|:--|:--|:--|:--|:--|
+| $a_n$ | 0.3183 | 0.5 | 0.2122 | $-0.0424$ | 0.0182 | $-0.0101$ |
+
+$$
+f(t) = \frac1\pi + \frac12\cos\frac{\pi t}{2} + \frac{2}{3\pi}\cos\pi t - \frac{2}{15\pi}\cos 2\pi t + \cdots
+$$
+
+La fundamental es la mitad del coseno original, y además aparecen una cd y armónicas pares, con $a_2 = 2/(3\pi) = 0.2122$ y $a_4 = -0.0424$.
+Es la fila 5 de la tabla con el origen corrido un cuarto de período, y vuelve en el ejemplo de la corriente de conexión.
+
+*Verificación.*
+`quad` da los mismos coeficientes, y $b_n = 0$.
+La fila 5 de la tabla, con $A = 1$ y $t + 1$ en lugar de $t$, da $\text{sen}\,\omega_0(t + 1) = \cos\omega_0t$ y $\cos 2k\omega_0(t + 1) = (-1)^k\cos 2k\omega_0t$, y su coeficiente $-\tfrac2\pi\tfrac{(-1)^k}{4k^2 - 1}$ es el $a_n$ de arriba con $n = 2k$.
+En $t = 0$ todos los cosenos valen 1 y la suma de los coeficientes tiene que dar el pico de la onda: $0.3183 + 0.5 + 0.2122 - 0.0424 + 0.0182 - 0.0101 = 0.9962$, y la suma completa vale 1, porque $\sum_{k \ge 1}(-1)^{k+1}/(4k^2 - 1) = (\pi - 2)/4$.
+Con el teorema de Parseval, el valor cuadrático medio es $\tfrac14\int_{-1}^{1}\cos^2(\pi t/2)\,dt = 0.25$, y $a_0^2 + \tfrac12(a_1^2 + a_2^2 + a_4^2) = 0.10132 + 0.125 + 0.02252 + 0.00090 = 0.2497$, el 99.9 %.
 
 ??? example "Código del ejemplo 17.4"
 
@@ -416,12 +672,51 @@ Es la fila 5 de la tabla con el origen corrido un cuarto de período, y vuelve e
         --8<-- "docs/apuntes/src/cap17/ejemplo_17_4.m"
         ```
 
-- Problema de práctica 17.4: la triangular de la figura 17.16 ($T = 2\pi$, de 0 a 1) es la fila 4 de la tabla: $\tfrac12 - \tfrac{4}{\pi^2}\sum_{n\ \text{impar}}\tfrac{\cos nt}{n^2}$.
+### Ejemplo 17.5 del libro: una triangular impar y de media onda
 
-**Ejemplo 17.5 del libro (p. 773).**
-La triangular de la figura 17.17 ($T = 4$, $f = t$ en $-1 < t < 1$) es impar y de media onda: $b_n = \tfrac{8}{n^2\pi^2}(-1)^{(n-1)/2}$ para $n$ impar ($b_1 = 0.8106$, $b_3 = -0.0901$, $b_5 = 0.0324$).
+La onda triangular de la figura 17.17, de período 4 s, vale $t$ entre $-1$ y 1 s y baja con la misma pendiente, de 1 a $-1$, entre 1 y 3 s; se pide su serie (pp. 773–774).
 
 ![Figura 17.17: onda triangular f(t) de período 4 que vale t entre −1 y 1 y baja de 1 a −1 entre t = 1 y t = 3; picos de 1 en t = 1 y de −1 en t = −1 y t = 3.](img/cap17/fig-17-17.png)
+
+*Planteo.*
+Con $T = 4$ s, $\omega_0 = \pi/2$ rad/s.
+La onda es impar, así que sólo tiene senos, y tiene simetría de media onda, $f(t - 2) = -f(t)$ (por ejemplo, $f(1) = 1$ y $f(-1) = -1$), así que sólo tiene armónicas impares.
+Con las dos simetrías basta integrar un cuarto de período, de 0 a 1 s, donde $f = t$: $b_n = \tfrac8T\int_0^{T/4}f(t)\,\text{sen}\,n\omega_0t\,dt$ para $n$ impar.
+El libro integra de $-1$ a 1 s, medio período centrado en el origen, y llega al mismo resultado.
+
+*Ecuaciones.*
+Con la primitiva (17.15d) y $a = n\pi/2$,
+
+$$
+b_n = \frac84\int_0^1 t\,\text{sen}\frac{n\pi t}{2}\,dt
+= 2\left[\frac{4}{n^2\pi^2}\,\text{sen}\frac{n\pi t}{2} - \frac{2t}{n\pi}\cos\frac{n\pi t}{2}\right]_0^1
+= \frac{8}{n^2\pi^2}\,\text{sen}\frac{n\pi}{2} - \frac{4}{n\pi}\cos\frac{n\pi}{2}
+$$
+
+*Solución.*
+Para $n$ impar, $\cos(n\pi/2) = 0$ y $\text{sen}(n\pi/2) = (-1)^{(n-1)/2}$ (tabla 17.1):
+
+$$
+b_n = \frac{8}{n^2\pi^2}(-1)^{(n-1)/2},
+\qquad n \text{ impar}
+$$
+
+Para $n$ par la fórmula del cuarto de período no se aplica, y $b_n = 0$ por la simetría de media onda.
+
+| $n$ | 1 | 3 | 5 | 7 |
+|:--|:--|:--|:--|:--|
+| $b_n$ | 0.8106 | $-0.0901$ | 0.0324 | $-0.0165$ |
+
+$$
+f(t) = \frac{8}{\pi^2}\left(\text{sen}\frac{\pi t}{2} - \frac19\,\text{sen}\frac{3\pi t}{2} + \frac1{25}\,\text{sen}\frac{5\pi t}{2} - \cdots\right)
+$$
+
+Los coeficientes decaen como $1/n^2$ porque la onda no tiene saltos, sólo quiebres, y la fundamental sola ya se aproxima a la onda.
+
+*Verificación.*
+`quad`, sobre el período completo, da los mismos $b_n$ impares y coeficientes nulos para los $b_n$ pares y para todos los $a_n$.
+En el pico, $t = 1$ s, cada seno vale $(-1)^{(n-1)/2}$, los signos se compensan y $f(1) = \tfrac{8}{\pi^2}\sum_{n\ \text{impar}}\tfrac{1}{n^2} = \tfrac{8}{\pi^2} \cdot \tfrac{\pi^2}{8} = 1$.
+Con el teorema de Parseval, el valor cuadrático medio de una triangular de pico 1 es $1/3$; la fundamental aporta $\tfrac12 \cdot 0.8106^2 = 0.3285$, el 98.55 %, y con la tercera y la quinta la suma llega a 0.3331.
 
 ??? example "Código del ejemplo 17.5"
 
@@ -436,6 +731,13 @@ La triangular de la figura 17.17 ($T = 4$, $f = t$ en $-1 < t < 1$) es impar y d
         ```matlab title="ejemplo_17_5.m"
         --8<-- "docs/apuntes/src/cap17/ejemplo_17_5.m"
         ```
+
+### Problemas de práctica 17.3 y 17.4
+
+Los dos se resuelven con las simetrías y la tabla de series, sin integrar.
+
+- Problema de práctica 17.3: la cuadrada de la figura 17.14 es impar y de media onda, y vale $-1$ en el primer semiperíodo: $f = -\tfrac4\pi\sum_{n\ \text{impar}}\tfrac1n\,\text{sen}\,nt$.
+- Problema de práctica 17.4: la triangular de la figura 17.16 ($T = 2\pi$, de 0 a 1) es la fila 4 de la tabla: $\tfrac12 - \tfrac{4}{\pi^2}\sum_{n\ \text{impar}}\tfrac{\cos nt}{n^2}$.
 
 ### Ejemplo: la corriente de línea de un rectificador de seis pulsos
 
@@ -527,6 +829,12 @@ $$
 
 donde $\psi_n$ es el ángulo del fasor $\mathbf{I}_n = \mathbf{V}_n/\mathbf{Z}(n\omega_0)$.
 
+Para el paso 3 hace falta el fasor de cada término de la serie, con el coseno como referencia.
+Si la excitación está en la forma de amplitud y fase, el fasor es $V_n\angle\theta_n$; si está en senos y cosenos, es $a_n - jb_n$ por (17.14), y un seno solo, de amplitud $b_n$, es $b_n\angle{-90^\circ}$.
+La componente de cd no es un fasor: es el caso $\omega = 0$, en el que una impedancia $j\omega L$ vale cero y una $1/(j\omega C)$ es infinita (figura 17.19 del libro).
+Cuando interesa una sola respuesta, conviene calcular una vez la función de transferencia $\mathbf{H}(\omega)$ del capítulo 14 entre la excitación y esa respuesta, y evaluarla en cada armónica: la respuesta a la armónica $n$ es $\mathbf{H}(n\omega_0)\mathbf{V}_n$, y la de cd, $\mathbf{H}(0)V_0$.
+Así se resuelven los ejemplos 17.6 y 17.7.
+
 !!! warning "Errata del libro"
     P. 774, dice que el procedimiento «suele implicar tres pasos»; debe decir **cuatro**, porque el recuadro que sigue enumera cuatro pasos (expresar la excitación como serie, transformar el circuito, resolver cada componente y sumar).
 
@@ -554,7 +862,8 @@ Es un pasaaltas con frecuencia de corte $\omega_c = R/L = 2.5$ rad/s, por debajo
 Con $\omega = 0$ el inductor es un cortocircuito y $V_o = 0$: la cd de 0.5 V de la entrada no pasa.
 
 *Armónicas.*
-Con $\mathbf{V}_s = \tfrac{2}{n\pi}\angle{-90^\circ}$ para $n$ impar,
+Cada término de la fuente es un seno de amplitud $2/(n\pi)$, es decir un coseno atrasado 90°: $\mathbf{V}_s = \tfrac{2}{n\pi}\angle{-90^\circ}$ para $n$ impar.
+El numerador del divisor, $j2n\pi$, tiene ángulo de $+90^\circ$, que se cancela con el de la fuente:
 
 $$
 \mathbf{V}_o = \frac{2n\pi\angle 90^\circ}{\sqrt{25 + 4n^2\pi^2}\,\angle\tan^{-1}(2n\pi/5)}\cdot\frac{2}{n\pi}\angle{-90^\circ} = \frac{4}{\sqrt{25 + 4n^2\pi^2}}\angle{-\tan^{-1}\frac{2n\pi}{5}}
@@ -568,11 +877,31 @@ $$
 = 0.4981\cos(\pi t - 51.49^\circ) + 0.2051\cos(3\pi t - 75.14^\circ) + 0.1257\cos(5\pi t - 80.96^\circ) + 0.0904\cos(7\pi t - 83.51^\circ) + \cdots\ \text{V}
 $$
 
+Los valores de cada armónica, con $\mathbf{H} = \mathbf{V}_o/\mathbf{V}_s$:
+
+| $n$ | $\omega_nL$ (Ω) | $\lvert\mathbf{H}\rvert$ | $\angle\mathbf{H}$ | $\lvert\mathbf{V}_s\rvert$ (V) | $\lvert\mathbf{V}_o\rvert$ (V) | $\angle\mathbf{V}_o$ |
+|:--|:--|:--|:--|:--|:--|:--|
+| 1 | 6.283 | 0.7825 | 38.51° | 0.63662 | 0.4981 | $-51.49^\circ$ |
+| 3 | 18.850 | 0.9666 | 14.86° | 0.21221 | 0.2051 | $-75.14^\circ$ |
+| 5 | 31.416 | 0.9876 | 9.04° | 0.12732 | 0.1257 | $-80.96^\circ$ |
+| 7 | 43.982 | 0.9936 | 6.49° | 0.09095 | 0.0904 | $-83.51^\circ$ |
+
 El filtro deja la fundamental en el 78.2 % de su valor de entrada y la tercera en el 96.7 %: por eso los espectros de entrada y salida (figuras 17.4a y 17.21 del libro) se parecen tanto, salvo la cd, que desaparece.
+Para $n$ grande, $\mathbf{H}$ tiende a 1 y la salida reproduce a la entrada, que es el comportamiento de un pasaaltas.
 
 *Verificación en el tiempo.*
 La serie se puede verificar sin Fourier.
-En estado estable, la tensión del inductor salta lo mismo que la fuente en cada flanco (la corriente del inductor no salta) y decae con $\tau = L/R = 0.4$ s entre flancos; la condición de periodicidad da un salto de $+A$ a $-A$ con $A = 1/(1 + e^{-2.5}) = 0.9241$ V, y $v_o = 0.9241\,e^{-2.5t}$ en $0 < t < 1$ s.
+En estado estable, la tensión del inductor salta lo mismo que la fuente en cada flanco (la corriente del inductor no salta, y por lo tanto tampoco la tensión del resistor) y decae con $\tau = L/R = 0.4$ s entre flancos.
+Si $A$ es su valor después del flanco de subida, al final del semiperíodo vale $Ae^{-1/0.4} = Ae^{-2.5}$, y el flanco de bajada le resta 1 V.
+La salida no tiene cd y la entrada, sin su cd, tiene simetría de media onda, de modo que la salida también la tiene y su valor después del flanco de bajada es $-A$:
+
+$$
+Ae^{-2.5} - 1 = -A
+\qquad\Longrightarrow\qquad
+A = \frac{1}{1 + e^{-2.5}} = \frac{1}{1.08208} = 0.9241\ \text{V}
+$$
+
+Entonces $v_o = 0.9241\,e^{-2.5t}$ V en $0 < t < 1$ s, y lo mismo con el signo cambiado en el semiperíodo siguiente.
 En $t = 0.5$ s esa expresión vale 0.26477 V, y la serie sumada con sus primeros 100 000 términos (hasta la armónica 199 999), también 0.26477 V.
 
 *Verificación con ngspice.*
@@ -601,15 +930,80 @@ Las fases resultan referidas al seno (sección 17.7): 38.50°, 14.83°, 9.00° y
 
 *Libro: ejemplo 17.6, figuras 17.20 y 17.21, pp. 775–776.*
 
-### Ejemplos del libro, resueltos en una línea
+### Problema de práctica 17.6
+
+El problema de práctica 17.6 repite el procedimiento del ejemplo 17.6 con un pasabajas, y conviene resolverlo para comparar los dos filtros.
 
 - Problema de práctica 17.6: el diente de sierra del problema 17.2 en un *RC* pasabajas (2 Ω en serie y 1 F a la salida) se multiplica, armónica por armónica, por $1/(1 + j4n\pi)$: $v_o = \tfrac12 - \tfrac1\pi\sum \dfrac{\text{sen}(2\pi nt - \tan^{-1}4n\pi)}{n\sqrt{1 + 16n^2\pi^2}}$ V; la cd pasa sin atenuación y la fundamental queda en el 7.9 %.
 
-**Ejemplo 17.7 del libro (p. 776).**
-La fuente $v = 1 + \sum \tfrac{2(-1)^n}{1 + n^2}(\cos nt - n\,\text{sen}\,nt)$ alimenta 4 Ω en serie con el paralelo de 2 H y 4 Ω (los dos resistores de 2 Ω en serie), y la corriente del inductor es $\mathbf{I}_o = \mathbf{V}/(4 + j4n)$.
-Con (17.14), cada armónica de la fuente es $\tfrac{2(-1)^n}{\sqrt{1 + n^2}}\angle\tan^{-1}n$, y su ángulo se cancela con el de $4 + j4n$: $i_o = \tfrac14 + \sum \tfrac{(-1)^n}{2(1 + n^2)}\cos nt$ A, es decir $0.25 - 0.25\cos t + 0.1\cos 2t - 0.05\cos 3t + 0.0294\cos 4t - \cdots$ A.
+### Ejemplo 17.7 del libro: la corriente de un inductor, armónica por armónica
+
+La fuente de tensión del circuito de la figura 17.23 tiene la serie $v(t) = 1 + \sum_{n=1}^{\infty}\tfrac{2(-1)^n}{1 + n^2}(\cos nt - n\,\text{sen}\,nt)$ V, y se pide la corriente $i_o(t)$ del inductor de 2 H (pp. 776–777).
 
 ![Figura 17.23: fuente v(t) con el + arriba; arriba, un resistor de 4 Ω con la corriente i(t) hacia la derecha hasta un nodo del que baja un inductor de 2 H con la corriente io(t) hacia abajo; a la derecha del nodo, dos resistores de 2 Ω en serie, uno arriba y otro bajando, cierran el circuito con la línea inferior.](img/cap17/fig-17-23.png)
+
+*Planteo.*
+La fuente alimenta un resistor de 4 Ω en serie con un paralelo de dos ramas: el inductor de 2 H, por el que baja $i_o$, y los dos resistores de 2 Ω, que están en serie y suman 4 Ω.
+La serie de la excitación es un dato, con $\omega_0 = 1$ rad/s, de modo que la armónica $n$ tiene $\omega_n = n$ rad/s y el inductor vale $j2n$ Ω.
+Quedan los pasos 2 a 4 del procedimiento: el fasor de cada armónica de la fuente, la corriente del inductor en función de ese fasor, y la suma en el tiempo.
+Los coeficientes de la fuente son $a_n = \tfrac{2(-1)^n}{1 + n^2}$ y $b_n = -n\,a_n$, y con (17.14) el fasor de la armónica $n$ es
+
+$$
+\mathbf{V}_n = a_n - jb_n = \frac{2(-1)^n}{1 + n^2}(1 + jn) = \frac{2(-1)^n}{\sqrt{1 + n^2}}\angle\tan^{-1}n
+$$
+
+*Ecuaciones.*
+El paralelo del inductor con los 4 Ω, y la impedancia que ve la fuente, valen
+
+$$
+\mathbf{Z}_p = \frac{4 \cdot j2n}{4 + j2n} = \frac{j4n}{2 + jn},
+\qquad
+\mathbf{Z} = 4 + \mathbf{Z}_p = \frac{8 + j8n}{2 + jn}
+$$
+
+La tensión del paralelo se obtiene con el divisor de tensión, y la corriente del inductor, con la ley de Ohm:
+
+$$
+\mathbf{V}_p = \frac{\mathbf{Z}_p}{\mathbf{Z}}\,\mathbf{V}_n = \frac{j4n}{8 + j8n}\,\mathbf{V}_n,
+\qquad
+\mathbf{I}_o = \frac{\mathbf{V}_p}{j2n} = \frac{\mathbf{V}_n}{4 + j4n}
+$$
+
+Para la cd el inductor es un cortocircuito, que deja sin corriente a la rama de 4 Ω en paralelo: $I_o = 1/4 = 0.25$ A, lo mismo que da la fórmula con $n = 0$.
+
+*Solución.*
+Como $4 + j4n = 4(1 + jn)$, el factor $1 + jn$ de la fuente se cancela con el de la impedancia:
+
+$$
+\mathbf{I}_o = \frac{2(-1)^n(1 + jn)}{(1 + n^2) \cdot 4(1 + jn)} = \frac{(-1)^n}{2(1 + n^2)}
+$$
+
+La fuente adelanta $\tan^{-1}n$ y la impedancia de transferencia atrasa lo mismo, de modo que cada armónica de la corriente es un coseno sin desfase, con el signo de $(-1)^n$:
+
+| $n$ | $\mathbf{V}_n$ (V) | $4 + j4n$ (Ω) | $\mathbf{I}_o$ (A) |
+|:--|:--|:--|:--|
+| 1 | $-1 - j1$ | $4 + j4$ | $-0.25$ |
+| 2 | $0.4 + j0.8$ | $4 + j8$ | 0.1 |
+| 3 | $-0.2 - j0.6$ | $4 + j12$ | $-0.05$ |
+| 4 | $0.1176 + j0.4706$ | $4 + j16$ | 0.0294 |
+
+$$
+i_o(t) = \frac14 + \sum_{n=1}^{\infty}\frac{(-1)^n}{2(1 + n^2)}\cos nt
+= 0.25 - 0.25\cos t + 0.1\cos 2t - 0.05\cos 3t + 0.0294\cos 4t - \cdots\ \text{A}
+$$
+
+*Verificación.*
+El resultado se comprueba en el tiempo, sin fasores.
+La tensión del paralelo es la del inductor, $v_p = 2\,di_o/dt$, la corriente de la fuente es $i = i_o + v_p/4$, y la ley de tensiones da $v = 4i + v_p$, es decir
+
+$$
+v(t) = 4\,i_o + 4\,\frac{di_o}{dt}
+$$
+
+La serie de la fuente es la de la función $v(t) = \pi e^t/\text{senh}\,\pi$ en $-\pi < t < \pi$, repetida con período $2\pi$ (el ejemplo 17.9 lo indica, y `quad` da sus coeficientes: $a_0 = 1$, $a_1 = -1$, $b_1 = 1$, $a_2 = 0.4$, $b_2 = -0.8$).
+La función $i_o(t) = \dfrac{\pi\cosh t}{4\,\text{senh}\,\pi}$ en el mismo intervalo cumple la ecuación, porque $4i_o + 4\,di_o/dt = \pi(\cosh t + \text{senh}\,t)/\text{senh}\,\pi = \pi e^t/\text{senh}\,\pi$, y vale lo mismo en $t = -\pi$ y en $t = \pi$, como exige la continuidad de la corriente del inductor cuando la fuente salta: es la respuesta de régimen, y la serie tiene que sumarla.
+En $t = 0$ la forma cerrada da $\pi/(4\,\text{senh}\,\pi) = 0.0680$ A, y la serie, 0.0794 A con cuatro armónicas, 0.0702 A con diez y 0.0680 A con mil; en $t = \pi$ dan 0.7883 A la forma cerrada y 0.7878 A la serie con mil armónicas.
+El promedio de la forma cerrada en un período es 0.25 A, la componente de cd.
 
 ??? example "Código del ejemplo 17.7"
 
@@ -706,7 +1100,21 @@ i(t) = I_{dc} + \sum_{m=1}^{\infty} I_m\cos(m\omega_0t - \phi_m)
 \tag{17.42, 17.43}
 $$
 
-Al promediar el producto $vi$ en un período (17.44) aparecen cuatro clases de términos (17.45): la cd por la cd, la cd por una armónica, que promedia cero, y el producto de dos armónicas, que promedia cero si son de distinto orden (la ortogonalidad de la sección 17.2) y $\tfrac12V_nI_n\cos(\theta_n - \phi_n)$ si son del mismo.
+La potencia promedio es $P = \tfrac1T\int_0^T v\,i\,dt$ (17.44).
+Al multiplicar las dos series aparecen cuatro clases de términos (17.45), y cada una se promedia por separado:
+
+- la cd por la cd, $V_{dc}I_{dc}$, que es constante y es su propio promedio;
+- la cd de una serie por una armónica de la otra, $V_{dc}I_m\cos(m\omega_0t - \phi_m)$ o $I_{dc}V_n\cos(n\omega_0t - \theta_n)$, que promedia cero porque es un coseno en un número entero de ciclos;
+- dos armónicas de distinto orden, que promedian cero por la ortogonalidad de la sección 17.2;
+- dos armónicas del mismo orden, cuyo producto se descompone en una constante y un coseno de frecuencia doble.
+
+Para la última clase,
+
+$$
+V_nI_n\cos(n\omega_0t - \theta_n)\cos(n\omega_0t - \phi_n) = \tfrac12V_nI_n\left[\cos(\theta_n - \phi_n) + \cos(2n\omega_0t - \theta_n - \phi_n)\right]
+$$
+
+y el promedio es $\tfrac12V_nI_n\cos(\theta_n - \phi_n)$, porque el segundo término promedia cero.
 Queda
 
 $$
@@ -715,6 +1123,8 @@ P = V_{dc}I_{dc} + \frac12\sum_{n=1}^{\infty} V_nI_n\cos(\theta_n - \phi_n)
 $$
 
 La potencia promedio total es la suma de la potencia de cd y las potencias de cada armónica, cada una calculada como en el capítulo 11.
+El resultado vale para la tensión y la corriente de un mismo par de terminales, con la convención pasiva, y con las dos series referidas a la misma fundamental.
+Con la forma (17.42) y (17.43), la fase de la tensión es $-\theta_n$ y la de la corriente $-\phi_n$; como el coseno es par, el orden de la resta no importa, pero cada ángulo se toma con el signo que tiene en esas dos expresiones, como se hace en el ejemplo 17.8.
 Una tensión de una frecuencia y una corriente de otra **no entregan potencia promedio**: si la tensión de la red es senoidal pura, la corriente armónica de una carga no transporta energía; sólo ocupa capacidad del conductor y produce pérdidas.
 
 !!! tip "Con valores eficaces"
@@ -724,7 +1134,8 @@ Una tensión de una frecuencia y una corriente de otra **no entregan potencia pr
 ### El valor rms y el teorema de Parseval
 
 El valor eficaz se define como en el capítulo 11, $F_\text{rms} = \sqrt{\tfrac1T\int_0^T f^2\,dt}$ (17.47).
-Al elevar la serie al cuadrado y promediar (17.48), los productos cruzados se anulan por el mismo motivo y quedan sólo los cuadrados:
+El cuadrado de la serie (17.10) tiene tres clases de términos (17.48): $a_0^2$, que es constante; los productos $2a_0A_n\cos(n\omega_0t + \phi_n)$, que promedian cero; y los productos de dos armónicas, $A_nA_m\cos(n\omega_0t + \phi_n)\cos(m\omega_0t + \phi_m)$, que promedian cero si $n \ne m$ y $\tfrac12A_n^2$ si $n = m$, porque el promedio del cuadrado de un coseno es $\tfrac12$.
+Es la deducción de (17.46) con $v = i = f$, y quedan sólo los cuadrados:
 
 $$
 F_\text{rms} = \sqrt{a_0^2 + \frac12\sum_{n=1}^{\infty} A_n^2} = \sqrt{a_0^2 + \frac12\sum_{n=1}^{\infty}\left(a_n^2 + b_n^2\right)}
@@ -778,6 +1189,8 @@ $$
 
 y la tensión de cada componente es $\mathbf{V} = \mathbf{Z}\mathbf{I}$, evaluada en su frecuencia.
 
+En forma polar, $\mathbf{Z} = \dfrac{10}{\sqrt{1 + 400\omega^2}}\angle{-\tan^{-1}20\omega}$: el módulo vale 10 Ω en cd, 0.4994 Ω a 1 rad/s y 0.1666 Ω a 3 rad/s.
+
 *Cd* ($\omega = 0$): el capacitor está abierto y $V_{dc} = 10 \cdot 2 = 20$ V.
 
 *Fundamental* ($\omega = 1$ rad/s): $\mathbf{V}_1 = \dfrac{10 \cdot 10\angle 10^\circ}{\sqrt{401}\,\angle 87.14^\circ} = 4.994\angle{-77.14^\circ}$ V.
@@ -795,8 +1208,11 @@ $$
 P = 20 \cdot 2 + \tfrac12(4.994)(10)\cos 87.14^\circ + \tfrac12(0.9999)(6)\cos 89.05^\circ = 40 + 1.247 + 0.050 = 41.30\ \text{W}
 $$
 
+Casi toda la potencia es de cd: a 1 rad/s el capacitor lleva 9.99 A de los 10 A de la fuente, casi en cuadratura con los 0.499 A del resistor, y la tensión de ca sobre el resistor es pequeña.
+
+*Verificación.*
 El mismo valor se obtiene de la potencia del resistor, el único elemento que disipa: $\tfrac{20^2}{10} + \tfrac12\tfrac{4.994^2}{10} + \tfrac12\tfrac{0.9999^2}{10} = 40 + 1.247 + 0.050 = 41.30$ W.
-Casi toda la potencia es de cd: el capacitor de 2 F deja pasar casi toda la corriente alterna y la tensión de ca sobre el resistor es pequeña.
+Un tercer camino no usa la tensión: la potencia de cada armónica es $\tfrac12I_n^2\,\text{Re}\,\mathbf{Z}(\omega_n)$, con $\text{Re}\,\mathbf{Z} = 10/(1 + 400\omega^2)$, y da $\tfrac12 \cdot 10^2 \cdot 0.024938 = 1.247$ W y $\tfrac12 \cdot 6^2 \cdot 0.002777 = 0.050$ W.
 
 ??? example "Código del ejemplo 17.8"
 
@@ -826,15 +1242,44 @@ Tres fuentes de corriente en paralelo (cd de 2 A y dos `sin` con fase de 100° y
 
 *Libro: ejemplo 17.8, figura 17.26, p. 780.*
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 17.9 del libro: el valor rms a partir de las armónicas
 
-- Problema de práctica 17.8: la cd de 80 V no tiene corriente que la acompañe y no aporta; $P = \tfrac12(120)(5)\cos 10^\circ + \tfrac12(60)(2)\cos 30^\circ = 295.44 + 51.96 = 347.40$ W.
-
-**Ejemplo 17.9 del libro (p. 781).**
-El valor rms de la tensión del ejemplo 17.7, con las cuatro primeras armónicas, es $\sqrt{1 + \tfrac12(2 + 0.8 + 0.4 + 0.2353)} = \sqrt{2.7176} = 1.649$ V.
-La función es $v = \pi e^t/\text{senh}\,\pi$ en $-\pi < t < \pi$, cuyo valor exacto, integrando en el tiempo, es $\sqrt{\pi\coth\pi} = 1.776$ V.
-La suma converge lentamente porque la función salta en $t = \pm\pi$ y sus coeficientes decaen como $1/n$: con 10 armónicas da 1.722 V y con 100, 1.770 V.
+Se pide una estimación del valor rms de la tensión de la fuente del ejemplo 17.7, a partir de los primeros términos de su serie (p. 781).
 El ejemplo no tiene figura: la tensión es la de la fuente de la figura 17.23.
+
+*Planteo.*
+De la serie se conocen la cd, $a_0 = 1$ V, y la amplitud de cada armónica, $A_n = 2/\sqrt{1 + n^2}$ V (ejemplo 17.7).
+El signo $(-1)^n$ y la fase no intervienen, porque (17.49) sólo usa los cuadrados de las amplitudes.
+El libro toma las cuatro primeras armónicas.
+La estimación resulta por defecto: todos los términos de (17.49) son positivos, y los que se omiten sólo pueden aumentar el resultado.
+
+*Ecuaciones.*
+
+$$
+V_\text{rms}^2 \approx a_0^2 + \frac12\sum_{n=1}^{4}A_n^2,
+\qquad
+A_n^2 = \frac{4}{1 + n^2}
+$$
+
+*Solución.*
+
+| $n$ | 1 | 2 | 3 | 4 |
+|:--|:--|:--|:--|:--|
+| $A_n$ (V) | 1.4142 | 0.8944 | 0.6325 | 0.4851 |
+| $A_n^2$ (V²) | 2 | 0.8 | 0.4 | 0.2353 |
+
+El valor rms de la tensión del ejemplo 17.7, con las cuatro primeras armónicas, es $\sqrt{1 + \tfrac12(2 + 0.8 + 0.4 + 0.2353)} = \sqrt{2.7176} = 1.649$ V.
+
+*Verificación.*
+La función es $v = \pi e^t/\text{senh}\,\pi$ en $-\pi < t < \pi$, cuyo valor exacto, integrando en el tiempo, es $\sqrt{\pi\coth\pi} = 1.776$ V:
+
+$$
+V_\text{rms}^2 = \frac{1}{2\pi}\int_{-\pi}^{\pi}\frac{\pi^2e^{2t}}{\text{senh}^2\pi}\,dt = \frac{\pi}{2\,\text{senh}^2\pi} \cdot \frac{e^{2\pi} - e^{-2\pi}}{2} = \frac{\pi\,\text{senh}\,2\pi}{2\,\text{senh}^2\pi} = \pi\coth\pi = 3.1533\ \text{V}^2
+$$
+
+La serie completa da el mismo resultado: $\sum_{n \ge 1}\tfrac{1}{1 + n^2} = \tfrac12(\pi\coth\pi - 1) = 1.0767$, y $1 + \tfrac12 \cdot 4 \cdot 1.0767 = 3.1533$ V².
+Las cuatro armónicas del libro reúnen $2.7176/3.1533 = 86.2\,\%$ del valor cuadrático medio.
+La suma converge lentamente porque la función salta en $t = \pm\pi$ y sus coeficientes decaen como $1/n$: con 10 armónicas da 1.722 V y con 100, 1.770 V.
 
 ??? example "Código del ejemplo 17.9"
 
@@ -850,6 +1295,11 @@ El ejemplo no tiene figura: la tensión es la de la fuente de la figura 17.23.
         --8<-- "docs/apuntes/src/cap17/ejemplo_17_9.m"
         ```
 
+### Problemas de práctica 17.8 y 17.9
+
+Los dos aplican directamente (17.46) y (17.49).
+
+- Problema de práctica 17.8: la cd de 80 V no tiene corriente que la acompañe y no aporta; $P = \tfrac12(120)(5)\cos 10^\circ + \tfrac12(60)(2)\cos 30^\circ = 295.44 + 51.96 = 347.40$ W.
 - Problema de práctica 17.9: $A_2 = \sqrt{30^2 + 20^2} = 36.06$ A y $A_4 = \sqrt{15^2 + 10^2} = 18.03$ A, así que $I_\text{rms} = \sqrt{8^2 + \tfrac12(1300 + 325)} = \sqrt{876.5} = 29.61$ A.
 
 ### Ejemplo: el flujo de potencia armónico en una carga con capacitor
@@ -945,7 +1395,16 @@ En un modelo de red, este equipo se representa con una carga de 51.3 kW y fp 1 e
 ### De senos y cosenos a exponenciales
 
 Con la identidad de Euler, $\cos n\omega_0t = \tfrac12(e^{jn\omega_0t} + e^{-jn\omega_0t})$ y $\text{sen}\,n\omega_0t = \tfrac1{2j}(e^{jn\omega_0t} - e^{-jn\omega_0t})$ (17.54).
-Reemplazando en (17.3) y agrupando los términos de cada exponencial (17.55)–(17.57), la serie queda
+Al reemplazar en (17.3), el término de la armónica $n$ queda
+
+$$
+a_n\cos n\omega_0t + b_n\,\text{sen}\,n\omega_0t = \tfrac12(a_n - jb_n)\,e^{jn\omega_0t} + \tfrac12(a_n + jb_n)\,e^{-jn\omega_0t}
+\tag{17.55}
+$$
+
+porque $1/(2j) = -j/2$.
+Si se llama $c_n = \tfrac12(a_n - jb_n)$ al coeficiente de la exponencial positiva, el de la negativa es su conjugado y se numera con el índice $-n$: $c_{-n} = c_n^* = \tfrac12(a_n + jb_n)$.
+Con $c_0 = a_0$ (17.56), la suma de dos términos para cada $n \ge 1$ se convierte en una sola suma sobre todos los enteros (17.57), y la serie queda
 
 $$
 f(t) = \sum_{n=-\infty}^{\infty} c_n\,e^{jn\omega_0t}
@@ -959,7 +1418,12 @@ c_n = \frac1T\int_0^T f(t)\,e^{-jn\omega_0t}\,dt
 \tag{17.59}
 $$
 
+La (17.59) se obtiene al reemplazar (17.8) y (17.9) en $c_n = \tfrac12(a_n - jb_n)$: resulta $c_n = \tfrac1T\int_0^T f(t)\left(\cos n\omega_0t - j\,\text{sen}\,n\omega_0t\right)dt$, y el paréntesis es $e^{-jn\omega_0t}$.
+También se obtiene en forma directa, con el procedimiento de la sección 17.2, porque las exponenciales son ortogonales: $\tfrac1T\int_0^T e^{jn\omega_0t}\,e^{-jm\omega_0t}\,dt$ vale 1 si $n = m$ y 0 en otro caso, de modo que multiplicar (17.58) por $e^{-jm\omega_0t}$ y promediar deja sólo $c_m$.
+La misma fórmula da, con $n = 0$, el promedio $c_0 = a_0$, y con $-n$, el conjugado de $c_n$ si $f$ es real.
+
 Cada armónica aparece dos veces, en $+n\omega_0$ y en $-n\omega_0$, y la mitad de su amplitud va a cada una.
+Una frecuencia negativa no es una senoide distinta: los términos $c_n\,e^{jn\omega_0t}$ y $c_{-n}\,e^{-jn\omega_0t}$ son conjugados, y su suma es el coseno real $2|c_n|\cos(n\omega_0t + \theta_n)$.
 Las tres formas se relacionan así:
 
 $$
@@ -981,14 +1445,20 @@ Las gráficas de $|c_n|$ y de $\theta_n$ en función de $n\omega_0$, para $n$ po
 
 ### Parseval con los coeficientes complejos
 
-Como $c_nc_n^* = |c_n|^2$, el valor rms queda (17.62)–(17.64)
+Para obtener el valor rms se escribe uno de los dos factores de $f^2$ como su serie y se intercambian la suma y la integral (17.62):
+
+$$
+F_\text{rms}^2 = \frac1T\int_0^T f(t)\sum_{n=-\infty}^{\infty} c_n\,e^{jn\omega_0t}\,dt = \sum_{n=-\infty}^{\infty} c_n\left[\frac1T\int_0^T f(t)\,e^{jn\omega_0t}\,dt\right]
+$$
+
+El corchete es (17.59) con $-n$ en lugar de $n$, es decir $c_{-n} = c_n^*$, y cada término vale $c_nc_n^* = |c_n|^2$:
 
 $$
 F_\text{rms}^2 = \sum_{n=-\infty}^{\infty}|c_n|^2 = |c_0|^2 + 2\sum_{n=1}^{\infty}|c_n|^2
 \tag{17.63, 17.64}
 $$
 
-que es la (17.49) con $|c_n| = A_n/2$.
+que es la (17.49) con $|c_n| = A_n/2$: los dos términos de índices $n$ y $-n$ aportan juntos $2(A_n/2)^2 = \tfrac12A_n^2$.
 La potencia en 1 Ω es la misma suma (17.65), y la gráfica de $|c_n|^2$ en función de $n\omega_0$ es el **espectro de potencia**.
 
 ### El tren de pulsos y la función senc
@@ -999,7 +1469,10 @@ $$
 c_n = \frac1T\int_{-\tau/2}^{\tau/2} A\,e^{-jn\omega_0t}\,dt = \frac{A\tau}{T}\,\frac{\text{sen}(n\omega_0\tau/2)}{n\omega_0\tau/2} = \frac{A\tau}{T}\,\text{senc}\!\left(\frac{n\pi\tau}{T}\right)
 $$
 
-donde la **función senc** es
+La integral vale $\tfrac{A}{T} \cdot \tfrac{e^{jn\omega_0\tau/2} - e^{-jn\omega_0\tau/2}}{jn\omega_0} = \tfrac{2A}{n\omega_0T}\,\text{sen}\tfrac{n\omega_0\tau}{2}$, y al multiplicar y dividir por $\tau/2$ aparece el cociente $\text{sen}\,x/x$ con $x = n\omega_0\tau/2 = n\pi\tau/T$.
+Los $c_n$ resultan reales porque el pulso, centrado en el origen, es una función par.
+Con (17.60), $a_n = 2c_n = \tfrac{2A}{n\pi}\,\text{sen}\tfrac{n\pi\tau}{T}$, que es la fila 2 de la tabla 17.3 con el coeficiente corregido.
+En la expresión anterior, la **función senc** es
 
 $$
 \text{senc}(x) = \frac{\text{sen}\,x}{x},
@@ -1009,6 +1482,8 @@ $$
 \text{senc}(k\pi) = 0\ (k = \pm1, \pm2, \ldots)
 \tag{17.68–17.70}
 $$
+
+El valor en $x = 0$ es el límite de $\text{sen}\,x/x$, que se obtiene con la regla de L'Hôpital, y corresponde a $c_0 = A\tau/T$, el promedio del tren de pulsos.
 
 El libro toma $A = 10$, $\tau = 2$ y $T = 10$ (figura 17.27): $c_n = 2\,\text{senc}(n\pi/5)$ (17.66).
 La magnitud es $2|\text{senc}(n\pi/5)|$ y la fase, 0° o 180° según el signo del seno (17.71, 17.72); en la tabla, redondeadas a tres decimales:
@@ -1029,13 +1504,47 @@ En el límite $T \to \infty$ queda un pulso único y un espectro continuo, que e
 !!! warning "Errata del libro"
     Figura 17.28, p. 784, rotula **0.27** la línea de $n = 9$; debe decir **0.21**, porque $|c_9| = 2\,|\text{sen}(9\pi/5)|/(9\pi/5) = 2 \cdot 0.5878/5.655 = 0.208$; las otras etiquetas (1.0, 0.47, 0.31, 0.43, 0.38) sí coinciden con (17.71).
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 17.10 del libro: la serie exponencial de una exponencial
 
-**Ejemplo 17.10 del libro (p. 784).**
-$f = e^t$ en $0 < t < 2\pi$, con $T = 2\pi$ y $\omega_0 = 1$, da $c_n = \dfrac{e^{2\pi} - 1}{2\pi(1 - jn)} = \dfrac{85.07}{1 - jn}$, es decir $|c_n| = 85.07/\sqrt{1 + n^2}$ (85.07, 60.15, 38.04, 26.90, 20.63… para $n = 0$ a 4) y $\theta_n = \tan^{-1}n$.
-La integración numérica de $c_2$ con `quad` da $17.013 + j34.027$, lo mismo que $85.07/(1 - j2)$.
+La función periódica vale $f(t) = e^t$ en $0 < t < 2\pi$ y se repite con período $2\pi$; se piden su serie exponencial y su espectro complejo (pp. 784–785).
 
 ![Figura 17.30a: espectro de amplitud |cn| del ejemplo 17.10 para n de −5 a 5: líneas verticales bajo una envolvente a trazos, de 85 en n = 0, 60.1 en n = ±1, 38 en ±2, 26.9 en ±3, 20.6 en ±4 y 16.7 en ±5.](img/cap17/fig-17-30a.png)
+
+*Planteo.*
+Con $T = 2\pi$ s, $\omega_0 = 1$ rad/s.
+La función no tiene ninguna simetría, y con senos y cosenos cada coeficiente exigiría integrar dos veces por partes; con (17.59) el integrando es una sola exponencial, $e^t\,e^{-jnt} = e^{(1 - jn)t}$.
+
+*Ecuaciones.*
+
+$$
+c_n = \frac{1}{2\pi}\int_0^{2\pi} e^{(1 - jn)t}\,dt = \left.\frac{e^{(1 - jn)t}}{2\pi(1 - jn)}\right|_0^{2\pi} = \frac{e^{2\pi}\,e^{-j2\pi n} - 1}{2\pi(1 - jn)}
+$$
+
+*Solución.*
+Como $e^{-j2\pi n} = \cos 2\pi n - j\,\text{sen}\,2\pi n = 1$ para todo entero $n$,
+
+$$
+c_n = \frac{e^{2\pi} - 1}{2\pi(1 - jn)} = \frac{85.07}{1 - jn},
+\qquad
+f(t) = \sum_{n=-\infty}^{\infty}\frac{85.07}{1 - jn}\,e^{jnt}
+$$
+
+con $e^{2\pi} = 535.49$ y $(535.49 - 1)/(2\pi) = 85.07$ (el libro lo redondea a 85).
+El denominador $1 - jn$ tiene módulo $\sqrt{1 + n^2}$ y ángulo $-\tan^{-1}n$, es decir $|c_n| = 85.07/\sqrt{1 + n^2}$ (85.07, 60.15, 38.04, 26.90, 20.63… para $n = 0$ a 4) y $\theta_n = \tan^{-1}n$.
+
+| $n$ | 0 | $\pm1$ | $\pm2$ | $\pm3$ | $\pm4$ | $\pm5$ |
+|:--|:--|:--|:--|:--|:--|:--|
+| $\lvert c_n\rvert$ | 85.07 | 60.15 | 38.04 | 26.90 | 20.63 | 16.68 |
+| $\theta_n$ | 0° | $\pm45^\circ$ | $\pm63.43^\circ$ | $\pm71.57^\circ$ | $\pm75.96^\circ$ | $\pm78.69^\circ$ |
+
+El espectro de amplitud es par en $n$ y el de fase, impar, como en toda señal real.
+Con (17.60), los coeficientes trigonométricos son $a_0 = 85.07$, $a_n = 2\,\text{Re}\,c_n = 170.13/(1 + n^2)$ y $b_n = -2\,\text{Im}\,c_n = -170.13\,n/(1 + n^2)$.
+
+*Verificación.*
+La integración numérica de $c_2$ con `quad` da $17.013 + j34.027$, lo mismo que $85.07/(1 - j2)$.
+Con el teorema de Parseval (17.63), el valor cuadrático medio calculado en el tiempo es $\tfrac{1}{2\pi}\int_0^{2\pi}e^{2t}\,dt = (e^{4\pi} - 1)/(4\pi) = 22\,819$.
+Con los coeficientes, $\sum|c_n|^2 = 85.067^2\sum_{n=-\infty}^{\infty}\tfrac{1}{1 + n^2} = 7236.4 \cdot 3.15335 = 22\,819$, porque la suma sobre todos los enteros vale $\pi\coth\pi$, la misma del ejemplo 17.9.
+Los once términos de $n = -5$ a 5 reúnen 20 223, el 88.6 %: la función salta de 535.49 a 1 en cada período y sus coeficientes decaen como $1/n$.
 
 ??? example "Código del ejemplo 17.10"
 
@@ -1051,12 +1560,43 @@ La integración numérica de $c_2$ con `quad` da $17.013 + j34.027$, lo mismo qu
         --8<-- "docs/apuntes/src/cap17/ejemplo_17_10.m"
         ```
 
-- Problema de práctica 17.10: la onda cuadrada de la figura 17.1 tiene $c_0 = 1/2$ y, con (17.60), $c_n = (a_n - jb_n)/2 = -j/(n\pi)$ para $n$ impar: $f = \tfrac12 - \sum_{n\ \text{impar}}\tfrac{j}{n\pi}e^{jn\pi t}$.
+### Ejemplo 17.11 del libro: la serie exponencial del diente de sierra
 
-**Ejemplo 17.11 del libro (p. 785).**
-El diente de sierra de la figura 17.9 ($f = t$ en $0 < t < 1$, $T = 1$) tiene $c_0 = 1/2$ y $c_n = j/(2n\pi)$ ($= -jb_n/2$ con $b_n = -1/(n\pi)$): magnitud $1/(2|n|\pi)$ y fase $+90^\circ$ para $n > 0$, $-90^\circ$ para $n < 0$.
+Se piden la serie exponencial y los espectros de amplitud y de fase del diente de sierra de la figura 17.9, $f(t) = t$ en $0 < t < 1$, con período de 1 s (pp. 785–786).
 
 ![Figura 17.9: diente de sierra f(t) que sube de 0 a 1 en cada intervalo de un segundo y cae a 0 en cada entero; se muestran los dientes entre t = −2 y t = 3.](img/cap17/fig-17-09.png)
+
+*Planteo.*
+Con $T = 1$ s, $\omega_0 = 2\pi$ rad/s, y (17.59) queda $c_n = \int_0^1 t\,e^{-j2n\pi t}\,dt$.
+El integrando es $t$ por una exponencial, que se integra por partes.
+La primitiva tiene $n$ en el denominador, así que el caso $n = 0$ se calcula aparte.
+
+*Ecuaciones.*
+Con $\int t\,e^{at}\,dt = \dfrac{e^{at}}{a^2}(at - 1)$ y $a = -j2n\pi$, de modo que $a^2 = -4n^2\pi^2$,
+
+$$
+c_n = \left.\frac{e^{-j2n\pi t}}{-4n^2\pi^2}\left(-j2n\pi t - 1\right)\right|_0^1 = \frac{e^{-j2n\pi}\left(-j2n\pi - 1\right) + 1}{-4n^2\pi^2},
+\qquad
+c_0 = \int_0^1 t\,dt = \frac12
+$$
+
+*Solución.*
+Como $e^{-j2n\pi} = 1$, en el numerador sólo queda $-j2n\pi$:
+
+$$
+c_n = \frac{-j2n\pi}{-4n^2\pi^2} = \frac{j}{2n\pi}\quad(n \ne 0),
+\qquad
+f(t) = \frac12 + \sum_{n \ne 0}\frac{j}{2n\pi}\,e^{j2n\pi t}
+$$
+
+La magnitud es $1/(2|n|\pi)$, y la fase, $+90^\circ$ para $n > 0$ y $-90^\circ$ para $n < 0$, porque $j/(2n\pi)$ cambia de signo con $n$.
+Las magnitudes valen 0.1592, 0.0796, 0.0531 y 0.0398 para $|n| = 1$ a 4.
+
+*Verificación.*
+La serie trigonométrica del problema de práctica 17.2 tiene $a_n = 0$ y $b_n = -1/(n\pi)$, y con (17.60) da el mismo coeficiente, $c_n = (a_n - jb_n)/2 = j/(2n\pi)$.
+En sentido inverso, los términos de índices $n$ y $-n$ se combinan en $\tfrac{j}{2n\pi}\left(e^{j2n\pi t} - e^{-j2n\pi t}\right) = \tfrac{j}{2n\pi} \cdot 2j\,\text{sen}\,2n\pi t = -\tfrac{1}{n\pi}\,\text{sen}\,2n\pi t$, el término de esa serie.
+Con el teorema de Parseval, $\int_0^1 t^2\,dt = \tfrac13$ tiene que ser $|c_0|^2 + 2\sum_{n \ge 1}\tfrac{1}{4n^2\pi^2} = \tfrac14 + \tfrac{1}{2\pi^2} \cdot \tfrac{\pi^2}{6} = \tfrac14 + \tfrac1{12} = \tfrac13$.
+`quad` da $c_1 = j0.15915$ y $c_{-1} = -j0.15915$.
 
 ??? example "Código del ejemplo 17.11"
 
@@ -1074,6 +1614,18 @@ El diente de sierra de la figura 17.9 ($f = t$ en $0 < t < 1$, $T = 1$) tiene $c
 
 !!! warning "Errata del libro"
     Ejemplo 17.11, p. 786, la (17.11.6) dice $\theta_n = 90^\circ$ para todo $n \neq 0$, y la figura 17.31b) dibuja $+90^\circ$ también en las frecuencias negativas; debe decir $\theta_n = 90^\circ$ para $n > 0$ y $\theta_n = -90^\circ$ para $n < 0$, porque $c_n = j/(2n\pi)$ cambia de signo con $n$ (en una señal real, $c_{-n}$ es el conjugado de $c_n$).
+
+!!! warning "Errata del libro"
+    Ejemplo 17.11, p. 786, la primitiva dice $\int te^{at}\,dt = (e^{at}/a^2)(ax - 1) + C$; debe decir $(e^{at}/a^2)(at - 1) + C$, porque la variable de integración es $t$ y la (17.11.2) del propio ejemplo la aplica con $-j2n\pi t - 1$.
+
+!!! warning "Errata del libro"
+    Ecuación (17.11.4), p. 786, dice que $t^2/2$ se evalúa con el límite 0 arriba y el 1 abajo; debe decir con el 1 arriba y el 0 abajo, porque la integral es $\int_0^1 t\,dt$ y con los límites impresos daría $-0.5$, no el 0.5 que escribe la misma ecuación.
+
+### Problemas de práctica 17.10 y 17.11
+
+Los dos se resuelven con (17.60), a partir de series trigonométricas ya conocidas; la respuesta impresa del segundo no corresponde a su enunciado.
+
+- Problema de práctica 17.10: la onda cuadrada de la figura 17.1 tiene $c_0 = 1/2$ y, con (17.60), $c_n = (a_n - jb_n)/2 = -j/(n\pi)$ para $n$ impar: $f = \tfrac12 - \sum_{n\ \text{impar}}\tfrac{j}{n\pi}e^{jn\pi t}$.
 
 !!! warning "Errata del libro"
     Problema de práctica 17.11, p. 787, pide la serie de la triangular de la figura 17.17 y da como respuesta $c_n = -j(-1)^n/(n\pi)$ para todo $n \neq 0$, con $e^{jn\pi t}$; debe decir $c_n = -j \cdot 4(-1)^{(n-1)/2}/(n^2\pi^2)$ para $n$ impar (y 0 para $n$ par) con $e^{jn\pi t/2}$, porque esa onda tiene $T = 4$, simetría de media onda y los $b_n$ del ejemplo 17.5, así que $|c_1| = 4/\pi^2 = 0.405$ y $c_2 = 0$, mientras que la respuesta impresa da $|c_1| = 0.318$ y $|c_2| = 0.159$.
@@ -1166,6 +1718,9 @@ Un coseno puro resulta con $\psi = +90^\circ$ y un seno puro con $0^\circ$; con 
 
 Con $f = \cos\omega_0t$ ($a_1 = 1$, $b_1 = 0$) la fórmula impresa da $\psi_1 = -90^\circ$, y $\text{sen}(\omega_0t - 90^\circ) = -\cos\omega_0t$, el signo opuesto; la corregida da $+90^\circ$, lo mismo que ngspice.
 
+!!! warning "Errata del libro"
+    P. 787, dice que cada coeficiente $a_n$ se normaliza con $a_1$ y que la componente normalizada es $a_n/a_1$; debe decir $A_n/A_1$, porque la columna de la tabla de PSpice es el cociente de las amplitudes (en el ejemplo 17.12, $0.2122/0.6366 = 0.3333$) y en esa onda todos los $a_n$ son nulos.
+
 El libro describe dos herramientas:
 
 - la **DFT** (transformada discreta de Fourier), que se habilita en el análisis transitorio y deja una tabla en el archivo de salida (sección 17.7.1);
@@ -1202,8 +1757,13 @@ La onda cuadrada de la figura 17.1 (0 a 1 V, $T = 2$ s, $f_0 = 0.5$ Hz) se anali
 Una fuente `pulse` de 0 a 1 V, con flancos de 1 µs, ancho de 1 s y período de 2 s, sobre 1 Ω.
 El libro simula 12 s (seis períodos) con un paso de 10 ms; no hay transitorio que esperar, porque el circuito es un resistor.
 
-*Resultados.*
-La serie del ejemplo 17.1 en forma de seno y ángulo es $\tfrac12 + \sum_{n\ \text{impar}}\tfrac{2}{n\pi}\,\text{sen}(n\pi t + 0^\circ)$:
+*Ecuaciones.*
+El resultado esperado se obtiene de la serie del ejemplo 17.1, $a_0 = \tfrac12$, $a_n = 0$ y $b_n = 2/(n\pi)$ para $n$ impar, pasada a la forma (17.73).
+Como los términos ya son senos, $A_n = b_n$ y $\psi_n = 0^\circ$: con $a_n = 0$ y $b_n > 0$, las condiciones $\text{sen}\,\psi_n = a_n/A_n = 0$ y $\cos\psi_n = b_n/A_n = 1$ de la (17.74) corregida dan ese ángulo.
+La serie del ejemplo 17.1 en forma de seno y ángulo es $\tfrac12 + \sum_{n\ \text{impar}}\tfrac{2}{n\pi}\,\text{sen}(n\pi t + 0^\circ)$.
+
+*Solución.*
+La tabla compara ese resultado con dos simulaciones de ngspice y con la tabla de PSpice que imprime el libro:
 
 | | cd | $A_1$ | $A_3$ | $A_5$ | $A_7$ | $A_2$, $A_4$… | $\psi_n$ |
 |:--|:--|:--|:--|:--|:--|:--|:--|
@@ -1213,7 +1773,13 @@ La serie del ejemplo 17.1 en forma de seno y ángulo es $\tfrac12 + \sum_{n\ \te
 | PSpice, según el libro | 0.4990 | 0.6366 | 0.2122 | 0.1273 | 0.09088 | $2.0 \times 10^{-3}$ | $\approx -0.18n^\circ$ |
 
 ngspice reproduce los coeficientes exactos y no encuentra armónicas pares.
-Las que muestra la tabla del libro, de $2.0 \times 10^{-3}$, junto con la cd de 0.4990, son las de un pulso unos 2 ms más corto que el real (con ancho $\tau$, $A_2 = \tfrac1\pi|\text{sen}(2\pi\tau/T)|$, y 2 ms de diferencia dan 0.0020): un error numérico de la simulación, no una propiedad de la onda.
+
+*Verificación.*
+Las diferencias de la tabla del libro se explican con un pulso que empieza unos 2 ms tarde y termina en $t = 1$ s, es decir un pulso de ancho $\tau = 0.998$ s con el centro atrasado 1 ms.
+La cd de ese pulso es $\tau/T = 0.4990$.
+Sus amplitudes, $A_n = \tfrac{2}{n\pi}|\text{sen}(n\pi\tau/T)|$ según la fila 2 de la tabla 17.3, valen 0.63662, 0.00200, 0.21220 y 0.00200 para $n = 1$ a 4.
+El atraso de 1 ms resta a la fase de cada armónica impar $n\omega_0 \cdot 0.001\ \text{s} = 0.18n^\circ$.
+Los tres rasgos coinciden con la tabla impresa (cd de 0.4990, armónicas pares de $2.0 \times 10^{-3}$ y fases de $-0.18n^\circ$ en las impares): son un error numérico de la simulación, que el libro corre con un paso máximo de 10 ms, no una propiedad de la onda.
 Esa es la conclusión del ejemplo: antes de aceptar una armónica pequeña en un resultado de simulación, hay que verificar si se mantiene con un paso y una grilla más finos.
 
 ??? example "Código del ejemplo 17.12"
@@ -1257,13 +1823,40 @@ En la misma tabla hay tres valores con la potencia de diez cambiada:
 !!! warning "Errata del libro"
     Problema de práctica 17.12, p. 791, en la tabla, la componente normalizada de la armónica 6 dice 1.676E−03; debe decir 1.676E−01, porque 0.05337/0.3184 = 0.1676.
 
-### Ejemplo 17.13 del libro, en pocas líneas: Fourier de una respuesta transitoria
+### Ejemplo 17.13 del libro: Fourier de una respuesta transitoria
 
-Una fuente $v_s = 12\,\text{sen}(200\pi t)\,u(t)$ V alimenta 1 Ω en serie con el paralelo de 1 Ω y 1 H, y se pide la corriente $i(t)$ del inductor.
+Una fuente $v_s = 12\,\text{sen}(200\pi t)\,u(t)$ V, que se conecta en $t = 0$, alimenta 1 Ω en serie con el paralelo de 1 Ω y 1 H; se pide la corriente $i(t)$ del inductor, que el libro obtiene con PSpice y su análisis de Fourier (pp. 791–792).
 
 ![Figura 17.38: fuente vs en serie con un resistor de 1 Ω; a continuación, en paralelo, un resistor de 1 Ω y un inductor de 1 H; i(t) es la corriente del inductor.](img/cap17/fig-17-38.png)
 
-Visto desde el inductor, el resto del circuito es un equivalente de Thevenin de $6\,\text{sen}(200\pi t)$ V y 0.5 Ω, así que $\tau = L/R = 2$ s, doscientas veces el período de 10 ms.
+*Planteo.*
+La fuente no es periódica: vale cero antes de $t = 0$, y la respuesta tiene un transitorio además del régimen senoidal.
+Se resuelve primero el circuito en forma exacta, como en el capítulo 7, y después se compara con lo que entrega el análisis de Fourier del último período simulado.
+Visto desde el inductor, el resto del circuito es un equivalente de Thevenin: la tensión en vacío es la del divisor de los dos resistores, $v_{Th} = v_s/2 = 6\,\text{sen}(200\pi t)$ V, y la resistencia, $R_{Th} = 1\,\|\,1 = 0.5$ Ω.
+La constante de tiempo es $\tau = L/R_{Th} = 2$ s, doscientas veces el período de 10 ms.
+
+*Ecuaciones.*
+Para $t > 0$, con el inductor sin corriente inicial,
+
+$$
+L\,\frac{di}{dt} + R_{Th}\,i = 6\,\text{sen}\,\omega t,
+\qquad
+i(0) = 0,
+\qquad
+\omega = 200\pi\ \text{rad/s}
+$$
+
+La respuesta de régimen se obtiene con fasores, tomando el seno como referencia, igual que la fuente:
+
+$$
+\mathbf{I} = \frac{6}{0.5 + j628.32} = 9.549\angle{-89.954^\circ}\ \text{mA}
+\qquad\Longrightarrow\qquad
+i_{ss}(t) = 9.549\,\text{sen}(\omega t - 89.954^\circ) = -9.549\cos(\omega t + 0.046^\circ)\ \text{mA}
+$$
+
+La respuesta natural es $Ke^{-t/\tau}$, y la condición inicial fija la constante: $K = 9.549\cos 0.046^\circ = 9.549$ mA.
+
+*Solución.*
 La solución completa es
 
 $$
@@ -1273,7 +1866,16 @@ $$
 
 donde 9.549 mA $= 6/|0.5 + j200\pi|$.
 El estado estable es sólo la senoide; la exponencial es el transitorio de conexión, que en los 100 ms simulados apenas decae (vale 9.106 mA en promedio durante el último período).
+Al final de la simulación conserva el 95.1 % de su valor inicial ($e^{-0.05} = 0.9512$), y dentro del último período, de 90 a 100 ms, baja de 9.129 a 9.084 mA.
 El análisis de Fourier de ese último período la interpreta como una «componente de cd», porque no distingue un transitorio lento de una cd: es la advertencia de la sección 17.1, el método de Fourier vale para señales periódicas en estado estable.
+Aplicado a la solución exacta, ese análisis da una cd de 9.106 mA, una fundamental de 9.549 mA con $\psi_1 = -89.87^\circ$ y armónicas segunda y tercera de 0.0072 y 0.0048 mA.
+Esas armónicas no son de la senoide: provienen de la caída de 0.046 mA de la exponencial dentro del período, que se comporta como un diente de sierra de esa altura, con armónicas de $0.046/(n\pi)$ mA.
+Las armónicas segunda y tercera de la tabla del libro, 0.1017 y 0.0681 mA, son unas catorce veces mayores.
+
+*Verificación.*
+La fórmula cumple la condición inicial, $i(0) = 9.549\,(1 - \cos 0.046^\circ) \approx 0$.
+A los 5 ms, medio período, el coseno vale $-1$ y la exponencial 0.9975: $i = 9.549 \cdot 1.9975 = 19.07$ mA.
+La integración numérica de la ecuación diferencial con `scipy.integrate.solve_ivp` da 19.0747 mA a los 5 ms y 18.6556 mA a los 95 ms, las mismas cifras que la fórmula.
 
 Los valores de la tabla del libro (cd 8.583 mA, fundamental 8.730 mA) dependen del paso de la simulación.
 Con ngspice y la grilla por omisión de `.four` (200 puntos), la cd y la fundamental del último período valen 9.106 y 9.549 mA con un paso de 1 µs (lo mismo que la solución exacta), 9.103 y 9.542 mA con 0.1 ms, 8.869 y 8.941 mA con 1 ms, y 13.84 y 7.92 mA con 2 ms; con `fourgridsize=20000` cambia sólo la última cifra de algunos (9.543 mA con 0.1 ms; 8.868 y 8.943 mA con 1 ms).
@@ -1305,7 +1907,9 @@ Con el paréntesis impreso tampoco habría la cd de unos 9 mA que muestra la pro
 
 *Libro: ejemplo 17.13, figuras 17.38–17.40, pp. 791–792.*
 
-### Ejemplos del libro, resueltos en una línea
+### Problema de práctica 17.13
+
+El problema de práctica repite el ejemplo 17.13 con un circuito *RC*; su respuesta impresa tiene los signos cambiados, como indican las erratas que siguen.
 
 - Problema de práctica 17.13: una fuente de corriente $4\,\text{sen}(4000\pi t)$ A (2 kHz) sobre 10 Ω en paralelo con 2 F ve prácticamente sólo el capacitor ($1/(\omega C) = 39.8$ µΩ, frente a 10 Ω), y la tensión de régimen es $4/(\omega C) = 159.2$ µV de pico.
   La fuente de la figura 17.41 inyecta la corriente en el nodo superior, el borne + de $v$, y el capacitor comienza descargado: $v \approx (4/\omega C)(1 - \cos\omega t)$, siempre positiva.
@@ -1361,6 +1965,14 @@ Por eso un instrumento filtra la señal con un pasabajas antes de muestrearla (e
 
 ### Filtros
 
+Un filtro es un circuito lineal, y su efecto sobre una señal periódica se calcula como en la sección 17.4: cada componente de la entrada se multiplica por la función de transferencia evaluada en su frecuencia.
+Si la entrada es $x(t) = a_0 + \sum A_n\cos(n\omega_0t + \phi_n)$, la salida es
+
+$$
+y(t) = H(0)\,a_0 + \sum_{n=1}^{\infty}\lvert\mathbf{H}(n\omega_0)\rvert\,A_n\cos\left(n\omega_0t + \phi_n + \angle\mathbf{H}(n\omega_0)\right)
+$$
+
+El espectro de la salida es el de la entrada multiplicado, línea por línea, por la respuesta en frecuencia del filtro.
 Conocer el espectro de la entrada permite elegir un filtro que deje pasar las componentes que interesan y rechace las demás:
 
 - Un **pasabajas** con frecuencia de corte $\omega_c \ll \omega_0$ deja pasar sólo la cd: es el filtro de salida de una fuente de alimentación, que de una tensión rectificada conserva el valor promedio (figura 17.43).
@@ -1374,12 +1986,41 @@ El filtro sintonizado del [capítulo 14](cap14-respuestas-en-frecuencia.md) es u
 En la red de tres barras, con los mismos 25 A de pico de quinta armónica, la impedancia de la barra a 250 Hz pasó de 121.23 Ω (con el banco de capacitores) a 20.55 Ω (con el filtro), y la tensión armónica, de 2.85 % a 0.48 %.
 Es la misma idea del pasabanda, vista desde la carga: la corriente de cada armónica se reparte entre la red y el filtro según sus impedancias a esa frecuencia, y el diseño consiste en que el filtro tenga la menor impedancia en las armónicas que inyecta la carga ($6k \pm 1$ para un rectificador de seis pulsos) sin crear una resonancia paralela en otra.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 17.14 del libro: un diente de sierra en un pasabajas ideal
 
-**Ejemplo 17.14 del libro (p. 795).**
-El diente de sierra de la figura 17.45a), el mismo de la figura 17.9 ($\omega_0 = 2\pi$ rad/s), pasa por el pasabajas ideal de la figura 17.45b) con corte en 10 rad/s; sólo quedan la cd y la fundamental ($4\pi = 12.57 > 10$), así que $y(t) = \tfrac12 - \tfrac1\pi\,\text{sen}\,2\pi t$.
+El diente de sierra de la figura 17.45a), el mismo de la figura 17.9, se aplica a un filtro pasabajas ideal cuya ganancia vale 1 hasta 10 rad/s y 0 por encima, figura 17.45b); se pide la salida (pp. 795–796).
 
 ![Figura 17.45: a) diente de sierra x(t) que sube de 0 a 1 en cada segundo, entre t = −1 y t = 3; b) módulo |H| del pasabajas ideal, 1 entre ω = 0 y ω = 10 rad/s y 0 después.](img/cap17/fig-17-45.png)
+
+*Planteo.*
+La entrada es periódica, con $T = 1$ s y $\omega_0 = 2\pi$ rad/s, y su serie es la del problema de práctica 17.2.
+El filtro es lineal, así que la salida se obtiene componente por componente: cada una se multiplica por la ganancia del filtro en su frecuencia.
+Como el filtro es ideal, esa ganancia sólo puede valer 1 o 0, y basta comparar cada $n\omega_0$ con la frecuencia de corte, $\omega_c = 10$ rad/s.
+
+*Ecuaciones.*
+
+$$
+x(t) = \frac12 - \frac1\pi\,\text{sen}\,\omega_0t - \frac{1}{2\pi}\,\text{sen}\,2\omega_0t - \frac{1}{3\pi}\,\text{sen}\,3\omega_0t - \cdots,
+\qquad
+\lvert\mathbf{H}(n\omega_0)\rvert = \begin{cases} 1, & n\omega_0 < 10\ \text{rad/s} \\ 0, & n\omega_0 > 10\ \text{rad/s} \end{cases}
+$$
+
+*Solución.*
+
+| Componente | cd | 1 | 2 | 3 |
+|:--|:--|:--|:--|:--|
+| $n\omega_0$ (rad/s) | 0 | 6.283 | 12.566 | 18.850 |
+| Amplitud en la entrada | 0.5 | 0.3183 | 0.1592 | 0.1061 |
+| $\lvert\mathbf{H}\rvert$ | 1 | 1 | 0 | 0 |
+
+Sólo quedan la cd y la fundamental ($4\pi = 12.57 > 10$), así que $y(t) = \tfrac12 - \tfrac1\pi\,\text{sen}\,2\pi t$.
+La salida es una senoide de 1 Hz montada sobre la cd, que oscila entre 0.1817 y 0.8183.
+
+*Verificación.*
+El teorema de Parseval da el balance de lo que pasa y lo que se rechaza.
+El valor cuadrático medio de la entrada es $\int_0^1 t^2\,dt = 0.3333$, y el de la salida, $0.5^2 + \tfrac12(1/\pi)^2 = 0.25 + 0.0507 = 0.3007$, el 90.2 %.
+Las armónicas rechazadas suman $\tfrac12\sum_{n \ge 2}\tfrac{1}{n^2\pi^2} = \tfrac1{12} - \tfrac{1}{2\pi^2} = 0.03267$, y $0.30066 + 0.03267 = 0.33333$.
+En valores rms, la entrada tiene 0.5774 y la salida 0.5483.
 
 ??? example "Código del ejemplo 17.14"
 
@@ -1394,6 +2035,10 @@ El diente de sierra de la figura 17.45a), el mismo de la figura 17.9 ($\omega_0 
         ```matlab title="ejemplo_17_14.m"
         --8<-- "docs/apuntes/src/cap17/ejemplo_17_14.m"
         ```
+
+### Problema de práctica 17.14
+
+El problema de práctica cambia el pasabajas por un pasabanda, y se resuelve con la misma tabla.
 
 - Problema de práctica 17.14: con un pasabanda ideal entre 15 y 35 rad/s pasan $n = 3$ (18.85 rad/s), 4 (25.13) y 5 (31.42), y $y(t) = -\tfrac{1}{3\pi}\,\text{sen}\,3\omega_0t - \tfrac{1}{4\pi}\,\text{sen}\,4\omega_0t - \tfrac{1}{5\pi}\,\text{sen}\,5\omega_0t$.
 

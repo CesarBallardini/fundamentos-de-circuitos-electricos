@@ -100,11 +100,54 @@ En el capítulo 15 del libro $s$ pasa a ser la variable de la transformada de La
     Antes de graficar conviene evaluar $\omega \to 0$ y $\omega \to \infty$: un inductor es un cortocircuito en cd y un abierto a frecuencia infinita, y un capacitor a la inversa.
     Los dos valores límite de $\mathbf{H}$ que se leen así en el circuito deben coincidir con los de la fórmula.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 14.1 del libro: un circuito $RC$ con la salida en el capacitor
 
-- Ejemplo 14.1 (p. 615): en el circuito $RC$ con la salida en el capacitor (figura 14.2), la división de tensión da $\mathbf{H} = 1/(1 + j\omega RC)$, es decir $H = 1/\sqrt{1 + (\omega/\omega_0)^2}$ y $\phi = -\tan^{-1}(\omega/\omega_0)$, con $\omega_0 = 1/RC$; en $\omega = \omega_0$, $H = 0.707$ y $\phi = -45^\circ$, y en $\omega = 10\,\omega_0$, $H = 0.0995$ y $\phi = -84.3^\circ$ (tabla 14.1). Es el filtro pasabajas de la sección 14.7.
+Se piden la función de transferencia $\mathbf{V}_o/\mathbf{V}_s$ del circuito $RC$ de la figura 14.2 y su respuesta en frecuencia, con $v_s = V_m\cos\omega t$ (p. 615).
 
 ![Figura 14.2: circuito RC del ejemplo 14.1. a) En el dominio del tiempo: fuente vs(t) con el + arriba, resistencia R en serie y capacitor C hacia abajo, con la salida vo(t) sobre C, + arriba. b) El mismo circuito en el dominio de la frecuencia: fuente Vs, R y la impedancia 1/jωC, con la salida Vo.](img/cap14/fig-14-02.png)
+
+*Planteo.*
+En el dominio de la frecuencia la fuente es el fasor $\mathbf{V}_s$, la resistencia conserva su valor $R$ y el capacitor es la impedancia $1/j\omega C$ (figura 14.2b).
+Los dos elementos están en serie y la salida es la tensión del capacitor, de modo que corresponde un divisor de tensión.
+La incógnita es el cociente $\mathbf{H} = \mathbf{V}_o/\mathbf{V}_s$, y de él se obtienen el módulo $H$ y la fase $\phi$ en función de $\omega$.
+
+*Ecuaciones.*
+El divisor da la impedancia del capacitor sobre la suma de las dos; al multiplicar el numerador y el denominador por $j\omega C$ queda un único término dependiente de la frecuencia:
+
+$$
+\mathbf{H}(\omega) = \frac{1/j\omega C}{R + 1/j\omega C} = \frac{1}{1 + j\omega RC} = \frac{1}{1 + j\omega/\omega_0},
+\qquad
+\omega_0 = \frac{1}{RC}
+$$
+
+El módulo de un cociente es el cociente de los módulos, y su fase es la del numerador (cero) menos la del denominador:
+
+$$
+H = \frac{1}{\sqrt{1 + (\omega/\omega_0)^2}},
+\qquad
+\phi = -\tan^{-1}\frac{\omega}{\omega_0}
+$$
+
+La respuesta depende sólo del cociente $\omega/\omega_0$: dos circuitos con el mismo producto $RC$ tienen la misma curva.
+
+*Solución.*
+Se evalúan las dos expresiones en algunos puntos; la tabla 14.1 del libro da los mismos valores con dos cifras.
+
+| $\omega/\omega_0$ | 0 | 1 | 2 | 3 | 10 | 20 | 100 |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| $H$ | 1 | 0.7071 | 0.4472 | 0.3162 | 0.0995 | 0.0499 | 0.0100 |
+| $\phi$ | 0° | −45° | −63.43° | −71.57° | −84.29° | −87.14° | −89.43° |
+| $20\log_{10}H$ (dB) | 0 | −3.01 | −6.99 | −10.00 | −20.04 | −26.03 | −40.00 |
+
+En $\omega = \omega_0$, $H = 0.707$ y $\phi = -45^\circ$, y en $\omega = 10\,\omega_0$, $H = 0.0995$ y $\phi = -84.3^\circ$.
+El módulo decrece de 1 a 0 sin máximos intermedios y la fase pasa de 0° a $-90^\circ$: el circuito transmite las frecuencias bajas y atenúa las altas, y es el filtro pasabajas de la sección 14.7.
+Por encima de $10\,\omega_0$ el módulo se aproxima a $\omega_0/\omega$, de modo que cada factor 10 de frecuencia lo divide por 10 (20 dB menos): es la recta de $-20$ dB por década del polo simple de la sección 14.4.
+
+*Verificación.*
+Por otro camino, la tensión de la resistencia es la otra parte del divisor, $\mathbf{V}_R = \mathbf{V}_s\,j\omega RC/(1 + j\omega RC)$, y la ley de tensiones de Kirchhoff exige $\mathbf{V}_R + \mathbf{V}_o = \mathbf{V}_s$.
+En $\omega_0$, con $\mathbf{V}_s = 1\angle 0^\circ$, resultan $\mathbf{V}_R = 0.7071\angle 45^\circ = 0.5 + j0.5$ y $\mathbf{V}_o = 0.7071\angle{-45^\circ} = 0.5 - j0.5$, cuya suma es 1.
+Las dos tensiones están en cuadratura, y por eso se suman sus cuadrados y no sus módulos: $0.5 + 0.5 = 1$ en $\omega_0$ y $0.9901 + 0.0099 = 1$ en $10\,\omega_0$.
+Los extremos se leen en el circuito: en cd el capacitor es un circuito abierto, no hay corriente ni caída en $R$ y $H = 1$; a frecuencia infinita es un cortocircuito y $H = 0$.
 
 ??? example "Código del ejemplo 14.1"
 
@@ -126,10 +169,51 @@ En el capítulo 15 del libro $s$ pasa a ser la variable de la transformada de La
         --8<-- "docs/apuntes/src/cap14/ejemplo_14_1.m"
         ```
 
-- Problema de práctica 14.1: con la salida en el inductor de un circuito $RL$, $\mathbf{H} = j\omega L/(R + j\omega L)$, que vale 0 en cd y 1 a frecuencia infinita (un pasaaltas).
-- Ejemplo 14.2 (p. 617): en el circuito de la figura 14.6, la división de corriente entre la rama de $4\,\Omega$ y 2 H y el capacitor de 0.5 F da $\mathbf{I}_o/\mathbf{I}_i = s(s + 2)/(s^2 + 2s + 1)$; los ceros están en $s = 0$ y $s = -2$, y hay un **polo doble** en $s = -1$, porque $s^2 + 2s + 1 = (s + 1)^2$.
+!!! warning "Errata del libro"
+    Ejemplo 14.1, p. 615, dice $\mathbf{V}_o/\mathbf{V}_s = (1/j\omega C)/(R\,+)$, con el denominador incompleto; debe decir $(1/j\omega C)/(R + 1/j\omega C)$, porque el divisor de tensión lleva en el denominador la suma de las dos impedancias en serie.
+
+!!! warning "Errata del libro"
+    Ejemplo 14.1, p. 616, dice que la respuesta de la figura 14.3 se explica «en la sección 14.6.1»; debe decir sección 14.7.1, porque el filtro pasabajas se trata en el apartado 14.7.1 y la sección 14.6 es la de resonancia en paralelo.
+
+El problema de práctica 14.1 repite el planteo con la salida en el inductor de un circuito $RL$: $\mathbf{H} = j\omega L/(R + j\omega L)$, que vale 0 en cd y 1 a frecuencia infinita (un pasaaltas).
+
+### Ejemplo 14.2 del libro: ganancia de corriente, polos y ceros
+
+Se piden la ganancia de corriente $\mathbf{I}_o/\mathbf{I}_i$ del circuito de la figura 14.6, sus polos y sus ceros (p. 617).
 
 ![Figura 14.6: circuito del ejemplo 14.2. Una fuente de corriente ii(t), con la flecha hacia arriba, alimenta dos ramas en paralelo: a la izquierda, una resistencia de 4 Ω en serie con una bobina de 2 H; a la derecha, un capacitor de 0.5 F recorrido por la corriente io(t), hacia abajo.](img/cap14/fig-14-06.png)
+
+*Planteo.*
+La fuente de corriente alimenta dos ramas en paralelo: la de $4\,\Omega$ en serie con 2 H, de impedancia $\mathbf{Z}_1 = 4 + j2\omega$, y la del capacitor de 0.5 F, de impedancia $\mathbf{Z}_C = 1/(j0.5\,\omega)$.
+La salida es la corriente del capacitor, y la obtiene una división de corriente: la corriente de una rama es la total multiplicada por la impedancia de la **otra** rama y dividida por la suma de las dos.
+
+*Ecuaciones.*
+
+$$
+\frac{\mathbf{I}_o}{\mathbf{I}_i} = \frac{\mathbf{Z}_1}{\mathbf{Z}_1 + \mathbf{Z}_C} = \frac{4 + j2\omega}{4 + j2\omega + 1/(j0.5\,\omega)}
+$$
+
+Se multiplican el numerador y el denominador por $j0.5\,\omega$ y se escribe $s = j\omega$.
+El numerador queda $0.5s(4 + 2s) = s^2 + 2s$, y el denominador, el mismo polinomio más 1:
+
+$$
+\frac{\mathbf{I}_o}{\mathbf{I}_i} = \frac{s(s + 2)}{s^2 + 2s + 1},
+\qquad
+s = j\omega
+$$
+
+*Solución.*
+Los ceros son las raíces del numerador, $s = 0$ y $s = -2$.
+El denominador es un cuadrado perfecto, $s^2 + 2s + 1 = (s + 1)^2$, de modo que hay un **polo doble** en $s = -1$.
+El cero en el origen tiene una lectura directa en el circuito: en cd el capacitor es un circuito abierto y no conduce.
+Como el numerador y el denominador son del mismo grado, la ganancia tiende a 1 a frecuencia infinita, donde el capacitor es un cortocircuito y recibe toda la corriente.
+Entre los dos extremos el módulo, $\omega\sqrt{\omega^2 + 4}/(\omega^2 + 1)$, supera la unidad (1.118 en $\omega = 1$ rad/s y 1.131 en $\omega = 2$ rad/s): la corriente de la rama inductiva queda en parte en oposición con la del capacitor, y la del capacitor resulta mayor que la de la fuente.
+Una ganancia de corriente mayor que 1 en un circuito pasivo no es una ganancia de potencia.
+
+*Verificación.*
+En $\omega = 1$ rad/s, con las impedancias y sin la fórmula: $\mathbf{Z}_1 = 4 + j2\,\Omega$ y $\mathbf{Z}_C = -j2\,\Omega$, cuya suma es $4\,\Omega$, de modo que $\mathbf{I}_o/\mathbf{I}_i = (4 + j2)/4 = 1 + j0.5 = 1.118\angle 26.57^\circ$.
+La fórmula da el mismo resultado: $j(j + 2)/(j + 1)^2 = (-1 + j2)/(j2) = 1 + j0.5$.
+La ley de corrientes deja para la otra rama $\mathbf{I}_1 = \mathbf{I}_i - \mathbf{I}_o = -j0.5\,\mathbf{I}_i$, y la ley de Ohm lo confirma: la tensión común es $\mathbf{Z}_C\mathbf{I}_o = (1 - j2)\,\mathbf{I}_i$ (en volts por ampere), y dividida por $\mathbf{Z}_1$ da $(1 - j2)/(4 + j2) = -j0.5$.
 
 ??? example "Código del ejemplo 14.2"
 
@@ -144,6 +228,8 @@ En el capítulo 15 del libro $s$ pasa a ser la variable de la transformada de La
         ```matlab title="ejemplo_14_2.m"
         --8<-- "docs/apuntes/src/cap14/ejemplo_14_2.m"
         ```
+
+El problema de práctica 14.2 (figura 14.7 del libro) pide una transferencia de impedancia cuyos polos son complejos conjugados, $-2 \pm j$: conviene resolverlo para ver el caso que el ejemplo no cubre.
 
 *Libro: sección 14.2, ecuaciones (14.1)–(14.3), figuras 14.1–14.7, ejemplos 14.1 y 14.2, pp. 614–617.*
 
@@ -166,14 +252,24 @@ Duplicar la potencia son $+3$ dB y reducirla a la mitad son $-3$ dB (ecuaciones 
 
 ### Tensiones y corrientes: 20 log
 
-Si la potencia de entrada $P_1 = V_1^2/2R_1$ y la de salida $P_2 = V_2^2/2R_2$ se escriben con tensiones (figura 14.8 del libro),
+La red de la figura 14.8 del libro tiene una resistencia de entrada $R_1$, sobre la que se mide $V_1$, y una de carga $R_2$, sobre la que se mide $V_2$.
+Con las potencias escritas con amplitudes, $P_1 = V_1^2/2R_1$ y $P_2 = V_2^2/2R_2$, el cociente de (14.5) es un producto de dos factores, y el logaritmo lo separa en dos sumandos:
+
+$$
+G_{\text{dB}} = 10\log_{10}\frac{V_2^2/R_2}{V_1^2/R_1}
+= 10\log_{10}\left(\frac{V_2}{V_1}\right)^2 + 10\log_{10}\frac{R_1}{R_2}
+\tag{14.8}
+$$
+
+El exponente 2 pasa delante del logaritmo como factor, y el segundo término cambia de signo al invertir su cociente:
 
 $$
 G_{\text{dB}} = 20\log_{10}\frac{V_2}{V_1} - 10\log_{10}\frac{R_2}{R_1}
 \tag{14.9}
 $$
 
-y cuando las dos resistencias son iguales queda sólo el primer término:
+Por ejemplo, con valores elegidos para ilustrar, una tensión diez veces mayor sobre una resistencia cuatro veces mayor da $20 - 6.02 = 13.98$ dB, lo mismo que el cociente de potencias, $10\log_{10}(100/4) = 13.98$ dB: la ganancia de tensión es 10, pero la de potencia es 25 y no 100.
+Cuando las dos resistencias son iguales queda sólo el primer término:
 
 $$
 G_{\text{dB}} = 20\log_{10}\frac{V_2}{V_1},
@@ -248,6 +344,17 @@ Hay cuatro clases de factores, cada uno como polo o como cero; la tabla resume s
 
 Un polo es el mismo factor elevado a $-N$: las pendientes y las fases cambian de signo.
 
+### La constante y los factores en el origen
+
+La constante $K$ no depende de la frecuencia: aporta $20\log_{10}|K|$ dB a toda la curva de magnitud, que sube o baja sin cambiar de forma, y una fase de 0° si es positiva o de $\pm 180^\circ$ si es negativa (figura 14.9 del libro).
+
+El cero en el origen, $j\omega$, tiene módulo $\omega$ y fase de 90° a toda frecuencia.
+Su magnitud, $20\log_{10}\omega$, es una función lineal de la abscisa del diagrama, que es $\log_{10}\omega$: por eso se dibuja como una recta, que pasa por 0 dB en $\omega = 1$ rad/s y sube 20 dB cada vez que la frecuencia se multiplica por 10 (figura 14.10 del libro).
+Con $(j\omega)^N$ la pendiente es de $20N$ dB/década y la fase de $90N^\circ$; con $N$ negativo (polos en el origen), las dos cambian de signo.
+
+De ahí resulta la utilidad de la forma estándar.
+Como todos los demás factores valen 1 a frecuencias bajas, la asíntota de baja frecuencia del diagrama completo es la de $K(j\omega)^{\pm N}$ sola: una recta que pasa por $20\log_{10}|K|$ dB en $\omega = 1$ rad/s, horizontal si no hay factores en el origen.
+
 ### El cero simple y su error de 3 dB
 
 Para $(1 + j\omega/z_1)$ los dos extremos son
@@ -260,6 +367,7 @@ $$
 $$
 
 dos rectas que se cortan en $\omega = z_1$.
+Las dos resultan del módulo $\sqrt{1 + (\omega/z_1)^2}$: muy por debajo de $z_1$ el segundo sumando es despreciable y el módulo vale 1; muy por encima domina, y el módulo se aproxima a $\omega/z_1$, que en el diagrama es una recta de 20 dB/década.
 El error más grande de la aproximación está en la esquina, donde el valor exacto es $20\log_{10}\sqrt2 = 3.01$ dB por encima de las asíntotas; una octava hacia cada lado (en $z_1/2$ y $2z_1$) el error ya es de 0.97 dB.
 La fase $\tan^{-1}(\omega/z_1)$ vale 0, 45° y 90° en $\omega = 0$, $z_1$ e $\infty$ (ecuación 14.18); la recta de 45° por década entre $z_1/10$ y $10z_1$ tiene un error de 5.7° en sus extremos (figura 14.11 del libro).
 
@@ -275,7 +383,7 @@ $$
 baja de 0° a $-180^\circ$, pasando por $-90^\circ$ exactamente en $\omega_n$; su recta tiene $-90^\circ$ por década entre $\omega_n/10$ y $10\omega_n$.
 Las asíntotas son las mismas que las del polo doble $(1 + j\omega/\omega_n)^{-2}$, que es el caso $\zeta_2 = 1$, pero la curva real depende fuertemente de $\zeta_2$:
 
-- en $\omega = \omega_n$ el valor exacto es $-20\log_{10}(2\zeta_2)$ dB: $-3$ dB con $\zeta_2 = 0.707$, $+14$ dB con $\zeta_2 = 0.1$ y $+20$ dB con $\zeta_2 = 0.05$;
+- en $\omega = \omega_n$ la parte real del factor, $1 - \omega^2/\omega_n^2$, se anula y queda sólo $j2\zeta_2$, de modo que el valor exacto es $-20\log_{10}(2\zeta_2)$ dB: $-3$ dB con $\zeta_2 = 0.707$, $+14$ dB con $\zeta_2 = 0.1$ y $+20$ dB con $\zeta_2 = 0.05$;
 - si $\zeta_2 < 1/\sqrt2$ hay un **pico** por encima de la asíntota, en $\omega_n\sqrt{1 - 2\zeta_2^2}$, de altura $1/\big(2\zeta_2\sqrt{1 - \zeta_2^2}\big)$;
 - cuanto menor es $\zeta_2$, más brusco es el salto de fase alrededor de $\omega_n$.
 
@@ -287,6 +395,19 @@ Un cero cuadrático da las mismas curvas invertidas ($+40$ dB/década y $+90^\ci
 !!! tip "Dibujar de izquierda a derecha"
     Una vez practicada la suma de factores hay un método abreviado: se parte de la asíntota de baja frecuencia (la del factor $K(j\omega)^{\pm N}$) y se avanza hacia la derecha; en cada esquina la pendiente **sube** 20 dB/década por cada cero simple y **baja** 20 dB/década por cada polo simple (40 si es cuadrático).
     El mismo razonamiento al revés sirve para leer $\mathbf{H}$ en un diagrama dado.
+
+### Procedimiento para trazar un diagrama de Bode
+
+Los ejemplos 14.3 a 14.5 siguen los mismos pasos:
+
+1. **Forma estándar.** Cada factor $(j\omega + a)$ se divide por $a$ para que valga 1 en cd; la constante $K$ reúne esos cocientes.
+2. **Esquinas.** Se ordenan de menor a mayor las frecuencias de esquina, y se anota en cada una si es un cero o un polo y su multiplicidad.
+3. **Asíntota de baja frecuencia.** Es la de $K(j\omega)^{\pm N}$: pasa por $20\log_{10}|K|$ dB en $\omega = 1$ rad/s, con pendiente de $\pm 20N$ dB/década.
+4. **Magnitud.** Se avanza hacia la derecha y en cada esquina se cambia la pendiente: $+20$ dB/década por cada cero simple, $-20$ por cada polo simple, y el doble si el factor es doble o cuadrático. El nivel en una esquina se calcula desde la anterior, con la pendiente del tramo y el logaritmo del cociente de las dos frecuencias.
+5. **Fase.** Se parte de la fase de $K(j\omega)^{\pm N}$; cada factor simple agrega una rampa de $\pm 45^\circ$ por década entre un décimo y diez veces su esquina ($\pm 90^\circ$ por década si es doble o cuadrático), y las rampas se suman por tramos.
+6. **Corrección.** Si se requiere la curva exacta, se corrige cerca de cada esquina: 3 dB en una esquina simple, 1 dB a una octava, y $-20\log_{10}(2\zeta)$ en una cuadrática.
+
+Cuando dos esquinas están a menos de una década, sus correcciones se superponen, como muestran los ejemplos.
 
 ### Ejemplo 14.3 del libro: dos esquinas y un cero en el origen
 
@@ -336,13 +457,59 @@ Una fuente de transferencia `s_xfer` de ngspice con numerador $[200,\ 0]$ y deno
         --8<-- "docs/apuntes/src/cap14/ejemplo_14_3.m"
         ```
 
-### Ejemplos del libro, resueltos en una línea
+Los tres ejemplos que siguen no tienen circuito: parten de una función de transferencia (14.4 y 14.5) o de un diagrama de Bode (14.6), y lo que se muestra es la gráfica del libro.
 
-Los tres son ejemplos sin circuito: parten de una función de transferencia (14.4 y 14.5) o de un diagrama de Bode (14.6), y lo que se muestra es la gráfica del libro.
+### Ejemplo 14.4 del libro: un polo en el origen, un polo doble y un cero
 
-- Ejemplo 14.4 (p. 625): $\mathbf{H} = (j\omega + 10)/\big[j\omega(j\omega + 5)^2\big] = 0.4(1 + j\omega/10)/\big[j\omega(1 + j\omega/5)^2\big]$; la asíntota parte con $-20$ dB/década (polo en el origen, que corta $20\log_{10}0.4 = -7.96$ dB en $\omega = 1$), pasa a $-60$ dB/década en $\omega = 5$ (polo doble) y a $-40$ dB/década en $\omega = 10$ (cero); la fase va de $-90^\circ$ a $-180^\circ$.
+Se piden los diagramas de Bode de $\mathbf{H}(\omega) = (j\omega + 10)/\big[j\omega(j\omega + 5)^2\big]$ (p. 625).
+
+*Planteo.*
+La función tiene un polo en el origen, un polo doble con esquina en 5 rad/s y un cero simple con esquina en 10 rad/s.
+Se aplica el procedimiento de la sección: forma estándar, asíntota de baja frecuencia y cambios de pendiente en las dos esquinas.
+
+*Ecuaciones.*
+Se divide el numerador por 10 y el denominador por $5^2 = 25$; la constante es $K = 10/25 = 0.4$:
+
+$$
+\mathbf{H}(\omega) = \frac{0.4\,(1 + j\omega/10)}{j\omega\,(1 + j\omega/5)^2}
+$$
+
+$$
+H_{\text{dB}} = 20\log_{10}0.4 + 20\log_{10}\left|1 + \frac{j\omega}{10}\right| - 20\log_{10}\omega - 40\log_{10}\left|1 + \frac{j\omega}{5}\right|
+$$
+
+$$
+\phi = \tan^{-1}\frac{\omega}{10} - 90^\circ - 2\tan^{-1}\frac{\omega}{5}
+$$
+
+*Solución.*
+La magnitud asintótica tiene tres tramos:
+
+- Por debajo de 5 rad/s sólo actúan la constante y el polo en el origen: $0.4/\omega$, una recta de $-20$ dB/década que vale $20\log_{10}0.4 = -7.96$ dB en $\omega = 1$ y llega a $-7.96 - 20\log_{10}5 = -21.94$ dB en la primera esquina.
+- Entre 5 y 10 rad/s el polo doble resta 40 dB/década y la pendiente es de $-60$ dB/década; la asíntota es $10/\omega^3$ y vale $-40.00$ dB en $\omega = 10$.
+- Por encima de 10 rad/s el cero devuelve 20 dB/década y la pendiente queda en $-40$ dB/década; la asíntota es $1/\omega^2$ y vale $-80$ dB en $\omega = 100$.
+
+La fase asintótica parte de $-90^\circ$, por el polo en el origen.
+El polo doble aporta una rampa de $-90^\circ$ por década entre 0.5 y 50 rad/s, y el cero, una de $+45^\circ$ por década entre 1 y 100 rad/s; sumadas, la pendiente es de $-90^\circ$ por década entre 0.5 y 1, de $-45^\circ$ por década entre 1 y 50 y de $+45^\circ$ por década entre 50 y 100, donde termina en $-180^\circ$.
+
+| $\omega$ (rad/s) | 0.1 | 1 | 5 | 10 | 100 |
+|:--|--:|--:|--:|--:|--:|
+| Asíntota (dB) | 12.04 | −7.96 | −21.94 | −40.00 | −80.00 |
+| Valor exacto (dB) | 12.04 | −8.26 | −26.99 | −38.93 | −79.98 |
+| Fase exacta | −91.72° | −106.91° | −153.43° | −171.87° | −179.99° |
+
+Las diferencias en las esquinas se explican con las correcciones de cada factor.
+En $\omega = 5$ la curva exacta está 5.05 dB debajo de la asíntota: 6.02 dB del polo doble (dos veces 3.01) menos 0.97 dB del cero, que está a una octava.
+En $\omega = 10$ está 1.07 dB arriba: 3.01 dB del cero menos $2 \times 0.97$ dB del polo doble.
+La asíntota de fase baja hasta $-193.5^\circ$ en $\omega = 50$, mientras que la fase exacta nunca pasa de $-180^\circ$ (allí vale $-179.89^\circ$): es el mayor error de las rectas de fase en este ejemplo.
 
 ![Figura 14.15: diagramas de Bode asintóticos del ejemplo 14.4, entre ω = 0.1 y 100. a) Magnitud: en líneas punteadas, los términos 20 log 0.4 (recta horizontal en −8 dB), −20 log|jω| (−20 dB/década por ω = 1), 20 log|1 + jω/10| y −40 log|1 + jω/5|; en línea continua, la suma, con −20 dB/década hasta ω = 5, −60 dB/década entre 5 y 10 y −40 dB/década después. b) Fase: en punteadas, tan⁻¹(ω/10), −90° y −2 tan⁻¹(ω/5); en continua, la suma, que parte de −90°, baja con −90°/década desde 0.5, sigue con −45°/década y vuelve a subir con 45°/década hasta −180°.](img/cap14/fig-14-15.png)
+
+*Verificación.*
+Los dos extremos se obtienen sin la forma estándar, conservando en cada factor sólo el término dominante.
+A frecuencias altas, $\mathbf{H} \to j\omega/\big[j\omega\,(j\omega)^2\big] = -1/\omega^2$: módulo $1/\omega^2$ ($-80$ dB en $\omega = 100$) y fase de $-180^\circ$.
+A frecuencias bajas, $\mathbf{H} \to 10/(25\,j\omega) = 0.4/j\omega$: 12.04 dB en $\omega = 0.1$ y fase de $-90^\circ$.
+En la primera esquina, con números complejos: $\mathbf{H}(5) = (10 + j5)/\big[j5\,(5 + j5)^2\big] = 11.180\angle 26.57^\circ/(5\angle 90^\circ \cdot 50\angle 90^\circ) = 0.04472\angle{-153.43^\circ}$, es decir $-26.99$ dB.
 
 ??? example "Código del ejemplo 14.4"
 
@@ -358,9 +525,59 @@ Los tres son ejemplos sin circuito: parten de una función de transferencia (14.
         --8<-- "docs/apuntes/src/cap14/ejemplo_14_4.m"
         ```
 
-- Ejemplo 14.5 (p. 626): $\mathbf{H} = (s + 1)/(s^2 + 60s + 100) = 0.01(1 + j\omega)/\big[1 + j0.6\,\omega + (j\omega/10)^2\big]$, con $\omega_n = 10$ y $2\zeta\omega_n = 60$, es decir $\zeta = 3$: el «polo cuadrático» son en realidad dos polos reales, en $s = -1.716$ y $s = -58.28$, y la asíntota de polo doble en 10 es una aproximación deficiente. Por eso el valor exacto en $\omega = 10$ ($-35.52$ dB) está lejos de la asíntota, mientras que en $\omega = 1$ y $\omega = 100$ los cálculos del libro con $\zeta = 0$ ($-36.90$ dB y $-39.91$ dB) se parecen a las exactas ($-38.26$ dB y $-41.27$ dB).
+### Ejemplo 14.5 del libro: un «polo cuadrático» con $\zeta = 3$
+
+Se piden los diagramas de Bode de $\mathbf{H}(s) = (s + 1)/(s^2 + 60s + 100)$ (p. 626).
+
+*Planteo.*
+La función tiene un cero simple con esquina en 1 rad/s y un denominador de segundo grado.
+Al llevarlo a la forma estándar se identifican $\omega_n$ y $\zeta$, y el valor de $\zeta$ indica si el factor es un par de polos complejos ($\zeta < 1$) o dos polos reales ($\zeta > 1$).
+
+*Ecuaciones.*
+Se divide el numerador y el denominador por 100:
+
+$$
+\mathbf{H}(\omega) = \frac{0.01\,(1 + j\omega)}{1 + j0.6\,\omega + (j\omega/10)^2}
+$$
+
+Comparando con (14.15), $\omega_n = 10$ rad/s y $2\zeta/\omega_n = 0.6$, es decir $2\zeta\omega_n = 60$ y $\zeta = 3$.
+Como $\zeta > 1$, el «polo cuadrático» son en realidad dos polos reales, las raíces de $s^2 + 60s + 100$: $s = -30 \pm \sqrt{800}$, es decir $s = -1.716$ y $s = -58.28$ (su suma es $-60$ y su producto, 100).
+
+$$
+H_{\text{dB}} = -40 + 20\log_{10}|1 + j\omega| - 20\log_{10}\left|1 + j0.6\,\omega - \frac{\omega^2}{100}\right|,
+\qquad
+\phi = \tan^{-1}\omega - \tan^{-1}\frac{0.6\,\omega}{1 - \omega^2/100}
+$$
+
+*Solución.*
+El libro dibuja el factor de segundo grado como un polo doble en $\omega_n = 10$ rad/s.
+Con esa aproximación la magnitud es plana en $-40$ dB hasta 1 rad/s, sube 20 dB/década por el cero hasta $-20$ dB en $\omega = 10$, y desde ahí baja 20 dB/década ($+20$ del cero y $-40$ del polo doble) hasta $-40$ dB en $\omega = 100$.
+La fase asintótica sube a 45° en $\omega = 1$, vuelve a 0° en 10 y llega a $-90^\circ$ en 100.
+El libro controla el resultado con $\zeta = 0$, es decir con $(s + 1)/(s^2 + 100)$, en tres frecuencias; la tabla agrega los valores exactos.
+
+| $\omega$ (rad/s) | 1 | 10 | 100 |
+|:--|--:|--:|--:|
+| Asíntota del libro (dB) | −40 | −20 | −40 |
+| Cálculo del libro con $\zeta = 0$ (dB) | −36.90 | infinito | −39.91 |
+| Valor exacto (dB) | −38.26 | −35.52 | −41.27 |
+| Fase exacta | 13.78° | −5.71° | −59.35° |
+
+La asíntota de polo doble en 10 es una aproximación deficiente.
+Por eso el valor exacto en $\omega = 10$ ($-35.52$ dB) está lejos de la asíntota, 15.5 dB más abajo, mientras que en $\omega = 1$ y $\omega = 100$ los cálculos del libro con $\zeta = 0$ ($-36.90$ dB y $-39.91$ dB) se parecen a las exactas ($-38.26$ dB y $-41.27$ dB).
+La fase exacta también se aparta: 13.78° en $\omega = 1$, donde la asíntota indica 45°.
 
 ![Figura 14.17: diagramas de Bode asintóticos del ejemplo 14.5, entre ω = 0.1 y 100. Magnitud (primer panel): la constante −20 log 100 da −40 dB; el cero 20 log|1 + jω| sube 20 dB/década desde ω = 1 y el polo cuadrático baja 40 dB/década desde ω = 10, de modo que la suma sube de −40 dB a −20 dB entre 1 y 10 y después baja con −20 dB/década. Fase (segundo panel): tan⁻¹ ω sube hasta 90° y el término del polo cuadrático baja hasta −180°; la suma sube a 45° en ω = 1, vuelve a 0° en 10 y llega a −90° en 100.](img/cap14/fig-14-17.png)
+
+*Verificación.*
+Por otro camino, se traza el diagrama con los dos polos reales, que es la forma estándar correcta cuando $\zeta > 1$:
+
+$$
+\mathbf{H}(\omega) = \frac{0.01\,(1 + j\omega)}{(1 + j\omega/1.716)(1 + j\omega/58.28)}
+$$
+
+Las esquinas son 1, 1.716 y 58.28 rad/s.
+La asíntota es plana en $-40$ dB hasta 1 rad/s, sube 20 dB/década hasta $-40 + 20\log_{10}1.716 = -35.31$ dB en la esquina del primer polo, queda plana hasta 58.28 rad/s y baja después 20 dB/década, hasta $-40.00$ dB en $\omega = 100$.
+En $\omega = 10$ esta asíntota difiere sólo 0.21 dB del valor exacto, contra los 15.5 dB de la asíntota de polo doble; en los dos extremos las dos coinciden.
 
 ??? example "Código del ejemplo 14.5"
 
@@ -376,9 +593,49 @@ Los tres son ejemplos sin circuito: parten de una función de transferencia (14.
         --8<-- "docs/apuntes/src/cap14/ejemplo_14_5.m"
         ```
 
-- Ejemplo 14.6 (p. 628): en el diagrama de la figura 14.19, la recta de $+20$ dB/década desplazada 40 dB revela un cero en el origen con $K = 100$, y cada quiebre hacia abajo, en 1, 5 y 20 rad/s, un polo simple: $\mathbf{H} = 10^4 s/\big[(s + 1)(s + 5)(s + 20)\big]$.
+!!! warning "Errata del libro"
+    Figura 14.17, p. 627, rotula los dos paneles con b); el primero debe decir a), porque el pie de la figura llama a) al diagrama de magnitud y b) al de fase.
+
+!!! warning "Errata del libro"
+    Ejemplo 14.5, p. 628, dice $H_{\text{dB}} = 20\log_{10}100 - 20\log_{10}9900 = 39.91$ dB; debe decir $-39.91$ dB, porque $20\log_{10}100 = 40$ y $20\log_{10}9900 = 79.91$.
+
+!!! warning "Errata del libro"
+    Ejemplo 14.5, p. 628, dice «puesto que $\zeta = 6$»; debe decir $\zeta = 3$, porque en $s^2 + 60s + 100$ el término lineal es $2\zeta\omega_n = 60$, con $\omega_n = 10$.
+
+### Ejemplo 14.6 del libro: la función de transferencia leída en un diagrama
+
+Se da el diagrama de Bode de magnitud de la figura 14.19 y se pide la función de transferencia $\mathbf{H}(\omega)$ (p. 628).
 
 ![Figura 14.19: diagrama de Bode de magnitud dado en el ejemplo 14.6, con ω de 0.1 a 100 en escala logarítmica. Sube con +20 dB/década hasta 40 dB en ω = 1, queda plano en 40 dB entre 1 y 5, baja con −20 dB/década entre 5 y 20 y con −40 dB/década desde 20.](img/cap14/fig-14-19.png)
+
+*Planteo.*
+El diagrama se lee de izquierda a derecha, en el orden inverso al del trazado.
+La pendiente inicial indica el factor en el origen; el nivel de esa recta, la constante $K$; y cada cambio de pendiente, un polo (si la pendiente baja) o un cero (si sube) con esquina en esa frecuencia, simple si el cambio es de 20 dB/década.
+
+*Ecuaciones.*
+La recta inicial sube 20 dB/década: hay un cero en el origen, y la asíntota de baja frecuencia es $20\log_{10}(K\omega)$.
+Esa recta vale 40 dB en $\omega = 1$ rad/s, de modo que $20\log_{10}K = 40$ y $K = 10^2 = 100$.
+La pendiente baja de $+20$ a 0 en 1 rad/s, de 0 a $-20$ en 5 rad/s y de $-20$ a $-40$ dB/década en 20 rad/s: tres polos simples.
+
+$$
+\mathbf{H}(\omega) = \frac{100\,j\omega}{(1 + j\omega)(1 + j\omega/5)(1 + j\omega/20)}
+$$
+
+*Solución.*
+Al multiplicar cada paréntesis del denominador por su esquina aparece el factor $1 \cdot 5 \cdot 20 = 100$, que pasa al numerador:
+
+$$
+\mathbf{H}(s) = \frac{10^4\,s}{(s + 1)(s + 5)(s + 20)},
+\qquad
+s = j\omega
+$$
+
+La recta de $+20$ dB/década desplazada 40 dB revela un cero en el origen con $K = 100$, y cada quiebre hacia abajo, en 1, 5 y 20 rad/s, un polo simple.
+Un diagrama de magnitud no distingue el signo de $K$: el libro lo toma positivo.
+
+*Verificación.*
+Se traza de nuevo la asíntota del resultado y se compara con la figura: 20 dB en $\omega = 0.1$, 40 dB en 1 y en 5, $40 - 20\log_{10}4 = 27.96$ dB en 20 y $27.96 - 40\log_{10}5 = 0$ dB en $\omega = 100$, donde la figura cruza el eje.
+La curva exacta de esa función vale 19.95, 36.81, 36.56, 24.67 y $-0.18$ dB en las mismas frecuencias: como las esquinas de 1 y 5 rad/s están a menos de una década, nunca alcanza la meseta de 40 dB.
 
 ??? example "Código del ejemplo 14.6"
 
@@ -393,15 +650,6 @@ Los tres son ejemplos sin circuito: parten de una función de transferencia (14.
         ```matlab title="ejemplo_14_6.m"
         --8<-- "docs/apuntes/src/cap14/ejemplo_14_6.m"
         ```
-
-!!! warning "Errata del libro"
-    Figura 14.17, p. 627, rotula los dos paneles con b); el primero debe decir a), porque el pie de la figura llama a) al diagrama de magnitud y b) al de fase.
-
-!!! warning "Errata del libro"
-    Ejemplo 14.5, p. 628, dice $H_{\text{dB}} = 20\log_{10}100 - 20\log_{10}9900 = 39.91$ dB; debe decir $-39.91$ dB, porque $20\log_{10}100 = 40$ y $20\log_{10}9900 = 79.91$.
-
-!!! warning "Errata del libro"
-    Ejemplo 14.5, p. 628, dice «puesto que $\zeta = 6$»; debe decir $\zeta = 3$, porque en $s^2 + 60s + 100$ el término lineal es $2\zeta\omega_n = 60$, con $\omega_n = 10$.
 
 ### Ejemplo: el filtro antialiasing de una unidad de medición fasorial
 
@@ -499,6 +747,9 @@ $$
 
 y la potencia media, $P = \tfrac12 I^2R$, vale $\tfrac12 V_m^2/R$ en resonancia (ecuaciones 14.29 y 14.30).
 
+El punto 4 resulta de la ley de Ohm en cada elemento, con la corriente de resonancia $V_m/R$: $|\mathbf{V}_L| = \omega_0L\,V_m/R$ y $|\mathbf{V}_C| = V_m/(\omega_0CR)$.
+Las dos reactancias son iguales en $\omega_0$, de modo que las dos tensiones valen lo mismo, la de la fuente multiplicada por $\omega_0L/R$; como $\mathbf{V}_L$ adelanta 90° a la corriente y $\mathbf{V}_C$ atrasa 90°, se cancelan entre sí y no aparecen en la tensión total.
+
 ### Frecuencias de media potencia, ancho de banda y factor de calidad
 
 Las **frecuencias de media potencia** (o de corte) $\omega_1 < \omega_0 < \omega_2$ son aquellas en las que la potencia cae a la mitad, es decir $I = 0.707\,V_m/R$, o $|\mathbf{Z}| = \sqrt2 R$ (ecuación 14.32).
@@ -542,6 +793,50 @@ $$
 Un circuito resonante queda caracterizado por cinco parámetros relacionados: $\omega_1$, $\omega_2$, $\omega_0$, $B$ y $Q$; con dos de ellos se calculan los demás.
 Las fórmulas (14.33), (14.38) y (14.39) valen sólo para el $RLC$ en serie.
 
+### Origen de las fórmulas de media potencia
+
+El libro da (14.33) como resultado de despejar $\omega$ en (14.32); los pasos son los siguientes.
+Elevando al cuadrado $|\mathbf{Z}| = \sqrt2R$ queda $R^2 + (\omega L - 1/\omega C)^2 = 2R^2$, es decir
+
+$$
+\omega L - \frac{1}{\omega C} = \pm R
+$$
+
+En las frecuencias de media potencia la reactancia neta tiene el mismo módulo que la resistencia: es $-R$ en $\omega_1$, donde el circuito es capacitivo y la corriente adelanta 45° a la tensión, y $+R$ en $\omega_2$, donde es inductivo y atrasa 45°.
+Multiplicando cada caso por $\omega/L$ resulta una ecuación de segundo grado:
+
+$$
+\omega^2 \mp \frac{R}{L}\,\omega - \frac{1}{LC} = 0
+\quad\Rightarrow\quad
+\omega = \pm\frac{R}{2L} + \sqrt{\left(\frac{R}{2L}\right)^2 + \frac{1}{LC}}
+$$
+
+Cada ecuación tiene además una raíz negativa, que se descarta; el signo superior da $\omega_2$ y el inferior $\omega_1$.
+De las dos expresiones se obtienen las otras relaciones sin más cálculo:
+
+- la diferencia es $B = \omega_2 - \omega_1 = 2 \cdot R/2L = R/L$, la ecuación (14.35) con el resultado de (14.39);
+- el producto es una diferencia de cuadrados, $\omega_1\omega_2 = (R/2L)^2 + 1/LC - (R/2L)^2 = 1/LC = \omega_0^2$, la ecuación (14.34).
+
+En el ejemplo 14.7, que sigue, la reactancia neta vale $-2.000\,\Omega$ en $\omega_1 = 49\,010.0$ rad/s y $+2.000\,\Omega$ en $\omega_2 = 51\,010.0$ rad/s, con $R = 2\,\Omega$.
+
+### Origen del factor de calidad: energía almacenada y energía disipada
+
+En resonancia la corriente tiene amplitud $I$ y la energía pasa del inductor al capacitor y vuelve, dos veces por período.
+La energía del inductor, $\tfrac12Li^2$, es máxima cuando la corriente pasa por su pico, y vale $\tfrac12LI^2$; en ese instante la tensión del capacitor es nula.
+Un cuarto de período después la situación se invierte, y la energía máxima del capacitor es la misma: $\tfrac12C(I/\omega_0C)^2 = \tfrac12I^2/(\omega_0^2C) = \tfrac12LI^2$, porque $\omega_0^2 = 1/LC$.
+La resistencia disipa la potencia media $\tfrac12I^2R$, y en un período $1/f_0$ la energía $\tfrac12I^2R/f_0$.
+Con la definición (14.36),
+
+$$
+Q = 2\pi\,\frac{\tfrac12LI^2}{\tfrac12I^2R\,(1/f_0)} = \frac{2\pi f_0L}{R} = \frac{\omega_0L}{R}
+\tag{14.37}
+$$
+
+y la segunda forma de (14.38) resulta de reemplazar $\omega_0L$ por $1/\omega_0C$.
+Con $B = R/L$, el cociente $\omega_0/B$ es $\omega_0L/R$: de ahí $B = \omega_0/Q$, la ecuación (14.39).
+El mismo cociente $\omega_0L/R$ es el factor que multiplica a la tensión de la fuente en $|\mathbf{V}_L| = |\mathbf{V}_C| = QV_m$.
+Con los datos del ejemplo 14.7 ($L = 1$ mH, $R = 2\,\Omega$, $I = 10$ A y $f_0 = 7957.7$ Hz), la energía almacenada es de 50 mJ y la disipada en un período, de 12.57 mJ: $2\pi \cdot 50/12.57 = 25$.
+
 !!! warning "Dos $Q$ distintas"
     El libro advierte que el factor de calidad $Q$, adimensional, no es la potencia reactiva $Q$ del capítulo 11, que se mide en VAR.
     En estos apuntes la potencia reactiva de un banco se escribe siempre con subíndice, $Q_C$, en Mvar; $Q$ sin subíndice es el factor de calidad.
@@ -549,6 +844,9 @@ Las fórmulas (14.33), (14.38) y (14.39) valen sólo para el $RLC$ en serie.
 
 !!! warning "Errata del libro"
     Pie de figura, p. 630, dice «Figura 14.2 Circuito resonante en serie»; debe decir «Figura 14.21», porque la figura 14.2 es el circuito $RC$ del ejemplo 14.1 y el texto llama figura 14.21 al circuito $RLC$ en serie.
+
+!!! warning "Errata del libro"
+    Ecuación (14.29), p. 631, dice $P(\omega) = \tfrac12 = I^2R$; debe decir $P(\omega) = \tfrac12 I^2R$, porque la potencia media de una corriente de amplitud $I$ en una resistencia es $\tfrac12 I^2R$, como usa la ecuación (14.30).
 
 ### Ejemplo 14.7 del libro: un circuito de alta Q
 
@@ -608,9 +906,7 @@ Un barrido `.ac lin` de ngspice entre 7 y 9 kHz da 10.000 A en $f_0$, los cruces
         --8<-- "docs/apuntes/src/cap14/ejemplo_14_7.m"
         ```
 
-### Ejemplos del libro, resueltos en una línea
-
-- Problema de práctica 14.7: con $R = 4\,\Omega$, $L = 25$ mH y $Q = 50$ resulta $\omega_0 = QR/L = 8000$ rad/s y $C = 1/\omega_0^2L = 0.625\,\mu\text{F}$; $B = 160$ rad/s, $\omega_{1,2} \simeq 7920$ y 8080 rad/s, y con $V_m = 100$ V la potencia es 1.25 kW en $\omega_0$ y la mitad en las otras dos.
+El problema de práctica 14.7 recorre el camino inverso, de $Q$ a los elementos: con $R = 4\,\Omega$, $L = 25$ mH y $Q = 50$ resulta $\omega_0 = QR/L = 8000$ rad/s y $C = 1/\omega_0^2L = 0.625\,\mu\text{F}$; $B = 160$ rad/s, $\omega_{1,2} \simeq 7920$ y 8080 rad/s, y con $V_m = 100$ V la potencia es 1.25 kW en $\omega_0$ y la mitad en las otras dos.
 
 *Libro: sección 14.5, ecuaciones (14.22)–(14.40), figuras 14.21–14.24, ejemplo 14.7, pp. 629–634.*
 
@@ -648,6 +944,33 @@ y para $Q \ge 10$ vuelve a valer $\omega_{1,2} \simeq \omega_0 \mp B/2$ (ecuaci�
 La expresión (14.48) vale también para el circuito en serie, con su propio $Q$.
 En el $RLC$ en paralelo el factor de calidad **crece** con $R$: una resistencia en paralelo grande casi no consume corriente y deja oscilar la energía entre $L$ y $C$.
 
+### De la dualidad a las fórmulas
+
+La dualidad permite escribir los resultados del circuito en paralelo sin repetir las deducciones de la sección 14.5.
+En el circuito en serie la fuente es de tensión y se suman impedancias; en el paralelo la fuente es de corriente y se suman admitancias.
+Todo resultado del primero vale para el segundo si se intercambian tensión y corriente, impedancia y admitancia, y se reemplaza $R$ por $1/R$, $L$ por $C$ y $C$ por $L$:
+
+| En serie | En paralelo |
+|:--|:--|
+| $\lvert\mathbf{Z}\rvert = \sqrt2R$ en $\omega_1$ y $\omega_2$ | $\lvert\mathbf{Y}\rvert = \sqrt2/R$ en $\omega_1$ y $\omega_2$ |
+| $R/2L$ | $1/2RC$ |
+| $B = R/L$ | $B = 1/RC$ |
+| $Q = \omega_0L/R$ | $Q = \omega_0CR$ |
+| $\lvert\mathbf{V}_L\rvert = \lvert\mathbf{V}_C\rvert = QV_m$ | $\lvert\mathbf{I}_C\rvert = \lvert\mathbf{I}_L\rvert = QI_m$ |
+
+Aplicada a (14.33), la sustitución da las frecuencias de media potencia del circuito en paralelo:
+
+$$
+\omega_{1,2} = \mp\frac{1}{2RC} + \sqrt{\left(\frac{1}{2RC}\right)^2 + \frac{1}{LC}}
+\tag{14.45}
+$$
+
+La forma (14.48) se obtiene de ésta con dos reemplazos: $1/2RC = B/2 = \omega_0/2Q$ y $1/LC = \omega_0^2$; al sacar $\omega_0$ de la raíz queda $\omega_0\sqrt{1 + (1/2Q)^2}$.
+Esa raíz mide el error de la aproximación de alta $Q$: con $Q = 10$ vale 1.00125, de modo que tomar $\omega_0 \mp B/2$ desplaza las dos frecuencias en 0.125 % de $\omega_0$, y con $Q$ mayor el error decrece con $1/Q^2$.
+
+La amplificación de corriente resulta, como en serie, de la ley de Ohm: en $\omega_0$ la tensión es $I_mR$, y la corriente del inductor, $I_mR/\omega_0L = QI_m$; la del capacitor, $\omega_0C\,I_mR = QI_m$.
+Las dos son opuestas y se cancelan en el nodo, por lo que la fuente sólo entrega la corriente de $R$.
+
 La tabla 14.4 del libro resume los dos circuitos:
 
 | Característica | Circuito en serie | Circuito en paralelo |
@@ -661,40 +984,45 @@ La tabla 14.4 del libro resume los dos circuitos:
 !!! warning "Errata del libro"
     Pie de la figura 14.26, p. 634, dice «La amplitud de corriente … para el circuito resonante en serie de la figura 14.25»; debe decir la amplitud de la tensión $|\mathbf{V}|$ del circuito resonante en paralelo, porque el eje vertical está marcado en $I_mR$ y $0.707\,I_mR$ y el texto dice que esa figura dibuja $|\mathbf{V}|$.
 
-### Resonancia que no está en $1/\sqrt{LC}$
+### Ejemplo 14.8 del libro: un circuito en paralelo de alta $Q$
 
-Fuera de los $RLC$ ideales en serie o en paralelo, la frecuencia en la que $\mathbf{Z}$ es real y la del máximo de $|\mathbf{Z}|$ ya no son $1/\sqrt{LC}$, ni coinciden entre sí.
-El ejemplo 14.9 del libro (p. 637) lo muestra con un capacitor de 0.1 F y una resistencia de 10 Ω en paralelo con una rama de 2 Ω en serie con 2 H: anulando la parte imaginaria de la admitancia, $0.1\,\omega - 2\omega/(4 + 4\omega^2) = 0$, resulta $\omega_0 = 2$ rad/s, mientras que $1/\sqrt{LC} = 2.236$ rad/s; en $\omega_0$ la impedancia es de 5 Ω.
+En el circuito $RLC$ en paralelo de la figura 14.27, $R = 8$ kΩ, $L = 0.2$ mH y $C = 8\,\mu\text{F}$, y la fuente es $10\sin\omega t$ V (p. 636).
 
-![Figura 14.28: circuito del ejemplo 14.9. Una fuente de corriente Im cos ωt, con la flecha hacia arriba, alimenta tres ramas en paralelo: un capacitor de 0.1 F, una resistencia de 10 Ω y una rama con una bobina de 2 H en serie con una resistencia de 2 Ω.](img/cap14/fig-14-28.png)
-
-??? example "Código del ejemplo 14.9"
-
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_9.cir"
-        ```
-
-    === "Python"
-
-        ```python title="ejemplo_14_9.py"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_9.py"
-        ```
-
-    === "Octave"
-
-        ```matlab title="ejemplo_14_9.m"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_9.m"
-        ```
-
-Esa topología (un capacitor en paralelo con una rama $R$-$L$) es la de un banco de capacitores conectado a una red, el caso del ejemplo que sigue.
-
-### Ejemplos del libro, resueltos en una línea
-
-- Ejemplo 14.8 (p. 636): $R = 8$ kΩ, $L = 0.2$ mH y $C = 8\,\mu\text{F}$ en paralelo dan $\omega_0 = 25$ krad/s, $Q = R/\omega_0L = 1600$ y $B = 15.625$ rad/s; con $Q$ tan alto, $\omega_{1,2} \simeq 24\,992$ y 25 008 rad/s. En la figura 14.27 la fuente $10\sin\omega t$ V es de tensión y está aplicada directamente sobre $R$, así que la potencia en $R$ es $V_m^2/2R = 6.25$ mW a cualquier frecuencia; la caída a la mitad, 3.125 mW en $\omega_1$ y $\omega_2$, es la del circuito de la figura 14.25, alimentado con una fuente de corriente de $I_m = 10/8000 = 1.25$ mA.
+- a) Obtener $\omega_0$, $Q$ y $B$.
+- b) Obtener $\omega_1$ y $\omega_2$.
+- c) Obtener la potencia disipada en $\omega_0$, $\omega_1$ y $\omega_2$.
 
 ![Figura 14.27: circuito RLC en paralelo del ejemplo 14.8. Una fuente de tensión de 10 sen ωt, con el + arriba, entrega la corriente io hacia la derecha a tres ramas en paralelo: la resistencia R, la bobina L y el capacitor C.](img/cap14/fig-14-27.png)
+
+*Planteo.*
+Los incisos a) y b) usan las fórmulas del circuito en paralelo, (14.44) a (14.47), y, si $Q$ resulta alto, la aproximación (14.49).
+Para c) hay que observar qué fuente tiene la figura: una fuente de **tensión** conectada directamente sobre los tres elementos fija la tensión de $R$ a cualquier frecuencia.
+
+*Ecuaciones.*
+
+$$
+\omega_0 = \frac{1}{\sqrt{LC}},
+\qquad
+Q = \frac{R}{\omega_0L},
+\qquad
+B = \frac{\omega_0}{Q} = \frac{1}{RC},
+\qquad
+P = \frac{V_R^2}{2R}
+$$
+
+*Solución.*
+
+- a) $\omega_0 = 1/\sqrt{0.2 \times 10^{-3} \cdot 8 \times 10^{-6}} = 1/\sqrt{1.6 \times 10^{-9}} = 25$ krad/s. En esa frecuencia las dos reactancias valen $\omega_0L = 1/\omega_0C = 5\,\Omega$, de modo que $Q = 8000/5 = 1600$ y $B = 25\,000/1600 = 15.625$ rad/s, que coincide con $1/RC$.
+- b) Con $Q$ tan alto, $\omega_{1,2} \simeq 25\,000 \mp 7.8125$, es decir $24\,992$ y $25\,008$ rad/s. La fórmula exacta (14.45) da $24\,992.1887$ y $25\,007.8137$ rad/s: la aproximación se aparta 0.0012 rad/s.
+- c) La tensión de $R$ es la de la fuente, de amplitud 10 V: $P = 10^2/(2 \cdot 8000) = 6.25$ mW en $\omega_0$, y también en $\omega_1$ y $\omega_2$.
+
+En la figura 14.27 la fuente $10\sin\omega t$ V es de tensión y está aplicada directamente sobre $R$, así que la potencia en $R$ es $V_m^2/2R = 6.25$ mW a cualquier frecuencia; la caída a la mitad, 3.125 mW en $\omega_1$ y $\omega_2$, es la del circuito de la figura 14.25, alimentado con una fuente de corriente de $I_m = 10/8000 = 1.25$ mA.
+
+*Verificación.*
+En $\omega_0$, con la ley de Ohm en cada rama: la resistencia toma $10/8000 = 1.25$ mA, el inductor $10/5 = 2$ A y el capacitor otros 2 A, opuestos a los del inductor.
+Las dos corrientes reactivas se cancelan en el nodo y la fuente entrega sólo 1.25 mA; cada una es $Q$ veces esa corriente, $1600 \times 1.25$ mA $= 2$ A, como indica $|\mathbf{I}_L| = |\mathbf{I}_C| = QI_m$.
+En $\omega_1$ y $\omega_2$ la admitancia vale $\sqrt2/R$ con fase de $\mp 45^\circ$.
+Con la fuente de tensión, la corriente que entrega sube a 1.768 mA y la potencia de $R$ no cambia; con una fuente de corriente de 1.25 mA, la tensión baja a 7.071 V y la potencia a 3.125 mW.
 
 ??? example "Código del ejemplo 14.8"
 
@@ -719,7 +1047,72 @@ Esa topología (un capacitor en paralelo con una rama $R$-$L$) es la de un banco
 !!! warning "Errata del libro"
     Ejemplo 14.8, p. 636, dice que la potencia disipada en $\omega_1$ y $\omega_2$ es $V_m^2/4R = 3.125$ mW; debe decir $V_m^2/2R = 6.25$ mW, porque la fuente de tensión de la figura 14.27 está conectada directamente sobre $R$; los 3.125 mW valen si el circuito se alimenta con una fuente de corriente, como el de la figura 14.25.
 
-- Problema de práctica 14.8: $R = 100$ kΩ, $L = 20$ mH y $C = 5$ nF dan $\omega_0 = 100$ krad/s, $Q = 50$, $B = 2$ krad/s y $\omega_{1,2} \simeq 99$ y 101 krad/s.
+Para repetir el cálculo con otros valores: problema de práctica 14.8, $R = 100$ kΩ, $L = 20$ mH y $C = 5$ nF dan $\omega_0 = 100$ krad/s, $Q = 50$, $B = 2$ krad/s y $\omega_{1,2} \simeq 99$ y 101 krad/s.
+
+### Resonancia que no está en $1/\sqrt{LC}$
+
+Fuera de los $RLC$ ideales en serie o en paralelo, la frecuencia en la que $\mathbf{Z}$ es real y la del máximo de $|\mathbf{Z}|$ ya no son $1/\sqrt{LC}$, ni coinciden entre sí.
+La definición que se mantiene es la de la sección 14.5: la resonancia es la frecuencia en la que la impedancia (o la admitancia) de entrada es real.
+
+### Ejemplo 14.9 del libro: resonancia de un capacitor en paralelo con una rama $R$-$L$
+
+Se pide la frecuencia resonante del circuito de la figura 14.28: una fuente de corriente alimenta en paralelo un capacitor de 0.1 F, una resistencia de 10 Ω y una rama de 2 Ω en serie con 2 H (p. 637).
+
+![Figura 14.28: circuito del ejemplo 14.9. Una fuente de corriente Im cos ωt, con la flecha hacia arriba, alimenta tres ramas en paralelo: un capacitor de 0.1 F, una resistencia de 10 Ω y una rama con una bobina de 2 H en serie con una resistencia de 2 Ω.](img/cap14/fig-14-28.png)
+
+*Planteo.*
+Las tres ramas están en paralelo, de modo que se suman sus admitancias, y la resonancia es la frecuencia en la que la parte imaginaria de la suma se anula.
+La única admitancia que hay que separar en parte real e imaginaria es la de la rama $R$-$L$, multiplicando por el conjugado del denominador.
+
+*Ecuaciones.*
+
+$$
+\mathbf{Y} = j0.1\,\omega + \frac{1}{10} + \frac{1}{2 + j2\omega}
+= 0.1 + \frac{2}{4 + 4\omega^2} + j\left(0.1\,\omega - \frac{2\omega}{4 + 4\omega^2}\right)
+$$
+
+*Solución.*
+Anulando la parte imaginaria de la admitancia, $0.1\,\omega - 2\omega/(4 + 4\omega^2) = 0$, y descartando $\omega = 0$, queda $0.1\,(4 + 4\omega^2) = 2$, es decir $\omega^2 = 4$: resulta $\omega_0 = 2$ rad/s, mientras que $1/\sqrt{LC} = 2.236$ rad/s; en $\omega_0$ la impedancia es de 5 Ω.
+Ese valor es el inverso de la parte real de la admitancia, $0.1 + 2/20 = 0.2$ S.
+La resistencia de 10 Ω no interviene en la condición de resonancia, porque su admitancia es real; la que desplaza la frecuencia es la de 2 Ω en serie con la bobina.
+Con los símbolos $R_s$, $L$ y $C$ para la rama $R$-$L$ y el capacitor, el mismo desarrollo da una fórmula general:
+
+$$
+\omega C = \frac{\omega L}{R_s^2 + \omega^2L^2}
+\quad\Rightarrow\quad
+\omega_0 = \sqrt{\frac{1}{LC} - \frac{R_s^2}{L^2}}
+$$
+
+Con $1/LC = 5$ y $R_s^2/L^2 = 1$, $\omega_0 = \sqrt{5 - 1} = 2$ rad/s.
+La resistencia en serie con la bobina baja la frecuencia de resonancia, y si $R_s \ge \sqrt{L/C}$ la admitancia no es real a ninguna frecuencia distinta de cero.
+
+*Verificación.*
+Con una fuente de 1 A en $\omega = 2$ rad/s, la tensión es de 5 V y las corrientes de las ramas, por la ley de Ohm, son $j0.2 \cdot 5 = j1$ A en el capacitor, 0.5 A en la resistencia de 10 Ω y $5/(2 + j4) = 0.5 - j1$ A en la rama $R$-$L$.
+Su suma es $1 + j0$ A, la corriente de la fuente: las partes reactivas del capacitor y de la bobina se cancelan.
+El máximo de $|\mathbf{Z}|$ no está en esa frecuencia: un barrido numérico lo ubica en 2.389 rad/s, con 5.410 Ω, y en $1/\sqrt{LC} = 2.236$ rad/s el módulo es de 5.345 Ω.
+Fase nula, $1/\sqrt{LC}$ y módulo máximo son aquí tres frecuencias distintas.
+
+??? example "Código del ejemplo 14.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_14_9.py"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_14_9.m"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_9.m"
+        ```
+
+Esa topología (un capacitor en paralelo con una rama $R$-$L$) es la de un banco de capacitores conectado a una red, el caso del ejemplo que sigue.
 
 ### Ejemplo: la resonancia del banco de capacitores con la red
 
@@ -828,14 +1221,80 @@ Todos se obtienen de los circuitos $RC$ y $RLC$ en serie, eligiendo de qué elem
 - Un pasabanda también se puede formar con un pasabajas y un pasaaltas en cascada, pero en un circuito pasivo la segunda etapa **carga** a la primera y la función de transferencia no es el producto de las dos.
 - Ningún filtro pasivo tiene ganancia mayor que 1; para eso se requieren elementos activos.
 
+### Origen de las frecuencias de corte
+
+Las frecuencias de la tabla se obtienen igualando el módulo de cada función a $1/\sqrt2$ de su máximo, que en los cuatro circuitos es 1.
+
+En el pasabajas, $H = 1/\sqrt{1 + (\omega RC)^2}$ vale $1/\sqrt2$ cuando $(\omega_cRC)^2 = 1$: en la frecuencia de corte la reactancia del capacitor iguala a la resistencia, $1/\omega_cC = R$.
+En el pasaaltas, $H = \omega RC/\sqrt{1 + (\omega RC)^2}$, y la condición es la misma: $\omega_c = 1/RC$.
+Los dos filtros usan el mismo circuito y difieren sólo en el elemento del que se toma la salida, por lo que sus frecuencias de corte coinciden.
+
+En el pasabanda y el rechazabanda conviene escribir la reactancia neta de la rama, $X = \omega L - 1/\omega C$:
+
+$$
+H_{\text{pasabanda}} = \frac{R}{\sqrt{R^2 + X^2}},
+\qquad
+H_{\text{rechazabanda}} = \frac{|X|}{\sqrt{R^2 + X^2}}
+$$
+
+En $\omega_0$ la reactancia se anula: el primero vale 1 y el segundo 0.
+Los dos valen $1/\sqrt2$ donde $X = \pm R$, que es la condición (14.32) de la sección 14.5: las frecuencias de corte de los dos filtros son las de media potencia $\omega_1$ y $\omega_2$ del circuito resonante en serie, (14.33), y su ancho de banda es $B = R/L$.
+Como las dos salidas son la tensión de $R$ y la tensión de la rama $LC$ de un mismo lazo, la ley de tensiones de Kirchhoff da $\mathbf{H}_{\text{pasabanda}} + \mathbf{H}_{\text{rechazabanda}} = (R + jX)/(R + jX) = 1$.
+Las dos tensiones están en cuadratura, y por eso lo que suma 1 son los cuadrados de los módulos, no los módulos.
+
 !!! warning "Errata del libro"
     Recuadro de la p. 639, dice que un filtro pasabajas deja pasar «únicamente las frecuencias de cd superiores a la frecuencia de corte»; debe decir las frecuencias desde cd hasta la frecuencia de corte, porque un pasabajas tiene $H(0) = 1$ y atenúa por encima de $\omega_c$; tal como está, la frase describe un pasaaltas.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 14.10 del libro: clasificar un filtro y hallar su corte
 
-- Ejemplo 14.10 (p. 640): en el circuito de la figura 14.39 (inductor en serie, $R$ y $C$ en paralelo a la salida), $\mathbf{H} = R/(R - \omega^2RLC + j\omega L)$, con $H(0) = 1$ y $H(\infty) = 0$: es un pasabajas de segundo orden; con $R = 2$ kΩ, $L = 2$ H y $C = 2\,\mu\text{F}$, igualar $H^2 = 1/2$ da una ecuación bicuadrada cuya raíz positiva es $\omega_c = 742$ rad/s.
+Se pide el tipo de filtro del circuito de la figura 14.39 y su frecuencia de corte, con $R = 2$ kΩ, $L = 2$ H y $C = 2\,\mu\text{F}$ (p. 640).
 
 ![Figura 14.39: circuito del ejemplo 14.10. Una fuente vi(t), con el + arriba, alimenta una bobina L en serie; detrás de ella, una resistencia R y un capacitor C en paralelo, y la salida vo(t), + arriba, sobre el capacitor.](img/cap14/fig-14-39.png)
+
+*Planteo.*
+El inductor está en serie y la salida se toma sobre $R$ y $C$ en paralelo: es un divisor de tensión entre $sL$ y $\mathbf{Z}_p = R \parallel 1/sC$, con $s = j\omega$.
+El tipo de filtro se decide con $H(0)$ y $H(\infty)$ y la tabla de la sección.
+La frecuencia de corte es aquella en la que el módulo cae a $1/\sqrt2$ del valor de cd.
+
+*Ecuaciones.*
+
+$$
+\mathbf{Z}_p = \frac{R/sC}{R + 1/sC} = \frac{R}{1 + sRC},
+\qquad
+\mathbf{H}(s) = \frac{\mathbf{Z}_p}{sL + \mathbf{Z}_p} = \frac{R}{s^2RLC + sL + R}
+$$
+
+Con $s = j\omega$ y dividiendo por $R$,
+
+$$
+\mathbf{H}(\omega) = \frac{R}{R - \omega^2RLC + j\omega L} = \frac{1}{1 - \omega^2LC + j\omega L/R}
+$$
+
+y la condición de corte, $H^2 = 1/2$, es
+
+$$
+(1 - \omega_c^2LC)^2 + \left(\frac{\omega_cL}{R}\right)^2 = 2
+$$
+
+*Solución.*
+Con $H(0) = 1$ y $H(\infty) = 0$ es un pasabajas, y de segundo orden, porque el denominador es de segundo grado: lejos del corte la magnitud baja 40 dB/década.
+Los productos son $LC = 4 \times 10^{-6}$ s² y $L/R = 10^{-3}$ s; con $\omega_c$ en krad/s la condición queda $(1 - 4\omega_c^2)^2 + \omega_c^2 = 2$, una ecuación bicuadrada:
+
+$$
+16\,\omega_c^4 - 7\,\omega_c^2 - 1 = 0
+\quad\Rightarrow\quad
+\omega_c^2 = \frac{7 \pm \sqrt{49 + 64}}{32} = 0.55094\ \text{o}\ -0.11344
+$$
+
+Sólo sirve la raíz positiva: $\omega_c = \sqrt{0.55094} = 0.7423$ krad/s, es decir $\omega_c = 742$ rad/s (118.1 Hz).
+
+La forma estándar de la sección 14.4 agrega una lectura que el libro no hace.
+El denominador es un polo cuadrático con $\omega_n = 1/\sqrt{LC} = 500$ rad/s y $2\zeta/\omega_n = L/R$, es decir $\zeta = 0.25$.
+Como $\zeta < 1/\sqrt2$, la respuesta tiene un pico de 2.066 (6.30 dB) en 467.7 rad/s antes de caer, y en $\omega_n$ vale $1/2\zeta = 2$: por eso el corte de $-3$ dB respecto de cd queda por encima de $\omega_n$.
+
+*Verificación.*
+Con las impedancias en $\omega = 742.255$ rad/s, sin la fórmula: $\mathbf{Z}_p = 203.77 - j604.99\,\Omega$ y $j\omega L = j1484.51\,\Omega$, de modo que $\mathbf{H} = \mathbf{Z}_p/(j\omega L + \mathbf{Z}_p) = -0.6019 - j0.3711 = 0.7071\angle{-148.34^\circ}$.
+Sustituyendo la raíz en la condición de corte: $(1 - 4 \cdot 0.55094)^2 + 0.55094 = 1.44904 + 0.55094 = 2.0000$.
 
 ??? example "Código del ejemplo 14.10"
 
@@ -857,10 +1316,40 @@ Todos se obtienen de los circuitos $RC$ y $RLC$ en serie, eligiendo de qué elem
         --8<-- "docs/apuntes/src/cap14/ejemplo_14_10.m"
         ```
 
-- Problema de práctica 14.10: con $R_1 = R_2 = 100\,\Omega$ y $L = 2$ mH, el circuito de la figura 14.40 es un pasaaltas con ganancia $R_2/(R_1 + R_2) = 0.5$ a alta frecuencia y $\omega_c = R_1R_2/(R_1 + R_2)L = 25$ krad/s.
-- Ejemplo 14.11 (p. 642): un rechazabanda para 200 Hz con $B = 100$ Hz y $R = 150\,\Omega$ necesita $L = R/B = 150/200\pi = 0.2387$ H y $C = 1/\omega_0^2L = 2.653\,\mu\text{F}$. El libro no dibuja el circuito con estos valores (remite a la figura 14.37); el esquema propio lo muestra.
+El problema de práctica 14.10 aplica el mismo método a un filtro de primer orden: con $R_1 = R_2 = 100\,\Omega$ y $L = 2$ mH, el circuito de la figura 14.40 es un pasaaltas con ganancia $R_2/(R_1 + R_2) = 0.5$ a alta frecuencia y $\omega_c = R_1R_2/(R_1 + R_2)L = 25$ krad/s.
+
+### Ejemplo 14.11 del libro: un rechazabanda para 200 Hz
+
+Se piden $L$ y $C$ del rechazabanda de la figura 14.37 del libro para que rechace una senoide de 200 Hz, con $R = 150\,\Omega$ y un ancho de banda de 100 Hz (p. 642).
+El libro no dibuja el circuito con estos valores (remite a la figura 14.37); el esquema propio lo muestra.
 
 ![Esquema propio del ejemplo 14.11: rechazabanda RLC en serie. Una fuente vi, con el + arriba, alimenta una resistencia R = 150 Ω en serie; detrás, una bobina L = 0.2387 H y un capacitor C = 2.653 µF en serie bajan a la línea inferior, y la salida vo, + arriba, se toma sobre el conjunto de L y C. Al pie: rechaza 200 Hz, B = 100 Hz.](img/cap14/esquema-ejemplo-14-11.png)
+
+*Planteo.*
+El rechazabanda es el $RLC$ en serie con la salida sobre la rama $LC$, de modo que valen las fórmulas de la sección 14.5.
+Hay dos condiciones y dos incógnitas: el ancho de banda $B = R/L$ determina $L$, y la frecuencia de rechazo $\omega_0 = 1/\sqrt{LC}$ determina después $C$.
+Las dos frecuencias dadas están en hertz y las fórmulas, en rad/s.
+
+*Ecuaciones.*
+
+$$
+L = \frac{R}{B},
+\qquad
+C = \frac{1}{\omega_0^2L}
+$$
+
+*Solución.*
+$B = 2\pi \cdot 100 = 628.32$ rad/s y $\omega_0 = 2\pi \cdot 200 = 1256.64$ rad/s.
+Un rechazabanda para 200 Hz con $B = 100$ Hz y $R = 150\,\Omega$ necesita $L = R/B = 150/200\pi = 0.2387$ H y $C = 1/\omega_0^2L = 2.653\,\mu\text{F}$.
+El factor de calidad es $Q = \omega_0/B = 2$: el circuito no es de alta $Q$, y la aproximación (14.40) no corresponde.
+Las frecuencias de media potencia exactas, con $R/2L = 314.16$ s⁻¹ en (14.33), son $\mp 314.16 + 1295.31$ rad/s, es decir 156.16 Hz y 256.16 Hz, y no 150 y 250 Hz: su diferencia es de 100 Hz y su media geométrica, de 200 Hz.
+
+*Verificación.*
+Se evalúa (14.56) con los elementos obtenidos.
+En 200 Hz, $\omega L = 1/\omega C = 300\,\Omega$: la reactancia neta es nula y $H = 0$.
+En 156.16 Hz la reactancia neta es $-150\,\Omega$ y en 256.16 Hz, $+150\,\Omega$, iguales en módulo a $R$: $H = 150/\sqrt{150^2 + 150^2} = 0.7071$.
+Lejos de la muesca el filtro deja pasar la señal: $H = 0.9912$ en 50 Hz y 0.9946 en 1 kHz.
+En 150 y 250 Hz, las frecuencias que daría la aproximación simétrica, $H$ vale 0.759 y 0.669.
 
 ??? example "Código del ejemplo 14.11"
 
@@ -876,7 +1365,7 @@ Todos se obtienen de los circuitos $RC$ y $RLC$ en serie, eligiendo de qué elem
         --8<-- "docs/apuntes/src/cap14/ejemplo_14_11.m"
         ```
 
-- Problema de práctica 14.11: un pasabanda entre 20.1 y 20.3 kHz con $R = 20$ kΩ tiene $B = 2\pi \cdot 200$ rad/s, $L = R/B = 15.92$ H, $f_0 = \sqrt{20.1 \cdot 20.3} = 20.20$ kHz, $C = 3.9$ pF y $Q = 101$.
+El problema de práctica 14.11 es el caso opuesto, de alta $Q$: un pasabanda entre 20.1 y 20.3 kHz con $R = 20$ kΩ tiene $B = 2\pi \cdot 200$ rad/s, $L = R/B = 15.92$ H, $f_0 = \sqrt{20.1 \cdot 20.3} = 20.20$ kHz, $C = 3.9$ pF y $Q = 101$.
 
 ### El filtro sintonizado: un resonante en serie conectado a la barra
 
@@ -1004,7 +1493,14 @@ La base es el amplificador inversor de la figura 14.41 del libro, con $\mathbf{H
 
 ![Figura 14.42: pasabajas activo de primer orden. Amplificador operacional inversor con Ri en la entrada y, en la realimentación, Rf en paralelo con Cf; la tensión de entrada es Vi y la de salida Vo.](img/cap14/fig-14-42.png)
 
-Con $\mathbf{Z}_i = R_i$ y $\mathbf{Z}_f = R_f \parallel 1/j\omega C_f$ (figura 14.42):
+Con $\mathbf{Z}_i = R_i$ y $\mathbf{Z}_f = R_f \parallel 1/j\omega C_f$ (figura 14.42), el paralelo se reduce multiplicando el numerador y el denominador por $j\omega C_f$:
+
+$$
+\mathbf{Z}_f = \frac{R_f/j\omega C_f}{R_f + 1/j\omega C_f} = \frac{R_f}{1 + j\omega C_fR_f}
+\tag{14.59}
+$$
+
+y al dividir por $-R_i$ resulta
 
 $$
 \mathbf{H}(\omega) = -\frac{R_f}{R_i}\,\frac{1}{1 + j\omega C_fR_f},
@@ -1027,6 +1523,61 @@ $$
 $$
 
 que tiende a $-R_f/R_i$ a alta frecuencia.
+Se obtiene de $-R_f/(R_i + 1/j\omega C_i)$, multiplicando el numerador y el denominador por $j\omega C_i$.
+En los dos circuitos la frecuencia de corte la fija la resistencia que acompaña al capacitor: $R_f$ en el pasabajas, donde están en paralelo, y $R_i$ en el pasaaltas, donde están en serie.
+
+### Ejemplo 14.12 del libro: un pasabajas activo con ganancia 4
+
+Se pide diseñar un filtro activo pasabajas con ganancia de cd de 4 y frecuencia de corte de 500 Hz (p. 646).
+
+![Esquema propio del ejemplo 14.12: pasabajas activo inversor. La entrada vi llega por Ri = 400 Ω a la entrada inversora del amplificador operacional; entre esa entrada y la salida vo hay, en paralelo, Rf = 1.6 kΩ y Cf = 0.2 µF; la entrada no inversora va a tierra. Al pie: ganancia de cd −4, corte en 497 Hz.](img/cap14/esquema-ejemplo-14-12.png)
+
+*Planteo.*
+El circuito es el de la figura 14.42, con tres elementos por determinar: $R_i$, $R_f$ y $C_f$.
+Las especificaciones dan sólo dos ecuaciones, la frecuencia de corte (14.61) y el módulo de la ganancia de cd, de modo que uno de los tres valores se elige; el libro elige el capacitor, $C_f = 0.2\,\mu\text{F}$, porque los capacitores se fabrican en menos valores que las resistencias.
+
+*Ecuaciones.*
+
+$$
+\omega_c = 2\pi f_c = \frac{1}{R_fC_f},
+\qquad
+|H(0)| = \frac{R_f}{R_i} = 4
+$$
+
+*Solución.*
+Un pasabajas activo con ganancia de cd 4 y corte en 500 Hz, eligiendo $C_f = 0.2\,\mu\text{F}$, lleva $R_f = 1/(2\pi \cdot 500 \cdot 0.2 \times 10^{-6}) = 1.59$ kΩ y $R_i = R_f/4 = 397.9\,\Omega$; el libro forma el circuito de la figura 14.42 con los valores normalizados $R_f = 1.6$ kΩ y $R_i = 400\,\Omega$, que mantienen la ganancia 4 y desplazan el corte a $1/(2\pi \cdot 1600 \cdot 0.2 \times 10^{-6}) = 497.4$ Hz.
+El libro imprime $R_i = 397.5\,\Omega$, que es la cuarta parte de 1.59 kΩ ya redondeado; con $R_f = 1591.5\,\Omega$ el cociente es 397.9 Ω.
+La ganancia de cd es $-4$: el circuito invierte, y la especificación se refiere al módulo.
+El orden del cálculo importa: $R_f$ interviene en las dos condiciones y $R_i$ sólo en la ganancia, por lo que se fija primero el corte con $R_f$ y después la ganancia con $R_i$.
+
+*Verificación.*
+Con los valores normalizados y $\mathbf{V}_i = 1\angle 0^\circ$ V en 500 Hz, por las corrientes del nodo de la entrada inversora, que está a 0 V.
+La impedancia de realimentación es $\mathbf{Z}_f = 1600 \parallel (-j1591.5) = 795.8 - j800.0\,\Omega$, y $\mathbf{V}_o = -\mathbf{Z}_f/400 = -1.989 + j2.000$ V, de módulo 2.821 (9.01 dB) y fase de 134.85°.
+Ese módulo es $4/\sqrt2 = 2.828$ con un 0.3 % de diferencia, porque 500 Hz queda apenas por encima del corte real, 497.4 Hz, donde vale exactamente 2.828 con fase de 135°.
+La corriente de $R_i$ es $1/400 = 2.500$ mA; la de $R_f$, $2.821/1600 = 1.763$ mA, y la de $C_f$, $2.821/1591.5 = 1.772$ mA, en cuadratura con la anterior: $\sqrt{1.763^2 + 1.772^2} = 2.500$ mA, la misma que entra por $R_i$.
+Lejos del corte, el módulo es 3.980 en 50 Hz y 0.396 en 5 kHz, una década más arriba, donde ya baja 20 dB/década.
+
+??? example "Código del ejemplo 14.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_14_12.py"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_14_12.m"
+        --8<-- "docs/apuntes/src/cap14/ejemplo_14_12.m"
+        ```
+
+El problema de práctica 14.12 es el diseño dual: un pasaaltas con ganancia 5 a alta frecuencia y corte en 2 kHz, con $C_i = 0.1\,\mu\text{F}$, lleva $R_i = 1/(2\pi \cdot 2000 \cdot 10^{-7}) = 796 \approx 800\,\Omega$ y $R_f = 5R_i \approx 4$ kΩ.
 
 ### Pasabanda: pasabajas, pasaaltas e inversor en cascada
 
@@ -1050,6 +1601,17 @@ $$
 K = \frac{R_f}{R_i}\,\frac{\omega_2}{\omega_1 + \omega_2}
 \tag{14.73}
 $$
+
+El factor $\omega_2/(\omega_1 + \omega_2)$ se obtiene escribiendo (14.65) con las esquinas y evaluando en $\omega_0$:
+
+$$
+\mathbf{H}(\omega) = -\frac{R_f}{R_i}\,\frac{j\omega\,\omega_2}{(\omega_1 + j\omega)(\omega_2 + j\omega)}
+\tag{14.71}
+$$
+
+El producto del denominador es $\omega_1\omega_2 - \omega^2 + j\omega(\omega_1 + \omega_2)$, y en $\omega_0$ su parte real se anula, porque $\omega_0^2 = \omega_1\omega_2$.
+Queda $j\omega_0(\omega_1 + \omega_2)$, que se simplifica con el $j\omega_0$ del numerador: el módulo es $(R_f/R_i)\,\omega_2/(\omega_1 + \omega_2)$ y la fase, de 180°, la de las tres inversiones.
+Con las esquinas del ejemplo 14.13, 250 y 3000 Hz, el factor vale $3000/3250 = 0.923$.
 
 Se debe tener en cuenta la notación: $\omega_1$ y $\omega_2$ son aquí las **frecuencias de esquina** de cada etapa, no las de media potencia del conjunto.
 Coinciden aproximadamente sólo si las dos esquinas están muy separadas; si no, cada factor de primer orden sigue atenuando en la esquina del otro, como muestra el ejemplo siguiente.
@@ -1145,34 +1707,7 @@ Una muesca angosta y profunda (un $Q$ alto) no se puede lograr así: se requiere
 !!! warning "Errata del libro"
     Ecuación (14.75) y primer paso de (14.77), p. 646, ponen el pasabajas en $\omega_2$ y el pasaaltas en $\omega_1$, con $(j\omega)^2/\omega_1\omega_1$ en el numerador; debe decir el pasabajas en $\omega_1$ y el pasaaltas en $\omega_2$, con $(j\omega)^2/\omega_1\omega_2$, porque así lo fija la figura 14.46, y con las esquinas impresas la ganancia en $\omega_0$ sería $2\omega_2/(\omega_1 + \omega_2) > K$, un pico y no el resultado $2\omega_1/(\omega_1 + \omega_2)$ de (14.77).
 
-### Ejemplos del libro, resueltos en una línea
-
-- Ejemplo 14.12 (p. 646): un pasabajas activo con ganancia de cd 4 y corte en 500 Hz, eligiendo $C_f = 0.2\,\mu\text{F}$, lleva $R_f = 1/(2\pi \cdot 500 \cdot 0.2 \times 10^{-6}) = 1.59$ kΩ y $R_i = R_f/4 = 397.9\,\Omega$; el libro forma el circuito de la figura 14.42 con los valores normalizados $R_f = 1.6$ kΩ y $R_i = 400\,\Omega$, que mantienen la ganancia 4 y desplazan el corte a $1/(2\pi \cdot 1600 \cdot 0.2 \times 10^{-6}) = 497.4$ Hz.
-
-![Esquema propio del ejemplo 14.12: pasabajas activo inversor. La entrada vi llega por Ri = 400 Ω a la entrada inversora del amplificador operacional; entre esa entrada y la salida vo hay, en paralelo, Rf = 1.6 kΩ y Cf = 0.2 µF; la entrada no inversora va a tierra. Al pie: ganancia de cd −4, corte en 497 Hz.](img/cap14/esquema-ejemplo-14-12.png)
-
-??? example "Código del ejemplo 14.12"
-
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_12.cir"
-        ```
-
-    === "Python"
-
-        ```python title="ejemplo_14_12.py"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_12.py"
-        ```
-
-    === "Octave"
-
-        ```matlab title="ejemplo_14_12.m"
-        --8<-- "docs/apuntes/src/cap14/ejemplo_14_12.m"
-        ```
-
-- Problema de práctica 14.12: un pasaaltas con ganancia 5 a alta frecuencia y corte en 2 kHz, con $C_i = 0.1\,\mu\text{F}$, lleva $R_i = 1/(2\pi \cdot 2000 \cdot 10^{-7}) = 796 \approx 800\,\Omega$ y $R_f = 5R_i \approx 4$ kΩ.
-- Problema de práctica 14.13: el rechazabanda de la figura 14.47 con $\omega_0 = 20$ krad/s, $Q = 10$, $K = 5$ y $R = R_i = 10$ kΩ lleva esquinas en $\omega_0 \mp B/2 = 19$ y 21 krad/s ($C = 5.263$ y 4.762 nF) y $R_f = 50$ kΩ. Como $C_1 = 4.762$ nF va en el pasabajas (la realimentación de la etapa superior de la figura 14.47), el pasabajas corta en 21 krad/s y el pasaaltas en 19: las bandas se superponen y en $\omega_0$ la ganancia es $1.05K$, un realce; con los capacitores intercambiados sí hay muesca, pero de sólo un 5 % ($0.95K$). Es el límite de primer orden descrito arriba: $Q = 10$ no se alcanza con este circuito.
+El problema de práctica 14.13 muestra ese límite: el rechazabanda de la figura 14.47 con $\omega_0 = 20$ krad/s, $Q = 10$, $K = 5$ y $R = R_i = 10$ kΩ lleva esquinas en $\omega_0 \mp B/2 = 19$ y 21 krad/s ($C = 5.263$ y 4.762 nF) y $R_f = 50$ kΩ. Como $C_1 = 4.762$ nF va en el pasabajas (la realimentación de la etapa superior de la figura 14.47), el pasabajas corta en 21 krad/s y el pasaaltas en 19: las bandas se superponen y en $\omega_0$ la ganancia es $1.05K$, un realce; con los capacitores intercambiados sí hay muesca, pero de sólo un 5 % ($0.95K$). Es el límite de primer orden descrito arriba: $Q = 10$ no se alcanza con este circuito.
 
 *Libro: sección 14.8, ecuaciones (14.58)–(14.77), figuras 14.41–14.47, ejemplos 14.12 y 14.13, pp. 642–648.*
 
@@ -1204,12 +1739,52 @@ $$
     Expresar una red en por unidad divide todas las impedancias por $Z_{\text{base}} = V_{\text{base}}^2/S_{\text{base}}$: es un escalamiento de magnitud con $K_m = 1/Z_{\text{base}}$, y por eso no altera ninguna resonancia ni ningún cociente de tensiones.
     Con 132 kV y 100 MVA, $Z_{\text{base}} = 174.24\,\Omega$, y la reactancia de 1000 Ω del banco de la sección 14.6 vale 5.739 por unidad.
 
+### Origen de las fórmulas de escalamiento
+
+Las dos reglas resultan de exigir que cada impedancia cambie como se pide.
+
+En el escalamiento de magnitud, la impedancia de cada elemento se multiplica por $K_m$ a la misma frecuencia.
+Para el inductor, $j\omega L' = K_m\,j\omega L$ da $L' = K_mL$; para el capacitor, $1/j\omega C' = K_m/j\omega C$ da $C' = C/K_m$, de modo que el capacitor se **divide** por el factor.
+El producto $L'C' = (K_mL)(C/K_m) = LC$ no cambia, y con él la frecuencia de resonancia:
+
+$$
+\omega_0' = \frac{1}{\sqrt{L'C'}} = \frac{1}{\sqrt{LC}} = \omega_0
+\tag{14.81}
+$$
+
+En el escalamiento de frecuencia, cada elemento debe tener a la frecuencia $K_f\omega$ la impedancia que tenía a $\omega$.
+Para el inductor, $jK_f\omega L' = j\omega L$ da $L' = L/K_f$; para el capacitor, $1/(jK_f\omega C') = 1/j\omega C$ da $C' = C/K_f$: los dos se dividen por el factor, y la resistencia, que no depende de la frecuencia, queda igual.
+Ahora el producto $L'C'$ es $LC/K_f^2$:
+
+$$
+\omega_0' = \frac{1}{\sqrt{(L/K_f)(C/K_f)}} = \frac{K_f}{\sqrt{LC}} = K_f\,\omega_0
+\tag{14.84}
+$$
+
+Para el $RLC$ en serie, $B' = R/L' = K_fR/L = K_fB$ (ecuación 14.85), y $Q = \omega_0'/B'$ no cambia.
+Un error frecuente es multiplicar el capacitor por $K_m$, como la resistencia y el inductor: la impedancia de un capacitor es inversamente proporcional a $C$, y por eso una impedancia mayor requiere un capacitor menor.
+
 ### Ejemplo 14.14 del libro: un Butterworth de cuarto orden a 50 kHz
 
 La figura 14.48a) es un pasabajas Butterworth de cuarto orden normalizado ($\omega_c = 1$ rad/s, resistencias de 1 Ω); se pide escalarlo a 50 kHz con resistencias de 10 kΩ (p. 651).
 
 ![Figura 14.48: a) filtro pasabajas Butterworth normalizado: fuente vs con resistencia de 1 Ω, capacitor de 0.765 F a tierra, bobina de 1.848 H en serie, capacitor de 1.848 F a tierra, bobina de 0.765 H en serie y carga de 1 Ω, sobre la que se mide vo. b) el mismo filtro escalado: 10 kΩ, 243.5 pF, 58.82 mH, 588.2 pF, una bobina rotulada «24.35 H» (debe decir mH) y 10 kΩ.](img/cap14/fig-14-48.png)
 
+*Planteo.*
+El prototipo corta en $\omega_c = 1$ rad/s y se pide que corte en 50 kHz: es un escalamiento de frecuencia, y el factor es el cociente de las dos frecuencias **angulares**.
+Las resistencias pasan de 1 Ω a 10 kΩ: es un escalamiento de magnitud.
+Se aplican los dos a la vez, con (14.86), a los cuatro elementos reactivos.
+
+*Ecuaciones.*
+Cada inductor se multiplica por $K_m/K_f$ y cada capacitor por $1/K_mK_f$:
+
+$$
+\frac{K_m}{K_f} = \frac{10^4}{\pi \times 10^5} = 3.1831 \times 10^{-2},
+\qquad
+\frac{1}{K_mK_f} = \frac{1}{\pi \times 10^9} = 3.1831 \times 10^{-10}
+$$
+
+*Solución.*
 Los factores son $K_f = 2\pi \cdot 50 \times 10^3 = \pi \times 10^5$ y $K_m = 10^4/1 = 10^4$, y con (14.86):
 
 $$
@@ -1217,13 +1792,25 @@ L_1' = \frac{10^4}{\pi \times 10^5}\,1.848 = 58.82\,\text{mH},
 \quad
 L_2' = 24.35\,\text{mH},
 \quad
-C_1' = \frac{1.848}{\pi \times 10^9} = 588.2\,\text{pF},
+C_1' = \frac{0.765}{\pi \times 10^9} = 243.5\,\text{pF},
 \quad
-C_2' = 243.5\,\text{pF}
+C_2' = 588.2\,\text{pF}
 $$
 
 *Verificación.*
 Resolviendo la escalera, el prototipo tiene $|\mathbf{H}(0)| = 0.5$ (el divisor entre las dos resistencias de 1 Ω) y en $\omega = 1$ rad/s está 3.013 dB por debajo; el circuito escalado da el mismo resultado en 50 kHz.
+La comparación se extiende a toda la curva, tomando en el circuito escalado la frecuencia $K_f$ veces mayor que en el prototipo:
+
+| Prototipo, $\omega$ (rad/s) | Escalado, $f$ (kHz) | $\lvert\mathbf{H}\rvert$ en los dos | Respecto de cd (dB) |
+|:--|--:|--:|--:|
+| 0.5 | 25 | 0.49902 | −0.017 |
+| 1 | 50 | 0.35346 | −3.013 |
+| 2 | 100 | 0.03120 | −24.096 |
+| 10 | 500 | 0.00005 | −79.994 |
+
+Una octava por encima del corte la atenuación es de 24.1 dB y una década por encima, de 80 dB: es la pendiente de $-80$ dB/década de un filtro de cuarto orden.
+Otra comprobación es la de las impedancias en el corte, que deben quedar multiplicadas por $K_m$: la bobina de 1.848 H tiene 1.848 Ω en 1 rad/s, y la de 58.82 mH, $2\pi \cdot 50 \times 10^3 \cdot 0.05882 = 18.48$ kΩ en 50 kHz; el capacitor de 0.765 F tiene 1.307 Ω, y el de 243.5 pF, 13.07 kΩ.
+Los 3.013 dB, y no 3.010, se deben a que los valores del prototipo están dados con tres decimales.
 
 ??? example "Código del ejemplo 14.14"
 
@@ -1300,11 +1887,44 @@ En estos apuntes se usa ngspice, que lee la misma descripción de circuito.
 El barrido se pide con `.ac lin <puntos> <f_inicio> <f_fin>`, `.ac oct <puntos por octava> …` o `.ac dec <puntos por década> …`, y los resultados se leen con `vm()`, `vp()` y `vdb()`.
 Con `meas` se miden directamente un máximo, la frecuencia en que la curva cruza un valor o el valor en una frecuencia dada; es como se verificaron los números de estos apuntes.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 14.15 del libro: el barrido de un pasabajas $RC$ con carga
 
-- Ejemplo 14.15 (p. 652): en el circuito de la figura 14.50 (8 kΩ en serie y, a la salida, 1 µF en paralelo con 1 kΩ), $\mathbf{H} = 1/(9 + j16\pi \times 10^{-3}f)$, con $f$ en Hz: un pasabajas con $H(0) = 1/9 = 0.111$ y corte en $f_c = 9/(16\pi \times 10^{-3}) = 179.05$ Hz. El libro lo barre en forma lineal de 1 a 1000 Hz con 50 puntos.
+Se pide la respuesta en frecuencia del circuito de la figura 14.50, con la salida $v_o$ sobre el capacitor, mediante un barrido de ca (p. 652).
 
 ![Figura 14.50: circuito del ejemplo 14.15. Entre los bornes de entrada vs (+ arriba) y los de salida vo (+ arriba), una resistencia de 8 kΩ en serie en la línea superior y, en paralelo con la salida, una resistencia de 1 kΩ y un capacitor de 1 µF.](img/cap14/fig-14-50.png)
+
+*Planteo.*
+Antes de simular conviene saber qué debe mostrar la gráfica, para elegir los extremos del barrido y reconocer un resultado erróneo.
+El circuito es un divisor de tensión entre la resistencia de 8 kΩ y el paralelo de 1 kΩ con 1 µF: de él se obtienen la ganancia de cd y la frecuencia de corte, y el barrido debe abarcar esa frecuencia.
+
+*Ecuaciones.*
+El paralelo de la salida es $\mathbf{Z}_p = 1000/(1 + j\omega \cdot 10^{-3})$, con $RC = 10^3 \cdot 10^{-6} = 10^{-3}$ s, y el divisor da
+
+$$
+\mathbf{H}(\omega) = \frac{\mathbf{Z}_p}{8000 + \mathbf{Z}_p} = \frac{1000}{9000 + j8\omega} = \frac{1}{9 + j16\pi \times 10^{-3}f}
+$$
+
+con $\omega = 2\pi f$ y $f$ en Hz.
+
+*Solución.*
+En el circuito de la figura 14.50 (8 kΩ en serie y, a la salida, 1 µF en paralelo con 1 kΩ), $\mathbf{H} = 1/(9 + j16\pi \times 10^{-3}f)$, con $f$ en Hz: un pasabajas con $H(0) = 1/9 = 0.111$ y corte en $f_c = 9/(16\pi \times 10^{-3}) = 179.05$ Hz.
+El corte está donde la parte imaginaria del denominador iguala a la real; allí $H = 0.111/\sqrt2 = 0.0786$ y la fase es de $-45^\circ$.
+El libro lo barre en forma lineal de 1 a 1000 Hz con 50 puntos.
+El barrido debe mostrar una curva que parte de 0.111 y decrece sin máximos:
+
+| $f$ (Hz) | 1 | 100 | 179.05 | 500 | 1000 |
+|:--|--:|--:|--:|--:|--:|
+| $H$ | 0.1111 | 0.0970 | 0.0786 | 0.0375 | 0.0196 |
+| $20\log_{10}H$ (dB) | −19.08 | −20.26 | −22.10 | −28.53 | −34.16 |
+| $\phi$ | −0.32° | −29.18° | −45.00° | −70.30° | −79.85° |
+
+Con 50 puntos entre 1 y 1000 Hz, el paso es de $999/49 = 20.4$ Hz, y sólo 9 puntos quedan por debajo del corte: el barrido lineal alcanza para una gráfica en escala lineal como la del libro, pero para un diagrama de Bode corresponde uno por década.
+
+*Verificación.*
+Por el equivalente de Thevenin visto desde el capacitor, sin escribir el divisor con impedancias.
+La tensión de circuito abierto es el divisor resistivo, $\mathbf{V}_{Th} = \mathbf{V}_s \cdot 1/(8 + 1) = \mathbf{V}_s/9$, y la resistencia, $R_{Th} = 8 \parallel 1 = 0.8889$ kΩ.
+El capacitor queda en un circuito $RC$ simple con $\tau = R_{Th}C = 0.8889$ ms: la ganancia de cd es $1/9$ y $\omega_c = 1/\tau = 1125$ rad/s, es decir $f_c = 1125/2\pi = 179.05$ Hz.
+La resistencia de carga de 1 kΩ baja la ganancia de 1 a $1/9$ y sube el corte nueve veces respecto del $RC$ sin carga, $1/(2\pi \cdot 8000 \cdot 10^{-6}) = 19.9$ Hz.
 
 ??? example "Código del ejemplo 14.15"
 
@@ -1385,6 +2005,9 @@ Un barrido `.ac lin 200001 700 900` (un punto cada milésimo de hertz) da 250.00
         --8<-- "docs/apuntes/src/cap14/ejemplo_14_16.m"
         ```
 
+!!! warning "Errata del libro"
+    Ejemplo 14.16, p. 654, dice $f_0 = \omega/2\pi = 795.8$ Hz; debe decir $f_0 = \omega_0/2\pi$, porque la frecuencia que se convierte a hertz es la resonante, $\omega_0 = 5$ krad/s, de la misma línea.
+
 *Libro: sección 14.10, figuras 14.50–14.58, ejemplos 14.15 y 14.16, pp. 652–655.*
 
 ## 14.11 Computación con MATLAB
@@ -1421,9 +2044,33 @@ En la figura, una emisora de 800 kHz y un oscilador de 1255 kHz dan 2055 kHz y 4
 !!! warning "Errata del libro"
     Sección 14.12.1, p. 658, dice «señal entrante de 1 255 kHz» y «(1 225 + 800 = 2 055 kHz)»; debe decir señal entrante de 800 kHz, oscilador local de 1255 kHz y $1255 + 800 = 2055$ kHz, porque así lo muestra la figura 14.62 y $1225 + 800$ es 2025.
 
-- Ejemplo 14.17 (p. 659): el sintonizador es un $LC$ en paralelo con $L = 1\,\mu\text{H}$; para cubrir la banda de AM, de 540 a 1600 kHz, $C = 1/(4\pi^2f_0^2L)$ debe variar entre 9.9 nF (en 1600 kHz) y 86.9 nF (en 540 kHz). Como $f_0 \propto 1/\sqrt C$, un factor de 2.96 en frecuencia requiere un factor de 8.8 en capacidad.
+### Ejemplo 14.17 del libro: el capacitor variable de un sintonizador de AM
+
+El sintonizador de la figura 14.63 es un $LC$ en paralelo con $L = 1\,\mu\text{H}$; se pide el intervalo de valores de $C$ que cubre la banda de AM, de 540 a 1600 kHz (p. 659).
 
 ![Figura 14.63: sintonizador del ejemplo 14.17. Entre la antena y tierra, un capacitor variable C y una bobina L en paralelo forman el sintonizador; en paralelo con ellos está la resistencia de entrada R del amplificador de RF, A, encerrado en un recuadro de trazos.](img/cap14/fig-14-63.png)
+
+*Planteo.*
+El circuito es el resonante en paralelo de la sección 14.6, con la resistencia de entrada del amplificador en el lugar de $R$.
+La emisora elegida es aquella cuya frecuencia coincide con la de resonancia, que no depende de $R$: se despeja $C$ de $\omega_0 = 1/\sqrt{LC}$ y se evalúa en los dos extremos de la banda.
+
+*Ecuaciones.*
+
+$$
+f_0 = \frac{1}{2\pi\sqrt{LC}}
+\quad\Rightarrow\quad
+C = \frac{1}{4\pi^2f_0^2L}
+$$
+
+*Solución.*
+El sintonizador es un $LC$ en paralelo con $L = 1\,\mu\text{H}$; para cubrir la banda de AM, de 540 a 1600 kHz, $C = 1/(4\pi^2f_0^2L)$ debe variar entre 9.9 nF (en 1600 kHz) y 86.9 nF (en 540 kHz).
+El extremo alto de la banda corresponde al capacitor menor y el bajo, al mayor.
+Como $f_0 \propto 1/\sqrt C$, un factor de 2.96 en frecuencia requiere un factor de 8.8 en capacidad ($2.963^2 = 8.78$).
+
+*Verificación.*
+En resonancia las dos reactancias son iguales, y se calculan por separado.
+En 1600 kHz, $\omega_0L = 2\pi \cdot 1.6 \times 10^6 \cdot 10^{-6} = 10.05\,\Omega$ y $1/\omega_0C = 1/(2\pi \cdot 1.6 \times 10^6 \cdot 9.895 \times 10^{-9}) = 10.05\,\Omega$; en 540 kHz las dos valen 3.393 Ω, con $C = 86.87$ nF.
+En el otro sentido, los valores redondeados a 9.9 y 86.9 nF resuenan en 1599.6 y 539.9 kHz.
 
 ??? example "Código del ejemplo 14.17"
 
@@ -1439,16 +2086,50 @@ En la figura, una emisora de 800 kHz y un oscilador de 1255 kHz dan 2055 kHz y 4
         --8<-- "docs/apuntes/src/cap14/ejemplo_14_17.m"
         ```
 
-- Problema de práctica 14.17: para la banda de FM, de 88 a 108 MHz, con 4 µH, el capacitor va de 0.543 pF a 0.818 pF.
+El problema de práctica 14.17 repite el cálculo dos órdenes de magnitud más arriba: para la banda de FM, de 88 a 108 MHz, con 4 µH, el capacitor va de 0.543 pF a 0.818 pF.
 
 ### 14.12.2 Teléfono de tonos por teclas
 
 Cada tecla de un teléfono de tonos genera la suma de dos senoides, una del **grupo bajo** (697, 770, 852 o 941 Hz, según la fila) y otra del **grupo alto** (1209, 1336 o 1477 Hz, según la columna); la tecla 6, por ejemplo, da 770 y 1477 Hz.
 En la central, un pasabajas y un pasaaltas separan los dos grupos, unos limitadores convierten cada tono en onda cuadrada, y siete pasabandas, uno por tono, seguidos de detectores, identifican el par (figura 14.65 del libro).
 
-- Ejemplo 14.18 (p. 661): el pasabanda BP2 (770 Hz) se hace con un $RLC$ en serie y la resistencia de 600 Ω de los circuitos telefónicos; si se le pide dejar pasar de 697 a 852 Hz, $B = 2\pi(852 - 697) = 973.9$ rad/s, $L = R/B = 0.616$ H y $C = 1/(4\pi^2 \cdot 770^2 L) = 69.36$ nF. El libro remite al circuito genérico de la figura 14.35; el esquema propio lo dibuja con estos valores.
+### Ejemplo 14.18 del libro: el pasabanda de 770 Hz
+
+Se pide diseñar el pasabanda BP2 de la figura 14.65 del libro, centrado en 770 Hz, con un $RLC$ en serie y la resistencia de 600 Ω de los circuitos telefónicos (p. 661).
+El libro remite al circuito genérico de la figura 14.35; el esquema propio lo dibuja con estos valores.
 
 ![Esquema propio del ejemplo 14.18: pasabanda RLC en serie BP2. Una fuente vi, con el + arriba, alimenta en serie una bobina L = 0.616 H y un capacitor C = 69.36 nF; una resistencia R = 600 Ω va de ahí a la línea inferior, y la salida vo, + arriba, se toma sobre R. Al pie: centro en 770 Hz, de 697 a 852 Hz.](img/cap14/esquema-ejemplo-14-18.png)
+
+*Planteo.*
+El enunciado no da el ancho de banda: el libro lo toma entre los tonos vecinos del grupo bajo, 697 y 852 Hz, como frecuencias de media potencia.
+Con eso el diseño es el del ejemplo 14.11: el ancho de banda determina $L$ y la frecuencia central, $C$.
+
+*Ecuaciones.*
+
+$$
+B = 2\pi(f_2 - f_1),
+\qquad
+L = \frac{R}{B},
+\qquad
+C = \frac{1}{4\pi^2f_0^2L}
+$$
+
+*Solución.*
+El pasabanda BP2 (770 Hz) se hace con un $RLC$ en serie y la resistencia de 600 Ω de los circuitos telefónicos; si se le pide dejar pasar de 697 a 852 Hz, $B = 2\pi(852 - 697) = 973.9$ rad/s, $L = R/B = 0.616$ H y $C = 1/(4\pi^2 \cdot 770^2 L) = 69.36$ nF.
+El factor de calidad es $Q = \omega_0/B = 4838.1/973.9 = 4.97$, que no llega a 10.
+Las dos condiciones no son del todo compatibles: la frecuencia central de un $RLC$ es la media geométrica de las de media potencia, y $\sqrt{697 \cdot 852} = 770.6$ Hz, no 770.
+Con los elementos obtenidos, (14.33) da frecuencias de media potencia en 696.4 y 851.4 Hz: el ancho es de 155 Hz, como se pidió, y el centro está en 770 Hz.
+
+*Verificación.*
+Se evalúa el módulo de (14.54) con $R = 600\,\Omega$, $L = 0.616$ H y $C = 69.36$ nF en los cuatro tonos del grupo bajo y en el más bajo del grupo alto:
+
+| $f$ (Hz) | 697 | 770 | 852 | 941 | 1209 |
+|:--|--:|--:|--:|--:|--:|
+| $H$ | 0.710 | 1.000 | 0.705 | 0.446 | 0.211 |
+| $20\log_{10}H$ (dB) | −2.97 | 0.00 | −3.04 | −7.01 | −13.52 |
+
+En 770 Hz, $\omega_0L = 1/\omega_0C = 2980\,\Omega$ y la salida es la entrada.
+Los tonos vecinos se atenúan sólo 3 dB: con el ancho de banda elegido por el libro, un único circuito de segundo orden distingue poco un tono del siguiente, y por eso la figura 14.65 pone detectores después de los filtros.
 
 ??? example "Código del ejemplo 14.18"
 
@@ -1464,7 +2145,7 @@ En la central, un pasabajas y un pasaaltas separan los dos grupos, unos limitado
         --8<-- "docs/apuntes/src/cap14/ejemplo_14_18.m"
         ```
 
-- Problema de práctica 14.18: el BP6 (1336 Hz, de 1209 a 1477 Hz) lleva $L = 0.356$ H y $C = 39.83$ nF.
+El problema de práctica 14.18 pide lo mismo para otro tono: el BP6 (1336 Hz, de 1209 a 1477 Hz) lleva $L = 0.356$ H y $C = 39.83$ nF.
 
 !!! warning "Errata del libro"
     Encabezado de la p. 660, dice «14.11.2 Teléfono de tonos por teclas»; debe decir 14.12.2, porque es la segunda aplicación de la sección 14.12.
@@ -1483,9 +2164,42 @@ $$
 
 Se eligen los elementos para que las dos frecuencias de corte coincidan en la **frecuencia de cruce** $f_c$.
 
-- Ejemplo 14.19 (p. 662): con altavoces de 6 Ω y cruce en 2.5 kHz, $C = 1/(2\pi f_cR_1) = 10.61\,\mu\text{F}$ y $L = R_2/2\pi f_c = 382\,\mu\text{H}$.
+### Ejemplo 14.19 del libro: una red de separación con cruce en 2.5 kHz
+
+En la red de separación de la figura 14.66 los dos altavoces son resistencias de 6 Ω; se piden $C$ y $L$ para que la frecuencia de cruce sea de 2.5 kHz (p. 662).
 
 ![Figura 14.66: red de separación del ejemplo 14.19. a) Un canal de un amplificador estéreo alimenta el altavoz de alta frecuencia S1 a través de un capacitor C y el de baja frecuencia S2 a través de una bobina L. b) Modelo equivalente: una fuente Vs, con el + arriba, alimenta dos ramas en paralelo, C en serie con R1 (tensión V1 sobre R1) y L en serie con R2 (tensión V2 sobre R2).](img/cap14/fig-14-66.png)
+
+*Planteo.*
+Las dos ramas están en paralelo sobre la fuente, de modo que cada una es un divisor de tensión independiente de la otra: un pasaaltas $RC$ con la salida en $R_1$ y un pasabajas $RL$ con la salida en $R_2$.
+Se iguala a $2\pi f_c$ la frecuencia de corte de cada una.
+
+*Ecuaciones.*
+De (14.87) y (14.88), las frecuencias de corte son las de la tabla de la sección 14.7:
+
+$$
+\omega_c = \frac{1}{R_1C} = \frac{R_2}{L}
+\quad\Rightarrow\quad
+C = \frac{1}{2\pi f_cR_1},
+\qquad
+L = \frac{R_2}{2\pi f_c}
+$$
+
+*Solución.*
+Con altavoces de 6 Ω y cruce en 2.5 kHz, $C = 1/(2\pi f_cR_1) = 10.61\,\mu\text{F}$ y $L = R_2/2\pi f_c = 382\,\mu\text{H}$.
+En la frecuencia de cruce las dos reactancias valen 6 Ω, lo mismo que cada altavoz, y cada rama entrega $1/\sqrt2$ de la tensión de la fuente.
+Una década por debajo y una por encima, el reparto es el siguiente:
+
+| $f$ (Hz) | 250 | 2500 | 25 000 |
+|:--|--:|--:|--:|
+| $H_1$ (agudos) | 0.0995 | 0.7071 | 0.9950 |
+| $H_2$ (graves) | 0.9950 | 0.7071 | 0.0995 |
+
+*Verificación.*
+Por la impedancia que ve el amplificador, que no interviene en el diseño.
+En 2.5 kHz las ramas son $6 - j6\,\Omega$ y $6 + j6\,\Omega$; su producto es $36 + 36 = 72$ y su suma 12, de modo que el paralelo vale $72/12 = 6\,\Omega$, resistivo.
+El mismo cálculo en 250 Hz y en 25 kHz da también 6 Ω: como $L/C = 381.97 \times 10^{-6}/10.610 \times 10^{-6} = 36 = R^2$, la red presenta al amplificador una carga de 6 Ω a toda frecuencia.
+La potencia se reparte sin pérdida, porque $H_1^2 + H_2^2 = 0.0099 + 0.9901 = 1$ en 250 Hz y $0.5 + 0.5 = 1$ en el cruce.
 
 ??? example "Código del ejemplo 14.19"
 
@@ -1501,7 +2215,7 @@ Se eligen los elementos para que las dos frecuencias de corte coincidan en la **
         --8<-- "docs/apuntes/src/cap14/ejemplo_14_19.m"
         ```
 
-- Problema de práctica 14.19: con 8 Ω y $C = 10\,\mu\text{F}$, el cruce queda en 1.989 kHz y $L = 0.64$ mH.
+El problema de práctica 14.19 parte del capacitor y no de la frecuencia: con 8 Ω y $C = 10\,\mu\text{F}$, el cruce queda en 1.989 kHz y $L = 0.64$ mH.
 
 *Más allá del libro.*
 Con $R_1 = R_2$ y el mismo $f_c$, las dos funciones suman exactamente 1 a toda frecuencia ($\mathbf{H}_1 + \mathbf{H}_2 = 1$), y también la potencia total: $|\mathbf{H}_1|^2 + |\mathbf{H}_2|^2 = 1$.

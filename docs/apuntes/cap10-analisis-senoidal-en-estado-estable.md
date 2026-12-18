@@ -46,6 +46,35 @@ flowchart LR
     C -->|"3. Re(V e^jωt)"| D["Respuesta de<br/>estado estable"]
 ```
 
+### Por qué conviene el dominio frecuencial
+
+En el dominio del tiempo, cada inductor y cada capacitor aporta una derivada, y las leyes de Kirchhoff dan ecuaciones diferenciales.
+El caso más simple lo muestra: una fuente $v_s = V_m\cos(\omega t + \phi)$ que alimenta un resistor $R$ en serie con un inductor $L$ cumple, por la LTK,
+
+$$
+L\,\frac{di}{dt} + R\,i = V_m\cos(\omega t + \phi)
+$$
+
+Para hallar la respuesta de estado estable en el tiempo se propone $i = A\cos\omega t + B\operatorname{sen}\omega t$, se deriva, se sustituye y se igualan por separado los coeficientes de $\cos\omega t$ y de $\operatorname{sen}\omega t$: dos ecuaciones reales para $A$ y $B$, y después una conversión a amplitud y fase.
+Con fasores, la corriente se escribe $i = \operatorname{Re}(\mathbf{I}e^{j\omega t})$ y la fuente $v_s = \operatorname{Re}(\mathbf{V}_s e^{j\omega t})$, con $\mathbf{V}_s = V_m\angle\phi$.
+Como derivar $e^{j\omega t}$ equivale a multiplicarlo por $j\omega$, el factor $e^{j\omega t}$ aparece en todos los términos y se cancela:
+
+$$
+j\omega L\,\mathbf{I} + R\,\mathbf{I} = \mathbf{V}_s
+\qquad\Rightarrow\qquad
+\mathbf{I} = \frac{\mathbf{V}_s}{R + j\omega L}
+$$
+
+La ecuación diferencial se convirtió en una ecuación algebraica, y su solución es una división de números complejos.
+En un circuito con $n$ nodos ocurre lo mismo con cada ecuación: en lugar de un sistema de ecuaciones diferenciales acopladas queda un sistema de $n$ ecuaciones algebraicas lineales con coeficientes complejos, que se resuelve con los métodos de cd.
+
+El reemplazo es válido bajo cuatro condiciones, que son las del capítulo 9:
+
+- el circuito es **lineal** (resistores, inductores, capacitores, fuentes dependientes lineales y amplificadores operacionales en su zona lineal);
+- las fuentes independientes son **senoidales**, y todas las que se tratan juntas tienen la **misma frecuencia**;
+- interesa el **estado estable**, es decir, el circuito lleva conectado el tiempo suficiente para que la respuesta natural se haya extinguido;
+- el circuito es estable, de modo que esa respuesta natural efectivamente se extingue (lo son los circuitos pasivos con resistencia; con fuentes dependientes o amplificadores puede no serlo, como muestra el oscilador de la sección 10.9).
+
 ### Qué cambia y qué no respecto de cd
 
 Las leyes de Kirchhoff, la ley de Ohm fasorial, los divisores, la combinación serie y paralelo y la linealidad son las mismas; por eso las técnicas también lo son.
@@ -56,6 +85,12 @@ Dos advertencias válidas para todo el capítulo:
 
 - el método sólo da la respuesta **de estado estable**, la que queda cuando el transitorio se extinguió; las condiciones iniciales no intervienen;
 - un circuito fasorial vale para **una sola frecuencia**; si hay fuentes de frecuencias distintas, hay que resolver un circuito por frecuencia (sección 10.4).
+
+Tres errores típicos al pasar al dominio frecuencial, que reaparecen en los ejemplos del capítulo:
+
+- dejar una fuente en seno: $\operatorname{sen}(\omega t + \theta) = \cos(\omega t + \theta - 90^\circ)$, así que su fasor lleva el ángulo $\theta - 90^\circ$ (ejemplos 10.6 y 10.13);
+- equivocar el signo de la reactancia capacitiva: $1/(j\omega C) = -j/(\omega C)$, y a la inversa $1/(-jX) = +j/X$ (la admitancia de un capacitor es $+j\omega C$);
+- tomar el ángulo de un complejo con parte real negativa como $\tan^{-1}(b/a)$ sin corregir el cuadrante: a $-13.2 - j4.4$ le corresponden $-161.57^\circ$, no $18.43^\circ$ (ejemplo 10.1).
 
 *Libro: sección 10.1, p. 414.*
 
@@ -73,9 +108,22 @@ $$
 
 donde $\mathbf{Y}_{km}$ es la admitancia de la rama entre los nodos $k$ y $m$, $\mathbf{Y}_{k0}$ la admitancia total entre $k$ y la referencia, e $\mathbf{I}_k$ la suma de las corrientes de las fuentes de corriente que **entran** al nodo.
 
+El lado izquierdo reúne lo que sale del nodo por las ramas pasivas y el derecho lo que las fuentes le entregan.
+La convención de signos es la que evita errores: en la ecuación del nodo $k$, la tensión $\mathbf{V}_k$ aparece siempre primero en cada diferencia, porque la corriente que **sale** de $k$ hacia $m$ es $(\mathbf{V}_k - \mathbf{V}_m)/\mathbf{Z}_{km}$.
+Las admitancias de los tres elementos son $1/R$ para un resistor, $1/(j\omega L) = -j/(\omega L)$ para un inductor y $j\omega C$ para un capacitor.
+
 ### La matriz de admitancias por inspección
 
-Si el circuito sólo tiene fuentes de corriente independientes, las ecuaciones de todos los nodos se escriben de una vez como
+Al agrupar la ecuación del nodo $k$ por incógnitas, queda
+
+$$
+\Bigl(\mathbf{Y}_{k0} + \sum_{m} \mathbf{Y}_{km}\Bigr)\mathbf{V}_k - \sum_{m} \mathbf{Y}_{km}\,\mathbf{V}_m = \mathbf{I}_k
+$$
+
+El coeficiente de la tensión del propio nodo es la suma de todas las admitancias que llegan a él, y el coeficiente de la tensión de cada vecino es la admitancia de la rama que los une, con signo menos.
+La rama entre $k$ y $m$ aparece con la misma admitancia en la ecuación de $k$ (como coeficiente de $\mathbf{V}_m$) y en la de $m$ (como coeficiente de $\mathbf{V}_k$): de ahí la simetría.
+
+Si el circuito sólo tiene fuentes de corriente independientes, las ecuaciones de todos los nodos se escriben entonces de una vez como
 
 $$
 \mathbf{Y}\,\mathbf{V} = \mathbf{I}
@@ -101,13 +149,158 @@ Las situaciones especiales son las del capítulo 3:
 Una fuente de tensión **con una impedancia en serie** no necesita supernodo: la corriente de esa rama es $(\mathbf{V}_k - \mathbf{V}_s)/\mathbf{Z}_s$, y el término conocido $\mathbf{V}_s/\mathbf{Z}_s$ pasa al lado derecho como si fuera una fuente de corriente que entra al nodo.
 Es la transformación de fuentes de la sección 10.5 aplicada de manera implícita, y es la forma en que entra un generador en la ecuación de su barra.
 
-Los ejemplos 10.1 (una fuente controlada por corriente que vuelve asimétrica la matriz) y 10.2 (un supernodo) del libro, con sus problemas de práctica, están resueltos con SPICE, Python y Octave en la [página de ejercicios del capítulo](../exercises/sadiku-cap10.md), con la misma notación de estos apuntes.
-En pocas líneas:
+El supernodo es necesario porque la corriente de una fuente de tensión ideal no se puede escribir con la ley de Ohm: la fuente impone su tensión y conduce la corriente que el resto del circuito le pida.
+La LCK de un solo nodo tendría esa corriente como incógnita adicional; al encerrar los dos nodos en una región, la corriente de la fuente entra por un lado y sale por el otro y no aparece en la suma.
+Lo mismo ocurre con cualquier elemento en paralelo con la fuente: queda dentro de la región y no interviene en su LCK.
 
-- **Ejemplo 10.1 del libro** (p. 414): con $\omega = 4$ rad/s, el capacitor de 0.1 F es $-j2.5\,\Omega$ y los inductores de 1 H y 0.5 H, $j4\,\Omega$ y $j2\,\Omega$; la corriente de control es la del capacitor, $\mathbf{I}_x = \mathbf{V}_1/(-j2.5) = j0.4\,\mathbf{V}_1$, y al llevar la fuente $2\mathbf{I}_x$ a la ecuación del nodo 2 queda un término $-j0.8\,\mathbf{V}_1$ fuera de la diagonal que rompe la simetría.
-  Las dos LCK dan $\mathbf{V}_1 = 18.97\angle 18.43^\circ$ V y $\mathbf{V}_2 = 13.91\angle{-161.57^\circ}$ V, y entonces $\mathbf{I}_x = 7.59\angle 108.43^\circ$ A, es decir $i_x = 7.59\cos(4t + 108.43^\circ)$ A.
+### Procedimiento y resolución a mano
+
+El análisis nodal de un circuito de ca sigue siempre los mismos pasos:
+
+1. pasar al dominio frecuencial (si el circuito está dado en el tiempo) y elegir la referencia, por lo general el nodo con más ramas o el borne negativo de una fuente de tensión;
+2. rotular las tensiones de los demás nodos y descartar como incógnitas las que fija una fuente de tensión conectada a la referencia;
+3. escribir la LCK de cada nodo restante (o de cada supernodo, más la ecuación de su fuente);
+4. expresar la variable de control de cada fuente dependiente con las tensiones de nodo;
+5. ordenar el sistema, resolverlo y calcular lo pedido con la ley de Ohm;
+6. volver al tiempo si el enunciado lo pide.
+
+Dos recursos acortan el trabajo a mano.
+El primero es multiplicar cada ecuación por un factor que elimine los denominadores: una ecuación con las impedancias $10$, $-j2.5$ y $j4\,\Omega$ se multiplica por 20, porque $20/(-j2.5) = j8$ y $20/(j4) = -j5$.
+El segundo es la regla de Cramer para dos incógnitas, que el libro usa en casi todos los ejemplos: el sistema
+
+$$
+\begin{bmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{bmatrix}
+\begin{bmatrix} \mathbf{V}_1 \\ \mathbf{V}_2 \end{bmatrix}
+=
+\begin{bmatrix} b_1 \\ b_2 \end{bmatrix}
+$$
+
+tiene la solución
+
+$$
+\Delta = a_{11}a_{22} - a_{12}a_{21},
+\qquad
+\mathbf{V}_1 = \frac{b_1a_{22} - a_{12}b_2}{\Delta},
+\qquad
+\mathbf{V}_2 = \frac{a_{11}b_2 - b_1a_{21}}{\Delta}
+$$
+
+con todos los productos entre complejos.
+Los productos y las sumas de los determinantes se hacen en forma rectangular, y sólo el cociente final se pasa a polar.
+Con tres incógnitas o más, los determinantes de complejos son largos y propensos a errores, y conviene la computadora.
+
+Los ejemplos 10.1 (una fuente controlada por corriente que vuelve asimétrica la matriz) y 10.2 (un supernodo) del libro se desarrollan a continuación; con sus problemas de práctica, están resueltos también con SPICE, Python y Octave en la [página de ejercicios del capítulo](../exercises/sadiku-cap10.md), con la misma notación de estos apuntes.
+De los problemas de práctica de la sección conviene hacer los dos: el 10.1 tiene una fuente en seno y una fuente de tensión dependiente, y el 10.2, un supernodo y una segunda fuente de tensión.
+
+### Ejemplo 10.1 del libro: una fuente controlada por corriente
+
+Se pide la corriente $i_x$ del capacitor en el circuito de la figura 10.1, alimentado con $20\cos 4t$ V y con una fuente de corriente que depende de esa misma corriente (pp. 414–416).
 
 ![Figura 10.1: a la izquierda, la fuente de 20 cos 4t V con el + arriba; un resistor de 10 Ω la une con el nodo 1, del que baja un capacitor de 0.1 F por el que circula i_x hacia abajo; un inductor de 1 H une el nodo 1 con el nodo 2, del que bajan una fuente de corriente controlada 2i_x, con la flecha hacia arriba, y un inductor de 0.5 H; la línea inferior es la referencia.](img/cap10/fig-10-01.png)
+
+*Paso 1: el circuito fasorial.*
+La fuente fija $\omega = 4$ rad/s, y con ella cada elemento pasa a su impedancia:
+
+$$
+\begin{aligned}
+20\cos 4t\ \text{V} &\;\to\; 20\angle 0^\circ\ \text{V} \\
+1\ \text{H} &\;\to\; j\omega L = j4\,\Omega \\
+0.5\ \text{H} &\;\to\; j\omega L = j2\,\Omega \\
+0.1\ \text{F} &\;\to\; \frac{1}{j\omega C} = \frac{1}{j0.4} = -j2.5\,\Omega
+\end{aligned}
+$$
+
+La referencia es la línea inferior y las incógnitas son $\mathbf{V}_1$ y $\mathbf{V}_2$; el nodo de la fuente no es incógnita, porque la fuente lo fija en $20\angle 0^\circ$ V.
+La variable de control es la corriente que baja por el capacitor, que se escribe con la tensión de su nodo:
+
+$$
+\mathbf{I}_x = \frac{\mathbf{V}_1}{-j2.5} = j0.4\,\mathbf{V}_1
+$$
+
+*Paso 2: las ecuaciones nodales.*
+En el nodo 1 salen tres corrientes, hacia la fuente por el resistor, hacia la referencia por el capacitor y hacia el nodo 2 por el inductor:
+
+$$
+\frac{\mathbf{V}_1 - 20}{10} + \frac{\mathbf{V}_1}{-j2.5} + \frac{\mathbf{V}_1 - \mathbf{V}_2}{j4} = 0
+$$
+
+Con las admitancias $0.1$, $j0.4$ y $-j0.25$ S, y el término conocido $20/10 = 2$ A a la derecha,
+
+$$
+(0.1 + j0.15)\,\mathbf{V}_1 + j0.25\,\mathbf{V}_2 = 2
+$$
+
+En el nodo 2 salen la corriente del inductor de $j4\,\Omega$ hacia el nodo 1 y la del inductor de $j2\,\Omega$ hacia la referencia, y entra la de la fuente controlada, $2\mathbf{I}_x = j0.8\,\mathbf{V}_1$:
+
+$$
+\frac{\mathbf{V}_2 - \mathbf{V}_1}{j4} + \frac{\mathbf{V}_2}{j2} = j0.8\,\mathbf{V}_1
+\qquad\Rightarrow\qquad
+-j0.55\,\mathbf{V}_1 - j0.75\,\mathbf{V}_2 = 0
+$$
+
+En forma matricial,
+
+$$
+\begin{bmatrix} 0.1 + j0.15 & j0.25 \\ -j0.55 & -j0.75 \end{bmatrix}
+\begin{bmatrix} \mathbf{V}_1 \\ \mathbf{V}_2 \end{bmatrix}
+=
+\begin{bmatrix} 2 \\ 0 \end{bmatrix}
+$$
+
+Sin la fuente controlada, los dos elementos fuera de la diagonal serían $j0.25$ S (menos la admitancia $-j0.25$ S del inductor que une los nodos).
+La fuente agrega $-j0.8$ S sólo en la fila del nodo 2, y la matriz deja de ser simétrica.
+Al multiplicar la primera ecuación por 10 y dividir la segunda por $-j0.05$ quedan las formas del libro:
+
+$$
+(1 + j1.5)\,\mathbf{V}_1 + j2.5\,\mathbf{V}_2 = 20,
+\qquad
+11\,\mathbf{V}_1 + 15\,\mathbf{V}_2 = 0
+$$
+
+*Solución.*
+De la segunda ecuación, $\mathbf{V}_2 = -\tfrac{11}{15}\mathbf{V}_1$; al sustituir en la primera, el coeficiente de $\mathbf{V}_1$ es $1 + j1.5 - j2.5 \cdot \tfrac{11}{15} = 1 - j\tfrac{1}{3}$, y
+
+$$
+\mathbf{V}_1 = \frac{20}{1 - j\tfrac{1}{3}} = \frac{60}{3 - j} = 18 + j6 = 18.97\angle 18.43^\circ\,\text{V}
+$$
+
+$$
+\mathbf{V}_2 = -\tfrac{11}{15}(18 + j6) = -13.2 - j4.4 = 13.91\angle{-161.57^\circ}\,\text{V}
+$$
+
+El libro llega a los mismos valores con la regla de Cramer: $\Delta = 15(1 + j1.5) - 11(j2.5) = 15 - j5$, $\Delta_1 = 300$ y $\Delta_2 = -220$.
+La corriente pedida es
+
+$$
+\mathbf{I}_x = j0.4\,(18 + j6) = -2.4 + j7.2 = 7.59\angle 108.43^\circ\,\text{A}
+$$
+
+*Paso 3: vuelta al tiempo.*
+El fasor se convierte en un coseno de la frecuencia de la fuente:
+
+$$
+i_x(t) = 7.59\cos(4t + 108.43^\circ)\,\text{A}
+$$
+
+*Verificación.*
+Con los fasores obtenidos se calculan las corrientes de las ramas y se comprueba la LCK en cada nodo.
+La fuente entrega $(20 - \mathbf{V}_1)/10 = 0.2 - j0.6$ A; por el inductor de $j4\,\Omega$ circulan $(\mathbf{V}_1 - \mathbf{V}_2)/(j4) = 2.6 - j7.8$ A hacia el nodo 2, y por el de $j2\,\Omega$ bajan $\mathbf{V}_2/(j2) = -2.2 + j6.6$ A.
+En el nodo 1, $\mathbf{I}_x$ más la corriente del inductor suman $(-2.4 + j7.2) + (2.6 - j7.8) = 0.2 - j0.6$ A, lo que entrega la fuente.
+En el nodo 2, la fuente controlada y el inductor aportan $2(-2.4 + j7.2) + (2.6 - j7.8) = -2.2 + j6.6$ A, lo que baja por el inductor de $j2\,\Omega$.
+
+El balance de potencia compleja, con $\mathbf{S} = \tfrac{1}{2}\mathbf{V}\mathbf{I}^*$ para fasores de pico (capítulo 11), cierra de manera independiente:
+
+| Elemento | Potencia compleja (VA) |
+|:--|:--|
+| Fuente de 20 V (entrega) | $\tfrac{1}{2} \cdot 20 \cdot (0.2 - j0.6)^* = 2 + j6$ |
+| Fuente controlada (entrega) | $\tfrac{1}{2}\mathbf{V}_2\,(2\mathbf{I}_x)^* = j105.6$ |
+| Resistor de 10 Ω (absorbe) | $\tfrac{1}{2} \cdot 10 \cdot 0.4 = 2$ |
+| Capacitor (absorbe) | $-j\tfrac{1}{2} \cdot 2.5 \cdot 57.6 = -j72$ |
+| Inductor de $j4\,\Omega$ (absorbe) | $j\tfrac{1}{2} \cdot 4 \cdot 67.6 = j135.2$ |
+| Inductor de $j2\,\Omega$ (absorbe) | $j\tfrac{1}{2} \cdot 2 \cdot 48.4 = j48.4$ |
+
+Las fuentes entregan $2 + j111.6$ VA y los elementos pasivos absorben $2 + j(-72 + 135.2 + 48.4) = 2 + j111.6$ VA.
+La fuente independiente aporta toda la potencia activa, 2 W, que se disipa en el único resistor; la fuente controlada sólo intercambia potencia reactiva.
 
 ??? example "Código del ejemplo 10.1"
 
@@ -129,10 +322,63 @@ En pocas líneas:
         --8<-- "docs/apuntes/src/cap10/ejemplo_10_1.m"
         ```
 
-- **Ejemplo 10.2 del libro** (p. 416): la fuente de $10\angle 45^\circ$ V entre los nodos 1 y 2, con el + del lado del nodo 1, forma un supernodo; el resistor de 4 Ω en paralelo con ella no cambia las tensiones.
-  La LCK del supernodo, $3 = \mathbf{V}_1/(-j3) + \mathbf{V}_2/(j6) + \mathbf{V}_2/12$, con $\mathbf{V}_1 = \mathbf{V}_2 + 10\angle 45^\circ$, da $\mathbf{V}_2 = 31.41\angle{-87.18^\circ}$ V y $\mathbf{V}_1 = 25.78\angle{-70.48^\circ}$ V.
+!!! warning "Errata del libro"
+    Ejemplo 10.1, p. 415, dice $\mathbf{V}_2 = 13.91\angle 198.3^\circ$ V; debe decir $13.91\angle 198.43^\circ$ V, es decir $13.91\angle{-161.57^\circ}$ V, porque $\mathbf{V}_2 = -220/(15 - j5)$ tiene el ángulo de $15 - j5$ ($-18.43^\circ$) cambiado de signo y corrido $180^\circ$ por el signo menos.
+
+$\mathbf{I}_x$ y la respuesta final no dependen de $\mathbf{V}_2$ y son correctos.
+
+### Ejemplo 10.2 del libro: un supernodo
+
+Se piden las tensiones $\mathbf{V}_1$ y $\mathbf{V}_2$ del circuito de la figura 10.4, dado ya con fasores e impedancias, que tiene una fuente de tensión entre los dos nodos (pp. 416–417).
 
 ![Figura 10.4: a la izquierda, una fuente de corriente de 3∠0° A con la flecha hacia arriba alimenta el nodo 1 (V1), del que baja un capacitor de −j3 Ω; un resistor de 4 Ω une los nodos 1 y 2, y por arriba una fuente de 10∠45° V, con el + del lado del nodo 1, une los mismos nodos; del nodo 2 (V2) bajan un inductor de j6 Ω y un resistor de 12 Ω hasta la referencia.](img/cap10/fig-10-04.png)
+
+*Planteo.*
+El circuito ya está en el dominio frecuencial, así que el paso 1 no hace falta, y como se piden fasores tampoco el 3.
+La fuente de $10\angle 45^\circ$ V une dos nodos que no son la referencia: su corriente no se conoce de antemano, y los nodos 1 y 2 se tratan como un supernodo.
+El resistor de 4 Ω está en paralelo con la fuente, de modo que su tensión es la de la fuente y su corriente, $10\angle 45^\circ/4 = 2.5\angle 45^\circ$ A, cualquiera sea el resto del circuito; circula de un nodo al otro dentro del supernodo y no interviene en su LCK.
+
+*Ecuaciones.*
+Al supernodo entran los 3 A de la fuente de corriente y salen las corrientes de las tres ramas que lo unen con la referencia:
+
+$$
+3 = \frac{\mathbf{V}_1}{-j3} + \frac{\mathbf{V}_2}{j6} + \frac{\mathbf{V}_2}{12}
+$$
+
+Al multiplicar por 12, con $12/(-j3) = j4$ y $12/(j6) = -j2$,
+
+$$
+36 = j4\,\mathbf{V}_1 + (1 - j2)\,\mathbf{V}_2
+$$
+
+La segunda ecuación es la de la fuente, que tiene el + del lado del nodo 1:
+
+$$
+\mathbf{V}_1 = \mathbf{V}_2 + 10\angle 45^\circ
+$$
+
+*Solución.*
+Al sustituir la segunda en la primera, el coeficiente de $\mathbf{V}_2$ es $j4 + 1 - j2 = 1 + j2$, y el término $j4 \cdot 10\angle 45^\circ = 40\angle 135^\circ = -28.284 + j28.284$ pasa a la izquierda:
+
+$$
+\mathbf{V}_2 = \frac{36 - 40\angle 135^\circ}{1 + j2} = \frac{64.284 - j28.284}{1 + j2} = \frac{70.23\angle{-23.75^\circ}}{2.236\angle 63.43^\circ} = 31.41\angle{-87.18^\circ}\,\text{V}
+$$
+
+En forma rectangular, $\mathbf{V}_2 = 1.543 - j31.371$ V, y con $10\angle 45^\circ = 7.071 + j7.071$ V,
+
+$$
+\mathbf{V}_1 = (1.543 - j31.371) + (7.071 + j7.071) = 8.614 - j24.299 = 25.78\angle{-70.48^\circ}\,\text{V}
+$$
+
+*Verificación.*
+Las tres corrientes que salen del supernodo son $\mathbf{V}_1/(-j3) = 8.100 + j2.871$ A por el capacitor, $\mathbf{V}_2/(j6) = -5.228 - j0.257$ A por el inductor y $\mathbf{V}_2/12 = 0.129 - j2.614$ A por el resistor; su suma es $3.000 + j0.000$ A.
+La LCK del nodo 1 solo da la corriente que la fuente de tensión conduce del nodo 1 al nodo 2: $3 - (8.100 + j2.871) - 2.5\angle 45^\circ = -6.868 - j4.639$ A, es decir $8.288\angle{-145.96^\circ}$ A.
+Con ese valor se cumple la LCK del nodo 2: $(-6.868 - j4.639) + (1.768 + j1.768) = -5.100 - j2.871$ A, que es la suma de las corrientes del inductor y del resistor de 12 Ω.
+
+El balance de potencia compleja ($\mathbf{S} = \tfrac{1}{2}\mathbf{V}\mathbf{I}^*$) también cierra.
+La fuente de corriente entrega $\tfrac{1}{2}\mathbf{V}_1 \cdot 3 = 12.92 - j36.45$ VA y la de tensión, $40.68 + j7.88$ VA: en total, $53.60 - j28.57$ VA.
+Los resistores disipan $\tfrac{1}{2} \cdot 4 \cdot 2.5^2 = 12.50$ W y $\tfrac{1}{2} \cdot 12 \cdot 2.6174^2 = 41.10$ W, que suman 53.60 W; el capacitor y el inductor absorben $-j110.78$ y $j82.21$ var, que suman $-j28.57$ var.
+El resistor de 4 Ω no modifica $\mathbf{V}_1$ ni $\mathbf{V}_2$, pero sí la corriente y la potencia de la fuente de tensión: sin él, a la corriente que la fuente conduce del nodo 1 al 2 se le sumaría el fasor $2.5\angle 45^\circ$ A.
 
 ??? example "Código del ejemplo 10.2"
 
@@ -153,11 +399,6 @@ En pocas líneas:
         ```matlab title="ejemplo_10_2.m"
         --8<-- "docs/apuntes/src/cap10/ejemplo_10_2.m"
         ```
-
-!!! warning "Errata del libro"
-    Ejemplo 10.1, p. 415, dice $\mathbf{V}_2 = 13.91\angle 198.3^\circ$ V; debe decir $13.91\angle 198.43^\circ$ V, es decir $13.91\angle{-161.57^\circ}$ V, porque $\mathbf{V}_2 = -220/(15 - j5)$ tiene el ángulo de $15 - j5$ ($-18.43^\circ$) cambiado de signo y corrido $180^\circ$ por el signo menos.
-
-$\mathbf{I}_x$ y la respuesta final no dependen de $\mathbf{V}_2$ y son correctos.
 
 ### Ejemplo: una red de tres barras como $\mathbf{Y}_{\text{bus}}\mathbf{V} = \mathbf{I}$
 
@@ -295,10 +536,34 @@ y la matriz se forma por inspección:
 - $Z_{km}$ es **menos la impedancia compartida** por los lazos $k$ y $m$ (si los dos giran en el mismo sentido, sus corrientes recorren la rama común en sentidos opuestos);
 - $\mathbf{V}_k$ es la suma de las tensiones de las fuentes del lazo, con signo positivo cuando la fuente impulsa la corriente en el sentido del lazo.
 
+Las reglas se obtienen al escribir la LTK del lazo $k$ elemento por elemento.
+Por una impedancia que sólo pertenece al lazo $k$ circula $\mathbf{I}_k$, y su caída en el sentido del recorrido es $\mathbf{Z}\,\mathbf{I}_k$.
+Por una impedancia compartida con el lazo $m$ circulan las dos corrientes de lazo en sentidos opuestos, de modo que la corriente neta en el sentido del lazo $k$ es $\mathbf{I}_k - \mathbf{I}_m$ y la caída, $\mathbf{Z}_{\text{comp}}(\mathbf{I}_k - \mathbf{I}_m)$.
+Al sumar las caídas e igualarlas a la tensión que aportan las fuentes,
+
+$$
+\Bigl(\sum_{\text{lazo } k} \mathbf{Z}\Bigr)\mathbf{I}_k - \sum_{m} \mathbf{Z}_{km}^{\text{comp}}\,\mathbf{I}_m = \mathbf{V}_k
+$$
+
+donde la primera suma incluye las impedancias propias y las compartidas.
+Una fuente de tensión se recorre como en cd: si la corriente del lazo entra por su borne positivo es una caída (va con signo más del lado izquierdo, o con signo menos al pasarla a la derecha), y si sale por el positivo, una subida.
+
 Las fuentes de corriente se tratan como en cd.
 Si una fuente de corriente pertenece a un solo lazo, fija directamente esa corriente de lazo (con el signo que corresponda a su flecha).
 Si está entre dos lazos, se forma un **superlazo**: se escribe la LTK por el contorno que rodea a los dos, evitando la rama de la fuente, y se agrega la ecuación que relaciona las dos corrientes con la de la fuente.
+La razón es la dual de la del supernodo: la tensión de una fuente de corriente ideal no se puede escribir con la ley de Ohm, porque la fuente impone su corriente y toma la tensión que el resto del circuito le fije.
+La LTK de un lazo que pasara por esa rama tendría esa tensión como incógnita adicional; el contorno del superlazo la evita.
 Las fuentes dependientes, como en el análisis nodal, rompen la simetría de la matriz.
+
+El procedimiento, paso a paso:
+
+1. comprobar que el circuito es plano y asignar una corriente de lazo, en sentido horario, a cada ventana;
+2. asignar directamente las corrientes de los lazos que tienen una fuente de corriente en su borde exterior;
+3. escribir la LTK de cada lazo restante, o del superlazo donde una fuente de corriente separa dos lazos, y la ecuación de esa fuente;
+4. expresar las variables de control de las fuentes dependientes con las corrientes de lazo;
+5. resolver el sistema y obtener cada corriente de rama como la corriente de su lazo, o como la diferencia de las dos corrientes de lazo que la recorren.
+
+El error más frecuente está en el último paso: la corriente pedida puede tener el sentido contrario al de la corriente de lazo, como en el ejemplo 10.3, o ser una diferencia, como en el 10.4.
 
 Una limitación que el libro recuerda: el análisis de mallas, con lazos que son las «ventanas» del dibujo, sólo sirve para circuitos planos, los que se pueden dibujar sin que se crucen ramas; en palabras del libro, el método, por su naturaleza misma, «debe aplicarse a circuitos planares» (p. 417).
 
@@ -311,15 +576,87 @@ En la red de tres barras de la sección anterior hay 7 ramas (tres líneas, dos 
 Los programas de redes de potencia usan siempre el análisis nodal, por razones que van más allá del número de ecuaciones: las tensiones de barra son lo que se mide y se controla, la matriz se forma barra por barra sin buscar lazos, la red no tiene por qué ser plana (las líneas se cruzan en el mapa sin tocarse), y cada elemento conectado a tierra (un generador, una carga, un banco) agrega una ecuación de lazo pero ninguna nodal.
 El análisis de lazo reaparece, en cambio, en el estudio de corrientes que circulan por un lazo de la red, como la corriente de circulación del transformador desfasador del capítulo 9.
 
-### Ejemplos del libro
+Los ejemplos 10.3 (tres lazos, uno de ellos con una fuente de corriente propia) y 10.4 (un superlazo, resuelto por eliminación y con MATLAB) se desarrollan a continuación; con los problemas de práctica 10.3 y 10.4, están resueltos también con SPICE, Python y Octave en la [página de ejercicios del capítulo](../exercises/sadiku-cap10.md).
+En los dos se hace la comprobación que conviene hacer siempre: con las corrientes de lazo se reconstruyen las tensiones de los nodos, y con ellas el balance de potencia compleja del circuito.
+De los problemas de práctica, el 10.3 tiene una fuente de corriente en el borde de un lazo, con la flecha contra el sentido horario, y el 10.4, un superlazo en un puente.
 
-Los ejemplos 10.3 (tres lazos, uno de ellos con una fuente de corriente propia) y 10.4 (un superlazo, resuelto por eliminación y con MATLAB), y los problemas de práctica 10.3 y 10.4, están resueltos con SPICE, Python y Octave en la [página de ejercicios del capítulo](../exercises/sadiku-cap10.md).
-Allí se ve también la comprobación que conviene hacer siempre: con las corrientes de lazo se reconstruyen las tensiones de los nodos, y con ellas el balance de potencia compleja del circuito.
+### Ejemplo 10.3 del libro: tres lazos y una fuente de corriente
 
-- **Ejemplo 10.3 del libro** (p. 417): con tres corrientes de lazo en sentido horario, la fuente de 5 A pertenece sólo al lazo 3 y lo resuelve directamente, $\mathbf{I}_3 = 5$ A; quedan dos ecuaciones, $(8 + j8)\mathbf{I}_1 + j2\,\mathbf{I}_2 = j50$ y $j2\,\mathbf{I}_1 + (4 - j4)\mathbf{I}_2 = -j30$, de las que $\mathbf{I}_2 = 6.12\angle{-35.22^\circ}$ A.
-  La corriente pedida circula contra $\mathbf{I}_2$: $\mathbf{I}_o = -\mathbf{I}_2 = 6.12\angle 144.78^\circ$ A.
+Se pide $\mathbf{I}_o$, la corriente que sube por la rama de la fuente de $20\angle 90^\circ$ V en el circuito de la figura 10.7, con el análisis de lazo (pp. 417–418).
 
 ![Figura 10.7: tres lazos con sus corrientes I1, I2 e I3 en sentido horario. Arriba a la izquierda, una fuente de corriente de 5∠0° A con la flecha hacia arriba (lazo 3); abajo a la izquierda, un resistor de 8 Ω (lazo 1); un inductor de j10 Ω separa los lazos 1 y 3; en la rama central, dos capacitores de −j2 Ω, uno entre los lazos 3 y 2 y otro entre los lazos 1 y 2; a la derecha, un resistor de 4 Ω arriba y una fuente de 20∠90° V con el + arriba, junto a la cual sube la corriente I_o.](img/cap10/fig-10-07.png)
+
+*Planteo.*
+El circuito es plano y tiene tres ventanas, cada una con su corriente de lazo en sentido horario.
+El lazo 1, abajo a la izquierda, recorre el resistor de 8 Ω, el inductor de $j10\,\Omega$ y el capacitor inferior; el lazo 2, a la derecha, los dos capacitores, el resistor de 4 Ω y la fuente de tensión; el lazo 3, arriba a la izquierda, la fuente de corriente, el capacitor superior y el inductor.
+La fuente de corriente está en el borde exterior del lazo 3 y su flecha, hacia arriba, coincide con el sentido horario de ese lazo, de modo que
+
+$$
+\mathbf{I}_3 = 5\,\text{A}
+$$
+
+y sólo quedan dos incógnitas.
+
+*Ecuaciones.*
+En el lazo 1 no hay fuentes; el inductor se comparte con el lazo 3 y el capacitor inferior con el lazo 2:
+
+$$
+(8 + j10 - j2)\,\mathbf{I}_1 - (-j2)\,\mathbf{I}_2 - j10\,\mathbf{I}_3 = 0
+$$
+
+En el lazo 2, la corriente recorre la fuente de tensión de arriba hacia abajo, entrando por el borne positivo, así que la fuente cuenta como una caída de $20\angle 90^\circ = j20$ V; el capacitor inferior se comparte con el lazo 1 y el superior con el lazo 3:
+
+$$
+(4 - j2 - j2)\,\mathbf{I}_2 - (-j2)\,\mathbf{I}_1 - (-j2)\,\mathbf{I}_3 + j20 = 0
+$$
+
+Al sustituir $\mathbf{I}_3 = 5$ A, los términos $-j10 \cdot 5 = -j50$ y $j2 \cdot 5 = j10$ pasan a la derecha:
+
+$$
+\begin{bmatrix} 8 + j8 & j2 \\ j2 & 4 - j4 \end{bmatrix}
+\begin{bmatrix} \mathbf{I}_1 \\ \mathbf{I}_2 \end{bmatrix}
+=
+\begin{bmatrix} j50 \\ -j30 \end{bmatrix}
+$$
+
+La matriz es simétrica, porque no hay fuentes dependientes, y sus elementos fuera de la diagonal son menos la impedancia compartida: $-(-j2) = j2\,\Omega$.
+
+*Solución.*
+Con la regla de Cramer,
+
+$$
+\begin{aligned}
+\Delta &= (8 + j8)(4 - j4) - (j2)^2 = 64 + 4 = 68 \\
+\Delta_1 &= (j50)(4 - j4) - (j2)(-j30) = 140 + j200 \\
+\Delta_2 &= (8 + j8)(-j30) - (j2)(j50) = 340 - j240
+\end{aligned}
+$$
+
+$$
+\mathbf{I}_1 = \frac{140 + j200}{68} = 2.059 + j2.941 = 3.590\angle 55.01^\circ\,\text{A},
+\qquad
+\mathbf{I}_2 = \frac{340 - j240}{68} = 5 - j3.529 = 6.12\angle{-35.22^\circ}\,\text{A}
+$$
+
+El determinante resulta real, lo que evita una división compleja.
+La corriente pedida sube por la rama derecha, y la corriente del lazo 2 la recorre hacia abajo:
+
+$$
+\mathbf{I}_o = -\mathbf{I}_2 = -5 + j3.529 = 6.12\angle 144.78^\circ\,\text{A}
+$$
+
+Cambiar el signo de un fasor equivale a sumar (o restar) 180° a su ángulo: $-35.22^\circ + 180^\circ = 144.78^\circ$.
+
+*Verificación.*
+Las corrientes de las ramas compartidas son $\mathbf{I}_1 - \mathbf{I}_2 = -2.941 + j6.471$ A (hacia abajo por el capacitor inferior), $\mathbf{I}_3 - \mathbf{I}_2 = j3.529$ A (hacia abajo por el superior) e $\mathbf{I}_1 - \mathbf{I}_3 = -2.941 + j2.941$ A (hacia la derecha por el inductor).
+Con la línea inferior como referencia, el nodo entre los dos capacitores está a $-j2(\mathbf{I}_1 - \mathbf{I}_2) = 12.941 + j5.882$ V; el nodo superior, a esa tensión más la del capacitor superior, $20 + j5.882$ V; y el nodo de la izquierda, entre la fuente de corriente y el resistor, a $-8\,\mathbf{I}_1 = -16.471 - j23.529$ V.
+La tensión del nodo superior se confirma por el otro camino, la rama derecha: $j20 + 4(5 - j3.529) = 20 + j5.882$ V.
+
+Con esas tensiones, la fuente de corriente tiene entre sus bornes $(20 + j5.882) - (-16.471 - j23.529) = 36.471 + j29.412$ V y entrega $\tfrac{1}{2}(36.471 + j29.412) \cdot 5 = 91.18 + j73.53$ VA.
+La fuente de tensión entrega $\tfrac{1}{2}(j20)\,\mathbf{I}_o^* = 35.29 - j50.00$ VA.
+En total, las fuentes entregan $126.47 + j23.53$ VA.
+Los resistores disipan $\tfrac{1}{2} \cdot 8 \cdot 3.5902^2 = 51.56$ W y $\tfrac{1}{2} \cdot 4 \cdot 6.1202^2 = 74.91$ W, que suman 126.47 W; el inductor absorbe $j86.51$ var y los capacitores $-j50.52$ y $-j12.46$ var, que suman $j23.53$ var.
+El ejemplo 10.5 resuelve el mismo circuito por superposición y da una tercera comprobación.
 
 ??? example "Código del ejemplo 10.3"
 
@@ -341,11 +678,82 @@ Allí se ve también la comprobación que conviene hacer siempre: con las corrie
         --8<-- "docs/apuntes/src/cap10/ejemplo_10_3.m"
         ```
 
-- **Ejemplo 10.4 del libro** (p. 419): con cuatro corrientes de lazo, la fuente de 3 A está en un solo lazo y fija su corriente, $\mathbf{I}_2 = -3$ A, y la de 4 A queda entre los lazos 3 y 4, que forman un superlazo con $\mathbf{I}_4 - \mathbf{I}_3 = 4$ A.
-  Con las otras dos ecuaciones, $\mathbf{I}_1 = 3.618\angle 274.48^\circ$ A y $\mathbf{V}_o = -j2(\mathbf{I}_1 - \mathbf{I}_2) = -7.2138 - j6.5655 = 9.754\angle 222.31^\circ$ V.
-  El libro escribe $9.756\angle 222.32^\circ$ V porque opera con $\mathbf{I}_1$ redondeado a $3.618\angle 274.5^\circ$ A; su resultado con MATLAB es el exacto.
+### Ejemplo 10.4 del libro: un superlazo
+
+Se pide $\mathbf{V}_o$, la tensión del capacitor de $-j2\,\Omega$ del circuito de la figura 10.9, con el análisis de lazo; el circuito tiene una fuente de tensión y dos de corriente (pp. 419–420).
 
 ![Figura 10.9: a la izquierda, un capacitor de −j4 Ω arriba y una fuente de 10∠0° V con el + arriba abajo; un resistor de 8 Ω une la rama izquierda con el nodo central; en la rama central, una fuente de corriente de 4∠0° A con la flecha hacia arriba y, abajo, un capacitor de −j2 Ω con la tensión V_o (+ arriba); un inductor de j5 Ω une el nodo central con la rama derecha, que tiene un resistor de 6 Ω arriba y una fuente de corriente de 3∠0° A con la flecha hacia arriba abajo.](img/cap10/fig-10-09.png)
+
+*Planteo.*
+El circuito tiene cuatro ventanas, que el libro numera así (figura 10.10), todas con corriente en sentido horario: el lazo 1 abajo a la izquierda (la fuente de 10 V, el resistor de 8 Ω y el capacitor de $-j2\,\Omega$), el lazo 2 abajo a la derecha (ese capacitor, el inductor y la fuente de 3 A), el lazo 3 arriba a la izquierda (el capacitor de $-j4\,\Omega$, la fuente de 4 A y el resistor de 8 Ω) y el lazo 4 arriba a la derecha (la fuente de 4 A, el resistor de 6 Ω y el inductor).
+Las dos fuentes de corriente se tratan de manera distinta:
+
+- la de 3 A está en el borde exterior del lazo 2, con la flecha hacia arriba, mientras la corriente horaria del lazo baja por esa rama: $\mathbf{I}_2 = -3$ A;
+- la de 4 A está en la rama común a los lazos 3 y 4, que forman un superlazo; por esa rama $\mathbf{I}_4$ sube e $\mathbf{I}_3$ baja, así que $\mathbf{I}_4 - \mathbf{I}_3 = 4$ A.
+
+*Ecuaciones.*
+En el lazo 1, la corriente sale por el borne positivo de la fuente (una subida de 10 V), y el resistor y el capacitor se comparten con los lazos 3 y 2:
+
+$$
+-10 + 8(\mathbf{I}_1 - \mathbf{I}_3) + (-j2)(\mathbf{I}_1 - \mathbf{I}_2) = 0
+\qquad\Rightarrow\qquad
+(8 - j2)\,\mathbf{I}_1 + j2\,\mathbf{I}_2 - 8\,\mathbf{I}_3 = 10
+$$
+
+El superlazo se recorre por el contorno exterior de los lazos 3 y 4, sin pasar por la fuente de 4 A: el capacitor de $-j4\,\Omega$ con $\mathbf{I}_3$, el resistor de 6 Ω con $\mathbf{I}_4$, el inductor con $\mathbf{I}_4 - \mathbf{I}_2$ y el resistor de 8 Ω con $\mathbf{I}_3 - \mathbf{I}_1$:
+
+$$
+-j4\,\mathbf{I}_3 + 6\,\mathbf{I}_4 + j5(\mathbf{I}_4 - \mathbf{I}_2) + 8(\mathbf{I}_3 - \mathbf{I}_1) = 0
+\qquad\Rightarrow\qquad
+-8\,\mathbf{I}_1 - j5\,\mathbf{I}_2 + (8 - j4)\,\mathbf{I}_3 + (6 + j5)\,\mathbf{I}_4 = 0
+$$
+
+Con las dos ecuaciones de las fuentes de corriente, son cuatro ecuaciones para cuatro incógnitas, el sistema (10.4.7a) del libro.
+
+*Reducción a dos incógnitas.*
+Al sustituir $\mathbf{I}_2 = -3$ en la ecuación del lazo 1, el término $j2(-3) = -j6$ pasa a la derecha.
+En la del superlazo se sustituyen $\mathbf{I}_2 = -3$ e $\mathbf{I}_4 = \mathbf{I}_3 + 4$: el coeficiente de $\mathbf{I}_3$ es $(8 - j4) + (6 + j5) = 14 + j$, y los términos conocidos, $-j5(-3) + 4(6 + j5) = 24 + j35$, pasan a la derecha:
+
+$$
+\begin{bmatrix} 8 - j2 & -8 \\ -8 & 14 + j \end{bmatrix}
+\begin{bmatrix} \mathbf{I}_1 \\ \mathbf{I}_3 \end{bmatrix}
+=
+\begin{bmatrix} 10 + j6 \\ -24 - j35 \end{bmatrix}
+$$
+
+*Solución.*
+
+$$
+\begin{aligned}
+\Delta &= (8 - j2)(14 + j) - (-8)(-8) = 114 - j20 - 64 = 50 - j20 \\
+\Delta_1 &= (10 + j6)(14 + j) - (-8)(-24 - j35) = (134 + j94) - (192 + j280) = -58 - j186 \\
+\Delta_3 &= (8 - j2)(-24 - j35) - (-8)(10 + j6) = (-262 - j232) + (80 + j48) = -182 - j184
+\end{aligned}
+$$
+
+$$
+\mathbf{I}_1 = \frac{-58 - j186}{50 - j20} = 0.2828 - j3.6069 = 3.618\angle 274.48^\circ\,\text{A},
+\qquad
+\mathbf{I}_3 = \frac{-182 - j184}{50 - j20} = -1.8690 - j4.4276\,\text{A}
+$$
+
+e $\mathbf{I}_4 = \mathbf{I}_3 + 4 = 2.1310 - j4.4276$ A.
+Por el capacitor de $-j2\,\Omega$ bajan $\mathbf{I}_1 - \mathbf{I}_2 = 3.2828 - j3.6069$ A, y la tensión pedida, con el + arriba, es
+
+$$
+\mathbf{V}_o = -j2(\mathbf{I}_1 - \mathbf{I}_2) = -7.2138 - j6.5655 = 9.754\angle 222.31^\circ\,\text{V}
+$$
+
+El libro escribe $9.756\angle 222.32^\circ$ V porque opera con $\mathbf{I}_1$ redondeado a $3.618\angle 274.5^\circ$ A; su resultado con MATLAB, que resuelve las cuatro ecuaciones sin reducirlas, es el exacto.
+El ángulo de $222.31^\circ$ es el mismo que $-137.69^\circ$.
+
+*Verificación.*
+Con la línea inferior como referencia, el nodo central está a $\mathbf{V}_o$, el nodo superior a $10 - (-j4)\,\mathbf{I}_3 = 27.710 - j7.476$ V y el nodo de la derecha, entre el inductor, el resistor de 6 Ω y la fuente de 3 A, a $\mathbf{V}_o + j5(\mathbf{I}_4 - \mathbf{I}_2) = 14.924 + j19.090$ V.
+La LTK de la rama del resistor de 6 Ω, que no se usó por separado, se cumple: $(27.710 - j7.476) - 6(2.1310 - j4.4276) = 14.924 + j19.090$ V.
+
+En el balance de potencia compleja, con un decimal, la fuente de 10 V entrega $\tfrac{1}{2} \cdot 10\,\mathbf{I}_1^* = 1.4 + j18.0$ VA; la de 4 A, con $(27.710 - j7.476) - \mathbf{V}_o = 34.924 - j0.910$ V entre sus bornes, $69.8 - j1.8$ VA; y la de 3 A, $\tfrac{1}{2}(14.924 + j19.090) \cdot 3 = 22.4 + j28.6$ VA: en total, $93.6 + j44.8$ VA.
+Los resistores disipan $\tfrac{1}{2} \cdot 8 \cdot 2.3029^2 = 21.2$ W y $\tfrac{1}{2} \cdot 6 \cdot 4.9137^2 = 72.4$ W, que suman 93.6 W; los capacitores absorben $-j46.2$ y $-j23.8$ var y el inductor $j114.8$ var, que suman $j44.8$ var.
+La fuente de tensión aporta poco más de 1 W: casi toda la potencia activa proviene de las dos fuentes de corriente.
 
 ??? example "Código del ejemplo 10.4"
 
@@ -379,12 +787,126 @@ Si todas las fuentes tienen la misma frecuencia, las respuestas parciales son fa
 En ese caso la superposición rara vez es el camino más corto: el ejemplo 10.5 del libro resuelve con ella el circuito del ejemplo 10.3, y llega al mismo resultado con el doble de trabajo.
 Su utilidad es otra: muestra **cuánto aporta cada fuente**, que es lo que interesa cuando se quiere saber qué resulta si una de ellas cambia.
 
+La justificación está en la forma de las ecuaciones.
+Tanto el sistema nodal $\mathbf{Y}\mathbf{V} = \mathbf{I}$ como el de lazo $\mathbf{Z}\mathbf{I} = \mathbf{V}$ tienen las fuentes independientes sólo en el vector de la derecha, y la solución de un sistema lineal es lineal en ese vector: si el vector se separa en una suma, con una fuente en cada sumando, la solución es la suma de las soluciones de cada sumando.
+Cualquier tensión o corriente del circuito se escribe entonces como
+
+$$
+\mathbf{X} = \mathbf{H}_1\,\mathbf{S}_1 + \mathbf{H}_2\,\mathbf{S}_2 + \cdots
+$$
+
+donde $\mathbf{S}_1, \mathbf{S}_2, \ldots$ son los fasores de las fuentes independientes y $\mathbf{H}_1, \mathbf{H}_2, \ldots$ son constantes complejas que dependen sólo de los elementos del circuito y de la frecuencia.
+Apagar una fuente es poner su fasor en cero, y lo que se pone en cero es su tensión o su corriente, no su rama: por eso una fuente de tensión apagada queda como un cortocircuito y una de corriente, como un circuito abierto.
+Las fuentes dependientes no están en el vector de la derecha sino en la matriz, y por eso no se apagan.
+Dos consecuencias prácticas: si una fuente se multiplica por un factor complejo (cambia de amplitud o de fase), su aporte se multiplica por el mismo factor y los demás no cambian; y la superposición vale para tensiones y corrientes, pero no para potencias, que no son lineales en las fuentes.
+
+### Ejemplo 10.5 del libro: el ejemplo 10.3 por superposición
+
+Se pide de nuevo $\mathbf{I}_o$ en el circuito de la figura 10.7, ahora con el teorema de superposición (pp. 421–422).
+Las dos fuentes tienen la misma frecuencia, así que los aportes son fasores y se suman como tales: $\mathbf{I}_o = \mathbf{I}_o' + \mathbf{I}_o''$, con $\mathbf{I}_o'$ debida a la fuente de tensión e $\mathbf{I}_o''$ a la de corriente.
+
+![Figura 10.12: los dos circuitos parciales del ejemplo 10.5. a) Con la fuente de corriente abierta: la fuente de j20 V, con el + arriba, a la derecha, el resistor de 4 Ω arriba y los dos capacitores de −j2 Ω en la rama central; el inductor de j10 Ω y el resistor de 8 Ω quedan en una rama colgada de la unión de los capacitores; I_o' sube junto a la fuente. b) Con la fuente de tensión en corto: la fuente de 5 A, con la flecha hacia arriba, en el lazo 3, el inductor de j10 Ω, el resistor de 8 Ω, los dos capacitores y el resistor de 4 Ω, con las corrientes de lazo I1, I2 e I3 e I_o'' subiendo por el corto de la derecha.](img/cap10/fig-10-12.png)
+
+*Aporte de la fuente de tensión.*
+Con la fuente de corriente abierta (circuito a de la figura 10.12), el inductor y el resistor de 8 Ω quedan en serie y, juntos, en paralelo con el capacitor inferior:
+
+$$
+\mathbf{Z} = (-j2) \parallel (8 + j10) = \frac{-j2\,(8 + j10)}{8 + j8} = \frac{20 - j16}{8 + j8} = 0.25 - j2.25\,\Omega
+$$
+
+Queda un solo lazo, con la fuente de $j20$ V, el resistor de 4 Ω, el capacitor superior y $\mathbf{Z}$ en serie; $\mathbf{I}_o'$ es la corriente que sale por el borne positivo de la fuente:
+
+$$
+\mathbf{I}_o' = \frac{j20}{4 - j2 + \mathbf{Z}} = \frac{j20}{4.25 - j4.25} = \frac{j20\,(4.25 + j4.25)}{36.125} = -2.353 + j2.353\,\text{A}
+$$
+
+*Aporte de la fuente de corriente.*
+Con la fuente de tensión en corto (circuito b), el circuito conserva sus tres lazos y no se reduce por combinaciones serie y paralelo.
+Las ecuaciones de lazo son las del ejemplo 10.3 sin el término de la fuente de tensión: con $\mathbf{I}_3 = 5$ A,
+
+$$
+\begin{bmatrix} 8 + j8 & j2 \\ j2 & 4 - j4 \end{bmatrix}
+\begin{bmatrix} \mathbf{I}_1 \\ \mathbf{I}_2 \end{bmatrix}
+=
+\begin{bmatrix} j50 \\ -j10 \end{bmatrix}
+$$
+
+El determinante es el mismo, $\Delta = 68$, y
+
+$$
+\Delta_2 = (8 + j8)(-j10) - (j2)(j50) = 180 - j80,
+\qquad
+\mathbf{I}_2 = \frac{180 - j80}{68} = 2.647 - j1.176\,\text{A}
+$$
+
+$$
+\mathbf{I}_o'' = -\mathbf{I}_2 = -2.647 + j1.176\,\text{A}
+$$
+
+El libro llega al mismo valor por sustitución: despeja $\mathbf{I}_1 = (2 + j2)\mathbf{I}_2 - 5$ de la ecuación del lazo 2 y lo reemplaza en la del lazo 1, de donde $\mathbf{I}_2 = (90 - j40)/34$.
+
+*Suma.*
+
+$$
+\mathbf{I}_o = (-2.353 + j2.353) + (-2.647 + j1.176) = -5 + j3.529 = 6.12\angle 144.78^\circ\,\text{A}
+$$
+
+que es el resultado del ejemplo 10.3.
+
+*Verificación.*
+La superposición se ve directamente en el sistema del ejemplo 10.3: su vector de la derecha es la suma de un vector por cada fuente,
+
+$$
+\begin{bmatrix} j50 \\ -j30 \end{bmatrix}
+=
+\underbrace{\begin{bmatrix} 0 \\ -j20 \end{bmatrix}}_{\text{fuente de tensión}}
++
+\underbrace{\begin{bmatrix} j50 \\ -j10 \end{bmatrix}}_{\text{fuente de corriente}}
+$$
+
+El segundo sumando es el sistema resuelto arriba.
+El primero, con la misma matriz, da $\Delta_2 = (8 + j8)(-j20) = 160 - j160$ e $\mathbf{I}_2 = 2.353 - j2.353$ A, es decir $\mathbf{I}_o' = -2.353 + j2.353$ A: el mismo valor que la reducción serie y paralelo, obtenido por otro camino.
+
+*Interpretación.*
+Los aportes son $\mathbf{I}_o' = 3.328\angle 135^\circ$ A e $\mathbf{I}_o'' = 2.897\angle 156.04^\circ$ A; como sus ángulos difieren en sólo 21°, se refuerzan, y el módulo de la suma, 6.12 A, queda cerca de la suma de los módulos, 6.22 A.
+Si la fuente de tensión se invirtiera, su aporte cambiaría de signo y la corriente sería $\mathbf{I}_o'' - \mathbf{I}_o' = -0.294 - j1.176$ A, de sólo 1.21 A: este tipo de pregunta se responde con los aportes ya calculados, sin resolver de nuevo el circuito.
+
+??? example "Código del ejemplo 10.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_10_5.py"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_10_5.m"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_5.m"
+        ```
+
 ### Fuentes de frecuencias distintas
 
 Aquí la superposición deja de ser una alternativa y pasa a ser el **único** método.
 Las impedancias dependen de la frecuencia, así que no existe un único circuito fasorial: hay uno por cada frecuencia, con sus propias reactancias.
 Se resuelve cada uno por separado, cada resultado se lleva al dominio del tiempo, y sólo entonces se suman.
 Una fuente de cd es el caso $\omega = 0$: el inductor es un cortocircuito ($j\omega L = 0$) y el capacitor un circuito abierto ($1/j\omega C \to \infty$).
+
+El procedimiento es:
+
+1. agrupar las fuentes independientes por frecuencia (las de una misma frecuencia pueden tratarse juntas, en un solo circuito fasorial);
+2. para cada frecuencia, apagar las fuentes de las demás, calcular las impedancias a esa frecuencia y pasar las fuentes a fasores con referencia coseno;
+3. resolver cada circuito fasorial con el método más corto, que puede ser distinto para cada uno;
+4. convertir cada fasor de respuesta en una función del tiempo con **su** frecuencia;
+5. sumar las funciones del tiempo.
+
+En la expresión $\mathbf{X} = \mathbf{H}_1\mathbf{S}_1 + \mathbf{H}_2\mathbf{S}_2$ de arriba, lo que cambia es que cada constante se evalúa a la frecuencia de su fuente, $\mathbf{H}_1(\omega_1)$ y $\mathbf{H}_2(\omega_2)$, y que los dos productos ya no se pueden sumar como complejos.
 
 !!! warning "No se suman fasores de frecuencias distintas"
     Un fasor es una abreviatura de $\operatorname{Re}(\mathbf{V}e^{j\omega t})$, y el factor $e^{j\omega t}$ que se omite es distinto para cada frecuencia.
@@ -478,30 +1000,6 @@ Como 2 y 5 rad/s tienen el período común $2\pi$ s, la suma es periódica con e
 Sumar las amplitudes sólo da una cota: $v_o$ queda siempre entre $-1 - 4.826$ y $-1 + 4.826$ V.
 El máximo casi alcanza la cota superior (3.826 V), porque en $t = 0.271$ s las dos senoides están a menos de medio grado de su cresta; el mínimo, en cambio, es de $-5.423$ V, lejos de $-5.826$ V, porque con estas fases las dos nunca pasan juntas por su valle.
 Los extremos de una suma de senoides de frecuencias distintas dependen de las fases relativas y se obtienen recorriendo la función en el tiempo, no operando con fasores.
-
-- Ejemplo 10.5 (p. 421): para el circuito de la figura 10.7, la fuente de $j20$ V sola da $\mathbf{I}_o' = j20/(4 - j2 + \mathbf{Z}) = -2.353 + j2.353$ A, con $\mathbf{Z} = (-j2)\parallel(8 + j10) = 0.25 - j2.25\,\Omega$; la de 5 A sola, con tres corrientes de lazo, $\mathbf{I}_o'' = -2.647 + j1.176$ A; la suma, $-5 + j3.529 = 6.12\angle 144.78^\circ$ A, es la del ejemplo 10.3.
-
-![Figura 10.12: los dos circuitos parciales del ejemplo 10.5. a) Con la fuente de corriente abierta: la fuente de j20 V, con el + arriba, a la derecha, el resistor de 4 Ω arriba y los dos capacitores de −j2 Ω en la rama central; el inductor de j10 Ω y el resistor de 8 Ω quedan en una rama colgada de la unión de los capacitores; I_o' sube junto a la fuente. b) Con la fuente de tensión en corto: la fuente de 5 A, con la flecha hacia arriba, en el lazo 3, el inductor de j10 Ω, el resistor de 8 Ω, los dos capacitores y el resistor de 4 Ω, con las corrientes de lazo I1, I2 e I3 e I_o'' subiendo por el corto de la derecha.](img/cap10/fig-10-12.png)
-
-??? example "Código del ejemplo 10.5"
-
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_5.cir"
-        ```
-
-    === "Python"
-
-        ```python title="ejemplo_10_5.py"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_5.py"
-        ```
-
-    === "Octave"
-
-        ```matlab title="ejemplo_10_5.m"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_5.m"
-        ```
 
 ### Ejemplo: aportes de dos fuentes y una armónica en la red de tres barras
 
@@ -599,16 +1097,94 @@ La flecha de la fuente de corriente apunta hacia el borne que en la fuente de te
 ![Figura 10.16: a la izquierda, una fuente de tensión Vs, con el más arriba, en serie con una impedancia Zs entre los terminales a y b, con la leyenda Vs = Zs Is; una flecha doble la vincula con el circuito de la derecha: una fuente de corriente Is, con la flecha hacia arriba, en paralelo con la impedancia Zs entre a y b, con la leyenda Is = Vs/Zs.](img/cap10/fig-10-16.png)
 
 Es la misma regla de la sección 4.4, con impedancias y fasores en lugar de resistencias y números reales.
+
+La relación (10.1) se obtiene al exigir que las dos formas impongan la misma relación entre la tensión $\mathbf{V}$ de los terminales a-b y la corriente $\mathbf{I}$ que sale por a hacia el circuito externo.
+En la forma serie, la LTK da la tensión de los terminales como la de la fuente menos la caída en la impedancia; en la forma paralelo, la LCK da la corriente de los terminales como la de la fuente menos la que se desvía por la impedancia:
+
+$$
+\text{serie:}\quad \mathbf{V} = \mathbf{V}_s - \mathbf{Z}_s\,\mathbf{I},
+\qquad\qquad
+\text{paralelo:}\quad \mathbf{I} = \mathbf{I}_s - \frac{\mathbf{V}}{\mathbf{Z}_p}
+\;\Rightarrow\;
+\mathbf{V} = \mathbf{Z}_p\,\mathbf{I}_s - \mathbf{Z}_p\,\mathbf{I}
+$$
+
+Las dos expresiones coinciden para toda corriente $\mathbf{I}$ sólo si $\mathbf{Z}_p = \mathbf{Z}_s$ y $\mathbf{V}_s = \mathbf{Z}_s\mathbf{I}_s$.
+Los dos casos extremos lo confirman: a circuito abierto ($\mathbf{I} = 0$) las dos formas dan $\mathbf{V} = \mathbf{V}_s$, y en cortocircuito ($\mathbf{V} = 0$), $\mathbf{I} = \mathbf{V}_s/\mathbf{Z}_s = \mathbf{I}_s$.
+Como $\mathbf{Z}_s$ es compleja, la fuente transformada cambia de módulo y también de fase: una fuente de tensión detrás de una reactancia inductiva $jX$ equivale a una fuente de corriente atrasada 90° respecto de ella.
+
 Dos precauciones:
 
 - la equivalencia vale **sólo hacia afuera**: cualquier circuito conectado entre a y b ve la misma tensión y la misma corriente, pero lo que ocurre dentro de cada forma (la corriente en $\mathbf{Z}_s$, la potencia que absorbe) es distinto;
 - una fuente ideal no se transforma: una fuente de tensión sin impedancia en serie daría una corriente infinita, y una de corriente sin impedancia en paralelo, una tensión infinita.
 
 La técnica sirve para reducir un circuito paso a paso: se transforma una fuente, se combinan las impedancias que quedaron en paralelo (o en serie), se vuelve a transformar, y así hasta que queda un divisor.
+La regla para elegir cada transformación es buscar la combinación que habilita: una fuente de tensión con impedancia en serie se pasa a fuente de corriente cuando a continuación hay una rama en paralelo, y una fuente de corriente con impedancia en paralelo se pasa a fuente de tensión cuando lo que sigue está en serie.
+La rama donde está la incógnita no se incluye en ninguna transformación, porque la equivalencia no conserva lo que ocurre dentro de la parte transformada.
+Una fuente dependiente también se transforma, con la misma regla, siempre que su variable de control quede fuera de la parte transformada.
 
-- Ejemplo 10.7 (p. 425): la fuente de $20\angle{-90^\circ}$ V con 5 Ω pasa a $-j4$ A en paralelo con 5 Ω; el paralelo de 5 Ω con $3 + j4\,\Omega$ es $2.5 + j1.25\,\Omega$; de vuelta a fuente de tensión, $-j4(2.5 + j1.25) = 5 - j10$ V; y el divisor con el resto del lazo da $\mathbf{V}_x = 10(5 - j10)/(16.5 - j11.75) = 5.519\angle{-27.98^\circ}$ V, que el libro redondea a $-28^\circ$.
+### Ejemplo 10.7 del libro: ida y vuelta
+
+Se pide $\mathbf{V}_x$, la tensión del resistor de 10 Ω del circuito de la figura 10.17, con transformaciones de fuentes (p. 425).
 
 ![Figura 10.17: a la izquierda, la fuente de 20∠−90° V con el + arriba; arriba, un resistor de 5 Ω hasta un nodo del que baja una rama de 3 Ω y j4 Ω en serie; de ese nodo siguen, arriba, un resistor de 4 Ω y un capacitor de −j13 Ω hasta la rama derecha, donde baja un resistor de 10 Ω con la tensión V_x (+ arriba).](img/cap10/fig-10-17.png)
+
+*Planteo.*
+La fuente tiene 5 Ω en serie, y a continuación hay una rama en paralelo, la de $3 + j4\,\Omega$.
+Mientras la fuente esté en forma serie, esa rama no se puede combinar con nada; en forma paralelo, los 5 Ω y la rama quedan en paralelo entre sí.
+El plan es transformar, combinar el paralelo y volver a transformar, para que todo quede en serie con la rama de la incógnita.
+
+*Primera transformación.*
+La fuente de $20\angle{-90^\circ}$ V con 5 Ω en serie equivale a una fuente de corriente con 5 Ω en paralelo:
+
+$$
+\mathbf{I}_s = \frac{20\angle{-90^\circ}}{5} = 4\angle{-90^\circ} = -j4\,\text{A}
+$$
+
+*Combinación.*
+Los 5 Ω quedan en paralelo con la rama de $3 + j4\,\Omega$:
+
+$$
+\mathbf{Z}_1 = \frac{5\,(3 + j4)}{5 + 3 + j4} = \frac{15 + j20}{8 + j4} = \frac{(15 + j20)(8 - j4)}{80} = \frac{200 + j100}{80} = 2.5 + j1.25\,\Omega
+$$
+
+*Segunda transformación.*
+La fuente de corriente con $\mathbf{Z}_1$ en paralelo vuelve a ser una fuente de tensión con $\mathbf{Z}_1$ en serie:
+
+$$
+\mathbf{V}_s = \mathbf{I}_s\,\mathbf{Z}_1 = -j4\,(2.5 + j1.25) = 5 - j10\,\text{V}
+$$
+
+*Divisor de tensión.*
+Queda un solo lazo, con la fuente de $5 - j10$ V y las impedancias $\mathbf{Z}_1$, 4 Ω, $-j13\,\Omega$ y 10 Ω en serie, cuya suma es $16.5 - j11.75\,\Omega$:
+
+$$
+\mathbf{V}_x = \frac{10}{16.5 - j11.75}\,(5 - j10) = \frac{10 \cdot 11.180\angle{-63.435^\circ}}{20.256\angle{-35.455^\circ}} = 5.519\angle{-27.98^\circ}\,\text{V}
+$$
+
+que el libro redondea a $-28^\circ$; en forma rectangular, $\mathbf{V}_x = 4.874 - j2.589$ V.
+
+*Verificación.*
+Una sola ecuación nodal en el circuito original da el mismo resultado sin transformar nada.
+Sea $\mathbf{V}_N$ la tensión del nodo donde se unen el resistor de 5 Ω, la rama de $3 + j4\,\Omega$ y la rama serie de $4 - j13 + 10 = 14 - j13\,\Omega$ que termina en el resistor de 10 Ω:
+
+$$
+\frac{\mathbf{V}_N - (-j20)}{5} + \frac{\mathbf{V}_N}{3 + j4} + \frac{\mathbf{V}_N}{14 - j13} = 0
+$$
+
+Las tres admitancias son $0.2$, $0.12 - j0.16$ y $0.03836 + j0.03562$ S, que suman $0.35836 - j0.12438$ S, y
+
+$$
+\mathbf{V}_N = \frac{-j4}{0.35836 - j0.12438} = 3.458 - j9.962\,\text{V},
+\qquad
+\mathbf{V}_x = \mathbf{V}_N\,\frac{10}{14 - j13} = 4.874 - j2.589\,\text{V}
+$$
+
+El numerador $-j4$ A de la ecuación nodal es la corriente $\mathbf{I}_s$ de la primera transformación: escribir la ecuación de un nodo con una fuente de tensión y su impedancia en serie es transformar la fuente de manera implícita, como se dijo en la sección 10.2.
+
+*Lo que la transformación no conserva.*
+En el circuito original, por el resistor de 5 Ω circula $(-j20 - \mathbf{V}_N)/5 = -0.692 - j2.008$ A, de 2.12 A de módulo; en la forma transformada, por el mismo resistor en paralelo circula $\mathbf{V}_N/5$, de 2.11 A de módulo pero con otra fase ($-70.86^\circ$ en lugar de $-109.0^\circ$), y en la última forma ese resistor ya no existe por separado.
+La tensión $\mathbf{V}_x$, que está fuera de la parte transformada, es la misma en las tres.
 
 ??? example "Código del ejemplo 10.7"
 
@@ -702,14 +1278,31 @@ $$
 $$
 
 $\mathbf{V}_{\text{Th}}$ es la tensión a circuito abierto entre a y b, e $\mathbf{I}_N$ la corriente que circula por un cortocircuito entre a y b (de a hacia b).
-Para la impedancia hay tres caminos, como en cd:
 
-- **apagar las fuentes independientes** y combinar las impedancias vistas desde a-b (sólo si no hay fuentes dependientes);
-- **conectar una fuente de prueba** entre a y b, con las independientes apagadas y las dependientes activas, y calcular $\mathbf{Z}_{\text{Th}} = \mathbf{V}_{\text{prueba}}/\mathbf{I}_{\text{prueba}}$;
-- **dividir** $\mathbf{Z}_{\text{Th}} = \mathbf{V}_{\text{Th}}/\mathbf{I}_N$, si ya se tienen las dos.
+La existencia del equivalente es una consecuencia de la superposición.
+Si por el terminal a sale una corriente $\mathbf{I}$ hacia un circuito externo cualquiera, la tensión $\mathbf{V}$ entre a y b es la suma de dos aportes: el de las fuentes internas con $\mathbf{I} = 0$, que es la tensión a circuito abierto, y el de la corriente $\mathbf{I}$ con las fuentes internas independientes apagadas, que es proporcional a $\mathbf{I}$:
+
+$$
+\mathbf{V} = \mathbf{V}_{\text{Th}} - \mathbf{Z}_{\text{Th}}\,\mathbf{I}
+$$
+
+Ésta es la relación entre tensión y corriente de una fuente $\mathbf{V}_{\text{Th}}$ en serie con $\mathbf{Z}_{\text{Th}}$, la misma de la forma serie de la sección 10.5.
+De ella se obtienen las tres maneras de obtener la impedancia, como en cd:
+
+- **apagar las fuentes independientes** y combinar las impedancias vistas desde a-b (sólo si no hay fuentes dependientes): con $\mathbf{V}_{\text{Th}} = 0$, el circuito es una impedancia pasiva;
+- **conectar una fuente de prueba** entre a y b, con las independientes apagadas y las dependientes activas, y calcular $\mathbf{Z}_{\text{Th}} = \mathbf{V}_{\text{prueba}}/\mathbf{I}_{\text{prueba}}$, con la corriente de prueba **entrando** por a; la fuente puede ser de tensión o de corriente y de cualquier valor, porque sólo interesa el cociente;
+- **dividir** $\mathbf{Z}_{\text{Th}} = \mathbf{V}_{\text{Th}}/\mathbf{I}_N$, si ya se tienen las dos: es la relación de arriba con $\mathbf{V} = 0$.
+
+Las fuentes dependientes no se apagan porque no son fuentes del vector de la derecha de las ecuaciones, sino parte de la matriz: modifican la impedancia que se ve desde los terminales.
+Con ellas, $\mathbf{Z}_{\text{Th}}$ puede no parecerse a ninguna combinación de las impedancias del circuito (ejemplo 10.9), e incluso tener parte real negativa.
 
 La novedad en ca es que $\mathbf{Z}_{\text{Th}}$ es compleja (puede ser inductiva o capacitiva) y que el equivalente vale **para una sola frecuencia**.
 Con fuentes de varias frecuencias hay que calcular un equivalente para cada una (las impedancias cambian con $\omega$), y esos equivalentes no se pueden combinar en uno solo.
+
+Como toda equivalencia de terminales, el equivalente reproduce la tensión y la corriente de cualquier carga conectada entre a y b, pero no lo que ocurre en el interior del circuito reemplazado: la potencia que disipa $\mathbf{Z}_{\text{Th}}$ no es la que disipan los resistores del circuito original.
+Conviene usarlo cuando interesa una sola rama y se quiere probar con varias cargas (el ejemplo de la barra, más abajo), y elegir entre Thevenin y Norton según la carga: con una carga en serie conviene la forma de Thevenin (un divisor de tensión), y con una en paralelo, la de Norton (un divisor de corriente).
+
+De los problemas de práctica de la sección, el 10.8 se resuelve con combinaciones y divisores, el 10.9 tiene una fuente dependiente y exige la fuente de prueba, y el 10.10 pide el equivalente de Norton y una corriente de carga.
 
 ### Ejemplo 10.8 del libro: un puente visto desde su diagonal
 
@@ -765,6 +1358,98 @@ En ngspice, con $\omega = 1$ rad/s ($-j6\,\Omega \to 1/6$ F, $j12\,\Omega \to 12
         --8<-- "docs/apuntes/src/cap10/ejemplo_10_8.m"
         ```
 
+### Ejemplo 10.9 del libro: Thevenin con una fuente dependiente
+
+Se pide el equivalente de Thevenin entre a y b del circuito de la figura 10.25, que tiene una fuente de corriente de $15\angle 0^\circ$ A y una fuente de corriente controlada por la corriente $\mathbf{I}_o$ de una de sus ramas (pp. 428–429).
+
+![Figura 10.25: a la izquierda, una fuente de corriente de 15∠0° A con la flecha hacia arriba; de la línea superior baja una rama de 2 Ω y −j4 Ω en serie, por la que baja la corriente I_o; arriba, un resistor de 4 Ω y un inductor de j3 Ω en serie llegan al terminal a; entre a y el terminal b, en la línea inferior, una fuente de corriente controlada 0.5I_o con la flecha hacia abajo.](img/cap10/fig-10-25.png)
+
+*Planteo.*
+La fuente controlada impide el primer camino: no se pueden apagar todas las fuentes y combinar impedancias.
+Se calcula la tensión a circuito abierto con las leyes de Kirchhoff, y la impedancia, con una fuente de prueba.
+La referencia es la línea inferior, que es el terminal b; el nodo superior, donde se unen la fuente de 15 A, la rama de $2 - j4\,\Omega$ y la rama de $4 + j3\,\Omega$, se llama aquí T.
+
+*Tensión de Thevenin.*
+Con a y b abiertos, la fuente controlada queda en serie con la rama de $4 + j3\,\Omega$, de modo que esa rama conduce $0.5\,\mathbf{I}_o$ de T hacia a.
+La LCK en T reparte los 15 A entre las dos ramas:
+
+$$
+15 = \mathbf{I}_o + 0.5\,\mathbf{I}_o
+\qquad\Rightarrow\qquad
+\mathbf{I}_o = 10\,\text{A}
+$$
+
+La tensión de T es la de la rama por la que baja $\mathbf{I}_o$, y la del terminal a es la de T menos la caída en la rama de $4 + j3\,\Omega$:
+
+$$
+\mathbf{V}_T = 10\,(2 - j4) = 20 - j40\,\text{V},
+\qquad
+\mathbf{V}_{\text{Th}} = \mathbf{V}_T - 5\,(4 + j3) = (20 - j40) - (20 + j15) = -j55\,\text{V}
+$$
+
+es decir, $55\angle{-90^\circ}$ V.
+
+*Impedancia de Thevenin.*
+Se abre la fuente de 15 A y se conecta entre a y b una fuente de corriente de prueba $\mathbf{I}_s$ que entra por a.
+El libro elige 3 A porque así la corriente de control resulta entera; cualquier valor da el mismo cociente.
+En el terminal a, la corriente de prueba se reparte entre la fuente controlada, que conduce $0.5\,\mathbf{I}_o$ hacia b, y la rama de $4 + j3\,\Omega$; lo que entra por esa rama llega a T y, como la fuente de 15 A está abierta, baja completo por la rama de $2 - j4\,\Omega$: es $\mathbf{I}_o$.
+
+$$
+\mathbf{I}_s = \mathbf{I}_o + 0.5\,\mathbf{I}_o
+\qquad\Rightarrow\qquad
+\mathbf{I}_o = \frac{\mathbf{I}_s}{1.5} = 2\,\text{A}
+$$
+
+La tensión de la fuente de prueba es la caída de $\mathbf{I}_o$ en las dos ramas, que quedan en serie:
+
+$$
+\mathbf{V}_s = \mathbf{I}_o\,(4 + j3 + 2 - j4) = 2\,(6 - j) = 12 - j2\,\text{V},
+\qquad
+\mathbf{Z}_{\text{Th}} = \frac{\mathbf{V}_s}{\mathbf{I}_s} = \frac{12 - j2}{3} = 4 - j0.667\,\Omega
+$$
+
+Sin la fuente controlada, la impedancia vista desde a-b sería la serie de las dos ramas, $6 - j\,\Omega$.
+La fuente controlada desvía un tercio de la corriente de prueba, y por las ramas sólo circulan los dos tercios restantes: la impedancia es $\tfrac{2}{3}(6 - j) = 4 - j0.667\,\Omega$.
+
+*Norton y verificación.*
+Con los dos valores, $\mathbf{I}_N = \mathbf{V}_{\text{Th}}/\mathbf{Z}_{\text{Th}} = -j55/(4 - j0.667) = 2.230 - j13.378 = 13.56\angle{-80.54^\circ}$ A.
+El tercer camino permite comprobarlo de manera independiente, calculando la corriente de cortocircuito en el circuito original.
+Con a y b unidos, el terminal a queda a la tensión de la referencia, y las ramas de $2 - j4\,\Omega$ y $4 + j3\,\Omega$ tienen las dos la tensión $\mathbf{V}_T$: la segunda conduce $\mathbf{I}_o\,(2 - j4)/(4 + j3) = (-0.16 - j0.88)\,\mathbf{I}_o$.
+La LCK en T y la LCK en a dan
+
+$$
+15 = \mathbf{I}_o + (-0.16 - j0.88)\,\mathbf{I}_o
+\qquad\Rightarrow\qquad
+\mathbf{I}_o = \frac{15}{0.84 - j0.88} = 8.514 + j8.919\,\text{A}
+$$
+
+$$
+\mathbf{I}_N = (-0.16 - j0.88)\,\mathbf{I}_o - 0.5\,\mathbf{I}_o = (-0.66 - j0.88)(8.514 + j8.919) = 2.230 - j13.378\,\text{A}
+$$
+
+el mismo fasor, y entonces $\mathbf{V}_{\text{Th}}/\mathbf{I}_N = 4 - j0.667\,\Omega$ sin haber usado la fuente de prueba.
+La corriente de control vale 10 A a circuito abierto, 2 A con la fuente de prueba y $12.33\angle 46.33^\circ$ A en cortocircuito: cambia con lo que se conecte entre a y b, y por eso la fuente controlada no se puede reemplazar por un valor fijo.
+
+??? example "Código del ejemplo 10.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_10_9.py"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_10_9.m"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_9.m"
+        ```
+
 ### Ejemplo 10.10 del libro: Norton con una fuente de corriente en el medio
 
 Se pide $\mathbf{I}_o$, la corriente de la rama de $20 + j15\,\Omega$ de la figura 10.28, con el teorema de Norton (pp. 429–430).
@@ -811,31 +1496,6 @@ El equivalente de Thevenin correspondiente es $\mathbf{V}_{\text{Th}} = 5\,\math
 
         ```matlab title="ejemplo_10_10.m"
         --8<-- "docs/apuntes/src/cap10/ejemplo_10_10.m"
-        ```
-
-- Ejemplo 10.9 (p. 428): con una fuente dependiente $0.5\mathbf{I}_o$ no se pueden combinar impedancias; la LCK da $\mathbf{I}_o = 10$ A y la LTK $\mathbf{V}_{\text{Th}} = 10(2 - j4) - 5(4 + j3) = -j55$ V; con una fuente de prueba de 3 A en a-b, $\mathbf{I}_o = 2$ A, $\mathbf{V}_s = 2(6 - j)$ V y $\mathbf{Z}_{\text{Th}} = 4 - j0.667\,\Omega$.
-  El Norton equivalente es $\mathbf{I}_N = -j55/(4 - j0.667) = 13.56\angle{-80.54^\circ}$ A.
-
-![Figura 10.25: a la izquierda, una fuente de corriente de 15∠0° A con la flecha hacia arriba; de la línea superior baja una rama de 2 Ω y −j4 Ω en serie, por la que baja la corriente I_o; arriba, un resistor de 4 Ω y un inductor de j3 Ω en serie llegan al terminal a; entre a y el terminal b, en la línea inferior, una fuente de corriente controlada 0.5I_o con la flecha hacia abajo.](img/cap10/fig-10-25.png)
-
-??? example "Código del ejemplo 10.9"
-
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_9.cir"
-        ```
-
-    === "Python"
-
-        ```python title="ejemplo_10_9.py"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_9.py"
-        ```
-
-    === "Octave"
-
-        ```matlab title="ejemplo_10_9.m"
-        --8<-- "docs/apuntes/src/cap10/ejemplo_10_9.m"
         ```
 
 ### Ejemplo: el equivalente de Thevenin de una barra y su nivel de cortocircuito
@@ -942,10 +1602,104 @@ $$
 que ahora es un número complejo: un módulo (la ganancia en lazo cerrado) y un ángulo (el desplazamiento de fase entre salida y entrada), ambos función de $\omega$.
 Con capacitores en la entrada o en la retroalimentación, el circuito deja de ser un simple amplificador y se convierte en un filtro, tema del capítulo 14.
 
-- Ejemplo 10.11 (p. 431), con $v_s = 3\cos 1000t$ V: con $\omega = 1000$ rad/s, los capacitores de 0.2 µF y 0.1 µF son $-j5$ kΩ y $-j10$ kΩ; la LCK en el nodo 1 da $6 = (5 + j4)\mathbf{V}_1 - \mathbf{V}_o$ (con impedancias en kΩ), y en el nodo de la entrada inversora, a 0 V, $\mathbf{V}_1 = -j\mathbf{V}_o$; entonces $\mathbf{V}_o = 6/(3 - j5) = 1.029\angle 59.04^\circ$ V y $v_o = 1.029\cos(1000t + 59.04^\circ)$ V.
-  En ngspice, con cada amplificador como fuente de tensión controlada de ganancia $10^6$, la salida es 1.0290 V con $59.04^\circ$.
+### El inversor y el no inversor con impedancias
+
+La ganancia del inversor se obtiene con las dos propiedades, igual que en el capítulo 5.
+La entrada no inversora está a tierra, y por la segunda propiedad la inversora queda también a 0 V (una «tierra virtual»).
+La corriente que llega por la impedancia de entrada $\mathbf{Z}_i$ es entonces $\mathbf{V}_s/\mathbf{Z}_i$; por la primera propiedad no entra al amplificador y sigue completa por la impedancia de retroalimentación $\mathbf{Z}_f$ hacia la salida:
+
+$$
+\frac{\mathbf{V}_s - 0}{\mathbf{Z}_i} = \frac{0 - \mathbf{V}_o}{\mathbf{Z}_f}
+\qquad\Rightarrow\qquad
+\frac{\mathbf{V}_o}{\mathbf{V}_s} = -\frac{\mathbf{Z}_f}{\mathbf{Z}_i}
+$$
+
+En el amplificador no inversor la fuente va a la entrada no inversora, y la inversora, que queda a la misma tensión $\mathbf{V}_s$, es el punto medio de un divisor de la salida formado por $\mathbf{Z}_f$ (de la salida a la entrada inversora) y $\mathbf{Z}_g$ (de la entrada inversora a tierra):
+
+$$
+\mathbf{V}_s = \mathbf{V}_o\,\frac{\mathbf{Z}_g}{\mathbf{Z}_g + \mathbf{Z}_f}
+\qquad\Rightarrow\qquad
+\frac{\mathbf{V}_o}{\mathbf{V}_s} = 1 + \frac{\mathbf{Z}_f}{\mathbf{Z}_g}
+$$
+
+Con resistores, esta última es la ganancia $1 + R_f/R_g$ que usa el oscilador de la sección 10.9.
+El signo menos del inversor es un desfase de 180°; a él se suma el ángulo del cociente $\mathbf{Z}_f/\mathbf{Z}_i$, de modo que la salida de un inversor con capacitores puede adelantar o atrasar a la entrada en cualquier ángulo (ejemplo 10.12).
+
+Cuando el circuito no es uno de estos dos bloques, se escribe la LCK en los nodos, con dos reglas propias de los amplificadores operacionales:
+
+- las dos entradas tienen la misma tensión, y por ellas no circula corriente;
+- en el nodo de **salida** no se escribe la LCK, porque la corriente que entrega el amplificador es una incógnita más; la tensión de salida se obtiene de las ecuaciones de los otros nodos.
+
+El modelo ideal vale mientras la salida no llegue a la saturación y la frecuencia sea baja frente al ancho de banda del amplificador real; a frecuencias altas la ganancia propia del amplificador disminuye y la segunda propiedad deja de cumplirse (es el límite de 1 MHz del oscilador de la sección 10.9).
+De los problemas de práctica de la sección, el 10.11 pide también una corriente, y el 10.12, la ganancia y el desfase de un amplificador no inversor con un capacitor en la retroalimentación.
+
+### Ejemplo 10.11 del libro: dos nodos y un amplificador
+
+Se pide $v_o(t)$ en el circuito de la figura 10.31, con dos capacitores y $v_s = 3\cos 1000t$ V (p. 431).
 
 ![Figura 10.31: a) el circuito en el tiempo: la fuente v_s, con el + arriba, y un resistor de 10 kΩ llegan al nodo 1, del que baja un capacitor de 0.2 µF; del nodo 1, un resistor de 10 kΩ va a la entrada inversora de un amplificador operacional, cuya entrada no inversora está a tierra, y otro de 20 kΩ sube y va a la salida v_o; entre la entrada inversora y la salida hay un capacitor de 0.1 µF. b) El mismo circuito en el dominio de la frecuencia, con la fuente de 3∠0° V, los capacitores como −j5 kΩ y −j10 kΩ, los nodos 1 (V1) y 2 (0 V) y la salida V_o, con flechas que marcan las corrientes de la LCK.](img/cap10/fig-10-31.png)
+
+*Paso 1: el circuito fasorial.*
+Con $\omega = 1000$ rad/s, la fuente es $\mathbf{V}_s = 3\angle 0^\circ$ V y los capacitores pasan a
+
+$$
+0.2\,\mu\text{F} \;\to\; \frac{1}{j \cdot 1000 \cdot 0.2 \times 10^{-6}} = -j5\,\text{k}\Omega,
+\qquad
+0.1\,\mu\text{F} \;\to\; -j10\,\text{k}\Omega
+$$
+
+Conviene trabajar con las impedancias en kΩ, las tensiones en V y las corrientes en mA, que forman un conjunto coherente de unidades.
+El circuito no es un inversor simple, porque tiene dos caminos de retroalimentación (el resistor de 20 kΩ hasta el nodo 1 y el capacitor de 0.1 µF hasta la entrada inversora); se resuelve con la LCK en el nodo 1 y en el nodo 2, la entrada inversora.
+Como la entrada no inversora está a tierra, $\mathbf{V}_2 = 0$, y las incógnitas son $\mathbf{V}_1$ y $\mathbf{V}_o$.
+
+*Paso 2: las ecuaciones.*
+En el nodo 1, la corriente que llega desde la fuente se reparte entre el capacitor de $-j5$ kΩ, el resistor de 10 kΩ que va al nodo 2 y el de 20 kΩ que va a la salida:
+
+$$
+\frac{3 - \mathbf{V}_1}{10} = \frac{\mathbf{V}_1}{-j5} + \frac{\mathbf{V}_1 - 0}{10} + \frac{\mathbf{V}_1 - \mathbf{V}_o}{20}
+$$
+
+Al multiplicar por 20, con $20/(-j5) = j4$,
+
+$$
+6 - 2\mathbf{V}_1 = j4\,\mathbf{V}_1 + 2\mathbf{V}_1 + \mathbf{V}_1 - \mathbf{V}_o
+\qquad\Rightarrow\qquad
+6 = (5 + j4)\,\mathbf{V}_1 - \mathbf{V}_o
+$$
+
+En el nodo 2 no entra corriente al amplificador, así que la que llega por el resistor de 10 kΩ sigue por el capacitor de $-j10$ kΩ hacia la salida:
+
+$$
+\frac{\mathbf{V}_1 - 0}{10} = \frac{0 - \mathbf{V}_o}{-j10}
+\qquad\Rightarrow\qquad
+\mathbf{V}_1 = -j\,\mathbf{V}_o
+$$
+
+*Solución.*
+Al sustituir la segunda en la primera, $(5 + j4)(-j) = 4 - j5$, y
+
+$$
+6 = (4 - j5)\,\mathbf{V}_o - \mathbf{V}_o = (3 - j5)\,\mathbf{V}_o
+\qquad\Rightarrow\qquad
+\mathbf{V}_o = \frac{6}{3 - j5} = \frac{6\,(3 + j5)}{34} = 0.5294 + j0.8824 = 1.029\angle 59.04^\circ\,\text{V}
+$$
+
+y $\mathbf{V}_1 = -j\,\mathbf{V}_o = 0.8824 - j0.5294 = 1.029\angle{-30.96^\circ}$ V.
+
+*Paso 3: vuelta al tiempo.*
+
+$$
+v_o(t) = 1.029\cos(1000t + 59.04^\circ)\,\text{V}
+$$
+
+La salida tiene algo más de un tercio de la amplitud de la entrada ($1.029/3 = 0.343$) y la adelanta 59.04°.
+
+*Verificación.*
+Los dos fasores son fracciones exactas, $\mathbf{V}_o = (9 + j15)/17$ V y $\mathbf{V}_1 = (15 - j9)/17$ V, y con ellas la LCK del nodo 1 se comprueba sin redondeos.
+Las corrientes, en mA, son: desde la fuente, $(3 - \mathbf{V}_1)/10 = (36 + j9)/170$; por el capacitor, $\mathbf{V}_1/(-j5) = (18 + j30)/170$; hacia el nodo 2, $\mathbf{V}_1/10 = (15 - j9)/170$; hacia la salida, $(\mathbf{V}_1 - \mathbf{V}_o)/20 = (3 - j12)/170$.
+Las tres que salen suman $(36 + j9)/170 = 0.2118 + j0.0529$ mA, la que entra.
+En el nodo 2, la corriente del capacitor de retroalimentación, $(0 - \mathbf{V}_o)/(-j10) = (15 - j9)/170$ mA, es la que llega por el resistor.
+En ngspice, con el amplificador como fuente de tensión controlada de ganancia $10^6$, la salida es 1.0290 V con $59.04^\circ$.
 
 ??? example "Código del ejemplo 10.11"
 
@@ -967,10 +1721,69 @@ Con capacitores en la entrada o en la retroalimentación, el circuito deja de se
         --8<-- "docs/apuntes/src/cap10/ejemplo_10_11.m"
         ```
 
-- Ejemplo 10.12 (p. 432): un inversor con $\mathbf{Z}_i = R_1 + 1/(j\omega C_1)$ y $\mathbf{Z}_f = R_2 \parallel 1/(j\omega C_2)$ tiene $\mathbf{G} = -j\omega C_1R_2/\bigl[(1 + j\omega R_1C_1)(1 + j\omega R_2C_2)\bigr]$; con $R_1 = R_2 = 10$ kΩ, $C_1 = 2\,\mu$F, $C_2 = 1\,\mu$F y $\omega = 200$ rad/s, $\omega R_1C_1 = 4$ y $\omega R_2C_2 = 2$, y $\mathbf{G} = -j4/(-7 + j6) = 0.434\angle 130.6^\circ$.
-  La salida es menos de la mitad de la entrada y la adelanta 130.6°, no 180° como en un inversor resistivo; ngspice da 0.4339 con $130.60^\circ$.
+### Ejemplo 10.12 del libro: un inversor que no invierte del todo
+
+Se piden la ganancia en lazo cerrado y el desplazamiento de fase del circuito de la figura 10.33, con $R_1 = R_2 = 10$ kΩ, $C_1 = 2\,\mu$F, $C_2 = 1\,\mu$F y $\omega = 200$ rad/s (p. 432).
 
 ![Figura 10.33: la fuente v_s, con el + arriba, alimenta a través de R1 y C1 en serie la entrada inversora de un amplificador operacional cuya entrada no inversora está a tierra; entre la entrada inversora y la salida, R2 y C2 en paralelo; la salida v_o se mide entre el terminal de salida (+) y la tierra (−).](img/cap10/fig-10-33.png)
+
+*Planteo.*
+El circuito es un inversor: una impedancia entre la fuente y la entrada inversora, otra entre la entrada inversora y la salida, y la entrada no inversora a tierra.
+La impedancia de entrada es la serie de $R_1$ y $C_1$, y la de retroalimentación, el paralelo de $R_2$ y $C_2$:
+
+$$
+\mathbf{Z}_i = R_1 + \frac{1}{j\omega C_1} = \frac{1 + j\omega R_1C_1}{j\omega C_1},
+\qquad
+\mathbf{Z}_f = \frac{R_2 \cdot \dfrac{1}{j\omega C_2}}{R_2 + \dfrac{1}{j\omega C_2}} = \frac{R_2}{1 + j\omega R_2C_2}
+$$
+
+*Ganancia en símbolos.*
+Con la fórmula del inversor,
+
+$$
+\mathbf{G} = \frac{\mathbf{V}_o}{\mathbf{V}_s} = -\frac{\mathbf{Z}_f}{\mathbf{Z}_i} = \frac{-j\omega C_1R_2}{(1 + j\omega R_1C_1)(1 + j\omega R_2C_2)}
+$$
+
+La expresión sólo contiene tres productos sin dimensiones: $\omega C_1R_2$, $\omega R_1C_1$ y $\omega R_2C_2$.
+
+*Valores.*
+Con los datos, $\omega C_1R_2 = 200 \cdot 2 \times 10^{-6} \cdot 10^4 = 4$, $\omega R_1C_1 = 4$ y $\omega R_2C_2 = 200 \cdot 10^{-6} \cdot 10^4 = 2$:
+
+$$
+\mathbf{G} = \frac{-j4}{(1 + j4)(1 + j2)} = \frac{-j4}{-7 + j6} = \frac{4\angle{-90^\circ}}{9.220\angle 139.40^\circ} = 0.434\angle{-229.40^\circ} = 0.434\angle 130.6^\circ
+$$
+
+El módulo es $4/\sqrt{85} = 0.4339$, y el ángulo $-229.40^\circ$ se lleva al intervalo habitual sumándole 360°.
+La ganancia en lazo cerrado es 0.434 y el desplazamiento de fase, 130.6°: con una entrada $v_s = V_m\cos 200t$, la salida es $v_o = 0.434\,V_m\cos(200t + 130.6^\circ)$.
+La salida es menos de la mitad de la entrada y la adelanta 130.6°, no 180° como en un inversor resistivo.
+
+*Verificación.*
+Las dos impedancias se pueden calcular con números antes de dividir.
+El capacitor $C_1$ tiene $1/(\omega C_1) = 2500\,\Omega$ y el $C_2$, $1/(\omega C_2) = 5000\,\Omega$:
+
+$$
+\mathbf{Z}_i = 10\,000 - j2500\,\Omega,
+\qquad
+\mathbf{Z}_f = \frac{10\,000}{1 + j2} = 2000 - j4000\,\Omega
+$$
+
+$$
+\mathbf{G} = -\frac{2000 - j4000}{10\,000 - j2500} = -0.2824 + j0.3294 = 0.434\angle 130.6^\circ
+$$
+
+En ngspice, con el amplificador como fuente controlada de ganancia $10^6$, resulta 0.4339 con $130.60^\circ$.
+
+*Comportamiento con la frecuencia.*
+La expresión en símbolos muestra más que el valor pedido.
+En cd ($\omega = 0$) la ganancia es nula, porque $C_1$ bloquea la corriente de entrada; a frecuencias altas también tiende a cero, porque $C_2$ pone en corto la retroalimentación.
+Entre los dos extremos hay un máximo: al escribir el denominador como $1 - \omega^2R_1C_1R_2C_2 + j\omega(R_1C_1 + R_2C_2)$ se ve que en $\omega_0 = 1/\sqrt{R_1C_1R_2C_2} = 70.71$ rad/s su parte real se anula y
+
+$$
+\mathbf{G}(\omega_0) = -\frac{R_2C_1}{R_1C_1 + R_2C_2} = -\frac{0.02}{0.02 + 0.01} = -\frac{2}{3}
+$$
+
+A esa frecuencia el circuito invierte exactamente, con ganancia 0.667, que es su valor máximo; por debajo de ella el ángulo de $\mathbf{G}$ está entre $-90^\circ$ y $-180^\circ$ (la salida atrasa a la entrada), y por encima, como a 200 rad/s, entre 90° y 180° (la salida adelanta).
+El circuito deja pasar una banda de frecuencias y atenúa las demás: es un filtro pasabanda, del tipo que estudia el capítulo 14.
 
 ??? example "Código del ejemplo 10.12"
 
@@ -1020,13 +1833,92 @@ Tres detalles prácticos:
 
 El libro insiste en validar siempre el resultado de un simulador por otro camino: sustituir los fasores obtenidos en una ecuación nodal, hacer un balance de potencia o resolver una parte a mano.
 
-### Ejemplos del libro, resueltos en una línea
+### Qué calcula el simulador y cómo se lee su salida
 
-- Ejemplo 10.13 (p. 433): la fuente $8\operatorname{sen}(1000t + 50^\circ)$ V es el fasor $8\angle{-40^\circ}$ V; a $f = 159.155$ Hz el capacitor de 2 µF es $-j500\,\Omega$ y el inductor de 50 mH, $j50\,\Omega$.
-  Con las dos ecuaciones nodales (el nodo entre el resistor de 4 kΩ y el inductor, y el de salida, donde entra la fuente controlada $0.5\mathbf{I}_o$), $\mathbf{V}_o = 1.550\angle{-95.18^\circ}$ V, como en el libro, y la tensión del capacitor es $1.632\angle{-93.74^\circ}$ V, de modo que $\mathbf{I}_o = 1.632\angle{-93.74^\circ}/(500\angle{-90^\circ}) = 3.264\angle{-3.74^\circ}$ mA.
-  ngspice da $\mathbf{V}_o = -0.13982 - j1.54371$ V e $\mathbf{I}_o = 3.2573 - j0.2131$ mA, los mismos fasores.
+El análisis de ca de un simulador no es un método distinto de los de este capítulo.
+Para cada frecuencia pedida, el programa reemplaza cada elemento por su admitancia compleja, forma un sistema de ecuaciones nodales (con una incógnita más por cada fuente de tensión, su corriente, lo que evita los supernodos) y lo resuelve numéricamente.
+El resultado son los fasores de todas las tensiones de nodo y de las corrientes de las fuentes de tensión, con la amplitud en las mismas unidades que se dieron a las fuentes: si las fuentes se escribieron con valores de pico, los resultados son de pico.
+
+De ahí se siguen las reglas de uso:
+
+- el análisis es de **estado estable y lineal**: no hay transitorio ni condiciones iniciales, y un elemento no lineal se reemplaza por su comportamiento alrededor del punto de trabajo;
+- todas las fuentes de ca actúan **a la frecuencia del análisis**, cualquiera sea la que tengan en el enunciado; por eso un circuito con dos frecuencias se simula dos veces, apagando en cada corrida las fuentes de la otra frecuencia (amplitud de ca nula);
+- los nodos se identifican por el nombre que tienen **en el esquema o en la netlist**, que puede no coincidir con los rótulos de la figura del libro.
+
+El archivo de salida de PSpice da una tabla por cada magnitud pedida, con la frecuencia, el módulo (`VM`, `IM`) y la fase en grados (`VP`, `IP`), en notación científica: `1.550E+00` es 1.550 y `-9.518E+01` es $-95.18$.
+Los dos ejemplos del libro muestran los dos errores de lectura posibles: un exponente equivocado (ejemplo 10.13) y un nodo del esquema tomado por otro (ejemplo 10.14).
+De los problemas de práctica, el 10.13 tiene un circuito en el tiempo y el 10.14 uno dado con impedancias, como los ejemplos respectivos.
+
+### Ejemplo 10.13 del libro: validar el listado
+
+Se piden $v_o$ e $i_o$ en el circuito de la figura 10.35, alimentado con $8\operatorname{sen}(1000t + 50^\circ)$ V y con una fuente de corriente controlada por $i_o$; el libro lo resuelve con PSpice (pp. 433–434).
 
 ![Figura 10.35: a la izquierda, la fuente de 8 sen(1000t + 50°) V con el + arriba; un resistor de 4 kΩ la une con un nodo del que baja un capacitor de 2 µF por el que circula i_o hacia abajo; un inductor de 50 mH une ese nodo con el de salida, del que bajan una fuente de corriente controlada 0.5i_o, con la flecha hacia arriba, y un resistor de 2 kΩ con la tensión v_o (+ arriba).](img/cap10/fig-10-35.png)
+
+*Preparación de la simulación.*
+La fuente está en seno y se pasa a coseno, que es la referencia de los fasores:
+
+$$
+8\operatorname{sen}(1000t + 50^\circ) = 8\cos(1000t + 50^\circ - 90^\circ) = 8\cos(1000t - 40^\circ)\,\text{V}
+\qquad\Rightarrow\qquad
+\mathbf{V}_s = 8\angle{-40^\circ}\,\text{V}
+$$
+
+El simulador pide la frecuencia en hertz: $f = \omega/2\pi = 1000/2\pi = 159.155$ Hz.
+Los elementos se cargan con sus valores en el tiempo (2 µF, 50 mH); el simulador calcula las impedancias.
+La fuente controlada por corriente necesita un medidor de la corriente de control: en PSpice, el seudocomponente `IPRINT` en serie con el capacitor, y en la netlist de ngspice de la caja de código, una fuente de tensión de 0 V (`Vm`) en esa rama, a la que la fuente `F1` hace referencia.
+`F1` se conecta de la referencia al nodo de salida, para que su corriente entre a ese nodo como indica la flecha de la figura.
+
+*Resultado.*
+Con un barrido de un solo punto en 159.155 Hz, el listado del libro da $\mathbf{V}_o = 1.550\angle{-95.18^\circ}$ V, y ngspice, $\mathbf{V}_o = -0.13982 - j1.54371$ V e $\mathbf{I}_o = 3.2573 - j0.2131$ mA, es decir
+
+$$
+\mathbf{V}_o = 1.550\angle{-95.18^\circ}\,\text{V},
+\qquad
+\mathbf{I}_o = 3.264\angle{-3.74^\circ}\,\text{mA}
+$$
+
+$$
+v_o(t) = 1.550\cos(1000t - 95.18^\circ) = 1.550\operatorname{sen}(1000t - 5.18^\circ)\,\text{V},
+\qquad
+i_o(t) = 3.264\cos(1000t - 3.74^\circ)\,\text{mA}
+$$
+
+*Validación a mano.*
+A $\omega = 1000$ rad/s el capacitor es $1/(j\omega C) = -j500\,\Omega$ y el inductor, $j\omega L = j50\,\Omega$.
+Sean $\mathbf{V}_A$ la tensión del nodo del capacitor y $\mathbf{V}_o$ la del nodo de salida.
+Con las admitancias en mS (0.25 del resistor de 4 kΩ, $j2$ del capacitor, $-j20$ del inductor y 0.5 del resistor de 2 kΩ), las tensiones en V y las corrientes en mA, la corriente de control es $\mathbf{I}_o = j2\,\mathbf{V}_A$, y las dos ecuaciones nodales son
+
+$$
+0.25\,(\mathbf{V}_A - \mathbf{V}_s) + j2\,\mathbf{V}_A - j20\,(\mathbf{V}_A - \mathbf{V}_o) = 0
+\qquad\Rightarrow\qquad
+(0.25 - j18)\,\mathbf{V}_A + j20\,\mathbf{V}_o = 2\angle{-40^\circ}
+$$
+
+$$
+-j20\,(\mathbf{V}_o - \mathbf{V}_A) + 0.5\,\mathbf{V}_o = 0.5\,(j2\,\mathbf{V}_A)
+\qquad\Rightarrow\qquad
+j19\,\mathbf{V}_A + (0.5 - j20)\,\mathbf{V}_o = 0
+$$
+
+De la segunda, $\mathbf{V}_A = -\dfrac{0.5 - j20}{j19}\,\mathbf{V}_o = (1.05263 + j0.02632)\,\mathbf{V}_o$.
+Al sustituir en la primera, el coeficiente de $\mathbf{V}_o$ es $(0.25 - j18)(1.05263 + j0.02632) + j20 = 0.73684 + j1.05921$ mS, y
+
+$$
+\mathbf{V}_o = \frac{2\angle{-40^\circ}}{0.73684 + j1.05921} = \frac{2\angle{-40^\circ}}{1.2903\angle 55.18^\circ} = 1.550\angle{-95.18^\circ}\,\text{V}
+$$
+
+$$
+\mathbf{V}_A = 1.0530\angle 1.43^\circ \cdot 1.550\angle{-95.18^\circ} = 1.632\angle{-93.74^\circ}\,\text{V},
+\qquad
+\mathbf{I}_o = j2\,\mathbf{V}_A = 3.264\angle{-3.74^\circ}\,\text{mA}
+$$
+
+La tensión de salida coincide con el listado, y la corriente, con el módulo del listado pero no con su fase.
+El control más corto no requiere resolver nada: $\mathbf{I}_o$ es la corriente de un capacitor, que adelanta 90° a su tensión; como el inductor de $j50\,\Omega$ es pequeño frente a los demás elementos, $\mathbf{V}_A$ es casi igual a $\mathbf{V}_o$, con una fase cercana a $-95^\circ$, y la fase de $\mathbf{I}_o$ tiene que estar cerca de $-5^\circ$, no de $-37^\circ$.
+
+La LCK con los fasores obtenidos confirma el conjunto, en mA: la fuente entrega $(\mathbf{V}_s - \mathbf{V}_A)/4 = 1.55873 - j0.87842$, que es la suma de $\mathbf{I}_o = 3.25728 - j0.21312$ y de la corriente del inductor, $(\mathbf{V}_A - \mathbf{V}_o)/(j0.05) = -1.69855 - j0.66530$; y en el nodo de salida, esa corriente más $0.5\,\mathbf{I}_o = 1.62864 - j0.10656$ da $-0.06991 - j0.77186$, que es $\mathbf{V}_o/2$, la corriente del resistor de 2 kΩ.
+Se escriben con cinco decimales porque la corriente del resistor de salida es la diferencia de dos corrientes veinte veces mayores.
 
 ??? example "Código del ejemplo 10.13"
 
@@ -1053,10 +1945,73 @@ El libro insiste en validar siempre el resultado de un simulador por otro camino
 
 El exponente impreso desplaza la coma un lugar; el módulo y la tensión $\mathbf{V}_o$ del listado son correctos.
 
-- Ejemplo 10.14 (p. 434): el circuito está dado con impedancias, así que se simula con $\omega = 1$ rad/s; una sola ecuación nodal, la del nodo 1, sirve para validar el resultado: $(1.45 + j1.25)\mathbf{V}_1 - (0.25 + j0.25)\mathbf{V}_2 = 3$.
-  Resolviendo las dos ecuaciones nodales completas (la del nodo 2 incluye la fuente de 18∠30° V con su impedancia $2 + j2\,\Omega$ en serie y la fuente controlada $0.2\mathbf{V}_x$, con $\mathbf{V}_x = \mathbf{V}_1$), $\mathbf{V}_1 = 2.708\angle{-56.73^\circ}$ V y $\mathbf{V}_2 = 6.914\angle{-80.70^\circ}$ V; ngspice da el mismo resultado (2.7085 V y 6.9142 V).
+### Ejemplo 10.14 del libro: un circuito dado con impedancias
+
+Se piden las tensiones $\mathbf{V}_1$ y $\mathbf{V}_2$ del circuito de la figura 10.38, dado con impedancias y sin frecuencia, que tiene una fuente de corriente controlada por la tensión $\mathbf{V}_x$; el libro lo resuelve con PSpice y lo valida con una ecuación nodal (pp. 434–436).
 
 ![Figura 10.38: a la izquierda, una fuente de corriente de 3∠0° A con la flecha hacia arriba y un resistor de 1 Ω en paralelo, unidos al nodo 1 (V1), del que baja un capacitor de −j1 Ω con la tensión V_x (+ arriba); entre los nodos 1 y 2 hay tres ramas: un resistor de 2 Ω en serie con un inductor de j2 Ω, una fuente de corriente controlada 0.2V_x con la flecha del nodo 1 al 2 y, arriba, un capacitor de −j2; del nodo 2 (V2) baja otro capacitor de −j1 Ω, y un inductor de j2 Ω y un resistor de 2 Ω en serie lo unen con la fuente de 18∠30° V, con el + arriba, a la derecha.](img/cap10/fig-10-38.png)
+
+*Preparación de la simulación.*
+Un simulador necesita valores de inductancia y de capacitancia, y el circuito sólo da reactancias.
+Como no hay una frecuencia impuesta, se elige la que simplifica la conversión, $\omega = 1$ rad/s, es decir $f = 1/2\pi = 0.159155$ Hz: con ella $L = X_L/\omega = X_L$ y $C = 1/(\omega X_C) = 1/X_C$.
+Cada inductor de $j2\,\Omega$ es de 2 H, cada capacitor de $-j1\,\Omega$ es de 1 F y el de $-j2\,\Omega$, de 0.5 F.
+Cualquier otra frecuencia sirve, con los valores de $L$ y $C$ calculados para ella: los fasores del resultado no cambian, porque las impedancias son las mismas.
+La fuente controlada es de corriente y la controla una tensión (tipo G en SPICE): conduce $0.2\,\mathbf{V}_x$ del nodo 1 al nodo 2, y $\mathbf{V}_x$ es la tensión del capacitor del nodo 1, es decir $\mathbf{V}_x = \mathbf{V}_1$.
+
+*Las ecuaciones nodales.*
+En el nodo 1 entran los 3 A de la fuente y salen cinco corrientes: por el resistor de 1 Ω, por el capacitor de $-j1\,\Omega$, por la rama de $2 + j2\,\Omega$, por la fuente controlada y por el capacitor de $-j2\,\Omega$:
+
+$$
+\frac{\mathbf{V}_1}{1} + \frac{\mathbf{V}_1}{-j1} + \frac{\mathbf{V}_1 - \mathbf{V}_2}{2 + j2} + 0.2\,\mathbf{V}_1 + \frac{\mathbf{V}_1 - \mathbf{V}_2}{-j2} = 3
+$$
+
+Con $1/(-j1) = j$, $1/(2 + j2) = 0.25 - j0.25$ y $1/(-j2) = j0.5$ S,
+
+$$
+(1.45 + j1.25)\,\mathbf{V}_1 - (0.25 + j0.25)\,\mathbf{V}_2 = 3
+$$
+
+En el nodo 2 salen las corrientes hacia el nodo 1 por las dos ramas pasivas, la del capacitor de $-j1\,\Omega$ y la de la rama de $2 + j2\,\Omega$ que termina en la fuente de $18\angle 30^\circ$ V, y entra la de la fuente controlada:
+
+$$
+\frac{\mathbf{V}_2 - \mathbf{V}_1}{2 + j2} + \frac{\mathbf{V}_2 - \mathbf{V}_1}{-j2} + \frac{\mathbf{V}_2}{-j1} + \frac{\mathbf{V}_2 - 18\angle 30^\circ}{2 + j2} = 0.2\,\mathbf{V}_1
+$$
+
+$$
+-(0.45 + j0.25)\,\mathbf{V}_1 + (0.5 + j)\,\mathbf{V}_2 = (0.25 - j0.25) \cdot 18\angle 30^\circ = 6.364\angle{-15^\circ} = 6.1471 - j1.6471\,\text{A}
+$$
+
+El término de la derecha es la fuente de tensión con su impedancia en serie, convertida en una corriente inyectada, como en la sección 10.2.
+La fuente controlada agrega $+0.2$ S al elemento diagonal de la primera fila y $-0.2$ S al elemento fuera de la diagonal de la segunda: la matriz no es simétrica.
+
+*Solución.*
+Con la regla de Cramer,
+
+$$
+\begin{aligned}
+\Delta &= (1.45 + j1.25)(0.5 + j) - (0.25 + j0.25)(0.45 + j0.25) = (-0.525 + j2.075) - (0.05 + j0.175) = -0.575 + j1.9 \\
+\Delta_1 &= 3\,(0.5 + j) + (0.25 + j0.25)(6.1471 - j1.6471) = 3.4486 + j4.1250 \\
+\Delta_2 &= (1.45 + j1.25)(6.1471 - j1.6471) + 3\,(0.45 + j0.25) = 12.3222 + j6.0456
+\end{aligned}
+$$
+
+$$
+\mathbf{V}_1 = \frac{5.3766\angle 50.104^\circ}{1.9851\angle 106.837^\circ} = 2.708\angle{-56.73^\circ}\,\text{V},
+\qquad
+\mathbf{V}_2 = \frac{13.7254\angle 26.134^\circ}{1.9851\angle 106.837^\circ} = 6.914\angle{-80.70^\circ}\,\text{V}
+$$
+
+En forma rectangular, $\mathbf{V}_1 = 1.4857 - j2.2647$ V y $\mathbf{V}_2 = 1.1169 - j6.8234$ V; ngspice da el mismo resultado (2.7085 V y 6.9142 V).
+
+*Verificación.*
+Las cinco corrientes que salen del nodo 1 son $1.4857 - j2.2647$ A (resistor), $2.2647 + j1.4857$ A (capacitor de $-j1\,\Omega$), $1.2319 + j1.0475$ A (rama de $2 + j2\,\Omega$), $0.2971 - j0.4529$ A (fuente controlada) y $-2.2794 + j0.1844$ A (capacitor de $-j2\,\Omega$); suman $3.0000 + j0.0000$ A.
+En el nodo 2, las tres corrientes que llegan desde el nodo 1 más la que entrega la fuente de tensión, $(18\angle 30^\circ - \mathbf{V}_2)/(2 + j2) = 7.5737 + j0.3380$ A, suman $6.823 + j1.117$ A, que es $\mathbf{V}_2/(-j1) = j\,\mathbf{V}_2$, la corriente del capacitor de ese nodo.
+
+*El control del libro.*
+El libro sustituye sus valores sólo en la ecuación del nodo 1, y obtiene $3 - j0.0003$.
+Ese control no distingue entre los valores impresos y los correctos, porque en esa ecuación $\mathbf{V}_2$ está multiplicada por un coeficiente pequeño, $0.25 + j0.25$ S, frente a $1.45 + j1.25$ S de $\mathbf{V}_1$.
+En la ecuación del nodo 2, los valores del libro ($2.708\angle{-56.74^\circ}$ y $6.911\angle{-80.72^\circ}$ V) dejan un residuo de 0.0039 A y los de arriba, redondeados a las mismas cifras, uno de 0.0004 A, diez veces menor.
+Para validar un sistema hay que comprobar todas sus ecuaciones, o al menos una en la que cada incógnita tenga peso.
 
 ??? example "Código del ejemplo 10.14"
 
@@ -1100,15 +2055,20 @@ El **multiplicador de capacitancia** de la figura 10.41 hace que un capacitor pe
 ![Figura 10.41: la entrada, con tensión Vi y corriente Ii, va a la entrada no inversora (nodo 1) de un primer amplificador A1 conectado como seguidor; su salida, a tensión Vi, pasa por R1 hasta la entrada inversora (nodo 2, a 0 V) de un segundo amplificador A2, cuya entrada no inversora va a tierra y cuya retroalimentación es R2; la salida Vo de A2 vuelve al nodo 1 a través del capacitor C.](img/cap10/fig-10-41.png)
 
 El primer amplificador es un seguidor: copia $\mathbf{V}_i$ sin tomar corriente, y así aísla la entrada del resto.
+Sin él, el resistor $R_1$ quedaría conectado directamente a la entrada y tomaría una corriente $\mathbf{V}_i/R_1$, de modo que la entrada se vería como un capacitor en paralelo con un resistor.
 El segundo es un inversor de ganancia $-R_2/R_1$.
-Como no entra corriente al seguidor, toda la corriente de entrada pasa por el capacitor, que tiene $\mathbf{V}_i$ de un lado y $\mathbf{V}_o$ del otro:
+Como no entra corriente al seguidor, toda la corriente de entrada pasa por el capacitor, que tiene $\mathbf{V}_i$ de un lado y $\mathbf{V}_o$ del otro; con la admitancia $j\omega C$ del capacitor, la LCK del nodo 1 es
 
 $$
-\mathbf{I}_i = j\omega C\,(\mathbf{V}_i - \mathbf{V}_o)
+\mathbf{I}_i = \frac{\mathbf{V}_i - \mathbf{V}_o}{1/(j\omega C)} = j\omega C\,(\mathbf{V}_i - \mathbf{V}_o)
 \tag{10.3}
 $$
 
+En el nodo 2, la entrada inversora del segundo amplificador, la tensión es nula y no entra corriente: la que llega por $R_1$ desde la salida del seguidor, que está a $\mathbf{V}_i$, sigue por $R_2$ hacia la salida,
+
 $$
+\frac{\mathbf{V}_i - 0}{R_1} = \frac{0 - \mathbf{V}_o}{R_2}
+\qquad\Rightarrow\qquad
 \mathbf{V}_o = -\frac{R_2}{R_1}\,\mathbf{V}_i
 \tag{10.4}
 $$
@@ -1130,11 +2090,41 @@ C_{\text{eq}} = \left(1 + \frac{R_2}{R_1}\right)C
 $$
 
 La explicación física: el capacitor tiene aplicada la tensión de entrada más su copia invertida y amplificada, así que conduce $1 + R_2/R_1$ veces más corriente de la que conduciría conectado de la entrada a tierra.
+La impedancia de entrada es puramente capacitiva a toda frecuencia, porque el factor $1 + R_2/R_1$ es real: los resistores no agregan parte real a $\mathbf{Z}_i$, sólo fijan la escala.
 La contrapartida es el margen de tensión: la salida del inversor es $R_2/R_1$ veces la entrada, y para no saturarlo la entrada tiene que ser tanto más pequeña cuanto mayor sea la multiplicación.
+Además, el capacitor equivalente tiene siempre un borne a tierra: el circuito no reemplaza a un capacitor conectado entre dos nodos cualesquiera.
 Con la misma idea se simulan inductancias (problema 10.89) y resistencias.
+El problema de práctica 10.15 repite el cálculo con otros valores.
 
-- Ejemplo 10.15 (p. 438), sobre el circuito de la figura 10.41: con $R_1 = 10$ kΩ, $R_2 = 1$ MΩ y $C = 1$ nF, $C_{\text{eq}} = (1 + 100) \cdot 1\,\text{nF} = 101$ nF.
-  En ngspice, con amplificadores de ganancia $10^6$ y una entrada de 1 V a 1 kHz, la corriente de entrada es $j0.6345$ mA, que corresponde a 100.99 nF.
+### Ejemplo 10.15 del libro: 1 nF que se ve como 101 nF
+
+Se pide la capacitancia equivalente del multiplicador de la figura 10.41 con $R_1 = 10$ kΩ, $R_2 = 1$ MΩ y $C = 1$ nF (p. 438).
+
+*Solución.*
+El inversor tiene ganancia $-R_2/R_1 = -10^6/10^4 = -100$, y con (10.7)
+
+$$
+C_{\text{eq}} = \left(1 + \frac{R_2}{R_1}\right)C = (1 + 100) \cdot 1\,\text{nF} = 101\,\text{nF}
+$$
+
+*Los pasos intermedios con números.*
+Con una entrada de prueba $\mathbf{V}_i = 1\angle 0^\circ$ V a 1 kHz ($\omega = 2\pi \cdot 1000 = 6283.2$ rad/s; datos supuestos, porque el enunciado no fija la señal), la salida del inversor es $\mathbf{V}_o = -100$ V y el capacitor tiene entre sus bornes $\mathbf{V}_i - \mathbf{V}_o = 101$ V.
+Con (10.3),
+
+$$
+\mathbf{I}_i = j\omega C \cdot 101 = j\,6283.2 \cdot 10^{-9} \cdot 101 = j0.6346\,\text{mA}
+$$
+
+que es la corriente que tomaría un capacitor de 101 nF conectado entre la entrada y tierra: su reactancia a 1 kHz es $1/(\omega C_{\text{eq}}) = 1576\,\Omega$, frente a los $159.2$ kΩ del capacitor de 1 nF solo.
+
+*Verificación.*
+En ngspice, con amplificadores de ganancia $10^6$ y una entrada de 1 V a 1 kHz, la corriente de entrada es $j0.6345$ mA, que corresponde a 100.99 nF.
+La diferencia con 101 nF se debe a la ganancia finita de los amplificadores simulados, y se puede calcular: con ganancia $A$, el seguidor entrega $\mathbf{V}_i\,A/(1 + A)$ y el inversor, $-(R_2/R_1)/\bigl[1 + (1 + R_2/R_1)/A\bigr]$ veces su entrada; con $A = 10^6$ el producto es $-99.990$, y $C_{\text{eq}} = (1 + 99.990) \cdot 1\,\text{nF} = 100.99$ nF.
+
+*El margen de tensión.*
+El ejemplo con 1 V de entrada sólo es posible en un cálculo: un amplificador real no entrega 100 V.
+Si su salida se satura en unos $\pm 13$ V (dato supuesto, del orden de lo que entrega un amplificador alimentado con $\pm 15$ V), la entrada no puede superar $13/100 = 0.13$ V de pico.
+Es el compromiso que señala el libro: cuanto mayor es la multiplicación, menor es la tensión de entrada admisible.
 
 ??? example "Código del ejemplo 10.15"
 
@@ -1187,25 +2177,48 @@ $$
 \tag{10.10–10.11}
 $$
 
-El amplificador no inversor no desfasa, así que la condición de fase exige que $\mathbf{V}_2/\mathbf{V}_o$ sea real, es decir, que se anule la parte imaginaria del denominador:
+El paso de (10.10) a (10.11) tiene tres operaciones.
+Primero se divide numerador y denominador por $\mathbf{Z}_p$ y se multiplica por $R_2$, con lo que queda $R_2/\bigl[R_2 + \mathbf{Z}_s(1 + j\omega R_2C_2)\bigr]$.
+Después se desarrolla el producto, con $\mathbf{Z}_s = R_1 - j/(\omega C_1)$:
+
+$$
+\Bigl(R_1 - \frac{j}{\omega C_1}\Bigr)(1 + j\omega R_2C_2) = R_1 + \frac{R_2C_2}{C_1} + j\Bigl(\omega R_1R_2C_2 - \frac{1}{\omega C_1}\Bigr)
+$$
+
+Por último se multiplican numerador y denominador por $\omega C_1$, para eliminar las fracciones, y se agrupan las partes real e imaginaria.
+
+El amplificador no inversor no desfasa, porque su ganancia $1 + R_f/R_g$ es real y positiva; todo el desfase del lazo es entonces el de la red.
+La condición de fase exige que $\mathbf{V}_2/\mathbf{V}_o$ sea real y positivo, es decir, que se anule la parte imaginaria del denominador, $\omega_o^2R_1C_1R_2C_2 - 1 = 0$:
 
 $$
 \omega_o = \frac{1}{\sqrt{R_1R_2C_1C_2}}
 \tag{10.12}
 $$
 
-Con la elección habitual $R_1 = R_2 = R$ y $C_1 = C_2 = C$,
+A esa frecuencia sólo queda la parte real del denominador, y la razón de retroalimentación vale $R_2C_1/(R_2C_1 + R_1C_1 + R_2C_2)$.
+Con la elección habitual $R_1 = R_2 = R$ y $C_1 = C_2 = C$, los tres productos del denominador son iguales a $RC$ y
 
 $$
 \omega_o = \frac{1}{RC},
 \qquad
 f_o = \frac{1}{2\pi RC},
 \qquad
-\frac{\mathbf{V}_2}{\mathbf{V}_o}\bigg|_{\omega_o} = \frac{1}{3}
+\frac{\mathbf{V}_2}{\mathbf{V}_o}\bigg|_{\omega_o} = \frac{RC}{3RC} = \frac{1}{3}
 \tag{10.13–10.15}
 $$
 
 A esa frecuencia la red de Wien entrega un tercio de la salida, en fase.
+El mismo resultado se obtiene con las impedancias: en $\omega_o = 1/(RC)$ la reactancia de cada capacitor es $1/(\omega_oC) = R$, de modo que $\mathbf{Z}_s = R - jR$ y $\mathbf{Z}_p = R(-jR)/(R - jR) = (R - jR)/2$, la mitad de $\mathbf{Z}_s$ con el mismo ángulo, y el divisor da $\tfrac{1}{2}/(1 + \tfrac{1}{2}) = \tfrac{1}{3}$.
+
+Fuera de $\omega_o$ la red atenúa más y desfasa.
+Con $R$ y $C$ iguales y $x = \omega RC = \omega/\omega_o$, la expresión (10.11) se reduce a
+
+$$
+\frac{\mathbf{V}_2}{\mathbf{V}_o} = \frac{1}{3 + j\,(x - 1/x)}
+$$
+
+que vale $0.298\angle 26.57^\circ$ a la mitad de la frecuencia de oscilación ($x = 0.5$) y $0.298\angle{-26.57^\circ}$ al doble ($x = 2$): el módulo es máximo en $\omega_o$ y la fase pasa por cero sólo allí, y por eso el circuito oscila a esa frecuencia y no a otra.
+
 La condición de ganancia exige entonces que el no inversor tenga ganancia 3:
 
 $$
@@ -1215,33 +2228,74 @@ R_f = 2R_g
 \tag{10.16–10.17}
 $$
 
+La ganancia del lazo en $\omega_o$ es el producto de las dos, $(1 + R_f/R_g) \cdot \tfrac{1}{3}$.
+Si es menor que 1, cada vuelta por el lazo devuelve una señal menor que la anterior y cualquier oscilación se extingue; si es mayor que 1, la oscilación crece hasta que la saturación del amplificador la limita y la deforma; si es exactamente 1, se mantiene con amplitud constante.
 En la práctica se usa una ganancia ligeramente mayor que 3 para que la oscilación se inicie, con algún elemento no lineal que la limite.
 El límite de alrededor de 1 MHz lo impone el propio amplificador operacional: su respuesta no es instantánea, y a frecuencias altas ese atraso agrega un desfase que impide cumplir la condición de fase.
 
-- Ejemplo 10.16 (p. 440), el oscilador de la figura 10.42 con $R_1 = R_2 = R$ y $C_1 = C_2 = C$: para $f_o = 100$ kHz, $RC = 1/(2\pi \cdot 10^5) = 1.592\,\mu\text{s}$; con $R = 10$ kΩ, $C = 159.2$ pF (el libro redondea a 159 pF), y para la ganancia, $R_f = 20$ kΩ y $R_g = 10$ kΩ.
-  En ngspice, la red de Wien con esos valores da a 100 kHz $\mathbf{V}_2/\mathbf{V}_o = 0.33333$ con parte imaginaria menor que $10^{-10}$.
+El análisis fasorial se aplica aquí a un circuito sin fuente senoidal: lo que se busca no es la respuesta a una excitación, sino la frecuencia a la que una senoide puede circular por el lazo y volver igual a sí misma.
 
-    ??? example "Código del ejemplo 10.16"
+### Ejemplo 10.16 del libro: un oscilador de 100 kHz
 
-        === "SPICE (Interactivo)"
+Se pide diseñar un oscilador de puente de Wien, el de la figura 10.42, que oscile a 100 kHz (p. 440).
 
-            ```spice
-            --8<-- "docs/apuntes/src/cap10/ejemplo_10_16.cir"
-            ```
+*Planteo.*
+Es un problema de diseño: hay una condición de frecuencia y una de ganancia, y cuatro componentes de la red más dos de la ganancia, de modo que hay infinitas soluciones y se eligen valores convenientes.
+Con $R_1 = R_2 = R$ y $C_1 = C_2 = C$ quedan dos incógnitas para la frecuencia, $R$ y $C$, ligadas por (10.14).
 
-        === "Python"
+*Frecuencia.*
 
-            ```python title="ejemplo_10_16.py"
-            --8<-- "docs/apuntes/src/cap10/ejemplo_10_16.py"
-            ```
+$$
+RC = \frac{1}{2\pi f_o} = \frac{1}{2\pi \cdot 100 \times 10^3} = 1.592 \times 10^{-6}\,\text{s}
+$$
 
-        === "Octave"
+Se fija primero el resistor, porque los capacitores se consiguen en menos valores: con $R = 10$ kΩ,
 
-            ```matlab title="ejemplo_10_16.m"
-            --8<-- "docs/apuntes/src/cap10/ejemplo_10_16.m"
-            ```
+$$
+C = \frac{1.592 \times 10^{-6}}{10 \times 10^3} = 159.2\,\text{pF}
+$$
 
-- Problema de práctica 10.16: con $R = 2.5$ kΩ y $C = 1$ nF, $f_o = 1/(2\pi \cdot 2.5 \times 10^{-6}) = 63.66$ kHz.
+(el libro redondea $RC$ a $1.59 \times 10^{-6}$ s y escribe 159 pF).
+
+*Ganancia.*
+La red entrega un tercio de la salida en $f_o$, así que el amplificador no inversor debe tener ganancia 3: $R_f/R_g = 2$, por ejemplo $R_f = 20$ kΩ y $R_g = 10$ kΩ.
+
+*Verificación.*
+Con $R = 10$ kΩ y $C = 159.15$ pF, a 100 kHz la reactancia de cada capacitor es $1/(2\pi \cdot 10^5 \cdot 159.15 \times 10^{-12}) = 10$ kΩ, igual a $R$, y entonces
+
+$$
+\mathbf{Z}_s = 10 - j10\,\text{k}\Omega,
+\qquad
+\mathbf{Z}_p = 5 - j5\,\text{k}\Omega,
+\qquad
+\frac{\mathbf{V}_2}{\mathbf{V}_o} = \frac{5 - j5}{15 - j15} = \frac{1}{3}
+$$
+
+real y positivo, como exige la condición de fase; la ganancia del lazo es $3 \cdot \tfrac{1}{3} = 1$.
+En ngspice, la red de Wien con esos valores da a 100 kHz $\mathbf{V}_2/\mathbf{V}_o = 0.33333$ con parte imaginaria menor que $10^{-10}$.
+Con el capacitor redondeado a 159 pF, la frecuencia resulta $1/(2\pi \cdot 10^4 \cdot 159 \times 10^{-12}) = 100.10$ kHz, un 0.1 % por encima de la pedida: la tolerancia de los componentes reales pesa más que ese redondeo.
+
+??? example "Código del ejemplo 10.16"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_16.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_10_16.py"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_16.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_10_16.m"
+        --8<-- "docs/apuntes/src/cap10/ejemplo_10_16.m"
+        ```
+
+El problema de práctica 10.16 hace el cálculo inverso: con $R = 2.5$ kΩ y $C = 1$ nF, $f_o = 1/(2\pi \cdot 2.5 \times 10^{-6}) = 63.66$ kHz.
 
 *Libro: sección 10.9, ecuaciones (10.3)–(10.17), figuras 10.41 y 10.42, ejemplos 10.15 y 10.16, pp. 437–441.*
 

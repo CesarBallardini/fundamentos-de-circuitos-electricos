@@ -354,7 +354,7 @@ def esquema_autotransformador(destinos):
         elm.Dot(open=True)
         nodo(auto.tapP4, 'X', loc='top', ofst=(0.35, 0.05), fontsize=NODO['fontsize'])
         secundario(x + 6, y_x + 0.75, 'red de 66 kV')
-        corriente(d, (x + 3.4, y_x), 'right', '$I_L = 1312.2$ A', loc='bot')
+        corriente(d, (x + 4.2, y_x), 'right', '$I_L = 1312.2$ A', loc='bot')
         # Neutro a tierra; la corriente del devanado común sube hacia la toma.
         elm.Line().down().at(auto.p2).length(1.2)
         elm.Ground()
