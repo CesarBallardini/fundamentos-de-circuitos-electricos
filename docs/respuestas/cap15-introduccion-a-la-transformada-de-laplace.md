@@ -1,7 +1,7 @@
 # Respuestas del capítulo 15: Introducción a la transformada de Laplace
 
 Respuestas de todos los problemas de fin de capítulo, calculadas con las soluciones de
-`src/cap15/soluciones_cap15.py` y verificadas por sus pruebas.
+`src/course/respuestas/cap15/soluciones_cap15.py` y verificadas por sus pruebas.
 No provienen del apéndice de respuestas del libro.
 Las magnitudes van en unidades del SI.
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
@@ -21,13 +21,13 @@ cosh at = (e^(at) + e^(−at))/2 y senh at = (e^(at) − e^(−at))/2; linealida
     === "Python"
 
         ```python title="problema_15_1.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_1.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_1.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_1.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_1.m"
         ```
 
 </div>
@@ -43,13 +43,13 @@ Se desarrolla el coseno o el seno de la suma y se usan cos ωt ⇔ s/(s² + ω²
     === "Python"
 
         ```python title="problema_15_2.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_2.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_2.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_2.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_2.m"
         ```
 
 </div>
@@ -65,13 +65,13 @@ Desplazamiento en frecuencia, e^(−at)f(t) ⇔ F(s + a); en e), además, t·f(t
     === "Python"
 
         ```python title="problema_15_3.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_3.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_3.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_3.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_3.m"
         ```
 
 </div>
@@ -87,13 +87,13 @@ a) cos(4t − 1) = cos 4t·cos 1 + sen 4t·sen 1; b) desplazamiento en el tiempo
     === "Python"
 
         ```python title="problema_15_4.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_4.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_4.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_4.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_4.m"
         ```
 
 </div>
@@ -109,13 +109,13 @@ a) cos(2t + 30°) ⇔ (s cos 30° − 2 sen 30°)/(s² + 4) y t²f ⇔ d²F/ds²
     === "Python"
 
         ```python title="problema_15_5.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_5.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_5.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_5.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_5.m"
         ```
 
 </div>
@@ -131,13 +131,13 @@ f = 2t·u(t) − t·u(t − 1) − t·u(t − 2), con t·u(t − a) = (t − a)u
     === "Python"
 
         ```python title="problema_15_6.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_6.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_6.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_6.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_6.m"
         ```
 
 </div>
@@ -153,13 +153,13 @@ Linealidad con t ⇔ 1/s², 1 ⇔ 1/s, e^(−at) ⇔ 1/(s + a), sen y cos; en d)
     === "Python"
 
         ```python title="problema_15_7.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_7.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_7.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_7.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_7.m"
         ```
 
 </div>
@@ -175,13 +175,13 @@ Se escribe cada función como g(t − a)u(t − a) y se aplica el desplazamiento
     === "Python"
 
         ```python title="problema_15_8.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_8.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_8.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_8.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_8.m"
         ```
 
 </div>
@@ -197,13 +197,13 @@ Desplazamiento en el tiempo: (t − 4)u(t − 2) = (t − 2)u(t − 2) − 2u(t 
     === "Python"
 
         ```python title="problema_15_9.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_9.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_9.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_9.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_9.m"
         ```
 
 </div>
@@ -219,13 +219,13 @@ Desplazamiento en el tiempo: (t − 4)u(t − 2) = (t − 2)u(t − 2) − 2u(t 
     === "Python"
 
         ```python title="problema_15_10.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_10.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_10.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_10.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_10.m"
         ```
 
 </div>
@@ -241,13 +241,13 @@ cosh y senh como suma de exponenciales, desplazamiento en frecuencia y t·f ⇔ 
     === "Python"
 
         ```python title="problema_15_11.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_11.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_11.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_11.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_11.m"
         ```
 
 </div>
@@ -263,13 +263,13 @@ cos 4t ⇔ s/(s² + 16), desplazado a s + 2.
     === "Python"
 
         ```python title="problema_15_12.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_12.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_12.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_12.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_12.m"
         ```
 
 </div>
@@ -285,13 +285,13 @@ a) y b) t·f(t) ⇔ −dF/ds (y en b) desplazamiento en frecuencia); c) divisió
     === "Python"
 
         ```python title="problema_15_13.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_13.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_13.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_13.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_13.m"
         ```
 
 </div>
@@ -309,13 +309,13 @@ Suma de rampas: f = 5t·u(t) − 7.5(t − 2)u(t − 2) + 2.5(t − 6)u(t − 6)
     === "Python"
 
         ```python title="problema_15_14.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_14.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_14.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_14.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_14.m"
         ```
 
 </div>
@@ -333,13 +333,13 @@ Primer periodo f1 = 5t·u(t) − 5(t − 1)u(t − 1) − 5u(t − 1), F1 = [5 �
     === "Python"
 
         ```python title="problema_15_15.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_15.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_15.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_15.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_15.m"
         ```
 
 </div>
@@ -357,13 +357,13 @@ Suma de escalones: f = 5u(t) − 3u(t − 1) + 3u(t − 3) − 5u(t − 4).
     === "Python"
 
         ```python title="problema_15_16.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_16.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_16.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_16.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_16.m"
         ```
 
 </div>
@@ -381,13 +381,13 @@ Suma de escalones: f = 2u(t) − u(t − 1) − u(t − 2).
     === "Python"
 
         ```python title="problema_15_17.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_17.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_17.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_17.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_17.m"
         ```
 
 </div>
@@ -405,13 +405,13 @@ a) suma de escalones u(t) + u(t − 1) + u(t − 2) − 3u(t − 3); b) suma de 
     === "Python"
 
         ```python title="problema_15_18.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_18.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_18.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_18.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_18.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_18.m"
         ```
 
 </div>
@@ -429,13 +429,13 @@ a) suma de escalones u(t) + u(t − 1) + u(t − 2) − 3u(t − 3); b) suma de 
     === "Python"
 
         ```python title="problema_15_19.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_19.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_19.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_19.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_19.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_19.m"
         ```
 
 </div>
@@ -453,13 +453,13 @@ Primer periodo g1 = sen πt·u(t) + sen π(t − 1)u(t − 1), G1 = π(1 + e^(�
     === "Python"
 
         ```python title="problema_15_20.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_20.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_20.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_20.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_20.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_20.m"
         ```
 
 </div>
@@ -477,13 +477,13 @@ Primer periodo f1 = u(t) − t·u(t)/(2π) + (t − 2π)u(t − 2π)/(2π), F1 =
     === "Python"
 
         ```python title="problema_15_21.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_21.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_21.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_21.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_21.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_21.m"
         ```
 
 </div>
@@ -501,13 +501,13 @@ Primer periodo como suma de rampas y escalones, y F = F1/(1 − e^(−Ts)); a) G
     === "Python"
 
         ```python title="problema_15_22.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_22.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_22.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_22.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_22.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_22.m"
         ```
 
 </div>
@@ -525,13 +525,13 @@ Función periódica: F = F1/(1 − e^(−2s)); a) f1 = u(t) − 2u(t − 1) + u(
     === "Python"
 
         ```python title="problema_15_23.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_23.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_23.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_23.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_23.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_23.m"
         ```
 
 </div>
@@ -547,13 +547,13 @@ Teoremas del valor inicial, lim s·F(s) con s → ∞, y del valor final, lim s�
     === "Python"
 
         ```python title="problema_15_24.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_24.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_24.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_24.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_24.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_24.m"
         ```
 
 </div>
@@ -569,13 +569,13 @@ a) lim s·F(s) en ∞ y en 0 (polos en −2 y −3); b) residuos 5(s + 1)/(s + 3
     === "Python"
 
         ```python title="problema_15_25.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_25.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_25.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_25.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_25.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_25.m"
         ```
 
 </div>
@@ -591,13 +591,13 @@ Valor inicial: lim s·F(s) con s → ∞ (F estrictamente propia, existe). Valor
     === "Python"
 
         ```python title="problema_15_26.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_26.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_26.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_26.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_26.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_26.m"
         ```
 
 </div>
@@ -615,13 +615,13 @@ Fracciones parciales: residuos en cada polo (y sus derivadas en los polos repeti
     === "Python"
 
         ```python title="problema_15_27.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_27.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_27.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_27.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_27.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_27.m"
         ```
 
 </div>
@@ -637,13 +637,13 @@ Fracciones parciales: residuos en cada polo (y sus derivadas en los polos repeti
     === "Python"
 
         ```python title="problema_15_28.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_28.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_28.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_28.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_28.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_28.m"
         ```
 
 </div>
@@ -659,13 +659,13 @@ Fracciones parciales: residuos en cada polo (y sus derivadas en los polos repeti
     === "Python"
 
         ```python title="problema_15_29.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_29.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_29.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_29.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_29.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_29.m"
         ```
 
 </div>
@@ -681,13 +681,13 @@ Fracciones parciales: residuos en cada polo (y sus derivadas en los polos repeti
     === "Python"
 
         ```python title="problema_15_30.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_30.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_30.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_30.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_30.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_30.m"
         ```
 
 </div>
@@ -703,13 +703,13 @@ Fracciones parciales: residuos en cada polo (y sus derivadas en los polos repeti
     === "Python"
 
         ```python title="problema_15_31.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_31.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_31.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_31.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_31.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_31.m"
         ```
 
 </div>
@@ -725,13 +725,13 @@ Fracciones parciales: residuos en cada polo (y sus derivadas en los polos repeti
     === "Python"
 
         ```python title="problema_15_32.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_32.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_32.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_32.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_32.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_32.m"
         ```
 
 </div>
@@ -747,13 +747,13 @@ Fracciones parciales: residuos en cada polo (y sus derivadas en los polos repeti
     === "Python"
 
         ```python title="problema_15_33.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_33.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_33.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_33.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_33.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_33.m"
         ```
 
 </div>
@@ -769,13 +769,13 @@ a) (s² + 1)/(s² + 4) = 1 − 3/(s² + 4): impulsos y un seno; b) y c) fraccion
     === "Python"
 
         ```python title="problema_15_34.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_34.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_34.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_34.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_34.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_34.m"
         ```
 
 </div>
@@ -791,13 +791,13 @@ Fracciones parciales de la parte racional; cada e^(−as) retarda su término a 
     === "Python"
 
         ```python title="problema_15_35.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_35.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_35.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_35.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_35.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_35.m"
         ```
 
 </div>
@@ -813,13 +813,13 @@ Fracciones parciales: residuos en cada polo (y sus derivadas en los polos repeti
     === "Python"
 
         ```python title="problema_15_36.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_36.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_36.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_36.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_36.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_36.m"
         ```
 
 </div>
@@ -835,13 +835,13 @@ Fracciones parciales: residuos en cada polo (y sus derivadas en los polos repeti
     === "Python"
 
         ```python title="problema_15_37.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_37.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_37.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_37.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_37.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_37.m"
         ```
 
 </div>
@@ -857,13 +857,13 @@ a) la división da 1 − (6s + 26)/((s + 5)² + 1): un impulso y e^(−5t)(A cos
     === "Python"
 
         ```python title="problema_15_38.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_38.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_38.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_38.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_38.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_38.m"
         ```
 
 </div>
@@ -879,13 +879,13 @@ Fracciones parciales: residuos en cada polo (y sus derivadas en los polos repeti
     === "Python"
 
         ```python title="problema_15_39.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_39.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_39.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_39.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_39.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_39.m"
         ```
 
 </div>
@@ -901,13 +901,13 @@ Residuo en −2: 15/5 = 3; el resto es (s − 1)/((s + 1)² + 4) ⇔ e^(−t)(co
     === "Python"
 
         ```python title="problema_15_40.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_40.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_40.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_40.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_40.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_40.m"
         ```
 
 </div>
@@ -927,13 +927,13 @@ Z = X·Y = 8(1 − e^(−6s))(1 − 2e^(−2s) + 2e^(−6s) − e^(−8s))/s²: 
     === "Python"
 
         ```python title="problema_15_41.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_41.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_41.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_41.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_41.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_41.m"
         ```
 
 </div>
@@ -949,13 +949,13 @@ Transformada: (1 − e^(−2s))²/s² = (1 − 2e^(−2s) + e^(−4s))/s², tres
     === "Python"
 
         ```python title="problema_15_42.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_42.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_42.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_42.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_42.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_42.m"
         ```
 
 </div>
@@ -973,13 +973,13 @@ Producto de transformadas y suma de términos retardados: a) (1 − e^(−s))²/
     === "Python"
 
         ```python title="problema_15_43.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_43.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_43.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_43.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_43.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_43.m"
         ```
 
 </div>
@@ -997,13 +997,13 @@ Producto de transformadas: a) (1 − e^(−s))³/s²; b) [1 − (1 + s)e^(−s)]
     === "Python"
 
         ```python title="problema_15_44.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_44.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_44.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_44.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_44.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_44.m"
         ```
 
 </div>
@@ -1019,13 +1019,13 @@ Y = (1 − 2/(s + 2))·4/(s + 2) = 4s/(s + 2)²; residuos del polo doble en −2
     === "Python"
 
         ```python title="problema_15_45.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_45.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_45.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_45.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_45.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_45.m"
         ```
 
 </div>
@@ -1041,13 +1041,13 @@ Producto de transformadas: 2·4/s, 2/(s + 2), 4/(s(s + 2)) y (4/s)(4/s + 1/(s + 
     === "Python"
 
         ```python title="problema_15_46.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_46.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_46.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_46.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_46.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_46.m"
         ```
 
 </div>
@@ -1063,13 +1063,13 @@ a) h(t) es la inversa de H(s); b) Y = H(s)·(1/s) = 1/((s + 1)(s + 2)), que equi
     === "Python"
 
         ```python title="problema_15_47.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_47.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_47.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_47.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_47.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_47.m"
         ```
 
 </div>
@@ -1085,13 +1085,13 @@ a) f = (e^(−t)sen 2t) ∗ (e^(−t)sen 2t) = e^(−t)(sen 2t − 2t·cos 2t)/4
     === "Python"
 
         ```python title="problema_15_48.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_48.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_48.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_48.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_48.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_48.m"
         ```
 
 </div>
@@ -1107,13 +1107,13 @@ a) ∫ λ·e^(a(t−λ)) dλ de 0 a t, por partes (o 1/(s²(s − a))); b) ∫ c
     === "Python"
 
         ```python title="problema_15_49.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_49.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_49.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_49.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_49.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_49.m"
         ```
 
 </div>
@@ -1131,13 +1131,13 @@ a) ∫ λ·e^(a(t−λ)) dλ de 0 a t, por partes (o 1/(s²(s − a))); b) ∫ c
     === "Python"
 
         ```python title="problema_15_50.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_50.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_50.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_50.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_50.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_50.m"
         ```
 
 </div>
@@ -1153,13 +1153,13 @@ a) ∫ λ·e^(a(t−λ)) dλ de 0 a t, por partes (o 1/(s²(s − a))); b) ∫ c
     === "Python"
 
         ```python title="problema_15_51.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_51.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_51.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_51.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_51.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_51.m"
         ```
 
 </div>
@@ -1175,13 +1175,13 @@ a) ∫ λ·e^(a(t−λ)) dλ de 0 a t, por partes (o 1/(s²(s − a))); b) ∫ c
     === "Python"
 
         ```python title="problema_15_52.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_52.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_52.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_52.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_52.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_52.m"
         ```
 
 </div>
@@ -1197,13 +1197,13 @@ La integral es x(t) ∗ e^(−t)u(t): X = s/(s² + 1) + X/(s + 1), de donde X·s
     === "Python"
 
         ```python title="problema_15_53.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_53.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_53.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_53.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_53.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_53.m"
         ```
 
 </div>
@@ -1219,13 +1219,13 @@ La integral es x(t) ∗ e^(−t)u(t): X = s/(s² + 1) + X/(s + 1), de donde X·s
     === "Python"
 
         ```python title="problema_15_54.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_54.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_54.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_54.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_54.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_54.m"
         ```
 
 </div>
@@ -1241,13 +1241,13 @@ s(s² + 6s + 8)Y = (s + 1)/((s + 1)² + 4), Y = (s + 1)/(s(s + 2)(s + 4)(s² + 2
     === "Python"
 
         ```python title="problema_15_55.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_55.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_55.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_55.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_55.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_55.m"
         ```
 
 </div>
@@ -1263,13 +1263,13 @@ s(s² + 6s + 8)Y = (s + 1)/((s + 1)² + 4), Y = (s + 1)/(s(s + 2)(s + 4)(s² + 2
     === "Python"
 
         ```python title="problema_15_56.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_56.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_56.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_56.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_56.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_56.m"
         ```
 
 </div>
@@ -1285,13 +1285,13 @@ sY − 1 + 9Y/s = s/(s² + 4), Y = (s³ + s² + 4s)/((s² + 4)(s² + 9)); pares 
     === "Python"
 
         ```python title="problema_15_57.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_57.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_57.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_57.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_57.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_57.m"
         ```
 
 </div>
@@ -1307,13 +1307,13 @@ sV + 1 + 2V + 5V/s = 4/s, V = (4 − s)/((s + 1)² + 4).
     === "Python"
 
         ```python title="problema_15_58.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_58.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_58.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_58.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_58.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_58.m"
         ```
 
 </div>
@@ -1329,13 +1329,13 @@ sY + 1 + 4Y + 3Y/s = 6/(s + 2), Y = (4s − s²)/((s + 1)(s + 2)(s + 3)).
     === "Python"
 
         ```python title="problema_15_59.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_59.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_59.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_59.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_59.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_59.m"
         ```
 
 </div>
@@ -1351,13 +1351,13 @@ sY + 1 + 4Y + 3Y/s = 6/(s + 2), Y = (4s − s²)/((s + 1)(s + 2)(s + 3)).
     === "Python"
 
         ```python title="problema_15_60.py"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_60.py"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_60.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_15_60.m"
-        --8<-- "docs/respuestas/src/cap15/problemas/problema_15_60.m"
+        --8<-- "src/course/respuestas/cap15/problemas/problema_15_60.m"
         ```
 
 </div>

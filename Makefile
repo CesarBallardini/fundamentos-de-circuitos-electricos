@@ -41,7 +41,7 @@ format: ## Corrige formato y reglas de estilo
 
 test: ngspice-image ## Corre las pruebas: herramientas y ejercicios (Python, Octave y ngspice)
 	uv run --frozen pytest $(PYTEST_ARGS)
-	@find docs tools tests -name __pycache__ -prune -exec rm -rf {} +
+	@find src tests tools -name __pycache__ -prune -exec rm -rf {} +
 
 docs: octave-lite ## Construye el sitio (--strict: toda advertencia es un error)
 	@find docs -name __pycache__ -prune -exec rm -rf {} +
@@ -52,11 +52,11 @@ docs-serve: octave-lite ## Sirve el sitio con recarga en vivo en http://127.0.0.
 	uv run --frozen mkdocs serve
 
 octave-lite: ## Construye Octave en el navegador (JupyterLite) en .cache/octave-lite/dist si su configuración cambió
-	uv run --frozen python -I -X utf8 tools/construir_octave_lite.py
+	uv run --frozen python -I -X utf8 -m coursetools.construir_octave_lite
 
 test-js: ## Pruebas de JavaScript (node --test, con Playwright y KaTeX de tools/node_modules)
 	@test -n "$(NODE)" || { echo 'Hace falta Node con Playwright (npm ci en tools/)'; exit 2; }
-	"$(NODE)" --test tools/*.test.mjs
+	"$(NODE)" --test tests/js/*.test.mjs
 
 # Ejemplo: make ejecutar-check PAGINAS="respuestas/cap02-leyes-basicas/ apuntes/cap02-leyes-basicas/"
 ejecutar-check: docs ## Corre en el navegador los bloques de Python y Octave de PAGINAS y compara con la corrida local
@@ -74,12 +74,12 @@ pr-check: ## Antes de un commit: pre-commit, pruebas en paralelo, y el sitio y l
 
 book-unicode: $(PDF_UNICODE) ## Agrega mapas /ToUnicode a las fuentes matemáticas del PDF
 
-$(PDF_UNICODE): $(PDF) tools/fix_pdf_unicode.py
+$(PDF_UNICODE): $(PDF) src/coursetools/fix_pdf_unicode.py
 	@mkdir -p $(@D)
-	uv run --frozen python -I tools/fix_pdf_unicode.py $(PDF) $@
+	uv run --frozen python -I -m coursetools.fix_pdf_unicode $(PDF) $@
 
 book-extract: $(PDF_UNICODE) ## Etapa 1: páginas, texto y figuras por capítulo (KEYS="cap03 cap10" limita las claves)
-	uv run --frozen python -I tools/extract_pages.py $(PDF_UNICODE) book/work docs/libro $(KEYS)
+	uv run --frozen python -I -m coursetools.extract_pages $(PDF_UNICODE) book/work docs/libro $(KEYS)
 
 book-check: ## Verifica fórmulas KaTeX e imágenes del libro, los ejercicios y las diapositivas
 	tools/check_markdown.sh $$(find docs/libro docs/exercises docs/apuntes -name '*.md' 2>/dev/null | sort) $$(find slides -maxdepth 1 -name '*.qmd' | sort)
@@ -131,4 +131,4 @@ endif
 
 clean: ## Borra el sitio construido, las diapositivas generadas y las cachés
 	rm -rf site/ .pytest_cache/ .ruff_cache/ .cache/ slides/_site/ slides/_pptx/ slides/_capturas/ slides/.quarto/
-	find docs tools tests -name __pycache__ -prune -exec rm -rf {} +
+	find src tests tools -name __pycache__ -prune -exec rm -rf {} +

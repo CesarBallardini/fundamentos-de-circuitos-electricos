@@ -1,7 +1,7 @@
 # Respuestas del capítulo 13: Circuitos magnéticamente acoplados
 
 Respuestas de todos los problemas de fin de capítulo, calculadas con las soluciones de
-`src/cap13/soluciones_cap13.py` y verificadas por sus pruebas.
+`src/course/respuestas/cap13/soluciones_cap13.py` y verificadas por sus pruebas.
 No provienen del apéndice de respuestas del libro.
 Las magnitudes van en unidades del SI y los fasores en forma polar (módulo∠ángulo).
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
@@ -23,19 +23,19 @@ L = ΣL + 2Σ(±M): la corriente entra por el punto en la de 6 H y en la de 10 H
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_1.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_1.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_1.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_1.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_1.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_1.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_1.m"
         ```
 
 </div>
@@ -53,19 +53,19 @@ L = ΣL + 2Σ(±M) = 30 + 2(6 − 6 − 4). *Nota: Puntos: 10 H y 12 H a la izqu
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_2.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_2.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_2.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_2.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_2.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_2.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_2.m"
         ```
 
 </div>
@@ -81,13 +81,13 @@ L1 + L2 ± 2M = 250 y 150 mH: 4M = 100 mH y L1 + L2 = 200 mH; con L1 = 3L2; k = 
     === "Python"
 
         ```python title="problema_13_3.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_3.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_3.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_3.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_3.m"
         ```
 
 </div>
@@ -105,13 +105,13 @@ a) LTK: v = (L1 + M)di/dt + (L2 + M)di/dt. b) v = L1 di1/dt + M di2/dt = M di1/d
     === "Python"
 
         ```python title="problema_13_4.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_4.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_4.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_4.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_4.m"
         ```
 
 </div>
@@ -127,19 +127,19 @@ M = k√(L1L2); la máxima es la conexión aditiva: serie L1 + L2 + 2M, paralelo
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_5.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_5.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_5.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_5.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_5.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_5.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_5.m"
         ```
 
 </div>
@@ -157,19 +157,19 @@ V1 = jωL1I1 − jωMI2 y V2 = jωL2I2 − jωMI1 (fasores de pico, ωL1 = 80 Ω
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_6.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_6.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_6.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_6.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_6.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_6.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_6.m"
         ```
 
 </div>
@@ -187,19 +187,19 @@ Lazos (o nodal con las bobinas como ramas): Z1 = 2 + j6, Z2 = 2 − j1 + j4, ±j
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_7.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_7.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_7.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_7.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_7.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_7.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_7.m"
         ```
 
 </div>
@@ -217,19 +217,19 @@ A ω = 4: j8, j4 y jωM = j4 Ω; dos lazos acoplados sólo por la mutua; fasores
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_8.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_8.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_8.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_8.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_8.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_8.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_8.m"
         ```
 
 </div>
@@ -247,19 +247,19 @@ Nodal con las bobinas como ramas (o lazos): la fuente de corriente fija la malla
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_9.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_9.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_9.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_9.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_9.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_9.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_9.m"
         ```
 
 </div>
@@ -277,19 +277,19 @@ A ω = 2: j4, j4, jωM = j1 y −j1 Ω; el secundario es j4 en serie con −j1 y
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_10.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_10.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_10.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_10.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_10.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_10.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_10.m"
         ```
 
 </div>
@@ -307,19 +307,19 @@ Mallas a ω = 600: j480, j720, jωM = j360 y −j138.9 Ω; la fuente de corrient
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_11.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_11.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_11.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_11.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_11.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_11.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_11.m"
         ```
 
 </div>
@@ -337,19 +337,19 @@ Impedancia reflejada: Leq = 2 + 6 − M²/(8 + 10) = 8 − 16/18. *Nota: El resu
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_12.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_12.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_12.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_12.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_12.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_12.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_12.m"
         ```
 
 </div>
@@ -367,19 +367,19 @@ Z = 4 + j5 + ω²M²/(4 + j5 − j1 + j2) = 4 + j5 + 4/(4 + j6). *Nota: La imped
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_13.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_13.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_13.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_13.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_13.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_13.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_13.m"
         ```
 
 </div>
@@ -397,19 +397,19 @@ VTh: lazo único (a abierto) con L1 + L2 − 2M en serie; ZTh: corriente de cort
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_14.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_14.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_14.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_14.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_14.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_14.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_14.m"
         ```
 
 </div>
@@ -427,19 +427,19 @@ IN: corriente de cortocircuito de a a b; ZN = VTh/IN; nodal con las bobinas como
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_15.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_15.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_15.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_15.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_15.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_15.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_15.m"
         ```
 
 </div>
@@ -457,19 +457,19 @@ Cortocircuito en a-b: el secundario queda j6 en corto; IN = jωM·I1/(j6) con I1
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_16.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_16.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_16.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_16.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_16.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_16.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_16.m"
         ```
 
 </div>
@@ -487,19 +487,19 @@ Cortocircuito en a-b: el secundario queda j6 en corto; IN = jωM·I1/(j6) con I1
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_17.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_17.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_17.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_17.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_17.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_17.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_17.m"
         ```
 
 </div>
@@ -517,19 +517,19 @@ jωM = 0.5√(5·20) j = j5 Ω; VTh con a abierto (sólo circula la malla de la 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_18.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_18.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_18.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_18.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_18.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_18.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_18.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_18.m"
         ```
 
 </div>
@@ -547,13 +547,13 @@ T equivalente con los bornes inferiores comunes: Za = j(ωL1 − ωM), Zb = j(ω
     === "Python"
 
         ```python title="problema_13_19.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_19.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_19.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_19.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_19.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_19.m"
         ```
 
 </div>
@@ -573,19 +573,19 @@ Nodal con las bobinas como ramas; L1 = L2 = 10 mH, M = 0.5·10 mH; w = ½L1i1² 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_20.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_20.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_20.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_20.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_20.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_20.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_20.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_20.m"
         ```
 
 </div>
@@ -603,19 +603,19 @@ Mallas horarias: (7 + j6)I1 − 2I2 − jI2 = 36∠30° y −2I1 − jI1 + (6 + 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_21.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_21.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_21.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_21.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_21.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_21.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_21.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_21.m"
         ```
 
 </div>
@@ -633,19 +633,19 @@ Nodal con las tres bobinas como ramas y sus tres mutuas (j20, j10, j30 Ω); Io =
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_22.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_22.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_22.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_22.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_22.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_22.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_22.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_22.m"
         ```
 
 </div>
@@ -663,19 +663,19 @@ Mallas a ω = 10 (j5, −j4, j10, jωM = j2 Ω; fasores de pico); w = ½(0.5)i1�
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_23.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_23.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_23.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_23.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_23.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_23.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_23.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_23.m"
         ```
 
 </div>
@@ -693,19 +693,19 @@ k = M/√(L1L2); a ω = 4: j16, j8, jωM = j4, −j1 Ω; nodal con las bobinas c
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_24.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_24.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_24.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_24.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_24.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_24.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_24.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_24.m"
         ```
 
 </div>
@@ -723,19 +723,19 @@ A ω = 2: −j1, j2, j2, j4 y jωM = j1 Ω; Zab = (2 − j1) ∥ [1 + j2 + 1/(3 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_25.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_25.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_25.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_25.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_25.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_25.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_25.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_25.m"
         ```
 
 </div>
@@ -753,19 +753,19 @@ jωM = 0.601√(20·40) j = j17 Ω; nodal con las bobinas como ramas; Io = V10/1
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_26.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_26.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_26.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_26.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_26.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_26.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_26.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_26.m"
         ```
 
 </div>
@@ -783,19 +783,19 @@ A ω = 20: j20, j40, jωM = j10 Ω; nodal con las bobinas como ramas; P = ½|V|�
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_27.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_27.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_27.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_27.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_27.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_27.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_27.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_27.m"
         ```
 
 </div>
@@ -813,13 +813,13 @@ P20 = |jωM·I1/(20 + j15)|²·20 crece con |I1|: se anula la reactancia de Zent
     === "Python"
 
         ```python title="problema_13_28.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_28.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_28.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_28.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_28.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_28.m"
         ```
 
 </div>
@@ -839,13 +839,13 @@ P20 = |jωM·I1/(20 + j15)|²·20 crece con |I1|: se anula la reactancia de Zent
     === "Python"
 
         ```python title="problema_13_29.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_29.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_29.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_29.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_29.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_29.m"
         ```
 
 </div>
@@ -863,19 +863,19 @@ a) Zent = j40 + 25 + j30 + ω²M²/(j20 + 8 − j6). b) T: j20 Ω y j10 Ω en se
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_30.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_30.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_30.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_30.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_30.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_30.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_30.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_30.m"
         ```
 
 </div>
@@ -893,13 +893,13 @@ T: La = L1 − M, Lb = L2 − M, Lc = M. Π: LA = (L1L2 − M²)/(L2 − M), LB 
     === "Python"
 
         ```python title="problema_13_31.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_31.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_31.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_31.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_31.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_31.m"
         ```
 
 </div>
@@ -917,13 +917,13 @@ Se refleja dos veces: Z lazo medio = jωLa + jωLb + ω²Mb²/(R + jωLb) y Zent
     === "Python"
 
         ```python title="problema_13_32.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_32.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_32.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_32.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_32.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_32.m"
         ```
 
 </div>
@@ -941,19 +941,19 @@ Zent = 10 + j12 + ω²M²/(20 + j40 − j5) = 10 + j12 + 225/(20 + j35). *Nota: 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_33.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_33.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_33.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_33.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_33.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_33.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_33.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_33.m"
         ```
 
 </div>
@@ -971,19 +971,19 @@ Mallas: (1 + j12 − j2)I1 − (−j2 + j6)I2 = V y −(−j2 + j6)I1 + (j10 −
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_34.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_34.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_34.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_34.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_34.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_34.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_34.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_34.m"
         ```
 
 </div>
@@ -1001,19 +1001,19 @@ Tres mallas horarias acopladas sólo por las mutuas: (10 + j4)I1 + j2I2 = 16, j2
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_35.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_35.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_35.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_35.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_35.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_35.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_35.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_35.m"
         ```
 
 </div>
@@ -1033,13 +1033,13 @@ Regla 1: si V1 y V2 tienen el + en el punto (o los dos en el borne sin punto), V
     === "Python"
 
         ```python title="problema_13_36.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_36.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_36.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_36.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_36.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_36.m"
         ```
 
 </div>
@@ -1055,13 +1055,13 @@ n = V2/V1; con carga resistiva y sin pérdidas, I1 = P/V1 e I2 = P/V2 (rms).
     === "Python"
 
         ```python title="problema_13_37.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_37.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_37.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_37.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_37.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_37.m"
         ```
 
 </div>
@@ -1077,19 +1077,19 @@ ZL = V2²/S∠−53.13° (carga nominal a 230 V); Zent = 2∠10° + ZL/n² con n
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_38.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_38.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_38.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_38.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_38.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_38.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_38.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_38.m"
         ```
 
 </div>
@@ -1105,19 +1105,19 @@ La carga reflejada al primario es 0.8∠10°·25 = 20∠10° Ω; I1 = 1200/(60�
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_39.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_39.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_39.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_39.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_39.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_39.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_39.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_39.m"
         ```
 
 </div>
@@ -1133,19 +1133,19 @@ La carga reflejada es 200/n² = 8 Ω; I1 = 10/108 A de pico y P = ½|I1|²·8. *
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_40.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_40.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_40.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_40.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_40.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_40.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_40.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_40.m"
         ```
 
 </div>
@@ -1163,19 +1163,19 @@ n = 1/3; reflejada 2/n² = 18 Ω; I1 = 14/28; |I2| = |I1|/n. *Nota: I1 entra por
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_41.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_41.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_41.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_41.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_41.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_41.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_41.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_41.m"
         ```
 
 </div>
@@ -1193,19 +1193,19 @@ Reflejada (2 + j20)/4 = 0.5 + j5 Ω; I1 = 80/(50.5 + j4); I2 = I1/2; P = |I2|²�
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_42.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_42.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_42.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_42.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_42.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_42.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_42.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_42.m"
         ```
 
 </div>
@@ -1223,19 +1223,19 @@ V2 = 4V1 e I1 = 4I2 (puntos arriba); nodal en los dos lados: 2 = V1/10 + I1 y 1 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_43.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_43.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_43.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_43.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_43.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_43.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_43.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_43.m"
         ```
 
 </div>
@@ -1253,13 +1253,13 @@ Superposición: la cd no se transmite (el primario es un cortocircuito para ella
     === "Python"
 
         ```python title="problema_13_44.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_44.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_44.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_44.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_44.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_44.m"
         ```
 
 </div>
@@ -1277,19 +1277,19 @@ A ω = 30, 1/120 F es −j4 Ω; reflejada (8 − j4)·9 = 72 − j36 Ω; I1 = 4/
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_45.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_45.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_45.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_45.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_45.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_45.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_45.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_45.m"
         ```
 
 </div>
@@ -1307,19 +1307,19 @@ Reflejando el secundario al primario: (12 − j8)/4 y la fuente 10∠30°/n con 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_46.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_46.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_46.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_46.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_46.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_46.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_46.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_46.m"
         ```
 
 </div>
@@ -1337,19 +1337,19 @@ A ω = 3, ⅓ F es −j1 Ω; nodal con V2 = 4V1 e I1 = 4I2 (fasores de pico); el
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_47.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_47.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_47.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_47.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_47.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_47.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_47.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_47.m"
         ```
 
 </div>
@@ -1367,19 +1367,19 @@ Mallas con V2 = V1/2 e I1 = I2/2 (n = 1/2); la rama −j4 Ω lleva la suma de la
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_48.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_48.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_48.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_48.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_48.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_48.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_48.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_48.m"
         ```
 
 </div>
@@ -1397,19 +1397,19 @@ A ω = 2, 1/20 F es −j10 Ω; nodal con V2 = −3V1 (el + del secundario arriba
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_49.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_49.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_49.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_49.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_49.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_49.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_49.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_49.m"
         ```
 
 </div>
@@ -1427,19 +1427,19 @@ Se refleja dos veces: (6 − j10)·4² = 96 − j160; + 24; ÷ 5² → 4.8 − j
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_50.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_50.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_50.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_50.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_50.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_50.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_50.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_50.m"
         ```
 
 </div>
@@ -1457,19 +1457,19 @@ Reflejada: (36 + j18)/9 = 4 + j2; + 8; ÷ 4 → 3 + j0.5; Zent = 5 − j2 + 3 + 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_51.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_51.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_51.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_51.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_51.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_51.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_51.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_51.m"
         ```
 
 </div>
@@ -1487,13 +1487,13 @@ Reflejada: (36 + j18)/9 = 4 + j2; + 8; ÷ 4 → 3 + j0.5; Zent = 5 − j2 + 3 + 
     === "Python"
 
         ```python title="problema_13_52.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_52.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_52.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_52.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_52.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_52.m"
         ```
 
 </div>
@@ -1511,13 +1511,13 @@ Thévenin del primario: 20 V y 8 Ω; 200/n² = 8 da n = 5; con n = 10 la refleja
     === "Python"
 
         ```python title="problema_13_53.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_53.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_53.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_53.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_53.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_53.m"
         ```
 
 </div>
@@ -1535,13 +1535,13 @@ Thévenin del primario: 20 V y 8 Ω; 200/n² = 8 da n = 5; con n = 10 la refleja
     === "Python"
 
         ```python title="problema_13_54.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_54.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_54.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_54.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_54.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_54.m"
         ```
 
 </div>
@@ -1559,19 +1559,19 @@ Thévenin del primario: 20 V y 8 Ω; 200/n² = 8 da n = 5; con n = 10 la refleja
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_55.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_55.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_55.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_55.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_55.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_55.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_55.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_55.m"
         ```
 
 </div>
@@ -1589,19 +1589,19 @@ Mallas con V2 = 2V1 e I1 = 2I2; el 5 Ω lleva la diferencia de las corrientes de
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_56.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_56.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_56.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_56.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_56.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_56.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_56.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_56.m"
         ```
 
 </div>
@@ -1619,19 +1619,19 @@ ZL = (12 − j6) ∥ j3; reflejada ZL/4; I1 = 60∠90°/(2 + ZL/4); I2 = I1/2; V
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_57.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_57.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_57.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_57.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_57.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_57.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_57.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_57.m"
         ```
 
 </div>
@@ -1649,19 +1649,19 @@ Nodal con V(q) = −5V(p) (el + del secundario arriba, sin punto) e I1 = −5·I
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_58.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_58.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_58.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_58.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_58.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_58.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_58.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_58.m"
         ```
 
 </div>
@@ -1679,19 +1679,19 @@ Mallas con V2 = 4V1 e I1 = 4I2; el 12 Ω es común a los dos lados; P = ½|I|²R
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_59.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_59.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_59.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_59.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_59.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_59.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_59.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_59.m"
         ```
 
 </div>
@@ -1709,19 +1709,19 @@ Mallas con V2 = 4V1 e I1 = 4I2; el 12 Ω es común a los dos lados; P = ½|I|²R
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_60.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_60.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_60.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_60.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_60.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_60.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_60.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_60.m"
         ```
 
 </div>
@@ -1739,19 +1739,19 @@ Mallas con V2 = 4V1 e I1 = 4I2; el 12 Ω es común a los dos lados; P = ½|I|²R
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_61.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_61.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_61.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_61.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_61.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_61.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_61.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_61.m"
         ```
 
 </div>
@@ -1769,19 +1769,19 @@ Mallas con V2 = 4V1 e I1 = 4I2; el 12 Ω es común a los dos lados; P = ½|I|²R
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_62.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_62.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_62.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_62.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_62.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_62.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_62.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_62.m"
         ```
 
 </div>
@@ -1799,19 +1799,19 @@ Reflejada: (9 + j18)/9 = 1 + j2; + 7 − j6 = 8 − j4; ÷ 4 = 2 − j1; I1 = 12
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_63.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_63.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_63.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_63.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_63.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_63.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_63.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_63.m"
         ```
 
 </div>
@@ -1829,13 +1829,13 @@ Reflejada: (9 + j18)/9 = 1 + j2; + 7 − j6 = 8 − j4; ÷ 4 = 2 − j1; I1 = 12
     === "Python"
 
         ```python title="problema_13_64.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_64.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_64.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_64.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_64.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_64.m"
         ```
 
 </div>
@@ -1853,19 +1853,19 @@ Nodal con las relaciones de los dos ideales como ecuaciones; el 40 Ω une los do
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_65.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_65.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_65.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_65.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_65.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_65.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_65.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_65.m"
         ```
 
 </div>
@@ -1883,19 +1883,19 @@ V2 = 4·420 V; I2 = V2/120; sin pérdidas V1I1 = V2I2, así que I1 = 4I2. *Nota:
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_66.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_66.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_66.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_66.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_66.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_66.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_66.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_66.m"
         ```
 
 </div>
@@ -1911,13 +1911,13 @@ V2 = 0.4·400 V (la toma abarca el 40 % de las vueltas); I2 = S/V2; I1 = S/V1.
     === "Python"
 
         ```python title="problema_13_67.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_67.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_67.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_67.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_67.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_67.m"
         ```
 
 </div>
@@ -1935,19 +1935,19 @@ Elevador: V2 = (280/80)V1 = 3.5V1; ZL/3.5² reflejada; I1 = 20∠30°/(2 − j6 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_68.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_68.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_68.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_68.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_68.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_68.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_68.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_68.m"
         ```
 
 </div>
@@ -1965,13 +1965,13 @@ Elevador con V2 = (1 + N1/N2)V1 = 2V1; la carga se ve como ZL/4 desde la fuente;
     === "Python"
 
         ```python title="problema_13_69.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_69.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_69.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_69.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_69.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_69.m"
         ```
 
 </div>
@@ -1989,19 +1989,19 @@ Reductor: V2 = (200/1200)V1; la carga se ve como (20 − j40)·36; I1 = 120/(30 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_70.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_70.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_70.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_70.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_70.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_70.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_70.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_70.m"
         ```
 
 </div>
@@ -2019,13 +2019,13 @@ V1/V2 = (N1 + N2)/N2 y I1/I2 = N2/(N1 + N2); Zent = V1/I1 = [(N1 + N2)/N2]²·V2
     === "Python"
 
         ```python title="problema_13_71.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_71.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_71.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_71.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_71.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_71.m"
         ```
 
 </div>
@@ -2043,13 +2043,13 @@ Cada unidad lleva 20 MVA: I = 20 MVA/V del devanado; delta: IL = √3·Ifase; es
     === "Python"
 
         ```python title="problema_13_72.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_72.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_72.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_72.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_72.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_72.m"
         ```
 
 </div>
@@ -2067,19 +2067,19 @@ Cada secundario da (VLp)/3: Van = (450√3∠30°)/3 = 259.8∠30° V; Ia = Van/
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_73.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_73.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_73.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_73.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_73.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_73.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_73.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_73.m"
         ```
 
 </div>
@@ -2097,13 +2097,13 @@ S = 120/0.8 = 150 kVA; VLs = 2400/4 = 600 V; IL = S/(√3·VL) en cada lado; en 
     === "Python"
 
         ```python title="problema_13_74.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_74.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_74.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_74.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_74.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_74.m"
         ```
 
 </div>
@@ -2121,13 +2121,13 @@ Cada devanado primario (delta) tiene 4500 V y cada secundario (estrella) 900/√
     === "Python"
 
         ```python title="problema_13_75.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_75.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_75.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_75.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_75.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_75.m"
         ```
 
 </div>
@@ -2145,13 +2145,13 @@ IL = S/(√3·240); equivalente por fase en estrella: Vs = 240/√3 + IL∠31.79
     === "Python"
 
         ```python title="problema_13_76.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_76.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_76.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_76.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_76.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_76.m"
         ```
 
 </div>
@@ -2169,13 +2169,13 @@ El primario ve la tensión de fase 13.2 kV/√3 = 7621 V; n = 120/7621 (1:63.5);
     === "Python"
 
         ```python title="problema_13_77.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_77.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_77.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_77.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_77.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_77.m"
         ```
 
 </div>
@@ -2195,19 +2195,19 @@ ngspice con L80 = 80 H, L60 = 60 H y K = 0.5 a ω = 1 (.ac de un punto); coincid
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_78.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_78.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_78.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_78.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_78.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_78.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_78.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_78.m"
         ```
 
 </div>
@@ -2225,19 +2225,19 @@ ngspice a ω = 1 con L = X henrios y K = M/√(L1L2); la mutua j0 no lleva líne
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_79.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_79.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_79.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_79.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_79.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_79.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_79.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_79.m"
         ```
 
 </div>
@@ -2255,19 +2255,19 @@ ngspice a ω = 1 con L = 40, 60 y 80 H y K = 20/√2400, 10/√3200 y 30/√4800
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_80.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_80.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_80.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_80.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_80.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_80.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_80.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_80.m"
         ```
 
 </div>
@@ -2285,19 +2285,19 @@ ngspice .ac a 100 Hz con K = 2/√(8·4) entre 8 H y 4 H y K = 1/√(8·2) entre
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_81.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_81.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_81.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_81.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_81.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_81.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_81.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_81.m"
         ```
 
 </div>
@@ -2315,19 +2315,19 @@ ngspice .ac con el subcircuito ideal (fuente E para V2 = 2V1 y fuente F para I1 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_82.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_82.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_82.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_82.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_82.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_82.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_82.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_82.m"
         ```
 
 </div>
@@ -2345,19 +2345,19 @@ ngspice .ac con dos subcircuitos ideales (E y F) y la fuente controlada E de gan
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_83.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_83.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_83.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_83.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_83.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_83.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_83.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_83.m"
         ```
 
 </div>
@@ -2375,19 +2375,19 @@ Los primarios en serie llevan la misma I1; cada carga se refleja: (40 − j30)/4
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_84.cir"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_84.cir"
         ```
 
     === "Python"
 
         ```python title="problema_13_84.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_84.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_84.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_84.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_84.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_84.m"
         ```
 
 </div>
@@ -2405,13 +2405,13 @@ Acoplamiento: 8/n² = 7200 Ω, n = 1/30; N2 = nN1.
     === "Python"
 
         ```python title="problema_13_85.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_85.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_85.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_85.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_85.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_85.m"
         ```
 
 </div>
@@ -2427,13 +2427,13 @@ Z = ZL/n² con n = 48/2400 = 1/50.
     === "Python"
 
         ```python title="problema_13_86.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_86.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_86.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_86.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_86.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_86.m"
         ```
 
 </div>
@@ -2449,13 +2449,13 @@ Con la antena en el primario y el receptor en el secundario: 300/n² = 75 Ω, n 
     === "Python"
 
         ```python title="problema_13_87.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_87.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_87.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_87.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_87.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_87.m"
         ```
 
 </div>
@@ -2471,13 +2471,13 @@ I2 = I1/n = 25 A; P = V2I2 (carga resistiva, rms).
     === "Python"
 
         ```python title="problema_13_88.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_88.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_88.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_88.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_88.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_88.m"
         ```
 
 </div>
@@ -2493,13 +2493,13 @@ n = V2/V1; corrientes nominales I = S/V en cada lado.
     === "Python"
 
         ```python title="problema_13_89.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_89.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_89.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_89.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_89.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_89.m"
         ```
 
 </div>
@@ -2515,13 +2515,13 @@ n = 240/2400 = 0.1; N1 = N2/n; I = S/V en cada lado. *Nota: El enunciado da 250 
     === "Python"
 
         ```python title="problema_13_90.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_90.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_90.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_90.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_90.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_90.m"
         ```
 
 </div>
@@ -2537,13 +2537,13 @@ S = V1I1; I2 = S/V2.
     === "Python"
 
         ```python title="problema_13_91.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_91.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_91.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_91.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_91.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_91.m"
         ```
 
 </div>
@@ -2559,13 +2559,13 @@ V2 = nV1 con n = 28/1200; I2 = V2/10; I1 = nI2; P = V2I2 (rms).
     === "Python"
 
         ```python title="problema_13_92.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_92.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_92.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_92.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_92.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_92.m"
         ```
 
 </div>
@@ -2585,13 +2585,13 @@ En paralelo se unen los bornes con punto entre sí; en serie aditiva el borne si
     === "Python"
 
         ```python title="problema_13_93.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_93.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_93.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_93.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_93.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_93.m"
         ```
 
 </div>
@@ -2607,13 +2607,13 @@ Con 440 V en el devanado de 440 V, la salida es la suma de los dos devanados en 
     === "Python"
 
         ```python title="problema_13_94.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_94.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_94.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_94.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_94.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_94.m"
         ```
 
 </div>
@@ -2631,13 +2631,13 @@ n = 120/7200 = 1/60; los diez focos son 14.4 Ω e I2 = 120/14.4; I1 = nI2.
     === "Python"
 
         ```python title="problema_13_95.py"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_95.py"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_95.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_13_95.m"
-        --8<-- "docs/respuestas/src/cap13/problemas/problema_13_95.m"
+        --8<-- "src/course/respuestas/cap13/problemas/problema_13_95.m"
         ```
 
 </div>

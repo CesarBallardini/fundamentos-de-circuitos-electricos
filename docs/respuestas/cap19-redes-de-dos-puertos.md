@@ -1,7 +1,7 @@
 # Respuestas del capítulo 19: Redes de dos puertos
 
 Respuestas de todos los problemas de fin de capítulo, calculadas con las soluciones de
-`src/cap19/soluciones_cap19.py` y verificadas por sus pruebas.
+`src/course/respuestas/cap19/soluciones_cap19.py` y verificadas por sus pruebas.
 No provienen del apéndice de respuestas del libro.
 Las magnitudes van en unidades del SI y los fasores en forma polar (módulo∠ángulo).
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
@@ -23,19 +23,19 @@ Análisis nodal con un puerto abierto y 1 A en el otro; red recíproca (z12 = z2
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_1.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_1.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_1.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_1.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_1.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_1.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_1.m"
         ```
 
 </div>
@@ -53,19 +53,19 @@ Análisis nodal (puerto abierto, 1 A en el otro); red simétrica y recíproca (z
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_2.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_2.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_2.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_2.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_2.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_2.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_2.m"
         ```
 
 </div>
@@ -83,19 +83,19 @@ Red T: zii = rama serie + rama común; z12 = z21 = rama común.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_3.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_3.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_3.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_3.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_3.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_3.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_3.m"
         ```
 
 </div>
@@ -113,19 +113,19 @@ Análisis nodal con un puerto abierto y 1 A en el otro; red recíproca (z12 = z2
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_4.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_4.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_4.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_4.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_4.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_4.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_4.m"
         ```
 
 </div>
@@ -143,13 +143,13 @@ Parámetros y de la π, invertidos (z = y⁻¹), con impedancias en s.
     === "Python"
 
         ```python title="problema_19_5.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_5.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_5.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_5.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_5.m"
         ```
 
 </div>
@@ -167,19 +167,19 @@ Mallas con un puerto abierto; la fuente controlada hace la red no recíproca (z1
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_6.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_6.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_6.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_6.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_6.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_6.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_6.m"
         ```
 
 </div>
@@ -197,19 +197,19 @@ Análisis nodal con un puerto abierto y 1 A en el otro; red no recíproca (z12 =
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_7.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_7.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_7.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_7.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_7.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_7.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_7.m"
         ```
 
 </div>
@@ -227,19 +227,19 @@ Mallas con las tensiones mutuas (jωM·I); red recíproca (z12 = z21).
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_8.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_8.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_8.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_8.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_8.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_8.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_8.m"
         ```
 
 </div>
@@ -255,13 +255,13 @@ z = y⁻¹: z11 = y22/Δy, z12 = −y12/Δy, z22 = y11/Δy.
     === "Python"
 
         ```python title="problema_19_9.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_9.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_9.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_9.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_9.m"
         ```
 
 </div>
@@ -277,13 +277,13 @@ Equivalente en T (rama común = z12 o z21) más una fuente controlada por la dif
     === "Python"
 
         ```python title="problema_19_10.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_10.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_10.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_10.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_10.m"
         ```
 
 </div>
@@ -299,13 +299,13 @@ Equivalente en T de una red recíproca: z11 − z12, z12 y z22 − z12. *Nota: E
     === "Python"
 
         ```python title="problema_19_11.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_11.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_11.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_11.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_11.m"
         ```
 
 </div>
@@ -323,19 +323,19 @@ Fuente reducida a su Thevenin (12 V, 6 Ω) y carga V2 = −10·I2 con las ecuaci
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_12.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_12.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_12.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_12.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_12.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_12.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_12.m"
         ```
 
 </div>
@@ -353,19 +353,19 @@ Ecuaciones z con V1 = 50 − 10·I1 y V2 = −ZL·I2; P = |I2|²·Re(ZL). *Nota:
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_13.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_13.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_13.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_13.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_13.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_13.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_13.m"
         ```
 
 </div>
@@ -383,13 +383,13 @@ VTh con el puerto 2 abierto (I2 = 0); ZTh con Vs anulada y una fuente de prueba 
     === "Python"
 
         ```python title="problema_19_14.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_14.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_14.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_14.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_14.m"
         ```
 
 </div>
@@ -407,19 +407,19 @@ Thevenin en el puerto 2 con las fórmulas de 19.14; máxima transferencia con ZL
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_15.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_15.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_15.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_15.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_15.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_15.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_15.m"
         ```
 
 </div>
@@ -437,19 +437,19 @@ Thevenin en a-b con las fórmulas de 19.14 y divisor de tensión con ZL = jωL =
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_16.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_16.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_16.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_16.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_16.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_16.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_16.m"
         ```
 
 </div>
@@ -469,19 +469,19 @@ Análisis nodal del puente con un puerto abierto (z) o en corto (y); red recípr
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_17.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_17.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_17.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_17.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_17.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_17.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_17.m"
         ```
 
 </div>
@@ -499,19 +499,19 @@ Análisis nodal con un puerto en corto y 1 V en el otro; red recíproca (y12 = y
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_18.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_18.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_18.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_18.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_18.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_18.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_18.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_18.m"
         ```
 
 </div>
@@ -529,13 +529,13 @@ Definición de y con un puerto en cortocircuito, con admitancias en s; red recí
     === "Python"
 
         ```python title="problema_19_19.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_19.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_19.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_19.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_19.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_19.m"
         ```
 
 </div>
@@ -553,19 +553,19 @@ Análisis nodal con un puerto en corto; la fuente controlada hace la red no rec�
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_20.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_20.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_20.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_20.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_20.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_20.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_20.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_20.m"
         ```
 
 </div>
@@ -583,19 +583,19 @@ LCK en los dos nodos; el modelo y es una admitancia y una fuente controlada por 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_21.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_21.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_21.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_21.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_21.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_21.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_21.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_21.m"
         ```
 
 </div>
@@ -613,19 +613,19 @@ LCK con un puerto en corto y 1 V en el otro; red recíproca (y12 = y21), porque 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_22.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_22.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_22.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_22.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_22.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_22.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_22.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_22.m"
         ```
 
 </div>
@@ -643,13 +643,13 @@ y de la π con admitancias en s; la red cargada con V1 = Vs − 1·I1 e I2 = −
     === "Python"
 
         ```python title="problema_19_23.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_23.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_23.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_23.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_23.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_23.m"
         ```
 
 </div>
@@ -665,13 +665,13 @@ Equivalente π de una red recíproca: −y12 en serie, y11 + y12 y y22 + y12 en 
     === "Python"
 
         ```python title="problema_19_24.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_24.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_24.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_24.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_24.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_24.m"
         ```
 
 </div>
@@ -687,13 +687,13 @@ Equivalente π: −y12 = 0.5 S en serie, y11 + y12 = 0.5 S y y22 + y12 = 1 S en 
     === "Python"
 
         ```python title="problema_19_25.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_25.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_25.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_25.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_25.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_25.m"
         ```
 
 </div>
@@ -711,19 +711,19 @@ Análisis nodal con un puerto en corto y 1 V en el otro; red no recíproca (y12 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_26.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_26.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_26.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_26.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_26.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_26.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_26.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_26.m"
         ```
 
 </div>
@@ -741,19 +741,19 @@ Una ecuación por puerto (malla de entrada, LCK en la salida); red no recíproca
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_27.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_27.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_27.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_27.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_27.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_27.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_27.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_27.m"
         ```
 
 </div>
@@ -771,19 +771,19 @@ Ecuaciones y con I1 = 1 A e I2 = 0; el análisis nodal directo da la misma tensi
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_28.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_28.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_28.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_28.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_28.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_28.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_28.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_28.m"
         ```
 
 </div>
@@ -801,19 +801,19 @@ a) Ecuaciones y resueltas para V1 y V2; b) análisis nodal directo con las fuent
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_29.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_29.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_29.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_29.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_29.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_29.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_29.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_29.m"
         ```
 
 </div>
@@ -833,19 +833,19 @@ Definición de h: salida en corto (h11, h21) y entrada abierta (h12, h22); h12 =
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_30.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_30.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_30.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_30.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_30.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_30.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_30.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_30.m"
         ```
 
 </div>
@@ -863,19 +863,19 @@ Análisis nodal con la salida en corto (h11, h21) y la entrada abierta (h12, h22
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_31.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_31.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_31.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_31.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_31.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_31.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_31.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_31.m"
         ```
 
 </div>
@@ -893,13 +893,13 @@ h de la T con impedancias en s (corto y abierto en la salida); g como inversa de
     === "Python"
 
         ```python title="problema_19_32.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_32.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_32.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_32.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_32.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_32.m"
         ```
 
 </div>
@@ -917,19 +917,19 @@ Definición de h con divisores; red recíproca (h12 = −h21).
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_33.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_33.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_33.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_33.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_33.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_33.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_33.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_33.m"
         ```
 
 </div>
@@ -947,19 +947,19 @@ Análisis nodal con un puerto en corto y el otro abierto; g = h⁻¹; red no rec
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_34.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_34.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_34.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_34.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_34.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_34.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_34.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_34.m"
         ```
 
 </div>
@@ -977,19 +977,19 @@ Transformador ideal (V2 = 2·V1, I2 = −I1/2) con la salida en corto o la entra
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_35.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_35.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_35.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_35.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_35.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_35.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_35.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_35.m"
         ```
 
 </div>
@@ -1007,19 +1007,19 @@ Ecuaciones h con la carga: I2 = h21·I1/(1 + h22·ZL), V2 = −ZL·I2, V1 = h11�
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_36.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_36.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_36.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_36.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_36.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_36.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_36.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_36.m"
         ```
 
 </div>
@@ -1037,19 +1037,19 @@ Ecuaciones h con V1 = 10 V y V2 = −5·I2; el análisis nodal directo da el mis
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_37.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_37.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_37.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_37.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_37.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_37.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_37.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_37.m"
         ```
 
 </div>
@@ -1067,19 +1067,19 @@ Zent con la carga en las ecuaciones h; Zsal con Vs anulada y una fuente de prueb
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_38.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_38.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_38.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_38.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_38.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_38.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_38.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_38.m"
         ```
 
 </div>
@@ -1097,13 +1097,13 @@ Definición de g: salida abierta (g11, g21) y entrada en corto (g12, g22).
     === "Python"
 
         ```python title="problema_19_39.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_39.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_39.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_39.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_39.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_39.m"
         ```
 
 </div>
@@ -1121,19 +1121,19 @@ Fórmulas de g de la T (19.39) con Z1 = −j6, Z2 = 12, Z3 = j10.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_40.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_40.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_40.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_40.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_40.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_40.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_40.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_40.m"
         ```
 
 </div>
@@ -1151,13 +1151,13 @@ Se elimina V1 entre las dos ecuaciones g con V2 = −ZL·I2 y Vs = V1 + Zs·I1.
     === "Python"
 
         ```python title="problema_19_41.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_41.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_41.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_41.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_41.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_41.m"
         ```
 
 </div>
@@ -1173,13 +1173,13 @@ Modelo de la figura 19.20: Thevenin (h11, h12·V2) en la entrada y Norton (h21·
     === "Python"
 
         ```python title="problema_19_42.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_42.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_42.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_42.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_42.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_42.m"
         ```
 
 </div>
@@ -1199,13 +1199,13 @@ Ensayos de la definición: salida abierta (A, C) y en corto (B, D); las dos cump
     === "Python"
 
         ```python title="problema_19_43.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_43.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_43.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_43.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_43.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_43.m"
         ```
 
 </div>
@@ -1223,19 +1223,19 @@ Análisis nodal con la salida abierta (A, C) y en corto (B, D); red recíproca (
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_44.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_44.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_44.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_44.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_44.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_44.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_44.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_44.m"
         ```
 
 </div>
@@ -1253,19 +1253,19 @@ Cascada de una impedancia en serie y una admitancia en derivación.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_45.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_45.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_45.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_45.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_45.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_45.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_45.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_45.m"
         ```
 
 </div>
@@ -1283,19 +1283,19 @@ Análisis nodal con la salida abierta y en corto; red no recíproca (AD − BC =
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_46.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_46.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_46.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_46.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_46.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_46.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_46.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_46.m"
         ```
 
 </div>
@@ -1313,19 +1313,19 @@ Análisis nodal: la fuente 5·Vx en paralelo con el resistor de Vx fuerza Vx = 0
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_47.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_47.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_47.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_47.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_47.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_47.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_47.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_47.m"
         ```
 
 </div>
@@ -1341,19 +1341,19 @@ Ecuaciones de transmisión con V2 = 0 (Zent = B/D) y con I2 = 0 (Zent = A/C). *N
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_48.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_48.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_48.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_48.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_48.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_48.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_48.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_48.m"
         ```
 
 </div>
@@ -1371,13 +1371,13 @@ Producto de las matrices de transmisión de los tres bloques; AD − BC = 1 (rec
     === "Python"
 
         ```python title="problema_19_49.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_49.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_49.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_49.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_49.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_49.m"
         ```
 
 </div>
@@ -1395,13 +1395,13 @@ Cascada de bloques recorrida del puerto 2 al 1 (la red invertida); ad − bc = 1
     === "Python"
 
         ```python title="problema_19_50.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_50.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_50.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_50.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_50.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_50.m"
         ```
 
 </div>
@@ -1419,19 +1419,19 @@ Puerto 1 abierto (a, c) y en corto (b, d) con 1 V en el puerto 2; ad − bc = 1 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_51.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_51.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_51.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_51.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_51.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_51.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_51.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_51.m"
         ```
 
 </div>
@@ -1451,13 +1451,13 @@ Ensayos de la definición sobre la T con divisores de tensión y de corriente. *
     === "Python"
 
         ```python title="problema_19_52.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_52.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_52.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_52.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_52.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_52.m"
         ```
 
 </div>
@@ -1473,13 +1473,13 @@ Se despejan V1 y V2 de las ecuaciones de transmisión en función de I1 e I2. *N
     === "Python"
 
         ```python title="problema_19_53.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_53.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_53.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_53.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_53.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_53.m"
         ```
 
 </div>
@@ -1495,13 +1495,13 @@ De I2 = y21·V1 + y22·V2 se obtiene V1 en función de V2 y −I2; se reemplaza 
     === "Python"
 
         ```python title="problema_19_54.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_54.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_54.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_54.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_54.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_54.m"
         ```
 
 </div>
@@ -1517,13 +1517,13 @@ Se despeja I1 de la primera ecuación z y se reemplaza en la segunda.
     === "Python"
 
         ```python title="problema_19_55.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_55.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_55.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_55.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_55.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_55.m"
         ```
 
 </div>
@@ -1541,19 +1541,19 @@ Ecuaciones h con V1 = Vs − 1000·I1 y V2 = −2000·I2.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_56.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_56.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_56.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_56.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_56.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_56.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_56.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_56.m"
         ```
 
 </div>
@@ -1569,13 +1569,13 @@ Fórmulas de la tabla 19.1 desde T (z = [A, ΔT; 1, D]/C, …); ΔT = 1, red rec
     === "Python"
 
         ```python title="problema_19_57.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_57.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_57.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_57.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_57.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_57.m"
         ```
 
 </div>
@@ -1591,13 +1591,13 @@ Se reconocen los h y se convierten: y = [1, −h12; h21, Δh]/h11 y T = [−Δh,
     === "Python"
 
         ```python title="problema_19_58.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_58.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_58.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_58.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_58.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_58.m"
         ```
 
 </div>
@@ -1613,13 +1613,13 @@ Tabla de conversiones desde g (h = g⁻¹, z = [1, −g12; g21, Δg]/g11, …); 
     === "Python"
 
         ```python title="problema_19_59.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_59.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_59.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_59.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_59.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_59.m"
         ```
 
 </div>
@@ -1635,13 +1635,13 @@ Equivalente en T de una red recíproca, con jωL = j3 kΩ y 1/(ωC) = 1 kΩ a ω
     === "Python"
 
         ```python title="problema_19_60.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_60.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_60.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_60.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_60.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_60.m"
         ```
 
 </div>
@@ -1659,19 +1659,19 @@ Análisis nodal con un puerto abierto (z) y conversiones de la tabla 19.1; red s
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_61.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_61.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_61.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_61.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_61.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_61.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_61.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_61.m"
         ```
 
 </div>
@@ -1689,19 +1689,19 @@ AO ideal (V+ = V−, sin corriente de entrada) con un puerto abierto; T con la t
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_62.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_62.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_62.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_62.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_62.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_62.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_62.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_62.m"
         ```
 
 </div>
@@ -1719,19 +1719,19 @@ Impedancias reflejadas por el transformador (n² = 9) con un puerto abierto; red
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_63.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_63.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_63.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_63.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_63.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_63.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_63.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_63.m"
         ```
 
 </div>
@@ -1749,19 +1749,19 @@ Análisis nodal a ω = 1000 rad/s con el AO ideal; se buscan los conjuntos que e
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_64.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_64.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_64.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_64.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_64.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_64.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_64.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_64.m"
         ```
 
 </div>
@@ -1781,19 +1781,19 @@ Análisis nodal del circuito completo tal como está dibujado (puerto en corto, 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_65.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_65.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_65.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_65.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_65.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_65.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_65.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_65.m"
         ```
 
 </div>
@@ -1811,19 +1811,19 @@ Conexión en serie (suma de z) y red cargada con la fuente de 60 Ω y los 300 Ω
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_66.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_66.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_66.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_66.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_66.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_66.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_66.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_66.m"
         ```
 
 </div>
@@ -1841,19 +1841,19 @@ Conexión en paralelo (suma de y) y conversión a transmisión; AD − BC = 1.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_67.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_67.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_67.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_67.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_67.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_67.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_67.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_67.m"
         ```
 
 </div>
@@ -1871,19 +1871,19 @@ Conexión en paralelo (suma de y) y conversión a h; las dos π comparten la lí
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_68.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_68.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_68.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_68.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_68.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_68.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_68.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_68.m"
         ```
 
 </div>
@@ -1901,13 +1901,13 @@ Suma de los y de las dos redes (paralelo), cada una con impedancias en s; el tra
     === "Python"
 
         ```python title="problema_19_69.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_69.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_69.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_69.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_69.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_69.m"
         ```
 
 </div>
@@ -1925,13 +1925,13 @@ Conexión paralelo-serie: suma de los parámetros g de las dos redes (g desde z 
     === "Python"
 
         ```python title="problema_19_70.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_70.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_70.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_70.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_70.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_70.m"
         ```
 
 </div>
@@ -1949,19 +1949,19 @@ Suma de los g (entradas en paralelo, salidas en serie) y conversión a z; el an�
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_71.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_71.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_71.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_71.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_71.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_71.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_71.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_71.m"
         ```
 
 </div>
@@ -1979,13 +1979,13 @@ Conexión serie-paralelo: suma de los h y conversión a z con la tabla 19.1. *No
     === "Python"
 
         ```python title="problema_19_72.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_72.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_72.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_72.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_72.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_72.m"
         ```
 
 </div>
@@ -2003,19 +2003,19 @@ T de una etapa desde z (A = z11/z21, …), elevada al cubo, y vuelta a z.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_73.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_73.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_73.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_73.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_73.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_73.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_73.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_73.m"
         ```
 
 </div>
@@ -2033,13 +2033,13 @@ Producto de las matrices de transmisión de los bloques serie y derivación; AD 
     === "Python"
 
         ```python title="problema_19_74.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_74.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_74.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_74.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_74.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_74.m"
         ```
 
 </div>
@@ -2057,19 +2057,19 @@ Cascada: producto de las matrices de transmisión; ganancia de la red cargada co
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_75.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_75.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_75.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_75.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_75.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_75.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_75.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_75.m"
         ```
 
 </div>
@@ -2089,19 +2089,19 @@ Análisis nodal con un puerto abierto y 1 A en el otro (en ngspice, .op con fuen
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_76.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_76.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_76.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_76.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_76.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_76.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_76.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_76.m"
         ```
 
 </div>
@@ -2119,19 +2119,19 @@ Análisis nodal a ω = 1 rad/s con la salida en corto y la entrada abierta (en n
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_77.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_77.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_77.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_77.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_77.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_77.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_77.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_77.m"
         ```
 
 </div>
@@ -2149,19 +2149,19 @@ Análisis nodal a ω = 4 rad/s con la salida en corto y la entrada abierta.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_78.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_78.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_78.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_78.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_78.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_78.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_78.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_78.m"
         ```
 
 </div>
@@ -2179,19 +2179,19 @@ Análisis nodal a ω = 2 rad/s (j4 Ω y −j2 Ω) con un puerto abierto.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_79.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_79.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_79.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_79.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_79.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_79.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_79.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_79.m"
         ```
 
 </div>
@@ -2209,19 +2209,19 @@ Como en 19.7; ngspice (.op con 1 A en un puerto y el otro abierto) da los mismos
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_80.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_80.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_80.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_80.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_80.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_80.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_80.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_80.m"
         ```
 
 </div>
@@ -2239,19 +2239,19 @@ Como en 19.26; ngspice (.op con 1 V en un puerto y el otro en corto) da los mism
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_81.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_81.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_81.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_81.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_81.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_81.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_81.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_81.m"
         ```
 
 </div>
@@ -2267,19 +2267,19 @@ Como en 19.31; ngspice da los mismos valores.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_82.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_82.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_82.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_82.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_82.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_82.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_82.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_82.m"
         ```
 
 </div>
@@ -2297,19 +2297,19 @@ Como en 19.47: con la salida abierta y 1 V en la entrada, ngspice da V2 = 0, y A
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_83.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_83.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_83.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_83.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_83.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_83.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_83.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_83.m"
         ```
 
 </div>
@@ -2327,19 +2327,19 @@ Análisis nodal con la salida abierta y en corto (ngspice: .op con una fuente G)
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_84.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_84.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_84.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_84.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_84.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_84.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_84.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_84.m"
         ```
 
 </div>
@@ -2357,19 +2357,19 @@ Análisis nodal a ω = 1 rad/s con la salida abierta y en corto; AD − BC = 1.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_85.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_85.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_85.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_85.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_85.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_85.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_85.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_85.m"
         ```
 
 </div>
@@ -2387,19 +2387,19 @@ Análisis nodal con la salida abierta (g11, g21) y la entrada en corto (g12, g22
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_86.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_86.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_86.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_86.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_86.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_86.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_86.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_86.m"
         ```
 
 </div>
@@ -2417,19 +2417,19 @@ Puerto 1 abierto (a, c) y en corto (b, d) con 1 V en el puerto 2; red simétrica
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_87.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_87.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_87.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_87.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_87.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_87.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_87.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_87.m"
         ```
 
 </div>
@@ -2447,13 +2447,13 @@ Ecuaciones y con la carga (I2 = −V2/RL) y, para Zsal, con la fuente anulada (I
     === "Python"
 
         ```python title="problema_19_88.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_88.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_88.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_88.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_88.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_88.m"
         ```
 
 </div>
@@ -2469,19 +2469,19 @@ Av = V2/V1 de la red h cargada con RL; en decibeles, 20·log10|Av|. *Nota: El si
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_89.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_89.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_89.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_89.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_89.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_89.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_89.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_89.m"
         ```
 
 </div>
@@ -2497,19 +2497,19 @@ Fórmulas de la red h cargada (sección 19.9); RL se despeja de la de Zent, que 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_90.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_90.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_90.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_90.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_90.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_90.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_90.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_90.m"
         ```
 
 </div>
@@ -2527,19 +2527,19 @@ Ecuaciones h con V1 = Vs − 2000·I1 y V2 = −2400·I2; Zsal con Vs anulada. *
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_91.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_91.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_91.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_91.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_91.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_91.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_91.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_91.m"
         ```
 
 </div>
@@ -2557,19 +2557,19 @@ Modelo h del transistor con el resistor de emisor; red de dos puertos base-tierr
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_92.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_92.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_92.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_92.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_92.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_92.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_92.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_92.m"
         ```
 
 </div>
@@ -2587,19 +2587,19 @@ Modelo h del transistor con el resistor de emisor; red de dos puertos base-tierr
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_93.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_93.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_93.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_93.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_93.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_93.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_93.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_93.m"
         ```
 
 </div>
@@ -2615,19 +2615,19 @@ Cascada de las dos etapas (producto de matrices de transmisión) cargada con 4 k
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_94.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_94.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_94.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_94.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_94.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_94.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_94.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_94.m"
         ```
 
 </div>
@@ -2643,13 +2643,13 @@ Fracción continua de 1/y22 (forma de Cauer): cada cociente k·s es un elemento 
     === "Python"
 
         ```python title="problema_19_95.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_95.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_95.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_95.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_95.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_95.m"
         ```
 
 </div>
@@ -2665,13 +2665,13 @@ Síntesis de la sección 19.9: y22 = parte par/parte impar del denominador y fra
     === "Python"
 
         ```python title="problema_19_96.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_96.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_96.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_96.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_96.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_96.m"
         ```
 
 </div>
@@ -2689,13 +2689,13 @@ Se iguala la H de la escalera (transmisión en cascada, carga de 1 Ω) con la pe
     === "Python"
 
         ```python title="problema_19_97.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_97.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_97.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_97.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_97.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_97.m"
         ```
 
 </div>
@@ -2713,19 +2713,19 @@ Cascada de los dos bloques (producto de matrices de transmisión) con la fuente 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_98.cir"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_98.cir"
         ```
 
     === "Python"
 
         ```python title="problema_19_98.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_98.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_98.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_98.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_98.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_98.m"
         ```
 
 </div>
@@ -2745,13 +2745,13 @@ Se igualan los parámetros z de las dos redes (la T da z directamente; la π, co
     === "Python"
 
         ```python title="problema_19_99.py"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_99.py"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_99.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_19_99.m"
-        --8<-- "docs/respuestas/src/cap19/problemas/problema_19_99.m"
+        --8<-- "src/course/respuestas/cap19/problemas/problema_19_99.m"
         ```
 
 </div>

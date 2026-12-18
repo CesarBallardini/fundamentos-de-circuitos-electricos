@@ -214,13 +214,13 @@ El problema de práctica 12.1 hace el camino inverso: da una tensión de fase y 
     === "Python"
 
         ```python title="ejemplo_12_1.py"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_1.py"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_12_1.m"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_1.m"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_1.m"
         ```
 
 *Libro: sección 12.2, ecuaciones (12.1)–(12.8), figuras 12.4–12.8, ejemplo 12.1, pp. 505–508.*
@@ -439,19 +439,19 @@ El balance de potencia de este mismo circuito es el ejemplo 12.6 del libro (secc
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_2.cir"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_2.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_12_2.py"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_2.py"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_12_2.m"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_2.m"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_2.m"
         ```
 
 !!! warning "Errata del libro"
@@ -693,19 +693,19 @@ En ngspice ($\omega = 1$, 4 H para $j4$), la corriente de la rama $AB$ es 19.365
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_3.cir"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_3.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_12_3.py"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_3.py"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_12_3.m"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_3.m"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_3.m"
         ```
 
 *Libro: sección 12.4, ecuaciones (12.19)–(12.28), figuras 12.14–12.16, ejemplo 12.3, pp. 512–514.*
@@ -826,19 +826,19 @@ En ngspice la delta de fuentes necesita los dos recursos de la sección 12.9 (1 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_4.cir"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_4.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_12_4.py"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_4.py"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_12_4.m"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_4.m"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_4.m"
         ```
 
 *Libro: sección 12.5, ecuaciones (12.29)–(12.33), figura 12.17, ejemplo 12.4, pp. 514–516.*
@@ -995,19 +995,19 @@ En ngspice, con la fuente en delta (1 µΩ en serie) y el neutro de la carga a t
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_5.cir"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_5.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_12_5.py"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_5.py"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_12_5.m"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_5.m"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_5.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1235,19 +1235,19 @@ En ngspice, que mide la corriente de la fuente entrando por su borne positivo, $
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_6.cir"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_6.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_12_6.py"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_6.py"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_12_6.m"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_6.m"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_6.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1293,13 +1293,13 @@ El mismo cociente $P/(\sqrt3\,V_LI_L)$ vale si el motor está conectado en delta
     === "Python"
 
         ```python title="ejemplo_12_7.py"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_7.py"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_12_7.m"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_7.m"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_7.m"
         ```
 
 ### Ejemplo 12.8 del libro: dos cargas en paralelo y un banco de capacitores en delta
@@ -1388,13 +1388,13 @@ El mismo banco en estrella necesitaría $3C = 1907$ pF por rama, a la tensión d
     === "Python"
 
         ```python title="ejemplo_12_8.py"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_8.py"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_12_8.m"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_8.m"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_8.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1596,19 +1596,19 @@ Las tres lecturas de wattímetro de esta carga son el ejemplo 12.13.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_9.cir"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_9.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_12_9.py"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_9.py"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_12_9.m"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_9.m"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_9.m"
         ```
 
 ### Ejemplo 12.10 del libro: una estrella de tres conductores con L, R y C
@@ -1694,19 +1694,19 @@ El libro, que redondea las corrientes, da $j16\,120$, $-j18\,276$ y $6480 - j215
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_10.cir"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_10.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_12_10.py"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_10.py"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_12_10.m"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_10.m"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_10.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1925,19 +1925,19 @@ El balance de potencia activa también se cumple: las fuentes entregan $3(100)(2
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_11.cir"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_11.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_12_11.py"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_11.py"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_12_11.m"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_11.m"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_11.m"
         ```
 
 ### Ejemplo 12.12 del libro: un Δ-Δ desbalanceado y la corriente dentro de la fuente
@@ -2010,19 +2010,19 @@ La suma de las dos, $1043.4 + j89.2$ VA, es lo que entregan las fuentes.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_12.cir"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_12.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_12_12.py"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_12.py"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_12_12.m"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_12.m"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_12.m"
         ```
 
 !!! warning "Errata del libro"
@@ -2201,19 +2201,19 @@ El exceso, de 526 W, es $\operatorname{Re}(\mathbf{V}_{BN}\mathbf{I}_n^*) = 100(
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_13.cir"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_13.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_12_13.py"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_13.py"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_12_13.m"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_13.m"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_13.m"
         ```
 
 ### Ejemplo 12.14 del libro: la carga a partir de las dos lecturas
@@ -2268,13 +2268,13 @@ La potencia de las tres resistencias, $3(5.7237)^2(37.24) = 3660$ W, es la suma 
     === "Python"
 
         ```python title="ejemplo_12_14.py"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_14.py"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_12_14.m"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_14.m"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_14.m"
         ```
 
 !!! warning "Errata del libro"
@@ -2336,19 +2336,19 @@ El cociente $Q_T/P_T = 0.75$ es $\tan 36.87^\circ = 6/8$, el de la impedancia.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_15.cir"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_15.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_12_15.py"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_15.py"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_12_15.m"
-        --8<-- "docs/apuntes/src/cap12/ejemplo_12_15.m"
+        --8<-- "src/course/apuntes/cap12/ejemplo_12_15.m"
         ```
 
 !!! warning "Errata del libro"

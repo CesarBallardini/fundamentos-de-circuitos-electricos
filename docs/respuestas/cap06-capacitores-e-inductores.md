@@ -1,7 +1,7 @@
 # Respuestas del capítulo 6: Capacitores e inductores
 
 Respuestas de todos los problemas de fin de capítulo, calculadas con las soluciones de
-`src/cap06/soluciones_cap06.py` y verificadas por sus pruebas.
+`src/course/respuestas/cap06/soluciones_cap06.py` y verificadas por sus pruebas.
 No provienen del apéndice de respuestas del libro.
 Las magnitudes van en unidades del SI.
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
@@ -21,13 +21,13 @@ i = C dv/dt (regla del producto) y p = v·i.
     === "Python"
 
         ```python title="problema_6_1.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_1.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_1.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_1.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_1.m"
         ```
 
 </div>
@@ -43,13 +43,13 @@ v = √(2w/C) y luego i = C dv/dt. *Nota: La energía no fija el signo de v: con
     === "Python"
 
         ```python title="problema_6_2.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_2.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_2.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_2.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_2.m"
         ```
 
 </div>
@@ -65,19 +65,19 @@ i media = C·Δv/Δt.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_3.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_3.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_3.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_3.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_3.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_3.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_3.m"
         ```
 
 </div>
@@ -93,13 +93,13 @@ v(t) = v(0) + (1/C)∫₀ᵗ i dτ.
     === "Python"
 
         ```python title="problema_6_4.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_4.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_4.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_4.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_4.m"
         ```
 
 </div>
@@ -117,13 +117,13 @@ i = C dv/dt con la pendiente de cada tramo.
     === "Python"
 
         ```python title="problema_6_5.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_5.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_5.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_5.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_5.m"
         ```
 
 </div>
@@ -141,13 +141,13 @@ i = C dv/dt con la pendiente de cada tramo.
     === "Python"
 
         ```python title="problema_6_6.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_6.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_6.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_6.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_6.m"
         ```
 
 </div>
@@ -163,13 +163,13 @@ v(t) = v(0) + (1/C)∫₀ᵗ i dτ = 10 + 4×10⁻³ t²/(2·0.05).
     === "Python"
 
         ```python title="problema_6_7.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_7.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_7.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_7.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_7.m"
         ```
 
 </div>
@@ -185,13 +185,13 @@ Continuidad de v en t = 0 e i(0) = C dv/dt(0); w = Cv²/2; i = C dv/dt.
     === "Python"
 
         ```python title="problema_6_8.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_8.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_8.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_8.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_8.m"
         ```
 
 </div>
@@ -207,19 +207,19 @@ v = (1/C)∫₀ᵗ i dτ y p = v·i.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_9.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_9.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_9.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_9.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_9.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_9.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_9.m"
         ```
 
 </div>
@@ -237,13 +237,13 @@ i = C dv/dt con la pendiente de cada tramo (16 V/µs). *Nota: Las corrientes de 
     === "Python"
 
         ```python title="problema_6_10.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_10.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_10.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_10.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_10.m"
         ```
 
 </div>
@@ -261,13 +261,13 @@ v(t) = v(0) + (1/C)∫₀ᵗ i dτ por tramos (pendiente i/C).
     === "Python"
 
         ```python title="problema_6_11.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_11.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_11.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_11.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_11.m"
         ```
 
 </div>
@@ -283,13 +283,13 @@ p = v(C dv/dt + v/R). *Nota: Con 100 mF el capacitor domina y la combinación en
     === "Python"
 
         ```python title="problema_6_12.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_12.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_12.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_12.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_12.m"
         ```
 
 </div>
@@ -307,19 +307,19 @@ Capacitores abiertos en cd: una sola malla de 60 Ω y divisor de tensión.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_13.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_13.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_13.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_13.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_13.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_13.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_13.m"
         ```
 
 </div>
@@ -337,19 +337,19 @@ Cada rama serie (producto sobre suma) y luego las dos en paralelo (suma).
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_14.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_14.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_14.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_14.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_14.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_14.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_14.m"
         ```
 
 </div>
@@ -365,19 +365,19 @@ w = Cv²/2 en paralelo; en serie, carga común q = Ceq·V y w = q²/(2C).
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_15.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_15.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_15.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_15.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_15.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_15.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_15.m"
         ```
 
 </div>
@@ -395,13 +395,13 @@ Se despeja C de 14 + C·80/(C + 80) = 30.
     === "Python"
 
         ```python title="problema_6_16.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_16.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_16.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_16.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_16.m"
         ```
 
 </div>
@@ -419,19 +419,19 @@ Reducción serie-paralelo desde el extremo alejado de los terminales.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_17.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_17.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_17.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_17.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_17.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_17.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_17.m"
         ```
 
 </div>
@@ -449,19 +449,19 @@ Cada lado: C ∥ (C serie C) = 6 µF; el centro: C ∥ C = 8 µF; las tres parte
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_18.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_18.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_18.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_18.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_18.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_18.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_18.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_18.m"
         ```
 
 </div>
@@ -479,19 +479,19 @@ Reducción serie-paralelo desde el lado derecho.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_19.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_19.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_19.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_19.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_19.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_19.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_19.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_19.m"
         ```
 
 </div>
@@ -509,19 +509,19 @@ Cada grupo en paralelo (2, 6 y 12 µF) y los tres en serie.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_20.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_20.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_20.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_20.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_20.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_20.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_20.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_20.m"
         ```
 
 </div>
@@ -539,19 +539,19 @@ Reducción de la escalera desde el extremo: 3, 6, 3, 5 y 2.5 µF.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_21.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_21.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_21.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_21.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_21.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_21.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_21.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_21.m"
         ```
 
 </div>
@@ -569,19 +569,19 @@ Los cables oblicuos unen los vértices con los terminales; quedan grupos en para
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_22.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_22.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_22.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_22.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_22.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_22.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_22.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_22.m"
         ```
 
 </div>
@@ -599,19 +599,19 @@ Ceq y carga total; la carga se reparte en serie igual y en paralelo según C; w 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_23.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_23.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_23.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_23.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_23.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_23.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_23.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_23.m"
         ```
 
 </div>
@@ -629,19 +629,19 @@ Reducción a 20 µF tras el de 30 µF; carga común en serie y divisor capacitiv
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_24.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_24.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_24.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_24.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_24.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_24.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_24.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_24.m"
         ```
 
 </div>
@@ -659,13 +659,13 @@ a) Carga común q = Ceq vs y v = q/C. b) Tensión común: i = C dv/dt con dv/dt 
     === "Python"
 
         ```python title="problema_6_25.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_25.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_25.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_25.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_25.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_25.m"
         ```
 
 </div>
@@ -681,19 +681,19 @@ C total = ΣC; q = Cv con 150 V en cada uno; w = C total·v²/2.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_26.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_26.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_26.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_26.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_26.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_26.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_26.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_26.m"
         ```
 
 </div>
@@ -709,13 +709,13 @@ La serie de los cuatro da la mínima (C/4); el paralelo, la máxima (4C).
     === "Python"
 
         ```python title="problema_6_27.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_27.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_27.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_27.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_27.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_27.m"
         ```
 
 </div>
@@ -733,19 +733,19 @@ Análisis nodal con admitancias proporcionales a C (equivale a una transformaci�
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_28.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_28.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_28.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_28.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_28.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_28.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_28.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_28.m"
         ```
 
 </div>
@@ -763,19 +763,19 @@ Reducción serie-paralelo; en b el cable horizontal pone en paralelo los capacit
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_29.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_29.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_29.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_29.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_29.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_29.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_29.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_29.m"
         ```
 
 </div>
@@ -793,13 +793,13 @@ vo = (1/C)∫₀ᵗ is dτ por tramos sobre el capacitor de 3 µF (la serie llev
     === "Python"
 
         ```python title="problema_6_30.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_30.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_30.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_30.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_30.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_30.m"
         ```
 
 </div>
@@ -817,13 +817,13 @@ Ceq = 10 µF, v = (1/Ceq)∫ is dτ por tramos, y cada corriente es (C/Ceq)·is.
     === "Python"
 
         ```python title="problema_6_31.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_31.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_31.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_31.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_31.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_31.m"
         ```
 
 </div>
@@ -841,19 +841,19 @@ v(t) = v(0) + (1/C)∫₀ᵗ i dτ; el par en paralelo integra con 60 µF; w = C
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_32.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_32.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_32.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_32.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_32.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_32.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_32.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_32.m"
         ```
 
 </div>
@@ -871,19 +871,19 @@ Divisor capacitivo en vacío; capacitancia vista con la fuente anulada. *Nota: E
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_33.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_33.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_33.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_33.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_33.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_33.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_33.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_33.m"
         ```
 
 </div>
@@ -901,19 +901,19 @@ v = L di/dt y p = v·i.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_34.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_34.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_34.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_34.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_34.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_34.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_34.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_34.m"
         ```
 
 </div>
@@ -929,13 +929,13 @@ L = v·Δt/Δi con di/dt constante.
     === "Python"
 
         ```python title="problema_6_35.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_35.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_35.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_35.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_35.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_35.m"
         ```
 
 </div>
@@ -951,19 +951,19 @@ v = L di/dt, p = v·i, w = Li²/2.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_36.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_36.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_36.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_36.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_36.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_36.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_36.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_36.m"
         ```
 
 </div>
@@ -979,19 +979,19 @@ v = L di/dt; en t = π/200 s la corriente es máxima (4 A) y w = Li²/2.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_37.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_37.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_37.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_37.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_37.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_37.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_37.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_37.m"
         ```
 
 </div>
@@ -1007,13 +1007,13 @@ v = L di/dt por tramos (regla del producto).
     === "Python"
 
         ```python title="problema_6_38.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_38.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_38.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_38.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_38.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_38.m"
         ```
 
 </div>
@@ -1029,13 +1029,13 @@ i(t) = i(0) + (1/L)∫₀ᵗ v dτ.
     === "Python"
 
         ```python title="problema_6_39.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_39.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_39.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_39.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_39.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_39.m"
         ```
 
 </div>
@@ -1053,19 +1053,19 @@ v = L di/dt con la pendiente del tramo de cada instante (±5 A/ms).
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_40.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_40.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_40.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_40.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_40.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_40.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_40.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_40.m"
         ```
 
 </div>
@@ -1081,19 +1081,19 @@ i(t) = i(0) + (1/L)∫₀ᵗ v dτ = 10t − 4.7 + 5e^(−2t); w = Li²/2.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_41.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_41.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_41.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_41.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_41.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_41.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_41.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_41.m"
         ```
 
 </div>
@@ -1111,13 +1111,13 @@ i(t) = i(0) + (1/L)∫₀ᵗ v dτ por tramos. *Nota: Se toma v = 0 después de 
     === "Python"
 
         ```python title="problema_6_42.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_42.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_42.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_42.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_42.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_42.m"
         ```
 
 </div>
@@ -1133,13 +1133,13 @@ w = Li²/2 (parte de energía nula).
     === "Python"
 
         ```python title="problema_6_43.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_43.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_43.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_43.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_43.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_43.m"
         ```
 
 </div>
@@ -1155,13 +1155,13 @@ vL = L di/dt; elementos en paralelo tienen la misma tensión; w = Li²/2. *Nota:
     === "Python"
 
         ```python title="problema_6_44.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_44.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_44.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_44.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_44.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_44.m"
         ```
 
 </div>
@@ -1179,13 +1179,13 @@ i(t) = (1/L)∫₀ᵗ v dτ por tramos. *Nota: La figura no da unidades: se toma
     === "Python"
 
         ```python title="problema_6_45.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_45.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_45.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_45.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_45.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_45.m"
         ```
 
 </div>
@@ -1203,19 +1203,19 @@ En cd: reactor en corto y capacitor abierto; divisor de corriente entre 4 Ω y 2
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_46.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_46.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_46.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_46.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_46.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_46.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_46.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_46.m"
         ```
 
 </div>
@@ -1233,13 +1233,13 @@ En cd vC = R·iL; C(R iL)² = L iL² da R = √(L/C).
     === "Python"
 
         ```python title="problema_6_47.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_47.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_47.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_47.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_47.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_47.m"
         ```
 
 </div>
@@ -1257,19 +1257,19 @@ Reactor en corto y capacitor abierto: 5 mA sobre 30 kΩ ∥ 20 kΩ; i es la corr
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_48.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_48.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_48.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_48.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_48.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_48.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_48.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_48.m"
         ```
 
 </div>
@@ -1289,19 +1289,19 @@ Reducción serie-paralelo: 5 + 10 = 15 mH, en paralelo con 10 y 10 mH.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_49.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_49.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_49.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_49.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_49.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_49.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_49.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_49.m"
         ```
 
 </div>
@@ -1317,19 +1317,19 @@ Ramas serie (suma) y luego en paralelo (producto sobre suma).
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_50.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_50.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_50.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_50.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_50.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_50.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_50.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_50.m"
         ```
 
 </div>
@@ -1347,19 +1347,19 @@ El grupo en paralelo vale 10 mH; 25 + 10 = 35 mH en paralelo con 10 mH.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_51.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_51.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_51.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_51.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_51.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_51.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_51.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_51.m"
         ```
 
 </div>
@@ -1377,19 +1377,19 @@ Reducción serie-paralelo: 5 + 10 = 15 H en paralelo con 5 H.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_52.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_52.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_52.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_52.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_52.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_52.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_52.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_52.m"
         ```
 
 </div>
@@ -1407,19 +1407,19 @@ Reducción serie-paralelo de los triángulos interiores.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_53.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_53.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_53.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_53.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_53.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_53.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_53.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_53.m"
         ```
 
 </div>
@@ -1437,19 +1437,19 @@ El 10 H está en corto por el cable paralelo; el resto, serie-paralelo. *Nota: E
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_54.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_54.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_54.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_54.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_54.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_54.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_54.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_54.m"
         ```
 
 </div>
@@ -1467,19 +1467,19 @@ a) 2L ∥ L/2 = 0.4L, más L. b) L/2 + L/2 por el marco, en paralelo con la L ce
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_55.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_55.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_55.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_55.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_55.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_55.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_55.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_55.m"
         ```
 
 </div>
@@ -1497,19 +1497,19 @@ Los arcos son cables: cada nodo interior queda unido a su terminal por tres L en
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_56.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_56.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_56.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_56.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_56.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_56.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_56.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_56.m"
         ```
 
 </div>
@@ -1527,19 +1527,19 @@ LCK y LTK en derivadas de corriente con di/dt = 1 A/s: Leq es la tensión entre 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_57.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_57.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_57.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_57.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_57.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_57.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_57.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_57.m"
         ```
 
 </div>
@@ -1557,13 +1557,13 @@ v = L di/dt con la pendiente de cada tramo.
     === "Python"
 
         ```python title="problema_6_58.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_58.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_58.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_58.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_58.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_58.m"
         ```
 
 </div>
@@ -1581,13 +1581,13 @@ a) di/dt común. b) Flujo ∫v dτ común: i = (1/L)∫v dτ.
     === "Python"
 
         ```python title="problema_6_59.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_59.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_59.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_59.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_59.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_59.m"
         ```
 
 </div>
@@ -1605,13 +1605,13 @@ Tensión impuesta por la fuente; io(t) = io(0) + (1/L)∫₀ᵗ v dτ. *Nota: La
     === "Python"
 
         ```python title="problema_6_60.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_60.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_60.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_60.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_60.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_60.m"
         ```
 
 </div>
@@ -1629,19 +1629,19 @@ Leq en paralelo, divisor de corriente i1 = is·10/30, vo = Leq dis/dt, w = Li²/
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_61.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_61.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_61.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_61.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_61.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_61.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_61.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_61.m"
         ```
 
 </div>
@@ -1659,13 +1659,13 @@ Divisor inductivo de tensión (15/40) e integración en cada reactor. *Nota: Los
     === "Python"
 
         ```python title="problema_6_62.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_62.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_62.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_62.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_62.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_62.m"
         ```
 
 </div>
@@ -1683,13 +1683,13 @@ vo = L d(i1 + i2)/dt por tramos; los saltos de 4 A dan impulsos de L·Δi = 8 V�
     === "Python"
 
         ```python title="problema_6_63.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_63.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_63.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_63.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_63.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_63.m"
         ```
 
 </div>
@@ -1707,19 +1707,19 @@ Reactor en corto en cd; continuidad de su corriente; LTK 12 = 4i + v.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_64.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_64.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_64.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_64.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_64.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_64.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_64.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_64.m"
         ```
 
 </div>
@@ -1737,19 +1737,19 @@ w = Li²/2; i(t) = i(0) − (1/L)∫₀ᵗ v dτ en cada reactor; energía a la 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_65.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_65.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_65.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_65.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_65.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_65.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_65.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_65.m"
         ```
 
 </div>
@@ -1765,13 +1765,13 @@ Ecuación L di/dt = −i, de primer orden: i = i(0)e^(−t/L). *Nota: La otra el
     === "Python"
 
         ```python title="problema_6_66.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_66.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_66.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_66.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_66.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_66.m"
         ```
 
 </div>
@@ -1789,13 +1789,13 @@ vo = −(1/RC)∫₀ᵗ vi dτ, con 1/RC = 500 s⁻¹. *Nota: El enunciado no da
     === "Python"
 
         ```python title="problema_6_67.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_67.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_67.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_67.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_67.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_67.m"
         ```
 
 </div>
@@ -1811,19 +1811,19 @@ vo = −(1/RC)·10·t = −2t V llega a −12 V.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_68.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_68.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_68.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_68.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_68.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_68.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_68.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_68.m"
         ```
 
 </div>
@@ -1841,13 +1841,13 @@ vo = −(1/RC)∫₀ᵗ vi dτ por tramos, RC = 4 s.
     === "Python"
 
         ```python title="problema_6_69.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_69.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_69.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_69.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_69.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_69.m"
         ```
 
 </div>
@@ -1863,13 +1863,13 @@ Integrador inversor (R en la entrada, C de la salida a la entrada inversora) con
     === "Python"
 
         ```python title="problema_6_70.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_70.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_70.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_70.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_70.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_70.m"
         ```
 
 </div>
@@ -1885,13 +1885,13 @@ Integrador sumador: cada entrada por su resistor a la entrada inversora y C de r
     === "Python"
 
         ```python title="problema_6_71.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_71.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_71.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_71.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_71.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_71.m"
         ```
 
 </div>
@@ -1909,19 +1909,19 @@ Dos integradores inversores: el primero da una rampa y el segundo una parábola.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_72.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_72.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_72.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_72.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_72.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_72.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_72.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_72.m"
         ```
 
 </div>
@@ -1939,13 +1939,13 @@ Ganancia 2 del no inversor y LCK en la entrada no inversora: la corriente de C e
     === "Python"
 
         ```python title="problema_6_73.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_73.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_73.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_73.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_73.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_73.m"
         ```
 
 </div>
@@ -1963,13 +1963,13 @@ vo = −RC dvi/dt, con RC = 0.2 ms y pendientes de ±10 V/s.
     === "Python"
 
         ```python title="problema_6_74.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_74.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_74.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_74.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_74.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_74.m"
         ```
 
 </div>
@@ -1985,19 +1985,19 @@ vo = −RC dvi/dt, con RC = 2.5 s.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_75.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_75.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_75.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_75.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_75.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_75.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_75.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_75.m"
         ```
 
 </div>
@@ -2013,13 +2013,13 @@ vo = −RC dvi/dt, con RC = 0.5 s.
     === "Python"
 
         ```python title="problema_6_76.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_76.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_76.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_76.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_76.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_76.m"
         ```
 
 </div>
@@ -2037,13 +2037,13 @@ vi = −(Ri/Rf)vo − RiC dvo/dt por tramos; hay saltos de 8 V en t = 1 s y t = 
     === "Python"
 
         ```python title="problema_6_77.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_77.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_77.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_77.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_77.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_77.m"
         ```
 
 </div>
@@ -2059,13 +2059,13 @@ Se despeja la derivada mayor y se integra dos veces; la realimentación de x da 
     === "Python"
 
         ```python title="problema_6_78.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_78.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_78.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_78.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_78.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_78.m"
         ```
 
 </div>
@@ -2081,13 +2081,13 @@ y' = f − 4y integrado con realimentación de la salida (peso 4). *Nota: El enu
     === "Python"
 
         ```python title="problema_6_79.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_79.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_79.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_79.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_79.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_79.m"
         ```
 
 </div>
@@ -2105,13 +2105,13 @@ Se sigue la señal: cada integrador con RC = 1 s cambia el signo e integra; el s
     === "Python"
 
         ```python title="problema_6_80.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_80.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_80.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_80.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_80.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_80.m"
         ```
 
 </div>
@@ -2127,13 +2127,13 @@ v'' = −2f − 5v integrado dos veces; los pesos 2 y 5 resultan de R = 1/(peso�
     === "Python"
 
         ```python title="problema_6_81.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_81.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_81.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_81.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_81.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_81.m"
         ```
 
 </div>
@@ -2149,13 +2149,13 @@ No inversor con impedancia de realimentación Rf + 1/(sC): 1 + Rf/Ri = 10 y 1/(R
     === "Python"
 
         ```python title="problema_6_82.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_82.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_82.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_82.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_82.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_82.m"
         ```
 
 </div>
@@ -2173,13 +2173,13 @@ La serie reparte la tensión (300 V cada uno) y el paralelo suma la capacitancia
     === "Python"
 
         ```python title="problema_6_83.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_83.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_83.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_83.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_83.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_83.m"
         ```
 
 </div>
@@ -2195,19 +2195,19 @@ v = L di/dt, p = v·i, w = Li²/2; en t = 0.5 s la corriente es máxima y di/dt 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_84.cir"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_84.cir"
         ```
 
     === "Python"
 
         ```python title="problema_6_84.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_84.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_84.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_84.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_84.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_84.m"
         ```
 
 </div>
@@ -2225,13 +2225,13 @@ v = L di/dt: L = 5 V/(4 A/1 ms).
     === "Python"
 
         ```python title="problema_6_85.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_85.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_85.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_85.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_85.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_85.m"
         ```
 
 </div>
@@ -2247,13 +2247,13 @@ v = Ri + L di/dt = 24te^(−10t) + 0.4(1 − 10t)e^(−10t).
     === "Python"
 
         ```python title="problema_6_86.py"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_86.py"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_86.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_6_86.m"
-        --8<-- "docs/respuestas/src/cap06/problemas/problema_6_86.m"
+        --8<-- "src/course/respuestas/cap06/problemas/problema_6_86.m"
         ```
 
 </div>

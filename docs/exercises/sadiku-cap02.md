@@ -90,19 +90,19 @@ En SPICE la referencia está en el extremo derecho del resistor de 6 Ω, así qu
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/apuntes/src/cap02/ejemplo_2_6.cir"
+    --8<-- "src/course/apuntes/cap02/ejemplo_2_6.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_2_6.py"
-    --8<-- "docs/apuntes/src/cap02/ejemplo_2_6.py"
+    --8<-- "src/course/apuntes/cap02/ejemplo_2_6.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_2_6.m"
-    --8<-- "docs/apuntes/src/cap02/ejemplo_2_6.m"
+    --8<-- "src/course/apuntes/cap02/ejemplo_2_6.m"
     ```
 
 ## Problema de práctica 2.6
@@ -129,19 +129,19 @@ dependiente absorbe 20 W; la de 35 V entrega 35 W.
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/exercises/src/cap02/practica_2_6.cir"
+    --8<-- "src/course/exercises/cap02/practica_2_6.cir"
     ```
 
 === "Python"
 
     ```python title="practica_2_6.py"
-    --8<-- "docs/exercises/src/cap02/practica_2_6.py"
+    --8<-- "src/course/exercises/cap02/practica_2_6.py"
     ```
 
 === "Octave"
 
     ```matlab title="practica_2_6.m"
-    --8<-- "docs/exercises/src/cap02/practica_2_6.m"
+    --8<-- "src/course/exercises/cap02/practica_2_6.m"
     ```
 
 ## Ejemplo 2.7: LCK con una fuente dependiente
@@ -168,19 +168,19 @@ resistor absorbe 144 W. En SPICE, `Vi` (0 V) mide $i_o$ y la fuente `F1` la copi
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/apuntes/src/cap02/ejemplo_2_7.cir"
+    --8<-- "src/course/apuntes/cap02/ejemplo_2_7.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_2_7.py"
-    --8<-- "docs/apuntes/src/cap02/ejemplo_2_7.py"
+    --8<-- "src/course/apuntes/cap02/ejemplo_2_7.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_2_7.m"
-    --8<-- "docs/apuntes/src/cap02/ejemplo_2_7.m"
+    --8<-- "src/course/apuntes/cap02/ejemplo_2_7.m"
     ```
 
 ## Ejemplo 2.8: ley de Ohm y leyes de Kirchhoff
@@ -212,19 +212,19 @@ $v_2 = v_3 = 6\,\text{V}$. La fuente entrega 90 W; los resistores absorben 72 W,
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/apuntes/src/cap02/ejemplo_2_8.cir"
+    --8<-- "src/course/apuntes/cap02/ejemplo_2_8.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_2_8.py"
-    --8<-- "docs/apuntes/src/cap02/ejemplo_2_8.py"
+    --8<-- "src/course/apuntes/cap02/ejemplo_2_8.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_2_8.m"
-    --8<-- "docs/apuntes/src/cap02/ejemplo_2_8.m"
+    --8<-- "src/course/apuntes/cap02/ejemplo_2_8.m"
     ```
 
 ## Ejemplo 2.12: serie, paralelo y divisores
@@ -257,19 +257,19 @@ La fuente entrega 24 W.
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/apuntes/src/cap02/ejemplo_2_12.cir"
+    --8<-- "src/course/apuntes/cap02/ejemplo_2_12.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_2_12.py"
-    --8<-- "docs/apuntes/src/cap02/ejemplo_2_12.py"
+    --8<-- "src/course/apuntes/cap02/ejemplo_2_12.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_2_12.m"
-    --8<-- "docs/apuntes/src/cap02/ejemplo_2_12.m"
+    --8<-- "src/course/apuntes/cap02/ejemplo_2_12.m"
     ```
 
 ## Ejemplo 2.13: divisor de corriente y balance de potencia
@@ -302,19 +302,19 @@ el resistor de 9 kΩ e $i_2 = 10\,\text{mA}$ por la rama serie.
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/apuntes/src/cap02/ejemplo_2_13.cir"
+    --8<-- "src/course/apuntes/cap02/ejemplo_2_13.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_2_13.py"
-    --8<-- "docs/apuntes/src/cap02/ejemplo_2_13.py"
+    --8<-- "src/course/apuntes/cap02/ejemplo_2_13.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_2_13.m"
-    --8<-- "docs/apuntes/src/cap02/ejemplo_2_13.m"
+    --8<-- "src/course/apuntes/cap02/ejemplo_2_13.m"
     ```
 
 ## Ejemplo 2.15: transformación estrella-delta
@@ -357,19 +357,19 @@ entrega 1495 W.
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/apuntes/src/cap02/ejemplo_2_15.cir"
+    --8<-- "src/course/apuntes/cap02/ejemplo_2_15.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_2_15.py"
-    --8<-- "docs/apuntes/src/cap02/ejemplo_2_15.py"
+    --8<-- "src/course/apuntes/cap02/ejemplo_2_15.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_2_15.m"
-    --8<-- "docs/apuntes/src/cap02/ejemplo_2_15.m"
+    --8<-- "src/course/apuntes/cap02/ejemplo_2_15.m"
     ```
 
 ## Problema de práctica 2.15
@@ -409,17 +409,17 @@ $$
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/exercises/src/cap02/practica_2_15.cir"
+    --8<-- "src/course/exercises/cap02/practica_2_15.cir"
     ```
 
 === "Python"
 
     ```python title="practica_2_15.py"
-    --8<-- "docs/exercises/src/cap02/practica_2_15.py"
+    --8<-- "src/course/exercises/cap02/practica_2_15.py"
     ```
 
 === "Octave"
 
     ```matlab title="practica_2_15.m"
-    --8<-- "docs/exercises/src/cap02/practica_2_15.m"
+    --8<-- "src/course/exercises/cap02/practica_2_15.m"
     ```

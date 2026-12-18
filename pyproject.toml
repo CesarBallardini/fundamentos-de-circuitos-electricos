@@ -8,9 +8,16 @@ readme = "README.md"
 requires-python = ">=3.14"
 dependencies = []
 
-[tool.uv]
-# Un libro, no un paquete: uv maneja el entorno y el lockfile, pero nunca construye el proyecto.
-package = false
+# Las herramientas (src/coursetools/) son un paquete que uv instala en modo editable en .venv, así corren con
+# `uv run --frozen python -I -X utf8 -m coursetools.<módulo>`. El código del curso (src/course/) no forma parte
+# del paquete: lo cargan sus pruebas y lo incluyen las páginas.
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "coursetools"
+module-root = "src"
 
 [dependency-groups]
 dev = [
@@ -26,17 +33,17 @@ doc = [
     "mkdocs>=1.6,<2",
     "mkdocs-material>=9.7.5",
 ]
-# Conversión del PDF (tools/fix_pdf_unicode.py, tools/extract_pages.py, tools/crop_figure.py).
+# Conversión del PDF (coursetools.fix_pdf_unicode, coursetools.extract_pages, coursetools.crop_figure).
 book = [
     "pymupdf>=1.28",
     "pillow>=13",
 ]
-# Ejercicios resueltos (docs/exercises/src).
+# Código del curso (src/course/): ejemplos, ejercicios y respuestas.
 exercises = [
     "numpy>=2.5",
     "scipy>=1.18",
 ]
-# Gráficas propias de apuntes y diapositivas (tools/graficas/capNN.py).
+# Gráficas propias de apuntes y diapositivas (src/coursetools/figures/capNN.py).
 graficas = [
     "matplotlib>=3.10",
     "schemdraw>=0.23",
@@ -53,19 +60,17 @@ update_changelog_on_bump = false
 
 [tool.pytest.ini_options]
 addopts = "-ra --strict-markers -p no:cacheprovider"
-testpaths = ["tests", "docs"]
-pythonpath = ["tools"]
+testpaths = ["tests"]
 # Las advertencias son errores. Cada excepción que se agregue nombra un mensaje concreto y dice por qué no se
 # puede corregir.
 filterwarnings = ["error"]
 
-# Tipos de las herramientas (tools/) y sus pruebas (tests/); el código del curso (docs/*/src) queda afuera: lo
-# verifican sus propias pruebas. pyright lo corre pre-commit con el entorno de uv (.venv), que debe tener los grupos
-# de cada herramienta (book, exercises, graficas).
+# Tipos de las herramientas (src/coursetools/) y sus pruebas (tests/coursetools/); el código del curso (src/course/)
+# queda afuera: lo verifican sus propias pruebas. pyright lo corre pre-commit con el entorno de uv (.venv), que
+# debe tener los grupos de cada herramienta (doc, book, exercises, graficas).
 [tool.pyright]
-include = ["tools", "tests"]
+include = ["src/coursetools", "tests/coursetools"]
 exclude = ["**/node_modules", "**/__pycache__", "**/.*"]
-extraPaths = ["tools", "tools/graficas"]
 venvPath = "."
 venv = ".venv"
 pythonVersion = "3.14"

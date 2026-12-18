@@ -102,18 +102,21 @@ extra_css:
   # Bloques de las páginas de respuestas (un problema por bloque, miniaturas a la derecha).
   - assets/stylesheets/respuestas.css
 
-# Copia el sitio de JupyterLite con Octave (make octave-lite) a octave/ después de cada build, y saca el contenido de
-# las cajas «Código del …» a archivos que se cargan al abrirlas.
+# Copia el sitio de JupyterLite con Octave (make octave-lite) a octave/ después de cada build, saca el contenido de
+# las cajas «Código del …» a archivos que se cargan al abrirlas y publica el código del curso (src/course/) en
+# <parte>/src/.
 hooks:
-  - tools/octave_lite_hook.py
-  - tools/cajas_diferidas_hook.py
+  - src/coursetools/hooks/octave_lite.py
+  - src/coursetools/hooks/cajas_diferidas.py
+  - src/coursetools/hooks/fuentes_del_curso.py
+
+# mkdocs serve vigila docs/; el código que incluyen las páginas está fuera.
+watch:
+  - src/course
 
 # docs/libro/ contiene el libro convertido (capítulos capNN-*.md e img/). Sus páginas pueden quedar fuera de
 # la navegación sin que el build falle; para listarlas, agregar sus entradas debajo de index.md en nav.
-# El arnés de pruebas de los ejercicios no se publica: sólo las soluciones (.py, .m, .cir).
 exclude_docs: |
-  conftest.py
-  test_*.py
   _tmp_*
   __pycache__/
 

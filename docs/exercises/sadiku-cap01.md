@@ -95,19 +95,19 @@ dos fuentes entregan 108 W y los dos elementos pasivos absorben lo mismo.
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/apuntes/src/cap01/ejemplo_1_7.cir"
+    --8<-- "src/course/apuntes/cap01/ejemplo_1_7.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_1_7.py"
-    --8<-- "docs/apuntes/src/cap01/ejemplo_1_7.py"
+    --8<-- "src/course/apuntes/cap01/ejemplo_1_7.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_1_7.m"
-    --8<-- "docs/apuntes/src/cap01/ejemplo_1_7.m"
+    --8<-- "src/course/apuntes/cap01/ejemplo_1_7.m"
     ```
 
 ## Problema de práctica 1.7
@@ -148,19 +148,19 @@ $p_2 = 16\,\text{W}$, $p_3 = 9\,\text{W}$, $p_4 = 15\,\text{W}$ (como en el libr
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/exercises/src/cap01/practica_1_7.cir"
+    --8<-- "src/course/exercises/cap01/practica_1_7.cir"
     ```
 
 === "Python"
 
     ```python title="practica_1_7.py"
-    --8<-- "docs/exercises/src/cap01/practica_1_7.py"
+    --8<-- "src/course/exercises/cap01/practica_1_7.py"
     ```
 
 === "Octave"
 
     ```matlab title="practica_1_7.m"
-    --8<-- "docs/exercises/src/cap01/practica_1_7.m"
+    --8<-- "src/course/exercises/cap01/practica_1_7.m"
     ```
 
 ## Ejemplo 1.10: corriente por un resistor
@@ -190,17 +190,17 @@ resistores absorben 4.5 W, 0.5 W y 6.25 W. El mismo circuito reaparece en el pro
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/apuntes/src/cap01/ejemplo_1_10.cir"
+    --8<-- "src/course/apuntes/cap01/ejemplo_1_10.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_1_10.py"
-    --8<-- "docs/apuntes/src/cap01/ejemplo_1_10.py"
+    --8<-- "src/course/apuntes/cap01/ejemplo_1_10.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_1_10.m"
-    --8<-- "docs/apuntes/src/cap01/ejemplo_1_10.m"
+    --8<-- "src/course/apuntes/cap01/ejemplo_1_10.m"
     ```

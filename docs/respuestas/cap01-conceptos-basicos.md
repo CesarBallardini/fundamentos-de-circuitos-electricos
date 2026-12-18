@@ -1,7 +1,7 @@
 # Respuestas del capítulo 1: Conceptos básicos
 
 Respuestas de todos los problemas de fin de capítulo, calculadas con las soluciones de
-`src/cap01/soluciones_cap01.py` y verificadas por sus pruebas.
+`src/course/respuestas/cap01/soluciones_cap01.py` y verificadas por sus pruebas.
 No provienen del apéndice de respuestas del libro.
 Las magnitudes van en unidades del SI.
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
@@ -21,13 +21,13 @@ q = −n·e, con e = 1.602×10⁻¹⁹ C. *Nota: El signo negativo es el de la c
     === "Python"
 
         ```python title="problema_1_1.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_1.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_1.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_1.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_1.m"
         ```
 
 </div>
@@ -43,13 +43,13 @@ i = dq/dt, derivando cada expresión (regla del producto en e).
     === "Python"
 
         ```python title="problema_1_2.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_2.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_2.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_2.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_2.m"
         ```
 
 </div>
@@ -65,13 +65,13 @@ q(t) = q(0) + ∫₀ᵗ i dτ. *Nota: En a la condición inicial impresa como «
     === "Python"
 
         ```python title="problema_1_3.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_3.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_3.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_3.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_3.m"
         ```
 
 </div>
@@ -87,13 +87,13 @@ q = I·t con corriente constante.
     === "Python"
 
         ```python title="problema_1_4.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_4.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_4.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_4.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_4.m"
         ```
 
 </div>
@@ -109,13 +109,13 @@ q = ∫₀¹⁰ (t/2) dt = t²/4 evaluada en 10 s.
     === "Python"
 
         ```python title="problema_1_5.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_5.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_5.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_5.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_5.m"
         ```
 
 </div>
@@ -133,13 +133,13 @@ i = dq/dt: pendiente de cada tramo recto de q(t).
     === "Python"
 
         ```python title="problema_1_6.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_6.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_6.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_6.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_6.m"
         ```
 
 </div>
@@ -157,13 +157,13 @@ i = dq/dt: pendiente de cada tramo recto de q(t). *Nota: El problema pide el gr�
     === "Python"
 
         ```python title="problema_1_7.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_7.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_7.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_7.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_7.m"
         ```
 
 </div>
@@ -181,13 +181,13 @@ q = ∫ i dt, área bajo la curva i(t).
     === "Python"
 
         ```python title="problema_1_8.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_8.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_8.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_8.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_8.m"
         ```
 
 </div>
@@ -205,13 +205,13 @@ q = ∫₀ᵗ i dτ por áreas de trapecios bajo i(t).
     === "Python"
 
         ```python title="problema_1_9.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_9.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_9.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_9.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_9.m"
         ```
 
 </div>
@@ -229,13 +229,13 @@ q = I·t con corriente constante.
     === "Python"
 
         ```python title="problema_1_10.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_10.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_10.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_10.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_10.m"
         ```
 
 </div>
@@ -251,13 +251,13 @@ q = I·t; W = V·q con tensión y corriente constantes.
     === "Python"
 
         ```python title="problema_1_11.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_11.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_11.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_11.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_11.m"
         ```
 
 </div>
@@ -273,13 +273,13 @@ q(t) = ∫₀ᵗ i dτ por tramos: parábola, rectas y constante. *Nota: El prob
     === "Python"
 
         ```python title="problema_1_12.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_12.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_12.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_12.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_12.m"
         ```
 
 </div>
@@ -295,13 +295,13 @@ i = dq/dt; p = v·i = 0.2π sen 8πt W; W = ∫₀^0.6 p dt en forma cerrada.
     === "Python"
 
         ```python title="problema_1_13.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_13.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_13.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_13.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_13.m"
         ```
 
 </div>
@@ -317,13 +317,13 @@ q = ∫₀¹ i dt en forma cerrada; p = v·i. *Nota: Se toma q como la carga que
     === "Python"
 
         ```python title="problema_1_14.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_14.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_14.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_14.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_14.m"
         ```
 
 </div>
@@ -339,13 +339,13 @@ v = 5 di/dt; p = v·i; q y W integrando exponenciales en forma cerrada. *Nota: L
     === "Python"
 
         ```python title="problema_1_15.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_15.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_15.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_15.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_15.m"
         ```
 
 </div>
@@ -363,13 +363,13 @@ p = v·i por tramos; W = ∫₀⁴ p dt por tramos. *Nota: La potencia salta de 
     === "Python"
 
         ```python title="problema_1_16.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_16.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_16.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_16.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_16.m"
         ```
 
 </div>
@@ -389,13 +389,13 @@ Conservación de la potencia: Σ p = 0. *Nota: Se toman los datos como potencias
     === "Python"
 
         ```python title="problema_1_17.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_17.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_17.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_17.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_17.m"
         ```
 
 </div>
@@ -413,19 +413,19 @@ Convención pasiva: p = v·i, negativa si la corriente entra por el terminal −
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_18.cir"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_18.cir"
         ```
 
     === "Python"
 
         ```python title="problema_1_18.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_18.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_18.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_18.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_18.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_18.m"
         ```
 
 </div>
@@ -443,19 +443,19 @@ LCK en el nodo superior: 4 = 1 + I.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_19.cir"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_19.cir"
         ```
 
     === "Python"
 
         ```python title="problema_1_19.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_19.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_19.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_19.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_19.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_19.m"
         ```
 
 </div>
@@ -473,19 +473,19 @@ LTK en la malla izquierda: 30 = 12 + Vo.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_20.cir"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_20.cir"
         ```
 
     === "Python"
 
         ```python title="problema_1_20.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_20.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_20.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_20.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_20.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_20.m"
         ```
 
 </div>
@@ -503,13 +503,13 @@ I = P/V; q = I·t; n = q/e.
     === "Python"
 
         ```python title="problema_1_21.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_21.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_21.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_21.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_21.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_21.m"
         ```
 
 </div>
@@ -525,13 +525,13 @@ q = I·t con corriente constante.
     === "Python"
 
         ```python title="problema_1_22.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_22.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_22.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_22.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_22.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_22.m"
         ```
 
 </div>
@@ -547,13 +547,13 @@ W = P·t; costo = W·tarifa.
     === "Python"
 
         ```python title="problema_1_23.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_23.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_23.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_23.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_23.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_23.m"
         ```
 
 </div>
@@ -569,13 +569,13 @@ W = P·t; costo = W·tarifa.
     === "Python"
 
         ```python title="problema_1_24.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_24.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_24.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_24.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_24.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_24.m"
         ```
 
 </div>
@@ -591,13 +591,13 @@ W = P·t; costo = W·tarifa.
     === "Python"
 
         ```python title="problema_1_25.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_25.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_25.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_25.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_25.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_25.m"
         ```
 
 </div>
@@ -613,13 +613,13 @@ I = capacidad/tiempo; P = V·I; W = P·t. *Nota: El «ciclo de vida» de 10 h se
     === "Python"
 
         ```python title="problema_1_26.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_26.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_26.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_26.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_26.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_26.m"
         ```
 
 </div>
@@ -635,13 +635,13 @@ q = I·t; W = ∫ v·I dt con v lineal en t; costo = W·tarifa.
     === "Python"
 
         ```python title="problema_1_27.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_27.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_27.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_27.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_27.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_27.m"
         ```
 
 </div>
@@ -657,13 +657,13 @@ I = P/V; W = P·t; costo = W·tarifa. *Nota: Se toma un año de 365 días.*
     === "Python"
 
         ```python title="problema_1_28.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_28.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_28.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_28.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_28.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_28.m"
         ```
 
 </div>
@@ -679,13 +679,13 @@ W = Σ P·t; costo = W·tarifa.
     === "Python"
 
         ```python title="problema_1_29.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_29.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_29.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_29.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_29.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_29.m"
         ```
 
 </div>
@@ -701,13 +701,13 @@ Cargo fijo más cada escalón por su tarifa.
     === "Python"
 
         ```python title="problema_1_30.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_30.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_30.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_30.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_30.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_30.m"
         ```
 
 </div>
@@ -723,13 +723,13 @@ W = Σ P·t por día, por 365 días; costo = W·tarifa. *Nota: Se toma un año d
     === "Python"
 
         ```python title="problema_1_31.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_31.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_31.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_31.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_31.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_31.m"
         ```
 
 </div>
@@ -747,13 +747,13 @@ t = q/I.
     === "Python"
 
         ```python title="problema_1_32.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_32.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_32.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_32.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_32.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_32.m"
         ```
 
 </div>
@@ -769,13 +769,13 @@ q = I·t con corriente constante.
     === "Python"
 
         ```python title="problema_1_33.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_33.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_33.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_33.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_33.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_33.m"
         ```
 
 </div>
@@ -793,13 +793,13 @@ W = Σ P·Δt sobre los escalones; P media = W/24 h. *Nota: Los escalones se lee
     === "Python"
 
         ```python title="problema_1_34.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_34.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_34.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_34.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_34.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_34.m"
         ```
 
 </div>
@@ -817,13 +817,13 @@ W = Σ P·Δt con escalones de 5 min = 1/12 h. *Nota: Las marcas 8.05, 8.10, …
     === "Python"
 
         ```python title="problema_1_35.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_35.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_35.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_35.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_35.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_35.m"
         ```
 
 </div>
@@ -839,13 +839,13 @@ I = capacidad/t; t = capacidad/I. *Nota: Se supone que toda la capacidad nominal
     === "Python"
 
         ```python title="problema_1_36.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_36.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_36.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_36.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_36.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_36.m"
         ```
 
 </div>
@@ -861,13 +861,13 @@ W = V·q con q = 40 Ah = 144 000 C.
     === "Python"
 
         ```python title="problema_1_37.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_37.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_37.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_37.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_37.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_37.m"
         ```
 
 </div>
@@ -883,13 +883,13 @@ W = P·t.
     === "Python"
 
         ```python title="problema_1_38.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_38.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_38.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_38.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_38.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_38.m"
         ```
 
 </div>
@@ -905,13 +905,13 @@ W = P·t; costo = W·tarifa.
     === "Python"
 
         ```python title="problema_1_39.py"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_39.py"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_39.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_1_39.m"
-        --8<-- "docs/respuestas/src/cap01/problemas/problema_1_39.m"
+        --8<-- "src/course/respuestas/cap01/problemas/problema_1_39.m"
         ```
 
 </div>

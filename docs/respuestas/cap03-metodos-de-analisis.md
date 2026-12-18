@@ -1,7 +1,7 @@
 # Respuestas del capítulo 3: Métodos de análisis
 
 Respuestas de todos los problemas de fin de capítulo, calculadas con las soluciones de
-`src/cap03/soluciones_cap03.py` y verificadas por sus pruebas.
+`src/course/respuestas/cap03/soluciones_cap03.py` y verificadas por sus pruebas.
 No provienen del apéndice de respuestas del libro.
 Las magnitudes van en unidades del SI.
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
@@ -23,19 +23,19 @@ LCK en el único nodo libre: (v − 9)/1k + v/2k + (v − 6)/4k = 0.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_1.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_1.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_1.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_1.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_1.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_1.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_1.m"
         ```
 
 </div>
@@ -53,19 +53,19 @@ LCK en v1 y v2; sistema 2×2.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_2.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_2.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_2.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_2.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_2.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_2.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_2.m"
         ```
 
 </div>
@@ -83,19 +83,19 @@ LCK en vo: 10 − 2 = vo(1/10 + 1/20 + 1/30 + 1/60); luego ley de Ohm.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_3.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_3.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_3.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_3.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_3.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_3.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_3.m"
         ```
 
 </div>
@@ -113,19 +113,19 @@ Los dos nodos sólo se acoplan por la fuente de 2 A: LCK en cada uno por separad
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_4.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_4.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_4.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_4.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_4.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_4.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_4.m"
         ```
 
 </div>
@@ -143,19 +143,19 @@ LCK en el nodo superior: (vo − 30)/2k + (vo − 20)/5k + vo/4k = 0.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_5.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_5.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_5.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_5.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_5.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_5.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_5.m"
         ```
 
 </div>
@@ -173,19 +173,19 @@ Supernodo vo–R con vo − vR = 10: (vo − 12)/4 + vo/6 + (vo − 10)/2 = 0.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_6.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_6.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_6.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_6.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_6.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_6.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_6.m"
         ```
 
 </div>
@@ -203,19 +203,19 @@ LCK: 2 = Vx/10 + Vx/20 + 0.2Vx.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_7.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_7.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_7.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_7.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_7.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_7.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_7.m"
         ```
 
 </div>
@@ -233,19 +233,19 @@ LCK en A y B con vC = 4vo; sistema 2×2.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_8.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_8.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_8.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_8.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_8.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_8.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_8.m"
         ```
 
 </div>
@@ -263,19 +263,19 @@ Supernodo A–B con vA − vB = 60Ib e Ib = (24 − vA)/250.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_9.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_9.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_9.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_9.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_9.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_9.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_9.m"
         ```
 
 </div>
@@ -293,19 +293,19 @@ LCK en L, M y R con Io = vL/8; sistema 3×3.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_10.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_10.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_10.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_10.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_10.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_10.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_10.m"
         ```
 
 </div>
@@ -323,19 +323,19 @@ LCK en Vo con vT = −12 V: (vo − 36)/1 + vo/2 + (vo + 12)/4 = 0; p = v²/R.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_11.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_11.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_11.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_11.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_11.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_11.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_11.m"
         ```
 
 </div>
@@ -353,19 +353,19 @@ LCK en A y B con Ix = vA/2; sistema 2×2.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_12.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_12.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_12.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_12.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_12.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_12.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_12.m"
         ```
 
 </div>
@@ -383,19 +383,19 @@ LCK en v1 y v2; la corriente de la rama serie es (v1 − v2 − 2)/2.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_13.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_13.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_13.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_13.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_13.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_13.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_13.m"
         ```
 
 </div>
@@ -413,19 +413,19 @@ LCK en A y B; sistema 2×2.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_14.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_14.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_14.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_14.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_14.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_14.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_14.m"
         ```
 
 </div>
@@ -443,19 +443,19 @@ Supernodo L–M y LCK en R; p = Gv².
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_15.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_15.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_15.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_15.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_15.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_15.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_15.m"
         ```
 
 </div>
@@ -473,19 +473,19 @@ v3 = 13 V; supernodo v1–v2 con v1 = 3v2.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_16.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_16.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_16.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_16.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_16.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_16.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_16.m"
         ```
 
 </div>
@@ -503,19 +503,19 @@ LCK en T y B con io = (60 − vT)/4. *Nota: El enunciado pide i1 y la figura só
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_17.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_17.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_17.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_17.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_17.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_17.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_17.m"
         ```
 
 </div>
@@ -533,19 +533,19 @@ Supernodo 1–3 y LCK en el nodo 2.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_18.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_18.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_18.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_18.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_18.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_18.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_18.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_18.m"
         ```
 
 </div>
@@ -563,19 +563,19 @@ LCK en v1, v2 y v3; sistema 3×3.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_19.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_19.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_19.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_19.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_19.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_19.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_19.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_19.m"
         ```
 
 </div>
@@ -593,19 +593,19 @@ Un solo supernodo con los tres nodos: v1/4 + v2/1 + v3/4 = 0, v1 − v3 = 12, v1
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_20.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_20.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_20.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_20.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_20.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_20.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_20.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_20.m"
         ```
 
 </div>
@@ -623,19 +623,19 @@ Toda la corriente de la fuente llega a v2: v2 = 3 V; con vX = v2 − 3vo, LCK en
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_21.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_21.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_21.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_21.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_21.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_21.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_21.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_21.m"
         ```
 
 </div>
@@ -653,19 +653,19 @@ LCK en v1 y v2 con vY = −5vo y vo = 12 − v1.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_22.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_22.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_22.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_22.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_22.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_22.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_22.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_22.m"
         ```
 
 </div>
@@ -683,19 +683,19 @@ LCK en A y en el supernodo B–C con vB − vC = 2Vo.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_23.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_23.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_23.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_23.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_23.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_23.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_23.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_23.m"
         ```
 
 </div>
@@ -713,19 +713,19 @@ LCK en A, M y B (el nodo C queda fijado por los 2 A); sistema 3×3.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_24.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_24.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_24.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_24.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_24.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_24.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_24.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_24.m"
         ```
 
 </div>
@@ -743,19 +743,19 @@ LCK en los cuatro nodos; G·v = i de 4×4.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_25.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_25.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_25.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_25.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_25.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_25.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_25.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_25.m"
         ```
 
 </div>
@@ -773,19 +773,19 @@ LCK en v1, v2 y v3 con io = (v1 − v3)/10; sistema 3×3.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_26.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_26.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_26.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_26.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_26.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_26.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_26.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_26.m"
         ```
 
 </div>
@@ -803,19 +803,19 @@ LCK en v1, v2 y v3 con io = 4v2; sistema 3×3.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_27.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_27.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_27.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_27.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_27.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_27.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_27.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_27.m"
         ```
 
 </div>
@@ -833,19 +833,19 @@ LCK en a, b, c y d (cada fuente en serie con su resistor); sistema 4×4.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_28.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_28.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_28.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_28.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_28.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_28.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_28.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_28.m"
         ```
 
 </div>
@@ -863,19 +863,19 @@ LCK en los cuatro nodos; G·v = i de 4×4.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_29.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_29.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_29.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_29.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_29.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_29.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_29.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_29.m"
         ```
 
 </div>
@@ -893,19 +893,19 @@ LTK en el lazo 40 Ω–120 V: Io = 120/40; LCK en vo: vo = 80·2Io. *Nota: Los d
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_30.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_30.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_30.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_30.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_30.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_30.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_30.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_30.m"
         ```
 
 </div>
@@ -923,19 +923,19 @@ Supernodo v1–v2 con v2 − v1 = 4Io = v3 y LCK en v3; vo = v1 − v3.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_31.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_31.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_31.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_31.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_31.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_31.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_31.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_31.m"
         ```
 
 </div>
@@ -953,19 +953,19 @@ Las tres fuentes de tensión fijan los nodos: v2 = 12, v1 = v2 − 10, v3 = v2 �
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_32.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_32.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_32.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_32.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_32.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_32.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_32.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_32.m"
         ```
 
 </div>
@@ -985,13 +985,13 @@ Los dos tienen 4 nodos (el a, un K4 con una rama doble; el b, un K4): basta llev
     === "Python"
 
         ```python title="problema_3_33.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_33.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_33.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_33.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_33.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_33.m"
         ```
 
 </div>
@@ -1009,13 +1009,13 @@ a) es una rueda: B al centro y A–E–C–D en el contorno. b) es un K5 sin la 
     === "Python"
 
         ```python title="problema_3_34.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_34.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_34.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_34.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_34.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_34.m"
         ```
 
 </div>
@@ -1033,19 +1033,19 @@ LTK en los dos lazos: 7k i1 − 5k i2 = 10, −5k i1 + 9k i2 = 20; vo = 4k i2.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_35.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_35.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_35.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_35.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_35.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_35.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_35.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_35.m"
         ```
 
 </div>
@@ -1063,19 +1063,19 @@ LTK: 10 i1 − 6 i2 = 12, −6 i1 + 8 i2 = −10; vo = 6(i1 − i2).
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_36.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_36.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_36.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_36.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_36.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_36.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_36.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_36.m"
         ```
 
 </div>
@@ -1093,19 +1093,19 @@ LTK con vo = −2 i1: 6 i1 − i2 = −3, −9 i1 + 6 i2 = 3.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_37.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_37.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_37.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_37.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_37.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_37.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_37.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_37.m"
         ```
 
 </div>
@@ -1123,19 +1123,19 @@ Superlazo i1–i2 con i2 − i1 = 4; i3 = −2 por la fuente de 2 A; LTK en i4; 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_38.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_38.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_38.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_38.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_38.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_38.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_38.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_38.m"
         ```
 
 </div>
@@ -1153,19 +1153,19 @@ LTK con Ix = i1 − i2: 8 i1 − 4 i2 = 10, −6 i1 + 8 i2 = −12.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_39.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_39.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_39.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_39.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_39.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_39.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_39.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_39.m"
         ```
 
 </div>
@@ -1183,19 +1183,19 @@ LTK en los tres lazos; io = i1. *Nota: El puente está equilibrado (6/4 = 6/4): 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_40.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_40.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_40.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_40.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_40.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_40.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_40.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_40.m"
         ```
 
 </div>
@@ -1213,19 +1213,19 @@ LTK en los tres lazos; i = i3 − i2.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_41.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_41.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_41.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_41.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_41.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_41.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_41.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_41.m"
         ```
 
 </div>
@@ -1243,19 +1243,19 @@ LTK en los tres lazos; sistema 3×3.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_42.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_42.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_42.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_42.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_42.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_42.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_42.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_42.m"
         ```
 
 </div>
@@ -1273,19 +1273,19 @@ LTK en los tres lazos; io = i3 y vab = 30 io.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_43.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_43.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_43.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_43.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_43.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_43.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_43.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_43.m"
         ```
 
 </div>
@@ -1303,19 +1303,19 @@ Superlazo i2–i3 con i3 − i2 = 3 y LTK en i1; io = i2 − i1.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_44.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_44.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_44.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_44.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_44.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_44.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_44.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_44.m"
         ```
 
 </div>
@@ -1333,19 +1333,19 @@ Superlazo i1–i2 con i2 − i1 = 4 y LTK en i3 e i4; i = i3.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_45.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_45.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_45.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_45.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_45.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_45.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_45.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_45.m"
         ```
 
 </div>
@@ -1363,19 +1363,19 @@ LTK con vo = 3 i1: 11 i1 − 8 i2 = 12, −2 i1 + 14 i2 = 0.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_46.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_46.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_46.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_46.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_46.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_46.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_46.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_46.m"
         ```
 
 </div>
@@ -1393,19 +1393,19 @@ Las dos fuentes de corriente fijan iA = 5 e iB = 3; LTK en iC, iD, iE; tensiones
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_47.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_47.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_47.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_47.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_47.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_47.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_47.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_47.m"
         ```
 
 </div>
@@ -1423,19 +1423,19 @@ LTK en los cuatro lazos (en kΩ y mA); la corriente que baja es i2 − i3.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_48.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_48.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_48.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_48.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_48.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_48.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_48.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_48.m"
         ```
 
 </div>
@@ -1453,19 +1453,19 @@ Superlazo de los dos lazos inferiores con i2 − i1 = 2io e io = −i1; LTK en e
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_49.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_49.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_49.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_49.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_49.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_49.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_49.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_49.m"
         ```
 
 </div>
@@ -1483,19 +1483,19 @@ Superlazo i2–i3 con i3 − i2 = 3io y LTK en i1; io = i1.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_50.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_50.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_50.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_50.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_50.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_50.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_50.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_50.m"
         ```
 
 </div>
@@ -1513,19 +1513,19 @@ i1 = 5 A; LTK en los dos lazos inferiores; vo = 4(i2 − i3).
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_51.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_51.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_51.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_51.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_51.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_51.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_51.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_51.m"
         ```
 
 </div>
@@ -1543,19 +1543,19 @@ Superlazo i2–i3 con i3 − i2 = 3 y vo = 2(i1 − i2); LTK en i1.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_52.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_52.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_52.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_52.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_52.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_52.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_52.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_52.m"
         ```
 
 </div>
@@ -1573,19 +1573,19 @@ I4 = −3 mA por la fuente del borde; LTK en los otros cuatro lazos (en kΩ y mA
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_53.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_53.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_53.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_53.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_53.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_53.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_53.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_53.m"
         ```
 
 </div>
@@ -1603,19 +1603,19 @@ LTK en los tres lazos (en kΩ y mA).
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_54.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_54.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_54.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_54.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_54.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_54.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_54.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_54.m"
         ```
 
 </div>
@@ -1633,19 +1633,19 @@ Supernodo TL–TR (vTL − vTR = 10), vBL = 8 V y LCK en X: vTR = 4 V, vX = 8 V.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_55.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_55.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_55.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_55.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_55.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_55.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_55.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_55.m"
         ```
 
 </div>
@@ -1663,19 +1663,19 @@ LTK en los tres lazos; v1 = 2 i3, v2 = 2 i2.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_56.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_56.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_56.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_56.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_56.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_56.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_56.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_56.m"
         ```
 
 </div>
@@ -1693,19 +1693,19 @@ Un solo lazo: V2 = 4k·io, V1 = 100 − V2 y R ∥ 3k = V1/io.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_57.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_57.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_57.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_57.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_57.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_57.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_57.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_57.m"
         ```
 
 </div>
@@ -1723,19 +1723,19 @@ LTK en los tres lazos; por simetría i2 = 0 e i3 = −i1.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_58.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_58.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_58.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_58.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_58.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_58.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_58.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_58.m"
         ```
 
 </div>
@@ -1753,19 +1753,19 @@ LTK en el lazo B: 40 Io = 120; el lazo C lleva 2Io y vo = 80·2Io. *Nota: Igual 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_59.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_59.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_59.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_59.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_59.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_59.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_59.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_59.m"
         ```
 
 </div>
@@ -1783,19 +1783,19 @@ io = −i1 e i3 = 0.5io; LTK en los dos lazos inferiores; p = Ri².
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_60.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_60.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_60.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_60.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_60.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_60.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_60.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_60.m"
         ```
 
 </div>
@@ -1813,19 +1813,19 @@ i1 = is; LTK en los otros dos lazos con vo = 30(i1 − i2); io = i3.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_61.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_61.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_61.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_61.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_61.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_61.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_61.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_61.m"
         ```
 
 </div>
@@ -1843,19 +1843,19 @@ Un superlazo con los tres lazos: 4 i1 + 8 i2 + 2 i3 = 60, i2 − i1 = 4, i2 − 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_62.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_62.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_62.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_62.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_62.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_62.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_62.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_62.m"
         ```
 
 </div>
@@ -1873,19 +1873,19 @@ LCK en N: −vx/2 = 3 + vx/4, vx = −4 V; LCK en T con ix = (50 − vT)/10.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_63.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_63.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_63.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_63.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_63.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_63.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_63.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_63.m"
         ```
 
 </div>
@@ -1903,19 +1903,19 @@ LCK en A y en el supernodo B–M, con io = (vA − vM)/10 y vo = vA − vB.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_64.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_64.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_64.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_64.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_64.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_64.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_64.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_64.m"
         ```
 
 </div>
@@ -1933,19 +1933,19 @@ LTK en los cinco lazos; sistema 5×5.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_65.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_65.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_65.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_65.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_65.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_65.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_65.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_65.m"
         ```
 
 </div>
@@ -1963,19 +1963,19 @@ LTK en los cinco lazos (Ω y V); se resuelve el sistema 5×5.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_66.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_66.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_66.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_66.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_66.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_66.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_66.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_66.m"
         ```
 
 </div>
@@ -1995,19 +1995,19 @@ G por inspección (diagonal: suma de conductancias; fuera: menos la conductancia
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_67.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_67.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_67.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_67.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_67.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_67.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_67.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_67.m"
         ```
 
 </div>
@@ -2025,19 +2025,19 @@ Nodal por inspección en A y B (la rama 25 Ω–24 V como fuente de Norton).
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_68.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_68.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_68.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_68.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_68.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_68.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_68.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_68.m"
         ```
 
 </div>
@@ -2055,19 +2055,19 @@ G por inspección y vector de fuentes de corriente que entran a cada nodo.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_69.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_69.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_69.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_69.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_69.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_69.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_69.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_69.m"
         ```
 
 </div>
@@ -2085,19 +2085,19 @@ G diagonal por inspección (no hay conductancia entre V1 y V2); se reemplaza ix.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_70.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_70.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_70.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_70.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_70.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_70.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_70.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_70.m"
         ```
 
 </div>
@@ -2115,19 +2115,19 @@ R por inspección y tensiones de fuente de cada lazo.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_71.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_71.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_71.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_71.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_71.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_71.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_71.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_71.m"
         ```
 
 </div>
@@ -2145,19 +2145,19 @@ R por inspección: en la diagonal, la suma de resistencias del lazo; fuera, meno
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_72.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_72.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_72.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_72.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_72.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_72.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_72.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_72.m"
         ```
 
 </div>
@@ -2175,19 +2175,19 @@ R por inspección (i2 e i4 no comparten resistor: su borde común es un conducto
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_73.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_73.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_73.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_73.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_73.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_73.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_73.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_73.m"
         ```
 
 </div>
@@ -2205,13 +2205,13 @@ R por inspección; cada fuente suma si la corriente horaria sale por su borne +.
     === "Python"
 
         ```python title="problema_3_74.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_74.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_74.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_74.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_74.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_74.m"
         ```
 
 </div>
@@ -2229,19 +2229,19 @@ Netlist de ngspice (análisis .op); las corrientes de lazo son las de los arcos 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_75.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_75.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_75.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_75.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_75.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_75.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_75.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_75.m"
         ```
 
 </div>
@@ -2257,19 +2257,19 @@ Netlist de ngspice; la fuente io = 4v2 es una G (fuente de corriente controlada 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_76.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_76.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_76.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_76.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_76.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_76.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_76.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_76.m"
         ```
 
 </div>
@@ -2287,19 +2287,19 @@ Netlist de ngspice; 2ix = 2(V1/2) es una G de 1 S controlada por V1.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_77.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_77.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_77.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_77.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_77.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_77.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_77.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_77.m"
         ```
 
 </div>
@@ -2317,19 +2317,19 @@ Netlist de ngspice; 2i = 2(v3/4) es una E de ganancia 0.5 controlada por v3.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_78.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_78.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_78.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_78.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_78.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_78.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_78.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_78.m"
         ```
 
 </div>
@@ -2347,19 +2347,19 @@ Netlist de ngspice (análisis .op).
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_79.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_79.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_79.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_79.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_79.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_79.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_79.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_79.m"
         ```
 
 </div>
@@ -2377,19 +2377,19 @@ Netlist de ngspice; 6Io = 6(−v4/2) es una E de ganancia −3 controlada por v4
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_80.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_80.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_80.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_80.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_80.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_80.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_80.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_80.m"
         ```
 
 </div>
@@ -2405,19 +2405,19 @@ Netlist de ngspice; 3vx es una E de ganancia 3 controlada por v1 − v4.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_81.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_81.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_81.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_81.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_81.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_81.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_81.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_81.m"
         ```
 
 </div>
@@ -2433,19 +2433,19 @@ Se dibuja un nodo por número y un elemento por línea; las tensiones, por anál
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_82.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_82.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_82.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_82.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_82.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_82.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_82.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_82.m"
         ```
 
 </div>
@@ -2461,19 +2461,19 @@ LCK en el nodo 2 con la serie 70 + 30 Ω; ngspice lo confirma.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_83.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_83.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_83.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_83.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_83.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_83.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_83.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_83.m"
         ```
 
 </div>
@@ -2493,19 +2493,19 @@ Salida: vo = 50Io·20k = 10⁶ Io; entrada: Io = (vo/100 − 3 mV)/4k; se despej
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_84.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_84.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_84.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_84.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_84.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_84.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_84.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_84.m"
         ```
 
 </div>
@@ -2521,13 +2521,13 @@ p = V²RL/(9 + RL)² es máxima cuando dp/dRL = 0, es decir RL = 9 Ω. *Nota: La
     === "Python"
 
         ```python title="problema_3_85.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_85.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_85.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_85.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_85.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_85.m"
         ```
 
 </div>
@@ -2545,19 +2545,19 @@ LTK de entrada: 30 mV = 1k I + 2k·401 I; vo = −400 I·5k.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_86.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_86.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_86.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_86.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_86.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_86.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_86.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_86.m"
         ```
 
 </div>
@@ -2575,19 +2575,19 @@ Dos divisores: v1 = vs·500/2500; vo = −60v1·400/600.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_87.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_87.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_87.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_87.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_87.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_87.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_87.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_87.m"
         ```
 
 </div>
@@ -2605,19 +2605,19 @@ LCK en A y en la salida, con Io = (vA − vo/1000)/2k y vo = −40Io·10k.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_88.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_88.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_88.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_88.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_88.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_88.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_88.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_88.m"
         ```
 
 </div>
@@ -2635,19 +2635,19 @@ LTK base–emisor: IB = (3 + 0.7 − VBE)/100k; LTK colector–emisor: VCE = 15 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_89.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_89.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_89.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_89.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_89.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_89.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_89.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_89.m"
         ```
 
 </div>
@@ -2665,13 +2665,13 @@ IE = vo/500, IB = IE/(1 + β); LTK de entrada.
     === "Python"
 
         ```python title="problema_3_90.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_90.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_90.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_90.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_90.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_90.m"
         ```
 
 </div>
@@ -2689,19 +2689,19 @@ Thevenin de la base (0.75 V, 1.5 kΩ); LTK de entrada con IE = 201 IB; LTK colec
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_91.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_91.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_91.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_91.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_91.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_91.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_91.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_91.m"
         ```
 
 </div>
@@ -2719,19 +2719,19 @@ LTK 12 V → 5 kΩ → 10 kΩ → base–emisor → 4 kΩ, con 101 IB en el 5 k�
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_92.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_92.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_92.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_92.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_92.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_92.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_92.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_92.m"
         ```
 
 </div>
@@ -2749,19 +2749,19 @@ Nodos A y B: (vA − 24)/4 + vA/2 + (vA + 2vB)/2 + (vA − vB) = 0 y (vB − vA)
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_93.cir"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_93.cir"
         ```
 
     === "Python"
 
         ```python title="problema_3_93.py"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_93.py"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_93.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_3_93.m"
-        --8<-- "docs/respuestas/src/cap03/problemas/problema_3_93.m"
+        --8<-- "src/course/respuestas/cap03/problemas/problema_3_93.m"
         ```
 
 </div>

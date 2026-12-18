@@ -211,19 +211,19 @@ La tensión, en cambio, parte con pendiente positiva y sube de 4 V a 12 V sin so
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_1.cir"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_1.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_8_1.py"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_1.py"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_8_1.m"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_1.m"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_1.m"
         ```
 
 ### Ejemplo 8.2 del libro: tres variables y sus derivadas
@@ -295,19 +295,19 @@ Por eso en un circuito de segundo orden no basta el valor inicial: dos respuesta
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_2.cir"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_2.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_8_2.py"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_2.py"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_8_2.m"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_2.m"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_2.m"
         ```
 
 *Libro: sección 8.2, ecuaciones (8.1a) y (8.1b), figuras 8.2–8.7, ejemplos 8.1 y 8.2, pp. 314–319.*
@@ -687,13 +687,13 @@ Primero el inductor ajusta su corriente como en un circuito *RL*, y después el 
     === "Python"
 
         ```python title="ejemplo_8_3.py"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_3.py"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_8_3.m"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_3.m"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_3.m"
         ```
 
 ### Ejemplo 8.4 del libro: un circuito subamortiguado
@@ -755,19 +755,19 @@ Que la respuesta sea subamortiguada no significa que la oscilación sea visible:
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_4.cir"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_4.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_8_4.py"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_4.py"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_8_4.m"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_4.m"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_4.m"
         ```
 
 ### Ejemplo: conexión de un banco de capacitores junto a otro en servicio
@@ -1055,13 +1055,13 @@ Las otras dos cruzan el cero una sola vez (a los 0.067 s y a los 0.1 s) y vuelve
     === "Python"
 
         ```python title="ejemplo_8_5.py"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_5.py"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_8_5.m"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_5.m"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_5.m"
         ```
 
 ### Ejemplo 8.6 del libro: un RLC en paralelo tras una maniobra
@@ -1140,19 +1140,19 @@ La resistencia crítica del paralelo es $\tfrac{1}{2}\sqrt{L/C} = 70.7\,\Omega$;
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_6.cir"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_6.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_8_6.py"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_6.py"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_8_6.m"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_6.m"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_6.m"
         ```
 
 *Libro: sección 8.4, ecuaciones (8.27)–(8.38), figuras 8.13–8.17, ejemplos 8.5 y 8.6, pp. 326–331.*
@@ -1381,19 +1381,19 @@ Con $R = 1\,\Omega$ el capacitor supera los 24 V en un 62 %, más que el límite
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_7.cir"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_7.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_8_7.py"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_7.py"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_8_7.m"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_7.m"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_7.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1627,19 +1627,19 @@ La resistencia crítica es $\tfrac{1}{2}\sqrt{L/C} = 25\,\Omega$ y los 10 Ω dan
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_8.cir"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_8.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_8_8.py"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_8.py"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_8_8.m"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_8.m"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_8.m"
         ```
 
 ### Ejemplo: filtro *LC* de un enlace de cd ante un escalón de carga
@@ -1863,19 +1863,19 @@ Ninguna de las dos fórmulas de $\alpha$ lo habría dado, porque aquí $2\alpha 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_9.cir"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_9.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_8_9.py"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_9.py"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_8_9.m"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_9.m"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_9.m"
         ```
 
 ### Ejemplo 8.10 del libro: dos inductores
@@ -1940,19 +1940,19 @@ Las dos raíces reales dan dos constantes de tiempo, 1/3 s y 1/10 s, que no son 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_10.cir"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_10.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_8_10.py"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_10.py"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_8_10.m"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_10.m"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_10.m"
         ```
 
 ### Ejemplo: tensión transitoria de restablecimiento al despejar una falla
@@ -2115,19 +2115,19 @@ Con resistores iguales, $\omega_0 = 1/(R\sqrt{C_1C_2})$ y $\zeta = \sqrt{C_1/C_2
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_11.cir"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_11.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_8_11.py"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_11.py"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_8_11.m"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_11.m"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_11.m"
         ```
 
 *Libro: sección 8.8, figuras 8.33 y 8.34, ejemplo 8.11, pp. 344–346.*
@@ -2219,19 +2219,19 @@ El máximo, 5.09 V, está inmediatamente después del final del pulso: la corrie
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_12.cir"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_12.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_8_12.py"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_12.py"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_8_12.m"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_12.m"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_12.m"
         ```
 
 ### Ejemplo 8.13 del libro: una maniobra simulada y resuelta a mano
@@ -2294,19 +2294,19 @@ El libro gira el inductor y el capacitor en el esquema para que la corriente ent
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_13.cir"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_13.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_8_13.py"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_13.py"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_8_13.m"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_13.m"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_13.m"
         ```
 
 *Libro: sección 8.9, figuras 8.35–8.43, ejemplos 8.12 y 8.13, pp. 346–349.*
@@ -2401,13 +2401,13 @@ Los valores finales también se corresponden: en el original el inductor termina
     === "Python"
 
         ```python title="ejemplo_8_14.py"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_14.py"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_8_14.m"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_14.m"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_14.m"
         ```
 
 ### Ejemplo 8.15 del libro: el dual de tres mallas
@@ -2462,13 +2462,13 @@ El dual hereda esa propiedad, con los papeles cambiados.
     === "Python"
 
         ```python title="ejemplo_8_15.py"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_15.py"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_8_15.m"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_15.m"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_15.m"
         ```
 
 *Libro: sección 8.10, tabla 8.1, figuras 8.44–8.51, ejemplos 8.14 y 8.15, pp. 350–352.*
@@ -2540,19 +2540,19 @@ Esa es la tensión que aparece entre los contactos del interruptor.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_16.cir"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_16.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_8_16.py"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_16.py"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_8_16.m"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_16.m"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_16.m"
         ```
 
 !!! warning "Errata del libro"
@@ -2627,19 +2627,19 @@ Un suavizador mejor (menos retrasado) tendría una frecuencia natural más cerca
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_17.cir"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_17.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_8_17.py"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_17.py"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_8_17.m"
-        --8<-- "docs/apuntes/src/cap08/ejemplo_8_17.m"
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_17.m"
         ```
 
 *Libro: sección 8.11, figuras 8.52–8.57, ejemplos 8.16 y 8.17, pp. 353–356.*

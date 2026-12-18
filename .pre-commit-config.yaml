@@ -57,10 +57,10 @@ repos:
         language: system
         types: [python]
 
-      # Tipos de tools/ y tests/ ([tool.pyright] en pyproject.toml). Mira el proyecto entero, no sólo los archivos
-      # cambiados: un cambio de firma rompe a quien la llama en otro archivo.
+      # Tipos de src/coursetools/ y tests/coursetools/ ([tool.pyright] en pyproject.toml). Mira el proyecto
+      # entero, no sólo los archivos cambiados: un cambio de firma rompe a quien la llama en otro archivo.
       - id: pyright
-        name: pyright (tipos de tools/ y tests/)
+        name: pyright (tipos de src/coursetools/ y tests/coursetools/)
         entry: uv run --frozen --group doc --group book --group exercises --group graficas pyright
         language: system
         types: [python]

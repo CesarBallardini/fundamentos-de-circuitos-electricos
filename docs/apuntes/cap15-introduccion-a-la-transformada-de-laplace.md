@@ -168,13 +168,13 @@ Para el impulso se usa un pulso de área 1 y ancho $\varepsilon$, cuya transform
     === "Python"
 
         ```python title="ejemplo_15_1.py"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_1.py"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_15_1.m"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_1.m"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_1.m"
         ```
 
 ### Ejemplo 15.2 del libro: el seno con la identidad de Euler
@@ -213,13 +213,13 @@ Sin integrar, los teoremas de la sección 15.3 dan el comienzo de la función: $
     === "Python"
 
         ```python title="ejemplo_15_2.py"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_2.py"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_15_2.m"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_2.m"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_2.m"
         ```
 
 ### Los pares básicos y sus polos
@@ -531,13 +531,13 @@ En $s = 3$, la fórmula y la suma de los tres términos dan 1.0667.
     === "Python"
 
         ```python title="ejemplo_15_3.py"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_3.py"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_15_3.m"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_3.m"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_3.m"
         ```
 
 ### Ejemplo 15.4 del libro: derivación en frecuencia
@@ -582,13 +582,13 @@ El comienzo de la función también coincide: para $s$ grande, $F(s) \approx 12/
     === "Python"
 
         ```python title="ejemplo_15_4.py"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_4.py"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_15_4.m"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_4.m"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_4.m"
         ```
 
 ### Ejemplo 15.5 del libro: la función compuerta
@@ -628,13 +628,13 @@ Cuando $s \to 0$, $e^{-2s} - e^{-3s} \approx s$ y $G \to 10$: es el área de la 
     === "Python"
 
         ```python title="ejemplo_15_5.py"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_5.py"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_15_5.m"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_5.m"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_5.m"
         ```
 
 ### Ejemplo 15.6 del libro: una función periódica
@@ -677,13 +677,13 @@ Con $s = 1$, $F_1 = 2\,(1 - 2 \times 0.36788) = 0.52848$ y $F = 0.52848/0.86466 
     === "Python"
 
         ```python title="ejemplo_15_6.py"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_6.py"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_15_6.m"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_6.m"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_6.m"
         ```
 
 ### Ejemplo 15.7 del libro: valores inicial y final
@@ -731,13 +731,13 @@ El teorema del valor inicial aplicado a la derivada da además $h'(0^+) = \lim_{
     === "Python"
 
         ```python title="ejemplo_15_7.py"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_7.py"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_15_7.m"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_7.m"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_7.m"
         ```
 
 Todos los pares de la tabla y los resultados de estos ejemplos se verificaron con una inversión numérica (Talbot) o, en los que tienen retardos, calculando numéricamente la integral (15.1) en varios valores reales de $s$.
@@ -1002,13 +1002,13 @@ En sentido directo, la integral (15.1) de $f(t)$ calculada numéricamente en $s 
     === "Python"
 
         ```python title="ejemplo_15_8.py"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_8.py"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_15_8.m"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_8.m"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_8.m"
         ```
 
 ### Ejemplo 15.9 del libro: tres polos simples
@@ -1062,13 +1062,13 @@ El método algebraico del libro lleva al sistema $12 = 6A$, $0 = 5A + 3B + 2C$, 
     === "Python"
 
         ```python title="ejemplo_15_9.py"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_9.py"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_15_9.m"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_9.m"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_9.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1114,13 +1114,13 @@ La inversión numérica de $V(s)$ reproduce $v(t)$ con un error del orden de $10
     === "Python"
 
         ```python title="ejemplo_15_10.py"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_10.py"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_15_10.m"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_10.m"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_10.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1194,13 +1194,13 @@ En $t = 1\,\text{s}$ las dos formas de $h(t)$ dan 0.1341, y la inversión numér
     === "Python"
 
         ```python title="ejemplo_15_11.py"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_11.py"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_15_11.m"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_11.m"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_11.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1436,13 +1436,13 @@ El área del trapecio, 4, es el producto de las áreas de los pulsos, $2 \times 
     === "Python"
 
         ```python title="ejemplo_15_12.py"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_12.py"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_15_12.m"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_12.m"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_12.m"
         ```
 
 ### Ejemplo 15.13 del libro: convolución con un escalón
@@ -1494,13 +1494,13 @@ En $t = 0.5$, 1 y 2 s la integral numérica de $g$ da 0.125, 0.5 y 0.5.
     === "Python"
 
         ```python title="ejemplo_15_13.py"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_13.py"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_15_13.m"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_13.m"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_13.m"
         ```
 
 Dos problemas de práctica de la sección sirven de control.
@@ -1553,19 +1553,19 @@ La convolución numérica del pulso con $e^{-t}$ y la integración de $L\,di_o/d
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_14.cir"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_14.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_15_14.py"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_14.py"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_15_14.m"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_14.m"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_14.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1721,13 +1721,13 @@ Los exponentes $-2$ y $-4$ son las raíces de $s^2 + 6s + 8$, la ecuación carac
     === "Python"
 
         ```python title="ejemplo_15_15.py"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_15.py"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_15_15.m"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_15.m"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_15.m"
         ```
 
 ### Ejemplo 15.16 del libro: una ecuación integrodiferencial
@@ -1794,13 +1794,13 @@ La integración numérica de la ecuación da $y(1) = -0.1571$, igual que la fór
     === "Python"
 
         ```python title="ejemplo_15_16.py"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_16.py"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_15_16.m"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_16.m"
+        --8<-- "src/course/apuntes/cap15/ejemplo_15_16.m"
         ```
 
 Dos problemas de práctica de la sección sirven de control.

@@ -65,19 +65,19 @@ $v_2 - v_1 = 2$. **Resultado:** $v_1 = -7.333\,\text{V}$, $v_2 = -5.333\,\text{V
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/apuntes/src/cap03/ejemplo_3_3.cir"
+    --8<-- "src/course/apuntes/cap03/ejemplo_3_3.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_3_3.py"
-    --8<-- "docs/apuntes/src/cap03/ejemplo_3_3.py"
+    --8<-- "src/course/apuntes/cap03/ejemplo_3_3.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_3_3.m"
-    --8<-- "docs/apuntes/src/cap03/ejemplo_3_3.m"
+    --8<-- "src/course/apuntes/cap03/ejemplo_3_3.m"
     ```
 
 ## Problema de práctica 3.3
@@ -109,19 +109,19 @@ serie con el resistor de 2 Ω mide $i$.
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/exercises/src/cap03/practica_3_3.cir"
+    --8<-- "src/course/exercises/cap03/practica_3_3.cir"
     ```
 
 === "Python"
 
     ```python title="practica_3_3.py"
-    --8<-- "docs/exercises/src/cap03/practica_3_3.py"
+    --8<-- "src/course/exercises/cap03/practica_3_3.py"
     ```
 
 === "Octave"
 
     ```matlab title="practica_3_3.m"
-    --8<-- "docs/exercises/src/cap03/practica_3_3.m"
+    --8<-- "src/course/exercises/cap03/practica_3_3.m"
     ```
 
 ## Ejemplo 3.10: tensiones de nodo con PSpice
@@ -152,19 +152,19 @@ resistores absorben la suma, $499.35\,\text{W}$.
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/apuntes/src/cap03/ejemplo_3_10.cir"
+    --8<-- "src/course/apuntes/cap03/ejemplo_3_10.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_3_10.py"
-    --8<-- "docs/apuntes/src/cap03/ejemplo_3_10.py"
+    --8<-- "src/course/apuntes/cap03/ejemplo_3_10.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_3_10.m"
-    --8<-- "docs/apuntes/src/cap03/ejemplo_3_10.m"
+    --8<-- "src/course/apuntes/cap03/ejemplo_3_10.m"
     ```
 
 ## Problema de práctica 3.10
@@ -199,19 +199,19 @@ $$
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/exercises/src/cap03/practica_3_10.cir"
+    --8<-- "src/course/exercises/cap03/practica_3_10.cir"
     ```
 
 === "Python"
 
     ```python title="practica_3_10.py"
-    --8<-- "docs/exercises/src/cap03/practica_3_10.py"
+    --8<-- "src/course/exercises/cap03/practica_3_10.py"
     ```
 
 === "Octave"
 
     ```matlab title="practica_3_10.m"
-    --8<-- "docs/exercises/src/cap03/practica_3_10.m"
+    --8<-- "src/course/exercises/cap03/practica_3_10.m"
     ```
 
 ## Ejemplo 3.11: fuente de tensión controlada por tensión
@@ -247,19 +247,19 @@ En SPICE, las fuentes de 0 V `Vi1`, `Vi2` y `Vi3` cumplen el papel de los IPROBE
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/apuntes/src/cap03/ejemplo_3_11.cir"
+    --8<-- "src/course/apuntes/cap03/ejemplo_3_11.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_3_11.py"
-    --8<-- "docs/apuntes/src/cap03/ejemplo_3_11.py"
+    --8<-- "src/course/apuntes/cap03/ejemplo_3_11.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_3_11.m"
-    --8<-- "docs/apuntes/src/cap03/ejemplo_3_11.m"
+    --8<-- "src/course/apuntes/cap03/ejemplo_3_11.m"
     ```
 
 ## Problema de práctica 3.11: fuente de corriente controlada por corriente
@@ -292,17 +292,17 @@ $$
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/exercises/src/cap03/practica_3_11.cir"
+    --8<-- "src/course/exercises/cap03/practica_3_11.cir"
     ```
 
 === "Python"
 
     ```python title="practica_3_11.py"
-    --8<-- "docs/exercises/src/cap03/practica_3_11.py"
+    --8<-- "src/course/exercises/cap03/practica_3_11.py"
     ```
 
 === "Octave"
 
     ```matlab title="practica_3_11.m"
-    --8<-- "docs/exercises/src/cap03/practica_3_11.m"
+    --8<-- "src/course/exercises/cap03/practica_3_11.m"
     ```

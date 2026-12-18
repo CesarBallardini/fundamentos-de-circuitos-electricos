@@ -227,19 +227,19 @@ En el circuito, con el puerto 2 en cortocircuito, el puerto 1 ve $20 + 40 \paral
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_1.cir"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_1.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_19_1.py"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_1.py"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_19_1.m"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_1.m"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_1.m"
         ```
 
 El problema de práctica 19.1 aplica el mismo procedimiento: la T con 8 Ω en serie del lado 1 y 6 Ω en la rama común da $\mathbf{z}_{11} = 14\,\Omega$ y los otros tres iguales a 6 Ω.
@@ -293,13 +293,13 @@ La carga disipa $10\,|\mathbf{I}_2|^2 = 10$ W de los $100 \cdot 2 = 200$ W que e
     === "Python"
 
         ```python title="ejemplo_19_2.py"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_2.py"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_19_2.m"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_2.m"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_2.m"
         ```
 
 En el problema de práctica 19.2, la fuente de $2\angle 30^\circ$ V tiene 2 Ω en serie y el puerto 2 está en cortocircuito; con $\mathbf{V}_2 = 0$ la segunda ecuación da $\mathbf{I}_2 = j0.5\,\mathbf{I}_1$, y la primera, $\mathbf{I}_1 = 200\angle 30^\circ$ mA e $\mathbf{I}_2 = 100\angle 120^\circ$ mA.
@@ -421,19 +421,19 @@ Con el puerto 1 abierto, el puerto 2 ve $8 \parallel (2 + 4) = 48/14 = 3.429\,\O
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_3.cir"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_3.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_19_3.py"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_3.py"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_19_3.m"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_3.m"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_3.m"
         ```
 
 En el problema de práctica 19.3 conviene el camino inverso: la T de 2 Ω y 6 Ω en serie y 4 Ω común tiene $[\mathbf{z}] = [6,\ 4;\ 4,\ 10]\,\Omega$, y su inversa da $\mathbf{y}_{11} = 0.2273$ S, $\mathbf{y}_{12} = \mathbf{y}_{21} = -0.0909$ S e $\mathbf{y}_{22} = 0.1364$ S.
@@ -496,19 +496,19 @@ Lo mismo muestra el problema de práctica 19.4, con otra fuente controlada: $\ma
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_4.cir"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_4.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_19_4.py"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_4.py"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_19_4.m"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_4.m"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_4.m"
         ```
 
 ### Más allá del libro: de dos puertos a $n$ puertos
@@ -744,19 +744,19 @@ Las fórmulas (19.41) de la sección 19.6 dan $\mathbf{h}_{11} = \Delta_z/\mathb
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_5.cir"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_5.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_19_5.py"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_5.py"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_19_5.m"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_5.m"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_5.m"
         ```
 
 El problema de práctica 19.5 pide lo mismo para la red de la figura 19.24, con los mismos dos ensayos.
@@ -829,19 +829,19 @@ La corriente de Norton, que sale de ese borne hacia el cortocircuito, es $-576.9
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_6.cir"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_6.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_19_6.py"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_6.py"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_19_6.m"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_6.m"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_6.m"
         ```
 
 El problema de práctica 19.6 es el caso complementario: la impedancia de entrada con una carga $Z_L$ es $\mathbf{h}_{11} - \mathbf{h}_{12}\mathbf{h}_{21}Z_L/(1 + \mathbf{h}_{22}Z_L)$; con 50 kΩ da $2000 - 333.3 = 1666.7\,\Omega$.
@@ -905,13 +905,13 @@ En $s = j1$, las dos expresiones de $\mathbf{g}_{22}$ valen $0.5 - j0.5\,\Omega$
     === "Python"
 
         ```python title="ejemplo_19_7.py"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_7.py"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_19_7.m"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_7.m"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_7.m"
         ```
 
 *Libro: sección 19.4, ecuaciones (19.14)–(19.21), figuras 19.20–19.30, ejemplos 19.5–19.7, pp. 858–863.*
@@ -1132,19 +1132,19 @@ El cociente $\mathbf{z}_{12}/\mathbf{z}_{21} = 20/17$ es el determinante $\Delta
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_8.cir"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_8.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_19_8.py"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_8.py"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_19_8.m"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_8.m"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_8.m"
         ```
 
 En el problema de práctica 19.8, la T de 2 Ω y 6 Ω en serie y 4 Ω común es serie·derivación·serie, y el producto da $\mathbf{A} = 1.5$, $\mathbf{B} = 11\,\Omega$, $\mathbf{C} = 0.25$ S y $\mathbf{D} = 2.5$, con $\Delta_T = 3.75 - 2.75 = 1$.
@@ -1215,19 +1215,19 @@ Además, $\Delta_T = 4 \cdot 2 - 20 \cdot 0.1 = 6 \ne 1$: la red no es recíproc
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_9.cir"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_9.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_19_9.py"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_9.py"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_19_9.m"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_9.m"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_9.m"
         ```
 
 ### Ejemplo: la línea 1-3 con el modelo π nominal
@@ -1455,13 +1455,13 @@ Pasando de $[\mathbf{T}]$ a cada uno de los otros cinco conjuntos y de vuelta a 
     === "Python"
 
         ```python title="ejemplo_19_10.py"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_10.py"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_19_10.m"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_10.m"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_10.m"
         ```
 
 En el problema de práctica 19.10, $[\mathbf{z}] = [6,\ 4;\ 4,\ 6]\,\Omega$ tiene $\Delta_z = 20$, y da $[\mathbf{y}] = [0.3,\ -0.2;\ -0.2,\ 0.3]$ S y $[\mathbf{T}] = [1.5,\ 5\,\Omega;\ 0.25\,\text{S},\ 1.5]$, con $\Delta_T = 2.25 - 1.25 = 1$.
@@ -1517,19 +1517,19 @@ El problema de práctica 19.11 es el caso dual: tiene $z$ pero no $y$.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_11.cir"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_11.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_19_11.py"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_11.py"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_19_11.m"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_11.m"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_11.m"
         ```
 
 ### Más allá del libro: la reducción de Kron
@@ -1757,19 +1757,19 @@ Sin el resistor común, la misma fórmula con $[\mathbf{z}_a]$ daría $160/616 =
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_12.cir"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_12.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_19_12.py"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_12.py"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_19_12.m"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_12.m"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_12.m"
         ```
 
 En el problema de práctica 19.12, las dos T en serie suman $[\mathbf{z}] = [70 + j25,\ 70;\ 70,\ 70 - j10]\,\Omega$, y con 5 Ω y 40 Ω en los extremos, $\mathbf{V}_2/\mathbf{V}_s = 0.6799\angle{-29.05^\circ}$.
@@ -1810,19 +1810,19 @@ Es la formación de $\mathbf{Y}_{\text{bus}}$ por inspección para dos barras un
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_13.cir"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_13.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_19_13.py"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_13.py"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_19_13.m"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_13.m"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_13.m"
         ```
 
 En el problema de práctica 19.13, la T de admitancias $-j5$, $1$ y $j5$ S en paralelo con la π de $2$, $-j10$ y $2$ S suma $[27 - j15,\ -25 + j10;\ -25 + j10,\ 27 - j5]$ S.
@@ -1894,19 +1894,19 @@ No es la misma escalera invertida: en una red recíproca, intercambiar los puert
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_14.cir"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_14.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_19_14.py"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_14.py"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_19_14.m"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_14.m"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_14.m"
         ```
 
 El problema de práctica 19.14 pide lo mismo para la escalera de la figura 19.48, que empieza con una derivación: 20 Ω en derivación, 30 Ω en serie, 50 Ω en derivación, 40 Ω en serie, 20 Ω en derivación y 60 Ω en serie.
@@ -2183,19 +2183,19 @@ Las fracciones exactas son $\mathbf{h}_{12} = 5/6$ y $\mathbf{h}_{22} = 11/60$ S
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_15.cir"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_15.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_19_15.py"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_15.py"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_19_15.m"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_15.m"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_15.m"
         ```
 
 !!! warning "Errata del libro"
@@ -2270,19 +2270,19 @@ Con los dos cambios, ngspice da $19.6986\angle 175.742^\circ$, $19.7881\angle 17
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_16.cir"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_16.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_19_16.py"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_16.py"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_19_16.m"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_16.m"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_16.m"
         ```
 
 !!! warning "Errata del libro"
@@ -2447,19 +2447,19 @@ El libro comprueba con una aproximación: como $1/h_{oe} = 50\,\text{k}\Omega$ e
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_17.cir"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_17.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_19_17.py"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_17.py"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_19_17.m"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_17.m"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_17.m"
         ```
 
 !!! warning "Errata del libro"
@@ -2578,13 +2578,13 @@ Es la misma estructura que la de una línea larga representada por varias seccio
     === "Python"
 
         ```python title="ejemplo_19_18.py"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_18.py"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_18.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_19_18.m"
-        --8<-- "docs/apuntes/src/cap19/ejemplo_19_18.m"
+        --8<-- "src/course/apuntes/cap19/ejemplo_19_18.m"
         ```
 
 !!! warning "Errata del libro"

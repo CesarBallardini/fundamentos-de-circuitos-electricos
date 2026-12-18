@@ -1,10 +1,10 @@
 # Núcleo de Octave para JupyterLite (emscripten-forge). Versiones fijas: subirlas juntas y volver a correr
-# tools/construir_octave_lite.py y la verificación de salidas de tools/RESPUESTAS.md.
+# src/coursetools/construir_octave_lite.py y la verificación de salidas de tools/RESPUESTAS.md.
 name: xeus-octave
 channels:
   - https://repo.prefix.dev/emscripten-forge-4x
   - https://repo.prefix.dev/conda-forge
 dependencies:
   - xeus-octave =0.7.0
-  # Octave recompilado con LAPACK en -O1; sale del canal local que arma tools/construir_octave_lite.py.
+  # Octave recompilado con LAPACK en -O1; sale del canal local que arma src/coursetools/construir_octave_lite.py.
   - octave=10.3.0=hc286ada_100

@@ -1,7 +1,7 @@
 # Respuestas del capítulo 2: Leyes básicas
 
 Respuestas de todos los problemas de fin de capítulo, calculadas con las soluciones de
-`src/cap02/soluciones_cap02.py` y verificadas por sus pruebas.
+`src/course/respuestas/cap02/soluciones_cap02.py` y verificadas por sus pruebas.
 No provienen del apéndice de respuestas del libro.
 Las magnitudes van en unidades del SI.
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
@@ -21,13 +21,13 @@ Ley de Ohm: i = v/R.
     === "Python"
 
         ```python title="problema_2_1.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_1.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_1.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_1.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_1.m"
         ```
 
 </div>
@@ -43,13 +43,13 @@ p = v²/R, así que R = v²/p con los valores nominales.
     === "Python"
 
         ```python title="problema_2_2.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_2.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_2.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_2.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_2.m"
         ```
 
 </div>
@@ -65,13 +65,13 @@ R = ρL/A con A = πr²; ρ del silicio de la tabla 2.1.
     === "Python"
 
         ```python title="problema_2_3.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_3.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_3.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_3.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_3.m"
         ```
 
 </div>
@@ -89,19 +89,19 @@ Ley de Ohm con el único resistor conectado en cada posición.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_4.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_4.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_4.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_4.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_4.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_4.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_4.m"
         ```
 
 </div>
@@ -121,13 +121,13 @@ Conteo de vértices y segmentos; l = b − n + 1. *Nota: Se cuenta como nodo tod
     === "Python"
 
         ```python title="problema_2_5.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_5.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_5.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_5.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_5.m"
         ```
 
 </div>
@@ -145,13 +145,13 @@ Conteo de caminos entre los nodos marcados; l = b − n + 1. *Nota: Las cuatro p
     === "Python"
 
         ```python title="problema_2_6.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_6.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_6.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_6.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_6.m"
         ```
 
 </div>
@@ -169,13 +169,13 @@ Una rama por elemento; un nodo por cada unión de elementos.
     === "Python"
 
         ```python title="problema_2_7.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_7.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_7.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_7.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_7.m"
         ```
 
 </div>
@@ -195,13 +195,13 @@ LCK en los nodos A, Q y N, en ese orden.
     === "Python"
 
         ```python title="problema_2_8.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_8.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_8.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_8.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_8.m"
         ```
 
 </div>
@@ -219,13 +219,13 @@ LCK en los nodos A, B y TR.
     === "Python"
 
         ```python title="problema_2_9.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_9.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_9.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_9.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_9.m"
         ```
 
 </div>
@@ -243,13 +243,13 @@ LCK en los nodos izquierdo y derecho.
     === "Python"
 
         ```python title="problema_2_10.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_10.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_10.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_10.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_10.m"
         ```
 
 </div>
@@ -267,13 +267,13 @@ LTK en cada malla: V1 = 1 + 5; 5 = 2 + V2.
     === "Python"
 
         ```python title="problema_2_11.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_11.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_11.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_11.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_11.m"
         ```
 
 </div>
@@ -291,13 +291,13 @@ LTK recorriendo los elementos desde la referencia.
     === "Python"
 
         ```python title="problema_2_12.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_12.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_12.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_12.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_12.m"
         ```
 
 </div>
@@ -315,13 +315,13 @@ LCK en los nodos TR, n3, n2 y TL.
     === "Python"
 
         ```python title="problema_2_13.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_13.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_13.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_13.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_13.m"
         ```
 
 </div>
@@ -339,13 +339,13 @@ LTK: potenciales de nodo recorriendo fuentes conocidas desde la referencia.
     === "Python"
 
         ```python title="problema_2_14.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_14.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_14.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_14.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_14.m"
         ```
 
 </div>
@@ -363,19 +363,19 @@ LTK en las mallas izquierda (v = 12 − 2) y derecha.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_15.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_15.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_15.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_15.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_15.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_15.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_15.m"
         ```
 
 </div>
@@ -393,19 +393,19 @@ LTK en la única malla: i = 6/8 A; Vo = 9 − 6i.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_16.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_16.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_16.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_16.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_16.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_16.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_16.m"
         ```
 
 </div>
@@ -423,19 +423,19 @@ LTK por las fuentes desde la referencia.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_17.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_17.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_17.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_17.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_17.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_17.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_17.m"
         ```
 
 </div>
@@ -453,19 +453,19 @@ LTK en la malla; Vab por la rama de 5 Ω y 8 V.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_18.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_18.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_18.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_18.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_18.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_18.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_18.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_18.m"
         ```
 
 </div>
@@ -483,19 +483,19 @@ LTK en la malla; p = v·i con la convención de fuente. *Nota: Una potencia sumi
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_19.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_19.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_19.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_19.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_19.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_19.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_19.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_19.m"
         ```
 
 </div>
@@ -513,19 +513,19 @@ LTK: 36 = 4io + 5io.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_20.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_20.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_20.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_20.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_20.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_20.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_20.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_20.m"
         ```
 
 </div>
@@ -543,19 +543,19 @@ LTK en la malla con Vx = 5i.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_21.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_21.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_21.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_21.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_21.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_21.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_21.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_21.m"
         ```
 
 </div>
@@ -573,19 +573,19 @@ LCK en M y ley de Ohm en el lazo de 4 Ω y 6 Ω. *Nota: La fuente controlada ent
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_22.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_22.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_22.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_22.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_22.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_22.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_22.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_22.m"
         ```
 
 </div>
@@ -603,19 +603,19 @@ Reducción serie-paralelo y divisores.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_23.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_23.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_23.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_23.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_23.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_23.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_23.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_23.m"
         ```
 
 </div>
@@ -633,19 +633,19 @@ Io por la malla izquierda; Vo = −αIo·(R3 ∥ R4). Con R iguales, Vo/Vs = −
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_24.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_24.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_24.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_24.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_24.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_24.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_24.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_24.m"
         ```
 
 </div>
@@ -663,19 +663,19 @@ Ley de Ohm en la red izquierda; divisor en la derecha. *Nota: La ganancia 0.01 d
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_25.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_25.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_25.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_25.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_25.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_25.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_25.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_25.m"
         ```
 
 </div>
@@ -695,19 +695,19 @@ v = 16·io común a todos; ix = Σ v/R; p = v·ix.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_26.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_26.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_26.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_26.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_26.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_26.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_26.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_26.m"
         ```
 
 </div>
@@ -725,19 +725,19 @@ Divisor de tensión.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_27.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_27.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_27.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_27.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_27.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_27.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_27.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_27.m"
         ```
 
 </div>
@@ -755,19 +755,19 @@ Reducción serie-paralelo y Ohm.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_28.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_28.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_28.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_28.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_28.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_28.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_28.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_28.m"
         ```
 
 </div>
@@ -785,19 +785,19 @@ Reducción desde el extremo.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_29.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_29.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_29.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_29.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_29.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_29.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_29.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_29.m"
         ```
 
 </div>
@@ -815,19 +815,19 @@ Reducción desde el extremo: 6 + 2 ∥ 8.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_30.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_30.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_30.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_30.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_30.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_30.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_30.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_30.m"
         ```
 
 </div>
@@ -845,19 +845,19 @@ Reducción serie-paralelo; Ohm en cada rama.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_31.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_31.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_31.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_31.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_31.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_31.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_31.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_31.m"
         ```
 
 </div>
@@ -875,19 +875,19 @@ Los cuatro resistores van del nodo central a la referencia: divisor de corriente
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_32.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_32.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_32.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_32.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_32.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_32.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_32.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_32.m"
         ```
 
 </div>
@@ -905,19 +905,19 @@ Conductancias: en paralelo se suman; en serie, G1G2/(G1 + G2).
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_33.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_33.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_33.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_33.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_33.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_33.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_33.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_33.m"
         ```
 
 </div>
@@ -935,19 +935,19 @@ Reducción desde el extremo; p = V²/Req.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_34.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_34.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_34.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_34.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_34.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_34.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_34.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_34.m"
         ```
 
 </div>
@@ -965,19 +965,19 @@ El cable une los puntos medios: (70 ∥ 30) en serie con (20 ∥ 5); LCK.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_35.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_35.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_35.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_35.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_35.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_35.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_35.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_35.m"
         ```
 
 </div>
@@ -995,19 +995,19 @@ Reducción serie-paralelo y divisores de tensión.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_36.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_36.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_36.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_36.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_36.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_36.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_36.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_36.m"
         ```
 
 </div>
@@ -1025,13 +1025,13 @@ LTK da la corriente: 20 − 10 − 10i + 30 = 0; R = 10 V/i.
     === "Python"
 
         ```python title="problema_2_37.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_37.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_37.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_37.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_37.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_37.m"
         ```
 
 </div>
@@ -1049,19 +1049,19 @@ Reducción serie-paralelo; io = 40/Req.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_38.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_38.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_38.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_38.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_38.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_38.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_38.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_38.m"
         ```
 
 </div>
@@ -1079,19 +1079,19 @@ Se identifican los nodos que unen los conductores y se reduce serie-paralelo.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_39.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_39.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_39.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_39.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_39.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_39.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_39.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_39.m"
         ```
 
 </div>
@@ -1109,19 +1109,19 @@ Reducción desde el extremo; I = 10/Req.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_40.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_40.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_40.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_40.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_40.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_40.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_40.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_40.m"
         ```
 
 </div>
@@ -1139,13 +1139,13 @@ Req = 30 + 60 ∥ (R + 10 + 4) = 50, despejando R.
     === "Python"
 
         ```python title="problema_2_41.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_41.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_41.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_41.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_41.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_41.m"
         ```
 
 </div>
@@ -1163,19 +1163,19 @@ Reducción serie-paralelo. *Nota: En b los dos tramos verticales del centro, ape
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_42.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_42.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_42.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_42.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_42.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_42.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_42.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_42.m"
         ```
 
 </div>
@@ -1193,19 +1193,19 @@ Reducción serie-paralelo.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_43.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_43.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_43.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_43.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_43.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_43.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_43.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_43.m"
         ```
 
 </div>
@@ -1223,19 +1223,19 @@ El conductor superior pone en paralelo los 20 Ω.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_44.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_44.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_44.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_44.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_44.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_44.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_44.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_44.m"
         ```
 
 </div>
@@ -1253,19 +1253,19 @@ Reducción serie-paralelo, identificando el nodo C del conductor derecho.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_45.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_45.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_45.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_45.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_45.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_45.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_45.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_45.m"
         ```
 
 </div>
@@ -1283,19 +1283,19 @@ Reducción a una sola resistencia en serie (24 Ω); I = 48/Req.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_46.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_46.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_46.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_46.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_46.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_46.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_46.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_46.m"
         ```
 
 </div>
@@ -1313,19 +1313,19 @@ El conductor c–f pone en paralelo 5 ∥ 20 y 6 ∥ 3; luego todo en serie.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_47.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_47.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_47.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_47.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_47.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_47.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_47.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_47.m"
         ```
 
 </div>
@@ -1345,13 +1345,13 @@ Ra = (R1R2 + R2R3 + R3R1)/R1 y análogas (cada lado de la delta, opuesto a su br
     === "Python"
 
         ```python title="problema_2_48.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_48.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_48.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_48.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_48.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_48.m"
         ```
 
 </div>
@@ -1369,13 +1369,13 @@ R1 = RbRc/(Ra + Rb + Rc) y análogas: producto de los lados que llegan al termin
     === "Python"
 
         ```python title="problema_2_49.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_49.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_49.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_49.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_49.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_49.m"
         ```
 
 </div>
@@ -1393,13 +1393,13 @@ Puente equilibrado: Req = 2R ∥ 2R = R; p = I²Req.
     === "Python"
 
         ```python title="problema_2_50.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_50.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_50.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_50.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_50.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_50.m"
         ```
 
 </div>
@@ -1417,19 +1417,19 @@ a: puente equilibrado (el 10 Ω central no conduce). b: delta A–M–C a estrel
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_51.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_51.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_51.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_51.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_51.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_51.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_51.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_51.m"
         ```
 
 </div>
@@ -1447,19 +1447,19 @@ Análisis nodal inyectando 1 A entre los terminales.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_52.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_52.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_52.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_52.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_52.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_52.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_52.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_52.m"
         ```
 
 </div>
@@ -1477,19 +1477,19 @@ a: delta A–P–Q a estrella y serie-paralelo. b: análisis nodal inyectando 1 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_53.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_53.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_53.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_53.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_53.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_53.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_53.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_53.m"
         ```
 
 </div>
@@ -1507,19 +1507,19 @@ Con el otro par abierto, el 60 Ω (o el 50 Ω) no conduce: serie-paralelo.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_54.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_54.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_54.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_54.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_54.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_54.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_54.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_54.m"
         ```
 
 </div>
@@ -1537,19 +1537,19 @@ Delta T–L–R a estrella, reducción serie-paralelo e Io = 24/Req.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_55.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_55.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_55.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_55.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_55.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_55.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_55.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_55.m"
         ```
 
 </div>
@@ -1567,19 +1567,19 @@ Delta A–B–C a estrella y divisor de tensión.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_56.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_56.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_56.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_56.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_56.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_56.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_56.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_56.m"
         ```
 
 </div>
@@ -1597,19 +1597,19 @@ Análisis nodal inyectando 1 A entre A y la referencia; I = 20/Req.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_57.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_57.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_57.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_57.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_57.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_57.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_57.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_57.m"
         ```
 
 </div>
@@ -1629,13 +1629,13 @@ LCK en el paralelo con la lámpara a 120 V; LTK en la malla.
     === "Python"
 
         ```python title="problema_2_58.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_58.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_58.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_58.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_58.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_58.m"
         ```
 
 </div>
@@ -1653,13 +1653,13 @@ Conservación de la potencia: la fuente entrega 120 W = 100 V·I. *Nota: Se toma
     === "Python"
 
         ```python title="problema_2_59.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_59.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_59.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_59.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_59.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_59.m"
         ```
 
 </div>
@@ -1675,13 +1675,13 @@ R = p/I² con la corriente del 2.59; en paralelo cada una recibe 100 V: I = 100/
     === "Python"
 
         ```python title="problema_2_60.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_60.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_60.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_60.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_60.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_60.m"
         ```
 
 </div>
@@ -1699,13 +1699,13 @@ Seis pares posibles: I = √(70/(Rx ∥ Ry)) debe quedar entre 1.14 y 1.26 A; se
     === "Python"
 
         ```python title="problema_2_61.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_61.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_61.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_61.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_61.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_61.m"
         ```
 
 </div>
@@ -1723,13 +1723,13 @@ p = Σ v·i; W = p·t; costo = W·tarifa de 6 centavos por kWh.
     === "Python"
 
         ```python title="problema_2_62.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_62.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_62.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_62.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_62.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_62.m"
         ```
 
 </div>
@@ -1745,13 +1745,13 @@ En paralelo con el medidor: misma tensión (0.2 V); la derivación lleva el rest
     === "Python"
 
         ```python title="problema_2_63.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_63.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_63.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_63.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_63.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_63.m"
         ```
 
 </div>
@@ -1769,13 +1769,13 @@ Con Rx = 0 circula la corriente máxima; con Rx al máximo, la mínima.
     === "Python"
 
         ```python title="problema_2_64.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_64.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_64.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_64.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_64.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_64.m"
         ```
 
 </div>
@@ -1791,13 +1791,13 @@ Rn = Vfe/Ife − Rm.
     === "Python"
 
         ```python title="problema_2_65.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_65.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_65.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_65.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_65.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_65.m"
         ```
 
 </div>
@@ -1813,13 +1813,13 @@ Ife = 1/(20 kΩ/V) = 50 μA; Rn = 50/Ife − Rm; p = Ife²·Rn.
     === "Python"
 
         ```python title="problema_2_66.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_66.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_66.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_66.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_66.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_66.m"
         ```
 
 </div>
@@ -1837,19 +1837,19 @@ Divisor de corriente; el voltímetro queda en paralelo con 4 kΩ.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_67.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_67.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_67.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_67.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_67.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_67.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_67.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_67.m"
         ```
 
 </div>
@@ -1867,19 +1867,19 @@ Reducción serie-paralelo con y sin el 1 Ω del amperímetro.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_68.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_68.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_68.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_68.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_68.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_68.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_68.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_68.m"
         ```
 
 </div>
@@ -1897,19 +1897,19 @@ Divisor de tensión; el medidor pone 100 kΩ en paralelo con R2.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_69.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_69.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_69.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_69.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_69.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_69.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_69.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_69.m"
         ```
 
 </div>
@@ -1927,19 +1927,19 @@ Divisores de tensión; al mover la tierra se resta va a todas las tensiones de n
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_70.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_70.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_70.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_70.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_70.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_70.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_70.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_70.m"
         ```
 
 </div>
@@ -1957,13 +1957,13 @@ Ley de Ohm en la malla: RL = Vs/iL − R1.
     === "Python"
 
         ```python title="problema_2_71.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_71.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_71.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_71.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_71.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_71.m"
         ```
 
 </div>
@@ -1981,19 +1981,19 @@ Puente simétrico (sin corriente en el 2 Ω); divisor.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_72.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_72.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_72.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_72.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_72.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_72.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_72.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_72.m"
         ```
 
 </div>
@@ -2011,13 +2011,13 @@ Divisor de corriente: I/2 en cada rama si R = 20 + Rx.
     === "Python"
 
         ```python title="problema_2_73.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_73.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_73.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_73.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_73.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_73.m"
         ```
 
 </div>
@@ -2035,13 +2035,13 @@ Alta: sólo R3; media: R2 + R3; baja: R1 + R2 + R3. R total = 6 V/I menos fusibl
     === "Python"
 
         ```python title="problema_2_74.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_74.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_74.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_74.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_74.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_74.m"
         ```
 
 </div>
@@ -2059,19 +2059,19 @@ Cada puente es simétrico (1 Ω): su rama central no conduce y vale 2 ∥ 2 = 1 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_75.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_75.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_75.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_75.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_75.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_75.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_75.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_75.m"
         ```
 
 </div>
@@ -2091,19 +2091,19 @@ Puentes simétricos anidados: cada uno vale 1 Ω visto desde su entrada; Rab = 1
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_76.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_76.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_76.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_76.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_76.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_76.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_76.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_76.m"
         ```
 
 </div>
@@ -2119,13 +2119,13 @@ Búsqueda exhaustiva de combinaciones serie-paralelo con 1, 2, … resistores; l
     === "Python"
 
         ```python title="problema_2_77.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_77.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_77.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_77.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_77.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_77.m"
         ```
 
 </div>
@@ -2143,13 +2143,13 @@ El cursor unido a tierra anula αR; divisor de tensión entre R y (1 − α)R.
     === "Python"
 
         ```python title="problema_2_78.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_78.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_78.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_78.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_78.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_78.m"
         ```
 
 </div>
@@ -2167,13 +2167,13 @@ i = p/v = 40 mA; Rx toma los 3 V restantes.
     === "Python"
 
         ```python title="problema_2_79.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_79.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_79.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_79.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_79.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_79.m"
         ```
 
 </div>
@@ -2191,13 +2191,13 @@ Con la misma tensión de salida, p = v²/R: v² = 120 V². *Nota: Se modela el a
     === "Python"
 
         ```python title="problema_2_80.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_80.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_80.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_80.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_80.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_80.m"
         ```
 
 </div>
@@ -2215,13 +2215,13 @@ Rp = R2 ∥ 5k = 0.05·Req = 2 kΩ; R1 = Req − Rp.
     === "Python"
 
         ```python title="problema_2_81.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_81.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_81.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_81.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_81.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_81.m"
         ```
 
 </div>
@@ -2239,19 +2239,19 @@ Los terminales libres no conducen: serie-paralelo entre los dos elegidos. *Nota:
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_82.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_82.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_82.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_82.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_82.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_82.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_82.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_82.m"
         ```
 
 </div>
@@ -2269,19 +2269,19 @@ Divisor R1–R2 diseñado sin la caída del fusible; luego se verifica con ella 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_83.cir"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_83.cir"
         ```
 
     === "Python"
 
         ```python title="problema_2_83.py"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_83.py"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_83.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_2_83.m"
-        --8<-- "docs/respuestas/src/cap02/problemas/problema_2_83.m"
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_83.m"
         ```
 
 </div>

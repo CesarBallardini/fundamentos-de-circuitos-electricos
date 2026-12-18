@@ -260,13 +260,13 @@ En esta onda el salto vale lo mismo que el pico, 1; en una onda de $\pm A$ el sa
     === "Python"
 
         ```python title="ejemplo_17_1.py"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_1.py"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_17_1.m"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_1.m"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_1.m"
         ```
 
 !!! warning "Errata del libro"
@@ -344,13 +344,13 @@ Con el teorema de Parseval (sección 17.5), el valor cuadrático medio, $\tfrac1
     === "Python"
 
         ```python title="ejemplo_17_2.py"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_2.py"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_17_2.m"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_2.m"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_2.m"
         ```
 
 !!! warning "Errata del libro"
@@ -587,13 +587,13 @@ Con el teorema de Parseval (sección 17.5), el valor cuadrático medio es $\tfra
     === "Python"
 
         ```python title="ejemplo_17_3.py"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_3.py"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_17_3.m"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_3.m"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_3.m"
         ```
 
 ### Ejemplo 17.4 del libro: el coseno rectificado de media onda
@@ -663,13 +663,13 @@ Con el teorema de Parseval, el valor cuadrático medio es $\tfrac14\int_{-1}^{1}
     === "Python"
 
         ```python title="ejemplo_17_4.py"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_4.py"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_17_4.m"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_4.m"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_4.m"
         ```
 
 ### Ejemplo 17.5 del libro: una triangular impar y de media onda
@@ -723,13 +723,13 @@ Con el teorema de Parseval, el valor cuadrático medio de una triangular de pico
     === "Python"
 
         ```python title="ejemplo_17_5.py"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_5.py"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_17_5.m"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_5.m"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_5.m"
         ```
 
 ### Problemas de práctica 17.3 y 17.4
@@ -913,19 +913,19 @@ Las fases resultan referidas al seno (sección 17.7): 38.50°, 14.83°, 9.00° y
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_6.cir"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_6.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_17_6.py"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_6.py"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_17_6.m"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_6.m"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_6.m"
         ```
 
 *Libro: ejemplo 17.6, figuras 17.20 y 17.21, pp. 775–776.*
@@ -1010,19 +1010,19 @@ El promedio de la forma cerrada en un período es 0.25 A, la componente de cd.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_7.cir"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_7.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_17_7.py"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_7.py"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_17_7.m"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_7.m"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_7.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1219,19 +1219,19 @@ Un tercer camino no usa la tensión: la potencia de cada armónica es $\tfrac12I
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_8.cir"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_8.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_17_8.py"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_8.py"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_17_8.m"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_8.m"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_8.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1286,13 +1286,13 @@ La suma converge lentamente porque la función salta en $t = \pm\pi$ y sus coefi
     === "Python"
 
         ```python title="ejemplo_17_9.py"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_9.py"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_17_9.m"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_9.m"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_9.m"
         ```
 
 ### Problemas de práctica 17.8 y 17.9
@@ -1551,13 +1551,13 @@ Los once términos de $n = -5$ a 5 reúnen 20 223, el 88.6 %: la función salta 
     === "Python"
 
         ```python title="ejemplo_17_10.py"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_10.py"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_17_10.m"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_10.m"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_10.m"
         ```
 
 ### Ejemplo 17.11 del libro: la serie exponencial del diente de sierra
@@ -1603,13 +1603,13 @@ Con el teorema de Parseval, $\int_0^1 t^2\,dt = \tfrac13$ tiene que ser $|c_0|^2
     === "Python"
 
         ```python title="ejemplo_17_11.py"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_11.py"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_17_11.m"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_11.m"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_11.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1787,19 +1787,19 @@ Esa es la conclusión del ejemplo: antes de aceptar una armónica pequeña en un
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_12.cir"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_12.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_17_12.py"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_12.py"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_17_12.m"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_12.m"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_12.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1885,19 +1885,19 @@ Con ngspice y la grilla por omisión de `.four` (200 puntos), la cd y la fundame
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_13.cir"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_13.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_17_13.py"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_13.py"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_17_13.m"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_13.m"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_13.m"
         ```
 
 !!! warning "Errata del libro"
@@ -2027,13 +2027,13 @@ En valores rms, la entrada tiene 0.5774 y la salida 0.5483.
     === "Python"
 
         ```python title="ejemplo_17_14.py"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_14.py"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_17_14.m"
-        --8<-- "docs/apuntes/src/cap17/ejemplo_17_14.m"
+        --8<-- "src/course/apuntes/cap17/ejemplo_17_14.m"
         ```
 
 ### Problema de práctica 17.14

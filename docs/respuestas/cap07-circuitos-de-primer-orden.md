@@ -1,7 +1,7 @@
 # Respuestas del capítulo 7: Circuitos de primer orden
 
 Respuestas de todos los problemas de fin de capítulo, calculadas con las soluciones de
-`src/cap07/soluciones_cap07.py` y verificadas por sus pruebas.
+`src/course/respuestas/cap07/soluciones_cap07.py` y verificadas por sus pruebas.
 No provienen del apéndice de respuestas del libro.
 Las magnitudes van en unidades del SI.
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
@@ -23,13 +23,13 @@ Cociente v/i para R; la constante de tiempo es la inversa del coeficiente del ex
     === "Python"
 
         ```python title="problema_7_1.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_1.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_1.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_1.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_1.m"
         ```
 
 </div>
@@ -47,19 +47,19 @@ Resistencia de Thevenin vista por el capacitor con la fuente de tensión en cort
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_2.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_2.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_2.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_2.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_2.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_2.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_2.m"
         ```
 
 </div>
@@ -77,19 +77,19 @@ Resistencia de Thevenin vista por el capacitor con la fuente de tensión en cort
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_3.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_3.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_3.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_3.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_3.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_3.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_3.m"
         ```
 
 </div>
@@ -107,19 +107,19 @@ v(0) = 40 V (capacitor abierto en cd); descarga en 2 kΩ con τ = RC.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_4.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_4.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_4.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_4.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_4.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_4.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_4.m"
         ```
 
 </div>
@@ -137,19 +137,19 @@ vC(0) por divisor de tensión; al abrirse la llave el capacitor se descarga en 5
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_5.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_5.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_5.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_5.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_5.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_5.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_5.m"
         ```
 
 </div>
@@ -167,19 +167,19 @@ v(0) por divisor de tensión; después, descarga en 2 kΩ con τ = RC.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_6.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_6.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_6.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_6.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_6.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_6.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_6.m"
         ```
 
 </div>
@@ -197,19 +197,19 @@ Divisor de tensión antes y después; τ = (20 kΩ∥30 kΩ)·C. *Nota: El polo 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_7.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_7.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_7.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_7.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_7.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_7.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_7.m"
         ```
 
 </div>
@@ -227,13 +227,13 @@ R = v/i, C = τ/R; la energía es proporcional a v², que decae con constante τ
     === "Python"
 
         ```python title="problema_7_8.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_8.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_8.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_8.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_8.m"
         ```
 
 </div>
@@ -251,19 +251,19 @@ vo(0) por divisor de tensión; descarga en 4 kΩ.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_9.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_9.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_9.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_9.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_9.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_9.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_9.m"
         ```
 
 </div>
@@ -281,19 +281,19 @@ vo(0) por divisor de tensión; descarga en 3 kΩ; e^(−t/τ) = 1/3 da t = τ·l
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_10.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_10.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_10.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_10.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_10.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_10.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_10.m"
         ```
 
 </div>
@@ -313,19 +313,19 @@ io(0) con el inductor en cortocircuito; después el inductor ve 4 + 8 Ω, τ = L
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_11.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_11.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_11.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_11.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_11.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_11.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_11.m"
         ```
 
 </div>
@@ -343,19 +343,19 @@ El inductor en cortocircuito toma toda la corriente de 12 V/3 Ω; después se de
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_12.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_12.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_12.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_12.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_12.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_12.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_12.m"
         ```
 
 </div>
@@ -373,13 +373,13 @@ R = v/i, L = Rτ; la potencia v·i = 80e^(−2000t) mW se integra de 0 a 0.5 ms.
     === "Python"
 
         ```python title="problema_7_13.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_13.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_13.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_13.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_13.m"
         ```
 
 </div>
@@ -397,19 +397,19 @@ R = v/i, L = Rτ; la potencia v·i = 80e^(−2000t) mW se integra de 0 a 0.5 ms.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_14.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_14.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_14.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_14.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_14.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_14.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_14.m"
         ```
 
 </div>
@@ -427,19 +427,19 @@ R = v/i, L = Rτ; la potencia v·i = 80e^(−2000t) mW se integra de 0 a 0.5 ms.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_15.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_15.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_15.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_15.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_15.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_15.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_15.m"
         ```
 
 </div>
@@ -457,13 +457,13 @@ R = v/i, L = Rτ; la potencia v·i = 80e^(−2000t) mW se integra de 0 a 0.5 ms.
     === "Python"
 
         ```python title="problema_7_16.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_16.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_16.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_16.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_16.m"
         ```
 
 </div>
@@ -481,19 +481,19 @@ Con la fuente en cortocircuito el inductor ve 1 + 3 Ω; vo es la caída en el 1 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_17.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_17.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_17.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_17.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_17.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_17.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_17.m"
         ```
 
 </div>
@@ -511,19 +511,19 @@ Con v = 0 el inductor ve 2 Ω∥3 Ω; la corriente del inductor se reparte entre
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_18.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_18.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_18.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_18.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_18.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_18.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_18.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_18.m"
         ```
 
 </div>
@@ -541,19 +541,19 @@ LCK en b: i = 0.5i + vb/40, vb = 20i; la resistencia equivalente vista por L es 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_19.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_19.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_19.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_19.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_19.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_19.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_19.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_19.m"
         ```
 
 </div>
@@ -571,13 +571,13 @@ R = v/i, L = Rτ; la energía del inductor decae con e^(−2t/τ).
     === "Python"
 
         ```python title="problema_7_20.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_20.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_20.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_20.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_20.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_20.m"
         ```
 
 </div>
@@ -595,13 +595,13 @@ Energía Li²/2 = 1 J da i = 1 A; Thevenin en a y el inductor en cortocircuito e
     === "Python"
 
         ```python title="problema_7_21.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_21.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_21.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_21.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_21.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_21.m"
         ```
 
 </div>
@@ -619,19 +619,19 @@ Energía Li²/2 = 1 J da i = 1 A; Thevenin en a y el inductor en cortocircuito e
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_22.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_22.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_22.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_22.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_22.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_22.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_22.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_22.m"
         ```
 
 </div>
@@ -649,19 +649,19 @@ El inductor ve 2 Ω∥(3 + 1) Ω; vx se obtiene del divisor 1/(3 + 1) aplicado a
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_23.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_23.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_23.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_23.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_23.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_23.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_23.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_23.m"
         ```
 
 </div>
@@ -679,13 +679,13 @@ Cada cambio de valor es un escalón y cada cambio de pendiente una rampa, despla
     === "Python"
 
         ```python title="problema_7_24.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_24.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_24.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_24.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_24.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_24.m"
         ```
 
 </div>
@@ -701,13 +701,13 @@ Se suman los términos tramo por tramo, en los instantes donde cambia alguno.
     === "Python"
 
         ```python title="problema_7_25.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_25.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_25.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_25.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_25.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_25.m"
         ```
 
 </div>
@@ -725,13 +725,13 @@ Saltos con escalones y cambios de pendiente con rampas desplazadas. *Nota: b) es
     === "Python"
 
         ```python title="problema_7_26.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_26.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_26.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_26.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_26.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_26.m"
         ```
 
 </div>
@@ -749,13 +749,13 @@ Cada salto de la escalera es un escalón con la altura del salto.
     === "Python"
 
         ```python title="problema_7_27.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_27.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_27.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_27.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_27.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_27.m"
         ```
 
 </div>
@@ -771,13 +771,13 @@ Suma de los términos en cada intervalo entre instantes de cambio.
     === "Python"
 
         ```python title="problema_7_28.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_28.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_28.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_28.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_28.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_28.m"
         ```
 
 </div>
@@ -793,13 +793,13 @@ El escalón fija dónde empieza la exponencial; la propiedad f(t)δ(t − a) = f
     === "Python"
 
         ```python title="problema_7_29.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_29.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_29.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_29.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_29.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_29.m"
         ```
 
 </div>
@@ -815,13 +815,13 @@ Propiedad de selección: la integral vale el resto del integrando en el instante
     === "Python"
 
         ```python title="problema_7_30.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_30.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_30.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_30.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_30.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_30.m"
         ```
 
 </div>
@@ -837,13 +837,13 @@ Propiedad de selección del impulso en t = 2 y en t = 0.
     === "Python"
 
         ```python title="problema_7_31.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_31.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_31.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_31.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_31.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_31.m"
         ```
 
 </div>
@@ -859,13 +859,13 @@ a) el escalón vale 1 a partir de 0; b) área del triángulo bajo la rampa de 1 
     === "Python"
 
         ```python title="problema_7_32.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_32.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_32.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_32.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_32.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_32.m"
         ```
 
 </div>
@@ -881,13 +881,13 @@ i = (1/L)∫v dt; la integral de un impulso es un escalón: 20 mV·s/10 mH = 2 A
     === "Python"
 
         ```python title="problema_7_33.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_33.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_33.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_33.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_33.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_33.m"
         ```
 
 </div>
@@ -903,13 +903,13 @@ a) u(t − 1)u(t + 1) = u(t − 1); b) r(t − 6)u(t − 2) = r(t − 6); c) reg
     === "Python"
 
         ```python title="problema_7_34.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_34.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_34.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_34.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_34.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_34.m"
         ```
 
 </div>
@@ -925,13 +925,13 @@ Ecuación homogénea: x = x(0)e^(st), con s = −2 en a) y s = 3/2 en b). *Nota:
     === "Python"
 
         ```python title="problema_7_35.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_35.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_35.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_35.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_35.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_35.m"
         ```
 
 </div>
@@ -947,13 +947,13 @@ Solución particular constante más la homogénea, con la constante fijada por v
     === "Python"
 
         ```python title="problema_7_36.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_36.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_36.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_36.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_36.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_36.m"
         ```
 
 </div>
@@ -969,13 +969,13 @@ Forma τ dv/dt + v = v(∞): τ = 4 s y v(∞) = 10 V; v(t) = v(∞) + [v(0) −
     === "Python"
 
         ```python title="problema_7_37.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_37.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_37.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_37.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_37.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_37.m"
         ```
 
 </div>
@@ -991,13 +991,13 @@ Forma τ dv/dt + v = v(∞): τ = 4 s y v(∞) = 10 V; v(t) = v(∞) + [v(0) −
     === "Python"
 
         ```python title="problema_7_38.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_38.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_38.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_38.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_38.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_38.m"
         ```
 
 </div>
@@ -1017,19 +1017,19 @@ Valores de cd antes y después de la maniobra (capacitor abierto) y τ = RTh·C.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_39.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_39.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_39.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_39.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_39.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_39.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_39.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_39.m"
         ```
 
 </div>
@@ -1047,19 +1047,19 @@ Capacitor abierto en cd antes y después; τ = RTh·C. *Nota: a) Se toma que la 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_40.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_40.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_40.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_40.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_40.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_40.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_40.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_40.m"
         ```
 
 </div>
@@ -1077,19 +1077,19 @@ v(0) = 0 (el capacitor se descargó en 30 Ω); Thevenin de 10 V y 5 Ω después.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_41.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_41.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_41.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_41.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_41.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_41.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_41.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_41.m"
         ```
 
 </div>
@@ -1107,19 +1107,19 @@ a) carga desde 0 hacia el Thevenin de 8 V y 4/3 Ω; b) descarga de 8 V en 4 Ω.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_42.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_42.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_42.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_42.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_42.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_42.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_42.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_42.m"
         ```
 
 </div>
@@ -1137,19 +1137,19 @@ Antes: LCK en a con el capacitor abierto, (80 − v)/40 + 0.5v/80 = v/80, v = 64
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_43.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_43.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_43.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_43.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_43.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_43.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_43.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_43.m"
         ```
 
 </div>
@@ -1167,19 +1167,19 @@ v del capacitor de 10 V a 4 V con τ = (6∥3)·2 s; i = C dv/dt.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_44.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_44.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_44.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_44.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_44.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_44.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_44.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_44.m"
         ```
 
 </div>
@@ -1197,19 +1197,19 @@ Thevenin visto por el capacitor: 6·40/(20 040) V y 10 kΩ + 20 kΩ∥40 Ω. *No
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_45.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_45.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_45.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_45.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_45.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_45.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_45.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_45.m"
         ```
 
 </div>
@@ -1227,19 +1227,19 @@ Transformación de fuente: 30 V con 6 Ω; τ = 8 Ω·0.25 F; v(0) = 0 porque is 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_46.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_46.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_46.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_46.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_46.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_46.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_46.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_46.m"
         ```
 
 </div>
@@ -1257,19 +1257,19 @@ El capacitor ve 2 + 8 Ω; v(∞) = 24 V con la primera fuente y 6 + 24 V con las
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_47.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_47.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_47.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_47.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_47.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_47.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_47.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_47.m"
         ```
 
 </div>
@@ -1287,19 +1287,19 @@ Antes: 1 A en 10 Ω, capacitor abierto. Después la fuente se apaga y C se desca
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_48.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_48.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_48.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_48.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_48.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_48.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_48.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_48.m"
         ```
 
 </div>
@@ -1317,19 +1317,19 @@ Pulso = 2u(t) − 2u(t − 1): carga hacia 8 V con τ = 10 Ω·0.5 F y descarga 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_49.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_49.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_49.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_49.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_49.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_49.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_49.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_49.m"
         ```
 
 </div>
@@ -1347,19 +1347,19 @@ Capacitor descargado al cerrar: cortocircuito en t = 0+ y abierto en régimen; �
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_50.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_50.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_50.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_50.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_50.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_50.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_50.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_50.m"
         ```
 
 </div>
@@ -1377,13 +1377,13 @@ LTK Vs = Ri + L di/dt, separación de variables e integración entre t = 0 (i = 
     === "Python"
 
         ```python title="problema_7_51.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_51.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_51.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_51.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_51.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_51.m"
         ```
 
 </div>
@@ -1401,19 +1401,19 @@ El inductor es un cortocircuito en cd antes y después: la rama de 40 Ω queda e
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_52.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_52.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_52.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_52.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_52.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_52.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_52.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_52.m"
         ```
 
 </div>
@@ -1431,19 +1431,19 @@ Inductor en cortocircuito antes de la maniobra; después, descarga en la resiste
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_53.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_53.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_53.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_53.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_53.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_53.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_53.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_53.m"
         ```
 
 </div>
@@ -1461,19 +1461,19 @@ Divisores de corriente (a) y Millman (b) en cd antes y después; τ = L/RTh. *No
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_54.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_54.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_54.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_54.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_54.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_54.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_54.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_54.m"
         ```
 
 </div>
@@ -1491,19 +1491,19 @@ Antes: io = (4io − 24)/3 da io = 24 A y vP = 96 V; i = 48 A en régimen. Despu
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_55.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_55.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_55.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_55.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_55.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_55.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_55.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_55.m"
         ```
 
 </div>
@@ -1521,19 +1521,19 @@ Antes: nodal en b con L en cortocircuito, vb(1/12 + 1/20 + 1/6 + 1/5) = 2 + 4, v
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_56.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_56.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_56.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_56.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_56.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_56.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_56.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_56.m"
         ```
 
 </div>
@@ -1551,19 +1551,19 @@ Antes, inductores en cortocircuito: 12 V sobre el paralelo de 6, 5 y 20 Ω. La l
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_57.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_57.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_57.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_57.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_57.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_57.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_57.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_57.m"
         ```
 
 </div>
@@ -1581,19 +1581,19 @@ i(∞) = 20/(1 + 3) A, τ = (1/4)/4 s; vo = v − 1 Ω·i.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_58.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_58.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_58.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_58.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_58.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_58.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_58.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_58.m"
         ```
 
 </div>
@@ -1611,19 +1611,19 @@ Thevenin en a (6 V, 2 Ω); i del inductor de 0 a 1 A con τ = 1.5/6 s; vo = L di
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_59.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_59.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_59.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_59.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_59.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_59.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_59.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_59.m"
         ```
 
 </div>
@@ -1641,19 +1641,19 @@ Thevenin en a (6 V, 2 Ω); i del inductor de 0 a 1 A con τ = 1.5/6 s; vo = L di
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_60.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_60.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_60.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_60.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_60.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_60.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_60.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_60.m"
         ```
 
 </div>
@@ -1671,19 +1671,19 @@ Thevenin en a (6 V, 2 Ω); i del inductor de 0 a 1 A con τ = 1.5/6 s; vo = L di
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_61.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_61.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_61.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_61.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_61.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_61.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_61.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_61.m"
         ```
 
 </div>
@@ -1701,19 +1701,19 @@ Superposición de dos respuestas de escalón con τ = L/(3∥6 Ω) = 1 s: i = (1
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_62.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_62.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_62.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_62.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_62.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_62.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_62.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_62.m"
         ```
 
 </div>
@@ -1731,19 +1731,19 @@ Antes: inductor en cortocircuito, i = 10/5 A. Después la fuente vale 0 y L ve 5
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_63.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_63.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_63.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_63.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_63.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_63.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_63.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_63.m"
         ```
 
 </div>
@@ -1761,19 +1761,19 @@ Antes: el inductor en serie con 2 Ω queda en paralelo con 3 Ω, vo = 1.667 V e 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_64.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_64.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_64.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_64.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_64.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_64.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_64.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_64.m"
         ```
 
 </div>
@@ -1791,19 +1791,19 @@ Thevenin del lado de la fuente (8 V, 4 Ω): subida hacia 2 A y descarga desde i(
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_65.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_65.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_65.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_65.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_65.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_65.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_65.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_65.m"
         ```
 
 </div>
@@ -1823,19 +1823,19 @@ Tierra virtual: la corriente vs/20 kΩ carga el paralelo RC de realimentación; 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_66.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_66.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_66.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_66.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_66.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_66.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_66.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_66.m"
         ```
 
 </div>
@@ -1853,19 +1853,19 @@ vo = v (seguidor). En el nodo común, (vL − v)/R + (vL − v)/R + vL/R = 0, vL
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_67.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_67.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_67.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_67.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_67.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_67.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_67.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_67.m"
         ```
 
 </div>
@@ -1883,19 +1883,19 @@ Amplificador no inversor: vo = 2·4 V desde que se cierra la llave. *Nota: Con e
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_68.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_68.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_68.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_68.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_68.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_68.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_68.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_68.m"
         ```
 
 </div>
@@ -1913,19 +1913,19 @@ Tierra virtual: 0.4 mA entran al paralelo RC de realimentación; vo(∞) = −(1
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_69.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_69.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_69.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_69.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_69.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_69.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_69.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_69.m"
         ```
 
 </div>
@@ -1943,13 +1943,13 @@ La entrada inversora sigue a vs; la corriente vs/20 kΩ, constante, sale del cap
     === "Python"
 
         ```python title="problema_7_70.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_70.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_70.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_70.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_70.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_70.m"
         ```
 
 </div>
@@ -1967,19 +1967,19 @@ La salida es una fuente ideal de 6 V; carga RC con τ = 20 kΩ·10 µF. *Nota: S
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_71.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_71.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_71.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_71.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_71.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_71.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_71.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_71.m"
         ```
 
 </div>
@@ -1997,19 +1997,19 @@ La salida del seguidor es 3 V; el capacitor va de −2 V a 3 V con τ = RC = 0.1
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_72.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_72.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_72.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_72.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_72.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_72.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_72.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_72.m"
         ```
 
 </div>
@@ -2027,19 +2027,19 @@ La entrada inversora es tierra virtual: R1 y C forman un RC serie con τ = R1C; 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_73.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_73.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_73.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_73.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_73.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_73.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_73.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_73.m"
         ```
 
 </div>
@@ -2057,19 +2057,19 @@ Toda la corriente is llega a la tierra virtual y sale por la realimentación: vo
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_74.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_74.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_74.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_74.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_74.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_74.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_74.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_74.m"
         ```
 
 </div>
@@ -2087,19 +2087,19 @@ La entrada inversora sigue a vs = 4 V; por el paralelo RC circula siempre la cor
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_75.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_75.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_75.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_75.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_75.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_75.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_75.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_75.m"
         ```
 
 </div>
@@ -2119,19 +2119,19 @@ Simulación .tran en ngspice de problema-7-76.cir (pulso como PWL); coincide con
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_76.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_76.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_76.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_76.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_76.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_76.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_76.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_76.m"
         ```
 
 </div>
@@ -2149,19 +2149,19 @@ Simulación .tran de problema-7-77.cir; a mano: v(0) = 12 − 24 V, v(∞) = 0 �
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_77.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_77.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_77.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_77.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_77.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_77.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_77.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_77.m"
         ```
 
 </div>
@@ -2179,19 +2179,19 @@ Simulación .tran de problema-7-78.cir; a mano: i(0) por divisores con L en cort
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_78.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_78.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_78.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_78.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_78.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_78.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_78.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_78.m"
         ```
 
 </div>
@@ -2209,19 +2209,19 @@ Simulación .tran de problema-7-79.cir; a mano: io(0) = 12/3 A (L en cortocircui
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_79.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_79.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_79.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_79.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_79.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_79.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_79.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_79.m"
         ```
 
 </div>
@@ -2239,19 +2239,19 @@ Antes, el inductor pone en cortocircuito 5 Ω y 6 Ω y toma 30/10 A. Después, l
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_80.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_80.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_80.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_80.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_80.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_80.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_80.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_80.m"
         ```
 
 </div>
@@ -2269,19 +2269,19 @@ Simulación .tran en ngspice de problema-7-81.cir (pulso como PWL); coincide con
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_81.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_81.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_81.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_81.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_81.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_81.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_81.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_81.m"
         ```
 
 </div>
@@ -2299,13 +2299,13 @@ R = τ/C.
     === "Python"
 
         ```python title="problema_7_82.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_82.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_82.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_82.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_82.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_82.m"
         ```
 
 </div>
@@ -2321,19 +2321,19 @@ v = 120(1 − e^(−t/τ)) = 85.6 V da t = τ·ln[120/(120 − 85.6)]; velocidad
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_83.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_83.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_83.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_83.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_83.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_83.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_83.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_83.m"
         ```
 
 </div>
@@ -2349,19 +2349,19 @@ i = I(1 − e^(−t/τ)) = 0.6I da t = τ·ln 2.5, τ = L/R.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_84.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_84.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_84.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_84.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_84.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_84.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_84.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_84.m"
         ```
 
 </div>
@@ -2379,19 +2379,19 @@ Encendida: descarga de 75 V a 30 V con τ = (4 MΩ∥120 Ω)·6 µF. Apagada: ca
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_85.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_85.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_85.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_85.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_85.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_85.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_85.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_85.m"
         ```
 
 </div>
@@ -2409,19 +2409,19 @@ v = 12(1 − e^(−t/RC)) = 8 V da t = RC·ln 3, en los dos extremos de R.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_86.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_86.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_86.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_86.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_86.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_86.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_86.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_86.m"
         ```
 
 </div>
@@ -2439,19 +2439,19 @@ i(0) = 120/100 A en la bobina; después circula por 100 + 400 Ω con τ = L/R = 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_87.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_87.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_87.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_87.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_87.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_87.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_87.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_87.m"
         ```
 
 </div>
@@ -2471,19 +2471,19 @@ Diferenciador si τ < 0.1T, es decir T > 10τ; integrador si τ > 10T, es decir 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_88.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_88.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_88.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_88.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_88.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_88.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_88.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_88.m"
         ```
 
 </div>
@@ -2499,13 +2499,13 @@ Diferenciador si τ < 0.1T, es decir T > 10τ; integrador si τ > 10T, es decir 
     === "Python"
 
         ```python title="problema_7_89.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_89.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_89.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_89.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_89.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_89.m"
         ```
 
 </div>
@@ -2523,13 +2523,13 @@ Divisor Rs/(Rp + Rs) = 1/10; el capacitor ve Rp∥Rs, τ = (Rp∥Rs)·Cs.
     === "Python"
 
         ```python title="problema_7_90.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_90.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_90.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_90.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_90.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_90.m"
         ```
 
 </div>
@@ -2547,13 +2547,13 @@ Con la llave cerrada el inductor lleva 0.24 A; al abrirse, esa corriente decae e
     === "Python"
 
         ```python title="problema_7_91.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_91.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_91.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_91.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_91.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_91.m"
         ```
 
 </div>
@@ -2571,19 +2571,19 @@ i = C dv/dt: una onda cuadrada de 20 µA durante 2 ms y −8 mA durante 5 µs, q
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_92.cir"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_92.cir"
         ```
 
     === "Python"
 
         ```python title="problema_7_92.py"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_92.py"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_92.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_7_92.m"
-        --8<-- "docs/respuestas/src/cap07/problemas/problema_7_92.m"
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_92.m"
         ```
 
 </div>

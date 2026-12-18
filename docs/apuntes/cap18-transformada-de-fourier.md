@@ -236,13 +236,13 @@ Cada inciso se comprueba con una señal ordinaria que tiende a la idealizada.
     === "Python"
 
         ```python title="ejemplo_18_1.py"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_1.py"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_18_1.m"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_1.m"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_1.m"
         ```
 
 !!! warning "Errata del libro"
@@ -295,13 +295,13 @@ El lóbulo principal, $|\omega| < \pi$, lleva 180.56 de esos 200: el 90.3 % de l
     === "Python"
 
         ```python title="ejemplo_18_2.py"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_2.py"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_18_2.m"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_2.m"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_2.m"
         ```
 
 ### Ejemplo 18.3 del libro: la exponencial de encendido
@@ -352,13 +352,13 @@ La energía coincide en los dos dominios (sección 18.5): $\int_0^\infty e^{-2at
     === "Python"
 
         ```python title="ejemplo_18_3.py"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_3.py"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_18_3.m"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_3.m"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_3.m"
         ```
 
 ### Problemas de práctica 18.1 a 18.3
@@ -634,13 +634,13 @@ La de $\text{sen}\,t/t$ es un rectángulo de altura $\pi$ entre $-1$ y 1 rad/s: 
     === "Python"
 
         ```python title="ejemplo_18_4.py"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_4.py"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_18_4.m"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_4.m"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_4.m"
         ```
 
 ### Ejemplo 18.5 del libro: el triángulo, derivando dos veces
@@ -690,13 +690,13 @@ Por la propiedad de convolución: el triángulo es la convolución de dos pulsos
     === "Python"
 
         ```python title="ejemplo_18_5.py"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_5.py"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_18_5.m"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_5.m"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_5.m"
         ```
 
 ### Ejemplo 18.6 del libro: dos inversas por fracciones parciales
@@ -755,13 +755,13 @@ La segunda existe también para $t < 0$, algo que la transformada de Laplace uni
     === "Python"
 
         ```python title="ejemplo_18_6.py"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_6.py"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_18_6.m"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_6.m"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_6.m"
         ```
 
 ### Problemas de práctica 18.4 a 18.6
@@ -926,19 +926,19 @@ Un análisis `.tran` en ngspice del mismo circuito, con la entrada como fuente c
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_7.cir"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_7.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_18_7.py"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_7.py"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_18_7.m"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_7.m"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_7.m"
         ```
 
 ### Ejemplo 18.8 del libro: una senoide, con la transformada
@@ -992,19 +992,19 @@ La potencia reactiva de la fuente, $-5.41$ var, es la del capacitor, cuya reacta
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_8.cir"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_8.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_18_8.py"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_8.py"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_18_8.m"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_8.m"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_8.m"
         ```
 
 ### Problemas de práctica 18.7 y 18.8
@@ -1112,13 +1112,13 @@ Las dos integrales, calculadas con `quad`, coinciden en todas las cifras impresa
     === "Python"
 
         ```python title="ejemplo_18_9.py"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_9.py"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_18_9.m"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_9.m"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_9.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1169,13 +1169,13 @@ La integral de la banda, calculada con `quad` entre 0 y 10 rad/s, da 0.21858 J, 
     === "Python"
 
         ```python title="ejemplo_18_10.py"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_10.py"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_18_10.m"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_10.m"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_10.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1365,13 +1365,13 @@ Las dos bandas y el intervalo de 30 Hz que rodea a la portadora suman $2 \cdot 2
     === "Python"
 
         ```python title="ejemplo_18_11.py"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_11.py"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_18_11.m"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_11.m"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_11.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1464,13 +1464,13 @@ A la razón de Nyquist exacta esa banda sería nula y la recuperación exigiría
     === "Python"
 
         ```python title="ejemplo_18_12.py"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_12.py"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_18_12.m"
-        --8<-- "docs/apuntes/src/cap18/ejemplo_18_12.m"
+        --8<-- "src/course/apuntes/cap18/ejemplo_18_12.m"
         ```
 
 El problema de práctica 18.12 aplica la misma desigualdad: un audio limitado a 12.5 kHz necesita $f_s \ge 25$ kHz, es decir $T_s \le 40\,\mu$s; los 8 bits por muestra no intervienen, porque fijan la resolución de cada valor, no cada cuánto se toma.
@@ -1619,7 +1619,7 @@ Un elemento de sobrecorriente instantáneo ajustado ligeramente por encima de la
 
 *Verificación.*
 La serie geométrica en forma cerrada coincide con la suma directa de las 48 muestras; la versión continua se comprobó integrando con `quad` la corriente entera en la primera ventana ($9984.5\angle{-173.46^\circ}$ A, que es $10\angle 180^\circ$ kA más $1139.3\angle{-85.95^\circ}$ A).
-Los máximos y mínimos de la gráfica son los extremos exactos sobre todas las ventanas posibles, una por cada muestra nueva; los imprime el script de las gráficas, `tools/graficas/cap18.py`.
+Los máximos y mínimos de la gráfica son los extremos exactos sobre todas las ventanas posibles, una por cada muestra nueva; los imprime el script de las gráficas, `src/coursetools/figures/cap18.py`.
 
 *Libro: sección 18.7, ecuaciones (18.67)–(18.73), figuras 18.22–18.25, ejemplos 18.11 y 18.12, pp. 836–839.*
 

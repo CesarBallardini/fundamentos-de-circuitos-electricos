@@ -12,8 +12,8 @@
 // - .m: abre debajo una consola de JupyterLite con GNU Octave en WebAssembly
 //   (xeus-octave), que escribe el archivo en su carpeta temporal y llama a la
 //   función. La consola queda abierta para seguir escribiendo órdenes. El sitio
-//   de JupyterLite está en <sitio>/octave/ (tools/construir_octave_lite.py y
-//   tools/octave_lite_hook.py).
+//   de JupyterLite está en <sitio>/octave/ (coursetools.construir_octave_lite y
+//   coursetools.hooks.octave_lite).
 //
 // «Editar» cambia el bloque resaltado por un editor; «Ejecutar» corre lo que
 // muestra el editor (Ctrl+Enter también).
@@ -201,8 +201,9 @@ class Runner {
 
 // Los programas escriben las funciones del tiempo en LaTeX entre signos $ (las mismas cadenas que usan las páginas de
 // respuestas). La salida las muestra con KaTeX, que el sitio ya carga (mkdocs.yml). Repetir la llamada no cambia
-// nada: lo ya convertido no conserva los signos $. Se exporta para tools/run_embed.test.mjs. `node` puede ser del documento de la consola de Octave, que
-// escribe la salida dentro de un <pre>: por eso ignoredTags no lo incluye, como hace KaTeX por omisión.
+// nada: lo ya convertido no conserva los signos $. Se exporta para tests/js/run_embed.test.mjs. `node` puede ser
+// del documento de la consola de Octave, que escribe la salida dentro de un <pre>: por eso ignoredTags no lo
+// incluye, como hace KaTeX por omisión.
 export function renderMath(node) {
   if (typeof window.renderMathInElement !== 'function' || !node.textContent.includes('$')) return;
   window.renderMathInElement(node, {

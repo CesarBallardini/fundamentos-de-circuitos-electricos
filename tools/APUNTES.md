@@ -47,7 +47,7 @@ Las mismas reglas de originalidad de `tools/DIAPOSITIVAS.md`, sin excepciones:
 6. `## Para practicar`: los números de los problemas del libro recomendados por sección y, si existe, el enlace a la
    página de ejercicios resueltos (`../exercises/sadiku-capNN.md`).
    Los números de la columna «Para empezar» de su tabla enlazan con el bloque de cada problema en la página de
-   respuestas (`[4.10](../respuestas/cap04-teoremas-de-circuitos.md#p4-10)`); los escribe `tools/practicar.py capNN`
+   respuestas (`[4.10](../respuestas/cap04-teoremas-de-circuitos.md#p4-10)`); los escribe `python -m coursetools.practicar capNN`
    (ver el ítem 6 de `tools/DIAPOSITIVAS.md`), que deja como están los números ya enlazados.
 
 Cada sección termina con una línea de referencia en cursiva: *Libro: sección 2.4, ecuaciones (2.13)–(2.17), figuras
@@ -72,7 +72,7 @@ Cada sección termina con una línea de referencia en cursiva: *Libro: sección 
 - Sólo las figuras necesarias (circuitos de ejemplos, esquemas clave); nunca fotografías del libro.
 - Si a la figura le falta un rótulo en el propio PDF (pasa: «2» en lugar de «p₂»), el texto alternativo y la
   explicación dicen cuál es el rótulo correcto.
-- Recortes: `tools/crop_figure.py book/work/sadiku-unicode.pdf <página> x0 y0 x1 y1 <salida.png>` recorta un
+- Recortes: `python -m coursetools.crop_figure book/work/sadiku-unicode.pdf <página> x0 y0 x1 y1 <salida.png>` recorta un
   rectángulo exacto a 200 ppp (puntos PDF = píxeles × 72 / 150 en las páginas de `book/work/capNN/pages/`). Los
   recortes automáticos de `docs/libro/img/capNN/pNNNN-K.png` pueden servir de punto de partida, pero suelen incluir el
   pie «Figura x.y» o cortar rótulos: comprobar cada recorte mirándolo.
@@ -83,7 +83,7 @@ Cada sección termina con una línea de referencia en cursiva: *Libro: sección 
 
 ## Código de los ejemplos del libro
 
-Cada ejemplo del libro tiene sus programas sueltos en `docs/apuntes/src/capNN/`: `ejemplo_N_M.py` y
+Cada ejemplo del libro tiene sus programas sueltos en `src/course/apuntes/capNN/`: `ejemplo_N_M.py` y
 `ejemplo_N_M.m` siempre, y `ejemplo_N_M.cir` si tiene un circuito cuya simulación da al menos una de las magnitudes
 del ejemplo. Siguen la misma forma que los de los problemas (sección «Código de cada problema» de
 `tools/RESPUESTAS.md`: `resolver()` y `main()` que imprime «nombre = valor unidad», función de Octave sin
@@ -103,19 +103,19 @@ docstring.
       === "SPICE (Interactivo)"
 
           ```spice
-          --8<-- "docs/apuntes/src/cap02/ejemplo_2_5.cir"
+          --8<-- "src/course/apuntes/cap02/ejemplo_2_5.cir"
           ```
 
       === "Python"
 
           ```python title="ejemplo_2_5.py"
-          --8<-- "docs/apuntes/src/cap02/ejemplo_2_5.py"
+          --8<-- "src/course/apuntes/cap02/ejemplo_2_5.py"
           ```
 
       === "Octave"
 
           ```matlab title="ejemplo_2_5.m"
-          --8<-- "docs/apuntes/src/cap02/ejemplo_2_5.m"
+          --8<-- "src/course/apuntes/cap02/ejemplo_2_5.m"
           ```
   ````
 
@@ -125,24 +125,25 @@ docstring.
   viñeta, con cuatro espacios más (las pestañas con ocho, los bloques con doce), para no partir la lista. Lo que la
   viñeta tenga después de una línea en blanco (otro párrafo, la figura) también lleva cuatro espacios: con dos,
   Markdown cierra la lista ahí y la caja indentada se vuelve un bloque de código.
-  En el sitio, el contenido de la caja se carga recién al abrirla: `tools/cajas_diferidas_hook.py` lo saca a
+  En el sitio, el contenido de la caja se carga recién al abrirla: `src/coursetools/hooks/cajas_diferidas.py` lo saca a
   `cajas/<ejemplo-N-M>.html` junto a la página y `docs/assets/js/cajas-diferidas.js` lo trae. Para eso la caja es
   `??? example` (plegada) y su título empieza con «Código del»; otra caja queda entera en la página.
-- `docs/apuntes/src/capNN/test_ejemplos_capNN.py` compara las tres versiones con el resultado del libro (dict
+- `tests/course/apuntes/capNN/test_ejemplos_capNN.py` compara las tres versiones con el resultado del libro (dict
   `LIBRO`: valores y tolerancia relativa según el redondeo impreso; si el libro tiene una errata, el valor corregido
   y un comentario), y comprueba que cada ejemplo tenga su `.py`, su `.m` y su caja en los apuntes, y que cada
   snippet apunte a un archivo que existe. Usa los fixtures `cajas`, `spice` y `octave_tests` que
-  `docs/apuntes/src/conftest.py` toma de los ejercicios resueltos.
+  `tests/course/conftest.py` toma de los ejercicios resueltos.
 - Si la página de ejercicios resueltos (`docs/exercises/sadiku-capNN.md`) ya tenía archivos de un ejemplo, se
-  **mueven** a `docs/apuntes/src/capNN/` (no se duplican), sus pruebas pasan a `test_ejemplos_capNN.py` y los
-  snippets de la página de ejercicios se apuntan a la nueva ruta. Los problemas de práctica quedan en
-  `docs/exercises/src/capNN/`.
+  **mueven** a `src/course/apuntes/capNN/` (no se duplican), sus pruebas pasan a
+  `tests/course/apuntes/capNN/test_ejemplos_capNN.py` y los snippets de la página de ejercicios se apuntan a la
+  nueva ruta. Los problemas de práctica quedan en `src/course/exercises/capNN/`, con sus pruebas en
+  `tests/course/exercises/capNN/`.
 
 ## Verificación
 
 ```sh
 tools/check_markdown.sh docs/apuntes/capNN-<tema>.md   # fórmulas KaTeX e imágenes: debe dar OK
-uv run --frozen pytest -q docs/apuntes/src/capNN docs/exercises/src/capNN
+uv run --frozen pytest -q tests/course/apuntes/capNN tests/course/exercises/capNN
 ```
 
 - Releer la página buscando frases que se parezcan al libro y reescribirlas.
@@ -190,10 +191,10 @@ uv run --frozen pytest -q docs/apuntes/src/capNN docs/exercises/src/capNN
   `tools/check_markdown.sh` señala las filas terminadas en una sola barra.
 - **Incisos a), b), c):** cada uno en su propio renglón de lista (`- a) …`); sin el guion, MkDocs los junta en un
   solo párrafo.
-- **Gráficas y esquemas propios:** `tools/graficas/capNN.py`, guardados en las dos carpetas de imágenes: las gráficas
+- **Gráficas y esquemas propios:** `src/coursetools/figures/capNN.py`, guardados en las dos carpetas de imágenes: las gráficas
   (matplotlib) como `grafica-<tema>.png` y los esquemas de circuitos como `esquema-<tema>.png`. Los esquemas usan
-  los símbolos normalizados de schemdraw con el estilo común de `tools/graficas/esquemas.py` (`dibujo`, `corriente`,
-  `guardar`; ejemplo en `tools/graficas/cap02.py`), nunca líneas dibujadas a mano. Cada ejemplo con un circuito lleva
+  los símbolos normalizados de schemdraw con el estilo común de `src/coursetools/figures/esquemas.py` (`dibujo`, `corriente`,
+  `guardar`; ejemplo en `src/coursetools/figures/cap02.py`), nunca líneas dibujadas a mano. Cada ejemplo con un circuito lleva
   su esquema: la figura del libro si la hay, o uno propio.
   Los ayudantes que sirven a más de un capítulo viven en `esquemas.py` y se importan, no se copian: `secundario`
   (texto gris), `nodo`, `nodo_suelto`, `tierra`, `lazo`, `ohm`, `linea` y `NOTA`; una variante se pide con sus
@@ -202,9 +203,9 @@ uv run --frozen pytest -q docs/apuntes/src/capNN docs/exercises/src/capNN
   Los rótulos de un esquema se leen en el portátil (1366×768) con al menos unos 18 px: un esquema ancho, que la
   diapositiva achica, pide letra más grande, menos margen en blanco (`d.config(margin=…)`, rótulos sin LaTeX de
   más) o una diapositiva propia; se mide en la captura. El script se corre con
-  `uv run --frozen --group graficas python -X utf8 -I tools/graficas/capNN.py slides/img/capNN docs/apuntes/img/capNN`
+  `uv run --frozen --group graficas python -X utf8 -I -m coursetools.figures.capNN slides/img/capNN docs/apuntes/img/capNN`
   (`-X utf8` para que Windows imprima Ω y °; `-I` ignora `PYTHONIOENCODING`).
-  Ruff sólo sobre el script propio (`uv run --frozen ruff format tools/graficas/capNN.py` y `ruff check` igual): otros
+  Ruff sólo sobre el script propio (`uv run --frozen ruff format src/coursetools/figures/capNN.py` y `ruff check` igual): otros
   agentes pueden estar editando los demás scripts de la carpeta.
 - **Normas y datos externos:** un valor que no sale del libro (una norma, un dato típico de la red) se presenta como
   valor de referencia, con su origen, y sin detalles de cláusulas citados de memoria.

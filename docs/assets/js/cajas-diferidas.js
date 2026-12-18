@@ -1,7 +1,8 @@
 // Cajas «Código del …» que se cargan al abrirlas.
 //
-// tools/cajas_diferidas_hook.py saca el contenido de cada caja a cajas/<nombre>.html, junto a la página, y deja en
-// la caja sólo un enlace a ese archivo (<p class="caja-diferida">). Al abrir la caja, este módulo trae el archivo,
+// El hook coursetools.hooks.cajas_diferidas saca el contenido de cada caja a cajas/<nombre>.html, junto a la
+// página, y deja en la caja sólo un enlace a ese archivo (<p class="caja-diferida">). Al abrir la caja, este
+// módulo trae el archivo,
 // pone su contenido en la caja y prepara lo que Material y los otros módulos preparan al cargar la página:
 //
 // - el botón de copiar de cada bloque resaltado (content.code.copy): Material lo agrega una sola vez, al cargar la

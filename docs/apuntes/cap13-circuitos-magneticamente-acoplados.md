@@ -307,19 +307,19 @@ Toda la potencia activa llega al resistor a través del acoplamiento: el lazo 2 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_1.cir"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_1.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_13_1.py"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_1.py"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_13_1.m"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_1.m"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_1.m"
         ```
 
 ### Ejemplo 13.2 del libro: una corriente de lazo que recorre las dos bobinas
@@ -377,19 +377,19 @@ El balance de potencia también cierra: la fuente entrega $\operatorname{Re}(100
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_2.cir"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_2.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_13_2.py"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_2.py"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_13_2.m"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_2.m"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_2.m"
         ```
 
 *Libro: sección 13.2, ecuaciones (13.1)–(13.22), figuras 13.1–13.13, ejemplos 13.1 y 13.2, pp. 557–563.*
@@ -573,19 +573,19 @@ El término mutuo es negativo durante todo el ciclo ($i_1$ e $i_2$ tienen siempr
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_3.cir"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_3.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_13_3.py"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_3.py"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_13_3.m"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_3.m"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_3.m"
         ```
 
 !!! warning "Errata del libro"
@@ -782,19 +782,19 @@ El acoplamiento es holgado, $k = 5/\sqrt{20 \cdot 40} = 0.177$, y el secundario 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_4.cir"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_4.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_13_4.py"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_4.py"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_13_4.m"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_4.m"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_4.m"
         ```
 
 ### Ejemplo 13.5 del libro: la red T de un transformador lineal
@@ -847,13 +847,13 @@ La segunda fila es (13.41) sin resistencias y con $\mathbf{Z}_L = 0$: la impedan
     === "Python"
 
         ```python title="ejemplo_13_5.py"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_5.py"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_13_5.m"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_5.m"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_5.m"
         ```
 
 ### Ejemplo 13.6 del libro: la red T con $-M$
@@ -917,19 +917,19 @@ El balance de potencia, con fasores eficaces, $\lvert\mathbf{I}_1\rvert^2 = 0.44
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_6.cir"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_6.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_13_6.py"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_6.py"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_13_6.m"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_6.m"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_6.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1182,13 +1182,13 @@ La carga que lleva el transformador a su régimen nominal es de $120/80 = 1.5\,\
     === "Python"
 
         ```python title="ejemplo_13_7.py"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_7.py"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_13_7.m"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_7.m"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_7.m"
         ```
 
 ### Ejemplo 13.8 del libro: reflejar y no olvidar los puntos
@@ -1235,19 +1235,19 @@ En ngspice, con $\omega = 1$ rad/s ($C = 1/6$ F) y el transformador ideal modela
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_8.cir"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_8.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_13_8.py"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_8.py"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_13_8.m"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_8.m"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_8.m"
         ```
 
 ### Ejemplo 13.9 del libro: cuando no se puede reflejar
@@ -1297,19 +1297,19 @@ ngspice, con el transformador ideal de fuentes controladas, da $\mathbf{I}_1 = 0
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_9.cir"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_9.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_13_9.py"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_9.py"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_13_9.m"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_9.m"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_9.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1627,13 +1627,13 @@ El costo es que la carga queda unida eléctricamente a la fuente, y que las dos 
     === "Python"
 
         ```python title="ejemplo_13_10.py"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_10.py"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_13_10.m"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_10.m"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_10.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1694,19 +1694,19 @@ Cada parte del devanado maneja $(300 - 120) \times 30 = 120 \times 45 = 5\,400$ 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_11.cir"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_11.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_13_11.py"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_11.py"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_13_11.m"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_11.m"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_11.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1865,19 +1865,19 @@ Del lado primario, $\sqrt3\,(83.14)(291.7) = 42.0$ kVA, la potencia de la carga.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_12.cir"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_12.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_13_12.py"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_12.py"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_13_12.m"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_12.m"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_12.m"
         ```
 
 !!! warning "Errata del libro"
@@ -2039,19 +2039,19 @@ $\mathbf{I}_2$ coincide con el libro, y se puede comprobar a mano: la rama de 70
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_13.cir"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_13.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_13_13.py"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_13.py"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_13_13.m"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_13.m"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_13.m"
         ```
 
 !!! warning "Errata del libro"
@@ -2126,19 +2126,19 @@ El primario absorbe $\mathbf{V}_1\mathbf{I}_1^* = 15.152 + j4.888$ VA, y el secu
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_14.cir"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_14.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_13_14.py"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_14.py"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_13_14.m"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_14.m"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_14.m"
         ```
 
 *Libro: sección 13.8, figuras 13.51–13.58, ejemplos 13.13 y 13.14, pp. 586–591.*
@@ -2198,13 +2198,13 @@ La reflejada también acota la hipótesis del libro: los 120 V quedan sobre el p
     === "Python"
 
         ```python title="ejemplo_13_15.py"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_15.py"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_13_15.m"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_15.m"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_15.m"
         ```
 
 !!! warning "Errata del libro"
@@ -2282,19 +2282,19 @@ La fórmula de $P_L(n)$ confirma que es un máximo respecto de $n$:
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_16.cir"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_16.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_13_16.py"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_16.py"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_13_16.m"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_16.m"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_16.m"
         ```
 
 Como se vio en el capítulo 11, las redes de potencia **no** trabajan adaptadas: una carga que tomara la máxima potencia disiparía en la red tanto como recibe.
@@ -2350,19 +2350,19 @@ Las dos mitades no llevan la misma corriente, pero el primario sólo percibe su 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_17.cir"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_17.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_13_17.py"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_17.py"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_13_17.m"
-        --8<-- "docs/apuntes/src/cap13/ejemplo_13_17.m"
+        --8<-- "src/course/apuntes/cap13/ejemplo_13_17.m"
         ```
 
 *Libro: sección 13.9, ecuación (13.73), figuras 13.59–13.68, ejemplos 13.15–13.17, pp. 591–596.*

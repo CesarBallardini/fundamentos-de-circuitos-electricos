@@ -51,17 +51,17 @@ El mazo **resume y explica** el capítulo con palabras propias. No es una copia 
 5. **Aplicaciones** (las del libro, resumidas) y **Resumen** del capítulo: una o dos diapositivas con lo esencial.
 6. Una diapositiva **Para practicar**: los números de problemas del libro recomendados por sección y, si
    existe, el enlace a la página de ejercicios resueltos (`../exercises/sadiku-capNN/`).
-   La siguen las diapositivas **Para practicar: las figuras (k de n)**, que escribe `tools/practicar.py`
-   (`uv run --frozen python -I -X utf8 tools/practicar.py capNN`; sin capítulo, todos los que tienen página de
+   La siguen las diapositivas **Para practicar: las figuras (k de n)**, que escribe `src/coursetools/practicar.py`
+   (`uv run --frozen python -I -X utf8 -m coursetools.practicar capNN`; sin capítulo, todos los que tienen página de
    respuestas): cada problema de la columna «Para empezar» (o de la tabla de los apuntes, si el mazo no la tiene)
    con su número y su figura, todo enlazado a su bloque de las respuestas (`../respuestas/capNN-<tema>/#pN-M`); los que
    no tienen figura, en una línea «Sin figura»; una diapositiva en la que ninguno tiene figura se titula «Para
-   practicar: sin figura (k de n)». Las figuras salen de `docs/respuestas/src/capNN/figuras.json`; si
+   practicar: sin figura (k de n)». Las figuras salen de `src/course/respuestas/capNN/figuras.json`; si
    `slides/img/capNN/fig-N-MM.png` falta, se copia de `docs/respuestas/img/capNN/` (esas figuras tienen su otro lado
    en las respuestas, no en los apuntes). Se dibujan a 0.65 de su tamaño (letra de 14 px en el portátil) y en cada
    diapositiva entran las que caben: ocho problemas con figura y doce en total como máximo. La referencia y las notas salen de
-   `docs/respuestas/src/capNN/practicar.json` (`{"4.10": {"pagina": 163, "tema": "…"}}`): la página impresa donde
-   empieza el enunciado y una frase propia sobre lo que practica el problema; `tools/practicar.py --paginas capNN`
+   `src/course/respuestas/capNN/practicar.json` (`{"4.10": {"pagina": 163, "tema": "…"}}`): la página impresa donde
+   empieza el enunciado y una frase propia sobre lo que practica el problema; `python -m coursetools.practicar --paginas capNN`
    agrega los problemas que faltan, con la página leída de `book/work/capNN/pages/` y el tema vacío, para
    completarlo a mano. El bloque va entre `<!-- practicar:inicio -->` y `<!-- practicar:fin -->`: no se edita a
    mano; se cambia el JSON o la tabla y se corre de nuevo, que reemplaza el bloque. El mismo script enlaza los
@@ -122,9 +122,9 @@ típico (los signos de las corrientes que salen) y cómo conecta con lo que sigu
   las flechas.
 - Bloques de código (una netlist): hasta unas 15 líneas, en una columna de 55 % o más.
 - Gráficas y esquemas propios (formas de onda, barridos, un circuito que el libro no dibuja): los dibuja
-  `tools/graficas/capNN.py` (grupo `graficas` de `pyproject.toml`) y se guardan en `slides/img/capNN/` y
+  `src/coursetools/figures/capNN.py` (grupo `graficas` de `pyproject.toml`) y se guardan en `slides/img/capNN/` y
   `docs/apuntes/img/capNN/`: las gráficas de matplotlib como `grafica-<tema>.png`; los esquemas, con los símbolos
-  de schemdraw y el estilo de `tools/graficas/esquemas.py`, como `esquema-<tema>.png`;
+  de schemdraw y el estilo de `src/coursetools/figures/esquemas.py`, como `esquema-<tema>.png`;
   `fig-N-MM` queda para las figuras del libro.
   Los ayudantes comunes (`secundario`, `nodo`, `nodo_suelto`, `tierra`, `lazo`, `ohm`, `linea`, `NOTA`) se importan
   de `esquemas.py`, no se copian al script (ver `tools/APUNTES.md`).
@@ -133,10 +133,10 @@ típico (los signos de las corrientes que salen) y cómo conecta con lo que sigu
   esquema pasa a su propia diapositiva.
   Los picos y cruces que el script imprime o rotula se calculan exactos (raíz de la derivada, bisección), no se leen de
   la grilla de muestreo, para que coincidan con el texto.
-  Ruff sólo sobre el script propio (`uv run --frozen ruff format tools/graficas/capNN.py` y `ruff check` igual): otros
+  Ruff sólo sobre el script propio (`uv run --frozen ruff format src/coursetools/figures/capNN.py` y `ruff check` igual): otros
   agentes pueden estar editando los demás scripts de la carpeta.
   Cada función lleva anotaciones de tipos (ruff ANN en `tools/`), y pyright las revisa:
-  `uv run --frozen --group graficas pyright tools/graficas/capNN.py`. Los tipos de puntos, elementos y rótulos son los
+  `uv run --frozen --group graficas pyright src/coursetools/figures/capNN.py`. Los tipos de puntos, elementos y rótulos son los
   de `esquemas.py` (`XY`, `elm.Element`, `Nota`). Un cambio en un script que no debe cambiar las figuras se comprueba
   generándolas antes y después en una carpeta de borrador y comparando los PNG byte a byte.
 - Una figura alta y angosta queda chica con el límite de 55vh: se le da más alto con
@@ -195,7 +195,7 @@ típico (los signos de las corrientes que salen) y cómo conecta con lo que sigu
 - Se usan sólo las figuras que la diapositiva necesita (circuitos de ejemplos, esquemas clave), no todas las del
   capítulo, y nunca fotografías del libro.
 - Recortes: los automáticos están en `docs/libro/img/capNN/pNNNN-K.png` (pueden incluir el pie «Figura x.y» o cortar
-  rótulos); `tools/crop_figure.py` recorta un rectángulo exacto del PDF a 200 ppp. Las páginas a 150 ppp están en
+  rótulos); `src/coursetools/crop_figure.py` recorta un rectángulo exacto del PDF a 200 ppp. Las páginas a 150 ppp están en
   `book/work/capNN/pages/pNNNN.png`, con su texto en `pNNNN.txt` (coordenadas: puntos = píxeles × 72 / 150).
   El PDF con fuentes corregidas es `book/work/sadiku-unicode.pdf`.
 - Diagramas de bloques, de flujo o de pasos de un método: Mermaid (bloque ` ```{mermaid} `), dibujados de nuevo.
@@ -240,7 +240,7 @@ tools/check_markdown.sh slides/capNN-<tema>.qmd
 - `check_slides.mjs` también señala, en tableta y portátil, el contenido que se mete en el pie de página o se sale
   por el borde derecho. Igual hay
   que mirar las capturas: no ve una tabla apretada ni una figura demasiado chica. Para mirarlas de a muchas:
-  `.venv/Scripts/python -I tools/hoja_de_contacto.py <borrador>/capturas 'capNN-*-tableta-*.png' 4 3 400 <borrador>/hojas/tableta`
+  `.venv/Scripts/python -I -m coursetools.hoja_de_contacto <borrador>/capturas 'capNN-*-tableta-*.png' 4 3 400 <borrador>/hojas/tableta`
   (para el teléfono: `'capNN-*-telefono-*.png' 6 3 300`).
   Las hojas se arman aunque el control falle: son las que muestran qué corregir.
 - Al agregar una errata u otra línea a las notas de una diapositiva, volver a contar: si pasa de 200 palabras, se

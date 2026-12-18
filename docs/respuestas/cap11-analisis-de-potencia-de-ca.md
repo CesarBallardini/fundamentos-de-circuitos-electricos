@@ -1,7 +1,7 @@
 # Respuestas del capítulo 11: Análisis de potencia de ca
 
 Respuestas de todos los problemas de fin de capítulo, calculadas con las soluciones de
-`src/cap11/soluciones_cap11.py` y verificadas por sus pruebas.
+`src/course/respuestas/cap11/soluciones_cap11.py` y verificadas por sus pruebas.
 No provienen del apéndice de respuestas del libro.
 Las magnitudes van en unidades del SI y los fasores en forma polar (módulo∠ángulo).
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
@@ -21,13 +21,13 @@ i = 20 cos(50t + 60°); p = vi = ½VmIm[cos(θv − θi) + cos(2ωt + θv + θi)
     === "Python"
 
         ```python title="problema_11_1.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_1.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_1.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_1.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_1.m"
         ```
 
 </div>
@@ -45,19 +45,19 @@ Nodal con fasores de pico; P = ½Re(VI∗) en cada elemento; L y C no absorben p
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_2.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_2.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_2.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_2.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_2.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_2.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_2.m"
         ```
 
 </div>
@@ -73,19 +73,19 @@ P = ½Re(V I∗) con I = V/Z; sólo el resistor consume: ½·40²/60.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_3.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_3.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_3.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_3.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_3.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_3.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_3.m"
         ```
 
 </div>
@@ -103,19 +103,19 @@ Nodal en b con fasores de pico; P = ½|I|²R; la fuente entrega la suma (conserv
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_4.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_4.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_4.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_4.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_4.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_4.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_4.m"
         ```
 
 </div>
@@ -133,19 +133,19 @@ A ω = 2: j6 Ω y −j2 Ω; nodal con fasores de pico, P = ½|I|²R.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_5.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_5.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_5.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_5.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_5.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_5.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_5.m"
         ```
 
 </div>
@@ -163,19 +163,19 @@ MNA con fasores de pico (−j25 Ω, j20 Ω); P = ½|Ix|²·50.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_6.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_6.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_6.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_6.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_6.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_6.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_6.m"
         ```
 
 </div>
@@ -193,19 +193,19 @@ Io = (8∠20° − 0.1Vo)/4; nodal en c y d con fasores de pico; P = ½|Vo|²/10
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_7.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_7.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_7.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_7.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_7.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_7.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_7.m"
         ```
 
 </div>
@@ -223,19 +223,19 @@ Nodal en a y b con Io = (Va − Vb)/(−j20); P = ½|Vb|²/40.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_8.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_8.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_8.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_8.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_8.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_8.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_8.m"
         ```
 
 </div>
@@ -253,19 +253,19 @@ Vo = Vs[1 + (10 + j6)/(2 + j4)]; I = Vo/(20 − j12) kΩ; P = |Irms|²·20 kΩ. 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_9.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_9.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_9.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_9.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_9.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_9.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_9.m"
         ```
 
 </div>
@@ -283,13 +283,13 @@ Con amplificadores ideales la salida del seguidor, la entrada − y la salida de
     === "Python"
 
         ```python title="problema_11_10.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_10.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_10.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_10.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_10.m"
         ```
 
 </div>
@@ -307,19 +307,19 @@ P = ½Im²Re(Zab), con Re(Zab) = R/(1 + ω²R²C²). *Nota: La fase de la corrie
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_11.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_11.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_11.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_11.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_11.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_11.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_11.m"
         ```
 
 </div>
@@ -339,19 +339,19 @@ Thévenin en los bornes de la carga (fasores de pico); ZL = ZTh∗, Pmáx = |VTh
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_12.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_12.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_12.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_12.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_12.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_12.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_12.m"
         ```
 
 </div>
@@ -367,13 +367,13 @@ ZL = ZTh∗; Pmáx = |VTh|²/(8RTh) con VTh de pico.
     === "Python"
 
         ```python title="problema_11_13.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_13.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_13.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_13.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_13.m"
         ```
 
 </div>
@@ -391,19 +391,19 @@ Thévenin en los bornes de la carga (fasores de pico); ZL = ZTh∗, Pmáx = |VTh
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_14.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_14.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_14.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_14.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_14.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_14.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_14.m"
         ```
 
 </div>
@@ -421,19 +421,19 @@ Thévenin en los bornes de la carga (fasores de pico); ZL = ZTh∗, Pmáx = |VTh
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_15.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_15.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_15.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_15.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_15.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_15.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_15.m"
         ```
 
 </div>
@@ -451,19 +451,19 @@ Thévenin en los bornes de la carga (fasores de pico); ZL = ZTh∗, Pmáx = |VTh
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_16.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_16.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_16.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_16.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_16.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_16.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_16.m"
         ```
 
 </div>
@@ -481,19 +481,19 @@ Thévenin en los bornes de la carga (fasores de pico); ZL = ZTh∗, Pmáx = |VTh
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_17.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_17.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_17.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_17.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_17.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_17.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_17.m"
         ```
 
 </div>
@@ -511,19 +511,19 @@ Thévenin en los bornes de la carga (fasores de pico); ZL = ZTh∗, Pmáx = |VTh
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_18.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_18.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_18.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_18.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_18.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_18.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_18.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_18.m"
         ```
 
 </div>
@@ -541,19 +541,19 @@ Carga sólo resistiva: R = |ZTh|; P = ½|VTh/(ZTh + R)|²·R con VTh de pico.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_19.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_19.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_19.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_19.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_19.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_19.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_19.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_19.m"
         ```
 
 </div>
@@ -571,19 +571,19 @@ Carga sólo resistiva: RL = |ZTh|; P = ½|VTh/(ZTh + RL)|²·RL con VTh de pico.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_20.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_20.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_20.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_20.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_20.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_20.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_20.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_20.m"
         ```
 
 </div>
@@ -601,19 +601,19 @@ Carga sólo resistiva: R = |ZTh|; P = ½|VTh/(ZTh + R)|²·R con VTh de pico.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_21.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_21.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_21.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_21.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_21.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_21.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_21.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_21.m"
         ```
 
 </div>
@@ -633,13 +633,13 @@ i² = 16 sen²t tiene el mismo promedio que la senoide completa: Irms = 4/√2. 
     === "Python"
 
         ```python title="problema_11_22.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_22.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_22.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_22.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_22.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_22.m"
         ```
 
 </div>
@@ -657,13 +657,13 @@ Vrms² = (1/3)·10²·1.
     === "Python"
 
         ```python title="problema_11_23.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_23.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_23.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_23.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_23.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_23.m"
         ```
 
 </div>
@@ -681,13 +681,13 @@ x² = 25 en todo instante: Vrms = 5.
     === "Python"
 
         ```python title="problema_11_24.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_24.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_24.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_24.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_24.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_24.m"
         ```
 
 </div>
@@ -705,13 +705,13 @@ Frms² = (16 + 16 + 0)/3.
     === "Python"
 
         ```python title="problema_11_25.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_25.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_25.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_25.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_25.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_25.m"
         ```
 
 </div>
@@ -729,13 +729,13 @@ Vrms² = (25·2 + 100·2)/4.
     === "Python"
 
         ```python title="problema_11_26.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_26.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_26.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_26.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_26.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_26.m"
         ```
 
 </div>
@@ -753,13 +753,13 @@ i = t en 0 < t < 5: Irms² = (1/5)∫t²dt = 25/3; Irms = 5/√3.
     === "Python"
 
         ```python title="problema_11_27.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_27.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_27.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_27.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_27.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_27.m"
         ```
 
 </div>
@@ -777,13 +777,13 @@ v = 4t en 0 < t < 2: Vrms² = (1/5)∫16t²dt = 128/15; P = Vrms²/R.
     === "Python"
 
         ```python title="problema_11_28.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_28.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_28.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_28.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_28.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_28.m"
         ```
 
 </div>
@@ -801,13 +801,13 @@ Cada tramo es una recta de pendiente ±2 A/s: Irms = 10/√3; P = Irms²R.
     === "Python"
 
         ```python title="problema_11_29.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_29.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_29.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_29.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_29.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_29.m"
         ```
 
 </div>
@@ -825,13 +825,13 @@ Vrms² = (1/4)[∫t²dt (0 a 2) + 1·2] = (8/3 + 2)/4.
     === "Python"
 
         ```python title="problema_11_30.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_30.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_30.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_30.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_30.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_30.m"
         ```
 
 </div>
@@ -849,13 +849,13 @@ Vrms² = (1/2)[∫4t²dt (0 a 1) + 16] = (4/3 + 16)/2.
     === "Python"
 
         ```python title="problema_11_31.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_31.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_31.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_31.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_31.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_31.m"
         ```
 
 </div>
@@ -873,13 +873,13 @@ Irms² = (1/2)∫100t⁴dt (0 a 1) = 10; Irms = √10.
     === "Python"
 
         ```python title="problema_11_32.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_32.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_32.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_32.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_32.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_32.m"
         ```
 
 </div>
@@ -897,13 +897,13 @@ Irms² = (1/6)[2·∫25t²dt (0 a 1) + 25·2] = (50/3 + 50)/6.
     === "Python"
 
         ```python title="problema_11_33.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_33.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_33.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_33.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_33.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_33.m"
         ```
 
 </div>
@@ -921,13 +921,13 @@ Frms² = (1/3)[∫9t²dt (0 a 2) + 36] = (24 + 36)/3 = 20.
     === "Python"
 
         ```python title="problema_11_34.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_34.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_34.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_34.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_34.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_34.m"
         ```
 
 </div>
@@ -945,13 +945,13 @@ Vrms² = (100 + 400 + 900 + 900 + 400 + 100)/6.
     === "Python"
 
         ```python title="problema_11_35.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_35.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_35.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_35.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_35.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_35.m"
         ```
 
 </div>
@@ -967,13 +967,13 @@ Constante y senoide de otra frecuencia (cero es otra frecuencia) se suman en cua
     === "Python"
 
         ```python title="problema_11_36.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_36.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_36.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_36.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_36.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_36.m"
         ```
 
 </div>
@@ -989,13 +989,13 @@ Tres frecuencias distintas (0, 1 y 2 rad/s): Irms² = 64 + 16/2 + 36/2 = 90.
     === "Python"
 
         ```python title="problema_11_37.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_37.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_37.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_37.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_37.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_37.m"
         ```
 
 </div>
@@ -1015,19 +1015,19 @@ S = Σ Vrms²/Z∗ de cada rama; fp = P/|S|.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_38.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_38.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_38.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_38.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_38.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_38.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_38.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_38.m"
         ```
 
 </div>
@@ -1043,19 +1043,19 @@ S = Vrms²/Z∗; el capacitor debe aportar Qc = Q: C = Q/(ωVrms²).
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_39.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_39.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_39.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_39.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_39.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_39.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_39.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_39.m"
         ```
 
 </div>
@@ -1071,13 +1071,13 @@ Qc = P(tan θ1 − tan θ2); C = Qc/(ωVrms²). *Nota: Se supone que el fp final
     === "Python"
 
         ```python title="problema_11_40.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_40.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_40.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_40.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_40.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_40.m"
         ```
 
 </div>
@@ -1095,19 +1095,19 @@ fp = cos(∠Z): adelantado si la reactancia es capacitiva (∠Z < 0), atrasado s
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_41.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_41.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_41.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_41.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_41.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_41.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_41.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_41.m"
         ```
 
 </div>
@@ -1125,13 +1125,13 @@ S = |S|∠cos⁻¹0.707; Irms = |S|/Vrms; Z = Vrms²/S∗; L = X/ω.
     === "Python"
 
         ```python title="problema_11_42.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_42.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_42.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_42.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_42.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_42.m"
         ```
 
 </div>
@@ -1147,13 +1147,13 @@ Componentes de distinta frecuencia: Vrms² = 25 + 9/2 + 1/2 = 30; P = Vrms²/R.
     === "Python"
 
         ```python title="problema_11_43.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_43.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_43.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_43.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_43.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_43.m"
         ```
 
 </div>
@@ -1171,19 +1171,19 @@ MNA con fasores eficaces (Vs = 100/√2, −j12.5 Ω, j120 Ω); S = Vs Is∗.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_44.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_44.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_44.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_44.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_44.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_44.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_44.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_44.m"
         ```
 
 </div>
@@ -1199,13 +1199,13 @@ Rms en cuadratura; P = V0·I0 + ½VmIm cos(θv − θi), con −0.5 sen 100t = 0
     === "Python"
 
         ```python title="problema_11_45.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_45.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_45.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_45.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_45.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_45.m"
         ```
 
 </div>
@@ -1221,13 +1221,13 @@ S = Vrms Irms∗; fp = cos(θv − θi), atrasado si la corriente atrasa (Q > 0)
     === "Python"
 
         ```python title="problema_11_46.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_46.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_46.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_46.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_46.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_46.m"
         ```
 
 </div>
@@ -1243,13 +1243,13 @@ a) y b): amplitudes de pico, S = ½VI∗; c) S = Vrms²/Z∗; d) S = Irms²Z.
     === "Python"
 
         ```python title="problema_11_47.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_47.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_47.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_47.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_47.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_47.m"
         ```
 
 </div>
@@ -1265,13 +1265,13 @@ S = P + jQ, con Q < 0 si es capacitiva o adelantada; b) P = |Q|/tan θ; c) P = �
     === "Python"
 
         ```python title="problema_11_48.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_48.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_48.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_48.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_48.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_48.m"
         ```
 
 </div>
@@ -1287,13 +1287,13 @@ a) Q = P tan θ; b) Q = −√(S² − P²); c) S = Vrms Irms∗; d) S = Vrms²/
     === "Python"
 
         ```python title="problema_11_49.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_49.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_49.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_49.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_49.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_49.m"
         ```
 
 </div>
@@ -1309,13 +1309,13 @@ Z = Vrms²/S∗ cuando se conoce la tensión; Z = S/Irms² cuando se conoce la c
     === "Python"
 
         ```python title="problema_11_50.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_50.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_50.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_50.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_50.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_50.m"
         ```
 
 </div>
@@ -1333,19 +1333,19 @@ Z = 2 + (10 − j5) ∥ (8 + j6); S = Vrms²/Z∗ = Vs Is∗. *Nota: El enunciad
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_51.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_51.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_51.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_51.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_51.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_51.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_51.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_51.m"
         ```
 
 </div>
@@ -1363,13 +1363,13 @@ S = SA + SB + SC (conservación, sea cual sea la conexión); I = (S/V)∗.
     === "Python"
 
         ```python title="problema_11_52.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_52.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_52.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_52.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_52.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_52.m"
         ```
 
 </div>
@@ -1387,13 +1387,13 @@ S = SA + SB + SC; I = (S/V)∗. *Nota: El enunciado no indica si el fasor de la 
     === "Python"
 
         ```python title="problema_11_53.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_53.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_53.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_53.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_53.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_53.m"
         ```
 
 </div>
@@ -1413,19 +1413,19 @@ S = V I∗ de cada elemento (absorbida, convención pasiva); la suma es cero. *N
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_54.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_54.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_54.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_54.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_54.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_54.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_54.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_54.m"
         ```
 
 </div>
@@ -1443,19 +1443,19 @@ Nodal en b con fasores eficaces; S absorbida = V I∗ (las fuentes, negativas si
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_55.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_55.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_55.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_55.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_55.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_55.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_55.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_55.m"
         ```
 
 </div>
@@ -1473,19 +1473,19 @@ Z vista = 5 ∥ [3 + j4 + (−j2 ∥ 6)]; S = Irms²·Z = Va Is∗. *Nota: El fa
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_56.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_56.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_56.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_56.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_56.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_56.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_56.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_56.m"
         ```
 
 </div>
@@ -1503,19 +1503,19 @@ Nodal en b, c y d; S entregada por la fuente controlada = Vd·(2Vo)∗. *Nota: E
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_57.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_57.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_57.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_57.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_57.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_57.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_57.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_57.m"
         ```
 
 </div>
@@ -1533,19 +1533,19 @@ Io = 0.2/500; la fuente 20Io alimenta 4 kΩ ∥ (10 − j2) kΩ; S = Irms²·10 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_58.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_58.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_58.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_58.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_58.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_58.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_58.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_58.m"
         ```
 
 </div>
@@ -1563,19 +1563,19 @@ Nodal en b con fasores eficaces; Q = Irms²X del inductor, −Vrms²/|X| del cap
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_59.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_59.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_59.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_59.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_59.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_59.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_59.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_59.m"
         ```
 
 </div>
@@ -1593,13 +1593,13 @@ S = S1 + S2 = Vo I∗, con I = 6∠0°: Vo = S/6.
     === "Python"
 
         ```python title="problema_11_60.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_60.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_60.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_60.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_60.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_60.m"
         ```
 
 </div>
@@ -1617,13 +1617,13 @@ La potencia compleja se conserva sea cual sea la conexión: S = Σ Sk; Io = (S/V
     === "Python"
 
         ```python title="problema_11_61.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_61.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_61.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_61.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_61.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_61.m"
         ```
 
 </div>
@@ -1641,13 +1641,13 @@ De la carga hacia la fuente: I2 = (S2/V2)∗, V1 = V2 + I2(0.3 + j0.15), I1 = (S
     === "Python"
 
         ```python title="problema_11_62.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_62.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_62.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_62.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_62.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_62.m"
         ```
 
 </div>
@@ -1665,13 +1665,13 @@ S = Σ Sk (la tercera: P = Q/tan θ = 15 kW); Io = (S/V)∗. *Nota: El enunciado
     === "Python"
 
         ```python title="problema_11_63.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_63.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_63.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_63.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_63.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_63.m"
         ```
 
 </div>
@@ -1689,13 +1689,13 @@ Conservación: S(Is) + S(Vs) = S(carga) = Vrms²/Z∗; Is = [(Scarga − SVs)/V]
     === "Python"
 
         ```python title="problema_11_64.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_64.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_64.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_64.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_64.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_64.m"
         ```
 
 </div>
@@ -1713,19 +1713,19 @@ Conservación: S(Is) + S(Vs) = S(carga) = Vrms²/Z∗; Is = [(Scarga − SVs)/V]
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_65.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_65.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_65.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_65.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_65.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_65.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_65.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_65.m"
         ```
 
 </div>
@@ -1743,19 +1743,19 @@ Vo = −Vs(2 + j4)/(4 + j3); I = Vo/(6 − j2) kΩ; P = Irms²·6 kΩ. *Nota: El
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_66.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_66.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_66.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_66.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_66.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_66.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_66.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_66.m"
         ```
 
 </div>
@@ -1773,19 +1773,19 @@ Vs = (0.6/√2)∠−70° V rms; la entrada − es tierra virtual: I = Vs/(8 + j
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_67.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_67.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_67.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_67.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_67.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_67.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_67.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_67.m"
         ```
 
 </div>
@@ -1803,13 +1803,13 @@ S = ½Io²·Z con Z = R + jωL + 1/(jωC) (Io de pico).
     === "Python"
 
         ```python title="problema_11_68.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_68.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_68.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_68.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_68.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_68.m"
         ```
 
 </div>
@@ -1829,19 +1829,19 @@ S = Vrms²/Z∗; el capacitor aporta Qc = Q: C = Q/(ωVrms²).
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_69.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_69.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_69.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_69.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_69.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_69.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_69.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_69.m"
         ```
 
 </div>
@@ -1857,13 +1857,13 @@ Q = |S| sen θ = 528 VAR; C = Q/(ωVrms²).
     === "Python"
 
         ```python title="problema_11_70.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_70.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_70.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_70.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_70.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_70.m"
         ```
 
 </div>
@@ -1879,13 +1879,13 @@ S = Σ Sk (la primera: P = Q/tan θ); Zeq = Vrms²/S∗; I = (S/V)∗.
     === "Python"
 
         ```python title="problema_11_71.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_71.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_71.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_71.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_71.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_71.m"
         ```
 
 </div>
@@ -1901,13 +1901,13 @@ S2 = S − S1; para fp 0.9 atrasado el elemento en paralelo es un capacitor con 
     === "Python"
 
         ```python title="problema_11_72.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_72.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_72.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_72.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_72.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_72.m"
         ```
 
 </div>
@@ -1923,13 +1923,13 @@ S = 10 + j7 kVA; Qc = 7 kVAR − P tan(cos⁻¹0.96); C = Qc/(ωVrms²); I = |S|
     === "Python"
 
         ```python title="problema_11_73.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_73.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_73.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_73.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_73.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_73.m"
         ```
 
 </div>
@@ -1947,13 +1947,13 @@ S = S1 + S2; fp = P/|S|; C = Q/(ωVrms²).
     === "Python"
 
         ```python title="problema_11_74.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_74.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_74.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_74.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_74.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_74.m"
         ```
 
 </div>
@@ -1971,19 +1971,19 @@ S = Σ Vrms²/Z∗; fp = P/|S|.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_75.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_75.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_75.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_75.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_75.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_75.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_75.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_75.m"
         ```
 
 </div>
@@ -2003,19 +2003,19 @@ Ibc = −3∠30° (la única salida de c es la fuente); nodal en b; P = Re(Vb Ib
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_76.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_76.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_76.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_76.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_76.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_76.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_76.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_76.m"
         ```
 
 </div>
@@ -2033,19 +2033,19 @@ Fasores eficaces (120/√2 V, j8 Ω, −j5 Ω): mide la potencia de 15 Ω ∥ �
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_77.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_77.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_77.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_77.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_77.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_77.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_77.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_77.m"
         ```
 
 </div>
@@ -2063,19 +2063,19 @@ Fasores eficaces (j4 Ω, −j3 Ω): mide la potencia de 5 + j4 + (4 ∥ −j3) �
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_78.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_78.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_78.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_78.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_78.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_78.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_78.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_78.m"
         ```
 
 </div>
@@ -2093,19 +2093,19 @@ MNA con fasores eficaces (j1 Ω, −j20 Ω); P = Re(Vc Ibc∗). *Nota: El wattí
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_79.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_79.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_79.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_79.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_79.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_79.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_79.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_79.m"
         ```
 
 </div>
@@ -2123,13 +2123,13 @@ Irms = Vrms/|Z|; P = Vrms Irms fp. *Nota: 6.4 Ω se lee como el módulo de ZL; e
     === "Python"
 
         ```python title="problema_11_80.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_80.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_80.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_80.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_80.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_80.m"
         ```
 
 </div>
@@ -2145,13 +2145,13 @@ Irms = P/(Vrms fp).
     === "Python"
 
         ```python title="problema_11_81.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_81.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_81.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_81.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_81.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_81.m"
         ```
 
 </div>
@@ -2167,13 +2167,13 @@ S = 5 kW + 30 kVA∠cos⁻¹0.82; Qc = Q − P tan(cos⁻¹0.9); C = Qc/(ωVrms�
     === "Python"
 
         ```python title="problema_11_82.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_82.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_82.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_82.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_82.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_82.m"
         ```
 
 </div>
@@ -2189,13 +2189,13 @@ S = ½V I∗ con amplitudes de pico. *Nota: Un osciloscopio muestra amplitudes: 
     === "Python"
 
         ```python title="problema_11_83.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_83.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_83.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_83.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_83.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_83.m"
         ```
 
 </div>
@@ -2211,13 +2211,13 @@ Costo = 30·2400 + 0.04·1.2×10⁶; la tarifa única que recauda el mismo impor
     === "Python"
 
         ```python title="problema_11_84.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_84.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_84.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_84.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_84.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_84.m"
         ```
 
 </div>
@@ -2235,19 +2235,19 @@ Nodal con fasores eficaces (j5.655 Ω); S = suma de lo que entregan las dos fuen
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_85.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_85.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_85.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_85.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_85.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_85.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_85.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_85.m"
         ```
 
 </div>
@@ -2265,13 +2265,13 @@ Máxima transferencia: Zint = ZL∗ = 75 − jωL; la reactancia −j103.5 Ω eq
     === "Python"
 
         ```python title="problema_11_86.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_86.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_86.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_86.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_86.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_86.m"
         ```
 
 </div>
@@ -2287,13 +2287,13 @@ R = VR/I = 1.6 kΩ; fp = R/|Z|.
     === "Python"
 
         ```python title="problema_11_87.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_87.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_87.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_87.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_87.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_87.m"
         ```
 
 </div>
@@ -2309,13 +2309,13 @@ P = Vrms Irms cos θ; |S| = Vrms Irms. *Nota: Los 110 V de la línea se toman ef
     === "Python"
 
         ```python title="problema_11_88.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_88.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_88.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_88.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_88.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_88.m"
         ```
 
 </div>
@@ -2331,13 +2331,13 @@ S = 12 kVA∠cos⁻¹0.78; Z = Vrms²/S∗.
     === "Python"
 
         ```python title="problema_11_89.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_89.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_89.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_89.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_89.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_89.m"
         ```
 
 </div>
@@ -2353,13 +2353,13 @@ Capacidad = 2000/0.85 kVA; con P = 2300 kW la Q admisible es √(S² − P²) = 
     === "Python"
 
         ```python title="problema_11_90.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_90.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_90.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_90.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_90.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_90.m"
         ```
 
 </div>
@@ -2375,13 +2375,13 @@ fp = P/(Vrms Irms); Q = √(S² − P²); C = Q/(ωVrms²).
     === "Python"
 
         ```python title="problema_11_91.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_91.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_91.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_91.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_91.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_91.m"
         ```
 
 </div>
@@ -2399,13 +2399,13 @@ S = Σ Sk; I = |S|/V. *Nota: Alimentación monofásica y 550 V eficaces.*
     === "Python"
 
         ```python title="problema_11_92.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_92.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_92.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_92.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_92.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_92.m"
         ```
 
 </div>
@@ -2421,13 +2421,13 @@ S = Σ Sk; motor síncrono: P = |Q|/tan θ = 1.2 kW. *Nota: Los 5 hp se toman co
     === "Python"
 
         ```python title="problema_11_93.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_93.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_93.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_93.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_93.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_93.m"
         ```
 
 </div>
@@ -2443,13 +2443,13 @@ P = 700 kW fija; Qc = P(tan θ1 − tan θ2); la carga pasa a P/0.95 kVA y liber
     === "Python"
 
         ```python title="problema_11_94.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_94.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_94.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_94.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_94.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_94.m"
         ```
 
 </div>
@@ -2467,13 +2467,13 @@ Las resistencias son fijas: P = Vs²·4/|14 + j(ωL − 1/ωC)|² es máxima cua
     === "Python"
 
         ```python title="problema_11_95.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_95.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_95.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_95.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_95.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_95.m"
         ```
 
 </div>
@@ -2489,13 +2489,13 @@ ZL = ZTh∗ = 40 − j8 Ω (un capacitor de 1/(ωX) en serie con 40 Ω); Pmáx =
     === "Python"
 
         ```python title="problema_11_96.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_96.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_96.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_96.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_96.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_96.m"
         ```
 
 </div>
@@ -2513,19 +2513,19 @@ I = 240/(100.2 + j22); P = Irms²·100.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_97.cir"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_97.cir"
         ```
 
     === "Python"
 
         ```python title="problema_11_97.py"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_97.py"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_97.py"
         ```
 
     === "Octave"
 
         ```matlab title="problema_11_97.m"
-        --8<-- "docs/respuestas/src/cap11/problemas/problema_11_97.m"
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_97.m"
         ```
 
 </div>

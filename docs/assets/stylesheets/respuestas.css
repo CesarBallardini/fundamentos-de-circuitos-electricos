@@ -1,4 +1,4 @@
-/* Bloques de las páginas de respuestas (tools/generar_respuestas.py): un <div class="problema"> por problema.
+/* Bloques de las páginas de respuestas (coursetools.generar_respuestas): un <div class="problema"> por problema.
    Una línea separa cada problema del anterior; las miniaturas de las figuras flotan a la derecha
    (align=right) y quedan dentro de su bloque; la caja de código va siempre debajo de ellas. */
 

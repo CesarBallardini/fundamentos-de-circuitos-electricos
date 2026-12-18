@@ -268,13 +268,13 @@ El valor obtenido es el de la plancha en funcionamiento: la resistencia de un el
     === "Python"
 
         ```python title="ejemplo_2_1.py"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_1.py"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_2_1.m"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_1.m"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_1.m"
         ```
 
 ### Ejemplo 2.2 del libro: corriente, conductancia y potencia
@@ -314,19 +314,19 @@ Balance de potencia: la misma corriente sale de la fuente por su terminal $+$, d
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_2.cir"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_2.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_2_2.py"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_2.py"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_2_2.m"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_2.m"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_2.m"
         ```
 
 ### Ejemplo 2.3 del libro: una fuente que varía en el tiempo
@@ -379,19 +379,19 @@ El promedio de la potencia y el valor eficaz se retoman en el capítulo 11.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_3.cir"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_3.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_2_3.py"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_3.py"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_2_3.m"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_3.m"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_3.m"
         ```
 
 ### Ejemplo: un calentador y su cable
@@ -536,13 +536,13 @@ En el nodo 2 entran $-0.182 + 2 = 1.818\,\text{A}$ y salen $10.91/6 = 1.818\,\te
     === "Python"
 
         ```python title="ejemplo_2_4.py"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_4.py"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_2_4.m"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_4.m"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_4.m"
         ```
 
 ### Ejemplo: topología de una red de tres barras
@@ -790,19 +790,19 @@ Con el divisor de tensión de la sección 2.5, los $20\,\text{V}$ se reparten en
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_5.cir"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_5.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_2_5.py"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_5.py"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_2_5.m"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_5.m"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_5.m"
         ```
 
 !!! warning "Errata del libro"
@@ -902,19 +902,19 @@ Una resistencia negativa entrega potencia en lugar de disiparla, y por eso la fu
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_6.cir"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_6.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_2_6.py"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_6.py"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_2_6.m"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_6.m"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_6.m"
         ```
 
 ### Ejemplo 2.7 del libro: LCK con una fuente controlada por corriente
@@ -960,19 +960,19 @@ Sumada con la del resistor, $\tfrac{1}{4} - \tfrac{1}{8} = \tfrac{1}{8}\,\text{S
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_7.cir"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_7.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_2_7.py"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_7.py"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_2_7.m"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_7.m"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_7.m"
         ```
 
 !!! warning "Error típico"
@@ -1032,19 +1032,19 @@ Esta idea, tomar tensiones de nodo como incógnitas, es el análisis nodal del c
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_8.cir"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_8.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_2_8.py"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_8.py"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_2_8.m"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_8.m"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_8.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1349,19 +1349,19 @@ Control de razonabilidad: el resultado debe superar los $12\,\Omega$ de los dos 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_9.cir"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_9.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_2_9.py"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_9.py"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_2_9.m"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_9.m"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_9.m"
         ```
 
 ### Ejemplo 2.10 del libro: resistencia equivalente con resistores que se cruzan
@@ -1421,19 +1421,19 @@ La potencia total de los ocho resistores es $10 + 0.16 + 0.48 + 0.24 + 0.16 + 0.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_10.cir"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_10.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_2_10.py"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_10.py"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_2_10.m"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_10.m"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_10.m"
         ```
 
 ### Ejemplo 2.11 del libro: conductancia equivalente
@@ -1478,19 +1478,19 @@ En serie, la tensión mayor queda sobre la conductancia menor.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_11.cir"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_11.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_2_11.py"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_11.py"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_2_11.m"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_11.m"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_11.m"
         ```
 
 ### Ejemplo 2.12 del libro: reducir y volver
@@ -1541,19 +1541,19 @@ Balance de potencia: la fuente entrega $12 \cdot 2 = 24\,\text{W}$; los resistor
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_12.cir"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_12.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_2_12.py"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_12.py"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_2_12.m"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_12.m"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_12.m"
         ```
 
 ### Ejemplo 2.13 del libro: divisor de corriente y balance de potencia
@@ -1601,19 +1601,19 @@ Dentro de la rama serie, el divisor de tensión reparte esos $180\,\text{V}$ en 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_13.cir"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_13.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_2_13.py"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_13.py"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_2_13.m"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_13.m"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_13.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1791,13 +1791,13 @@ La transformación inversa, con las ecuaciones (2.53) a (2.55) de la subsección
     === "Python"
 
         ```python title="ejemplo_2_14.py"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_14.py"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_2_14.m"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_14.m"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_14.m"
         ```
 
 ### De estrella a delta
@@ -1985,19 +1985,19 @@ Por el resistor de $5\,\Omega$ circulan sólo $(74.75 - 70.82)/5 = 0.79\,\text{A
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_15.cir"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_15.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_2_15.py"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_15.py"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_2_15.m"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_15.m"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_15.m"
         ```
 
 *Libro: sección 2.7, ecuaciones (2.46)–(2.57), figuras 2.46–2.54, ejemplos 2.14–2.15, pp. 52–58.*
@@ -2063,19 +2063,19 @@ La batería ve $4.05 \parallel 3.24 = 1.8\,\Omega$, y $9/1.8 = 5\,\text{A}$, la 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_16.cir"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_16.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_2_16.py"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_16.py"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_2_16.m"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_16.m"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_16.m"
         ```
 
 !!! warning "Errata del libro"
@@ -2208,13 +2208,13 @@ Este voltímetro, de $10\,\text{k}\Omega/\text{V}$, toma del circuito el doble d
     === "Python"
 
         ```python title="ejemplo_2_17.py"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_17.py"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_2_17.m"
-        --8<-- "docs/apuntes/src/cap02/ejemplo_2_17.m"
+        --8<-- "src/course/apuntes/cap02/ejemplo_2_17.m"
         ```
 
 ### Amperímetro: resistor en derivación

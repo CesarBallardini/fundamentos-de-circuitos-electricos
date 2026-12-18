@@ -89,19 +89,19 @@ En SPICE, la fuente de 0 V `Vix` en serie con el capacitor mide $\mathbf{I}_x$, 
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/apuntes/src/cap10/ejemplo_10_1.cir"
+    --8<-- "src/course/apuntes/cap10/ejemplo_10_1.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_10_1.py"
-    --8<-- "docs/apuntes/src/cap10/ejemplo_10_1.py"
+    --8<-- "src/course/apuntes/cap10/ejemplo_10_1.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_10_1.m"
-    --8<-- "docs/apuntes/src/cap10/ejemplo_10_1.m"
+    --8<-- "src/course/apuntes/cap10/ejemplo_10_1.m"
     ```
 
 ## Problema de práctica 10.1
@@ -136,19 +136,19 @@ de redondeo.
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/exercises/src/cap10/practica_10_1.cir"
+    --8<-- "src/course/exercises/cap10/practica_10_1.cir"
     ```
 
 === "Python"
 
     ```python title="practica_10_1.py"
-    --8<-- "docs/exercises/src/cap10/practica_10_1.py"
+    --8<-- "src/course/exercises/cap10/practica_10_1.py"
     ```
 
 === "Octave"
 
     ```matlab title="practica_10_1.m"
-    --8<-- "docs/exercises/src/cap10/practica_10_1.m"
+    --8<-- "src/course/exercises/cap10/practica_10_1.m"
     ```
 
 ## Ejemplo 10.2: supernodo
@@ -181,19 +181,19 @@ libro).
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/apuntes/src/cap10/ejemplo_10_2.cir"
+    --8<-- "src/course/apuntes/cap10/ejemplo_10_2.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_10_2.py"
-    --8<-- "docs/apuntes/src/cap10/ejemplo_10_2.py"
+    --8<-- "src/course/apuntes/cap10/ejemplo_10_2.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_10_2.m"
-    --8<-- "docs/apuntes/src/cap10/ejemplo_10_2.m"
+    --8<-- "src/course/apuntes/cap10/ejemplo_10_2.m"
     ```
 
 ## Problema de práctica 10.2
@@ -226,19 +226,19 @@ $3.376\angle 165.7^\circ$ V: la diferencia en la cuarta cifra es de redondeo.
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/exercises/src/cap10/practica_10_2.cir"
+    --8<-- "src/course/exercises/cap10/practica_10_2.cir"
     ```
 
 === "Python"
 
     ```python title="practica_10_2.py"
-    --8<-- "docs/exercises/src/cap10/practica_10_2.py"
+    --8<-- "src/course/exercises/cap10/practica_10_2.py"
     ```
 
 === "Octave"
 
     ```matlab title="practica_10_2.m"
-    --8<-- "docs/exercises/src/cap10/practica_10_2.m"
+    --8<-- "src/course/exercises/cap10/practica_10_2.m"
     ```
 
 ## Ejemplo 10.3: análisis de lazo
@@ -270,19 +270,19 @@ la fuente de corriente, que se obtiene de las tensiones de nodo reconstruidas a 
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/apuntes/src/cap10/ejemplo_10_3.cir"
+    --8<-- "src/course/apuntes/cap10/ejemplo_10_3.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_10_3.py"
-    --8<-- "docs/apuntes/src/cap10/ejemplo_10_3.py"
+    --8<-- "src/course/apuntes/cap10/ejemplo_10_3.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_10_3.m"
-    --8<-- "docs/apuntes/src/cap10/ejemplo_10_3.m"
+    --8<-- "src/course/apuntes/cap10/ejemplo_10_3.m"
     ```
 
 ## Problema de práctica 10.3
@@ -312,19 +312,19 @@ $$
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/exercises/src/cap10/practica_10_3.cir"
+    --8<-- "src/course/exercises/cap10/practica_10_3.cir"
     ```
 
 === "Python"
 
     ```python title="practica_10_3.py"
-    --8<-- "docs/exercises/src/cap10/practica_10_3.py"
+    --8<-- "src/course/exercises/cap10/practica_10_3.py"
     ```
 
 === "Octave"
 
     ```matlab title="practica_10_3.m"
-    --8<-- "docs/exercises/src/cap10/practica_10_3.m"
+    --8<-- "src/course/exercises/cap10/practica_10_3.m"
     ```
 
 ## Ejemplo 10.4: superlazo
@@ -357,19 +357,19 @@ muestra el libro. El libro redondea el módulo a $9.756$ V. En SPICE, $\mathbf{V
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/apuntes/src/cap10/ejemplo_10_4.cir"
+    --8<-- "src/course/apuntes/cap10/ejemplo_10_4.cir"
     ```
 
 === "Python"
 
     ```python title="ejemplo_10_4.py"
-    --8<-- "docs/apuntes/src/cap10/ejemplo_10_4.py"
+    --8<-- "src/course/apuntes/cap10/ejemplo_10_4.py"
     ```
 
 === "Octave"
 
     ```matlab title="ejemplo_10_4.m"
-    --8<-- "docs/apuntes/src/cap10/ejemplo_10_4.m"
+    --8<-- "src/course/apuntes/cap10/ejemplo_10_4.m"
     ```
 
 ## Problema de práctica 10.4
@@ -398,17 +398,17 @@ $$
 === "SPICE (Interactivo)"
 
     ```spice
-    --8<-- "docs/exercises/src/cap10/practica_10_4.cir"
+    --8<-- "src/course/exercises/cap10/practica_10_4.cir"
     ```
 
 === "Python"
 
     ```python title="practica_10_4.py"
-    --8<-- "docs/exercises/src/cap10/practica_10_4.py"
+    --8<-- "src/course/exercises/cap10/practica_10_4.py"
     ```
 
 === "Octave"
 
     ```matlab title="practica_10_4.m"
-    --8<-- "docs/exercises/src/cap10/practica_10_4.m"
+    --8<-- "src/course/exercises/cap10/practica_10_4.m"
     ```

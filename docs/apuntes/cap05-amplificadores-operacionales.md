@@ -257,19 +257,19 @@ Una simulación del mismo modelo en ngspice (sección 5.9) da $v(o) = -3.99994\,
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_1.cir"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_1.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_5_1.py"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_1.py"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_5_1.m"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_1.m"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_1.m"
         ```
 
 !!! note "Sobre los números del libro"
@@ -392,19 +392,19 @@ El análisis nodal del circuito completo, con la corriente de salida como incóg
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_2.cir"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_2.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_5_2.py"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_2.py"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_5_2.m"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_2.m"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_2.m"
         ```
 
 !!! warning "Errata del libro"
@@ -525,19 +525,19 @@ La fuente de señal aporta menos de un tercio de la potencia: el resto proviene 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_3.cir"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_3.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_5_3.py"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_3.py"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_5_3.m"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_3.m"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_3.m"
         ```
 
 !!! warning "Errata del libro"
@@ -623,19 +623,19 @@ Los resistores disipan $0.2^2 \cdot 20 = 0.8\,\text{mW}$ y $0.2^2 \cdot 40 = 1.6
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_4.cir"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_4.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_5_4.py"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_4.py"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_5_4.m"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_4.m"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_4.m"
         ```
 
 Problemas de práctica del libro que conviene hacer en esta sección: el 5.3 (un inversor con otros valores; respuesta $-120\,\text{mV}$ y 8 µA) y el 5.4 (los dos convertidores de corriente a tensión).
@@ -782,19 +782,19 @@ Los resistores disipan $0.5^2 \cdot 4 = 1\,\text{mW}$ y $0.5^2 \cdot 10 = 2.5\,\
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_5.cir"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_5.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_5_5.py"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_5.py"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_5_5.m"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_5.m"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_5.m"
         ```
 
 !!! warning "Errata del libro"
@@ -974,19 +974,19 @@ El análisis nodal del circuito completo da $v_a = 0$, $v_o = -8\,\text{V}$ e $i
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_6.cir"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_6.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_5_6.py"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_6.py"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_5_6.m"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_6.m"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_6.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1238,19 +1238,19 @@ Requiere un amplificador más, pero cada fuente ve una resistencia fija hacia un
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_7.cir"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_7.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_5_7.py"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_7.py"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_5_7.m"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_7.m"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_7.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1394,19 +1394,19 @@ Ninguna de las dos salidas se acerca a la alimentación.
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_9.cir"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_9.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_5_9.py"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_9.py"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_5_9.m"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_9.m"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_9.m"
         ```
 
 ### Ejemplo 5.10 del libro: dos inversores y un sumador
@@ -1449,19 +1449,19 @@ La etapa A entrega $3/6 + 3/5 = 1.1\,\text{mA}$ (a su retroalimentación y a la 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_10.cir"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_10.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_5_10.py"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_10.py"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_5_10.m"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_10.m"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_10.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1605,19 +1605,19 @@ Ninguna de las dos diferencias es relevante en la práctica: la tolerancia de lo
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_11.cir"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_11.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_5_11.py"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_11.py"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_5_11.m"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_11.m"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_11.m"
         ```
 
 *Libro: sección 5.9, figuras 5.34–5.35, ejemplo 5.11, pp. 194–195.*
@@ -1701,19 +1701,19 @@ El análisis nodal del circuito completo, repetido para las dieciséis palabras,
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_12.cir"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_12.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_5_12.py"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_12.py"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_5_12.m"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_12.m"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_12.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1843,19 +1843,19 @@ Con las dos entradas a 1 V, las salidas intermedias quedan en 1 V y $v_o = 0$; c
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_8.cir"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_8.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_5_8.py"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_8.py"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_5_8.m"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_8.m"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_8.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1915,19 +1915,19 @@ El análisis nodal del circuito completo da los mismos valores, y con las entrad
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_13.cir"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_13.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_5_13.py"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_13.py"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_5_13.m"
-        --8<-- "docs/apuntes/src/cap05/ejemplo_5_13.m"
+        --8<-- "src/course/apuntes/cap05/ejemplo_5_13.m"
         ```
 
 El problema de diseño inverso es el problema de práctica 5.13: para obtener una ganancia de 142 con $R = 25\,\text{k}\Omega$ se despeja $R_G = 2R/(A_v - 1) = 50\,000/141 = 354.6\,\Omega$.

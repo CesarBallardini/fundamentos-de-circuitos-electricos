@@ -300,13 +300,13 @@ La fracción del período con $p < 0$ es $55/180 = 30.6\,\%$, la que muestra la 
     === "Python"
 
         ```python title="ejemplo_11_1.py"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_1.py"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_11_1.m"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_1.m"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_1.m"
         ```
 
 ### Ejemplo 11.2 del libro: potencia promedio en una impedancia
@@ -351,19 +351,19 @@ La componente en cuadratura da la potencia reactiva de la sección 11.6, $-\tfra
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_2.cir"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_2.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_11_2.py"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_2.py"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_11_2.m"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_2.m"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_2.m"
         ```
 
 ### Ejemplo 11.3 del libro: fuente, resistor y capacitor en serie
@@ -415,19 +415,19 @@ Con la potencia compleja de la sección 11.6, la fuente entrega $\tfrac{1}{2}\ma
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_3.cir"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_3.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_11_3.py"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_3.py"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_11_3.m"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_3.m"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_3.m"
         ```
 
 ### Ejemplo 11.4 del libro: la potencia de cada elemento
@@ -490,19 +490,19 @@ Un análisis `.ac` en ngspice con $\omega = 1$ rad/s ($L = 10$ H, $C = 0.2$ F) d
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_4.cir"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_4.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_11_4.py"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_4.py"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_11_4.m"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_4.m"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_4.m"
         ```
 
 !!! warning "Errata del libro"
@@ -658,19 +658,19 @@ La corriente de la fuente con la carga adaptada resulta $1.553\angle 0^\circ$ A:
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_5.cir"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_5.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_11_5.py"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_5.py"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_11_5.m"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_5.m"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_5.m"
         ```
 
 ### Ejemplo 11.6 del libro: la carga resistiva que recibe la máxima potencia
@@ -739,19 +739,19 @@ Una carga conjugada, $9.412 - j22.35\,\Omega$, recibiría $|\mathbf{V}_{\text{Th
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_6.cir"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_6.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_11_6.py"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_6.py"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_11_6.m"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_6.m"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_6.m"
         ```
 
 *Libro: sección 11.3, ecuaciones (11.13)–(11.21), figuras 11.7–11.12, ejemplos 11.5 y 11.6, pp. 464–467.*
@@ -944,13 +944,13 @@ El valor medio de la onda es $(10 - 20)/4 = -2.5$ A, distinto del eficaz: una co
     === "Python"
 
         ```python title="ejemplo_11_7.py"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_7.py"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_11_7.m"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_7.m"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_7.m"
         ```
 
 ### Ejemplo 11.8 del libro: valor eficaz de una senoide rectificada en media onda
@@ -1009,13 +1009,13 @@ El valor medio de la onda es $10/\pi = 3.183$ V, que tampoco coincide con el efi
     === "Python"
 
         ```python title="ejemplo_11_8.py"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_8.py"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_11_8.m"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_8.m"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_8.m"
         ```
 
 ### Ejemplo: el valor eficaz de una corriente con armónicos
@@ -1242,13 +1242,13 @@ En el dominio del tiempo, las amplitudes de las tensiones del resistor y del cap
     === "Python"
 
         ```python title="ejemplo_11_9.py"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_9.py"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_11_9.m"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_9.m"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_9.m"
         ```
 
 ### Ejemplo 11.10 del libro: factor de potencia visto desde la fuente
@@ -1312,19 +1312,19 @@ La suma, $110.66 + 14.75 = 125.41$ W, coincide con $I_{\text{rms}}^2\operatornam
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_10.cir"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_10.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_11_10.py"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_10.py"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_11_10.m"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_10.m"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_10.m"
         ```
 
 *Libro: sección 11.5, ecuaciones (11.32)–(11.39), figuras 11.18 y 11.19, ejemplos 11.9 y 11.10, pp. 470–473.*
@@ -1527,13 +1527,13 @@ El triángulo de potencia cierra: $\sqrt{22.5^2 + 38.97^2} = 45$ VA.
     === "Python"
 
         ```python title="ejemplo_11_11.py"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_11.py"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_11.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_11_11.m"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_11.m"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_11.m"
         ```
 
 ### Ejemplo 11.12 del libro: una carga dada por su potencia aparente y su factor de potencia
@@ -1591,13 +1591,13 @@ Con la corriente y la impedancia, $I_{\text{rms}}^2\mathbf{Z} = 100^2(1.0272 + j
     === "Python"
 
         ```python title="ejemplo_11_12.py"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_12.py"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_12.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_11_12.m"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_12.m"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_12.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1788,19 +1788,19 @@ De cada 100 W que entrega la fuente, 78.9 llegan a la carga, y la tensión de la
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_13.cir"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_13.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_11_13.py"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_13.py"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_13.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_11_13.m"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_13.m"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_13.m"
         ```
 
 ### Ejemplo 11.14 del libro: dos cargas en paralelo
@@ -1857,19 +1857,19 @@ La impedancia equivalente del paralelo, $\mathbf{Z}_1\mathbf{Z}_2/(\mathbf{Z}_1 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_14.cir"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_14.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_11_14.py"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_14.py"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_14.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_11_14.m"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_14.m"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_14.m"
         ```
 
 !!! warning "Errata del libro"
@@ -2111,13 +2111,13 @@ El capacitor soporta el pico de la tensión, $120\sqrt{2} = 169.7$ V, y por eso 
     === "Python"
 
         ```python title="ejemplo_11_15.py"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_15.py"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_15.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_11_15.m"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_15.m"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_15.m"
         ```
 
 ### Ejemplo: un banco de capacitores para una planta industrial
@@ -2267,19 +2267,19 @@ En ngspice ($\omega = 1$ rad/s, $L = 10$ H, $C = 1/6$ F) la tensión de la carga
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_16.cir"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_16.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_11_16.py"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_16.py"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_16.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_11_16.m"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_16.m"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_16.m"
         ```
 
 !!! warning "Errata del libro"
@@ -2338,13 +2338,13 @@ El cargo de demanda es el 41 % de la factura, y el precio medio resulta de $19\,
     === "Python"
 
         ```python title="ejemplo_11_17.py"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_17.py"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_17.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_11_17.m"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_17.m"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_17.m"
         ```
 
 ### Ejemplo 11.18 del libro: multa por factor de potencia
@@ -2392,13 +2392,13 @@ Con esta tarifa la multa es el 0.5 % de la factura; un cargo de demanda en kVA t
     === "Python"
 
         ```python title="ejemplo_11_18.py"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_18.py"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_18.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_11_18.m"
-        --8<-- "docs/apuntes/src/cap11/ejemplo_11_18.m"
+        --8<-- "src/course/apuntes/cap11/ejemplo_11_18.m"
         ```
 
 ### Ejemplo: una factura con cargo por demanda y recargo por factor de potencia

@@ -302,13 +302,13 @@ El orden de magnitud también es coherente: 1 C reúne unos $6.24\times10^{18}$ 
     === "Python"
 
         ```python title="ejemplo_1_1.py"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_1.py"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_1.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_1_1.m"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_1.m"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_1.m"
         ```
 
 ### Ejemplo 1.2 del libro: de la carga a la corriente
@@ -355,13 +355,13 @@ que coincide con $10\pi$ en las cuatro cifras.
     === "Python"
 
         ```python title="ejemplo_1_2.py"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_2.py"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_2.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_1_2.m"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_2.m"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_2.m"
         ```
 
 ### Ejemplo 1.3 del libro: de la corriente a la carga
@@ -403,13 +403,13 @@ La corriente media del intervalo es $5.5\ \text{C} / 1\ \text{s} = 5.5$ A, entre
     === "Python"
 
         ```python title="ejemplo_1_3.py"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_3.py"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_3.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_1_3.m"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_3.m"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_3.m"
         ```
 
 Para practicar esta sección con las respuestas del libro a la vista: el problema de práctica 1.2 (derivar una exponencial) y el 1.3 (integrar una corriente definida por tramos).
@@ -516,13 +516,13 @@ Los dos caminos coinciden porque son la misma operación en otro orden: $\Delta 
     === "Python"
 
         ```python title="ejemplo_1_4.py"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_4.py"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_4.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_1_4.m"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_4.m"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_4.m"
         ```
 
 *Libro: sección 1.4, ecuaciones (1.3) y (1.4), figuras 1.6 y 1.7; ejemplo 1.4 (sección 1.5).*
@@ -799,13 +799,13 @@ En b) la potencia es una senoide de media nula y amplitud $2250\pi \approx 7069$
     === "Python"
 
         ```python title="ejemplo_1_5.py"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_5.py"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_5.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_1_5.m"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_5.m"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_5.m"
         ```
 
 !!! warning "Errata del libro"
@@ -848,13 +848,13 @@ Como referencia de escala, la batería de teléfono de 15.4 Wh citada más arrib
     === "Python"
 
         ```python title="ejemplo_1_6.py"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_6.py"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_6.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_1_6.m"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_6.m"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_6.m"
         ```
 
 De los problemas de práctica de esta sección, el 1.5 repite el ejemplo 1.5 con una tensión que incluye una integral de la corriente, y el 1.6 despeja el tiempo en lugar de la energía.
@@ -1005,19 +1005,19 @@ Los datos son, entonces, coherentes entre sí, y ésa es la razón de fondo por 
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_7.cir"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_7.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_1_7.py"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_7.py"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_7.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_1_7.m"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_7.m"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_7.m"
         ```
 
 ### Ejemplo: una fuente que absorbe potencia
@@ -1140,13 +1140,13 @@ Con el valor más preciso de la carga, $1.602\times10^{-19}$ C, la corriente es 
     === "Python"
 
         ```python title="ejemplo_1_8.py"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_8.py"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_8.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_1_8.m"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_8.m"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_8.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1253,13 +1253,13 @@ El problema de práctica 1.9 del libro lo muestra con la misma tarifa y un consu
     === "Python"
 
         ```python title="ejemplo_1_9.py"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_9.py"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_9.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_1_9.m"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_9.m"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_9.m"
         ```
 
 !!! warning "Errata del libro"
@@ -1423,19 +1423,19 @@ La corriente pedida sería 1.86 veces mayor: la polaridad que el enunciado omite
     === "SPICE (Interactivo)"
 
         ```spice
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_10.cir"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_10.cir"
         ```
 
     === "Python"
 
         ```python title="ejemplo_1_10.py"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_10.py"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_10.py"
         ```
 
     === "Octave"
 
         ```matlab title="ejemplo_1_10.m"
-        --8<-- "docs/apuntes/src/cap01/ejemplo_1_10.m"
+        --8<-- "src/course/apuntes/cap01/ejemplo_1_10.m"
         ```
 
 *Libro: sección 1.8, figuras 1.19–1.21, ejemplo 1.10 (pp. 21–22).*
