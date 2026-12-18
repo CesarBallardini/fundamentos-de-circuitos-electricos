@@ -11,6 +11,7 @@ import cmath
 import math
 import pathlib
 import sys
+from typing import TYPE_CHECKING
 
 import matplotlib
 
@@ -22,6 +23,12 @@ import numpy as np  # noqa: E402
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import esquemas  # noqa: E402
 from esquemas import elm, linea, nodo, ohm, secundario  # noqa: E402
+
+if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
+    import numpy.typing as npt
+    import schemdraw
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
 
 AZUL = '#257de0'
 NARANJA = '#f47230'
@@ -59,28 +66,28 @@ E_R = 108e3
 V_PICO_NOM = 107.78e3
 
 
-def guardar(fig, destinos, nombre):
+def guardar(fig: Figure, destinos: list[pathlib.Path], nombre: str) -> None:
     """Guarda la figura en cada carpeta de salida y la cierra."""
     for carpeta in destinos:
         fig.savefig(carpeta / nombre, dpi=150)
     plt.close(fig)
 
 
-def abcd_pi(largo):
+def abcd_pi(largo: float) -> tuple[complex, complex, complex, complex]:
     """Parámetros de transmisión del modelo π nominal de una línea de largo dado (km)."""
     z, y = Z_KM * largo, 1j * B_KM * largo
     a = 1 + z * y / 2
     return a, z, y * (1 + z * y / 4), a
 
 
-def tension_receptor(p_w, fp, capacitiva=False, v_s=V_NOM):
+def tension_receptor(p_w: float, fp: float, capacitiva: bool = False, v_s: float = V_NOM) -> float:
     """Tensión entre fases en el receptor (V) con la del emisor fija, para una carga P con factor de potencia fp."""
     a, b, _, _ = abcd_pi(LARGO)
     q = p_w * math.tan(math.acos(fp)) * (-1 if capacitiva else 1)
     s_fase = complex(p_w, q) / 3
     v_s_fase = v_s / math.sqrt(3)
 
-    def emisor(u):
+    def emisor(u: float) -> float:
         return abs(a * u + b * (s_fase / u).conjugate())
 
     # Raíz superior (la de operación): se baja desde una tensión alta hasta el primer cruce y se refina por bisección.
@@ -100,7 +107,7 @@ def tension_receptor(p_w, fp, capacitiva=False, v_s=V_NOM):
     return (alto + bajo) / 2 * math.sqrt(3)
 
 
-def linea_pi(destinos):
+def linea_pi(destinos: list[pathlib.Path]) -> None:
     """Tensión del receptor en función de la carga y efecto Ferranti en función del largo."""
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.6))
     potencias = np.linspace(0, 80e6, 161)
@@ -164,7 +171,7 @@ def linea_pi(destinos):
     guardar(fig, destinos, 'grafica-linea-pi.png')
 
 
-def y_bus(sin=None):
+def y_bus(sin: tuple[int, int] | None = None) -> npt.NDArray[np.complex128]:
     """Matriz de admitancias de barra de la red de tres barras, armada rama por rama; sin = línea abierta."""
     y = np.zeros((3, 3), complex)
     for (k, m), z in LINEAS.items():
@@ -179,14 +186,20 @@ def y_bus(sin=None):
     return y
 
 
-def estado(sin=None):
+def estado(sin: tuple[int, int] | None = None) -> tuple[npt.NDArray[np.complex128], dict[tuple[int, int], complex]]:
     """Tensiones de barra y corrientes de línea (fasores de pico) con la línea `sin` abierta."""
     v = np.linalg.solve(y_bus(sin), np.array([E_G / 25j, 0, E_R / 8j]))
     corrientes = {km: (v[km[0]] - v[km[1]]) / z for km, z in LINEAS.items() if km != sin}
     return v, corrientes
 
 
-def diagrama(ax, v, corrientes, sin, titulo):
+def diagrama(
+    ax: Axes,
+    v: npt.NDArray[np.complex128],
+    corrientes: dict[tuple[int, int], complex],
+    sin: tuple[int, int] | None,
+    titulo: str,
+) -> None:
     """Dibuja la red con las tensiones de barra y las corrientes de línea."""
     ax.set_xlim(0, 10)
     ax.set_ylim(0.3, 6.0)
@@ -230,7 +243,7 @@ def diagrama(ax, v, corrientes, sin, titulo):
     ax.set_title(titulo, fontsize=21)
 
 
-def apertura_linea(destinos):
+def apertura_linea(destinos: list[pathlib.Path]) -> None:
     """La red de tres barras antes y después de abrir la línea 2-3."""
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 5.8))
     v0, c0 = estado()
@@ -262,7 +275,9 @@ Z_CARGA = complex(200, 60)
 B_BANCO = 1e-3
 
 
-def puerto(d, x, arriba, abajo, tension, corriente, lado):
+def puerto(
+    d: schemdraw.Drawing, x: float, arriba: float, abajo: float, tension: str, corriente: str | None, lado: str
+) -> None:
     """Un puerto: dos bornes abiertos en x (arriba y abajo), su tensión con + y − en azul y la corriente que entra.
 
     lado = 'izquierda' si la red queda a la derecha del puerto (la corriente entra hacia la derecha); 'derecha', al
@@ -277,7 +292,7 @@ def puerto(d, x, arriba, abajo, tension, corriente, lado):
         esquemas.corriente(d, (desde, arriba), sentido, corriente)
 
 
-def esquema_red_tres_puertos(destinos):
+def esquema_red_tres_puertos(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original de la sección 19.3: la red de tres barras por fase, con las fem apagadas, en tres puertos.
 
     Cada puerto es una barra respecto del nodo 0, con su tensión y la corriente que entra por él.
@@ -345,7 +360,7 @@ def esquema_red_tres_puertos(destinos):
     esquemas.guardar(d, destinos, 'esquema-red-tres-puertos')
 
 
-def esquema_linea_pi(destinos):
+def esquema_linea_pi(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original de la sección 19.5: la línea 1-3 con el modelo π nominal, como red de dos puertos."""
     alto, x_a, x_b, x_r = 4.5, 3.5, 13.5, 17.0
     with esquemas.dibujo() as d:
@@ -375,7 +390,7 @@ def esquema_linea_pi(destinos):
     esquemas.guardar(d, destinos, 'esquema-linea-pi')
 
 
-def esquema_kron_pi(destinos):
+def esquema_kron_pi(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original de la sección 19.6: el equivalente π de la red vista desde las barras 1 y 3 (Kron)."""
     alto, x_a, x_b, x_r = 4.5, 3.5, 17.5, 21.0
     with esquemas.dibujo() as d:
@@ -405,7 +420,7 @@ def esquema_kron_pi(destinos):
 ESCALA_TRAFO = 1.5
 
 
-def transformador(x, y_abajo, alto):
+def transformador(x: float, y_abajo: float, alto: float) -> elm.Element:
     """Un transformador ideal con núcleo entre y = y_abajo y y = y_abajo + alto, con el primario en x.
 
     Los terminales se unen con conductores verticales a las dos líneas; los puntos de polaridad van arriba, del lado
@@ -422,13 +437,13 @@ def transformador(x, y_abajo, alto):
     return t
 
 
-def caja(x0, y0, x1, y1, rotulo):
+def caja(x0: float, y0: float, x1: float, y1: float, rotulo: str) -> None:
     """Un rectángulo de trazos gris que encierra un bloque de dos puertos, con su rótulo centrado debajo."""
     elm.Rect((x0, y0), (x1, y1), ls='--', lw=1.4, color=TEXTO_2).right().at((0, 0))
     secundario((x0 + x1) / 2, y0 - 0.5, rotulo)
 
 
-def esquema_transformador_alimentador(destinos):
+def esquema_transformador_alimentador(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original de la sección 19.7: transformador (Z_T y 1:n ideal) y alimentador en cascada, con la carga."""
     alto, x_z, x_t = 4.5, 3.0, 8.5
     with esquemas.dibujo() as d:
@@ -463,7 +478,7 @@ def esquema_transformador_alimentador(destinos):
     esquemas.guardar(d, destinos, 'esquema-transformador-alimentador')
 
 
-def esquemas_propios(destinos):
+def esquemas_propios(destinos: list[pathlib.Path]) -> None:
     """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
     with matplotlib.rc_context():
         matplotlib.rcdefaults()
@@ -473,7 +488,7 @@ def esquemas_propios(destinos):
         esquema_transformador_alimentador(destinos)
 
 
-def main():
+def main() -> None:
     """Dibuja las gráficas y los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:

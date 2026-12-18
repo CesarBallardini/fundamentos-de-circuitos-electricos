@@ -24,6 +24,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { chromium } from 'playwright';
 
+import { instalarTextoOriginal } from './texto_original.mjs';
+
 const args = process.argv.slice(2);
 const soloPython = args.includes('--solo-python');
 const soloOctave = args.includes('--solo-octave');
@@ -83,16 +85,6 @@ function runLocal(language, filename, code) {
 }
 
 // ---------------------------------------------------------------- corridas en el navegador
-
-// Texto que escribió el programa: cada fórmula de KaTeX vuelve a ser `$fuente$`. Se instala en cada página y en cada
-// consola (addInitScript, más abajo) como window.textoOriginal.
-function instalarTextoOriginal() {
-  window.textoOriginal = (o) => {
-    const c = o.cloneNode(true);
-    for (const k of c.querySelectorAll('.katex')) k.replaceWith(`$${k.querySelector('annotation').textContent}$`);
-    return c.textContent;
-  };
-}
 
 async function runPython(page, root) {
   await root.evaluate((r) => r.querySelector('.run-embed__run').click());

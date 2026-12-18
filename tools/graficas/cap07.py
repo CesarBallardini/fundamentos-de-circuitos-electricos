@@ -41,7 +41,7 @@ plt.rcParams.update(
 )
 
 
-def ejemplo_7_11(destinos):
+def ejemplo_7_11(destinos: list[pathlib.Path]) -> None:
     """v(t) e i(t) del ejemplo 7.11: v continua, i salta de -1 A a 2 A en t = 0."""
     t_neg = np.linspace(-2.5, 0, 50)
     t_pos = np.linspace(0, 8, 400)
@@ -79,7 +79,7 @@ def ejemplo_7_11(destinos):
     plt.close(fig)
 
 
-def cortocircuito(destinos):
+def cortocircuito(destinos: list[pathlib.Path]) -> None:
     """Corriente de cortocircuito con falla en el cruce por cero de la tensión (alfa = 0)."""
     v_fase = 13_200 / math.sqrt(3)
     v_m = math.sqrt(2) * v_fase
@@ -99,7 +99,7 @@ def cortocircuito(destinos):
     t_ms = t_seconds * 1000
 
     # El pico es el cero de di/dt en el primer semiciclo; se busca por bisección, no en la grilla de muestreo.
-    def derivada(t):
+    def derivada(t: float) -> float:
         return omega * math.cos(omega * t - theta) - math.sin(theta) / tau_seconds * math.exp(-t / tau_seconds)
 
     t_a, t_b = 0.005, 0.015
@@ -156,7 +156,7 @@ def cortocircuito(destinos):
     plt.close(fig)
 
 
-def esquema_resistor_descarga(destinos):
+def esquema_resistor_descarga(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 7.2: la unidad de 5 µF, con su resistor de descarga, se separa de la red."""
     x1, x2, alto = 7, 11, 6
     with dibujo() as d:
@@ -189,7 +189,7 @@ def esquema_resistor_descarga(destinos):
     guardar(d, destinos, 'esquema-resistor-descarga')
 
 
-def esquema_precarga(destinos):
+def esquema_precarga(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 7.5: batería de 800 V, resistor de precarga con contactor y enlace de cd."""
     xa, xb, xc, alto = 2, 7, 10, 5
     with dibujo() as d:
@@ -223,7 +223,7 @@ def esquema_precarga(destinos):
     guardar(d, destinos, 'esquema-precarga')
 
 
-def esquema_bobina_disparo(destinos):
+def esquema_bobina_disparo(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 7.6: batería de 110 V, contacto del relé y bobina de 22 Ω y 0.11 H."""
     xb, alto = 7, 7
     with dibujo() as d:
@@ -246,7 +246,7 @@ def esquema_bobina_disparo(destinos):
     guardar(d, destinos, 'esquema-bobina-disparo')
 
 
-def esquema_cortocircuito(destinos):
+def esquema_cortocircuito(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 7.9: la red vista desde la falla, fuente senoidal con R y L en serie."""
     alto = 6
     xf = 12
@@ -272,7 +272,7 @@ def esquema_cortocircuito(destinos):
     guardar(d, destinos, 'esquema-cortocircuito')
 
 
-def esquemas(destinos):
+def esquemas(destinos: list[pathlib.Path]) -> None:
     """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
     with matplotlib.rc_context():
         matplotlib.rcdefaults()
@@ -282,7 +282,7 @@ def esquemas(destinos):
         esquema_cortocircuito(destinos)
 
 
-def main():
+def main() -> None:
     """Dibuja las gráficas y los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:

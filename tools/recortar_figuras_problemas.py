@@ -36,8 +36,12 @@ import pathlib
 import re
 import sys
 import unicodedata
+from typing import TYPE_CHECKING, Any, cast
 
 import pymupdf
+
+if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
+    from collections.abc import Container
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Con python -I la carpeta del script no está en sys.path.
@@ -54,8 +58,13 @@ ICONO_PIEZAS = 3  # y el ícono tiene al menos tantas piezas
 CONTACTO_PT = 8  # piezas a esta distancia o menos son parte del mismo dibujo
 AFUERA_PT = 20  # una decoración de la página sale del recorte más que esto; un cable de la figura, apenas
 
+# Una pieza de una figura: su rectángulo y si es sólo relleno o una imagen chica (ver elementos()).
+type Pieza = tuple[pymupdf.Rect, bool]
+# Una parte del recorte de una figura: la página del PDF (1 = primera hoja) y el rectángulo en puntos PDF.
+type Parte = tuple[int, pymupdf.Rect]
 
-def citas(texto):
+
+def citas(texto: str) -> list[str]:
     """Números de figura que cita un texto: «figura 2.68», «figuras 2.70 y 2.71», «figuras 2.5, 2.6 y 2.7»."""
     numeros = []
     for grupo in re.finditer(r'\bfiguras?\s+(\d+\.\d+(?:\s*(?:,|y|e)\s*\d+\.\d+)*)', texto, re.IGNORECASE):
@@ -63,13 +72,13 @@ def citas(texto):
     return numeros
 
 
-def problemas_del_pie(texto):
+def problemas_del_pie(texto: str) -> list[str]:
     """Problemas que nombra un pie de figura: «Para los problemas 2.30 y 2.31.» da ['2.30', '2.31']."""
     grupo = re.search(r'\bproblemas?\s+(\d+\.\d+(?:\s*(?:,|y|e)\s*\d+\.\d+)*)', texto, re.IGNORECASE)
     return re.findall(r'\d+\.\d+', grupo.group(1)) if grupo else []
 
 
-def clave_numerica(numero):
+def clave_numerica(numero: str) -> tuple[int, ...]:
     """Orden natural de «2.9» antes de «2.10»."""
     return tuple(int(parte) for parte in numero.split('.'))
 
@@ -77,7 +86,7 @@ def clave_numerica(numero):
 class Renglon:
     """Un renglón de texto del PDF con su página, rectángulo, texto y tipo de letra."""
 
-    def __init__(self, pagina, linea, mitad):
+    def __init__(self, pagina: int, linea: dict[str, Any], mitad: float) -> None:
         """Arma el renglón desde una línea de page.get_text('dict')."""
         spans = [s for s in linea['spans'] if s['text'].strip()]
         self.pagina = pagina
@@ -99,7 +108,7 @@ class Renglon:
         self.fuente = cabeza[0]['font'] if cabeza else ''
         self.tamano = max((s['size'] for s in spans), default=0)
 
-    def pie(self):
+    def pie(self) -> str | None:
         """El número de figura si el renglón es un pie «Figura N.MM»; si no, None.
 
         Vale también «Figure N.MM»: el libro dejó en inglés el pie de la figura 17.58.
@@ -107,21 +116,26 @@ class Renglon:
         m = re.fullmatch(r'Figur[ae] (\d+\.\d+)', self.texto)
         return m.group(1) if m and self.negrita else None
 
-    def numero_de_problema(self, capitulo):
+    def numero_de_problema(self, capitulo: int | str) -> str | None:
         """El número «N.MM» si el renglón empieza un problema (número en negrita al comienzo); si no, None.
 
         Con asterisco basta la Times: el libro compuso «*5.18» en redonda.
         """
         m = re.match(rf'(\*?)({capitulo}\.\d+)\b', self.texto)
-        es_numero = m and self.fuente.startswith('Times') and (self.negrita or m.group(1))
-        return m.group(2) if es_numero else None
+        if m and self.fuente.startswith('Times') and (self.negrita or m.group(1)):
+            return m.group(2)
+        return None
 
 
-def renglones(pagina):
+def renglones(pagina: pymupdf.Page) -> list[Renglon]:
     """Los renglones de la página, sin el título corrido ni el pie de página."""
     mitad = pagina.rect.width / 2
+    if pagina.number is None:
+        raise ValueError('la página no pertenece a un documento')
     out = []
-    for bloque in pagina.get_text('dict')['blocks']:
+    # get_text da un str o un dict según el formato pedido y su tipo no lo distingue: con 'dict' es un dict.
+    contenido = cast('dict[str, Any]', pagina.get_text('dict'))
+    for bloque in contenido['blocks']:
         for linea in bloque.get('lines', []):
             r = Renglon(pagina.number + 1, linea, mitad)
             if r.texto and r.rect.y0 > ENCABEZADO_PT and r.fuente != 'Arial':
@@ -142,9 +156,9 @@ def renglones(pagina):
     return out
 
 
-def orden_de_lectura(lineas):
+def orden_de_lectura(lineas: list[Renglon]) -> list[Renglon]:
     """Los renglones por columna y de arriba abajo; los de una misma línea de base (±2 pt), de izquierda a derecha."""
-    filas = []
+    filas: list[list[Renglon]] = []
     for r in sorted(lineas, key=lambda r: (r.columna, r.base)):
         if filas and filas[-1][0].columna == r.columna and abs(r.base - filas[-1][0].base) < 2:
             filas[-1].append(r)
@@ -153,15 +167,15 @@ def orden_de_lectura(lineas):
     return [r for fila in filas for r in sorted(fila, key=lambda r: r.rect.x0)]
 
 
-def paginas_del_capitulo(clave):
+def paginas_del_capitulo(clave: str) -> list[int]:
     """Primera y última página del capítulo (numeración del PDF, 1 = primera hoja) según su manifiesto."""
     manifiesto = json.loads((ROOT / 'book' / 'work' / clave / 'manifest.json').read_text(encoding='utf-8'))
     return manifiesto['pdf_pages']
 
 
-def leyenda(lineas, i):
+def leyenda(lineas: list[Renglon], i: int) -> list[Renglon]:
     """Los renglones de la leyenda del pie lineas[i] («Para el problema 2.4.»): pegados debajo, en su columna."""
-    out = []
+    out: list[Renglon] = []
     for r in lineas[i + 1 :]:
         anterior = out[-1] if out else lineas[i]
         if r.columna != anterior.columna or not 0 <= r.base - anterior.base <= 14 or r.pie() or r.negrita:
@@ -170,7 +184,9 @@ def leyenda(lineas, i):
     return out
 
 
-def enunciados(doc, clave, capitulo):
+def enunciados(
+    doc: pymupdf.Document, clave: str, capitulo: int | str
+) -> tuple[dict[str, str], dict[str, tuple[int, pymupdf.Rect]], dict[str, list[str]]]:
     """Lee los problemas del capítulo, desde el encabezado «Problemas» hasta el final.
 
     Devuelve tres diccionarios: {problema: texto del enunciado}, {figura: (página, rectángulo de su pie)} para
@@ -178,7 +194,9 @@ def enunciados(doc, clave, capitulo):
     problemas.
     """
     primera, ultima = paginas_del_capitulo(clave)
-    textos, pies, nombrados = {}, {}, {}
+    textos: dict[str, list[str]] = {}
+    pies: dict[str, tuple[int, pymupdf.Rect]] = {}
+    nombrados: dict[str, list[str]] = {}
     actual = None
     inicio = None  # altura del encabezado «Problemas» en su página; después, 0
     for numero in range(primera, ultima + 1):
@@ -191,12 +209,13 @@ def enunciados(doc, clave, capitulo):
             inicio = 0
         de_leyenda = set()
         for i, r in enumerate(lineas):
-            if r.pie():
-                pies[r.pie()] = (numero, r.rect)
+            figura = r.pie()
+            if figura:
+                pies[figura] = (numero, r.rect)
                 if inicio is not None and r.rect.y0 >= inicio:
                     renglones_de_leyenda = leyenda(lineas, i)
                     de_leyenda |= {id(x) for x in renglones_de_leyenda}
-                    nombrados[r.pie()] = problemas_del_pie(' '.join(x.texto for x in renglones_de_leyenda))
+                    nombrados[figura] = problemas_del_pie(' '.join(x.texto for x in renglones_de_leyenda))
                 continue
             if inicio is None or r.rect.y0 < inicio or id(r) in de_leyenda:
                 continue
@@ -210,7 +229,7 @@ def enunciados(doc, clave, capitulo):
     return unidos, pies, nombrados
 
 
-def figuras_por_problema(textos, nombrados):
+def figuras_por_problema(textos: dict[str, str], nombrados: dict[str, list[str]]) -> dict[str, list[str]]:
     """Las figuras de cada problema: las que cita su enunciado más las que lo nombran en el pie."""
     figuras = {p: list(dict.fromkeys(citas(t))) for p, t in textos.items()}
     for figura, problemas in nombrados.items():
@@ -220,7 +239,7 @@ def figuras_por_problema(textos, nombrados):
     return {p: sorted(f, key=clave_numerica) for p, f in figuras.items() if f}
 
 
-def problema_que_repite(problema, texto):
+def problema_que_repite(problema: str, texto: str) -> str | None:
     """El problema X si el enunciado empieza «Resuelva el problema X» o «Repita el problema X» (o «… anterior»)."""
     m = re.match(r'\*?\s*\d+\.\d+\s+(?:Resuelva|Repita)\s+(?:de nuevo\s+)?el\s+problema\s+(\d+\.\d+|anterior)', texto)
     if not m:
@@ -231,7 +250,7 @@ def problema_que_repite(problema, texto):
     return f'{capitulo}.{int(numero) - 1}'
 
 
-def heredar(textos, figuras, fijas=()):
+def heredar(textos: dict[str, str], figuras: dict[str, list[str]], fijas: Container[str] = ()) -> dict[str, list[str]]:
     """Un problema sin figura que repite otro («Repita el problema 2.30 …») hereda las figuras de ese otro.
 
     fijas son los problemas cuya lista se fijó a mano en figuras_ajustes.json: no heredan. Se recorre en orden,
@@ -244,7 +263,7 @@ def heredar(textos, figuras, fijas=()):
     return figuras
 
 
-def diferencias(textos, nombrados):
+def diferencias(textos: dict[str, str], nombrados: dict[str, list[str]]) -> list[str]:
     """Avisos: figuras citadas por un enunciado que su pie no nombra, y al revés."""
     avisos = []
     for p, texto in textos.items():
@@ -258,7 +277,7 @@ def diferencias(textos, nombrados):
     return avisos
 
 
-def caja(dibujo):
+def caja(dibujo: dict[str, Any]) -> pymupdf.Rect:
     """El rectángulo de un dibujo, con todos los puntos de su trazado.
 
     PyMuPDF a veces da uno más chico: en la figura 17.57 el eje vertical va en el mismo trazado que el horizontal
@@ -272,7 +291,7 @@ def caja(dibujo):
     return r
 
 
-def elementos(pagina):
+def elementos(pagina: pymupdf.Page) -> list[Pieza]:
     """Piezas (rectángulo, es_relleno) de los dibujos (sin filetes ni recuadros) y de las imágenes de la página.
 
     es_relleno marca las piezas chicas que son sólo relleno, sin trazo, o imágenes chicas: de eso están hechos los
@@ -280,10 +299,10 @@ def elementos(pagina):
     """
     area = pagina.rect
 
-    def chica(r):
+    def chica(r: pymupdf.Rect) -> bool:
         return r.width <= ICONO_PT and r.height <= ICONO_PT
 
-    piezas = []
+    piezas: list[Pieza] = []
     for d in pagina.get_drawings():
         if not is_decoration(d, area):
             r = caja(d)
@@ -295,23 +314,23 @@ def elementos(pagina):
     return piezas
 
 
-def columna(x, mitad):
+def columna(x: float, mitad: float) -> tuple[float, float]:
     """Límites (x0, x1) de la columna que contiene la abscisa x."""
     return (0, mitad) if x < mitad else (mitad, 2 * mitad)
 
 
-def cerca(a, b, distancia):
+def cerca(a: pymupdf.Rect, b: pymupdf.Rect, distancia: float) -> bool:
     """Si dos rectángulos están a `distancia` o menos (por coordenadas: un cable recto tiene alto o ancho nulo)."""
     return (
         a.x0 - distancia <= b.x1 and b.x0 <= a.x1 + distancia and a.y0 - distancia <= b.y1 and b.y0 <= a.y1 + distancia
     )
 
 
-def grupos(rects, distancia):
+def grupos(rects: list[pymupdf.Rect], distancia: float) -> list[list[int]]:
     """Índices de los rectángulos agrupados por contacto (a `distancia` o menos, de forma transitiva)."""
     padre = list(range(len(rects)))
 
-    def raiz(i):
+    def raiz(i: int) -> int:
         while padre[i] != i:
             padre[i] = padre[padre[i]]
             i = padre[i]
@@ -321,13 +340,13 @@ def grupos(rects, distancia):
         for j in range(i + 1, len(rects)):
             if cerca(a, rects[j], distancia):
                 padre[raiz(i)] = raiz(j)
-    out = {}
+    out: dict[int, list[int]] = {}
     for i in range(len(rects)):
         out.setdefault(raiz(i), []).append(i)
     return list(out.values())
 
 
-def es_icono(piezas):
+def es_icono(piezas: list[Pieza]) -> bool:
     """Si un grupo de piezas es un ícono de PSpice o MATLAB: chico y hecho sólo de rellenos o imágenes chicas."""
     rects = [r for r, _ in piezas]
     ancho = max(r.x1 for r in rects) - min(r.x0 for r in rects)
@@ -335,7 +354,9 @@ def es_icono(piezas):
     return all(relleno for _, relleno in piezas) and ancho <= 3 * ICONO_PT and alto <= 1.5 * ICONO_PT
 
 
-def recuadro(pagina, lineas, x0, x1, arriba, abajo):
+def recuadro(
+    pagina: pymupdf.Page, lineas: list[Renglon], x0: float, x1: float, arriba: float, abajo: float
+) -> pymupdf.Rect | None:
     """Rectángulo de la figura que está en la franja [x0, x1) × (arriba, abajo), o None si no hay nada.
 
     Abarca los dibujos, imágenes y rótulos con centro en la franja (menos los íconos de PSpice y MATLAB) y, si la
@@ -343,7 +364,7 @@ def recuadro(pagina, lineas, x0, x1, arriba, abajo):
     debajo del último renglón de texto de esa columna.
     """
     mitad = pagina.rect.width / 2
-    topes = {}
+    topes: dict[int, float] = {}
     for c in (0, 1):
         cx0, cx1 = columna(c * mitad, mitad)
         if cx0 == x0:
@@ -353,7 +374,7 @@ def recuadro(pagina, lineas, x0, x1, arriba, abajo):
             topes[c] = max([y for y in textos if y <= abajo - 1], default=ENCABEZADO_PT)
     piezas = elementos(pagina) + [(r.rect, False) for r in lineas if not r.es_texto]
 
-    def candidata(r):
+    def candidata(r: pymupdf.Rect) -> bool:
         cx, cy = (r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2
         return topes[0 if cx < mitad else 1] < cy < abajo
 
@@ -363,13 +384,13 @@ def recuadro(pagina, lineas, x0, x1, arriba, abajo):
     # apenas la mitad.
     otra = 1 if x0 < mitad else 0
 
-    def de_la_otra(r):
+    def de_la_otra(r: pymupdf.Rect) -> bool:
         adentro = r.x1 - mitad if otra else mitad - r.x0
         return ((r.x0 + r.x1) / 2 >= mitad) == otra and adentro > CONTACTO_PT and (r.y0 + r.y1) / 2 <= topes[otra]
 
     arriba_de_la_otra = [r for r, _ in piezas if de_la_otra(r)]
     piezas = [p for p in piezas if candidata(p[0])]
-    dentro = []
+    dentro: list[pymupdf.Rect] = []
     for grupo in grupos([r for r, _ in piezas], CONTACTO_PT):
         semillas = [i for i in grupo if x0 <= (piezas[i][0].x0 + piezas[i][0].x1) / 2 < x1]
         ajena = any(cerca(piezas[i][0], r, CONTACTO_PT) for i in grupo for r in arriba_de_la_otra)
@@ -385,7 +406,7 @@ def recuadro(pagina, lineas, x0, x1, arriba, abajo):
     )
 
 
-def recortes(doc, numero, pie):
+def recortes(doc: pymupdf.Document, numero: int, pie: pymupdf.Rect) -> list[Parte]:
     """Las partes [(página, rectángulo)] de la figura cuyo pie está en `pie`, de arriba abajo.
 
     La parte principal es la franja de la columna entre el último renglón de texto de encima y el pie. Si la
@@ -414,7 +435,7 @@ def recortes(doc, numero, pie):
     return partes
 
 
-def iconos(pagina, rect):
+def iconos(pagina: pymupdf.Page, rect: pymupdf.Rect) -> list[pymupdf.Rect]:
     """Rectángulos de los íconos de PSpice y MATLAB que tocan `rect` (el recorte puede abarcarlos en parte).
 
     Los grupos salen de todas las piezas de la página, para que un ícono cortado por el borde se reconozca entero;
@@ -422,7 +443,7 @@ def iconos(pagina, rect):
     como en recuadro(): un borne con su tierra, hecho de rellenos, se pega al «−» de su rótulo y no es un ícono.
     """
     piezas = elementos(pagina) + [(r.rect, False) for r in renglones(pagina) if not r.es_texto]
-    out = []
+    out: list[pymupdf.Rect] = []
     for grupo in grupos([r for r, _ in piezas], CONTACTO_PT):
         if len(grupo) >= ICONO_PIEZAS and es_icono([piezas[i] for i in grupo]):
             caja = pymupdf.Rect(*[f(piezas[i][0][k] for i in grupo) for k, f in enumerate((min, min, max, max))])
@@ -431,13 +452,13 @@ def iconos(pagina, rect):
     return out
 
 
-def decoraciones(pagina, rect):
+def decoraciones(pagina: pymupdf.Page, rect: pymupdf.Rect) -> list[pymupdf.Rect]:
     """Rectángulos de las decoraciones de la página que entran en `rect` desde afuera.
 
     Son filetes o la barra gris de «Problema de práctica», que salen del recorte más de AFUERA_PT. Algún cable
     de la figura que is_decoration() toma por filete asoma apenas del recorte, y queda.
     """
-    out = []
+    out: list[pymupdf.Rect] = []
     for d in pagina.get_drawings():
         r = pymupdf.Rect(d['rect'])
         afuera = max(rect.x0 - r.x0, r.x1 - rect.x1, rect.y0 - r.y0, r.y1 - rect.y1)
@@ -446,7 +467,7 @@ def decoraciones(pagina, rect):
     return out
 
 
-def recortar(pagina, rect):
+def recortar(pagina: pymupdf.Page, rect: pymupdf.Rect) -> pymupdf.Pixmap:
     """El recorte a DPI, con los íconos de PSpice y MATLAB y las decoraciones de la página pintados de blanco."""
     pixmap = pagina.get_pixmap(dpi=DPI, clip=rect)
     for icono in iconos(pagina, rect) + decoraciones(pagina, rect):
@@ -457,7 +478,7 @@ def recortar(pagina, rect):
     return pixmap
 
 
-def imagen(doc, partes):
+def imagen(doc: pymupdf.Document, partes: list[Parte]) -> pymupdf.Pixmap:
     """Las partes recortadas a DPI y apiladas de arriba abajo, centradas, con un espacio blanco entre ellas."""
     pixmaps = [recortar(doc[numero - 1], rect) for numero, rect in partes]
     if len(pixmaps) == 1:
@@ -476,7 +497,7 @@ def imagen(doc, partes):
     return hoja
 
 
-def ajustes(clave):
+def ajustes(clave: str) -> dict[str, Any]:
     """Las correcciones a mano del capítulo (figuras_ajustes.json), o vacías si no hay."""
     ruta = ROOT / 'docs' / 'respuestas' / 'src' / clave / 'figuras_ajustes.json'
     if not ruta.exists():
@@ -484,7 +505,7 @@ def ajustes(clave):
     return json.loads(ruta.read_text(encoding='utf-8'))
 
 
-def main(clave):
+def main(clave: str) -> None:
     """Recorta las figuras del capítulo y escribe figuras.json."""
     capitulo = int(clave[3:]) if clave.startswith('cap') else clave[2:]
     doc = pymupdf.open(PDF)

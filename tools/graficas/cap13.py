@@ -11,6 +11,7 @@ import cmath
 import math
 import pathlib
 import sys
+from typing import TYPE_CHECKING
 
 import matplotlib
 
@@ -22,6 +23,10 @@ import numpy as np  # noqa: E402
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from esquemas import corriente, dibujo, elm, nodo, secundario  # noqa: E402
 from esquemas import guardar as guardar_esquema  # noqa: E402
+
+if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
 
 AZUL = '#257de0'
 AZUL_OSCURO = '#1a4f8f'
@@ -62,14 +67,14 @@ DESFASE_YD1 = -30.0
 UK_BANCO = 0.10
 
 
-def guardar(fig, destinos, nombre):
+def guardar(fig: Figure, destinos: list[pathlib.Path], nombre: str) -> None:
     """Guarda la figura en cada carpeta de salida y la cierra."""
     for carpeta in destinos:
         fig.savefig(carpeta / nombre, dpi=150)
     plt.close(fig)
 
 
-def corrientes_ejemplo_13_3():
+def corrientes_ejemplo_13_3() -> tuple[complex, complex]:
     """Fasores de las corrientes de lazo del ejemplo 13.3 (amplitudes, A)."""
     z_l1 = complex(R_3, OMEGA_3 * L1_3)
     z_m = complex(0, OMEGA_3 * M_3)
@@ -79,7 +84,7 @@ def corrientes_ejemplo_13_3():
     return complex(i1), complex(i2)
 
 
-def energia(destinos):
+def energia(destinos: list[pathlib.Path]) -> None:
     """Ejemplo 13.3: energía almacenada en las bobinas acopladas, w(t) = W0 + |W2| cos(2ωt + ψ)."""
     i1, i2 = corrientes_ejemplo_13_3()
     # Con i_k = Re(I_k e^{jωt}): i_a i_b = ½ Re(I_a I_b*) + ½ Re(I_a I_b e^{j2ωt}).
@@ -130,7 +135,7 @@ def energia(destinos):
     guardar(fig, destinos, 'grafica-energia-acoplada.png')
 
 
-def ahorro_autotransformador(destinos):
+def ahorro_autotransformador(destinos: list[pathlib.Path]) -> None:
     """Fracción de la potencia que pasa por inducción en un autotransformador, 1 − V_L/V_H."""
     relacion = np.linspace(1, 11, 500)
     fraccion = 1 - 1 / relacion
@@ -160,7 +165,9 @@ def ahorro_autotransformador(destinos):
     guardar(fig, destinos, 'grafica-ahorro-autotransformador.png')
 
 
-def flecha(ax, z, color, etiqueta, desplazamiento, lw=3.0):
+def flecha(
+    ax: Axes, z: complex, color: str, etiqueta: str, desplazamiento: tuple[float, float], lw: float = 3.0
+) -> None:
     """Dibuja un fasor desde el origen con su rótulo."""
     ax.annotate(
         '',
@@ -171,7 +178,7 @@ def flecha(ax, z, color, etiqueta, desplazamiento, lw=3.0):
     ax.text(z.real + desplazamiento[0], z.imag + desplazamiento[1], etiqueta, color=color, fontsize=19)
 
 
-def desfase_yd(destinos):
+def desfase_yd(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original: tensiones de línea de AT y de BT de un banco Yd1, en por unidad."""
     a = cmath.rect(1, math.radians(120))
     v_an = 1 / math.sqrt(3) + 0j
@@ -208,7 +215,7 @@ def desfase_yd(destinos):
     guardar(fig, destinos, 'grafica-desfase-yd.png')
 
 
-def corriente_circulante(destinos):
+def corriente_circulante(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original: corriente que circula en vacío entre dos bancos en paralelo con desfases distintos."""
     z_serie = 2 * UK_BANCO
     desfase = np.linspace(0, 35, 701)
@@ -245,7 +252,7 @@ RADIO_PUNTO = 0.11
 ESCALA_TRAFO = 1.5
 
 
-def tension(x, y_mas, y_menos, nombre, lado='right', dx=0.45):
+def tension(x: float, y_mas: float, y_menos: float, nombre: str, lado: str = 'right', dx: float = 0.45) -> None:
     """Una tensión rotulada con su + arriba (y_mas), su − abajo (y_menos) y su nombre al medio, en azul."""
     signo = 1 if lado == 'right' else -1
     xt = x + signo * dx
@@ -255,7 +262,9 @@ def tension(x, y_mas, y_menos, nombre, lado='right', dx=0.45):
     elm.Label().at((xt - signo * 0.2, (y_mas + y_menos) / 2)).label(nombre, color=AZUL, fontsize=22, halign=ha)
 
 
-def transformador(x, y_abajo, alto, punto_primario='arriba', punto_secundario='arriba'):
+def transformador(
+    x: float, y_abajo: float, alto: float, punto_primario: str = 'arriba', punto_secundario: str = 'arriba'
+) -> elm.Element:
     """Un transformador con núcleo entre las líneas y = y_abajo y y = y_abajo + alto, con el primario en x.
 
     Los terminales del símbolo se unen con conductores verticales a las dos líneas; los puntos de polaridad, chicos,
@@ -276,7 +285,7 @@ def transformador(x, y_abajo, alto, punto_primario='arriba', punto_secundario='a
     return t
 
 
-def esquema_alimentador(destinos):
+def esquema_alimentador(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original de la sección 13.5: por fase, barra de 132 kV, transformador ideal 1:n, alimentador y carga."""
     alto = 4.5
     xt = 5.0
@@ -307,7 +316,7 @@ def esquema_alimentador(destinos):
     guardar_esquema(d, destinos, 'esquema-alimentador-132kv')
 
 
-def esquema_por_unidad(destinos):
+def esquema_por_unidad(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original de la sección 13.5: el mismo circuito en por unidad, con z_T y sin transformador ideal."""
     alto = 4.5
     with dibujo() as d:
@@ -337,7 +346,7 @@ def esquema_por_unidad(destinos):
     guardar_esquema(d, destinos, 'esquema-alimentador-por-unidad')
 
 
-def esquema_autotransformador(destinos):
+def esquema_autotransformador(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original de la sección 13.6: una fase del banco de autotransformadores de 132/66 kV y 150 MVA."""
     with dibujo() as d:
         auto = elm.Transformer(t1=8, t2=0, core=True).reverse().scale(ESCALA_TRAFO).at((6, 0)).anchor('p2')
@@ -370,7 +379,7 @@ def esquema_autotransformador(destinos):
     guardar_esquema(d, destinos, 'esquema-autotransformador-132-66kv')
 
 
-def unidad(x, y0, punto_secundario='arriba'):
+def unidad(x: float, y0: float, punto_secundario: str = 'arriba') -> elm.Element:
     """Una unidad monofásica del banco: transformador con núcleo, primario en x, terminal p2 a la altura y0."""
     t = elm.Transformer(t1=4, t2=4, core=True).scale(ESCALA_TRAFO).at((x, y0)).anchor('p2')
     elm.Dot(radius=RADIO_PUNTO).at((t.p1[0] - 0.32, t.p1[1] - 0.25))
@@ -379,7 +388,7 @@ def unidad(x, y0, punto_secundario='arriba'):
     return t
 
 
-def esquema_banco_yd(destinos):
+def esquema_banco_yd(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original de la sección 13.7: banco Yd1 de tres monofásicos, primarios en Y y secundarios en Δ."""
     paso = 3.2
     xt, x_neutro, x_term = 4.5, 0.5, 2.5
@@ -430,7 +439,7 @@ def esquema_banco_yd(destinos):
     guardar_esquema(d, destinos, 'esquema-banco-yd1')
 
 
-def esquema_bancos_paralelo(destinos):
+def esquema_bancos_paralelo(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original de la sección 13.7: Yd1 y Yy0 en paralelo, por fase y en por unidad, en vacío."""
     y_1, y_2 = 6.0, 1.6
     x_bus, x_t, x_der = 1.5, 7.5, 11.5
@@ -465,7 +474,7 @@ def esquema_bancos_paralelo(destinos):
     guardar_esquema(d, destinos, 'esquema-bancos-paralelo')
 
 
-def esquemas(destinos):
+def esquemas(destinos: list[pathlib.Path]) -> None:
     """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
     with matplotlib.rc_context():
         matplotlib.rcdefaults()
@@ -476,7 +485,7 @@ def esquemas(destinos):
         esquema_bancos_paralelo(destinos)
 
 
-def main():
+def main() -> None:
     """Dibuja las gráficas y los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:

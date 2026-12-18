@@ -11,7 +11,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from esquemas import AZUL, NOTA, corriente, dibujo, elm, guardar, nodo, secundario  # noqa: E402
 
 
-def unidad_banco(destinos):
+def unidad_banco(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 6.2: una unidad de 5 µF entre fase y neutro de una red de 13.2 kV, 50 Hz."""
     x1, alto = 6, 6
     with dibujo() as d:
@@ -32,7 +32,7 @@ def unidad_banco(destinos):
     guardar(d, destinos, 'esquema-unidad-banco')
 
 
-def banco_desbalance(destinos):
+def banco_desbalance(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 6.3: una fase del banco, con los grupos A y B de cuatro unidades en serie."""
     paso = 1.4
     ancho = 4.2
@@ -57,7 +57,7 @@ def banco_desbalance(destinos):
     guardar(d, destinos, 'esquema-banco-desbalance')
 
 
-def bobina_contactor(destinos):
+def bobina_contactor(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 6.4: batería de 110 V, contacto, bobina (R_w y L) y diodo de rueda libre."""
     alto = 7
     xd, xb = 6, 9
@@ -84,7 +84,7 @@ def bobina_contactor(destinos):
     guardar(d, destinos, 'esquema-bobina-contactor')
 
 
-def integrador_rogowski(destinos):
+def integrador_rogowski(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 6.6.1: la bobina de Rogowski y el integrador con C y, en c), R_f."""
     with dibujo() as d:
         piso, y_in = 0, 4.5
@@ -118,7 +118,7 @@ def integrador_rogowski(destinos):
     guardar(d, destinos, 'esquema-integrador-rogowski')
 
 
-def main():
+def main() -> None:
     """Dibuja los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:

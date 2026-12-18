@@ -20,7 +20,7 @@ PYTEST_ARGS ?=
 MAZOS ?=
 PPTX_LOOP := for f in cap*.qmd ap*.qmd; do [ -e "$$f" ] || continue; quarto render "$$f" --to pptx --output-dir _pptx || exit 1; done
 
-.PHONY: help install lint format test docs docs-serve octave-lite ejecutar-check precommit pr-check book-unicode \
+.PHONY: help install lint format test test-js docs docs-serve octave-lite ejecutar-check precommit pr-check book-unicode \
         book-extract book-check ngspice-image wasm clean quarto-image playwright-image slides slides-serve slides-pptx \
         slides-check
 
@@ -53,6 +53,10 @@ docs-serve: octave-lite ## Sirve el sitio con recarga en vivo en http://127.0.0.
 
 octave-lite: ## Construye Octave en el navegador (JupyterLite) en .cache/octave-lite/dist si su configuración cambió
 	uv run --frozen python -I -X utf8 tools/construir_octave_lite.py
+
+test-js: ## Pruebas de JavaScript (node --test, con Playwright y KaTeX de tools/node_modules)
+	@test -n "$(NODE)" || { echo 'Hace falta Node con Playwright (npm ci en tools/)'; exit 2; }
+	"$(NODE)" --test tools/*.test.mjs
 
 # Ejemplo: make ejecutar-check PAGINAS="respuestas/cap02-leyes-basicas/ apuntes/cap02-leyes-basicas/"
 ejecutar-check: docs ## Corre en el navegador los bloques de Python y Octave de PAGINAS y compara con la corrida local

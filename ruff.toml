@@ -20,10 +20,12 @@ select = [
     "TCH",          # flake8-type-checking
     "YTT",          # flake8-2020
     "D",            # pydocstyle
+    "ANN",          # anotaciones de tipos (sólo tools/: ver per-file-ignores)
 ]
 ignore = [
     "D203",  # one-blank-line-before-class: choca con D211
     "D213",  # multi-line-summary-second-line: choca con D212
+    "ANN401",  # Any explícito: lo usan los parámetros que pasan tal cual a matplotlib y schemdraw
 ]
 
 [lint.pydocstyle]
@@ -34,7 +36,10 @@ max-complexity = 15
 
 [lint.per-file-ignores]
 # assert es la forma idiomática de una aserción de prueba.
-"tests/**" = ["S101", "D"]
+# Las anotaciones se exigen en las herramientas (tools/), que pyright verifica; el código del curso (docs/) es para
+# leer junto al libro y queda sin ellas, y en las pruebas basta con que pyright infiera los tipos.
+"tests/**" = ["S101", "D", "ANN"]
+"docs/**" = ["ANN"]
 "docs/**/src/**/test_*.py" = ["S101", "D"]
 # Las pruebas corren ngspice, Octave y Docker con subprocess, con argumentos armados aquí, nunca con datos externos;
 # las comprobaciones de las cajas de código que comparten los capítulos son aserciones de prueba.

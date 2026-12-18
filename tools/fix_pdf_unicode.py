@@ -13,8 +13,12 @@ Uso: python tools/fix_pdf_unicode.py <entrada.pdf> <salida.pdf>
 import collections
 import re
 import sys
+from typing import TYPE_CHECKING
 
 import pymupdf
+
+if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
+    from collections.abc import Callable
 
 # Nombres de glifo de la familia Mathematical Pi (todas sus variantes comparten la nomenclatura).
 MATHPI = {
@@ -183,7 +187,7 @@ BY_FONT = {
 MATH_PREFIXES = ('MathematicalPi', 'MathPi')
 
 
-def table_for(base_font):
+def table_for(base_font: str) -> dict[str, str] | None:
     """Devuelve la tabla de nombres/códigos de una fuente, o None si no es una fuente a corregir."""
     if base_font.startswith(MATH_PREFIXES):
         return MATHPI
@@ -192,7 +196,7 @@ def table_for(base_font):
     return BY_FONT.get(base_font)
 
 
-def base_decoder(doc, xref):
+def base_decoder(doc: pymupdf.Document, xref: int) -> Callable[[int], str]:
     """Decodifica un código con la codificación base de la fuente, como lo hace el extractor."""
     enc = doc.xref_get_key(xref, 'Encoding')
     name = enc[1]
@@ -200,7 +204,7 @@ def base_decoder(doc, xref):
         name = doc.xref_get_key(int(enc[1].split()[0]), 'BaseEncoding')[1]
     codec = 'mac_roman' if 'MacRoman' in name else 'cp1252'
 
-    def decode(code):
+    def decode(code: int) -> str:
         try:
             return bytes([code]).decode(codec)
         except UnicodeDecodeError:
@@ -209,7 +213,7 @@ def base_decoder(doc, xref):
     return decode
 
 
-def differences(doc, xref):
+def differences(doc: pymupdf.Document, xref: int) -> dict[int, str]:
     """Devuelve el mapa código → nombre de glifo de la tabla /Differences de la fuente."""
     enc = doc.xref_get_key(xref, 'Encoding')
     if enc[0] != 'xref':
@@ -217,7 +221,8 @@ def differences(doc, xref):
     kind, value = doc.xref_get_key(int(enc[1].split()[0]), 'Differences')
     if kind != 'array':
         return {}
-    out, code = {}, 0
+    out: dict[int, str] = {}
+    code = 0
     for tok in re.findall(r'/[^\s/\[\]]+|\d+', value):
         if tok.startswith('/'):
             out[code] = tok[1:]
@@ -227,7 +232,7 @@ def differences(doc, xref):
     return out
 
 
-def cmap(mapping):
+def cmap(mapping: dict[int, str]) -> bytes:
     """Arma un CMap /ToUnicode con las correspondencias código → texto."""
     lines = [
         '/CIDInit /ProcSet findresource begin',
@@ -252,14 +257,14 @@ def cmap(mapping):
     return '\n'.join(lines).encode()
 
 
-def main(src, dst):
+def main(src: str, dst: str) -> None:
     """Agrega /ToUnicode a cada fuente matemática de `src` y guarda el resultado en `dst`."""
     doc = pymupdf.open(src)
-    xrefs = {}
+    xrefs: dict[int, str] = {}
     for pno in range(len(doc)):
         for font in doc.get_page_fonts(pno, full=True):
             xrefs[font[0]] = font[3].split('+')[-1]
-    unknown = collections.Counter()
+    unknown: collections.Counter[tuple[str, str]] = collections.Counter()
     fixed = 0
     for xref, base_font in sorted(xrefs.items()):
         table = table_for(base_font)
@@ -269,7 +274,7 @@ def main(src, dst):
         decode = base_decoder(doc, xref)
         first = int(doc.xref_get_key(xref, 'FirstChar')[1] or 0)
         last = int(doc.xref_get_key(xref, 'LastChar')[1] or 255)
-        mapping = {}
+        mapping: dict[int, str] = {}
         for code in range(first, last + 1):
             keys = [diffs[code]] if code in diffs else []
             keys.append(f'#{ord(decode(code))}')

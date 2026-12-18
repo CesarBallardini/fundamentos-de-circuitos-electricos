@@ -230,7 +230,8 @@ def construir() -> None:
 
 def main() -> None:
     """Construye el sitio de Octave si la configuración cambió desde la última vez (o con --forzar)."""
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    # Con python -OO no hay docstrings: __doc__ es None y la ayuda queda sin descripción.
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0] if __doc__ else None)
     parser.add_argument('--forzar', action='store_true', help='construir aunque la configuración no haya cambiado')
     args = parser.parse_args()
     actual = huella()

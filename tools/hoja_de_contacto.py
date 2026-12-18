@@ -12,24 +12,24 @@ import sys
 from PIL import Image, ImageDraw
 
 
-def main(carpeta, patron, columnas, filas, ancho, salida):
+def main(carpeta: str, patron: str, columnas: str, filas: str, ancho: str, salida: str) -> None:
     """Escribe una hoja por cada columnas × filas capturas, en el orden de sus nombres."""
-    columnas, filas, ancho = int(columnas), int(filas), int(ancho)
+    n_columnas, n_filas, ancho_px = int(columnas), int(filas), int(ancho)
     archivos = sorted(glob.glob(f'{carpeta}/{patron}'))
-    por_hoja = columnas * filas
+    por_hoja = n_columnas * n_filas
     pathlib.Path(salida).parent.mkdir(parents=True, exist_ok=True)
     for inicio in range(0, len(archivos), por_hoja):
         grupo = archivos[inicio : inicio + por_hoja]
         imagenes = []
         for archivo in grupo:
             with Image.open(archivo) as imagen:
-                alto = int(imagen.height * ancho / imagen.width)
-                imagenes.append(imagen.convert('RGB').resize((ancho, alto)))
+                alto = int(imagen.height * ancho_px / imagen.width)
+                imagenes.append(imagen.convert('RGB').resize((ancho_px, alto)))
         alto = max(imagen.height for imagen in imagenes)
-        hoja = Image.new('RGB', (columnas * (ancho + 10), filas * (alto + 30)), 'gray')
+        hoja = Image.new('RGB', (n_columnas * (ancho_px + 10), n_filas * (alto + 30)), 'gray')
         dibujo = ImageDraw.Draw(hoja)
         for k, (imagen, archivo) in enumerate(zip(imagenes, grupo, strict=True)):
-            x, y = (k % columnas) * (ancho + 10), (k // columnas) * (alto + 30)
+            x, y = (k % n_columnas) * (ancho_px + 10), (k // n_columnas) * (alto + 30)
             hoja.paste(imagen, (x, y + 25))
             dibujo.text((x + 4, y + 5), archivo.rsplit('-', 1)[-1], fill='yellow')
         nombre = f'{salida}-{inicio // por_hoja + 1:02d}.png'

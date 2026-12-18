@@ -6,6 +6,7 @@ Uso: uv run --frozen --group graficas python -X utf8 -I tools/graficas/cap17.py 
 import math
 import pathlib
 import sys
+from typing import TYPE_CHECKING, Any
 
 import matplotlib
 
@@ -17,6 +18,12 @@ import numpy as np  # noqa: E402
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import esquemas  # noqa: E402
 from esquemas import NOTA, elm, nodo, secundario  # noqa: E402
+
+if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
+    from collections.abc import Callable, Iterable
+
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
 
 AZUL = '#257de0'
 NARANJA = '#f47230'
@@ -53,14 +60,14 @@ I_D = 100.0
 I_CAP11 = {1: (100.0, -20.0), 3: (30.0, 40.0), 5: (20.0, -70.0), 7: (10.0, 15.0)}
 
 
-def guardar(fig, destinos, nombre):
+def guardar(fig: Figure, destinos: list[pathlib.Path], nombre: str) -> None:
     """Guarda la figura en cada carpeta de salida y la cierra."""
     for carpeta in destinos:
         fig.savefig(carpeta / nombre, dpi=150)
     plt.close(fig)
 
 
-def raiz(funcion, a, b, pasos=200):
+def raiz(funcion: Callable[[float], float], a: float, b: float, pasos: int = 200) -> float:
     """Busca por bisección una raíz de la función en [a, b] (los signos en los extremos deben ser opuestos)."""
     fa = funcion(a)
     for _ in range(pasos):
@@ -73,7 +80,7 @@ def raiz(funcion, a, b, pasos=200):
     return (a + b) / 2
 
 
-def anotar(ax, texto, xy, xytext, **kw):
+def anotar(ax: Axes, texto: str, xy: tuple[float, float], xytext: tuple[float, float], **kw: Any) -> None:
     """Rótulo con una línea fina hasta el punto."""
     ax.annotate(
         texto,
@@ -86,13 +93,13 @@ def anotar(ax, texto, xy, xytext, **kw):
     )
 
 
-def gibbs(destinos):
+def gibbs(destinos: list[pathlib.Path]) -> None:
     """Ejemplo 17.1 del libro: sumas parciales de la onda cuadrada de 0 a 1 con T = 2 s y el fenómeno de Gibbs."""
 
-    def suma(t, n_max):
+    def suma(t: float | np.ndarray, n_max: int) -> float | np.ndarray:
         return 0.5 + sum(2 / (n * math.pi) * np.sin(n * math.pi * t) for n in range(1, n_max + 1, 2))
 
-    def derivada(t, n_max):
+    def derivada(t: float, n_max: int) -> float:
         return sum(2 * math.cos(n * math.pi * t) for n in range(1, n_max + 1, 2))
 
     picos = {}
@@ -123,21 +130,21 @@ def gibbs(destinos):
     guardar(fig, destinos, 'grafica-gibbs.png')
 
 
-def coef_rectificador(n):
+def coef_rectificador(n: int) -> float:
     """Coeficiente an de la corriente de línea del puente de seis pulsos, con el origen en el centro del bloque."""
     return 4 * I_D / (n * math.pi) * math.sin(n * math.pi / 2) * math.cos(n * math.pi / 6)
 
 
-def rectificador(destinos):
+def rectificador(destinos: list[pathlib.Path]) -> None:
     """Corriente de línea de un rectificador de seis pulsos ideal: forma de onda, suma parcial y espectro."""
     ordenes = [n for n in range(1, 50) if abs(coef_rectificador(n)) > 1e-9]
     i1 = abs(coef_rectificador(1)) / math.sqrt(2)
     i_rms = math.sqrt(2 / 3) * I_D
 
-    def parcial(t, n_max=13):
+    def parcial(t: float | np.ndarray, n_max: int = 13) -> float | np.ndarray:
         return sum(coef_rectificador(n) * np.cos(n * W_RED * t) for n in ordenes if n <= n_max)
 
-    def derivada(t, n_max=13):
+    def derivada(t: float, n_max: int = 13) -> float:
         return sum(-coef_rectificador(n) * n * W_RED * math.sin(n * W_RED * t) for n in ordenes if n <= n_max)
 
     t_p = raiz(derivada, 2.3e-3, 3.0e-3)
@@ -180,10 +187,10 @@ def rectificador(destinos):
     guardar(fig, destinos, 'grafica-rectificador.png')
 
 
-def neutro(destinos):
+def neutro(destinos: list[pathlib.Path]) -> None:
     """Corrientes de fase con armónicos (datos del capítulo 11) en una carga trifásica equilibrada y la del neutro."""
 
-    def i_fase(t):
+    def i_fase(t: np.ndarray) -> float | np.ndarray:
         return sum(math.sqrt(2) * i * np.cos(n * W_RED * t + math.radians(ph)) for n, (i, ph) in I_CAP11.items())
 
     t = np.linspace(0, T_RED, 40001)
@@ -212,13 +219,13 @@ def neutro(destinos):
     guardar(fig, destinos, 'grafica-neutro.png')
 
 
-def casquete(theta, alfa):
+def casquete(theta: np.ndarray, alfa: float) -> np.ndarray:
     """Pulsos de coseno recortado de semiancho alfa, de pico 1, centrados en theta = 0 (mod 2 pi)."""
     th = (theta + math.pi) % (2 * math.pi) - math.pi
     return np.where(np.abs(th) < alfa, (np.cos(th) - math.cos(alfa)) / (1 - math.cos(alfa)), 0.0)
 
 
-def conexion(destinos):
+def conexion(destinos: list[pathlib.Path]) -> None:
     """Corriente de conexión (pulsos de un solo signo) frente a la de magnetización simétrica: espectros."""
     alfa = math.radians(60)
     puntos = 1 << 14
@@ -270,7 +277,7 @@ def conexion(destinos):
     guardar(fig, destinos, 'grafica-conexion.png')
 
 
-def senc(destinos):
+def senc(destinos: list[pathlib.Path]) -> None:
     """Espectro de amplitud del tren de pulsos del libro (A = 10, tau = 2, T = 10): |cn| = 2 |senc(n pi / 5)|."""
     n = np.arange(-15, 16)
     cn = 2 * np.abs(np.sinc(n / 5))  # np.sinc(x) = sen(pi x) / (pi x)
@@ -305,11 +312,11 @@ def senc(destinos):
     guardar(fig, destinos, 'grafica-senc.png')
 
 
-def aliasing(destinos):
+def aliasing(destinos: list[pathlib.Path]) -> None:
     """DFT de la corriente ideal del rectificador con 27 muestras por período frente a los coeficientes exactos."""
     muestras = 27
 
-    def onda(theta):
+    def onda(theta: np.ndarray) -> np.ndarray:
         th = (theta + math.pi) % (2 * math.pi) - math.pi
         return np.where(np.abs(th) < math.pi / 3, I_D, np.where(np.abs(th) > 2 * math.pi / 3, -I_D, 0.0))
 
@@ -353,7 +360,7 @@ def aliasing(destinos):
     guardar(fig, destinos, 'grafica-aliasing.png')
 
 
-def conductor_con_saltos(x_0, x_1, y, cruces, medio=0.3):
+def conductor_con_saltos(x_0: float, x_1: float, y: float, cruces: Iterable[float], medio: float = 0.3) -> None:
     """Un conductor horizontal de x_0 a x_1 que salta, sin conectarse, los conductores verticales de cruces."""
     x = x_0
     for x_c in cruces:
@@ -363,7 +370,7 @@ def conductor_con_saltos(x_0, x_1, y, cruces, medio=0.3):
     elm.Line().at((x, y)).to((x_1, y))
 
 
-def esquema_rectificador(destinos):
+def esquema_rectificador(destinos: list[pathlib.Path]) -> None:
     """Ejemplo A (sección 17.3): puente trifásico de seis diodos con una carga de cd de corriente constante."""
     with esquemas.dibujo() as d:
         y_p, y_n = 4.0, -4.0
@@ -392,7 +399,7 @@ def esquema_rectificador(destinos):
     esquemas.guardar(d, destinos, 'esquema-rectificador')
 
 
-def esquema_neutro(destinos):
+def esquema_neutro(destinos: list[pathlib.Path]) -> None:
     """Ejemplo B (sección 17.4): fuente en estrella de cuatro hilos y tres cargas electrónicas iguales."""
     filas = {'a': 5.2, 'b': 2.6, 'c': 0.0}
     with esquemas.dibujo() as d:
@@ -429,7 +436,7 @@ def esquema_neutro(destinos):
     esquemas.guardar(d, destinos, 'esquema-neutro')
 
 
-def esquema_capacitor(destinos):
+def esquema_capacitor(destinos: list[pathlib.Path]) -> None:
     """Ejemplo C (sección 17.5): barra con tensión de 50, 250 y 350 Hz, carga RL y capacitor en paralelo."""
     with esquemas.dibujo() as d:
         alto = 6.6
@@ -459,7 +466,7 @@ def esquema_capacitor(destinos):
     esquemas.guardar(d, destinos, 'esquema-capacitor')
 
 
-def esquemas_propios(destinos):
+def esquemas_propios(destinos: list[pathlib.Path]) -> None:
     """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
     with matplotlib.rc_context():
         matplotlib.rcdefaults()
@@ -468,7 +475,7 @@ def esquemas_propios(destinos):
         esquema_capacitor(destinos)
 
 
-def main():
+def main() -> None:
     """Dibuja las gráficas y los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:

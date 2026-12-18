@@ -11,6 +11,7 @@ Uso: uv run --frozen --group graficas python -X utf8 -I tools/graficas/cap15.py 
 import math
 import pathlib
 import sys
+from typing import TYPE_CHECKING, overload
 
 import matplotlib
 
@@ -24,6 +25,11 @@ from scipy import optimize, signal  # noqa: E402
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import esquemas  # noqa: E402
 from esquemas import elm, nodo_suelto, secundario  # noqa: E402
+
+if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
+    from collections.abc import Callable
+
+    from matplotlib.figure import Figure
 
 AZUL = '#257de0'
 NARANJA = '#f47230'
@@ -56,29 +62,36 @@ R_RED = 13_200**2 / 250e6 / 10
 C_BANCO = 6e6 / (OMEGA_RED * 13_200**2)
 
 
-def guardar(fig, destinos, nombre):
+def guardar(fig: Figure, destinos: list[pathlib.Path], nombre: str) -> None:
     """Guarda la figura en cada carpeta de salida y la cierra."""
     for carpeta in destinos:
         fig.savefig(carpeta / nombre, dpi=150)
     plt.close(fig)
 
 
-def maximo(funcion, desde, hasta):
+def maximo(funcion: Callable[[float], float], desde: float, hasta: float) -> tuple[float, float]:
     """Máximo exacto (optimización acotada) de una función escalar en un intervalo."""
     resultado = optimize.minimize_scalar(
         lambda t: -funcion(t), bounds=(desde, hasta), method='bounded', options={'xatol': 1e-13}
     )
+    # minimize_scalar admite métodos propios que devuelven cualquier objeto; con 'bounded' es un OptimizeResult.
+    if not isinstance(resultado, optimize.OptimizeResult):
+        raise TypeError(f'minimize_scalar devolvió {type(resultado).__name__}, no un OptimizeResult')
     return resultado.x, float(funcion(resultado.x))
 
 
-def valor_final(destinos):
+def valor_final(destinos: list[pathlib.Path]) -> None:
     """Corriente del inductor del filtro LC (1 mH, 2 mF) ante 100 A: con R_d el TVF vale; sin R_d, no."""
     omega_0 = 1 / math.sqrt(1e-3 * 2e-3)
 
-    def con_rd(t):
+    @overload
+    def con_rd(t: float) -> float: ...
+    @overload
+    def con_rd(t: np.ndarray) -> np.ndarray: ...
+    def con_rd(t: float | np.ndarray) -> float | np.ndarray:
         return 100 - 100 * np.exp(-500 * t) * (np.cos(500 * t) + np.sin(500 * t))
 
-    def sin_rd(t):
+    def sin_rd(t: np.ndarray) -> np.ndarray:
         return 100 * (1 - np.cos(omega_0 * t))
 
     t_max, i_max = maximo(con_rd, 4e-3, 9e-3)
@@ -99,23 +112,27 @@ def valor_final(destinos):
     guardar(fig, destinos, 'grafica-valor-final.png')
 
 
-def banco_dos_pares(destinos):
+def banco_dos_pares(destinos: list[pathlib.Path]) -> None:
     """Conexión del banco con la fuente Vm cos(ωt): los dos pares de polos de I(s), por fracciones parciales."""
     num = [C_BANCO * V_M, 0, 0]
     den = np.polymul([1, 0, OMEGA_RED**2], [L_RED * C_BANCO, R_RED * C_BANCO, 1])
     residuos, polos, _ = signal.residue(num, den)
 
-    def termino(t, condicion):
+    def termino(t: float | np.ndarray, condicion: Callable[[complex], bool]) -> float | np.ndarray:
         t = np.asarray(t, dtype=float)
         return sum((r * np.exp(p * t)).real for r, p in zip(residuos, polos, strict=True) if condicion(p))
 
-    def red(t):
+    def red(t: float | np.ndarray) -> float | np.ndarray:
         return termino(t, lambda p: abs(p.real) < 1e-6)
 
-    def transitorio(t):
+    def transitorio(t: float | np.ndarray) -> float | np.ndarray:
         return termino(t, lambda p: abs(p.real) >= 1e-6)
 
-    def total(t):
+    @overload
+    def total(t: float) -> float: ...
+    @overload
+    def total(t: np.ndarray) -> np.ndarray: ...
+    def total(t: float | np.ndarray) -> float | np.ndarray:
         return red(t) + transitorio(t)
 
     t_pico, i_pico = maximo(total, 0.5e-3, 1.0e-3)
@@ -155,7 +172,7 @@ def banco_dos_pares(destinos):
     guardar(fig, destinos, 'grafica-banco-dos-pares.png')
 
 
-def ttr_convolucion(destinos):
+def ttr_convolucion(destinos: list[pathlib.Path]) -> None:
     """TTR como convolución de la respuesta al impulso z(t) de la barra con la rampa de corriente inyectada."""
     capacidad, resistencia = 20e-9, 1000.0
     alpha = 1 / (2 * resistencia * capacidad)
@@ -163,10 +180,10 @@ def ttr_convolucion(destinos):
     omega_d = math.sqrt(omega_0**2 - alpha**2)
     pendiente = V_M / L_RED
 
-    def z_de_t(t):
+    def z_de_t(t: np.ndarray) -> np.ndarray:
         return np.exp(-alpha * t) * (np.cos(omega_d * t) - alpha / omega_d * np.sin(omega_d * t)) / capacidad
 
-    def ttr(t):
+    def ttr(t: float | np.ndarray) -> float | np.ndarray:
         return V_M * (1 - np.exp(-alpha * t) * (np.cos(omega_d * t) + alpha / omega_d * np.sin(omega_d * t)))
 
     t_pico = math.pi / omega_d
@@ -209,7 +226,7 @@ def ttr_convolucion(destinos):
     guardar(fig, destinos, 'grafica-ttr-convolucion.png')
 
 
-def cortocircuito_angulo(destinos):
+def cortocircuito_angulo(destinos: list[pathlib.Path]) -> None:
     """Cortocircuito RL con fuente Vm sen(ωt + α): la cd es el residuo k = Im sen(θ − α) del polo −R/L."""
     tau_seconds = 0.045
     modulo_z = 13_200 / math.sqrt(3) / 10_000
@@ -218,10 +235,14 @@ def cortocircuito_angulo(destinos):
     inductancia = modulo_z * math.sin(theta) / OMEGA_RED
     i_m = V_M / modulo_z
 
-    def residuo_cd(alpha):
+    def residuo_cd(alpha: float) -> float:
         return i_m * math.sin(theta - alpha)
 
-    def corriente(t, alpha):
+    @overload
+    def corriente(t: float, alpha: float) -> float: ...
+    @overload
+    def corriente(t: np.ndarray, alpha: float) -> np.ndarray: ...
+    def corriente(t: float | np.ndarray, alpha: float) -> float | np.ndarray:
         return i_m * (np.sin(OMEGA_RED * t + alpha - theta) + math.sin(theta - alpha) * np.exp(-t / tau_seconds))
 
     # Control: el residuo del polo −R/L es la transformada de la fuente evaluada en ese polo, dividida por L.
@@ -270,7 +291,7 @@ def cortocircuito_angulo(destinos):
     guardar(fig, destinos, 'grafica-cortocircuito-angulo.png')
 
 
-def esquema_filtro_lc(destinos):
+def esquema_filtro_lc(destinos: list[pathlib.Path]) -> None:
     """Ejemplo A: bus de 800 V, L con R_d en paralelo, C y la carga de 100 A (fuente de corriente)."""
     xa, xs, xo, xc = 0, 3, 11, 15
     alto, arriba = 4.5, 7
@@ -311,7 +332,7 @@ def esquema_filtro_lc(destinos):
     esquemas.guardar(d, destinos, 'esquema-filtro-lc')
 
 
-def esquema_conexion_banco(destinos):
+def esquema_conexion_banco(destinos: list[pathlib.Path]) -> None:
     """Ejemplo B: la red como fuente v_s detrás de R_s y L_s, y el banco descargado que se conecta en t = 0."""
     x0, x1, alto = 0, 18, 4.5
     with esquemas.dibujo() as d:
@@ -342,7 +363,7 @@ def esquema_conexion_banco(destinos):
     esquemas.guardar(d, destinos, 'esquema-conexion-banco')
 
 
-def esquema_ttr_red(destinos):
+def esquema_ttr_red(destinos: list[pathlib.Path]) -> None:
     """Ejemplo C, la red real: fuente V_m cos ωt, L_s, C y R en la barra, y el interruptor que abre la falla."""
     xa, xb, xr, xf = 0, 9, 13.5, 20
     alto = 4.5
@@ -380,7 +401,7 @@ def esquema_ttr_red(destinos):
     esquemas.guardar(d, destinos, 'esquema-ttr-red')
 
 
-def esquema_ttr_inyeccion(destinos):
+def esquema_ttr_inyeccion(destinos: list[pathlib.Path]) -> None:
     """Ejemplo C, estado 2: fuente apagada; L_s, C y R en paralelo, y la corriente inyectada en los bornes."""
     xl, xc, xr, xi = 0, 4.5, 9.5, 15
     alto = 4.5
@@ -414,7 +435,7 @@ def esquema_ttr_inyeccion(destinos):
     esquemas.guardar(d, destinos, 'esquema-ttr-inyeccion')
 
 
-def esquema_cortocircuito(destinos):
+def esquema_cortocircuito(destinos: list[pathlib.Path]) -> None:
     """Ejemplo D: la red vista desde la falla, fuente V_m sen(ωt + α) con R y L en serie, y la falla en t = 0."""
     alto, xf = 6, 14
     with esquemas.dibujo() as d:
@@ -439,7 +460,7 @@ def esquema_cortocircuito(destinos):
     esquemas.guardar(d, destinos, 'esquema-cortocircuito')
 
 
-def esquemas_propios(destinos):
+def esquemas_propios(destinos: list[pathlib.Path]) -> None:
     """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
     with matplotlib.rc_context():
         matplotlib.rcdefaults()
@@ -450,7 +471,7 @@ def esquemas_propios(destinos):
         esquema_cortocircuito(destinos)
 
 
-def main():
+def main() -> None:
     """Genera las cuatro gráficas y los cinco esquemas en cada carpeta indicada en la línea de comandos."""
     destinos = [pathlib.Path(carpeta) for carpeta in sys.argv[1:]]
     for carpeta in destinos:

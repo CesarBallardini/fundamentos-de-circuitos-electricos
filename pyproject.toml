@@ -19,6 +19,7 @@ dev = [
     "pre-commit",
     "commitizen",
     "pytest-xdist>=3.9.0",
+    "pyright[nodejs]>=1.1.414",
 ]
 doc = [
     # MkDocs 2.0 elimina el sistema de plugins y cambia la configuración a TOML: se sube a propósito, no de paso.
@@ -57,3 +58,15 @@ pythonpath = ["tools"]
 # Las advertencias son errores. Cada excepción que se agregue nombra un mensaje concreto y dice por qué no se
 # puede corregir.
 filterwarnings = ["error"]
+
+# Tipos de las herramientas (tools/) y sus pruebas (tests/); el código del curso (docs/*/src) queda afuera: lo
+# verifican sus propias pruebas. pyright lo corre pre-commit con el entorno de uv (.venv), que debe tener los grupos
+# de cada herramienta (book, exercises, graficas).
+[tool.pyright]
+include = ["tools", "tests"]
+exclude = ["**/node_modules", "**/__pycache__", "**/.*"]
+extraPaths = ["tools", "tools/graficas"]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.14"
+typeCheckingMode = "standard"

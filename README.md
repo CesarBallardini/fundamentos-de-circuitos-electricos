@@ -62,6 +62,8 @@ consola no está disponible. Python corre con Pyodide desde jsDelivr y no necesi
 make install       # entorno y hooks de git
 make docs-serve    # sitio con recarga en vivo en http://127.0.0.1:8000/
 make test          # pruebas de las herramientas, los ejercicios y las respuestas
+make test-js       # pruebas de JavaScript de la salida de «Ejecutar» (Node con Playwright: npm ci en tools/)
+make lint          # ruff; pyright revisa los tipos de tools/ y tests/ como hook de pre-commit
 make pr-check      # antes de un commit: pre-commit, pruebas, y el sitio y los mazos que cambian (TODO=1: todo)
 make ejecutar-check PAGINAS="respuestas/cap02-leyes-basicas/"  # corre en el navegador sus bloques y compara
 make slides-serve  # diapositivas con recarga en vivo en http://127.0.0.1:4200/

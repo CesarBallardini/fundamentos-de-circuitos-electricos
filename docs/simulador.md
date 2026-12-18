@@ -223,6 +223,9 @@ por un editor, y **Ejecutar** (o <kbd>Ctrl</kbd>+<kbd>Enter</kbd>) corre lo que 
 - **Octave** abre debajo una consola de GNU Octave en WebAssembly, que corre el programa y queda abierta para seguir
   escribiendo órdenes. La primera vez se descargan unos 75 MB.
 
+En los dos casos, lo que el programa escribe entre dos signos de dólar se muestra como fórmula. Así aparecen las
+funciones del tiempo, como $v_C(t) = 15e^{-2.5t}$ V.
+
 El contenido de cada caja se carga sólo al abrirla. Python y Octave quedan en la caché del navegador después de
 la primera descarga, para todas las páginas.
 
