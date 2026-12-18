@@ -54,6 +54,16 @@ $$
 
 Multiplicar por $j$ gira el punto 90° en sentido antihorario sin cambiar su distancia al origen: por eso cuatro multiplicaciones sucesivas lo devuelven a su lugar.
 
+Cada línea de (B.3) se obtiene de la definición $j^2 = -1$:
+
+- el inverso, al multiplicar numerador y denominador por $j$: $1/j = j/j^2 = j/(-1) = -j$;
+- cada potencia, al multiplicar la anterior por $j$: $j^3 = j^2 \cdot j = -j$ y $j^4 = j^2 \cdot j^2 = (-1)(-1) = 1$;
+- como $j^4 = 1$, un exponente cualquiera se reduce al resto de dividirlo por 4: $j^{23} = j^{4 \cdot 5 + 3} = (j^4)^5 j^3 = j^3 = -j$.
+
+El giro también se comprueba con la definición: $j(x + jy) = jx + j^2y = -y + jx$.
+El punto $(x, y)$ pasa a $(-y, x)$, que está a la misma distancia del origen, $\sqrt{y^2 + x^2}$, y en dirección perpendicular a la original, porque el producto escalar $x(-y) + y\,x$ es nulo.
+Por ejemplo, $j(6 + j8) = -8 + j6$: del primer cuadrante al segundo, con la misma magnitud, 10.
+
 ### Forma polar
 
 El mismo punto queda determinado por su distancia al origen, la **magnitud** $r = |z|$ (también llamada módulo), y por el ángulo $\theta$ que forma con el semieje real positivo, medido en sentido antihorario.
@@ -82,6 +92,11 @@ $$
 z = x + jy = r\angle\theta = r\cos\theta + jr\operatorname{sen}\theta
 \tag{B.6}
 $$
+
+En ese triángulo, $r$ es la hipotenusa y $x$ e $y$ son los catetos.
+El teorema de Pitágoras da la magnitud, la definición de la tangente, $\tan\theta = y/x$, da el ángulo, y las del coseno y el seno, $\cos\theta = x/r$ y $\operatorname{sen}\theta = y/r$, dan (B.5b).
+La magnitud es una distancia y nunca es negativa; el ángulo se puede dar en grados o en radianes ($180^\circ = \pi$ rad), y el número $z = 0$ tiene $r = 0$ y ángulo indefinido.
+Por ejemplo, $3 + j4$ tiene $r = \sqrt{3^2 + 4^2} = 5$ y $\theta = \tan^{-1}(4/3) = 53.13^\circ$; en el sentido inverso, $5\cos 53.13^\circ = 3.000$ y $5\operatorname{sen}53.13^\circ = 4.000$.
 
 !!! warning "Errata del libro"
     p. A-9, dice que la forma polar usa la magnitud $r$ y «el ángulo $f$»; debe decir «el ángulo $\theta$», porque es el ángulo de la figura B.1 y de las ecuaciones (B.4)–(B.6).
@@ -130,6 +145,24 @@ Se pasan a forma polar y exponencial los cuatro números $\pm 6 \pm j8$, uno por
 *Planteo.*
 Los cuatro tienen la misma magnitud, $r = \sqrt{6^2 + 8^2} = 10$, y el mismo ángulo de referencia, $\alpha = \tan^{-1}(8/6) = 53.13^\circ$; sólo cambia el cuadrante.
 
+*Ecuaciones.*
+Cada número toma de (B.7) la fórmula de su cuadrante, que se reconoce por los signos de sus dos partes:
+
+$$
+\theta_1 = \alpha = 53.13^\circ,
+\qquad
+\theta_2 = 360^\circ - \alpha = 306.87^\circ
+$$
+
+$$
+\theta_3 = 180^\circ - \alpha = 126.87^\circ,
+\qquad
+\theta_4 = 180^\circ + \alpha = 233.13^\circ
+$$
+
+Los ángulos del cuarto y del tercer cuadrante admiten también la escritura negativa, que resulta de restarles 360°: $306.87^\circ - 360^\circ = -53.13^\circ$ y $233.13^\circ - 360^\circ = -126.87^\circ$.
+La forma exponencial repite la magnitud y el ángulo; si el exponente se quiere en radianes, $53.13^\circ = 0.9273$ rad y $126.87^\circ = 2.2143$ rad.
+
 *Solución.*
 
 | Número | Cuadrante | Polar | Exponencial |
@@ -160,8 +193,50 @@ El error que el ejemplo quiere evitar: con la calculadora, $\tan^{-1}(8/(-6)) = 
         --8<-- "docs/apuntes/src/apB/ejemplo_B_1.m"
         ```
 
-El ejemplo B.2 del libro (p. A-11) hace el camino inverso, de polar o exponencial a rectangular, con (B.6): $12\angle{-60^\circ} = 6 - j10.39$, $8e^{j10^\circ} = 7.878 + j1.389$ y $20e^{-j\pi/3} = 10 - j17.32$ (el ángulo puede estar en radianes).
-Su inciso con magnitud negativa, $-50\angle 285^\circ = -12.94 + j48.30$, muestra que un signo menos delante equivale a sumar 180° al ángulo: es el mismo número que $50\angle 105^\circ$.
+### Ejemplo B.2 del libro: de polar y exponencial a rectangular
+
+Se pasan a forma rectangular cuatro números dados por su magnitud y su ángulo (p. A-11):
+
+- a) $12\angle{-60^\circ}$;
+- b) $-50\angle 285^\circ$;
+- c) $8e^{j10^\circ}$;
+- d) $20e^{-j\pi/3}$.
+
+*Planteo.*
+Es el camino inverso del ejemplo B.1, y no tiene ambigüedad de cuadrante: el coseno y el seno de (B.5b) ya llevan el signo que corresponde a cada ángulo.
+Dos detalles de escritura requieren atención.
+En d) el ángulo está en radianes: $\pi/3$ rad son 60°.
+En b) hay un signo menos delante, que multiplica al número completo; no es una magnitud negativa, porque la magnitud es una distancia.
+
+*Ecuaciones.*
+Las dos escrituras, polar y exponencial, se convierten con (B.6):
+
+$$
+r\angle\theta = re^{j\theta} = r\cos\theta + jr\operatorname{sen}\theta
+$$
+
+*Solución.*
+
+| Inciso | $\cos\theta$ | $\operatorname{sen}\theta$ | Parte real | Parte imaginaria | Rectangular |
+|:--|:--|:--|:--|:--|:--|
+| a) | $0.5$ | $-0.86603$ | $12 \times 0.5 = 6$ | $12 \times (-0.86603) = -10.392$ | $6 - j10.39$ |
+| b) | $0.25882$ | $-0.96593$ | $-50 \times 0.25882 = -12.941$ | $-50 \times (-0.96593) = 48.296$ | $-12.94 + j48.30$ |
+| c) | $0.98481$ | $0.17365$ | $8 \times 0.98481 = 7.8785$ | $8 \times 0.17365 = 1.3892$ | $7.878 + j1.389$ |
+| d) | $0.5$ | $-0.86603$ | $20 \times 0.5 = 10$ | $20 \times (-0.86603) = -17.321$ | $10 - j17.32$ |
+
+El ángulo $-60^\circ$ de a) y de d) es el mismo que $300^\circ$, en el cuarto cuadrante: parte real positiva e imaginaria negativa.
+En b), el ángulo $285^\circ$ está en el cuarto cuadrante, pero el signo menos cambia el signo de las dos partes y lleva el número al segundo.
+Como $-1 = 1\angle 180^\circ$, un signo menos delante equivale a sumar 180° al ángulo: $-50\angle 285^\circ = 50\angle 465^\circ = 50\angle 105^\circ$.
+
+*Comprobación.*
+El camino de vuelta, con (B.5a) y los resultados redondeados, devuelve cada dato salvo la última cifra:
+
+- a) $\sqrt{6^2 + 10.39^2} = 11.998$ y $-\tan^{-1}(10.39/6) = -59.99^\circ$;
+- b) $\sqrt{12.94^2 + 48.30^2} = 50.003$, con ángulo de referencia $\tan^{-1}(48.30/12.94) = 75.00^\circ$, que en el segundo cuadrante es $180^\circ - 75.00^\circ = 105.00^\circ$;
+- c) $\sqrt{7.878^2 + 1.389^2} = 8.000$ y $\tan^{-1}(1.389/7.878) = 10.00^\circ$;
+- d) $\sqrt{10^2 + 17.32^2} = 20.000$ y $-\tan^{-1}(17.32/10) = -60.00^\circ$.
+
+Además, a) y d) tienen el mismo ángulo, de modo que d) es a) multiplicado por $20/12$: $(20/12)(6 - j10.392) = 10 - j17.32$.
 
 ??? example "Código del ejemplo B.2"
 
@@ -201,7 +276,7 @@ z^* = x - jy = r\angle{-\theta} = re^{-j\theta}
 $$
 
 En el plano complejo es la imagen de $z$ reflejada en el eje real.
-Para conjugar una expresión armada con coeficientes reales basta con cambiar cada $j$ por $-j$; de ahí se deducen tres propiedades de uso frecuente:
+Para conjugar una expresión formada con coeficientes reales basta con cambiar cada $j$ por $-j$; de ahí se deducen tres propiedades de uso frecuente:
 
 $$
 (z_1 \pm z_2)^* = z_1^* \pm z_2^*,
@@ -212,6 +287,12 @@ z z^* = x^2 + y^2 = r^2
 $$
 
 La última dice que un complejo por su conjugado es un número real, el cuadrado de la magnitud; además, $\operatorname{Re}(z) = (z + z^*)/2$.
+
+Las tres se comprueban con las fórmulas de las operaciones, que siguen más abajo.
+En la suma (B.12) y en la resta (B.13), cambiar el signo de $y_1$ y de $y_2$ cambia el signo de la parte imaginaria del resultado y deja igual la real.
+En el producto (B.15) ocurre lo mismo: la parte real, $x_1x_2 - y_1y_2$, no se altera, porque los dos signos se compensan, y la imaginaria, $x_1y_2 + x_2y_1$, cambia de signo.
+La tercera es un producto de la forma suma por diferencia: $(x + jy)(x - jy) = x^2 - (jy)^2 = x^2 + y^2$.
+Con $z = 6 + j8$, por ejemplo, $zz^* = 36 + 64 = 100 = 10^2$ y $(z + z^*)/2 = 12/2 = 6$.
 
 Una nota al margen de la p. A-12 aclara la notación: los complejos del apéndice van en letra normal porque no representan señales del tiempo ni de la frecuencia, y la negrita queda para los fasores ($\mathbf{V}$, $\mathbf{I}$), como en el resto del libro.
 
@@ -232,6 +313,10 @@ $$
 Gráficamente es la suma de flechas punta con cola, o la regla del paralelogramo.
 La forma polar no admite la suma directa: para sumar $r_1\angle\theta_1 + r_2\angle\theta_2$ se pasan los dos a rectangular, se suman y, si es necesario, se vuelve a la forma polar.
 Por eso la LCK y la LTK, que son sumas de fasores, se trabajan en rectangular.
+
+Las magnitudes no se suman, salvo que los dos números tengan el mismo ángulo.
+Con dos números del ejemplo B.1, $10\angle 53.13^\circ + 10\angle 126.87^\circ = (6 + j8) + (-6 + j8) = j16 = 16\angle 90^\circ$: la magnitud de la suma es 16 y no 20, y su ángulo no es ninguno de los dos de partida.
+En general, $|z_1 + z_2| \le |z_1| + |z_2|$, la desigualdad del triángulo que forman las flechas puestas punta con cola.
 
 !!! warning "Errata del libro"
     (B.12), p. A-12, dice $z_1 = z_2 = (x_1 + x_2) + jy_1 + y_2$; debe decir $z_1 + z_2 = (x_1 + x_2) + j(y_1 + y_2)$, porque es la suma y la parte imaginaria completa va multiplicada por $j$.
@@ -275,6 +360,53 @@ Cuando los datos vienen en formas mezcladas, pasar de una forma a la otra tambi�
 !!! warning "Errata del libro"
     (B.14), p. A-12, dice $z_1z_2 = r_1r_2\,/\theta_1 + \theta_2$, con una barra suelta; debe decir $z_1z_2 = r_1r_2\angle(\theta_1 + \theta_2)$, porque el ángulo del producto es la suma de los dos ángulos y no una división.
 
+### Origen de las reglas del producto y del cociente
+
+El libro enuncia las reglas en polar, (B.14) y (B.16), sin deducirlas; las dos se obtienen de la forma rectangular.
+
+*El producto en rectangular.*
+Al multiplicar los dos binomios aparecen cuatro términos, y el último contiene $j^2 = -1$, que lo vuelve real y le cambia el signo:
+
+$$
+(x_1 + jy_1)(x_2 + jy_2) = x_1x_2 + jx_1y_2 + jy_1x_2 + j^2y_1y_2 = (x_1x_2 - y_1y_2) + j(x_1y_2 + x_2y_1)
+$$
+
+que es (B.15).
+
+*El producto en polar.*
+Con (B.5b), $x_1 = r_1\cos\theta_1$, $y_1 = r_1\operatorname{sen}\theta_1$, y lo mismo para $z_2$; al reemplazar en (B.15) y sacar el factor común $r_1r_2$,
+
+$$
+z_1z_2 = r_1r_2\left[(\cos\theta_1\cos\theta_2 - \operatorname{sen}\theta_1\operatorname{sen}\theta_2) + j(\cos\theta_1\operatorname{sen}\theta_2 + \operatorname{sen}\theta_1\cos\theta_2)\right]
+$$
+
+Los dos paréntesis son las identidades trigonométricas del coseno y del seno de una suma de ángulos:
+
+$$
+z_1z_2 = r_1r_2\left[\cos(\theta_1 + \theta_2) + j\operatorname{sen}(\theta_1 + \theta_2)\right] = r_1r_2\angle(\theta_1 + \theta_2)
+$$
+
+que es (B.14): las magnitudes se multiplican y los ángulos se suman.
+
+*El cociente.*
+Multiplicar el numerador y el denominador por $z_2^*$ no altera el cociente y deja un denominador real, $z_2z_2^* = r_2^2$.
+El numerador es un producto, al que se aplica la regla anterior con $z_2^* = r_2\angle{-\theta_2}$:
+
+$$
+\frac{z_1}{z_2} = \frac{z_1z_2^*}{z_2z_2^*} = \frac{r_1r_2\angle(\theta_1 - \theta_2)}{r_2^2} = \frac{r_1}{r_2}\angle(\theta_1 - \theta_2)
+$$
+
+que es (B.16).
+La misma operación escrita en rectangular es (B.18): el numerador $(x_1 + jy_1)(x_2 - jy_2)$ se desarrolla con (B.15), con $-y_2$ en lugar de $y_2$, y da $(x_1x_2 + y_1y_2) + j(x_2y_1 - x_1y_2)$.
+El cociente sólo existe si $z_2 \neq 0$.
+
+*Casos particulares.*
+El inverso de un número es $1/z = (1/r)\angle{-\theta} = z^*/r^2$.
+Multiplicar por $j = 1\angle 90^\circ$ suma 90° al ángulo, y dividir por $j$ los resta, de acuerdo con $1/j = -j$.
+
+*Comprobación numérica.*
+Con dos números del ejemplo B.1, en rectangular $(6 + j8)(-6 + j8) = -36 + j48 - j48 + j^2 64 = -100$, y en polar $(10\angle 53.13^\circ)(10\angle 126.87^\circ) = 100\angle 180^\circ = -100$.
+
 ### Aplicación: la admitancia de una línea y la matriz $\mathbf{Y}_{\text{bus}}$
 
 La línea 1-2 de la red de tres barras del capítulo 10 (datos supuestos allí) tiene impedancia serie $\mathbf{Z}_{12} = 9.6 + j32\,\Omega$.
@@ -293,6 +425,84 @@ La matriz $\mathbf{Y}_{\text{bus}}$ se forma sumando y restando estas admitancia
 Si se desprecia la resistencia, cada admitancia queda imaginaria pura, $-j/X$; es la aproximación que usa el flujo de potencia de cd de las formulaciones de optimización de topología.
 Cómo se resuelve el sistema $\mathbf{Y}_{\text{bus}}\mathbf{V} = \mathbf{I}$ con estos coeficientes complejos es el tema del [apéndice A](apA-ecuaciones-simultaneas-e-inversion-de-matrices.md).
 
+### Ejemplo B.3 del libro: conjugado, suma y cociente
+
+Con $A = 2 + j5$ y $B = 4 - j6$ se calculan (pp. A-12–A-13):
+
+- a) $A^*(A + B)$;
+- b) $(A + B)/(A - B)$.
+
+*Planteo.*
+Los dos datos están en rectangular y las operaciones internas son un conjugado, una suma y una resta, de modo que todo se resuelve en esa forma, sin convertir.
+El producto de a) se desarrolla con (B.15), y el cociente de b) se racionaliza con (B.18).
+
+*Ecuaciones.*
+Primero se calculan los tres operandos, con (B.11), (B.12) y (B.13):
+
+$$
+A^* = 2 - j5,
+\qquad
+A + B = (2 + 4) + j(5 - 6) = 6 - j
+$$
+
+$$
+A - B = (2 - 4) + j(5 - (-6)) = -2 + j11
+$$
+
+En la resta, la parte imaginaria de $B$ es negativa y al restarla se suma: $5 - (-6) = 11$.
+
+*Solución.*
+En a), los cuatro productos de los dos binomios, con $j^2 = -1$ en el último:
+
+$$
+A^*(A + B) = (2 - j5)(6 - j) = 12 - j2 - j30 + j^2 5 = 7 - j32
+$$
+
+En b), el conjugado del denominador es $-2 - j11$, y el denominador se vuelve $(-2)^2 + 11^2 = 125$:
+
+$$
+\frac{A + B}{A - B} = \frac{(6 - j)(-2 - j11)}{125} = \frac{-12 - j66 + j2 + j^2 11}{125} = \frac{-23 - j64}{125}
+$$
+
+$$
+\frac{A + B}{A - B} = -0.184 - j0.512
+$$
+
+Las dos divisiones son exactas: $23/125 = 0.184$ y $64/125 = 0.512$.
+
+*Comprobación.*
+Por el otro camino, en polar, con una cifra más en cada operando: $A^* = 5.3852\angle{-68.199^\circ}$, $A + B = 6.0828\angle{-9.462^\circ}$ y $A - B = 11.1803\angle 100.305^\circ$.
+El producto de a) es $5.3852 \times 6.0828 = 32.757$ con ángulo $-68.199^\circ - 9.462^\circ = -77.661^\circ$, y $32.757\angle{-77.661^\circ} = 7.000 - j32.000$.
+El cociente de b) es $6.0828/11.1803 = 0.5441$ con ángulo $-9.462^\circ - 100.305^\circ = -109.767^\circ$, en el tercer cuadrante, y $0.5441\angle{-109.767^\circ} = -0.184 - j0.512$.
+Además, el cociente multiplicado por el denominador devuelve el numerador: $(-0.184 - j0.512)(-2 + j11) = 0.368 - j2.024 + j1.024 + 5.632 = 6 - j$.
+
+??? example "Código del ejemplo B.3"
+
+    === "Python"
+
+        ```python title="ejemplo_B_3.py"
+        --8<-- "docs/apuntes/src/apB/ejemplo_B_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_B_3.m"
+        --8<-- "docs/apuntes/src/apB/ejemplo_B_3.m"
+        ```
+
+!!! warning "Errata del libro"
+    ejemplo B.3, p. A-13, dice $A - B = (2 - 4) + j5 - -6) = -2 + j11$; debe decir $A - B = (2 - 4) + j(5 - (-6)) = -2 + j11$, porque falta el paréntesis que abre la parte imaginaria.
+
+El problema de práctica B.3 (p. A-13) repite estas operaciones con $C = -3 + j7$ y $D = 8 + j$; su enunciado y su respuesta tienen una errata cada uno.
+
+!!! warning "Errata del libro"
+    problema de práctica B.3, p. A-13, dice que el inciso b) es $D2/C^*$; debe decir $D^2/C^*$, porque la respuesta impresa, $-5.19 + j6.776$, es la del cuadrado.
+
+!!! warning "Errata del libro"
+    problema de práctica B.3, p. A-13, da para el inciso c) la respuesta $6.054 + j11.53$; debe decir $6.045 + j11.53$, porque $2CD/(C + D) = (538 + j1026)/89$.
+
+En el último, $2CD = -62 + j106$ y $C + D = 5 + j8$, y $538/89 = 6.0449$: en la respuesta impresa están intercambiadas las dos últimas cifras de la parte real.
+
 ### Ejemplo B.4 del libro: formas mezcladas
 
 Se evalúan dos expresiones (pp. A-13–A-14):
@@ -302,9 +512,12 @@ Se evalúan dos expresiones (pp. A-13–A-14):
 
 *Planteo.*
 El libro resuelve a) en polar y b) en rectangular; aquí se sigue el mismo camino y se verifica cada uno por el otro.
+En a) intervienen las reglas del producto (B.14) y del cociente (B.16), y la conversión (B.6) para la suma del denominador; en b), el conjugado (B.11), el producto (B.15) y la racionalización (B.18).
+El orden de las operaciones es el de cualquier fracción: primero se reduce el numerador a un solo número, después el denominador, y al final se divide.
 
 *a) Solución en polar.*
 El numerador es un producto: $2 + j5 = 5.3852\angle 68.20^\circ$, y por $8\angle 10^\circ$ da $43.082\angle 78.20^\circ$.
+La magnitud del primer factor es $\sqrt{2^2 + 5^2} = \sqrt{29}$ y su ángulo, $\tan^{-1}(5/2)$, en el primer cuadrante; el segundo factor, $8e^{j10^\circ}$, ya está en polar con sólo leer su magnitud y su exponente, y el producto es $5.3852 \times 8 = 43.082$ con ángulo $68.20^\circ + 10^\circ$.
 El denominador es una suma, así que pasa por rectangular: $2\angle{-40^\circ} = 1.5321 - j1.2856$, y $2 + j4 + 1.5321 - j1.2856 = 3.5321 + j2.7144 = 4.4546\angle 37.54^\circ$.
 El cociente:
 
@@ -326,12 +539,14 @@ $$
 \frac{-4 + j3}{-27 + j14} = \frac{(-4 + j3)(-27 - j14)}{27^2 + 14^2} = \frac{150 - j25}{925} = 0.1622 - j0.0270
 $$
 
+El numerador racionalizado reúne cuatro productos, $108 + j56 - j81 - j^2 42 = 150 - j25$, y el denominador es $729 + 196 = 925$.
+
 *b) Verificación en polar.*
 $-4 + j3 = 5\angle 143.13^\circ$ y $-27 + j14 = 30.414\angle 152.59^\circ$; el cociente es $0.1644\angle{-9.46^\circ}$, que en rectangular es $0.1622 - j0.0270$.
 `cmath` da los mismos dos resultados.
 
 *Interpretación.*
-En a) la mitad del trabajo se fue en convertir: el producto fue trivial en polar, pero la suma del denominador obligó a pasar por rectangular.
+En a) la mitad de las operaciones correspondió a las conversiones: el producto fue directo en polar, pero la suma del denominador obligó a pasar por rectangular.
 En b) todos los datos estaban en rectangular y los productos fueron breves; las conversiones habrían requerido más operaciones que el cálculo directo.
 
 ??? example "Código del ejemplo B.4"
@@ -347,33 +562,6 @@ En b) todos los datos estaban en rectangular y los productos fueron breves; las 
         ```matlab title="ejemplo_B_4.m"
         --8<-- "docs/apuntes/src/apB/ejemplo_B_4.m"
         ```
-
-El ejemplo B.3 del libro (pp. A-12–A-13) practica lo mismo con $A = 2 + j5$ y $B = 4 - j6$: $A^*(A + B) = (2 - j5)(6 - j) = 7 - j32$ y $(A + B)/(A - B) = (6 - j)/(-2 + j11) = -0.184 - j0.512$.
-
-??? example "Código del ejemplo B.3"
-
-    === "Python"
-
-        ```python title="ejemplo_B_3.py"
-        --8<-- "docs/apuntes/src/apB/ejemplo_B_3.py"
-        ```
-
-    === "Octave"
-
-        ```matlab title="ejemplo_B_3.m"
-        --8<-- "docs/apuntes/src/apB/ejemplo_B_3.m"
-        ```
-
-!!! warning "Errata del libro"
-    ejemplo B.3, p. A-13, dice $A - B = (2 - 4) + j5 - -6) = -2 + j11$; debe decir $A - B = (2 - 4) + j(5 - (-6)) = -2 + j11$, porque falta el paréntesis que abre la parte imaginaria.
-
-!!! warning "Errata del libro"
-    problema de práctica B.3, p. A-13, dice que el inciso b) es $D2/C^*$; debe decir $D^2/C^*$, porque la respuesta impresa, $-5.19 + j6.776$, es la del cuadrado.
-
-!!! warning "Errata del libro"
-    problema de práctica B.3, p. A-13, da para el inciso c) la respuesta $6.054 + j11.53$; debe decir $6.045 + j11.53$, porque $2CD/(C + D) = (538 + j1026)/89$.
-
-En el último, $2CD = -62 + j106$ y $C + D = 5 + j8$, y $538/89 = 6.0449$: en la respuesta impresa están intercambiadas las dos últimas cifras de la parte real.
 
 ### Ejemplo: la potencia compleja de una barra y el signo de $Q$
 
@@ -396,7 +584,7 @@ $$
 
 es decir, $\mathbf{S}_C = 25.904 + j7.771$ MVA por fase, $77.71 + j23.31$ MVA en las tres fases.
 El ángulo de $\mathbf{S}$ es $\theta_v - \theta_i = 16.699^\circ$, el mismo de la impedancia ($\tan^{-1}(60/200)$): $Q > 0$ porque la carga es inductiva.
-El ángulo lleva tres decimales porque $Q$ es sensible a él: con $27.045\angle 16.70^\circ$ la parte imaginaria saldría $7.772$.
+El ángulo lleva tres decimales porque $Q$ es sensible a él: con $27.045\angle 16.70^\circ$ la parte imaginaria resultaría $7.772$.
 
 *b) Dónde va el conjugado.*
 Con el conjugado en la tensión, $\tfrac12\mathbf{V}_2^*\mathbf{I}_C = 25.904 - j7.771$ MVA: la misma $P$ y la $Q$ con el signo cambiado, que describiría a una carga capacitiva.
@@ -444,6 +632,20 @@ e^{j\theta} = 1 + j\theta - \frac{\theta^2}{2!} - j\frac{\theta^3}{3!} + \frac{\
 \tag{B.20}
 $$
 
+Cada término de (B.20) es $(j\theta)^n/n!$, y la potencia de $j$ decide si es real o imaginario y con qué signo:
+
+$$
+(j\theta)^2 = -\theta^2,
+\qquad
+(j\theta)^3 = -j\theta^3,
+\qquad
+(j\theta)^4 = \theta^4,
+\qquad
+(j\theta)^5 = j\theta^5
+$$
+
+Los exponentes pares dan términos reales, con signos alternados, y los impares, términos imaginarios, también con signos alternados.
+
 Los términos reales de (B.20) son los de la serie del coseno, y los imaginarios, sin la $j$, los de la del seno (B.21):
 
 $$
@@ -461,6 +663,11 @@ $$
 
 con $\theta$ en radianes, como en toda serie de potencias.
 Un control numérico: para $\theta = \pi/3$, la serie (B.20) cortada en 4 términos da $0.452 + j0.856$, en 8 términos $0.49996 + j0.86602$, y en 10 coincide con $\cos 60^\circ + j\operatorname{sen}60^\circ = 0.5 + j0.866$ en seis cifras.
+Los seis primeros términos, con $\theta = 1.0472$ rad, son $1$, $j1.0472$, $-0.5483$, $-j0.1914$, $0.0501$ y $j0.0105$: los reales suman $0.5018$ y los imaginarios $j0.8663$.
+Desde el tercero, cada término es menor que el anterior, porque el factorial del denominador crece más rápido que la potencia del numerador; por eso la serie converge para cualquier ángulo, aunque para ángulos grandes necesita más términos.
+
+La deducción supone que la serie (B.19), conocida para $x$ real, se puede usar con un exponente imaginario, y que sus términos se pueden reagrupar en reales e imaginarios; el libro lo acepta sin demostración.
+El problema 9.7 del capítulo 9 llega a la misma fórmula por otro camino, sin series (ver «Para practicar»).
 
 La fórmula de Euler es la que justifica la forma exponencial (B.8): $re^{j\theta} = r\cos\theta + jr\operatorname{sen}\theta$, que es (B.6).
 También explica la regla del producto (B.14), porque los ángulos de un producto de exponenciales se suman.
@@ -483,7 +690,8 @@ e^{-j\theta} = \cos\theta - j\operatorname{sen}\theta
 $$
 
 que es el conjugado de $e^{j\theta}$.
-Sumando y restando (B.23) y (B.25) se despejan el coseno y el seno:
+Sumando y restando (B.23) y (B.25) se despejan el coseno y el seno.
+En la suma se cancelan los términos con seno, $e^{j\theta} + e^{-j\theta} = 2\cos\theta$, y en la resta, los términos con coseno, $e^{j\theta} - e^{-j\theta} = 2j\operatorname{sen}\theta$; al dividir por $2$ y por $2j$ queda:
 
 $$
 \cos\theta = \frac{1}{2}\left(e^{j\theta} + e^{-j\theta}\right)
@@ -496,6 +704,8 @@ $$
 $$
 
 Un coseno es la suma de dos flechas que giran en sentidos opuestos, conjugadas entre sí, cuya suma queda siempre sobre el eje real.
+El factor $1/(2j)$ de (B.27) es $-j/2$, por (B.3): la diferencia de las dos flechas es imaginaria pura, y ese factor la vuelve real.
+Con $\theta = 60^\circ$, por ejemplo, $e^{\pm j60^\circ} = 0.5 \pm j0.8660$: la semisuma es $0.5 = \cos 60^\circ$, y la diferencia, $j1.7321$, dividida por $2j$, es $0.8660 = \operatorname{sen}60^\circ$.
 
 !!! warning "Errata del libro"
     p. A-15, dice que (B.27) se obtiene al restar la ecuación (B.24) de la (B.23); debe decir la ecuación (B.25), porque es la que contiene $e^{-j\theta}$.
@@ -519,9 +729,77 @@ En la fórmula de las raíces el término $2\pi k/n$ está en radianes; si $\the
 !!! warning "Errata del libro"
     identidades útiles, p. A-15, dice $(\;e^{(\alpha + j\omega)t}) = \operatorname{Im}(e^{\alpha t}e^{j\omega t})$, sin el operador del primer miembro; debe decir $\operatorname{Im}(e^{(\alpha + j\omega)t}) = \operatorname{Im}(e^{\alpha t}e^{j\omega t})$, porque es la parte imaginaria la que da $e^{\alpha t}\operatorname{sen}\omega t$.
 
-El ejemplo B.5 del libro (p. A-15) aplica la potencia y la raíz a $A = 6 + j8 = 10\angle 53.13^\circ$: $\sqrt{A} = 3.162\angle 26.57^\circ$ y $A^4 = 10^4\angle 212.52^\circ$.
+### Origen de las identidades
+
+El libro da la lista sin deducirla; cada línea se obtiene de la regla del producto (B.14) o de la fórmula de Euler (B.23).
+
+*Potencia.*
+Elevar a la $n$ es multiplicar $n$ veces el mismo número, y cada producto multiplica la magnitud por $r$ y suma $\theta$ al ángulo: $z^2 = r^2\angle 2\theta$, $z^3 = r^3\angle 3\theta$, y así hasta $z^n = r^n\angle n\theta$.
+
+*Raíces.*
+Una raíz $n$-ésima de $z = r\angle\theta$ es un número $w = \rho\angle\phi$ tal que $w^n = z$, es decir, $\rho^n\angle n\phi = r\angle\theta$.
+Dos complejos en polar son iguales si tienen la misma magnitud y ángulos que difieren en un número entero de vueltas, lo que da dos condiciones:
+
+$$
+\rho^n = r,
+\qquad
+n\phi = \theta + 2\pi k
+$$
+
+De la primera, $\rho = r^{1/n}$, la raíz real positiva de la magnitud; de la segunda, $\phi = \theta/n + 2\pi k/n$.
+Los valores $k = 0, 1, \dots, n - 1$ dan $n$ ángulos distintos, separados $360^\circ/n$; con $k = n$ el ángulo aumenta una vuelta completa y se repite la raíz de $k = 0$.
+Las $n$ raíces son los vértices de un polígono regular de $n$ lados inscrito en el círculo de radio $r^{1/n}$.
+Por ejemplo, las raíces cúbicas de $-8 = 8\angle 180^\circ$ son $2\angle 60^\circ = 1 + j1.732$, $2\angle 180^\circ = -2$ y $2\angle 300^\circ = 1 - j1.732$: una sola es real, la que da una calculadora que opera con números reales.
+
+*Logaritmo.*
+Como el logaritmo de un producto es la suma de los logaritmos, $\ln(re^{j\theta}) = \ln r + \ln e^{j\theta} = \ln r + j\theta$.
+El mismo número se escribe también $re^{j(\theta + 2\pi k)}$, porque $e^{j2\pi k} = 1$, y cada escritura da un logaritmo distinto: de ahí el término $j2k\pi$.
+El ángulo va en radianes; con $k = 0$ y el ángulo entre $-\pi$ y $\pi$ se obtiene el valor principal, por ejemplo $\ln(-1) = \ln 1 + j\pi = j\pi$.
+
+*Valores especiales.*
+Son la fórmula de Euler evaluada en un ángulo particular: $e^{\pm j\pi} = \cos\pi \pm j\operatorname{sen}\pi = -1$, $e^{\pm j2\pi} = \cos 2\pi \pm j\operatorname{sen}2\pi = 1$ y $e^{\pm j\pi/2} = \cos(\pi/2) \pm j\operatorname{sen}(\pi/2) = \pm j$.
+
+*Exponencial compleja.*
+El exponente es una suma, y la exponencial de una suma es un producto: $e^{(\alpha + j\omega)t} = e^{\alpha t}e^{j\omega t}$.
+El primer factor es real y positivo, de modo que multiplica por igual a la parte real y a la imaginaria del segundo, que por (B.24) son $\cos\omega t$ y $\operatorname{sen}\omega t$.
+
+### Ejemplo B.5 del libro: raíz cuadrada y cuarta potencia
+
+Con $A = 6 + j8$ se calculan (p. A-15):
+
+- a) $\sqrt{A}$;
+- b) $A^4$.
+
+*Planteo.*
+Las potencias y las raíces se calculan en polar, donde sólo hay que operar por separado con la magnitud y con el ángulo.
+$A$ es el número $z_1$ del ejemplo B.1, en el primer cuadrante: $r = \sqrt{6^2 + 8^2} = 10$ y $\theta = \tan^{-1}(8/6) = 53.13^\circ$, de modo que $A = 10\angle 53.13^\circ$.
+
+*Ecuaciones.*
+De la tabla de identidades, con $n = 2$ para la raíz y $n = 4$ para la potencia:
+
+$$
+\sqrt{A} = \sqrt{r}\angle\frac{\theta}{2},
+\qquad
+A^4 = r^4\angle 4\theta
+$$
+
+*Solución.*
+En a), $\sqrt{10} = 3.162$ y la mitad del ángulo es $26.57^\circ$; en b), $10^4 = 10\,000$ y $4 \times 53.13^\circ = 212.52^\circ$:
+
+$$
+\sqrt{A} = 3.162\angle 26.57^\circ,
+\qquad
+A^4 = 10^4\angle 212.52^\circ
+$$
+
 El libro escribe $26.56^\circ$: la mitad del $53.13^\circ$ impreso es $26.565^\circ$, que admite los dos redondeos, y el ángulo exacto, $26.5651^\circ$, redondea a $26.57^\circ$; no es una errata.
+La raíz del libro es la de $k = 0$; la otra raíz cuadrada, con $k = 1$, tiene 180° más y es la opuesta, $3.162\angle 206.57^\circ$.
+La potencia queda en el tercer cuadrante, y su ángulo también se puede escribir $212.52^\circ - 360^\circ = -147.48^\circ$.
+
+*Comprobación.*
+La raíz, en rectangular, es $3.1623(\cos 26.565^\circ + j\operatorname{sen}26.565^\circ) = 2.8284 + j1.4142$, es decir, $2\sqrt2 + j\sqrt2$, y su cuadrado devuelve el dato: $(2\sqrt2 + j\sqrt2)^2 = 8 + j8 + j^2 2 = 6 + j8$.
 Como control en rectangular, $A^2 = -28 + j96$ y $A^4 = (A^2)^2 = -8432 - j5376$, que es $10\,000\angle{-147.48^\circ}$, el mismo ángulo que $212.52^\circ$.
+Los dos cuadrados se desarrollan con (B.15): $(6 + j8)^2 = 36 + j96 - 64$ y $(-28 + j96)^2 = 784 - j5376 - 9216$.
 
 ??? example "Código del ejemplo B.5"
 

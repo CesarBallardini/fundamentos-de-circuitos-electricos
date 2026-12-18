@@ -113,6 +113,61 @@ Como la oscilación está centrada en el término constante y tiene siempre la m
 Eso sólo puede ocurrir si hay inductores o capacitores, que guardan energía en una parte del ciclo y la devuelven en la siguiente.
 :::
 
+## Signo de la potencia instantánea
+
+$$
+p_{\text{máx}} = \tfrac{1}{2}V_mI_m(\cos\theta + 1),
+\qquad
+p_{\text{mín}} = \tfrac{1}{2}V_mI_m(\cos\theta - 1)
+$$
+
+- $\theta = \theta_v - \theta_i$; el mínimo es negativo siempre que $\theta \ne 0$.
+- $p < 0$ durante la fracción $|\theta|/180^\circ$ de cada período.
+- Carga resistiva: nunca; carga puramente reactiva: la mitad del tiempo.
+
+::: {.ref}
+Sección 11.2, ecuación (11.5), figura 11.2, p. 459; la fracción del tiempo es de los apuntes.
+:::
+
+::: {.notes}
+El coseno del término oscilante va de más uno a menos uno, de modo que la potencia instantánea oscila entre un máximo y un mínimo situados a la misma distancia del término constante.
+El mínimo es negativo siempre que haya desfase entre la tensión y la corriente.
+La potencia es negativa mientras el coseno del término oscilante es menor que menos el coseno del desfase.
+Ese coseno recorre 360 grados en cada período de la potencia, y la condición se cumple en un arco de dos veces el desfase, centrado en 180 grados.
+La fracción del tiempo con potencia negativa es entonces el desfase dividido por 180 grados.
+Con una carga resistiva la fracción es cero; con una puramente reactiva, la mitad, y la energía absorbida en un cuarto de período de la tensión se devuelve en el siguiente.
+El libro no escribe esta fracción: resulta de la ecuación 11.5 y se comprobó numéricamente.
+:::
+
+## Ejemplo 11.1 del libro: el producto de dos senoides
+
+- Datos: $v = 120\cos(377t + 45^\circ)$ V e $i = 10\cos(377t - 10^\circ)$ A.
+- Se piden $p(t)$ y $P$ de la red pasiva.
+
+$$
+p(t) = 1200\cos(377t + 45^\circ)\cos(377t - 10^\circ)
+$$
+
+$$
+p(t) = 600\bigl[\cos 55^\circ + \cos(754t + 35^\circ)\bigr]
+$$
+
+- Diferencia de los argumentos: $55^\circ$; suma: $754t + 35^\circ$.
+
+::: {.ref}
+Sección 11.2, ecuaciones (11.4) y (11.5), ejemplo 11.1, p. 461.
+:::
+
+::: {.notes}
+El ejemplo 11.1 del libro da la tensión y la corriente en los terminales de una red lineal pasiva, con la convención pasiva: 120 V de pico con fase de 45 grados y 10 A de pico con fase de menos 10 grados, a 377 radianes por segundo, la frecuencia de una red de 60 Hz.
+Se piden la potencia instantánea y la promedio.
+La potencia instantánea es el producto de las dos senoides, con un factor de 1200.
+La identidad del producto de cosenos lo convierte en la mitad de la suma de dos cosenos: el de la diferencia de los argumentos y el de su suma.
+En la diferencia se cancela el término en el tiempo y quedan 55 grados, el desfase entre la tensión y la corriente.
+En la suma la frecuencia se duplica, 754 radianes por segundo, y las fases se suman, 35 grados.
+Es la ecuación 11.5 con un medio de V sub m por I sub m igual a 600 W.
+:::
+
 ## Ejemplo 11.1 del libro: $p(t)$ en un período
 
 :::: {.columns}
@@ -120,9 +175,10 @@ Eso sólo puede ocurrir si hay inductores o capacitores, que guardan energía en
 ![](img/cap11/grafica-potencia-instantanea.png){fig-alt="Gráfica propia: potencia instantánea del ejemplo 11.1 del libro durante un período de la tensión, 16.67 ms. Arriba, v(t) de 120 V de pico e i(t) de 10 A de pico, con la corriente atrasada 55°. Abajo, p(t) oscila al doble de frecuencia entre un máximo de 944.1 W y un mínimo de −255.9 W, alrededor de una recta a trazos en 344.1 W, la potencia promedio; las zonas con p negativa están sombreadas." width="100%" style="max-height: 64vh"}
 :::
 ::: {.column width="32%"}
-- Constante: $P = 344.1$ W.
+- Constante: $P = 600\cos 55^\circ = 344.1$ W.
 - Oscilación: $600\cos(754t + 35^\circ)$ W.
-- $p < 0$ el 30.6 % del tiempo.
+- $p < 0$ el 30.6 % del tiempo: $55/180$.
+- Verificación: $\tfrac{1}{2}\mathbf{V}\mathbf{I}^* = 600\angle 55^\circ$ VA.
 :::
 ::::
 
@@ -131,11 +187,12 @@ Sección 11.2, ejemplo 11.1, p. 461; gráfica propia.
 :::
 
 ::: {.notes}
-El ejemplo 11.1 del libro toma una tensión de 120 V de pico con fase de 45 grados y una corriente de 10 A de pico con fase de menos 10 grados, a 377 radianes por segundo, la frecuencia de una red de 60 Hz.
-La diferencia de fases es de 55 grados, así que el término constante vale 600 por coseno de 55 grados, 344.1 W, y la oscilación tiene una amplitud de 600 W; el libro redondea ese término a 344.2 W.
+El término constante vale 600 por coseno de 55 grados, 344.1 W, y es la potencia promedio; el libro redondea la última cifra y escribe 344.2 W.
+La oscilación tiene una amplitud de 600 W, mayor que el promedio.
 La gráfica muestra las dos partes: la potencia sube hasta 944.1 W, baja hasta menos 255.9 W y repite su forma dos veces por cada período de la tensión.
-Las zonas sombreadas, el 30.6 % del tiempo, son los intervalos en que la carga devuelve energía a la fuente.
+Las zonas sombreadas, el 30.6 % del tiempo, son los intervalos en que la carga devuelve energía a la fuente; la fracción es 55 sobre 180, la de la diapositiva anterior al ejemplo.
 La recta a trazos es el promedio, que es lo único que registra un medidor.
+Como verificación, con los fasores de pico, un medio de la tensión por el conjugado de la corriente es 600 con ángulo de 55 grados, cuya parte real es la misma potencia promedio; el promedio numérico del producto de las dos senoides da 344.146 W.
 :::
 
 ## La potencia promedio, también con fasores
@@ -188,42 +245,125 @@ En el 11.3 la fuente entrega 2.5 W a un resistor de 4 ohms en serie con un capac
 En una red trifásica equilibrada, los términos de frecuencia doble de las tres fases se cancelan y la potencia total es constante.
 :::
 
+## $p(t)$ en un resistor y en un inductor
+
+$$
+p_R(t) = \tfrac{1}{2}V_mI_m\bigl[1 + \cos(2\omega t + 2\theta_i)\bigr] \ge 0
+$$
+
+$$
+p_L(t) = -\tfrac{1}{2}V_mI_m\operatorname{sen}(2\omega t + 2\theta_i),
+\qquad
+W = \frac{V_mI_m}{2\omega} = \tfrac{1}{2}LI_m^2
+$$
+
+- $W$: energía que el inductor recibe en $T/4$ y devuelve en el $T/4$ siguiente.
+- En $\mathbf{Z} = R + jX$: $P = \tfrac{1}{2}\operatorname{Re}[\mathbf{Z}\mathbf{I}\mathbf{I}^*] = \tfrac{1}{2}|\mathbf{I}|^2R$.
+
+::: {.ref}
+Sección 11.2, ecuaciones (11.5), (11.10) a (11.12), p. 460; sección 6.4 para la energía del inductor.
+:::
+
+::: {.notes}
+Las dos afirmaciones de la diapositiva anterior se leen en la ecuación 11.5.
+En un resistor la tensión y la corriente tienen la misma fase, y la potencia instantánea es un medio de V sub m por I sub m por uno más un coseno de frecuencia doble: nunca es negativa, y se anula sólo cuando la corriente pasa por cero.
+En un inductor la tensión adelanta 90 grados a la corriente, el término constante desaparece y queda una senoide pura de frecuencia doble.
+La energía que el inductor recibe en cada semiciclo positivo de esa senoide, que dura un cuarto del período de la tensión, es su área: V sub m por I sub m sobre dos omega.
+Como V sub m es omega L por I sub m, esa energía es un medio de L por I sub m al cuadrado, la energía almacenada del capítulo 6 con la corriente en su pico.
+En una impedancia general, al reemplazar la tensión por Z por I, sólo la parte real de Z aporta potencia promedio.
+:::
+
 ## Ejemplo 11.2 del libro: potencia en una impedancia
 
 ![](img/cap11/esquema-ejemplo-11-2.png){fig-alt="Esquema propio del ejemplo 11.2, que el libro no dibuja: la fuente fasorial V = 120∠0° V, con el + arriba, alimenta la impedancia Z = 30 − j70 Ω, dibujada como un resistor de 30 Ω en la línea superior seguido de un capacitor de −j70 Ω que baja a la línea inferior; la corriente I sale por el + de la fuente." width="100%" style="max-height: 46vh"}
 
-- $\mathbf{I} = 120\angle 0^\circ / 76.16\angle{-66.80^\circ} = 1.576\angle 66.80^\circ$ A.
-- $P = \tfrac{1}{2}(120)(1.576)\cos 66.80^\circ = \tfrac{1}{2}(1.576)^2(30) = 37.24$ W.
+- Se pide $P$ con $\mathbf{V} = 120\angle 0^\circ$ V (pico) sobre $\mathbf{Z} = 30 - j70\,\Omega$.
+- Plan: $\mathbf{I} = \mathbf{V}/\mathbf{Z}$ y $P = \tfrac{1}{2}V_mI_m\cos(\theta_v - \theta_i)$.
 
 ::: {.ref}
-Sección 11.2, ejemplo 11.2, p. 461 (esquema propio: el libro no lo dibuja).
+Sección 11.2, ecuación (11.10), ejemplo 11.2, p. 461 (esquema propio: el libro no lo dibuja).
 :::
 
 ::: {.notes}
 El libro da sólo la tensión aplicada y la impedancia; el esquema la dibuja como un resistor de 30 ohms en serie con una reactancia capacitiva de 70 ohms, que a una frecuencia fija es lo mismo.
-La impedancia tiene 76.16 ohms de módulo y menos 66.8 grados de ángulo, así que la corriente, de 1.576 A de pico, adelanta 66.8 grados a la tensión.
+Los fasores son de pico, como en toda la sección 11.2: por eso la fórmula de la potencia lleva el factor un medio.
+De los dos elementos, sólo el resistor absorbe potencia promedio; el capacitor intercambia energía con la fuente.
+El plan tiene dos pasos.
+Primero, la ley de Ohm fasorial da el módulo y la fase de la corriente, para lo que conviene pasar la impedancia a forma polar.
+Después, la potencia promedio es la mitad del producto de las amplitudes por el coseno de la diferencia de fases.
+Como la impedancia es capacitiva, se espera una corriente adelantada respecto de la tensión.
+:::
+
+## Ejemplo 11.2 del libro: solución y verificación
+
+$$
+\mathbf{I} = \frac{120\angle 0^\circ}{76.16\angle{-66.80^\circ}} = 1.5757\angle 66.80^\circ\,\text{A}
+$$
+
+$$
+P = \tfrac{1}{2}(120)(1.5757)\cos(0^\circ - 66.80^\circ) = 37.24\,\text{W}
+$$
+
+- Verificación: $\tfrac{1}{2}|\mathbf{I}|^2R = \tfrac{1}{2}(2.4828)(30) = 37.24$ W.
+- $\mathbf{I} = 0.6207 + j1.4483$ A: $P = \tfrac{1}{2}(120)(0.6207) = 37.24$ W.
+
+::: {.ref}
+Sección 11.2, ecuaciones (11.10) y (11.11), ejemplo 11.2, pp. 461–462.
+:::
+
+::: {.notes}
+La impedancia tiene 76.16 ohms de módulo, la raíz de 30 al cuadrado más 70 al cuadrado, y menos 66.8 grados de ángulo.
+La corriente es de 1.5757 A de pico y adelanta 66.8 grados a la tensión; el libro la escribe con cuatro cifras, 1.576 A.
 La potencia promedio es la mitad del producto de las amplitudes por el coseno de la diferencia de fases: 37.24 W.
-El mismo valor se obtiene de la mitad del cuadrado de la corriente por la parte resistiva de la impedancia, 30 ohms, y eso confirma que el capacitor no absorbe potencia promedio.
-Los fasores son de pico, como en toda la sección 11.2: por eso aparece el factor un medio.
+Hay dos verificaciones.
+El cuadrado del módulo de la corriente es 120 al cuadrado sobre 5800, 2.4828 amperes al cuadrado, y la mitad de ese valor por los 30 ohms de la parte resistiva da los mismos 37.24 W: el capacitor no absorbe potencia promedio.
+En forma rectangular, sólo la componente de la corriente en fase con la tensión, 0.6207 A, transporta potencia promedio.
+La componente en cuadratura da la potencia reactiva de la sección 11.6, menos 86.90 VAR.
 :::
 
 ## Ejemplo 11.3 del libro: fuente, resistor y capacitor
 
 ![](img/cap11/fig-11-03.png){fig-alt="Figura 11.3: fuente de 5∠30° V a la izquierda, con el + arriba; la corriente I sale por la línea superior hacia la derecha, atraviesa un resistor de 4 Ω y baja por un capacitor de −j2 Ω hasta la línea inferior." width="100%" style="max-height: 46vh"}
 
-- $\mathbf{I} = 5\angle 30^\circ / (4 - j2) = 1.118\angle 56.57^\circ$ A.
-- Fuente: $\tfrac{1}{2}(5)(1.118)\cos 26.57^\circ = 2.5$ W; resistor: $\tfrac{1}{2}(1.118)^2(4) = 2.5$ W.
+- Se piden la potencia que entrega la fuente y la que absorbe el resistor.
+- LTK del lazo: $5\angle 30^\circ = (4 - j2)\,\mathbf{I}$; fasores de pico.
 
 ::: {.ref}
 Sección 11.2, ejemplo 11.3, figura 11.3, p. 462.
 :::
 
 ::: {.notes}
-Un solo lazo: una fuente de 5 V de pico a 30 grados, un resistor de 4 ohms y un capacitor de menos j 2 ohms.
+El circuito es un solo lazo: una fuente de 5 V de pico a 30 grados, un resistor de 4 ohms y un capacitor de menos j 2 ohms.
+Los tres elementos llevan la misma corriente, que sale por el terminal positivo de la fuente.
+Con esa referencia, la fórmula de la potencia promedio aplicada a la tensión de la fuente y a la corriente da potencia entregada; aplicada al resistor, con la tensión que la corriente produce en él, da potencia absorbida.
+La única ecuación es la ley de tensiones del lazo: la tensión de la fuente es igual a la suma de las impedancias, 4 menos j 2 ohms, por la corriente.
+Se espera que el resistor absorba toda la potencia promedio que entrega la fuente, porque el capacitor no absorbe ninguna.
+La diapositiva siguiente lo calcula y lo comprueba de otra forma.
+:::
+
+## Ejemplo 11.3 del libro: solución y verificación
+
+$$
+\mathbf{I} = \frac{5\angle 30^\circ}{4.472\angle{-26.57^\circ}} = 1.118\angle 56.57^\circ\,\text{A}
+$$
+
+- Fuente: $\tfrac{1}{2}(5)(1.118)\cos(30^\circ - 56.57^\circ) = 2.5$ W.
+- Resistor: $\mathbf{V}_R = 4.472\angle 56.57^\circ$ V; $\tfrac{1}{2}(4.472)(1.118) = 2.5$ W.
+- Verificación: $|\mathbf{I}|^2 = 25/20 = 1.25\,\text{A}^2$; $\tfrac{1}{2}(1.25)(4) = 2.5$ W.
+- Capacitor: $\mathbf{V}_C = 2.236\angle{-33.43^\circ}$ V y $P_C = 0$.
+
+::: {.ref}
+Sección 11.2, ejemplo 11.3, figura 11.3, p. 462.
+:::
+
+::: {.notes}
 La impedancia del lazo, 4 menos j 2, tiene 4.472 ohms de módulo y menos 26.57 grados de ángulo, de modo que la corriente vale 1.118 A y adelanta a la tensión de la fuente esos 26.57 grados.
 La fuente entrega la mitad de 5 por 1.118 por el coseno de esa diferencia: 2.5 W.
-El resistor, recorrido por la misma corriente, absorbe la mitad del cuadrado de 1.118 por 4: otra vez 2.5 W.
-El capacitor no absorbe potencia promedio y el balance cierra; es un primer caso de la conservación de la potencia que la sección 11.7 enuncia en general.
+En el resistor la tensión está en fase con la corriente, y absorbe la mitad de 4.472 por 1.118: otra vez 2.5 W.
+Como verificación, sin redondeos, el cuadrado del módulo de la corriente es 25 sobre 20, y la mitad de 1.25 por 4 ohms da 2.5 W exactos.
+En el capacitor la tensión atrasa 90 grados a la corriente y la potencia promedio es cero.
+La suma de las tensiones del resistor y del capacitor reproduce los 5 V a 30 grados de la fuente.
+Es un primer caso de la conservación de la potencia que la sección 11.7 enuncia en general.
 :::
 
 ## Ejemplo resuelto 1 (ejemplo 11.4 del libro)
@@ -318,10 +458,10 @@ Se explica también por qué una red eléctrica no trabaja en ese punto.
 ## La carga conjugada
 
 :::: {.columns}
-::: {.column width="32%"}
-![](img/cap11/fig-11-07.png){fig-alt="Figura 11.7: a) un bloque «Circuito lineal» con dos terminales a los que se conecta una impedancia de carga ZL; b) el equivalente de Thevenin: fuente VTh en serie con ZTh, que alimenta a ZL con una corriente I." width="100%"}
+::: {.column width="36%"}
+![](img/cap11/fig-11-07.png){fig-alt="Figura 11.7: a) un bloque «Circuito lineal» con dos terminales a los que se conecta una impedancia de carga ZL; b) el equivalente de Thevenin: fuente VTh en serie con ZTh, que alimenta a ZL con una corriente I." style="max-height: 64vh"}
 :::
-::: {.column width="68%"}
+::: {.column width="64%"}
 $$
 P = \frac{|\mathbf{V}_{\text{Th}}|^2R_L/2}{(R_{\text{Th}} + R_L)^2 + (X_{\text{Th}} + X_L)^2}
 $$
@@ -346,6 +486,39 @@ La reactancia de la carga aparece sólo en el denominador, sumada a la de Theven
 Con esa condición, la derivada respecto de la resistencia se anula cuando la resistencia de carga es igual a la de Thevenin.
 Las dos condiciones juntas establecen que la carga debe ser la conjugada de la impedancia de Thevenin; el libro dice que la carga está equilibrada, y en comunicaciones se dice adaptada.
 La potencia máxima es el cuadrado de la tensión de Thevenin de pico sobre ocho R de Thevenin; con valor eficaz, sobre cuatro, como en cd.
+:::
+
+## Origen de la carga conjugada
+
+Con $D = (R_{\text{Th}} + R_L)^2 + (X_{\text{Th}} + X_L)^2$:
+
+$$
+\frac{\partial P}{\partial X_L} = -\frac{|\mathbf{V}_{\text{Th}}|^2R_L(X_{\text{Th}} + X_L)}{D^2} = 0
+\quad\Rightarrow\quad
+X_L = -X_{\text{Th}}
+$$
+
+$$
+\frac{\partial P}{\partial R_L} = \frac{|\mathbf{V}_{\text{Th}}|^2\bigl[D - 2R_L(R_{\text{Th}} + R_L)\bigr]}{2D^2} = 0
+\quad\Rightarrow\quad
+R_L = R_{\text{Th}}
+$$
+
+- Con $X_L = -X_{\text{Th}}$: $D - 2R_L(R_{\text{Th}} + R_L) = (R_{\text{Th}} + R_L)(R_{\text{Th}} - R_L)$.
+- Sólo resistiva: $P_{\text{máx}} = |\mathbf{V}_{\text{Th}}|^2/\bigl[4(|\mathbf{Z}_{\text{Th}}| + R_{\text{Th}})\bigr]$.
+
+::: {.ref}
+Sección 11.3, ecuaciones (11.15) a (11.21), p. 465; la última fórmula es de los apuntes.
+:::
+
+::: {.notes}
+La potencia de la carga depende de dos variables, la resistencia y la reactancia de la carga, y el máximo requiere que las dos derivadas parciales se anulen.
+Se llama D al denominador.
+La reactancia de la carga aparece sólo en D, de modo que la primera derivada es proporcional a la suma de las dos reactancias: se anula cuando la reactancia de la carga es la opuesta de la de Thevenin.
+La resistencia de la carga aparece en el numerador y en el denominador, y la derivada de un cociente deja en el numerador D menos dos R sub L por la suma de las resistencias.
+Con la primera condición, D es el cuadrado de la suma de las resistencias, y esa expresión se factoriza: se anula cuando las dos resistencias son iguales.
+La derivada es positiva para resistencias menores y negativa para mayores, por lo que el punto es un máximo.
+Si la carga es un resistor, el óptimo es el módulo de la impedancia de Thevenin, y al reemplazarlo queda la última fórmula, que el libro no escribe.
 :::
 
 ## Carga resistiva y redes de potencia
@@ -431,8 +604,8 @@ El ejemplo 11.6 del libro aplica el caso resistivo.
 
 ![](img/cap11/fig-11-11.png){fig-alt="Figura 11.11: fuente de 150∠30° V a la izquierda, con el + arriba; en la línea superior, un resistor de 40 Ω y un capacitor de −j30 Ω en serie llevan a un nodo del que bajan, en paralelo, un inductor de j20 Ω y la carga resistiva RL, a la derecha." width="100%" style="max-height: 46vh"}
 
-- $\mathbf{Z}_{\text{Th}} = (40 - j30) \parallel j20 = 9.412 + j22.35\,\Omega$, $\mathbf{V}_{\text{Th}} = 72.76\angle 134.0^\circ$ V.
-- $R_L = |\mathbf{Z}_{\text{Th}}| = 24.25\,\Omega$: $\mathbf{I} = 1.80\angle 100.4^\circ$ A, $P = 39.3$ W.
+- Se piden la $R_L$ que absorbe la máxima potencia promedio y esa potencia.
+- Plan: Thevenin visto desde $R_L$; luego $R_L = |\mathbf{Z}_{\text{Th}}|$, por (11.21).
 
 ::: {.ref}
 Sección 11.3, ecuación (11.21), ejemplo 11.6, figura 11.11, p. 467.
@@ -440,11 +613,66 @@ Sección 11.3, ecuación (11.21), ejemplo 11.6, figura 11.11, p. 467.
 
 ::: {.notes}
 Ahora la carga sólo puede ser un resistor, así que no hay reactancia con la que cancelar la de Thevenin.
+Se piden el valor del resistor que absorbe la máxima potencia promedio y esa potencia; los fasores son de pico.
 Vista desde la carga, la fuente de 150 V a 30 grados queda detrás de la rama de 40 ohms y menos j 30, y el inductor de j 20 queda en paralelo con la carga.
-Con la fuente apagada, la impedancia de Thevenin es el paralelo de esas dos ramas: 9.412 más j 22.35 ohms; el divisor de tensión da 72.76 V a 134 grados.
-Por la ecuación 11.21, el resistor óptimo es el igual al módulo de la impedancia de Thevenin, 24.25 ohms.
-La corriente es de 1.80 A de pico y la potencia, 39.3 W; el libro da 39.29 porque redondea la corriente.
-Una carga conjugada, si se permitiera, recibiría 70.3 W.
+El plan tiene tres pasos.
+Primero se obtiene el equivalente de Thevenin en los terminales de la carga: la impedancia con la fuente apagada y la tensión con la carga desconectada.
+Después se aplica la ecuación 11.21: el resistor óptimo es igual al módulo de la impedancia de Thevenin, no a su parte real.
+Por último, con ese resistor conectado, se calcula la corriente y la potencia, que resultará menor que la de una carga conjugada.
+:::
+
+## Ejemplo 11.6 del libro: el equivalente de Thevenin
+
+$$
+\mathbf{Z}_{\text{Th}} = \frac{j20(40 - j30)}{40 - j10} = \frac{16\,000 + j38\,000}{1700} = 9.412 + j22.35\,\Omega
+$$
+
+$$
+\begin{aligned}
+\mathbf{V}_{\text{Th}} &= \frac{j20}{40 - j10}\,(150\angle 30^\circ) = (0.4851\angle 104.04^\circ)(150\angle 30^\circ) \\
+&= 72.76\angle 134.04^\circ\,\text{V}
+\end{aligned}
+$$
+
+- $R_L = |\mathbf{Z}_{\text{Th}}| = \sqrt{9.412^2 + 22.35^2} = 24.25\,\Omega$.
+
+::: {.ref}
+Sección 11.3, ejemplo 11.6, p. 467.
+:::
+
+::: {.notes}
+Con la fuente apagada, desde la carga se ve el inductor de j 20 ohms en paralelo con la rama de 40 menos j 30 ohms.
+El producto de las dos impedancias es 600 más j 800 y su suma, 40 menos j 10; al multiplicar por el conjugado del denominador queda 16 000 más j 38 000 sobre 1700, es decir 9.412 más j 22.35 ohms.
+Con la carga desconectada, la tensión de Thevenin es la del inductor, que resulta de un divisor de tensión: j 20 sobre 40 menos j 10, que vale 0.4851 con ángulo de 104.04 grados, por la tensión de la fuente.
+Resultan 72.76 V con ángulo de 134.04 grados; el libro redondea el ángulo a 134 grados.
+El módulo de la impedancia de Thevenin es 24.25 ohms, y ése es el resistor óptimo.
+:::
+
+## Ejemplo 11.6 del libro: solución y verificación
+
+$$
+\mathbf{I} = \frac{72.76\angle 134.04^\circ}{33.66 + j22.35} = \frac{72.76\angle 134.04^\circ}{40.41\angle 33.58^\circ} = 1.8005\angle 100.45^\circ\,\text{A}
+$$
+
+$$
+P = \tfrac{1}{2}|\mathbf{I}|^2R_L = \tfrac{1}{2}(1.8005)^2(24.254) = 39.31\,\text{W}
+$$
+
+- Verificación: $|\mathbf{V}_{\text{Th}}|^2/\bigl[4(|\mathbf{Z}_{\text{Th}}| + R_{\text{Th}})\bigr] = 5294.1/(4 \cdot 33.666) = 39.31$ W.
+- Con 20 Ω, 38.79 W; con 30 Ω, 38.68 W; carga conjugada, 70.31 W.
+
+::: {.ref}
+Sección 11.3, ejemplo 11.6, p. 467.
+:::
+
+::: {.notes}
+Con el resistor de 24.25 ohms, la impedancia del lazo es 33.66 más j 22.35 ohms, 40.41 ohms con ángulo de 33.58 grados.
+La corriente es de 1.8005 A de pico con ángulo de 100.45 grados, y la potencia, la mitad de su cuadrado por la resistencia: 39.31 W.
+El libro escribe 1.8 A con ángulo de 100.42 grados y 39.29 W, porque redondea el ángulo de la tensión de Thevenin y la corriente.
+La verificación usa la fórmula cerrada de la carga resistiva óptima: el cuadrado de la tensión de Thevenin, 5294.1, sobre cuatro veces la suma del módulo y la parte real de la impedancia de Thevenin, da los mismos 39.31 W.
+Un resistor menor, de 20 ohms, recibe 38.79 W, y uno mayor, de 30 ohms, 38.68 W: el valor hallado es un máximo.
+Un análisis de nodos del circuito original da la misma tensión en la carga, 43.67 V.
+Una carga conjugada recibiría 70.31 W.
 :::
 
 # 11.4 Valor eficaz o rms
@@ -485,6 +713,37 @@ El orden importa: primero el cuadrado, después el promedio, al final la raíz.
 Para una senoide, el coseno al cuadrado promedia un medio, y el valor eficaz es la amplitud sobre raíz de dos.
 Ese factor vale sólo para senoides: una onda cuadrada, una triangular o una corriente con armónicos tienen otra relación entre pico y valor eficaz.
 Los 230 V de un tomacorriente son eficaces; la tensión llega a 325 V de pico.
+:::
+
+## Origen del factor $1/\sqrt{2}$
+
+$$
+\frac{1}{T}\int_0^T I_m^2\cos^2\omega t\,dt = \frac{I_m^2}{2}\cdot\frac{1}{T}\int_0^T (1 + \cos 2\omega t)\,dt = \frac{I_m^2}{2}
+$$
+
+| Forma de onda, máximo $X_m$ | Valor eficaz |
+|:--|:--|
+| Senoide; rectificada en onda completa | $X_m/\sqrt{2} = 0.707X_m$ |
+| Senoide rectificada en media onda | $X_m/2$ |
+| Rampa de 0 a $X_m$ | $X_m/\sqrt{3} = 0.577X_m$ |
+| Constante | $X_m$ |
+
+: {tbl-colwidths="[62,38]"}
+
+::: {.ref}
+Sección 11.4, ecuaciones (11.27) y (11.28), p. 468; ejemplos 11.7 y 11.8.
+:::
+
+::: {.notes}
+El factor uno sobre raíz de dos resulta de aplicar la definición a una senoide, en tres pasos.
+El cuadrado de la corriente es I sub m al cuadrado por el coseno al cuadrado, que es la mitad de uno más un coseno de frecuencia doble.
+En el promedio sobre un período, el coseno de frecuencia doble completa dos ciclos y no aporta nada; queda la mitad de I sub m al cuadrado.
+La raíz de ese promedio es I sub m sobre raíz de dos.
+La misma definición da otros factores con otras formas de onda.
+Una senoide rectificada en onda completa tiene el mismo cuadrado que la senoide y el mismo valor eficaz.
+Rectificada en media onda pierde la mitad del promedio del cuadrado, y su valor eficaz es la mitad del máximo.
+Una rampa que sube de cero al máximo tiene el máximo sobre raíz de tres, y una constante, su propio valor.
+Los dos ejemplos del libro que siguen calculan dos de estos casos.
 :::
 
 ## Cambio de convención: desde aquí, fasores eficaces
@@ -551,40 +810,100 @@ El 11.8 es una senoide rectificada en media onda: conserva la mitad de la energ�
 
 ![](img/cap11/fig-11-14.png){fig-alt="Figura 11.14: la corriente i(t) en función de t, de período 4 s: sube en línea recta de 0 a 10 A entre t = 0 y t = 2 s, salta a −10 A y se queda ahí hasta t = 4 s, y se repite (rampas de 4 a 6 y de 8 a 10 s)." width="100%" style="max-height: 46vh"}
 
-- $I_{\text{rms}}^2 = \tfrac{1}{4}\bigl[\int_0^2 25t^2\,dt + \int_2^4 100\,dt\bigr] = \tfrac{1}{4}(66.67 + 200) = 66.67\,\text{A}^2$.
-- $I_{\text{rms}} = 8.165$ A; en 2 Ω, $P = 66.67 \cdot 2 = 133.3$ W.
+- Se piden $I_{\text{rms}}$ y la potencia promedio en un resistor de 2 Ω.
+- $T = 4$ s: $i = 5t$ A en $0 < t < 2$ s, e $i = -10$ A en $2 < t < 4$ s.
 
 ::: {.ref}
 Sección 11.4, ecuación (11.24), ejemplo 11.7, figura 11.14, p. 469.
 :::
 
 ::: {.notes}
-La onda tiene período de 4 segundos: en la primera mitad es una rampa de pendiente 5 amperes por segundo, de 0 a 10 A, y en la segunda vale menos 10 A constantes.
-La definición requiere el promedio del cuadrado en un período, así que se integra por tramos.
-El cuadrado de la rampa es 25 t al cuadrado, cuya integral entre 0 y 2 da 66.67; el del escalón es 100, que durante 2 segundos da 200.
-Dividiendo la suma por el período queda 66.67 amperes al cuadrado, y la raíz da 8.165 A eficaces.
-Ese valor sirve directamente para la potencia en un resistor: en 2 ohms se disipan 133.3 W.
-El signo de la corriente no importa, porque se eleva al cuadrado.
+Se piden el valor eficaz de la corriente de la figura y la potencia promedio que disipa en un resistor de 2 ohms.
+La onda no es senoidal, de modo que no se aplica el factor uno sobre raíz de dos, sino la definición: raíz del promedio del cuadrado.
+El primer paso es escribir la onda en un período, que dura 4 segundos.
+En la primera mitad es una rampa que sube de 0 a 10 A en 2 segundos, con una pendiente de 5 amperes por segundo.
+En la segunda mitad vale menos 10 A constantes.
+Como la expresión es distinta en cada mitad, la integral del cuadrado se parte en dos tramos.
+El signo del segundo tramo no interviene, porque la corriente se eleva al cuadrado.
+:::
+
+## Ejemplo 11.7 del libro: solución y verificación
+
+$$
+I_{\text{rms}}^2 = \frac{1}{4}\left[\int_0^2 25t^2\,dt + \int_2^4 100\,dt\right] = \frac{66.67 + 200}{4} = 66.67\,\text{A}^2
+$$
+
+$$
+I_{\text{rms}} = \sqrt{66.67} = 8.165\,\text{A},
+\qquad
+P = I_{\text{rms}}^2R = 66.67 \cdot 2 = 133.3\,\text{W}
+$$
+
+- Verificación: $\tfrac{1}{2}(10^2/3) + \tfrac{1}{2}(10^2) = 66.67\,\text{A}^2$.
+- Valor medio: $-2.5$ A; no sirve para la potencia.
+
+::: {.ref}
+Sección 11.4, ecuaciones (11.24) y (11.30), ejemplo 11.7, p. 469.
+:::
+
+::: {.notes}
+El cuadrado de la rampa es 25 t al cuadrado, cuya integral entre 0 y 2 es 200 sobre 3, es decir 66.67; el del escalón es 100, que durante 2 segundos da 200.
+Dividiendo la suma por el período quedan 66.67 amperes al cuadrado, y la raíz da 8.165 A eficaces.
+La potencia promedio en el resistor es ese promedio del cuadrado por la resistencia: 133.3 W.
+La verificación usa los valores de la tabla anterior.
+Cada tramo ocupa la mitad del período, de modo que el resultado es el promedio de los dos valores cuadráticos medios: el de la rampa, 100 sobre 3, y el de la constante, 100.
+Una integración numérica da 8.16497 A.
+El valor medio de la onda es menos 2.5 A, distinto del eficaz: una corriente continua de 2.5 A disiparía sólo 12.5 W en el mismo resistor.
 :::
 
 ## Ejemplo 11.8 del libro: media onda
 
 ![](img/cap11/fig-11-16.png){fig-alt="Figura 11.16: la tensión v(t) rectificada en media onda: arcos de senoide de 10 V de pico entre 0 y π y entre 2π y 3π, y cero en los semiperíodos intermedios." width="100%" style="max-height: 46vh"}
 
-- $V_{\text{rms}}^2 = \tfrac{1}{2\pi}\int_0^{\pi} 100\operatorname{sen}^2 t\,dt = 25\,\text{V}^2$: $V_{\text{rms}} = 5$ V, no $10/\sqrt{2} = 7.07$ V.
-- En 10 Ω: $P = 25/10 = 2.5$ W.
+- Se piden $V_{\text{rms}}$ y la potencia promedio en un resistor de 10 Ω.
+- $T = 2\pi$: $v = 10\operatorname{sen}t$ V en $0 < t < \pi$, y $v = 0$ en $\pi < t < 2\pi$.
 
 ::: {.ref}
 Sección 11.4, ecuación (11.25), ejemplo 11.8, figura 11.16, p. 470.
 :::
 
 ::: {.notes}
-La tensión es una senoide de 10 V de pico a la que se le quitaron los semiciclos negativos: período de 2 pi, un arco en la primera mitad y cero en la segunda.
-El promedio del cuadrado sólo recibe aporte del arco; el seno al cuadrado promedia un medio sobre medio período, así que la integral vale 50 pi y, dividida por 2 pi, deja 25 volts al cuadrado.
-El valor eficaz es 5 V, la mitad del pico.
-Es un error frecuente aplicar el pico sobre raíz de dos, que sólo vale para la senoide completa: daría 7.07 V.
-Con la mitad de la energía en cada período, el cuadrado del valor eficaz es la mitad del de la senoide entera.
-En un resistor de 10 ohms se disipan 2.5 W.
+La tensión es una senoide de 10 V de pico a la que se le quitaron los semiciclos negativos, como a la salida de un rectificador de media onda.
+Se piden su valor eficaz y la potencia promedio que disipa en un resistor de 10 ohms.
+El eje de la figura está en radianes, y el período es 2 pi: un arco de senoide en la primera mitad y cero en la segunda.
+La onda proviene de una senoide, pero ya no lo es, y por eso corresponde aplicar la definición y no el factor uno sobre raíz de dos.
+El promedio del cuadrado sólo recibe aporte del arco, pero se divide por el período completo.
+Se espera entonces un valor eficaz menor que el de la senoide entera, que sería 7.07 V.
+:::
+
+## Ejemplo 11.8 del libro: solución y verificación
+
+$$
+V_{\text{rms}}^2 = \frac{1}{2\pi}\int_0^{\pi} 100\operatorname{sen}^2t\,dt = \frac{1}{2\pi}\cdot 50\left(t - \frac{\operatorname{sen}2t}{2}\right)\bigg|_0^{\pi} = \frac{50\pi}{2\pi} = 25\,\text{V}^2
+$$
+
+$$
+V_{\text{rms}} = 5\,\text{V},
+\qquad
+P = \frac{V_{\text{rms}}^2}{R} = \frac{25}{10} = 2.5\,\text{W}
+$$
+
+- Verificación: la senoide completa tiene $10^2/2 = 50\,\text{V}^2$; media onda, la mitad.
+- No es $10/\sqrt{2} = 7.07$ V; valor medio: $10/\pi = 3.183$ V.
+
+::: {.ref}
+Sección 11.4, ecuaciones (11.25) y (11.30), ejemplo 11.8, p. 470.
+:::
+
+::: {.notes}
+El seno al cuadrado se reemplaza por la mitad de uno menos el coseno del ángulo doble, y la integral entre 0 y pi vale 50 pi.
+Dividida por el período, 2 pi, deja 25 volts al cuadrado: el valor eficaz es 5 V, la mitad del pico.
+En el resistor de 10 ohms se disipan 2.5 W.
+Aplicar el pico sobre raíz de dos, que vale sólo para la senoide completa, daría 7.07 V y el doble de potencia.
+La verificación compara con la senoide entera, cuyo promedio del cuadrado es 50 volts al cuadrado.
+La rectificación anula uno de cada dos semiciclos, que aportan lo mismo, y deja la mitad; la potencia también baja a la mitad, de 5 a 2.5 W.
+Una integración numérica da 157.08 para la integral, que es 50 pi.
+El valor medio, 3.183 V, tampoco coincide con el eficaz.
 :::
 
 ## Ejemplo resuelto 3 (original): corriente con armónicos
@@ -731,11 +1050,45 @@ Por eso se especifican en kVA, y los límites térmicos de las líneas en un pro
 En el ejemplo 11.9 la corriente adelanta 30 grados a la tensión; en el 11.10, la carga es capacitiva y toma 125.4 W.
 :::
 
+## El factor de potencia y la corriente
+
+$$
+I_{\text{rms}} = \frac{P}{V_{\text{rms}}\,\text{fp}},
+\qquad
+\text{pérdidas de la línea} = I_{\text{rms}}^2R \propto \frac{1}{\text{fp}^2}
+$$
+
+| fp | $I_{\text{rms}}$ (A) | $S$ (kVA) | Pérdidas |
+|:--|--:|--:|--:|
+| 1 | 43.48 | 10.00 | 1.00 |
+| 0.9 | 48.31 | 11.11 | 1.23 |
+| 0.8 | 54.35 | 12.50 | 1.56 |
+| 0.5 | 86.96 | 20.00 | 4.00 |
+
+: {tbl-colwidths="[16,30,28,26]"}
+
+- Carga de 10 kW a 230 V eficaces (valores elegidos); pérdidas respecto de fp 1.
+
+::: {.ref}
+Sección 11.5, ecuación (11.34), p. 471; tabla propia.
+:::
+
+::: {.notes}
+El factor de potencia tiene una consecuencia práctica que se lee al despejar la corriente de la fórmula de la potencia promedio.
+Para una potencia y una tensión dadas, la corriente eficaz es inversamente proporcional al factor de potencia.
+Las pérdidas de los conductores que alimentan la carga dependen del cuadrado de la corriente, y crecen como la inversa del cuadrado del factor de potencia.
+La tabla lo ilustra con una carga de 10 kW a 230 V eficaces, valores elegidos para el ejemplo.
+Con factor de potencia unitario toma 43.48 A; con 0.8, 54.35 A, y las pérdidas de la línea aumentan un 56 por ciento.
+Con 0.5, la misma potencia útil requiere el doble de corriente y cuadruplica las pérdidas.
+Éste es el motivo de la corrección del factor de potencia de la sección 11.8 y de los recargos de las tarifas de la sección 11.9.
+:::
+
 ## Ejemplo 11.9 del libro: la carga en serie
 
-![](img/cap11/esquema-ejemplo-11-9.png){fig-alt="Esquema propio del ejemplo 11.9, que el libro no dibuja: la fuente v = 120 cos(100πt − 20°) V, con el + arriba, alimenta la carga en serie que resulta del ejemplo, un resistor R = 25.98 Ω y un capacitor C = 212.2 µF que bajan por la derecha; la corriente i = 4 cos(100πt + 10°) A sale por el + de la fuente." width="100%" style="max-height: 60vh"}
+![](img/cap11/esquema-ejemplo-11-9.png){fig-alt="Esquema propio del ejemplo 11.9, que el libro no dibuja: la fuente v = 120 cos(100πt − 20°) V, con el + arriba, alimenta la carga en serie que resulta del ejemplo, un resistor R = 25.98 Ω y un capacitor C = 212.2 µF que bajan por la derecha; la corriente i = 4 cos(100πt + 10°) A sale por el + de la fuente." width="100%" style="max-height: 52vh"}
 
 - Datos: $v = 120\cos(100\pi t - 20^\circ)$ V e $i = 4\cos(100\pi t + 10^\circ)$ A.
+- Plan: $S = V_{\text{rms}}I_{\text{rms}}$, fp $= \cos(\theta_v - \theta_i)$ y $\mathbf{Z} = \mathbf{V}/\mathbf{I} = R - j/(\omega C)$.
 
 ::: {.ref}
 Sección 11.5, ejemplo 11.9, p. 472 (esquema propio: el libro no lo dibuja).
@@ -747,12 +1100,23 @@ El libro no dibuja el circuito; el esquema muestra ya el resultado del ejemplo: 
 La corriente sale por el + de la fuente y recorre los dos elementos, que bajan por la derecha hasta la línea inferior.
 Conviene mirar las fases de los datos antes de calcular: la tensión tiene menos 20 grados y la corriente más 10, así que la corriente va 30 grados delante de la tensión.
 Esa sola comparación anticipa que la carga es capacitiva, y por eso en el esquema aparece un capacitor y no un inductor.
+Los datos son amplitudes: la potencia aparente usa los valores eficaces, y los elementos resultan de las partes real e imaginaria del cociente de los fasores.
 :::
 
-## Ejemplo 11.9 del libro: potencia aparente y carga
+## Ejemplo 11.9 del libro: solución y verificación
 
-- $S = (120/\sqrt{2})(4/\sqrt{2}) = 240$ VA; fp $= \cos(-30^\circ) = 0.866$ adelantado.
-- $\mathbf{Z} = 30\angle{-30^\circ} = 25.98 - j15\,\Omega$: $C = 1/(15 \cdot 100\pi) = 212.2\,\mu$F.
+$$
+S = \frac{120}{\sqrt{2}}\cdot\frac{4}{\sqrt{2}} = 240\,\text{VA},
+\qquad
+\text{fp} = \cos(-20^\circ - 10^\circ) = 0.866\ \text{adelantado}
+$$
+
+$$
+\mathbf{Z} = \frac{120\angle{-20^\circ}}{4\angle 10^\circ} = 30\angle{-30^\circ} = 25.98 - j15\,\Omega
+$$
+
+- $R = 25.98\,\Omega$ y $C = 1/(15 \cdot 100\pi) = 212.2\,\mu$F.
+- Verificación: $S\,\text{fp} = 207.8$ W $= I_{\text{rms}}^2R = 8 \cdot 25.98$.
 
 ::: {.ref}
 Sección 11.5, ecuaciones (11.35) a (11.37), ejemplo 11.9, p. 472.
@@ -763,25 +1127,58 @@ La potencia aparente es el producto de los valores eficaces: 120 sobre raíz de 
 La diferencia de fases entre tensión y corriente es menos 30 grados, así que el factor de potencia es 0.866, adelantado porque la corriente va delante.
 El cociente de los fasores da la impedancia, 30 ohms a menos 30 grados: 25.98 ohms de resistencia y menos 15 ohms de reactancia.
 Con omega igual a 100 pi, esa reactancia corresponde a un capacitor de 212.2 microfarads.
+Como verificación, la potencia promedio, 240 por 0.866, es 207.8 W, y coincide con la del resistor: el cuadrado de la corriente eficaz, 8 amperes al cuadrado, por 25.98 ohms.
+En el dominio del tiempo, las amplitudes de las tensiones del resistor y del capacitor son 103.9 y 60 V; como están en cuadratura, su suma tiene 120 V de amplitud, la de la tensión aplicada.
 :::
 
 ## Ejemplo 11.10 del libro: fp visto desde la fuente
 
 ![](img/cap11/fig-11-18.png){fig-alt="Figura 11.18: fuente de 30∠0° V rms a la izquierda, con el + arriba; un resistor de 6 Ω en la línea superior lleva a un nodo del que bajan, en paralelo, un capacitor de −j2 Ω y un resistor de 4 Ω." width="100%" style="max-height: 46vh"}
 
-- $\mathbf{Z} = 6 + 4 \parallel (-j2) = 6.8 - j1.6 = 6.986\angle{-13.24^\circ}\,\Omega$: fp $= 0.9734$ adelantado.
-- $I_{\text{rms}} = 30/6.986 = 4.294$ A, $P = 4.294^2 \cdot 6.8 = 125.4$ W.
+- Se piden el fp que ve la fuente y la potencia promedio que entrega.
+- Plan: $\mathbf{Z} = 6 + 4 \parallel (-j2)$; fp $= \cos(\angle\mathbf{Z})$; $P = V_{\text{rms}}I_{\text{rms}}\,\text{fp}$.
 
 ::: {.ref}
 Sección 11.5, ecuación (11.36), ejemplo 11.10, figura 11.18, p. 472.
 :::
 
 ::: {.notes}
-Visto desde la fuente, el circuito es un resistor de 6 ohms en serie con el paralelo de 4 ohms y menos j 2.
-Ese paralelo vale 0.8 menos j 1.6 ohms, y la impedancia total, 6.8 menos j 1.6: 6.986 ohms a menos 13.24 grados.
+Se piden el factor de potencia del circuito completo, visto desde la fuente, y la potencia promedio que la fuente entrega.
+El factor de potencia que ve la fuente es el coseno del ángulo de la impedancia conectada a sus terminales.
+Esa impedancia es el resistor de 6 ohms en serie con el paralelo del resistor de 4 ohms y el capacitor de menos j 2 ohms.
+La fuente está rotulada rms: es de 30 V eficaces, y la potencia se calcula sin el factor un medio.
+El plan es reducir el paralelo, sumar el resistor serie, pasar la impedancia a forma polar y leer su ángulo.
+El único elemento reactivo es un capacitor, de modo que se espera un factor de potencia adelantado, y cercano a uno porque predominan los resistores.
+:::
+
+## Ejemplo 11.10 del libro: solución y verificación
+
+$$
+\frac{4(-j2)}{4 - j2} = \frac{-j8(4 + j2)}{20} = 0.8 - j1.6\,\Omega
+$$
+
+$$
+\mathbf{Z} = 6 + 0.8 - j1.6 = 6.8 - j1.6 = 6.986\angle{-13.24^\circ}\,\Omega
+$$
+
+- fp $= \cos(-13.24^\circ) = 0.9734$ adelantado.
+- $I_{\text{rms}} = 30/6.986 = 4.294$ A y $P = (30)(4.294)(0.9734) = 125.4$ W.
+- Verificación: $4.2945^2(6) + 1.9206^2(4) = 110.66 + 14.75 = 125.41$ W.
+
+::: {.ref}
+Sección 11.5, ecuaciones (11.34) y (11.36), ejemplo 11.10, p. 472.
+:::
+
+::: {.notes}
+El paralelo se reduce multiplicando por el conjugado del denominador: vale 0.8 menos j 1.6 ohms.
+La impedancia total es 6.8 menos j 1.6: 6.986 ohms a menos 13.24 grados.
 El factor de potencia es el coseno de ese ángulo, 0.9734, adelantado porque la impedancia es capacitiva.
-La fuente es de 30 V eficaces, así que la corriente eficaz es 4.294 A, y la potencia promedio, el cuadrado de esa corriente por la parte real de la impedancia, 125.4 W.
+La corriente eficaz es 30 sobre 6.986, 4.294 A, y la potencia promedio, 125.4 W.
 El libro redondea el módulo de la impedancia a 7 ohms y obtiene 4.286 A y 125 W; la diferencia es sólo de redondeo.
+La verificación suma la potencia de los dos resistores, los únicos elementos que disipan.
+El de 6 ohms lleva toda la corriente y disipa 110.66 W.
+Por el de 4 ohms pasa la parte que indica el divisor de corriente, 1.9206 A, y disipa 14.75 W.
+La suma, 125.41 W, es la potencia que entrega la fuente.
 :::
 
 # 11.6 Potencia compleja
@@ -820,6 +1217,37 @@ La parte real es la potencia promedio, asociada a la resistencia; la imaginaria 
 La forma con la corriente conviene para elementos en serie, como una línea; la forma con la tensión, para elementos conectados a una barra, como una carga o un banco de capacitores.
 :::
 
+## Origen de las tres formas de $\mathbf{S}$
+
+$$
+\mathbf{V}_{\text{rms}} = \mathbf{Z}\mathbf{I}_{\text{rms}}
+\quad\Rightarrow\quad
+\mathbf{S} = \mathbf{Z}\mathbf{I}_{\text{rms}}\mathbf{I}_{\text{rms}}^* = I_{\text{rms}}^2\mathbf{Z}
+$$
+
+$$
+\mathbf{I}_{\text{rms}}^* = \frac{\mathbf{V}_{\text{rms}}^*}{\mathbf{Z}^*}
+\quad\Rightarrow\quad
+\mathbf{S} = \frac{\mathbf{V}_{\text{rms}}\mathbf{V}_{\text{rms}}^*}{\mathbf{Z}^*} = \frac{V_{\text{rms}}^2}{\mathbf{Z}^*}
+$$
+
+- Un fasor por su conjugado es el cuadrado de su módulo.
+- Sin el conjugado de $\mathbf{Z}$, $Q$ cambia de signo: la carga inductiva parece capacitiva.
+
+::: {.ref}
+Sección 11.6, ecuaciones (11.41), (11.45) y (11.46), p. 474.
+:::
+
+::: {.notes}
+Las otras dos formas de la potencia compleja resultan de reemplazar en la definición la ley de Ohm fasorial.
+Si se reemplaza la tensión por la impedancia por la corriente, aparece el producto de la corriente por su conjugado, que es el cuadrado de su módulo: queda el cuadrado de la corriente eficaz por la impedancia.
+Si se reemplaza la corriente, hay que conjugar el cociente de la tensión sobre la impedancia, y el conjugado de un cociente es el cociente de los conjugados.
+Queda el producto de la tensión por su conjugado, el cuadrado de la tensión eficaz, sobre la impedancia conjugada.
+El conjugado de la impedancia en esta forma no se puede omitir.
+Sin él, la parte real no cambia, pero la potencia reactiva cambia de signo, y una carga inductiva aparece como capacitiva.
+En las dos formas sólo intervienen módulos de la tensión o de la corriente: sus fases no hacen falta.
+:::
+
 ## Potencia reactiva y triángulo de potencia
 
 :::: {.columns}
@@ -855,16 +1283,47 @@ Con P y Q como catetos, el triángulo de potencia da la aparente y el ángulo de
 En el ejemplo 11.11 la carga es capacitiva, con fp 0.5 adelantado.
 :::
 
+## La potencia reactiva en la potencia instantánea
+
+$$
+p(t) = P\bigl[1 + \cos(2\omega t + 2\theta_v)\bigr] + Q\operatorname{sen}(2\omega t + 2\theta_v)
+$$
+
+- Origen: (11.5) con $\theta_v + \theta_i = 2\theta_v - \theta$ y el coseno de una diferencia.
+- Primer término: nunca negativo, promedia $P$; energía que no regresa.
+- Segundo término: promedia cero, amplitud $|Q|$; energía que va y vuelve.
+- Ejemplo 11.1: $P = 344.1$ W y $Q = 600\operatorname{sen}55^\circ = 491.5$ VAR.
+
+::: {.ref}
+Sección 11.6, ecuaciones (11.5) y (11.47) a (11.49), p. 474; la descomposición es de los apuntes.
+:::
+
+::: {.notes}
+La potencia reactiva tiene una lectura en el dominio del tiempo.
+En la ecuación 11.5, la suma de las fases de la tensión y de la corriente se escribe como dos veces la fase de la tensión menos el desfase, y se desarrolla el coseno de una diferencia.
+La potencia instantánea queda separada en dos términos.
+El primero es P por uno más un coseno de frecuencia doble: nunca es negativo y su promedio es P; es la energía que va de la fuente a la carga y no regresa.
+El segundo es Q por un seno de frecuencia doble: su promedio es cero y su amplitud es el valor absoluto de Q; es la energía que va y vuelve entre la fuente y la parte reactiva de la carga.
+La potencia reactiva es entonces el valor máximo de esa potencia oscilante.
+El libro no escribe esta descomposición; con los datos del ejemplo 11.1 reproduce el producto de la tensión por la corriente en todo el período.
+:::
+
 ## Ejemplo 11.11 del libro: $\mathbf{S}$ a partir de $v$ e $i$
 
+- Datos: $v = 60\cos(\omega t - 10^\circ)$ V e $i = 1.5\cos(\omega t + 50^\circ)$ A, con convención pasiva.
+- Se piden $\mathbf{S}$, $S$, $P$, $Q$, el fp y $\mathbf{Z}$.
+
 $$
-\mathbf{S} = \mathbf{V}_{\text{rms}}\mathbf{I}_{\text{rms}}^*
-= \frac{60}{\sqrt{2}}\angle{-10^\circ} \cdot \frac{1.5}{\sqrt{2}}\angle{-50^\circ}
-= 45\angle{-60^\circ}\,\text{VA}
+\mathbf{V}_{\text{rms}} = \frac{60}{\sqrt{2}}\angle{-10^\circ}\,\text{V},
+\qquad
+\mathbf{I}_{\text{rms}} = \frac{1.5}{\sqrt{2}}\angle 50^\circ\,\text{A}
 $$
 
-- $P = 22.5$ W, $Q = -38.97$ VAR, $S = 45$ VA, fp $= 0.5$ adelantado.
-- $\mathbf{Z} = 60\angle{-10^\circ} / 1.5\angle 50^\circ = 40\angle{-60^\circ}\,\Omega$: capacitiva.
+$$
+\mathbf{S} = \mathbf{V}_{\text{rms}}\mathbf{I}_{\text{rms}}^*,
+\qquad
+\mathbf{Z} = \frac{\mathbf{V}}{\mathbf{I}}
+$$
 
 ::: {.ref}
 Sección 11.6, ecuaciones (11.41) y (11.45), ejemplo 11.11, p. 475.
@@ -872,13 +1331,72 @@ Sección 11.6, ecuaciones (11.41) y (11.45), ejemplo 11.11, p. 475.
 
 ::: {.notes}
 Los datos son las senoides de tensión y corriente de una carga: 60 V de pico a menos 10 grados y 1.5 A de pico a más 50 grados.
-Se pasan a fasores eficaces dividiendo por raíz de dos, y la potencia compleja es la tensión por el conjugado de la corriente: el conjugado cambia el ángulo de la corriente a menos 50 grados, y los ángulos se suman.
-Queda 45 VA a menos 60 grados: 22.5 W de potencia activa y menos 38.97 VAR de reactiva.
+La corriente entra por el terminal positivo de la tensión, de modo que el producto de la tensión por el conjugado de la corriente es potencia absorbida.
+Se piden la potencia compleja y todo lo que se lee en ella: la aparente, la real, la reactiva y el factor de potencia, además de la impedancia de la carga.
+El primer paso es pasar a fasores eficaces, dividiendo las amplitudes por raíz de dos y conservando las fases.
+Al conjugar la corriente, su fase pasa de más 50 a menos 50 grados.
+La impedancia es el cociente de los fasores, de pico o eficaces: el factor raíz de dos se cancela.
+La corriente adelanta 60 grados a la tensión, lo que anticipa una carga capacitiva.
+:::
+
+## Ejemplo 11.11 del libro: solución y verificación
+
+$$
+\mathbf{S} = \left(\frac{60}{\sqrt{2}}\angle{-10^\circ}\right)\left(\frac{1.5}{\sqrt{2}}\angle{-50^\circ}\right)
+= 45\angle{-60^\circ} = 22.5 - j38.97\,\text{VA}
+$$
+
+- $S = 45$ VA, $P = 22.5$ W, $Q = -38.97$ VAR, fp $= 0.5$ adelantado.
+- $\mathbf{Z} = 60\angle{-10^\circ} / 1.5\angle 50^\circ = 40\angle{-60^\circ} = 20 - j34.64\,\Omega$: capacitiva.
+- Verificación: $I_{\text{rms}}^2\mathbf{Z} = 1.125(20 - j34.64) = 22.5 - j38.97$ VA.
+
+::: {.ref}
+Sección 11.6, ecuaciones (11.41), (11.45) y (11.46), ejemplo 11.11, p. 475.
+:::
+
+::: {.notes}
+Los módulos se multiplican, 90 sobre 2, y los ángulos se suman: quedan 45 VA a menos 60 grados.
+En forma rectangular son 22.5 W de potencia real y menos 38.97 VAR de reactiva.
 La reactiva negativa indica que la carga entrega reactiva, como un capacitor, y el factor de potencia, el coseno de 60 grados, es 0.5 adelantado.
-El cociente de los fasores da la impedancia, 40 ohms a menos 60 grados, que confirma que la carga es capacitiva.
+El cociente de los fasores da la impedancia, 40 ohms a menos 60 grados, es decir 20 menos j 34.64 ohms, con el mismo ángulo que la potencia compleja.
+La verificación usa otra de las tres formas: el cuadrado de la corriente eficaz, 1.125 amperes al cuadrado, por la impedancia, da la misma potencia compleja.
+La tercera forma, 1800 volts al cuadrado sobre la impedancia conjugada, da también 45 VA a menos 60 grados.
+El triángulo de potencia cierra: la raíz de 22.5 al cuadrado más 38.97 al cuadrado es 45.
 :::
 
 ## Ejemplo 11.12 del libro: una carga dada por $S$ y el fp
+
+- Datos: 12 kVA con fp 0.856 atrasado, de una fuente de 120 V eficaces.
+- Se piden $P$, $Q$, la corriente de pico y $\mathbf{Z}$.
+
+$$
+\theta = \cos^{-1}(\text{fp}),
+\qquad
+\mathbf{S} = S\angle\theta = S\cos\theta + jS\operatorname{sen}\theta
+$$
+
+$$
+\mathbf{I}_{\text{rms}} = \left(\frac{\mathbf{S}}{\mathbf{V}_{\text{rms}}}\right)^*,
+\qquad
+\mathbf{Z} = \frac{\mathbf{V}_{\text{rms}}}{\mathbf{I}_{\text{rms}}}
+$$
+
+::: {.ref}
+Sección 11.6, ecuaciones (11.41), (11.45) y (11.51), ejemplo 11.12, p. 476.
+:::
+
+::: {.notes}
+Una carga toma 12 kVA con factor de potencia 0.856 atrasado, alimentada con 120 V eficaces.
+Se piden la potencia promedio, la reactiva, la corriente de pico y la impedancia de la carga.
+Se conocen dos elementos del triángulo de potencia, la hipotenusa y el coseno del ángulo; los catetos son la aparente por el coseno y por el seno.
+El factor de potencia es atrasado: la carga es inductiva, el ángulo es positivo y la potencia reactiva también.
+Se toma la tensión como referencia de fase.
+La corriente se despeja de la definición de la potencia compleja: es el conjugado del cociente de S sobre la tensión.
+El conjugado no se puede omitir, porque sin él la corriente resultaría adelantada.
+La impedancia es el cociente de los fasores eficaces.
+:::
+
+## Ejemplo 11.12 del libro: solución y verificación
 
 $$
 \theta = \cos^{-1}0.856 = 31.13^\circ,
@@ -886,19 +1404,21 @@ $$
 \mathbf{S} = 12\angle 31.13^\circ = 10.27 + j6.204\,\text{kVA}
 $$
 
+- $P = 10.27$ kW y $Q = 12 \cdot 0.5170 = 6.204$ kVAR.
 - $\mathbf{I}_{\text{rms}} = (\mathbf{S}/\mathbf{V}_{\text{rms}})^* = 100\angle{-31.13^\circ}$ A; pico $100\sqrt{2} = 141.4$ A.
 - $\mathbf{Z} = 120 / 100\angle{-31.13^\circ} = 1.2\angle 31.13^\circ\,\Omega$: inductiva.
+- Verificación: $S/V_{\text{rms}} = 12\,000/120 = 100$ A.
 
 ::: {.ref}
-Sección 11.6, ecuaciones (11.41) y (11.45), ejemplo 11.12, p. 476.
+Sección 11.6, ecuaciones (11.41) y (11.45), ejemplo 11.12, pp. 476–477.
 :::
 
 ::: {.notes}
-Una carga toma 12 kVA con factor de potencia 0.856 atrasado, alimentada con 120 V eficaces.
 El ángulo del factor de potencia es 31.13 grados, positivo porque la carga es inductiva.
 La potencia activa es la aparente por el factor de potencia, 10.27 kW, y la reactiva, la aparente por el seno, 6.204 kVAR.
 Despejando de la potencia compleja, la corriente eficaz es el conjugado de S sobre V: 100 A atrasados 31.13 grados, con 141.4 A de pico.
 La impedancia de la carga es 1.2 ohms a 31.13 grados.
+Como verificación, el módulo de la corriente también resulta de dividir la potencia aparente por la tensión, 100 A, y el cuadrado de la corriente por la impedancia devuelve la potencia compleja de partida.
 Errata del libro: ejemplo 11.12, p. 477, dice «O = S senθ = 12 000 × 0.517 = 6.204 kVA»; debe decir Q = S senθ = 6.204 kVAR, porque es la potencia reactiva, que se mide en VAR; la línea siguiente del libro ya escribe S = 10.272 + j6.204 kVA, con la letra correcta.
 :::
 
@@ -1101,38 +1621,117 @@ La aparente no, salvo que todas las cargas tengan el mismo factor de potencia.
 
 ![](img/cap11/fig-11-24.png){fig-alt="Figura 11.24: fuente de 220∠0° V rms a la izquierda, con el + arriba (la fuente); la corriente I recorre la línea, un resistor de 4 Ω y un inductor de j2 Ω en la ida, y llega a la carga, un resistor de 15 Ω en serie con un capacitor de −j10 Ω, a la derecha; flechas al pie marcan los tramos fuente, línea y carga." width="100%" style="max-height: 46vh"}
 
-- $\mathbf{I} = 220/(19 - j8) = 10.67\angle 22.83^\circ$ A; línea: $|\mathbf{I}|^2(4 + j2) = 455.5 + j227.8$ VA.
-- Carga: $1708 - j1139$ VA; fuente: $220\,\mathbf{I}^* = 2164 - j911$ VA, la suma.
+- Se piden $P$ y $Q$ de la fuente, de la línea y de la carga.
+- Plan: un circuito serie, una sola corriente $\mathbf{I}$; después $|\mathbf{I}|^2\mathbf{Z}$ en cada impedancia.
 
 ::: {.ref}
 Sección 11.7, ecuaciones (11.46) y (11.56), ejemplo 11.13, figura 11.24, p. 478.
 :::
 
 ::: {.notes}
-Una fuente de 220 V eficaces alimenta una carga de 15 menos j 10 ohms a través de una línea de 4 más j 2 ohms, que incluye la ida y el retorno.
-La impedancia total es 19 menos j 8, unos 20.62 ohms, y la corriente vale 10.67 A eficaces, adelantada 22.83 grados.
-Con la potencia compleja de cada impedancia, el cuadrado de la corriente por la impedancia, la línea absorbe 455.5 W y 227.8 VAR, y la carga 1708 W y entrega 1139 VAR.
-La fuente entrega la suma: 2164 W y 911 VAR adelantados.
-Es la conservación de la potencia compleja en un circuito serie.
-El libro escribe 455.4 más j 227.7 por redondear la corriente; con más cifras da 455.5 más j 227.8.
+Una fuente de 220 V eficaces alimenta una carga de 15 menos j 10 ohms a través de una línea de 4 más j 2 ohms, que representa el conductor de ida y el de retorno juntos.
+Se piden la potencia real y la reactiva de la fuente, de la línea y de la carga.
+Es un circuito serie: la misma corriente recorre la línea y la carga, y basta calcularla una vez.
+Los valores son eficaces, de modo que la potencia compleja es la tensión por el conjugado de la corriente, sin el factor un medio.
+Conocida la corriente, la potencia compleja de cada impedancia es el cuadrado de su módulo por la impedancia.
+La de la fuente es su tensión por el conjugado de la corriente, y es potencia entregada, porque la corriente sale por su terminal positivo.
+La línea es inductiva y la carga capacitiva: sus potencias reactivas tendrán signos opuestos.
+:::
+
+## Ejemplo 11.13 del libro: corriente y potencias
+
+$$
+\mathbf{I} = \frac{220\angle 0^\circ}{19 - j8} = 10.67\angle 22.83^\circ\,\text{A},
+\qquad
+|\mathbf{I}|^2 = \frac{220^2}{425} = 113.88\,\text{A}^2
+$$
+
+| Elemento | Cálculo | $P$ (W) | $Q$ (VAR) |
+|:--|:--|--:|--:|
+| Fuente (entrega) | $220\,\mathbf{I}^*$ | 2164 | −911 |
+| Línea (absorbe) | $113.88\,(4 + j2)$ | 455.5 | 227.8 |
+| Carga (absorbe) | $113.88\,(15 - j10)$ | 1708 | −1139 |
+
+: {tbl-colwidths="[30,34,18,18]"}
+
+::: {.ref}
+Sección 11.7, ecuación (11.46), ejemplo 11.13, pp. 478–479.
+:::
+
+::: {.notes}
+La impedancia total es la suma de la línea y la carga, 19 menos j 8 ohms, con 20.62 ohms de módulo y menos 22.83 grados de ángulo.
+La corriente vale 10.67 A eficaces y adelanta 22.83 grados a la tensión de la fuente.
+El cuadrado de su módulo es 220 al cuadrado sobre 425, 113.88 amperes al cuadrado.
+Con ese valor, la línea absorbe 455.5 W y 227.8 VAR, y la carga absorbe 1708 W y entrega 1139 VAR.
+La fuente entrega 2164 W y absorbe 911 VAR: trabaja con factor de potencia adelantado, porque la reactiva que entrega la carga supera a la que absorbe la línea.
+El libro calcula con la corriente redondeada a 10.67 A y escribe 455.4 más j 227.7 para la línea y 2163.5 menos j 910.8 para la fuente; con más cifras resultan los valores de la tabla.
+:::
+
+## Ejemplo 11.13 del libro: verificación
+
+- LTK: $\mathbf{V}_{\text{línea}} + \mathbf{V}_L = 47.72\angle 49.40^\circ + 192.38\angle{-10.86^\circ} = 220$ V.
+- Otra forma: $\mathbf{V}_L\mathbf{I}^* = 2053\angle{-33.69^\circ} = 1708 - j1139$ VA.
+- Suma: $(455.53 + j227.76) + (1708.24 - j1138.82) = 2163.77 - j911.06$ VA.
+- Las aparentes no se suman: $509.3 + 2053.0 = 2562.3$ VA contra 2347.7 VA.
+- Llega a la carga el 78.9 % de $P$; su tensión es un 12.6 % menor.
+
+::: {.ref}
+Sección 11.7, ecuación (11.56), ejemplo 11.13, p. 479.
+:::
+
+::: {.notes}
+La verificación usa las tensiones, que la solución no necesitó.
+La tensión de la línea es 47.72 V con ángulo de 49.40 grados y la de la carga, 192.38 V con ángulo de menos 10.86 grados; su suma fasorial es 220 V, la ley de tensiones.
+Con la tensión de la carga, el producto por el conjugado de la corriente da 2053 VA a menos 33.69 grados, la misma potencia compleja que con el cuadrado de la corriente por la impedancia.
+El balance se cumple: la suma de la línea y la carga es 2163.77 menos j 911.06, y la fuente entrega 2163.76 menos j 911.06; la diferencia está en el redondeo de la última cifra.
+Las potencias aparentes, en cambio, no se suman: 509.3 más 2053.0 es más que los 2347.7 VA de la fuente.
+De cada 100 W que entrega la fuente, 78.9 llegan a la carga, y la tensión de la carga es un 12.6 por ciento menor que la de la fuente.
 :::
 
 ## Ejemplo 11.14 del libro: dos cargas en paralelo
 
 ![](img/cap11/fig-11-26.png){fig-alt="Figura 11.26: fuente de 120∠10° V rms a la izquierda, con el + arriba; la corriente It sale por la línea superior y se reparte en I1, que baja por la impedancia Z1, e I2, que baja por Z2, conectadas en paralelo." width="100%" style="max-height: 46vh"}
 
-- $\mathbf{S}_1 = 120^2/\mathbf{Z}_1^* = 207.8 - j120$ VA, $\mathbf{S}_2 = 254.6 + j254.6$ VA.
-- Total $462.4 + j134.6$ VA: $|\mathbf{S}| = 481.6$ VA (no 600), fp 0.960 atrasado.
+- $\mathbf{Z}_1 = 60\angle{-30^\circ}\,\Omega$ y $\mathbf{Z}_2 = 40\angle 45^\circ\,\Omega$; se piden $S$, $P$, $Q$ y el fp totales.
+- Plan: misma tensión en las dos: $\mathbf{S}_k = V_{\text{rms}}^2/\mathbf{Z}_k^*$ y $\mathbf{S}_t = \mathbf{S}_1 + \mathbf{S}_2$.
 
 ::: {.ref}
 Sección 11.7, ecuaciones (11.46) y (11.56), ejemplo 11.14, figura 11.26, p. 480.
 :::
 
 ::: {.notes}
-Dos impedancias en paralelo, de 60 ohms a menos 30 grados y de 40 ohms a 45 grados, con 120 V eficaces.
-Cada una toma tensión al cuadrado sobre el conjugado de su impedancia: 240 VA capacitivos la primera y 360 VA inductivos la segunda.
+Una fuente de 120 V eficaces con fase de 10 grados alimenta dos impedancias en paralelo, de 60 ohms a menos 30 grados y de 40 ohms a 45 grados.
+Se piden la potencia aparente, la real y la reactiva totales, y el factor de potencia que ve la fuente.
+Las dos cargas tienen la misma tensión, la de la fuente, de modo que conviene la forma con la tensión: el cuadrado de la tensión eficaz sobre la impedancia conjugada.
+Con esa forma no hace falta calcular las corrientes, y la fase de la tensión no interviene.
+La potencia compleja total es la suma de las dos, por la conservación de la potencia compleja.
+La primera impedancia es capacitiva y la segunda inductiva: sus potencias reactivas tienen signos opuestos y se compensan en parte.
+:::
+
+## Ejemplo 11.14 del libro: solución y verificación
+
+$$
+\begin{aligned}
+\mathbf{S}_1 &= \frac{120^2}{60\angle 30^\circ} = 240\angle{-30^\circ} = 207.8 - j120\,\text{VA} \\
+\mathbf{S}_2 &= \frac{120^2}{40\angle{-45^\circ}} = 360\angle 45^\circ = 254.6 + j254.6\,\text{VA} \\
+\mathbf{S}_t &= 462.4 + j134.6 = 481.6\angle 16.22^\circ\,\text{VA}
+\end{aligned}
+$$
+
+- $S_t = 481.6$ VA (no 600), $P_t = 462.4$ W, $Q_t = 134.6$ VAR, fp 0.960 atrasado.
+- Verificación: $\mathbf{I}_t = 2\angle 40^\circ + 3\angle{-35^\circ} = 4.013\angle{-6.22^\circ}$ A.
+- $\mathbf{V}\mathbf{I}_t^* = 481.6\angle 16.22^\circ$ VA, la misma $\mathbf{S}_t$.
+
+::: {.ref}
+Sección 11.7, ecuaciones (11.46) y (11.56), ejemplo 11.14, p. 480.
+:::
+
+::: {.notes}
+Cada carga toma tensión al cuadrado sobre el conjugado de su impedancia: 240 VA capacitivos la primera y 360 VA inductivos la segunda.
 La suma de potencias complejas da 462.4 W y 134.6 VAR, con 481.6 VA de aparente, no 600: las aparentes no se suman.
-El factor de potencia del conjunto es 0.960 atrasado.
+El factor de potencia del conjunto es 0.960 atrasado, porque la reactiva total es positiva.
+La verificación va por las corrientes: 2 A a 40 grados en la primera carga y 3 A a menos 35 grados en la segunda, que suman 4.013 A a menos 6.22 grados.
+La tensión de la fuente por el conjugado de esa corriente da 481.6 VA a 16.22 grados, el total anterior.
 Errata del libro: ejemplo 11.14, p. 480, dice It = (1.532 + j1.286) + (2.457 − j1.721) = 4 − j0.435 = 4.024∠−6.21° A y Ss = 482.88∠16.21° = 463 + j135 VA; debe decir 3.989 − j0.435 = 4.013∠−6.22° A y Ss = 481.6∠16.22° = 462.4 + j134.6 VA, porque 1.532 + 2.457 = 3.989; con la suma correcta, la comprobación coincide con el total calculado antes.
 :::
 
@@ -1290,14 +1889,47 @@ En una instalación trifásica hay que usar la tensión aplicada a cada capacito
 En el ejemplo 11.15 la corrección requiere 1.685 kVAR y 310.4 microfarads, y la corriente de línea baja de 41.7 a 35.1 A; el libro redondea a 310.5.
 :::
 
-## Ejemplo 11.15 del libro: el capacitor de corrección
+## Origen de la fórmula del banco, con las corrientes
 
-![](img/cap11/esquema-ejemplo-11-15.png){fig-alt="Esquema propio del ejemplo 11.15, que el libro no dibuja: la fuente de 120 V rms y 60 Hz, con el + arriba, entrega la corriente I; de la línea superior bajan, en paralelo, el capacitor C = 310.4 µF, con la corriente IC, y la carga de 4 kW con fp 0.8 atrasado, dibujada como un resistor R en serie con un inductor jXL, con la corriente IL." width="100%" style="max-height: 60vh"}
+$$
+I\cos\theta_2 = I_L\cos\theta_1 = \frac{P}{V_{\text{rms}}}
+$$
 
-- Datos: 4 kW con fp 0.8 atrasado, 120 V eficaces, 60 Hz; se busca fp 0.95.
+$$
+I_C = I_L\operatorname{sen}\theta_1 - I\operatorname{sen}\theta_2 = \frac{P}{V_{\text{rms}}}(\tan\theta_1 - \tan\theta_2) = \omega CV_{\text{rms}}
+$$
+
+$$
+\frac{I}{I_L} = \frac{\cos\theta_1}{\cos\theta_2}
+$$
+
+- El capacitor sólo aporta corriente en cuadratura: la componente activa no cambia.
+- Las pérdidas de la línea bajan con el cuadrado de $\cos\theta_1/\cos\theta_2$.
 
 ::: {.ref}
-Sección 11.8, ejemplo 11.15, p. 482 (esquema propio: el libro no lo dibuja).
+Sección 11.8, figura 11.28 y ecuación (11.60), pp. 481–482; las relaciones se leen en el diagrama fasorial.
+:::
+
+::: {.notes}
+El diagrama fasorial de la figura 11.28 lleva a la fórmula del banco sin pasar por el triángulo de potencia.
+Con la tensión como referencia, cada corriente se descompone en una componente en fase con la tensión, la activa, y otra en cuadratura, la reactiva.
+El capacitor sólo aporta corriente en cuadratura, de modo que la componente activa es la misma antes y después: la potencia sobre la tensión.
+La componente en cuadratura se reduce en la corriente del capacitor, que resulta igual a la potencia sobre la tensión por la diferencia de las tangentes.
+Como la corriente del capacitor es omega por C por la tensión, al despejar la capacitancia queda la ecuación 11.60.
+De la primera igualdad resulta la reducción de la corriente de línea: el cociente entre el factor de potencia original y el corregido.
+Las pérdidas de la línea se reducen con el cuadrado de ese cociente.
+El libro presenta el diagrama sin escribir estas relaciones.
+:::
+
+## Ejemplo 11.15 del libro: el capacitor de corrección
+
+![](img/cap11/esquema-ejemplo-11-15.png){fig-alt="Esquema propio del ejemplo 11.15, que el libro no dibuja: la fuente de 120 V rms y 60 Hz, con el + arriba, entrega la corriente I; de la línea superior bajan, en paralelo, el capacitor C = 310.4 µF, con la corriente IC, y la carga de 4 kW con fp 0.8 atrasado, dibujada como un resistor R en serie con un inductor jXL, con la corriente IL." width="100%" style="max-height: 52vh"}
+
+- Datos: 4 kW con fp 0.8 atrasado, 120 V eficaces, 60 Hz; se busca fp 0.95.
+- Plan: $Q_C = P(\tan\theta_1 - \tan\theta_2)$ y $C = Q_C/(\omega V_{\text{rms}}^2)$.
+
+::: {.ref}
+Sección 11.8, ecuaciones (11.59) y (11.60), ejemplo 11.15, p. 482 (esquema propio: el libro no lo dibuja).
 :::
 
 ::: {.notes}
@@ -1305,21 +1937,60 @@ Una carga de 4 kW con factor de potencia 0.8 atrasado está conectada a 120 V ef
 El libro no dibuja el circuito; el esquema representa la carga como un resistor en serie con un inductor, porque su factor de potencia es atrasado, y el capacitor en paralelo con ella.
 La fuente entrega la corriente I, que se reparte en IC por el capacitor e IL por la carga.
 El capacitor no cambia la corriente ni la potencia de la carga: sólo le entrega parte de la potencia reactiva que antes venía de la fuente, y por eso la corriente de línea baja.
+El plan es calcular la potencia reactiva que la fuente entrega antes y después, con la misma potencia promedio de 4 kW.
+La diferencia la aporta el capacitor, y la capacitancia resulta de la ecuación 11.60 con omega igual a 377 radianes por segundo.
 :::
 
 ## Ejemplo 11.15 del libro: la potencia reactiva del capacitor
 
-- $Q_1 = 4\tan 36.87^\circ = 3$ kVAR; con fp 0.95, $Q_2 = 4\tan 18.19^\circ = 1.315$ kVAR.
-- $Q_C = 1.685$ kVAR: $C = 1685/(2\pi \cdot 60 \cdot 120^2) = 310.4\,\mu$F.
+$$
+\begin{aligned}
+\theta_1 &= \cos^{-1}0.8 = 36.87^\circ, & Q_1 &= 4\tan 36.87^\circ = 3\,\text{kVAR} \\
+\theta_2 &= \cos^{-1}0.95 = 18.195^\circ, & Q_2 &= 4\tan 18.195^\circ = 1.315\,\text{kVAR}
+\end{aligned}
+$$
+
+$$
+Q_C = 3 - 1.315 = 1.685\,\text{kVAR},
+\qquad
+C = \frac{1685}{2\pi \cdot 60 \cdot 120^2} = 310.4\,\mu\text{F}
+$$
+
+- La fuente pasa de $4000/0.8 = 5000$ VA a $4000/0.95 = 4210.5$ VA.
 
 ::: {.ref}
 Sección 11.8, ecuaciones (11.57) a (11.60), ejemplo 11.15, p. 482.
 :::
 
 ::: {.notes}
-Con fp 0.8 el ángulo es 36.87 grados y la reactiva, 3 kVAR; con 0.95 el ángulo baja a 18.19 grados y la reactiva a 1.315 kVAR, con la misma potencia activa.
-El capacitor aporta la diferencia, 1.685 kVAR, y con omega C V al cuadrado resulta de 310.4 microfarads; el libro da 310.5 por redondeo.
-Como la tensión de pico de la red es de unos 170 V, conviene un capacitor de 200 V o más.
+Con factor de potencia 0.8 el ángulo es 36.87 grados: la carga toma 5000 VA y 3 kVAR.
+Con 0.95 el ángulo baja a 18.195 grados, y con la misma potencia activa la fuente entrega 4210.5 VA y 1.315 kVAR.
+El capacitor aporta la diferencia, 1.685 kVAR.
+Un capacitor a la tensión eficaz V entrega omega C V al cuadrado, y de ahí la capacitancia resulta de 310.4 microfarads.
+El libro redondea el segundo ángulo a 18.19 grados y obtiene 1314.4 VAR, 1685.6 VAR y 310.5 microfarads; la diferencia está en la última cifra.
+La potencia aparente que entrega la fuente baja de 5000 a 4210.5 VA con la misma potencia útil.
+:::
+
+## Ejemplo 11.15 del libro: verificación
+
+- Corriente de línea: de $5000/120 = 41.667$ A a $4210.5/120 = 35.088$ A.
+- En cuadratura: $41.667\operatorname{sen}36.87^\circ = 25.000$ A y $35.088\operatorname{sen}18.195^\circ = 10.956$ A.
+- Diferencia: 14.044 A $= \omega CV_{\text{rms}} = 377.0 \cdot 310.44 \times 10^{-6} \cdot 120$.
+- $35.088/41.667 = 0.8/0.95$: corriente −15.8 %, pérdidas de la línea −29.1 %.
+- Tensión de pico: $120\sqrt{2} = 169.7$ V; capacitor de 200 V o más.
+
+::: {.ref}
+Sección 11.8, figura 11.28, ejemplo 11.15, pp. 482–483.
+:::
+
+::: {.notes}
+La verificación usa las corrientes, como en la diapositiva del origen de la fórmula.
+La corriente de línea baja de 41.667 a 35.088 A, en la proporción 0.8 sobre 0.95.
+Su componente en cuadratura pasa de 25.000 a 10.956 A.
+La diferencia, 14.044 A, es la corriente del capacitor: omega por C por la tensión, con los 310.44 microfarads calculados, da el mismo valor.
+La corriente de línea se reduce un 15.8 por ciento y las pérdidas de la línea, un 29.1 por ciento.
+Con las admitancias se llega a lo mismo: la diferencia de susceptancias entre la carga original y la corregida, 0.1170 siemens, es omega por C.
+El capacitor soporta el pico de la tensión, 169.7 V, y por eso el libro sugiere una tensión nominal de 200 V o más.
 :::
 
 ## Ejemplo resuelto 6 (original): banco para una planta de 3 MW
@@ -1451,22 +2122,14 @@ En el capítulo 12 esa propiedad da el método de los dos wattímetros.
 
 ## Ejemplo resuelto 7 (ejemplo 11.16 del libro)
 
-:::: {.columns}
-::: {.column width="45%"}
-![](img/cap11/fig-11-32.png){fig-alt="Figura 11.32: fuente de 150∠0° V rms; en serie, un resistor de 12 Ω y un inductor de j10 Ω llevan la corriente a la bobina de corriente de un wattímetro; detrás está la carga, un resistor de 8 Ω en serie con un capacitor de −j6 Ω, hasta la línea inferior; la bobina de tensión del wattímetro se conecta entre la línea superior, a la salida de la bobina de corriente, y la línea inferior." width="100%"}
-:::
-::: {.column width="55%"}
+![](img/cap11/fig-11-32.png){fig-alt="Figura 11.32: fuente de 150∠0° V rms; en serie, un resistor de 12 Ω y un inductor de j10 Ω llevan la corriente a la bobina de corriente de un wattímetro; detrás está la carga, un resistor de 8 Ω en serie con un capacitor de −j6 Ω, hasta la línea inferior; la bobina de tensión del wattímetro se conecta entre la línea superior, a la salida de la bobina de corriente, y la línea inferior." width="100%" style="max-height: 34vh"}
+
 $$
 \mathbf{V}_L = 150\,\frac{8 - j6}{20 + j4} = 73.54\angle{-48.18^\circ}\,\text{V}
 $$
 
-$$
-\mathbf{S}_L = \frac{V_L^2}{\mathbf{Z}_L^*} = 432.7 - j324.5\,\text{VA}
-$$
-
+- $\mathbf{S}_L = V_L^2/\mathbf{Z}_L^* = 432.7 - j324.5$ VA.
 - Indica 432.7 W: la carga, no la fuente.
-:::
-::::
 
 ::: {.ref}
 Sección 11.9.1, ejemplo 11.16, figura 11.32, pp. 484–485.
@@ -1478,6 +2141,31 @@ Su bobina de corriente lleva la corriente de la impedancia de 8 menos j 6 ohms, 
 Con fasores eficaces, el divisor de tensión da la tensión de la carga, y la potencia compleja se obtiene de V al cuadrado sobre la impedancia conjugada.
 Como verificación, la fuente entrega 1081.7 más j 216.3 VA, que se reparten entre la impedancia serie y la carga, y ngspice da la misma tensión.
 Errata del libro: ejemplo 11.16, p. 485, dice S = 150²(8 − j6)/(20² + 4²) = 423.7 − j324.6 VA; debe decir 432.7 − j324.5 VA, porque 22 500 × 8/416 = 432.7 y 22 500 × 6/416 = 324.5; los dígitos de la parte real están cambiados de lugar, y la línea siguiente del libro ya da la lectura correcta, 432.7 W.
+:::
+
+## Ejemplo resuelto 7: verificación
+
+$$
+\mathbf{I} = \frac{150\angle 0^\circ}{20 + j4} = 7.354\angle{-11.31^\circ}\,\text{A},
+\qquad
+|\mathbf{I}|^2 = \frac{150^2}{416} = 54.087\,\text{A}^2
+$$
+
+- Carga: $|\mathbf{I}|^2(8) = 432.7$ W, la lectura.
+- Con tensión y corriente: $(73.54)(7.354)\cos(-48.18^\circ + 11.31^\circ) = 432.7$ W.
+- Impedancia serie: $|\mathbf{I}|^2(12) = 649.0$ W; fuente: $432.7 + 649.0 = 1081.7$ W.
+
+::: {.ref}
+Sección 11.9.1, ecuación (11.63), ejemplo 11.16, p. 485.
+:::
+
+::: {.notes}
+La lectura se verifica por otro camino, con la corriente de la bobina de corriente.
+La impedancia del lazo es 20 más j 4 ohms, y la corriente eficaz vale 7.354 A, atrasada 11.31 grados.
+El cuadrado de su módulo es 150 al cuadrado sobre 416, 54.087 amperes al cuadrado, y por los 8 ohms de la carga da 432.7 W.
+La fórmula del wattímetro, con la tensión y la corriente de sus bobinas, da el mismo resultado: 73.54 V por 7.354 A por el coseno de la diferencia de fases, que es de 36.87 grados.
+El resistor de 12 ohms de la impedancia serie disipa 649.0 W, y la suma, 1081.7 W, es la potencia que entrega la fuente.
+Un wattímetro con la bobina de tensión conectada sobre la fuente indicaría ese total y no la potencia de la carga.
 :::
 
 ## El costo de la electricidad
@@ -1506,6 +2194,31 @@ En el ejemplo 11.17 la fábrica paga demanda y energía en dos escalones; en el 
 
 ## Ejemplo 11.17 del libro: tarifa en dos partes
 
+- Industria: 200 MWh en el mes, demanda máxima de 1600 kW.
+- Cargo de demanda: USD 5.00 por kW.
+- Cargo de energía: 8 centavos por kWh los primeros 50 000 kWh; 5 centavos el resto.
+
+$$
+\text{Costo} = c_d\,D_{\text{máx}} + c_1W_1 + c_2(W - W_1)
+$$
+
+- $W = 200\,000$ kWh; $W_1 = 50\,000$ kWh; $W - W_1 = 150\,000$ kWh.
+
+::: {.ref}
+Sección 11.9.2, ecuación (11.64), ejemplo 11.17, p. 487.
+:::
+
+::: {.notes}
+Una industria consumió 200 MWh en el mes y su demanda máxima fue de 1600 kW; se pide su factura.
+La tarifa tiene dos partes: un cargo de demanda de 5 dólares por kW y un cargo de energía en dos escalones, 8 centavos el kWh para los primeros 50 mil y 5 centavos para el resto.
+Es la ecuación 11.64 con la parte fija igual al cargo de demanda.
+El cargo de demanda depende sólo de la mayor potencia del mes.
+El de energía depende del total de kWh, que se reparte entre los dos escalones de precio.
+El primer paso es unificar las unidades: 200 MWh son 200 mil kWh, de los que 50 mil corresponden al primer escalón y 150 mil al segundo.
+:::
+
+## Ejemplo 11.17 del libro: solución y verificación
+
 | Cargo | Cálculo | USD |
 |:--|:--|--:|
 | Demanda | $5.00 \cdot 1600$ kW | 8000 |
@@ -1515,43 +2228,78 @@ En el ejemplo 11.17 la fábrica paga demanda y energía en dos escalones; en el 
 
 : {tbl-colwidths="[40,38,22]"}
 
-- Fábrica: 200 MWh en el mes, demanda máxima 1600 kW.
+- Verificación: $0.05 \cdot 200\,000 + 0.03 \cdot 50\,000 + 8000 = 19\,500$ USD.
+- Demanda: 41 % de la factura; precio medio, 9.75 centavos por kWh.
 
 ::: {.ref}
 Sección 11.9.2, ecuación (11.64), ejemplo 11.17, p. 487.
 :::
 
 ::: {.notes}
-Una fábrica consumió 200 MWh en el mes y su demanda máxima fue de 1600 kW.
-La tarifa tiene dos partes: un cargo de demanda de 5 dólares por kW y un cargo de energía en dos escalones, 8 centavos el kWh para los primeros 50 mil y 5 centavos para el resto.
 La demanda cuesta 8000 dólares.
 De los 200 mil kWh, los primeros 50 mil cuestan 4000 dólares y los 150 mil restantes, 7500.
 El total del mes es 19 500 dólares.
-Conviene notar el peso de la demanda: más del 40 por ciento de la factura depende de un solo número, la mayor potencia promedio del mes, y por eso a una industria le conviene escalonar los arranques de sus cargas grandes.
+La verificación ordena el cálculo de otra forma: toda la energía al precio del segundo escalón, 10 000 dólares, más el sobreprecio de 3 centavos de los primeros 50 mil kWh, 1500 dólares, más los 8000 de demanda.
+Conviene notar el peso de la demanda: el 41 por ciento de la factura depende de un solo número, la mayor potencia promedio del mes, y por eso a una industria le conviene escalonar los arranques de sus cargas grandes.
+El precio medio resulta de 9.75 centavos por kWh, contra 5.75 si sólo se pagara la energía.
 :::
 
 ## Ejemplo 11.18 del libro: multa por factor de potencia
 
+- Carga de 300 kW a 13 kV eficaces, 520 h al mes, fp 0.8.
+- Tarifa: 6 centavos por kWh.
+- Multa: 0.1 % del cargo de energía por cada 0.01 de fp bajo 0.85; crédito igual por encima.
+
 $$
-W = 300\,\text{kW} \cdot 520\,\text{h} = 156\,000\,\text{kWh},
+W = P\,t,
 \qquad
-\Delta W = 0.5\,\% \cdot W = 780\,\text{kWh}
+\Delta W = W\,\frac{n \cdot 0.1}{100},
+\qquad
+\text{Costo} = c\,(W + \Delta W)
 $$
 
-- fp 0.80: cinco centésimas bajo 0.85, a 0.1 % por centésima: 0.5 % del cargo de energía.
-- Costo: $0.06 \cdot 156\,780 = 9406.80$ dólares (sin multa serían 9360).
+- $n$: centésimas de fp por debajo de la referencia.
 
 ::: {.ref}
 Sección 11.9.2, ejemplo 11.18, p. 488.
 :::
 
 ::: {.notes}
-Una carga de 300 kW alimentada a 13 kV trabaja 520 horas al mes con factor de potencia 0.8.
+Una carga de 300 kW alimentada a 13 kV trabaja 520 horas al mes con factor de potencia 0.8, y se pide el costo mensual.
 La tarifa simplificada cobra 6 centavos el kWh y suma una multa del 0.1 por ciento del cargo de energía por cada centésima en que el factor de potencia quede por debajo de 0.85, o resta un crédito igual si lo supera.
+La energía del mes es el producto de la potencia por las horas de uso; la tensión de alimentación no interviene en el costo.
+El factor de potencia, 0.80, queda por debajo de la referencia, de modo que corresponde multa y no crédito.
+El libro expresa la multa como una energía adicional que se factura al mismo precio.
+La letra n es el número de centésimas de factor de potencia por debajo de la referencia.
+:::
+
+## Ejemplo 11.18 del libro: solución y verificación
+
+$$
+W = 300\,\text{kW} \cdot 520\,\text{h} = 156\,000\,\text{kWh},
+\qquad
+n = \frac{0.85 - 0.80}{0.01} = 5
+$$
+
+$$
+\Delta W = 156\,000 \cdot \frac{5 \cdot 0.1}{100} = 780\,\text{kWh}
+$$
+
+- Costo: $0.06 \cdot 156\,780 = 9406.80$ USD.
+- Verificación: energía $0.06 \cdot 156\,000 = 9360$ USD; multa, 0.5 %: 46.80 USD.
+- Para fp 0.85: de 225 a 185.9 kVAR, un banco de 39.1 kVAR.
+
+::: {.ref}
+Sección 11.9.2, ejemplo 11.18, p. 488; ecuación (11.59) para el banco.
+:::
+
+::: {.notes}
 La energía del mes es 156 mil kWh.
 El factor de potencia está cinco centésimas por debajo de la referencia, así que la multa es del 0.5 por ciento, que el libro expresa como 780 kWh adicionales.
-El costo es 6 centavos por 156 780 kWh: 9406.80 dólares, 46.80 más que sin multa.
-La multa es pequeña; un cargo por demanda en kVA tendría un efecto mucho mayor.
+El costo es 6 centavos por 156 780 kWh: 9406.80 dólares.
+La verificación separa los dos conceptos: el cargo de energía es 9360 dólares y la multa, el 0.5 por ciento de ese cargo, 46.80 dólares.
+La carga toma 375 kVA y 225 kVAR; para llegar a factor de potencia 0.85 la reactiva debe bajar a 185.9 kVAR, lo que requiere un banco de 39.1 kVAR.
+Con esta tarifa la multa es el 0.5 por ciento de la factura; un cargo de demanda en kVA tiene más peso, como muestra el ejemplo propio que sigue.
 :::
 
 ## Ejemplo resuelto 8 (original): una factura

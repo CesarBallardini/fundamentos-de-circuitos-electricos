@@ -90,7 +90,7 @@ Además, es uno a uno para funciones nulas antes de cero, lo que permite inverti
 
 :::: {.columns}
 ::: {.column width="38%"}
-![](img/cap15/fig-15-01.png){fig-alt="Figura 15.1: plano complejo con el eje σ horizontal y el eje jω vertical; una recta vertical en σc limita a la derecha una región sombreada, la región de convergencia; una recta de trazos en σ1, dentro de esa región, es el camino de integración de la transformada inversa."}
+![](img/cap15/fig-15-01.png){fig-alt="Figura 15.1: plano complejo con el eje σ horizontal y el eje jω vertical; una recta vertical en σc limita a la derecha una región sombreada, la región de convergencia; una recta de trazos en σ1, dentro de esa región, es el camino de integración de la transformada inversa." width="100%"}
 :::
 ::: {.column width="62%"}
 - Converge para $\sigma > \sigma_c$: un semiplano.
@@ -148,56 +148,112 @@ Los problemas de práctica agregan la rampa, uno sobre s cuadrado, y el coseno, 
 Lo importante es dónde están los polos, los valores de s que anulan el denominador: indican cómo se comporta la función en el tiempo sin invertir nada.
 :::
 
-## Ejemplo 15.1 del libro: tres pares desde la definición
+## Ejemplo 15.1 del libro: tres pares, planteo
+
+- Se pide la transformada de $u(t)$, $e^{-at}u(t)$ y $\delta(t)$ con la integral (15.1).
 
 $$
-\int_{0^-}^{\infty} e^{-st}\,dt = \frac{1}{s},
-\qquad
-\int_{0^-}^{\infty} e^{-(s + a)t}\,dt = \frac{1}{s + a}
+\int_{0^-}^{\infty} e^{-st}\,dt = \left[-\frac{e^{-st}}{s}\right]_{0}^{\infty}
 $$
 
 $$
-\int_{0^-}^{\infty} \delta(t)\,e^{-st}\,dt = e^{0} = 1
+\int_{0^-}^{\infty} e^{-at}\,e^{-st}\,dt = \left[-\frac{e^{-(s + a)t}}{s + a}\right]_{0}^{\infty}
 $$
 
-- Convergen si $\sigma > 0$ y si $\sigma > -a$; la del impulso, para todo $s$.
+- Impulso: propiedad de selección, $\int_{0^-}^{\infty} \delta(t)\,e^{-st}\,dt = e^{-s \cdot 0}$.
 
 ::: {.ref}
 Sección 15.2, ejemplo 15.1, figura 15.2, p. 678.
 :::
 
 ::: {.notes}
-El ejemplo 15.1 del libro aplica la definición a las tres funciones más simples.
-Para el escalón, la integral de e a la menos s t entre cero e infinito vale uno sobre s, siempre que la parte real de s sea positiva, para que la exponencial se anule en infinito.
-La exponencial e a la menos a t sólo cambia s por s más a, y converge si sigma es mayor que menos a.
-El impulso usa la propiedad de selección del capítulo 7: toma el valor de e a la menos s t en el origen, que es uno.
-Por eso el límite inferior es cero menos; con cero más, el impulso quedaría excluido de la integral.
+El ejemplo 15.1 del libro aplica la definición a las tres funciones más simples: el escalón unitario, la exponencial decreciente y el impulso unitario.
+En los dos primeros casos el integrando es una exponencial, y su primitiva es la misma exponencial dividida por el coeficiente del exponente, con signo menos.
+Lo único que hay que establecer es para qué valores de s esa primitiva se anula en el límite superior.
+En la exponencial, el factor e a la menos a t se une al núcleo, y el exponente pasa a ser s más a.
+El impulso no requiere primitiva: es nulo fuera del origen, y por la propiedad de selección del capítulo 7 la integral toma el valor del resto del integrando en t igual a cero.
 La figura 15.2 del libro dibuja las tres funciones; no es necesaria para seguir los cálculos.
 :::
 
-## Ejemplo 15.2 del libro: el seno con la identidad de Euler
+## Ejemplo 15.1 del libro: tres pares, solución
+
+$$
+u(t) \Leftrightarrow \frac{1}{s},
+\qquad
+e^{-at}u(t) \Leftrightarrow \frac{1}{s + a},
+\qquad
+\delta(t) \Leftrightarrow 1
+$$
+
+- Convergen si $\sigma > 0$ y si $\sigma > -a$; la del impulso, para todo $s$.
+- Con $0^+$ como límite inferior, el impulso quedaría fuera de la integral.
+- Verificación, $s = 3$ y $a = 2$: la integral numérica da 0.3333 y 0.2000.
+- Un pulso de área 1 y ancho 0.001 da 0.9985, y tiende a 1.
+
+::: {.ref}
+Sección 15.2, ejemplo 15.1, ecuaciones (15.1.1) a (15.1.3), pp. 678–679.
+:::
+
+::: {.notes}
+En el límite superior, el módulo de e a la menos s t es e a la menos sigma t, que tiende a cero sólo si sigma es positivo; con esa condición el escalón da uno sobre s.
+En la exponencial la condición es sigma mayor que menos a, y resulta uno sobre s más a.
+El impulso da e a la cero, uno, para todo s: es la única de las tres transformadas sin polos.
+Por eso el límite inferior de la definición es cero menos: con cero más, el impulso quedaría excluido y su transformada sería cero.
+La verificación es numérica: con s igual a tres y a igual a dos, la integral da un tercio y un quinto.
+Para el impulso se usa un pulso angosto de área uno, cuya transformada es uno menos e a la menos s épsilon, sobre s épsilon; con un ancho de una milésima vale 0.9985, y se acerca a uno a medida que el pulso se angosta.
+:::
+
+## Ejemplo 15.2 del libro: el seno, planteo
+
+- Se pide la transformada de $\text{sen}\,\omega t\,u(t)$, sin integrar por partes.
 
 $$
 \text{sen}\,\omega t = \frac{e^{j\omega t} - e^{-j\omega t}}{2j}
 $$
 
-$$
-\Leftrightarrow\;
-\frac{1}{2j}\left(\frac{1}{s - j\omega} - \frac{1}{s + j\omega}\right) = \frac{\omega}{s^2 + \omega^2}
-$$
+- Cada exponencial es el par $e^{-at} \Leftrightarrow 1/(s + a)$, con $a = \mp j\omega$.
 
-- Dos polos conjugados, $\pm j\omega$: una oscilación que no se extingue.
+$$
+F(s) = \frac{1}{2j}\left(\frac{1}{s - j\omega} - \frac{1}{s + j\omega}\right)
+$$
 
 ::: {.ref}
 Sección 15.2, ejemplo 15.2, p. 679.
 :::
 
 ::: {.notes}
-En el ejemplo 15.2 el libro evita integrar por partes.
-Por la identidad de Euler, el seno es la diferencia de dos exponenciales complejas dividida por dos j, y cada una es el par del ejemplo anterior con a igual a menos j omega y a más j omega.
-Por linealidad, la transformada es la misma diferencia de fracciones, dividida por dos j.
-Sobre el denominador común, s cuadrado más omega cuadrado, el numerador es dos j omega, y queda omega sobre s cuadrado más omega cuadrado.
-El mismo procedimiento, con la suma en lugar de la resta y dividiendo por dos, da el coseno, s sobre s cuadrado más omega cuadrado, que el libro deja como problema de práctica.
+El ejemplo 15.2 del libro pide la transformada del seno.
+Integrar directamente un seno por una exponencial exige dos integraciones por partes.
+El libro lo evita con la identidad de Euler: el seno es la diferencia de dos exponenciales complejas, dividida por dos j.
+Cada una de ellas es el par de la exponencial del ejemplo anterior, con un exponente imaginario: a igual a menos j omega en la primera y a igual a más j omega en la segunda.
+Como el módulo de esas exponenciales es uno, las integrales convergen para sigma positivo, igual que la del escalón.
+Por linealidad, la transformada del seno es la misma diferencia, ahora de dos fracciones, dividida por dos j.
+Falta sólo reunirlas sobre un denominador común, que es el paso de la diapositiva siguiente.
+:::
+
+## Ejemplo 15.2 del libro: el seno, solución
+
+- Denominador común $s^2 + \omega^2$; numerador $(s + j\omega) - (s - j\omega) = 2j\omega$.
+
+$$
+\text{sen}\,\omega t\,u(t) \;\Leftrightarrow\; \frac{\omega}{s^2 + \omega^2}
+$$
+
+- Polos en $\pm j\omega$: una oscilación que no se extingue.
+- Con la suma en lugar de la resta: $\cos\omega t \Leftrightarrow s/(s^2 + \omega^2)$.
+- Verificación, $\omega = 2$ y $s = 3$: 0.1538 $= 2/13$ y 0.2308 $= 3/13$.
+
+::: {.ref}
+Sección 15.2, ejemplo 15.2 y problema de práctica 15.2, p. 679.
+:::
+
+::: {.notes}
+El producto de s menos j omega por s más j omega es s cuadrado más omega cuadrado, real, y el numerador de la resta es dos j omega.
+El factor dos j se cancela con el que divide y queda omega sobre s cuadrado más omega cuadrado.
+Los dos polos están sobre el eje imaginario, en más y menos j omega: corresponden a una oscilación que no crece ni se extingue.
+Con la suma de las dos exponenciales dividida por dos, el numerador es dos s y resulta el coseno, s sobre s cuadrado más omega cuadrado, que el libro deja como problema de práctica.
+La verificación es numérica: con omega igual a dos y s igual a tres, la integral de la definición da dos treceavos para el seno y tres treceavos para el coseno.
+Además, el límite de s por F en infinito es cero, el valor del seno en el origen.
 :::
 
 # 15.3 Propiedades de la transformada de Laplace
@@ -261,6 +317,34 @@ Aplicado al seno y al coseno da e a la menos a t por coseno de omega t, que se t
 Sus polos están en menos a más o menos j omega: la parte real es el amortiguamiento y la imaginaria la frecuencia, como en los circuitos subamortiguados del capítulo 8.
 :::
 
+## Origen del escalamiento y del desplazamiento en el tiempo
+
+- Escalamiento: cambio de variable $x = at$, $dt = dx/a$.
+
+$$
+\int_{0^-}^{\infty} f(at)\,e^{-st}\,dt = \frac{1}{a}\int_{0^-}^{\infty} f(x)\,e^{-(s/a)x}\,dx
+$$
+
+- Desplazamiento: $u(t - a)$ recorta la integral; después, $x = t - a$.
+
+$$
+\int_{a}^{\infty} f(t - a)\,e^{-st}\,dt = e^{-as}\int_{0}^{\infty} f(x)\,e^{-sx}\,dx
+$$
+
+::: {.ref}
+Sección 15.3, ecuaciones (15.10) a (15.17), pp. 680–681.
+:::
+
+::: {.notes}
+Las dos propiedades se demuestran con un cambio de variable en la definición.
+En el escalamiento se reemplaza a t por x: el diferencial aporta el factor uno sobre a, y el exponente queda s sobre a por x, de modo que la integral es la definición evaluada en s sobre a.
+La condición a positivo conserva los límites de integración; con a negativo la función quedaría invertida en el tiempo.
+En el desplazamiento, el escalón retrasado anula el integrando antes de t igual a a, y el límite inferior pasa a ser a.
+Con x igual a t menos a, el límite vuelve al origen y la exponencial se separa en e a la menos a s, que queda como factor fuera de la integral, por e a la menos s x.
+Lo que queda es la transformada de f.
+El desplazamiento en frecuencia no necesita cambio de variable: el factor e a la menos a t se une al núcleo y la integral es la definición evaluada en s más a.
+:::
+
 ## Derivación e integración
 
 $$
@@ -291,6 +375,32 @@ Con la derivación el libro obtiene el seno a partir del coseno.
 Errata del libro: sección 15.3, p. 682, dice que para pasar del coseno al seno se usa «la propiedad de escalamiento»; debe decir linealidad, porque, además de (15.23), lo único que se usa es sacar la constante −1/ω fuera de la transformada, sin ningún cambio de escala en el tiempo.
 :::
 
+## Origen de las propiedades de derivación e integración
+
+- Por partes, con $e^{-st}$ como el factor que se deriva:
+
+$$
+\int_{0^-}^{\infty} \frac{df}{dt}\,e^{-st}\,dt = \Big[f(t)\,e^{-st}\Big]_{0^-}^{\infty} + s\int_{0^-}^{\infty} f(t)\,e^{-st}\,dt
+$$
+
+- El corchete vale $-f(0^-)$, porque se anula en $\infty$; la integral es $F(s)$.
+- Dos veces: $\mathcal{L}[f''] = s\,[sF(s) - f(0^-)] - f'(0^-)$.
+- Integración: por partes con $\int_0^t f\,dx$; el corchete es nulo en los dos límites.
+
+::: {.ref}
+Sección 15.3, ecuaciones (15.22) a (15.28), pp. 682–683.
+:::
+
+::: {.notes}
+La propiedad de derivación resulta de integrar por partes la definición aplicada a la derivada de f.
+Se toma e a la menos s t como el factor que se deriva, lo que aporta el factor s, y el diferencial de f como el que se integra.
+El término integrado, f por la exponencial, se anula en el límite superior dentro de la región de convergencia y vale menos f de cero menos en el inferior.
+La integral que queda es s por la transformada de f.
+Aplicada otra vez, ahora a la derivada primera, da la fórmula de la derivada segunda: cada derivación multiplica por s y resta una condición inicial.
+La integración se demuestra igual, con la integral de f entre cero y t como el factor que se deriva.
+El término integrado es nulo en infinito por la exponencial y en cero porque la integral de cero a cero no acumula área, y queda F sobre s.
+:::
+
 ## Derivación en frecuencia y funciones periódicas
 
 $$
@@ -319,6 +429,35 @@ Basta transformar un período, con la función que vale f entre cero y T y cero 
 Errata del libro: pie de la figura 15.4, p. 684, dice «Descomposición de la función periódica de la figura 15.2»; debe decir de la figura 15.3, porque la figura 15.2 muestra el escalón, la exponencial y el impulso del ejemplo 15.1, y la función periódica que se descompone es la de la figura 15.3.
 :::
 
+## Origen de la fórmula de las funciones periódicas
+
+$$
+\begin{aligned}
+f(t) = {} & f_1(t) + f_1(t - T)\,u(t - T) \\
+& + f_1(t - 2T)\,u(t - 2T) + \cdots
+\end{aligned}
+$$
+
+$$
+F(s) = F_1(s)\left[1 + e^{-Ts} + e^{-2Ts} + \cdots\right]
+$$
+
+- Serie geométrica de razón $x = e^{-Ts}$: suma $1/(1 - x)$ si $|x| < 1$.
+- $|x| = e^{-\sigma T} < 1$ para $\sigma > 0$.
+
+::: {.ref}
+Sección 15.3, ecuaciones (15.36) a (15.40), figuras 15.3 y 15.4, pp. 684–685.
+:::
+
+::: {.notes}
+Una función periódica es su primer período, f uno, repetido con retardos de uno, dos, tres períodos, y así sucesivamente; cada copia lleva su escalón retrasado porque vale cero antes de comenzar.
+Por el desplazamiento en el tiempo, la copia retrasada n períodos tiene la transformada de f uno multiplicada por e a la menos n T s.
+Con F uno como factor común queda una serie geométrica cuya razón es e a la menos T s.
+El módulo de esa razón es e a la menos sigma T, menor que uno para sigma positivo, y la serie suma uno sobre uno menos la razón.
+Ése es el denominador de la fórmula.
+La derivación en frecuencia, de la diapositiva anterior, tiene un origen más corto: al derivar la definición respecto de s dentro de la integral, sólo el núcleo depende de s, y su derivada aporta el factor menos t.
+:::
+
 ## Valores inicial y final
 
 $$
@@ -342,6 +481,32 @@ Cuando s tiende a infinito, el factor e a la menos s t anula la integral de la d
 El libro escribe «teorema con valor inicial»: es el mismo teorema.
 El ejemplo del seno es el que requiere atención: tiene polos en más y menos j, el límite da cero y el resultado es falso.
 Después de invertir, estos dos límites son el control más rápido de los coeficientes.
+:::
+
+## Valores inicial y final: los tres casos del libro
+
+| $f(t)$ | $sF(s)$ | Límite | Resultado |
+|:--|:--|:--|:--|
+| $e^{-2t}\cos 10t$ | $(s^2 + 2s)/(s^2 + 4s + 104)$ | $s \to \infty$: 1 | correcto |
+| $e^{-2t}\,\text{sen}\,5t$ | $5s/(s^2 + 4s + 29)$ | $s \to 0$: 0 | correcto |
+| $\text{sen}\,t$ | $s/(s^2 + 1)$ | $s \to 0$: 0 | falso |
+
+: {tbl-colwidths="[22,42,18,18]"}
+
+- Polos: $-2 \pm j10$ y $-2 \pm j5$, a la izquierda; $\pm j$, sobre el eje imaginario.
+
+::: {.ref}
+Sección 15.3, ecuaciones (15.43), (15.45) y (15.46), pp. 685–686.
+:::
+
+::: {.notes}
+El libro ilustra los dos teoremas con tres funciones.
+La primera es un coseno amortiguado: s por F tiene numerador y denominador de grado dos con coeficientes principales iguales, y el límite en infinito es uno, el valor del coseno en el origen.
+La segunda es un seno amortiguado, con polos en menos dos más y menos j cinco: el teorema del valor final vale y da cero, porque la función se extingue.
+La tercera es un seno sin amortiguar, con polos en más y menos j, sobre el eje imaginario.
+El límite también da cero, pero el resultado es falso: el seno oscila entre menos uno y uno y no tiene valor final.
+Antes de aplicar el teorema hay que ubicar los polos.
+Errata del libro: (15.46), p. 686, dice f(s) = 1/(s² + 1); debe decir F(s) = 1/(s² + 1), porque la transformada se escribe con mayúscula en todo el capítulo y la línea siguiente toma el límite de sF(s).
 :::
 
 ## Los pares de la tabla 15.2
@@ -371,73 +536,127 @@ Errata del libro: tabla 15.2, p. 687, fila de sen(ωt + θ), dice F(s) = (s sen 
 Errata del libro: sección 15.3, p. 686, dice «La tabla 5.1 proporciona una lista de propiedades»; debe decir tabla 15.1, porque la tabla de propiedades de la transformada de Laplace es la de la p. 687, numerada 15.1.
 :::
 
-## Ejemplo 15.3 del libro: linealidad
+## Ejemplo 15.3 del libro: linealidad, planteo
+
+- Se pide la transformada de $f(t) = \delta(t) + 2u(t) - 3e^{-2t}$, $t \ge 0$.
+- Tres términos, tres pares del ejemplo 15.1; la exponencial, con $a = 2$.
+- Linealidad (15.7): término a término, con los coeficientes afuera.
 
 $$
-\delta(t) + 2u(t) - 3e^{-2t}
-\;\Leftrightarrow\;
-1 + \frac{2}{s} - \frac{3}{s + 2} = \frac{s^2 + s + 4}{s(s + 2)}
+F(s) = \mathcal{L}[\delta(t)] + 2\,\mathcal{L}[u(t)] - 3\,\mathcal{L}[e^{-2t}]
 $$
 
-- Término a término, con los pares del ejemplo 15.1.
-- Grado 2 sobre grado 2: la constante 1 que queda al dividir es el impulso.
+$$
+F(s) = 1 + \frac{2}{s} - \frac{3}{s + 2}
+$$
 
 ::: {.ref}
 Sección 15.3, ejemplo 15.3, p. 687.
 :::
 
 ::: {.notes}
-El ejemplo 15.3 del libro pide la transformada de un impulso, más dos escalones, menos tres exponenciales.
-La linealidad permite transformar término a término con los pares del ejemplo 15.1: uno, dos sobre s y menos tres sobre s más dos.
-Sobre el denominador común, s por s más dos, el numerador es s cuadrado más dos s, más dos s más cuatro, menos tres s: s cuadrado más s más cuatro.
-El resultado no es estrictamente propio, porque numerador y denominador tienen el mismo grado.
-Al dividirlos resulta la constante uno, que es el impulso.
-Por eso el teorema del valor inicial no se aplica directamente a esta función: el límite de s F de s diverge.
+El ejemplo 15.3 del libro pide la transformada de una suma: un impulso, más dos escalones, menos tres exponenciales con a igual a dos.
+No hay que integrar: cada término es uno de los pares obtenidos en el ejemplo 15.1.
+La linealidad permite transformar término a término y dejar los coeficientes dos y menos tres fuera de cada transformada.
+El impulso da uno; el escalón, uno sobre s; la exponencial, uno sobre s más dos.
+En circuitos, ésta es la superposición: la transformada de una suma de fuentes es la suma de las transformadas.
+La expresión con tres fracciones ya es una respuesta válida, y es la forma más útil para invertir; la diapositiva siguiente la reúne en un solo cociente y la controla.
 :::
 
-## Ejemplo 15.4 del libro: derivación en frecuencia
+## Ejemplo 15.3 del libro: linealidad, solución
 
-- $t^2f(t) \Leftrightarrow (-1)^2\,F''(s)$, con $F(s) = 2/(s^2 + 4)$, el par de $\text{sen}\,2t$.
-
-$$
-\frac{d}{ds}\,\frac{2}{s^2 + 4} = \frac{-4s}{(s^2 + 4)^2}
-$$
+- Numerador común: $s(s + 2) + 2(s + 2) - 3s = s^2 + s + 4$.
 
 $$
-t^2\,\text{sen}\,2t \;\Leftrightarrow\; \frac{d^2}{ds^2}\,\frac{2}{s^2 + 4} = \frac{12s^2 - 16}{(s^2 + 4)^3}
+F(s) = \frac{s^2 + s + 4}{s(s + 2)}
 $$
+
+- Grado 2 sobre grado 2: no es estrictamente propia; hay un impulso.
+- Verificación: al dividir, $F = 1 + \dfrac{4 - s}{s(s + 2)}$, con residuos $2$ y $-3$.
+- $\lim_{s\to 0} sF(s) = 4/2 = 2$: el escalón que queda al final.
+
+::: {.ref}
+Sección 15.3, ejemplo 15.3, p. 687.
+:::
+
+::: {.notes}
+Sobre el denominador común, s por s más dos, el numerador es s cuadrado más dos s, más dos s más cuatro, menos tres s: s cuadrado más s más cuatro.
+El numerador y el denominador tienen el mismo grado, así que la función no es estrictamente propia; eso indica un impulso en el origen, y por eso el teorema del valor inicial no se aplica: s por F no tiene límite en infinito.
+La verificación recorre el camino inverso, el de la sección 15.4.
+La división da cociente uno, que es el impulso, y resto cuatro menos s.
+Los residuos del resto son cuatro sobre dos, dos, en el origen, y seis sobre menos dos, menos tres, en menos dos: se recuperan los tres términos.
+El valor final también coincide: s por F tiende a dos, el escalón que queda cuando la exponencial se extingue.
+:::
+
+## Ejemplo 15.4 del libro: derivar en $s$, planteo
+
+- Se pide la transformada de $f(t) = t^2\,\text{sen}\,2t\,u(t)$.
+- El factor $t^2$ indica (15.34) con $n = 2$; el signo es $(-1)^2 = +1$.
+
+$$
+G(s) = \mathcal{L}[\text{sen}\,2t] = \frac{2}{s^2 + 4},
+\qquad
+F(s) = \frac{d^2G(s)}{ds^2}
+$$
+
+$$
+\frac{dG}{ds} = \frac{-4s}{(s^2 + 4)^2}
+$$
+
+::: {.ref}
+Sección 15.3, ejemplo 15.4, ecuación (15.34), p. 688.
+:::
+
+::: {.notes}
+El ejemplo 15.4 del libro multiplica un seno por t cuadrado.
+La propiedad de derivación en frecuencia establece que multiplicar por t en el tiempo es derivar respecto de s y cambiar el signo; con t cuadrado se deriva dos veces y los dos signos se cancelan.
+Se parte del par del seno con omega igual a dos, dos sobre s cuadrado más cuatro, que aquí se llama G.
+La primera derivada se obtiene con la regla de la cadena: menos dos, por dos s, sobre el cuadrado del denominador, es decir menos cuatro s sobre s cuadrado más cuatro, al cuadrado.
+Esa primera derivada, con el signo cambiado, es ya la transformada de t por seno de dos t, con polos dobles.
+Falta derivar una vez más.
+:::
+
+## Ejemplo 15.4 del libro: derivar en $s$, solución
+
+$$
+F(s) = \frac{-4\,(s^2 + 4) + 16s^2}{(s^2 + 4)^3} = \frac{12s^2 - 16}{(s^2 + 4)^3}
+$$
+
+- Regla del cociente, simplificando un factor $s^2 + 4$.
+- Polos triples en $\pm j2$: cada factor $t$ sube en uno el orden.
+- Verificación en $s = 3$: $92/2197 = 0.04188$, igual a la integral numérica.
+- Para $s$ grande, $F \approx 12/s^4 \Leftrightarrow 2t^3$, y $t^2\,\text{sen}\,2t \approx 2t^3$.
 
 ::: {.ref}
 Sección 15.3, ejemplo 15.4, p. 688.
 :::
 
 ::: {.notes}
-El ejemplo 15.4 del libro multiplica un seno por t cuadrado.
-La propiedad de derivación en frecuencia establece que multiplicar por t en el tiempo es derivar respecto de s y cambiar el signo; multiplicar por t cuadrado es derivar dos veces, y los dos signos se cancelan.
-Se parte del par del seno con omega igual a dos: dos sobre s cuadrado más cuatro.
-La primera derivada es menos cuatro s sobre el cuadrado del denominador.
-Para la segunda conviene sacar factor común s cuadrado más cuatro: el numerador queda menos cuatro por s cuadrado más cuatro, más dieciséis s cuadrado, es decir doce s cuadrado menos dieciséis, sobre el denominador al cubo.
-Un control: la transformada tiene polos triples en más y menos dos j, como corresponde a t cuadrado por un seno.
+Para la segunda derivada se aplica la regla del cociente a menos cuatro s sobre el denominador al cuadrado.
+Queda menos cuatro por el denominador al cuadrado, más dieciséis s cuadrado por s cuadrado más cuatro, todo sobre el denominador a la cuarta.
+Simplificando un factor, el numerador es menos cuatro por s cuadrado más cuatro, más dieciséis s cuadrado: doce s cuadrado menos dieciséis, sobre el denominador al cubo.
+Los polos del seno, en más y menos dos j, pasan a ser triples: cada factor t sube en uno el orden del polo.
+La verificación numérica evalúa en s igual a tres: 92 sobre 2197, igual a la integral de la definición.
+Otro control compara el comienzo: para s grande la transformada se comporta como doce sobre s a la cuarta, la transformada de dos t al cubo, y para t pequeño la función vale aproximadamente dos t al cubo.
 :::
 
-## Ejemplo 15.5 del libro: la función compuerta
+## Ejemplo 15.5 del libro: la compuerta, planteo
 
 :::: {.columns}
 ::: {.column width="48%"}
 ![](img/cap15/fig-15-05.png){fig-alt="Figura 15.5: la función compuerta g(t), que vale 10 entre t = 2 y t = 3 y cero fuera de ese intervalo." width="100%"}
 :::
 ::: {.column width="52%"}
+- Se pide la transformada de la compuerta.
+- Es la diferencia de dos escalones de altura 10.
+
 $$
 g(t) = 10\,[u(t - 2) - u(t - 3)]
 $$
 
-$$
-G(s) = \frac{10\,(e^{-2s} - e^{-3s})}{s}
-$$
+- Por (15.17): $u(t - a) \Leftrightarrow e^{-as}/s$.
 :::
 ::::
-
-- Cada escalón retardado $t_0$ suma el factor $e^{-t_0s}$; con $s \to 0$, $G \to 10$, el área.
 
 ::: {.ref}
 Sección 15.3, ejemplo 15.5, figura 15.5, p. 688.
@@ -445,23 +664,43 @@ Sección 15.3, ejemplo 15.5, figura 15.5, p. 688.
 
 ::: {.notes}
 El ejemplo 15.5 del libro transforma una compuerta: una señal que vale diez entre t igual a dos y t igual a tres, y cero fuera de ese intervalo.
-La compuerta se forma con dos escalones de altura diez: uno que comienza en t igual a dos y otro, restado, que la anula en t igual a tres.
-Por la propiedad de desplazamiento en el tiempo, cada escalón retardado t cero tiene la transformada del escalón multiplicada por e a la menos t cero s.
-Queda diez por la diferencia de las dos exponenciales, sobre s.
-Un control: cuando s tiende a cero, la expresión tiende a diez, que es el área de la compuerta, diez por un segundo, como debe ser, porque G de cero es la integral de g.
+La compuerta se forma con dos escalones de altura diez: uno que la inicia en t igual a dos y otro, restado, que la anula en t igual a tres.
+Escrita así, cada término es un escalón retrasado, y se transforma con la propiedad de desplazamiento en el tiempo.
+El escalón sin retraso tiene transformada uno sobre s; retrasado a segundos, la misma multiplicada por e a la menos a s.
+La propiedad se aplica sin ninguna precaución adicional porque el escalón retrasado ya es una función de t menos a, nula antes de ese instante.
 :::
 
-## Ejemplo 15.6 del libro: una función periódica
+## Ejemplo 15.5 del libro: la compuerta, solución
+
+$$
+G(s) = \frac{10\,(e^{-2s} - e^{-3s})}{s}
+$$
+
+- No es racional: cada exponencial en $s$ es un retardo.
+- Verificación con la definición: $\int_2^3 10\,e^{-st}\,dt$ da la misma expresión.
+- En $s = 1$: $10\,(0.13534 - 0.04979) = 0.8555$.
+- Con $s \to 0$, $G \to 10$, el área de la compuerta; $s = 0$ no es polo.
+
+::: {.ref}
+Sección 15.3, ejemplo 15.5, p. 688.
+:::
+
+::: {.notes}
+La transformada es diez por la diferencia de las dos exponenciales, sobre s.
+No es un cociente de polinomios: cada exponencial en s representa un retardo en el tiempo.
+La verificación usa la definición directamente, sin ninguna propiedad: como la función sólo es distinta de cero entre dos y tres, la integral se reduce a ese intervalo y da la misma expresión.
+Con s igual a uno, las exponenciales valen 0.13534 y 0.04979, y la transformada, 0.8555.
+Otro control es el límite cuando s tiende a cero: la diferencia de las exponenciales se comporta como s, y la expresión tiende a diez, que es el área de la compuerta, diez por un segundo.
+Así debe ser, porque G de cero es la integral de g.
+Por eso el origen no es un polo: el numerador también se anula allí.
+:::
+
+## Ejemplo 15.6 del libro: función periódica, planteo
 
 ![](img/cap15/fig-15-07.png){fig-alt="Figura 15.7: la función periódica f(t), un diente de sierra de período 2 que sube con pendiente 2 desde 0 hasta 2 entre t = 0 y t = 1, cae a cero y queda en cero hasta t = 2; se repite entre 2 y 3 y entre 4 y 5." width="55%" style="max-height: 40vh"}
 
-$$
-F_1(s) = \frac{2\,(1 - e^{-s} - se^{-s})}{s^2},
-\qquad
-F(s) = \frac{F_1(s)}{1 - e^{-2s}}
-$$
-
-- Primer período: $f_1 = 2t\,u(t) - 2(t - 1)\,u(t - 1) - 2u(t - 1)$; $T = 2$.
+- Se pide la transformada del diente de sierra, de período $T = 2$.
+- Por (15.40): transformar el primer período y dividir por $1 - e^{-2s}$.
 
 ::: {.ref}
 Sección 15.3, ejemplo 15.6, figura 15.7, ecuación (15.40), p. 689.
@@ -469,33 +708,111 @@ Sección 15.3, ejemplo 15.6, figura 15.7, ecuación (15.40), p. 689.
 
 ::: {.notes}
 El ejemplo 15.6 del libro transforma un diente de sierra de período dos: sube con pendiente dos desde cero hasta dos durante el primer segundo, cae a cero y vale cero durante el segundo.
-Por la propiedad de las funciones periódicas basta transformar el primer período y dividir por uno menos e a la menos T s.
-El primer período es dos t entre cero y uno.
-Para escribirlo con escalones se resta la rampa que comienza en t igual a uno, que deja la función constante en dos, y se resta además un escalón de altura dos, que la lleva a cero en ese instante.
-Con el desplazamiento en el tiempo, la transformada del primer período es dos por uno menos e a la menos s menos s por e a la menos s, sobre s cuadrado.
+Por la propiedad de las funciones periódicas no hace falta transformar toda la función: basta el primer período, y el resultado se divide por uno menos e a la menos T s, con T igual a dos.
+El primer período es la función que vale dos t entre cero y uno y cero después.
+El trabajo del ejemplo consiste en escribir ese primer período con escalones, de modo que se pueda aplicar el desplazamiento en el tiempo, y eso exige atención en el término que comienza en t igual a uno.
 :::
 
-## Ejemplo 15.7 del libro: valores inicial y final
+## Ejemplo 15.6 del libro: el primer período
+
+$$
+f_1(t) = 2t\,[u(t) - u(t - 1)]
+$$
+
+$$
+f_1(t) = 2t\,u(t) - 2(t - 1)\,u(t - 1) - 2\,u(t - 1)
+$$
+
+- En el término restado, $2t = 2(t - 1) + 2$: función de $t - 1$ por $u(t - 1)$.
+- Una rampa, otra retrasada que la detiene en 2 y un escalón que la anula.
+
+::: {.ref}
+Sección 15.3, ejemplo 15.6, ecuación (15.17), p. 689.
+:::
+
+::: {.notes}
+El primer período es dos t multiplicado por una compuerta entre cero y uno.
+El primer término, dos t por el escalón, es una rampa común.
+El segundo, dos t por el escalón retrasado, no es una función retrasada: para aplicar la propiedad, lo que multiplica al escalón tiene que estar escrito en función de t menos uno.
+Se escribe dos t como dos por t menos uno, más dos.
+Quedan tres términos: la rampa de pendiente dos; otra rampa igual, restada, que comienza en t igual a uno y deja la función constante en dos; y un escalón de altura dos, restado, que la lleva a cero en ese instante.
+Éste es el error típico que señalaba la diapositiva de los desplazamientos: aplicar la propiedad a una función que no está retrasada.
+:::
+
+## Ejemplo 15.6 del libro: función periódica, solución
+
+$$
+\begin{aligned}
+F_1(s) &= \frac{2}{s^2} - \frac{2e^{-s}}{s^2} - \frac{2e^{-s}}{s} \\
+&= \frac{2\,(1 - e^{-s} - se^{-s})}{s^2}
+\end{aligned}
+$$
+
+- Con (15.40): $F(s) = F_1(s)/(1 - e^{-2s})$.
+- Verificación: por partes, $\int_0^1 2t\,e^{-st}\,dt$ da la misma $F_1$.
+- En $s = 1$: $F_1 = 0.52848$ y $F = 0.52848/0.86466 = 0.6112$.
+
+::: {.ref}
+Sección 15.3, ejemplo 15.6, ecuación (15.40), p. 689.
+:::
+
+::: {.notes}
+Cada término se transforma con la tabla y el desplazamiento: la rampa de pendiente dos da dos sobre s cuadrado; la rampa retrasada, lo mismo por e a la menos s; el escalón retrasado de altura dos, dos por e a la menos s sobre s.
+Con el factor común resulta dos por uno menos e a la menos s menos s por e a la menos s, sobre s cuadrado.
+La transformada de la función periódica es ese resultado dividido por uno menos e a la menos dos s.
+La verificación obtiene F uno de otra forma, con la definición e integrando por partes entre cero y uno, y da la misma expresión.
+Numéricamente, con s igual a uno, F uno vale 0.52848 y la transformada completa 0.6112; la integral de la definición calculada sobre los primeros cuarenta períodos da el mismo valor.
+:::
+
+## Ejemplo 15.7 del libro: valores inicial y final, planteo
 
 $$
 H(s) = \frac{20}{(s + 3)(s^2 + 8s + 25)}
 $$
 
-- Polos en $-3$ y $-4 \pm j3$, todos a la izquierda: el valor final vale.
-- $h(0^+) = \lim_{s\to\infty} sH(s) = 0$: grado 1 sobre grado 3.
-- $h(\infty) = \lim_{s\to 0} sH(s) = 0$; la inversa del ejemplo 15.11 lo confirma.
+- Se piden $h(0)$ y $h(\infty)$ sin invertir.
+- Inicial (15.42): requiere $H$ estrictamente propia; grado 0 sobre 3.
+- Final (15.44): sólo con todos los polos de $sH(s)$ a la izquierda.
+- Polos: $-3$ y $-4 \pm \sqrt{16 - 25} = -4 \pm j3$; el teorema vale.
 
 ::: {.ref}
-Sección 15.3, ejemplo 15.7, p. 689.
+Sección 15.3, ejemplo 15.7, figura 15.9, p. 689.
 :::
 
 ::: {.notes}
 El ejemplo 15.7 del libro pide los valores inicial y final de una función sin invertirla.
-Antes de usar el teorema del valor final hay que examinar los polos: uno real en menos tres y un par complejo en menos cuatro más y menos j tres, que resulta de completar el cuadrado de s cuadrado más ocho s más 25.
-Están todos en el semiplano izquierdo, así que el teorema vale.
-Multiplicando por s, el numerador queda de grado uno y el denominador de grado tres: el límite en infinito es cero.
-En s igual a cero, el factor s anula todo: también cero.
-La inversión del ejemplo 15.11, más adelante, lo confirma: la respuesta comienza en dos menos dos, cero, y se extingue.
+El teorema del valor inicial requiere una función estrictamente propia, y ésta lo es: el numerador es una constante y el denominador es de grado tres.
+El teorema del valor final tiene una condición más exigente: todos los polos de s por H deben estar en el semiplano izquierdo.
+Por eso lo primero es calcular los polos.
+El factor lineal da menos tres.
+El factor cuadrático, con la fórmula de la ecuación de segundo grado, da menos cuatro más y menos la raíz de dieciséis menos veinticinco, es decir menos cuatro más y menos j tres.
+Los tres tienen parte real negativa, así que la función se asienta y el teorema se puede aplicar.
+:::
+
+## Ejemplo 15.7 del libro: valores inicial y final, solución
+
+$$
+h(0) = \lim_{s\to\infty} \frac{20/s^2}{(1 + 3/s)(1 + 8/s + 25/s^2)} = 0
+$$
+
+$$
+h(\infty) = \lim_{s\to 0} \frac{20s}{(s + 3)(s^2 + 8s + 25)} = \frac{0}{75} = 0
+$$
+
+- Verificación: $sH(s) = 2.0 \times 10^{-5}$ en $s = 10^3$ y $2.7 \times 10^{-4}$ en $s = 10^{-3}$.
+- La inversa del ejemplo 15.11 comienza en $2 - 2 = 0$ y se extingue.
+
+::: {.ref}
+Sección 15.3, ejemplo 15.7, pp. 689–690.
+:::
+
+::: {.notes}
+Para el valor inicial se multiplica por s y se divide numerador y denominador por s al cubo: el numerador queda veinte sobre s cuadrado, que tiende a cero, y el denominador tiende a uno.
+La función comienza en cero, sin salto.
+Para el valor final, el factor s anula el numerador en s igual a cero, y el denominador vale tres por veinticinco: el límite es cero.
+La función vuelve a cero porque sus tres términos se extinguen.
+La verificación numérica evalúa s por H en un valor grande y en uno pequeño de s: en los dos extremos es del orden de diez a la menos cinco y diez a la menos cuatro, y sigue bajando.
+La inversión del ejemplo 15.11, más adelante, lo confirma en el tiempo: la respuesta comienza en dos menos dos, cero, con pendiente inicial nula, y los tres términos decaen.
 :::
 
 ## Ejemplo A (original): el circuito
@@ -611,9 +928,9 @@ Los valores extremos coinciden con los del capítulo 8 y con un análisis transi
 ![](img/cap15/grafica-valor-final.png){fig-alt="Gráfica de la corriente del inductor durante 20 ms. Con Rd = 0.5 Ω sube desde cero, pasa apenas los 100 A y se asienta en 100 A; sin Rd oscila entre 0 y 200 A sin apagarse. Una línea de trazos marca los 100 A que da el límite de sI_L(s) cuando s tiende a cero en los dos casos." width="100%"}
 :::
 ::: {.column width="40%"}
-- Sin $R_d$: polos en $\pm j\omega_0$, $\omega_0 = 707.1$ rad/s.
+- Sin $R_d$: polos en $\pm j\omega_0$, ${\omega_0 = 707.1}$ rad/s.
 - $\lim_{s\to 0} sI_L(s) = 100$ A en los dos casos.
-- Sin $R_d$, $i_L = 100\,(1 - \cos\omega_0t)$ A: entre 0 y 200 A.
+- Sin $R_d$, entre 0 y 200 A: ${i_L = 100\,(1 - \cos\omega_0t)\,\text{A}}$.
 - 100 A es el valor **medio**, no el final.
 :::
 ::::
@@ -687,49 +1004,118 @@ El control con el valor inicial es inmediato: dos menos ocho más siete es uno, 
 Errata del libro: ejemplo 15.9, p. 694, dice f(t) = (2 − 8e⁻²ᵗ − 7e⁻³ᵗ)u(t); debe decir +7e⁻³ᵗ, porque el residuo del polo en −3 es C = +7, como calcula el propio libro por los dos métodos, y con el signo impreso la función empezaría en f(0⁺) = −13 en lugar de lím₍ₛ→∞₎ sF(s) = 1.
 :::
 
-## Ejemplo 15.8 del libro: las fracciones ya dadas
+## Origen de la fórmula del residuo
+
+$$
+(s + p_1)\,F(s) = k_1 + \frac{(s + p_1)\,k_2}{s + p_2} + \cdots + \frac{(s + p_1)\,k_n}{s + p_n}
+$$
+
+- En $s = -p_1$ todos los términos menos $k_1$ quedan multiplicados por cero.
+- Requiere polos distintos: ningún otro denominador se anula en $-p_1$.
+- En la práctica: tapar el factor del polo y evaluar el resto en el polo.
+
+::: {.ref}
+Sección 15.4.1, ecuaciones (15.49) a (15.52), p. 691.
+:::
+
+::: {.notes}
+La fórmula del residuo resulta de una operación sobre la expansión en fracciones parciales.
+Se multiplican los dos lados por el factor del polo que interesa, por ejemplo s más p uno: el primer término queda reducido a su coeficiente, y todos los demás quedan multiplicados por ese factor.
+Al evaluar en s igual a menos p uno, el factor vale cero y sólo queda k uno.
+Eso exige que los polos sean distintos, para que ningún otro denominador se anule en ese punto.
+Del lado izquierdo, el factor se cancela con el del denominador de F antes de evaluar; por eso en la práctica se tapa ese factor y se evalúa lo que queda.
+El mismo procedimiento vale para cada polo, y para un polo complejo, con aritmética compleja.
+Los tres ejemplos que siguen lo aplican: uno con las fracciones ya dadas, otro con tres polos reales y, más adelante, uno con un par complejo.
+:::
+
+## Ejemplo 15.8 del libro: fracciones dadas, planteo
 
 $$
 F(s) = \frac{3}{s} - \frac{5}{s + 1} + \frac{6}{s^2 + 4}
 $$
 
+- Se pide la inversa; ya está descompuesta: término a término con la tabla 15.2.
+- Polos: $0$, constante; $-1$, exponencial; $\pm j2$, senoide permanente.
+- El par del seno lleva $\omega$ arriba: $\dfrac{6}{s^2 + 4} = 3 \cdot \dfrac{2}{s^2 + 2^2}$.
+
+::: {.ref}
+Sección 15.4, ejemplo 15.8, tabla 15.2, p. 693.
+:::
+
+::: {.notes}
+El ejemplo 15.8 del libro es la inversión más simple: la función ya está descompuesta en fracciones, y por linealidad cada término se invierte por separado con la tabla.
+Antes de invertir conviene leer los polos, que anticipan la forma del resultado.
+El polo en el origen da una constante; el polo en menos uno, una exponencial con una constante de tiempo de un segundo; y el par en más y menos dos j, una senoide de dos radianes por segundo que no se extingue.
+El último término es el único que requiere atención: el par del seno lleva omega en el numerador, y con omega igual a dos el seis se escribe como tres por dos.
+Sin ese paso, el error típico es escribir seis por el seno de dos t.
+:::
+
+## Ejemplo 15.8 del libro: fracciones dadas, solución
+
 $$
 f(t) = \left(3 - 5e^{-t} + 3\,\text{sen}\,2t\right)u(t)
 $$
 
-- Cada término es un par de la tabla; el 6 es $3 \cdot 2$, con $\omega = 2$.
-- Control: $f(0^+) = 3 - 5 = -2 = \lim_{s\to\infty} sF(s)$.
+- Verificación: $f(0^+) = 3 - 5 = -2 = \lim_{s\to\infty} sF(s)$.
+- El valor final no se aplica: polos en $\pm j2$; $f$ queda entre 0 y 6.
+- La integral (15.1) de $f(t)$ en $s = 1$ da 1.7000 $= 3 - 5/2 + 6/5$.
 
 ::: {.ref}
 Sección 15.4, ejemplo 15.8, p. 693.
 :::
 
 ::: {.notes}
-El ejemplo 15.8 del libro es la inversión más simple: la función ya viene descompuesta en fracciones, y cada término es un par de la tabla.
-Tres sobre s es un escalón de altura tres; cinco sobre s más uno, una exponencial que decae con una constante de tiempo de un segundo.
-El último término es el único que requiere atención: el par del seno lleva omega en el numerador, y con omega igual a dos el seis se escribe tres por dos, lo que da tres por el seno de dos t.
-Un control con el valor inicial: f de cero más es tres menos cinco más cero, menos dos, y el límite de s F de s cuando s tiende a infinito también es menos dos.
-El valor final no se puede usar: el seno aporta polos sobre el eje j omega.
+Tres sobre s es un escalón de altura tres; cinco sobre s más uno, cinco por e a la menos t; y el último término, tres por el seno de dos t.
+Hay tres controles.
+El valor inicial: s por F tiende a tres, menos cinco, más cero, es decir menos dos, y la función en cero más vale tres menos cinco, también menos dos.
+El valor final no se puede usar, porque el seno aporta polos sobre el eje j omega: cuando la exponencial se extingue, la función queda oscilando entre cero y seis alrededor de tres.
+El tercero recorre el camino directo: la integral de la definición aplicada al resultado, calculada numéricamente en s igual a uno, da 1.7, igual a tres, menos cinco medios, más seis quintos.
 :::
 
-## Ejemplo 15.9 del libro: tres polos simples
+## Ejemplo 15.9 del libro: tres polos simples, planteo
 
 $$
-F(s) = \frac{s^2 + 12}{s(s + 2)(s + 3)} = \frac{2}{s} - \frac{8}{s + 2} + \frac{7}{s + 3}
+\frac{s^2 + 12}{s(s + 2)(s + 3)} = \frac{A}{s} + \frac{B}{s + 2} + \frac{C}{s + 3}
 $$
 
-- Residuos: $12/6 = 2$; $16/(-2) = -8$; $21/3 = 7$.
-- $f(t) = (2 - 8e^{-2t} + 7e^{-3t})\,u(t)$; $f(0^+) = 1$ y $f(\infty) = 2$.
+- Se pide $f(t)$. Grado 2 sobre 3: propia, no hay que dividir.
+- Polos $0$, $-2$ y $-3$, reales y distintos: un residuo por polo.
+- $A = \dfrac{12}{2 \cdot 3} = 2$, $B = \dfrac{4 + 12}{(-2)(1)} = -8$, $C = \dfrac{9 + 12}{(-3)(-1)} = 7$.
+
+::: {.ref}
+Sección 15.4.1, ejemplo 15.9, ecuación (15.52), pp. 693–694.
+:::
+
+::: {.notes}
+El ejemplo 15.9 del libro tiene tres polos simples, en cero, menos dos y menos tres, y el numerador es de grado menor que el denominador, así que no hace falta dividir.
+La expansión tiene un término por polo, con coeficientes A, B y C.
+Cada residuo se obtiene tapando el factor de su polo y evaluando el resto en ese polo.
+En s igual a cero queda doce sobre dos por tres, es decir dos.
+En menos dos, el numerador vale cuatro más doce y el denominador menos dos por uno: menos ocho.
+En menos tres, nueve más doce sobre menos tres por menos uno: siete.
+El libro llega a los mismos coeficientes también por el método algebraico, igualando los coeficientes de cada potencia de s, lo que lleva a un sistema de tres ecuaciones.
+:::
+
+## Ejemplo 15.9 del libro: tres polos simples, solución
+
+$$
+f(t) = \left(2 - 8e^{-2t} + 7e^{-3t}\right)u(t)
+$$
+
+- Verificación en $s = 1$: $13/12 = 1.0833$ y $2 - 8/3 + 7/4 = 1.0833$.
+- $f(0^+) = 2 - 8 + 7 = 1 = \lim_{s\to\infty} sF(s)$.
+- $f(\infty) = 2 = \lim_{s\to 0} sF(s) = 12/6$; polos de $sF$ en $-2$ y $-3$.
 
 ::: {.ref}
 Sección 15.4.1, ejemplo 15.9, pp. 693–694.
 :::
 
 ::: {.notes}
-El ejemplo 15.9 del libro tiene tres polos simples, en cero, menos dos y menos tres, y el numerador es de grado menor que el denominador, así que no hace falta dividir.
-Cada residuo se obtiene tapando su factor: en s igual a cero queda doce sobre seis, dos; en menos dos, dieciséis sobre menos dos, menos ocho; en menos tres, veintiuno sobre tres, siete.
-El libro llega a los mismos coeficientes también por el método algebraico, igualando numeradores.
-Los dos teoremas controlan el resultado: el valor inicial es dos menos ocho más siete, uno, igual al límite de s F de s, y el valor final es dos, igual al límite en s igual a cero.
+Cada fracción se invierte con el par de la exponencial: dos, menos ocho por e a la menos dos t, más siete por e a la menos tres t.
+Tres controles independientes confirman los coeficientes.
+El primero evalúa los dos lados de la expansión en un valor de s que no se usó: en s igual a uno, los dos dan 1.0833.
+El segundo es el valor inicial: dos menos ocho más siete es uno, igual al límite de s por F en infinito.
+El tercero es el valor final: los polos de s por F están en menos dos y menos tres, el teorema vale, y el límite en cero es doce sobre seis, dos, la constante del resultado.
 El resultado final impreso en el libro tiene cambiado el signo del último término: es la errata señalada en las notas de «Polos simples: el residuo».
 :::
 
@@ -757,6 +1143,32 @@ Los siguientes requieren derivar la función tapada antes de evaluar, una vez pa
 Cada potencia se invierte con el par de abajo: un polo doble da un término t por e a la menos p t, y uno triple, t cuadrado sobre dos por la exponencial.
 Las derivadas requieren cada vez más operaciones.
 Suele ser más corto obtener los coeficientes de menor orden con el teorema del valor inicial o evaluando los dos lados en un valor de s que no sea polo, como en el ejemplo siguiente.
+:::
+
+## Origen de las derivadas en un polo repetido
+
+$$
+\begin{aligned}
+(s + p)^nF(s) = {} & k_n + k_{n-1}(s + p) + \cdots \\
+& + k_1(s + p)^{n-1} + (s + p)^nF_1(s)
+\end{aligned}
+$$
+
+- En $s = -p$ sólo queda $k_n$.
+- Derivar una vez elimina $k_n$; al evaluar queda $k_{n-1}$.
+- Derivar $m$ veces deja $m!\,k_{n-m}$: el factorial de (15.58).
+
+::: {.ref}
+Sección 15.4.2, ecuaciones (15.54) a (15.58), pp. 691–692.
+:::
+
+::: {.notes}
+Con un polo repetido de orden n, la expansión se multiplica por el factor elevado a la n.
+Del lado derecho queda un polinomio en s más p: k n, más k n menos uno por s más p, y así hasta k uno por s más p a la n menos uno, más un resto que contiene los demás polos multiplicados por s más p a la n.
+Evaluado en el polo, todo se anula salvo k n.
+Al derivar una vez, k n desaparece por ser constante, y el término siguiente queda reducido a k n menos uno; el resto sigue anulándose en el polo.
+Al derivar m veces, el término de k n menos m queda multiplicado por el factorial de m, que es el que divide en la fórmula general.
+En el ejemplo siguiente, un polo doble, el libro deriva una vez; los apuntes obtienen el mismo coeficiente con el teorema del valor inicial.
 :::
 
 ## Ejemplo 15.10 del libro: un polo doble
@@ -839,10 +1251,54 @@ Los dos últimos términos se combinan en 2.108 por e a la menos 4 t por el cose
 Errata del libro: ejemplo 15.11, p. 696, ecuación (15.11.4), primera línea, dice 20 = A(s³ + 8s + 25) + (Bs + C)(s + 3); debe decir A(s² + 8s + 25), porque al multiplicar A/(s + 3) por (s + 3)(s² + 8s + 25) queda el factor cuadrático, y con s³ el lado derecho tendría grado 3 y no se podría igualar a la constante 20; la segunda línea de la ecuación ya lo escribe correctamente.
 :::
 
-## Ejemplo 15.11 del libro: un polo real y un par complejo
+## Ejemplo 15.11 del libro: par complejo, planteo
+
+$$
+\frac{20}{(s + 3)(s^2 + 8s + 25)} = \frac{A}{s + 3} + \frac{Bs + C}{s^2 + 8s + 25}
+$$
+
+- Se pide la inversa de la $H(s)$ del ejemplo 15.7; polos $-3$ y $-4 \pm j3$.
+- El factor cuadrático queda entero, con numerador $Bs + C$.
+- $A$ por residuo: $20/(9 - 24 + 25) = 2$.
+- $B$ y $C$: evaluar en $s = 0$ y $s = 1$, que no son polos.
+
+::: {.ref}
+Sección 15.4.3, ejemplo 15.11, ecuación (15.11.1), pp. 695–696.
+:::
+
+::: {.notes}
+El ejemplo 15.11 del libro invierte la misma función del ejemplo 15.7, con un polo real en menos tres y un par complejo en menos cuatro más y menos j tres.
+Para no operar con números complejos se deja el factor cuadrático entero, con un numerador de primer grado, B s más C.
+El coeficiente del polo real se obtiene por residuo: tapando s más tres, el factor cuadrático vale nueve menos veinticuatro más veinticinco, diez, y A es veinte sobre diez, dos.
+Para B y C se evalúa la igualdad en dos valores de s que no sean polos; el libro elige cero y uno.
+Errata del libro: ejemplo 15.11, p. 696, dice «que no son los polos de F(s)»; debe decir de H(s), porque la función del ejemplo es H(s) y en él no se define ninguna F(s).
+:::
+
+## Ejemplo 15.11 del libro: par complejo, coeficientes
+
+- $s = 0$: $20 = 25A + 3C$, de donde $C = -10$.
+- $s = 1$: $20 = 34A + 4B + 4C$, de donde $B = -2$.
+- Cuadrado: $s^2 + 8s + 25 = (s + 4)^2 + 3^2$; $2s + 10 = 2(s + 4) + \tfrac23 \cdot 3$.
 
 $$
 H(s) = \frac{2}{s + 3} - \frac{2(s + 4) + \tfrac23 \cdot 3}{(s + 4)^2 + 9}
+$$
+
+::: {.ref}
+Sección 15.4.3, ejemplo 15.11, ecuaciones (15.11.2) y (15.11.3), p. 696.
+:::
+
+::: {.notes}
+En s igual a cero la igualdad es veinte sobre setenta y cinco igual a A sobre tres más C sobre veinticinco; multiplicando por setenta y cinco queda veinte igual a veinticinco A más tres C, y con A igual a dos resulta C igual a menos diez.
+En s igual a uno queda veinte igual a treinta y cuatro A más cuatro B más cuatro C, y resulta B igual a menos dos.
+Después se completa el cuadrado: s cuadrado más ocho s más veinticinco es s más cuatro al cuadrado más tres al cuadrado, con alfa igual a cuatro y beta igual a tres.
+El numerador, dos s más diez, se reescribe como dos por s más cuatro, más dos; y ese dos, como dos tercios por tres, para que aparezca beta en el numerador del par del seno.
+:::
+
+## Ejemplo 15.11 del libro: par complejo, solución
+
+$$
+h(t) = 2e^{-3t} - 2e^{-4t}\cos 3t - \tfrac23\,e^{-4t}\,\text{sen}\,3t
 $$
 
 $$
@@ -850,19 +1306,19 @@ h(t) = 2e^{-3t} - 2.108\,e^{-4t}\cos(3t - 18.43^\circ)
 $$
 
 - $2.108 = \sqrt{2^2 + (2/3)^2}$ y $18.43^\circ = \arctan\tfrac13$.
-- $h(0) = 2 - 2 = 0$ y $h(\infty) = 0$: los valores del ejemplo 15.7.
+- Verificación: residuo en $-4 + j3$, $K = \dfrac{20}{(-1 + j3)(j6)} = 1.0541\angle 161.57^\circ$.
+- $2|K| = 2.108$ y $161.57^\circ = 180^\circ - 18.43^\circ$; $h(0) = 2 - 2 = 0$.
 
 ::: {.ref}
-Sección 15.4.3, ejemplo 15.11, pp. 695–696.
+Sección 15.4.3, ejemplo 15.11, ecuaciones (15.11.5) y (15.11.6), p. 697.
 :::
 
 ::: {.notes}
-El ejemplo 15.11 del libro invierte la misma función del ejemplo 15.7.
-El polo real en menos tres da su coeficiente por residuo: 20 sobre 10, dos.
-Para el par complejo, en lugar de aritmética compleja, se igualan numeradores: con s igual a cero y s igual a uno resultan los coeficientes del factor cuadrático, menos dos y menos diez.
-Completando el cuadrado, s cuadrado más ocho s más 25 es s más cuatro al cuadrado más nueve, y el numerador dos s más diez se reescribe como dos por s más cuatro, más dos tercios por tres.
-Quedan un coseno y un seno amortiguados, que se combinan en un solo coseno de amplitud 2.108 y fase de menos 18.43 grados.
-La respuesta comienza en cero y vuelve a cero, como anticipó el ejemplo 15.7.
+Quedan una exponencial y un coseno y un seno amortiguados, que se combinan en un solo coseno de amplitud 2.108, la raíz de dos al cuadrado más dos tercios al cuadrado, y fase de menos 18.43 grados.
+La verificación usa el otro método, el residuo complejo, sin pasar por B ni C.
+En el polo menos cuatro más j tres, tapando su factor, el denominador es menos uno más j tres por j seis, menos dieciocho menos j seis, y K vale menos uno más j un tercio: módulo 1.0541 y ángulo 161.57 grados.
+El término del par es dos veces el módulo, 2.108, por la exponencial y por el coseno de tres t más 161.57 grados, que es el mismo coseno con fase de menos 18.43 grados y signo cambiado.
+La respuesta comienza en cero y vuelve a cero, como anticipó el ejemplo 15.7; en t igual a un segundo vale 0.1341.
 :::
 
 ## El residuo complejo es un fasor
@@ -1004,7 +1460,7 @@ En t igual a cero los dos cosenos valen casi cero y su suma es exactamente cero,
 - Pico: 2335 A a 0.759 ms; $v_C$ máxima 20.58 kV.
 - Transitorio mayor que con cd en $\dfrac{1}{1 - Q/S_{cc}} = 1.0246$.
 - Pico menor: el término de 50 Hz resta 89 A.
-- $f_0 = f\sqrt{S_{cc}/Q}$: depende de la topología.
+- La topología fija $f_0 = f\sqrt{S_{cc}/Q}$.
 :::
 ::::
 
@@ -1075,6 +1531,33 @@ La convolución en el tiempo conserva su utilidad: cuando una de las funciones e
 Errata del libro: ecuaciones (15.75) a (15.77), p. 699, dicen ∫₀₋^∞ f₂(t − λ)u(t − λ)e^(−sλ) dt (y lo mismo dentro de las integrales dobles de (15.76) y (15.77)); debe decir e^(−st) dt, porque la integral es la transformada (15.1) en la variable t, y con e^(−sλ), constante respecto de t, no sería una transformada de Laplace y el resultado (15.78) no se seguiría.
 :::
 
+## Origen del teorema de convolución
+
+$$
+F_1(s)\,F_2(s) = \int_{0^-}^{\infty} f_1(\lambda)\left[F_2(s)\,e^{-s\lambda}\right]d\lambda
+$$
+
+- El corchete es la transformada de $f_2(t - \lambda)\,u(t - \lambda)$.
+- Se cambia el orden de integración; el escalón recorta $\lambda$ entre 0 y $t$.
+
+$$
+F_1(s)\,F_2(s) = \int_{0^-}^{\infty}\left[\int_{0}^{t} f_1(\lambda)\,f_2(t - \lambda)\,d\lambda\right]e^{-st}\,dt
+$$
+
+::: {.ref}
+Sección 15.5, ecuaciones (15.73) a (15.78), pp. 698–699.
+:::
+
+::: {.notes}
+La demostración del teorema tiene tres pasos.
+Primero se escribe la transformada de f uno con lambda como variable de integración y se introduce F dos dentro de la integral, junto a la exponencial.
+Segundo, por el desplazamiento en el tiempo, el producto de F dos por e a la menos s lambda es la transformada de f dos retrasada lambda segundos, con su escalón; se la reemplaza por su integral en t.
+Tercero, se cambia el orden de las dos integrales.
+El escalón retrasado vale cero cuando lambda es mayor que t, de modo que la integral interior sólo se extiende de cero a t.
+Esa integral interior es la convolución de f uno y f dos, y la exterior es su transformada.
+El ejemplo del libro se controla también en el tiempo: la integral de cuatro e a la menos lambda por cinco e a la menos dos por t menos lambda da veinte por e a la menos t menos e a la menos dos t.
+:::
+
 ## El procedimiento gráfico
 
 ```{mermaid}
@@ -1101,12 +1584,63 @@ Errata del libro: problema de práctica 15.13, p. 703, dice «Dadas g(t) y f(t) 
 Errata del libro: problema de práctica 15.14, p. 705, dice «la señal que se muestra en la figura 15.15b)»; debe decir figura 15.25b), porque la figura 15.15 es el resultado del problema de práctica 15.12 y no tiene inciso b), y la excitación 10e⁻ᵗ está dibujada en la figura 15.25b).
 :::
 
-## Ejemplo 15.12 del libro: dos pulsos
+## Ejemplo 15.12 del libro: dos pulsos, planteo
 
 :::: {.columns}
 ::: {.column width="56%"}
 ![](img/cap15/fig-15-10.png){fig-alt="Figura 15.10: las dos señales del ejemplo 15.12; x1(t) vale 2 entre t = 0 y t = 1, y x2(t) vale 1 entre t = 1 y t = 3; las dos son nulas fuera de esos intervalos." width="100%"}
 :::
+::: {.column width="44%"}
+- Se pide $y = x_1 * x_2$.
+- Se voltea $x_1$: una ventana de altura 2 entre $t - 1$ y $t$.
+- $x_2(\lambda) = 1$ entre 1 y 3.
+- $y(t)$: 2 por la longitud superpuesta.
+:::
+::::
+
+::: {.ref}
+Sección 15.5, ejemplo 15.12, figuras 15.10 y 15.11, p. 700.
+:::
+
+::: {.notes}
+El ejemplo 15.12 del libro convoluciona dos pulsos: x uno vale dos durante el primer segundo, y x dos vale uno entre t igual a uno y t igual a tres.
+Se voltea y se desplaza el pulso corto.
+x uno de t menos lambda vale dos cuando t menos lambda está entre cero y uno, es decir cuando lambda está entre t menos uno y t: es una ventana de ancho uno cuyo borde derecho está en lambda igual a t y que avanza hacia la derecha al crecer t.
+El otro pulso queda fijo entre uno y tres.
+El producto vale dos por uno donde los dos se superponen y cero fuera, así que la convolución en cada instante es dos por la longitud de la superposición.
+Hay cinco casos, según dónde esté la ventana.
+:::
+
+## Ejemplo 15.12 del libro: dos pulsos, los cinco casos
+
+| Intervalo de $t$ | Superposición | $y(t)$ |
+|:--|:--|:--|
+| $t < 1$ | ninguna | $0$ |
+| $1 < t < 2$ | de 1 a $t$ | $\int_1^t 2\,d\lambda = 2\,(t - 1)$ |
+| $2 < t < 3$ | de $t - 1$ a $t$ | $2$ |
+| $3 < t < 4$ | de $t - 1$ a 3 | $\int_{t-1}^{3} 2\,d\lambda = 2\,(4 - t)$ |
+| $t > 4$ | ninguna | $0$ |
+
+: {tbl-colwidths="[26,30,44]"}
+
+- Los tramos empalman: 0, 2, 2 y 0 en $t = 1$, 2, 3 y 4.
+
+::: {.ref}
+Sección 15.5, ejemplo 15.12, figura 15.12, ecuaciones (15.12.1) a (15.12.5), pp. 700–701.
+:::
+
+::: {.notes}
+Mientras t es menor que uno, la ventana no llega al pulso y el producto es cero.
+Entre uno y dos, el borde derecho de la ventana ya entró: la superposición va de uno a t, y la integral de dos entre esos límites es dos por t menos uno, que crece linealmente.
+Entre dos y tres, la ventana queda entera dentro del pulso largo: la superposición tiene longitud uno y el resultado es constante, dos.
+Entre tres y cuatro, la ventana está dejando el pulso: la superposición va de t menos uno a tres, y el área baja linealmente hasta cero.
+Después de cuatro ya no se superponen.
+El control natural del método es que los tramos empalmen sin saltos, porque ninguna de las dos funciones tiene impulsos: cero en t igual a uno, dos en dos y en tres, y cero en cuatro.
+:::
+
+## Ejemplo 15.12 del libro: dos pulsos, solución
+
+:::: {.columns}
 ::: {.column width="44%"}
 $$
 y(t) = \begin{cases}
@@ -1118,31 +1652,57 @@ y(t) = \begin{cases}
 \end{cases}
 $$
 :::
+::: {.column width="56%"}
+- Un trapecio de 1 a 4: suma de los comienzos y de los finales.
+- Verificación en $s$: $Y(s) = X_1(s)\,X_2(s)$, cuatro rampas retrasadas.
+- Pendientes $2$, $0$, $-2$ y $0$ desde $t = 1$, 2, 3 y 4.
+- Área $4 = 2 \times 2$, el producto de las áreas.
+:::
 ::::
 
-- Un trapecio de 1 a 4: suma de los comienzos y de los finales.
-
 ::: {.ref}
-Sección 15.5, ejemplo 15.12, figuras 15.10 a 15.13, pp. 700–701.
+Sección 15.5, ejemplo 15.12, figura 15.13, ecuación (15.12.6), pp. 700–701.
 :::
 
 ::: {.notes}
-El ejemplo 15.12 del libro convoluciona dos pulsos: x uno vale dos durante el primer segundo, y x dos vale uno entre t igual a uno y t igual a tres.
-El libro voltea el pulso corto y lo desliza sobre el largo.
-Mientras no se superponen, antes de t igual a uno, el producto es cero.
-Entre uno y dos el pulso volteado entra en el largo y el área crece linealmente, con pendiente dos.
-Entre dos y tres el pulso corto queda entero adentro y el área es constante, dos por uno.
-Entre tres y cuatro sale, y el área baja hasta cero.
-Dos controles rápidos: el soporte va de la suma de los comienzos a la suma de los finales, y el área del trapecio, cuatro, es el producto de las áreas de los pulsos, dos por dos.
+El resultado es un trapecio: cero hasta t igual a uno, sube con pendiente dos hasta valer dos, se mantiene entre dos y tres y baja hasta cero en cuatro.
+Es distinto de cero entre la suma de los comienzos, cero más uno, y la suma de los finales, uno más tres.
+La verificación se hace en s, sin gráficos.
+Cada pulso es una compuerta, como la del ejemplo 15.5: dos por uno menos e a la menos s, sobre s, y e a la menos s menos e a la menos tres s, sobre s.
+El producto, desarrollado, es dos por e a la menos s, menos e a la menos dos s, menos e a la menos tres s, más e a la menos cuatro s, todo sobre s cuadrado.
+Cada término es una rampa retrasada: las pendientes acumuladas son dos, cero, menos dos y cero, el mismo trapecio.
+El área, cuatro, es el producto de las áreas de los pulsos, porque Y en cero es el producto de las dos transformadas en cero.
 :::
 
-## Ejemplo 15.13 del libro: convolución con un escalón
+## Ejemplo 15.13 del libro: con un escalón, planteo
 
 :::: {.columns}
 ::: {.column width="38%"}
 ![](img/cap15/fig-15-16.png){fig-alt="Figura 15.16: arriba, g(t), una rampa que sube de 0 a 1 entre t = 0 y t = 1 y cae a cero; abajo, el escalón unitario u(t)." width="100%" style="max-height: 60vh"}
 :::
 ::: {.column width="62%"}
+- Se pide $y = g * u$, con $g(t) = t$ entre 0 y 1.
+- Se voltea el escalón: $u(t - \lambda) = 1$ para $\lambda < t$.
+- Multiplicar por él recorta $g(\lambda)$ en $\lambda = t$.
+- $y(t)$ es el área de $g$ entre 0 y $t$: dos casos.
+:::
+::::
+
+::: {.ref}
+Sección 15.5, ejemplo 15.13, figuras 15.16 a 15.18, pp. 702–703.
+:::
+
+::: {.notes}
+El ejemplo 15.13 del libro convoluciona una rampa corta, que sube de cero a uno durante el primer segundo y cae a cero, con el escalón unitario.
+El libro lo resuelve dos veces, volteando primero la rampa y después el escalón, y muestra que el segundo camino es más corto.
+Volteado y desplazado, el escalón vale uno para lambda menor que t y cero después.
+Multiplicar por él equivale a recortar la rampa en lambda igual a t, de modo que la convolución es el área de g entre cero y t.
+Hay dos casos: t dentro de la rampa, y t más allá de su final.
+Con el otro orden, la rampa volteada ocupa de t menos uno a t, y tanto el integrando como los límites dependen de t: se llega a lo mismo con más operaciones.
+:::
+
+## Ejemplo 15.13 del libro: con un escalón, solución
+
 $$
 y(t) = \int_0^t g(\lambda)\,d\lambda =
 \begin{cases}
@@ -1151,28 +1711,29 @@ t^2/2, & 0 \le t \le 1 \\
 \end{cases}
 $$
 
-- Convolucionar con $u(t)$ es integrar: $Y(s) = G(s)/s$.
-- Conviene voltear el escalón, la función más simple.
-:::
-::::
+- Convolucionar con $u(t)$ es integrar: en $s$, dividir por $s$.
+- Verificación: $Y(s) = \dfrac{G(s)}{s} = \dfrac{1}{s^3} - \dfrac{e^{-s}}{s^3} - \dfrac{e^{-s}}{s^2}$.
+- Para $t > 1$: $\dfrac{t^2}{2} - \dfrac{(t - 1)^2}{2} - (t - 1) = \dfrac12$.
 
 ::: {.ref}
-Sección 15.5, ejemplo 15.13, figuras 15.16 a 15.19, pp. 702–703.
+Sección 15.5, ejemplo 15.13, figura 15.19, ecuaciones (15.13.3) y (15.13.4), pp. 702–703.
 :::
 
 ::: {.notes}
-El ejemplo 15.13 del libro convoluciona una rampa corta, que sube de cero a uno durante el primer segundo y cae a cero, con el escalón unitario.
-El libro lo resuelve dos veces, volteando primero la rampa y después el escalón, y muestra que el segundo camino es más corto.
-Volteado y desplazado, el escalón vale uno desde menos infinito hasta t, así que la integral del producto es el área de g hasta el instante t.
-Hasta t igual a uno esa área es t cuadrado sobre dos; después ya no crece y queda en un medio, el área total del triángulo.
+Hasta t igual a uno el área bajo la rampa es t cuadrado sobre dos; después ya no crece y queda en un medio, el área total del triángulo.
 Es una propiedad general: convolucionar con un escalón es integrar, y en s equivale a dividir por s.
+Esa propiedad da la verificación.
+La rampa corta se escribe, como en el ejemplo 15.6, con una rampa, una rampa retrasada un segundo y un escalón retrasado; su transformada, dividida por s, tiene tres términos.
+El primero se invierte en t cuadrado sobre dos; los otros dos comienzan en t igual a uno y dan, con signo menos, t menos uno al cuadrado sobre dos, y t menos uno.
+Para t mayor que uno la suma se reduce a un medio.
+En t igual a 0.5 segundos la integral numérica da 0.125, igual que la fórmula.
 :::
 
 ## Ejemplo 15.14 del libro: por desplazamiento
 
 :::: {.columns}
 ::: {.column width="34%"}
-![](img/cap15/fig-15-21.png){fig-alt="Figura 15.21: a) una fuente de corriente is(t), con la flecha hacia arriba, en paralelo con un resistor de 1 Ω y un inductor de 1 H; la corriente io baja por el inductor. b) La excitación is(t): un pulso de 1 A entre t = 0 y t = 2 s." style="max-height: 60vh"}
+![](img/cap15/fig-15-21.png){fig-alt="Figura 15.21: a) una fuente de corriente is(t), con la flecha hacia arriba, en paralelo con un resistor de 1 Ω y un inductor de 1 H; la corriente io baja por el inductor. b) La excitación is(t): un pulso de 1 A entre t = 0 y t = 2 s." width="100%" style="max-height: 64vh"}
 :::
 ::: {.column width="66%"}
 - $H(s) = \dfrac{1}{s + 1}$, $h(t) = e^{-t}$; pulso: $\dfrac{1 - e^{-2s}}{s}$.
@@ -1459,33 +2020,59 @@ En el ejemplo 15.16 del libro, una ecuación integrodiferencial, la integral se 
 La forma de la respuesta no se propuso: resultó de los polos.
 :::
 
-## Ejemplo 15.16 del libro: una ecuación integrodiferencial
+## Ejemplo 15.16 del libro: integrodiferencial, planteo
 
 $$
 y' + 5y + 6\int_0^t y\,d\tau = u(t),
 \qquad y(0) = 2
 $$
 
+- Derivada: $sY - y(0)$; integral desde 0: $Y/s$; escalón: $1/s$.
+
 $$
-sY - 2 + 5Y + 6Y/s = 1/s
-\;\Longrightarrow\;
-Y = \frac{2s + 1}{(s + 2)(s + 3)}
+\left[sY - 2\right] + 5Y + \frac{6}{s}\,Y = \frac{1}{s}
 $$
 
-- $Y = -3/(s + 2) + 5/(s + 3)$: $y(t) = (-3e^{-2t} + 5e^{-3t})\,u(t)$.
-- Control: $y(0) = -3 + 5 = 2$.
+- Por $s$: $(s^2 + 5s + 6)\,Y(s) = 2s + 1$.
+
+::: {.ref}
+Sección 15.6, ejemplo 15.16, ecuaciones (15.23) y (15.28), p. 707.
+:::
+
+::: {.notes}
+El ejemplo 15.16 del libro tiene una derivada y una integral de la misma incógnita.
+Tiene la forma de la ecuación de una malla R L C serie, en la que la derivada corresponde al inductor y la integral al capacitor.
+Se transforma cada término: la derivada da s Y menos la condición inicial, dos; la integral desde cero da Y sobre s; y el escalón, uno sobre s.
+Queda una ecuación algebraica en Y.
+Multiplicando toda la ecuación por s desaparecen las fracciones, y pasando la condición inicial al lado derecho resulta Y por s cuadrado más cinco s más seis igual a dos s más uno.
+No hizo falta derivar la ecuación para eliminar la integral, que es lo que requeriría el método en el tiempo, ni calcular una condición inicial adicional para la derivada.
+:::
+
+## Ejemplo 15.16 del libro: integrodiferencial, solución
+
+$$
+Y(s) = \frac{2s + 1}{(s + 2)(s + 3)} = \frac{-3}{s + 2} + \frac{5}{s + 3}
+$$
+
+$$
+y(t) = \left(-3e^{-2t} + 5e^{-3t}\right)u(t)
+$$
+
+- Residuos: $-3/1$ en $s = -2$ y $-5/(-1)$ en $s = -3$.
+- Verificación: al sustituir, $y' + 5y + 6\int_0^t y\,d\tau = 1$ para todo $t > 0$.
+- $y(0) = -3 + 5 = 2$; $y'(0^+) = 6 - 15 = -9 = 1 - 5 \times 2$.
 
 ::: {.ref}
 Sección 15.6, ejemplo 15.16, p. 707.
 :::
 
 ::: {.notes}
-El ejemplo 15.16 del libro tiene una derivada y una integral de la misma incógnita.
-Se transforma cada término: la derivada da s Y menos la condición inicial, dos; la integral desde cero da Y sobre s; y el escalón, uno sobre s.
-Multiplicando toda la ecuación por s desaparecen las fracciones: Y por s cuadrado más cinco s más seis es igual a dos s más uno.
 El denominador se factoriza en s más dos por s más tres, y los residuos se obtienen tapando cada factor: en menos dos, menos tres sobre uno; en menos tres, menos cinco sobre menos uno, cinco.
-El control con la condición inicial se cumple: menos tres más cinco es dos.
-No hizo falta derivar la ecuación para eliminar la integral, que es lo que requeriría el método en el tiempo.
+La respuesta no tiene término constante: el polo en el origen del escalón se canceló al multiplicar por s, como corresponde a una malla en la que el capacitor impide una corriente permanente.
+La verificación sustituye el resultado en la ecuación original.
+La derivada aporta seis y menos quince a las dos exponenciales; cinco y aporta menos quince y veinticinco; seis veces la integral aporta nueve y menos diez, más la constante uno.
+Los coeficientes de cada exponencial suman cero y queda uno, el escalón.
+La condición inicial se cumple, menos tres más cinco, y también la pendiente inicial, menos nueve, que es la que da la ecuación en cero más.
 :::
 
 ## Ejemplo D (original): el circuito
@@ -1607,8 +2194,8 @@ Con alfa igual a cero, el residuo K vale 7071 amperes a menos 175.95 grados.
 ::: {.column width="40%"}
 - $\alpha = 0$: $k = 14.107$ kA; pico 25.52 kA a 9.59 ms.
 - $\alpha = 30^\circ$: $k = 11.718$ kA.
-- $\alpha = \theta$: $k = 0$, comienza en régimen.
-- $\alpha = \theta - 90^\circ$: $k = I_m$, el máximo.
+- $\alpha = \theta$: $k = 0$; ya en régimen.
+- $\alpha = \theta - 90^\circ$: $k = I_m$, máximo.
 :::
 ::::
 

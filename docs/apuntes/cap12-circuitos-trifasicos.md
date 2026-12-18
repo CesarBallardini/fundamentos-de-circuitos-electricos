@@ -169,9 +169,45 @@ En la práctica predominan las fuentes en estrella (un generador o el secundario
 - en una carga en delta cada rama está entre dos líneas, y se agrega o se quita una carga en una fase sin necesidad de llegar a un neutro;
 - en una fuente en delta, si las tres tensiones no suman exactamente cero, la diferencia hace circular una corriente por el lazo de la delta, que sólo limitan las impedancias internas de las bobinas.
 
-### Ejemplo del libro, resuelto en una línea
+### Ejemplo 12.1 del libro: la secuencia de tres senoides
 
-- Ejemplo 12.1 (p. 508): las fases 10°, −230° (= 130°) y −110° muestran que $\mathbf{V}_{an}$ adelanta 120° a $\mathbf{V}_{cn}$ y ésta 120° a $\mathbf{V}_{bn}$: la secuencia es acb.
+Se pide la secuencia de fases de tres tensiones de 200 V de amplitud cuyas fases son 10° ($v_{an}$), −230° ($v_{bn}$) y −110° ($v_{cn}$) (p. 508).
+El ejemplo no tiene circuito: se resuelve con los ángulos.
+
+**Planteo.**
+La secuencia es el orden en que las tres tensiones llegan a su máximo.
+Una senoide $V_m\cos(\omega t + \phi)$ tiene su máximo cuando $\omega t = -\phi$, de modo que llega primero la de mayor ángulo de fase.
+Para comparar los tres ángulos hay que llevarlos antes a un mismo intervalo, por ejemplo entre −180° y 180°, sumando o restando 360°.
+
+**Ecuaciones.**
+Los fasores son
+
+$$
+\mathbf{V}_{an} = 200\angle 10^\circ\,\text{V},
+\qquad
+\mathbf{V}_{bn} = 200\angle{-230^\circ} = 200\angle 130^\circ\,\text{V},
+\qquad
+\mathbf{V}_{cn} = 200\angle{-110^\circ}\,\text{V}
+$$
+
+y las diferencias de fase entre ellos, tomadas siempre de la que adelanta a la que atrasa,
+
+$$
+\angle\mathbf{V}_{an} - \angle\mathbf{V}_{cn} = 10^\circ - (-110^\circ) = 120^\circ,
+\qquad
+\angle\mathbf{V}_{cn} - \angle\mathbf{V}_{bn} = -110^\circ - 130^\circ = -240^\circ = 120^\circ
+$$
+
+**Solución.**
+$\mathbf{V}_{an}$ adelanta 120° a $\mathbf{V}_{cn}$, y $\mathbf{V}_{cn}$ adelanta 120° a $\mathbf{V}_{bn}$: los máximos se suceden en el orden $a$, $c$, $b$, y la secuencia es **acb** (negativa).
+Es la forma de la ecuación (12.4) con todo el conjunto girado 10°.
+
+**Verificación.**
+Los instantes de máximo, expresados como ángulo $\omega t$ dentro de un período, son $-(-110^\circ) = 110^\circ$ para $v_{cn}$, $-130^\circ + 360^\circ = 230^\circ$ para $v_{bn}$ y $-10^\circ + 360^\circ = 350^\circ$ para $v_{an}$: están separados 120° y, leídos en forma cíclica a partir de $a$, dan $a$, $c$, $b$.
+El conjunto es además balanceado: los tres módulos son iguales y la suma de los fasores, $(196.96 + j34.73) + (-128.56 + j153.21) + (-68.40 - j187.94)$, es nula.
+Sin normalizar el ángulo de $\mathbf{V}_{bn}$, la comparación directa de 10° con −230° da que $\mathbf{V}_{an}$ adelanta 240° a $\mathbf{V}_{bn}$, que es lo mismo que atrasarla 120°; sólo la segunda forma permite leer el orden.
+
+El problema de práctica 12.1 hace el camino inverso: da una tensión de fase y la secuencia, y pide las otras dos.
 
 ??? example "Código del ejemplo 12.1"
 
@@ -242,6 +278,21 @@ $$
 !!! warning "Errata del libro"
     (12.11a), p. 510, dice $\mathbf{V}_{bc} = \mathbf{V}_{an} + \mathbf{V}_{nb} = \dots$; debe decir $\mathbf{V}_{ab}$ en el primer miembro, porque la expresión que sigue es $\mathbf{V}_{an} - \mathbf{V}_{bn}$, la tensión entre $a$ y $b$, y su resultado $\sqrt3\,V_p\angle 30^\circ$ es el de $\mathbf{V}_{ab}$.
 
+Cada paso de (12.11a) tiene su razón.
+El primero es la LTK: la tensión entre $a$ y $b$ es la suma de las tensiones del camino $a \to n \to b$.
+El segundo usa que invertir los subíndices cambia el signo, $\mathbf{V}_{nb} = -\mathbf{V}_{bn}$.
+El tercero pasa a forma rectangular, $1\angle{-120^\circ} = -\tfrac12 - j\tfrac{\sqrt3}{2}$, y resta.
+El último vuelve a forma polar: el módulo de $\tfrac32 + j\tfrac{\sqrt3}{2}$ es $\sqrt{\tfrac94 + \tfrac34} = \sqrt3$ y su ángulo, $\tan^{-1}(1/\sqrt3) = 30^\circ$.
+Las otras dos se obtienen igual, o girando el resultado, porque restar dos fasores girados 120° da la resta girada 120°:
+
+$$
+\mathbf{V}_{bc} = V_p\left[\left(-\frac12 - j\frac{\sqrt3}{2}\right) - \left(-\frac12 + j\frac{\sqrt3}{2}\right)\right] = -j\sqrt3\,V_p,
+\qquad
+\mathbf{V}_{ca} = V_p\left[\left(-\frac12 + j\frac{\sqrt3}{2}\right) - 1\right] = V_p\left(-\frac32 + j\frac{\sqrt3}{2}\right)
+$$
+
+El ángulo de $\mathbf{V}_{ca}$ es 150°, que el libro escribe −210°; las dos formas nombran el mismo fasor.
+
 El módulo de las tensiones de línea, $V_L$, es $\sqrt3$ veces el de las de fase, $V_p$:
 
 $$
@@ -283,7 +334,8 @@ $$
 \tag{12.15}
 $$
 
-Las tres tienen el mismo módulo y están a 120°, de modo que suman cero,
+La segunda igualdad de cada una usa que la impedancia es la misma en las tres fases: dividir por el mismo $\mathbf{Z}_Y = Z\angle\theta$ atrasa las tres tensiones el mismo ángulo $\theta$ y conserva los 120° que las separan.
+Las tres corrientes tienen el mismo módulo $V_p/Z$ y están a 120°, de modo que suman cero por el mismo cálculo de la ecuación (12.5),
 
 $$
 \mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c = 0
@@ -334,18 +386,34 @@ Cada fase de la figura 12.13 tiene una fuente de 110 V eficaces, una línea de $
 ![Figura 12.13: fuente en estrella con 110∠0° V en la fase a, 110∠−120° V en la b y 110∠−240° V en la c; cada terminal a, b, c pasa por una impedancia de línea de 5 − j2 Ω hasta los terminales A, B, C, y cada uno de éstos llega por una impedancia de 10 + j8 Ω a un nodo común; no hay conductor de neutro.](img/cap12/fig-12-13.png)
 
 **Planteo.**
-El sistema está balanceado; aunque no tiene neutro, el equivalente por fase vale.
-La impedancia total de una fase es la de la línea más la de la carga:
+Las tres fuentes tienen el mismo módulo y están a 120°, y las tres fases tienen las mismas impedancias: el sistema está balanceado.
+Aunque no tiene neutro, el equivalente por fase vale, porque el nodo común de la carga queda al potencial del neutro de la fuente.
+Se resuelve la fase $a$, con $\mathbf{V}_{an} = 110\angle 0^\circ$ V de referencia y la corriente $\mathbf{I}_a$ dirigida de la fuente a la carga; la fuente de la fase $c$, rotulada −240°, está a +120°.
+
+**Ecuaciones.**
+En el circuito de la fase $a$ (fuente, línea, carga y retorno ficticio por el neutro) la LTK da
+
+$$
+-\mathbf{V}_{an} + (5 - j2)\,\mathbf{I}_a + (10 + j8)\,\mathbf{I}_a = 0
+$$
+
+La línea y la carga llevan la misma corriente, de modo que están en serie y la impedancia total de la fase es su suma:
 
 $$
 \mathbf{Z}_Y = (5 - j2) + (10 + j8) = 15 + j6 = 16.155\angle 21.80^\circ\,\Omega
 $$
 
+El módulo es $\sqrt{15^2 + 6^2} = \sqrt{261}$ y el ángulo, $\tan^{-1}(6/15)$.
+
 **Solución.**
+Dividir dos fasores es dividir los módulos y restar los ángulos:
 
 $$
 \mathbf{I}_a = \frac{110\angle 0^\circ}{16.155\angle 21.80^\circ} = 6.809\angle{-21.80^\circ}\,\text{A}
 $$
+
+La corriente atrasa porque la impedancia total es inductiva: la reactancia de la carga ($+8\,\Omega$) supera a la de la línea ($-2\,\Omega$).
+Las otras dos corrientes se obtienen restando y sumando 120° al ángulo, en secuencia positiva:
 
 $$
 \mathbf{I}_b = 6.809\angle{-141.80^\circ}\,\text{A},
@@ -353,11 +421,16 @@ $$
 \mathbf{I}_c = 6.809\angle 98.20^\circ\,\text{A}
 $$
 
+El libro escribe $\mathbf{I}_c$ primero como $6.81\angle{-261.8^\circ}$ A, que es el mismo fasor: $-261.8^\circ + 360^\circ = 98.2^\circ$.
+
 **Lo que el ejemplo no pregunta.**
 La tensión que queda en cada fase de la carga es $\mathbf{V}_{AN} = \mathbf{I}_a(10 + j8) = 87.20\angle 16.86^\circ\,\text{V}$: de los 110 V de la fuente llegan 87.2 V, y la tensión de línea en la carga es $\sqrt3 \cdot 87.20 = 151.0\,\text{V}$ en lugar de 190.5 V.
 La línea de este ejemplo no es realista (su resistencia es la mitad de la de la carga), pero muestra que las impedancias en serie se suman como números complejos y no por sus módulos: con una línea capacitiva y una carga inductiva, el módulo de $\mathbf{Z}_Y$ (16.16 Ω) es menor que la suma de los módulos de la carga (12.81 Ω) y de la línea (5.39 Ω), 18.20 Ω.
 
 **Verificación.**
+Las tensiones de la fase $a$ cierran la LTK: la caída en la línea es $\mathbf{I}_a(5 - j2) = 26.55 - j25.29$ V y la tensión de la carga, $83.45 + j25.29$ V; suman $110 + j0$ V, la tensión de la fuente.
+En rectangulares, $\mathbf{I}_a = 6.32 - j2.53$, $\mathbf{I}_b = -5.35 - j4.21$ e $\mathbf{I}_c = -0.97 + j6.74$ A, cuya suma es nula: la LCK en el nodo común de la carga se cumple sin conductor de neutro.
+La LTK en el lazo que recorre las fases $a$ y $b$ completas, sin pasar por el equivalente por fase, también se cumple: $(\mathbf{I}_a - \mathbf{I}_b)\,\mathbf{Z}_Y = 165.00 + j95.26 = 190.53\angle 30^\circ$ V, que es $\mathbf{V}_{an} - \mathbf{V}_{bn}$.
 En ngspice, con las tres fuentes de 110 V a 0°, −120° y 120°, y las impedancias realizadas a $\omega = 1\,\text{rad/s}$ ($f = 1/2\pi$ Hz, 8 H para $j8$ y 0.5 F para $-j2$), la corriente de cada fuente es 6.809 A a −21.80°, −141.80° y 98.20°, y la tensión del nodo común de la carga respecto del neutro de la fuente es nula (del orden de $10^{-14}$ V) aunque no haya conductor que los una.
 El balance de potencia de este mismo circuito es el ejemplo 12.6 del libro (sección 12.7).
 
@@ -468,11 +541,15 @@ $$
 \qquad
 \mathbf{V}_{bc} = \sqrt3\,V_p\angle{-90^\circ} = \mathbf{V}_{BC},
 \qquad
-\mathbf{V}_{ca} = \sqrt3\,V_p\angle{-150^\circ} = \mathbf{V}_{CA}
+\mathbf{V}_{ca} = \sqrt3\,V_p\angle{-210^\circ} = \mathbf{V}_{CA}
 \tag{12.20}
 $$
 
-Sin impedancia de línea, cada rama de la delta tiene aplicada una tensión de línea completa, y las **corrientes de fase** de la carga son
+!!! warning "Errata del libro"
+    (12.20), p. 512, dice $\mathbf{V}_{ca} = \sqrt3\,V_p\angle{-150^\circ}$; debe decir $\sqrt3\,V_p\angle{-210^\circ}$, porque $\mathbf{V}_{ca} = \mathbf{V}_{cn} - \mathbf{V}_{an}$ está a $+150^\circ = -210^\circ$, como en (12.11c), y con −150° las tres tensiones de línea no sumarían cero.
+
+Las letras mayúsculas nombran los vértices de la carga y las minúsculas los terminales de la fuente; sin impedancia de línea, $A$ y $a$ son el mismo nodo, y de ahí las igualdades $\mathbf{V}_{ab} = \mathbf{V}_{AB}$.
+Cada rama de la delta tiene entonces aplicada una tensión de línea completa, y las **corrientes de fase** de la carga son
 
 $$
 \mathbf{I}_{AB} = \frac{\mathbf{V}_{AB}}{\mathbf{Z}_\Delta},
@@ -506,6 +583,9 @@ $$
 \tag{12.23}
 $$
 
+En el vértice $A$ entra la corriente de línea $\mathbf{I}_a$ y la de la rama $CA$, y sale la de la rama $AB$: $\mathbf{I}_a + \mathbf{I}_{CA} = \mathbf{I}_{AB}$; los otros dos vértices se escriben igual.
+Sumadas, las tres ecuaciones (12.23) dan $\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c = 0$ cualquiera sea la carga: una delta no tiene por dónde devolver corriente si no es por las líneas.
+Las tres corrientes de fase siguen la secuencia de las tensiones que las producen, y la de la rama $CA$ es la de la rama $AB$ atrasada 240°.
 Con $\mathbf{I}_{CA} = \mathbf{I}_{AB}\angle{-240^\circ}$,
 
 $$
@@ -550,7 +630,30 @@ El libro no dibuja este circuito; el esquema es propio.
 
 ![Esquema propio del ejemplo 12.3: a la izquierda, tres fuentes con el − en el neutro común n y el + en los terminales a, b y c: Van = 100∠10° V, Vbn = 100∠−110° V y Vcn = 100∠130° V; las líneas a, b y c, con las corrientes Ia, Ib e Ic hacia la derecha, llegan a los vértices A, B y C de una delta dibujada en escalera: la rama AB (8 Ω en serie con j4 Ω) baja de A a B con la corriente IAB, la rama BC baja de B a C con IBC, y la rama CA sube por la derecha de C a A con ICA; las tres ramas son iguales.](img/cap12/esquema-ejemplo-12-3.png)
 
-**Por la delta.**
+**Planteo.**
+No hay impedancia de línea, de modo que los vértices $A$, $B$ y $C$ de la delta están a las tensiones de los terminales $a$, $b$ y $c$ de la fuente.
+Las incógnitas son las tres corrientes de fase, con las referencias $A \to B$, $B \to C$ y $C \to A$, y las tres de línea, de la fuente a la carga.
+Hay dos caminos: calcular primero las corrientes de las ramas con la tensión de línea y obtener de ellas las de línea, o reemplazar la delta por su estrella equivalente y obtener las de línea directamente.
+Se siguen los dos y se comparan.
+
+**Ecuaciones.**
+Por la delta, la ley de Ohm en la rama $AB$ y la LCK en el vértice $A$:
+
+$$
+\mathbf{I}_{AB} = \frac{\mathbf{V}_{AB}}{\mathbf{Z}_\Delta} = \frac{\mathbf{V}_{an}\sqrt3\angle 30^\circ}{\mathbf{Z}_\Delta},
+\qquad
+\mathbf{I}_a = \mathbf{I}_{AB} - \mathbf{I}_{CA} = \mathbf{I}_{AB}\sqrt3\angle{-30^\circ}
+$$
+
+Por fase, la ecuación (12.18) con la estrella equivalente de la (12.28):
+
+$$
+\mathbf{I}_a = \frac{\mathbf{V}_{an}}{\mathbf{Z}_\Delta/3}
+$$
+
+Las dos expresiones de $\mathbf{I}_a$ son la misma: en la primera, los factores $\sqrt3\angle 30^\circ$ y $\sqrt3\angle{-30^\circ}$ se multiplican y dan 3.
+
+**Solución por la delta.**
 $\mathbf{Z}_\Delta = 8 + j4 = 8.944\angle 26.57^\circ\,\Omega$ y la tensión de línea es la de fase multiplicada por $\sqrt3\angle 30^\circ$:
 
 $$
@@ -573,10 +676,15 @@ $$
 \mathbf{I}_c = 33.54\angle 103.43^\circ\,\text{A}
 $$
 
-**Por fase.**
-Con $\mathbf{Z}_\Delta/3 = 2.981\angle 26.57^\circ\,\Omega$, $\mathbf{I}_a = 100\angle 10^\circ/2.981\angle 26.57^\circ = 33.54\angle{-16.57^\circ}\,\text{A}$, el mismo resultado sin pasar por la delta.
+Las corrientes de las ramas $BC$ y $CA$ son la de $AB$ girada −120° y +120°, y lo mismo vale para las de línea respecto de $\mathbf{I}_a$.
+El módulo de la corriente de línea se calcula con la corriente de fase sin redondear, 19.365 A: $\sqrt3 \cdot 19.365 = 33.54$ A (el libro, que multiplica el valor redondeado 19.36, escribe 33.53 A por este camino y 33.54 A por fase).
 
-**Verificación por potencia.**
+**Solución por fase.**
+Con $\mathbf{Z}_\Delta/3 = 2.667 + j1.333 = 2.981\angle 26.57^\circ\,\Omega$, $\mathbf{I}_a = 100\angle 10^\circ/2.981\angle 26.57^\circ = 33.54\angle{-16.57^\circ}\,\text{A}$, el mismo resultado sin pasar por la delta.
+El ángulo de la corriente de línea respecto de la tensión de fase de la fuente es el de la impedancia, $10^\circ - (-16.57^\circ) = 26.57^\circ$, como en cualquier circuito monofásico.
+
+**Verificación.**
+La LCK en el vértice $A$ se comprueba en forma rectangular, sin usar el factor $\sqrt3\angle{-30^\circ}$: $\mathbf{I}_{AB} - \mathbf{I}_{CA} = (18.835 + j4.499) - (-13.314 + j14.062) = 32.149 - j9.563 = 33.54\angle{-16.57^\circ}$ A.
 La potencia de las tres ramas de la delta, $3|\mathbf{I}_{AB}|^2\mathbf{Z}_\Delta = 3(19.365)^2(8 + j4) = 9000 + j4500\,\text{VA}$, es igual a la que entrega la fuente según el equivalente por fase, $3\mathbf{V}_{an}\mathbf{I}_a^* = 3(100\angle 10^\circ)(33.54\angle 16.57^\circ) = 9000 + j4500\,\text{VA}$.
 En ngspice ($\omega = 1$, 4 H para $j4$), la corriente de la rama $AB$ es 19.365 A a 13.43° y la de la fuente de la fase $a$ es 33.54 A a −16.57°.
 
@@ -662,13 +770,56 @@ $$
 con cada corriente de línea atrasada 30° respecto de su corriente de fase.
 Si hay impedancias de línea, lo práctico es convertir la fuente y la carga en estrellas equivalentes ($\mathbf{Z}_Y = \mathbf{Z}_\Delta/3$ para la carga, y la conversión de la fuente de la sección siguiente) y resolver por fase.
 
-### Ejemplo del libro, resuelto en una línea
+### Ejemplo 12.4 del libro: una delta capacitiva alimentada por una fuente en delta
 
-- Ejemplo 12.4 (p. 515): una delta de $20 - j15 = 25\angle{-36.87^\circ}\,\Omega$ alimentada por una fuente en delta con $\mathbf{V}_{ab} = 330\angle 0^\circ$ V tiene $\mathbf{I}_{AB} = 13.2\angle 36.87^\circ$, $\mathbf{I}_{BC} = 13.2\angle{-83.13^\circ}$ e $\mathbf{I}_{CA} = 13.2\angle 156.87^\circ$ A (adelantadas, porque la carga es capacitiva), y $\mathbf{I}_a = 22.86\angle 6.87^\circ$, $\mathbf{I}_b = 22.86\angle{-113.13^\circ}$, $\mathbf{I}_c = 22.86\angle 126.87^\circ$ A.
-  En ngspice la delta de fuentes necesita los dos recursos de la sección 12.9 (1 µΩ en serie con cada fuente y tres resistores de 1 MΩ en estrella a tierra), y cada fuente lleva 13.2 A, la misma corriente que la rama de la carga conectada entre sus terminales.
-  El libro no dibuja el circuito; el esquema es propio.
+Un generador en delta de secuencia positiva, con $\mathbf{V}_{ab} = 330\angle 0^\circ$ V, alimenta una delta balanceada de $20 - j15\,\Omega$ por rama; se piden las corrientes de fase de la carga y las de línea (pp. 515–516).
+El libro no dibuja el circuito; el esquema es propio.
 
-  ![Esquema propio del ejemplo 12.4: una fuente en delta dibujada en escalera, con Vab = 330∠0° V entre a y b (+ en a), Vbc = 330∠−120° V entre b y c (+ en b) y Vca = 330∠120° V por la izquierda entre c y a (+ en c); las líneas a, b y c, con Ia, Ib e Ic hacia la derecha, llegan a los vértices A, B y C de una delta de tres ramas iguales de 20 Ω en serie con un capacitor de −j15 Ω: AB baja de A a B con IAB, BC baja de B a C con IBC y CA sube por la derecha de C a A con ICA.](img/cap12/esquema-ejemplo-12-4.png)
+![Esquema propio del ejemplo 12.4: una fuente en delta dibujada en escalera, con Vab = 330∠0° V entre a y b (+ en a), Vbc = 330∠−120° V entre b y c (+ en b) y Vca = 330∠120° V por la izquierda entre c y a (+ en c); las líneas a, b y c, con Ia, Ib e Ic hacia la derecha, llegan a los vértices A, B y C de una delta de tres ramas iguales de 20 Ω en serie con un capacitor de −j15 Ω: AB baja de A a B con IAB, BC baja de B a C con IBC y CA sube por la derecha de C a A con ICA.](img/cap12/esquema-ejemplo-12-4.png)
+
+**Planteo.**
+La fuente y la carga están en delta y no hay impedancia de línea: cada rama de la carga queda conectada entre los mismos dos conductores que una de las fuentes y recibe su tensión, ecuación (12.30).
+Las tres tensiones son $330\angle 0^\circ$, $330\angle{-120^\circ}$ y $330\angle 120^\circ$ V, que aquí son a la vez tensiones de fase y de línea.
+Las incógnitas son las corrientes de las ramas, con las referencias $A \to B$, $B \to C$ y $C \to A$, y las de línea, de la fuente a la carga.
+
+**Ecuaciones.**
+La ley de Ohm en cada rama, ecuación (12.31), y la LCK en cada vértice, ecuación (12.32):
+
+$$
+\mathbf{I}_{AB} = \frac{\mathbf{V}_{ab}}{\mathbf{Z}_\Delta},
+\qquad
+\mathbf{I}_a = \mathbf{I}_{AB} - \mathbf{I}_{CA} = \mathbf{I}_{AB}\sqrt3\angle{-30^\circ}
+$$
+
+con $\mathbf{Z}_\Delta = 20 - j15 = 25\angle{-36.87^\circ}\,\Omega$ (módulo $\sqrt{20^2 + 15^2} = 25$, ángulo $-\tan^{-1}(15/20)$).
+
+**Solución.**
+La corriente de la rama $AB$ y, girándola ∓120°, las de las otras dos:
+
+$$
+\mathbf{I}_{AB} = \frac{330\angle 0^\circ}{25\angle{-36.87^\circ}} = 13.2\angle 36.87^\circ\,\text{A},
+\qquad
+\mathbf{I}_{BC} = 13.2\angle{-83.13^\circ}\,\text{A},
+\qquad
+\mathbf{I}_{CA} = 13.2\angle 156.87^\circ\,\text{A}
+$$
+
+Cada corriente adelanta 36.87° a la tensión de su rama, porque la carga es capacitiva.
+Las de línea tienen $\sqrt3$ veces ese módulo y atrasan 30° respecto de la corriente de fase correspondiente:
+
+$$
+\mathbf{I}_a = \sqrt3\,(13.2)\angle(36.87^\circ - 30^\circ) = 22.86\angle 6.87^\circ\,\text{A},
+\qquad
+\mathbf{I}_b = 22.86\angle{-113.13^\circ}\,\text{A},
+\qquad
+\mathbf{I}_c = 22.86\angle 126.87^\circ\,\text{A}
+$$
+
+**Verificación.**
+La LCK en el vértice $A$, en forma rectangular y sin el factor $\sqrt3\angle{-30^\circ}$: $\mathbf{I}_{AB} - \mathbf{I}_{CA} = (10.560 + j7.920) - (-12.139 + j5.185) = 22.699 + j2.735 = 22.86\angle 6.87^\circ$ A.
+Por el otro camino, el equivalente por fase: la fuente en delta equivale a una estrella con $\mathbf{V}_{an} = (330/\sqrt3)\angle{-30^\circ} = 190.53\angle{-30^\circ}$ V (sección 12.6) y la carga a una estrella de $\mathbf{Z}_\Delta/3 = 8.333\angle{-36.87^\circ}\,\Omega$, de modo que $\mathbf{I}_a = 190.53\angle{-30^\circ}/8.333\angle{-36.87^\circ} = 22.86\angle 6.87^\circ$ A.
+Por potencia: las tres ramas absorben $3|\mathbf{I}_{AB}|^2\mathbf{Z}_\Delta = 3(13.2)^2(20 - j15) = 10\,454.4 - j7840.8$ VA, y con magnitudes de línea, $\sqrt3\,V_LI_L = \sqrt3(330)(22.863) = 13\,068$ VA con $\cos\theta = 0.8$ en adelanto, es decir $13\,068(0.8 - j0.6)$, el mismo valor.
+En ngspice la delta de fuentes necesita los dos recursos de la sección 12.9 (1 µΩ en serie con cada fuente y tres resistores de 1 MΩ en estrella a tierra), y cada fuente lleva 13.2 A, la misma corriente que la rama de la carga conectada entre sus terminales.
 
 ??? example "Código del ejemplo 12.4"
 
@@ -791,13 +942,53 @@ La tabla 12.1 del libro reúne las fórmulas; ésta es la misma información ord
 En todas las filas, $\mathbf{I}_b = \mathbf{I}_a\angle{-120^\circ}$ e $\mathbf{I}_c = \mathbf{I}_a\angle +120^\circ$, y lo mismo para las tensiones.
 El libro recomienda no memorizar la tabla: cada fila se obtiene de la LTK y la LCK en una o dos líneas, o de pasar todo a Y-Y.
 
-### Ejemplo del libro, resuelto en una línea
+### Ejemplo 12.5 del libro: una estrella alimentada por una fuente en delta
 
-- Ejemplo 12.5 (p. 519): una estrella de $40 + j25 = 47.17\angle 32.01^\circ\,\Omega$ alimentada por una delta de 210 V con $\mathbf{V}_{ab}$ de referencia tiene $\mathbf{V}_{an} = 121.24\angle{-30^\circ}$ V en la fuente equivalente e $\mathbf{I}_a = 2.570\angle{-62.0^\circ}$, $\mathbf{I}_b = 2.570\angle 178.0^\circ$, $\mathbf{I}_c = 2.570\angle 58.0^\circ$ A.
-  En ngspice, con la fuente en delta (1 µΩ en serie) y el neutro de la carga a tierra por 1 GΩ, la tensión de la carga $\mathbf{V}_{aN}$ es 121.24 V a −30° y las corrientes de las tres ramas coinciden.
-  El libro no dibuja el circuito; el esquema es propio.
+Una fuente en delta de secuencia positiva y 210 V de línea alimenta una estrella balanceada de $40 + j25\,\Omega$ por fase; se piden las corrientes de fase, con $\mathbf{V}_{ab}$ como referencia (p. 519).
+El libro no dibuja el circuito; el esquema es propio.
 
-  ![Esquema propio del ejemplo 12.5: una fuente en delta dibujada en escalera, con Vab = 210∠0° V entre a y b (+ en a), Vbc = 210∠−120° V entre b y c (+ en b) y Vca = 210∠120° V por la izquierda entre c y a (+ en c); las líneas a, b y c, con Ia, Ib e Ic hacia la derecha, llegan a los terminales A, B y C de una estrella balanceada: cada fase es un resistor de 40 Ω en serie con una bobina de j25 Ω que termina en el neutro común N.](img/cap12/esquema-ejemplo-12-5.png)
+![Esquema propio del ejemplo 12.5: una fuente en delta dibujada en escalera, con Vab = 210∠0° V entre a y b (+ en a), Vbc = 210∠−120° V entre b y c (+ en b) y Vca = 210∠120° V por la izquierda entre c y a (+ en c); las líneas a, b y c, con Ia, Ib e Ic hacia la derecha, llegan a los terminales A, B y C de una estrella balanceada: cada fase es un resistor de 40 Ω en serie con una bobina de j25 Ω que termina en el neutro común N.](img/cap12/esquema-ejemplo-12-5.png)
+
+**Planteo.**
+La carga está en estrella, de modo que sus corrientes de fase son las de línea: hay tres incógnitas, $\mathbf{I}_a$, $\mathbf{I}_b$ e $\mathbf{I}_c$, y basta calcular una.
+La fuente da tensiones de línea, y cada rama de la carga recibe una tensión de fase que la fuente no tiene: se la obtiene reemplazando la delta de fuentes por su estrella equivalente, ecuación (12.38).
+La referencia de ángulos es $\mathbf{V}_{ab} = 210\angle 0^\circ$ V, no $\mathbf{V}_{an}$; todos los ángulos del resultado quedan medidos respecto de esa tensión de línea.
+
+**Ecuaciones.**
+La tensión de fase equivalente y el circuito por fase:
+
+$$
+\mathbf{V}_{an} = \frac{\mathbf{V}_{ab}}{\sqrt3}\angle{-30^\circ},
+\qquad
+\mathbf{I}_a = \frac{\mathbf{V}_{an}}{\mathbf{Z}_Y}
+$$
+
+con $\mathbf{Z}_Y = 40 + j25 = 47.17\angle 32.01^\circ\,\Omega$ (módulo $\sqrt{40^2 + 25^2} = \sqrt{2225}$, ángulo $\tan^{-1}(25/40)$).
+
+**Solución.**
+
+$$
+\mathbf{V}_{an} = \frac{210}{\sqrt3}\angle{-30^\circ} = 121.24\angle{-30^\circ}\,\text{V}
+$$
+
+$$
+\mathbf{I}_a = \frac{121.24\angle{-30^\circ}}{47.17\angle 32.01^\circ} = 2.570\angle{-62.0^\circ}\,\text{A}
+$$
+
+$$
+\mathbf{I}_b = \mathbf{I}_a\angle{-120^\circ} = 2.570\angle{-182.0^\circ} = 2.570\angle 178.0^\circ\,\text{A},
+\qquad
+\mathbf{I}_c = \mathbf{I}_a\angle 120^\circ = 2.570\angle 58.0^\circ\,\text{A}
+$$
+
+Los −62° de $\mathbf{I}_a$ reúnen dos atrasos distintos: 30° por pasar de la tensión de línea a la de fase y 32.01° por la impedancia inductiva.
+Respecto de su propia tensión de fase, cada corriente atrasa sólo 32.01°, y ése es el ángulo del factor de potencia, $\cos 32.01^\circ = 0.848$.
+
+**Verificación.**
+La LTK en el lazo $aANBba$, que es la ecuación (12.35) sin transformar la fuente: $\mathbf{I}_a - \mathbf{I}_b = (1.2065 - j2.2696) - (-2.5688 + j0.0899) = 3.7753 - j2.3596$ A, y $(3.7753 - j2.3596)(40 + j25) = 210.0 + j0.0$ V, la tensión $\mathbf{V}_{ab}$ de la fuente.
+Por el tercer camino, con la carga convertida en una delta de $3\mathbf{Z}_Y = 141.51\angle 32.01^\circ\,\Omega$: $\mathbf{I}_{AB} = 210\angle 0^\circ/141.51\angle 32.01^\circ = 1.484\angle{-32.01^\circ}$ A e $\mathbf{I}_a = \sqrt3(1.484)\angle(-32.01^\circ - 30^\circ) = 2.570\angle{-62.0^\circ}$ A.
+Por potencia: $3|\mathbf{I}_a|^2\mathbf{Z}_Y = 3(6.6067)(40 + j25) = 792.8 + j495.5$ VA, de módulo 934.9 VA, igual a $\sqrt3\,V_LI_L = \sqrt3(210)(2.5704)$.
+En ngspice, con la fuente en delta (1 µΩ en serie) y el neutro de la carga a tierra por 1 GΩ, la tensión de la carga $\mathbf{V}_{aN}$ es 121.24 V a −30° y las corrientes de las tres ramas coinciden.
 
 ??? example "Código del ejemplo 12.5"
 
@@ -856,6 +1047,11 @@ p = v_{AN}i_a + v_{BN}i_b + v_{CN}i_c = 2V_pI_p\bigl[\cos\omega t\cos(\omega t -
 \tag{12.43}
 $$
 
+!!! warning "Errata del libro"
+    (12.43), p. 520, dice $v_{CN}i_c + 2V_pI_p[\cos\omega t\cos(\omega t - \theta) \dots$; debe decir $v_{CN}i_c = 2V_pI_p[\cos\omega t\cos(\omega t - \theta) \dots$, porque el segundo renglón es la misma suma con las senoides de (12.41) y (12.42) sustituidas, no un término que se agrega.
+
+El factor 2 es el producto de los dos $\sqrt2$ de cada tensión y cada corriente.
+En las tres fases el ángulo entre tensión y corriente es el mismo $\theta$, el de la impedancia; lo que cambia de una fase a otra es el desfase de ±120° que llevan a la vez la tensión y la corriente.
 Con la identidad
 
 $$
@@ -863,13 +1059,19 @@ $$
 \tag{12.44}
 $$
 
-cada producto da un término constante $\tfrac12\cos\theta$ y uno de frecuencia doble; llamando $\alpha = 2\omega t - \theta$,
+cada producto da un término constante y uno de frecuencia doble.
+En la fase $a$, $A = \omega t$ y $B = \omega t - \theta$: la diferencia es $\theta$ y la suma, $2\omega t - \theta$.
+En la fase $b$ los dos argumentos llevan −120°: la diferencia sigue siendo $\theta$ y la suma es $2\omega t - \theta - 240^\circ$.
+En la fase $c$, con +120°, la suma es $2\omega t - \theta + 240^\circ$.
+Los tres términos constantes son iguales, $\tfrac12\cos\theta$, y se suman; los tres de frecuencia doble quedan a ∓240° entre sí, que es lo mismo que ±120°.
+Llamando $\alpha = 2\omega t - \theta$,
 
 $$
 p = V_pI_p\bigl[3\cos\theta + \cos\alpha + \cos(\alpha - 240^\circ) + \cos(\alpha + 240^\circ)\bigr] = V_pI_p\bigl[3\cos\theta + \cos\alpha + 2\cos\alpha\cos 240^\circ\bigr] = 3V_pI_p\cos\theta
 \tag{12.45}
 $$
 
+El paso intermedio usa $\cos(\alpha \mp 240^\circ) = \cos\alpha\cos 240^\circ \pm \operatorname{sen}\alpha\operatorname{sen}240^\circ$: los términos en $\operatorname{sen}\alpha$ se cancelan y quedan dos en $\cos\alpha$, que con $\cos 240^\circ = -\tfrac12$ suman $-\cos\alpha$ y anulan al tercero.
 Los tres términos de frecuencia $2\omega$ forman un conjunto balanceado (tres cosenos de igual amplitud a 120°) y se cancelan, igual que las tres tensiones de fase.
 La potencia de cada fase pulsa entre $V_pI_p(\cos\theta - 1)$ y $V_pI_p(\cos\theta + 1)$, como la de cualquier carga monofásica, pero la suma no pulsa: la potencia instantánea total es constante e igual a la potencia promedio, con la carga en estrella o en delta.
 Para una máquina eso significa un par constante en el eje, y es la segunda ventaja del sistema trifásico.
@@ -968,57 +1170,218 @@ $$
 \tag{12.58}
 $$
 
+!!! warning "Errata del libro"
+    (12.58), p. 522, dice $2(\pi r^2\ell)/3(\pi r'^2\ell) = 2r^2/2r'^2$; debe decir $2r^2/3r'^2$, porque al simplificar $\pi\ell$ quedan los dos conductores del monofásico sobre los tres del trifásico, y sólo con el 3 se llega a $\tfrac23(2) = 1.333$.
+
+El razonamiento tiene tres pasos.
+Para la misma potencia y la misma tensión entre conductores, la corriente del trifásico es $\sqrt3$ veces menor, de modo que cada conductor pierde un tercio de $I_L^2R'$.
+Con tres conductores en lugar de dos, la pérdida total del trifásico es $R'P_L^2/V_L^2$, la mitad de la del monofásico si los conductores fueran iguales.
+Esa ventaja se puede tomar como menores pérdidas o, lo que hace el libro, como conductores más delgados para las mismas pérdidas: la mitad de la sección en cada uno, y tres conductores de media sección suman 1.5 secciones contra las 2 del monofásico.
+El resultado depende de las hipótesis: la misma tensión **entre conductores**, la misma potencia, carga resistiva y la misma longitud.
 El monofásico usa un 33 % más de conductor; dicho al revés, el trifásico usa el 75 % del conductor del monofásico equivalente.
 Ésta es la razón económica de fondo por la que las redes de transmisión son trifásicas.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 12.6 del libro: el balance de potencia del ejemplo 12.2
 
-- Ejemplo 12.6 (p. 522), con el circuito del ejemplo 12.2: la fuente entrega $\mathbf{S}_s = 3\mathbf{V}_{an}\mathbf{I}_a^* = 3(110)(6.809\angle 21.80^\circ) = 2086.2 + j834.5\,\text{VA}$ (el libro la escribe con signo menos, como potencia absorbida por la fuente); la carga absorbe $3|\mathbf{I}_a|^2(10 + j8) = 1390.8 + j1112.6\,\text{VA}$ y la línea $3|\mathbf{I}_a|^2(5 - j2) = 695.4 - j278.2\,\text{VA}$, que suman lo entregado.
-    El libro, que redondea la corriente a 6.81 A, da 2087, 1391.7 y 695.6 W; la línea, capacitiva, entrega potencia reactiva en vez de absorberla.
-    En ngspice, que mide la corriente de la fuente entrando por su borne positivo, $3(110)\,\mathbf{I}^*$ con esa corriente da $-2086.2 - j834.5\,\text{VA}$, el valor del libro.
-    El circuito es el de la figura 12.13:
+Con el circuito del ejemplo 12.2 (figura 12.13) se piden las potencias activa, reactiva y compleja totales en la fuente y en la carga (p. 522).
 
-    ![Figura 12.13, el circuito del ejemplo 12.6: fuente en estrella con 110∠0° V en la fase a, 110∠−120° V en la b y 110∠−240° V en la c; cada terminal pasa por una impedancia de línea de 5 − j2 Ω hasta A, B y C, y cada uno de éstos llega por una impedancia de carga de 10 + j8 Ω a un nodo común; no hay conductor de neutro.](img/cap12/fig-12-13.png)
+![Figura 12.13, el circuito del ejemplo 12.6: fuente en estrella con 110∠0° V en la fase a, 110∠−120° V en la b y 110∠−240° V en la c; cada terminal pasa por una impedancia de línea de 5 − j2 Ω hasta A, B y C, y cada uno de éstos llega por una impedancia de carga de 10 + j8 Ω a un nodo común; no hay conductor de neutro.](img/cap12/fig-12-13.png)
 
-    ??? example "Código del ejemplo 12.6"
+**Planteo.**
+El sistema está balanceado, así que se calcula una fase y se multiplica por tres.
+Del ejemplo 12.2 se conocen la tensión de fase de la fuente, $\mathbf{V}_{an} = 110\angle 0^\circ$ V, y la corriente de línea, $\mathbf{I}_a = 6.809\angle{-21.80^\circ}$ A, que es también la de fase de la fuente, de la línea y de la carga.
+El libro escribe la potencia de la fuente con signo menos, como potencia absorbida; aquí se calcula la que **entrega**, que es positiva, y se compara con la que absorben la carga y la línea.
 
-        === "SPICE (Interactivo)"
+**Ecuaciones.**
+Para la fuente se usa la tensión y la corriente conjugada; para las impedancias, la forma $I^2\mathbf{Z}$ de la ecuación (12.52), que no requiere calcular antes la tensión de cada una:
 
-            ```spice
-            --8<-- "docs/apuntes/src/cap12/ejemplo_12_6.cir"
-            ```
+$$
+\mathbf{S}_s = 3\mathbf{V}_{an}\mathbf{I}_a^*,
+\qquad
+\mathbf{S}_L = 3|\mathbf{I}_a|^2(10 + j8),
+\qquad
+\mathbf{S}_\ell = 3|\mathbf{I}_a|^2(5 - j2)
+$$
 
-        === "Python"
+La conservación de la potencia compleja exige $\mathbf{S}_s = \mathbf{S}_L + \mathbf{S}_\ell$.
 
-            ```python title="ejemplo_12_6.py"
-            --8<-- "docs/apuntes/src/cap12/ejemplo_12_6.py"
-            ```
+**Solución.**
+Conjugar la corriente cambia el signo de su ángulo:
 
-        === "Octave"
+$$
+\mathbf{S}_s = 3(110\angle 0^\circ)(6.8088\angle 21.80^\circ) = 2246.9\angle 21.80^\circ = 2086.2 + j834.5\,\text{VA}
+$$
 
-            ```matlab title="ejemplo_12_6.m"
-            --8<-- "docs/apuntes/src/cap12/ejemplo_12_6.m"
-            ```
+Con $|\mathbf{I}_a|^2 = 6.8088^2 = 46.360\,\text{A}^2$ y $3|\mathbf{I}_a|^2 = 139.08\,\text{A}^2$,
 
-- Ejemplo 12.7 (p. 523): un motor que toma 5.6 kW con 220 V y 18.2 A de línea tiene $S = \sqrt3(220)(18.2) = 6935.1\,\text{VA}$ y $\text{fp} = 5600/6935.1 = 0.8075$.
+$$
+\mathbf{S}_L = 139.08\,(10 + j8) = 1390.8 + j1112.6\,\text{VA},
+\qquad
+\mathbf{S}_\ell = 139.08\,(5 - j2) = 695.4 - j278.2\,\text{VA}
+$$
 
-    ??? example "Código del ejemplo 12.7"
+La fuente entrega 2086.2 W y 834.5 var; la carga absorbe 1390.8 W y 1112.6 var.
+La línea absorbe 695.4 W y, por ser capacitiva, entrega 278.2 var en vez de absorberlos: la carga recibe más potencia reactiva que la que entrega la fuente.
+El libro, que redondea la corriente a 6.81 A, da 2087, 1391.7 y 695.6 W.
 
-        === "Python"
+**Verificación.**
+La suma de lo absorbido es $139.08\,(15 + j6) = 2086.2 + j834.5$ VA, lo que entrega la fuente.
+La potencia de la carga se confirma con su tensión, calculada en el ejemplo 12.2: $3\mathbf{V}_{AN}\mathbf{I}_a^* = 3(87.196\angle 16.86^\circ)(6.8088\angle 21.80^\circ) = 1781.1\angle 38.66^\circ$ VA, cuyo ángulo es el de la impedancia $10 + j8\,\Omega$ y cuyo módulo coincide con $\sqrt3\,V_LI_L = \sqrt3(151.03)(6.8088)$.
+Como la línea y la carga llevan la misma corriente, el rendimiento es el cociente de resistencias, $10/15 = 66.7\,\%$, igual a $1390.8/2086.2$.
+En ngspice, que mide la corriente de la fuente entrando por su borne positivo, $3(110)\,\mathbf{I}^*$ con esa corriente da $-2086.2 - j834.5\,\text{VA}$, el valor del libro.
 
-            ```python title="ejemplo_12_7.py"
-            --8<-- "docs/apuntes/src/cap12/ejemplo_12_7.py"
-            ```
+??? example "Código del ejemplo 12.6"
 
-        === "Octave"
+    === "SPICE (Interactivo)"
 
-            ```matlab title="ejemplo_12_7.m"
-            --8<-- "docs/apuntes/src/cap12/ejemplo_12_7.m"
-            ```
+        ```spice
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_6.cir"
+        ```
 
-- Ejemplo 12.8 (pp. 523–525): dos cargas en una línea de 240 kV, 60 Hz (30 kW con fp 0.6 y 45 kvar con fp 0.8, ambos atrasados) suman $\mathbf{S} = 90 + j85\,\text{kVA} = 123.8\angle 43.36^\circ\,\text{kVA}$, con fp 0.727; la corriente de línea es apenas $123.8\,\text{k}/(\sqrt3 \cdot 240\,\text{k}) = 297.8\,\text{mA}$ (cargas muy pequeñas para esa tensión), $\mathbf{I}_a = 297.8\angle{-43.36^\circ}$ mA con $\mathbf{V}_{an}$ de referencia; para llevar el fp a 0.9 hacen falta $Q_C = 90(\tan 43.36^\circ - \tan 25.84^\circ) = 41.41\,\text{kvar}$, 13.80 kvar por capacitor, y como en la delta cada capacitor está a 240 kV, $C = 13\,800/(2\pi \cdot 60 \cdot 240\,000^2) = 635.7\,\text{pF}$ (635.5 pF en el libro, por redondear $Q_C$).
+    === "Python"
 
-  ![Figura 12.22 del ejemplo 12.8, en dos partes. a) Tres conductores horizontales de los que se derivan, con puntos de conexión, dos cajas de carga balanceada (el libro rotula «Carga balanceada 1» las dos; la de la derecha es la carga 2). b) Las dos cargas reunidas en una caja «Carga combinada», y a la derecha tres capacitores C en delta: uno entre el conductor superior y el del medio, otro entre el del medio y el inferior, y el tercero entre el superior y el inferior.](img/cap12/fig-12-22.png)
+        ```python title="ejemplo_12_6.py"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_12_6.m"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_6.m"
+        ```
+
+!!! warning "Errata del libro"
+    Ejemplo 12.6, p. 522, dice «−2 087 Ω» y $\mathbf{S}_L = (1\,392 = j1\,113)$ VA; debe decir −2 087 W y $(1\,392 + j1\,113)$ VA, porque es una potencia activa y un número complejo cuya parte imaginaria es la reactiva de 1 113 var.
+
+### Ejemplo 12.7 del libro: el factor de potencia de un motor
+
+Un motor trifásico, que se trata como una carga balanceada en estrella, toma 5.6 kW con 220 V y 18.2 A de línea; se pide su factor de potencia (p. 523).
+El ejemplo no tiene circuito.
+
+**Planteo.**
+Los tres datos son magnitudes que se miden desde afuera del motor: la potencia activa total, la tensión entre líneas y la corriente de una línea.
+No se conoce la impedancia ni hace falta: el factor de potencia es el cociente entre la potencia activa y la aparente, y la aparente se obtiene de las magnitudes de línea.
+
+**Ecuaciones.**
+De las ecuaciones (12.50) y (12.53),
+
+$$
+S = \sqrt3\,V_LI_L,
+\qquad
+\text{fp} = \cos\theta = \frac{P}{S}
+$$
+
+**Solución.**
+
+$$
+S = \sqrt3\,(220)(18.2) = 6935.1\,\text{VA},
+\qquad
+\text{fp} = \frac{5600}{6935.1} = 0.8075
+$$
+
+El ángulo es $\theta = \cos^{-1}0.8075 = 36.15^\circ$ y la potencia reactiva, $Q = S\operatorname{sen}\theta = 4091$ var.
+Los datos no dicen si el factor de potencia es atrasado o adelantado; un motor de inducción es una carga inductiva y lo tiene atrasado.
+
+**Verificación.**
+Se reconstruye la estrella equivalente y se recalcula la potencia por otro camino.
+La tensión de fase es $220/\sqrt3 = 127.02$ V y la impedancia por fase, $127.02/18.2 = 6.979\,\Omega$ con ángulo 36.15°: $\mathbf{Z}_Y = 5.635 + j4.117\,\Omega$.
+La potencia disipada en las tres resistencias es $3I_L^2R = 3(18.2)^2(5.635) = 5600$ W, el dato.
+El mismo cociente $P/(\sqrt3\,V_LI_L)$ vale si el motor está conectado en delta, porque $\sqrt3\,V_LI_L$ es la potencia aparente de cualquier carga balanceada.
+
+??? example "Código del ejemplo 12.7"
+
+    === "Python"
+
+        ```python title="ejemplo_12_7.py"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_12_7.m"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_7.m"
+        ```
+
+### Ejemplo 12.8 del libro: dos cargas en paralelo y un banco de capacitores en delta
+
+Dos cargas balanceadas están conectadas a una línea de 240 kV eficaces, 60 Hz, en secuencia abc: la carga 1 toma 30 kW con factor de potencia 0.6 atrasado y la carga 2, 45 kvar con factor de potencia 0.8 atrasado (pp. 523–525).
+Se piden la potencia compleja del conjunto, las corrientes de línea, y la potencia y la capacitancia de tres capacitores en delta que lleven el factor de potencia a 0.9 atrasado.
+
+![Figura 12.22 del ejemplo 12.8, en dos partes. a) Tres conductores horizontales de los que se derivan, con puntos de conexión, dos cajas de carga balanceada (el libro rotula «Carga balanceada 1» las dos; la de la derecha es la carga 2). b) Las dos cargas reunidas en una caja «Carga combinada», y a la derecha tres capacitores C en delta: uno entre el conductor superior y el del medio, otro entre el del medio y el inferior, y el tercero entre el superior y el inferior.](img/cap12/fig-12-22.png)
+
+**Planteo.**
+Las cargas están en paralelo sobre las mismas tres líneas, y no se sabe ni importa cómo está conectada cada una: se suman sus potencias complejas, como en el capítulo 11.
+De cada carga se da una potencia distinta (la activa de una, la reactiva de la otra) y el factor de potencia; con el triángulo de potencias se completan las otras dos.
+La corriente de línea se obtiene de la potencia aparente total con $S = \sqrt3\,V_LI_L$, y su ángulo se mide respecto de la tensión de fase $\mathbf{V}_{an}$, que se toma como referencia.
+El banco es una carga más en paralelo, puramente reactiva.
+
+**Ecuaciones.**
+
+$$
+S_1 = \frac{P_1}{\cos\theta_1},
+\qquad
+S_2 = \frac{Q_2}{\operatorname{sen}\theta_2},
+\qquad
+\mathbf{S} = \mathbf{S}_1 + \mathbf{S}_2,
+\qquad
+I_L = \frac{S}{\sqrt3\,V_L}
+$$
+
+$$
+Q_C = P(\tan\theta_{\text{antiguo}} - \tan\theta_{\text{nuevo}}),
+\qquad
+C = \frac{Q_C/3}{\omega V_L^2}
+$$
+
+La última usa la tensión de línea porque, en delta, cada capacitor está conectado entre dos líneas.
+
+**Solución.**
+
+- a) Con $\cos\theta_1 = 0.6$, $\operatorname{sen}\theta_1 = 0.8$: $S_1 = 30/0.6 = 50$ kVA y $Q_1 = 50(0.8) = 40$ kvar.
+  Con $\cos\theta_2 = 0.8$, $\operatorname{sen}\theta_2 = 0.6$: $S_2 = 45/0.6 = 75$ kVA y $P_2 = 75(0.8) = 60$ kW.
+
+$$
+\mathbf{S} = (30 + j40) + (60 + j45) = 90 + j85 = 123.79\angle 43.36^\circ\,\text{kVA}
+$$
+
+El conjunto toma 90 kW y 85 kvar, con factor de potencia $\cos 43.36^\circ = 0.727$ atrasado.
+
+- b) La corriente de línea y, con $\mathbf{V}_{an}$ de referencia, sus tres fasores:
+
+$$
+I_L = \frac{123\,790}{\sqrt3\,(240\,000)} = 297.8\,\text{mA},
+\qquad
+\mathbf{I}_a = 297.8\angle{-43.36^\circ}\,\text{mA}
+$$
+
+$$
+\mathbf{I}_b = 297.8\angle{-163.36^\circ}\,\text{mA},
+\qquad
+\mathbf{I}_c = 297.8\angle 76.64^\circ\,\text{mA}
+$$
+
+La corriente es de una fracción de ampere porque las cargas son pequeñas para una línea de 240 kV.
+
+- c) Con $\theta_{\text{nuevo}} = \cos^{-1}0.9 = 25.84^\circ$, $\tan 43.36^\circ = 0.9444$ y $\tan 25.84^\circ = 0.4843$:
+
+$$
+Q_C = 90\,(0.9444 - 0.4843) = 41.41\,\text{kvar},
+\qquad
+\frac{Q_C}{3} = 13.80\,\text{kvar por capacitor}
+$$
+
+$$
+C = \frac{13\,804}{(2\pi \cdot 60)(240\,000)^2} = 635.7\,\text{pF}
+$$
+
+(el libro redondea $Q_C/3$ a 13.8 kvar y escribe 635.5 pF).
+
+**Verificación.**
+Las corrientes de las dos cargas, calculadas por separado, deben sumar la del conjunto: $I_{L1} = 50\,000/(\sqrt3 \cdot 240\,000) = 120.28$ mA a −53.13° e $I_{L2} = 180.42$ mA a −36.87°, es decir $(72.17 - j96.23) + (144.34 - j108.25) = 216.51 - j204.48 = 297.8\angle{-43.36^\circ}$ mA.
+Con el banco, la potencia reactiva baja a $85 - 41.41 = 43.59$ kvar y la potencia compleja es $90 + j43.59 = 100.0\angle 25.84^\circ$ kVA, con $\cos 25.84^\circ = 0.9$.
+La corriente de línea baja a $100\,000/(\sqrt3 \cdot 240\,000) = 240.6$ mA.
+Lo mismo se obtiene con corrientes: cada capacitor, de reactancia $1/(\omega C) = 4.1728\,\text{M}\Omega$, lleva $240\,000/4.1728\,\text{M}\Omega = 57.515$ mA, y el banco toma de cada línea $\sqrt3(57.515) = 99.62$ mA adelantados 90° respecto de $\mathbf{V}_{an}$; sumados a la corriente de las cargas, $216.51 - j204.48 + j99.62 = 216.51 - j104.86 = 240.6\angle{-25.84^\circ}$ mA.
+El mismo banco en estrella necesitaría $3C = 1907$ pF por rama, a la tensión de fase de 138.6 kV.
 
 ??? example "Código del ejemplo 12.8"
 
@@ -1033,9 +1396,6 @@ El monofásico usa un 33 % más de conductor; dicho al revés, el trifásico usa
         ```matlab title="ejemplo_12_8.m"
         --8<-- "docs/apuntes/src/cap12/ejemplo_12_8.m"
         ```
-
-!!! warning "Errata del libro"
-    Ejemplo 12.6, p. 522, dice «−2 087 Ω» y $\mathbf{S}_L = (1\,392 = j1\,113)$ VA; debe decir −2 087 W y $(1\,392 + j1\,113)$ VA, porque es una potencia activa y un número complejo cuya parte imaginaria es la reactiva de 1 113 var.
 
 !!! warning "Errata del libro"
     Ejemplo 12.8, p. 524, dice que cada corriente de línea se atrasa 53.13° (y 36.87°) de la tensión de línea; debe decir de la tensión de fase $\mathbf{V}_{an}$, porque $\theta$ es el ángulo de la impedancia y respecto de $\mathbf{V}_{ab}$ el atraso es $\theta + 30^\circ$.
@@ -1163,12 +1523,73 @@ Lo mismo se hace con las otras conexiones de tres conductores (Y-Δ, Δ-Δ, Δ-Y
 
 La potencia de un sistema desbalanceado es la suma de las potencias de las tres fases, calculadas una por una con (12.46) o (12.49); ya no es el triple de una de ellas.
 
-### Ejemplo del libro, resuelto en una línea
+### Ejemplo 12.9 del libro: una estrella desbalanceada con neutro
 
-- Ejemplo 12.9 (p. 526): con 100 V en secuencia acb ($\mathbf{V}_{BN} = 100\angle 120^\circ$, $\mathbf{V}_{CN} = 100\angle{-120^\circ}$) y $\mathbf{Z}_A = 15$, $\mathbf{Z}_B = 10 + j5$, $\mathbf{Z}_C = 6 - j8\,\Omega$ con neutro, $\mathbf{I}_a = 6.667\angle 0^\circ$, $\mathbf{I}_b = 8.944\angle 93.43^\circ$, $\mathbf{I}_c = 10\angle{-66.87^\circ}$ e $\mathbf{I}_n = 10.06\angle 178.47^\circ$ A.
-  Si se quitara el neutro, el de la carga se correría a $\mathbf{V}_{Nn} = 47.80\angle{-12.48^\circ}$ V.
+La carga en estrella de la figura 12.23 tiene $\mathbf{Z}_A = 15\,\Omega$, $\mathbf{Z}_B = 10 + j5\,\Omega$ y $\mathbf{Z}_C = 6 - j8\,\Omega$, y recibe tensiones balanceadas de 100 V en secuencia acb; se piden las corrientes de línea y la de neutro (p. 526).
 
-  ![Figura 12.23, la carga del ejemplo 12.9: cuatro terminales a la izquierda, por los que entran Ia, In, Ib e Ic; la impedancia ZA baja del terminal A al neutro N, ZB va de N al terminal B y ZC de N al terminal C; el conductor de neutro, con In, llega a N; las flechas VAN, VBN y VCN marcan las tensiones de fase de la carga; las fuentes no se dibujan.](img/cap12/fig-12-23.png)
+![Figura 12.23, la carga del ejemplo 12.9: cuatro terminales a la izquierda, por los que entran Ia, In, Ib e Ic; la impedancia ZA baja del terminal A al neutro N, ZB va de N al terminal B y ZC de N al terminal C; el conductor de neutro, con In, llega a N; las flechas VAN, VBN y VCN marcan las tensiones de fase de la carga; las fuentes no se dibujan.](img/cap12/fig-12-23.png)
+
+**Planteo.**
+El conductor de neutro, sin impedancia, mantiene el nodo $N$ al potencial del neutro de la fuente: cada impedancia tiene aplicada su tensión de fase, y las tres ramas se resuelven por separado.
+En secuencia acb, con $\mathbf{V}_{AN}$ de referencia, la fase $c$ atrasa 120° y la $b$ adelanta 120°:
+
+$$
+\mathbf{V}_{AN} = 100\angle 0^\circ\,\text{V},
+\qquad
+\mathbf{V}_{BN} = 100\angle 120^\circ\,\text{V},
+\qquad
+\mathbf{V}_{CN} = 100\angle{-120^\circ}\,\text{V}
+$$
+
+Las corrientes de línea se toman hacia la carga y la de neutro, como en la figura, también hacia el nodo $N$.
+
+**Ecuaciones.**
+La ley de Ohm en cada rama, ecuación (12.59), y la LCK en $N$, ecuación (12.60): las cuatro corrientes entran a $N$ y su suma es nula.
+
+$$
+\mathbf{I}_a = \frac{\mathbf{V}_{AN}}{\mathbf{Z}_A},
+\qquad
+\mathbf{I}_b = \frac{\mathbf{V}_{BN}}{\mathbf{Z}_B},
+\qquad
+\mathbf{I}_c = \frac{\mathbf{V}_{CN}}{\mathbf{Z}_C},
+\qquad
+\mathbf{I}_n = -(\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c)
+$$
+
+**Solución.**
+Con $\mathbf{Z}_B = 11.180\angle 26.57^\circ\,\Omega$ y $\mathbf{Z}_C = 10\angle{-53.13^\circ}\,\Omega$,
+
+$$
+\mathbf{I}_a = \frac{100\angle 0^\circ}{15} = 6.667\angle 0^\circ\,\text{A},
+\qquad
+\mathbf{I}_b = \frac{100\angle 120^\circ}{11.180\angle 26.57^\circ} = 8.944\angle 93.43^\circ\,\text{A}
+$$
+
+$$
+\mathbf{I}_c = \frac{100\angle{-120^\circ}}{10\angle{-53.13^\circ}} = 10\angle{-66.87^\circ}\,\text{A}
+$$
+
+(el libro redondea la última cifra del ángulo de $\mathbf{I}_b$ y escribe 93.44°).
+Para sumarlas se pasan a forma rectangular:
+
+$$
+\mathbf{I}_a + \mathbf{I}_b + \mathbf{I}_c = 6.667 + (-0.536 + j8.928) + (3.928 - j9.196) = 10.059 - j0.268\,\text{A}
+$$
+
+$$
+\mathbf{I}_n = -10.059 + j0.268 = 10.06\angle 178.47^\circ\,\text{A}
+$$
+
+(el libro, que suma valores de dos decimales, escribe 178.4°).
+Las tres corrientes tienen módulos distintos y no están a 120°: la corriente de neutro es mayor que la de cualquiera de las líneas.
+
+**Verificación.**
+La potencia compleja de la carga se calcula de dos maneras independientes.
+Con las tensiones y las corrientes, $\sum\mathbf{V}_{kN}\mathbf{I}_k^* = 666.7 + (800 + j400) + (600 - j800) = 2066.7 - j400$ VA.
+Con las impedancias, $|\mathbf{I}_a|^2(15) + |\mathbf{I}_b|^2(10 + j5) + |\mathbf{I}_c|^2(6 - j8) = 44.444(15) + 80.00(10 + j5) + 100(6 - j8)$, el mismo valor.
+Si se quitara el neutro, el de la carga se correría a $\mathbf{V}_{Nn} = 47.80\angle{-12.48^\circ}$ V, según la fórmula de Millman con $\sum\mathbf{Y}_k = 0.2067 + j0.0400$ S; el numerador de esa fórmula es la suma de las tres corrientes calculadas arriba.
+La secuencia influye en el resultado: con las mismas impedancias y secuencia abc, la corriente de neutro sería de 11.36 A.
+Las tres lecturas de wattímetro de esta carga son el ejemplo 12.13.
 
 ??? example "Código del ejemplo 12.9"
 
@@ -1200,6 +1621,17 @@ Se piden las corrientes de línea, la potencia compleja de la carga y la de la f
 **Planteo.**
 El libro escribe dos ecuaciones de malla; aquí se resuelve por nodos, con la tensión del neutro de la carga como única incógnita, y se comparan los resultados.
 Las admitancias son $\mathbf{Y}_A = 1/j5 = -j0.2$, $\mathbf{Y}_B = 0.1$ y $\mathbf{Y}_C = 1/(-j10) = j0.1\,\text{S}$, que suman $0.1 - j0.1\,\text{S}$.
+La referencia es el neutro $n$ de la fuente, donde las tres tensiones de fase son conocidas; las corrientes de línea van de la fuente a la carga.
+
+**Ecuaciones.**
+Sin conductor de neutro, las tres corrientes de línea llegan al nodo $N$ y su suma es nula.
+Cada una es la admitancia de su rama por la tensión que la rama tiene aplicada, que ya no es la de la fuente sino la diferencia con $\mathbf{V}_{Nn}$:
+
+$$
+\mathbf{Y}_A(\mathbf{V}_{an} - \mathbf{V}_{Nn}) + \mathbf{Y}_B(\mathbf{V}_{bn} - \mathbf{V}_{Nn}) + \mathbf{Y}_C(\mathbf{V}_{cn} - \mathbf{V}_{Nn}) = 0
+$$
+
+Es una ecuación con una incógnita, y despejada es la fórmula de Millman de esta sección.
 
 **Solución.**
 El numerador de Millman es $-j0.2(120) + 0.1(120\angle{-120^\circ}) + j0.1(120\angle 120^\circ) = -16.392 - j40.392$, y
@@ -1240,6 +1672,20 @@ El neutro de la carga se corre 308 V, más que la tensión de la fuente, y las t
 Además, la fuente de la fase $b$ **absorbe** 790.6 W: en un sistema desbalanceado una fuente puede recibir potencia activa mientras las otras dos la entregan.
 
 **Verificación.**
+El camino del libro, por mallas, da las mismas corrientes.
+Con $\mathbf{I}_1$ en el lazo de las fases $a$ y $b$ e $\mathbf{I}_2$ en el de las fases $b$ y $c$, las dos en sentido horario, la LTK da
+
+$$
+\begin{bmatrix} 10 + j5 & -10 \\ -10 & 10 - j10 \end{bmatrix}
+\begin{bmatrix} \mathbf{I}_1 \\ \mathbf{I}_2 \end{bmatrix}
+=
+\begin{bmatrix} \mathbf{V}_{an} - \mathbf{V}_{bn} \\ \mathbf{V}_{bn} - \mathbf{V}_{cn} \end{bmatrix}
+=
+\begin{bmatrix} 207.85\angle 30^\circ \\ 207.85\angle{-90^\circ} \end{bmatrix}
+$$
+
+Los segundos miembros son tensiones de línea, y el resistor de 10 Ω de la fase $b$ es el elemento compartido.
+Por Cramer, $\Delta = (10 + j5)(10 - j10) - 100 = 50 - j50$, $\Delta_1 = 2839.2 - j2839.2$ y $\Delta_2 = 2839.2 - j1039.2$, de donde $\mathbf{I}_1 = 56.78\angle 0^\circ$ A e $\mathbf{I}_2 = 38.78 + j18.00 = 42.76\angle 24.90^\circ$ A (el libro redondea la última cifra y escribe 42.75 A).
 En ngspice ($\omega = 1$, 5 H y 0.1 F), las corrientes de las tres fuentes son 56.78 A, 25.46 A y 42.76 A con los ángulos de arriba, y el nodo neutro de la carga queda a 308.24 V con −67.09°.
 El libro, que redondea las corrientes, da $j16\,120$, $-j18\,276$ y $6480 - j2156$ VA.
 
@@ -1419,6 +1865,26 @@ Cuando las impedancias se dan como números y no como inductancias y capacitanci
 El ejemplo simula un Y-Δ con fuentes de 100 V, líneas de 1 Ω y una delta de 100 Ω en serie con 0.2 H por rama, y pide $\mathbf{I}_{aA}$, $\mathbf{V}_{AB}$ e $\mathbf{I}_{AC}$ (pp. 529–530).
 
 ![Figura 12.27 del ejemplo 12.11: tres fuentes de 100∠0°, 100∠−120° y 100∠120° V con el − en el neutro n y el + hacia los terminales a, b y c; cada línea tiene un resistor de 1 Ω hasta A, B y C; la delta está dibujada en escalera: 100 Ω en serie con 0.2 H de A a B, lo mismo de B a C, y la tercera rama, 100 Ω en serie con 0.2 H, une A con C por la derecha.](img/cap12/fig-12-27.png)
+
+**Planteo.**
+Cada fuente de fase es una fuente de ca con su módulo y su ángulo, y el análisis es un barrido de un solo punto en 60 Hz.
+A esa frecuencia el inductor de 0.2 H tiene una reactancia $\omega L = 2\pi(60)(0.2) = 75.40\,\Omega$, pero al simulador se le da la inductancia.
+Las tres magnitudes pedidas tienen cada una su referencia: $\mathbf{I}_{aA}$ va de la fuente a la carga por la línea $a$; $\mathbf{V}_{AB}$ es la tensión entre dos vértices de la carga, después de la caída en las líneas; $\mathbf{I}_{AC}$ recorre la tercera rama de $A$ hacia $C$, en sentido opuesto a la $\mathbf{I}_{CA}$ de la sección 12.4.
+Los vértices de la carga se nombran `xa`, `xb` y `xc`, para que no coincidan con los terminales de la fuente.
+
+**Ecuaciones.**
+El simulador plantea y resuelve las ecuaciones nodales del circuito completo.
+Como el sistema está balanceado, el resultado se puede anticipar por fase, con la delta convertida en estrella y la línea en serie:
+
+$$
+\mathbf{I}_{aA} = \frac{\mathbf{V}_{an}}{1 + \mathbf{Z}_\Delta/3},
+\qquad
+\mathbf{V}_{AB} = \bigl(\mathbf{V}_{an} - 1\,\Omega \cdot \mathbf{I}_{aA}\bigr)\sqrt3\angle 30^\circ,
+\qquad
+\mathbf{I}_{AC} = -\mathbf{I}_{CA} = -\frac{\mathbf{V}_{AB}\angle 120^\circ}{\mathbf{Z}_\Delta}
+$$
+
+**Solución.**
 Ésta es la netlist de ngspice equivalente al esquema de la figura 12.28 del libro:
 
 ```text
@@ -1447,7 +1913,12 @@ print -i(va) v(xa,xb) i(lac)
 
 La corriente de una fuente de ngspice se mide entrando por su borne positivo, y por eso la de línea es `-i(va)`.
 La salida es $1.8964 - j1.3882$ A, $145.95 + j87.04$ V y $0.5475 - j1.2416$ A, es decir $\mathbf{I}_{aA} = 2.350\angle{-36.20^\circ}$ A, $\mathbf{V}_{AB} = 169.94\angle 30.81^\circ$ V e $\mathbf{I}_{AC} = 1.357\angle{-66.20^\circ}$ A, los valores del listado del libro.
-A mano, por fase: $\mathbf{Z}_\Delta = 100 + j75.40\,\Omega$, $\mathbf{Z}_\Delta/3 + 1 = 34.33 + j25.13\,\Omega$, e $\mathbf{I}_a = 100/(34.33 + j25.13) = 2.350\angle{-36.20^\circ}$ A; la tensión de fase de la carga, $\mathbf{I}_a\mathbf{Z}_\Delta/3$, multiplicada por $\sqrt3\angle 30^\circ$ da $\mathbf{V}_{AB}$.
+
+**Verificación.**
+A mano, por fase: $\mathbf{Z}_\Delta = 100 + j75.40 = 125.24\angle 37.02^\circ\,\Omega$, $\mathbf{Z}_\Delta/3 + 1 = 34.33 + j25.13 = 42.55\angle 36.20^\circ\,\Omega$, e $\mathbf{I}_a = 100/(34.33 + j25.13) = 2.350\angle{-36.20^\circ}$ A; la tensión de fase de la carga, $\mathbf{I}_a\mathbf{Z}_\Delta/3$, multiplicada por $\sqrt3\angle 30^\circ$ da $\mathbf{V}_{AB}$.
+Con números: la tensión de fase en la carga es la de la fuente menos la caída en 1 Ω, $100 - (1.896 - j1.388) = 98.10 + j1.39 = 98.11\angle 0.81^\circ$ V, y $\mathbf{V}_{AB} = \sqrt3\,(98.11)\angle(0.81^\circ + 30^\circ) = 169.94\angle 30.81^\circ$ V.
+La corriente de la rama $AB$ es $169.94\angle 30.81^\circ/125.24\angle 37.02^\circ = 1.357\angle{-6.20^\circ}$ A, que es $\mathbf{I}_{aA}$ dividida por $\sqrt3$ y adelantada 30°; la de la rama $CA$ está 120° más adelante, a 113.80°, y cambiarle el sentido resta 180°: $\mathbf{I}_{AC} = 1.357\angle{-66.20^\circ}$ A.
+El balance de potencia activa también se cumple: las fuentes entregan $3(100)(2.3502)\cos 36.20^\circ = 568.92$ W, las líneas disipan $3(2.3502)^2(1) = 16.57$ W y la delta $3(1.3569)^2(100) = 552.35$ W.
 
 ??? example "Código del ejemplo 12.11"
 
@@ -1475,10 +1946,64 @@ La figura 12.30 del libro es una fuente en delta ($\mathbf{V}_{ab} = 208\angle 1
 
 ![Figura 12.30 del ejemplo 12.12: una fuente en delta dibujada en escalera, con 208∠10° V entre a y b (+ arriba), 208∠−110° V entre b y c (+ arriba) y 208∠130° V por la izquierda entre c y a (+ abajo); cada línea tiene 2 Ω en serie con j5 Ω hasta A, B y C; la carga es una delta desbalanceada con 50 Ω de A a B, j30 Ω de B a C y un capacitor de −j40 Ω que une A con C por la derecha.](img/cap12/fig-12-30.png)
 
-- Con 1 µΩ en serie con cada fuente y 1 MΩ a tierra, ngspice da $\mathbf{I}_{bB} = 9.106\angle 168.48^\circ$ A, $\mathbf{I}_{BC} = 5.500\angle 172.47^\circ$ A e $\mathbf{I}_{ab} = 5.959\angle{-177.18^\circ}$ A, y las tres mallas del libro resueltas con NumPy dan las mismas corrientes de línea y de carga.
-- Las corrientes de línea y de carga no dependen de cómo se reparta la corriente dentro de la fuente, pero $\mathbf{I}_{ab}$ sí: con fuentes ideales cualquier corriente que circule por el lazo de la delta cumple la LTK, porque las tres tensiones suman cero.
-  Lo que la fija es suponer que las tres fuentes tienen la misma impedancia interna; entonces la LTK en el lazo exige $\mathbf{I}_{ab} + \mathbf{I}_{bc} + \mathbf{I}_{ca} = 0$, y con la LCK en $a$ y $b$ resulta $\mathbf{I}_{ab} = (\mathbf{I}_{bB} - \mathbf{I}_{aA})/3$.
-  Con las corrientes de línea de este circuito eso da $5.959\angle{-177.18^\circ}$ A, el valor de la simulación (el libro obtiene 5.958 A con 0.01 Ω en cada fuente); con 1 Ω en cada fuente, que ya no es despreciable frente a las líneas, ngspice da 5.912 A.
+**Planteo.**
+La carga es desbalanceada y las líneas tienen impedancia: no hay equivalente por fase, y el circuito se resuelve entero.
+El libro lo simula en PSpice y lo comprueba por mallas; aquí se plantean las mallas y se confirma con ngspice.
+Se toman tres corrientes de lazo en sentido horario: $\mathbf{I}_1$ en el lazo $aABb$ (fuente $\mathbf{V}_{ab}$, línea $a$, rama $AB$, línea $b$), $\mathbf{I}_2$ en el lazo $bBCc$ (fuente $\mathbf{V}_{bc}$, línea $b$, rama $BC$, línea $c$) e $\mathbf{I}_3$ en el lazo de la delta de carga.
+Con esos lazos, $\mathbf{I}_{aA} = \mathbf{I}_1$, $\mathbf{I}_{bB} = \mathbf{I}_2 - \mathbf{I}_1$, $\mathbf{I}_{cC} = -\mathbf{I}_2$ e $\mathbf{I}_{BC} = \mathbf{I}_2 - \mathbf{I}_3$.
+La corriente $\mathbf{I}_{ab}$, que circula dentro de la fuente de $a$ hacia $b$, no queda determinada por estos tres lazos y se trata aparte.
+
+**Ecuaciones.**
+La impedancia propia de cada lazo es la suma de las que recorre: $2(2 + j5) + 50 = 54 + j10\,\Omega$ en el lazo 1, $2(2 + j5) + j30 = 4 + j40\,\Omega$ en el 2 y $50 + j30 - j40 = 50 - j10\,\Omega$ en el 3.
+Las compartidas son la línea $b$ entre los lazos 1 y 2, la rama $AB$ entre el 1 y el 3 y la rama $BC$ entre el 2 y el 3:
+
+$$
+\begin{bmatrix} 54 + j10 & -(2 + j5) & -50 \\ -(2 + j5) & 4 + j40 & -j30 \\ -50 & -j30 & 50 - j10 \end{bmatrix}
+\begin{bmatrix} \mathbf{I}_1 \\ \mathbf{I}_2 \\ \mathbf{I}_3 \end{bmatrix}
+=
+\begin{bmatrix} 208\angle 10^\circ \\ 208\angle{-110^\circ} \\ 0 \end{bmatrix}
+$$
+
+Para la corriente dentro de la fuente hace falta una hipótesis más.
+Con fuentes ideales cualquier corriente que circule por el lazo de la delta cumple la LTK, porque las tres tensiones suman cero.
+Lo que la fija es suponer que las tres fuentes tienen la misma impedancia interna; entonces la LTK en el lazo exige $\mathbf{I}_{ab} + \mathbf{I}_{bc} + \mathbf{I}_{ca} = 0$.
+La LCK en $b$ da $\mathbf{I}_{bc} = \mathbf{I}_{ab} - \mathbf{I}_{bB}$ y en $a$, $\mathbf{I}_{ca} = \mathbf{I}_{ab} + \mathbf{I}_{aA}$; sustituidas en la suma,
+
+$$
+\mathbf{I}_{ab} = \frac{\mathbf{I}_{bB} - \mathbf{I}_{aA}}{3}
+$$
+
+**Solución.**
+Con $208\angle 10^\circ = 204.84 + j36.12$ V y $208\angle{-110^\circ} = -71.14 - j195.46$ V, el sistema resuelto con NumPy da
+
+$$
+\mathbf{I}_1 = 8.9327 + j2.6992\,\text{A},
+\qquad
+\mathbf{I}_2 = 0.0099 + j4.5184\,\text{A},
+\qquad
+\mathbf{I}_3 = 5.4621 + j3.7976\,\text{A}
+$$
+
+$$
+\mathbf{I}_{bB} = \mathbf{I}_2 - \mathbf{I}_1 = -8.923 + j1.819 = 9.106\angle 168.48^\circ\,\text{A},
+\qquad
+\mathbf{I}_{BC} = \mathbf{I}_2 - \mathbf{I}_3 = -5.452 + j0.721 = 5.500\angle 172.47^\circ\,\text{A}
+$$
+
+$$
+\mathbf{I}_{ab} = \frac{(-8.9228 + j1.8192) - (8.9327 + j2.6992)}{3} = -5.952 - j0.293 = 5.959\angle{-177.18^\circ}\,\text{A}
+$$
+
+El libro obtiene 5.958 A con 0.01 Ω en cada fuente y un cuarto lazo alrededor de la delta de fuentes.
+Las corrientes de línea y de carga no dependen de cómo se reparta la corriente dentro de la fuente, pero $\mathbf{I}_{ab}$ sí: con 1 Ω en cada fuente, que ya no es despreciable frente a las líneas, ngspice da 5.912 A.
+
+**Verificación.**
+Con 1 µΩ en serie con cada fuente y 1 MΩ a tierra, ngspice da $\mathbf{I}_{bB} = 9.106\angle 168.48^\circ$ A, $\mathbf{I}_{BC} = 5.500\angle 172.47^\circ$ A e $\mathbf{I}_{ab} = 5.959\angle{-177.18^\circ}$ A, las mismas corrientes de línea y de carga que las tres mallas.
+El balance de potencia compleja cierra.
+Las fuentes entregan $\mathbf{V}_{ab}\mathbf{I}_1^* + \mathbf{V}_{bc}\mathbf{I}_2^* = 1043.4 + j89.2$ VA; una corriente que circule por la delta de fuentes no cambia esa suma, porque queda multiplicada por $\mathbf{V}_{ab} + \mathbf{V}_{bc} + \mathbf{V}_{ca} = 0$.
+Las líneas, con 9.3316 A, 9.1064 A y 4.5184 A, absorben $(87.079 + 82.927 + 20.416)(2 + j5) = 380.8 + j952.1$ VA.
+La carga, con 3.6402 A en la rama $AB$, 5.4997 A en la $BC$ y 6.6526 A en la $CA$, absorbe $50(13.2514) + j30(30.2463) - j40(44.2565) = 662.6 - j862.9$ VA, donde cada paréntesis es el cuadrado de la corriente de la rama.
+La suma de las dos, $1043.4 + j89.2$ VA, es lo que entregan las fuentes.
 
 ??? example "Código del ejemplo 12.12"
 
@@ -1554,7 +2079,12 @@ $$
 
 Las lecturas individuales ya no son las potencias de ninguna fase; sólo su suma tiene significado directo.
 Con carga balanceada, además, dan más información.
-En la carga en estrella de la figura 12.35, con secuencia abc e impedancia $Z_Y\angle\theta$, $\mathbf{I}_a$ atrasa $\theta$ respecto de $\mathbf{V}_{an}$ y $\mathbf{V}_{ab}$ adelanta 30° a $\mathbf{V}_{an}$, de modo que entre $\mathbf{V}_{ab}$ e $\mathbf{I}_a$ hay $\theta + 30^\circ$; en el otro wattímetro, entre $\mathbf{V}_{cb}$ e $\mathbf{I}_c$, hay $\theta - 30^\circ$:
+En la carga en estrella de la figura 12.35, con secuencia abc e impedancia $Z_Y\angle\theta$, $\mathbf{I}_a$ atrasa $\theta$ respecto de $\mathbf{V}_{an}$ y $\mathbf{V}_{ab}$ adelanta 30° a $\mathbf{V}_{an}$, de modo que entre $\mathbf{V}_{ab}$ e $\mathbf{I}_a$ hay $\theta + 30^\circ$; en el otro wattímetro, entre $\mathbf{V}_{cb}$ e $\mathbf{I}_c$, hay $\theta - 30^\circ$.
+El segundo ángulo se obtiene con $\mathbf{V}_{an} = V_p\angle 0^\circ$ de referencia.
+La tensión que mide el segundo wattímetro es $\mathbf{V}_{cb} = -\mathbf{V}_{bc}$, y como $\mathbf{V}_{bc} = \sqrt3\,V_p\angle{-90^\circ}$ por (12.11b), $\mathbf{V}_{cb} = \sqrt3\,V_p\angle 90^\circ$.
+La corriente $\mathbf{I}_c$ atrasa $\theta$ respecto de $\mathbf{V}_{cn} = V_p\angle 120^\circ$ y está a $120^\circ - \theta$.
+La diferencia de ángulos es $90^\circ - (120^\circ - \theta) = \theta - 30^\circ$.
+El signo distinto en los dos wattímetros se debe a que la tensión de línea de uno adelanta 30° a la tensión de fase de su corriente y la del otro la atrasa 30°:
 
 $$
 P_1 = \operatorname{Re}(\mathbf{V}_{ab}\mathbf{I}_a^*) = V_{ab}I_a\cos(\theta + 30^\circ) = V_LI_L\cos(\theta + 30^\circ)
@@ -1623,49 +2153,183 @@ Con esta disposición y secuencia abc, $P_2 = P_1$ indica carga resistiva, $P_2 
 Si el factor de potencia es menor que 0.5 ($\theta > 60^\circ$), $\cos(\theta + 30^\circ)$ es negativo y $P_1$ también: en un instrumento de aguja hay que invertir su bobina de tensión y restar la lectura.
 Con corriente por el neutro, en cambio, dos wattímetros no son suficientes (el ejemplo de la carga de cuatro hilos, más abajo, muestra la magnitud del error); en un sistema de cuatro conductores se usan tres, con el punto común en el neutro.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 12.13 del libro: tres wattímetros en la carga desbalanceada
 
-- Ejemplo 12.13 (pp. 537–538): tres wattímetros con el punto común en el neutro de la carga del ejemplo 12.9 leen $\operatorname{Re}(\mathbf{V}_{AN}\mathbf{I}_a^*) = 666.7$ W, $\operatorname{Re}(\mathbf{V}_{BN}\mathbf{I}_b^*) = 100(8.944)\cos 26.57^\circ = 800$ W y $\operatorname{Re}(\mathbf{V}_{CN}\mathbf{I}_c^*) = 100(10)\cos 53.13^\circ = 600$ W; la suma, 2066.7 W, es la potencia de los tres resistores, $6.667^2(15) + 8.944^2(10) + 10^2(6)$.
+Tres wattímetros, uno por línea, miden la potencia de la carga en estrella desbalanceada del ejemplo 12.9 (figura 12.36); se piden las tres lecturas y la potencia total absorbida (pp. 537–538).
 
-    ![Figura 12.36 del ejemplo 12.13: la carga del ejemplo 12.9 (15 Ω de A a N; 10 Ω en serie con j5 Ω de N a B; 6 Ω en serie con −j8 Ω de N a C) alimentada por cuatro terminales con Ia, In, Ib e Ic; el wattímetro W1 está en la línea a, W2 en la b y W3 en la c, y las bobinas de tensión de los tres van al conductor de neutro, de modo que miden VAN, VBN y VCN.](img/cap12/fig-12-36.png)
+![Figura 12.36 del ejemplo 12.13: la carga del ejemplo 12.9 (15 Ω de A a N; 10 Ω en serie con j5 Ω de N a B; 6 Ω en serie con −j8 Ω de N a C) alimentada por cuatro terminales con Ia, In, Ib e Ic; el wattímetro W1 está en la línea a, W2 en la b y W3 en la c, y las bobinas de tensión de los tres van al conductor de neutro, de modo que miden VAN, VBN y VCN.](img/cap12/fig-12-36.png)
 
-    ??? example "Código del ejemplo 12.13"
+**Planteo.**
+La carga tiene conductor de neutro, así que el punto común de las tres bobinas de tensión es el neutro: cada wattímetro mide la tensión de fase y la corriente de línea de su rama, y su lectura es la potencia activa de esa rama.
+Las tensiones y las corrientes son las del ejemplo 12.9, en secuencia acb: $\mathbf{V}_{AN} = 100\angle 0^\circ$, $\mathbf{V}_{BN} = 100\angle 120^\circ$ y $\mathbf{V}_{CN} = 100\angle{-120^\circ}$ V; $\mathbf{I}_a = 6.667\angle 0^\circ$, $\mathbf{I}_b = 8.944\angle 93.43^\circ$ e $\mathbf{I}_c = 10\angle{-66.87^\circ}$ A.
 
-        === "SPICE (Interactivo)"
+**Ecuaciones.**
+Cada lectura es el producto de los dos valores eficaces por el coseno del ángulo entre la tensión y la corriente, que es el ángulo de la impedancia de la rama:
 
-            ```spice
-            --8<-- "docs/apuntes/src/cap12/ejemplo_12_13.cir"
-            ```
+$$
+P_k = \operatorname{Re}(\mathbf{V}_{kN}\mathbf{I}_k^*) = V_{kN}I_k\cos(\theta_{V_{kN}} - \theta_{I_k}),
+\qquad
+P_T = P_1 + P_2 + P_3
+$$
 
-        === "Python"
+**Solución.**
 
-            ```python title="ejemplo_12_13.py"
-            --8<-- "docs/apuntes/src/cap12/ejemplo_12_13.py"
-            ```
+$$
+P_1 = 100(6.667)\cos(0^\circ - 0^\circ) = 666.7\,\text{W}
+$$
 
-        === "Octave"
+$$
+P_2 = 100(8.944)\cos(120^\circ - 93.43^\circ) = 100(8.944)\cos 26.57^\circ = 800\,\text{W}
+$$
 
-            ```matlab title="ejemplo_12_13.m"
-            --8<-- "docs/apuntes/src/cap12/ejemplo_12_13.m"
-            ```
+$$
+P_3 = 100(10)\cos(-120^\circ + 66.87^\circ) = 100(10)\cos 53.13^\circ = 600\,\text{W}
+$$
 
-- Ejemplo 12.14 (pp. 538–539): con lecturas de 1560 W y 2100 W en una delta con 220 V de línea, $P_T = 3660$ W (1220 W por fase), $Q_T = \sqrt3(540) = 935.3$ var (311.8 var por fase), $\theta = \tan^{-1}(935.3/3660) = 14.34^\circ$, fp 0.969 atrasado, $I_p = 1220/(220 \cdot 0.969) = 5.724$ A y $\mathbf{Z}_p = 38.44\angle 14.34^\circ\,\Omega$.
+$$
+P_T = 666.7 + 800 + 600 = 2066.7\,\text{W}
+$$
 
-    ??? example "Código del ejemplo 12.14"
+**Verificación.**
+Sólo los resistores absorben potencia activa: $6.667^2(15) + 8.944^2(10) + 10^2(6) = 666.7 + 800 + 600 = 2066.7$ W, las mismas tres lecturas.
+En esta carga no se puede usar el método de los dos wattímetros, porque las corrientes de línea no suman cero.
+Con el punto común en la línea $b$, los dos instrumentos restantes leerían $\operatorname{Re}(\mathbf{V}_{AB}\mathbf{I}_a^*) = 1000.0$ W y $\operatorname{Re}(\mathbf{V}_{CB}\mathbf{I}_c^*) = 1592.8$ W, que suman 2592.8 W.
+El exceso, de 526 W, es $\operatorname{Re}(\mathbf{V}_{BN}\mathbf{I}_n^*) = 100(10.06)\cos(120^\circ - 178.47^\circ)$, el término de la demostración de esta sección que sólo se anula sin corriente de neutro.
 
-        === "Python"
+??? example "Código del ejemplo 12.13"
 
-            ```python title="ejemplo_12_14.py"
-            --8<-- "docs/apuntes/src/cap12/ejemplo_12_14.py"
-            ```
+    === "SPICE (Interactivo)"
 
-        === "Octave"
+        ```spice
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_13.cir"
+        ```
 
-            ```matlab title="ejemplo_12_14.m"
-            --8<-- "docs/apuntes/src/cap12/ejemplo_12_14.m"
-            ```
+    === "Python"
 
-- Ejemplo 12.15 (p. 540): una estrella de $8 + j6 = 10\angle 36.87^\circ\,\Omega$ con los dos wattímetros de la figura 12.35 y 208 V de línea toma $I_L = 120.09/10 = 12.01$ A; $P_1 = 208(12.01)\cos 66.87^\circ = 981.2$ W y $P_2 = 208(12.01)\cos 6.87^\circ = 2479.9$ W, que dan $P_T = 3461.1$ W y $Q_T = 2595.8$ var, iguales a $3I_L^2(8 + j6)$; el libro redondea $I_L$ a 12 A y obtiene 980.48 W, 2478.1 W y 3.459 kW.
+        ```python title="ejemplo_12_13.py"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_12_13.m"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_13.m"
+        ```
+
+### Ejemplo 12.14 del libro: la carga a partir de las dos lecturas
+
+El método de los dos wattímetros da $P_1 = 1560$ W y $P_2 = 2100$ W en una carga conectada en delta, con 220 V de línea; se piden la potencia activa y la reactiva por fase, el factor de potencia y la impedancia de fase (pp. 538–539).
+El ejemplo no tiene circuito propio: la disposición de los instrumentos es la de la figura 12.34.
+
+**Planteo.**
+El enunciado no dice que la carga sea balanceada, pero las fórmulas de la potencia reactiva y del ángulo sólo valen si lo es, y pedir valores «por fase» lo supone.
+Las dos lecturas alcanzan para conocer la carga completa: su suma es la potencia activa y su diferencia, multiplicada por $\sqrt3$, la reactiva.
+Como $P_2 > P_1$, la carga es inductiva.
+En delta, la tensión de cada impedancia es la de línea, 220 V.
+
+**Ecuaciones.**
+De (12.62), (12.69) y (12.71), y de la potencia de una fase, $P_p = V_pI_p\cos\theta$:
+
+$$
+P_T = P_1 + P_2,
+\qquad
+Q_T = \sqrt3\,(P_2 - P_1),
+\qquad
+\tan\theta = \frac{Q_T}{P_T},
+\qquad
+I_p = \frac{P_p}{V_p\cos\theta},
+\qquad
+Z_p = \frac{V_p}{I_p}
+$$
+
+**Solución.**
+
+- a) $P_T = 1560 + 2100 = 3660$ W, y por fase $P_p = 3660/3 = 1220$ W.
+- b) $Q_T = \sqrt3\,(2100 - 1560) = \sqrt3\,(540) = 935.3$ var, y por fase $Q_p = 311.8$ var.
+- c) $\theta = \tan^{-1}(935.3/3660) = 14.34^\circ$ y $\cos\theta = 0.9689$, atrasado.
+- d) $I_p = 1220/(220 \cdot 0.9689) = 5.724$ A y $Z_p = 220/5.724 = 38.44\,\Omega$, con el ángulo de la carga: $\mathbf{Z}_p = 38.44\angle 14.34^\circ = 37.24 + j9.52\,\Omega$.
+
+El libro redondea la última cifra y escribe 14.33° y 5.723 A.
+
+**Verificación.**
+Se recalculan las lecturas a partir de la impedancia obtenida, con (12.63) y (12.64).
+La corriente de línea es $I_L = \sqrt3\,(5.7237) = 9.914$ A y $V_LI_L = 2181.0$ VA:
+
+$$
+P_1 = 2181.0\cos(14.34^\circ + 30^\circ) = 2181.0\,(0.71527) = 1560.0\,\text{W},
+\qquad
+P_2 = 2181.0\cos(14.34^\circ - 30^\circ) = 2181.0\,(0.96286) = 2100.0\,\text{W}
+$$
+
+La potencia de las tres resistencias, $3(5.7237)^2(37.24) = 3660$ W, es la suma de las lecturas.
+
+??? example "Código del ejemplo 12.14"
+
+    === "Python"
+
+        ```python title="ejemplo_12_14.py"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_12_14.m"
+        --8<-- "docs/apuntes/src/cap12/ejemplo_12_14.m"
+        ```
+
+!!! warning "Errata del libro"
+    Ejemplo 12.14, p. 538, dice «$P_1 = 1\,560\,\Omega$ y $P_2 = 2\,100\,\Omega$»; debe decir 1 560 W y 2 100 W, porque un wattímetro mide potencia.
+
+!!! warning "Errata del libro"
+    Ejemplo 12.14, p. 539, dice c) en el inciso de la impedancia de fase; debe decir d), porque la c) ya rotula el del ángulo de potencia.
+
+### Ejemplo 12.15 del libro: las lecturas a partir de la carga
+
+La carga balanceada en estrella de la figura 12.35 tiene $\mathbf{Z}_Y = 8 + j6\,\Omega$ por fase y se conecta a líneas de 208 V; se piden las lecturas de $W_1$ y $W_2$, y $P_T$ y $Q_T$ (p. 540).
+
+**Planteo.**
+Es el problema inverso del ejemplo 12.14: se conoce la carga y se predicen las lecturas.
+La figura 12.35 define los instrumentos: $W_1$ lleva $\mathbf{I}_a$ y mide $\mathbf{V}_{ab}$; $W_2$ lleva $\mathbf{I}_c$ y mide $\mathbf{V}_{cb}$.
+La impedancia es $8 + j6 = 10\angle 36.87^\circ\,\Omega$, inductiva, y la secuencia se supone abc, como en la deducción de (12.63) y (12.64).
+
+**Ecuaciones.**
+
+$$
+I_L = \frac{V_L/\sqrt3}{Z_Y},
+\qquad
+P_1 = V_LI_L\cos(\theta + 30^\circ),
+\qquad
+P_2 = V_LI_L\cos(\theta - 30^\circ)
+$$
+
+$$
+P_T = P_1 + P_2,
+\qquad
+Q_T = \sqrt3\,(P_2 - P_1)
+$$
+
+**Solución.**
+La tensión de fase es $208/\sqrt3 = 120.09$ V y la corriente de línea, $I_L = 120.09/10 = 12.009$ A, de modo que $V_LI_L = 2497.85$ VA.
+
+$$
+P_1 = 2497.85\cos 66.87^\circ = 2497.85\,(0.39282) = 981.2\,\text{W},
+\qquad
+P_2 = 2497.85\cos 6.87^\circ = 2497.85\,(0.99282) = 2479.9\,\text{W}
+$$
+
+$$
+P_T = 981.2 + 2479.9 = 3461.1\,\text{W},
+\qquad
+Q_T = \sqrt3\,(2479.9 - 981.2) = \sqrt3\,(1498.7) = 2595.8\,\text{var}
+$$
+
+El libro redondea $I_L$ a 12 A y obtiene 980.48 W, 2478.1 W y 3.459 kW.
+La lectura menor corresponde al instrumento con el ángulo $\theta + 30^\circ$, y $P_2 > P_1$ confirma la carga inductiva.
+
+**Verificación.**
+La potencia compleja calculada con la impedancia, sin wattímetros, es $3I_L^2\mathbf{Z}_Y = 3(144.213)(8 + j6) = 3461.1 + j2595.8$ VA.
+Las lecturas también se obtienen con los fasores, sin las fórmulas de los cosenos: con $\mathbf{V}_{ab} = 208\angle 30^\circ = 180.13 + j104.00$ V e $\mathbf{I}_a = 12.009\angle{-66.87^\circ} = 9.607 - j7.205$ A, $P_1 = 180.13(9.607) + 104.00(-7.205) = 981.2$ W; con $\mathbf{V}_{cb} = j208$ V e $\mathbf{I}_c = 12.009\angle 83.13^\circ = 1.4364 + j11.9227$ A, $P_2 = 208(11.9227) = 2479.9$ W.
+El cociente $Q_T/P_T = 0.75$ es $\tan 36.87^\circ = 6/8$, el de la impedancia.
 
 ??? example "Código del ejemplo 12.15"
 
@@ -1686,12 +2350,6 @@ Con corriente por el neutro, en cambio, dos wattímetros no son suficientes (el 
         ```matlab title="ejemplo_12_15.m"
         --8<-- "docs/apuntes/src/cap12/ejemplo_12_15.m"
         ```
-
-!!! warning "Errata del libro"
-    Ejemplo 12.14, p. 538, dice «$P_1 = 1\,560\,\Omega$ y $P_2 = 2\,100\,\Omega$»; debe decir 1 560 W y 2 100 W, porque un wattímetro mide potencia.
-
-!!! warning "Errata del libro"
-    Ejemplo 12.14, p. 539, dice c) en el inciso de la impedancia de fase; debe decir d), porque la c) ya rotula el del ángulo de potencia.
 
 !!! warning "Errata del libro"
     Problema 12.70, p. 552, dice «$P_1 = 1200\,\Omega$»; debe decir 1200 W, porque un wattímetro mide potencia.

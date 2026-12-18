@@ -27,8 +27,8 @@ El mazo **resume y explica** el capítulo con palabras propias. No es una copia 
   Nunca se citan párrafos enteros ni pasajes largos. En el cuerpo de las diapositivas no van citas.
 - Los ejemplos resueltos explican la solución con razonamiento propio. Si se toma un ejemplo del libro, se cita
   («Ejemplo 2.5 del libro»), el enunciado se resume en una línea con otras palabras y los datos, y la solución se
-  desarrolla de nuevo. Al menos la mitad de los ejemplos deben ser originales (circuitos y valores propios); cuenta como ejemplo el que
-  tiene al menos una diapositiva propia, no el que queda en una viñeta.
+  desarrolla de nuevo. Los ejemplos originales (circuitos y valores propios) se mantienen junto a los del libro y
+  ninguno se quita.
 - Cada diapositiva lleva la referencia a la sección, ecuación o figura del libro, para estudiar con el libro al lado.
 
 ## Estructura del mazo
@@ -39,8 +39,9 @@ El mazo **resume y explica** el capítulo con palabras propias. No es una copia 
    sección del libro; dentro, una diapositiva (`## Título`) por idea.
 4. **Ejemplos resueltos**: todos los ejemplos de los apuntes, cada uno con su dibujo (esquema propio o recorte del
    libro), junto a la sección que aplican. Un ejemplo largo ocupa varias diapositivas (enunciado y figura, planteo,
-   solución, verificación); un ejemplo del libro que los apuntes resumen en una frase ocupa una diapositiva con su
-   figura y el resultado. El mazo busca completitud: se agregan las diapositivas que hagan falta, sin tope.
+   solución, verificación); un ejemplo del libro ocupa hasta tres diapositivas con el mismo título y un sufijo
+   corto: figura y planteo; ecuaciones; solución y verificación, con el resultado en la última. El mazo busca
+   completitud: se agregan las diapositivas que hagan falta, sin tope.
    **Todos los ejemplos del libro** tienen diapositiva, titulada «Ejemplo N.M del libro: <tema>» (o, si la
    diapositiva trata otra cosa y el ejemplo es su aplicación, «<tema> (ejemplo N.M del libro)»), con la figura si
    tiene circuito, el resultado, la referencia con página y notas de 60–200 palabras.

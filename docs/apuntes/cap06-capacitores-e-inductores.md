@@ -76,6 +76,11 @@ Por eso, a igual tamaño, un capacitor de mayor capacitancia suele tener menor t
 
 Los valores comerciales van de picofarads a microfarads; los electrolíticos llegan a miles de microfarads.
 Un farad es una unidad muy grande: un capacitor de 1 F a 12 V guarda 12 C, la carga que una corriente de 1 A transporta en 12 s.
+La fórmula (6.2) da la misma escala: dos placas de 1 m² separadas 1 mm por aire, cuya permitividad es prácticamente la del vacío, $\varepsilon_0 = 8.854 \times 10^{-12}\,\text{F/m}$, tienen $C = 8.854 \times 10^{-12} \cdot 1 / 10^{-3} = 8.854\,\text{nF}$, y para llegar a 1 F con esa separación haría falta un área de 113 km².
+Un dieléctrico de permitividad relativa 4 lleva el mismo par de placas a 35.4 nF.
+
+Los capacitores se clasifican por su dieléctrico (poliéster, cerámica, mica, electrolítico) y por ser fijos o variables.
+En un circuito cumplen funciones que se deducen de las propiedades de esta sección: bloquean la cd y dejan pasar la ca, desplazan la fase, guardan energía, ponen en marcha motores y atenúan el ruido.
 
 ### Relación entre tensión y corriente
 
@@ -83,25 +88,34 @@ La corriente es la variación de la carga, $i = dq/dt$ (6.3).
 Derivando (6.1) con $C$ constante:
 
 $$
-i = C\,\frac{dv}{dt}
+i = \frac{dq}{dt} = \frac{d(Cv)}{dt} = C\,\frac{dv}{dt}
 \tag{6.4}
 $$
 
 con la convención pasiva de signos: $i$ entra por el terminal marcado $+$ de $v$.
+El motivo del signo es que $q$ es la carga de la placa unida al terminal $+$: una corriente que entra por ese terminal aumenta $q$ y, con ella, $v$.
 Si la referencia de la corriente se toma al revés, aparece un signo menos; es la fuente de error más común en este capítulo.
+El paso $d(Cv)/dt = C\,dv/dt$ exige que $C$ no dependa del tiempo ni de la tensión.
 
 La lectura física es inmediata: **por un capacitor sólo circula corriente mientras su tensión cambia**.
 Una tensión constante, por grande que sea, no produce corriente; una tensión que cambia rápido produce mucha.
 Un capacitor que cumple (6.4) con $C$ constante es **lineal**; el libro supone siempre capacitores lineales.
+La figura 6.6 del libro lo representa con una recta que pasa por el origen en el plano de $i$ en función de $dv/dt$, cuya pendiente es $C$; en un capacitor no lineal esa gráfica no es una recta, porque la capacitancia cambia con la tensión.
 
-Integrando (6.4) se obtiene la tensión a partir de la corriente:
+La forma integral se obtiene despejando $dv = \frac{1}{C}\,i\,dt$ en (6.4) e integrando desde un pasado remoto en el que el capacitor no tenía carga, $v(-\infty) = 0$:
 
 $$
 v(t) = \frac{1}{C}\int_{-\infty}^{t} i(\tau)\,d\tau
 \tag{6.5}
 $$
 
-o, separando lo que pasó antes de un instante $t_0$,
+La integral se parte en un instante $t_0$ a partir del cual se conoce la corriente:
+
+$$
+v(t) = \frac{1}{C}\int_{-\infty}^{t_0} i(\tau)\,d\tau + \frac{1}{C}\int_{t_0}^{t} i(\tau)\,d\tau
+$$
+
+El primer término es la carga acumulada hasta $t_0$ dividida por $C$, es decir, la tensión en ese instante:
 
 $$
 v(t) = \frac{1}{C}\int_{t_0}^{t} i(\tau)\,d\tau + v(t_0)
@@ -111,6 +125,7 @@ $$
 donde $v(t_0) = q(t_0)/C$ resume toda la historia anterior.
 Ésa es la **memoria** del capacitor: para conocer su tensión en un instante no basta con la corriente de ese instante, hace falta la tensión inicial.
 Un error típico es olvidar $v(t_0)$ al integrar.
+La integral de (6.6) es la carga que entró entre $t_0$ y $t$, el área bajo la curva de la corriente: la tensión cambia en esa carga dividida por $C$.
 
 ### Potencia y energía
 
@@ -122,6 +137,10 @@ p = v\,i = C\,v\,\frac{dv}{dt}
 $$
 
 Es positiva cuando $|v|$ crece (el capacitor se carga y toma energía) y negativa cuando $|v|$ decrece (se descarga y la devuelve).
+Con la convención pasiva, el criterio se lee en los signos: si $v$ e $i$ tienen el mismo signo, el capacitor se está cargando; si tienen signos opuestos, se está descargando.
+
+La energía es la integral de la potencia.
+Como $v\,\frac{dv}{dt}\,dt = v\,dv$, la integral en el tiempo se convierte en una integral en la tensión, cuyos límites son las tensiones inicial y final; equivale a observar que $v\,\frac{dv}{dt} = \frac{d}{dt}\left(\tfrac{1}{2}v^2\right)$.
 Integrando desde un instante en que el capacitor estaba descargado,
 
 $$
@@ -129,7 +148,8 @@ w = \int_{-\infty}^{t} p\,d\tau = C\int_{v(-\infty)}^{v(t)} v\,dv = \frac{1}{2}\
 \tag{6.8}
 $$
 
-y con $v(-\infty) = 0$:
+Entre dos instantes cualesquiera, el mismo cálculo da la energía intercambiada, $\tfrac{1}{2}C\left(v_2^2 - v_1^2\right)$, que no es $\tfrac{1}{2}C(v_2 - v_1)^2$: llevar un capacitor de 10 µF de 100 a 200 V requiere 0.15 J, el triple de los 0.05 J que requiere llevarlo de 0 a 100 V.
+Con $v(-\infty) = 0$:
 
 $$
 w = \frac{1}{2}\,C\,v^2
@@ -157,6 +177,8 @@ La energía depende sólo de la tensión en ese instante, no del camino por el q
 2. **Su tensión no puede saltar.**
    Un salto finito de $v$ en un tiempo nulo exigiría $dv/dt$ infinita y, por (6.4), corriente infinita; dicho con la energía, exigiría entregar $\tfrac{1}{2}C\,\Delta(v^2)$ en un instante.
    La corriente, en cambio, sí puede saltar.
+   Un cambio rápido es posible, pero tiene un costo en corriente: para que la tensión de un capacitor de 1 µF cambie 1 V en 1 µs hace falta 1 A, y para que lo haga en 1 ns, 1000 A.
+   La figura 6.7 del libro contrasta las dos formas de onda: una tensión con vértices es admisible, porque en un vértice sólo salta la pendiente, y una con escalones no lo es.
    Esta regla es la que, en los capítulos 7 y 8, da las condiciones iniciales después de una maniobra.
 3. **No hay pérdidas en el capacitor ideal.**
    Toda la energía que toma la devuelve.
@@ -168,74 +190,214 @@ La energía depende sólo de la tensión en ese instante, no del camino por el q
 
 En los capacitores de potencia el fabricante agrega a propósito resistores de descarga internos, mucho menores que la fuga natural, para que una unidad desconectada no quede cargada a tensión peligrosa durante horas.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 6.1 del libro: carga y energía de un capacitor
 
-- Ejemplo 6.1 (p. 220): un capacitor de 3 pF a 20 V tiene $q = 3 \times 10^{-12} \cdot 20 = 60\,\text{pC}$ y $w = \tfrac{1}{2} \cdot 3 \times 10^{-12} \cdot 20^2 = 600\,\text{pJ}$.
+Un capacitor de 3 pF tiene 20 V entre sus placas; se piden la carga almacenada y la energía (p. 220).
 
-    ??? example "Código del ejemplo 6.1"
+*Planteo.*
+Los dos datos, $C$ y $v$, determinan el estado del capacitor en ese instante: no interviene el tiempo ni hace falta conocer cómo se llegó a esa tensión.
+La carga resulta de (6.1) y la energía, de (6.9).
 
-        === "Python"
+*Ecuaciones.*
 
-            ```python title="ejemplo_6_1.py"
-            --8<-- "docs/apuntes/src/cap06/ejemplo_6_1.py"
-            ```
+$$
+q = C\,v,
+\qquad
+w = \tfrac{1}{2}\,C\,v^2
+$$
 
-        === "Octave"
+*Solución.*
 
-            ```matlab title="ejemplo_6_1.m"
-            --8<-- "docs/apuntes/src/cap06/ejemplo_6_1.m"
-            ```
+$$
+q = 3 \times 10^{-12} \cdot 20 = 60 \times 10^{-12}\,\text{C} = 60\,\text{pC}
+$$
 
-- Ejemplo 6.2 (p. 220): con $v = 10\cos 6000t$ V sobre 5 µF, la corriente es $i = -5 \times 10^{-6} \cdot 6000 \cdot 10\,\text{sen}\,6000t = -0.3\,\text{sen}\,6000t$ A: derivar un coseno lo adelanta un cuarto de período, y la corriente es máxima cuando la tensión pasa por cero.
+$$
+w = \tfrac{1}{2} \cdot 3 \times 10^{-12} \cdot 20^2 = 600 \times 10^{-12}\,\text{J} = 600\,\text{pJ}
+$$
 
-    ??? example "Código del ejemplo 6.2"
+Las unidades acompañan al cálculo: farads por volts son coulombs, y farads por volts al cuadrado, joules.
+La carga es de $+60\,\text{pC}$ en una placa y $-60\,\text{pC}$ en la otra; equivale a unos $3.7 \times 10^8$ electrones trasladados de una placa a la otra.
 
-        === "SPICE (Interactivo)"
+*Verificación.*
+La forma (6.10), que no usa la tensión, da $w = q^2/(2C) = (60 \times 10^{-12})^2 / (2 \cdot 3 \times 10^{-12}) = 600\,\text{pJ}$.
+También $w = \tfrac{1}{2}\,q\,v = \tfrac{1}{2} \cdot 60\,\text{pC} \cdot 20\,\text{V} = 600\,\text{pJ}$, el área del triángulo bajo la recta $v = q/C$ entre 0 y 60 pC: cada porción de carga $dq$ se traslada contra la tensión que hay en ese momento, que crece de 0 a 20 V, y por eso la energía es la mitad de $q\,v$ y no $q\,v$.
+Con el doble de tensión, 40 V, la carga se duplica (120 pC) y la energía se cuadruplica (2400 pJ).
 
-            ```spice
-            --8<-- "docs/apuntes/src/cap06/ejemplo_6_2.cir"
-            ```
+??? example "Código del ejemplo 6.1"
 
-        === "Python"
+    === "Python"
 
-            ```python title="ejemplo_6_2.py"
-            --8<-- "docs/apuntes/src/cap06/ejemplo_6_2.py"
-            ```
+        ```python title="ejemplo_6_1.py"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_1.py"
+        ```
 
-        === "Octave"
+    === "Octave"
 
-            ```matlab title="ejemplo_6_2.m"
-            --8<-- "docs/apuntes/src/cap06/ejemplo_6_2.m"
-            ```
+        ```matlab title="ejemplo_6_1.m"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_1.m"
+        ```
 
-- Ejemplo 6.3 (pp. 220–221): una corriente $6e^{-3000t}$ mA en 2 µF, desde $v(0) = 0$, da $v = 1 - e^{-3000t}$ V; la tensión tiende a 1 V, que es la carga total $\int_0^\infty i\,dt = 2\,\mu\text{C}$ dividida por $C$.
+!!! warning "Errata del libro"
+    La solución del ejemplo 6.1, p. 220, dice $a = 3 \times 10^{-12} \times 20 = 60$ pC; debe decir $q = \ldots$, porque es la carga de (6.1), no una variable nueva.
 
-    ??? example "Código del ejemplo 6.3"
+### Ejemplo 6.2 del libro: corriente con tensión senoidal
 
-        === "SPICE (Interactivo)"
+La tensión de un capacitor de 5 µF es $v(t) = 10\cos 6000t$ V; se pide su corriente (p. 220).
 
-            ```spice
-            --8<-- "docs/apuntes/src/cap06/ejemplo_6_3.cir"
-            ```
+*Planteo.*
+El dato es la tensión y se busca la corriente: corresponde la forma derivada (6.4), con la convención pasiva de signos.
+La tensión es un coseno de amplitud $V_m = 10\,\text{V}$ y frecuencia angular $\omega = 6000\,\text{rad/s}$, es decir, 954.9 Hz, con un período de 1.047 ms.
 
-        === "Python"
+*Ecuaciones.*
+La derivada de $\cos\omega t$ es $-\omega\,\text{sen}\,\omega t$ (regla de la cadena: la derivada del coseno por la derivada de su argumento):
 
-            ```python title="ejemplo_6_3.py"
-            --8<-- "docs/apuntes/src/cap06/ejemplo_6_3.py"
-            ```
+$$
+i = C\,\frac{dv}{dt} = C\,\frac{d}{dt}\left(V_m\cos\omega t\right) = -\omega C V_m\,\text{sen}\,\omega t
+$$
 
-        === "Octave"
+*Solución.*
+La amplitud es $\omega C V_m = 6000 \cdot 5 \times 10^{-6} \cdot 10 = 0.3\,\text{A}$:
 
-            ```matlab title="ejemplo_6_3.m"
-            --8<-- "docs/apuntes/src/cap06/ejemplo_6_3.m"
-            ```
+$$
+i(t) = -0.3\,\text{sen}\,6000t\ \text{A} = 0.3\cos(6000t + 90^\circ)\ \text{A}
+$$
 
-- Ejemplo 6.4 (p. 221): una tensión triangular con pendientes de $\pm 50$ V/s aplicada a 200 µF produce una corriente cuadrada de $\pm 10$ mA (figuras 6.9 y 6.10): la corriente sigue la pendiente, no el valor.
-  Cada tramo de la tensión es una recta, así que $i = C\,dv/dt = 200 \times 10^{-6} \cdot (\pm 50) = \pm 10\,\text{mA}$ es constante en el tramo y salta donde cambia la pendiente (en 1, 3 y 4 s); la corriente es nula fuera del intervalo de 0 a 4 s.
+La segunda forma muestra el desfase: la corriente adelanta a la tensión un cuarto de período, 0.262 ms.
+Cuando la tensión está en su pico, su pendiente es nula y no circula corriente; cuando pasa por cero, cambia con la mayor rapidez y la corriente es máxima.
+La amplitud es proporcional a la frecuencia: la misma tensión a 12 000 rad/s produciría 0.6 A.
+
+*Verificación.*
+Se recorre el camino inverso con la forma integral (6.6), desde $t_0 = 0$ y con $v(0) = 10\,\text{V}$:
+
+$$
+v(t) = 10 + \frac{1}{5 \times 10^{-6}}\int_0^t \left(-0.3\,\text{sen}\,6000\tau\right)d\tau
+= 10 + \frac{0.3}{6000 \cdot 5 \times 10^{-6}}\left(\cos 6000t - 1\right) = 10\cos 6000t\ \text{V}
+$$
+
+porque $0.3/(6000 \cdot 5 \times 10^{-6}) = 10$.
+En números, en $t = 0.1\,\text{ms}$ el argumento vale 0.6 rad: $v = 8.253\,\text{V}$ e $i = -0.1694\,\text{A}$; la carga que salió del capacitor hasta ese instante es $8.733\,\mu\text{C}$, que dividida por 5 µF da los 1.747 V que bajó la tensión desde 10 V.
+El signo negativo de la corriente en ese tramo es coherente: la tensión es positiva y decrece, de modo que el capacitor se descarga.
+La potencia es $p = v\,i = -1.5\,\text{sen}\,12\,000t$ W, de valor medio nulo, y la energía oscila entre 0 y $\tfrac{1}{2} \cdot 5 \times 10^{-6} \cdot 10^2 = 250\,\mu\text{J}$.
+
+??? example "Código del ejemplo 6.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_6_2.py"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_6_2.m"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_2.m"
+        ```
+
+### Ejemplo 6.3 del libro: tensión a partir de la corriente
+
+Por un capacitor de 2 µF, inicialmente descargado, circula $i(t) = 6e^{-3000t}$ mA; se pide su tensión (pp. 220–221).
+
+*Planteo.*
+Ahora el dato es la corriente, así que corresponde la forma integral (6.6), con $t_0 = 0$ y $v(0) = 0$.
+La corriente va en miliamperes: conviene pasarla a amperes antes de dividir por la capacitancia en farads.
+
+*Ecuaciones.*
+
+$$
+v(t) = \frac{1}{C}\int_0^t i(\tau)\,d\tau + v(0)
+= \frac{1}{2 \times 10^{-6}}\int_0^t 6 \times 10^{-3}\,e^{-3000\tau}\,d\tau
+$$
+
+La integral de la exponencial es $\int_0^t e^{-3000\tau}\,d\tau = \frac{1}{3000}\left(1 - e^{-3000t}\right)$.
+
+*Solución.*
+El factor $6 \times 10^{-3}/3000 = 2 \times 10^{-6}\,\text{C}$ es la carga total que entrega la corriente; dividido por $2 \times 10^{-6}\,\text{F}$ da 1 V:
+
+$$
+v(t) = \left(1 - e^{-3000t}\right)\ \text{V}
+$$
+
+La tensión comienza en cero, como exige el dato inicial, y crece sin saltos hacia 1 V: vale 0.632 V en $t = 1/3000\,\text{s} = 0.333\,\text{ms}$ y 0.950 V en 1 ms.
+La corriente, en cambio, salta de 0 a 6 mA en $t = 0$; el capacitor lo admite.
+
+*Verificación.*
+Derivando el resultado se recupera el dato: $C\,dv/dt = 2 \times 10^{-6} \cdot 3000\,e^{-3000t} = 6 \times 10^{-3}\,e^{-3000t}$ A.
+Por la energía: la que entra por los terminales es $\int_0^\infty v\,i\,dt = 6 \times 10^{-3}\left(\frac{1}{3000} - \frac{1}{6000}\right) = 1\,\mu\text{J}$, igual a la almacenada al final, $\tfrac{1}{2} \cdot 2 \times 10^{-6} \cdot 1^2 = 1\,\mu\text{J}$.
+
+??? example "Código del ejemplo 6.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_6_3.py"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_6_3.m"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_3.m"
+        ```
+
+### Ejemplo 6.4 del libro: tensión triangular, corriente rectangular
+
+La tensión de la figura 6.9 se aplica a un capacitor de 200 µF; se pide la forma de onda de la corriente (p. 221).
 
 ![Figura 6.9 del ejemplo 6.4: tensión v(t) en función de t, triangular: sube en línea recta de 0 a 50 V entre t = 0 y 1, baja a −50 V en t = 3 cruzando el cero en t = 2, y vuelve a 0 en t = 4.](img/cap06/fig-6-09.png)
 
+*Planteo.*
+La tensión está formada por tramos rectos.
+En cada uno, $dv/dt$ es la pendiente de la recta, una constante, y la corriente $i = C\,dv/dt$ también lo es.
+Basta entonces con escribir la ecuación de cada tramo, a partir de los dos puntos que lo limitan, y derivarla.
+
+*Ecuaciones.*
+Los vértices son $(0, 0)$, $(1\,\text{s}, 50\,\text{V})$, $(3\,\text{s}, -50\,\text{V})$ y $(4\,\text{s}, 0)$, de modo que las pendientes son $50$, $-100/2 = -50$ y $50\,\text{V/s}$:
+
+$$
+v(t) =
+\begin{cases}
+50t\ \text{V} & 0 < t < 1\,\text{s} \\
+100 - 50t\ \text{V} & 1 < t < 3\,\text{s} \\
+-200 + 50t\ \text{V} & 3 < t < 4\,\text{s} \\
+0 & \text{en otro caso}
+\end{cases}
+$$
+
+*Solución.*
+Con $C\,dv/dt = 200 \times 10^{-6} \cdot (\pm 50) = \pm 10\,\text{mA}$:
+
+$$
+i(t) =
+\begin{cases}
+10\ \text{mA} & 0 < t < 1\,\text{s} \\
+-10\ \text{mA} & 1 < t < 3\,\text{s} \\
+10\ \text{mA} & 3 < t < 4\,\text{s} \\
+0 & \text{en otro caso}
+\end{cases}
+$$
+
+Es la onda rectangular de la figura 6.10: la corriente sigue la pendiente de la tensión, no su valor, y salta en 1, 3 y 4 s, donde la pendiente cambia.
+En $t = 2\,\text{s}$ la tensión es nula y la corriente vale $-10\,\text{mA}$.
+
 ![Figura 6.10 del ejemplo 6.4: corriente i en mA en función de t, rectangular: 10 mA entre 0 y 1, −10 mA entre 1 y 3, 10 mA entre 3 y 4, y cero después.](img/cap06/fig-6-10.png)
+
+*Verificación.*
+Se reconstruye la tensión a partir de la carga, el área bajo la corriente.
+En el primer segundo entran $10\,\text{mA} \cdot 1\,\text{s} = 10\,\text{mC}$, que sobre 200 µF dan 50 V; en los dos segundos siguientes se retiran 20 mC y la tensión baja 100 V, hasta $-50\,\text{V}$; en el último entran 10 mC y la tensión vuelve a cero.
+La carga neta entre 0 y 4 s es nula, como corresponde a una tensión que empieza y termina en cero.
+La energía almacenada alcanza su máximo, $\tfrac{1}{2} \cdot 200 \times 10^{-6} \cdot 50^2 = 0.25\,\text{J}$, en $t = 1\,\text{s}$ y en $t = 3\,\text{s}$; en $t = 1\,\text{s}$ la potencia salta de $50\,\text{V} \cdot 10\,\text{mA} = 0.5\,\text{W}$ a $-0.5\,\text{W}$, el instante en que el capacitor pasa de cargarse a descargarse.
 
 ??? example "Código del ejemplo 6.4"
 
@@ -257,9 +419,66 @@ En los capacitores de potencia el fabricante agrega a propósito resistores de d
         --8<-- "docs/apuntes/src/cap06/ejemplo_6_4.m"
         ```
 
-- Ejemplo 6.5 (p. 222): en cd se abren los capacitores y el circuito resistivo que queda da 4 V y 8 V sobre los capacitores de 2 mF y 4 mF, con 16 mJ y 128 mJ.
+### Ejemplo 6.5 del libro: energía de dos capacitores en cd
+
+Se piden las energías almacenadas en los capacitores de 2 mF y 4 mF de la figura 6.12a) cuando el circuito, alimentado por una fuente de 6 mA, está en régimen de cd (p. 222).
 
 ![Figura 6.12 del ejemplo 6.5: a) a la izquierda, una fuente de corriente de 6 mA que inyecta hacia arriba y un resistor de 3 kΩ, los dos entre el nodo izquierdo y el conductor inferior; un resistor de 2 kΩ, con un capacitor de 2 mF en paralelo, lleva al nodo derecho, del que bajan una rama de 5 kΩ en serie con un capacitor de 4 mF y un resistor de 4 kΩ; b) el mismo circuito en cd, con los capacitores abiertos: v1 en los terminales del capacitor de 2 mF (el + a la izquierda) y v2 en los del capacitor de 4 mF, debajo del resistor de 5 kΩ (el + arriba), con la corriente i que sale del resistor de 2 kΩ hacia el de 4 kΩ.](img/cap06/fig-6-12.png)
+
+*Planteo.*
+En cd las tensiones no cambian y por los capacitores no circula corriente: se los reemplaza por circuitos abiertos (figura 6.12b).
+Queda un circuito resistivo en el que la rama de 5 kΩ termina en un circuito abierto y no lleva corriente.
+Los resistores de 2 kΩ y 4 kΩ quedan en serie, y ese camino, en paralelo con el resistor de 3 kΩ.
+Las incógnitas son $v_1$, la tensión del resistor de 2 kΩ (que está en paralelo con el capacitor de 2 mF), y $v_2$, la del capacitor de 4 mF.
+
+*Ecuaciones.*
+El divisor de corriente da la corriente $i$ del camino de 2 kΩ y 4 kΩ:
+
+$$
+i = \frac{3}{3 + (2 + 4)} \cdot 6\,\text{mA}
+$$
+
+Como el resistor de 5 kΩ no tiene caída de tensión, la tensión del capacitor de 4 mF es la del resistor de 4 kΩ:
+
+$$
+v_1 = 2\,\text{k}\Omega \cdot i,
+\qquad
+v_2 = 4\,\text{k}\Omega \cdot i
+$$
+
+*Solución.*
+
+$$
+i = 2\,\text{mA},
+\qquad
+v_1 = 4\,\text{V},
+\qquad
+v_2 = 8\,\text{V}
+$$
+
+$$
+w_1 = \tfrac{1}{2}(2 \times 10^{-3})(4^2) = 16\,\text{mJ},
+\qquad
+w_2 = \tfrac{1}{2}(4 \times 10^{-3})(8^2) = 128\,\text{mJ}
+$$
+
+El capacitor de 4 mF tiene el doble de capacitancia y el doble de tensión, y por eso ocho veces la energía.
+
+*Verificación.*
+Por análisis nodal del circuito de la figura 6.12b), con $v_a$ en el nodo izquierdo y $v_b$ en el derecho (conductancias en mS, corrientes en mA):
+
+$$
+\begin{bmatrix} \tfrac{1}{3} + \tfrac{1}{2} & -\tfrac{1}{2} \\ -\tfrac{1}{2} & \tfrac{1}{2} + \tfrac{1}{4} \end{bmatrix}
+\begin{bmatrix} v_a \\ v_b \end{bmatrix}
+=
+\begin{bmatrix} 6 \\ 0 \end{bmatrix}
+\;\Rightarrow\;
+v_a = 12\,\text{V},\quad v_b = 8\,\text{V}
+$$
+
+de donde $v_1 = v_a - v_b = 4\,\text{V}$ y $v_2 = v_b = 8\,\text{V}$.
+Por el balance de potencia: la fuente entrega $12\,\text{V} \cdot 6\,\text{mA} = 72\,\text{mW}$, y los resistores disipan $3\,\text{k}\Omega \cdot (4\,\text{mA})^2 = 48\,\text{mW}$, $2\,\text{k}\Omega \cdot (2\,\text{mA})^2 = 8\,\text{mW}$ y $4\,\text{k}\Omega \cdot (2\,\text{mA})^2 = 16\,\text{mW}$, que suman 72 mW; el resistor de 5 kΩ y los capacitores no toman potencia en cd.
+Las energías de los capacitores no entran en ese balance: se acumularon durante el transitorio de carga, que el régimen de cd no describe.
 
 ??? example "Código del ejemplo 6.5"
 
@@ -280,9 +499,6 @@ En los capacitores de potencia el fabricante agrega a propósito resistores de d
         ```matlab title="ejemplo_6_5.m"
         --8<-- "docs/apuntes/src/cap06/ejemplo_6_5.m"
         ```
-
-!!! warning "Errata del libro"
-    La solución del ejemplo 6.1, p. 220, dice $a = 3 \times 10^{-12} \times 20 = 60$ pC; debe decir $q = \ldots$, porque es la carga de (6.1), no una variable nueva.
 
 ### Ejemplo: una unidad de un banco de capacitores a 50 Hz
 
@@ -363,6 +579,16 @@ C_{\text{eq}} = C_1 + C_2 + \cdots + C_N
 $$
 
 Es lo esperable físicamente: conectar capacitores en paralelo equivale a agrandar el área de las placas.
+El paso de (6.11) a (6.12) usa que la derivada $dv/dt$ es la misma para todos, porque comparten la tensión, y por eso se extrae como factor común.
+El equivalente reproduce la relación entre $v$ e $i$ en los terminales, que es lo único que el resto del circuito percibe.
+
+La carga total es la suma de las cargas, $q = \sum C_k v = C_{\text{eq}}\,v$, y cada capacitor guarda una parte proporcional a su capacitancia:
+
+$$
+q_k = C_k\,v = \frac{C_k}{C_{\text{eq}}}\,q
+$$
+
+Del mismo modo se reparte la corriente, $i_k = (C_k/C_{\text{eq}})\,i$: el capacitor mayor toma la mayor parte.
 
 ### En serie: se suman las inversas
 
@@ -411,15 +637,64 @@ $$
 La tensión se reparte en proporción **inversa** a la capacitancia: el capacitor menor recibe la mayor tensión.
 Es lo contrario de lo que ocurre en el divisor resistivo, donde el resistor más grande toma más tensión, y es un error frecuente aplicar la fórmula del divisor resistivo con las capacitancias en el lugar de las resistencias.
 
+El mismo resultado se obtiene de (6.15) sin mencionar la carga: con tensiones iniciales nulas, $v_k(t) = \frac{1}{C_k}\int_{t_0}^{t} i\,d\tau$ y $v(t) = \frac{1}{C_{\text{eq}}}\int_{t_0}^{t} i\,d\tau$ contienen la misma integral, y su cociente es $C_{\text{eq}}/C_k$ en todo instante, cualquiera sea la forma de la corriente.
+Para dos capacitores, con $C_{\text{eq}}$ de (6.17), en cada fórmula aparece la capacitancia del *otro* capacitor:
+
+$$
+v_1 = \frac{C_2}{C_1 + C_2}\,v,
+\qquad
+v_2 = \frac{C_1}{C_1 + C_2}\,v
+$$
+
+Tiene la forma del divisor de corriente de dos resistores, no la del divisor de tensión.
+Con 1 µF y 3 µF en serie sobre 12 V, el de 1 µF recibe $12 \cdot 3/4 = 9\,\text{V}$ y el de 3 µF, $12 \cdot 1/4 = 3\,\text{V}$; la carga de ambos es la misma, 9 µC.
+
 Dos salvedades:
 
 - si alguno tenía carga inicial, a la tensión anterior se suma su tensión inicial;
 - en cd sostenida, la corriente de fuga de la figura 6.8 termina por determinar el reparto: después de mucho tiempo la tensión se reparte según las resistencias de fuga, no según las capacitancias.
   Por eso los capacitores en serie de alta tensión llevan resistores de ecualización en paralelo.
 
-En el ejemplo 6.6 del libro (p. 224), la red se reduce en tres pasos: 20 µF en serie con 5 µF dan 4 µF; en paralelo con 6 µF y 20 µF suman 30 µF; en serie con 60 µF quedan 20 µF.
+### Ejemplo 6.6 del libro: capacitancia equivalente
+
+Se pide la capacitancia vista entre los terminales $a$ y $b$ de la red de cinco capacitores de la figura 6.16 (p. 224).
 
 ![Figura 6.16 del ejemplo 6.6: entre los terminales a (arriba) y b (abajo), un capacitor de 60 µF en serie lleva a un nodo del que bajan un capacitor de 20 µF y uno de 6 µF; del nodo del de 6 µF sale hacia la izquierda un capacitor de 5 µF en serie con otro de 20 µF que cierra contra el conductor inferior; la flecha Ceq indica la capacitancia vista desde a y b.](img/cap06/fig-6-16.png)
+
+*Planteo.*
+La red se reduce desde el extremo más alejado de los terminales, como una red de resistores, pero con las reglas de las conductancias.
+Antes de combinar dos capacitores se comprueba cómo están conectados: están en serie si al nodo que los une no se conecta ninguna otra rama, y en paralelo si comparten sus dos nodos.
+Los capacitores de 5 µF y 20 µF de la rama lateral están en serie; esa rama queda entre el nodo interno y el conductor inferior, igual que los capacitores de 6 µF y 20 µF; el conjunto queda en serie con el de 60 µF del terminal $a$.
+
+*Ecuaciones.*
+Serie de dos, con (6.17); paralelo, con (6.13):
+
+$$
+C_s = \frac{20 \cdot 5}{20 + 5},
+\qquad
+C_p = C_s + 6 + 20,
+\qquad
+C_{\text{eq}} = \frac{C_p \cdot 60}{C_p + 60}
+$$
+
+*Solución.*
+
+$$
+C_s = 4\,\mu\text{F},
+\qquad
+C_p = 30\,\mu\text{F},
+\qquad
+C_{\text{eq}} = \frac{30 \cdot 60}{90} = 20\,\mu\text{F}
+$$
+
+Cada resultado parcial cumple la regla de control: la serie da menos que el menor (4 < 5 y 20 < 30) y el paralelo, más que el mayor.
+
+*Verificación.*
+Se aplican 60 V entre $a$ y $b$ (dato supuesto) y se reparte la carga con la red completa, sin usar el equivalente más que para la carga total.
+La red toma $q = 20\,\mu\text{F} \cdot 60\,\text{V} = 1200\,\mu\text{C}$, que es la carga del capacitor de 60 µF: su tensión es $1200/60 = 20\,\text{V}$ y el bloque en paralelo recibe los 40 V restantes.
+Con 40 V, el capacitor de 6 µF guarda 240 µC, el de 20 µF, 800 µC, y la rama serie de 4 µF, 160 µC, que suman los 1200 µC.
+Dentro de la rama serie, los 160 µC dan $160/20 = 8\,\text{V}$ y $160/5 = 32\,\text{V}$, que suman 40 V.
+La energía confirma el resultado: capacitor por capacitor, $12 + 4.8 + 16 + 0.64 + 2.56 = 36\,\text{mJ}$ (el de 60 µF, el de 6 µF, el de 20 µF en paralelo, el de 20 µF en serie y el de 5 µF), igual a la del equivalente, $\tfrac{1}{2} \cdot 20 \times 10^{-6} \cdot 60^2 = 36\,\text{mJ}$.
 
 ??? example "Código del ejemplo 6.6"
 
@@ -580,7 +855,11 @@ L = \frac{N^2 \mu A}{\ell}
 \tag{6.19}
 $$
 
+En ella, la inductancia aumenta con más espiras, con un núcleo de mayor permeabilidad, con más sección o con una bobina más corta.
 La dependencia con $N^2$ es la más fuerte: duplicar las espiras cuadruplica la inductancia.
+El cuadrado tiene una explicación: el campo que produce la corriente es proporcional a $N$, y ese campo atraviesa las $N$ espiras, de modo que el flujo concatenado lleva el factor $N$ dos veces.
+Un solenoide con núcleo de aire ($\mu_0 = 4\pi \times 10^{-7}\,\text{H/m}$) de 100 espiras, 1 cm² de sección y 5 cm de largo tiene $L = 100^2 \cdot 4\pi \times 10^{-7} \cdot 10^{-4}/0.05 = 25.1\,\mu\text{H}$; con 200 espiras, 100.5 µH.
+Como (6.2), la fórmula vale para una geometría particular; las de otras formas se encuentran en los manuales.
 Un núcleo de hierro multiplica $\mu$ por cientos o miles, pero sólo mientras no se sature; con corrientes grandes $\mu$ cae y la inductancia deja de ser constante.
 El libro supone inductores **lineales**, con $L$ independiente de la corriente.
 La saturación existe en la red y tiene consecuencias conocidas: la corriente de conexión de los transformadores y la saturación de los transformadores de corriente durante una falla con componente de cd.
@@ -591,12 +870,14 @@ Como sinónimos de inductor se usan **bobina** y **reactor**; el libro (p. 226) 
 
 ### Forma integral, memoria y energía
 
-Integrando (6.18):
+De (6.18) se despeja $di = \frac{1}{L}\,v\,dt$, y la integración desde un pasado remoto da
 
 $$
 i(t) = \frac{1}{L}\int_{-\infty}^{t} v(\tau)\,d\tau
 \tag{6.20}
 $$
+
+Como en el capacitor, la integral se parte en un instante $t_0$ y lo anterior queda resumido en un solo número:
 
 $$
 i(t) = \frac{1}{L}\int_{t_0}^{t} v(\tau)\,d\tau + i(t_0)
@@ -605,18 +886,27 @@ $$
 
 La corriente inicial $i(t_0)$ cumple el papel de la tensión inicial del capacitor: resume la historia.
 Se toma $i(-\infty) = 0$: todo inductor estuvo alguna vez desconectado, sin corriente.
+La integral de (6.21) es el área bajo la curva de la tensión, en volt-segundos, que es el cambio del flujo concatenado: $\int v\,dt = \Delta\lambda = L\,\Delta i$.
+Aplicar 12 V durante 0.5 s a un inductor de 2 H aumenta su corriente en $12 \cdot 0.5/2 = 3\,\text{A}$, cualquiera sea la corriente que ya tenía.
+Olvidar $i(t_0)$ al integrar es el mismo error típico que olvidar $v(t_0)$ en el capacitor.
 
-La potencia y la energía se obtienen del mismo modo que en el capacitor:
+La potencia y la energía se obtienen del mismo modo que en el capacitor.
+La potencia que recibe el inductor es
 
 $$
 p = v\,i = L\,i\,\frac{di}{dt}
 \tag{6.22}
 $$
 
+positiva mientras $|i|$ crece y negativa mientras decrece.
+Como $i\,\frac{di}{dt}\,dt = i\,di$, la integral de la potencia en el tiempo pasa a ser una integral en la corriente:
+
 $$
 w = \int_{-\infty}^{t} p\,d\tau = L\int_{i(-\infty)}^{i(t)} i\,di = \tfrac{1}{2}L\,i^2(t) - \tfrac{1}{2}L\,i^2(-\infty)
 \tag{6.23}
 $$
+
+y con $i(-\infty) = 0$:
 
 $$
 w = \tfrac{1}{2}\,L\,i^2
@@ -624,6 +914,7 @@ w = \tfrac{1}{2}\,L\,i^2
 $$
 
 La energía se guarda en el campo magnético y depende sólo de la corriente de ese instante.
+Entre dos estados, la energía intercambiada es $\tfrac{1}{2}L\left(i_2^2 - i_1^2\right)$: llevar un inductor de 2 H de 1 A a 3 A requiere $\tfrac{1}{2} \cdot 2 \cdot (9 - 1) = 8\,\text{J}$.
 
 ### Cuatro propiedades, duales de las del capacitor
 
@@ -631,6 +922,8 @@ La energía se guarda en el campo magnético y depende sólo de la corriente de 
    Con corriente constante, (6.18) da tensión nula, sea cual sea el valor de la corriente.
 2. **Su corriente no puede saltar.**
    Un salto de corriente exigiría tensión infinita.
+   Con la energía: un salto de $i$ cambiaría $\tfrac{1}{2}Li^2$ en un tiempo nulo, lo que requiere una potencia infinita.
+   Un cambio rápido tiene su costo en tensión: variar 1 A en 1 ms la corriente de un inductor de 1 H requiere 1000 V.
    La tensión, en cambio, puede cambiar bruscamente.
    En palabras del libro, el inductor presenta «oposición al cambio en la corriente que fluye por él» (p. 228).
 3. **No hay pérdidas en el inductor ideal.**
@@ -652,32 +945,99 @@ La energía se guarda en el campo magnético y depende sólo de la corriente de 
     Que el inductor se comporte como un cortocircuito en cd no quiere decir que su corriente sea cero, sino que su *tensión* lo es; la corriente es la que fije el resto del circuito.
     Del mismo modo, el capacitor abierto en cd puede tener una tensión grande.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 6.8 del libro: tensión y energía de un inductor
 
-- Ejemplo 6.8 (pp. 228–229): con $i = 10te^{-5t}$ A en 0.1 H, la regla del producto da $v = 0.1(10e^{-5t} - 50te^{-5t}) = e^{-5t}(1 - 5t)$ V y la energía es $\tfrac{1}{2}(0.1)(10te^{-5t})^2 = 5t^2e^{-10t}$ J.
-  La tensión cambia de signo en $t = 0.2\,\text{s}$, que es el instante en que la corriente pasa por su máximo.
+Por un inductor de 0.1 H circula $i(t) = 10te^{-5t}$ A; se piden su tensión y la energía almacenada (pp. 228–229).
 
-    ??? example "Código del ejemplo 6.8"
+*Planteo.*
+El dato es la corriente: la tensión resulta de la forma derivada (6.18) y la energía, de (6.24).
+La corriente es el producto de $10t$ por $e^{-5t}$, así que se deriva con la regla del producto.
+Es el dual del ejemplo 6.2, con los papeles de la tensión y la corriente intercambiados.
 
-        === "SPICE (Interactivo)"
+*Ecuaciones.*
 
-            ```spice
-            --8<-- "docs/apuntes/src/cap06/ejemplo_6_8.cir"
-            ```
+$$
+\frac{di}{dt} = 10e^{-5t} + 10t\,(-5)\,e^{-5t} = 10e^{-5t}(1 - 5t)\ \text{A/s}
+$$
 
-        === "Python"
+*Solución.*
 
-            ```python title="ejemplo_6_8.py"
-            --8<-- "docs/apuntes/src/cap06/ejemplo_6_8.py"
-            ```
+$$
+v = L\,\frac{di}{dt} = 0.1 \cdot 10e^{-5t}(1 - 5t) = e^{-5t}(1 - 5t)\ \text{V}
+$$
 
-        === "Octave"
+$$
+w = \tfrac{1}{2}Li^2 = \tfrac{1}{2}(0.1)\left(10te^{-5t}\right)^2 = 5t^2e^{-10t}\ \text{J}
+$$
 
-            ```matlab title="ejemplo_6_8.m"
-            --8<-- "docs/apuntes/src/cap06/ejemplo_6_8.m"
-            ```
+La tensión vale 1 V en $t = 0$, se anula en $t = 0.2\,\text{s}$ y después es negativa, con un mínimo de $-0.135\,\text{V}$ en $t = 0.4\,\text{s}$.
+El cambio de signo ocurre en el instante en que la corriente pasa por su máximo, $i(0.2) = 0.736\,\text{A}$, porque allí $di/dt = 0$; la energía también es máxima en ese instante, 27.07 mJ.
+Desde entonces la tensión y la corriente tienen signos opuestos, la potencia es negativa y el inductor devuelve energía al circuito.
 
-- Ejemplo 6.9 (p. 229): con $v = 30t^2$ V en 5 H desde corriente nula, $i = \tfrac{1}{5}\int_0^t 30\tau^2\,d\tau = 2t^3$ A, y a los 5 s la energía es $\tfrac{1}{2} \cdot 5 \cdot 250^2 = 156.25\,\text{kJ}$; integrar la potencia $p = vi = 60t^5$ entre 0 y 5 s da el mismo resultado.
+*Verificación.*
+Por la energía: la integral de la potencia $p = v\,i$ entre 0 y 0.2 s, calculada numéricamente, da 27.067 mJ, que es $w(0.2)$; entre 0.2 y 0.4 s da $-12.415\,\text{mJ}$, y la suma, 14.652 mJ, coincide con $w(0.4) = 5 \cdot 0.4^2\,e^{-4}$.
+Por el área de la tensión: $\int_0^{0.2} v\,dt = 73.58\,\text{mV·s}$, igual a $L\,i(0.2) = 0.1 \cdot 0.7358$; el área negativa desde 0.2 s en adelante vale lo mismo, porque la corriente vuelve a cero.
+
+??? example "Código del ejemplo 6.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="ejemplo_6_8.py"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_6_8.m"
+        --8<-- "docs/apuntes/src/cap06/ejemplo_6_8.m"
+        ```
+
+### Ejemplo 6.9 del libro: corriente y energía a partir de la tensión
+
+Un inductor de 5 H sin corriente inicial recibe $v(t) = 30t^2$ V para $t > 0$ (y cero antes); se piden la corriente y la energía almacenada a los 5 s (p. 229).
+
+*Planteo.*
+El dato es la tensión: corresponde la forma integral (6.21), con $t_0 = 0$ e $i(0) = 0$.
+La energía se obtiene por dos caminos independientes, la integral de la potencia y la fórmula (6.24), que deben coincidir porque la energía inicial es nula.
+
+*Ecuaciones.*
+
+$$
+i(t) = \frac{1}{L}\int_0^t v(\tau)\,d\tau + i(0) = \frac{1}{5}\int_0^t 30\tau^2\,d\tau + 0
+$$
+
+$$
+p = v\,i,
+\qquad
+w(5) = \int_0^5 p\,dt
+$$
+
+*Solución.*
+La integral de $30\tau^2$ es $10t^3$:
+
+$$
+i(t) = \frac{10t^3}{5} = 2t^3\ \text{A},
+\qquad
+i(5) = 250\,\text{A}
+$$
+
+$$
+p = 30t^2 \cdot 2t^3 = 60t^5\ \text{W},
+\qquad
+w(5) = \int_0^5 60t^5\,dt = 10 \cdot 5^6 = 156\,250\,\text{J} = 156.25\,\text{kJ}
+$$
+
+*Verificación.*
+Con (6.24), $w(5) = \tfrac{1}{2} \cdot 5 \cdot 250^2 = 156.25\,\text{kJ}$.
+Por el área de la tensión: entre 0 y 5 s se acumulan $10 \cdot 5^3 = 1250\,\text{V·s}$, que divididos por 5 H dan los 250 A.
+En $t = 5\,\text{s}$ la tensión es de 750 V y la potencia, $750 \cdot 250 = 187.5\,\text{kW}$, igual a $60 \cdot 5^5$ W.
+La corriente y la energía crecen sin límite porque la tensión aplicada no deja de aumentar: un inductor real se saturaría o superaría su corriente admisible mucho antes.
 
 ??? example "Código del ejemplo 6.9"
 
@@ -862,7 +1222,9 @@ L_{\text{eq}} = \frac{L_1 L_2}{L_1 + L_2}
 $$
 
 Los inductores se combinan igual que los resistores, sin ninguna inversión.
+El motivo es el mismo que explica la regla de los capacitores: en el resistor y en el inductor la *tensión* es proporcional a la constante del elemento ($v = Ri$, $v = L\,di/dt$), mientras que en el capacitor lo es la corriente.
 Las conversiones delta-estrella de la sección 2.7 sirven también para redes hechas sólo de capacitores o sólo de inductores, no para redes que los mezclan.
+Con inductores se usan las fórmulas de los resistores con $L$ en el lugar de $R$; con capacitores, con $1/C$ en el lugar de $R$.
 
 ### Cómo se reparte la corriente en paralelo
 
@@ -870,7 +1232,18 @@ De (6.29), lo que *cambia* la corriente de cada inductor desde $t_0$ es $\frac{1
 Los **cambios** de corriente se reparten en proporción inversa a la inductancia, como en un divisor de corriente resistivo; las corrientes totales, no, porque cada una incluye su valor inicial.
 El ejemplo 6.12 lo muestra con números.
 
-Esta regla tiene un equivalente directo en la red de potencia: cuando dos líneas están en paralelo entre las mismas barras, un aumento de la transferencia se reparte entre ellas en proporción inversa a sus reactancias, que en régimen senoidal son $\omega L$.
+Para dos inductores sin corriente inicial, dividiendo $i_k = \frac{1}{L_k}\int v\,d\tau$ por $i = \frac{1}{L_{\text{eq}}}\int v\,d\tau$ y usando (6.31):
+
+$$
+i_1 = \frac{L_2}{L_1 + L_2}\,i,
+\qquad
+i_2 = \frac{L_1}{L_1 + L_2}\,i
+$$
+
+que es el divisor de corriente de dos resistores con $L$ en el lugar de $R$.
+En serie, la tensión se reparte en proporción directa a la inductancia, $v_k = (L_k/L_{\text{eq}})\,v$, porque todas las tensiones llevan el mismo factor $di/dt$; esta regla no depende de las condiciones iniciales.
+
+El reparto en paralelo tiene un equivalente directo en la red de potencia: cuando dos líneas están en paralelo entre las mismas barras, un aumento de la transferencia se reparte entre ellas en proporción inversa a sus reactancias, que en régimen senoidal son $\omega L$.
 Es lo que expresan los factores de distribución del flujo de potencia de cd, y la razón de que abrir o cerrar una línea redistribuya los flujos de toda la red.
 
 ### Resumen de los tres elementos
@@ -887,9 +1260,48 @@ La tabla 6.1 del libro reúne las relaciones de los tres elementos pasivos (conv
 | En cd | igual | circuito abierto | cortocircuito |
 | No puede saltar | (nada) | $v$ | $i$ |
 
-En el ejemplo 6.11 del libro (p. 232), los inductores de 10, 12 y 20 H en serie suman 42 H; en paralelo con 7 H dan $7 \cdot 42/49 = 6\,\text{H}$, y con los 4 H y 8 H en serie el total es 18 H.
+### Ejemplo 6.11 del libro: inductancia equivalente
+
+Se pide la inductancia vista desde los terminales de la red de seis inductores de la figura 6.31 (p. 232).
 
 ![Figura 6.31 del ejemplo 6.11: desde los dos terminales de la izquierda, por donde se mira Leq, un inductor de 4 H en el conductor superior y uno de 8 H en el inferior llegan a un inductor vertical de 7 H; a su derecha, un inductor de 20 H arriba, uno de 12 H vertical y uno de 10 H abajo forman una rama en serie en paralelo con el de 7 H.](img/cap06/fig-6-31.png)
+
+*Planteo.*
+Los inductores se combinan como los resistores, y la red se reduce desde el extremo opuesto a los terminales.
+Los inductores de 20 H, 12 H y 10 H forman un único camino, sin derivaciones: están en serie.
+Ese camino empieza y termina en los dos nodos del inductor de 7 H, de modo que queda en paralelo con él.
+Los inductores de 4 H y 8 H llevan la corriente de los terminales, uno a la ida y otro a la vuelta, y quedan en serie con el conjunto.
+
+*Ecuaciones.*
+Con (6.27) para las series y (6.31) para el paralelo:
+
+$$
+L_s = 20 + 12 + 10,
+\qquad
+L_p = \frac{7\,L_s}{7 + L_s},
+\qquad
+L_{\text{eq}} = 4 + L_p + 8
+$$
+
+*Solución.*
+
+$$
+L_s = 42\,\text{H},
+\qquad
+L_p = \frac{7 \cdot 42}{49} = 6\,\text{H},
+\qquad
+L_{\text{eq}} = 18\,\text{H}
+$$
+
+El paralelo da menos que el menor de los dos (6 H frente a 7 H), como en los resistores.
+
+*Verificación.*
+Se impone en los terminales una corriente que crece a razón de 1 A/s (dato supuesto) y se recorre la red completa.
+Los inductores de 4 H y 8 H tienen 4 V y 8 V.
+En el paralelo, la corriente de 7 H crece a $x$ A/s y la de la rama de 42 H a $1 - x$; como comparten la tensión, $7x = 42(1 - x)$, de donde $x = 6/7$ y la tensión del paralelo es $7 \cdot 6/7 = 6\,\text{V}$.
+La tensión total es $4 + 6 + 8 = 18\,\text{V}$ para 1 A/s, es decir, 18 H.
+Dentro de la rama serie, los 6 V se reparten en proporción directa a la inductancia: $2.857$, $1.714$ y $1.429\,\text{V}$ en los inductores de 20, 12 y 10 H.
+Por la energía: cuando la corriente de los terminales llega a 1 A desde cero, por el inductor de 7 H circulan $6/7 = 0.8571\,\text{A}$ y por la rama serie, $1/7 = 0.1429\,\text{A}$; la suma $2 + 4 + 2.571 + 0.429 = 9\,\text{J}$ (los inductores de 4 H, 8 H y 7 H, y la rama de 42 H) es igual a $\tfrac{1}{2} \cdot 18 \cdot 1^2 = 9\,\text{J}$.
 
 ??? example "Código del ejemplo 6.11"
 
@@ -1001,7 +1413,10 @@ El integrador de la figura 6.35b) es el amplificador inversor de la figura 6.35a
 
 ![Figura 6.35: a) amplificador inversor con resistor de entrada R1 y resistor de retroalimentación Rf; b) integrador: el resistor de entrada R lleva la corriente iR al nodo a, la entrada inversora, y el capacitor C, conectado entre el nodo a y la salida, lleva la corriente iC; la entrada no inversora está a tierra.](img/cap06/fig-6-35.png)
 
-El nodo $a$ es una tierra virtual, de modo que la corriente de entrada es $v_i/R$ y la tensión del capacitor, medida del nodo $a$ hacia la salida, es $-v_o$.
+El análisis usa las dos reglas del amplificador operacional ideal del capítulo 5: no entra corriente por sus terminales de entrada y la tensión entre ellos es nula.
+Como la entrada no inversora está a tierra, el nodo $a$ es una tierra virtual, $v_a = 0$.
+La corriente del resistor, del lado de la señal hacia $a$, es entonces $i_R = (v_i - 0)/R = v_i/R$.
+La corriente del capacitor, de $a$ hacia la salida, es $C$ por la derivada de la tensión entre esos dos puntos, $v_a - v_o = -v_o$: de ahí el signo menos, $i_C = -C\,dv_o/dt$.
 Como no entra corriente al amplificador, la LCK en $a$ da
 
 $$
@@ -1012,6 +1427,13 @@ $$
 $$
 \frac{v_i}{R} = -C\,\frac{dv_o}{dt}
 \tag{6.33a}
+$$
+
+Despejando el diferencial de la salida,
+
+$$
+dv_o = -\frac{1}{RC}\,v_i\,dt
+\tag{6.33b}
 $$
 
 e integrando entre 0 y $t$,
@@ -1030,10 +1452,55 @@ $$
 
 $RC$ tiene unidades de tiempo y fija la escala: con $RC = 1\,\text{s}$, una entrada constante de 1 V hace bajar la salida a razón de 1 V por segundo.
 La salida es una integral con el signo cambiado; si hace falta el signo positivo, se agrega un inversor.
+La salida es también, cambiada de signo, la tensión del capacitor: el circuito carga a $C$ con una corriente $v_i/R$ que no depende de la tensión que el capacitor ya tiene, porque la tierra virtual mantiene fijo el extremo del resistor.
+Un circuito pasivo con $R$ y $C$ no lo consigue: a medida que el capacitor se carga, la corriente disminuye (capítulo 7).
+La relación vale mientras el amplificador trabaja en su zona lineal, con la salida lejos de la tensión de alimentación.
 Con varias entradas, cada una con su resistor, se obtiene un **integrador sumador**: $v_o = -\frac{1}{C}\int\left(\frac{v_1}{R_1} + \frac{v_2}{R_2} + \cdots\right)dt$.
-En el ejemplo 6.13 del libro (p. 235), con $v_1 = 10\cos 2t$ mV por 3 MΩ, $v_2 = 0.5t$ mV por 100 kΩ y 2 µF, los factores son $1/(R_1C) = 1/6\,\text{s}^{-1}$ y $1/(R_2C) = 5\,\text{s}^{-1}$, y la salida es $v_o = -0.833\,\text{sen}\,2t - 1.25t^2$ mV.
+Cada entrada tiene su propio peso, $1/(R_kC)$, porque las corrientes $v_k/R_k$ se suman en la tierra virtual sin influirse entre sí.
+El ejemplo 6.13, más abajo, lo aplica con dos entradas.
+
+!!! warning "El integrador real llega a la saturación"
+    Cualquier tensión continua en la entrada, aunque sea la tensión de desplazamiento de unos milivoltios del propio amplificador, se integra sin límite y la salida termina en la saturación.
+    Por eso en la práctica se pone un resistor grande $R_f$ en paralelo con el capacitor: en cd el circuito pasa a ser un inversor de ganancia $-R_f/R$, finita, mientras que a las frecuencias de trabajo el capacitor domina y el circuito sigue integrando.
+    Además, el capacitor se descarga (con un interruptor en paralelo) antes de empezar a integrar, para que $v_o(0) = 0$.
+
+### Ejemplo 6.13 del libro: integrador sumador
+
+En el circuito de la figura 6.36, $v_1 = 10\cos 2t$ mV entra por 3 MΩ y $v_2 = 0.5t$ mV por 100 kΩ, con un capacitor de 2 µF inicialmente descargado en la retroalimentación; se pide $v_o$ (p. 235).
 
 ![Figura 6.36 del ejemplo 6.13: la entrada v1 pasa por un resistor de 3 MΩ y la entrada v2 por uno de 100 kΩ; los dos se unen en la entrada inversora del amplificador operacional, y un capacitor de 2 µF va de esa entrada a la salida vo; la entrada no inversora está a tierra.](img/cap06/fig-6-36.png)
+
+*Planteo.*
+Es el integrador de la figura 6.35b) con dos resistores de entrada.
+La entrada inversora es una tierra virtual: cada fuente aporta la corriente $v_k/R_k$, sin que la otra influya, y la suma de las dos circula por el capacitor.
+Con el capacitor descargado, $v_o(0) = 0$.
+
+*Ecuaciones.*
+La LCK en la entrada inversora, con la corriente del capacitor escrita como en (6.33a):
+
+$$
+\frac{v_1}{R_1} + \frac{v_2}{R_2} = -C\,\frac{dv_o}{dt}
+\;\Rightarrow\;
+v_o(t) = -\frac{1}{R_1C}\int_0^t v_1\,d\tau - \frac{1}{R_2C}\int_0^t v_2\,d\tau
+$$
+
+Las constantes son $R_1C = 3 \times 10^6 \cdot 2 \times 10^{-6} = 6\,\text{s}$ y $R_2C = 100 \times 10^3 \cdot 2 \times 10^{-6} = 0.2\,\text{s}$: los pesos son $1/6\,\text{s}^{-1}$ y $5\,\text{s}^{-1}$, y la segunda entrada pesa treinta veces más que la primera.
+
+*Solución.*
+Las integrales son $\int_0^t 10\cos 2\tau\,d\tau = 5\,\text{sen}\,2t$ y $\int_0^t 0.5\tau\,d\tau = 0.25t^2$ (en mV·s):
+
+$$
+v_o(t) = -\frac{5}{6}\,\text{sen}\,2t - 5 \cdot 0.25\,t^2 = -0.833\,\text{sen}\,2t - 1.25t^2\ \text{mV}
+$$
+
+El primer término oscila con 0.833 mV de amplitud; el segundo crece sin límite, porque la rampa $v_2$ no cambia de signo.
+En $t = 1\,\text{s}$ la salida vale $-2.008\,\text{mV}$ y en $t = 2\,\text{s}$, $-4.369\,\text{mV}$.
+
+*Verificación.*
+Derivando el resultado: $dv_o/dt = -1.667\cos 2t - 2.5t$ mV/s, que es $-v_1/(R_1C) - v_2/(R_2C)$; en $t = 1\,\text{s}$ vale $-1.806\,\text{mV/s}$, el mismo valor que $-(i_1 + i_2)/C$ con $i_1 = 10\cos 2 \cdot 10^{-3}/(3 \times 10^6)$ A e $i_2 = 5\,\text{nA}$.
+La integración numérica de la ecuación diferencial en Python da los mismos $-2.008$ y $-4.369\,\text{mV}$.
+Las corrientes son de nanoamperes (3.33 nA de pico por $R_1$), y por eso el ejemplo sólo funciona con un amplificador de corriente de entrada despreciable.
+Si la rampa continuara, el término parabólico llevaría la salida a 12 V, una tensión de saturación supuesta, en unos 98 s: es el límite de validez del resultado.
 
 ??? example "Código del ejemplo 6.13"
 
@@ -1054,11 +1521,6 @@ En el ejemplo 6.13 del libro (p. 235), con $v_1 = 10\cos 2t$ mV por 3 MΩ, $v_2 
         ```matlab title="ejemplo_6_13.m"
         --8<-- "docs/apuntes/src/cap06/ejemplo_6_13.m"
         ```
-
-!!! warning "El integrador real llega a la saturación"
-    Cualquier tensión continua en la entrada, aunque sea la tensión de desplazamiento de unos milivoltios del propio amplificador, se integra sin límite y la salida termina en la saturación.
-    Por eso en la práctica se pone un resistor grande $R_f$ en paralelo con el capacitor: en cd el circuito pasa a ser un inversor de ganancia $-R_f/R$, finita, mientras que a las frecuencias de trabajo el capacitor domina y el circuito sigue integrando.
-    Además, el capacitor se descarga (con un interruptor en paralelo) antes de empezar a integrar, para que $v_o(0) = 0$.
 
 ### Ejemplo: el integrador de una bobina de Rogowski
 
@@ -1114,7 +1576,9 @@ El diferenciador de la figura 6.37 hace el cambio simétrico: el capacitor va en
 
 ![Diferenciador: la señal vi entra por un capacitor C hasta el nodo a, la entrada inversora; un resistor R va del nodo a a la salida; la entrada no inversora está a tierra.](img/cap06/fig-6-37.png)
 
-Con el nodo $a$ como tierra virtual, por el capacitor entra $C\,dv_i/dt$ y por el resistor sale hacia la salida $-v_o/R$:
+Con el nodo $a$ como tierra virtual, la tensión del capacitor es la de la entrada, $v_i - 0$, y por él llega al nodo $i_C = C\,dv_i/dt$.
+Esa corriente sigue por el resistor, de $a$ hacia la salida: $i_R = (0 - v_o)/R = -v_o/R$.
+Igualando las dos:
 
 $$
 i_R = i_C
@@ -1126,15 +1590,52 @@ v_o = -RC\,\frac{dv_i}{dt}
 \tag{6.37}
 $$
 
-En el ejemplo 6.14 del libro (p. 236), con $RC = 5\,\text{k}\Omega \cdot 0.2\,\mu\text{F} = 1\,\text{ms}$, una entrada triangular que sube de 0 a 4 V en 2 ms y baja en otros 2 ms (pendientes de $\pm 2000\,\text{V/s}$) da una salida cuadrada de $\mp 2\,\text{V}$: $-2$ V mientras la entrada sube y $+2$ V mientras baja.
+El circuito no tiene memoria en la salida: $v_o$ depende de la pendiente de la entrada en ese mismo instante, y ninguna condición inicial interviene en (6.37).
+La memoria está en el capacitor, cuya tensión es la de la entrada.
+Un escalón en la entrada, de pendiente infinita, llevaría la salida a la saturación.
+
+### Ejemplo 6.14 del libro: diferenciador con entrada triangular
+
+El diferenciador de la figura 6.38a), con un capacitor de 0.2 µF y un resistor de 5 kΩ, recibe la onda triangular de la figura 6.38b); se pide la forma de onda de la salida (p. 236).
 
 ![Figura 6.38a del ejemplo 6.14: la fuente vi, con el + arriba, alimenta un capacitor de 0.2 µF que llega a la entrada inversora del amplificador operacional; un resistor de 5 kΩ va de esa entrada a la salida; la entrada no inversora está a tierra y la salida vo se mide sobre un resistor de carga, con el + arriba.](img/cap06/fig-6-38a.png)
 
-La entrada es la onda triangular de la figura 6.38b), que se repite cada 4 ms, y la salida es la onda cuadrada de la figura 6.39, que salta de $-2$ a $+2$ V en cada vértice de la entrada (2, 4, 6 y 8 ms).
-
 ![Figura 6.38b del ejemplo 6.14: tensión de entrada en V en función de t en ms, triangular: sube de 0 a 4 V entre 0 y 2 ms, baja a 0 en 4 ms, y repite el ciclo hasta 8 ms; el eje vertical está rotulado vo (V), una errata del libro.](img/cap06/fig-6-38b.png)
 
+*Planteo.*
+Es el circuito de la figura 6.37 con valores, de modo que vale (6.37) con $RC = 5 \times 10^3 \cdot 0.2 \times 10^{-6} = 10^{-3}\,\text{s} = 1\,\text{ms}$.
+La entrada está formada por tramos rectos, como la tensión del ejemplo 6.4: en cada tramo la derivada es la pendiente, y la salida, una constante.
+
+*Ecuaciones.*
+La entrada sube de 0 a 4 V en 2 ms y vuelve a 0 en otros 2 ms, con pendientes de $\pm 4/0.002 = \pm 2000\,\text{V/s}$, y se repite cada 4 ms:
+
+$$
+v_i(t) =
+\begin{cases}
+2000t\ \text{V} & 0 < t < 2\,\text{ms} \\
+8 - 2000t\ \text{V} & 2 < t < 4\,\text{ms}
+\end{cases}
+$$
+
+*Solución.*
+
+$$
+v_o = -RC\,\frac{dv_i}{dt} =
+\begin{cases}
+-10^{-3} \cdot 2000 = -2\ \text{V} & 0 < t < 2\,\text{ms} \\
+-10^{-3} \cdot (-2000) = 2\ \text{V} & 2 < t < 4\,\text{ms}
+\end{cases}
+$$
+
+La salida es la onda cuadrada de la figura 6.39: $-2$ V mientras la entrada sube y $+2$ V mientras baja, con un salto en cada vértice de la entrada (2, 4, 6 y 8 ms).
+Es el par de formas de onda del ejemplo 6.4, con el signo invertido por la configuración inversora.
+
 ![Figura 6.39 del ejemplo 6.14: tensión de salida vo en V en función de t en ms, cuadrada: −2 V entre 0 y 2 ms, 2 V entre 2 y 4 ms, −2 V entre 4 y 6 ms y 2 V entre 6 y 8 ms.](img/cap06/fig-6-39.png)
+
+*Verificación.*
+Por las corrientes: mientras la entrada sube, por el capacitor circulan $C\,dv_i/dt = 0.2 \times 10^{-6} \cdot 2000 = 0.4\,\text{mA}$, que siguen por el resistor de 5 kΩ y producen una caída de 2 V desde la tierra virtual hacia la salida, es decir, $v_o = -2\,\text{V}$.
+Por el camino inverso: integrando la salida con el mismo $RC$ se recupera la entrada, $-\frac{1}{RC}\int_0^{2\,\text{ms}} (-2)\,dt = 4\,\text{V}$ al cabo de 2 ms, y con $+2$ V en los 2 ms siguientes vuelve a 0.
+La carga del capacitor en el pico, $0.2\,\mu\text{F} \cdot 4\,\text{V} = 0.8\,\mu\text{C}$, coincide con $0.4\,\text{mA} \cdot 2\,\text{ms}$.
 
 ??? example "Código del ejemplo 6.14"
 
@@ -1158,6 +1659,8 @@ La entrada es la onda triangular de la figura 6.38b), que se repite cada 4 ms, y
 
 !!! warning "Errata del libro"
     La figura 6.38b), p. 236, rotula el eje vertical $v_o$ (V); debe decir $v_i$ (V), porque es la forma de onda de la entrada del ejemplo 6.14, y la salida es la de la figura 6.39.
+
+### El diferenciador y el ruido
 
 El libro advierte que el diferenciador casi no se usa porque amplifica el ruido.
 El cálculo lo muestra: derivar $A\,\text{sen}\,\omega t$ da $\omega A\cos\omega t$, de modo que la salida de cada componente crece en proporción a su frecuencia.
@@ -1222,7 +1725,19 @@ $$
 \text{salida} = -\int_0^t \left(-10\,\text{sen}\,4\tau + v_o + 2v_o'\right)d\tau + v_o'(0) = \int_0^t v_o''\,d\tau + v_o'(0) = v_o'
 $$
 
-El segundo integrador (figura 6.40b) recibe $v_o'$ y entrega $-v_o$; un inversor de ganancia $-1$ devuelve $v_o$, que se realimenta al primero.
+Los pesos de las tres entradas son $1/(RC)$ con el capacitor de 1 µF: $1/(10^6 \cdot 10^{-6}) = 1\,\text{s}^{-1}$ para las de 1 MΩ y $1/(0.5 \times 10^6 \cdot 10^{-6}) = 2\,\text{s}^{-1}$ para la de 0.5 MΩ.
+El coeficiente 2 de la ecuación se obtiene, entonces, con un resistor de la mitad del valor.
+
+El segundo integrador (figura 6.40b) recibe $v_o'$ y entrega $-v_o$; un inversor de ganancia $-1$ devuelve $v_o$, que se realimenta al primero:
+
+$$
+-\int_0^t v_o'\,d\tau - v_o(0) = -v_o(t),
+\qquad
+-\frac{1\,\text{M}\Omega}{1\,\text{M}\Omega}\,\bigl(-v_o\bigr) = v_o
+$$
+
+El lazo queda cerrado: las tres tensiones que el primer integrador necesita en sus entradas son la fuente y dos salidas del propio circuito.
+En $t = 0$ la suma ponderada de esas entradas, cambiada de signo, es $v_o''(0) = 10\,\text{sen}\,0 - 2 \cdot 1 - (-4) = 2\,\text{V/s}^2$: la derivada primera comienza creciendo.
 Las condiciones iniciales se fijan con una batería y un interruptor sobre cada capacitor: como la entrada inversora está a 0 V, la salida de cada integrador comienza con la tensión del capacitor medida desde la salida.
 La del primero se carga a 1 V con el $+$ hacia la salida ($v_o'(0) = 1$) y la del segundo a 4 V, también con el $+$ hacia la salida, para que $-v_o(0) = 4$, es decir $v_o(0) = -4\,\text{V}$.
 En $t = 0$ las baterías se desconectan y la integración comienza.

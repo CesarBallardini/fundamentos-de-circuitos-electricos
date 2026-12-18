@@ -60,7 +60,7 @@ Para quien viene de sistemas de potencia, una red de transmisión es el mismo co
 flowchart LR
   q["Carga q"] -->|"d/dt"| i["Corriente i"]
   w["Energía w"] -->|"d/dq"| v["Tensión v"]
-  i --> p["Potencia p = v i"]
+  i --> p["Potencia<br>p = v i"]
   v --> p
 ```
 
@@ -126,6 +126,31 @@ La regla práctica es elegir el prefijo que deja el número entre 1 y 1000: 0.00
 Un error frecuente es confundir m (mili) con M (mega), que difieren en un factor de mil millones.
 :::
 
+## Unidades derivadas y cambio de prefijo
+
+- De $i = dq/dt$: C = A·s. De $v = dw/dq$: V = J/C. De $p = dw/dt$: W = J/s.
+- Control de unidades: V·A = (J/C)·(C/s) = J/s = W.
+- Cambio de prefijo: pasar a la unidad base y dividir por el factor de destino.
+
+$$
+600\ \text{km} = 600\times10^{3}\ \text{m} = 600\times10^{6}\ \text{mm}
+$$
+
+- En un producto los prefijos se operan como potencias de 10: $25\ \text{kV} \times 0.16\ \text{mA} = 4\ \text{W}$.
+
+::: {.ref}
+Sección 1.2, tablas 1.1 y 1.2, p. 5.
+:::
+
+::: {.notes}
+Cada unidad derivada se obtiene de la definición de su magnitud, leída con unidades.
+La corriente es carga por unidad de tiempo, de modo que el coulomb es un ampere por segundo; la tensión es energía por unidad de carga, y el volt es un joule por coulomb; la potencia es energía por unidad de tiempo, y el watt es un joule por segundo.
+Multiplicando volts por amperes se cancelan los coulombs y queda joule por segundo: es el control de unidades de la fórmula p igual a v por i.
+Para cambiar de prefijo se escribe la cantidad en la unidad base, reemplazando el prefijo por su potencia de diez, y se divide por la potencia del prefijo de destino.
+El libro da el caso de 600 kilómetros, que son 600 000 metros y 600 millones de milímetros.
+En un producto, kilo por mili se cancelan: 25 kilovolts por 0.16 miliamperes son 4 watts, el dato del ejemplo 1.8.
+:::
+
 # 1.3 Carga y corriente
 
 ::: {.notes}
@@ -180,6 +205,32 @@ La ecuación inversa integra la corriente para obtener la carga que pasó en un 
 Una forma intuitiva de pensarla es como un caudal: la corriente es litros por segundo, y la carga es el volumen acumulado.
 Cuando la corriente está dada por un gráfico de tramos rectos, la integral se calcula como suma de áreas de rectángulos y triángulos, sin necesidad de fórmulas.
 Las áreas por debajo del eje cuentan con signo negativo.
+:::
+
+## Origen de la carga transferida
+
+$$
+dq = i\,dt
+\quad\Longrightarrow\quad
+q(t) - q(t_0) = \int_{t_0}^{t} i\,dt
+$$
+
+- La integral da la carga que pasó en el intervalo; la acumulada es $q(t) = q(t_0) + Q$.
+- Con corriente constante es un producto: $Q = I\,\Delta t$; 2 A durante 10 s son 20 C.
+- Los tramos con $i < 0$ restan: $Q$ negativa indica paso neto contra la referencia.
+
+::: {.ref}
+Sección 1.3, ecuaciones (1.1) y (1.2), p. 7.
+:::
+
+::: {.notes}
+La segunda ecuación de la sección es la primera leída al revés.
+En un intervalo lo bastante corto la corriente no cambia de manera apreciable, y la carga que pasa es la corriente por la duración del intervalo.
+Sumando esas porciones entre dos instantes se obtiene, a la izquierda, la diferencia entre la carga final y la inicial, que el libro llama Q mayúscula.
+De ahí resultan tres consecuencias.
+La integral da una diferencia: para conocer la carga acumulada hace falta además el valor inicial.
+Si la corriente es constante, la integral se reduce a un producto, corriente por tiempo; 2 amperes durante 10 segundos transfieren 20 coulombs, que es el primer paso del ejemplo 1.4.
+Y el signo tiene significado: una carga transferida negativa indica que la carga positiva neta pasó en sentido contrario al de la flecha de referencia.
 :::
 
 ## Sentido de la corriente
@@ -284,8 +335,9 @@ $$
 Q = 4600 \times \left(-1.602\times10^{-19}\,\text{C}\right) = -7.369\times10^{-16}\,\text{C}
 $$
 
-- Menos de un femtocoulomb: el coulomb es una unidad muy grande.
-- El signo es negativo porque cada electrón aporta $-|e|$.
+- Método: $q = n\,e$, con $n = 4600$ y la carga de un electrón, $e = -1.602\times10^{-19}$ C.
+- Resultado: $-0.737$ fC, negativo porque cada electrón aporta $-|e|$.
+- Comprobación: $|q|/|e| = 7.3692\times10^{-16} / 1.602\times10^{-19} = 4600$.
 
 ::: {.ref}
 Sección 1.3, ejemplo 1.1, p. 8.
@@ -293,43 +345,70 @@ Sección 1.3, ejemplo 1.1, p. 8.
 
 ::: {.notes}
 Es el ejemplo más corto del libro y sirve para fijar el orden de magnitud del coulomb.
-Cada electrón lleva una carga de menos 1.602 por diez a la menos 19 coulombs, de modo que basta multiplicar por la cantidad de electrones.
-El resultado, unos menos 7.4 por diez a la menos 16 coulombs, es menos de un femtocoulomb: miles de electrones no alcanzan para una carga que se pueda medir con instrumentos comunes.
-El signo negativo es relevante: la carga de un grupo de electrones es negativa, y cuando esos electrones se mueven, la corriente convencional apunta en sentido contrario.
-En sentido inverso, para reunir un coulomb hacen falta unos 6.24 por diez a la 18 electrones, como se vio en la diapositiva de la carga eléctrica.
+La incógnita es la carga del conjunto, y como todos los electrones llevan la misma carga, la del conjunto es el número de partículas por la carga de una, con su signo.
+Cada electrón lleva menos 1.602 por diez a la menos 19 coulombs, de modo que 4600 suman menos 7.369 por diez a la menos 16 coulombs, menos de un femtocoulomb: miles de electrones no alcanzan para una carga que se pueda medir con instrumentos comunes.
+El signo negativo es relevante: cuando esos electrones se mueven, la corriente convencional apunta en sentido contrario.
+La comprobación recorre el camino inverso: al dividir el valor absoluto de la carga por la carga elemental se recuperan los 4600 electrones.
+Con la misma regla, para reunir un coulomb hacen falta unos 6.24 por diez a la 18 electrones.
 :::
 
 ## Ejemplo 1.2 del libro: de la carga a la corriente
 
 - Dato: $q = 5t\operatorname{sen}(4\pi t)$ mC; se pide $i$ en $t = 0.5$ s.
+- Planteo: derivar con (1.1); $q$ es un producto, $u = 5t$ por $w = \operatorname{sen}(4\pi t)$.
+- $u' = 5$ y $w' = 4\pi\cos(4\pi t)$; regla del producto, $(uw)' = u'w + uw'$.
 
 $$
 i = \frac{dq}{dt} = 5\operatorname{sen}(4\pi t) + 20\pi t\cos(4\pi t)\ \text{mA}
 $$
-
-- En $t = 0.5$ s, $\operatorname{sen}2\pi = 0$ y $\cos 2\pi = 1$: $i = 10\pi \approx 31.42\,\text{mA}$.
 
 ::: {.ref}
 Sección 1.3, ejemplo 1.2, ecuación (1.1), p. 8.
 :::
 
 ::: {.notes}
-Aquí la carga es el producto de dos funciones del tiempo, una rampa y una senoide, así que la derivada requiere la regla del producto.
-El primer término se obtiene al derivar 5t y dejar el seno; el segundo, de dejar 5t y derivar el seno, que aporta el factor 4π y cambia el seno por un coseno.
-Las unidades se conservan: milicoulombs por segundo son miliamperes.
-En t igual a 0.5 s el argumento vale 2π, el seno se anula y el coseno vale uno, así que sólo queda 20π por 0.5, es decir 10π, unos 31.4 mA.
+El dato es la carga y la incógnita es la corriente, así que se deriva.
+La carga es el producto de dos funciones del tiempo, una rampa y una senoide, y la derivada requiere la regla del producto: la derivada del primer factor por el segundo, más el primero por la derivada del segundo.
+El primer término se obtiene al derivar 5t, que da 5, y dejar el seno.
+El segundo se obtiene de dejar 5t y derivar el seno, que aporta el factor 4π y cambia el seno por un coseno; 5 por 4π es 20π.
+Las unidades se conservan: la carga está en milicoulombs y el tiempo en segundos, de modo que la derivada resulta en milicoulombs por segundo, es decir, en miliamperes.
+La expresión obtenida vale para cualquier instante; la diapositiva siguiente la evalúa en el instante pedido.
+:::
+
+## Ejemplo 1.2 del libro: evaluación y comprobación
+
+- En $t = 0.5$ s el argumento es $2\pi$: $\operatorname{sen}2\pi = 0$ y $\cos 2\pi = 1$.
+
+$$
+i(0.5) = 5 \times 0 + 20\pi \times 0.5 \times 1 = 10\pi \approx 31.42\,\text{mA}
+$$
+
+- En ese instante $q = 0$: la corriente es la pendiente de la carga, no su valor.
+- Comprobación, con un paso de 1 ms: $\dfrac{0.031478 - (-0.031352)}{0.002} \approx 31.42$ mA.
+
+::: {.ref}
+Sección 1.3, ejemplo 1.2, ecuación (1.1), p. 8.
+:::
+
+::: {.notes}
+En t igual a 0.5 segundos el argumento vale 2π, el seno se anula y el coseno vale uno, así que sólo queda el segundo término: 20π por 0.5, es decir 10π, unos 31.42 miliamperes.
+En ese mismo instante la carga acumulada vale cero, porque contiene el factor seno de 2π.
+No hay contradicción: la corriente es la pendiente de la carga, y la carga cruza por cero con pendiente positiva.
+La comprobación no usa la fórmula de la derivada: se evalúa la carga un milisegundo después y un milisegundo antes, 0.031478 y menos 0.031352 milicoulombs, y se divide la diferencia por los dos milisegundos que separan los dos instantes; resultan los mismos 31.42 miliamperes.
 Si se olvida la regla del producto y se deriva sólo la rampa, en este instante resultaría cero, un resultado que debería llamar la atención.
 :::
 
 ## Ejemplo 1.3 del libro: de la corriente a la carga
 
 - Dato: $i = 3t^2 - t$ A; se pide la carga que entra entre 1 s y 2 s.
+- Planteo: integrar con (1.2); el intervalo está dado y no hace falta carga inicial.
+- Previsión: $i(1) = 2$ A e $i(2) = 10$ A, así que $Q$ está entre 2 C y 10 C.
 
 $$
-Q = \int_{1}^{2} \left(3t^2 - t\right) dt = \left[t^3 - \frac{t^2}{2}\right]_{1}^{2} = 5.5\,\text{C}
+Q = \int_{1}^{2} \left(3t^2 - t\right) dt,
+\qquad
+\int \left(3t^2 - t\right) dt = t^3 - \frac{t^2}{2}
 $$
-
-- En 2 s la primitiva vale $8 - 2 = 6$; en 1 s, $1 - 0.5 = 0.5$.
 
 ::: {.ref}
 Sección 1.3, ejemplo 1.3, ecuación (1.2), p. 9.
@@ -338,10 +417,35 @@ Sección 1.3, ejemplo 1.3, ecuación (1.2), p. 9.
 ::: {.notes}
 Es el camino inverso del ejemplo anterior: el dato es la corriente y se pide la carga que pasa en un intervalo, así que se integra.
 Como el intervalo está dado, de uno a dos segundos, la integral es definida y no hace falta conocer ninguna carga inicial.
-La primitiva de 3t² menos t es t³ menos t²/2; evaluada en 2 da 6, y en 1 da un medio.
-La diferencia es 5.5 C.
+Antes de calcular conviene acotar el resultado.
+La corriente vale 2 amperes al comienzo del intervalo y 10 al final, y es positiva y creciente entre los dos; como el intervalo dura un segundo, la carga tiene que estar entre 2 y 10 coulombs.
+La primitiva se obtiene término a término: la de 3t² es t³, y la de t es t² sobre 2.
 Conviene compararlo con el ejemplo 1 de la clase: allí se derivaba una carga y aquí se integra una corriente, las dos formas de la misma definición.
-Gráficamente, 5.5 C es el área bajo la curva de la corriente entre 1 y 2 segundos; como la corriente es positiva en todo el intervalo, no hay áreas negativas que descontar.
+:::
+
+## Ejemplo 1.3 del libro: solución y comprobación
+
+$$
+Q = \left[t^3 - \frac{t^2}{2}\right]_{1}^{2} = (8 - 2) - (1 - 0.5) = 5.5\,\text{C}
+$$
+
+- El término $3t^2$ aporta 7 C y el término $-t$ resta 1.5 C.
+- Comprobación (Simpson, exacta para un polinomio de grado 2), con $i(1.5) = 5.25$ A:
+
+$$
+Q = \frac{1}{6}\left(2 + 4 \times 5.25 + 10\right) = 5.5\,\text{C}
+$$
+
+::: {.ref}
+Sección 1.3, ejemplo 1.3, ecuación (1.2), p. 9.
+:::
+
+::: {.notes}
+La primitiva, t³ menos t² sobre 2, vale 6 en el extremo superior y un medio en el inferior; la diferencia es 5.5 coulombs.
+Por separado, el término cuadrático aporta 7 coulombs y el término lineal resta 1.5.
+Gráficamente, 5.5 coulombs es el área bajo la curva de la corriente entre 1 y 2 segundos; como la corriente es positiva en todo el intervalo, no hay áreas negativas que descontar.
+La comprobación calcula esa área de otra manera, con la regla de Simpson, que usa la corriente en los extremos y en el punto medio y es exacta para un polinomio de segundo grado: un sexto del intervalo por 2, más cuatro veces 5.25, más 10, da otra vez 5.5.
+La corriente media del intervalo es entonces de 5.5 amperes, dentro de la cota anticipada.
 :::
 
 # 1.4 Tensión
@@ -406,6 +510,30 @@ Este manejo de referencias vuelve a aparecer en cada ecuación de Kirchhoff, as�
 ## Ejemplo 1.4 del libro: la tensión de una lámpara
 
 - 2 A constantes durante 10 s; la lámpara convierte 2.3 kJ en luz y calor.
+- Incógnita: la tensión $v$ entre los terminales de la lámpara.
+- La definición (1.3) pide energía y carga: primero hace falta la carga.
+
+$$
+\Delta q = i\,\Delta t
+\qquad\qquad
+v = \frac{\Delta w}{\Delta q}
+$$
+
+- Con $i$ y $v$ constantes, la integral es un producto y la derivada, un cociente.
+
+::: {.ref}
+Sección 1.5, ejemplo 1.4, p. 12; aplica las ecuaciones (1.2) y (1.3).
+:::
+
+::: {.notes}
+El libro ubica este ejemplo en la sección de potencia y energía, pero lo que aplica es la definición de tensión como energía por unidad de carga.
+Los datos son una corriente, un tiempo y una energía, y la definición de tensión pide una energía y una carga: el planteo consiste en advertir que falta la carga y que se obtiene de los otros dos datos.
+Como la corriente es constante, la integral que da la carga transferida se reduce al producto de la corriente por el tiempo.
+Y si la tensión se mantiene constante durante los diez segundos, la derivada de la definición se reduce al cociente entre la energía total y la carga total.
+Son las formas con valores constantes de las dos ecuaciones, las que más se usan en los problemas del capítulo.
+:::
+
+## Ejemplo 1.4 del libro: solución y comprobación
 
 $$
 \Delta q = 2 \times 10 = 20\,\text{C}
@@ -414,17 +542,19 @@ v = \frac{\Delta w}{\Delta q} = \frac{2300}{20} = 115\,\text{V}
 $$
 
 - Cada coulomb que atraviesa la lámpara le entrega 115 J.
+- La lámpara absorbe: la corriente entra por el terminal de mayor potencial.
+- Comprobación: $p = 2300/10 = 230$ W y $v = p/i = 230/2 = 115$ V.
 
 ::: {.ref}
 Sección 1.5, ejemplo 1.4, p. 12; aplica la ecuación (1.3).
 :::
 
 ::: {.notes}
-El libro ubica este ejemplo en la sección de potencia y energía, pero lo que aplica es la definición de tensión como energía por unidad de carga.
-Primero se calcula cuánta carga atravesó la lámpara: con una corriente constante, la carga es la corriente por el tiempo, 2 A durante 10 s, 20 C.
-Después se divide la energía convertida en luz y calor, 2300 J, por esa carga: cada coulomb entrega 115 J, y ése es el significado de una tensión de 115 V.
-Se puede verificar por otro camino: la potencia media es 2300 J en 10 s, 230 W, y dividida por 2 A da otra vez 115 V.
-Ese segundo camino adelanta la relación p igual a v por i de la sección siguiente.
+Primero se calcula cuánta carga atravesó la lámpara: 2 amperes durante 10 segundos son 20 coulombs.
+Después se divide la energía convertida en luz y calor, 2300 joules, por esa carga: cada coulomb entrega 115 joules, y ése es el significado de una tensión de 115 volts.
+Como la energía abandona el circuito, la lámpara la absorbe; la carga positiva pierde energía al atravesarla, de modo que entra por el terminal de mayor potencial.
+La comprobación sigue otro camino: la potencia es 2300 joules en 10 segundos, 230 watts, y dividida por 2 amperes da otra vez 115 volts.
+Los dos caminos son la misma operación agrupada de otro modo, y el segundo adelanta la relación p igual a v por i de la sección siguiente.
 :::
 
 # 1.5 Potencia y energía
@@ -479,6 +609,50 @@ Con esta convención, un número positivo siempre significa potencia absorbida, 
 El nombre viene de que los elementos pasivos, como un resistor, siempre dan potencia positiva con esta elección de referencias.
 El libro la usa salvo aviso en contrario, y conviene adoptarla como hábito: al dibujar la flecha de corriente de un resistor, hacerla entrar por el signo más de su tensión.
 Existe también la convención activa, con el signo opuesto, pero mezclar convenciones en un mismo problema es la fuente de error más común.
+:::
+
+## Por qué entrar por el + indica absorción
+
+- Con $v > 0$, el terminal $+$ es el de mayor potencial.
+- La carga $dq = i\,dt$ entra por el $+$, sale por el $-$ y pierde $dw = v\,dq$.
+- Esa energía queda en el elemento: $p = dw/dt = v\,i > 0$.
+- Si entra por el $-$, la carga gana energía: el elemento entrega $v\,i$.
+
+::: {.ref}
+Sección 1.5, ecuaciones (1.3) y (1.7), figura 1.8, p. 11.
+:::
+
+::: {.notes}
+La regla de signos se obtiene del significado de la tensión.
+Si la tensión es positiva, el terminal marcado con el más está a mayor potencial.
+Una carga positiva que entra por ese terminal y abandona el elemento por el otro baja de potencial y pierde energía: v joules por cada coulomb.
+Esa energía no desaparece: queda en el elemento, que la disipa como calor, la almacena o la convierte en otra forma.
+Dividiendo por el tiempo, el elemento recibe v por i, una potencia positiva.
+Si la corriente entra por el menos, la carga sube de potencial y gana energía, y esa energía la aporta el elemento: entrega v por i o, lo que es lo mismo, absorbe menos v por i.
+Así, la convención pasiva no es una regla arbitraria: es la definición de tensión aplicada a la carga que atraviesa el elemento.
+:::
+
+## Los signos de v e i: cuatro casos
+
+| Signo de $v$ | Signo de $i$ (entra por el $+$) | $p = v\,i$ | El elemento |
+|---|---|---|---|
+| $+$ | $+$ | $+$ | absorbe |
+| $+$ | $-$ | $-$ | entrega |
+| $-$ | $+$ | $-$ | entrega |
+| $-$ | $-$ | $+$ | absorbe |
+
+- La fórmula $p = v\,i$, con los valores y sus signos, resuelve los cuatro casos.
+
+::: {.ref}
+Sección 1.5, ecuación (1.7), figuras 1.8 a 1.10, p. 11.
+:::
+
+::: {.notes}
+Las referencias de la figura 1.8a, con la corriente entrando por el más, se mantienen fijas, y lo que cambia es el signo de los valores.
+Con los dos valores positivos el elemento absorbe, como se dedujo en la diapositiva anterior.
+Si uno solo es negativo, el producto es negativo y el elemento entrega: o bien la corriente real entra por el terminal de menor potencial, o bien el terminal marcado con el más es en realidad el de menor potencial.
+Si los dos son negativos, el terminal de mayor potencial es el marcado con el menos y la carga positiva entra por él, de modo que el elemento vuelve a absorber, y el producto de dos negativos es positivo.
+No hace falta analizar cada caso por separado: basta reemplazar los valores con su signo y leer el signo del resultado.
 :::
 
 ## ¿Absorbe o entrega?
@@ -636,21 +810,80 @@ En tres horas el calefactor consume 1.8 kWh, lo que se cobra en la factura.
 
 ## Ejemplo 1.5 del libro: misma corriente, dos leyes
 
-- $i = 5\cos(60\pi t)$ A entra por el $+$; en $t = 3$ ms el ángulo es $0.18\pi$ (32.4°).
-- **a)** $v = 3i$: $p = 75\cos^2(60\pi t)$ W; en 3 ms, $p \approx 53.47\,\text{W}$.
-- **b)** $v = 3\,di/dt$: $p = -2250\pi\operatorname{sen}(120\pi t)$ W; en 3 ms, $p \approx -6.396\,\text{kW}$.
+- $i = 5\cos(60\pi t)$ A entra por el $+$; se pide $p$ en $t = 3$ ms para dos leyes de $v$.
+- Convención pasiva: $p = v\,i$ es la potencia absorbida, sin cambio de signo.
+- En cada caso, primero $v$ a partir de $i$; después el producto.
+- Ángulo en $t = 3$ ms: $60\pi \times 0.003 = 0.18\pi$ rad, es decir, 32.4°.
+
+$$
+\cos(0.18\pi) = 0.84433
+\qquad
+i = 5 \times 0.84433 = 4.2216\,\text{A}
+$$
 
 ::: {.ref}
 Sección 1.5, ejemplo 1.5, ecuación (1.7), pp. 12–13.
 :::
 
 ::: {.notes}
-El mismo dato de corriente con dos leyes distintas para el elemento muestra que el resultado depende del elemento.
-En el caso a la tensión es proporcional a la corriente, como en un resistor de 3 Ω: la potencia es 3i², nunca negativa, y en 3 ms vale 53.47 W (el libro redondea la última cifra y escribe 53.48 W).
-En el caso b la tensión es proporcional a la derivada de la corriente, como en un inductor de 3 H: al derivar el coseno aparece un seno, y el producto de seno por coseno es un seno de frecuencia doble.
-En 3 ms esa potencia vale unos menos 6.4 kW: el elemento devuelve energía, como el del ejemplo 2.
-Conviene verificar el modo de la calculadora: 0.18π está en radianes.
+El mismo dato de corriente con dos leyes distintas para el elemento muestra que la potencia depende del elemento, no sólo de la corriente.
+La incógnita es la potencia instantánea en un instante dado.
+La corriente entra por el terminal positivo, de modo que se cumple la convención pasiva y el producto de tensión por corriente es directamente la potencia absorbida.
+El orden de trabajo es el mismo en los dos casos: primero se obtiene la tensión a partir de la corriente, con la ley que corresponda, y después se multiplica.
+El argumento del coseno está en radianes: en 3 milisegundos vale 0.18π, que son 32.4 grados; conviene verificar el modo de la calculadora.
+En ese instante el coseno vale 0.84433 y la corriente 4.2216 amperes, un valor que sirve después para la comprobación.
+:::
+
+## Ejemplo 1.5 del libro: las dos leyes
+
+- **a)** $v = 3i$, como un resistor de 3 Ω:
+
+$$
+v = 15\cos(60\pi t)\ \text{V}
+\qquad
+p = 3i^2 = 75\cos^2(60\pi t)\ \text{W}
+$$
+
+- **b)** $v = 3\,di/dt$, como un inductor de 3 H, con $di/dt = -300\pi\operatorname{sen}(60\pi t)$ A/s:
+
+$$
+v = -900\pi\operatorname{sen}(60\pi t)\ \text{V}
+\qquad
+p = -2250\pi\operatorname{sen}(120\pi t)\ \text{W}
+$$
+
+::: {.ref}
+Sección 1.5, ejemplo 1.5, ecuación (1.7), pp. 12–13.
+:::
+
+::: {.notes}
+En el caso a la tensión es proporcional a la corriente, como en un resistor de 3 ohms: vale 15 por el coseno, y la potencia es 3 veces el cuadrado de la corriente, 75 por el coseno al cuadrado.
+Un cuadrado no puede ser negativo: el elemento absorbe en todo instante.
+En el caso b la tensión es proporcional a la derivada de la corriente, como en un inductor de 3 henrys, que se estudia en el capítulo 6.
+Al derivar el coseno aparece el factor 60π y un seno con signo menos: la derivada es menos 300π por el seno, y la tensión, menos 900π por el seno.
+El producto con la corriente da menos 4500π por seno por coseno, y con la identidad del ángulo doble queda menos 2250π por el seno de 120π t: una senoide de frecuencia doble y media nula.
 Errata del libro: el ejemplo 1.5, p. 13, dice p = vᵢ en el caso a), con i como subíndice; debe decir p = vi, porque es el producto de la tensión por la corriente.
+:::
+
+## Ejemplo 1.5 del libro: solución y comprobación
+
+- **a)** $p = 75\cos^2(0.18\pi) = 75 \times 0.71289 \approx 53.47\,\text{W}$: absorbe.
+- **b)** $p = -2250\pi\operatorname{sen}(0.36\pi) = -7068.58 \times 0.90483 \approx -6.396\,\text{kW}$: entrega.
+- Comprobación a): $v = 12.665$ V, $i = 4.2216$ A; $v\,i \approx 53.47$ W.
+- Comprobación b): $v = -1515.0$ V, $i = 4.2216$ A; $v\,i \approx -6396$ W.
+
+::: {.ref}
+Sección 1.5, ejemplo 1.5, ecuación (1.7), p. 13.
+:::
+
+::: {.notes}
+En el caso a el coseno al cuadrado vale 0.71289 y la potencia es de 53.47 W (el libro redondea la última cifra y escribe 53.48 W).
+En el caso b, 2250π es 7068.58 y el seno de 0.36π, que son 64.8 grados, vale 0.90483: la potencia es de unos menos 6396 watts, es decir, menos 6.396 kilowatts.
+El signo negativo indica que en ese instante el elemento devuelve energía, como el del ejemplo 2.
+La comprobación no pasa por las expresiones de la potencia: se calculan la tensión y la corriente en el instante pedido y se multiplican los dos números.
+En a, 3 por 4.2216 son 12.665 volts; en b, menos 900π por el seno de 0.18π, que vale 0.53583, son menos 1515 volts.
+Los productos reproducen los dos resultados.
+En b la corriente es positiva y está disminuyendo, y por eso la tensión es negativa.
 :::
 
 ## Ejemplo 1.6 del libro: la energía de una lámpara
@@ -659,20 +892,22 @@ $$
 w = p\,\Delta t = 100\,\text{W} \times 7200\,\text{s} = 720\,\text{kJ}
 $$
 
+- Método: potencia constante, así que la integral (1.9) es un producto; $2\,\text{h} = 7200\,\text{s}$.
 - En unidades de factura: $100\,\text{W} \times 2\,\text{h} = 200\,\text{Wh} = 0.2\,\text{kWh}$.
-- Es la misma energía: $1\,\text{Wh} = 3600\,\text{J}$.
+- Comprobación: $200\,\text{Wh} \times 3600\,\text{J/Wh} = 720\,000\,\text{J}$.
 
 ::: {.ref}
 Sección 1.5, ejemplo 1.6, ecuación (1.9), p. 13.
 :::
 
 ::: {.notes}
+Se pide la energía que consume una lámpara de 100 watts encendida dos horas.
 Es el cálculo de energía más directo: con potencia constante, la integral de la potencia se reduce a potencia por tiempo.
 Sólo requieren atención las unidades.
-Si las dos horas se pasan a segundos, 7200 s, la energía queda en joules: 720 000 J, o 720 kJ.
-Si se dejan en horas, la energía queda en watts-hora: 200 Wh, o 0.2 kWh, que es como la cuenta el medidor de la casa.
-Las dos cifras son la misma energía, porque un watt-hora son 3600 joules.
-Para dar una escala, la batería de teléfono de la diapositiva de conservación y energía guarda unos 15 Wh, menos de una décima parte de lo que esta lámpara consume en dos horas.
+Si las dos horas se pasan a segundos, 2 por 60 por 60, 7200 segundos, la energía queda en joules: 720 000 joules, o 720 kilojoules.
+Si se dejan en horas, la energía queda en watts-hora: 200, o 0.2 kilowatts-hora, que es la unidad del medidor de la casa.
+La comprobación convierte un resultado en el otro: un watt-hora son 3600 joules, y 200 por 3600 son los mismos 720 000 joules.
+Para dar una escala, la batería de teléfono de la diapositiva de conservación y energía guarda unos 15 watts-hora, menos de una décima parte de lo que esta lámpara consume en dos horas.
 :::
 
 # 1.6 Elementos de circuito
@@ -736,6 +971,31 @@ Con la fuente de corriente ocurre lo simétrico: su tensión se ajusta a lo que 
 Al plantear un circuito, entonces, la corriente de una fuente de tensión es una incógnita, y también lo es la tensión de una fuente de corriente.
 Como modelo no tiene límites, lo que ninguna batería ni generador real cumple: es una idealización útil mientras la carga sea moderada.
 El símbolo de batería de la figura 1.11b se reserva para tensiones constantes; el círculo sirve para cualquier forma de onda.
+:::
+
+## Qué se conoce de cada fuente
+
+| Fuente | Dato | Incógnita |
+|---|---|---|
+| de tensión | la tensión entre sus terminales | su corriente, en valor y sentido |
+| de corriente | la corriente que la recorre | su tensión, en valor y polaridad |
+
+- Vale para independientes y dependientes; la incógnita se obtiene del resto del circuito.
+- Con $p = v\,i$ y una magnitud libre, el modelo ideal no tiene límite de potencia.
+- El signo de la potencia de una fuente no se conoce de antemano.
+
+::: {.ref}
+Sección 1.6, p. 16.
+:::
+
+::: {.notes}
+Una fuente fija una sola de las dos magnitudes; la otra es una incógnita que resuelve el resto del circuito.
+De una fuente de tensión se conoce la tensión, pero no la corriente, ni en valor ni en sentido; de una fuente de corriente se conoce la corriente, pero no la tensión.
+De ahí se obtienen tres consecuencias.
+La potencia de una fuente no se puede calcular mirando sólo la fuente.
+Una fuente de corriente tiene tensión entre sus terminales aunque el esquema no la rotule; en el ejemplo 1.7 se lee en el elemento conectado a los mismos dos puntos.
+Y como la magnitud libre puede tomar cualquier valor, la potencia del modelo ideal no tiene límite: el libro dice que en teoría una fuente ideal podría suministrar un monto infinito de energía.
+Ninguna fuente real se comporta así; el modelo vale mientras el resultado esté dentro de lo que el aparato puede dar.
 :::
 
 ## Fuentes dependientes (controladas)
@@ -806,7 +1066,36 @@ En el PDF del libro los rótulos p2 y 0.2I se ven incompletos, como 2 y 0.2; en 
 Al terminar, la suma de las cuatro potencias debe dar cero.
 :::
 
-## Ejemplo 1.7: solución
+## Ejemplo 1.7 del libro: las ecuaciones
+
+- Dos datos se deducen de las conexiones: la fuente de 20 V lleva $I = 5$ A; la fuente $0.2I$ tiene los 8 V del elemento 3.
+- La fuente dependiente es una FCCC: impone $0.2I = 0.2 \times 5 = 1$ A hacia arriba.
+- $p = +v\,i$ si la corriente entra por el $+$; $p = -v\,i$ si entra por el $-$.
+
+$$
+p_1 = -20\,I
+\qquad
+p_2 = 12\,I
+\qquad
+p_3 = 8 \times 6
+\qquad
+p_4 = -8\,(0.2\,I)
+$$
+
+::: {.ref}
+Sección 1.6, ejemplo 1.7, figura 1.15, pp. 16–17.
+:::
+
+::: {.notes}
+Las incógnitas son las cuatro potencias, todas escritas como potencias absorbidas.
+Dos datos no están rotulados y se deducen de las conexiones.
+La fuente de 20 V y el elemento 2 están uno a continuación del otro, sin derivación entre ellos, de modo que la fuente lleva los mismos 5 amperes, que salen por su terminal positivo.
+La fuente dependiente está conectada a los mismos dos puntos que el elemento 3 y tiene sus 8 volts, con el positivo arriba.
+Es una fuente de corriente controlada por corriente, con ganancia 0.2, e impone 1 ampere hacia arriba, que sale por su terminal positivo.
+Con eso se escriben las cuatro ecuaciones: signo menos en las dos fuentes, donde la corriente sale por el positivo, y signo más en los dos elementos pasivos, donde entra por él.
+:::
+
+## Ejemplo 1.7 del libro: solución y comprobación
 
 | Elemento | Corriente respecto del $+$ | $p$ (W) | |
 |---|---|---|---|
@@ -815,21 +1104,21 @@ Al terminar, la suma de las cuatro potencias debe dar cero.
 | $p_3$: elemento de 8 V | 6 A entran por el $+$ | $8(6) = 48$ | absorbe |
 | $p_4$: fuente $0.2I$ | $0.2(5) = 1$ A salen por el $+$ | $8(-1) = -8$ | entrega |
 
-$$
-p_1 + p_2 + p_3 + p_4 = -100 + 60 + 48 - 8 = 0
-$$
+- Balance: $-100 + 60 + 48 - 8 = 0$; se entregan 108 W y se absorben 108 W.
+- Además: $5 + 1 = 6$ A en la unión superior derecha y $20 = 12 + 8$ V en el lazo.
 
 ::: {.ref}
-Sección 1.6, ejemplo 1.7, ecuación (1.8).
+Sección 1.6, ejemplo 1.7, ecuación (1.8), pp. 16–17.
 :::
 
 ::: {.notes}
 La tabla ordena el razonamiento: primero el sentido de la corriente respecto del terminal positivo, después el signo, por último el producto.
-En la fuente de 20 V la corriente de 5 A sale por su terminal positivo, así que entrega 100 W.
-Los dos elementos pasivos reciben corriente por su terminal positivo y absorben 60 W y 48 W.
-La fuente dependiente vale 1 A, con la flecha hacia arriba, de modo que esa corriente sale por su terminal positivo: entrega 8 W.
-Las dos fuentes entregan en total 108 W y los dos elementos pasivos absorben 108 W.
-El balance nulo confirma que no hubo errores de signo.
+La fuente de 20 V entrega 100 W; los dos elementos pasivos absorben 60 W y 48 W; la fuente dependiente entrega 8 W.
+Las dos fuentes entregan en total 108 W y los dos elementos pasivos absorben 108 W: la suma algebraica es cero, que es la comprobación del libro.
+La segunda comprobación no usa las potencias y adelanta las leyes del capítulo 2.
+A la unión superior derecha llegan los 5 amperes del elemento 2 y el ampere de la fuente dependiente, y de ella parten los 6 que bajan por el elemento 3.
+En el lazo de la izquierda, los 20 volts de la fuente son la suma de los 12 y los 8 de los elementos.
+Los datos de la figura son coherentes entre sí, y por eso el balance cierra.
 :::
 
 ## Ejemplo 4 (original): una fuente que absorbe
@@ -890,25 +1179,97 @@ La segunda es la factura de electricidad, donde la energía en kilowatts-hora se
 La sección está marcada en el libro como opcional.
 :::
 
-## Tubo de rayos catódicos (ejemplo 1.8 del libro)
+## Tubo de rayos catódicos
 
 ![](img/cap01/fig-1-18.png){fig-alt="Esquema simplificado de un tubo de rayos catódicos: el haz de electrones avanza hacia la pantalla, la corriente i apunta en sentido contrario y una fuente Vo acelera el haz."}
 
-- Corriente del haz: $i = e\,dn/dt$; potencia que le entrega la fuente: $p = V_o\,i$.
+- Corriente del haz: $i = e\,dn/dt$; potencia que le entrega la fuente: $p = V_o\,|i|$.
 - Con $5\times10^{14}$ electrones/s y 20 kV: $|i| \approx 80.1\,\mu\text{A}$ y $p \approx 1.60\,\text{W}$.
-- Ejemplo 1.8, cálculo inverso: $10^{15}$ electrones/s y 4 W requieren $V_o = 4 / (1.6\times10^{-4}) = 25\,\text{kV}$.
 
 ::: {.ref}
-Sección 1.7.1, figuras 1.17 y 1.18, ejemplo 1.8, pp. 17–18.
+Sección 1.7.1, figuras 1.17 y 1.18, pp. 17–18.
 :::
 
 ::: {.notes}
 En un tubo de rayos catódicos, un cañón emite electrones que una tensión elevada acelera hacia una pantalla fluorescente; placas de deflexión mueven el punto de impacto para formar la imagen.
-El ejemplo sirve para aplicar la definición de corriente a una corriente que no circula por un cable.
+La aplicación muestra la definición de corriente en un caso en el que la carga no circula por un cable.
 Como cada electrón lleva carga negativa, la corriente tiene sentido opuesto al movimiento del haz, y por eso la flecha i apunta hacia el cañón.
 El cálculo de la diapositiva usa valores propios: cinco por diez a la catorce electrones por segundo dan unos 80 microamperes, y multiplicados por 20 kV dan 1.6 W.
-El ejemplo 1.8 del libro hace el camino inverso: parte de la potencia y halla la tensión necesaria; diez a la quince electrones por segundo son 160 microamperes, y para llegar a 4 W hacen falta 25 kV.
+La diapositiva siguiente muestra el origen de las dos fórmulas, y el ejemplo 1.8 del libro, después, hace el camino inverso: parte de la potencia y obtiene la tensión.
+:::
+
+## Origen de la corriente y la potencia del haz
+
+$$
+q = n\,e
+\quad\Longrightarrow\quad
+i = \frac{dq}{dt} = e\,\frac{dn}{dt}
+$$
+
+- $dn/dt$: electrones por segundo que cruzan una sección; el signo de $e$ pasa a $i$.
+- Cada electrón gana $|e|\,V_o$ al recorrer la tensión de aceleración.
+
+$$
+p = |e|\,V_o\,\frac{dn}{dt} = V_o\,|i|
+$$
+
+::: {.ref}
+Sección 1.7.1, ejemplo 1.8, p. 18; ecuaciones (1.1), (1.3) y (1.7).
+:::
+
+::: {.notes}
+Las dos fórmulas del tubo se obtienen de las definiciones del capítulo.
+Si por una sección pasaron n electrones, la carga que la atravesó es n por la carga de un electrón; como esa carga es constante, la corriente es la carga del electrón por el número de electrones por segundo, que es la derivada de n respecto del tiempo.
+El signo negativo de la carga pasa a la corriente: una corriente negativa en el sentido de avance del haz equivale a una positiva en el sentido contrario.
+Para la potencia se aplica la definición de tensión a un electrón: al recorrer la tensión de aceleración gana una energía igual a su carga por esa tensión.
+Multiplicando por los electrones que pasan cada segundo se obtiene la energía por unidad de tiempo, que es la tensión por el valor absoluto de la corriente.
+Es la potencia del haz, no la de todo el aparato.
+:::
+
+## Ejemplo 1.8 del libro: la tensión que acelera el haz
+
+![](img/cap01/fig-1-18.png){fig-alt="Esquema simplificado de un tubo de rayos catódicos: el haz de electrones avanza hacia la pantalla, la corriente i apunta en sentido contrario y una fuente Vo acelera el haz." style="max-height: 40vh"}
+
+- Datos: $10^{15}$ electrones por segundo; potencia del haz, 4 W. Incógnita: $V_o$.
+- Plan: la corriente con $i = e\,dn/dt$; después la tensión con $V_o = p/|i|$.
+
+::: {.ref}
+Sección 1.7.1, ejemplo 1.8, figura 1.18, p. 18.
+:::
+
+::: {.notes}
+El ejemplo es el cálculo inverso del de la diapositiva del tubo: se conoce la potencia que debe tener el haz y se pide la tensión que lo acelera.
+La incógnita es Vo, la tensión entre el cañón y la pantalla que muestra la figura.
+Los datos son el flujo de electrones, diez a la quince por segundo, y la potencia, 4 watts.
+El plan tiene dos pasos: primero la corriente del haz, como la carga del electrón por los electrones por segundo, y después la tensión, como el cociente entre la potencia y el valor absoluto de la corriente.
+El libro redondea la carga del electrón a menos 1.6 por diez a la menos 19 coulombs, y se usa el mismo valor para reproducir su resultado.
 Errata del libro: el ejemplo 1.8, p. 18, dice que el electrón fluye en dirección opuesta al flujo de electrones; debe decir que la corriente circula en sentido opuesto al movimiento de los electrones, porque eso indica el signo negativo de i y eso muestra la figura 1.18.
+:::
+
+## Ejemplo 1.8 del libro: solución y comprobación
+
+$$
+i = \left(-1.6\times10^{-19}\right)\left(10^{15}\right) = -1.6\times10^{-4}\,\text{A}
+$$
+
+$$
+V_o = \frac{p}{|i|} = \frac{4}{1.6\times10^{-4}} = 25\,000\,\text{V} = 25\,\text{kV}
+$$
+
+- El signo de $i$: la corriente va en sentido opuesto al avance del haz.
+- Comprobación: $1.6\times10^{-19} \times 25\,000 = 4\times10^{-15}$ J por electrón; por $10^{15}$ electrones/s, 4 W.
+
+::: {.ref}
+Sección 1.7.1, ejemplo 1.8, p. 18.
+:::
+
+::: {.notes}
+La corriente es la carga del electrón por el flujo de electrones: menos 1.6 por diez a la menos 4 amperes, es decir, 0.16 miliamperes en sentido opuesto al avance del haz.
+Para la potencia cuenta el valor absoluto, y la tensión resulta de dividir 4 watts por esa corriente: 25 000 volts.
+La comprobación sigue otro camino, con la energía de cada electrón.
+Al recorrer 25 kilovolts un electrón gana 4 por diez a la menos 15 joules, y diez a la quince electrones por segundo transportan 4 joules cada segundo, es decir, 4 watts.
+Con el valor más preciso de la carga, 1.602 por diez a la menos 19 coulombs, la tensión sería de 24.97 kilovolts: el redondeo del libro cambia el resultado en poco más de una parte en mil.
+Es también un caso de prefijos que se cancelan: kilovolts por miliamperes dan watts.
 :::
 
 ## Factura de electricidad
@@ -961,6 +1322,31 @@ Esta distinción entre costo medio y costo marginal reaparece en la operación d
 
 ## Ejemplo 1.9 del libro: una factura de 700 kWh
 
+- Tarifa: cargo fijo de USD 12.00; primeros 100 kWh a 16 centavos; 200 siguientes a 10; el resto a 6.
+- Reparto en orden: 100 kWh, 200 kWh y $700 - 100 - 200 = 400$ kWh.
+- Cada parte a su precio, en dólares; el cargo fijo se suma una vez.
+
+$$
+\text{factura} = \text{cargo fijo} + \sum_k c_k\,E_k
+\qquad
+\text{costo medio} = \frac{\text{factura}}{\sum_k E_k}
+$$
+
+::: {.ref}
+Sección 1.7.2, ejemplo 1.9, p. 19.
+:::
+
+::: {.notes}
+Es el mismo cálculo del ejemplo 5, con la tarifa del libro: un cargo fijo de 12 dólares y tres bloques de 16, 10 y 6 centavos por kWh.
+Las incógnitas son el importe de la factura de un mes con 700 kWh y, como dato derivado, el costo medio del kWh.
+El consumo se reparte entre los bloques en orden, llenando cada uno hasta su tope: 100 kWh al primero, 200 al segundo y lo que queda, 400, al tercero, que no tiene tope.
+En la fórmula, E sub k es la energía asignada al bloque k y c sub k su precio.
+Los precios se pasan a dólares para sumar todo en la misma unidad: 16 centavos son 0.16 dólares.
+El cargo fijo no depende del consumo y se suma una sola vez.
+:::
+
+## Ejemplo 1.9 del libro: solución y comprobación
+
 | Concepto | kWh | Precio (USD/kWh) | Importe (USD) |
 |---|---|---|---|
 | Cargo fijo | — | — | 12.00 |
@@ -970,16 +1356,16 @@ Esta distinción entre costo medio y costo marginal reaparece en la operación d
 | **Total** | **700** | | **72.00** |
 
 - Costo medio: 72 / 700 ≈ 0.103 USD/kWh; el kWh siguiente cuesta 0.06 USD.
+- Comprobación: todo a 0.06, más los recargos: 42 + 10 + 8 + 12 = 72 USD.
 
 ::: {.ref}
 Sección 1.7.2, ejemplo 1.9, p. 19.
 :::
 
 ::: {.notes}
-Es el mismo cálculo del ejemplo 5, con otra tarifa: un cargo fijo de 12 dólares y tres bloques de 16, 10 y 6 centavos por kWh.
-Los 700 kWh se reparten en orden: 100 al primer bloque, 200 al segundo y los 400 restantes al tercero.
 Los bloques importan 16, 20 y 24 dólares; con el cargo fijo, la factura es de 72 dólares.
 El costo medio es de unos 10.3 centavos por kWh, mientras que un kWh adicional cuesta sólo 6.
+La comprobación suma de otra manera: los 700 kWh a 6 centavos son 42 dólares; los primeros 100 pagan 10 centavos más cada uno, 10 dólares, y los 200 siguientes 4 centavos más, 8 dólares; con el cargo fijo, otra vez 72.
 Errata del libro: el ejemplo 1.9, p. 19, dice «0.16/kWh centavos de dólar» (y lo mismo con 0.10 y 0.06); debe decir 0.16 dólares, o 16 centavos, por kWh, porque con 16 centavos por kWh los primeros 100 kWh importan los 16 dólares que da el libro.
 Errata del libro: el ejemplo 1.9, p. 19, dice que el costo promedio es de 10.2 centavos/kWh; debe decir 10.3 centavos/kWh, porque 72/700 = 0.1029 dólares por kWh.
 :::
@@ -997,10 +1383,10 @@ Lo importante no es memorizar los pasos, sino adoptar el hábito de verificar si
 :::: {.columns}
 ::: {.column width="45%"}
 ```{mermaid}
-%%{init: {"themeVariables": {"fontSize": "20px"}, "flowchart": {"rankSpacing": 26, "nodeSpacing": 40, "padding": 22}}}%%
+%%{init: {"themeVariables": {"fontSize": "24px"}, "flowchart": {"rankSpacing": 20, "nodeSpacing": 40, "padding": 12}}}%%
 flowchart TD
-  A["1 Definir el problema"] --> B["2 Reunir lo que se sabe"]
-  B --> C["3 Elegir un método"]
+  A["1 Definir"] --> B["2 Reunir datos"]
+  B --> C["3 Elegir método"]
   C --> D["4 Resolver"]
   D --> E["5 Verificar"]
   E --> F(["6 ¿Resuelto?"])
@@ -1028,6 +1414,30 @@ Si el resultado no es satisfactorio, se vuelve a elegir método.
 El diagrama muestra ese lazo de retorno.
 :::
 
+## Qué aporta cada paso
+
+| Paso | Qué se hace | Qué evita |
+|---|---|---|
+| 1 Definir | enunciado sin dudas | resolver otro problema |
+| 2 Reunir | esquema rotulado | signos ambiguos |
+| 3 Elegir | métodos y sus incógnitas | un sistema más grande |
+| 4 Resolver | símbolos, después números | un error difícil de ubicar |
+| 5 Verificar | segundo cálculo, otro camino | un error de signo |
+| 6 Decidir | presentar o volver al paso 3 | un resultado que no cierra |
+
+::: {.ref}
+Sección 1.8, pp. 20–21.
+:::
+
+::: {.notes}
+La tabla resume para qué sirve cada paso.
+El libro insiste sobre todo en dos.
+El primero es el que más tiempo ahorra, porque los demás se apoyan en él: un enunciado suele estar incompleto, y las preguntas que deja abiertas se contestan antes de calcular, consultando a quien lo planteó o, si no es posible, eligiendo un supuesto y dejándolo escrito.
+El tercero pide registrar las alternativas descartadas, porque a ellas se vuelve si el método elegido no da resultado.
+El quinto exige un camino distinto del usado para resolver: repetir el mismo cálculo repite los mismos errores.
+En este capítulo los caminos disponibles son el balance de potencia, el control de unidades y el cálculo en otro orden; desde el capítulo 2 se agregan las leyes de Kirchhoff y la simulación.
+:::
+
 ## Ejemplo 1.10 del libro: planteo
 
 ![](img/cap01/fig-1-21.png){fig-alt="Circuito con fuente de 5 V, resistores de 2 Ω, 8 Ω y 4 Ω, y fuente de 3 V con + abajo; el nodo superior central es v1 y se marcan i1, i2, i3 y dos lazos."}
@@ -1042,33 +1452,54 @@ Sección 1.8, ejemplo 1.10, figuras 1.19 a 1.21, pp. 21–22.
 ::: {.notes}
 El enunciado original no indica la polaridad de la fuente de 3 V, y el libro lo utiliza para ilustrar el paso 1: ante un dato faltante se pregunta, o se resuelve para ambas polaridades, o se elige una y se documenta.
 Aquí se supone el positivo abajo, como en la figura.
-Para el paso 3 el libro compara tres caminos: leyes de Kirchhoff con ley de Ohm, análisis de mallas con dos incógnitas y análisis nodal con una sola incógnita, la tensión v1 del nodo central respecto de tierra.
+En el paso 2 se rotula el circuito y se da nombre y sentido a la incógnita: la corriente que baja por el resistor de 8 Ω, que es i2.
+Para el paso 3 el libro compara tres caminos: leyes de Kirchhoff con ley de Ohm, con las tres corrientes de rama como incógnitas; análisis de lazo, también llamado análisis de mallas, con dos; y análisis nodal con una sola, la tensión v1 del nodo central respecto de tierra.
 Se elige el nodal por ser el más corto.
 Estas técnicas se estudian en los capítulos 2 y 3; aquí sólo importa seguir la lógica del método.
 :::
 
-## Ejemplo 1.10: resolver y verificar
+## Ejemplo 1.10 del libro: la ecuación del nodo
+
+- Cada corriente que sale del nodo: $(v_1 - v_{\text{otro extremo}})/R$.
+- Otros extremos: 5 V (fuente izquierda), 0 V (referencia) y $-3$ V (fuente derecha, $+$ abajo).
 
 $$
-\frac{v_1 - 5}{2} + \frac{v_1}{8} + \frac{v_1 + 3}{4} = 0
-\;\Rightarrow\; 7v_1 = 14,\quad v_1 = 2\,\text{V}
+\frac{v_1 - 5}{2} + \frac{v_1 - 0}{8} + \frac{v_1 - (-3)}{4} = 0
 $$
 
-- $i_{8\Omega} = v_1 / 8 = 0.25\,\text{A}$, hacia abajo.
+- Por 8: $4v_1 - 20 + v_1 + 2v_1 + 6 = 0$, es decir, $7v_1 = 14$ y $v_1 = 2\,\text{V}$.
+
+::: {.ref}
+Sección 1.8, ejemplo 1.10, figura 1.21, p. 22.
+:::
+
+::: {.notes}
+Es el paso 4 del método.
+La ecuación suma las tres corrientes que salen del nodo v1 y las iguala a cero: i1 hacia la fuente de 5 V a través del resistor de 2 Ω, i2 hacia la referencia por el de 8 Ω e i3 hacia la fuente de 3 V por el de 4 Ω.
+Cada una es la diferencia de tensión sobre su resistor, tomada en el sentido de la corriente, dividida por la resistencia: la tensión del nodo menos la del otro extremo.
+El otro extremo del resistor de 2 Ω está a 5 V; el del resistor de 8 Ω, a cero; y el del resistor de 4 Ω, a menos 3 V, porque esa fuente tiene el positivo en el nodo de referencia, y por eso aparece v1 más 3.
+Multiplicando todo por 8, el denominador común, queda 7 v1 igual a 14, y v1 vale 2 volts.
+:::
+
+## Ejemplo 1.10 del libro: solución y comprobación
+
 - $i_1 = -1.5\,\text{A}$, $i_2 = 0.25\,\text{A}$, $i_3 = 1.25\,\text{A}$: suman cero.
+- Resultado: $i_{8\Omega} = v_1 / 8 = 0.25\,\text{A}$, hacia abajo.
 - Lazo 1: $-5 + 3 + 2 = 0$. Lazo 2: $-2 + 5 - 3 = 0$.
+- Por análisis de lazo: $i_A = 1.5\,\text{A}$, $i_B = 1.25\,\text{A}$; $i_A - i_B = 0.25\,\text{A}$.
+- Potencia: las fuentes entregan $7.5 + 3.75 = 11.25$ W; los resistores absorben 11.25 W.
 
 ::: {.ref}
 Sección 1.8, ejemplo 1.10, p. 22.
 :::
 
 ::: {.notes}
-La ecuación suma las tres corrientes que salen del nodo v1: hacia la fuente de 5 V a través del resistor de 2 Ω, hacia tierra por el de 8 Ω y hacia la fuente de 3 V por el de 4 Ω.
-Como esa fuente tiene el positivo abajo, el extremo derecho del resistor de 4 Ω está a menos 3 V, y por eso aparece v1 más 3.
-Multiplicando todo por 8 queda 7 v1 igual a 14.
-La verificación usa otros caminos: las tres corrientes que salen del nodo suman cero, y las tensiones recorridas en cada lazo también suman cero.
-Con dos comprobaciones independientes, la confianza en el resultado es alta.
-Resultado: por el resistor de 8 Ω bajan 0.25 A.
+Con v1 igual a 2 volts, las tres corrientes son menos 1.5, 0.25 y 1.25 amperes; el signo negativo de i1 indica que circula de la fuente de 5 V hacia el nodo.
+El libro comprueba con las tensiones de los dos lazos: los resistores tienen 3, 2 y 5 volts, y en cada lazo las subidas igualan a las caídas.
+Se agregan dos comprobaciones.
+El análisis de lazo, con dos ecuaciones, 10 iA menos 8 iB igual a 5 y menos 8 iA más 12 iB igual a 3, da 1.5 y 1.25 amperes, cuya diferencia son los mismos 0.25.
+Y el balance de potencia cierra: las fuentes entregan 7.5 y 3.75 watts, y los resistores absorben 4.5, 0.5 y 6.25.
+Con la otra polaridad de la fuente de 3 V, v1 sería de 3.714 volts y la corriente pedida de 0.464 amperes, casi el doble: por eso el paso 1 resuelve ese dato antes de calcular.
 :::
 
 # 1.9 Resumen

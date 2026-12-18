@@ -94,6 +94,13 @@ $$
 $$
 
 Es una ecuación de primer orden, lineal y homogénea.
+
+Las dos corrientes están definidas hacia abajo, saliendo del nodo superior, de modo que ambas siguen la convención pasiva de signos respecto de $v$ y valen $C\,dv/dt$ y $v/R$ sin cambios de signo.
+Como $v$ es positiva y decrece, $i_R$ es positiva e $i_C$ es negativa: la corriente real sube por el capacitor, que entrega energía, y baja por el resistor, que la absorbe.
+La ecuación (7.4b) indica además que la pendiente de la tensión es proporcional a la propia tensión, $dv/dt = -v/(RC)$.
+Cuanto menor es la tensión que queda, más lenta es la caída, y por eso la respuesta se acerca a cero sin alcanzarlo.
+
+Para resolverla se llevan a un miembro todos los factores con $v$ y al otro los que tienen $t$, lo que exige dividir por $v$ (si $V_0 = 0$ no hay nada que resolver: la solución es $v = 0$).
 Se separan las variables,
 
 $$
@@ -155,6 +162,25 @@ Tres lecturas útiles:
 - **La tangente en el origen** corta el eje de tiempo en $t = \tau$ (figura 7.3), porque la pendiente inicial de $e^{-t/\tau}$ es $-1/\tau$.
   Si la caída siguiera a su ritmo inicial, terminaría en una constante de tiempo; en el laboratorio se mide $\tau$ así, en la pantalla del osciloscopio.
 
+La tercera lectura se obtiene al derivar (7.9):
+
+$$
+\frac{dv}{dt} = -\frac{V_0}{\tau}\,e^{-t/\tau},
+\qquad
+\left.\frac{dv}{dt}\right|_{t = 0} = -\frac{V_0}{\tau}
+$$
+
+La recta tangente en el origen es $v = V_0(1 - t/\tau)$, que se anula en $t = \tau$.
+Lo mismo ocurre desde cualquier punto de la curva: la tangente trazada en $t_1$ parte de $v(t_1)$ con pendiente $-v(t_1)/\tau$ y corta el eje en $t_1 + \tau$.
+
+Al despejar el tiempo en (7.9) se obtiene cuánto tarda la tensión en bajar hasta un valor $v$ dado:
+
+$$
+t = \tau\,\ln\frac{V_0}{v}
+$$
+
+La tensión se reduce a la mitad en $\tau\ln 2 = 0.693\,\tau$, a la décima parte en $\tau\ln 10 = 2.303\,\tau$ y a la centésima en $\tau\ln 100 = 4.605\,\tau$, cerca de las cinco constantes de tiempo de la convención.
+
 Un $\tau$ pequeño da una respuesta rápida (figura 7.4): la energía se disipa en poco tiempo.
 Para el circuito *RC*, más resistencia significa una descarga **más lenta**, porque la corriente que descarga el capacitor es menor.
 
@@ -177,8 +203,19 @@ w_R(t) = \int_0^t p\,d\lambda = \tfrac{1}{2}\,C V_0^2\left(1 - e^{-2t/\tau}\righ
 \tag{7.12}
 $$
 
+La integral de (7.12) se resuelve con la primitiva de la exponencial, $\int e^{-2\lambda/\tau}\,d\lambda = -(\tau/2)\,e^{-2\lambda/\tau}$:
+
+$$
+w_R(t) = \frac{V_0^2}{R}\left[-\frac{\tau}{2}\,e^{-2\lambda/\tau}\right]_0^t = \frac{\tau V_0^2}{2R}\left(1 - e^{-2t/\tau}\right)
+$$
+
+y como $\tau/R = C$, el factor que queda delante es $\tfrac{1}{2}CV_0^2$.
+
 Cuando $t \to \infty$, $w_R \to \tfrac{1}{2}CV_0^2$: el resistor termina disipando exactamente la energía que el capacitor tenía al principio.
 La potencia decae con constante de tiempo $\tau/2$, el doble de rápido que la tensión, porque es cuadrática.
+Por eso la energía se disipa antes de lo que sugiere la curva de la tensión: en $t = \tau$ la tensión conserva el 36.8 % de su valor inicial, pero ya se disipó $1 - e^{-2} = 86.5\,\%$ de la energía, y en $t = 2\tau$, el 98.2 %.
+El valor de $R$ no cambia el total disipado, sólo el tiempo en que se disipa.
+La potencia inicial es $V_0^2/R$, y la energía total equivale a esa potencia mantenida durante $\tau/2$, lo que permite calcular sin integrar la energía que disipa cada resistor de un circuito sin fuente.
 
 Todas las variables del circuito decaen con el mismo $\tau$; el libro lo dice en una nota al margen: «La constante de tiempo es la misma sin importar cómo se defina la salida» (p. 257).
 
@@ -192,11 +229,52 @@ Cuando el capacitor es único y lo rodea una red de resistores (con fuentes depe
 Con ellos, $v_C(t) = v(0)\,e^{-t/\tau}$, y las demás corrientes y tensiones se obtienen del circuito resistivo con el capacitor reemplazado por una fuente de tensión $v_C(t)$.
 El error típico es calcular $\tau$ con una resistencia que no es la que ve el capacitor: hay que quitar el capacitor, mirar hacia el circuito desde sus dos terminales y combinar *todo* lo que queda conectado.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 7.1 del libro: descarga en una red de resistores
 
-- Ejemplo 7.1 (pp. 257–258): el capacitor de 0.1 F ve 5 Ω en paralelo con la serie de 8 Ω y 12 Ω, $R_{\text{eq}} = 4\,\Omega$ y $\tau = 0.4\,\text{s}$; con $v_C(0) = 15\,\text{V}$ queda $v_C = 15e^{-2.5t}$ V, el divisor da $v_x = 0.6\,v_C = 9e^{-2.5t}$ V sobre el de 12 Ω e $i_x = v_x/12 = 0.75e^{-2.5t}$ A.
+En el ejemplo 7.1 (pp. 257–258), un capacitor de 0.1 F con $v_C(0) = 15\,\text{V}$ está conectado a un resistor de 5 Ω y, en paralelo, a la serie de 8 Ω y 12 Ω; se piden $v_C$, la tensión $v_x$ del resistor de 12 Ω y su corriente $i_x$ para $t > 0$.
 
 ![Figura 7.5: a la izquierda un resistor de 5 Ω y en el centro el capacitor de 0.1 F, con vC con el más arriba; a la derecha, un resistor de 8 Ω en la línea superior seguido del de 12 Ω hacia abajo, con ix hacia abajo y vx con el más arriba.](img/cap07/fig-7-05.png)
+
+*Planteo.*
+No hay fuentes: es un circuito *RC* sin fuente, y bastan la tensión inicial, que es dato, y la constante de tiempo.
+Para hallar $\tau$ se quita el capacitor y se mira el circuito desde sus terminales: el resistor de 5 Ω queda en paralelo con la rama de 8 Ω y 12 Ω en serie.
+Las otras dos incógnitas pertenecen a la rama derecha y se obtienen de $v_C$ con un divisor de tensión y la ley de Ohm.
+
+*Ecuaciones.*
+
+$$
+R_{\text{eq}} = 5 \parallel (8 + 12) = \frac{5 \cdot 20}{25} = 4\,\Omega,
+\qquad
+\tau = R_{\text{eq}}C = 4 \cdot 0.1 = 0.4\,\text{s}
+$$
+
+$$
+v_C(t) = v_C(0)\,e^{-t/\tau},
+\qquad
+v_x = \frac{12}{8 + 12}\,v_C,
+\qquad
+i_x = \frac{v_x}{12}
+$$
+
+*Solución.*
+Con $1/\tau = 2.5\,\text{s}^{-1}$,
+
+$$
+v_C = 15\,e^{-2.5t}\,\text{V},
+\qquad
+v_x = 0.6 \cdot 15\,e^{-2.5t} = 9\,e^{-2.5t}\,\text{V},
+\qquad
+i_x = \frac{9}{12}\,e^{-2.5t} = 0.75\,e^{-2.5t}\,\text{A}
+$$
+
+Las tres variables decaen con la misma constante de tiempo; sólo cambia la amplitud.
+
+*Comprobación.*
+La LCK en el nodo superior debe cumplirse en todo instante.
+Hacia abajo circulan $v_C/5 = 3\,e^{-2.5t}$ A por el resistor de 5 Ω, $i_x = 0.75\,e^{-2.5t}$ A por la rama derecha y $C\,dv_C/dt = 0.1 \cdot 15 \cdot (-2.5)\,e^{-2.5t} = -3.75\,e^{-2.5t}$ A por el capacitor: la suma es cero.
+El balance de energía también se cumple.
+El capacitor parte con $\tfrac{1}{2}(0.1)(15^2) = 11.25\,\text{J}$.
+Las potencias iniciales de los resistores de 5 Ω, 8 Ω y 12 Ω son $15^2/5 = 45\,\text{W}$, $0.75^2 \cdot 8 = 4.5\,\text{W}$ y $0.75^2 \cdot 12 = 6.75\,\text{W}$; multiplicadas por $\tau/2 = 0.2\,\text{s}$ dan 9 J, 0.9 J y 1.35 J, que suman 11.25 J.
 
 ??? example "Código del ejemplo 7.1"
 
@@ -218,10 +296,46 @@ El error típico es calcular $\tau$ con una resistencia que no es la que ve el c
         --8<-- "docs/apuntes/src/cap07/ejemplo_7_1.m"
         ```
 
-- Ejemplo 7.2 (pp. 258–259): antes de abrir el interruptor, el capacitor abierto queda sobre el divisor 3 Ω–9 Ω de la fuente de 20 V, con $v(0) = 15\,\text{V}$; después ve 1 Ω + 9 Ω = 10 Ω, $\tau = 10 \cdot 0.02 = 0.2\,\text{s}$, $v = 15e^{-5t}$ V, y la energía inicial es $\tfrac{1}{2}(0.02)(15^2) = 2.25\,\text{J}$.
-  La fuente de 20 V sólo sirvió para cargar el capacitor: después de la maniobra el circuito es sin fuente.
+### Ejemplo 7.2 del libro: carga previa y descarga
+
+En el ejemplo 7.2 (pp. 258–259), una fuente de 20 V alimenta, por un resistor de 3 Ω y un interruptor cerrado, un nodo con 9 Ω a tierra, unido por un resistor de 1 Ω a un capacitor de 20 mF; el interruptor se abre en $t = 0$ y se piden $v(t)$ para $t \ge 0$ y la energía inicial del capacitor.
 
 ![Figura 7.8: fuente de 20 V con el más arriba, resistor de 3 Ω e interruptor que se abre en t = 0 hacia un nodo con 9 Ω a tierra; desde ese nodo, un resistor de 1 Ω lleva al capacitor de 20 mF, con la tensión v con el más arriba.](img/cap07/fig-7-08.png)
+
+*Planteo.*
+Hay dos circuitos distintos, uno a cada lado de la maniobra.
+Del anterior, en régimen de cd, se obtiene la tensión inicial; del posterior, ya sin fuente, la constante de tiempo.
+La continuidad de la tensión del capacitor une los dos.
+
+*Ecuaciones.*
+Para $t < 0$ el capacitor es un circuito abierto, por el resistor de 1 Ω no circula corriente y la tensión del capacitor es la del resistor de 9 Ω, que forma un divisor con el de 3 Ω:
+
+$$
+v(0^-) = \frac{9}{9 + 3} \cdot 20 = 15\,\text{V} = v(0^+)
+$$
+
+Para $t > 0$ la fuente y el resistor de 3 Ω quedan desconectados, y el capacitor ve los resistores de 1 Ω y 9 Ω en serie:
+
+$$
+R_{\text{eq}} = 1 + 9 = 10\,\Omega,
+\qquad
+\tau = 10 \cdot 0.02 = 0.2\,\text{s}
+$$
+
+*Solución.*
+
+$$
+v(t) = 15\,e^{-t/0.2} = 15\,e^{-5t}\,\text{V},
+\qquad
+w_C(0) = \tfrac{1}{2}(0.02)(15^2) = 2.25\,\text{J}
+$$
+
+La fuente de 20 V sólo sirvió para cargar el capacitor: después de la maniobra el circuito es sin fuente.
+
+*Comprobación.*
+Para $t > 0$ la corriente de descarga es $i = v/10 = 1.5\,e^{-5t}$ A, igual a $-C\,dv/dt = -0.02 \cdot 15 \cdot (-5)\,e^{-5t}$ A.
+Los resistores de 1 Ω y 9 Ω disipan $1.5^2 \cdot 1 \cdot 0.1 = 0.225\,\text{J}$ y $1.5^2 \cdot 9 \cdot 0.1 = 2.025\,\text{J}$ (la potencia inicial por $\tau/2 = 0.1\,\text{s}$), que suman los 2.25 J iniciales.
+La tensión del resistor de 9 Ω no es una variable de estado y salta en la maniobra: vale 15 V antes y $9 \cdot 1.5 = 13.5\,\text{V}$ en $t = 0^+$, porque el resistor de 1 Ω, que antes no llevaba corriente, toma ahora 1.5 V.
 
 ??? example "Código del ejemplo 7.2"
 
@@ -324,7 +438,16 @@ $$
 \tag{7.16}
 $$
 
-Separando variables e integrando entre 0 y $t$,
+Se separan las variables y se integra cada miembro entre el instante inicial, en el que la corriente vale $I_0$, y un instante $t$ cualquiera:
+
+$$
+\int_{I_0}^{i(t)} \frac{di}{i} = -\int_0^t \frac{R}{L}\,d\lambda
+\quad\Rightarrow\quad
+\ln i(t) - \ln I_0 = -\frac{Rt}{L}
+$$
+
+Con límites en las dos integrales no hace falta una constante de integración: la condición inicial ya está en el límite inferior.
+Es el mismo cálculo de la sección 7.2, escrito de la otra manera posible.
 
 $$
 \ln\frac{i(t)}{I_0} = -\frac{Rt}{L}
@@ -367,6 +490,11 @@ w_R(t) = \int_0^t p\,d\lambda = \tfrac{1}{2}\,L I_0^2\left(1 - e^{-2t/\tau}\righ
 $$
 
 De nuevo, el resistor termina disipando toda la energía inicial del inductor.
+La integral se resuelve igual que (7.12): $\int_0^t I_0^2R\,e^{-2\lambda/\tau}\,d\lambda = \tfrac{1}{2}\,\tau I_0^2R\left(1 - e^{-2t/\tau}\right)$, y como $\tau R = L$, el factor es $\tfrac{1}{2}LI_0^2$.
+
+La tensión del inductor, con la referencia de la figura 7.11, es $v_L = L\,di/dt = -RI_0\,e^{-t/\tau}$: es negativa porque la corriente decrece, y por (7.15) es igual a $-v_R$.
+En $t = 0^+$ vale $-RI_0$, cualquiera sea la tensión que tenía antes de la maniobra: la tensión de un inductor puede saltar, y cuanto mayor es $R$, mayor es el salto.
+Las lecturas de la constante de tiempo de la sección 7.2 valen sin cambios: la tangente a $i(t)$ en el origen corta el eje en $t = \tau$ (figura 7.12 del libro), la corriente se reduce a la mitad en $0.693\,\tau$ y el transitorio se da por terminado en $5\tau$.
 
 ### RC frente a RL
 
@@ -469,12 +597,52 @@ Con una ganancia mayor, $R_{\text{Th}}$ podría hacerse negativa y la «respuest
         --8<-- "docs/apuntes/src/cap07/ejemplo_7_3.m"
         ```
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 7.4 del libro: corriente inicial por divisor
 
-- Ejemplo 7.4 (p. 263): con el interruptor cerrado, el inductor en cortocircuito anula el resistor de 16 Ω; la fuente de 40 V entrega $40/(2 + 4 \parallel 12) = 8\,\text{A}$ y el divisor de corriente deja $i(0) = 8 \cdot 12/16 = 6\,\text{A}$ en el inductor.
-  Al abrir, el inductor ve $(12 + 4) \parallel 16 = 8\,\Omega$, $\tau = 2/8 = 0.25\,\text{s}$ e $i = 6e^{-4t}$ A.
+En el ejemplo 7.4 (p. 263), una fuente de 40 V con un resistor de 2 Ω alimenta, por un interruptor cerrado, un nodo con 12 Ω a tierra; un resistor de 4 Ω lleva de ese nodo a otro, del que cuelgan en paralelo un resistor de 16 Ω y un inductor de 2 H.
+El interruptor se abre en $t = 0$ y se pide la corriente $i(t)$ del inductor para $t > 0$.
 
 ![Figura 7.16: fuente de 40 V con el más arriba, resistor de 2 Ω e interruptor que se abre en t = 0 hacia un nodo con 12 Ω a tierra; desde ese nodo, un resistor de 4 Ω lleva a un nodo con 16 Ω a tierra y con el inductor de 2 H, con i(t) hacia abajo.](img/cap07/fig-7-16.png)
+
+*Planteo.*
+Del circuito anterior a la maniobra, en régimen de cd, se obtiene la corriente inicial del inductor; del posterior, sin fuente, la resistencia que ve el inductor.
+
+*Ecuaciones.*
+Para $t < 0$ el inductor es un cortocircuito, el resistor de 16 Ω queda en paralelo con él y no lleva corriente, y el resistor de 4 Ω queda en paralelo con el de 12 Ω.
+La fuente entrega
+
+$$
+i_1 = \frac{40}{2 + 4 \parallel 12} = \frac{40}{2 + 3} = 8\,\text{A}
+$$
+
+y el divisor de corriente entre 4 Ω y 12 Ω deja en la rama de 4 Ω, que es la del inductor,
+
+$$
+i(0^-) = \frac{12}{12 + 4} \cdot 8 = 6\,\text{A} = i(0^+)
+$$
+
+Para $t > 0$ la fuente y el resistor de 2 Ω quedan desconectados.
+Desde los terminales del inductor se ven el resistor de 16 Ω y, en paralelo, la serie de 4 Ω y 12 Ω:
+
+$$
+R_{\text{eq}} = (12 + 4) \parallel 16 = 8\,\Omega,
+\qquad
+\tau = \frac{L}{R_{\text{eq}}} = \frac{2}{8} = 0.25\,\text{s}
+$$
+
+*Solución.*
+
+$$
+i(t) = 6\,e^{-t/0.25} = 6\,e^{-4t}\,\text{A},
+\qquad t > 0
+$$
+
+*Comprobación.*
+Antes de la maniobra el nodo de 12 Ω está a $40 - 2 \cdot 8 = 24\,\text{V}$; de él bajan $24/12 = 2\,\text{A}$ por el resistor de 12 Ω y van $24/4 = 6\,\text{A}$ hacia el inductor, que suman los 8 A de la fuente.
+Después, la tensión del inductor es $v_L = L\,di/dt = 2 \cdot 6 \cdot (-4)\,e^{-4t} = -48\,e^{-4t}$ V, y esa tensión, aplicada a dos ramas de 16 Ω cada una, hace bajar $-3\,e^{-4t}$ A por cada una.
+La LCK en el nodo del inductor se cumple: $6 - 3 - 3 = 0$.
+La energía inicial, $\tfrac{1}{2}(2)(6^2) = 36\,\text{J}$, se reparte entre los resistores de 16 Ω, 4 Ω y 12 Ω según $3^2R \cdot \tau/2$: 18 J, 4.5 J y 13.5 J.
+Las corrientes de los resistores saltan en la maniobra: la del resistor de 12 Ω pasa de 2 A hacia abajo a 3 A hacia arriba, y la del resistor de 16 Ω, de 0 a 3 A hacia arriba.
 
 ??? example "Código del ejemplo 7.4"
 
@@ -496,11 +664,59 @@ Con una ganancia mayor, $R_{\text{Th}}$ podría hacerse negativa y la «respuest
         --8<-- "docs/apuntes/src/cap07/ejemplo_7_4.m"
         ```
 
-- Ejemplo 7.5 (pp. 264–265): con el interruptor abierto, $i(0) = 10/(2 + 3) = 2\,\text{A}$, $v_o = 6\,\text{V}$ e $i_o = 0$; al cerrarlo la fuente con su resistor de 2 Ω queda en cortocircuito y el inductor de 2 H ve $3 \parallel 6 = 2\,\Omega$, con $\tau = 1\,\text{s}$ e $i = 2e^{-t}$ A.
-  Entonces $v_o = 4e^{-t}$ V e $i_o = -\tfrac{2}{3}e^{-t}$ A: **la corriente del inductor no cambia al cerrar, pero $v_o$ salta de 6 V a 4 V e $i_o$, de 0 a $-2/3$ A**.
-  Las variables que no son de estado pueden saltar, y su valor en $0^+$ hay que calcularlo, no copiarlo del instante $0^-$.
+### Ejemplo 7.5 del libro: la fuente queda en cortocircuito
+
+En el ejemplo 7.5 (pp. 264–265), una fuente de 10 V con un resistor de 2 Ω llega a un nodo del que cuelga un interruptor abierto; desde ese nodo, un resistor de 3 Ω (tensión $v_o$) lleva a otro nodo, con un resistor de 6 Ω (corriente $i_o$) y un inductor de 2 H (corriente $i$) a tierra.
+El interruptor, abierto durante mucho tiempo, se cierra en $t = 0$ y se piden $i_o$, $v_o$ e $i$ para todo $t$.
 
 ![Figura 7.19: fuente de 10 V con el más arriba y resistor de 2 Ω hacia un nodo del que baja un interruptor que se cierra en t = 0; desde ese nodo, un resistor de 3 Ω con vo (más a la izquierda) lleva al resistor de 6 Ω, con io hacia abajo, y al inductor de 2 H, con i hacia abajo.](img/cap07/fig-7-19.png)
+
+*Planteo.*
+Primero se busca la corriente del inductor, que es la única variable continua; $v_o$ e $i_o$ se deducen de ella en cada intervalo.
+
+*Ecuaciones.*
+Para $t < 0$ el inductor es un cortocircuito, que deja sin tensión al resistor de 6 Ω, de modo que $i_o = 0$, y la fuente ve 2 Ω y 3 Ω en serie:
+
+$$
+i(0^-) = \frac{10}{2 + 3} = 2\,\text{A},
+\qquad
+v_o(0^-) = 3 \cdot 2 = 6\,\text{V}
+$$
+
+Para $t > 0$ el interruptor cerrado une a tierra el nodo de la izquierda.
+La fuente y su resistor de 2 Ω quedan en un lazo propio, y el inductor ve los resistores de 3 Ω y 6 Ω en paralelo:
+
+$$
+R_{\text{Th}} = 3 \parallel 6 = 2\,\Omega,
+\qquad
+\tau = \frac{L}{R_{\text{Th}}} = \frac{2}{2} = 1\,\text{s}
+$$
+
+*Solución.*
+
+$$
+i(t) = 2\,e^{-t}\,\text{A},
+\qquad
+v_L = L\,\frac{di}{dt} = -4\,e^{-t}\,\text{V},
+\qquad t > 0
+$$
+
+El resistor de 6 Ω está en paralelo con el inductor, y el de 3 Ω también, pero con la polaridad de $v_o$ opuesta a la de $v_L$:
+
+$$
+v_o = -v_L = 4\,e^{-t}\,\text{V},
+\qquad
+i_o = \frac{v_L}{6} = -\tfrac{2}{3}\,e^{-t}\,\text{A},
+\qquad t > 0
+$$
+
+**La corriente del inductor no cambia al cerrar, pero $v_o$ salta de 6 V a 4 V e $i_o$, de 0 a $-2/3$ A.**
+Las variables que no son de estado pueden saltar, y su valor en $0^+$ se calcula con el circuito posterior a la maniobra; no se copia del instante $0^-$.
+
+*Comprobación.*
+En el nodo del inductor entra por el resistor de 3 Ω la corriente $(0 - v_L)/3 = \tfrac{4}{3}\,e^{-t}$ A, y salen $i_o + i = \left(-\tfrac{2}{3} + 2\right)e^{-t} = \tfrac{4}{3}\,e^{-t}$ A.
+La energía inicial del inductor, $\tfrac{1}{2}(2)(2^2) = 4\,\text{J}$, se disipa en los resistores de 3 Ω y 6 Ω: $(4^2/3)(0.5) = 2.667\,\text{J}$ y $(4^2/6)(0.5) = 1.333\,\text{J}$.
+La fuente no interviene en la descarga: para $t > 0$ entrega $10/2 = 5\,\text{A}$, que circulan por el interruptor, y disipa 50 W en el resistor de 2 Ω.
 
 ??? example "Código del ejemplo 7.5"
 
@@ -633,6 +849,19 @@ $$
 (la ecuación (7.31) del libro es la integral de partida, antes de evaluarla).
 Si $t_0$ queda fuera del intervalo de integración, la integral vale cero.
 
+La propiedad se justifica en dos pasos.
+Como $\delta(t - t_0)$ es nula fuera de $t_0$, del integrando sólo cuenta el valor de $f$ en ese punto, y $f(t)\,\delta(t - t_0)$ puede reemplazarse por $f(t_0)\,\delta(t - t_0)$.
+El factor constante $f(t_0)$ pasa fuera de la integral, y la integral que queda es el área del impulso, que vale 1:
+
+$$
+\int_a^b f(t)\,\delta(t - t_0)\,dt = f(t_0)\int_a^b \delta(t - t_0)\,dt = f(t_0)
+$$
+
+Con un pulso rectangular de ancho $\Delta$ y altura $1/\Delta$ en lugar del impulso, la integral es el promedio de $f$ sobre ese ancho; al reducir $\Delta$, el promedio tiende a $f(t_0)$, siempre que $f$ sea continua en $t_0$.
+Un pulso de 1 ms de ancho, por ejemplo, necesita una altura de 1000 para tener área unitaria.
+Del área unitaria se deduce también la unidad del impulso: si $t$ se mide en segundos, $\delta(t)$ se mide en $\text{s}^{-1}$.
+Por eso $CV\,\delta(t)$ es una corriente, y su fuerza $CV$, una carga.
+
 ### Rampa unitaria
 
 Integrando el escalón se obtiene la **rampa unitaria**:
@@ -689,6 +918,11 @@ r(t) = \int_{-\infty}^{t} u(\lambda)\,d\lambda
 \tag{7.39}
 $$
 
+Cada derivación baja un lugar en la cadena y cada integración lo sube.
+Las unidades acompañan: la rampa se mide en segundos, el escalón no tiene unidades y el impulso se mide en $\text{s}^{-1}$.
+Una rampa con otra pendiente se escribe con un factor delante: $5\,r(t)$ crece 5 unidades por segundo.
+Hay otras funciones singulares; el capítulo usa sólo estas tres.
+
 ### Cómo escribir una forma de onda por tramos
 
 Se recorre la gráfica de izquierda a derecha y:
@@ -699,11 +933,40 @@ Se recorre la gráfica de izquierda a derecha y:
 Al derivar, cada salto se convierte en un impulso de fuerza igual al salto, y cada cambio de pendiente, en un escalón.
 Otra posibilidad es multiplicar cada tramo por una **función compuerta** $u(t - t_1) - u(t - t_2)$, que vale 1 entre $t_1$ y $t_2$ y cero fuera, y luego simplificar con la identidad $t\,u(t - t_0) = r(t - t_0) + t_0\,u(t - t_0)$.
 
-### Ejemplos del libro, resueltos en una línea
+La identidad se obtiene al sumar y restar $t_0$: $t\,u(t - t_0) = (t - t_0)\,u(t - t_0) + t_0\,u(t - t_0)$, y el primer término es la rampa retardada.
+Para un tramo que sólo existe antes de un instante se usa el escalón invertido, $u(-t) = 1 - u(t)$, que vale 1 para $t < 0$ y 0 después; en general, $u(t_0 - t) = 1 - u(t - t_0)$.
+Toda expresión obtenida se comprueba evaluándola en un instante de cada tramo, donde debe dar el valor de la gráfica.
 
-- Ejemplo 7.6 (p. 269): el pulso de 10 V entre 2 y 5 s es $10[u(t - 2) - u(t - 5)]$, y su derivada, $10[\delta(t - 2) - \delta(t - 5)]$: un impulso positivo en la subida y uno negativo en la bajada.
+### Ejemplo 7.6 del libro: un pulso y su derivada
+
+En el ejemplo 7.6 (p. 269) se pide escribir con escalones el pulso de tensión de la figura 7.31, que vale 10 V entre $t = 2\,\text{s}$ y $t = 5\,\text{s}$ y cero fuera de ese intervalo, y obtener su derivada.
 
 ![Figura 7.31: forma de onda v(t) que vale cero, sube a 10 en t = 2, se mantiene en 10 hasta t = 5 y vuelve a cero; el eje de tiempo marca de 0 a 5.](img/cap07/fig-7-31.png)
+
+*Planteo.*
+La gráfica se recorre de izquierda a derecha y se anota cada salto: sube 10 V en $t = 2\,\text{s}$ y baja 10 V en $t = 5\,\text{s}$; entre los saltos es constante.
+
+*Ecuaciones.*
+Cada salto es un escalón retardado con la altura del salto:
+
+$$
+v(t) = 10\,u(t - 2) - 10\,u(t - 5) = 10\,[u(t - 2) - u(t - 5)]\,\text{V}
+$$
+
+El corchete es una función compuerta: vale 1 entre 2 s y 5 s y 0 fuera.
+
+*Solución.*
+Al derivar, por (7.38), cada escalón da un impulso con la fuerza del salto:
+
+$$
+\frac{dv}{dt} = 10\,[\delta(t - 2) - \delta(t - 5)]\,\text{V/s}
+$$
+
+Resulta un impulso positivo en la subida y uno negativo en la bajada; entre ambos, donde la señal es constante, la derivada es cero.
+
+*Comprobación.*
+La expresión, evaluada en un instante de cada tramo, da $v(1) = 0$, $v(3) = 10 - 0 = 10\,\text{V}$ y $v(6) = 10 - 10 = 0$.
+Integrar la derivada desde $-\infty$ recupera la señal: hasta un instante entre 2 s y 5 s se acumula el área 10 del primer impulso, y después de 5 s, $10 - 10 = 0$.
 
 ??? example "Código del ejemplo 7.6"
 
@@ -719,42 +982,126 @@ Otra posibilidad es multiplicar cada tramo por una **función compuerta** $u(t -
         --8<-- "docs/apuntes/src/cap07/ejemplo_7_6.m"
         ```
 
-- Ejemplo 7.7 (pp. 270–272): el diente de sierra que sube con pendiente 5 de 0 a 10 entre 0 y 2 s y cae a cero es $5r(t) - 5r(t - 2) - 10u(t - 2)$: la segunda rampa anula la pendiente y el escalón anula el salto.
+### Ejemplo 7.7 del libro: diente de sierra
 
-    ![Figura 7.35: diente de sierra v(t) que crece en línea recta desde cero en t = 0 hasta 10 en t = 2 y cae verticalmente a cero en t = 2.](img/cap07/fig-7-35.png)
-    Con la compuerta se llega al mismo resultado: $5t[u(t) - u(t - 2)]$.
+En el ejemplo 7.7 (pp. 270–272) se pide escribir con funciones singulares el diente de sierra de la figura 7.35, que crece en línea recta de 0 a 10 entre $t = 0$ y $t = 2\,\text{s}$ y cae a cero en ese instante.
 
-    ??? example "Código del ejemplo 7.7"
+![Figura 7.35: diente de sierra v(t) que crece en línea recta desde cero en t = 0 hasta 10 en t = 2 y cae verticalmente a cero en t = 2.](img/cap07/fig-7-35.png)
 
-        === "Python"
+*Planteo.*
+Recorrida de izquierda a derecha, la gráfica tiene un cambio de pendiente en $t = 0$, de 0 a $10/2 = 5$ por segundo, y en $t = 2\,\text{s}$ otro cambio de pendiente, de 5 a 0, junto con un salto de $-10$.
 
-            ```python title="ejemplo_7_7.py"
-            --8<-- "docs/apuntes/src/cap07/ejemplo_7_7.py"
-            ```
+*Ecuaciones.*
+Cada cambio de pendiente aporta una rampa, y el salto, un escalón:
 
-        === "Octave"
+$$
+v_1 = 5\,r(t),
+\qquad
+v_2 = -5\,r(t - 2),
+\qquad
+v_3 = -10\,u(t - 2)
+$$
 
-            ```matlab title="ejemplo_7_7.m"
-            --8<-- "docs/apuntes/src/cap07/ejemplo_7_7.m"
-            ```
+La primera rampa sola crecería sin límite; la segunda anula la pendiente desde los 2 s y deja la suma en 10; el escalón la lleva a cero.
 
-- Ejemplo 7.8 (p. 272): la señal que vale 3, luego $-2$ entre 0 y 1, y luego $2t - 4$, es $g(t) = 3 - 5u(t) + 2r(t - 1)$: un salto de $-5$ en $t = 0$ y un cambio de pendiente de 0 a 2 en $t = 1$, donde $2t - 4$ vale $-2$ y empalma sin salto.
+*Solución.*
 
-    ??? example "Código del ejemplo 7.8"
+$$
+v(t) = 5\,r(t) - 5\,r(t - 2) - 10\,u(t - 2)
+$$
 
-        === "Python"
+Con la compuerta se llega al mismo resultado: la señal es la recta $5t$ multiplicada por $u(t) - u(t - 2)$, y la identidad $t\,u(t - 2) = r(t - 2) + 2\,u(t - 2)$ da
 
-            ```python title="ejemplo_7_8.py"
-            --8<-- "docs/apuntes/src/cap07/ejemplo_7_8.py"
-            ```
+$$
+5t\,[u(t) - u(t - 2)] = 5\,r(t) - 5\,r(t - 2) - 10\,u(t - 2)
+$$
 
-        === "Octave"
+*Comprobación.*
+En $t = 1\,\text{s}$ sólo actúa la primera rampa y $v = 5$.
+En $t = 3\,\text{s}$, $v = 5 \cdot 3 - 5 \cdot 1 - 10 = 0$, y lo mismo en cualquier instante posterior, porque las dos rampas crecen a la par.
+La derivada, $5\,u(t) - 5\,u(t - 2) - 10\,\delta(t - 2)$, es una compuerta de altura 5 y área 10 seguida de un impulso de fuerza $-10$: el área total es cero, como corresponde a una señal que parte de cero y vuelve a cero.
 
-            ```matlab title="ejemplo_7_8.m"
-            --8<-- "docs/apuntes/src/cap07/ejemplo_7_8.m"
-            ```
+??? example "Código del ejemplo 7.7"
 
-- Ejemplo 7.9 (p. 273): por filtrado, $\int_0^{10}(t^2 + 4t - 2)\,\delta(t - 2)\,dt = 4 + 8 - 2 = 10$, y $\int_{-\infty}^{\infty}[\delta(t - 1)e^{-t}\cos t + \delta(t + 1)e^{-t}\,\text{sen}\,t]\,dt = e^{-1}\cos 1 - e\,\text{sen}\,1 = 0.1988 - 2.2874 = -2.0886$ (el libro trunca la última cifra y escribe 2.2873 y $-2.0885$).
+    === "Python"
+
+        ```python title="ejemplo_7_7.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_7.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_7.m"
+        ```
+
+### Ejemplo 7.8 del libro: una señal en tres tramos
+
+En el ejemplo 7.8 (p. 272), la señal $g(t)$ vale 3 para $t < 0$, $-2$ para $0 < t < 1$ y $2t - 4$ para $t > 1$, y se pide escribirla con escalones y rampas.
+
+*Planteo.*
+El libro no da figura; conviene dibujar la señal y buscar los saltos y los cambios de pendiente en los dos instantes de empalme, $t = 0$ y $t = 1$.
+
+*Ecuaciones.*
+En $t = 0$ la señal pasa de 3 a $-2$: un salto de $-5$.
+En $t = 1$ el tercer tramo empieza en $2 \cdot 1 - 4 = -2$, el valor del segundo: no hay salto, y la pendiente pasa de 0 a 2.
+El valor 3, anterior a todo cambio, es una constante.
+
+*Solución.*
+
+$$
+g(t) = 3 - 5\,u(t) + 2\,r(t - 1)
+$$
+
+El libro llega a la misma expresión con una compuerta por tramo, $3\,u(-t) - 2\,[u(t) - u(t - 1)] + (2t - 4)\,u(t - 1)$, y la sustitución $u(-t) = 1 - u(t)$.
+
+*Comprobación.*
+$g(-1) = 3$; $g(0.5) = 3 - 5 = -2$; $g(3) = 3 - 5 + 2 \cdot 2 = 2$, igual a $2 \cdot 3 - 4$.
+La derivada, $-5\,\delta(t) + 2\,u(t - 1)$, tiene un impulso donde la señal salta y vale 2 donde la señal es la recta de pendiente 2.
+
+??? example "Código del ejemplo 7.8"
+
+    === "Python"
+
+        ```python title="ejemplo_7_8.py"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_7_8.m"
+        --8<-- "docs/apuntes/src/cap07/ejemplo_7_8.m"
+        ```
+
+### Ejemplo 7.9 del libro: la propiedad de filtrado
+
+En el ejemplo 7.9 (p. 273) se piden dos integrales con impulsos: la de $(t^2 + 4t - 2)\,\delta(t - 2)$ entre 0 y 10, y la de $\delta(t - 1)\,e^{-t}\cos t + \delta(t + 1)\,e^{-t}\,\text{sen}\,t$ sobre todo el eje de tiempo.
+
+*Planteo.*
+Por (7.32), cada impulso selecciona el valor del resto del integrando en el instante en que ocurre, siempre que ese instante esté dentro de los límites.
+
+*Ecuaciones.*
+En la primera integral el impulso está en $t_0 = 2$, dentro del intervalo de 0 a 10.
+En la segunda hay dos impulsos, en $t_0 = 1$ y en $t_0 = -1$, y la integral de la suma es la suma de las integrales; los ángulos están en radianes.
+
+*Solución.*
+
+$$
+\int_0^{10}(t^2 + 4t - 2)\,\delta(t - 2)\,dt = 2^2 + 4 \cdot 2 - 2 = 4 + 8 - 2 = 10
+$$
+
+$$
+\begin{aligned}
+\int_{-\infty}^{\infty}\bigl[\delta(t - 1)\,e^{-t}\cos t + \delta(t + 1)\,e^{-t}\,\text{sen}\,t\bigr]\,dt &= e^{-1}\cos 1 + e^{1}\,\text{sen}(-1) \\
+&= 0.1988 - 2.2874 = -2.0886
+\end{aligned}
+$$
+
+(el libro trunca la última cifra y escribe 2.2873 y $-2.0885$).
+
+*Comprobación.*
+Si cada impulso se reemplaza por un pulso gaussiano de área unitaria y se integra numéricamente, con un ancho de 0.1 se obtienen 10.0100 y $-2.1001$, y con un ancho de 0.01, 10.0001 y $-2.0887$: los resultados tienden a los del filtrado a medida que el pulso se estrecha.
+Si el límite superior de la primera integral fuera 1 en lugar de 10, el impulso quedaría fuera del intervalo y el resultado sería cero.
 
 ??? example "Código del ejemplo 7.9"
 
@@ -816,11 +1163,20 @@ $$
 \tag{7.42}
 $$
 
-El recurso para separar variables es restar $V_s$:
+Antes de dividir por $C$, la LCK es $C\,dv/dt + (v - V_su(t))/R = 0$: la corriente que baja por el capacitor más la que va del nodo hacia la fuente por el resistor.
+El recurso para separar variables es restar $V_s$: se pasa $v/(RC)$ al segundo miembro, $dv/dt = -(v - V_s)/(RC)$, y como $V_s$ es constante, $dv = d(v - V_s)$:
 
 $$
 \frac{dv}{v - V_s} = -\frac{dt}{RC}
 \tag{7.43}
+$$
+
+Se integra entre el instante inicial, en el que $v = V_0$, y un instante $t$ cualquiera:
+
+$$
+\int_{V_0}^{v(t)} \frac{dv}{v - V_s} = -\int_0^t \frac{d\lambda}{RC}
+\quad\Rightarrow\quad
+\ln\bigl(v(t) - V_s\bigr) - \ln\bigl(V_0 - V_s\bigr) = -\frac{t}{RC}
 $$
 
 $$
@@ -847,6 +1203,10 @@ V_s + (V_0 - V_s)\,e^{-t/\tau}, & t > 0
 $$
 
 Ésta es la **respuesta completa** (o total).
+La variable $v - V_s$, la distancia al valor final, obedece a la ecuación sin fuente de la sección 7.2: parte de $V_0 - V_s$ y decae con $\tau = RC$.
+La respuesta escalón es, entonces, la respuesta natural desplazada al valor final.
+Si $V_0 = V_s$ no hay transitorio, y si $V_0 > V_s$ el capacitor se descarga hacia $V_s$ con la misma constante de tiempo.
+
 Si el capacitor está inicialmente descargado, $V_0 = 0$:
 
 $$
@@ -867,6 +1227,9 @@ $$
 i(t) = C\,\frac{dv}{dt} = \frac{V_s}{R}\,e^{-t/\tau}\,u(t)
 \tag{7.49}
 $$
+
+La derivada de (7.48) para $t > 0$ es $(V_s/\tau)\,e^{-t/\tau}$, y al multiplicarla por $C$ queda $V_s/R$, porque $C/\tau = 1/R$.
+La tensión alcanza el 63.2 % de $V_s$ en $\tau$, el 95 % en $3\tau$ y el 99.3 % en $5\tau$: es la segunda fila de la tabla de la sección 7.2.
 
 La tensión del capacitor parte de cero y sube con continuidad; la corriente, en cambio, salta de cero a $V_s/R$ en $t = 0$: en ese instante el capacitor descargado se comporta como un cortocircuito, y toda la tensión de la fuente cae en el resistor.
 Es la regla complementaria de la del capítulo 6: en $t = 0^+$, un capacitor descargado es un cortocircuito; en régimen de cd, un circuito abierto.
@@ -943,14 +1306,63 @@ flowchart TD
     H --> I[Las demás variables:<br/>LCK, LTK, divisores]
 ```
 
+La fórmula se extiende a cualquier tensión o corriente $x$ del circuito por linealidad.
+Para $t > 0$, si el capacitor se reemplaza por una fuente de tensión de valor $v_C(t)$, queda un circuito resistivo con fuentes constantes, y por superposición toda variable es $x = a\,v_C + b$, con $a$ y $b$ constantes.
+Al sustituir (7.53), $x$ resulta una constante más una exponencial con la misma $\tau$, y los dos coeficientes se identifican con los valores extremos: $x(\infty) = a\,v_C(\infty) + b$ y $x(0^+) = a\,v_C(0^+) + b$.
+La continuidad, en cambio, no se extiende: $a$ y $b$ dependen del circuito, que cambia en la maniobra, de modo que $x(0^+)$ puede diferir de $x(0^-)$.
+
 !!! warning "Dónde falla la fórmula"
     La fórmula vale para **cualquier** tensión o corriente del circuito, no sólo para $v_C$, porque todas tienen la misma constante de tiempo.
     Sin embargo, para una variable que no es de estado (la corriente de un resistor, por ejemplo) el valor inicial que hay que usar es el de $0^+$, calculado con el capacitor reemplazado por una fuente de tensión $v_C(0^+)$; el de $0^-$ puede ser otro.
     Además, vale sólo con fuentes constantes después de la maniobra: con una fuente senoidal, el valor final no es un número sino una senoide (ver el ejemplo de la corriente de cortocircuito en la sección 7.9).
 
-En el ejemplo 7.10 del libro (p. 277), el capacitor de 0.5 mF parte de $v(0) = 24 \cdot 5/8 = 15\,\text{V}$ del divisor 3 kΩ–5 kΩ, y al pasar a la posición B ve 4 kΩ hacia la fuente de 30 V: $\tau = 2\,\text{s}$, $v(\infty) = 30\,\text{V}$ y $v = 30 - 15e^{-0.5t}$ V, que vale 20.90 V en 1 s y 27.97 V en 4 s.
+### Ejemplo 7.10 del libro: interruptor de dos posiciones
+
+En el ejemplo 7.10 (p. 277), un capacitor de 0.5 mF cuelga del contacto móvil de un interruptor de dos posiciones: en A queda en paralelo con el resistor de 5 kΩ de un divisor alimentado por 24 V a través de 3 kΩ, y en B, conectado por 4 kΩ a una fuente de 30 V.
+El interruptor estuvo mucho tiempo en A y pasa a B en $t = 0$; se piden $v(t)$ para $t > 0$ y sus valores en 1 s y en 4 s.
 
 ![Figura 7.43: fuente de 24 V con el más arriba y resistor de 3 kΩ hacia un nodo con 5 kΩ a tierra, que es la posición A de un interruptor; en t = 0 el interruptor pasa a la posición B, que lleva por 4 kΩ a una fuente de 30 V con el más arriba; el capacitor de 0.5 mF, con v con el más arriba, cuelga del contacto móvil.](img/cap07/fig-7-43.png)
+
+*Planteo.*
+Es una respuesta escalón con el capacitor cargado: se buscan los tres datos, el inicial en el circuito de la posición A y los otros dos en el de la posición B.
+
+*Ecuaciones.*
+En A, en régimen de cd, el capacitor es un circuito abierto y tiene la tensión del resistor de 5 kΩ:
+
+$$
+v(0^-) = \frac{5}{5 + 3} \cdot 24 = 15\,\text{V} = v(0^+)
+$$
+
+En B el capacitor queda en serie con 4 kΩ y la fuente de 30 V.
+En régimen no circula corriente y el capacitor toma toda la tensión de la fuente; con la fuente apagada, ve sólo el resistor de 4 kΩ:
+
+$$
+v(\infty) = 30\,\text{V},
+\qquad
+\tau = R_{\text{Th}}C = 4 \times 10^3 \cdot 0.5 \times 10^{-3} = 2\,\text{s}
+$$
+
+*Solución.*
+
+$$
+v(t) = 30 + (15 - 30)\,e^{-t/2} = 30 - 15\,e^{-0.5t}\,\text{V},
+\qquad t > 0
+$$
+
+$$
+v(1) = 30 - 15\,e^{-0.5} = 20.90\,\text{V},
+\qquad
+v(4) = 30 - 15\,e^{-2} = 27.97\,\text{V}
+$$
+
+El divisor de la posición A ya no interviene: conserva su corriente de 3 mA, sin efecto sobre el capacitor.
+
+*Comprobación.*
+La corriente de carga es $i = C\,dv/dt = 0.5 \times 10^{-3} \cdot 7.5\,e^{-0.5t}\,\text{A} = 3.75\,e^{-0.5t}$ mA, que en $t = 0^+$ coincide con $(30 - 15)/4\,\text{k}\Omega$.
+La LTK en la malla de la posición B se cumple en todo instante: $4\,\text{k}\Omega \cdot i + v = 15\,e^{-0.5t} + 30 - 15\,e^{-0.5t} = 30\,\text{V}$; en $t = 1\,\text{s}$, $9.10 + 20.90 = 30\,\text{V}$.
+El balance de energía también se cumple.
+La fuente de 30 V entrega la carga $C\,\Delta v = 0.5 \times 10^{-3} \cdot 15 = 7.5\,\text{mC}$, es decir $30 \cdot 7.5 \times 10^{-3} = 225\,\text{mJ}$.
+El capacitor gana $\tfrac{1}{2}(0.5 \times 10^{-3})(30^2 - 15^2) = 168.75\,\text{mJ}$ y el resistor disipa $4000 \cdot (3.75 \times 10^{-3})^2 \cdot \tau/2 = 56.25\,\text{mJ}$, que suman 225 mJ.
 
 ??? example "Código del ejemplo 7.10"
 
@@ -1161,10 +1573,79 @@ $$
 
 Es el dual exacto de (7.48) y (7.49): en $t = 0^+$ el inductor sin corriente se comporta como un **circuito abierto** y recibe toda la tensión de la fuente; en régimen de cd es un cortocircuito.
 
-En el ejemplo 7.12 del libro (p. 282), el interruptor cerrado puentea el resistor de 3 Ω y el inductor de 1/3 H llega a $10/2 = 5\,\text{A}$; al abrirlo, $i(\infty) = 10/5 = 2\,\text{A}$, $\tau = (1/3)/5 = 1/15\,\text{s}$ e $i = 2 + 3e^{-15t}$ A.
-La comprobación natural es la LTK: $5i + L\,di/dt = 10 + 15e^{-15t} - 15e^{-15t} = 10$.
+### La misma respuesta con la LTK
+
+El resultado (7.60) se obtiene también por integración, como en la sección 7.5, lo que confirma el método abreviado (es la deducción que pide el problema 7.51).
+Para $t > 0$, la LTK en el lazo de la figura 7.48 es
+
+$$
+L\,\frac{di}{dt} + R\,i = V_s
+\quad\Rightarrow\quad
+\frac{di}{dt} = -\frac{R}{L}\left(i - \frac{V_s}{R}\right)
+$$
+
+Se separan las variables y se integra entre $I_0$ e $i(t)$:
+
+$$
+\int_{I_0}^{i(t)} \frac{di}{i - V_s/R} = -\int_0^t \frac{R}{L}\,d\lambda
+\quad\Rightarrow\quad
+\ln\frac{i(t) - V_s/R}{I_0 - V_s/R} = -\frac{t}{\tau}
+$$
+
+y al tomar exponenciales resulta (7.60).
+La distancia al valor final, $i - V_s/R$, decae como la respuesta natural del circuito *RL*.
+
+La tensión del inductor cuando hay corriente inicial se obtiene al derivar (7.60):
+
+$$
+v(t) = L\,\frac{di}{dt} = -\frac{L}{\tau}\left(I_0 - \frac{V_s}{R}\right)e^{-t/\tau} = \left(V_s - RI_0\right)e^{-t/\tau}
+$$
+
+En $t = 0^+$ vale $V_s - RI_0$, la tensión de la fuente menos la caída que la corriente inicial produce en $R$, y su signo indica si la corriente crece o decrece.
+Con $I_0 = 0$ se reduce a (7.64).
+
+### Ejemplo 7.12 del libro: se abre el puente de un resistor
+
+En el ejemplo 7.12 (p. 282), una fuente de 10 V alimenta en serie un resistor de 2 Ω, uno de 3 Ω y un inductor de 1/3 H; un interruptor, cerrado durante mucho tiempo, pone en cortocircuito el resistor de 3 Ω y se abre en $t = 0$.
+Se pide $i(t)$ para $t > 0$.
 
 ![Figura 7.51: fuente de 10 V con el más arriba y resistores de 2 Ω y 3 Ω en serie en la línea superior, el de 3 Ω puenteado por un interruptor que se abre en t = 0; el inductor de 1/3 H, con i hacia abajo, cierra el lazo.](img/cap07/fig-7-51.png)
+
+*Planteo.*
+La fuente sigue conectada después de la maniobra: es una respuesta escalón con corriente inicial, y se buscan los tres datos de (7.61).
+
+*Ecuaciones.*
+Para $t < 0$ el inductor es un cortocircuito y el resistor de 3 Ω está puenteado, de modo que la fuente ve sólo 2 Ω:
+
+$$
+i(0^-) = \frac{10}{2} = 5\,\text{A} = i(0^+)
+$$
+
+Para $t > 0$ los dos resistores quedan en serie con el inductor:
+
+$$
+i(\infty) = \frac{10}{2 + 3} = 2\,\text{A},
+\qquad
+R_{\text{Th}} = 2 + 3 = 5\,\Omega,
+\qquad
+\tau = \frac{1/3}{5} = \frac{1}{15}\,\text{s}
+$$
+
+*Solución.*
+
+$$
+i(t) = 2 + (5 - 2)\,e^{-15t} = 2 + 3\,e^{-15t}\,\text{A},
+\qquad t > 0
+$$
+
+Agregar resistencia en serie reduce la corriente final y también la constante de tiempo.
+
+*Comprobación.*
+La comprobación natural es la LTK: $5i + L\,di/dt = 10 + 15e^{-15t} - 15e^{-15t} = 10$.
+Otra es el valor en $0^+$: la corriente sigue en 5 A, los resistores toman $5 \cdot 5 = 25\,\text{V}$ y al inductor le quedan $10 - 25 = -15\,\text{V}$, lo mismo que $L\,di/dt = \tfrac{1}{3} \cdot 3 \cdot (-15) = -15\,\text{V}$ y que la expresión $V_s - RI_0$ con $R = 5\,\Omega$.
+La tensión del resistor de 3 Ω salta de 0 a 15 V.
+También se cumple el balance de volt-segundos de la sección 6.4: la integral de la tensión del inductor, $\int_0^\infty -15\,e^{-15t}\,dt = -1\,\text{V·s}$, es igual a $L\,[i(\infty) - i(0)] = \tfrac{1}{3}(2 - 5) = -1\,\text{V·s}$.
+La integración numérica de la ecuación diferencial da $i(0.1) = 2.669\,\text{A}$, el valor de la fórmula.
 
 ??? example "Código del ejemplo 7.12"
 
@@ -1335,12 +1816,60 @@ Dos observaciones evitan la mayoría de los errores:
   Se apagan sólo las fuentes independientes; el amplificador ideal sigue imponiendo la tierra virtual y su salida sigue siendo una fuente de tensión ideal, de resistencia interna nula.
   Por eso la resistencia que ve el capacitor suele ser un solo resistor del circuito: el que está entre el capacitor y un nodo cuya tensión fija el amplificador.
 
-### Ejemplos del libro, resueltos en una línea
+Los tres ejemplos del libro recorren las tres ubicaciones: el primero es un circuito sin fuente y los otros dos son respuestas escalón.
 
-- Ejemplo 7.14 (pp. 285–286; capacitor en la entrada, sin fuente): el capacitor de 5 µF, cargado a 3 V, va de un nodo con 20 kΩ a tierra hacia la entrada inversora, que es tierra virtual; se descarga por los 20 kΩ con $\tau = 0.1\,\text{s}$, $v = 3e^{-10t}$ V, y su corriente pasa entera por los 80 kΩ de retroalimentación: $v_o = -R_fC\,dv/dt = 12e^{-10t}$ V.
-  La salida salta de 0 a 12 V en $t = 0$ aunque $v$ es continua.
+### Ejemplo 7.14 del libro: capacitor en la entrada
+
+En el ejemplo 7.14 (pp. 285–286), un capacitor de 5 µF cargado a $v(0) = 3\,\text{V}$ une el nodo 1, que tiene un resistor $R_1 = 20\,\text{k}\Omega$ a tierra, con la entrada inversora de un amplificador operacional (nodo 2), cuya retroalimentación es $R_f = 80\,\text{k}\Omega$ y cuya entrada no inversora está a tierra.
+No hay fuentes y se pide $v_o$ para $t > 0$.
 
 ![Figura 7.55: a) el capacitor C, con v (más a la izquierda), va del nodo 1, con R1 a tierra, a la entrada inversora (nodo 2); Rf va de esa entrada a la salida vo y la entrada no inversora (nodo 3) está a tierra; b) el mismo circuito con 20 kΩ, 80 kΩ y 3 V en el capacitor, para calcular vo(0+); c) el capacitor reemplazado por una fuente de corriente de 1 A.](img/cap07/fig-7-55.png)
+
+*Planteo.*
+La entrada no inversora está a tierra y hay retroalimentación negativa, de modo que el nodo 2 es una tierra virtual.
+Se escribe la LCK en los nodos 1 y 2: la primera da la ecuación diferencial de $v$, y la segunda, la salida a partir de la corriente del capacitor.
+
+*Ecuaciones.*
+Con el nodo 2 a 0 V, la tensión del nodo 1 es la del capacitor, $v_1 = v$.
+En el nodo 1, la corriente que llega desde tierra por $R_1$ es la que entra al capacitor:
+
+$$
+\frac{0 - v}{R_1} = C\,\frac{dv}{dt}
+\quad\Rightarrow\quad
+\frac{dv}{dt} + \frac{v}{R_1C} = 0
+$$
+
+Es la ecuación (7.4b) con $\tau = R_1C$: el capacitor se descarga sólo por $R_1$.
+En el nodo 2 no entra corriente al amplificador, y la corriente del capacitor continúa por $R_f$ hacia la salida:
+
+$$
+C\,\frac{dv}{dt} = \frac{0 - v_o}{R_f}
+\quad\Rightarrow\quad
+v_o = -R_fC\,\frac{dv}{dt}
+$$
+
+*Solución.*
+
+$$
+\tau = 20 \times 10^3 \cdot 5 \times 10^{-6} = 0.1\,\text{s},
+\qquad
+v(t) = 3\,e^{-10t}\,\text{V}
+$$
+
+$$
+v_o = -(80 \times 10^3)(5 \times 10^{-6})\left(-30\,e^{-10t}\right) = 12\,e^{-10t}\,\text{V},
+\qquad t > 0
+$$
+
+La salida salta de 0 a 12 V en $t = 0$ aunque $v$ es continua.
+El resultado equivale a $v_o = (R_f/R_1)\,v = 4v$: la corriente $v/R_1$ que el capacitor hace circular por $R_1$ recorre también $R_f$.
+
+*Comprobación.*
+La fórmula de los tres datos aplicada a $v_o$, que es el segundo método del libro, da el mismo resultado.
+En $0^+$ el capacitor equivale a una fuente de 3 V; por $R_1$ circulan $3/20\,\text{k}\Omega = 150\,\mu\text{A}$, que en $R_f$ dan $v_o(0^+) = 150\,\mu\text{A} \cdot 80\,\text{k}\Omega = 12\,\text{V}$.
+El valor final es $v_o(\infty) = 0$, porque no hay fuentes, y una fuente de prueba de 1 A en lugar del capacitor (panel c de la figura) produce 20 kV entre sus terminales, es decir $R_{\text{eq}} = 20\,\text{k}\Omega$.
+Por energía, el capacitor parte con $\tfrac{1}{2}(5 \times 10^{-6})(3^2) = 22.5\,\mu\text{J}$, que es lo que disipa $R_1$: $(3^2/20\,000)(0.05) = 22.5\,\mu\text{J}$.
+El resistor $R_f$ disipa además $(12^2/80\,000)(0.05) = 90\,\mu\text{J}$, que no provienen del capacitor: los entrega el amplificador operacional desde su alimentación.
 
 ??? example "Código del ejemplo 7.14"
 
@@ -1362,10 +1891,60 @@ Dos observaciones evitan la mayoría de los errores:
         --8<-- "docs/apuntes/src/cap07/ejemplo_7_14.m"
         ```
 
-- Ejemplo 7.15 (pp. 286–287; capacitor en la retroalimentación): un amplificador no inversor recibe 2 V de un divisor 10 kΩ–20 kΩ al cerrar el interruptor, con 20 kΩ a tierra y el paralelo de 50 kΩ y 1 µF como retroalimentación.
-  El capacitor ve sólo los 50 kΩ ($\tau = 0.05\,\text{s}$); en $0^+$ está descargado y el circuito es un seguidor ($v_o = 2\,\text{V}$), y en régimen es un no inversor de ganancia $1 + 50/20 = 3.5$ ($v_o = 7\,\text{V}$): $v_o = 7 - 5e^{-20t}$ V.
+### Ejemplo 7.15 del libro: capacitor en la retroalimentación
+
+En el ejemplo 7.15 (pp. 286–287), un interruptor conecta en $t = 0$ una fuente de 3 V, a través de 10 kΩ, al nodo $v_1$, que tiene 20 kΩ a tierra y va a la entrada no inversora; la entrada inversora tiene 20 kΩ a tierra y, hacia la salida, un resistor de 50 kΩ en paralelo con un capacitor de 1 µF descargado.
+Se piden la tensión $v$ del capacitor y la salida $v_o$.
 
 ![Figura 7.57: fuente de 3 V con el más arriba, resistor de 10 kΩ e interruptor que se cierra en t = 0 hacia el nodo v1, con 20 kΩ a tierra, que va a la entrada no inversora; la entrada inversora tiene 20 kΩ a tierra y, hacia la salida vo, el paralelo de 50 kΩ y el capacitor de 1 µF, con v con el más a la izquierda.](img/cap07/fig-7-57.png)
+
+*Planteo.*
+Es una respuesta escalón, y se aplica (7.53) a la tensión del capacitor, que es la variable continua; la salida se obtiene de ella.
+La tensión $v$ se mide con el más del lado de la entrada inversora.
+
+*Ecuaciones.*
+Para $t > 0$ la entrada no inversora no toma corriente y $v_1$ resulta del divisor:
+
+$$
+v_1 = \frac{20}{20 + 10} \cdot 3 = 2\,\text{V}
+$$
+
+En ese lazo no hay elementos de almacenamiento, así que $v_1$ es constante desde $t = 0^+$, y la entrada inversora, por la retroalimentación negativa, está también a 2 V.
+El capacitor tiene un terminal en la entrada inversora y el otro en la salida: $v = v_1 - v_o$.
+El primer dato es $v(0) = 0$.
+En régimen el capacitor es un circuito abierto y queda un amplificador no inversor:
+
+$$
+v_o(\infty) = \left(1 + \frac{50}{20}\right)v_1 = 3.5 \cdot 2 = 7\,\text{V},
+\qquad
+v(\infty) = 2 - 7 = -5\,\text{V}
+$$
+
+Con la fuente apagada, las dos entradas quedan a 0 V y la salida sigue siendo una fuente ideal, de modo que el capacitor ve sólo el resistor de 50 kΩ que tiene en paralelo:
+
+$$
+\tau = 50 \times 10^3 \cdot 10^{-6} = 0.05\,\text{s}
+$$
+
+*Solución.*
+
+$$
+v(t) = -5 + \bigl[0 - (-5)\bigr]\,e^{-20t} = 5\left(e^{-20t} - 1\right)\,\text{V},
+\qquad t > 0
+$$
+
+$$
+v_o(t) = v_1 - v(t) = 7 - 5\,e^{-20t}\,\text{V},
+\qquad t > 0
+$$
+
+En $0^+$ el capacitor descargado es un cortocircuito y el circuito es un seguidor, con $v_o = 2\,\text{V}$; en régimen es un no inversor de ganancia 3.5, con $v_o = 7\,\text{V}$.
+
+*Comprobación.*
+La LCK en la entrada inversora, que el libro no escribe, debe cumplirse en todo instante.
+La corriente que baja a tierra por el resistor de 20 kΩ, $2/20\,\text{k}\Omega = 100\,\mu\text{A}$, es constante y llega desde la salida, repartida entre el resistor de 50 kΩ y el capacitor.
+Por el resistor llegan $(v_o - 2)/50\,\text{k}\Omega = 100\left(1 - e^{-20t}\right)\mu\text{A}$, y por el capacitor, $C\,dv_o/dt = 100\,e^{-20t}\,\mu\text{A}$: la suma es 100 µA.
+En $t = \tau = 0.05\,\text{s}$, por ejemplo, $v_o = 5.161\,\text{V}$ y las dos corrientes valen 63.21 µA y 36.79 µA.
 
 ??? example "Código del ejemplo 7.15"
 
@@ -1387,10 +1966,48 @@ Dos observaciones evitan la mayoría de los errores:
         --8<-- "docs/apuntes/src/cap07/ejemplo_7_15.m"
         ```
 
-- Ejemplo 7.16 (p. 288; capacitor en la salida): un inversor de ganancia $-50/20$ con $v_i = 2u(t)$ alimenta un divisor de 10 kΩ y 10 kΩ, con el capacitor de 2 µF sobre el de abajo.
-  Visto desde el capacitor, $V_{\text{Th}} = -\tfrac{1}{2} \cdot 2.5 \cdot 2 = -2.5\,\text{V}$ y $R_{\text{Th}} = 10 \parallel 10 = 5\,\text{k}\Omega$ (la salida ideal es un cortocircuito para la Thevenin), $\tau = 0.01\,\text{s}$ y $v_o = 2.5(e^{-100t} - 1)u(t)$ V.
+### Ejemplo 7.16 del libro: capacitor en la salida
+
+En el ejemplo 7.16 (p. 288), un amplificador inversor con $R_1 = 20\,\text{k}\Omega$ y $R_f = 50\,\text{k}\Omega$ recibe $v_i = 2u(t)$ V; su salida alimenta por $R_2 = 10\,\text{k}\Omega$ el nodo de $v_o$, donde están en paralelo $R_3 = 10\,\text{k}\Omega$ y $C = 2\,\mu\text{F}$.
+Se pide la respuesta escalón $v_o(t)$.
 
 ![Figura 7.59: fuente vi con el más arriba y R1 hacia la entrada inversora, Rf de esa entrada a la salida y la entrada no inversora a tierra; desde la salida, R2 lleva al nodo de vo (más arriba), con R3 y el capacitor C en paralelo hacia tierra.](img/cap07/fig-7-59.png)
+
+*Planteo.*
+El capacitor está fuera del lazo de retroalimentación, y lo que tiene conectado es un circuito resistivo alimentado por la salida del amplificador.
+Ese circuito se reemplaza por su equivalente de Thevenin y se usa la respuesta escalón (7.48).
+
+*Ecuaciones.*
+Sin el capacitor, la salida del amplificador es la de un inversor, y $R_2$ y $R_3$ forman un divisor; para $t > 0$:
+
+$$
+V_{ab} = -\frac{R_f}{R_1}\,v_i = -\frac{50}{20} \cdot 2 = -5\,\text{V},
+\qquad
+V_{\text{Th}} = \frac{R_3}{R_2 + R_3}\,V_{ab} = -2.5\,\text{V}
+$$
+
+La salida de un amplificador ideal tiene resistencia nula y, con $v_i$ apagada, es un cortocircuito a tierra:
+
+$$
+R_{\text{Th}} = R_2 \parallel R_3 = 5\,\text{k}\Omega,
+\qquad
+\tau = R_{\text{Th}}C = 5 \times 10^3 \cdot 2 \times 10^{-6} = 0.01\,\text{s}
+$$
+
+*Solución.*
+El capacitor está descargado en $t = 0$, porque $v_i = 0$ para $t < 0$:
+
+$$
+v_o(t) = -2.5\left(1 - e^{-100t}\right)u(t) = 2.5\left(e^{-100t} - 1\right)u(t)\,\text{V}
+$$
+
+La salida del amplificador salta a $-5$ V en $t = 0$; $v_o$, que es la tensión de un capacitor, parte de cero y tiende a $-2.5$ V.
+
+*Comprobación.*
+Con análisis nodal, el otro camino que menciona el libro, la LCK en el nodo de $v_o$ es $(V_{ab} - v_o)/R_2 = v_o/R_3 + C\,dv_o/dt$.
+En $t = 0^+$ llegan $(-5 - 0)/10\,\text{k}\Omega = -500\,\mu\text{A}$, por $R_3$ no circula corriente y el capacitor toma $2 \times 10^{-6} \cdot (-250)\,\text{A} = -500\,\mu\text{A}$.
+En $t = \tau = 0.01\,\text{s}$, $v_o = -1.580\,\text{V}$: llegan $-341.97\,\mu\text{A}$, que se reparten en $-158.03\,\mu\text{A}$ por $R_3$ y $-183.94\,\mu\text{A}$ por el capacitor.
+En régimen circulan $-250\,\mu\text{A}$ por $R_2$ y por $R_3$, y ninguna corriente por el capacitor.
 
 ??? example "Código del ejemplo 7.16"
 
@@ -1434,9 +2051,41 @@ El procedimiento tiene dos partes:
 Un detalle de *PSpice*: la corriente `I(L1)` se mide del terminal 1 al terminal 2 del símbolo; si el inductor quedó dibujado al revés, la gráfica resulta con el signo cambiado, y el libro grafica `-I(L1)` en el ejemplo 7.17.
 En ngspice ocurre lo mismo con el orden de los nodos en la línea del elemento.
 
-En el ejemplo 7.17 del libro (pp. 289–290), la fuente de 6 A con 2 Ω en paralelo alimenta, al cerrar el interruptor, la serie de 4 Ω y 3 H: $i(\infty) = 6 \cdot 2/6 = 2\,\text{A}$, $R_{\text{Th}} = 6\,\Omega$, $\tau = 0.5\,\text{s}$ e $i = 2(1 - e^{-2t})$ A, que es la curva que muestra la simulación.
+### Ejemplo 7.17 del libro: escalón en un RL con PSpice
+
+En el ejemplo 7.17 (pp. 289–290), una fuente de corriente de 6 A con un resistor de 2 Ω en paralelo se conecta en $t = 0$, por un interruptor, a la serie de un resistor de 4 Ω y un inductor de 3 H; se pide $i(t)$ para $t > 0$ con *PSpice*.
 
 ![Figura 7.63: fuente de corriente de 6 A hacia arriba en paralelo con 2 Ω; un interruptor que se cierra en t = 0 las conecta con la serie de un resistor de 4 Ω y el inductor de 3 H, con i(t) hacia abajo.](img/cap07/fig-7-63.png)
+
+*Planteo.*
+El libro da el resultado a mano en una línea y lo usa para juzgar la simulación; aquí se desarrolla ese cálculo, que es una respuesta escalón *RL* sin corriente inicial.
+
+*Ecuaciones.*
+Antes de la maniobra la rama del inductor está abierta: $i(0^-) = 0 = i(0^+)$.
+En régimen el inductor es un cortocircuito y la fuente de 6 A se reparte entre 2 Ω y 4 Ω; con la fuente de corriente apagada, que es un circuito abierto, el inductor ve los dos resistores en serie:
+
+$$
+i(\infty) = \frac{2}{2 + 4} \cdot 6 = 2\,\text{A},
+\qquad
+R_{\text{Th}} = 2 + 4 = 6\,\Omega,
+\qquad
+\tau = \frac{3}{6} = 0.5\,\text{s}
+$$
+
+*Solución.*
+
+$$
+i(t) = 2 + (0 - 2)\,e^{-t/0.5} = 2\left(1 - e^{-2t}\right)\,\text{A},
+\qquad t > 0
+$$
+
+Es la curva que muestra la simulación: vale 1.264 A en 0.5 s, una constante de tiempo, y 1.987 A en 2.5 s, el tiempo final de $5\tau$ que elige el libro.
+En la simulación del libro la curva se obtiene como `-I(L1)`, por la orientación del símbolo del inductor.
+
+*Comprobación.*
+Con una transformación de fuente, los 6 A en paralelo con 2 Ω equivalen a $6 \cdot 2 = 12\,\text{V}$ en serie con 2 Ω, y el circuito es un lazo único con $L\,di/dt + 6i = 12$.
+Al sustituir la solución, $3 \cdot 4\,e^{-2t} + 12 - 12\,e^{-2t} = 12$.
+En $t = 0^+$ el inductor sin corriente es un circuito abierto: los 6 A circulan por el resistor de 2 Ω, el inductor recibe 12 V y la pendiente inicial es $12/3 = 4\,\text{A/s}$, igual a $i(\infty)/\tau$.
 
 ??? example "Código del ejemplo 7.17"
 
@@ -1530,6 +2179,12 @@ $$
 
 Sólo tiene solución si el umbral está entre el valor inicial y el final.
 
+El despeje tiene tres pasos.
+De $x_{\text{umbral}} = x(\infty) + [x(0) - x(\infty)]\,e^{-t/\tau}$ se aísla la exponencial, $e^{-t/\tau} = [x_{\text{umbral}} - x(\infty)]/[x(0) - x(\infty)]$; se invierte la fracción, lo que cambia el signo del exponente; y se toma el logaritmo natural.
+El cociente es la distancia inicial al valor final dividida por la distancia que falta al llegar al umbral.
+Si el umbral está entre los dos valores, el cociente es mayor que 1 y el tiempo es positivo; si coincide con el valor final, el tiempo es infinito.
+Con $x(0) = 0$ queda la forma que el libro da en el ejemplo 7.19, $t_0 = \tau\ln\{-v(\infty)/[v(t_0) - v(\infty)]\}$.
+
 ### 7.9.1 Circuitos de retraso
 
 En la figura 7.73, una fuente de 110 V carga un capacitor de 0.1 µF a través de un resistor fijo $R_1$ y uno variable $R_2$, y en paralelo con el capacitor hay una lámpara de neón que no conduce hasta que su tensión llega a 70 V.
@@ -1538,7 +2193,45 @@ Moviendo $R_2$ se cambia $\tau = (R_1 + R_2)C$ y, con ella, el ritmo.
 
 ![Figura 7.73: batería de 110 V con el más arriba, resistor R1, interruptor S y resistor variable R2 en serie, que cargan el capacitor C de 0.1 µF; en paralelo con el capacitor, la lámpara de neón de 70 V.](img/cap07/fig-7-73.png)
 
-En el ejemplo 7.19 del libro (p. 294), con $R_1 = 1.5\,\text{M}\Omega$ y $0 \le R_2 \le 2.5\,\text{M}\Omega$, la constante de tiempo va de 0.15 s a 0.4 s; con la mayor, la lámpara enciende por primera vez cuando $110(1 - e^{-t_0/0.4}) = 70$, es decir en $t_0 = 0.4\ln(110/40) = 0.405\,\text{s}$.
+### Ejemplo 7.19 del libro: el circuito de retraso
+
+En el ejemplo 7.19 (p. 294), el circuito de la figura 7.73 tiene $R_1 = 1.5\,\text{M}\Omega$ y $R_2$ ajustable entre 0 y 2.5 MΩ; se piden los valores extremos de la constante de tiempo y el tiempo que tarda la lámpara en encender por primera vez después de cerrar el interruptor, con $R_2$ en su valor máximo.
+
+*Planteo.*
+Mientras la lámpara no conduce es un circuito abierto, y el capacitor de 0.1 µF se carga desde 110 V a través de $R_1 + R_2$: una respuesta escalón *RC* con el capacitor descargado.
+El encendido ocurre cuando la tensión cruza el umbral de 70 V.
+
+*Ecuaciones.*
+
+$$
+\tau = (R_1 + R_2)\,C,
+\qquad
+v_C(t) = 110\left(1 - e^{-t/\tau}\right)\,\text{V},
+\qquad
+v_C(t_0) = 70\,\text{V}
+$$
+
+*Solución.*
+Con $R_2 = 0$ y con $R_2 = 2.5\,\text{M}\Omega$, las constantes de tiempo extremas son
+
+$$
+\tau_{\min} = 1.5 \times 10^6 \cdot 0.1 \times 10^{-6} = 0.15\,\text{s},
+\qquad
+\tau_{\max} = 4 \times 10^6 \cdot 0.1 \times 10^{-6} = 0.4\,\text{s}
+$$
+
+Con $\tau = 0.4\,\text{s}$, de $70 = 110(1 - e^{-t_0/\tau})$ resulta $e^{-t_0/\tau} = 40/110 = 4/11$, y
+
+$$
+t_0 = \tau\,\ln\frac{11}{4} = 0.4 \cdot 1.0116 = 0.405\,\text{s}
+$$
+
+*Comprobación.*
+Al sustituir, $110(1 - e^{-0.4046/0.4}) = 70.0\,\text{V}$.
+La fórmula general del umbral da el mismo valor: $t_0 = 0.4\,\ln[(0 - 110)/(70 - 110)] = 0.4\,\ln 2.75$.
+El tiempo es apenas mayor que una constante de tiempo, porque 70 V es el 63.6 % de 110 V y en $t = \tau$ se alcanza el 63.2 %.
+Con $R_2 = 0$ el mismo cálculo da $0.15\ln 2.75 = 0.152\,\text{s}$: el primer encendido se ajusta entre 0.15 s y 0.40 s.
+La corriente de carga es de decenas de microamperes: va de $110/4\,\text{M}\Omega = 27.5\,\mu\text{A}$ al principio a $40/4\,\text{M}\Omega = 10\,\mu\text{A}$ en el encendido.
 
 ??? example "Código del ejemplo 7.19"
 
@@ -1588,8 +2281,63 @@ $$
 
 El circuito convierte una fuente que entrega poca corriente durante mucho tiempo en un pulso de mucha corriente durante poco tiempo; el mismo principio se usa en la soldadura por puntos y en los transmisores de radar.
 
-En el ejemplo 7.20 del libro (p. 296), con 6 kΩ, 2000 µF, 240 V y una lámpara de 12 Ω: la corriente de carga máxima es $240/6000 = 40\,\text{mA}$, la carga dura $5 \cdot 6000 \cdot 0.002 = 60\,\text{s}$, la corriente de descarga máxima es $240/12 = 20\,\text{A}$, la energía es $\tfrac{1}{2}(0.002)(240^2) = 57.6\,\text{J}$ y la descarga dura $5 \cdot 12 \cdot 0.002 = 0.12\,\text{s}$, con una potencia media de $57.6/0.12 = 480\,\text{W}$.
+### Ejemplo 7.20 del libro: el flash
+
+En el ejemplo 7.20 (p. 296), un flash tiene un resistor limitador de 6 kΩ, un capacitor de 2000 µF que se carga a 240 V y una lámpara de 12 Ω; se piden la corriente máxima de carga, el tiempo de carga, la corriente máxima de descarga, la energía almacenada y la potencia media en la lámpara.
+
+*Planteo.*
+Son dos circuitos *RC* con el mismo capacitor: la carga desde la fuente por $R_1$, que es una respuesta escalón, y la descarga sobre $R_2$, que es un circuito sin fuente.
+En ambos la corriente es máxima en el primer instante y el proceso se da por terminado en $5\tau$.
+
+*Ecuaciones.*
+
+$$
+I_1 = \frac{V_s}{R_1},
+\qquad
+t_{\text{carga}} = 5R_1C,
+\qquad
+I_2 = \frac{V_s}{R_2},
+\qquad
+t_{\text{descarga}} = 5R_2C
+$$
+
+$$
+W = \tfrac{1}{2}\,C V_s^2,
+\qquad
+p = \frac{W}{t_{\text{descarga}}}
+$$
+
+*Solución.*
+
+$$
+I_1 = \frac{240}{6000} = 40\,\text{mA},
+\qquad
+\tau_1 = 6000 \cdot 0.002 = 12\,\text{s},
+\qquad
+t_{\text{carga}} = 5 \cdot 12 = 60\,\text{s}
+$$
+
+$$
+I_2 = \frac{240}{12} = 20\,\text{A},
+\qquad
+\tau_2 = 12 \cdot 0.002 = 24\,\text{ms},
+\qquad
+t_{\text{descarga}} = 5 \cdot 0.024 = 0.12\,\text{s}
+$$
+
+$$
+W = \tfrac{1}{2}(0.002)(240^2) = 57.6\,\text{J},
+\qquad
+p = \frac{57.6}{0.12} = 480\,\text{W}
+$$
+
+La corriente de descarga es 500 veces la de carga, la relación $R_1/R_2$, y la descarga es 500 veces más corta.
 Esa potencia media es una medida aproximada: al principio de la descarga la lámpara recibe $240^2/12 = 4.8\,\text{kW}$, diez veces más.
+
+*Comprobación.*
+La carga almacenada es $q = CV_s = 0.002 \cdot 240 = 0.48\,\text{C}$; repartida en 60 s da una corriente media de 8 mA, la quinta parte de la máxima, como corresponde a una exponencial integrada sobre $5\tau$.
+Durante la carga completa la fuente entrega $V_s\,q = 240 \cdot 0.48 = 115.2\,\text{J}$: la mitad queda en el capacitor y la otra mitad, 57.6 J, se disipa en $R_1$, el resultado del ejemplo de la precarga de la sección 7.5.
+A los 60 s el capacitor tiene $240(1 - e^{-5}) = 238.4\,\text{V}$, el 99.3 %, y en los 0.12 s de la descarga la lámpara recibe $57.6\,(1 - e^{-10}) = 57.597\,\text{J}$, casi toda la energía.
 
 ??? example "Código del ejemplo 7.20"
 
@@ -1618,7 +2366,40 @@ El intervalo entre ambos cierres es el **tiempo de retardo del relevador**.
 
 ![Figura 7.77: a) batería Vs, interruptor S1 y bobina arrollada sobre un núcleo, cuyo campo magnético cierra el interruptor S2 de otro circuito; b) el modelo del circuito de la bobina: Vs, S1, la resistencia R y la inductancia L en serie.](img/cap07/fig-7-77.png)
 
-En el ejemplo 7.21 del libro (pp. 297–298), una bobina de 150 Ω y 30 mH alimentada con 12 V tiende a $12/150 = 80\,\text{mA}$ con $\tau = 0.2\,\text{ms}$, y el relevador actúa al llegar a 50 mA: $t_d = 0.2\ln(80/30) = 0.196\,\text{ms}$.
+### Ejemplo 7.21 del libro: el retardo de un relevador
+
+En el ejemplo 7.21 (pp. 297–298), la bobina de un relevador tiene 150 Ω y 30 mH, se alimenta con una batería de 12 V y cierra el contacto cuando su corriente llega a 50 mA; se pide el tiempo de retardo.
+
+*Planteo.*
+El circuito de la bobina es el *RL* serie de la figura 7.77b), sin corriente inicial: una respuesta escalón, de la que se busca el instante en que cruza un umbral.
+
+*Ecuaciones.*
+
+$$
+i(0) = 0,
+\qquad
+i(\infty) = \frac{12}{150} = 80\,\text{mA},
+\qquad
+\tau = \frac{L}{R} = \frac{30 \times 10^{-3}}{150} = 0.2\,\text{ms}
+$$
+
+$$
+i(t) = 80\left(1 - e^{-t/\tau}\right)\,\text{mA},
+\qquad
+i(t_d) = 50\,\text{mA}
+$$
+
+*Solución.*
+De $50 = 80(1 - e^{-t_d/\tau})$ resulta $e^{-t_d/\tau} = 30/80 = 3/8$, y
+
+$$
+t_d = \tau\,\ln\frac{8}{3} = 0.2 \cdot 0.9808 = 0.196\,\text{ms}
+$$
+
+*Comprobación.*
+Al sustituir, $80(1 - e^{-0.1962/0.2}) = 50.0\,\text{mA}$.
+El retardo es algo menor que una constante de tiempo, porque 50 mA es el 62.5 % del valor final y en $t = \tau$ se alcanza el 63.2 %.
+La pendiente inicial da una cota inferior: en $0^+$ toda la tensión cae en la inductancia y la corriente crece a $12/0.03 = 400\,\text{A/s}$; a ese ritmo llegaría a 50 mA en 0.125 ms, y la caída en la resistencia lo alarga a 0.196 ms.
 La bobina de disparo de la sección 7.6 es el mismo problema, con valores de potencia.
 
 ??? example "Código del ejemplo 7.21"
@@ -1655,7 +2436,40 @@ y al abrirlo bruscamente la corriente cae a cero en un tiempo muy corto, la tens
 
 ![Figura 7.78: batería Vs, interruptor y resistor R en serie, alimentando el inductor L (bobina de encendido, con corriente i y tensión v) que está conectado en paralelo con la bujía; una flecha señala el entrehierro entre los electrodos.](img/cap07/fig-7-78.png)
 
-En el ejemplo 7.22 del libro (p. 299), una bobina de 4 Ω y 6 mH con 12 V llega a $I = 3\,\text{A}$ y guarda $\tfrac{1}{2}(0.006)(3^2) = 27\,\text{mJ}$; si el interruptor tarda 1 µs en abrir, la tensión es del orden de $L\,\Delta I/\Delta t = 0.006 \cdot 3/10^{-6} = 18\,\text{kV}$.
+### Ejemplo 7.22 del libro: la bobina de encendido
+
+En el ejemplo 7.22 (p. 299), un solenoide de 4 Ω y 6 mH se usa en un circuito de encendido como el de la figura 7.78, con una batería de 12 V; se piden la corriente final con el interruptor cerrado, la energía almacenada y la tensión en el entrehierro si el interruptor tarda 1 µs en abrir.
+
+*Planteo.*
+Con el interruptor cerrado es una respuesta escalón *RL*, de la que sólo interesa el valor final.
+En la apertura la corriente cae de ese valor a cero en un tiempo dado, y la tensión se estima con $v = L\,di/dt$, tomando la caída como lineal.
+
+*Ecuaciones.*
+
+$$
+I = \frac{V_s}{R},
+\qquad
+W = \tfrac{1}{2}\,L I^2,
+\qquad
+V \approx L\,\frac{\Delta I}{\Delta t}
+$$
+
+*Solución.*
+
+$$
+I = \frac{12}{4} = 3\,\text{A},
+\qquad
+W = \tfrac{1}{2}(0.006)(3^2) = 27\,\text{mJ},
+\qquad
+V = 0.006 \cdot \frac{3}{10^{-6}} = 18\,\text{kV}
+$$
+
+La corriente llega a su valor final en $5L/R = 5 \cdot 1.5\,\text{ms} = 7.5\,\text{ms}$, por (7.67).
+La tensión obtenida es 1500 veces la de la batería.
+
+*Comprobación.*
+Por energía: si los 27 mJ se entregan en 1 µs, la potencia media es $27 \times 10^{-3}/10^{-6} = 27\,\text{kW}$, igual a la tensión de 18 kV por la corriente media de una caída lineal, $3/2 = 1.5\,\text{A}$.
+El valor es una estimación: supone una caída lineal y deja de lado la capacitancia de la bobina, que en un circuito real limita el pico.
 Es el cálculo del contactor del capítulo 6, con la sobretensión usada deliberadamente.
 En la red, el mismo mecanismo aparece cuando un interruptor corta antes de su paso por cero la pequeña corriente de magnetización de un transformador en vacío o de un reactor (el llamado **corte de corriente**), y la sobretensión resultante se controla con descargadores.
 

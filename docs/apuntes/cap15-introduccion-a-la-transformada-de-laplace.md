@@ -119,9 +119,34 @@ Conviene saber que existe, por dos razones.
 Explica el origen de los «residuos» de la sección 15.4: cada polo de $F(s)$ aporta a la integral un término $K e^{p t}$.
 Además, es la base de los métodos numéricos de inversión, que evalúan $F(s)$ en puntos complejos y suman (en estos apuntes, el método de Talbot se usó para verificar los pares de la tabla 15.2).
 
-### Tres pares básicos y dos derivados
+### Ejemplo 15.1 del libro: tres pares desde la definición
 
-El ejemplo 15.1 del libro (p. 678) calcula tres transformadas desde la definición:
+Se pide (pp. 678–679) la transformada de las tres funciones más simples, aplicando la integral (15.1):
+
+- a) el escalón unitario $u(t)$;
+- b) la exponencial $e^{-at}u(t)$, con $a \ge 0$;
+- c) el impulso unitario $\delta(t)$.
+
+*Planteo.*
+En los incisos a) y b) el integrando es una exponencial, cuya primitiva es otra exponencial; sólo hay que establecer para qué valores de $s$ esa primitiva se anula en el límite superior.
+En c) no hay primitiva que calcular: el impulso es nulo fuera del origen, y la integral se resuelve con la propiedad de selección del capítulo 7, según la cual la integral de $f(t)\,\delta(t)$ sobre un intervalo que contiene el origen vale $f(0)$.
+
+*Ecuaciones.*
+
+$$
+\text{a)}\ \int_{0^-}^{\infty} e^{-st}\,dt = \left[-\frac{1}{s}\,e^{-st}\right]_{0}^{\infty},
+\qquad
+\text{b)}\ \int_{0^-}^{\infty} e^{-at}\,e^{-st}\,dt = \left[-\frac{1}{s + a}\,e^{-(s + a)t}\right]_{0}^{\infty}
+$$
+
+$$
+\text{c)}\ \int_{0^-}^{\infty} \delta(t)\,e^{-st}\,dt = \left.e^{-st}\right|_{t = 0}
+$$
+
+*Solución.*
+En el límite superior, $|e^{-st}| = e^{-\sigma t}$ tiende a cero sólo si $\sigma > 0$; con esa condición, a) vale $0 - (-1/s) = 1/s$.
+En b) el exponente es $-(s + a)t$, la condición pasa a ser $\sigma > -a$, y el resultado es $1/(s + a)$.
+En c) el resultado es $e^{0} = 1$ para todo $s$.
 
 $$
 u(t) \Leftrightarrow \frac{1}{s},
@@ -131,7 +156,12 @@ e^{-at}u(t) \Leftrightarrow \frac{1}{s + a},
 \delta(t) \Leftrightarrow 1
 $$
 
-La del escalón se obtiene al integrar $e^{-st}$, que en $\infty$ se anula si $\sigma > 0$; la de la exponencial es la misma integral con $s + a$ en lugar de $s$, y converge para $\sigma > -a$; la del impulso es la propiedad de selección del capítulo 7 (el impulso «toma» el valor de $e^{-st}$ en $t = 0$, que es 1), y es la razón por la que el límite inferior tiene que ser $0^-$.
+El inciso c) es la razón por la que el límite inferior de (15.1) es $0^-$: con $0^+$ el impulso quedaría fuera del intervalo de integración y su transformada sería cero.
+De las tres transformadas, la del impulso es la única sin polos.
+
+*Verificación.*
+Con $s = 3$ y $a = 2$, la integración numérica de (15.1) da 0.3333 para el escalón y 0.2000 para la exponencial, iguales a $1/3$ y $1/5$.
+Para el impulso se usa un pulso de área 1 y ancho $\varepsilon$, cuya transformada es $(1 - e^{-s\varepsilon})/(s\varepsilon)$: con $s = 3$ vale 0.8639 para $\varepsilon = 0.1$, 0.9851 para $\varepsilon = 0.01$ y 0.9985 para $\varepsilon = 0.001$, y tiende a 1 a medida que el pulso se angosta.
 
 ??? example "Código del ejemplo 15.1"
 
@@ -147,13 +177,36 @@ La del escalón se obtiene al integrar $e^{-st}$, que en $\infty$ se anula si $\
         --8<-- "docs/apuntes/src/cap15/ejemplo_15_1.m"
         ```
 
-El ejemplo 15.2 (p. 679) obtiene el seno escribiéndolo con exponenciales complejas (identidad de Euler) y aplicando el par de la exponencial con $a = \mp j\omega$:
+### Ejemplo 15.2 del libro: el seno con la identidad de Euler
+
+Se pide (p. 679) la transformada de $\text{sen}\,\omega t\,u(t)$.
+
+*Planteo.*
+Integrar directamente el producto de un seno por una exponencial exige dos integraciones por partes.
+Se evita escribiendo el seno con exponenciales complejas (identidad de Euler, apéndice B del libro): cada una es el par del inciso b) del ejemplo 15.1 con un exponente imaginario, $a = -j\omega$ en la primera y $a = +j\omega$ en la segunda.
+Como $|e^{\pm j\omega t}| = 1$, las dos integrales convergen para $\sigma > 0$.
+
+*Ecuaciones.*
 
 $$
-\text{sen}\,\omega t\,u(t) = \frac{e^{j\omega t} - e^{-j\omega t}}{2j}
-\;\Leftrightarrow\;
-\frac{1}{2j}\left(\frac{1}{s - j\omega} - \frac{1}{s + j\omega}\right) = \frac{\omega}{s^2 + \omega^2}
+\text{sen}\,\omega t = \frac{e^{j\omega t} - e^{-j\omega t}}{2j}
+\quad\Longrightarrow\quad
+F(s) = \frac{1}{2j}\left(\frac{1}{s - j\omega} - \frac{1}{s + j\omega}\right)
 $$
+
+*Solución.*
+El denominador común es $(s - j\omega)(s + j\omega) = s^2 + \omega^2$, y el numerador, $(s + j\omega) - (s - j\omega) = 2j\omega$:
+
+$$
+\text{sen}\,\omega t\,u(t) \;\Leftrightarrow\; \frac{1}{2j}\cdot\frac{2j\omega}{s^2 + \omega^2} = \frac{\omega}{s^2 + \omega^2}
+$$
+
+Los polos están en $s = \pm j\omega$, sobre el eje imaginario: una oscilación que no crece ni se extingue.
+Con la suma de las dos exponenciales dividida por 2, el numerador pasa a ser $2s$ y resulta el par del coseno, $s/(s^2 + \omega^2)$, que el libro deja como problema de práctica 15.2.
+
+*Verificación.*
+Con $\omega = 2\,\text{rad/s}$ y $s = 3$, la integración numérica de (15.1) da 0.1538 para el seno y 0.2308 para el coseno, iguales a $2/13$ y $3/13$.
+Sin integrar, los teoremas de la sección 15.3 dan el comienzo de la función: $\lim_{s\to\infty} sF(s) = 0$, que es $\text{sen}\,0$, y $\lim_{s\to\infty} s^2F(s) = \omega$, que es la pendiente inicial $\omega\cos 0$.
 
 ??? example "Código del ejemplo 15.2"
 
@@ -168,6 +221,8 @@ $$
         ```matlab title="ejemplo_15_2.m"
         --8<-- "docs/apuntes/src/cap15/ejemplo_15_2.m"
         ```
+
+### Los pares básicos y sus polos
 
 Los problemas de práctica 15.1 y 15.2 agregan la rampa, $t\,u(t) \Leftrightarrow 1/s^2$, la exponencial creciente, $e^{at}u(t) \Leftrightarrow 1/(s - a)$, y el coseno, $\cos\omega t\,u(t) \Leftrightarrow s/(s^2 + \omega^2)$.
 
@@ -201,7 +256,15 @@ $$
 \tag{15.12}
 $$
 
-Se obtiene con el cambio de variable $x = at$.
+Se obtiene con el cambio de variable $x = at$, $dt = dx/a$, en la definición:
+
+$$
+\mathcal{L}[f(at)] = \int_{0^-}^{\infty} f(at)\,e^{-st}\,dt = \frac{1}{a}\int_{0^-}^{\infty} f(x)\,e^{-(s/a)x}\,dx
+\tag{15.11}
+$$
+
+La última integral es la definición (15.1) con $s/a$ en el lugar de $s$, es decir $F(s/a)$.
+La condición $a > 0$ conserva los límites de integración; con $a < 0$ la función quedaría invertida en el tiempo y dejaría de ser nula para $t < 0$.
 Comprimir el tiempo (un $a > 1$) estira la escala de $s$: una señal más rápida tiene sus polos más lejos del origen.
 Por ejemplo, de $\text{sen}\,\omega t \Leftrightarrow \omega/(s^2 + \omega^2)$ se obtiene $\text{sen}\,2\omega t \Leftrightarrow 2\omega/(s^2 + 4\omega^2)$, que es lo mismo que reemplazar $\omega$ por $2\omega$ (ecuación 15.14).
 
@@ -214,6 +277,16 @@ $$
 $$
 
 Retrasar una función $a$ segundos multiplica su transformada por $e^{-as}$.
+La demostración tiene dos pasos: el escalón anula el integrando antes de $t = a$, y el cambio de variable $x = t - a$ lleva el límite inferior otra vez al origen.
+
+$$
+\begin{aligned}
+\int_{0^-}^{\infty} f(t - a)\,u(t - a)\,e^{-st}\,dt &= \int_{a}^{\infty} f(t - a)\,e^{-st}\,dt \\
+&= \int_{0}^{\infty} f(x)\,e^{-s(x + a)}\,dx = e^{-as}F(s)
+\end{aligned}
+$$
+
+Por ejemplo, del par del coseno resulta $\cos\omega(t - a)\,u(t - a) \Leftrightarrow e^{-as}\,s/(s^2 + \omega^2)$ (ecuación 15.18).
 El escalón $u(t - a)$ es imprescindible: la función retrasada tiene que valer cero antes de $t = a$.
 Un error típico es aplicar (15.17) a $f(t)\,u(t - a)$, que **no** es una función retrasada: hay que reescribirla primero como $f\big((t - a) + a\big)\,u(t - a)$ y desarrollar.
 Es la propiedad de los pulsos, las compuertas y las maniobras que ocurren en un instante distinto de cero.
@@ -226,6 +299,7 @@ $$
 $$
 
 Multiplicar por una exponencial en el tiempo desplaza la transformada en $s$: cada $s$ se reemplaza por $s + a$, y los polos se mueven $a$ hacia la izquierda.
+Se demuestra en un paso: dentro de la integral (15.1) el factor $e^{-at}$ se une al núcleo, $e^{-at}e^{-st} = e^{-(s + a)t}$, y lo que queda es la definición evaluada en $s + a$.
 Aplicada al seno y al coseno da las senoides amortiguadas, que son las respuestas de los circuitos subamortiguados del capítulo 8:
 
 $$
@@ -239,12 +313,21 @@ Los polos están en $s = -a \pm j\omega$: la parte real da el amortiguamiento y 
 
 ### Derivación en el tiempo
 
-Integrando por partes la definición aplicada a $df/dt$:
+Se integra por partes la definición aplicada a $df/dt$, con $e^{-st}$ como el factor que se deriva y $df$ como el que se integra:
+
+$$
+\int_{0^-}^{\infty} \frac{df}{dt}\,e^{-st}\,dt = \Big[f(t)\,e^{-st}\Big]_{0^-}^{\infty} + s\int_{0^-}^{\infty} f(t)\,e^{-st}\,dt
+$$
+
+El término integrado se anula en el límite superior (dentro de la región de convergencia) y vale $-f(0^-)$ en el inferior; la integral que queda es $F(s)$.
+Resulta
 
 $$
 \mathcal{L}\!\left[\frac{df}{dt}\right] = sF(s) - f(0^-)
 \tag{15.23}
 $$
+
+Aplicada otra vez, ahora a $f'$ en lugar de $f$, da $\mathcal{L}[f''] = s\,\mathcal{L}[f'] - f'(0^-) = s\,[sF(s) - f(0^-)] - f'(0^-)$, es decir
 
 $$
 \mathcal{L}\!\left[\frac{d^2f}{dt^2}\right] = s^2F(s) - sf(0^-) - f'(0^-)
@@ -272,6 +355,13 @@ $$
 $$
 
 Integrar es dividir por $s$, el reverso de la derivación.
+También resulta de una integración por partes, ahora con $\int_0^t f(x)\,dx$ como el factor que se deriva y $e^{-st}\,dt$ como el que se integra:
+
+$$
+\int_{0^-}^{\infty}\left[\int_0^t f(x)\,dx\right]e^{-st}\,dt = \left[-\frac{e^{-st}}{s}\int_0^t f(x)\,dx\right]_{0^-}^{\infty} + \frac{1}{s}\int_{0^-}^{\infty} f(t)\,e^{-st}\,dt
+$$
+
+El término integrado es nulo en los dos límites: en el superior por la exponencial, y en el inferior porque la integral de 0 a 0 no acumula área.
 Aplicada al escalón da la rampa, $t \Leftrightarrow 1/s^2$ (15.29); aplicada otra vez, $t^2 \Leftrightarrow 2/s^3$, y en general
 
 $$
@@ -300,13 +390,33 @@ $$
 $$
 
 Multiplicar por $t$ en el tiempo es derivar en $s$ (con signo menos).
+Se obtiene al derivar la definición respecto de $s$ dentro de la integral, donde sólo el núcleo depende de $s$ y $\partial e^{-st}/\partial s = -t\,e^{-st}$:
+
+$$
+\frac{dF(s)}{ds} = \int_{0^-}^{\infty} f(t)\left(-t\,e^{-st}\right)dt = \mathcal{L}[-t\,f(t)]
+$$
+
 De la exponencial se obtiene $t\,e^{-at} \Leftrightarrow 1/(s + a)^2$ (15.35): un **polo doble** produce un factor $t$, como en el amortiguamiento crítico del capítulo 8.
 La tabla 15.1 del libro agrega la propiedad simétrica, la integración en frecuencia: $f(t)/t \Leftrightarrow \int_s^\infty F(u)\,du$.
 
 ### Funciones periódicas
 
-Una función periódica de período $T$ es la suma de su primer período $f_1(t)$ repetido con retardos $T, 2T, 3T, \dots$ (ecuación 15.36).
-Con el desplazamiento en el tiempo, cada copia aporta $F_1(s)e^{-nTs}$, y la serie geométrica suma
+Una función periódica de período $T$ es la suma de su primer período $f_1(t)$ repetido con retardos $T, 2T, 3T, \dots$:
+
+$$
+f(t) = f_1(t) + f_1(t - T)\,u(t - T) + f_1(t - 2T)\,u(t - 2T) + \cdots
+\tag{15.36}
+$$
+
+Con el desplazamiento en el tiempo, cada copia aporta $F_1(s)\,e^{-nTs}$:
+
+$$
+F(s) = F_1(s)\left[1 + e^{-Ts} + e^{-2Ts} + e^{-3Ts} + \cdots\right]
+\tag{15.38}
+$$
+
+El corchete es una serie geométrica de razón $x = e^{-Ts}$, que suma $1/(1 - x)$ si $|x| < 1$; aquí $|x| = e^{-\sigma T}$, menor que 1 para $\sigma > 0$.
+Queda
 
 $$
 F(s) = \frac{F_1(s)}{1 - e^{-Ts}}
@@ -349,6 +459,9 @@ Los dos tienen condiciones de validez, y el segundo es el que se aplica mal con 
 
 El libro lo muestra con tres funciones: $e^{-2t}\cos 10t$ da $f(0) = 1$ con (15.42); $e^{-2t}\,\text{sen}\,5t$ da $f(\infty) = 0$ con (15.44), que es correcto; y $\text{sen}\,t$, con polos en $\pm j$, da también $\lim sF(s) = 0$, que es **falso**: el seno oscila entre $-1$ y $1$ indefinidamente.
 
+!!! warning "Errata del libro"
+    (15.46), p. 686, dice $f(s) = 1/(s^2 + 1)$; debe decir $F(s) = 1/(s^2 + 1)$, porque la transformada se escribe con mayúscula en todo el capítulo y la línea siguiente toma el límite de $sF(s)$.
+
 !!! tip "Los dos teoremas como control"
     Después de invertir una transformada, conviene comparar $f(0^+)$ y $f(\infty)$ de la expresión obtenida con los límites de $sF(s)$.
     Detecta de inmediato un signo cambiado en un coeficiente de fracciones parciales: así se encuentran las erratas de los ejemplos 15.9 y 15.10 del libro (sección 15.4).
@@ -383,78 +496,235 @@ Son los que se necesitan para una fuente senoidal que se conecta en un ángulo c
 
 Sólo coinciden si $\omega = 1$; la fila del coseno, inmediatamente debajo, sí lleva su $\omega$.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 15.3 del libro: linealidad
 
-- Ejemplo 15.3 (p. 687): por linealidad, $\delta(t) + 2u(t) - 3e^{-2t} \Leftrightarrow 1 + 2/s - 3/(s + 2) = (s^2 + s + 4)/[s(s + 2)]$.
+Se pide (p. 687) la transformada de $f(t) = \delta(t) + 2u(t) - 3e^{-2t}$, $t \ge 0$.
 
-    ??? example "Código del ejemplo 15.3"
+*Planteo.*
+La función es una suma de tres términos, y cada uno es un par del ejemplo 15.1 (la exponencial, con $a = 2$).
+Por linealidad (15.7) se transforma término a término, con los coeficientes fuera de cada transformada.
 
-        === "Python"
+*Ecuaciones.*
 
-            ```python title="ejemplo_15_3.py"
-            --8<-- "docs/apuntes/src/cap15/ejemplo_15_3.py"
-            ```
+$$
+F(s) = \mathcal{L}[\delta(t)] + 2\,\mathcal{L}[u(t)] - 3\,\mathcal{L}[e^{-2t}] = 1 + \frac{2}{s} - \frac{3}{s + 2}
+$$
 
-        === "Octave"
+*Solución.*
+Sobre el denominador común $s(s + 2)$, el numerador es $s(s + 2) + 2(s + 2) - 3s = s^2 + s + 4$:
 
-            ```matlab title="ejemplo_15_3.m"
-            --8<-- "docs/apuntes/src/cap15/ejemplo_15_3.m"
-            ```
+$$
+F(s) = \frac{s^2 + s + 4}{s(s + 2)}
+$$
 
-- Ejemplo 15.4 (p. 688): derivando dos veces $2/(s^2 + 4)$ respecto de $s$, $t^2\,\text{sen}\,2t \Leftrightarrow (12s^2 - 16)/(s^2 + 4)^3$; la primera derivada es $-4s/(s^2 + 4)^2$, y la segunda junta $-4(s^2 + 4) + 16s^2$ sobre $(s^2 + 4)^3$.
+El numerador y el denominador tienen el mismo grado: $F(s)$ no es estrictamente propia, y eso indica que $f(t)$ contiene un impulso en el origen.
+Por la misma razón el teorema del valor inicial no se aplica a esta función: $sF(s)$ no tiene límite cuando $s \to \infty$.
 
-    ??? example "Código del ejemplo 15.4"
+*Verificación.*
+Se recorre el camino inverso, el de la sección 15.4.
+La división da $s^2 + s + 4 = 1\cdot(s^2 + 2s) + (4 - s)$, es decir $F(s) = 1 + (4 - s)/[s(s + 2)]$; los residuos del resto son $4/2 = 2$ en $s = 0$ y $(4 + 2)/(-2) = -3$ en $s = -2$, y se recuperan los tres términos de partida.
+El valor final también coincide: los polos de $sF(s)$ se reducen a $s = -2$, y $\lim_{s\to0} sF(s) = 4/2 = 2$, el escalón que queda cuando la exponencial se extingue.
+En $s = 3$, la fórmula y la suma de los tres términos dan 1.0667.
 
-        === "Python"
+??? example "Código del ejemplo 15.3"
 
-            ```python title="ejemplo_15_4.py"
-            --8<-- "docs/apuntes/src/cap15/ejemplo_15_4.py"
-            ```
+    === "Python"
 
-        === "Octave"
+        ```python title="ejemplo_15_3.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_3.py"
+        ```
 
-            ```matlab title="ejemplo_15_4.m"
-            --8<-- "docs/apuntes/src/cap15/ejemplo_15_4.m"
-            ```
+    === "Octave"
 
-- Ejemplo 15.5 (p. 688): la compuerta de altura 10 entre $t = 2$ y $t = 3$ es $10[u(t - 2) - u(t - 3)]$, y por desplazamiento en el tiempo $G(s) = 10(e^{-2s} - e^{-3s})/s$.
+        ```matlab title="ejemplo_15_3.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_3.m"
+        ```
 
-    ![Figura 15.5: la función compuerta g(t), que vale 10 entre t = 2 y t = 3 y cero fuera de ese intervalo.](img/cap15/fig-15-05.png)
+### Ejemplo 15.4 del libro: derivación en frecuencia
 
-    ??? example "Código del ejemplo 15.5"
+Se pide (p. 688) la transformada de $f(t) = t^2\,\text{sen}\,2t\,u(t)$.
 
-        === "Python"
+*Planteo.*
+El factor $t^2$ indica la propiedad (15.34) con $n = 2$: la transformada es la derivada segunda, respecto de $s$, del par del seno con $\omega = 2$.
+El signo es $(-1)^2 = +1$.
 
-            ```python title="ejemplo_15_5.py"
-            --8<-- "docs/apuntes/src/cap15/ejemplo_15_5.py"
-            ```
+*Ecuaciones.*
 
-        === "Octave"
+$$
+G(s) = \mathcal{L}[\text{sen}\,2t] = \frac{2}{s^2 + 4},
+\qquad
+F(s) = \frac{d^2G(s)}{ds^2}
+$$
 
-            ```matlab title="ejemplo_15_5.m"
-            --8<-- "docs/apuntes/src/cap15/ejemplo_15_5.m"
-            ```
+*Solución.*
+La primera derivada es
 
-- Ejemplo 15.6 (p. 689): el primer período del diente de sierra ($2t$ entre 0 y 1, cero entre 1 y 2) se escribe $2t\,u(t) - 2(t - 1)\,u(t - 1) - 2u(t - 1)$; su transformada es $F_1 = 2(1 - e^{-s} - se^{-s})/s^2$, y con (15.40) y $T = 2$, $F(s) = F_1(s)/(1 - e^{-2s})$.
+$$
+\frac{dG}{ds} = \frac{-4s}{(s^2 + 4)^2}
+$$
 
-    ![Figura 15.7: la función periódica f(t), un diente de sierra de período 2 que sube con pendiente 2 desde 0 hasta 2 entre t = 0 y t = 1, cae a cero y queda en cero hasta t = 2; se repite entre 2 y 3 y entre 4 y 5.](img/cap15/fig-15-07.png)
+Para la segunda, con la regla del cociente y simplificando un factor $s^2 + 4$:
 
-    ??? example "Código del ejemplo 15.6"
+$$
+F(s) = \frac{-4\,(s^2 + 4)^2 + 4s\cdot 2\,(s^2 + 4)\cdot 2s}{(s^2 + 4)^4}
+= \frac{-4\,(s^2 + 4) + 16s^2}{(s^2 + 4)^3}
+= \frac{12s^2 - 16}{(s^2 + 4)^3}
+$$
 
-        === "Python"
+Los polos $\pm j2$ del seno pasan a ser triples: cada factor $t$ sube en uno el orden del polo.
 
-            ```python title="ejemplo_15_6.py"
-            --8<-- "docs/apuntes/src/cap15/ejemplo_15_6.py"
-            ```
+*Verificación.*
+En $s = 3$ la fórmula vale $92/2197 = 0.04188$, y la integración numérica de (15.1) con $t^2\,\text{sen}\,2t$ da el mismo valor.
+El comienzo de la función también coincide: para $s$ grande, $F(s) \approx 12/s^4$, que por (15.31) es la transformada de $12\,t^3/3! = 2t^3$, y para $t$ pequeño $t^2\,\text{sen}\,2t \approx 2t^3$.
 
-        === "Octave"
+??? example "Código del ejemplo 15.4"
 
-            ```matlab title="ejemplo_15_6.m"
-            --8<-- "docs/apuntes/src/cap15/ejemplo_15_6.m"
-            ```
+    === "Python"
 
-- Ejemplo 15.7 (p. 689): $H(s) = 20/[(s + 3)(s^2 + 8s + 25)]$ tiene polos en $-3$ y $-4 \pm j3$, todos a la izquierda; $sH(s)$ tiende a 0 cuando $s \to \infty$ (grado 3 contra 1) y vale 0 en $s = 0$, de modo que $h(0) = h(\infty) = 0$.
-  La inversión del ejemplo 15.11 lo confirma.
+        ```python title="ejemplo_15_4.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_4.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_4.m"
+        ```
+
+### Ejemplo 15.5 del libro: la función compuerta
+
+Se pide (p. 688) la transformada de la compuerta de la figura 15.5, que vale 10 entre $t = 2$ y $t = 3$ y cero fuera de ese intervalo.
+
+![Figura 15.5: la función compuerta g(t), que vale 10 entre t = 2 y t = 3 y cero fuera de ese intervalo.](img/cap15/fig-15-05.png)
+
+*Planteo.*
+Una compuerta es la diferencia de dos escalones de la misma altura: uno la inicia en $t = 2$ y el otro, restado, la anula en $t = 3$.
+Cada escalón retrasado se transforma con el desplazamiento en el tiempo (15.17), aplicado a $u(t) \Leftrightarrow 1/s$.
+
+*Ecuaciones.*
+
+$$
+g(t) = 10\,[u(t - 2) - u(t - 3)],
+\qquad
+u(t - a) \Leftrightarrow \frac{e^{-as}}{s}
+$$
+
+*Solución.*
+
+$$
+G(s) = 10\left(\frac{e^{-2s}}{s} - \frac{e^{-3s}}{s}\right) = \frac{10\,(e^{-2s} - e^{-3s})}{s}
+$$
+
+La transformada no es racional: cada exponencial en $s$ es un retardo en el tiempo.
+El punto $s = 0$ no es un polo, porque el numerador también se anula allí.
+
+*Verificación.*
+La definición da el mismo resultado sin usar ninguna propiedad, porque la función sólo es distinta de cero entre 2 y 3: $\int_2^3 10\,e^{-st}\,dt = 10\,(e^{-2s} - e^{-3s})/s$.
+Con $s = 1$, $G = 10\,(0.13534 - 0.04979) = 0.8555$.
+Cuando $s \to 0$, $e^{-2s} - e^{-3s} \approx s$ y $G \to 10$: es el área de la compuerta, $10 \times 1$, como corresponde a $G(0) = \int_0^\infty g(t)\,dt$.
+
+??? example "Código del ejemplo 15.5"
+
+    === "Python"
+
+        ```python title="ejemplo_15_5.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_5.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_5.m"
+        ```
+
+### Ejemplo 15.6 del libro: una función periódica
+
+Se pide (p. 689) la transformada del diente de sierra de la figura 15.7, de período 2.
+
+![Figura 15.7: la función periódica f(t), un diente de sierra de período 2 que sube con pendiente 2 desde 0 hasta 2 entre t = 0 y t = 1, cae a cero y queda en cero hasta t = 2; se repite entre 2 y 3 y entre 4 y 5.](img/cap15/fig-15-07.png)
+
+*Planteo.*
+Por (15.40) basta transformar el primer período, $f_1(t)$, y dividir por $1 - e^{-Ts}$, con $T = 2$.
+El primer período vale $2t$ entre 0 y 1 y cero después.
+Para aplicar el desplazamiento en el tiempo, cada término que comienza en $t = 1$ tiene que quedar escrito como una función de $t - 1$ multiplicada por $u(t - 1)$.
+
+*Ecuaciones.*
+Con $2t = 2(t - 1) + 2$ en el término que se resta:
+
+$$
+f_1(t) = 2t\,[u(t) - u(t - 1)] = 2t\,u(t) - 2(t - 1)\,u(t - 1) - 2\,u(t - 1)
+$$
+
+Son una rampa de pendiente 2, otra rampa igual que comienza en $t = 1$ y deja la función constante en 2, y un escalón de altura 2 que la lleva a cero.
+
+*Solución.*
+Con $t \Leftrightarrow 1/s^2$, $u(t) \Leftrightarrow 1/s$ y el factor $e^{-s}$ del retardo de 1 s:
+
+$$
+F_1(s) = \frac{2}{s^2} - \frac{2e^{-s}}{s^2} - \frac{2e^{-s}}{s} = \frac{2\,(1 - e^{-s} - se^{-s})}{s^2}
+$$
+
+$$
+F(s) = \frac{F_1(s)}{1 - e^{-2s}} = \frac{2\,(1 - e^{-s} - se^{-s})}{s^2\,(1 - e^{-2s})}
+$$
+
+*Verificación.*
+$F_1$ se obtiene también de la definición, sin escalones, integrando por partes entre 0 y 1: $\int_0^1 2t\,e^{-st}\,dt = 2\,[1 - (1 + s)\,e^{-s}]/s^2$, la misma expresión.
+Con $s = 1$, $F_1 = 2\,(1 - 2 \times 0.36788) = 0.52848$ y $F = 0.52848/0.86466 = 0.6112$; la integral (15.1) calculada numéricamente sobre los primeros 40 períodos da 0.6112.
+
+??? example "Código del ejemplo 15.6"
+
+    === "Python"
+
+        ```python title="ejemplo_15_6.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_6.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_6.m"
+        ```
+
+### Ejemplo 15.7 del libro: valores inicial y final
+
+Se piden (pp. 689–690) los valores inicial y final de la función cuya transformada es
+
+$$
+H(s) = \frac{20}{(s + 3)(s^2 + 8s + 25)}
+$$
+
+*Planteo.*
+El valor inicial se obtiene con (15.42), que requiere una función estrictamente propia: aquí el grado es 0 sobre 3.
+El valor final se obtiene con (15.44), pero sólo si todos los polos de $sH(s)$ están en el semiplano izquierdo: primero se calculan los polos.
+
+*Ecuaciones.*
+El factor lineal da $s = -3$, y el cuadrático, $s = -4 \pm \sqrt{16 - 25} = -4 \pm j3$.
+Los tres polos tienen parte real negativa, de modo que los dos teoremas valen, con
+
+$$
+sH(s) = \frac{20s}{(s + 3)(s^2 + 8s + 25)}
+$$
+
+*Solución.*
+Para $s \to \infty$ se divide numerador y denominador por $s^3$:
+
+$$
+h(0) = \lim_{s\to\infty} \frac{20/s^2}{(1 + 3/s)(1 + 8/s + 25/s^2)} = \frac{0}{1 \cdot 1} = 0
+$$
+
+Para $s \to 0$ el factor $s$ anula el numerador y el denominador vale $3 \times 25$:
+
+$$
+h(\infty) = \lim_{s\to0} sH(s) = \frac{0}{75} = 0
+$$
+
+La función comienza en cero, sin salto, y vuelve a cero, porque sus tres términos se extinguen.
+
+*Verificación.*
+Numéricamente, $sH(s)$ vale $2.0 \times 10^{-5}$ en $s = 10^3$ y $2.7 \times 10^{-4}$ en $s = 10^{-3}$: tiende a cero en los dos extremos.
+La inversión del ejemplo 15.11 lo confirma con la función en el tiempo: $h(0) = 2 - 2 = 0$ y los tres términos decaen.
+El teorema del valor inicial aplicado a la derivada da además $h'(0^+) = \lim_{s\to\infty} s^2H(s) = 0$, igual a la pendiente inicial $-6 + 8 - 2 = 0$ de esa inversa.
 
 ??? example "Código del ejemplo 15.7"
 
@@ -588,7 +858,15 @@ F(s) = \frac{k_1}{s + p_1} + \frac{k_2}{s + p_2} + \cdots + \frac{k_n}{s + p_n}
 $$
 
 Los coeficientes $k_i$ se llaman **residuos**.
-Para aislar uno se multiplica todo por su factor $(s + p_i)$ y se evalúa en el polo: todos los demás términos quedan multiplicados por cero.
+Para aislar uno, por ejemplo $k_1$, se multiplica toda la expansión por su factor:
+
+$$
+(s + p_1)\,F(s) = k_1 + \frac{(s + p_1)\,k_2}{s + p_2} + \cdots + \frac{(s + p_1)\,k_n}{s + p_n}
+\tag{15.50}
+$$
+
+y se evalúa en $s = -p_1$: como los polos son distintos, ningún denominador se anula y todos los términos menos el primero quedan multiplicados por cero.
+En general,
 
 $$
 k_i = \left.(s + p_i)\,F(s)\right|_{s = -p_i}
@@ -614,7 +892,14 @@ F(s) = \frac{k_n}{(s + p)^n} + \frac{k_{n-1}}{(s + p)^{n-1}} + \cdots + \frac{k_
 $$
 
 donde $F_1$ reúne los demás polos.
-El coeficiente de la potencia más alta se obtiene como antes, $k_n = (s + p)^nF(s)|_{s=-p}$ (15.55); los siguientes exigen derivar antes de evaluar:
+Al multiplicar (15.54) por $(s + p)^n$ queda un polinomio en $(s + p)$, más un resto que se anula en el polo junto con sus primeras $n - 1$ derivadas:
+
+$$
+(s + p)^nF(s) = k_n + k_{n-1}(s + p) + \cdots + k_1(s + p)^{n-1} + (s + p)^nF_1(s)
+$$
+
+Evaluado en $s = -p$ sólo queda $k_n$ (15.55).
+Derivando una vez desaparece $k_n$, y al evaluar queda $k_{n-1}$ (15.56); derivando $m$ veces, el término de $k_{n-m}$ queda multiplicado por $m!$, y de ahí resulta el factorial de la fórmula general:
 
 $$
 k_{n-m} = \frac{1}{m!}\,\frac{d^m}{ds^m}\left[(s + p)^nF(s)\right]_{s = -p},
@@ -650,7 +935,8 @@ f(t) = \left(A_1e^{-\alpha t}\cos\beta t + B_1e^{-\alpha t}\,\text{sen}\,\beta t
 \tag{15.65}
 $$
 
-Los dos términos se pueden combinar en un solo coseno con fase, como en el capítulo 9.
+Los dos términos se pueden combinar en un solo coseno con fase, como en el capítulo 9: $A\cos\beta t + B\,\text{sen}\,\beta t = R\cos(\beta t - \theta)$, con $R = \sqrt{A^2 + B^2}$ y $\theta = \arctan(B/A)$ para $A > 0$.
+Con los dos coeficientes negativos se saca primero el signo como factor común, como en el ejemplo 15.11.
 
 !!! tip "El residuo complejo: un solo cálculo por par de polos"
     Si $s = -\alpha + j\beta$ es un polo simple con residuo $K = (s + \alpha - j\beta)F(s)|_{s=-\alpha+j\beta}$, el residuo del polo conjugado es $K^*$, y entre los dos dan
@@ -659,6 +945,7 @@ Los dos términos se pueden combinar en un solo coseno con fase, como en el cap�
     Ke^{(-\alpha + j\beta)t} + K^*e^{(-\alpha - j\beta)t} = 2|K|\,e^{-\alpha t}\cos(\beta t + \angle K)
     $$
 
+    Los dos términos son conjugados entre sí, y la suma de un número complejo y su conjugado es el doble de su parte real, $2\,\text{Re}\big[|K|\,e^{j\angle K}e^{(-\alpha + j\beta)t}\big]$.
     Una sola evaluación compleja da la amplitud y la fase del término.
     Cuando el par está sobre el eje $j\omega$ ($\alpha = 0$, $\beta = \omega$ de la fuente), ese término es el régimen permanente senoidal, y $2|K|\angle K$ es exactamente el fasor (de pico) que darían los métodos de los capítulos 9 y 10.
 
@@ -676,61 +963,116 @@ Cuando todos los coeficientes ya están, conviene un **control independiente**: 
     El libro menciona MATLAB, Mathcad y Maple.
     En Python, `scipy.signal.residue(num, den)` devuelve residuos y polos (complejos incluidos) a partir de los coeficientes de los polinomios, y `scipy.signal.impulse` calcula la inversa numérica de una $F(s)$ racional; con ellos se verificaron todos los coeficientes de esta sección.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 15.8 del libro: las fracciones ya dadas
 
-- Ejemplo 15.8 (p. 693): las fracciones ya están dadas; $3/s - 5/(s + 1) + 6/(s^2 + 4)$ se invierte término a término en $3 - 5e^{-t} + 3\,\text{sen}\,2t$ (el 6 es $3 \cdot 2$, con $\omega = 2$).
+Se pide (p. 693) la transformada inversa de
 
-    ??? example "Código del ejemplo 15.8"
+$$
+F(s) = \frac{3}{s} - \frac{5}{s + 1} + \frac{6}{s^2 + 4}
+$$
 
-        === "Python"
+*Planteo.*
+La función ya está descompuesta: por linealidad se invierte término a término con la tabla 15.2.
+Los polos anticipan la forma del resultado: $s = 0$ da una constante, $s = -1$ una exponencial con constante de tiempo de 1 s, y $s = \pm j2$ una senoide de 2 rad/s que no se extingue.
 
-            ```python title="ejemplo_15_8.py"
-            --8<-- "docs/apuntes/src/cap15/ejemplo_15_8.py"
-            ```
+*Ecuaciones.*
+El tercer término se lleva a la forma del par del seno, que tiene $\omega$ en el numerador:
 
-        === "Octave"
+$$
+\frac{3}{s} \Leftrightarrow 3\,u(t),
+\qquad
+\frac{5}{s + 1} \Leftrightarrow 5e^{-t},
+\qquad
+\frac{6}{s^2 + 4} = 3\cdot\frac{2}{s^2 + 2^2} \Leftrightarrow 3\,\text{sen}\,2t
+$$
 
-            ```matlab title="ejemplo_15_8.m"
-            --8<-- "docs/apuntes/src/cap15/ejemplo_15_8.m"
-            ```
+*Solución.*
 
-- Ejemplo 15.9 (p. 693): $(s^2 + 12)/[s(s + 2)(s + 3)]$ tiene residuos $A = 12/6 = 2$, $B = 16/(-2) = -8$ y $C = 21/3 = 7$, así que $f(t) = 2 - 8e^{-2t} + 7e^{-3t}$; control: $f(0^+) = 2 - 8 + 7 = 1$, igual a $\lim_{s\to\infty}sF(s) = 1$.
+$$
+f(t) = \left(3 - 5e^{-t} + 3\,\text{sen}\,2t\right)u(t)
+$$
 
-    ??? example "Código del ejemplo 15.9"
+*Verificación.*
+El valor inicial coincide: $sF(s) = 3 - 5s/(s + 1) + 6s/(s^2 + 4)$ tiende a $3 - 5 + 0 = -2$ cuando $s \to \infty$, y $f(0^+) = 3 - 5 = -2$.
+El teorema del valor final no se aplica, porque hay polos en $\pm j2$: la función queda oscilando entre 0 y 6 alrededor de 3.
+En sentido directo, la integral (15.1) de $f(t)$ calculada numéricamente en $s = 1$ da 1.7000, igual a $3 - 5/2 + 6/5$.
 
-        === "Python"
-
-            ```python title="ejemplo_15_9.py"
-            --8<-- "docs/apuntes/src/cap15/ejemplo_15_9.py"
-            ```
-
-        === "Octave"
-
-            ```matlab title="ejemplo_15_9.m"
-            --8<-- "docs/apuntes/src/cap15/ejemplo_15_9.m"
-            ```
-
-- Ejemplo 15.11 (p. 695): $20/[(s + 3)(s^2 + 8s + 25)]$ da $A = 20/10 = 2$ por residuo; con $s = 0$ y $s = 1$ resultan $C = -10$ y $B = -2$, y con el cuadrado $(s + 4)^2 + 9$ queda $h(t) = 2e^{-3t} - 2e^{-4t}\cos 3t - \tfrac23e^{-4t}\,\text{sen}\,3t = 2e^{-3t} - 2.108\,e^{-4t}\cos(3t - 18.43^\circ)$, con $2.108 = \sqrt{2^2 + (2/3)^2}$; confirma $h(0) = 2 - 2 = 0$ del ejemplo 15.7.
-
-??? example "Código del ejemplo 15.11"
+??? example "Código del ejemplo 15.8"
 
     === "Python"
 
-        ```python title="ejemplo_15_11.py"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_11.py"
+        ```python title="ejemplo_15_8.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_8.py"
         ```
 
     === "Octave"
 
-        ```matlab title="ejemplo_15_11.m"
-        --8<-- "docs/apuntes/src/cap15/ejemplo_15_11.m"
+        ```matlab title="ejemplo_15_8.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_8.m"
+        ```
+
+### Ejemplo 15.9 del libro: tres polos simples
+
+Se pide (pp. 693–694) $f(t)$, dada
+
+$$
+F(s) = \frac{s^2 + 12}{s(s + 2)(s + 3)}
+$$
+
+*Planteo.*
+El grado del numerador (2) es menor que el del denominador (3): la función es propia y no hace falta dividir.
+Los tres polos, $0$, $-2$ y $-3$, son reales y distintos, de modo que la expansión es la (15.49), con un residuo por polo, y cada residuo se calcula con (15.52).
+
+*Ecuaciones.*
+
+$$
+\frac{s^2 + 12}{s(s + 2)(s + 3)} = \frac{A}{s} + \frac{B}{s + 2} + \frac{C}{s + 3}
+$$
+
+$$
+A = \left.\frac{s^2 + 12}{(s + 2)(s + 3)}\right|_{s=0},
+\qquad
+B = \left.\frac{s^2 + 12}{s(s + 3)}\right|_{s=-2},
+\qquad
+C = \left.\frac{s^2 + 12}{s(s + 2)}\right|_{s=-3}
+$$
+
+*Solución.*
+
+$$
+A = \frac{12}{2 \cdot 3} = 2,
+\qquad
+B = \frac{4 + 12}{(-2)(1)} = -8,
+\qquad
+C = \frac{9 + 12}{(-3)(-1)} = 7
+$$
+
+$$
+f(t) = \left(2 - 8e^{-2t} + 7e^{-3t}\right)u(t)
+$$
+
+*Verificación.*
+Con un valor de $s$ que no se usó: en $s = 1$ el lado izquierdo vale $13/12 = 1.0833$, y el derecho, $2 - 8/3 + 7/4 = 1.0833$.
+El valor inicial: $f(0^+) = 2 - 8 + 7 = 1$, igual a $\lim_{s\to\infty} sF(s) = 1$ (grado 3 sobre grado 3, con coeficientes principales iguales).
+El valor final: los polos de $sF(s)$ son $-2$ y $-3$, el teorema vale, y $\lim_{s\to0} sF(s) = 12/6 = 2$, la constante de $f(t)$.
+El método algebraico del libro lleva al sistema $12 = 6A$, $0 = 5A + 3B + 2C$, $1 = A + B + C$, con la misma solución.
+
+??? example "Código del ejemplo 15.9"
+
+    === "Python"
+
+        ```python title="ejemplo_15_9.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_9.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_9.m"
         ```
 
 !!! warning "Errata del libro"
     Ejemplo 15.9, p. 694, dice $f(t) = (2 - 8e^{-2t} - 7e^{-3t})\,u(t)$; debe decir $+7e^{-3t}$, porque el residuo del polo en $-3$ es $C = +7$, como calcula el propio libro por los dos métodos, y con el signo impreso la función empezaría en $f(0^+) = -13$ en lugar de $\lim_{s\to\infty}sF(s) = 1$.
-
-!!! warning "Errata del libro"
-    Ejemplo 15.11, p. 696, ecuación (15.11.4), primera línea, dice $20 = A(s^3 + 8s + 25) + (Bs + C)(s + 3)$; debe decir $A(s^2 + 8s + 25)$, porque al multiplicar $A/(s + 3)$ por $(s + 3)(s^2 + 8s + 25)$ queda el factor cuadrático, y con $s^3$ el lado derecho tendría grado 3 y no se podría igualar a la constante 20; la segunda línea de la ecuación ya lo escribe correctamente.
 
 ### Ejemplo 15.10 del libro: un polo doble
 
@@ -785,6 +1127,87 @@ La inversión numérica de $V(s)$ reproduce $v(t)$ con un error del orden de $10
     Ejemplo 15.10, p. 695, dice $v(t) = (1 + 14e^{-t} + 13e^{-2t} + 22te^{-2t})\,u(t)$; debe decir $-14e^{-t}$, porque el residuo del polo en $-1$ es $B = -14$, como figura en la expansión de la línea anterior, y con el signo impreso $v(0^+)$ valdría $1 + 14 + 13 = 28$ en lugar de $\lim_{s\to\infty}sV(s) = 0$.
 
 Los problemas de práctica 15.9 y 15.10 tienen las respuestas correctas, $e^{-t} + 3e^{-3t} - 4e^{-4t}$ y $2 - 3.25e^{-t} - 1.5te^{-t} + 2.25e^{-3t}$; la segunda es la inversa de la $G(s)$ del problema de práctica 15.7, y confirma sus valores inicial y final, 1 y 2.
+
+### Ejemplo 15.11 del libro: un polo real y un par complejo
+
+Se pide (pp. 695–697) la transformada inversa de la función del ejemplo 15.7:
+
+$$
+H(s) = \frac{20}{(s + 3)(s^2 + 8s + 25)}
+$$
+
+*Planteo.*
+Los polos son $s = -3$ y el par $s = -4 \pm j3$ (ejemplo 15.7).
+Para no operar con números complejos se deja el factor cuadrático entero, como en (15.61), con un numerador de primer grado $Bs + C$.
+El coeficiente $A$ del polo real se calcula por residuo; $B$ y $C$, evaluando la igualdad en dos valores de $s$ que no sean polos, $s = 0$ y $s = 1$.
+Después se completa el cuadrado y se invierte con los pares (15.21).
+
+*Ecuaciones.*
+
+$$
+\frac{20}{(s + 3)(s^2 + 8s + 25)} = \frac{A}{s + 3} + \frac{Bs + C}{s^2 + 8s + 25},
+\qquad
+A = \left.\frac{20}{s^2 + 8s + 25}\right|_{s=-3} = \frac{20}{9 - 24 + 25} = 2
+$$
+
+$$
+s = 0:\ \frac{20}{75} = \frac{A}{3} + \frac{C}{25}
+\;\Longrightarrow\; 20 = 25A + 3C
+$$
+
+$$
+s = 1:\ \frac{20}{4 \cdot 34} = \frac{A}{4} + \frac{B + C}{34}
+\;\Longrightarrow\; 20 = 34A + 4B + 4C
+$$
+
+*Solución.*
+Con $A = 2$, la primera ecuación da $C = (20 - 50)/3 = -10$, y la segunda, $B = (20 - 68 + 40)/4 = -2$.
+El cuadrado completo es $s^2 + 8s + 25 = (s + 4)^2 + 3^2$, con $\alpha = 4$ y $\beta = 3$, y el numerador $2s + 10$ se reescribe como $2(s + 4) + 2 = 2(s + 4) + \tfrac23 \cdot 3$:
+
+$$
+H(s) = \frac{2}{s + 3} - \frac{2\,(s + 4)}{(s + 4)^2 + 3^2} - \frac23\cdot\frac{3}{(s + 4)^2 + 3^2}
+$$
+
+$$
+h(t) = \left(2e^{-3t} - 2e^{-4t}\cos 3t - \tfrac23\,e^{-4t}\,\text{sen}\,3t\right)u(t)
+$$
+
+Los dos términos oscilantes se combinan en un solo coseno, con $R = \sqrt{2^2 + (2/3)^2} = 2.108$ y $\theta = \arctan\dfrac{2/3}{2} = 18.43^\circ$:
+
+$$
+h(t) = \left(2e^{-3t} - 2.108\,e^{-4t}\cos(3t - 18.43^\circ)\right)u(t)
+$$
+
+*Verificación.*
+Con el residuo complejo de la sección 15.4.3, sin pasar por $B$ ni $C$: en el polo $s = -4 + j3$, tapando su factor,
+
+$$
+K = \left.\frac{20}{(s + 3)(s + 4 + j3)}\right|_{s=-4+j3} = \frac{20}{(-1 + j3)(j6)} = \frac{20}{-18 - j6} = -1 + j0.3333 = 1.0541\angle 161.57^\circ
+$$
+
+El término del par es $2|K|\,e^{-4t}\cos(3t + \angle K) = 2.108\,e^{-4t}\cos(3t + 161.57^\circ)$, que es $-2.108\,e^{-4t}\cos(3t - 18.43^\circ)$ porque $161.57^\circ = 180^\circ - 18.43^\circ$.
+El comienzo coincide con el ejemplo 15.7: $h(0) = 2 - 2 = 0$ y $h'(0^+) = -6 + 8 - 2 = 0$.
+En $t = 1\,\text{s}$ las dos formas de $h(t)$ dan 0.1341, y la inversión numérica de $H(s)$, el mismo valor.
+
+??? example "Código del ejemplo 15.11"
+
+    === "Python"
+
+        ```python title="ejemplo_15_11.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_11.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_11.m"
+        ```
+
+!!! warning "Errata del libro"
+    Ejemplo 15.11, p. 696, ecuación (15.11.4), primera línea, dice $20 = A(s^3 + 8s + 25) + (Bs + C)(s + 3)$; debe decir $A(s^2 + 8s + 25)$, porque al multiplicar $A/(s + 3)$ por $(s + 3)(s^2 + 8s + 25)$ queda el factor cuadrático, y con $s^3$ el lado derecho tendría grado 3 y no se podría igualar a la constante 20; la segunda línea de la ecuación ya lo escribe correctamente.
+
+!!! warning "Errata del libro"
+    Ejemplo 15.11, p. 696, dice «que no son los polos de $F(s)$»; debe decir de $H(s)$, porque la función del ejemplo es $H(s)$ y en él no se define ninguna $F(s)$.
 
 ### Ejemplo: la conexión de un banco de capacitores, con polos complejos
 
@@ -888,7 +1311,8 @@ y(t) = \int_{-\infty}^{\infty} x(\lambda)\,h(t - \lambda)\,d\lambda = x(t) * h(t
 $$
 
 Es la **integral de convolución** (el libro la llama también integral de superposición, por esa interpretación).
-El orden es indiferente, $x * h = h * x$ (15.68), así que se puede «mover» cualquiera de las dos funciones.
+El orden es indiferente, $x * h = h * x$ (15.68): con el cambio de variable $\mu = t - \lambda$, la integral de $x(\lambda)\,h(t - \lambda)$ se convierte en la de $h(\mu)\,x(t - \mu)$ sobre el mismo intervalo.
+Por eso se puede voltear y desplazar cualquiera de las dos funciones.
 
 Con las dos hipótesis habituales en circuitos, los límites se acortan:
 
@@ -915,14 +1339,30 @@ $$
 $$
 
 **Convolucionar en el tiempo es multiplicar en $s$.**
-La demostración escribe $F_2(s)e^{-s\lambda}$ como la transformada de $f_2(t - \lambda)u(t - \lambda)$ (desplazamiento en el tiempo), la reemplaza dentro de la integral de $F_1$ y cambia el orden de integración; el escalón retrasado recorta la integral interior a $0 \le \lambda \le t$.
+La demostración tiene tres pasos.
+Se escribe $F_1(s)$ con la variable de integración $\lambda$ y se introduce $F_2(s)$ en la integral:
+
+$$
+F_1(s)\,F_2(s) = \int_{0^-}^{\infty} f_1(\lambda)\left[F_2(s)\,e^{-s\lambda}\right]d\lambda
+\tag{15.74}
+$$
+
+Por el desplazamiento en el tiempo, el corchete es la transformada de $f_2$ retrasada $\lambda$, es decir $\int_{0^-}^{\infty} f_2(t - \lambda)\,u(t - \lambda)\,e^{-st}\,dt$.
+Se reemplaza y se cambia el orden de integración; el escalón retrasado, nulo para $\lambda > t$, recorta la integral interior a $0 \le \lambda \le t$:
+
+$$
+F_1(s)\,F_2(s) = \int_{0^-}^{\infty}\left[\int_{0}^{t} f_1(\lambda)\,f_2(t - \lambda)\,d\lambda\right]e^{-st}\,dt
+\tag{15.77}
+$$
+
+El corchete es la convolución (15.71), y la integral exterior, su transformada.
 Con $Y(s) = H(s)X(s)$, la respuesta al impulso es la inversa de la función de transferencia $H(s)$, y la salida para cualquier entrada se obtiene multiplicando transformadas.
 
 !!! warning "Errata del libro"
     Ecuaciones (15.75) a (15.77), p. 699, dicen $\int_{0^-}^\infty f_2(t - \lambda)u(t - \lambda)\,e^{-s\lambda}\,dt$ (y lo mismo dentro de las integrales dobles de (15.76) y (15.77)); debe decir $e^{-st}\,dt$, porque la integral es la transformada (15.1) en la variable $t$, y con $e^{-s\lambda}$, constante respecto de $t$, no sería una transformada de Laplace y el resultado (15.78) no se seguiría.
 
 El ejemplo del libro: con $x(t) = 4e^{-t}$ y $h(t) = 5e^{-2t}$, el producto $20/[(s + 1)(s + 2)]$ tiene residuos $20$ y $-20$, y $h * x = 20(e^{-t} - e^{-2t})$ (ecuación 15.79).
-Hacer la misma integral en el tiempo lleva más trabajo.
+En el tiempo, la misma operación es $\int_0^t 4e^{-\lambda}\,5e^{-2(t - \lambda)}\,d\lambda = 20e^{-2t}\int_0^t e^{\lambda}\,d\lambda = 20e^{-2t}(e^{t} - 1)$, el mismo resultado.
 
 La convolución en el tiempo conserva su utilidad en dos situaciones.
 Son los casos en que el producto de transformadas es laborioso de invertir, o en que una de las funciones es un registro medido (una corriente de falla grabada por un registrador, por ejemplo) y no tiene transformada explícita: la convolución numérica de un registro con la respuesta al impulso de la red da la respuesta, sin ajustar ninguna fórmula.
@@ -943,46 +1383,129 @@ El nombre viene del primer paso:
 Se repite para cada intervalo de $t$ en que cambia la forma de la superposición, y los resultados de intervalos vecinos tienen que empalmar sin saltos (si las dos funciones no tienen impulsos, la convolución es continua): es el control natural del método.
 Conviene voltear la función más simple; en el ejemplo 15.13 del libro, voltear el escalón en lugar de la rampa ahorra cálculos.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 15.12 del libro: dos pulsos
 
-- Ejemplo 15.12 (p. 700): un pulso de altura 2 entre 0 y 1 convolucionado con un pulso de altura 1 entre 1 y 3 da un trapecio: cero hasta $t = 1$, sube con pendiente 2 hasta valer 2 en $t = 2$, se mantiene hasta $t = 3$ y baja hasta cero en $t = 4$; el soporte de una convolución va de la suma de los comienzos (0 + 1) a la suma de los finales (1 + 3).
+Se pide (pp. 700–701) la convolución $y(t) = x_1(t) * x_2(t)$ de los dos pulsos de la figura 15.10: $x_1$ vale 2 entre $t = 0$ y $t = 1$, y $x_2$ vale 1 entre $t = 1$ y $t = 3$.
 
-    ![Figura 15.10: las dos señales del ejemplo 15.12; x1(t) vale 2 entre t = 0 y t = 1, y x2(t) vale 1 entre t = 1 y t = 3; las dos son nulas fuera de esos intervalos.](img/cap15/fig-15-10.png)
+![Figura 15.10: las dos señales del ejemplo 15.12; x1(t) vale 2 entre t = 0 y t = 1, y x2(t) vale 1 entre t = 1 y t = 3; las dos son nulas fuera de esos intervalos.](img/cap15/fig-15-10.png)
 
-    ??? example "Código del ejemplo 15.12"
+*Planteo.*
+Se voltea y desplaza $x_1$, el pulso más corto.
+Como $x_1(t - \lambda) = 2$ cuando $0 < t - \lambda < 1$, es decir para $t - 1 < \lambda < t$, el pulso volteado es una ventana de altura 2 y ancho 1 cuyo borde derecho está en $\lambda = t$.
+El otro pulso, $x_2(\lambda) = 1$, ocupa $1 < \lambda < 3$.
+El producto vale $2 \times 1$ donde los dos se superponen y cero fuera: $y(t)$ es 2 por la longitud de la intersección de los intervalos $(t - 1,\ t)$ y $(1,\ 3)$.
+Hay cinco casos, según la posición de la ventana.
 
-        === "Python"
+*Ecuaciones.*
 
-            ```python title="ejemplo_15_12.py"
-            --8<-- "docs/apuntes/src/cap15/ejemplo_15_12.py"
-            ```
+- Para $t < 1$ la ventana no llega al pulso: no hay superposición.
+- Para $1 < t < 2$ la ventana entra: se superponen entre 1 y $t$, y $y = \int_1^t 2\,d\lambda$.
+- Para $2 < t < 3$ la ventana está entera dentro del pulso: $y = \int_{t-1}^{t} 2\,d\lambda$.
+- Para $3 < t < 4$ la ventana deja el pulso: se superponen entre $t - 1$ y 3, y $y = \int_{t-1}^{3} 2\,d\lambda$.
+- Para $t > 4$ la ventana ya pasó: no hay superposición.
 
-        === "Octave"
+*Solución.*
 
-            ```matlab title="ejemplo_15_12.m"
-            --8<-- "docs/apuntes/src/cap15/ejemplo_15_12.m"
-            ```
+$$
+y(t) = \begin{cases}
+0, & t \le 1 \\
+2\,(t - 1), & 1 \le t \le 2 \\
+2, & 2 \le t \le 3 \\
+2\,(4 - t), & 3 \le t \le 4 \\
+0, & t \ge 4
+\end{cases}
+$$
 
-- Ejemplo 15.13 (p. 702): convolucionar con $u(t)$ es integrar; la rampa $g(t) = t$ entre 0 y 1 da $t^2/2$ hasta $t = 1$ y después el área total, $1/2$.
+Es un trapecio.
+Los tramos empalman sin saltos (0 en $t = 1$, 2 en $t = 2$ y en $t = 3$, 0 en $t = 4$), como debe ocurrir cuando ninguna de las dos funciones tiene impulsos.
+El resultado es distinto de cero entre la suma de los comienzos, $0 + 1$, y la suma de los finales, $1 + 3$.
 
-    ![Figura 15.16: arriba, g(t), una rampa que sube de 0 a 1 entre t = 0 y t = 1 y cae a cero; abajo, el escalón unitario u(t).](img/cap15/fig-15-16.png)
+*Verificación.*
+En $s$, sin gráficos, con la compuerta del ejemplo 15.5: $X_1(s) = 2\,(1 - e^{-s})/s$ y $X_2(s) = (e^{-s} - e^{-3s})/s$, de modo que
 
-    ??? example "Código del ejemplo 15.13"
+$$
+Y(s) = X_1(s)\,X_2(s) = \frac{2\,(e^{-s} - e^{-2s} - e^{-3s} + e^{-4s})}{s^2}
+$$
 
-        === "Python"
+Cada término es una rampa retrasada: $y(t) = 2\,[(t - 1)u(t - 1) - (t - 2)u(t - 2) - (t - 3)u(t - 3) + (t - 4)u(t - 4)]$, con pendientes $2$, $0$, $-2$ y $0$ a partir de $t = 1$, 2, 3 y 4: el mismo trapecio.
+En $t = 1.5$, 2.5 y 3.5 s vale 1, 2 y 1, igual que la convolución calculada numéricamente.
+El área del trapecio, 4, es el producto de las áreas de los pulsos, $2 \times 2$, como exige $Y(0) = X_1(0)\,X_2(0)$.
 
-            ```python title="ejemplo_15_13.py"
-            --8<-- "docs/apuntes/src/cap15/ejemplo_15_13.py"
-            ```
+??? example "Código del ejemplo 15.12"
 
-        === "Octave"
+    === "Python"
 
-            ```matlab title="ejemplo_15_13.m"
-            --8<-- "docs/apuntes/src/cap15/ejemplo_15_13.m"
-            ```
+        ```python title="ejemplo_15_12.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_12.py"
+        ```
 
-- Problema de práctica 15.13: la respuesta es $3(1 - e^{-t})$ entre 0 y 1 y $3(e - 1)e^{-t}$ después.
-- Problema de práctica 15.14: con $H(s) = 2/(s + 2)$ y $V_s = 10/(s + 1)$, $v_o = 20(e^{-t} - e^{-2t})$ V, el mismo par de (15.79).
+    === "Octave"
+
+        ```matlab title="ejemplo_15_12.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_12.m"
+        ```
+
+### Ejemplo 15.13 del libro: convolución con un escalón
+
+Se pide (pp. 702–703) la convolución $y(t) = g(t) * u(t)$, con $g(t) = t$ entre 0 y 1 y cero fuera (figura 15.16).
+
+![Figura 15.16: arriba, g(t), una rampa que sube de 0 a 1 entre t = 0 y t = 1 y cae a cero; abajo, el escalón unitario u(t).](img/cap15/fig-15-16.png)
+
+*Planteo.*
+Conviene voltear el escalón, la función más simple.
+Volteado y desplazado, $u(t - \lambda)$ vale 1 para $\lambda < t$ y cero después: multiplicar por él es recortar $g(\lambda)$ en $\lambda = t$.
+Entonces $y(t)$ es el área de $g$ entre 0 y $t$, y hay dos casos: $t$ dentro de la rampa o más allá de su final.
+
+*Ecuaciones.*
+
+$$
+0 \le t \le 1:\ y(t) = \int_0^t \lambda\,d\lambda,
+\qquad
+t \ge 1:\ y(t) = \int_0^1 \lambda\,d\lambda
+$$
+
+*Solución.*
+
+$$
+y(t) = \begin{cases}
+t^2/2, & 0 \le t \le 1 \\
+1/2, & t \ge 1
+\end{cases}
+$$
+
+Después de $t = 1$ el área ya no crece y queda en $1/2$, el área total del triángulo.
+Con el otro orden (voltear $g$) se llega a lo mismo con más trabajo, porque $g(t - \lambda) = t - \lambda$ para $t - 1 < \lambda < t$ y tanto el integrando como los límites dependen de $t$: $\int_0^t (t - \lambda)\,d\lambda = t^2/2$ y $\int_{t-1}^{t} (t - \lambda)\,d\lambda = 1/2$.
+
+*Verificación.*
+En $s$, convolucionar con $u(t)$ es dividir por $s$.
+Como en el ejemplo 15.6, $g(t) = t\,u(t) - (t - 1)\,u(t - 1) - u(t - 1)$, y
+
+$$
+Y(s) = \frac{G(s)}{s} = \frac{1}{s^3} - \frac{e^{-s}}{s^3} - \frac{e^{-s}}{s^2}
+\quad\Longrightarrow\quad
+y(t) = \frac{t^2}{2} - \left[\frac{(t - 1)^2}{2} + (t - 1)\right]u(t - 1)
+$$
+
+Para $t > 1$ el corchete vale $(t - 1)(t + 1)/2 = (t^2 - 1)/2$, y queda $y = 1/2$.
+En $t = 0.5$, 1 y 2 s la integral numérica de $g$ da 0.125, 0.5 y 0.5.
+
+??? example "Código del ejemplo 15.13"
+
+    === "Python"
+
+        ```python title="ejemplo_15_13.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_13.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_13.m"
+        ```
+
+Dos problemas de práctica de la sección sirven de control.
+En el 15.13 la respuesta es $3(1 - e^{-t})$ entre 0 y 1 y $3(e - 1)e^{-t}$ después.
+En el 15.14, con $H(s) = 2/(s + 2)$ y $V_s = 10/(s + 1)$, resulta $v_o = 20(e^{-t} - e^{-2t})$ V, el mismo par de (15.79).
 
 !!! warning "Errata del libro"
     Problema de práctica 15.13, p. 703, dice «Dadas $g(t)$ y $f(t)$ en la figura 15.34»; debe decir **figura 15.20**, porque la figura 15.34 es la del problema 15.22 y la del problema de práctica, en la misma página, está numerada 15.20.
@@ -1153,27 +1676,6 @@ Una ecuación integrodiferencial lineal con coeficientes constantes se resuelve 
 Frente al método de los capítulos 7 y 8 (respuesta natural más forzada, y dos constantes ajustadas con las condiciones iniciales), la diferencia es de orden: aquí las condiciones iniciales se usan al principio, y no es necesario proponer la forma de la respuesta forzada.
 Con una fuente senoidal eso reduce el trabajo, como muestra el ejemplo del cortocircuito.
 
-### Ejemplos del libro, resueltos en una línea
-
-- Ejemplo 15.16 (p. 707): $y' + 5y + 6\int_0^t y\,d\tau = u(t)$ con $y(0) = 2$; multiplicando por $s$ la ecuación transformada, $Y(s)(s^2 + 5s + 6) = 2s + 1$, y $Y = -3/(s + 2) + 5/(s + 3)$, es decir $y = -3e^{-2t} + 5e^{-3t}$; control: $y(0) = -3 + 5 = 2$.
-
-    ??? example "Código del ejemplo 15.16"
-
-        === "Python"
-
-            ```python title="ejemplo_15_16.py"
-            --8<-- "docs/apuntes/src/cap15/ejemplo_15_16.py"
-            ```
-
-        === "Octave"
-
-            ```matlab title="ejemplo_15_16.m"
-            --8<-- "docs/apuntes/src/cap15/ejemplo_15_16.m"
-            ```
-
-- Problema de práctica 15.15: con $v(0) = v'(0) = 1$ y excitación $e^{-t}$, $V(s) = (s^2 + 6s + 6)/[(s + 1)(s + 2)^2]$, que da $e^{-t} + 2te^{-2t}$ (el residuo simple del polo doble resulta nulo).
-- Problema de práctica 15.16: $Y(s) = 2s/[(s + 1)(s + 2)(s + 3)]$ y $y = -e^{-t} + 4e^{-2t} - 3e^{-3t}$, que empieza en cero como pide $y(0) = 0$.
-
 ### Ejemplo 15.15 del libro: una ecuación de segundo orden
 
 Resolver $v'' + 6v' + 8v = 2u(t)$ con $v(0) = 1$ y $v'(0) = -2$ (pp. 706–707).
@@ -1227,6 +1729,83 @@ Los exponentes $-2$ y $-4$ son las raíces de $s^2 + 6s + 8$, la ecuación carac
         ```matlab title="ejemplo_15_15.m"
         --8<-- "docs/apuntes/src/cap15/ejemplo_15_15.m"
         ```
+
+### Ejemplo 15.16 del libro: una ecuación integrodiferencial
+
+Se pide (p. 707) la función $y(t)$ que cumple
+
+$$
+\frac{dy}{dt} + 5y(t) + 6\int_0^t y(\tau)\,d\tau = u(t),
+\qquad y(0) = 2
+$$
+
+*Planteo.*
+La incógnita aparece derivada, sin derivar e integrada.
+La derivada se transforma con (15.23), que incorpora la condición inicial; la integral desde 0, con (15.28); el escalón es $1/s$.
+Queda una ecuación algebraica en $Y(s)$.
+Tiene la forma de la ecuación de una malla *RLC* serie, $L\,di/dt + Ri + (1/C)\int i\,dt = v$: la derivada corresponde al inductor, la integral al capacitor.
+
+*Ecuaciones.*
+
+$$
+\left[sY(s) - 2\right] + 5Y(s) + \frac{6}{s}\,Y(s) = \frac{1}{s}
+$$
+
+Multiplicando por $s$ y pasando la condición inicial al lado derecho:
+
+$$
+(s^2 + 5s + 6)\,Y(s) = 2s + 1
+$$
+
+*Solución.*
+El denominador se factoriza en $(s + 2)(s + 3)$, dos polos simples:
+
+$$
+Y(s) = \frac{2s + 1}{(s + 2)(s + 3)} = \frac{A}{s + 2} + \frac{B}{s + 3},
+\qquad
+A = \left.\frac{2s + 1}{s + 3}\right|_{s=-2} = \frac{-3}{1} = -3,
+\qquad
+B = \left.\frac{2s + 1}{s + 2}\right|_{s=-3} = \frac{-5}{-1} = 5
+$$
+
+$$
+y(t) = \left(-3e^{-2t} + 5e^{-3t}\right)u(t)
+$$
+
+El polo en el origen que aporta el escalón se canceló al multiplicar por $s$: la respuesta no tiene término constante, y $\lim_{s\to0} sY(s) = 0$.
+En la malla *RLC*, es el capacitor el que impide una corriente permanente con una fuente de cd.
+
+*Verificación.*
+Se sustituye el resultado en la ecuación original, término por término:
+
+| Término | Constante | Coeficiente de $e^{-2t}$ | Coeficiente de $e^{-3t}$ |
+|:--|:--|:--|:--|
+| $dy/dt$ | 0 | $6$ | $-15$ |
+| $5y$ | 0 | $-15$ | $25$ |
+| $6\int_0^t y\,d\tau$ | $-9 + 10 = 1$ | $9$ | $-10$ |
+| Suma | 1 | 0 | 0 |
+
+La suma es 1 para todo $t > 0$, el escalón del lado derecho.
+La condición inicial se cumple, $y(0) = -3 + 5 = 2$, y la pendiente inicial $y'(0^+) = 6 - 15 = -9$ es la que da la ecuación en $t = 0^+$, $1 - 5 \times 2 - 0$.
+La integración numérica de la ecuación da $y(1) = -0.1571$, igual que la fórmula.
+
+??? example "Código del ejemplo 15.16"
+
+    === "Python"
+
+        ```python title="ejemplo_15_16.py"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_16.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="ejemplo_15_16.m"
+        --8<-- "docs/apuntes/src/cap15/ejemplo_15_16.m"
+        ```
+
+Dos problemas de práctica de la sección sirven de control.
+En el 15.15, con $v(0) = v'(0) = 1$ y excitación $e^{-t}$, $V(s) = (s^2 + 6s + 6)/[(s + 1)(s + 2)^2]$, que da $e^{-t} + 2te^{-2t}$ (el residuo simple del polo doble resulta nulo).
+En el 15.16, $Y(s) = 2s/[(s + 1)(s + 2)(s + 3)]$ y $y = -e^{-t} + 4e^{-2t} - 3e^{-3t}$, que empieza en cero como pide $y(0) = 0$.
 
 ### Ejemplo: la componente de cd de una corriente de cortocircuito, en $s$
 

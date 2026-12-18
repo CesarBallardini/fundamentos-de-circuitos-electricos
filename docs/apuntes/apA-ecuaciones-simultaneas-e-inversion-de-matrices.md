@@ -43,6 +43,12 @@ $$
 
 con $\mathbf{A}$ la matriz cuadrada $n \times n$ de los coeficientes $a_{ij}$ (el primer índice es el renglón, también llamado fila; el segundo, la columna), $\mathbf{X}$ la matriz columna de las incógnitas y $\mathbf{B}$ la de los términos independientes (ecuaciones (A.2) y (A.4) del libro).
 
+La forma compacta no agrega información: es otra escritura de (A.1).
+El producto $\mathbf{A}\mathbf{X}$ es una matriz columna cuyo elemento $i$ se obtiene multiplicando el renglón $i$ de $\mathbf{A}$ por la columna $\mathbf{X}$, término a término, y sumando: $a_{i1}x_1 + a_{i2}x_2 + \dots + a_{in}x_n$.
+Igualar ese elemento a $b_i$ es la ecuación $i$ de (A.1).
+Por eso cada renglón de $\mathbf{A}$ pertenece a una ecuación y cada columna a una incógnita, y el orden importa: si se escriben las ecuaciones en otro orden cambian de lugar los renglones de $\mathbf{A}$ y de $\mathbf{B}$, y si se numeran las incógnitas de otro modo cambian de lugar las columnas de $\mathbf{A}$ y los renglones de $\mathbf{X}$.
+Antes de formar la matriz, cada ecuación se ordena con las incógnitas a la izquierda, en el mismo orden, y el término independiente a la derecha; una incógnita que no aparece en una ecuación lleva coeficiente cero.
+
 En un circuito, cada renglón es una ecuación de nodo o de lazo, $\mathbf{A}$ es la matriz de conductancias $\mathbf{G}$ o de resistencias $\mathbf{R}$ formada por inspección, $\mathbf{X}$ son las tensiones de nodo o las corrientes de lazo, y $\mathbf{B}$ son las fuentes.
 
 El libro enumera cinco caminos para resolverlo: sustitución, eliminación gaussiana, regla de Cramer, inversión de matrices y análisis numérico; desarrolla sólo el tercero y el cuarto.
@@ -69,6 +75,47 @@ La condición $\Delta \neq 0$ es la de solución única.
 Si $\Delta = 0$, alguna ecuación es combinación de las otras y el sistema tiene infinitas soluciones o ninguna.
 En un circuito eso tiene un significado físico: se escribió la LCK también en el nodo de referencia (la suma de todas las ecuaciones de nodo da $0 = 0$), o una parte del circuito no tiene ningún camino hacia la referencia y su tensión queda indefinida.
 
+El segundo caso se observa con dos nodos unidos por una conductancia de 2 S y sin ninguna rama hacia la referencia (datos supuestos).
+Si una fuente inyecta $I$ en el nodo 1 y la retira del nodo 2, las ecuaciones de nodo son $2v_1 - 2v_2 = I$ y $-2v_1 + 2v_2 = -I$: la segunda es la primera cambiada de signo, y $\Delta = 2 \cdot 2 - (-2)(-2) = 0$.
+El circuito fija la diferencia $v_1 - v_2 = I/2$, pero no cada tensión: cualquier valor sumado a las dos también cumple las ecuaciones.
+Con una rama de 1 S del nodo 2 a la referencia, el elemento $a_{22}$ pasa a ser $2 + 1 = 3$ S y $\Delta = 2 \cdot 3 - (-2)(-2) = 2\ \text{S}^2$: la solución vuelve a ser única.
+Con el mismo lado derecho, $\Delta_1 = 3I - (-2)(-I) = I$ y $\Delta_2 = 2(-I) - I(-2) = 0$ (en S·A), de modo que $v_1 = I/2$ y $v_2 = 0$.
+Por la rama nueva no circula corriente, pero es la que fija la tensión del nodo 2.
+
+### Origen de la regla
+
+El libro enuncia la regla sin deducirla.
+Para dos ecuaciones se obtiene por eliminación:
+
+$$
+\begin{aligned}
+a_{11}x_1 + a_{12}x_2 &= b_1 \\
+a_{21}x_1 + a_{22}x_2 &= b_2
+\end{aligned}
+$$
+
+Se multiplica la primera por $a_{22}$ y la segunda por $a_{12}$, y se restan; los términos en $x_2$ se cancelan:
+
+$$
+(a_{11}a_{22} - a_{12}a_{21})\,x_1 = b_1a_{22} - a_{12}b_2
+$$
+
+El paréntesis de la izquierda es $\Delta$ y el lado derecho es el mismo determinante con $b_1$ y $b_2$ en lugar de $a_{11}$ y $a_{21}$, es decir, $\Delta_1$.
+Del mismo modo, multiplicando la segunda por $a_{11}$ y la primera por $a_{21}$ y restando, $\Delta\,x_2 = a_{11}b_2 - b_1a_{21} = \Delta_2$.
+Si $\Delta \neq 0$ se puede dividir, y resulta (A.12) con $n = 2$.
+
+Para $n$ ecuaciones el argumento es el mismo, con los cofactores $c_{ik}$ de la subsección siguiente como multiplicadores.
+Se multiplica la ecuación $i$ por $c_{ik}$, el cofactor del renglón $i$ y la columna $k$, y se suman las $n$ ecuaciones:
+
+$$
+\sum_{j=1}^{n}\left(\sum_{i=1}^{n} a_{ij}c_{ik}\right)x_j = \sum_{i=1}^{n} b_i c_{ik}
+$$
+
+El paréntesis vale $\Delta$ cuando $j = k$, porque es el desarrollo de $\Delta$ por la columna $k$, y vale cero cuando $j \neq k$, porque es el desarrollo de un determinante con dos columnas iguales.
+A la izquierda queda sólo $\Delta\,x_k$.
+El lado derecho es el desarrollo por la columna $k$ de la matriz que tiene a $\mathbf{B}$ en esa columna: es $\Delta_k$.
+La regla es, entonces, una eliminación en la que todas las incógnitas menos una se cancelan en un solo paso.
+
 ### Determinantes por cofactores
 
 El determinante se calcula desarrollando por un renglón o una columna.
@@ -88,7 +135,20 @@ $$
 
 donde el **menor** $M_{ij}$ es el determinante de $(n-1) \times (n-1)$ que queda al tachar el renglón $i$ y la columna $j$.
 Los signos se alternan en damero, $(-1)^{i+j}$; el menor con su signo es el **cofactor** $c_{ij} = (-1)^{i+j}M_{ij}$, que reaparece en la sección A.2.
+Para 3 × 3 el damero de signos es
+
+$$
+\begin{bmatrix} + & - & + \\ - & + & - \\ + & - & + \end{bmatrix}
+$$
+
+con $+$ en toda la diagonal, porque allí $i + j$ es par.
+El desarrollo vale para cualquier renglón y cualquier columna, no sólo para los primeros: cada elemento de la línea elegida se multiplica por su cofactor y se suman los productos (ecuación (A.20), en la sección A.2).
 Conviene desarrollar por el renglón o la columna con más ceros: cada cero evita el cálculo de un determinante.
+La definición es recursiva: un determinante de $n \times n$ se reduce a $n$ determinantes de $(n-1) \times (n-1)$, cada uno de ellos a $n - 1$ de un orden menos, y así hasta llegar a los de 2 × 2, que se calculan directamente.
+
+Dos propiedades se usan más adelante.
+Un determinante con dos renglones (o dos columnas) iguales vale cero.
+Y sumar a un renglón un múltiplo de otro no cambia el determinante, que es la razón por la que la eliminación gaussiana lo conserva (complemento sobre la factorización LU).
 
 !!! warning "Errata del libro"
     (A.7), p. A-1, dice que el último término es $(-1)^{1+n}a_{\text{ln}}M_{\text{ln}}$, con la letra «l»; debe decir $(-1)^{1+n}a_{1n}M_{1n}$, porque el desarrollo recorre el primer renglón.
@@ -105,7 +165,19 @@ $$
 \tag{A.9}
 $$
 
-y para 3 × 3, por la primera columna (ecuación (A.10)),
+porque los menores de $a_{11}$ y $a_{12}$ son los números $a_{22}$ y $a_{21}$: el producto de la diagonal principal menos el de la otra diagonal.
+
+Para 3 × 3 el libro desarrolla por la primera columna.
+Cada elemento de esa columna se multiplica por el determinante de 2 × 2 que queda al tachar su renglón y la primera columna, con los signos $+$, $-$, $+$ del damero:
+
+$$
+\Delta =
+a_{11}\begin{vmatrix} a_{22} & a_{23} \\ a_{32} & a_{33} \end{vmatrix}
+- a_{21}\begin{vmatrix} a_{12} & a_{13} \\ a_{32} & a_{33} \end{vmatrix}
++ a_{31}\begin{vmatrix} a_{12} & a_{13} \\ a_{22} & a_{23} \end{vmatrix}
+$$
+
+y con (A.9) en cada menor (ecuación (A.10)),
 
 $$
 \Delta = a_{11}(a_{22}a_{33} - a_{32}a_{23}) - a_{21}(a_{12}a_{33} - a_{32}a_{13}) + a_{31}(a_{12}a_{23} - a_{22}a_{13})
@@ -121,9 +193,69 @@ $$
 El libro los obtiene con una regla gráfica (más conocida como regla de Sarrus): se copian los dos primeros renglones debajo de la matriz y se multiplican las tres diagonales que bajan hacia la derecha (con signo $+$) y las tres que bajan hacia la izquierda (con signo $-$).
 Sólo vale para 3 × 3; para 4 × 4 hay 24 productos, no 8.
 
-- **Ejemplo A.1 del libro** (pp. A-2–A-3): aplica (A.9) al caso más pequeño, el sistema de 2 × 2 $4x_1 - 3x_2 = 17$, $-3x_1 + 5x_2 = -21$.
-  Los tres determinantes son $\Delta = 4 \cdot 5 - (-3)(-3) = 11$, $\Delta_1 = 17 \cdot 5 - (-3)(-21) = 22$ y $\Delta_2 = 4(-21) - 17(-3) = -33$, es decir $x_1 = 2$ y $x_2 = -3$.
-  Se comprueba en las dos ecuaciones: $4(2) - 3(-3) = 17$ y $-3(2) + 5(-3) = -21$.
+Con los cinco renglones escritos, las tres diagonales positivas empiezan en $a_{11}$, $a_{21}$ y $a_{31}$ y bajan hacia la derecha: $a_{11}a_{22}a_{33}$, $a_{21}a_{32}a_{13}$ y $a_{31}a_{12}a_{23}$.
+Las tres negativas empiezan en $a_{13}$, $a_{23}$ y $a_{33}$ y bajan hacia la izquierda: $a_{13}a_{22}a_{31}$, $a_{23}a_{32}a_{11}$ y $a_{33}a_{12}a_{21}$.
+Son los seis productos de (A.11), en ese orden.
+El error más frecuente al aplicarla es de signo: el signo de la regla ($+$ o $-$ según la diagonal) se aplica después de multiplicar los tres factores con sus propios signos.
+
+### Ejemplo A.1 del libro: Cramer con dos incógnitas
+
+Se resuelve el sistema $4x_1 - 3x_2 = 17$, $-3x_1 + 5x_2 = -21$ con la regla de Cramer (pp. A-2–A-3).
+Es el caso más pequeño de la regla y no tiene un circuito asociado.
+
+*Planteo.*
+Las dos ecuaciones ya están ordenadas, con $x_1$ y $x_2$ a la izquierda y el término independiente a la derecha.
+Hay dos incógnitas, de modo que se necesitan tres determinantes de 2 × 2: $\Delta$, $\Delta_1$ y $\Delta_2$, cada uno con (A.9).
+
+*Ecuaciones.*
+En forma matricial,
+
+$$
+\begin{bmatrix} 4 & -3 \\ -3 & 5 \end{bmatrix}
+\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}
+=
+\begin{bmatrix} 17 \\ -21 \end{bmatrix}
+$$
+
+El primer renglón de la matriz son los coeficientes de la primera ecuación, y la primera columna, los de $x_1$.
+Para $\Delta_1$ se reemplaza la primera columna por $\mathbf{B}$, y para $\Delta_2$, la segunda:
+
+$$
+\Delta = \begin{vmatrix} 4 & -3 \\ -3 & 5 \end{vmatrix},
+\qquad
+\Delta_1 = \begin{vmatrix} 17 & -3 \\ -21 & 5 \end{vmatrix},
+\qquad
+\Delta_2 = \begin{vmatrix} 4 & 17 \\ -3 & -21 \end{vmatrix}
+$$
+
+*Solución.*
+Cada determinante es el producto de la diagonal principal menos el de la otra diagonal:
+
+$$
+\begin{aligned}
+\Delta &= 4 \cdot 5 - (-3)(-3) = 20 - 9 = 11 \\
+\Delta_1 &= 17 \cdot 5 - (-3)(-21) = 85 - 63 = 22 \\
+\Delta_2 &= 4(-21) - 17(-3) = -84 + 51 = -33
+\end{aligned}
+$$
+
+Como $\Delta \neq 0$, la solución es única:
+
+$$
+x_1 = \frac{\Delta_1}{\Delta} = \frac{22}{11} = 2,
+\qquad
+x_2 = \frac{\Delta_2}{\Delta} = \frac{-33}{11} = -3
+$$
+
+En los tres determinantes el segundo producto tiene dos factores negativos y resulta positivo antes de restarlo; omitir uno de esos signos es el error habitual.
+
+*Comprobación.*
+Por eliminación, sin determinantes: tres veces la primera ecuación es $12x_1 - 9x_2 = 51$ y cuatro veces la segunda es $-12x_1 + 20x_2 = -84$.
+Al sumarlas se cancela $x_1$ y queda $11x_2 = -33$, es decir $x_2 = -3$; de la primera ecuación, $x_1 = (17 + 3x_2)/4 = (17 - 9)/4 = 2$.
+El coeficiente 11 que queda delante de $x_2$ es $\Delta$ y el término $-33$ es $\Delta_2$, como en la deducción de la regla.
+Además, la solución cumple las dos ecuaciones: $4(2) - 3(-3) = 17$ y $-3(2) + 5(-3) = -21$.
+
+El problema de práctica A.1 (p. A-3) repite el procedimiento con otro sistema de 2 × 2.
 
 ??? example "Código del ejemplo A.1"
 
@@ -164,14 +296,36 @@ $$
 El libro calcula los cuatro determinantes con la regla de las diagonales.
 Aquí se aprovecha que $\mathbf{B}$ tiene un solo elemento no nulo: al desarrollar $\Delta_k$ por su columna $k$ (la que contiene a $\mathbf{B}$) queda un único término, $\Delta_k = 50\,c_{1k}$, con $c_{1k}$ el cofactor del renglón 1 y la columna $k$ de $\mathbf{A}$.
 
+*Ecuaciones.*
+Las cuatro matrices cuyos determinantes se necesitan son $\mathbf{A}$ y sus tres copias con $\mathbf{B}$ en la columna 1, 2 o 3:
+
+$$
+\Delta_1 = \begin{vmatrix} 50 & -5 & -20 \\ 0 & 10 & -4 \\ 0 & -4 & 9 \end{vmatrix},
+\qquad
+\Delta_2 = \begin{vmatrix} 25 & 50 & -20 \\ -5 & 0 & -4 \\ -5 & 0 & 9 \end{vmatrix},
+\qquad
+\Delta_3 = \begin{vmatrix} 25 & -5 & 50 \\ -5 & 10 & 0 \\ -5 & -4 & 0 \end{vmatrix}
+$$
+
+En cada una, la columna de $\mathbf{B}$ tiene dos ceros.
+Al desarrollar por esa columna sólo queda el término del 50, que está en el renglón 1 y la columna $k$: su menor se obtiene tachando ese renglón y esa columna, y lo que queda son elementos de $\mathbf{A}$.
+Por eso $\Delta_k = 50\,c_{1k}$.
+
 *Solución.*
-El determinante, por los seis productos de (A.11):
+El determinante, por los seis productos de (A.11), con las tres diagonales positivas primero:
+
+$$
+\begin{aligned}
+\Delta &= 25(10)(9) + (-5)(-4)(-20) + (-5)(-5)(-4) \\
+&\quad - (-20)(10)(-5) - (-4)(-4)(25) - 9(-5)(-5)
+\end{aligned}
+$$
 
 $$
 \Delta = 2250 - 400 - 100 - 1000 - 400 - 225 = 125
 $$
 
-Los cofactores del primer renglón:
+Los cofactores del primer renglón, cada uno con (A.9) y el signo del damero ($c_{11} = 90 - 16$, $c_{12} = -(-45 - 20)$, $c_{13} = 20 + 50$):
 
 $$
 c_{11} = \begin{vmatrix} 10 & -4 \\ -4 & 9 \end{vmatrix} = 74,
@@ -181,7 +335,18 @@ c_{12} = -\begin{vmatrix} -5 & -4 \\ -5 & 9 \end{vmatrix} = 65,
 c_{13} = \begin{vmatrix} -5 & 10 \\ -5 & -4 \end{vmatrix} = 70
 $$
 
-De ahí $\Delta_1 = 3700$, $\Delta_2 = 3250$, $\Delta_3 = 3500$, y
+De ahí $\Delta_1 = 50 \cdot 74 = 3700$, $\Delta_2 = 50 \cdot 65 = 3250$, $\Delta_3 = 50 \cdot 70 = 3500$.
+La regla de las diagonales, que es el camino del libro, da los mismos valores con seis productos cada uno, de los que cuatro son nulos por los ceros de $\mathbf{B}$:
+
+$$
+\begin{aligned}
+\Delta_1 &= 50(10)(9) - (-4)(-4)(50) = 4500 - 800 = 3700 \\
+\Delta_2 &= (-5)(50)(-4) - 9(50)(-5) = 1000 + 2250 = 3250 \\
+\Delta_3 &= (-5)(-4)(50) - 50(10)(-5) = 1000 + 2500 = 3500
+\end{aligned}
+$$
+
+Entonces
 
 $$
 x_1 = \frac{3700}{125} = 29.6,
@@ -195,6 +360,20 @@ Como control, el mismo desarrollo por el primer renglón da el determinante sin 
 
 *Verificación.*
 Reemplazando en las ecuaciones: $25(29.6) - 5(26) - 20(28) = 740 - 130 - 560 = 50$; $-5(29.6) + 10(26) - 4(28) = -148 + 260 - 112 = 0$; $-5(29.6) - 4(26) + 9(28) = -148 - 104 + 252 = 0$.
+
+Una segunda comprobación, sin determinantes, es la eliminación gaussiana que desarrolla el complemento sobre la factorización LU.
+Sumando al renglón 2 y al renglón 3 el renglón 1 multiplicado por $5/25 = 0.2$, y después al nuevo renglón 3 el nuevo renglón 2 multiplicado por $5/9$, la matriz ampliada $[\mathbf{A} \mid \mathbf{B}]$ queda triangular:
+
+$$
+\left[\begin{array}{ccc|c} 25 & -5 & -20 & 50 \\ -5 & 10 & -4 & 0 \\ -5 & -4 & 9 & 0 \end{array}\right]
+\;\to\;
+\left[\begin{array}{ccc|c} 25 & -5 & -20 & 50 \\ 0 & 9 & -8 & 10 \\ 0 & -5 & 5 & 10 \end{array}\right]
+\;\to\;
+\left[\begin{array}{ccc|c} 25 & -5 & -20 & 50 \\ 0 & 9 & -8 & 10 \\ 0 & 0 & 5/9 & 140/9 \end{array}\right]
+$$
+
+De abajo hacia arriba: $x_3 = (140/9)/(5/9) = 28$, $x_2 = (10 + 8 \cdot 28)/9 = 26$ y $x_1 = (50 + 5 \cdot 26 + 20 \cdot 28)/25 = 29.6$.
+El producto de la diagonal, $25 \cdot 9 \cdot (5/9) = 125$, es $\Delta$.
 
 *Interpretación.*
 Con un solo término independiente no nulo, la solución es ese término multiplicado por una columna de $\mathbf{A}^{-1}$ (aquí, $50/\Delta$ por los cofactores del primer renglón).
@@ -242,6 +421,10 @@ $$
 $$
 
 con la inversa definida por $\mathbf{A}^{-1}\mathbf{A} = \mathbf{A}\mathbf{A}^{-1} = \mathbf{I}$, la matriz identidad (A.14).
+Paso a paso: $\mathbf{A}^{-1}(\mathbf{A}\mathbf{X}) = \mathbf{A}^{-1}\mathbf{B}$; el producto de matrices es asociativo, así que la izquierda es $(\mathbf{A}^{-1}\mathbf{A})\mathbf{X} = \mathbf{I}\mathbf{X} = \mathbf{X}$.
+La identidad $\mathbf{I}$ tiene unos en la diagonal y ceros en el resto, y cumple en el producto de matrices el papel del 1 en el de números.
+El producto de matrices no es conmutativo, y por eso el lado importa: $\mathbf{B}\mathbf{A}^{-1}$ ni siquiera está definido, porque $\mathbf{B}$ es una columna de $n \times 1$ y $\mathbf{A}^{-1}$ es de $n \times n$.
+La inversa existe sólo si $\lvert\mathbf{A}\rvert \neq 0$, la misma condición de solución única de la regla de Cramer; una matriz con determinante nulo se llama singular.
 La ventaja frente a Cramer aparece cuando hay que resolver con la misma $\mathbf{A}$ y muchos $\mathbf{B}$ distintos: la inversa se calcula una vez y cada solución es un producto matriz por vector.
 Además, la inversa tiene significado propio: en una red, $\mathbf{Z}_{\text{bus}} = \mathbf{Y}_{\text{bus}}^{-1}$ es la matriz de impedancias de barra, y su elemento $Z_{kj}$ es la tensión que aparece en la barra $k$ por cada amperio inyectado en la barra $j$.
 
@@ -264,6 +447,30 @@ $$
 $$
 
 La justificación es la siguiente: el producto de un renglón de $\mathbf{A}$ por los cofactores de ese mismo renglón es el determinante, y por los cofactores de otro renglón es cero (es el determinante de una matriz con dos renglones iguales); así, $\mathbf{A}\,\mathbf{C}^{T} = \lvert\mathbf{A}\rvert\,\mathbf{I}$.
+En detalle, el elemento $(i, k)$ del producto $\mathbf{A}\,\mathbf{C}^{T}$ es el renglón $i$ de $\mathbf{A}$ por la columna $k$ de $\mathbf{C}^{T}$, que es el renglón $k$ de $\mathbf{C}$:
+
+$$
+\left(\mathbf{A}\,\mathbf{C}^{T}\right)_{ik} = \sum_{j=1}^{n} a_{ij}c_{kj} =
+\begin{cases}
+\lvert\mathbf{A}\rvert, & i = k \\
+0, & i \neq k
+\end{cases}
+$$
+
+Con $i = k$ es (A.20).
+Con $i \neq k$ es el desarrollo, por el renglón $k$, de la matriz que resulta de copiar el renglón $i$ sobre el renglón $k$: los cofactores del renglón $k$ no dependen de lo que haya en ese renglón, y la matriz tiene dos renglones iguales.
+Al dividir por $\lvert\mathbf{A}\rvert$ queda $\mathbf{A}\,(\mathbf{C}^{T}/\lvert\mathbf{A}\rvert) = \mathbf{I}$, que es la definición (A.14) de la inversa.
+En el ejemplo A.4, más abajo, el renglón 1 de $\mathbf{A}$ por los cofactores del renglón 2 da $1(2) + 1(-5) + 1(3) = 0$.
+
+La fórmula de la adjunta y la regla de Cramer son el mismo cálculo escrito de dos formas.
+El renglón $k$ de $\mathbf{C}^{T}$ es la columna $k$ de $\mathbf{C}$, así que el elemento $k$ de $\mathbf{X} = \mathbf{C}^{T}\mathbf{B}/\lvert\mathbf{A}\rvert$ es
+
+$$
+x_k = \frac{1}{\lvert\mathbf{A}\rvert}\sum_{i=1}^{n} c_{ik}b_i = \frac{\Delta_k}{\Delta}
+$$
+
+porque la suma es el desarrollo de $\Delta_k$ por su columna $k$, la que contiene a $\mathbf{B}$.
+La diferencia está en lo que se guarda: Cramer calcula sólo la combinación de cofactores que pide un $\mathbf{B}$ dado, y la adjunta conserva los $n^2$ cofactores para usarlos con cualquier $\mathbf{B}$.
 
 !!! warning "Errata del libro"
     (A.18), p. A-5, dice $c_{11} = (-1)^2 = \lvert\cdots\rvert$; debe decir $c_{11} = (-1)^2\lvert\cdots\rvert$, sin el segundo signo igual, porque el cofactor es el producto del signo por el menor; con el signo igual, $c_{11}$ y el menor valdrían 1.
@@ -275,10 +482,88 @@ $$
 \tag{A.23}
 $$
 
-Para 3 × 3 hay que calcular los nueve cofactores, cada uno un determinante de 2 × 2 con su signo (ecuación (A.26) del libro), transponer y dividir por $\lvert\mathbf{A}\rvert = a_{11}c_{11} + a_{12}c_{12} + a_{13}c_{13}$ (A.27).
-- **Ejemplo A.3 del libro** (pp. A-6–A-7): aplica la regla de 2 × 2 al sistema $2x_1 + 10x_2 = 2$, $-x_1 + 3x_2 = 7$.
-  Con $\lvert\mathbf{A}\rvert = 2 \cdot 3 - 10(-1) = 16$, la inversa es $\frac{1}{16}\begin{bmatrix} 3 & -10 \\ 1 & 2 \end{bmatrix}$, y su producto por $\mathbf{B} = (2, 7)$ da $\frac{1}{16}(-64,\ 16)$, es decir $x_1 = -4$ y $x_2 = 1$.
-  Se comprueba en las dos ecuaciones: $2(-4) + 10(1) = 2$ y $-(-4) + 3(1) = 7$.
+La regla se obtiene de (A.21).
+En una matriz de 2 × 2 cada menor es un solo número, el elemento que queda al tachar un renglón y una columna, y los cofactores son $c_{11} = d$, $c_{12} = -c$, $c_{21} = -b$ y $c_{22} = a$:
+
+$$
+\mathbf{C} = \begin{bmatrix} d & -c \\ -b & a \end{bmatrix},
+\qquad
+\mathbf{C}^{T} = \begin{bmatrix} d & -b \\ -c & a \end{bmatrix},
+\qquad
+\lvert\mathbf{A}\rvert = a\,c_{11} + b\,c_{12} = ad - bc
+$$
+
+La transpuesta es la que lleva $-b$ arriba a la derecha y $-c$ abajo a la izquierda: cada uno queda en el lugar que tenía en $\mathbf{A}$, con el signo cambiado.
+El producto confirma el resultado: el primer renglón de $\mathbf{A}$ por la primera columna de $\mathbf{C}^{T}$ es $ad - bc$, y por la segunda, $-ab + ba = 0$.
+
+Para 3 × 3 hay que calcular los nueve cofactores, cada uno un determinante de 2 × 2 con su signo, transponer y dividir por $\lvert\mathbf{A}\rvert = a_{11}c_{11} + a_{12}c_{12} + a_{13}c_{13}$ (A.27).
+Los del primer renglón, por ejemplo, son (ecuación (A.26) del libro, que da los nueve)
+
+$$
+c_{11} = \begin{vmatrix} a_{22} & a_{23} \\ a_{32} & a_{33} \end{vmatrix},
+\qquad
+c_{12} = -\begin{vmatrix} a_{21} & a_{23} \\ a_{31} & a_{33} \end{vmatrix},
+\qquad
+c_{13} = \begin{vmatrix} a_{21} & a_{22} \\ a_{31} & a_{32} \end{vmatrix}
+$$
+
+y los otros seis se forman igual: se tachan el renglón y la columna del cofactor, se conserva el orden de los cuatro elementos que quedan y se aplica el signo del damero.
+El orden de trabajo que evita errores es fijo: los nueve cofactores en una matriz $\mathbf{C}$ ordenada como $\mathbf{A}$, después la transpuesta, después el determinante con un renglón de $\mathbf{A}$ y el mismo renglón de $\mathbf{C}$, y por último el producto por $\mathbf{B}$.
+El libro limita el método a 2 × 2 y 3 × 3; para $n = 4$ serían dieciséis cofactores, cada uno un determinante de 3 × 3.
+
+### Ejemplo A.3 del libro: inversa de 2 × 2
+
+Se resuelve el sistema $2x_1 + 10x_2 = 2$, $-x_1 + 3x_2 = 7$ con la inversa de su matriz (pp. A-6–A-7).
+
+*Planteo.*
+Se escribe el sistema como $\mathbf{A}\mathbf{X} = \mathbf{B}$, se invierte $\mathbf{A}$ con la regla de 2 × 2 (A.23) y se multiplica la inversa por $\mathbf{B}$.
+
+*Ecuaciones.*
+
+$$
+\mathbf{A} = \begin{bmatrix} 2 & 10 \\ -1 & 3 \end{bmatrix},
+\qquad
+\mathbf{X} = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix},
+\qquad
+\mathbf{B} = \begin{bmatrix} 2 \\ 7 \end{bmatrix},
+\qquad
+\mathbf{X} = \mathbf{A}^{-1}\mathbf{B}
+$$
+
+En la notación de (A.22), $a = 2$, $b = 10$, $c = -1$ y $d = 3$.
+
+*Solución.*
+El determinante es
+
+$$
+\lvert\mathbf{A}\rvert = ad - bc = 2 \cdot 3 - 10(-1) = 6 + 10 = 16
+$$
+
+Se intercambian el 2 y el 3 de la diagonal y se cambia el signo del 10 y del $-1$:
+
+$$
+\mathbf{A}^{-1} = \frac{1}{16}\begin{bmatrix} 3 & -10 \\ 1 & 2 \end{bmatrix}
+$$
+
+El producto por $\mathbf{B}$ se hace renglón por columna, y conviene dejar el factor $1/16$ para el final:
+
+$$
+\mathbf{X} = \frac{1}{16}\begin{bmatrix} 3 & -10 \\ 1 & 2 \end{bmatrix}\begin{bmatrix} 2 \\ 7 \end{bmatrix}
+= \frac{1}{16}\begin{bmatrix} 3(2) - 10(7) \\ 1(2) + 2(7) \end{bmatrix}
+= \frac{1}{16}\begin{bmatrix} -64 \\ 16 \end{bmatrix}
+= \begin{bmatrix} -4 \\ 1 \end{bmatrix}
+$$
+
+es decir, $x_1 = -4$ y $x_2 = 1$.
+
+*Comprobación.*
+Por la regla de Cramer, con el mismo $\Delta = 16$: $\Delta_1 = 2 \cdot 3 - 10 \cdot 7 = -64$ y $\Delta_2 = 2 \cdot 7 - 2(-1) = 16$, que dan $x_1 = -64/16 = -4$ y $x_2 = 16/16 = 1$.
+Los dos numeradores son los elementos del vector $\operatorname{adj}\mathbf{A}\,\mathbf{B} = (-64, 16)$ de la solución, como indica la equivalencia entre la adjunta y Cramer.
+La inversa también se comprueba sola: el primer renglón de $\mathbf{A}$ por las columnas de la adjunta da $2(3) + 10(1) = 16$ y $2(-10) + 10(2) = 0$; el segundo, $-1(3) + 3(1) = 0$ y $-1(-10) + 3(2) = 16$, de modo que $\mathbf{A}\operatorname{adj}\mathbf{A} = 16\,\mathbf{I}$.
+Y la solución cumple las dos ecuaciones: $2(-4) + 10(1) = 2$ y $-(-4) + 3(1) = 7$.
+
+Con un solo $\mathbf{B}$, la inversa no reduce el trabajo frente a Cramer; lo reduce cuando el mismo sistema se resuelve con varios lados derechos.
+El problema de práctica A.3 (p. A-7) pide lo mismo con otro sistema de 2 × 2.
 
 ??? example "Código del ejemplo A.3"
 
@@ -296,7 +581,7 @@ Para 3 × 3 hay que calcular los nueve cofactores, cada uno un determinante de 2
 
 ### Ejemplo A.4 del libro: inversa de 3 × 3 por cofactores
 
-Se resuelve, con la inversa, el sistema
+Se resuelve, con la inversa, el sistema (pp. A-7–A-8)
 
 $$
 \begin{bmatrix} 1 & 1 & 1 \\ -1 & 2 & 0 \\ 4 & 1 & -1 \end{bmatrix}
@@ -307,6 +592,23 @@ $$
 
 *Planteo.*
 Se calculan los nueve cofactores, se transponen y se divide por el determinante; la verificación se hace por otro camino, eliminación gaussiana, que el libro no usa.
+
+*Ecuaciones.*
+Cada cofactor es el determinante de 2 × 2 que queda al tachar su renglón y su columna en $\mathbf{A}$, con el signo del damero:
+
+$$
+\begin{aligned}
+c_{11} &= \begin{vmatrix} 2 & 0 \\ 1 & -1 \end{vmatrix} = -2, &
+c_{12} &= -\begin{vmatrix} -1 & 0 \\ 4 & -1 \end{vmatrix} = -1, &
+c_{13} &= \begin{vmatrix} -1 & 2 \\ 4 & 1 \end{vmatrix} = -9 \\
+c_{21} &= -\begin{vmatrix} 1 & 1 \\ 1 & -1 \end{vmatrix} = 2, &
+c_{22} &= \begin{vmatrix} 1 & 1 \\ 4 & -1 \end{vmatrix} = -5, &
+c_{23} &= -\begin{vmatrix} 1 & 1 \\ 4 & 1 \end{vmatrix} = 3 \\
+c_{31} &= \begin{vmatrix} 1 & 1 \\ 2 & 0 \end{vmatrix} = -2, &
+c_{32} &= -\begin{vmatrix} 1 & 1 \\ -1 & 0 \end{vmatrix} = -1, &
+c_{33} &= \begin{vmatrix} 1 & 1 \\ -1 & 2 \end{vmatrix} = 3
+\end{aligned}
+$$
 
 *Solución.*
 Los cofactores, ordenados como en $\mathbf{A}$, y la adjunta:
@@ -319,8 +621,10 @@ $$
 \begin{bmatrix} -2 & 2 & -2 \\ -1 & -5 & -1 \\ -9 & 3 & 3 \end{bmatrix}
 $$
 
-Por ejemplo, $c_{12} = -\begin{vmatrix} -1 & 0 \\ 4 & -1 \end{vmatrix} = -1$ y $c_{23} = -\begin{vmatrix} 1 & 1 \\ 4 & 1 \end{vmatrix} = 3$.
 El segundo renglón de $\mathbf{A}$ tiene un cero, así que conviene desarrollar el determinante por él: $\lvert\mathbf{A}\rvert = (-1)(2) + (2)(-5) + (0)(3) = -12$.
+Cualquier otro renglón da el mismo resultado, y sirve de control de los cofactores: por el primero, $1(-2) + 1(-1) + 1(-9) = -12$, y por el tercero, $4(-2) + 1(-1) + (-1)(3) = -12$.
+En el producto que sigue, el signo de $1/(-12)$ se pasa a la matriz, que queda multiplicada por $1/12$ con todos sus elementos cambiados de signo.
+El primer renglón da $2(5) - 2(9) + 2(-2) = -12$, el segundo $1(5) + 5(9) + 1(-2) = 48$ y el tercero $9(5) - 3(9) - 3(-2) = 24$.
 Entonces
 
 $$
@@ -345,6 +649,11 @@ $$
 
 De abajo hacia arriba: $x_3 = -8/(-4) = 2$, $x_2 = (14 - 2)/3 = 4$, $x_1 = 5 - 4 - 2 = -1$, lo mismo que con la inversa.
 El producto de los elementos de la diagonal final, $1 \cdot 3 \cdot (-4) = -12$, es el determinante: la eliminación lo da sin cálculo adicional.
+
+La inversa se comprueba además con su definición, $\mathbf{A}\operatorname{adj}\mathbf{A} = \lvert\mathbf{A}\rvert\,\mathbf{I}$.
+El primer renglón de $\mathbf{A}$ por las tres columnas de la adjunta da $-2 - 1 - 9 = -12$, $2 - 5 + 3 = 0$ y $-2 - 1 + 3 = 0$; el segundo, $2 - 2 = 0$, $-2 - 10 = -12$ y $2 - 2 = 0$; el tercero, $-8 - 1 + 9 = 0$, $8 - 5 - 3 = 0$ y $-8 - 1 - 3 = -12$.
+Por último, la solución cumple las tres ecuaciones: $-1 + 4 + 2 = 5$, $-(-1) + 2(4) = 9$ y $4(-1) + 4 - 2 = -2$.
+El problema de práctica A.4 (p. A-8) tiene determinante 1, de modo que su inversa es la adjunta misma.
 
 ??? example "Código del ejemplo A.4"
 
@@ -397,7 +706,7 @@ flowchart LR
 ```
 
 Los programas resuelven dos detalles en forma automática.
-Si un pivote es cero o muy pequeño, se intercambian renglones (**pivoteo**); una $\mathbf{Y}_{\text{bus}}$ con diagonal dominante normalmente no lo necesita.
+Si un pivote es nulo o casi nulo, se intercambian renglones (**pivoteo**); una $\mathbf{Y}_{\text{bus}}$ con diagonal dominante normalmente no lo necesita.
 Además, si la matriz es simétrica, como la $\mathbf{Y}_{\text{bus}}$ sin transformadores desfasadores, $\mathbf{U} = \mathbf{D}\mathbf{L}^{T}$, con $\mathbf{D}$ la matriz diagonal de los pivotes, y basta guardar la mitad.
 
 ### Cuánto cuesta cada método

@@ -94,6 +94,30 @@ La gráfica lo muestra: con T igual a 10 y con T igual a 40 las líneas caen sob
 Cuando T tiende a infinito, la suma sobre n se vuelve una integral y esa envolvente continua es la transformada de Fourier.
 :::
 
+## De la serie a la integral: el paso al límite
+
+$$
+f(t) = \frac{1}{2\pi}\sum_{n=-\infty}^{\infty}\left[\int_{-T/2}^{T/2} f(\lambda)\,e^{-jn\omega_0\lambda}\,d\lambda\right]e^{jn\omega_0t}\,\Delta\omega
+$$
+
+- Se reemplaza $c_n$ en la serie y se escribe $1/T = \Delta\omega/2\pi$.
+- Con $T \to \infty$: $\sum \to \int$, $\Delta\omega \to d\omega$ y $n\omega_0 \to \omega$.
+- El corchete se vuelve $F(\omega)$; lo que lo rodea, la inversa.
+
+::: {.ref}
+Sección 18.2, ecuaciones (18.1) a (18.7), pp. 811–812.
+:::
+
+::: {.notes}
+El paso de la serie a la integral se hace en tres pasos.
+Primero se reemplaza la fórmula de los coeficientes dentro de la serie; la variable de integración se llama lambda para no confundirla con el instante t en que se evalúa la suma.
+Después se usa que la separación entre líneas, delta omega, es dos pi sobre T, de modo que el factor uno sobre T se escribe como delta omega sobre dos pi.
+Escrita así, la suma es una suma de Riemann: el valor de una función en los puntos n omega cero, por la separación entre ellos.
+Por último se hace tender T a infinito: los límites de la integral interior se van al infinito, la suma se vuelve una integral sobre omega y la frecuencia discreta se vuelve continua.
+Lo que queda entre corchetes depende sólo de omega: es la transformada.
+Lo que lo rodea, con el factor uno sobre dos pi, es la transformada inversa.
+:::
+
 ## La transformada y su inversa
 
 $$
@@ -156,29 +180,77 @@ Los problemas de práctica 18.1 a 18.3 aplican lo mismo a compuertas, impulsos c
 
 ## Ejemplo 18.1 del libro: impulso, exponencial y coseno
 
-![](img/cap18/fig-18-03.png){fig-alt="Figura 18.3: a la izquierda, la señal f(t) = cos ω0t, que oscila entre 1 y −1 y vale 1 en t = 0; a la derecha, unida por una flecha doble, su transformada F(ω): dos impulsos de peso π en −ω0 y en ω0, y nada entre ellos." width="100%" style="max-height: 28vh"}
+- Tres señales ideales: $\delta(t - t_0)$, $e^{j\omega_0t}$ y $\cos\omega_0t$; se usa la propiedad de selección.
 
 $$
-\mathcal{F}[\delta(t - t_0)] = e^{-j\omega t_0},
-\qquad
-\mathcal{F}[e^{j\omega_0t}] = 2\pi\,\delta(\omega - \omega_0)
+\int_{-\infty}^{\infty}\delta(t - t_0)\,g(t)\,dt = g(t_0)
 $$
+
+- a\) En el tiempo, sobre la definición (18.8).
+- b\) En la frecuencia, sobre la inversa (18.9): se propone $F$ y se comprueba.
+- c\) Por linealidad, con la fórmula de Euler.
+
+::: {.ref}
+Sección 18.2, ejemplo 18.1, pp. 813–814.
+:::
+
+::: {.notes}
+El ejemplo 18.1 del libro obtiene tres pares que no se resuelven con una primitiva.
+El impulso no es una función ordinaria, y la exponencial compleja y el coseno duran indefinidamente y no son absolutamente integrables.
+La herramienta común es la propiedad de selección: la integral de un impulso por una función continua es el valor de esa función en el punto donde está el impulso.
+Para el impulso corrido se la aplica en el tiempo, directamente sobre la definición.
+Para la exponencial compleja la integral directa no converge en el sentido ordinario, así que se procede en sentido inverso: se propone como transformada un impulso en la frecuencia y se calcula con la inversa a qué señal corresponde.
+El coseno se reduce al caso anterior, porque es la semisuma de dos exponenciales complejas de frecuencias opuestas.
+:::
+
+## Ejemplo 18.1 del libro: las ecuaciones
+
+$$
+\mathcal{F}[\delta(t - t_0)] = \int_{-\infty}^{\infty}\delta(t - t_0)\,e^{-j\omega t}\,dt = e^{-j\omega t_0}
+$$
+
+$$
+\frac{1}{2\pi}\int_{-\infty}^{\infty}\delta(\omega - \omega_0)\,e^{j\omega t}\,d\omega = \frac{e^{j\omega_0t}}{2\pi}
+$$
+
+- Por $2\pi$: $\mathcal{F}[e^{j\omega_0t}] = 2\pi\,\delta(\omega - \omega_0)$; con $\omega_0 = 0$, $\mathcal{F}[1] = 2\pi\,\delta(\omega)$.
+- $\cos\omega_0t = \tfrac12 e^{j\omega_0t} + \tfrac12 e^{-j\omega_0t}$: la mitad de cada impulso.
+
+::: {.ref}
+Sección 18.2, ejemplo 18.1, ecuaciones (18.1.1) a (18.1.9), pp. 813–814.
+:::
+
+::: {.notes}
+En el inciso a, la función que acompaña al impulso es e a la menos j omega t, y la propiedad de selección la evalúa en t cero: el resultado es e a la menos j omega t cero, y con t cero nulo, uno.
+En el inciso b se aplica la inversa a un impulso unitario ubicado en omega cero; la selección ocurre ahora en la frecuencia y da e a la j omega cero t dividido por dos pi.
+La señal obtenida es la buscada dividida por dos pi, así que basta multiplicar los dos miembros del par por dos pi.
+Con omega cero igual a cero resulta que una constante unitaria tiene un impulso de peso dos pi en el origen.
+En el inciso c, cada exponencial del coseno aporta la mitad de su impulso.
+Errata del libro: Ejemplo 18.1, p. 814, escribe el integrando e^(j(ω₀ − ω)) en la segunda forma de calcular ℱ[e^(jω₀t)]; debe decir e^(j(ω₀ − ω)t), porque es el producto e^(jω₀t) e^(−jωt) de la integral anterior, y sin la variable t el integrando sería constante.
+:::
+
+## Ejemplo 18.1 del libro: solución y comprobación
+
+![](img/cap18/fig-18-03.png){fig-alt="Figura 18.3: a la izquierda, la señal f(t) = cos ω0t, que oscila entre 1 y −1 y vale 1 en t = 0; a la derecha, unida por una flecha doble, su transformada F(ω): dos impulsos de peso π en −ω0 y en ω0, y nada entre ellos." width="100%" style="max-height: 28vh"}
 
 $$
 \mathcal{F}[\cos\omega_0t] = \pi\,\delta(\omega - \omega_0) + \pi\,\delta(\omega + \omega_0)
 $$
 
+- Impulso: módulo 1 en toda frecuencia y fase $-\omega t_0$.
+- Comprobación: $e^{j\omega_0t}e^{-\epsilon\lvert t\rvert}$ da un pico de área $2\pi$ para todo $\epsilon$.
+
 ::: {.ref}
-Sección 18.2, ejemplo 18.1, figura 18.3, pp. 813–814.
+Sección 18.2, ejemplo 18.1, figura 18.3, pp. 813–814; comprobación propia.
 :::
 
 ::: {.notes}
-El ejemplo 18.1 del libro obtiene tres pares sin más herramienta que la definición.
-El impulso corrido t cero se resuelve con la propiedad de selección: la integral toma el valor de e a la menos j omega t en t cero, así que el módulo es uno en todas las frecuencias.
-Para la exponencial compleja conviene proceder en sentido inverso: se aplica la inversa a un impulso en omega cero, se obtiene e a la j omega cero t sobre dos pi, y por lo tanto la transformada de la exponencial es dos pi por ese impulso.
-Con omega cero igual a cero resulta que una constante tiene un impulso de peso dos pi en el origen.
-El coseno es la semisuma de dos exponenciales opuestas, y por linealidad da dos impulsos de peso pi en más y menos omega cero.
-La figura 18.3 muestra el par: una senoide eterna a la izquierda y, a la derecha, sólo dos líneas.
+La figura 18.3 muestra el resultado del coseno: una senoide eterna a la izquierda y, a la derecha, sólo dos líneas de peso pi, simétricas porque la señal es real.
+El impulso tiene módulo uno en todas las frecuencias, y su corrimiento sólo aparece en la fase, que crece en proporción a la frecuencia.
+La exponencial compleja es el caso opuesto: una sola línea.
+Cada par se comprueba con una señal ordinaria que tiende a la ideal.
+Un pulso de un centésimo de segundo de ancho y área uno, centrado en dos segundos, da en tres radianes por segundo 0.96013 más j 0.27941, contra 0.96017 más j 0.27942 de la fórmula.
+La exponencial compleja amortiguada con épsilon tiene por transformada un pico de altura dos sobre épsilon; su área, calculada con épsilon 0.1 y con 0.01, es siempre 6.2832, dos pi: en el límite, un impulso de ese peso.
 :::
 
 ## El coseno: el peso del impulso es el fasor
@@ -214,35 +286,62 @@ Errata del libro: Problema 18.20a, p. 843, escribe la transformada de una señal
 ## Ejemplo 18.2 del libro: el pulso rectangular
 
 :::: {.columns}
-::: {.column width="46%"}
-![](img/cap18/fig-18-04.png){fig-alt="Figura 18.4: el pulso rectangular f(t), de altura A entre t = −τ/2 y t = τ/2 y nulo fuera de ese intervalo, centrado en el origen." width="100%" style="max-height: 36vh"}
+::: {.column width="40%"}
+![](img/cap18/fig-18-04.png){fig-alt="Figura 18.4: el pulso rectangular f(t), de altura A entre t = −τ/2 y t = τ/2 y nulo fuera de ese intervalo, centrado en el origen." width="100%" style="max-height: 40vh"}
+:::
+::: {.column width="60%"}
+- Altura $A$, ancho $\tau$: integrable y par.
 
 $$
 \begin{aligned}
 F(\omega) &= \int_{-\tau/2}^{\tau/2} A\,e^{-j\omega t}\,dt \\
+&= \frac{2A}{\omega}\cdot\frac{e^{j\omega\tau/2} - e^{-j\omega\tau/2}}{2j} \\
 &= A\tau\,\frac{\text{sen}(\omega\tau/2)}{\omega\tau/2}
 \end{aligned}
 $$
 :::
-::: {.column width="54%"}
-![](img/cap18/fig-18-05.png){fig-alt="Figura 18.5: el espectro de amplitud |F(ω)| del pulso de altura 10 y ancho 2: un lóbulo principal de altura 20 en ω = 0, ceros en ±π, ±2π y ±3π, y lóbulos laterales cada vez más bajos entre ellos." width="100%" style="max-height: 46vh"}
-
-- $A = 10$, $\tau = 2$: $20\,\text{senc}\,\omega$.
-:::
 ::::
 
 ::: {.ref}
-Sección 18.2, ejemplo 18.2, figuras 18.4 y 18.5, p. 815.
+Sección 18.2, ejemplo 18.2, figura 18.4, p. 815.
 :::
 
 ::: {.notes}
 El ejemplo 18.2 del libro transforma un pulso aislado de altura A y ancho tau, centrado en el origen.
-Como la señal vale A sólo entre menos tau medios y tau medios, la integral se hace entre esos límites.
-La primitiva de la exponencial, evaluada en los dos extremos, deja una diferencia de exponenciales conjugadas, que es dos j por un seno.
-Ordenando, aparece A tau por seno de omega tau medios sobre omega tau medios: la función senc.
+La señal vale A sólo entre menos tau medios y tau medios; su área es finita, así que la definición se integra directamente entre esos límites.
+Como el pulso es real y par, se espera una transformada real y par.
+La primitiva de la exponencial es ella misma dividida por menos j omega.
+Evaluada en los dos extremos deja una diferencia de exponenciales conjugadas, que dividida por dos j es el seno de omega tau medios.
+Al multiplicar y dividir por tau medios aparece A tau, el área del pulso, por la función senc: seno de x sobre x, que vale uno en x igual a cero.
+:::
+
+## Ejemplo 18.2 del libro: solución y comprobación
+
+:::: {.columns}
+::: {.column width="46%"}
+![](img/cap18/fig-18-05.png){fig-alt="Figura 18.5: el espectro de amplitud |F(ω)| del pulso de altura 10 y ancho 2: un lóbulo principal de altura 20 en ω = 0, ceros en ±π, ±2π y ±3π, y lóbulos laterales cada vez más bajos entre ellos." width="100%" style="max-height: 60vh"}
+:::
+::: {.column width="54%"}
+- $A = 10$, $\tau = 2$: $F(\omega) = 20\,\text{senc}\,\omega$.
+- $F(0) = 20$, el área; ceros en $\omega = n\pi$.
+- Primer lóbulo lateral: 4.345 en 4.493 rad/s.
+- Energía: $A^2\tau = 200$ en los dos dominios.
+- El lóbulo principal lleva el 90.3 %.
+:::
+::::
+
+::: {.ref}
+Sección 18.2, ejemplo 18.2, figura 18.5, p. 815; sección 18.5 para la energía.
+:::
+
+::: {.notes}
 Con la altura 10 y el ancho 2 del tren de pulsos del capítulo 17, la transformada es veinte por senc de omega.
-La figura 18.5 dibuja su módulo: vale veinte en el origen, el área del pulso, y se anula en los múltiplos de pi.
-Es exactamente la envolvente de las líneas que se obtuvo al hacer crecer el período.
+La figura 18.5 dibuja su módulo: vale veinte en el origen, el área del pulso, y se anula en los múltiplos de pi, es decir cada medio hertz.
+Entre los ceros hay lóbulos laterales; el primero llega a 4.345, el 21.7 por ciento del valor central.
+Es la envolvente de las líneas que se obtuvo al hacer crecer el período.
+La integral numérica de la definición da 20 en el origen, 16.829 en un radián por segundo y cero en pi.
+Una comprobación por otro camino es la energía: en el tiempo, A cuadrado por tau, doscientos; en la frecuencia, la integral de cuatrocientos senc cuadrado dividida por pi, también doscientos.
+El lóbulo principal lleva 180.56, el 90.3 por ciento: casi toda la energía de un pulso está por debajo de su primer cero.
 :::
 
 ## Ejemplo 18.3 del libro: la exponencial de encendido
@@ -255,13 +354,12 @@ Es exactamente la envolvente de las líneas que se obtuvo al hacer crecer el per
 $$
 \begin{aligned}
 F(\omega) &= \int_0^{\infty} e^{-at}\,e^{-j\omega t}\,dt \\
-&= \int_0^{\infty} e^{-(a + j\omega)t}\,dt = \frac{1}{a + j\omega}
+&= \left.\frac{-e^{-(a + j\omega)t}}{a + j\omega}\right|_0^{\infty} = \frac{1}{a + j\omega}
 \end{aligned}
 $$
 
-- Converge si $a > 0$: la exponencial se apaga.
-- $\lvert F\rvert = 1/\sqrt{a^2 + \omega^2}$, un pasabajas con corte en $a$.
-- Con $a = 1/\tau$: la cd de una falla (ejemplo A).
+- Empieza en 0: la señal es nula para $t < 0$.
+- Converge si $a > 0$: $\lvert e^{-(a + j\omega)t}\rvert = e^{-at} \to 0$.
 :::
 ::::
 
@@ -272,9 +370,37 @@ Sección 18.2, ejemplo 18.3, figura 18.7, p. 815.
 ::: {.notes}
 El ejemplo 18.3 del libro transforma la exponencial de encendido de la figura 18.7: nula antes de cero, uno en el instante cero y decreciente después.
 Como la señal es nula para t negativo, la integral empieza en cero, y las dos exponenciales se juntan en una sola, con exponente menos a más j omega por t.
-Su primitiva se anula en infinito si a es positivo, y en cero deja uno sobre a más j omega.
-El módulo es uno sobre la raíz de a cuadrado más omega cuadrado: plano hasta omega igual a a y decreciente como uno sobre omega después, la forma de un pasabajas de primer orden.
-Es el par que más se usa en la red: con a igual a uno sobre tau describe la componente de cd de una corriente de falla, el ejemplo A de la sección 18.3.
+La primitiva es esa misma exponencial dividida por menos a más j omega.
+En el límite superior su módulo es e a la menos a t, porque el factor con j omega t tiene módulo uno, y con a positivo tiende a cero.
+En el límite inferior vale uno, y queda uno sobre a más j omega.
+La condición a positivo es necesaria: con a igual a cero la señal es el escalón, que necesita un impulso, y con a negativo la señal crece y no tiene transformada.
+:::
+
+## Ejemplo 18.3 del libro: solución y comprobación
+
+| $\omega$ | $\lvert F\rvert$ | Fase |
+|:--|:--|:--|
+| 0 | $1/a$ | $0^\circ$ |
+| $a$ | $1/(a\sqrt2)$ | $-45^\circ$ |
+| $\gg a$ | $\approx 1/\omega$ | $\to -90^\circ$ |
+
+: {tbl-colwidths="[30,40,30]"}
+
+- Un pasabajas con corte en $a$; con $a = 1/\tau$, la cd de una falla (ejemplo A).
+- Datos supuestos $a = 2$, $\omega = 1$: $F = 0.4472\angle{-26.57^\circ}$.
+- Comprobación: $f' = -af + \delta$ da $j\omega F = -aF + 1$.
+
+::: {.ref}
+Sección 18.2, ejemplo 18.3, p. 815; sección 18.3, ecuaciones (18.32) y (18.33), p. 820.
+:::
+
+::: {.notes}
+En forma polar, el módulo es uno sobre la raíz de a cuadrado más omega cuadrado y la fase, menos el arco tangente de omega sobre a.
+En el origen vale uno sobre a, el área de la señal; en omega igual a a baja al setenta por ciento, con una fase de menos cuarenta y cinco grados; por encima del corte decae como uno sobre omega.
+Es la forma de un pasabajas de primer orden.
+Es el par que más se usa en la red: con a igual a uno sobre tau describe la componente de cd de una corriente de falla, el ejemplo A.
+Con los datos supuestos de la comprobación, a igual a dos y omega igual a uno, la transformada es uno sobre dos más j: 0.4472 con menos 26.57 grados, y la integral numérica da el mismo resultado.
+Otra comprobación, sin integrar: la derivada de la señal es menos a por ella misma más un impulso, por el salto en cero; al transformar, j omega F es menos a F más uno.
 :::
 
 # 18.3 Propiedades de la transformada de Fourier
@@ -338,6 +464,34 @@ Las dos últimas filas son las más usadas.
 La convolución en el tiempo, que describe la respuesta de un sistema lineal, se vuelve un producto.
 El producto en el tiempo, a su vez, se vuelve una convolución en frecuencia dividida por dos pi: es lo que ocurre al observar una señal por una ventana finita, como hace un relé.
 Las demostraciones del libro ocupan las ecuaciones 18.13 a 18.51.
+:::
+
+## Origen de las propiedades: un cambio de variable
+
+$$
+\mathcal{F}[f(at)] = \frac1a\int_{-\infty}^{\infty} f(x)\,e^{-j(\omega/a)x}\,dx = \frac1a\,F\!\left(\frac{\omega}{a}\right)
+$$
+
+$$
+\mathcal{F}[f(t - t_0)] = \int_{-\infty}^{\infty} f(x)\,e^{-j\omega(x + t_0)}\,dx = e^{-j\omega t_0}F(\omega)
+$$
+
+- Escalamiento: $x = at$ con $a > 0$; con $a < 0$ se invierten los límites y queda $1/\lvert a\rvert$.
+- Retardo: $x = t - t_0$; la fase crece con $\omega$.
+
+::: {.ref}
+Sección 18.3, ecuaciones (18.16), (18.17), (18.21) y (18.22), pp. 817–818.
+:::
+
+::: {.notes}
+Las propiedades de la tabla se obtienen de la definición con un cambio de variable.
+En el escalamiento se llama x al producto a por t, de modo que dt es dx sobre a.
+Con a positivo los límites no cambian, y la integral que queda es la definición evaluada en omega sobre a, dividida por a.
+Con a negativo el cambio invierte además los límites de integración, lo que agrega un signo: los dos casos se reúnen en uno sobre el módulo de a.
+El libro desarrolla sólo el caso positivo.
+En el retardo se llama x a t menos t cero; el exponente queda con x más t cero, y el factor e a la menos j omega t cero, que no depende de x, se extrae de la integral.
+El corrimiento en frecuencia no necesita cambio de variable: basta reunir las dos exponenciales del integrando.
+La derivación se obtiene derivando la inversa respecto de t, lo que hace aparecer el factor j omega dentro de la integral.
 :::
 
 ## Escalamiento: breve en el tiempo, ancho en la frecuencia
@@ -419,6 +573,36 @@ La figura 18.12 lo muestra con dos pulsos iguales: su convolución es un triáng
 La versión dual, el producto en el tiempo, es observar una señal por una ventana: reaparece en la DFT de un ciclo.
 :::
 
+## Origen de la convolución y de la integración
+
+$$
+Y(\omega) = \int_{-\infty}^{\infty} h(\lambda)\left[\int_{-\infty}^{\infty} x(t - \lambda)\,e^{-j\omega t}\,dt\right]d\lambda
+$$
+
+- El corchete es $e^{-j\omega\lambda}X(\omega)$, por el retardo: queda $H(\omega)X(\omega)$.
+
+$$
+\int_{-\infty}^{t} f(\lambda)\,d\lambda = f(t) * u(t)
+\;\Leftrightarrow\;
+F(\omega)\left[\frac{1}{j\omega} + \pi\,\delta(\omega)\right]
+$$
+
+- $F(\omega)\,\delta(\omega) = F(0)\,\delta(\omega)$: el impulso lleva el área de $f$.
+
+::: {.ref}
+Sección 18.3, ecuaciones (18.45), (18.46) y (18.49) a (18.51), pp. 822 y 824.
+:::
+
+::: {.notes}
+La propiedad de convolución se obtiene transformando la integral de convolución y cambiando el orden de las dos integrales.
+La respuesta al impulso, que no depende de t, queda fuera de la integral interior.
+Lo que queda dentro del corchete es la transformada de la entrada retrasada lambda, que por la propiedad del retardo es la transformada de la entrada por e a la menos j omega lambda.
+La transformada de la entrada se extrae de la integral exterior, y lo que resta es la definición de H.
+Con la convolución se demuestra la propiedad de integración.
+El escalón de t menos lambda vale uno para lambda menor que t y cero después, así que multiplicar por él equivale a cortar la integral en t: integrar una señal es convolucionarla con el escalón.
+La transformada es entonces el producto por la del escalón; el impulso sólo actúa en omega igual a cero, y por eso su peso es pi por el área de la señal.
+:::
+
 ## Ejemplo 18.4 del libro: signo, doble lado y senc
 
 :::: {.columns}
@@ -426,17 +610,10 @@ La versión dual, el producto en el tiempo, es observar una señal por una venta
 ![](img/cap18/fig-18-13.png){fig-alt="Figura 18.13: la función signo sgn(t), que vale −1 para t < 0 y 1 para t > 0, con un salto de altura 2 en el origen." width="100%" style="max-height: 48vh"}
 :::
 ::: {.column width="64%"}
-$$
-f'(t) = 2\,\delta(t)
-\;\Rightarrow\;
-j\omega F(\omega) = 2,
-\quad
-F(\omega) = \frac{2}{j\omega}
-$$
-
-- a\) También con $u(t) - u(-t)$ o $2u(t) - 1$; sin impulso: media nula.
-- b\) $e^{-a\lvert t\rvert} = e^{-at}u(t) + e^{at}u(-t) \Leftrightarrow \dfrac{2a}{a^2 + \omega^2}$.
-- c\) Por dualidad: $\text{sen}\,t/t \Leftrightarrow \pi[u(\omega + 1) - u(\omega - 1)]$.
+- Tres transformadas sin integrar la definición.
+- a\) $\text{sgn}(t)$: no es integrable; con escalones o derivando.
+- b\) $e^{-a\lvert t\rvert}$: la de encendido más su imagen invertida.
+- c\) $\text{sen}\,t/t$: dualidad con el pulso del ejemplo 18.2.
 :::
 ::::
 
@@ -445,12 +622,64 @@ Sección 18.3, ejemplo 18.4, figura 18.13, pp. 826–827.
 :::
 
 ::: {.notes}
-El ejemplo 18.4 del libro tiene tres partes.
-La función signo de la figura 18.13 se obtiene de tres maneras, y las tres dan dos sobre j omega; la más corta es derivarla, porque su derivada es un impulso de peso dos, el salto en el origen.
-No queda impulso en omega igual a cero porque el valor medio de la función signo es nulo.
-La exponencial de doble lado es la de encendido más su versión invertida, y la suma de las dos transformadas es real y par, como la señal.
-Por último, el pulso de ancho dos da dos seno de omega sobre omega, y la dualidad convierte ese par en otro: seno de t sobre t tiene un espectro rectangular entre menos uno y uno.
+El ejemplo 18.4 del libro tiene tres partes, y ninguna se resuelve integrando la definición: cada una se construye con pares conocidos y una propiedad.
+La función signo de la figura 18.13 vale menos uno antes de cero y uno después; no es absolutamente integrable y la integral directa no converge.
+Se la escribe con escalones, cuya transformada ya se conoce, o se la deriva.
+La exponencial de doble lado es la de encendido del ejemplo 18.3 más su imagen invertida en el tiempo, y se resuelve con linealidad e inversión.
+La tercera, seno de t sobre t, tiene la misma forma que la transformada del pulso del ejemplo 18.2, pero con el tiempo en el lugar de la frecuencia: es el caso típico de la dualidad.
 Errata del libro: Problema 18.32b, p. 844, da F₂(ω) = 2e^(|ω|); debe decir 2e^(−|ω|), porque 2e^(|ω|) crece sin límite y la integral inversa (18.9) diverge, mientras que 2e^(−|ω|) tiene inversa, (2/π)/(1 + t²), por el par dual (18.42).
+:::
+
+## Ejemplo 18.4 del libro: la función signo, de tres maneras
+
+$$
+\left(\pi\,\delta(\omega) + \frac{1}{j\omega}\right) - \left(\pi\,\delta(-\omega) + \frac{1}{-j\omega}\right) = \frac{2}{j\omega}
+$$
+
+$$
+-2\pi\,\delta(\omega) + 2\left(\pi\,\delta(\omega) + \frac{1}{j\omega}\right) = \frac{2}{j\omega}
+$$
+
+- Con $u(t) - u(-t)$ y con $-1 + 2u(t)$: los impulsos se cancelan.
+- Derivando: $f' = 2\,\delta(t)$, y $j\omega F = 2$.
+- La derivada pierde las constantes: sirve si el valor medio es nulo.
+
+::: {.ref}
+Sección 18.3, ejemplo 18.4a, p. 826.
+:::
+
+::: {.notes}
+La función signo se obtiene de tres maneras.
+Como diferencia entre un escalón y su imagen invertida: la transformada del escalón menos la misma expresión evaluada en menos omega; como el impulso es par, los dos impulsos se cancelan y los términos uno sobre j omega se suman.
+Como menos uno más dos veces el escalón: la constante aporta un impulso de peso menos dos pi, que cancela el del escalón doble.
+Derivando: la función es constante salvo en el origen, donde salta dos, así que su derivada es un impulso de peso dos, y j omega por F es igual a dos.
+Las tres dan dos sobre j omega, imaginaria e impar como corresponde a una señal real e impar.
+La tercera forma tiene una condición de validez: la derivada no distingue la señal de la misma señal más una constante.
+Aplicada al escalón daría uno sobre j omega, sin el impulso de su valor medio.
+Como comprobación, la función signo amortiguada con épsilon de un milésimo da menos j 1.999998 en un radián por segundo, contra menos j dos.
+:::
+
+## Ejemplo 18.4 del libro: doble lado, senc y comprobación
+
+$$
+\frac{1}{a + j\omega} + \frac{1}{a - j\omega} = \frac{2a}{a^2 + \omega^2}
+$$
+
+- b\) Real y par; $F(0) = 2/a$, el área de la señal.
+- c\) Pulso de ancho 2: $2\,\text{sen}\,\omega/\omega$; por dualidad, $\text{sen}\,t/t \Leftrightarrow \pi[u(\omega + 1) - u(\omega - 1)]$.
+- Con $a = 1$, $F(2) = 0.4$; la inversa del rectángulo en $t = 2$ s da 0.4546.
+
+::: {.ref}
+Sección 18.3, ejemplo 18.4b y c, pp. 826–827; comprobación propia.
+:::
+
+::: {.notes}
+La exponencial de doble lado es la suma de la de encendido y su imagen; al invertir el tiempo se invierte la frecuencia, y la suma de las dos fracciones, reducida a común denominador, es dos a sobre a cuadrado más omega cuadrado.
+Es real y par, como la señal, y en el origen vale dos sobre a, su área.
+Para la tercera, el pulso de altura uno y ancho dos da dos seno de omega sobre omega.
+La dualidad convierte ese par en otro: dos seno de t sobre t tiene por transformada dos pi por el pulso, ahora en la frecuencia; dividiendo por dos, seno de t sobre t tiene un espectro rectangular de altura pi entre menos uno y uno.
+Es una señal sin componentes por encima de un radián por segundo, el modelo de señal limitada en banda del muestreo.
+Las comprobaciones numéricas: con a igual a uno, la integral de la definición en dos radianes por segundo da 0.4; la inversa del rectángulo en dos segundos da 0.4546, seno de dos sobre dos.
 :::
 
 ## Ejemplo 18.5 del libro: el triángulo, derivando dos veces
@@ -460,19 +689,10 @@ Errata del libro: Problema 18.32b, p. 844, da F₂(ω) = 2e^(|ω|); debe decir 2
 ![](img/cap18/fig-18-14.png){fig-alt="Figura 18.14: el triángulo f(t), que sube linealmente de 0 en t = −1 a 1 en t = 0 y baja a 0 en t = 1." width="100%" style="max-height: 40vh"}
 :::
 ::: {.column width="60%"}
-$$
-\begin{aligned}
-(j\omega)^2F(\omega) &= e^{j\omega} - 2 + e^{-j\omega} \\
-&= 2\cos\omega - 2
-\end{aligned}
-$$
-
-$$
-F(\omega) = \frac{2(1 - \cos\omega)}{\omega^2}
-$$
-
-- $F(0) = 1$, el área del triángulo.
-- Decae como $1/\omega^2$: más rápido que el pulso.
+- Triángulo de altura 1 y base 2: $f = 1 - \lvert t\rvert$.
+- La definición exige integrar por partes en dos tramos.
+- Más corto: derivar hasta tener sólo impulsos.
+- Después, $\mathcal{F}[f''] = (j\omega)^2F(\omega)$.
 :::
 ::::
 
@@ -482,18 +702,18 @@ Sección 18.3, ejemplo 18.5, figura 18.14, pp. 827–828.
 
 ::: {.notes}
 El ejemplo 18.5 del libro transforma el triángulo de altura uno y base dos de la figura 18.14 sin integrar la definición.
-La idea es derivar hasta llegar a impulsos, cuyas transformadas son exponenciales, y después volver con la propiedad de derivación: derivar dos veces multiplica la transformada por j omega al cuadrado.
-La diapositiva siguiente muestra las dos derivadas.
-La suma de las tres exponenciales es dos coseno de omega menos dos, y despejando queda dos por uno menos coseno de omega, sobre omega cuadrado.
-Un control: cuando omega tiende a cero, la expresión tiende a uno, que es el área del triángulo.
-El espectro cae como uno sobre omega cuadrado, más rápido que el del pulso, porque el triángulo no tiene saltos.
+La integral directa es posible, pero exige una integración por partes en cada uno de los dos tramos.
+La idea es derivar la señal hasta que sólo queden impulsos, cuyas transformadas son exponenciales por el ejemplo 18.1, y después volver con la propiedad de derivación: derivar dos veces multiplica la transformada por j omega al cuadrado.
+Es el método abreviado habitual para una señal hecha de tramos rectos.
+Es válido aquí porque el triángulo es nulo a los dos lados y no tiene ninguna constante que la derivada elimine.
 :::
 
-## Ejemplo 18.5: la primera y la segunda derivada
+## Ejemplo 18.5 del libro: las dos derivadas
 
-![](img/cap18/fig-18-15.png){fig-alt="Figura 18.15: a) la primera derivada f′(t), que vale 1 entre −1 y 0 y −1 entre 0 y 1; b) la segunda derivada f″(t), tres impulsos: de peso 1 en t = −1 y en t = 1, y de peso −2 en t = 0." width="100%" style="max-height: 56vh"}
+![](img/cap18/fig-18-15.png){fig-alt="Figura 18.15: a) la primera derivada f′(t), que vale 1 entre −1 y 0 y −1 entre 0 y 1; b) la segunda derivada f″(t), tres impulsos: de peso 1 en t = −1 y en t = 1, y de peso −2 en t = 0." width="100%" style="max-height: 48vh"}
 
 - $f''(t) = \delta(t + 1) - 2\,\delta(t) + \delta(t - 1)$: tres impulsos, tres exponenciales.
+- $(j\omega)^2F(\omega) = e^{j\omega} - 2 + e^{-j\omega} = 2\cos\omega - 2$.
 
 ::: {.ref}
 Sección 18.3, ejemplo 18.5, figura 18.15, pp. 827–828.
@@ -503,37 +723,86 @@ Sección 18.3, ejemplo 18.5, figura 18.15, pp. 827–828.
 La primera derivada del triángulo, en la parte a, es un pulso de altura uno entre menos uno y cero, donde el triángulo sube, seguido de un pulso de altura menos uno entre cero y uno, donde baja.
 La segunda derivada, en la parte b, sólo tiene impulsos, uno por cada salto de la primera: de peso uno en menos uno, de peso menos dos en el origen, donde la derivada cae de uno a menos uno, y de peso uno en más uno.
 Cada impulso corrido t cero se transforma en e a la menos j omega t cero, así que la transformada de la segunda derivada es e a la j omega menos dos más e a la menos j omega.
-Es el método abreviado habitual: una señal hecha de tramos rectos se deriva hasta que sólo quedan impulsos.
+Las dos exponenciales conjugadas suman dos coseno de omega.
+:::
+
+## Ejemplo 18.5 del libro: solución y comprobación
+
+$$
+F(\omega) = \frac{2(1 - \cos\omega)}{\omega^2} = \text{senc}^2\,\frac{\omega}{2}
+$$
+
+- $F(0) = 1$, el área; ceros en $\omega = 2n\pi$; decae como $1/\omega^2$.
+- Por la definición, con `quad`: $F(1) = 0.919395$ y $F(\pi) = 0.405285$.
+- Por convolución de dos pulsos de ancho 1: $\text{senc}^2(0.5) = 0.919395$.
+
+::: {.ref}
+Sección 18.3, ejemplo 18.5, p. 828; ecuación (18.44), p. 822; comprobación propia.
+:::
+
+::: {.notes}
+Como j omega al cuadrado es menos omega cuadrado, al despejar queda dos por uno menos coseno de omega, sobre omega cuadrado.
+Con la identidad del ángulo mitad, la misma expresión es senc al cuadrado de omega medios: nunca es negativa y se anula en los múltiplos de dos pi.
+Cuando omega tiende a cero la expresión tiende a uno, el área del triángulo.
+El espectro cae como uno sobre omega cuadrado, más rápido que el del pulso, porque el triángulo no tiene saltos.
+Hay dos comprobaciones.
+La integral de la definición, que por la simetría par se reduce a dos veces la integral de uno menos t por coseno de omega t, da 0.919395 en un radián por segundo y 0.405285 en pi, iguales a la fórmula.
+Por otro camino, el triángulo es la convolución de dos pulsos de altura y ancho uno, cada uno con transformada senc de omega medios; el producto de las dos da el mismo valor.
 :::
 
 ## Ejemplo 18.6 del libro: dos inversas por fracciones parciales
 
 $$
-F(\omega) = \frac{10j\omega + 4}{(j\omega)^2 + 6j\omega + 8},
+F(\omega) = \frac{10j\omega + 4}{(j\omega)^2 + 6j\omega + 8}
+\;\to\;
+F(s) = \frac{10s + 4}{(s + 4)(s + 2)}
+$$
+
+$$
+A = \left.\frac{10s + 4}{s + 2}\right|_{s = -4} = 18,
 \qquad
-\frac{10s + 4}{(s + 4)(s + 2)} = \frac{18}{s + 4} - \frac{8}{s + 2}
+B = \left.\frac{10s + 4}{s + 4}\right|_{s = -2} = -8
 $$
 
-- a\) Con $s$ en lugar de $j\omega$: $f(t) = (18e^{-4t} - 8e^{-2t})\,u(t)$.
-
-$$
-G(\omega) = \frac{\omega^2 + 21}{\omega^2 + 9} = 1 + \frac{12}{\omega^2 + 9}
-$$
-
-- b\) $g(t) = \delta(t) + 2e^{-3\lvert t\rvert}$: de doble lado, sin equivalente en Laplace unilateral.
+- a\) Con $s$ en lugar de $j\omega$: $F = A/(s + 4) + B/(s + 2)$.
+- Cada fracción $1/(a + j\omega)$ es una exponencial de encendido.
 
 ::: {.ref}
-Sección 18.3, ejemplo 18.6, pp. 828–829.
+Sección 18.3, ejemplo 18.6a, p. 828.
 :::
 
 ::: {.notes}
 El ejemplo 18.6 del libro invierte dos transformadas, y no tiene figura: son cálculos.
-En la primera, para evitar el álgebra con j omega, se escribe s en su lugar mientras dura el cálculo.
-El denominador se factoriza como s más cuatro por s más dos, y los residuos son dieciocho y menos ocho.
-Con la tabla, cada fracción es una exponencial de encendido, y la señal es nula antes de cero.
-En la segunda, la división deja uno más doce sobre omega cuadrado más nueve.
-El uno es un impulso, y la fracción es dos veces la del par de la exponencial de doble lado con a igual a tres.
+La primera es un cociente de polinomios en j omega.
+Para simplificar el álgebra se escribe s en su lugar mientras dura el cálculo, lo que es válido porque los polos quedan en el semiplano izquierdo.
+El denominador se factoriza como s más cuatro por s más dos.
+Cada residuo se obtiene suprimiendo su factor del denominador y evaluando el resto en el polo: menos treinta y seis sobre menos dos, dieciocho, y menos dieciséis sobre dos, menos ocho.
+Al volver a j omega, cada fracción es el par de la exponencial de encendido, con a igual a cuatro y a igual a dos.
+La segunda transformada, que se resuelve en la diapositiva siguiente, es real y par en omega, de modo que su señal existe a los dos lados del origen.
+:::
+
+## Ejemplo 18.6 del libro: solución y comprobación
+
+$$
+G(\omega) = \frac{\omega^2 + 21}{\omega^2 + 9} = 1 + 2\cdot\frac{2\cdot 3}{3^2 + \omega^2}
+$$
+
+- a\) $f(t) = (18e^{-4t} - 8e^{-2t})\,u(t)$.
+- b\) $g(t) = \delta(t) + 2e^{-3\lvert t\rvert}$: de doble lado.
+- Áreas: $F(0) = 0.5 = 18/4 - 8/2$; $G(0) = 2.3333 = 1 + 4/3$.
+- $F \approx 10/j\omega$ en alta frecuencia: $f(0^+) = 10$.
+
+::: {.ref}
+Sección 18.3, ejemplo 18.6, pp. 828–829; comprobación propia.
+:::
+
+::: {.notes}
+En la segunda, el numerador y el denominador tienen el mismo grado, así que primero se separa una constante: sumando y restando nueve, queda uno más doce sobre omega cuadrado más nueve.
+El uno es la transformada de un impulso, y la fracción es dos veces el par de la exponencial de doble lado con a igual a tres.
 El resultado existe para tiempos negativos, algo que la transformada de Laplace unilateral no puede representar.
+Las comprobaciones usan los valores extremos de la frecuencia.
+En omega igual a cero, cada transformada vale el área de su señal: 0.5 en la primera y 2.3333 en la segunda.
+En las frecuencias altas, la primera se comporta como diez sobre j omega, la transformada de un salto de diez, que es el valor inicial de la señal.
 Errata del libro: Figura 18.38, p. 844, rotula t el eje horizontal de la gráfica de F(ω); debe decir ω, porque la figura muestra la transformada que el problema 18.34 pide invertir, y la variable de F es la frecuencia.
 :::
 
@@ -569,7 +838,8 @@ Allí vale 44.9 amperios segundo, veintitrés decibeles por debajo del origen, p
 
 ![](img/cap15/esquema-cortocircuito.png){fig-alt="Esquema propio del ejemplo, por fase: la red vista desde la barra, una fuente Vm sen(ωt + α) con el + arriba en serie con R = 0.05377 Ω y L = 2.4198 mH (13.2 kV, 50 Hz, τ = L/R = 45 ms), lleva la corriente i hacia la barra; de la barra a la línea inferior, un interruptor que cierra en t = 0 representa la falla franca; antes de la falla, i(0) = 0." width="100%" style="max-height: 50vh"}
 
-- Con $\alpha = -4.05^\circ$, la cd es máxima: $i = I_m(e^{-t/\tau} - \cos\omega_1t)$; lo usan los ejemplos A, B y D.
+- Con $\alpha = -4.05^\circ$, la cd es máxima: $i = I_m(e^{-t/\tau} - \cos\omega_1t)$.
+- Lo usan los ejemplos A, B y D.
 
 ::: {.ref}
 Esquema propio del capítulo 15 (sección 15.6), con los datos supuestos del capítulo 7 (sección 7.9).
@@ -609,7 +879,7 @@ Por encima del corte el espectro sólo depende del salto inicial, I m sobre omeg
 Cerca de un generador la constante de tiempo puede ser el doble.
 La propiedad de escalamiento con a igual a un medio da la nueva transformada sin cálculo adicional: el valor en cero se duplica y el corte baja a la mitad.
 En 50 hertz, en cambio, el espectro cambia sólo un 0.19 por ciento.
-Una cd más larga agrega contenido sólo en las frecuencias muy bajas.
+Una cd más larga agrega contenido sólo en las frecuencias más bajas.
 :::
 
 ## Ejemplo A: una banda, no una línea
@@ -735,6 +1005,7 @@ Hay tres controles.
 La tensión parte de cero, como corresponde a un capacitor descargado, y vuelve a cero, porque la entrada se extingue.
 Su máximo está donde se igualan las derivadas de las dos exponenciales, a los 0.7167 segundos, con 0.2329 voltios.
 Además, pasado el primer segundo domina el término lento, el del circuito.
+Otra comprobación: la solución cumple la ecuación diferencial del circuito, dos por la derivada de la salida más la salida igual a la entrada.
 Por Parseval, la entrada lleva 0.6667 joules en un ohm y la salida sólo 0.0952: el filtro rechaza casi todo lo que la entrada tenía por encima de su corte.
 :::
 
@@ -756,7 +1027,8 @@ C1 2 0 1 IC=0
 :::
 ::: {.column width="42%"}
 - La fuente comportamental es la exponencial misma.
-- 0.5 s: 0.22227 V; 2 s: 0.14616 V; 4 s: 0.054132 V.
+- 0.5 s: 0.22227 V; 2 s: 0.14616 V.
+- 4 s: 0.054132 V.
 - Máximo: 0.23294 V a los 0.7167 s.
 - Igual a la fórmula en cinco cifras.
 :::
@@ -828,7 +1100,7 @@ Sección 18.4, ejemplo 18.8, p. 831; verificación propia con ngspice.
 ::: {.notes}
 En la integral inversa, los impulsos seleccionan el valor del resto del integrando en más y menos dos.
 Los dos términos son conjugados, así que su suma es dos veces la parte real del primero.
-Como uno más j seis vale 6.083 con un ángulo de 80.54 grados, la corriente es una senoide de 3.288 amperios atrasada 80.54 grados.
+Como uno más j seis vale 6.083 (el libro redondea la última cifra y escribe 6.082) con un ángulo de 80.54 grados, la corriente es una senoide de 3.288 amperios atrasada 80.54 grados.
 Con fasores se obtiene en dos líneas: el seno es un coseno atrasado noventa grados, H en j dos vale 0.3288 con 9.46 grados, y el producto es el mismo fasor.
 Los impulsos seleccionan H en más y menos omega cero, y la inversa reconstruye la senoide.
 Lo que la transformada agrega es que el mismo procedimiento sirve cuando la entrada no es una senoide.
@@ -889,9 +1161,63 @@ El libro lo resume así: «De hecho, |F(ω)|² es a veces conocida como la densi
 La diferencia con el Parseval del capítulo 17 es conceptual: allí la señal periódica tenía energía infinita, y lo que se repartía en las líneas era la potencia; aquí la energía es finita y ninguna frecuencia aislada lleva energía.
 :::
 
+## Origen del teorema de Parseval
+
+$$
+W_{1\Omega} = \int_{-\infty}^{\infty} f(t)\left[\frac{1}{2\pi}\int_{-\infty}^{\infty} F(\omega)\,e^{j\omega t}\,d\omega\right]dt
+$$
+
+$$
+W_{1\Omega} = \frac{1}{2\pi}\int_{-\infty}^{\infty} F(\omega)\left[\int_{-\infty}^{\infty} f(t)\,e^{j\omega t}\,dt\right]d\omega
+$$
+
+- El segundo corchete es $F(-\omega)$, igual a $F^*(\omega)$ si $f$ es real.
+- $F(\omega)F^*(\omega) = \lvert F(\omega)\rvert^2$: señales reales de energía finita.
+
+::: {.ref}
+Sección 18.5, ecuaciones (18.60) a (18.63), pp. 832–833.
+:::
+
+::: {.notes}
+La demostración del teorema tiene tres pasos.
+Se escribe el cuadrado de la señal como el producto de dos factores iguales y se reemplaza uno de ellos por la transformada inversa: es la primera fórmula.
+Después se cambia el orden de integración, de modo que la integral sobre el tiempo quede en el interior: es la segunda.
+El corchete es ahora la definición de la transformada, pero con el exponente positivo, es decir, evaluada en menos omega.
+Para una señal real, la transformada en menos omega es el conjugado de la transformada en omega.
+Por último, el producto de un número complejo por su conjugado es el cuadrado de su módulo, y resulta el teorema.
+La demostración muestra sus condiciones de validez: la señal es real y su energía es finita.
+Una senoide eterna o un escalón, que tienen energía infinita, quedan fuera; para una señal periódica vale la versión del capítulo 17, con potencia.
+:::
+
 ## Ejemplo 18.9 del libro: la energía en un resistor de 10 Ω
 
 - $v(t) = 5e^{-3t}u(t)$ V sobre 10 Ω: se busca la energía que disipa.
+- Con una tensión, $p = v^2/R$: la energía de 1 Ω se divide por $R$.
+
+$$
+W = \frac{1}{R}\int_{-\infty}^{\infty} v^2(t)\,dt
+$$
+
+$$
+V(\omega) = \frac{5}{3 + j\omega},
+\qquad
+\lvert V(\omega)\rvert^2 = \frac{25}{9 + \omega^2}
+$$
+
+::: {.ref}
+Sección 18.5, ejemplo 18.9, pp. 833–834.
+:::
+
+::: {.notes}
+El ejemplo 18.9 del libro calcula la energía de una tensión exponencial aplicada a un resistor de diez ohms, por los dos caminos, y no tiene figura.
+El teorema de Parseval está escrito para un ohm, de modo que con otra resistencia hay que volver a la potencia.
+Una tensión sobre un resistor disipa v cuadrado sobre R: la energía es la de un ohm dividida por la resistencia.
+Para una corriente sería i cuadrado por R, y la energía de un ohm se multiplicaría.
+En el tiempo, la tensión es nula antes de cero y su cuadrado es veinticinco e a la menos seis t.
+En la frecuencia, el par de la exponencial de encendido con a igual a tres da cinco sobre tres más j omega, y su módulo al cuadrado es veinticinco sobre nueve más omega cuadrado, cuya primitiva es un arco tangente.
+:::
+
+## Ejemplo 18.9 del libro: solución y comprobación
 
 $$
 W = \frac{1}{10}\int_0^{\infty} 25e^{-6t}\,dt = \frac{25}{60} = 0.4167\ \text{J}
@@ -901,46 +1227,69 @@ $$
 W = \frac{1}{10\pi}\int_0^{\infty} \frac{25\,d\omega}{9 + \omega^2} = \frac{25}{60} = 0.4167\ \text{J}
 $$
 
+- Por la corriente: $i = 0.5e^{-3t}$ A, y $10\int i^2\,dt = 0.4167$ J.
 - El libro multiplica por 10 y da 41.67 J: vale para una corriente de $5e^{-3t}$ A.
 
 ::: {.ref}
-Sección 18.5, ejemplo 18.9, pp. 833–834.
+Sección 18.5, ejemplo 18.9, pp. 833–834; comprobación propia.
 :::
 
 ::: {.notes}
-El ejemplo 18.9 del libro calcula la energía de una tensión exponencial aplicada a un resistor de diez ohms, por los dos caminos.
-En el tiempo, la potencia es v cuadrado sobre R, y la integral de veinticinco e a la menos seis t da veinticinco sextos, que divididos por diez son 0.4167 joules.
-En la frecuencia, la transformada es cinco sobre tres más j omega, su módulo al cuadrado es una arcotangente al integrarlo, y el resultado es el mismo.
+En el tiempo, la integral de veinticinco e a la menos seis t da veinticinco sextos, que divididos por diez son 0.4167 joules.
+En la frecuencia, el arco tangente entre cero e infinito aporta pi medios, y el resultado es el mismo, veinticinco sesentavos.
+Una comprobación por otro camino usa la corriente: la tensión dividida por diez ohms es 0.5 e a la menos tres t amperios, y diez por la integral de su cuadrado da también 0.4167 joules.
 Errata del libro: Ejemplo 18.9, pp. 833–834, calcula W₁₀Ω = 10 ∫ f²(t) dt = 41.67 J para la tensión v(t) = 5e^(−3t) u(t) V del resistor de 10 Ω; debe decir W = (1/10) ∫ v²(t) dt = 0.4167 J, porque una tensión v sobre un resistor R disipa la potencia v²/R, y el factor R corresponde a una corriente: 41.67 J es la energía de una corriente de 5e^(−3t) u(t) A en 10 Ω.
 :::
 
 ## Ejemplo 18.10 del libro: la energía en una banda
 
 - $v = e^{-2t}u(t)$ en 1 Ω: se busca la fracción de la energía en $\lvert\omega\rvert < 10$ rad/s.
+- La energía de una banda sólo se calcula en la frecuencia.
 
 $$
-\lvert F(\omega)\rvert^2 = \frac{1}{4 + \omega^2}
+\lvert F(\omega)\rvert^2 = \frac{1}{4 + \omega^2},
+\qquad
+\int\frac{d\omega}{4 + \omega^2} = \frac12\arctan\frac{\omega}{2}
 $$
 
-$$
-\begin{aligned}
-W &= \frac{1}{\pi}\int_0^{\infty}\frac{d\omega}{4 + \omega^2} = 0.25\,\text{J} \\
-W_{\lvert\omega\rvert < 10} &= \frac{1}{\pi}\int_0^{10}\frac{d\omega}{4 + \omega^2} = 0.2186\,\text{J}
-\end{aligned}
-$$
-
-- Fracción: 87.4 %. Para $e^{-at}u(t)$: $(2/\pi)\arctan(\omega_b/a)$.
+- Banda simétrica: se integra de 0 a 10 con el factor $1/\pi$.
 
 ::: {.ref}
 Sección 18.5, ejemplo 18.10, p. 834.
 :::
 
 ::: {.notes}
+El ejemplo 18.10 del libro pide qué parte de la energía de una exponencial está en una banda, y no tiene figura.
+La energía total se puede calcular en cualquiera de los dos dominios, pero la de una banda sólo en la frecuencia.
 La transformada de la exponencial es uno sobre dos más j omega, y su módulo al cuadrado es uno sobre cuatro más omega cuadrado.
-Las dos integrales son arcos tangentes.
-La energía total es 0.25 joules, igual a la integral en el tiempo de e a la menos cuatro t.
-La que está por debajo de diez radianes por segundo es el arco tangente de cinco sobre dos pi, 0.2186 joules: el 87.4 por ciento.
+La banda pedida es simétrica, de menos diez a diez; como el módulo al cuadrado es par, basta integrar de cero a diez con el factor uno sobre pi, que ya cuenta la mitad negativa.
+La primitiva es un medio del arco tangente de omega medios, con el ángulo en radianes.
+Errata del libro: Ejemplo 18.10, p. 834, escribe ½ tan¹(ω/2) como primitiva en la integral de la banda de 0 a 10 rad/s; debe decir ½ tan⁻¹(ω/2), porque la primitiva de 1/(4 + ω²) es el arco tangente, como en la integral de la energía total del mismo ejemplo y en la línea siguiente, que evalúa tan⁻¹ 5.
+:::
+
+## Ejemplo 18.10 del libro: solución y comprobación
+
+$$
+\begin{aligned}
+W_{1\Omega} &= \frac{1}{2\pi}\cdot\frac{\pi}{2} = 0.25\,\text{J} \\
+W_{\lvert\omega\rvert < 10} &= \frac{1}{2\pi}\arctan 5 = \frac{1.3734}{2\pi} = 0.2186\,\text{J}
+\end{aligned}
+$$
+
+- Fracción: $0.2186/0.25 = 87.4\,\%$.
+- Para $e^{-at}u(t)$: $(2/\pi)\arctan(\omega_b/a)$; la mitad, bajo $\omega_b = a$.
+- En el tiempo: $\int_0^\infty e^{-4t}\,dt = 0.25$ J.
+
+::: {.ref}
+Sección 18.5, ejemplo 18.10, pp. 834–835; comprobación propia.
+:::
+
+::: {.notes}
+La energía total es un medio de pi medios sobre pi: 0.25 joules, igual a la integral en el tiempo de e a la menos cuatro t.
+La que está por debajo de diez radianes por segundo es el arco tangente de cinco, 1.3734 radianes, sobre dos pi: 0.2186 joules, el 87.4 por ciento.
 Para cualquier exponencial de encendido, la fracción por debajo de omega b depende sólo del cociente entre la banda y la frecuencia de corte de la señal; es la fórmula que se usó para la cd de la falla.
+Con la banda igual al corte, la fracción es exactamente la mitad.
+La integral numérica de la banda da 0.21858 joules.
 Los problemas de práctica 18.9 y 18.10 dan 50 joules para una exponencial de doble lado y un 84.4 por ciento por debajo de cuatro radianes por segundo.
 :::
 
@@ -1116,8 +1465,8 @@ Sección 18.7.1, ecuaciones (18.67) y (18.68), figuras 18.22 a 18.24, pp. 836–
 Una señal de audio no se transmite directamente: se monta sobre una portadora de alta frecuencia.
 La definición del libro: «La modulación de amplitud (AM) es un proceso mediante el cual la amplitud de la portadora se controla por la señal modulante» — p. 836.
 La propiedad de modulación da el espectro sin cálculo: la portadora son dos impulsos, y el espectro de la modulante aparece copiado, con mitad de altura, a cada lado de ella.
-Con un tono son tres líneas; con una modulante real, cada banda lateral ocupa f u hertz, y dos emisoras más cercanas que dos f u se superponen.
-El receptor recupera la modulante por demodulación.
+Con un tono son tres líneas; con una modulante real, cada banda lateral ocupa f u hertz.
+Errata del libro: Sección 18.7.1, p. 836, remite a «el ejemplo 18.1 o la tabla 18.1» para la transformada de la función coseno; debe decir tabla 18.2, porque la tabla 18.1 reúne las propiedades y el par de cos ω₀t está en la tabla 18.2, la de los pares de transformadas.
 Errata del libro: Sección 18.7.1, p. 836, dice que la senoide de frecuencia ωc − ωm «se conoce como banda lateral»; debe decir banda lateral inferior, porque la de ωc + ωm es la superior y la figura 18.23 rotula «Banda lateral inferior» la línea de ωc − ωm.
 :::
 
@@ -1126,8 +1475,7 @@ Errata del libro: Sección 18.7.1, p. 836, dice que la senoide de frecuencia ωc
 ![](img/cap18/fig-18-24.png){fig-alt="Figura 18.24: a) el espectro de amplitud |M(ω)| de una modulante limitada en banda, un arco que va de 0 a su frecuencia máxima, rotulada ωm; b) el espectro |F(ω)| de la señal de AM: la portadora, una línea en ωc, con una copia del arco a cada lado, de ωc − ωm a ωc y de ωc a ωc + ωm." width="100%" style="max-height: 42vh"}
 
 - Música de 15 Hz a 30 kHz sobre una portadora de 1.2 MHz.
-- Inferior: 1 170 000 a 1 199 985 Hz; superior: 1 200 015 a 1 230 000 Hz.
-- Entre 1 199 985 y 1 200 015 Hz, sólo la portadora: la música no baja de 15 Hz.
+- Cada componente $f_m$ da dos líneas: $f_c - f_m$ y $f_c + f_m$.
 
 ::: {.ref}
 Sección 18.7.1, ejemplo 18.11, p. 838; figura 18.24, p. 837.
@@ -1135,10 +1483,35 @@ Sección 18.7.1, ejemplo 18.11, p. 838; figura 18.24, p. 837.
 
 ::: {.notes}
 El ejemplo 18.11 del libro no tiene figura propia; la 18.24 de la sección dibuja el caso: el espectro de la modulante, copiado a cada lado de la portadora.
-La banda lateral inferior es la portadora menos las frecuencias de la música, y va de 1 170 000 a 1 199 985 hertz.
+La razón es la identidad del producto de cosenos: una componente de frecuencia f m multiplicada por la portadora es la semisuma de dos cosenos, uno en la frecuencia diferencia y otro en la frecuencia suma.
+Cada componente de la música produce, entonces, una línea por debajo de la portadora y otra por encima.
+Los bordes de cada banda corresponden a las componentes extremas de la música, 15 hertz y 30 kilohertz.
+En la banda inferior el orden se invierte: la componente más aguda queda en la frecuencia más baja.
+A diferencia de la figura, donde el espectro de la modulante comienza en cero, la música no tiene componentes por debajo de 15 hertz.
+:::
+
+## Ejemplo 18.11 del libro: solución y comprobación
+
+| Banda lateral | Desde (Hz) | Hasta (Hz) |
+|:--|:--|:--|
+| Inferior | 1 170 000 | 1 199 985 |
+| Superior | 1 200 015 | 1 230 000 |
+
+: {tbl-colwidths="[34,33,33]"}
+
+- Entre 1 199 985 y 1 200 015 Hz, sólo la portadora.
+- Cada banda mide 29 985 Hz, el ancho de la música.
+- $2 \cdot 29\,985 + 30 = 60\,000$ Hz, el doble de 30 kHz.
+
+::: {.ref}
+Sección 18.7.1, ejemplo 18.11, p. 838; comprobación propia.
+:::
+
+::: {.notes}
+La banda lateral inferior es la portadora menos las frecuencias de la música: va de 1 200 000 menos 30 000, que son 1 170 000 hertz, a 1 200 000 menos 15, que son 1 199 985 hertz.
 La superior es la portadora más esas frecuencias, de 1 200 015 a 1 230 000 hertz.
-A diferencia de la figura, donde el espectro de la modulante comienza en cero, la música no tiene componentes por debajo de 15 hertz, así que entre las bandas queda un intervalo de treinta hertz con la portadora sola.
-La señal ocupa sesenta kilohertz, el doble del ancho de la música.
+Entre las dos bandas queda un intervalo de treinta hertz con la portadora sola.
+Como comprobación, cada banda tiene el ancho de la música, 29 985 hertz, y las dos bandas más el intervalo central suman sesenta kilohertz, el doble de la frecuencia más alta de la modulante.
 Errata del libro: Ejemplo 18.11, p. 838, escribe «1 200 000 − 30 000 Hz − 1 170 000 Hz» y, del mismo modo, las dos líneas siguientes; debe decir «= 1 170 000 Hz», «= 1 199 985 Hz» y «= 1 200 015 Hz», porque el segundo signo es el resultado de la operación, como en la cuarta línea, que sí dice «= 1 230 000 Hz»; leído como resta, cada línea daría 0 Hz.
 :::
 
@@ -1226,23 +1599,54 @@ Errata del libro: Recuadro del teorema del muestreo, p. 839, dice que la señal 
 - Señal telefónica con corte en $W = 5$ kHz, muestreada un 60 % por encima del mínimo.
 
 $$
-f_{s,\min} = 2W = 10\ \text{kHz},
+f_s \ge 2W,
 \qquad
-f_s = 1.6 \cdot 2W = 16\ \text{kHz}
+f_s = 1.60 \cdot 2W,
+\qquad
+T_s = \frac{1}{f_s}
 $$
 
-- Intervalo de muestreo: $T_s = 1/f_s = 62.5\,\mu$s, contra $100\,\mu$s de Nyquist.
-- El margen deja lugar a un filtro antialiasing real, que no corta en forma abrupta.
+- El mínimo es la razón de Nyquist, $2W$.
+- «Un 60 % por encima»: multiplicar por 1.6.
 
 ::: {.ref}
-Sección 18.7.2, ejemplo 18.12, p. 839.
+Sección 18.7.2, ecuación (18.73), ejemplo 18.12, p. 839.
 :::
 
 ::: {.notes}
 El ejemplo 18.12 del libro aplica el teorema del muestreo a una señal telefónica, y no tiene figura: es un cálculo.
-La señal no tiene componentes por encima de cinco kilohertz, así que la razón de Nyquist es diez kilohertz.
-El enunciado pide muestrear un sesenta por ciento por encima de ese mínimo: uno coma seis por diez da dieciséis kilohertz, un intervalo de 62.5 microsegundos.
-No se muestrea a diez porque un filtro real no pasa de transmitir todo a bloquear todo en un punto: necesita una banda de transición, y el margen entre cinco y ocho kilohertz, la mitad de dieciséis, es esa banda.
+La frecuencia de corte es la frecuencia más alta de la señal, cinco kilohertz.
+El teorema fija la frecuencia mínima de muestreo en el doble de ese valor, la razón de Nyquist.
+El enunciado pide muestrear un sesenta por ciento por encima de ese mínimo, es decir, multiplicarlo por uno coma seis.
+El intervalo de muestreo es la inversa de la frecuencia de muestreo.
+La diapositiva siguiente muestra por qué conviene muestrear por encima del mínimo y no exactamente en él.
+:::
+
+## Ejemplo 18.12 del libro: solución y comprobación
+
+$$
+2W = 10\ \text{kHz},
+\qquad
+f_s = 16\ \text{kHz},
+\qquad
+T_s = 62.5\,\mu\text{s}
+$$
+
+- Original: 0 a 5 kHz; primera copia: $16 - 5 = 11$ a 21 kHz.
+- Banda libre: $f_s - 2W = 6$ kHz, para un filtro real.
+- A 10 kHz exactos la banda libre sería nula.
+
+::: {.ref}
+Sección 18.7.2, ecuación (18.72), ejemplo 18.12, p. 839; comprobación propia.
+:::
+
+::: {.notes}
+La razón de Nyquist es diez kilohertz y la frecuencia de muestreo, dieciséis; el intervalo de muestreo es 62.5 microsegundos, contra cien del intervalo de Nyquist.
+Son 3.2 muestras por período de la componente más alta, en lugar de dos.
+La comprobación usa el espectro de la señal muestreada, que repite el original alrededor de cada múltiplo de la frecuencia de muestreo.
+El original ocupa de cero a cinco kilohertz, y la primera copia, centrada en dieciséis, de once a veintiuno: no se superponen, y entre ellas queda una banda libre de seis kilohertz.
+A la razón de Nyquist exacta esa banda sería nula, y recuperar la señal exigiría un filtro ideal, con un corte abrupto.
+Un filtro real necesita un intervalo de frecuencias para pasar de transmitir a rechazar, y el margen se lo da.
 Es la misma lógica de la PMU supuesta, que muestrea a 2400 hertz con un filtro de 400.
 :::
 
@@ -1282,8 +1686,8 @@ La regla general: con N muestras por ciclo, las armónicas de orden k N más o m
 ::: {.column width="44%"}
 - $1250 = 1200 + 50$: las mismas muestras que una de 50 Hz.
 - $\hat{\mathbf{V}}_1 = 7621\angle 30^\circ + 152.4\angle 75^\circ$ V.
-- $\hat{\mathbf{V}}_1 = 7729.5\angle 30.80^\circ$ V: TVE de 2.00 %.
-- Más que el 1 % de referencia del capítulo 14.
+- $\hat{\mathbf{V}}_1 = 7729.5\angle 30.80^\circ$ V.
+- TVE de 2.00 %, mayor que el 1 % de referencia del capítulo 14.
 :::
 ::::
 

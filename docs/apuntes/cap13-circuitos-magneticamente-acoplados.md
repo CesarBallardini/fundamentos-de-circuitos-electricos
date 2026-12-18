@@ -166,8 +166,27 @@ L = L_1 + L_2 - 2M \quad \text{(serie opositiva)}
 \tag{13.19}
 $$
 
+Las dos fórmulas se deducen de la regla de los puntos.
+En la conexión aditiva, $i$ entra por el punto de las dos bobinas, y la tensión mutua de cada una tiene el $+$ en su punto, el mismo terminal por el que entra la corriente y en el que está el $+$ de su tensión autoinducida:
+
+$$
+v_1 = L_1\frac{di}{dt} + M\frac{di}{dt},
+\qquad
+v_2 = L_2\frac{di}{dt} + M\frac{di}{dt}
+$$
+
+$$
+v = v_1 + v_2 = (L_1 + L_2 + 2M)\frac{di}{dt}
+$$
+
+En la conexión opositiva, $i$ sale por el punto de la bobina 2: la tensión que induce en la bobina 1 tiene el $+$ en el terminal sin punto y se resta de $L_1\,di/dt$.
+A su vez, $i$ entra por el punto de la bobina 1, y la tensión que induce en la bobina 2 tiene el $+$ en el punto de ésta, que es el terminal por el que la corriente sale: también se resta.
+Cada bobina pierde $M\,di/dt$ y la suma es $(L_1 + L_2 - 2M)\,di/dt$.
+
 El $2M$ aparece porque hay dos tensiones mutuas: la que la bobina 1 induce en la 2 y la que la 2 induce en la 1.
 Medir la inductancia en serie de las dos formas es una manera práctica de obtener $M$: la diferencia entre las dos lecturas es $4M$.
+Con las bobinas del ejemplo 13.5 ($L_1 = 10$ H, $L_2 = 4$ H, $M = 2$ H), la serie aditiva mide $10 + 4 + 4 = 18$ H y la opositiva $10 + 4 - 4 = 10$ H; la diferencia, 8 H, es $4M$.
+La conexión que da la lectura mayor es, además, la que tiene la corriente entrando por los dos puntos: así se ubican los puntos de un par de bobinas sin marcar.
 
 ### Las ecuaciones de dos bobinas acopladas
 
@@ -204,13 +223,84 @@ $$
 
 El libro, como la mayoría de los textos de circuitos, toma $M$ y los puntos como datos del problema, igual que $R$, $L$ y $C$: calcularlos exige la teoría electromagnética y la geometría real de las bobinas.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 13.1 del libro: dos lazos unidos sólo por la mutua
 
-**Ejemplo 13.1 del libro (p. 561).**
-Con $-j4\,\Omega$ y $j5\,\Omega$ en el lazo 1, $j6\,\Omega$ y $12\,\Omega$ en el lazo 2 y $j\omega M = j3\,\Omega$, las ecuaciones $j\mathbf{I}_1 - j3\mathbf{I}_2 = 12$ y $-j3\mathbf{I}_1 + (12 + j6)\mathbf{I}_2 = 0$ dan $\mathbf{I}_2 = 12/(4 - j) = 2.910\angle 14.04^\circ$ A e $\mathbf{I}_1 = (2 - j4)\mathbf{I}_2 = 13.02\angle{-49.40^\circ}$ A.
-$\mathbf{I}_1$ baja por la bobina de $j5\,\Omega$ y entra por su punto; la $\mathbf{I}_2$ horaria sube por la de $j6\,\Omega$ y sale por su punto: por eso el término mutuo, $-j3$, lleva signo menos en las dos ecuaciones.
+Se piden las corrientes de lazo $\mathbf{I}_1$ e $\mathbf{I}_2$ del circuito de la figura 13.9, cuyos dos lazos no comparten ninguna rama (pp. 561–562).
 
 ![Figura 13.9: fuente de 12∠0° V a la izquierda, con el + arriba; arriba, un capacitor de −j4 Ω hasta la bobina de j5 Ω, que baja con el punto en su terminal superior. A la derecha, la bobina de j6 Ω, con el punto arriba, cierra el lazo 2 con un resistor de 12 Ω. Una flecha curva marca la mutua j3 Ω entre las dos bobinas; corrientes de lazo I1 e I2 en sentido horario.](img/cap13/fig-13-09.png)
+
+*Planteo.*
+Las incógnitas son las dos corrientes de lazo, en sentido horario.
+El lazo 1 contiene la fuente de $12\angle 0^\circ$ V, el capacitor de $-j4\,\Omega$ y la bobina de $j5\,\Omega$; el lazo 2, la bobina de $j6\,\Omega$ y el resistor de 12 Ω.
+Lo único que los vincula es la mutua, $j\omega M = j3\,\Omega$.
+$\mathbf{I}_1$ baja por la bobina de $j5\,\Omega$ y entra por su punto, que está arriba.
+$\mathbf{I}_2$, horaria, sube por la bobina de $j6\,\Omega$ y **sale** por su punto, también arriba: equivale a una corriente $-\mathbf{I}_2$ que entra por él.
+Con el $+$ de cada tensión en el punto de su bobina, (13.21) da
+
+$$
+\mathbf{V}_A = j5\,\mathbf{I}_1 + j3\,(-\mathbf{I}_2),
+\qquad
+\mathbf{V}_B = j6\,(-\mathbf{I}_2) + j3\,\mathbf{I}_1
+$$
+
+donde $\mathbf{V}_A$ es la tensión de la bobina de $j5\,\Omega$ y $\mathbf{V}_B$ la de la bobina de $j6\,\Omega$, las dos con el $+$ arriba.
+
+*Ecuaciones.*
+El lazo 1 sube por la fuente, pasa por el capacitor y baja por la bobina A en el sentido de su referencia:
+
+$$
+-12 - j4\,\mathbf{I}_1 + \mathbf{V}_A = 0
+\quad\Rightarrow\quad
+j\mathbf{I}_1 - j3\,\mathbf{I}_2 = 12
+$$
+
+El lazo 2 sube por la bobina B, contra su referencia, y baja por el resistor:
+
+$$
+-\mathbf{V}_B + 12\,\mathbf{I}_2 = 0
+\quad\Rightarrow\quad
+-j3\,\mathbf{I}_1 + (12 + j6)\,\mathbf{I}_2 = 0
+$$
+
+Son las ecuaciones (13.1.1) y (13.1.2) del libro.
+El término mutuo, $-j3$, lleva signo menos en las dos, porque una corriente de lazo entra por su punto y la otra sale; la matriz de coeficientes es simétrica.
+
+*Solución.*
+La segunda ecuación da $\mathbf{I}_1$ en función de $\mathbf{I}_2$, y la primera queda con una sola incógnita:
+
+$$
+\mathbf{I}_1 = \frac{12 + j6}{j3}\,\mathbf{I}_2 = (2 - j4)\,\mathbf{I}_2,
+\qquad
+j(2 - j4)\,\mathbf{I}_2 - j3\,\mathbf{I}_2 = (4 - j)\,\mathbf{I}_2 = 12
+$$
+
+$$
+\mathbf{I}_2 = \frac{12}{4 - j} = 2.8235 + j0.7059 = 2.910\angle 14.04^\circ\,\text{A}
+$$
+
+$$
+\mathbf{I}_1 = (2 - j4)\,\mathbf{I}_2 = 8.4706 - j9.8824 = 13.02\angle{-49.40^\circ}\,\text{A}
+$$
+
+(el libro redondea la última cifra y escribe $13.01\angle{-49.39^\circ}$ A).
+
+*Verificación.*
+La tensión de cada bobina se calcula por dos caminos.
+Con las corrientes, $\mathbf{V}_A = j5\,\mathbf{I}_1 - j3\,\mathbf{I}_2 = 51.53 + j33.88$ V; por el resto del lazo 1, $12 + j4\,\mathbf{I}_1 = 51.53 + j33.88$ V.
+Del mismo modo, $\mathbf{V}_B = -j6\,\mathbf{I}_2 + j3\,\mathbf{I}_1 = 33.88 + j8.47$ V, que es $12\,\mathbf{I}_2$, la tensión del resistor.
+
+El balance de potencia compleja también cierra (con los fasores tomados como eficaces; con amplitudes, todas las potencias valen la mitad).
+Con $\lvert\mathbf{I}_1\rvert^2 = 169.412\,\text{A}^2$ y $\lvert\mathbf{I}_2\rvert^2 = 8.4706\,\text{A}^2$, la fuente entrega $12\,\mathbf{I}_1^* = 101.65 + j118.59$ VA y el resistor disipa $12\,\lvert\mathbf{I}_2\rvert^2 = 101.65$ W.
+El capacitor absorbe $-4\,\lvert\mathbf{I}_1\rvert^2 = -677.65$ var.
+Las dos bobinas, juntas, absorben $\mathbf{V}_A\mathbf{I}_1^* + \mathbf{V}_B(-\mathbf{I}_2)^*$, que no tiene parte real y cuya parte imaginaria es
+
+$$
+5\,\lvert\mathbf{I}_1\rvert^2 + 6\,\lvert\mathbf{I}_2\rvert^2 - 2(3)\operatorname{Re}(\mathbf{I}_1\mathbf{I}_2^*) = 847.059 + 50.824 - 101.647 = 796.24\,\text{var}
+$$
+
+con $\operatorname{Re}(\mathbf{I}_1\mathbf{I}_2^*) = 16.941\,\text{A}^2$.
+La suma, $796.24 - 677.65 = 118.59$ var, es la potencia reactiva de la fuente.
+Toda la potencia activa llega al resistor a través del acoplamiento: el lazo 2 no tiene fuente ni conexión con el lazo 1.
 
 ??? example "Código del ejemplo 13.1"
 
@@ -314,9 +404,36 @@ Para dos bobinas acopladas (figura 13.14 del libro), el libro calcula la energí
 - primero sube $i_1$ con $i_2 = 0$; la bobina 2 no lleva corriente, así que no absorbe energía, y la 1 acumula $\tfrac12 L_1I_1^2$, igual que un inductor aislado (ecuaciones 13.24 y 13.25);
 - después, con $i_1 = I_1$ fija, sube $i_2$; la bobina 2 acumula $\tfrac12 L_2I_2^2$, pero además la variación de $i_2$ induce en la bobina 1 la tensión $M_{12}\,di_2/dt$, y la fuente que mantiene $I_1$ tiene que entregar contra ella la energía $\int I_1M_{12}\,di_2 = M_{12}I_1I_2$ (ecuaciones 13.26 y 13.27).
 
-En total, $w = \tfrac12 L_1I_1^2 + \tfrac12 L_2I_2^2 + M_{12}I_1I_2$ (ecuación 13.28).
+Con las integrales escritas, la primera etapa es
+
+$$
+p_1 = v_1i_1 = i_1L_1\frac{di_1}{dt},
+\qquad
+w_1 = \int p_1\,dt = L_1\int_0^{I_1} i_1\,di_1 = \tfrac12 L_1I_1^2
+\tag{13.24, 13.25}
+$$
+
+El cambio de variable $(di_1/dt)\,dt = di_1$ hace que el resultado no dependa de la rapidez con que sube la corriente, sólo de su valor final.
+En la segunda etapa, $i_1 = I_1$ es constante: la bobina 1 no tiene tensión autoinducida, sólo la mutua $M_{12}\,di_2/dt$, y la bobina 2 no tiene tensión mutua, sólo la autoinducida, porque $di_1/dt = 0$.
+La potencia que entra por los dos pares de terminales es
+
+$$
+p_2 = I_1M_{12}\frac{di_2}{dt} + i_2L_2\frac{di_2}{dt}
+\tag{13.26}
+$$
+
+$$
+w_2 = \int p_2\,dt = M_{12}I_1\int_0^{I_2} di_2 + L_2\int_0^{I_2} i_2\,di_2 = M_{12}I_1I_2 + \tfrac12 L_2I_2^2
+\tag{13.27}
+$$
+
+!!! warning "Errata del libro"
+    Ecuación (13.27), p. 564, dice «=» entre las integrales $M_{12}I_1\int di_2$ y $L_2\int i_2\,di_2$; debe decir «+», porque son los dos términos de la potencia (13.26) y el renglón siguiente da su suma, $M_{12}I_1I_2 + \tfrac12 L_2I_2^2$.
+
+En total, $w = w_1 + w_2 = \tfrac12 L_1I_1^2 + \tfrac12 L_2I_2^2 + M_{12}I_1I_2$ (ecuación 13.28).
 Si las corrientes se establecen en el orden inverso, el término mutuo resulta $M_{21}I_1I_2$ (ecuación 13.29).
 La energía almacenada depende sólo del estado final y no del camino (las bobinas no disipan), así que los dos resultados son iguales: **$M_{12} = M_{21} = M$** (ecuación 13.30a), la igualdad que la sección 13.2 dejó pendiente.
+Si no lo fueran, bastaría establecer las corrientes en un orden y anularlas en el otro para obtener energía neta en cada ciclo, de un elemento que no tiene fuentes.
 
 Como $I_1$ e $I_2$ son valores cualesquiera, la energía en cada instante es
 
@@ -331,7 +448,8 @@ con el signo $+$ si las dos corrientes entran por los puntos (o salen por los do
 
 Un par de bobinas es un elemento pasivo: la energía que guarda no puede ser negativa para ninguna combinación de corrientes.
 El caso crítico es el signo menos de (13.32).
-Completando el cuadrado,
+Para completar el cuadrado se suma y se resta $i_1i_2\sqrt{L_1L_2}$: los dos primeros términos, junto con $-i_1i_2\sqrt{L_1L_2}$, forman el cuadrado de una diferencia, porque $\left(i_1\sqrt{L_1} - i_2\sqrt{L_2}\right)^2 = L_1i_1^2 + L_2i_2^2 - 2i_1i_2\sqrt{L_1L_2}$.
+Queda
 
 $$
 \tfrac12 L_1i_1^2 + \tfrac12 L_2i_2^2 - Mi_1i_2
@@ -339,7 +457,9 @@ $$
 \tag{13.34}
 $$
 
-Si se eligen corrientes del mismo signo con $i_1\sqrt{L_1} = i_2\sqrt{L_2}$, el cuadrado se anula y sólo queda el segundo término, que debe ser $\ge 0$.
+El cuadrado nunca es negativo, pero puede valer cero.
+Si se eligen corrientes del mismo signo con $i_1\sqrt{L_1} = i_2\sqrt{L_2}$, el cuadrado se anula y sólo queda el segundo término, con $i_1i_2 > 0$, que debe ser $\ge 0$.
+Con el signo $+$ de (13.32) se llega a la misma condición eligiendo corrientes de signos opuestos.
 Por lo tanto,
 
 $$
@@ -356,7 +476,10 @@ k = \frac{M}{\sqrt{L_1L_2}},
 \tag{13.36}
 $$
 
-Físicamente, $k$ es la fracción del flujo de una bobina que atraviesa la otra: en la figura 13.2, $k = \phi_{12}/\phi_1 = \phi_{12}/(\phi_{11} + \phi_{12})$ (ecuaciones 13.38 y 13.39).
+Despejada, $M = k\sqrt{L_1L_2}$ (ecuación 13.37): es la forma en que se da el acoplamiento a un simulador, que pide $k$ y no $M$ (sección 13.8).
+Con los valores del ejemplo 13.5, $k = 2/\sqrt{10 \cdot 4} = 0.316$; con los del ejemplo 13.3, $k = 2.5/\sqrt{5 \cdot 4} = 0.559$.
+
+Físicamente, $k$ es la fracción del flujo de una bobina que atraviesa la otra: en la figura 13.2, $k = \phi_{12}/\phi_1 = \phi_{12}/(\phi_{11} + \phi_{12})$, y en la figura 13.3, $k = \phi_{21}/\phi_2 = \phi_{21}/(\phi_{21} + \phi_{22})$ (ecuaciones 13.38 y 13.39).
 Con $k = 1$ todo el flujo es común y las bobinas están **perfectamente acopladas**; por convención se habla de acoplamiento **holgado** si $k < 0.5$ y **estrecho** si $k > 0.5$.
 El valor depende de la distancia entre las bobinas, de su orientación, de cómo están arrolladas y, sobre todo, del núcleo: los transformadores de núcleo de aire de los circuitos de radiofrecuencia están holgadamente acoplados, y los de núcleo de hierro de los sistemas de potencia, estrechamente (figura 13.15 del libro).
 
@@ -368,13 +491,75 @@ El valor depende de la distancia entre las bobinas, de su orientación, de cómo
 
 ### Ejemplo 13.3 del libro: la energía en un instante
 
-El circuito es el de la figura 13.16 (p. 566).
+Se piden el coeficiente de acoplamiento y la energía almacenada en las bobinas en $t = 1$ s, en el circuito de la figura 13.16, con $v = 60\cos(4t + 30^\circ)$ V (pp. 566–567).
 
 ![Figura 13.16: fuente v a la izquierda, con el + arriba, y resistor de 10 Ω arriba hasta la bobina de 5 H, que baja con el punto en su terminal superior. A la derecha, la bobina de 4 H, con el punto en su terminal inferior, cierra el lazo 2 con un capacitor de 1/16 F. Una flecha curva marca la mutua de 2.5 H.](img/cap13/fig-13-16.png)
 
-Con $v = 60\cos(4t + 30^\circ)$ V, $L_1 = 5$ H, $L_2 = 4$ H, $M = 2.5$ H, un resistor de 10 Ω en el primario y un capacitor de 1/16 F en el secundario, el coeficiente es $k = 2.5/\sqrt{20} = 0.559$ (acoplamiento estrecho).
-Las ecuaciones de lazo, $(10 + j20)\mathbf{I}_1 + j10\,\mathbf{I}_2 = 60\angle 30^\circ$ y $j10\,\mathbf{I}_1 + (j16 - j4)\,\mathbf{I}_2 = 0$, dan $\mathbf{I}_1 = 3.905\angle{-19.40^\circ}$ A e $\mathbf{I}_2 = 3.254\angle 160.60^\circ$ A.
-En $t = 1$ s, $i_1 = -3.389$ A, $i_2 = 2.824$ A y, con el signo $+$ porque las dos corrientes de referencia entran por los puntos, $w = \tfrac12(5)(3.389)^2 + \tfrac12(4)(2.824)^2 + 2.5(-3.389)(2.824) = 20.74$ J.
+*Planteo.*
+Los datos son $L_1 = 5$ H, $L_2 = 4$ H, $M = 2.5$ H, un resistor de 10 Ω en el lazo de la fuente y un capacitor de 1/16 F en el lazo del secundario.
+El coeficiente se obtiene de (13.36):
+
+$$
+k = \frac{M}{\sqrt{L_1L_2}} = \frac{2.5}{\sqrt{20}} = 0.559
+$$
+
+Es mayor que 0.5: acoplamiento estrecho.
+La energía (13.32) necesita los valores instantáneos de las dos corrientes, que se obtienen del circuito en el dominio de la frecuencia, con $\omega = 4$ rad/s y la amplitud de la fuente como módulo de su fasor:
+
+| Elemento | Dominio del tiempo | Dominio de la frecuencia |
+|:--|:--|:--|
+| Fuente | $60\cos(4t + 30^\circ)$ V | $60\angle 30^\circ$ V |
+| Bobina 1 | 5 H | $j\omega L_1 = j20\,\Omega$ |
+| Bobina 2 | 4 H | $j\omega L_2 = j16\,\Omega$ |
+| Mutua | 2.5 H | $j\omega M = j10\,\Omega$ |
+| Capacitor | 1/16 F | $1/(j\omega C) = -j4\,\Omega$ |
+
+Las corrientes de lazo se toman en sentido horario.
+$\mathbf{I}_1$ baja por la bobina 1 y entra por su punto, que está arriba; $\mathbf{I}_2$ sube por la bobina 2 y entra por su punto, que está abajo.
+Las dos entran por los puntos: la mutua lleva signo $+$ en las ecuaciones de lazo y también en la energía.
+
+*Ecuaciones.*
+La LTK de cada lazo, con la tensión de cada bobina dada por (13.21), es
+
+$$
+(10 + j20)\,\mathbf{I}_1 + j10\,\mathbf{I}_2 = 60\angle 30^\circ,
+\qquad
+j10\,\mathbf{I}_1 + (j16 - j4)\,\mathbf{I}_2 = 0
+$$
+
+*Solución.*
+La segunda ecuación da $\mathbf{I}_1 = -(j12/j10)\,\mathbf{I}_2 = -1.2\,\mathbf{I}_2$, y la primera queda
+
+$$
+(-12 - j24 + j10)\,\mathbf{I}_2 = (-12 - j14)\,\mathbf{I}_2 = 60\angle 30^\circ
+$$
+
+$$
+\mathbf{I}_2 = \frac{60\angle 30^\circ}{18.439\angle{-130.60^\circ}} = 3.254\angle 160.60^\circ\,\text{A},
+\qquad
+\mathbf{I}_1 = -1.2\,\mathbf{I}_2 = 3.905\angle{-19.40^\circ}\,\text{A}
+$$
+
+En el dominio del tiempo, $i_1 = 3.905\cos(4t - 19.40^\circ)$ A e $i_2 = 3.254\cos(4t + 160.60^\circ)$ A.
+En $t = 1$ s el argumento es $4\,\text{rad} = 229.18^\circ$:
+
+$$
+i_1(1) = 3.905\cos(229.18^\circ - 19.40^\circ) = -3.389\,\text{A},
+\qquad
+i_2(1) = 3.254\cos(229.18^\circ + 160.60^\circ) = 2.824\,\text{A}
+$$
+
+y, con el signo $+$ en el término mutuo,
+
+$$
+w = \tfrac12(5)(-3.389)^2 + \tfrac12(4)(2.824)^2 + 2.5(-3.389)(2.824) = 28.713 + 15.950 - 23.926 = 20.74\,\text{J}
+$$
+
+(el libro redondea la última cifra y escribe 20.73 J).
+
+*Verificación.*
+Como $i_1 = -1.2\,i_2$ en todo instante, la energía se reduce a un solo término, $w = \left[\tfrac12(5)(1.2)^2 + \tfrac12(4) - 2.5(1.2)\right]i_2^2 = 2.6\,i_2^2$, y en $t = 1$ s vale $2.6\,(2.8241)^2 = 20.74$ J.
+El balance de potencia promedio confirma las corrientes: la fuente entrega $\tfrac12\operatorname{Re}(60\angle 30^\circ \cdot \mathbf{I}_1^*) = 76.24$ W y el resistor disipa $\tfrac12(10)(3.9048)^2 = 76.24$ W; las bobinas y el capacitor no absorben potencia promedio.
 
 ![Gráfica propia: energía almacenada en las bobinas acopladas del ejemplo 13.3 del libro entre 0 y 2 s. La curva oscila con período π/4 s entre un máximo de 27.53 J, en t = 0.0846 s y cada 0.785 s, y un mínimo de 0 J, en t = 0.477 s; una recta a trazos marca el promedio de 13.76 J, y un cuadrado marca el valor de 20.74 J en t = 1 s.](img/cap13/grafica-energia-acoplada.png)
 
@@ -427,7 +612,16 @@ $$
 \tag{13.40}
 $$
 
-La segunda ecuación da $\mathbf{I}_2 = j\omega M\,\mathbf{I}_1/(R_2 + j\omega L_2 + \mathbf{Z}_L)$; llevada a la primera, la impedancia que ve la fuente es
+La fuente sólo percibe el circuito a través de $\mathbf{I}_1$, de modo que el comportamiento del lazo primario queda descrito por la impedancia de entrada $\mathbf{Z}_{\text{ent}} = \mathbf{V}/\mathbf{I}_1$.
+Para obtenerla se elimina $\mathbf{I}_2$.
+La segunda ecuación da
+
+$$
+\mathbf{I}_2 = \frac{j\omega M}{R_2 + j\omega L_2 + \mathbf{Z}_L}\,\mathbf{I}_1
+$$
+
+y al llevarla a la primera el término mutuo se convierte en $-j\omega M \cdot j\omega M\,\mathbf{I}_1/(R_2 + j\omega L_2 + \mathbf{Z}_L)$.
+Como $-(j\omega M)^2 = +\omega^2M^2$, la impedancia que ve la fuente es
 
 $$
 \mathbf{Z}_{\text{ent}} = \frac{\mathbf{V}}{\mathbf{I}_1} = R_1 + j\omega L_1 + \frac{\omega^2M^2}{R_2 + j\omega L_2 + \mathbf{Z}_L}
@@ -441,11 +635,12 @@ $$
 \tag{13.42}
 $$
 
-Tres observaciones sobre (13.42):
+Cuatro observaciones sobre (13.42):
 
 - **No depende de los puntos.** $M$ aparece al cuadrado, así que cambiar un punto de lugar (que equivale a cambiar $M$ por $-M$) no altera $\mathbf{Z}_{\text{ent}}$; sólo cambia el signo de $\mathbf{I}_2$.
 - **Invierte el ángulo.** Si la impedancia total del secundario es $|\mathbf{Z}_{22}|\angle\theta$, la reflejada es $(\omega^2M^2/|\mathbf{Z}_{22}|)\angle{-\theta}$: un secundario inductivo se refleja con reactancia **negativa**. Es la forma circuital de la ley de Lenz: la corriente del secundario crea un flujo que se opone al del primario y reduce la inductancia aparente de éste.
 - **Con el secundario abierto** ($\mathbf{Z}_L \to \infty$) la reflejada se anula y el primario es una bobina sola, $R_1 + j\omega L_1$.
+- **Su parte real lleva la potencia que pasa al secundario.** Si $\mathbf{Z}_{22} = R_2 + j\omega L_2 + \mathbf{Z}_L$ es la impedancia total del lazo secundario y $R_{22}$ su parte real, $\operatorname{Re}(\mathbf{Z}_R) = \omega^2M^2R_{22}/\lvert\mathbf{Z}_{22}\rvert^2$ y $\lvert\mathbf{I}_2\rvert = \omega M\lvert\mathbf{I}_1\rvert/\lvert\mathbf{Z}_{22}\rvert$, de modo que $\operatorname{Re}(\mathbf{Z}_R)\lvert\mathbf{I}_1\rvert^2 = R_{22}\lvert\mathbf{I}_2\rvert^2$: lo que la reflejada absorbe en el primario es lo que disipan las resistencias del secundario (el ejemplo 13.4 lo comprueba con números).
 
 ### Equivalentes T y Π
 
@@ -462,7 +657,18 @@ $$
 
 ![Figura 13.21: bobinas acopladas L1 y L2 con los puntos arriba y mutua M; la corriente I1 entra por el terminal superior izquierdo y la corriente I2 entra por el terminal superior derecho; tensiones V1 y V2 con el + arriba.](img/cap13/fig-13-21.png)
 
-Una red T con $L_a$ y $L_b$ en serie con cada puerto y $L_c$ en la rama común (figura 13.22) tiene la matriz de impedancias $\begin{bmatrix} j\omega(L_a + L_c) & j\omega L_c \\ j\omega L_c & j\omega(L_b + L_c) \end{bmatrix}$ (ecuación 13.45); igualando término a término con (13.43),
+Dos redes son equivalentes, vistas desde sus dos pares de terminales, si imponen la misma relación entre $\mathbf{V}_1$, $\mathbf{V}_2$, $\mathbf{I}_1$ e $\mathbf{I}_2$: basta que tengan la misma matriz.
+
+En una red T con $L_a$ y $L_b$ en serie con cada puerto y $L_c$ en la rama común (figura 13.22), las dos corrientes bajan juntas por $L_c$, y la LTK de cada lazo da
+
+$$
+\mathbf{V}_1 = j\omega L_a\mathbf{I}_1 + j\omega L_c(\mathbf{I}_1 + \mathbf{I}_2),
+\qquad
+\mathbf{V}_2 = j\omega L_b\mathbf{I}_2 + j\omega L_c(\mathbf{I}_1 + \mathbf{I}_2)
+$$
+
+es decir, la matriz de impedancias $\begin{bmatrix} j\omega(L_a + L_c) & j\omega L_c \\ j\omega L_c & j\omega(L_b + L_c) \end{bmatrix}$ (ecuación 13.45).
+El término fuera de la diagonal da $L_c = M$, y los de la diagonal, $L_a + L_c = L_1$ y $L_b + L_c = L_2$; igualando término a término con (13.43),
 
 $$
 L_a = L_1 - M,
@@ -476,6 +682,28 @@ $$
 ![Figura 13.22: circuito T equivalente: inductor La en serie con el puerto 1, inductor Lb en serie con el puerto 2 e inductor Lc en la rama que une el punto medio con la línea inferior común.](img/cap13/fig-13-22.png)
 
 Para la red Π (figura 13.23: $L_A$ en paralelo con el puerto 1, $L_B$ con el puerto 2 y $L_C$ entre los dos terminales superiores) se comparan las matrices de **admitancias**: la inversa de (13.43) (ecuación 13.44 del libro) con la de la red Π (ecuación 13.47).
+La inversa de (13.43) tiene el determinante $(j\omega)^2(L_1L_2 - M^2)$ en el denominador:
+
+$$
+\begin{bmatrix} \mathbf{I}_1 \\ \mathbf{I}_2 \end{bmatrix}
+=
+\frac{1}{j\omega(L_1L_2 - M^2)}
+\begin{bmatrix} L_2 & -M \\ -M & L_1 \end{bmatrix}
+\begin{bmatrix} \mathbf{V}_1 \\ \mathbf{V}_2 \end{bmatrix}
+\tag{13.44}
+$$
+
+En la red Π, la LCK en cada terminal superior suma la corriente del inductor en paralelo y la que pasa por $L_C$ hacia el otro puerto:
+
+$$
+\mathbf{I}_1 = \frac{\mathbf{V}_1}{j\omega L_A} + \frac{\mathbf{V}_1 - \mathbf{V}_2}{j\omega L_C},
+\qquad
+\mathbf{I}_2 = \frac{\mathbf{V}_2}{j\omega L_B} + \frac{\mathbf{V}_2 - \mathbf{V}_1}{j\omega L_C}
+\tag{13.47}
+$$
+
+Los términos cruzados dan $1/L_C = M/(L_1L_2 - M^2)$.
+El coeficiente de $\mathbf{V}_1$ en la primera ecuación da $1/L_A + 1/L_C = L_2/(L_1L_2 - M^2)$, de donde $1/L_A = (L_2 - M)/(L_1L_2 - M^2)$, y del mismo modo $1/L_B = (L_1 - M)/(L_1L_2 - M^2)$.
 El resultado es
 
 $$
@@ -489,6 +717,9 @@ $$
 
 ![Figura 13.23: circuito Π equivalente: inductor LA en paralelo con el puerto 1, inductor LB en paralelo con el puerto 2 e inductor LC en serie entre los dos terminales superiores.](img/cap13/fig-13-23.png)
 
+El numerador común es $L_1L_2 - M^2 = L_1L_2(1 - k^2)$, positivo siempre que $k < 1$.
+Con acoplamiento perfecto se anula: la matriz (13.43) no tiene inversa y la red Π no existe, mientras que la red T sigue definida.
+
 Las fórmulas suponen las referencias de la figura 13.21; si en el circuito real una corriente sale por su punto (o los puntos están en extremos opuestos), hay que usar $-M$ en su lugar.
 Eso puede dar inductancias **negativas** en el equivalente: no se pueden construir, pero el modelo sigue siendo correcto para el análisis.
 Las redes equivalentes no tienen acoplamiento, y en ellas ya no intervienen los puntos.
@@ -499,12 +730,52 @@ Las redes equivalentes no tienen acoplamiento, y en ellas ya no intervienen los 
     Como $L_1 \propto N_1^2$, $L_2 \propto N_2^2$ y $k \approx 1$, las dos ramas serie son pequeñas (son las **inductancias de dispersión**) y la rama común es muy grande (es la **inductancia de magnetización**).
     Si se desprecia la corriente de magnetización, queda sólo la impedancia serie: el modelo de las secciones siguientes.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 13.4 del libro: impedancia de entrada con la reflejada
 
-**Ejemplo 13.4 del libro (p. 570).**
-Con $\mathbf{Z}_1 = 60 - j100\,\Omega$, $j\omega L_1 = j20\,\Omega$, $j\omega L_2 = j40\,\Omega$, $\omega M = 5\,\Omega$, $\mathbf{Z}_2 = 30 + j40\,\Omega$ y $\mathbf{Z}_L = 80 + j60\,\Omega$, la reflejada es $25/(110 + j140) = 0.0868 - j0.1104\,\Omega$ (una reactancia negativa, como se anticipó), $\mathbf{Z}_{\text{ent}} = 60.09 - j80.11 = 100.14\angle{-53.13^\circ}\,\Omega$ e $\mathbf{I}_1 = 50\angle 60^\circ/\mathbf{Z}_{\text{ent}} = 0.499\angle 113.13^\circ$ A.
+Se piden la impedancia de entrada y la corriente $\mathbf{I}_1$ del circuito de la figura 13.24, con $\mathbf{Z}_1 = 60 - j100\,\Omega$, $\mathbf{Z}_2 = 30 + j40\,\Omega$ y $\mathbf{Z}_L = 80 + j60\,\Omega$ (pp. 570–571).
 
 ![Figura 13.24: fuente de 50∠60° V con el + arriba, impedancia Z1 arriba y bobina primaria de j20 Ω con el punto arriba. A la derecha, bobina secundaria de j40 Ω con el punto arriba, impedancia Z2 arriba y carga ZL. Una flecha curva marca la mutua j5 Ω; corrientes de lazo I1 e I2 en sentido horario.](img/cap13/fig-13-24.png)
+
+*Planteo.*
+Es el circuito de la figura 13.19 con impedancias en lugar de $R_1$ y $R_2$: en el lazo primario, $\mathbf{Z}_1$ y la bobina de $j\omega L_1 = j20\,\Omega$; en el secundario, la bobina de $j\omega L_2 = j40\,\Omega$, $\mathbf{Z}_2$ y la carga.
+La mutua es $\omega M = 5\,\Omega$.
+Sólo se pide lo que ve la fuente, así que no hace falta resolver los dos lazos: alcanza con (13.41), en la que los puntos no intervienen.
+
+*Ecuaciones.*
+La impedancia total del lazo secundario y la reflejada (13.42) son
+
+$$
+\mathbf{Z}_{22} = j40 + \mathbf{Z}_2 + \mathbf{Z}_L,
+\qquad
+\mathbf{Z}_R = \frac{(\omega M)^2}{\mathbf{Z}_{22}},
+\qquad
+\mathbf{Z}_{\text{ent}} = \mathbf{Z}_1 + j20 + \mathbf{Z}_R
+$$
+
+*Solución.*
+
+$$
+\mathbf{Z}_{22} = 110 + j140 = 178.04\angle 51.84^\circ\,\Omega,
+\qquad
+\mathbf{Z}_R = \frac{25}{178.04\angle 51.84^\circ} = 0.1404\angle{-51.84^\circ} = 0.0868 - j0.1104\,\Omega
+$$
+
+El secundario es inductivo y su reflejada tiene reactancia negativa, como se anticipó.
+
+$$
+\mathbf{Z}_{\text{ent}} = 60 - j100 + j20 + 0.0868 - j0.1104 = 60.09 - j80.11 = 100.14\angle{-53.13^\circ}\,\Omega
+$$
+
+$$
+\mathbf{I}_1 = \frac{50\angle 60^\circ}{100.14\angle{-53.13^\circ}} = 0.499\angle 113.13^\circ\,\text{A}
+$$
+
+*Verificación.*
+La segunda ecuación de (13.40) da la corriente del secundario, $\mathbf{I}_2 = j5\,\mathbf{I}_1/\mathbf{Z}_{22} = 0.01402\angle 151.29^\circ$ A, y las dos ecuaciones de lazo resueltas juntas dan los mismos valores.
+Con los fasores tomados como eficaces y $\lvert\mathbf{I}_1\rvert = 0.4993$ A, la fuente entrega $\operatorname{Re}(50\angle 60^\circ \cdot \mathbf{I}_1^*) = 14.980$ W.
+La parte resistiva de $\mathbf{Z}_1$ disipa $60\,(0.4993)^2 = 14.958$ W, y las resistencias del secundario, $(30 + 80)(0.01402)^2 = 0.0216$ W: la suma es 14.980 W.
+Esos 0.0216 W son también $\operatorname{Re}(\mathbf{Z}_R)\lvert\mathbf{I}_1\rvert^2 = 0.0868\,(0.4993)^2$, la potencia que absorbe la impedancia reflejada.
+El acoplamiento es holgado, $k = 5/\sqrt{20 \cdot 40} = 0.177$, y el secundario casi no influye: sin él, la fuente vería $60 - j80 = 100\angle{-53.13^\circ}\,\Omega$ y entregaría $0.5\angle 113.13^\circ$ A.
 
 ??? example "Código del ejemplo 13.4"
 
@@ -526,10 +797,50 @@ Con $\mathbf{Z}_1 = 60 - j100\,\Omega$, $j\omega L_1 = j20\,\Omega$, $j\omega L_
         --8<-- "docs/apuntes/src/cap13/ejemplo_13_4.m"
         ```
 
-**Ejemplo 13.5 del libro (p. 571).**
-Con $L_1 = 10$ H, $L_2 = 4$ H y $M = 2$ H, y las referencias de la figura 13.21 (las dos corrientes entran por los puntos), el T tiene $L_a = 8$ H, $L_b = 2$ H y $L_c = 2$ H; con (13.48), el Π (problema de práctica 13.5) tiene $L_A = 36/2 = 18$ H, $L_B = 36/8 = 4.5$ H y $L_C = 36/2 = 18$ H.
+### Ejemplo 13.5 del libro: la red T de un transformador lineal
+
+Se pide la red T equivalente del transformador lineal de la figura 13.26a (p. 571).
 
 ![Figura 13.26: a) transformador lineal con el primario de 10 H entre los terminales a y b y el secundario de 4 H entre c y d, los dos con el punto arriba, y mutua de 2 H; I1 entra por a e I2 entra por c. b) Su red T equivalente: 8 H entre a y el nodo central, 2 H entre el nodo central y c, y 2 H del nodo central a la línea inferior b-d.](img/cap13/fig-13-26.png)
+
+*Planteo.*
+Los datos son $L_1 = 10$ H, $L_2 = 4$ H y $M = 2$ H.
+Antes de aplicar las fórmulas se comparan las referencias con las de la figura 13.21: $\mathbf{I}_1$ entra por a e $\mathbf{I}_2$ por c, los dos terminales con punto, y las tensiones tienen el $+$ en esos mismos terminales.
+Coinciden, así que $M$ se usa con su signo.
+
+*Ecuaciones.*
+Las de (13.46), y para la red Π, que el libro deja como problema de práctica 13.5, las de (13.48).
+
+*Solución.*
+
+$$
+L_a = L_1 - M = 10 - 2 = 8\,\text{H},
+\qquad
+L_b = L_2 - M = 4 - 2 = 2\,\text{H},
+\qquad
+L_c = M = 2\,\text{H}
+$$
+
+Para la red Π el numerador común es $L_1L_2 - M^2 = 40 - 4 = 36\,\text{H}^2$:
+
+$$
+L_A = \frac{36}{4 - 2} = 18\,\text{H},
+\qquad
+L_B = \frac{36}{10 - 2} = 4.5\,\text{H},
+\qquad
+L_C = \frac{36}{2} = 18\,\text{H}
+$$
+
+*Verificación.*
+Tres mediciones en los terminales tienen que dar lo mismo en las bobinas y en las dos redes.
+
+| Medición | Bobinas acopladas | Red T | Red Π |
+|:--|:--|:--|:--|
+| Desde a-b, con c-d abierto | $L_1 = 10$ H | $8 + 2 = 10$ H | $18 \parallel (18 + 4.5) = 10$ H |
+| Desde a-b, con c-d en cortocircuito | $L_1 - M^2/L_2 = 9$ H | $8 + 2 \parallel 2 = 9$ H | $18 \parallel 18 = 9$ H |
+| Desde c-d, con a-b en cortocircuito | $L_2 - M^2/L_1 = 3.6$ H | $2 + 8 \parallel 2 = 3.6$ H | $4.5 \parallel 18 = 3.6$ H |
+
+La segunda fila es (13.41) sin resistencias y con $\mathbf{Z}_L = 0$: la impedancia de entrada es $j\omega L_1 + \omega^2M^2/(j\omega L_2) = j\omega(L_1 - M^2/L_2)$, y el secundario en cortocircuito reduce la inductancia que se mide en el primario.
 
 ??? example "Código del ejemplo 13.5"
 
@@ -545,10 +856,61 @@ Con $L_1 = 10$ H, $L_2 = 4$ H y $M = 2$ H, y las referencias de la figura 13.21 
         --8<-- "docs/apuntes/src/cap13/ejemplo_13_5.m"
         ```
 
-**Ejemplo 13.6 del libro (p. 572).**
-En el circuito del problema de práctica 13.1 (fuente $j6$ V, 4 Ω, $j8\,\Omega$ y $j5\,\Omega$ con $j\omega M = j1\,\Omega$, carga de 10 Ω), los puntos obligan a usar $-M$: el T tiene $j9$, $j6$ y $-j1\,\Omega$, y las ecuaciones de lazo dan $\mathbf{I}_2 = j6/(100 - j) = 0.0600\angle 90.57^\circ$ A, $\mathbf{I}_1 = (5 - j10)\,\mathbf{I}_2 = 0.671\angle 27.14^\circ$ A y $\mathbf{V}_o = -10\,\mathbf{I}_2 = 0.600\angle{-89.43^\circ}$ V; el libro redondea $100 - j \approx 100$ y obtiene $0.6\angle{-90^\circ}$ V e $\mathbf{I}_1 = 0.6 + j0.3$ A.
+### Ejemplo 13.6 del libro: la red T con $-M$
+
+Se piden $\mathbf{I}_1$, $\mathbf{I}_2$ y $\mathbf{V}_o$ en el circuito de la figura 13.27, que es el del problema de práctica 13.1, reemplazando las bobinas por su red T (pp. 572–573).
 
 ![Figura 13.27: fuente rotulada 60∠90° V (es de 6∠90° V, ver la errata), con el + arriba; resistor de 4 Ω arriba y bobina de j8 Ω con el punto arriba. A la derecha, bobina de j5 Ω con el punto abajo y resistor de 10 Ω con la tensión Vo, + arriba. Una flecha curva marca la mutua j1 Ω; I1 circula en sentido horario e I2 en sentido antihorario.](img/cap13/fig-13-27.png)
+
+*Planteo.*
+La fuente es de $6\angle 90^\circ = j6$ V; en el lazo 1 están el resistor de 4 Ω y la bobina de $j8\,\Omega$, y en el lazo 2 la bobina de $j5\,\Omega$ y el resistor de 10 Ω, con $j\omega M = j1\,\Omega$.
+El libro dibuja $\mathbf{I}_2$ en sentido antihorario para que las dos corrientes entren a las bobinas por los terminales de arriba, como en la figura 13.21.
+Queda una diferencia con esa figura: el punto de la bobina de $j5\,\Omega$ está abajo, de modo que $\mathbf{I}_2$ entra por el terminal **sin** punto.
+Eso equivale a cambiar el signo de la mutua, y en (13.46) se usa $-M$.
+Como no se da la frecuencia, las fórmulas se aplican directamente a las reactancias (es lo mismo que suponer $\omega = 1$ rad/s).
+
+*Ecuaciones.*
+Las ramas de la red T valen
+
+$$
+j\omega L_a = j8 - (-j1) = j9\,\Omega,
+\qquad
+j\omega L_b = j5 - (-j1) = j6\,\Omega,
+\qquad
+j\omega L_c = -j1\,\Omega
+$$
+
+La rama común resulta una reactancia negativa: no corresponde a un inductor que pueda construirse, pero el circuito equivalente (figura 13.29 del libro) se resuelve como cualquier otro.
+$\mathbf{I}_1$, horaria, e $\mathbf{I}_2$, antihoraria, bajan las dos por la rama común, y las ecuaciones de lazo son
+
+$$
+j6 = (4 + j9 - j1)\,\mathbf{I}_1 - j1\,\mathbf{I}_2,
+\qquad
+0 = -j1\,\mathbf{I}_1 + (10 + j6 - j1)\,\mathbf{I}_2
+$$
+
+*Solución.*
+De la segunda, $\mathbf{I}_1 = \dfrac{10 + j5}{j}\,\mathbf{I}_2 = (5 - j10)\,\mathbf{I}_2$.
+En la primera, $(4 + j8)(5 - j10) = 100$, y queda
+
+$$
+(100 - j)\,\mathbf{I}_2 = j6
+\quad\Rightarrow\quad
+\mathbf{I}_2 = \frac{j6}{100 - j} = 0.0600\angle 90.57^\circ\,\text{A}
+$$
+
+$$
+\mathbf{I}_1 = (5 - j10)\,\mathbf{I}_2 = 0.671\angle 27.14^\circ\,\text{A},
+\qquad
+\mathbf{V}_o = -10\,\mathbf{I}_2 = 0.600\angle{-89.43^\circ}\,\text{V}
+$$
+
+El signo menos de $\mathbf{V}_o$ se debe a que $\mathbf{I}_2$ sube por el resistor de 10 Ω, hacia el $+$ de la tensión.
+El libro aproxima $100 - j \approx 100$ y obtiene $\mathbf{I}_2 = j0.06$ A, $\mathbf{I}_1 = 0.6 + j0.3$ A y $\mathbf{V}_o = 0.6\angle{-90^\circ}$ V; el valor exacto de $\mathbf{I}_1$ es $0.5969 + j0.3060$ A.
+
+*Verificación.*
+Sin la red T, con las bobinas acopladas: $\mathbf{I}_1$ entra por el punto de la bobina de $j8\,\Omega$ e $\mathbf{I}_2$ baja por la de $j5\,\Omega$ y sale por su punto, así que la mutua lleva signo menos, y las ecuaciones de lazo son $(4 + j8)\,\mathbf{I}_1 - j\mathbf{I}_2 = j6$ y $-j\mathbf{I}_1 + (10 + j5)\,\mathbf{I}_2 = 0$: las mismas que las de la red T.
+El balance de potencia, con fasores eficaces, $\lvert\mathbf{I}_1\rvert^2 = 0.44996\,\text{A}^2$ y $\lvert\mathbf{I}_2\rvert^2 = 0.0035996\,\text{A}^2$, también cierra: la fuente entrega $\operatorname{Re}(j6\,\mathbf{I}_1^*) = 1.8358$ W, y los resistores disipan $4\,\lvert\mathbf{I}_1\rvert^2 + 10\,\lvert\mathbf{I}_2\rvert^2 = 1.7998 + 0.0360 = 1.8358$ W.
 
 ??? example "Código del ejemplo 13.6"
 
@@ -603,7 +965,18 @@ $$
 $$
 
 donde $n = \sqrt{L_2/L_1}$ es la **relación de vueltas** (como $L \propto N^2$, $n = N_2/N_1$).
-Si además $L_1$, $L_2$ y $M$ tienden a infinito con $n$ fijo, la corriente necesaria para magnetizar el núcleo tiende a cero.
+La tensión del secundario queda fijada por la del primario y no por la carga: es la primera propiedad del transformador ideal.
+
+La segunda se obtiene de la corriente.
+La primera de las ecuaciones (13.49), con $M/L_1 = \sqrt{L_2/L_1} = n$, da
+
+$$
+\mathbf{I}_1 = \frac{\mathbf{V}_1}{j\omega L_1} - \frac{M}{L_1}\,\mathbf{I}_2 = \frac{\mathbf{V}_1}{j\omega L_1} - n\,\mathbf{I}_2
+$$
+
+El primer término es la **corriente de magnetización**, la que el primario toma aun con el secundario abierto; el segundo compensa los amperes-vuelta de la corriente del secundario.
+Si $L_1$, $L_2$ y $M$ tienden a infinito con $n$ fijo, la corriente de magnetización tiende a cero y queda $\mathbf{I}_1 = -n\,\mathbf{I}_2$.
+El signo menos corresponde a las referencias de (13.49), con las dos corrientes entrando por los puntos; con $\mathbf{I}_2$ saliendo hacia la carga, como en la figura 13.31, es $\mathbf{I}_1 = n\,\mathbf{I}_2$.
 Un transformador es entonces ideal si:
 
 1. sus bobinas tienen reactancias muy grandes ($L_1, L_2, M \to \infty$);
@@ -625,12 +998,16 @@ $$
 ![Figura 13.31: transformador ideal 1:n. Fuente V conectada al primario; la corriente I1 entra por el terminal superior del primario, que tiene el punto; la corriente I2 sale por el terminal superior del secundario, que también tiene el punto, hacia la carga ZL. Las tensiones V1 y V2 tienen el + arriba.](img/cap13/fig-13-31.png)
 
 Un transformador ideal no tiene pérdidas ni guarda energía, así que la potencia que entra por el primario sale por el secundario en cada instante, $v_1i_1 = v_2i_2$ (ecuación 13.53).
+Dividiendo por $v_1i_2$ resulta $i_1/i_2 = v_2/v_1$, y con (13.52), en fasores, $\mathbf{I}_1/\mathbf{I}_2 = \mathbf{V}_2/\mathbf{V}_1 = n$ (ecuación 13.54).
 Las corrientes cambian, por lo tanto, en la proporción inversa que las tensiones:
 
 $$
 \frac{\mathbf{I}_2}{\mathbf{I}_1} = \frac{N_1}{N_2} = \frac{1}{n}
 \tag{13.55}
 $$
+
+!!! warning "Errata del libro"
+    Ecuación (13.55), p. 575, dice $\mathbf{I}_2/\mathbf{I}_1 = N_2/N_1 = 1/n$; debe decir $N_1/N_2 = 1/n$, porque $n = N_2/N_1$ por (13.52) y la ecuación anterior, (13.54), da $\mathbf{I}_1/\mathbf{I}_2 = n$.
 
 La misma relación se deduce del núcleo: con permeabilidad infinita, la fuerza magnetomotriz neta tiene que ser nula, y los amperes-vuelta de un devanado compensan exactamente los del otro ($N_1\mathbf{I}_1 = N_2\mathbf{I}_2$ con las referencias de la figura 13.31).
 Despejadas,
@@ -710,6 +1087,34 @@ A diferencia de la reflejada del transformador lineal (13.42), no invierte el á
 Como $n$ aparece al cuadrado, el resultado tampoco depende de los puntos.
 Una forma de recordar la dirección: el lado de **mayor tensión** es el de **mayor impedancia**; vista desde 132 kV, una impedancia de 13.2 kV se multiplica por $10^2 = 100$.
 
+!!! warning "Errata del libro"
+    Ecuación (13.59), p. 576, dice $\mathbf{Z}_{\text{ent}} = \mathbf{V}_2/\mathbf{I}_1$; debe decir $\mathbf{V}_1/\mathbf{I}_1$, porque la impedancia de entrada es la tensión del primario sobre su corriente y sólo así, con (13.56) y (13.57), resulta $(1/n^2)\,\mathbf{V}_2/\mathbf{I}_2$.
+
+Las dos impedancias reflejadas del capítulo se conectan con un límite.
+En (13.41) sin resistencias y con acoplamiento perfecto, $M^2 = L_1L_2$, los dos términos se reúnen sobre un denominador común y el producto $\omega^2L_1L_2$ se cancela:
+
+$$
+\mathbf{Z}_{\text{ent}} = j\omega L_1 + \frac{\omega^2L_1L_2}{j\omega L_2 + \mathbf{Z}_L}
+= \frac{j\omega L_1\,\mathbf{Z}_L}{j\omega L_2 + \mathbf{Z}_L}
+= \frac{j\omega L_1\,(\mathbf{Z}_L/n^2)}{j\omega L_1 + \mathbf{Z}_L/n^2}
+$$
+
+(en el último paso se dividen numerador y denominador por $n^2 = L_2/L_1$).
+Es el paralelo de la reactancia del primario, $j\omega L_1$, con la carga reflejada $\mathbf{Z}_L/n^2$: un transformador sin pérdidas y perfectamente acoplado se ve desde la fuente como la carga reflejada con la reactancia de magnetización en paralelo.
+Cuando $L_1 \to \infty$, esa rama en paralelo deja de tomar corriente y queda (13.60).
+Con datos supuestos, $n = 2$ y $\mathbf{Z}_L = 20\,\Omega$ (reflejada: 5 Ω):
+
+| $\omega L_1$ | $\mathbf{Z}_{\text{ent}}$ |
+|--:|:--|
+| 10 Ω | $4.000 + j2.000\,\Omega$ |
+| 100 Ω | $4.9875 + j0.2494\,\Omega$ |
+| 1 000 Ω | $4.9999 + j0.0250\,\Omega$ |
+| $\to \infty$ | $5\,\Omega$ |
+
+La inversión del ángulo de (13.42) y su conservación en (13.60) no se contradicen.
+En ese mismo límite, la reflejada del transformador lineal tiende a $-j\omega L_1 + \mathbf{Z}_L/n^2$: su reactancia negativa cancela la reactancia propia del primario, y lo que queda es la carga dividida por $n^2$, con su ángulo.
+Con $\omega L_1 = 1\,000\,\Omega$ en la tabla, $\mathbf{Z}_R = 4.9999 - j999.975\,\Omega$.
+
 Esta propiedad sirve para **acoplar impedancias** (elegir $n$ para que la carga reflejada tenga el valor que conviene a la fuente, sección 13.9.2) y, sobre todo, para eliminar el transformador del análisis.
 
 ### Reflejar un circuito entero
@@ -743,11 +1148,34 @@ Dos condiciones limitan el método:
 - **No debe haber conexiones entre los dos lados** fuera del propio transformador (como el resistor de 30 Ω del ejemplo 13.9): si las hay, se resuelve por lazos o nodos, con (13.56)–(13.57) como ecuaciones adicionales.
 - **Los puntos determinan el signo:** si un punto cambia de extremo, la fuente reflejada cambia de signo (se usa $-n$ en lugar de $n$); las impedancias reflejadas no cambian.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 13.7 del libro: vueltas y corrientes nominales
 
-**Ejemplo 13.7 del libro (p. 578).**
-Un transformador de 2 400/120 V y 9.6 kVA tiene $n = 120/2400 = 0.05$; con 50 vueltas en el secundario, el primario tiene $50/0.05 = 1000$; las corrientes nominales son $9600/2400 = 4$ A y $9600/120 = 80$ A (y, en efecto, $80 = 4/0.05$).
+Un transformador ideal tiene datos de placa de 2 400/120 V y 9.6 kVA, y 50 vueltas en el secundario; se piden la relación de vueltas, las vueltas del primario y las corrientes nominales de los dos devanados (p. 578).
 Es un cálculo con los datos de placa, sin circuito.
+
+*Planteo.*
+La placa da las tensiones como $V_1/V_2$, en valores eficaces: $V_1 = 2\,400$ V y $V_2 = 120$ V.
+La tensión del secundario es la menor, así que el transformador es reductor y $n < 1$.
+La potencia nominal es la potencia aparente que el transformador puede transferir, la misma en los dos devanados porque el ideal no absorbe potencia.
+
+*Ecuaciones.*
+
+$$
+n = \frac{V_2}{V_1} = \frac{N_2}{N_1},
+\qquad
+S = V_1I_1 = V_2I_2
+$$
+
+*Solución.*
+
+- a) $n = 120/2\,400 = 0.05$, es decir, $1/20$.
+- b) $N_1 = N_2/n = 50/0.05 = 1\,000$ vueltas.
+- c) $I_1 = 9\,600/2\,400 = 4$ A e $I_2 = 9\,600/120 = 80$ A.
+
+*Verificación.*
+Las corrientes cumplen (13.57), $I_2 = I_1/n = 4/0.05 = 80$ A, y los amperes-vuelta de los dos devanados son iguales: $1\,000 \times 4 = 50 \times 80 = 4\,000$.
+La tensión por vuelta también coincide, $2\,400/1\,000 = 120/50 = 2.4$ V, como exige que el mismo flujo atraviese todas las vueltas.
+La carga que lleva el transformador a su régimen nominal es de $120/80 = 1.5\,\Omega$ en el secundario; vista desde el primario es $2\,400/4 = 600\,\Omega$, y el cociente, 400, es $1/n^2$, como indica (13.60).
 
 ??? example "Código del ejemplo 13.7"
 
@@ -1120,6 +1548,22 @@ $$
 !!! warning "Errata del libro"
     Ecuación (13.68), p. 582, dice $\mathbf{I}_1/\mathbf{I}_2 = (N_1 + N_2)/N_1 = 1 + N_1/N_2$; debe decir $1 + N_2/N_1$, porque $(N_1 + N_2)/N_1 = 1 + N_2/N_1$; el ejemplo 13.11 del libro usa el valor correcto, $200/80 = 2.5 = 1 + 120/80$.
 
+Las dos relaciones de tensión son una sola idea: todas las vueltas del devanado abrazan el mismo flujo, la tensión por vuelta es la misma en las dos partes, y cada par de terminales tiene tantas veces esa tensión como vueltas hay entre ellos.
+En el elevador, por ejemplo, $\mathbf{V}_1/N_1 = \mathbf{V}_2/(N_1 + N_2)$.
+
+Las relaciones de corriente, que el libro obtiene de la conservación de la potencia, se deducen también del equilibrio de amperes-vuelta, como en el transformador ideal.
+En el reductor, la parte superior lleva $\mathbf{I}_1$ y, por la LCK en la toma, la parte inferior lleva $\mathbf{I}_2 - \mathbf{I}_1$ en el sentido contrario respecto de los puntos; el núcleo ideal exige
+
+$$
+N_1\mathbf{I}_1 = N_2(\mathbf{I}_2 - \mathbf{I}_1)
+\quad\Rightarrow\quad
+(N_1 + N_2)\,\mathbf{I}_1 = N_2\,\mathbf{I}_2
+$$
+
+que es (13.66).
+El mismo equilibrio en el elevador, con $\mathbf{I}_2$ en la parte superior e $\mathbf{I}_1 - \mathbf{I}_2$ en la inferior, da $N_2\mathbf{I}_2 = N_1(\mathbf{I}_1 - \mathbf{I}_2)$, es decir, (13.68).
+El ejemplo 13.11 comprueba ese equilibrio con números.
+
 ### Por qué es más pequeño: la potencia que no pasa por inducción
 
 Primario y secundario están unidos **eléctricamente** además de magnéticamente.
@@ -1145,12 +1589,38 @@ El tamaño del núcleo y del cobre depende, en primera aproximación, de la pote
 La desventaja es la falta de **aislamiento eléctrico**: el lado de menor tensión queda unido al de mayor, y una falla o una sobretensión de un lado llega directamente al otro.
 Por eso se usa un autotransformador sólo donde no es necesario aislar los dos circuitos.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 13.10 del libro: dos devanados conectados como autotransformador
 
-**Ejemplo 13.10 del libro (p. 582).**
-Los devanados de un transformador de 240/12 V y 48 VA (0.2 A y 4 A) se conectan en serie como autotransformador de 252/240 V; cada devanado sigue con su tensión y su corriente, pero la potencia transferida pasa a ser $4.2 \times 240 = 4 \times 252 = 1008$ VA, 21 veces la original; es la fórmula anterior aplicada en sentido inverso: $48 = 1008\,(1 - 240/252)$.
+Se comparan las potencias nominales de un transformador de dos devanados de 240/12 V y del autotransformador que se forma al conectar en serie esos mismos devanados (figura 13.43, p. 582).
 
 ![Figura 13.43: a) transformador de dos devanados, con 240 V y 0.2 A en el primario, Vp con el + arriba, y 12 V en el secundario, Vs con el + arriba; la corriente del secundario está rotulada 4.2 A (es de 4 A, ver la errata). b) Los mismos devanados en serie como autotransformador: entran 4.2 A por la toma a 240 V; 0.2 A bajan por el devanado de 240 V y 4 A suben por el de 12 V hacia la salida de 252 V.](img/cap13/fig-13-43.png)
+
+*Planteo.*
+La comparación se hace con cada devanado en su régimen nominal en las dos conexiones: 240 V y 0.2 A el de más vueltas, 12 V y 4 A el otro.
+El número de vueltas y la sección del conductor de cada devanado están dimensionados para esos valores, y no cambian al reconectarlos.
+En el autotransformador, el devanado de 12 V queda en serie sobre el de 240 V: la fuente se conecta a la unión de los dos (la toma), a 240 V, y la carga al extremo libre, a $240 + 12 = 252$ V.
+
+*Ecuaciones.*
+Con dos devanados, $S = V_pI_p = V_sI_s$.
+Como autotransformador, los 4 A de la carga pasan por el devanado de 12 V y los 0.2 A del devanado de 240 V bajan desde la toma, de modo que la LCK en la toma da la corriente de la fuente, $4 + 0.2 = 4.2$ A; la potencia es $S = V_1I_1 = V_2I_2$ con esas magnitudes de entrada y de salida.
+
+*Solución.*
+
+$$
+S_{\text{dos devanados}} = 240(0.2) = 12(4) = 48\,\text{VA}
+$$
+
+$$
+S_{\text{autotransformador}} = 240(4.2) = 252(4) = 1\,008\,\text{VA}
+$$
+
+El mismo cobre y el mismo núcleo transfieren 21 veces más potencia.
+
+*Verificación.*
+Es la fórmula de los devanados aplicada en sentido inverso: $1\,008\,(1 - 240/252) = 48$ VA, y el cociente es $V_H/(V_H - V_L) = 252/12 = 21$.
+La potencia de salida se separa en dos partes: $240 \times 4 = 960$ VA llegan por conducción, porque los 4 A de la carga vienen directamente de la fuente de 240 V, y $12 \times 4 = 48$ VA los agrega el devanado de 12 V por inducción, a expensas de los $240 \times 0.2 = 48$ VA que toma el de 240 V.
+La suma es $960 + 48 = 1\,008$ VA.
+El costo es que la carga queda unida eléctricamente a la fuente, y que las dos tensiones difieren sólo en un 5 %.
 
 ??? example "Código del ejemplo 13.10"
 
@@ -1169,10 +1639,55 @@ Los devanados de un transformador de 240/12 V y 48 VA (0.2 A y 4 A) se conectan 
 !!! warning "Errata del libro"
     Figura 13.43a, p. 582, dice que la corriente del secundario del transformador de dos devanados es de 4.2 A; debe decir 4 A, porque ese devanado es de 12 V y 48 VA ($48/12 = 4$ A) y la solución escribe $S_2 = 4(12) = 48$ VA.
 
-**Ejemplo 13.11 del libro (p. 583).**
-Con $N_1 = 80$ vueltas entre la toma y la línea común, $N_2 = 120$ por encima y $120\angle 30^\circ$ V en la toma, el elevador da $\mathbf{V}_2 = (200/80)(120\angle 30^\circ) = 300\angle 30^\circ$ V, $\mathbf{I}_2 = 300\angle 30^\circ/(8 + j6) = 30\angle{-6.87^\circ}$ A, $\mathbf{I}_1 = 2.5\,\mathbf{I}_2 = 75\angle{-6.87^\circ}$ A y, por la LCK en la toma, $\mathbf{I}_o = \mathbf{I}_2 - \mathbf{I}_1 = 45\angle 173.13^\circ$ A; la carga recibe $(30)^2(8 + j6) = 7.2 + j5.4$ kVA, lo mismo que entrega la fuente, $120\angle 30^\circ \cdot \mathbf{I}_1^*$.
+### Ejemplo 13.11 del libro: corrientes de un autotransformador elevador
+
+Se piden las corrientes $\mathbf{I}_1$, $\mathbf{I}_2$ e $\mathbf{I}_o$ del autotransformador de la figura 13.44, con una carga $\mathbf{Z}_L = 8 + j6\,\Omega$, y la potencia compleja que recibe la carga (p. 583).
 
 ![Figura 13.44: autotransformador elevador. La fuente de 120∠30° V rms, con el + arriba, se conecta entre la toma y la línea inferior, con la corriente I1 entrando por la toma y la tensión V1; la corriente Io sube por la parte inferior del devanado. El devanado completo alimenta la carga ZL, con la tensión V2, + arriba, y la corriente I2 saliendo por el extremo superior. Los puntos están en el extremo superior y en la toma; los rótulos dicen 80 vueltas arriba y 120 vueltas abajo (deben ir al revés, ver la errata).](img/cap13/fig-13-44.png)
+
+*Planteo.*
+Es un elevador como el de la figura 13.42b: la fuente de $120\angle 30^\circ$ V eficaces se conecta entre la toma y la línea común, sobre $N_1 = 80$ vueltas, y la carga toma la tensión del devanado completo, de $N_1 + N_2 = 80 + 120 = 200$ vueltas.
+$\mathbf{I}_1$ es la corriente que la fuente entrega a la toma, $\mathbf{I}_2$ la que sale por el extremo superior hacia la carga, e $\mathbf{I}_o$ la que sube por la parte común hacia la toma.
+
+*Ecuaciones.*
+La tensión de salida se obtiene de (13.67), la corriente de la carga de la ley de Ohm, la de la fuente de (13.68) y la de la parte común de la LCK en la toma:
+
+$$
+\mathbf{V}_2 = \frac{N_1 + N_2}{N_1}\,\mathbf{V}_1,
+\qquad
+\mathbf{I}_2 = \frac{\mathbf{V}_2}{\mathbf{Z}_L},
+\qquad
+\mathbf{I}_1 = \frac{N_1 + N_2}{N_1}\,\mathbf{I}_2,
+\qquad
+\mathbf{I}_1 + \mathbf{I}_o = \mathbf{I}_2
+$$
+
+*Solución.*
+Con $(N_1 + N_2)/N_1 = 200/80 = 2.5$ y $\mathbf{Z}_L = 10\angle 36.87^\circ\,\Omega$,
+
+$$
+\mathbf{V}_2 = 2.5\,(120\angle 30^\circ) = 300\angle 30^\circ\,\text{V},
+\qquad
+\mathbf{I}_2 = \frac{300\angle 30^\circ}{10\angle 36.87^\circ} = 30\angle{-6.87^\circ}\,\text{A}
+$$
+
+$$
+\mathbf{I}_1 = 2.5\,\mathbf{I}_2 = 75\angle{-6.87^\circ}\,\text{A},
+\qquad
+\mathbf{I}_o = \mathbf{I}_2 - \mathbf{I}_1 = -45\angle{-6.87^\circ} = 45\angle 173.13^\circ\,\text{A}
+$$
+
+Las tres corrientes están sobre la misma recta del plano complejo, y la resta es la de sus módulos; el signo menos indica que por la parte común circulan 45 A hacia abajo, en contra de la flecha de $\mathbf{I}_o$.
+La potencia compleja de la carga es
+
+$$
+\mathbf{S}_2 = \lvert\mathbf{I}_2\rvert^2\,\mathbf{Z}_L = (30)^2(8 + j6) = 7.2 + j5.4\,\text{kVA} = 9\angle 36.87^\circ\,\text{kVA}
+$$
+
+*Verificación.*
+La fuente entrega $\mathbf{V}_1\mathbf{I}_1^* = (120\angle 30^\circ)(75\angle 6.87^\circ) = 9\,000\angle 36.87^\circ$ VA, lo mismo que recibe la carga.
+Los amperes-vuelta se compensan: la parte superior, de 120 vueltas, lleva 30 A hacia arriba, y la común, de 80 vueltas, 45 A hacia abajo, $120 \times 30 = 80 \times 45 = 3\,600$.
+Cada parte del devanado maneja $(300 - 120) \times 30 = 120 \times 45 = 5\,400$ VA, que es $9\,000\,(1 - 120/300)$; los $120 \times 30 = 3\,600$ VA restantes pasan de la fuente a la carga por conducción.
 
 ??? example "Código del ejemplo 13.11"
 
@@ -1286,15 +1801,64 @@ Lo que cambia entre conexiones es qué tensión tiene cada devanado: en una estr
 
 En la conexión Y-Δ, por ejemplo, cada devanado primario recibe $V_{Lp}/\sqrt3$, cada secundario entrega $n$ veces eso, y como el secundario está en delta, esa es directamente su tensión de línea (figura 13.48).
 
+Las cuatro filas se obtienen con el mismo razonamiento en tres pasos: de la tensión de línea del primario a la de un devanado primario, de ésta a la del devanado secundario (se multiplica por $n$), y de ahí a la tensión de línea del secundario.
+
+| Conexión | Devanado primario | Devanado secundario | $V_{Ls}$ |
+|:--|:--|:--|:--|
+| Y-Y | $V_{Lp}/\sqrt3$ | $nV_{Lp}/\sqrt3$ | $\sqrt3 \cdot nV_{Lp}/\sqrt3 = nV_{Lp}$ |
+| Δ-Δ | $V_{Lp}$ | $nV_{Lp}$ | $nV_{Lp}$ |
+| Y-Δ | $V_{Lp}/\sqrt3$ | $nV_{Lp}/\sqrt3$ | $nV_{Lp}/\sqrt3$ |
+| Δ-Y | $V_{Lp}$ | $nV_{Lp}$ | $\sqrt3\,nV_{Lp}$ |
+
+Las corrientes siguen el camino inverso, con $1/n$ en lugar de $n$: en una estrella la corriente del devanado es la de línea, y en una delta es la de línea dividida por $\sqrt3$.
+En la Y-Δ, el devanado primario lleva $I_{Lp}$, el secundario $I_{Lp}/n$, y la línea del secundario, conectada a un vértice de la delta, $\sqrt3\,I_{Lp}/n$.
+En todos los casos el producto $V_{Ls}I_{Ls}$ es igual a $V_{Lp}I_{Lp}$, como exige (13.69).
+Una consecuencia práctica: en las conexiones mixtas, la relación entre las tensiones de línea no es $n$, sino $n/\sqrt3$ o $\sqrt3\,n$.
+
 ![Figura 13.48: conexión Y-Δ de un transformador trifásico 1:n. A la izquierda, tres devanados primarios en estrella, con la tensión de línea VLp y la corriente de línea ILp; a la derecha, tres devanados secundarios en delta, con la tensión de línea VLs = nVLp/√3 y la corriente de línea ILs = √3 ILp/n. Cada devanado lleva su punto.](img/cap13/fig-13-48.png)
 
 La conexión Δ-Δ tiene una propiedad que las otras no tienen: si se retira una de las tres unidades, las dos restantes forman una **delta abierta** que sigue entregando tensiones trifásicas, con una capacidad reducida.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 13.12 del libro: un banco Y-Δ para una carga de 42 kVA
 
-- Ejemplo 13.12 (p. 585): el banco de la figura 13.50 es Y-Δ (primarios en estrella con el neutro a tierra, secundarios en delta) con $n = 5$; para la carga de 42 kVA a 240 V, $I_{Ls} = 42\,000/(\sqrt3 \cdot 240) = 101.0$ A, y con (13.71), $I_{Lp} = 5 \times 101.0/\sqrt3 = 291.7$ A y $V_{Lp} = \sqrt3 \times 240/5 = 83.14$ V; cada unidad lleva un tercio, 14 kVA, que es también $240\,\text{V} \times 58.3\,\text{A}$ en cada devanado secundario.
+Un banco de tres transformadores ideales alimenta una carga balanceada de 42 kVA con 240 V de línea (figura 13.50); se piden el tipo de conexión, la tensión y la corriente de línea del primario y la potencia nominal de cada unidad (pp. 585–586).
 
 ![Figura 13.50: banco de tres transformadores monofásicos 1:5. Los primarios, a la izquierda, reciben las fases a, b y c y tienen el otro extremo unido en un neutro conectado a tierra; los secundarios, a la derecha, están conectados en delta y alimentan las líneas A, B y C de una carga trifásica de 42 kVA, con 240 V entre las líneas A y B.](img/cap13/fig-13-50.png)
+
+*Planteo.*
+La conexión se lee en la figura: los tres primarios tienen un extremo en una fase y el otro en un punto común, el neutro, de modo que forman una estrella; los tres secundarios están unidos extremo con extremo en un anillo cerrado, de cuyos vértices salen las líneas, y forman una delta.
+El banco es Y-Δ, con $n = 5$ en cada unidad.
+Los datos están del lado secundario: $S_T = 42$ kVA y $V_{Ls} = 240$ V.
+
+*Ecuaciones.*
+La corriente de línea del secundario se obtiene de (13.69), y las magnitudes del primario, de (13.71) despejada:
+
+$$
+I_{Ls} = \frac{S_T}{\sqrt3\,V_{Ls}},
+\qquad
+I_{Lp} = \frac{n}{\sqrt3}\,I_{Ls},
+\qquad
+V_{Lp} = \frac{\sqrt3}{n}\,V_{Ls}
+$$
+
+*Solución.*
+
+$$
+I_{Ls} = \frac{42\,000}{\sqrt3\,(240)} = 101.0\,\text{A},
+\qquad
+I_{Lp} = \frac{5 \times 101.0}{\sqrt3} = 291.7\,\text{A},
+\qquad
+V_{Lp} = \frac{\sqrt3 \times 240}{5} = 83.14\,\text{V}
+$$
+
+(el libro redondea a 101 A y 292 A).
+Con la carga balanceada, cada unidad lleva un tercio de la potencia, $42/3 = 14$ kVA.
+Aunque cada transformador eleva la tensión cinco veces, la tensión de línea sólo sube $240/83.14 = 2.89$ veces, que es $n/\sqrt3$.
+
+*Verificación.*
+Devanado por devanado: cada primario tiene la tensión de fase, $83.14/\sqrt3 = 48.0$ V, y la corriente de línea, 291.7 A, es decir, $48.0 \times 291.7 = 14.0$ kVA.
+Cada secundario tiene $5 \times 48.0 = 240$ V, la tensión de línea de la delta, y $291.7/5 = 58.33$ A, que es $101.0/\sqrt3$, la corriente de fase de la delta: $240 \times 58.33 = 14.0$ kVA.
+Del lado primario, $\sqrt3\,(83.14)(291.7) = 42.0$ kVA, la potencia de la carga.
 
 ??? example "Código del ejemplo 13.12"
 
@@ -1503,12 +2067,59 @@ $\mathbf{I}_2$ coincide con el libro, y se puede comprobar a mano: la rama de 70
     Ninguno de los dos cambios por separado es suficiente, y con los acoplamientos intercambiados del esquema los valores tampoco coinciden: la simulación del libro usó los $k$ correctamente asignados, y el intercambio de la figura 13.54 es sólo de impresión.
     Los valores de estos apuntes se obtienen de la figura 13.53.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 13.14 del libro: un ideal con los bornes inferiores unidos
 
-**Ejemplo 13.14 del libro (p. 589).**
-En el circuito de la figura 13.56 (transformador ideal 4:1 con los terminales inferiores unidos y a tierra por 20 Ω, como en el ejemplo 13.9), $\mathbf{V}_2 = -\mathbf{V}_1/4$ e $\mathbf{I}_2 = -4\mathbf{I}_1$, y las ecuaciones de lazo dan $\mathbf{V}_1 = 91.09\angle 37.81^\circ$ V y $\mathbf{V}_2 = 22.77\angle{-142.19^\circ}$ V; el subcircuito ideal de ngspice da el mismo resultado. El PSpice del libro da $91.12\angle 37.92^\circ$ V porque su transformador «ideal» tiene $k = 0.99999$ e inductancias finitas; la comprobación por lazos del propio libro da el valor exacto.
+Se piden las tensiones $\mathbf{V}_1$ y $\mathbf{V}_2$ de los devanados del transformador ideal de la figura 13.56; el libro las obtiene con PSpice y las comprueba por lazos (pp. 589–591).
 
 ![Figura 13.56: fuente de 120∠30° V con el + arriba; arriba, un resistor de 80 Ω y un capacitor de −j40 Ω hasta el terminal superior del primario de un transformador ideal 4:1. El punto del primario está arriba y el del secundario abajo; V1 y V2 tienen el + arriba. Los terminales inferiores de los dos devanados están unidos y bajan por un resistor de 20 Ω a la línea inferior. Del terminal superior del secundario, un resistor de 6 Ω y una bobina de j10 Ω en serie bajan a la línea inferior.](img/cap13/fig-13-56.png)
+
+*Planteo.*
+Los bornes inferiores de los dos devanados están unidos y van a la línea inferior por un resistor de 20 Ω: como en el ejemplo 13.9, hay una conexión entre los dos lados y no se puede reflejar.
+Se plantean dos lazos con corrientes horarias, $\mathbf{I}_1$ en el de la fuente e $\mathbf{I}_2$ en el de la carga, y las relaciones del ideal como ecuaciones adicionales.
+La relación es 4:1, de modo que $n = 1/4$.
+$\mathbf{V}_1$ tiene el $+$ en el punto y $\mathbf{V}_2$ en el terminal sin punto: por la regla 1, $\mathbf{V}_2 = -\mathbf{V}_1/4$.
+$\mathbf{I}_1$ baja por el primario y entra por su punto; $\mathbf{I}_2$ sube por el secundario y entra por su punto, que está abajo: por la regla 2, $\mathbf{I}_2 = -\mathbf{I}_1/n = -4\,\mathbf{I}_1$.
+
+*Ecuaciones.*
+El lazo 1 recorre la fuente, el resistor de 80 Ω, el capacitor, el primario (una caída de $\mathbf{V}_1$) y el resistor de 20 Ω, que comparte con el lazo 2.
+El lazo 2 sube por el resistor de 20 Ω, sube por el secundario (una subida de $\mathbf{V}_2$) y baja por la rama de $6 + j10\,\Omega$:
+
+$$
+-120\angle 30^\circ + (80 - j40)\,\mathbf{I}_1 + \mathbf{V}_1 + 20(\mathbf{I}_1 - \mathbf{I}_2) = 0,
+\qquad
+20(\mathbf{I}_2 - \mathbf{I}_1) - \mathbf{V}_2 + (6 + j10)\,\mathbf{I}_2 = 0
+$$
+
+Con $\mathbf{I}_2 = -4\,\mathbf{I}_1$ y $\mathbf{V}_2 = -\mathbf{V}_1/4$, la corriente de la rama común es $\mathbf{I}_1 - \mathbf{I}_2 = 5\,\mathbf{I}_1$, y quedan dos ecuaciones en $\mathbf{I}_1$ y $\mathbf{V}_1$:
+
+$$
+(180 - j40)\,\mathbf{I}_1 + \mathbf{V}_1 = 120\angle 30^\circ,
+\qquad
+(-124 - j40)\,\mathbf{I}_1 + \tfrac14\mathbf{V}_1 = 0
+$$
+
+*Solución.*
+La segunda da $\mathbf{I}_1 = \mathbf{V}_1/(496 + j160)$, y en la primera
+
+$$
+\left(\frac{180 - j40}{496 + j160} + 1\right)\mathbf{V}_1 = (0.3051 - j0.1791 + 1)\,\mathbf{V}_1 = 120\angle 30^\circ
+$$
+
+$$
+\mathbf{V}_1 = \frac{120\angle 30^\circ}{1.3174\angle{-7.81^\circ}} = 91.09\angle 37.81^\circ\,\text{V},
+\qquad
+\mathbf{V}_2 = -\frac{\mathbf{V}_1}{4} = 22.77\angle{-142.19^\circ}\,\text{V}
+$$
+
+(el libro redondea la última cifra y escribe $22.78\angle{-142.19^\circ}$ V).
+El subcircuito ideal de ngspice da el mismo resultado.
+El PSpice del libro da $91.12\angle 37.92^\circ$ V porque su transformador «ideal» tiene $k = 0.99999$ e inductancias finitas; la comprobación por lazos del propio libro da el valor exacto.
+
+*Verificación.*
+Las corrientes son $\mathbf{I}_1 = \mathbf{V}_1/(496 + j160) = 0.17478\angle 19.93^\circ$ A e $\mathbf{I}_2 = -4\,\mathbf{I}_1 = 0.69913\angle{-160.07^\circ}$ A.
+La fuente entrega $(120\angle 30^\circ)\,\mathbf{I}_1^* = 20.651 + j3.666$ VA.
+Los resistores disipan $80\,\lvert\mathbf{I}_1\rvert^2 + 20\,\lvert 5\,\mathbf{I}_1\rvert^2 + 6\,\lvert\mathbf{I}_2\rvert^2 = 2.444 + 15.274 + 2.933 = 20.651$ W, y los elementos reactivos absorben $-40\,\lvert\mathbf{I}_1\rvert^2 + 10\,\lvert\mathbf{I}_2\rvert^2 = -1.222 + 4.888 = 3.666$ var.
+El primario absorbe $\mathbf{V}_1\mathbf{I}_1^* = 15.152 + j4.888$ VA, y el secundario entrega exactamente lo mismo a su lazo: el transformador no figura en el balance.
 
 ??? example "Código del ejemplo 13.14"
 
@@ -1535,7 +2146,8 @@ En el circuito de la figura 13.56 (transformador ideal 4:1 con los terminales in
 ## 13.9 Aplicaciones
 
 Los transformadores son de los equipos más grandes, pesados y costosos de un circuito, y también de las máquinas más eficientes (el libro da un 95 % como valor común, que puede llegar al 99 %).
-El libro destaca tres usos: aislar, acoplar impedancias y distribuir la energía.
+Entre sus usos, el libro enumera cambiar el nivel de tensión o de corriente para la transmisión y la distribución, aislar una parte de un circuito de otra, acoplar impedancias y formar circuitos selectivos en frecuencia.
+La sección desarrolla tres: aislar, acoplar impedancias y distribuir la energía.
 
 ### 13.9.1 El transformador como dispositivo de aislamiento
 
@@ -1548,10 +2160,38 @@ El libro da tres usos:
 
 En las redes de potencia, este último uso es el de los **transformadores de medición** (de tensión y de corriente), que alimentan los medidores y los relés de protección con 110 V o 5 A (o 1 A) nominales, aislados de la alta tensión (son valores nominales habituales, citados como referencia).
 
-- Ejemplo 13.15 (p. 593): en la figura 13.62, una fuente de 12 V de cd y otra de 120 V de ca alimentan el primario de un transformador 3:1; por superposición, la cd no induce nada ($v_{L1} = 0$) y la ca llega como $120/3 = 40$ V (el libro toma los 120 V sobre el primario, sin caída en $R_s$): el transformador deja pasar sólo la componente alterna.
-- Problema de práctica 13.15: para llevar 13.2 kV a 120 V se necesita una relación $13\,200/120 = 110$.
+El segundo uso se apoya en la polarización: cada etapa de un amplificador necesita una tensión de cd propia que fija su modo de operación, y una conexión directa entre etapas la alteraría.
+Cuando el transformador sólo debe aislar, su relación de vueltas es $n = 1$.
+Para el tercero, el problema de práctica 13.15 pide la relación que lleva 13.2 kV a 120 V: $13\,200/120 = 110$.
+
+### Ejemplo 13.15 del libro: la cd no pasa al secundario
+
+Se pide la tensión en la carga de la figura 13.62, en la que una fuente de 120 V de ca y una batería de 12 V de cd, en serie, alimentan el primario de un transformador 3:1 (p. 593).
 
 ![Figura 13.62: en el primario, una fuente de 120 V de ca, con el + arriba, en serie con una batería de 12 V de cd, con el + arriba, y un resistor Rs, alimentan un transformador 3:1 con núcleo; el secundario alimenta una carga RL = 5 kΩ.](img/cap13/fig-13-62.png)
+
+*Planteo.*
+Las dos fuentes tienen frecuencias distintas (una, cero), y el circuito es lineal: se aplica superposición, como en el capítulo 10, y la tensión de la carga es $v_L = v_{L1} + v_{L2}$, con $v_{L1}$ debida a la batería y $v_{L2}$ a la fuente de ca.
+La relación 3:1 significa $n = N_2/N_1 = 1/3$.
+
+*Ecuaciones.*
+Con la batería sola, en estado estable la corriente del primario es constante, el flujo no varía y la ley de Faraday (13.50) da una tensión nula en el secundario.
+Con la fuente de ca sola vale (13.52), y el libro toma los 120 V aplicados al primario, sin caída en $R_s$:
+
+$$
+v_{L1} = N_2\frac{d\phi}{dt} = 0,
+\qquad
+\mathbf{V}_{L2} = n\,\mathbf{V}_1 = \frac{120}{3}
+$$
+
+*Solución.*
+$v_{L1} = 0$ y $\mathbf{V}_{L2} = 40$ V de ca: en la carga sólo aparece la componente alterna, dividida por tres.
+La batería no produce ningún efecto en el secundario.
+
+*Verificación.*
+Por el lado de las corrientes: la carga toma $40/5\,000 = 8$ mA, y el primario, $n$ veces eso, 2.667 mA.
+La carga reflejada al primario es $5\,000/n^2 = 45\,\text{k}\Omega$, y $120/45\,000 = 2.667$ mA, el mismo valor; la potencia es $40^2/5\,000 = 0.32$ W en la carga y $120 \times 2.667\,\text{mA} = 0.32$ W en el primario.
+La reflejada también acota la hipótesis del libro: los 120 V quedan sobre el primario si $R_s$ es mucho menor que 45 kΩ.
 
 ??? example "Código del ejemplo 13.15"
 
@@ -1583,9 +2223,59 @@ $$
 Si $R_s > R_L$ se necesita un reductor ($n < 1$); si $R_s < R_L$, un elevador.
 El ejemplo clásico es un altavoz de pocos ohms conectado a un amplificador de salida de alta impedancia.
 
-- Ejemplo 13.16 (p. 594): para acoplar un altavoz de 12 Ω a un amplificador de impedancia de Thevenin 192 Ω, $n^2 = 12/192 = 1/16$ y $n = 0.25$; sin transformador el altavoz recibe $12\,V_{\text{Th}}^2/204^2 = 288\,\mu\text{W}$ por cada volt al cuadrado de $V_{\text{Th}}$, y con él, $V_{\text{Th}}^2/(4 \cdot 192) = 1302\,\mu\text{W}$ por volt al cuadrado, el máximo posible.
+La condición (13.73) se comprueba escribiendo la potencia de la carga en función de $n$.
+Con la fuente $V_s$ (eficaz) y la carga reflejada $R_L/n^2$ en serie con $R_s$, la corriente del primario es $V_s/(R_s + R_L/n^2)$, la del secundario es esa corriente dividida por $n$, y
+
+$$
+P_L(n) = \left(\frac{V_s/n}{R_s + R_L/n^2}\right)^2 R_L = \frac{n^2\,V_s^2\,R_L}{(n^2R_s + R_L)^2}
+$$
+
+La derivada respecto de $n^2$ tiene el numerador proporcional a $R_L - n^2R_s$: se anula en $n^2 = R_L/R_s$, donde la potencia vale $V_s^2/(4R_s)$, el máximo del capítulo 11.
+Con una relación mayor o menor, la carga reflejada se aparta de $R_s$ y la potencia baja.
+
+### Ejemplo 13.16 del libro: acoplar un altavoz a un amplificador
+
+Un amplificador con impedancia de Thevenin de 192 Ω alimenta un altavoz de 12 Ω a través de un transformador ideal (figura 13.65); se pide la relación de vueltas que da la máxima transferencia de potencia (p. 594).
 
 ![Figura 13.65: un bloque «circuito amplificador» alimenta el primario de un transformador ideal 1:n con núcleo, y el secundario alimenta un altavoz.](img/cap13/fig-13-65.png)
+
+*Planteo.*
+El amplificador se reemplaza por su equivalente de Thevenin, $V_{\text{Th}}$ en serie con $\mathbf{Z}_{\text{Th}} = 192\,\Omega$, y el altavoz, $\mathbf{Z}_L = 12\,\Omega$, se refleja al primario (figura 13.66 del libro).
+Queda un solo lazo: $V_{\text{Th}}$, 192 Ω y $12/n^2$.
+
+*Ecuaciones.*
+La condición de máxima transferencia es (13.73), y la potencia del altavoz, sin transformador y con él,
+
+$$
+\frac{\mathbf{Z}_L}{n^2} = \mathbf{Z}_{\text{Th}},
+\qquad
+P_{\text{sin}} = \left(\frac{V_{\text{Th}}}{\mathbf{Z}_{\text{Th}} + \mathbf{Z}_L}\right)^2\mathbf{Z}_L,
+\qquad
+P_{\text{con}} = \left(\frac{n\,V_{\text{Th}}}{n^2\,\mathbf{Z}_{\text{Th}} + \mathbf{Z}_L}\right)^2\mathbf{Z}_L
+$$
+
+*Solución.*
+
+$$
+n^2 = \frac{12}{192} = \frac{1}{16}
+\quad\Rightarrow\quad
+n = 0.25
+$$
+
+Es un reductor, porque la fuente tiene más resistencia que la carga.
+Sin transformador, $P_{\text{sin}} = 12\,V_{\text{Th}}^2/204^2 = 288\,\mu\text{W}$ por cada volt al cuadrado de $V_{\text{Th}}$.
+Con él, la corriente del primario es $V_{\text{Th}}/(192 + 192) = V_{\text{Th}}/384$, la del secundario es cuatro veces mayor, $V_{\text{Th}}/96$, y $P_{\text{con}} = 12\,V_{\text{Th}}^2/96^2 = 1302\,\mu\text{W}$ por volt al cuadrado, 4.5 veces la anterior.
+
+*Verificación.*
+El valor con transformador es el máximo del capítulo 11, $V_{\text{Th}}^2/(4 \cdot 192) = 1302\,\mu\text{W}$ por volt al cuadrado.
+La fórmula de $P_L(n)$ confirma que es un máximo respecto de $n$:
+
+| $n$ | Carga reflejada | $P_L$ por $\text{V}^2$ de $V_{\text{Th}}$ |
+|--:|--:|--:|
+| 0.20 | 300 Ω | 1239 µW |
+| 0.25 | 192 Ω | 1302 µW |
+| 0.30 | 133.3 Ω | 1260 µW |
+| 1 (sin transformador) | 12 Ω | 288 µW |
 
 ??? example "Código del ejemplo 13.16"
 
@@ -1617,13 +2307,43 @@ Los generadores producen a tensiones del orden de 18 kV (el valor que da el libr
 
 La razón es la de la sección 13.5: para transmitir la misma potencia, una tensión diez veces mayor implica una corriente diez veces menor y pérdidas $I^2R$ cien veces menores.
 El libro lo muestra con 100 kVA: a 1000 V se necesitan 100 A, y a 10 000 V, 10 A.
+Por cada ohm de resistencia de la línea, las pérdidas son $100^2 \times 1 = 10\,000$ W en el primer caso y $10^2 \times 1 = 100$ W en el segundo.
+Elevar la tensión no aumenta la corriente de la línea, como podría suponerse al aplicar la ley de Ohm a la tensión total: la corriente la fija la potencia que pide la carga, $I = S/V$, y la tensión que cae en la resistencia de la línea es sólo la diferencia entre la del extremo emisor y la del receptor, pequeña frente a cualquiera de las dos.
+Como referencia de escala, el libro cita 1 MV como la mayor tensión de transmisión en uso al momento de su edición, y conductores de aluminio con alma de acero de hasta 40 mm de diámetro, para corrientes de hasta 1 380 A.
 La cd no admite un cambio de nivel tan simple, y por eso las redes se construyeron en ca.
 El libro da como referencia 120/240 V para los usuarios residenciales y tensiones como 460/208 V para los industriales en los Estados Unidos; en la Argentina, como valor de referencia, los usuarios reciben 220/380 V.
 
-- Ejemplo 13.17 (p. 596): un transformador de distribución de 2 400/240 V con 72 vueltas en el secundario tiene $72 \times 2400/240 = 720$ vueltas en el primario; con una carga de ocho lámparas de 100 W, una cocina de 15 kW y 350 W de un televisor (16 150 W en total, cargas resistivas), la corriente del primario es $16\,150/2400 = 6.729$ A.
-- Problema de práctica 13.17: con doce lámparas de 60 W, el televisor y un acondicionador de 4.5 kW, la carga es de 5570 W y la corriente del primario, 2.321 A.
+El problema de práctica 13.17 repite el ejemplo que sigue con otra carga: doce lámparas de 60 W, el televisor y un acondicionador de 4.5 kW suman 5 570 W, y la corriente del primario es 2.321 A.
+
+### Ejemplo 13.17 del libro: un transformador de distribución
+
+Un transformador de distribución de 2 400/240 V, con 72 vueltas en el secundario, alimenta una vivienda con ocho lámparas de 100 W, un televisor de 350 W y una cocina de 15 kW (figura 13.68); se piden las vueltas del primario y la corriente del primario (p. 596).
 
 ![Figura 13.68: transformador de distribución con 2 400 V en el primario, por el que entra la corriente Ip, y un secundario con toma central a tierra, de 120 V por mitad. El televisor se conecta entre el conductor superior y el central, las ocho lámparas entre el central y el inferior, y la cocina (estufa en el libro) entre los dos extremos, a 240 V.](img/cap13/fig-13-68.png)
+
+*Planteo.*
+El secundario tiene una toma central a tierra: entrega 120 V entre cada extremo y el centro y 240 V entre los extremos.
+El televisor y las lámparas se conectan a 120 V, cada grupo sobre una mitad, y la cocina a 240 V.
+Sólo se piden módulos, así que la posición de los puntos no interviene, y las cargas se toman como resistivas, de modo que la potencia aparente es la suma de las potencias activas.
+
+*Ecuaciones.*
+
+$$
+\frac{N_p}{N_s} = \frac{V_p}{V_s},
+\qquad
+S = V_pI_p = V_sI_s
+$$
+
+*Solución.*
+
+- a) $N_p = 72 \times 2\,400/240 = 720$ vueltas.
+- b) $S = 8 \times 100 + 350 + 15\,000 = 16\,150$ W, e $I_p = 16\,150/2\,400 = 6.729$ A.
+
+*Verificación.*
+Las corrientes del secundario, carga por carga, son $800/120 = 6.667$ A en las lámparas, $350/120 = 2.917$ A en el televisor y $15\,000/240 = 62.5$ A en la cocina.
+La mitad del devanado que alimenta al televisor lleva $2.917 + 62.5 = 65.417$ A, y la que alimenta a las lámparas, $6.667 + 62.5 = 69.167$ A; por el conductor central vuelve la diferencia, 3.75 A.
+Cada mitad tiene 36 vueltas, y sus amperes-vuelta suman $36\,(65.417 + 69.167) = 4\,845$, los mismos que los del primario, $720 \times 6.729 = 4\,845$.
+Las dos mitades no llevan la misma corriente, pero el primario sólo percibe su suma.
 
 ??? example "Código del ejemplo 13.17"
 

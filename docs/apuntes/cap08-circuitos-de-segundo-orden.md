@@ -110,6 +110,19 @@ Para eso se dibuja el circuito en $t = 0^+$ con el capacitor reemplazado por una
 Para la derivada de cualquier otra variable (la tensión de un resistor, por ejemplo) se derivan respecto del tiempo las ecuaciones de LCK y LTK que la relacionan con $v$ e $i$ y se evalúan en $0^+$.
 Las fuentes de cd tienen derivada nula para $t > 0$.
 
+El método usa tres circuitos resistivos, uno por instante, y en cada uno los elementos de almacenamiento se reemplazan por un modelo distinto:
+
+| Instante | Capacitor | Inductor | Lo que se obtiene |
+|:--|:--|:--|:--|
+| $t = 0^-$ (régimen de cd anterior) | circuito abierto | cortocircuito | $v(0^-)$ e $i(0^-)$ |
+| $t = 0^+$ (circuito posterior) | fuente de tensión $v(0^+)$ | fuente de corriente $i(0^+)$ | $i_C(0^+)$, $v_L(0^+)$ y las variables que saltan |
+| $t \to \infty$ (régimen de cd posterior) | circuito abierto | cortocircuito | $x(\infty)$ |
+
+Los modelos de la primera y la tercera fila se obtienen de las ecuaciones de los elementos con las derivadas anuladas: en régimen de cd nada cambia, de modo que $i_C = C\,dv/dt = 0$ y $v_L = L\,di/dt = 0$.
+Por la misma razón, todas las derivadas valen cero en $0^-$; las de $0^+$ pueden no ser nulas porque la maniobra cambió el circuito.
+Los modelos de la segunda fila expresan la continuidad: durante el instante de la maniobra el capacitor mantiene su tensión, cualquiera sea la corriente que se le pida, y el inductor mantiene su corriente, cualquiera sea la tensión que resulte.
+El error más frecuente es usar en $0^+$ los modelos de régimen (capacitor abierto, inductor en cortocircuito): con ellos se obtendría siempre $i_C(0^+) = 0$ y $v_L(0^+) = 0$, es decir, derivadas iniciales nulas.
+
 ```mermaid
 flowchart TD
     A["Circuito para t < 0 en régimen de cd<br/>C abierto, L en cortocircuito"] --> B["v(0−), i(0−)"]
@@ -120,11 +133,78 @@ flowchart TD
     G["Circuito para t → ∞ en régimen de cd<br/>C abierto, L en cortocircuito"] --> H["x(∞)"]
 ```
 
-En el ejemplo 8.1 del libro (pp. 315–316), la fuente de 12 V alimenta por 4 Ω un inductor de 0.25 H y, con el interruptor cerrado, el resistor de 2 Ω en paralelo con el capacitor de 0.1 F: $i(0) = 12/6 = 2\,\text{A}$ y $v(0) = 4\,\text{V}$.
+### Ejemplo 8.1 del libro: valores iniciales y finales
+
+En el circuito de la figura 8.2 (pp. 315–316), una fuente de 12 V alimenta por un resistor de 4 Ω un inductor de 0.25 H; del otro extremo del inductor van a tierra un resistor de 2 Ω, en serie con un interruptor, y un capacitor de 0.1 F.
+El interruptor estuvo cerrado mucho tiempo y se abre en $t = 0$.
+Se piden $i$ y $v$ en $0^+$, sus derivadas en $0^+$ y sus valores finales.
 
 ![Figura 8.2: fuente de 12 V con el + arriba; en la rama superior, el resistor de 4 Ω y el inductor de 0.25 H, con la corriente i hacia la derecha; después, a tierra, el resistor de 2 Ω en serie con un interruptor que se abre en t = 0, y a la derecha el capacitor de 0.1 F con la tensión v positiva arriba.](img/cap08/fig-8-02.png)
 
-Al abrir, la misma corriente de 2 A pasa por el capacitor, $dv(0^+)/dt = 2/0.1 = 20\,\text{V/s}$; la LTK da $v_L(0^+) = 12 - 8 - 4 = 0$, así que $di(0^+)/dt = 0$; al final el capacitor abierto corta la corriente, $i(\infty) = 0$ y $v(\infty) = 12\,\text{V}$.
+*Planteo.*
+Se resuelven los tres circuitos resistivos de la tabla anterior.
+En $0^-$ el interruptor está cerrado y el circuito en régimen: el inductor es un cortocircuito y el capacitor, un circuito abierto en paralelo con el resistor de 2 Ω.
+En $0^+$ el interruptor está abierto, el resistor de 2 Ω quedó desconectado y el inductor y el capacitor están en serie; el inductor se trata como una fuente de corriente $i(0^+)$ y el capacitor como una fuente de tensión $v(0^+)$.
+Para $t \to \infty$ el interruptor sigue abierto y el circuito vuelve al régimen de cd.
+
+*Ecuaciones.*
+En $0^-$ la fuente alimenta los dos resistores en serie, y el capacitor tiene la tensión del de 2 Ω:
+
+$$
+i(0^-) = \frac{12}{4 + 2},
+\qquad
+v(0^-) = 2\,i(0^-)
+$$
+
+En $0^+$ la corriente del inductor no tiene otro camino que el capacitor, y la LTK del único lazo relaciona las tres tensiones:
+
+$$
+i_C(0^+) = i(0^+),
+\qquad
+12 = 4\,i(0^+) + v_L(0^+) + v(0^+)
+$$
+
+*Solución.*
+Antes de la maniobra, $i(0^-) = 2\,\text{A}$ y $v(0^-) = 4\,\text{V}$, y por continuidad
+
+$$
+i(0^+) = 2\,\text{A},
+\qquad
+v(0^+) = 4\,\text{V}
+$$
+
+La corriente del capacitor en $0^+$ es de 2 A, y la tensión del inductor es $v_L(0^+) = 12 - 4 \cdot 2 - 4 = 0$:
+
+$$
+\frac{dv(0^+)}{dt} = \frac{2}{0.1} = 20\,\text{V/s},
+\qquad
+\frac{di(0^+)}{dt} = \frac{0}{0.25} = 0
+$$
+
+Al final el capacitor abierto interrumpe la corriente; sin corriente no hay caída en el resistor de 4 Ω ni en el inductor, y el capacitor queda a la tensión de la fuente:
+
+$$
+i(\infty) = 0,
+\qquad
+v(\infty) = 12\,\text{V}
+$$
+
+*Verificación.*
+Con el interruptor abierto el circuito es un *RLC* en serie con fuente, que se resuelve con las fórmulas de la sección 8.5; se adelantan aquí sólo como comprobación.
+Con $R = 4\,\Omega$, $L = 0.25\,\text{H}$ y $C = 0.1\,\text{F}$ es $\alpha = 8\,\text{s}^{-1}$ y $\omega_0^2 = 40$, las raíces son $-8 \pm \sqrt{24}$, es decir $-3.1010$ y $-12.8990$, y las dos condiciones iniciales dan
+
+$$
+v(t) = 12 - 8.4907\,e^{-3.1010t} + 0.4907\,e^{-12.8990t}\,\text{V},
+\qquad
+i(t) = C\,\frac{dv}{dt} = 2.6330\,e^{-3.1010t} - 0.6330\,e^{-12.8990t}\,\text{A}
+$$
+
+En $t = 0$ resulta $v = 12 - 8.4907 + 0.4907 = 4\,\text{V}$ e $i = 2.6330 - 0.6330 = 2\,\text{A}$; la derivada de $i$ es $-3.1010 \cdot 2.6330 + 12.8990 \cdot 0.6330 = -8.165 + 8.165 = 0$; y para $t \to \infty$ quedan 12 V y 0 A.
+La integración numérica de las ecuaciones del lazo da $v(0.1\,\text{s}) = 5.908\,\text{V}$, el valor de la fórmula.
+
+*Interpretación.*
+Que $di(0^+)/dt$ sea nula no significa que la corriente se mantenga en 2 A: sólo indica que parte con tangente horizontal, y después decrece hasta cero.
+La tensión, en cambio, parte con pendiente positiva y sube de 4 V a 12 V sin sobrepasarlos: el circuito es sobreamortiguado y el término lento, de coeficiente negativo, es siempre mayor que el rápido.
 
 ??? example "Código del ejemplo 8.1"
 
@@ -491,6 +571,57 @@ La figura 8.9 del libro dibuja las tres formas, todas con $i(0) = 0$.
 
 Una vez conocida $i(t)$, las demás variables se obtienen de ella: $v_R = Ri$, $v_L = L\,di/dt$ y $v_C = -v_R - v_L$.
 
+### Resistencia crítica y constantes de cada caso
+
+**Resistencia crítica.**
+La frontera entre los casos, $\alpha = \omega_0$, se puede escribir como una condición sobre el resistor.
+Igualando $R/(2L) = 1/\sqrt{LC}$ y despejando $R$,
+
+$$
+R_c = 2\sqrt{\frac{L}{C}},
+\qquad
+\zeta = \frac{\alpha}{\omega_0} = \frac{R}{R_c}
+$$
+
+Con $R > R_c$ el circuito serie es sobreamortiguado y con $R < R_c$, subamortiguado.
+Las condiciones $C > 4L/R^2$, $C = 4L/R^2$ y $C < 4L/R^2$ de la tabla son la misma desigualdad despejada para $C$.
+En el circuito del ejemplo 8.4, con 0.5 H y 0.02 F, $R_c = 2\sqrt{25} = 10\,\Omega$: los 9 Ω del lazo dan $\zeta = 0.9$.
+
+**Constantes.**
+Sean $I_0 = i(0)$ y $D_0 = di(0)/dt$ los dos datos iniciales.
+En cada caso se evalúa la forma general en $t = 0$ y se deriva con la regla del producto antes de evaluar:
+
+- Sobreamortiguado: $i(0) = A_1 + A_2$ y $di(0)/dt = s_1A_1 + s_2A_2$.
+  El sistema $A_1 + A_2 = I_0$, $s_1A_1 + s_2A_2 = D_0$ tiene la solución
+
+$$
+A_1 = \frac{D_0 - s_2 I_0}{s_1 - s_2},
+\qquad
+A_2 = \frac{s_1 I_0 - D_0}{s_1 - s_2}
+$$
+
+- Críticamente amortiguado: la derivada de $(A_2 + A_1t)e^{-\alpha t}$ es $[A_1 - \alpha(A_2 + A_1t)]e^{-\alpha t}$, que en $t = 0$ vale $A_1 - \alpha A_2$.
+  Entonces $A_2 = I_0$ y $A_1 = D_0 + \alpha I_0$.
+- Subamortiguado: la derivada de $e^{-\alpha t}(B_1\cos\omega_d t + B_2\,\text{sen}\,\omega_d t)$ en $t = 0$ es $-\alpha B_1 + \omega_d B_2$, porque el seno se anula y el coseno vale 1.
+  Entonces $B_1 = I_0$ y $B_2 = (D_0 + \alpha I_0)/\omega_d$.
+
+En los dos últimos casos aparece la misma combinación $D_0 + \alpha I_0$: es la pendiente inicial una vez descontada la caída propia de la envolvente $e^{-\alpha t}$.
+
+**Amplitud y fase de la respuesta subamortiguada.**
+La suma de un coseno y un seno de la misma frecuencia es una sola senoide desplazada:
+
+$$
+B_1\cos\omega_d t + B_2\,\text{sen}\,\omega_d t = K\cos(\omega_d t - \theta),
+\qquad
+K = \sqrt{B_1^2 + B_2^2},
+\qquad
+\tan\theta = \frac{B_2}{B_1}
+$$
+
+de modo que $i(t) = Ke^{-\alpha t}\cos(\omega_d t - \theta)$: la curva queda entre las envolventes $\pm Ke^{-\alpha t}$ y las toca una vez cada medio período.
+Entre dos toques sucesivos, separados $\pi/\omega_d$, la amplitud se multiplica por $e^{-\alpha\pi/\omega_d}$; ese factor, que depende sólo de $\zeta$, mide cuánto se atenúa la oscilación en medio ciclo.
+En el ejemplo 8.4, con $B_1 = 1$ y $B_2 = 0.6882$, resulta $K = 1.2140\,\text{A}$ y $\theta = 34.54^\circ$.
+
 ### Qué dicen los tres casos
 
 - **Lo que extingue la respuesta es el resistor**, que convierte en calor, ciclo a ciclo, la energía que los elementos tenían al principio.
@@ -501,11 +632,55 @@ Una vez conocida $i(t)$, las demás variables se obtienen de ella: $v_R = Ri$, $
 - **El caso crítico es el que se extingue más rápido sin oscilar.**
   El sobreamortiguado tarda más, porque su raíz lenta $s_1$ se acerca a cero a medida que crece $\alpha$; el subamortiguado llega antes al valor final, pero lo sobrepasa y oscila alrededor.
   A simple vista, una respuesta críticamente amortiguada y una levemente sobreamortiguada son casi indistinguibles.
+  La igualdad exacta $\alpha = \omega_0$ no se mantiene con las tolerancias de los componentes, y por eso en la práctica se diseña un circuito levemente sobreamortiguado, lo más cercano posible al crítico.
 
 El efecto de la resistencia es opuesto en el circuito serie y en el paralelo: en el serie, **más** $R$ significa más amortiguamiento; en el paralelo (sección 8.4), menos.
 
-En el ejemplo 8.3 del libro (p. 324), con $R = 40\,\Omega$, $L = 4\,\text{H}$ y $C = 1/4\,\text{F}$, $\alpha = 5$ y $\omega_0 = 1$: las raíces son $-5 \pm \sqrt{24}$, es decir $s_1 = -0.101$ y $s_2 = -9.899$, y la respuesta es sobreamortiguada.
+### Ejemplo 8.3 del libro: raíces de un RLC en serie
+
+En el lazo sin fuente de la figura 8.8 (p. 324) se toman $R = 40\,\Omega$, $L = 4\,\text{H}$ y $C = 1/4\,\text{F}$.
+Se piden las raíces de la ecuación característica y el tipo de respuesta natural.
+
+*Planteo.*
+El tipo de respuesta depende sólo de los elementos, a través de $\alpha$ y $\omega_0$; las condiciones iniciales no intervienen, porque fijan las constantes y no las raíces.
+
+*Ecuaciones.*
+Las de (8.11) y (8.10) para el circuito serie:
+
+$$
+\alpha = \frac{R}{2L},
+\qquad
+\omega_0 = \frac{1}{\sqrt{LC}},
+\qquad
+s_{1,2} = -\alpha \pm \sqrt{\alpha^2 - \omega_0^2}
+$$
+
+*Solución.*
+
+$$
+\alpha = \frac{40}{2 \cdot 4} = 5\,\text{s}^{-1},
+\qquad
+\omega_0 = \frac{1}{\sqrt{4 \cdot \tfrac{1}{4}}} = 1\,\text{rad/s}
+$$
+
+$$
+s_{1,2} = -5 \pm \sqrt{25 - 1} = -5 \pm 4.899
+\quad\Rightarrow\quad
+s_1 = -0.101,
+\qquad
+s_2 = -9.899
+$$
+
+Como $\alpha > \omega_0$, las raíces son reales, distintas y negativas, y la respuesta es sobreamortiguada: $i(t) = A_1e^{-0.101t} + A_2e^{-9.899t}$.
+
+*Verificación.*
+En la ecuación $s^2 + 2\alpha s + \omega_0^2 = 0$ la suma de las raíces es $-2\alpha$ y su producto, $\omega_0^2$: $-0.101 - 9.899 = -10$ y $0.10102 \cdot 9.89898 = 1.0000$.
+Por la resistencia crítica se llega a la misma clasificación: $R_c = 2\sqrt{L/C} = 2\sqrt{16} = 8\,\Omega$, y los 40 Ω del lazo dan $\zeta = 40/8 = 5$.
+
+*Interpretación.*
 La constante de tiempo de la parte lenta es $1/0.101 \approx 10\,\text{s}$, aunque $L/R$ sea sólo 0.1 s: un amortiguamiento excesivo hace la respuesta **lenta**, no rápida.
+Con $\zeta$ grande las dos constantes de tiempo se acercan a las de dos circuitos de primer orden: la rápida, $1/9.899 = 0.101\,\text{s}$, a $L/R = 0.1\,\text{s}$, y la lenta, $1/0.101 = 9.90\,\text{s}$, a $RC = 10\,\text{s}$.
+Primero el inductor ajusta su corriente como en un circuito *RL*, y después el capacitor se descarga por el resistor como en un circuito *RC*.
 
 ??? example "Código del ejemplo 8.3"
 
@@ -736,6 +911,18 @@ $$
 La frecuencia $\omega_0$ es la misma que en el serie; lo que cambia es $\alpha$, que ahora es inversamente proporcional a $R$.
 En paralelo, un resistor grande casi no deja pasar corriente y casi no amortigua; en el límite $R \to \infty$ el circuito es un *LC* sin pérdidas.
 
+La frontera $\alpha = \omega_0$ da también aquí una resistencia crítica.
+Igualando $1/(2RC) = 1/\sqrt{LC}$ y despejando $R$,
+
+$$
+R_c = \frac{1}{2}\sqrt{\frac{L}{C}},
+\qquad
+\zeta = \frac{\alpha}{\omega_0} = \frac{R_c}{R}
+$$
+
+El circuito en paralelo es sobreamortiguado con $R < R_c$ y subamortiguado con $R > R_c$, al revés que el serie.
+Con los mismos $L$ y $C$, la resistencia crítica del paralelo es la cuarta parte de la del serie, $2\sqrt{L/C}$: un resistor comprendido entre $\tfrac{1}{2}\sqrt{L/C}$ y $2\sqrt{L/C}$ da una respuesta subamortiguada en las dos conexiones.
+
 ### Los tres casos y las condiciones iniciales
 
 Las formas de la respuesta son las de la sección 8.3, escritas para $v$:
@@ -797,23 +984,69 @@ Conocida $v(t)$, las demás variables se obtienen de ella: $i_R = v/R$, $i_C = C
 
 Las dos columnas son duales (sección 8.10): se pasa de una a la otra intercambiando tensión con corriente, $R$ con $G = 1/R$ y $L$ con $C$.
 
-### Ejemplos del libro, resueltos en una línea
+### Ejemplo 8.5 del libro: los tres casos en un RLC en paralelo
 
-- Ejemplo 8.5 (pp. 328–329): con $L = 1\,\text{H}$, $C = 10\,\text{mF}$, $v(0) = 5\,\text{V}$ e $i(0) = 0$, es $\omega_0 = 10\,\text{rad/s}$ y $dv(0)/dt = -5/(RC)$.
-  Con $R = 1.923\,\Omega$, $\alpha = 26$: raíces $-2$ y $-50$, $v = -0.2083e^{-2t} + 5.208e^{-50t}$ V.
-  Con $R = 5\,\Omega$, $\alpha = 10 = \omega_0$: $v = (5 - 50t)e^{-10t}$ V.
-  Con $R = 6.25\,\Omega$, $\alpha = 8$: raíces $-8 \pm j6$, $v = (5\cos 6t - 6.667\,\text{sen}\,6t)e^{-8t}$ V.
-  Al subir $R$ baja el amortiguamiento, a la inversa que en el serie.
-- Ejemplo 8.6 (pp. 330–331): antes de cerrar el interruptor, la corriente de la fuente de 40 V, $40/(30 + 50) = 0.5\,\text{A}$, recorre el inductor de 0.4 H y el resistor de 50 Ω, y el capacitor de 20 µF queda a la tensión de este último, $v(0) = 25\,\text{V}$; con el sentido de la figura 8.15, $i(0) = -0.5\,\text{A}$.
-  El interruptor deja la fuente aislada y el paralelo de 50 Ω, 0.4 H y 20 µF evoluciona sin fuente: $dv(0)/dt = -(25 - 50 \cdot 0.5)/(50 \cdot 20 \times 10^{-6}) = 0$, $\alpha = 500$, $\omega_0 = 353.6$, raíces $-853.6$ y $-146.4$, y $v = -5.18e^{-854t} + 30.18e^{-146t}$ V.
-  El libro redondea $\omega_0$ a 354 y obtiene $-5.156$ y $30.16$; la diferencia es de redondeo.
+En el circuito en paralelo de la figura 8.13 (pp. 328–329) se toman $L = 1\,\text{H}$ y $C = 10\,\text{mF}$, con $v(0) = 5\,\text{V}$ e $i(0) = 0$.
+Se pide $v(t)$ para tres resistores: 1.923 Ω, 5 Ω y 6.25 Ω.
 
-El circuito del ejemplo 8.5 es el de la figura 8.13; el del ejemplo 8.6, el de la figura 8.15:
+*Planteo.*
+Los elementos de almacenamiento y las condiciones iniciales son los mismos en los tres casos, de modo que $\omega_0$ no cambia.
+El resistor modifica dos cosas: el factor de amortiguamiento, y con él la forma de la respuesta, y la pendiente inicial.
+En $0^+$ el inductor no conduce corriente, así que el capacitor entrega sólo la corriente del resistor, $5/R$.
 
-![Figura 8.15: fuente de 40 V con el + arriba; en la rama superior, el resistor de 30 Ω y el inductor de 0.4 H, con la corriente i hacia la izquierda; entre los dos, a tierra, un interruptor que se cierra en t = 0; a la derecha, en paralelo, el resistor de 50 Ω y el capacitor de 20 µF con la tensión v positiva arriba.](img/cap08/fig-8-15.png)
+*Ecuaciones.*
+De (8.32) y (8.38), con $I_0 = 0$:
 
-La gráfica dibuja las tres respuestas del ejemplo 8.5.
+$$
+\omega_0 = \frac{1}{\sqrt{1 \cdot 0.01}} = 10\,\text{rad/s},
+\qquad
+\alpha = \frac{1}{2RC} = \frac{50}{R},
+\qquad
+\frac{dv(0)}{dt} = -\frac{5}{RC} = -10\,\alpha
+$$
+
+La resistencia crítica es $R_c = \tfrac{1}{2}\sqrt{L/C} = \tfrac{1}{2}\sqrt{100} = 5\,\Omega$, el segundo de los tres valores.
+
+| $R$ (Ω) | $\alpha$ (s⁻¹) | Caso | $dv(0)/dt$ (V/s) |
+|:--|:--|:--|:--|
+| 1.923 | 26 | sobreamortiguado | $-260$ |
+| 5 | 10 | críticamente amortiguado | $-100$ |
+| 6.25 | 8 | subamortiguado | $-80$ |
+
+El primer resistor es $50/26 = 1.923\,\Omega$, redondeado; con ese valor redondeado resulta $\alpha = 26.001$, y se toma 26, como el libro.
+
+*Solución.*
+Con $R = 1.923\,\Omega$ las raíces son $-26 \pm \sqrt{676 - 100} = -26 \pm 24$, es decir $-2$ y $-50$, y $v = A_1e^{-2t} + A_2e^{-50t}$.
+Las condiciones son $A_1 + A_2 = 5$ y $-2A_1 - 50A_2 = -260$; sumando a la segunda el doble de la primera queda $-48A_2 = -250$, de donde $A_2 = 5.208$ y $A_1 = -0.2083$:
+
+$$
+v(t) = -0.2083\,e^{-2t} + 5.208\,e^{-50t}\,\text{V}
+$$
+
+Con $R = 5\,\Omega$ la raíz es doble, $s = -10$, y $v = (A_1 + A_2t)e^{-10t}$.
+El valor inicial da $A_1 = 5$ y la derivada en cero, $-10A_1 + A_2 = -100$, da $A_2 = -50$:
+
+$$
+v(t) = (5 - 50t)\,e^{-10t}\,\text{V}
+$$
+
+Con $R = 6.25\,\Omega$ las raíces son $-8 \pm j\sqrt{100 - 64} = -8 \pm j6$, y $v = e^{-8t}(A_1\cos 6t + A_2\,\text{sen}\,6t)$.
+El valor inicial da $A_1 = 5$ y la derivada en cero, $-8A_1 + 6A_2 = -80$, da $A_2 = -40/6 = -6.667$:
+
+$$
+v(t) = (5\cos 6t - 6.667\,\text{sen}\,6t)\,e^{-8t}\,\text{V}
+$$
+
+*Verificación.*
+El circuito parte con la energía del capacitor, $\tfrac{1}{2}(0.01)(5^2) = 0.125\,\text{J}$, y termina sin energía, de modo que el resistor debe disipar 0.125 J cualquiera sea su valor.
+La integral de $v^2/R$ entre 0 e infinito, calculada numéricamente con cada una de las tres expresiones, da 0.1250 J.
+En el caso crítico se puede comprobar además la segunda condición inicial: la LCK da la corriente del inductor, $i = -(v/R + C\,dv/dt) = 5t\,e^{-10t}\,\text{A}$, que parte de cero.
+
+*Interpretación.*
+Al subir $R$ baja el amortiguamiento, a la inversa que en el serie.
+La gráfica dibuja las tres respuestas.
 Las tres parten de 5 V, cada una con su pendiente $-5/(RC)$; la del caso subamortiguado es la única que vuelve a cruzar el cero (a los 0.11 s y a los 0.63 s), aunque la segunda oscilación es casi imperceptible.
+Las otras dos cruzan el cero una sola vez (a los 0.067 s y a los 0.1 s) y vuelven a él desde valores negativos: una respuesta sin oscilación también puede cambiar de signo una vez.
 
 ![Gráfica del ejemplo 8.5: tres paneles con la tensión v entre 0 y 1 s, todas desde 5 V. Con R = 1.923 Ω cae muy rápido y baja apenas a -0.15 V; con R = 5 Ω cruza el cero y llega a -0.68 V a los 0.2 s antes de volver; con R = 6.25 Ω cruza el cero, baja a -0.90 V y oscila levemente hacia cero.](img/cap08/grafica-tres-casos.png)
 
@@ -830,6 +1063,77 @@ Las tres parten de 5 V, cada una con su pendiente $-5/(RC)$; la del caso subamor
         ```matlab title="ejemplo_8_5.m"
         --8<-- "docs/apuntes/src/cap08/ejemplo_8_5.m"
         ```
+
+### Ejemplo 8.6 del libro: un RLC en paralelo tras una maniobra
+
+En la figura 8.15 (pp. 330–331), una fuente de 40 V con un resistor de 30 Ω alimenta, a través de un inductor de 0.4 H, un resistor de 50 Ω en paralelo con un capacitor de 20 µF.
+Entre el resistor de 30 Ω y el inductor hay un interruptor a tierra, abierto hasta $t = 0$.
+Se pide la tensión $v(t)$ del capacitor para $t > 0$.
+
+![Figura 8.15: fuente de 40 V con el + arriba; en la rama superior, el resistor de 30 Ω y el inductor de 0.4 H, con la corriente i hacia la izquierda; entre los dos, a tierra, un interruptor que se cierra en t = 0; a la derecha, en paralelo, el resistor de 50 Ω y el capacitor de 20 µF con la tensión v positiva arriba.](img/cap08/fig-8-15.png)
+
+*Planteo.*
+Antes de la maniobra el circuito está en régimen de cd: el inductor es un cortocircuito, el capacitor un circuito abierto, y queda un solo lazo con la fuente y los dos resistores.
+Al cerrarse, el interruptor une a tierra el extremo izquierdo del inductor.
+La fuente y su resistor de 30 Ω quedan de un lado del interruptor y ya no influyen; del otro lado, el inductor, el resistor de 50 Ω y el capacitor están los tres entre el nodo superior y tierra: un *RLC* en paralelo sin fuente.
+La corriente $i$ de la figura va hacia la izquierda por el inductor, es decir, sale del nodo superior, como $I_0$ en la figura 8.13; la corriente real circulaba hacia la derecha, de modo que $i(0)$ es negativa.
+
+*Ecuaciones.*
+Los valores iniciales se obtienen del lazo en régimen, y la derivada inicial de (8.38):
+
+$$
+i(0) = -\frac{40}{30 + 50},
+\qquad
+v(0) = 50 \cdot \frac{40}{30 + 50},
+\qquad
+\frac{dv(0)}{dt} = -\frac{v(0) + R\,i(0)}{RC}
+$$
+
+Con $R = 50\,\Omega$, $L = 0.4\,\text{H}$ y $C = 20\,\mu\text{F}$:
+
+$$
+\alpha = \frac{1}{2 \cdot 50 \cdot 20 \times 10^{-6}} = 500\,\text{s}^{-1},
+\qquad
+\omega_0 = \frac{1}{\sqrt{0.4 \cdot 20 \times 10^{-6}}} = 353.55\,\text{rad/s}
+$$
+
+*Solución.*
+Los valores iniciales son $i(0) = -0.5\,\text{A}$ y $v(0) = 25\,\text{V}$, y la derivada inicial es
+
+$$
+\frac{dv(0)}{dt} = -\frac{25 - 50 \cdot 0.5}{50 \cdot 20 \times 10^{-6}} = 0
+$$
+
+En $0^+$ los 0.5 A que el inductor sigue llevando hacia el nodo superior son los que toma el resistor ($25/50 = 0.5\,\text{A}$), y al capacitor no le queda corriente.
+Como $\alpha > \omega_0$, el caso es sobreamortiguado, con $\alpha^2 - \omega_0^2 = 250\,000 - 125\,000 = 125\,000$:
+
+$$
+s_{1,2} = -500 \pm 353.55
+\quad\Rightarrow\quad
+s_1 = -853.55,
+\qquad
+s_2 = -146.45
+$$
+
+Con $v = A_1e^{-853.55t} + A_2e^{-146.45t}$, las condiciones son $A_1 + A_2 = 25$ y $-853.55A_1 - 146.45A_2 = 0$.
+De ellas, $A_2 = 25 \cdot 853.55/(853.55 - 146.45) = 30.18$ y $A_1 = 25 - 30.18 = -5.18$:
+
+$$
+v(t) = -5.18\,e^{-854t} + 30.18\,e^{-146t}\,\text{V},
+\qquad t > 0
+$$
+
+El libro redondea $\omega_0$ a 354 y obtiene $-5.156$ y $30.16$; la diferencia es de redondeo.
+
+*Verificación.*
+Al cerrarse el interruptor el paralelo almacena $\tfrac{1}{2}(20 \times 10^{-6})(25^2) = 6.25\,\text{mJ}$ en el capacitor y $\tfrac{1}{2}(0.4)(0.5^2) = 50\,\text{mJ}$ en el inductor, 56.25 mJ en total.
+La integral de $v^2/50$ entre 0 e infinito da 56.25 mJ: el resistor disipa toda esa energía.
+La corriente del inductor se obtiene de la LCK, $i = -(v/R + C\,dv/dt) = 0.0152\,e^{-853.55t} - 0.5152\,e^{-146.45t}\,\text{A}$, y en $t = 0$ vale $0.0152 - 0.5152 = -0.5\,\text{A}$, la segunda condición inicial.
+
+*Interpretación.*
+La tensión parte de 25 V con tangente horizontal y decae sin cambiar de signo, dominada por la raíz lenta: a los 10 ms vale 6.98 V.
+Casi toda la energía inicial está en el inductor (50 de los 56.25 mJ), que la entrega al resistor a través del nodo común.
+La resistencia crítica del paralelo es $\tfrac{1}{2}\sqrt{L/C} = 70.7\,\Omega$; los 50 Ω quedan por debajo, con $\zeta = 70.7/50 = 1.41$.
 
 ??? example "Código del ejemplo 8.6"
 
@@ -914,6 +1218,11 @@ v_{ss}(t) = v(\infty) = V_s
 \tag{8.43}
 $$
 
+Las dos partes se comprueban por sustitución en (8.40).
+Con $v = V_s$ constante las dos derivadas se anulan y queda $V_s/(LC) = V_s/(LC)$: el valor final es una solución particular de la ecuación con fuente.
+La transitoria, por su parte, es la solución general de la misma ecuación con el segundo miembro igual a cero, que es (8.4).
+Como la ecuación es lineal, la suma de las dos también la cumple, y es la única forma que conserva dos constantes libres para las dos condiciones iniciales.
+
 La respuesta completa es, en cada caso,
 
 $$
@@ -956,6 +1265,20 @@ v(t) = V_s\left[1 - e^{-\alpha t}\left(\cos\omega_d t + \frac{\alpha}{\omega_d}\
 i(t) = \frac{V_s}{\omega_d L}\,e^{-\alpha t}\,\text{sen}\,\omega_d t
 $$
 
+Las dos expresiones se obtienen de (8.44c) en tres pasos.
+El valor inicial, $v(0) = V_s + A_1 = 0$, da $A_1 = -V_s$.
+La derivada de (8.44c) en $t = 0$ es $-\alpha A_1 + \omega_d A_2$, y debe ser $i(0)/C = 0$, de donde $A_2 = \alpha A_1/\omega_d = -\alpha V_s/\omega_d$.
+Para la corriente se deriva el producto de la envolvente por el corchete: los dos términos en coseno se cancelan y quedan los dos en seno,
+
+$$
+\frac{d}{dt}\left[e^{-\alpha t}\left(\cos\omega_d t + \frac{\alpha}{\omega_d}\,\text{sen}\,\omega_d t\right)\right]
+= -\left(\omega_d + \frac{\alpha^2}{\omega_d}\right)e^{-\alpha t}\,\text{sen}\,\omega_d t
+= -\frac{\omega_0^2}{\omega_d}\,e^{-\alpha t}\,\text{sen}\,\omega_d t
+$$
+
+porque $\omega_d^2 + \alpha^2 = \omega_0^2$.
+Entonces $i = C\,dv/dt = CV_s(\omega_0^2/\omega_d)\,e^{-\alpha t}\,\text{sen}\,\omega_d t$, y con $C\omega_0^2 = 1/L$ resulta la expresión de arriba.
+
 La derivada de $v$ es proporcional a $\text{sen}\,\omega_d t$, así que el primer máximo de $v$ está en $t = \pi/\omega_d$ y vale
 
 $$
@@ -966,17 +1289,92 @@ Sin pérdidas, el capacitor llega al **doble** de la tensión de la fuente; con 
 El exceso relativo, $e^{-\alpha\pi/\omega_d}$, se llama **sobrepaso** (*overshoot*).
 La corriente es máxima cerca de $t = \pi/(2\omega_d)$, con un valor acotado por $V_s/\sqrt{L/C}$.
 
-### Ejemplo 8.7 del libro, en pocas líneas
+### Ejemplo 8.7 del libro: los tres casos de la respuesta escalón
 
-En el ejemplo 8.7 (pp. 333–336), la fuente de 24 V alimenta por $R$ un inductor de 1 H y un capacitor de 0.25 F, con un resistor de 1 Ω en paralelo con el capacitor que el interruptor desconecta en $t = 0$; antes, $i(0) = 24/(R + 1)$ y $v(0) = 1 \cdot i(0)$, y después $\omega_0 = 2\,\text{rad/s}$, $\alpha = R/2$ y $dv(0)/dt = i(0)/0.25$.
+En la figura 8.19 (pp. 333–336), una fuente de 24 V alimenta por un resistor $R$ un inductor de 1 H y un capacitor de 0.25 F; un resistor de 1 Ω está en paralelo con el capacitor hasta que un interruptor lo desconecta en $t = 0$.
+Se piden $v(t)$ e $i(t)$ para $R = 5\,\Omega$, $R = 4\,\Omega$ y $R = 1\,\Omega$.
 
 ![Figura 8.19: fuente de 24 V con el + arriba; en la rama superior, el resistor R y el inductor de 1 H, con la corriente i hacia la derecha; a tierra, el capacitor de 0.25 F con la tensión v positiva arriba; a la derecha, un interruptor que se abre en t = 0 y desconecta el resistor de 1 Ω, que estaba en paralelo con el capacitor.](img/cap08/fig-8-19.png)
 
-- $R = 5\,\Omega$: $i(0) = 4\,\text{A}$, $v(0) = 4\,\text{V}$, raíces $-1$ y $-4$; $v = 24 + \tfrac{4}{3}(-16e^{-t} + e^{-4t})$ V e $i = \tfrac{4}{3}(4e^{-t} - e^{-4t})$ A.
-- $R = 4\,\Omega$: crítico, $v = 24 - 19.2(1 + t)e^{-2t}$ V e $i = (4.8 + 9.6t)e^{-2t}$ A.
-- $R = 1\,\Omega$: $\alpha = 0.5$, $\omega_d = 1.936$; $v = 24 + (21.69\,\text{sen}\,1.936t - 12\cos 1.936t)e^{-0.5t}$ V, que llega a 38.99 V a los 0.94 s, e $i = (3.1\,\text{sen}\,1.936t + 12\cos 1.936t)e^{-0.5t}$ A.
+*Planteo.*
+Antes de la maniobra el circuito está en régimen: el inductor es un cortocircuito y el capacitor, un circuito abierto con la tensión del resistor de 1 Ω.
+Después queda el *RLC* en serie con fuente de la figura 8.18, cuyo valor final es $v(\infty) = 24\,\text{V}$ cualquiera sea $R$.
+El resistor $R$ interviene dos veces: en las condiciones iniciales, porque limita la corriente previa, y en $\alpha$.
 
+*Ecuaciones.*
+Los valores iniciales, los parámetros y la derivada inicial son
+
+$$
+i(0) = \frac{24}{R + 1},
+\qquad
+v(0) = 1 \cdot i(0),
+\qquad
+\frac{dv(0)}{dt} = \frac{i(0)}{C} = 4\,i(0)
+$$
+
+$$
+\omega_0 = \frac{1}{\sqrt{1 \cdot 0.25}} = 2\,\text{rad/s},
+\qquad
+\alpha = \frac{R}{2L} = \frac{R}{2},
+\qquad
+R_c = 2\sqrt{\frac{L}{C}} = 4\,\Omega
+$$
+
+| $R$ (Ω) | $i(0)$ (A) | $v(0)$ (V) | $dv(0)/dt$ (V/s) | $\alpha$ (s⁻¹) | Caso |
+|:--|:--|:--|:--|:--|:--|
+| 5 | 4 | 4 | 16 | 2.5 | sobreamortiguado |
+| 4 | 4.8 | 4.8 | 19.2 | 2 | críticamente amortiguado |
+| 1 | 12 | 12 | 48 | 0.5 | subamortiguado |
+
+En cada caso se escribe la respuesta completa, $v = 24 + v_t$, se le imponen $v(0)$ y $dv(0)/dt$, y la corriente se obtiene como $i = C\,dv/dt$.
+
+*Solución.*
+Con $R = 5\,\Omega$ las raíces son $-2.5 \pm \sqrt{6.25 - 4} = -2.5 \pm 1.5$, es decir $-1$ y $-4$, y $v = 24 + A_1e^{-t} + A_2e^{-4t}$.
+Las condiciones son $24 + A_1 + A_2 = 4$ y $-A_1 - 4A_2 = 16$; sumándolas queda $-3A_2 = -4$, de donde $A_2 = 4/3$ y $A_1 = -64/3$:
+
+$$
+v(t) = 24 + \tfrac{4}{3}\left(-16e^{-t} + e^{-4t}\right)\,\text{V},
+\qquad
+i(t) = \tfrac{4}{3}\left(4e^{-t} - e^{-4t}\right)\,\text{A}
+$$
+
+Con $R = 4\,\Omega$ la raíz es doble, $s = -2$, y $v = 24 + (A_1 + A_2t)e^{-2t}$.
+El valor inicial da $A_1 = 4.8 - 24 = -19.2$ y la derivada en cero, $-2A_1 + A_2 = 19.2$, da $A_2 = -19.2$:
+
+$$
+v(t) = 24 - 19.2\,(1 + t)\,e^{-2t}\,\text{V},
+\qquad
+i(t) = (4.8 + 9.6t)\,e^{-2t}\,\text{A}
+$$
+
+Con $R = 1\,\Omega$ es $\omega_d = \sqrt{4 - 0.25} = 1.936\,\text{rad/s}$ y $v = 24 + (A_1\cos 1.936t + A_2\,\text{sen}\,1.936t)e^{-0.5t}$.
+El valor inicial da $A_1 = 12 - 24 = -12$ y la derivada en cero, $-0.5A_1 + 1.936A_2 = 48$, da $A_2 = 42/1.936 = 21.69$:
+
+$$
+v(t) = 24 + (21.69\,\text{sen}\,1.936t - 12\cos 1.936t)\,e^{-0.5t}\,\text{V},
+\qquad
+i(t) = (3.1\,\text{sen}\,1.936t + 12\cos 1.936t)\,e^{-0.5t}\,\text{A}
+$$
+
+Esta tensión llega a 38.99 V a los 0.94 s, cuando la corriente pasa por cero.
+
+*Verificación.*
+Las tres corrientes reproducen su valor inicial: $\tfrac{4}{3}(4 - 1) = 4\,\text{A}$, 4.8 A y 12 A.
+Además, en los tres casos la LTK en $0^+$ deja $v_L(0^+) = 24 - R\,i(0) - v(0) = 24 - (R + 1)\,i(0) = 0$, de modo que cada corriente debe partir con pendiente nula.
+Las tres expresiones lo cumplen: $\tfrac{4}{3}(-4 + 4) = 0$, $9.6 - 2 \cdot 4.8 = 0$ y $3.0984 \cdot 1.9365 - 0.5 \cdot 12 = 0$ (con una cifra más en el coeficiente 3.1 y en $\omega_d$).
+
+El balance de energía entre $t = 0$ e infinito da otra comprobación.
+La fuente entrega $24\,C\,[24 - v(0)]$, el capacitor gana $\tfrac{1}{2}C[24^2 - v(0)^2]$, el inductor cede $\tfrac{1}{2}L\,i(0)^2$ y el resto se disipa en $R$; la última columna es la integral de $R\,i^2$ calculada numéricamente.
+
+| $R$ (Ω) | Fuente (J) | Capacitor (J) | Inductor (J) | Balance (J) | $\int R\,i^2\,dt$ (J) |
+|:--|:--|:--|:--|:--|:--|
+| 5 | 120 | $+70$ | $-8$ | 58 | 58.00 |
+| 4 | 115.2 | $+69.12$ | $-11.52$ | 57.6 | 57.60 |
+| 1 | 72 | $+54$ | $-72$ | 90 | 90.00 |
+
+*Interpretación.*
 La figura 8.20 del libro superpone las tres tensiones: la crítica es la que se acerca más rápido a 24 V sin sobrepasarlo.
+Con $R = 1\,\Omega$ el capacitor supera los 24 V en un 62 %, más que el límite de $1 + e^{-\alpha\pi/\omega_d}$ del caso en reposo, porque el inductor ya traía 12 A: sus 72 J iniciales son la mayor parte de lo que después disipa el resistor.
 
 ??? example "Código del ejemplo 8.7"
 
@@ -1134,11 +1532,95 @@ $$
 
 con su propio valor final y sus propias condiciones iniciales.
 
-En el ejemplo 8.8 del libro (pp. 337–339), una fuente de 4 A ya circulaba por el inductor de 20 H, $i(0) = 4\,\text{A}$, mientras una fuente $30u(-t)$ V cargaba el capacitor de 8 mF a $v(0) = 15\,\text{V}$ a través de un divisor de dos resistores de 20 Ω.
+### El caso en reposo
+
+El caso que parte del reposo es el dual del de la sección 8.5.
+Con $i(0) = 0$ y $v(0) = 0$, y una respuesta subamortiguada, el valor inicial da $A_1 = -I_s$ y la derivada inicial, $-\alpha A_1 + \omega_d A_2 = v(0)/L = 0$, da $A_2 = -\alpha I_s/\omega_d$:
+
+$$
+i(t) = I_s\left[1 - e^{-\alpha t}\left(\cos\omega_d t + \frac{\alpha}{\omega_d}\,\text{sen}\,\omega_d t\right)\right],
+\qquad
+v(t) = L\,\frac{di}{dt} = \frac{I_s}{\omega_d C}\,e^{-\alpha t}\,\text{sen}\,\omega_d t
+$$
+
+La derivada del corchete es la misma de la sección 8.5, y el factor $L\omega_0^2$ que resulta es $1/C$.
+La corriente del inductor llega a $I_s(1 + e^{-\alpha\pi/\omega_d})$ en $t = \pi/\omega_d$, y la tensión común queda acotada por $I_s\sqrt{L/C}$: en el circuito en paralelo la impedancia característica acota una tensión y no una corriente.
+El ejemplo del filtro *LC* de esta sección es este caso.
+
+### Ejemplo 8.8 del libro: respuesta escalón de un RLC en paralelo
+
+En la figura 8.23 (pp. 337–339), una fuente de corriente de 4 A está en paralelo con un inductor de 20 H; un interruptor que se cierra en $t = 0$ los une con un resistor de 20 Ω a tierra, un capacitor de 8 mF a tierra y otro resistor de 20 Ω en serie con una fuente $30u(-t)$ V.
+Se piden la corriente $i(t)$ del inductor y la corriente $i_R(t)$ del resistor de 20 Ω que va a tierra.
 
 ![Figura 8.23: fuente de corriente de 4 A hacia arriba, en paralelo con el inductor de 20 H, por el que baja la corriente i; un interruptor que se cierra en t = 0 en la rama superior; después, a tierra, el resistor de 20 Ω, con la corriente iR hacia abajo, y el capacitor de 8 mF con la tensión v positiva arriba; a la derecha, otro resistor de 20 Ω en serie con la fuente 30u(−t) V, con el + arriba.](img/cap08/fig-8-23.png)
 
-Al cerrarse el interruptor y apagarse la fuente de tensión, los dos resistores quedan en paralelo ($R = 10\,\Omega$) y resulta un *RLC* en paralelo con $\alpha = 6.25$, $\omega_0 = 2.5$, raíces $-11.978$ y $-0.5218$, $di(0)/dt = 15/20 = 0.75\,\text{A/s}$ e $i = 4 + 0.0655(e^{-0.5218t} - e^{-11.978t})$ A; la corriente del resistor de 20 Ω es $v/20 = 0.784e^{-11.978t} - 0.0342e^{-0.5218t}$ A (el libro, con $A_2$ ya redondeado a 0.0655, da 0.785).
+*Planteo.*
+Para $t < 0$ el interruptor abierto separa dos circuitos independientes, los dos en régimen.
+A la izquierda, el inductor es un cortocircuito y conduce toda la corriente de la fuente.
+A la derecha, la fuente $30u(-t)$ vale 30 V y alimenta los dos resistores en serie; el capacitor, abierto, tiene la tensión del resistor que va a tierra.
+Para $t > 0$ el interruptor une las dos partes y la fuente de tensión vale cero, es decir, es un cortocircuito: su resistor en serie también queda a tierra, en paralelo con el otro.
+Resulta el *RLC* en paralelo con fuente de corriente de la figura 8.22, con $R = 20 \parallel 20 = 10\,\Omega$ e $I_s = 4\,\text{A}$.
+
+*Ecuaciones.*
+Los valores iniciales, la derivada inicial y el valor final son
+
+$$
+i(0) = 4\,\text{A},
+\qquad
+v(0) = \frac{20}{20 + 20} \cdot 30,
+\qquad
+\frac{di(0)}{dt} = \frac{v(0)}{L},
+\qquad
+i(\infty) = I_s = 4\,\text{A}
+$$
+
+y los parámetros,
+
+$$
+\alpha = \frac{1}{2 \cdot 10 \cdot 8 \times 10^{-3}} = 6.25\,\text{s}^{-1},
+\qquad
+\omega_0 = \frac{1}{\sqrt{20 \cdot 8 \times 10^{-3}}} = 2.5\,\text{rad/s}
+$$
+
+*Solución.*
+La tensión inicial es $v(0) = 15\,\text{V}$ y la pendiente inicial, $di(0)/dt = 15/20 = 0.75\,\text{A/s}$.
+Como $\alpha > \omega_0$, el caso es sobreamortiguado, con $\alpha^2 - \omega_0^2 = 39.0625 - 6.25 = 32.8125$:
+
+$$
+s_{1,2} = -6.25 \pm 5.7282
+\quad\Rightarrow\quad
+s_1 = -11.978,
+\qquad
+s_2 = -0.5218
+$$
+
+De (8.49), $i = 4 + A_1e^{-11.978t} + A_2e^{-0.5218t}$.
+El valor inicial, $4 + A_1 + A_2 = 4$, da $A_1 = -A_2$; la derivada en cero, $-11.978A_1 - 0.5218A_2 = 0.75$, queda $(11.978 - 0.5218)A_2 = 0.75$, de donde $A_2 = 0.75/11.456 = 0.0655$:
+
+$$
+i(t) = 4 + 0.0655\left(e^{-0.5218t} - e^{-11.978t}\right)\,\text{A},
+\qquad t > 0
+$$
+
+La tensión común es $v = L\,di/dt = 15.68\,e^{-11.978t} - 0.683\,e^{-0.5218t}\,\text{V}$, y la corriente del resistor de 20 Ω,
+
+$$
+i_R(t) = \frac{v}{20} = 0.784\,e^{-11.978t} - 0.0342\,e^{-0.5218t}\,\text{A}
+$$
+
+(el libro, con $A_2$ ya redondeado a 0.0655, da 0.785).
+
+*Verificación.*
+La tensión reproduce su valor inicial: $15.68 - 0.683 = 15.00\,\text{V}$.
+La LCK en $0^+$ da la corriente del capacitor, $4 - 15/10 - 4 = -1.5\,\text{A}$, y con ella $dv(0^+)/dt = -1.5/0.008 = -187.5\,\text{V/s}$; la expresión de $v$ da $-11.9782 \cdot 15.6832 + 0.52178 \cdot 0.68317 = -187.5\,\text{V/s}$.
+Por energía: el inductor empieza y termina con 4 A, y la fuente de corriente entrega $4\int v\,dt = 4L\,[i(\infty) - i(0)] = 0$, de modo que los resistores deben disipar la energía inicial del capacitor, $\tfrac{1}{2}(0.008)(15^2) = 0.9\,\text{J}$.
+La integral de $v^2/10$ entre 0 e infinito da 0.9000 J.
+
+*Interpretación.*
+La corriente del inductor casi no se aparta de 4 A: sube hasta 4.054 A a los 0.27 s y vuelve con la constante de tiempo lenta, $1/0.5218 = 1.92\,\text{s}$.
+El capacitor se descarga con la raíz rápida, cuya constante de tiempo, $1/11.978 = 0.083\,\text{s}$, es casi $RC = 0.08\,\text{s}$.
+Después la tensión queda levemente negativa (el término $-0.683\,e^{-0.5218t}$), porque $v = L\,di/dt$ y la corriente del inductor está volviendo a 4 A.
+La resistencia crítica es $\tfrac{1}{2}\sqrt{L/C} = 25\,\Omega$ y los 10 Ω dan $\zeta = 2.5$.
 
 ??? example "Código del ejemplo 8.8"
 
@@ -1300,9 +1782,81 @@ Al apagar las fuentes, un circuito que parecía complicado suele reducirse a un 
 Cuando no se reduce a ninguno de los dos, la ecuación característica se obtiene de las ecuaciones de lazo o de nodo con las derivadas reemplazadas por $s$ (y las integrales por $1/s$): es el **determinante** del sistema igualado a cero.
 Ese reemplazo es una anticipación de la transformada de Laplace, con la que el libro vuelve sobre estos problemas en los capítulos 15 y 16.
 
-En el ejemplo 8.9 del libro (pp. 339–341), la fuente de 12 V alimenta por 4 Ω y 1 H un nodo con el capacitor de 1/2 F a tierra, y en $t = 0$ un interruptor conecta también un resistor de 2 Ω de ese nodo a tierra; con $v(0) = 12\,\text{V}$ e $i(0) = 0$, en $0^+$ el capacitor entrega toda la corriente del resistor de 2 Ω, $i_C(0^+) = -6\,\text{A}$ y $dv(0^+)/dt = -12\,\text{V/s}$; los valores finales son $i(\infty) = 2\,\text{A}$ y $v(\infty) = 4\,\text{V}$, la ecuación característica $s^2 + 5s + 6 = 0$, y $v = 4 + 12e^{-2t} - 4e^{-3t}$ V, $i = 2 - 6e^{-2t} + 4e^{-3t}$ A.
+### Ejemplo 8.9 del libro: un circuito que no es serie ni paralelo
+
+En la figura 8.25 (pp. 339–341), una fuente de 12 V alimenta por un resistor de 4 Ω y un inductor de 1 H un nodo del que van a tierra un capacitor de 1/2 F y, a través de un interruptor que se cierra en $t = 0$, un resistor de 2 Ω.
+Se piden la tensión $v(t)$ del capacitor y la corriente $i(t)$ del inductor para $t > 0$.
 
 ![Figura 8.25: fuente de 12 V con el + arriba; en la rama superior, el resistor de 4 Ω y el inductor de 1 H, con la corriente i hacia la derecha; desde ese nodo, a tierra, el resistor de 2 Ω en serie con un interruptor que se cierra en t = 0, y a la derecha el capacitor de 1/2 F con la tensión v positiva arriba.](img/cap08/fig-8-25.png)
+
+*Planteo.*
+Se siguen los cuatro pasos, con $v$ como variable.
+Con el interruptor cerrado y la fuente apagada, el resistor de 4 Ω queda en serie con el inductor y el de 2 Ω en paralelo con el capacitor: el circuito no es un *RLC* en serie ni en paralelo, y la ecuación característica se obtiene de sus propias ecuaciones.
+Se llama *a* al nodo común del inductor, el capacitor y el resistor de 2 Ω.
+
+*Ecuaciones.*
+Paso 1.
+En $0^-$ el interruptor está abierto y el capacitor, en régimen, impide la corriente: $i(0^-) = 0$ y $v(0^-) = 12\,\text{V}$, que se mantienen en $0^+$.
+La LCK en *a* para $t > 0$ reparte la corriente del inductor entre el resistor de 2 Ω y el capacitor:
+
+$$
+i = \frac{v}{2} + \frac{1}{2}\,\frac{dv}{dt}
+$$
+
+En $0^+$ da $0 = 12/2 + i_C(0^+)$, es decir $i_C(0^+) = -6\,\text{A}$: el capacitor entrega toda la corriente del resistor que se acaba de conectar, y
+
+$$
+\frac{dv(0^+)}{dt} = \frac{-6}{1/2} = -12\,\text{V/s}
+$$
+
+Al final, con el inductor en cortocircuito y el capacitor abierto, $i(\infty) = 12/(4 + 2) = 2\,\text{A}$ y $v(\infty) = 2 \cdot 2 = 4\,\text{V}$.
+
+Paso 2.
+Con la fuente apagada, la LTK del lazo izquierdo es
+
+$$
+4i + \frac{di}{dt} + v = 0
+$$
+
+Reemplazando las derivadas por $s$, la LCK queda $i = \tfrac{1}{2}(1 + s)\,v$ y la LTK, $(4 + s)\,i + v = 0$; al sustituir la primera en la segunda,
+
+$$
+\left[\tfrac{1}{2}(4 + s)(1 + s) + 1\right]v = 0
+\quad\Rightarrow\quad
+s^2 + 5s + 6 = 0
+$$
+
+con raíces $-2$ y $-3$: sobreamortiguado.
+El libro llega a la misma ecuación sustituyendo en el dominio del tiempo, $v'' + 5v' + 6v = 0$.
+
+Pasos 3 y 4.
+La respuesta forzada es $v(\infty) = 4\,\text{V}$, y la completa, $v = 4 + Ae^{-2t} + Be^{-3t}$.
+
+*Solución.*
+Las condiciones son $4 + A + B = 12$ y $-2A - 3B = -12$; sumando a la segunda el doble de la primera queda $-B = 4$, de donde $B = -4$ y $A = 12$:
+
+$$
+v(t) = 4 + 12e^{-2t} - 4e^{-3t}\,\text{V},
+\qquad t > 0
+$$
+
+La corriente se obtiene de la LCK en *a*, que vale también con la fuente encendida:
+
+$$
+i(t) = \frac{v}{2} + \frac{1}{2}\,\frac{dv}{dt} = 2 - 6e^{-2t} + 4e^{-3t}\,\text{A},
+\qquad t > 0
+$$
+
+*Verificación.*
+La LTK del lazo izquierdo con la fuente encendida, $12 = 4i + di/dt + v$, no se usó para obtener $i$ y debe cumplirse término a término.
+Las constantes dan $4 \cdot 2 + 4 = 12$; los términos en $e^{-2t}$, $4(-6) + 12 + 12 = 0$; los términos en $e^{-3t}$, $4 \cdot 4 - 12 - 4 = 0$.
+La corriente parte de $2 - 6 + 4 = 0$ con pendiente $12 - 12 = 0$, como corresponde a $v_L(0^+) = 12 - 4 \cdot 0 - 12 = 0$.
+La integración numérica de las dos ecuaciones da $v(1\,\text{s}) = 5.425\,\text{V}$ e $i(1\,\text{s}) = 1.387\,\text{A}$, los valores de las fórmulas.
+
+*Interpretación.*
+Es la maniobra inversa de la del ejemplo 8.1, en un circuito con la misma disposición: allá se desconectaba el resistor en paralelo con el capacitor y aquí se conecta.
+En $s^2 + 5s + 6$ se lee $\alpha = 2.5\,\text{s}^{-1}$ y $\omega_0 = \sqrt{6} = 2.449\,\text{rad/s}$, con $\zeta = 1.02$: un circuito casi crítico.
+Ninguna de las dos fórmulas de $\alpha$ lo habría dado, porque aquí $2\alpha = R_1/L + 1/(R_2C) = 4 + 1$ reúne el término del serie y el del paralelo.
 
 ??? example "Código del ejemplo 8.9"
 
@@ -1486,26 +2040,73 @@ En la práctica esos dos elementos son capacitores: un inductor ocupa lugar, pes
 Con un solo tipo de elemento pasivo el circuito puede oscilar porque el amplificador, que es un elemento activo, cumple el papel de intercambiar la energía.
 Estos circuitos se usan como filtros y osciladores.
 
-En el ejemplo 8.11 del libro (figura 8.33, pp. 344–346), $R_1$ va de la fuente $v_s$ al nodo 1; $R_2$, del nodo 1 a la entrada no inversora; $C_1$, de esa entrada a tierra; y $C_2$, del nodo 1 a la salida, que está conectada a la entrada inversora (seguidor de tensión).
+### Ejemplo 8.11 del libro: dos capacitores y un seguidor
+
+En el circuito de la figura 8.33 (pp. 344–346), $R_1$ va de la fuente $v_s$ al nodo 1; $R_2$, del nodo 1 a la entrada no inversora; $C_1$, de esa entrada a tierra; y $C_2$, del nodo 1 a la salida, que está conectada a la entrada inversora (seguidor de tensión).
+Con $R_1 = R_2 = 10\,\text{k}\Omega$, $C_1 = 20\,\mu\text{F}$ y $C_2 = 100\,\mu\text{F}$, se pide $v_o(t)$ para $t > 0$ cuando $v_s = 10u(t)$ mV.
 
 ![Figura 8.33: fuente vs con el + arriba; R1 hasta el nodo 1, de tensión v1; R2 del nodo 1 al nodo 2, la entrada no inversora del amplificador operacional; C1 del nodo 2 a tierra, con vo positiva arriba; C2 del nodo 1 a la salida vo, con v2 positiva del lado del nodo 1; la salida está unida a la entrada inversora. Flechas de corriente en R1, R2, C2 y C1.](img/cap08/fig-8-33.png)
 
+*Planteo.*
 Es un filtro activo paso bajas de segundo orden (conocido como Sallen-Key).
-Como el seguidor copia la tensión de $C_1$ en la salida, la LCK en el nodo 1 y en la entrada no inversora dan, eliminando $v_1$,
+El amplificador ideal impone dos condiciones: sus entradas no toman corriente y están a la misma tensión.
+Como la entrada inversora está unida a la salida, la entrada no inversora, y con ella $C_1$, está a $v_o$: el seguidor copia la tensión de $C_1$ en la salida.
+Las variables de estado son las tensiones de los dos capacitores, $v_o$ en $C_1$ y $v_2 = v_1 - v_o$ en $C_2$.
+Se escribe la LCK en el nodo 1 y en la entrada no inversora, se elimina $v_1$ y se aplican los cuatro pasos a la ecuación que resulta para $v_o$.
+
+*Ecuaciones.*
+En el nodo 1, la corriente que llega por $R_1$ se reparte entre $C_2$ y $R_2$; en la entrada no inversora, la corriente de $R_2$ pasa entera a $C_1$:
+
+$$
+\frac{v_s - v_1}{R_1} = C_2\,\frac{d(v_1 - v_o)}{dt} + \frac{v_1 - v_o}{R_2},
+\qquad
+\frac{v_1 - v_o}{R_2} = C_1\,\frac{dv_o}{dt}
+$$
+
+De la segunda, $v_1 - v_o = R_2C_1\,dv_o/dt$, de modo que $v_1 = v_o + R_2C_1\,dv_o/dt$ y $d(v_1 - v_o)/dt = R_2C_1\,d^2v_o/dt^2$.
+Al reemplazar en la primera,
+
+$$
+\frac{v_s - v_o}{R_1} - \frac{R_2C_1}{R_1}\,\frac{dv_o}{dt} = R_2C_1C_2\,\frac{d^2v_o}{dt^2} + C_1\,\frac{dv_o}{dt}
+$$
+
+y dividiendo por $R_2C_1C_2$ y ordenando,
 
 $$
 \frac{d^2 v_o}{dt^2} + \left(\frac{1}{R_1C_2} + \frac{1}{R_2C_2}\right)\frac{dv_o}{dt} + \frac{v_o}{R_1R_2C_1C_2} = \frac{v_s}{R_1R_2C_1C_2}
 $$
 
-Con $R_1 = R_2 = 10\,\text{k}\Omega$, $C_1 = 20\,\mu\text{F}$ y $C_2 = 100\,\mu\text{F}$ queda $v_o'' + 2v_o' + 5v_o = 5v_s$, con raíces $-1 \pm j2$.
-Para $v_s = 10u(t)$ mV, el valor final es $v_o(\infty) = v_s = 10\,\text{mV}$ (en régimen no circula corriente por los resistores), los capacitores parten descargados, $v_o(0) = 0$ y $dv_o(0)/dt = (v_1 - v_o)/(R_2C_1) = 0$, y
+Comparando con $s^2 + 2\alpha s + \omega_0^2$, el coeficiente de la derivada primera es $2\alpha$ y el de $v_o$ es $\omega_0^2$.
+
+*Solución.*
+Con los valores dados, $1/(R_1C_2) = 1/(R_2C_2) = 1\,\text{s}^{-1}$ y $1/(R_1R_2C_1C_2) = 5\,\text{s}^{-2}$:
+
+$$
+\frac{d^2 v_o}{dt^2} + 2\,\frac{dv_o}{dt} + 5v_o = 5v_s
+$$
+
+de donde $\alpha = 1\,\text{s}^{-1}$, $\omega_0 = \sqrt{5} = 2.236\,\text{rad/s}$ y $\omega_d = \sqrt{5 - 1} = 2\,\text{rad/s}$: las raíces son $-1 \pm j2$ y la respuesta es subamortiguada.
+Para $v_s = 10u(t)$ mV, el valor final es $v_o(\infty) = v_s = 10\,\text{mV}$ (en régimen no circula corriente por los resistores), los capacitores parten descargados, $v_o(0) = 0$ y $dv_o(0)/dt = (v_1 - v_o)/(R_2C_1) = 0$.
+La respuesta completa es $v_o = 10 + e^{-t}(A\cos 2t + B\,\text{sen}\,2t)$ mV; el valor inicial da $A = -10$ y la derivada en cero, $-A + 2B = 0$, da $B = -5$:
 
 $$
 v_o(t) = 10 - e^{-t}\left(10\cos 2t + 5\,\text{sen}\,2t\right)\,\text{mV},
 \qquad t > 0
 $$
 
+*Verificación.*
 Las dos condiciones se verifican al evaluar en $t = 0$: $10 - 10 = 0$ y $-(-10 + 10) = 0$.
+La derivada de la respuesta es $dv_o/dt = 25\,e^{-t}\,\text{sen}\,2t$ mV/s, y con ella la tensión del nodo 1 es
+
+$$
+v_1(t) = v_o + R_2C_1\,\frac{dv_o}{dt} = v_o + 0.2\,\frac{dv_o}{dt} = 10 - 10\,e^{-t}\cos 2t\,\text{mV}
+$$
+
+que parte de cero, como exige la continuidad de la tensión de $C_2$, y termina en 10 mV, sin caída en $R_1$.
+La LCK del nodo 1, que no se usó para obtener $v_1$, se comprueba en un instante cualquiera: a los 0.3 s, $v_o = 1.794\,\text{mV}$, $v_1 = 3.886\,\text{mV}$ y $v_2 = 2.091\,\text{mV}$; por $R_1$ llegan $(10 - 3.886)/10 = 0.611\,\mu\text{A}$, y salen $0.209\,\mu\text{A}$ por $R_2$ y $C_2\,dv_2/dt = 100 \times 10^{-6} \cdot 4.023 \times 10^{-3} = 0.402\,\mu\text{A}$ por $C_2$.
+
+*Interpretación.*
+La derivada se anula por primera vez en $t = \pi/2 = 1.571\,\text{s}$, donde la salida llega a $10(1 + e^{-\pi/2}) = 12.08\,\text{mV}$: un sobrepaso de 20.8 %, el de la fórmula del caso en reposo con $\alpha\pi/\omega_d = \pi/2$.
 La razón de amortiguamiento es $\zeta = \alpha/\omega_0 = 1/\sqrt{5} = 0.45$.
 Con resistores iguales, $\omega_0 = 1/(R\sqrt{C_1C_2})$ y $\zeta = \sqrt{C_1/C_2}$: el producto de los capacitores fija la frecuencia y su cociente, el amortiguamiento.
 
@@ -1633,11 +2234,59 @@ El máximo, 5.09 V, está inmediatamente después del final del pulso: la corrie
         --8<-- "docs/apuntes/src/cap08/ejemplo_8_12.m"
         ```
 
-En el ejemplo 8.13 del libro (pp. 348–349), una fuente de 4 A con un resistor de 5 Ω mantiene 4 A en un inductor de 7 H; al pasar el interruptor a la otra posición, el inductor queda en paralelo con un capacitor de 1/42 F descargado y un resistor de 6 Ω.
+### Ejemplo 8.13 del libro: una maniobra simulada y resuelta a mano
+
+En la figura 8.40 (pp. 348–349), un interruptor de dos posiciones une un capacitor de 1/42 F y un inductor de 7 H, en paralelo, con una fuente de 4 A y su resistor de 5 Ω (posición *a*) o con un resistor de 6 Ω (posición *b*).
+El interruptor pasa de *a* a *b* en $t = 0$; se pide la corriente $i(t)$ del inductor entre 0 y 3 s, con *PSpice*.
 
 ![Figura 8.40: fuente de corriente de 4 A hacia arriba en paralelo con el resistor de 5 Ω; un interruptor que en t = 0 pasa de la posición a a la b; en a, el lado de la fuente; en b, el resistor de 6 Ω a tierra; a la derecha, unidos al interruptor, el capacitor de 1/42 F y el inductor de 7 H, por el que baja la corriente i(t).](img/cap08/fig-8-40.png)
 
-Es un *RLC* en paralelo sin fuente con $\alpha = 3.5$ y $\omega_0 = \sqrt{6}$, raíces $-1$ y $-6$, y como $v(0) = 0$ la corriente parte con pendiente nula: $i = 4.8e^{-t} - 0.8e^{-6t}$ A, la curva que da *PSpice*.
+*Planteo.*
+El libro hace dos simulaciones: un análisis de cd con el interruptor en *a*, del que lee las condiciones iniciales, y un análisis transitorio del circuito con el interruptor en *b*, con esas condiciones cargadas en los elementos.
+A mano se siguen los mismos dos pasos.
+En *a* y en régimen, el inductor es un cortocircuito en paralelo con el resistor de 5 Ω y con el capacitor.
+En *b* la fuente queda aislada, y el resistor de 6 Ω, el inductor y el capacitor forman un *RLC* en paralelo sin fuente.
+
+*Ecuaciones.*
+El cortocircuito del inductor conduce toda la corriente de la fuente y anula la tensión común:
+
+$$
+i(0) = 4\,\text{A},
+\qquad
+v(0) = 0,
+\qquad
+\frac{di(0)}{dt} = \frac{v(0)}{L} = 0
+$$
+
+Para $t > 0$, con $R = 6\,\Omega$, $L = 7\,\text{H}$ y $C = 1/42\,\text{F}$:
+
+$$
+\alpha = \frac{1}{2RC} = \frac{42}{12} = 3.5\,\text{s}^{-1},
+\qquad
+\omega_0^2 = \frac{1}{LC} = \frac{42}{7} = 6\,\text{s}^{-2}
+$$
+
+La corriente del inductor obedece a (8.47) con $I_s = 0$, de modo que su valor final es cero y su forma, la de la respuesta natural.
+
+*Solución.*
+Como $\alpha^2 = 12.25 > 6$, el caso es sobreamortiguado: $s_{1,2} = -3.5 \pm \sqrt{6.25} = -3.5 \pm 2.5$, es decir $-1$ y $-6$.
+Con $i = A_1e^{-t} + A_2e^{-6t}$, las condiciones son $A_1 + A_2 = 4$ y $-A_1 - 6A_2 = 0$; sumándolas queda $-5A_2 = 4$, de donde $A_2 = -0.8$ y $A_1 = 4.8$:
+
+$$
+i(t) = 4.8\,e^{-t} - 0.8\,e^{-6t}\,\text{A},
+\qquad t > 0
+$$
+
+Es la curva que da *PSpice*; a los 3 s quedan 0.24 A.
+
+*Verificación.*
+La tensión común es $v = L\,di/dt = -33.6\,(e^{-t} - e^{-6t})\,\text{V}$, que parte de cero, como $v(0)$.
+La LCK del nodo superior, $i + v/6 + C\,dv/dt = 0$, se cumple término a término: en $e^{-t}$, $4.8 - 5.6 + 0.8 = 0$; en $e^{-6t}$, $-0.8 + 5.6 - 4.8 = 0$.
+Por energía: el inductor parte con $\tfrac{1}{2}(7)(4^2) = 56\,\text{J}$ y el capacitor sin energía; la integral de $v^2/6$ entre 0 e infinito da 56.00 J.
+
+*Interpretación.*
+La tensión es negativa durante todo el transitorio: el inductor mantiene su corriente hacia abajo, y esa corriente sube por el resistor y el capacitor, desde tierra hacia el nodo superior.
+Su valor más negativo es $-19.57\,\text{V}$, a los $\ln 6/5 = 0.358\,\text{s}$.
 El libro gira el inductor y el capacitor en el esquema para que la corriente entre por el terminal 1; en ngspice el equivalente es respetar el orden de los nodos.
 
 ??? example "Código del ejemplo 8.13"
@@ -1702,19 +2351,50 @@ No hace falta escribir ecuaciones; hay un procedimiento gráfico:
 Un interruptor también tiene dual: uno en serie que se cierra pasa a ser uno en paralelo que se abre, porque un circuito abierto es el dual de un cortocircuito.
 Ante la duda, se escriben las ecuaciones de lazo del original y las de nodo del dual y se comparan.
 
-### Ejemplos 8.14 y 8.15 del libro, en pocas líneas
+### Ejemplo 8.14 del libro: el dual de dos mallas
 
-El circuito de la figura 8.44 (ejemplo 8.14, p. 351) tiene dos mallas: la primera con la fuente de 6 V, el resistor de 2 Ω, el interruptor que se cierra en $t = 0$ y el inductor de 2 H; la segunda, con el inductor (compartido) y el capacitor de 10 mF.
+Se pide el dual del circuito de la figura 8.44 (p. 351), que tiene dos mallas: la primera con la fuente de 6 V, el resistor de 2 Ω, el interruptor que se cierra en $t = 0$ y el inductor de 2 H; la segunda, con el inductor (compartido) y el capacitor de 10 mF.
 
 ![Figura 8.44: fuente de 6 V, resistor de 2 Ω e interruptor que se cierra en t = 0 en la rama superior; inductor de 2 H y capacitor de 10 mF en paralelo a la derecha.](img/cap08/fig-8-44.png)
 
-Con un nodo 1 en la primera malla, un nodo 2 en la segunda y la referencia 0 afuera, el inductor compartido se convierte en un capacitor de 2 F entre 1 y 2; la fuente, el resistor y el interruptor, que están sólo en la malla 1, quedan entre 1 y 0 como una fuente de 6 A, un resistor de 0.5 Ω y un interruptor en paralelo que se abre en $t = 0$; el capacitor de 10 mF, sólo en la malla 2, se convierte en un inductor de 10 mH entre 2 y 0.
+*Planteo.*
+Se aplica el procedimiento gráfico: un nodo 1 dentro de la primera malla, un nodo 2 dentro de la segunda y la referencia 0 por fuera del dibujo.
+Cada elemento se clasifica según las mallas a las que pertenece: el que está en una sola queda entre el nodo de esa malla y la referencia, y el compartido, entre los dos nodos.
+El valor numérico se conserva y cambia la magnitud: ohms por siemens, henrys por farads, volts por amperes.
+
+*Solución.*
+
+| Elemento del original | Mallas | Elemento del dual | Entre los nodos |
+|:--|:--|:--|:--|
+| Fuente de 6 V | 1 | fuente de 6 A | de 0 hacia 1 |
+| Resistor de 2 Ω | 1 | conductancia de 2 S, es decir 0.5 Ω | 1 y 0 |
+| Interruptor en serie que se cierra en $t = 0$ | 1 | interruptor en paralelo que se abre en $t = 0$ | 1 y 0 |
+| Inductor de 2 H | 1 y 2 | capacitor de 2 F | 1 y 2 |
+| Capacitor de 10 mF | 2 | inductor de 10 mH | 2 y 0 |
+
+La fuente de 6 V impulsa la corriente de la malla 1 en sentido horario, y por eso la fuente de 6 A apunta de la referencia al nodo 1.
+La figura 8.45 muestra la construcción sobre el circuito original y el dual redibujado.
 
 ![Figura 8.45: a) el circuito original con los nodos 1, 2 y 0 y las líneas que cruzan cada elemento; b) el dual redibujado: fuente de 6 A, resistor de 0.5 Ω e interruptor que se abre en t = 0 entre el nodo 1 y tierra, capacitor de 2 F entre los nodos 1 y 2, e inductor de 10 mH del nodo 2 a tierra.](img/cap08/fig-8-45.png)
 
-*Comprobación con las ecuaciones.*
+*Verificación.*
 Para $t > 0$, las mallas del original dan $6 = 2i_1 + 2\,d(i_1 - i_2)/dt$ y $2\,d(i_2 - i_1)/dt + 100\int i_2\,dt = 0$.
 Los nodos del dual dan $6 = 2v_1 + 2\,d(v_1 - v_2)/dt$ (el resistor de 0.5 Ω tiene una conductancia de 2 S) y $2\,d(v_2 - v_1)/dt + 100\int v_2\,dt = 0$ (el inductor de 10 mH): las mismas ecuaciones con $v$ en lugar de $i$.
+
+Las fórmulas de las secciones 8.3 y 8.4 dan una segunda comprobación, independiente de las ecuaciones.
+Con la fuente apagada, el original es un *RLC* en paralelo (2 Ω, 2 H y 10 mF) y el dual, un *RLC* en serie (0.5 Ω, 10 mH y 2 F):
+
+$$
+\alpha = \frac{1}{2 \cdot 2 \cdot 0.01} = 25\,\text{s}^{-1}
+\quad\text{y}\quad
+\alpha = \frac{0.5}{2 \cdot 0.01} = 25\,\text{s}^{-1};
+\qquad
+\omega_0^2 = \frac{1}{2 \cdot 0.01} = 50\,\text{s}^{-2}
+\quad\text{en los dos}
+$$
+
+Los dos circuitos tienen las mismas raíces, $-1.021$ y $-48.98$.
+Los valores finales también se corresponden: en el original el inductor termina con $6/2 = 3\,\text{A}$, y en el dual el capacitor de 2 F termina con $6 \cdot 0.5 = 3\,\text{V}$.
 
 ??? example "Código del ejemplo 8.14"
 
@@ -1730,9 +2410,52 @@ Los nodos del dual dan $6 = 2v_1 + 2\,d(v_1 - v_2)/dt$ (el resistor de 0.5 Ω ti
         --8<-- "docs/apuntes/src/cap08/ejemplo_8_14.m"
         ```
 
-En el ejemplo 8.15 del libro (pp. 351–352), con tres mallas, la fuente de 10 V, el capacitor de 2 F, el inductor de 5 H, el resistor de 20 Ω y la fuente de 3 A se convierten en una fuente de 10 A, un inductor de 2 H, un capacitor de 5 F, un resistor de 1/20 Ω y una fuente de 3 V; la corriente de malla $i_3 = -3\,\text{A}$ que fija la fuente de corriente se corresponde con la tensión de nodo $v_3 = -3\,\text{V}$ que fija la fuente de tensión del dual.
+### Ejemplo 8.15 del libro: el dual de tres mallas
+
+Se pide el dual del circuito de la figura 8.48 (pp. 351–352), de tres mallas, con una fuente de 10 V, un capacitor de 2 F, un inductor de 5 H, un resistor de 20 Ω y una fuente de corriente de 3 A.
 
 ![Figura 8.48: tres mallas con corrientes i1, i2 e i3 en sentido horario. A la izquierda, la fuente de 10 V con el + arriba; entre las mallas 1 y 2, el capacitor de 2 F; arriba de la malla 2, el inductor de 5 H; entre las mallas 2 y 3, el resistor de 20 Ω; a la derecha, la fuente de corriente de 3 A hacia arriba.](img/cap08/fig-8-48.png)
+
+*Planteo.*
+Se marcan los nodos 1, 2 y 3, uno dentro de cada malla, y la referencia 0 por fuera.
+Hay dos elementos compartidos (el capacitor, entre las mallas 1 y 2, y el resistor, entre las mallas 2 y 3) y tres que pertenecen a una sola malla (la fuente de tensión, el inductor y la fuente de corriente).
+Las polaridades de las dos fuentes se deciden con la regla del sentido horario.
+
+*Solución.*
+
+| Elemento del original | Mallas | Elemento del dual | Entre los nodos |
+|:--|:--|:--|:--|
+| Fuente de 10 V | 1 | fuente de 10 A | de 0 hacia 1 |
+| Capacitor de 2 F | 1 y 2 | inductor de 2 H | 1 y 2 |
+| Inductor de 5 H | 2 | capacitor de 5 F | 2 y 0 |
+| Resistor de 20 Ω | 2 y 3 | conductancia de 20 S, es decir 1/20 Ω | 2 y 3 |
+| Fuente de 3 A | 3 | fuente de 3 V | 3 y 0 |
+
+La fuente de 10 V impulsa $i_1$ en sentido horario, y su dual apunta de la referencia al nodo 1.
+La fuente de 3 A sube por la rama derecha, contra el sentido horario de la malla 3, de modo que fija $i_3 = -3\,\text{A}$; la fuente de 3 V del dual se conecta con el borne positivo en la referencia y fija $v_3 = -3\,\text{V}$.
+
+*Verificación.*
+Las ecuaciones de malla del original y las de nodo del dual, escritas una debajo de otra, coinciden al cambiar $i$ por $v$:
+
+$$
+\begin{aligned}
+10 &= \tfrac{1}{2}\int (i_1 - i_2)\,dt, &
+\tfrac{1}{2}\int (i_2 - i_1)\,dt + 5\,\frac{di_2}{dt} + 20\,(i_2 - i_3) &= 0, &
+i_3 &= -3 \\[4pt]
+10 &= \tfrac{1}{2}\int (v_1 - v_2)\,dt, &
+\tfrac{1}{2}\int (v_2 - v_1)\,dt + 5\,\frac{dv_2}{dt} + 20\,(v_2 - v_3) &= 0, &
+v_3 &= -3
+\end{aligned}
+$$
+
+En el original, el término con la integral es la tensión del capacitor de 2 F; en el dual, la corriente del inductor de 2 H.
+Las soluciones también se corresponden.
+En el original la fuente fija en 10 V la tensión del capacitor, y la malla 2 queda $5\,di_2/dt + 20\,(i_2 + 3) = 10$, con valor final $i_2(\infty) = -2.5\,\text{A}$ y constante de tiempo $5/20 = 0.25\,\text{s}$.
+En el dual la fuente fija en 10 A la corriente del inductor, y el nodo 2 queda $5\,dv_2/dt + 20\,(v_2 + 3) = 10$, con $v_2(\infty) = -2.5\,\text{V}$ y la misma constante de tiempo, ahora $C/G = 5/20\,\text{s}$.
+
+*Interpretación.*
+Aunque tiene dos elementos de almacenamiento, este circuito no es de segundo orden: la fuente de tensión ideal impone la tensión del capacitor, que deja de ser una variable libre, y sólo el inductor evoluciona.
+El dual hereda esa propiedad, con los papeles cambiados.
 
 ??? example "Código del ejemplo 8.15"
 
@@ -1761,9 +2484,28 @@ La parte del encendido que genera la alta tensión (figura 8.52) es un *RLC* en 
 
 ![Figura 8.52: batería de 12 V, resistor de 4 Ω y capacitor de 1 µF con tensión vC, en paralelo con un interruptor que se abre en t = 0; inductor de 8 mH (bobina de encendido) con tensión vL y corriente i hacia abajo; a la derecha, la bujía.](img/cap08/fig-8-52.png)
 
-En el ejemplo 8.16 del libro (pp. 353–355), con el interruptor cerrado la bobina lleva $i(0) = 12/4 = 3\,\text{A}$ y el capacitor está en cortocircuito, $v_C(0) = 0$.
-Al abrir, la LTK da $v_L(0^+) = 12 - 4 \cdot 3 - 0 = 0$, de modo que $di(0^+)/dt = 0$, e $i(\infty) = 0$.
-El lazo es un *RLC* en serie con
+### Ejemplo 8.16 del libro: la tensión de la bobina de encendido
+
+En el circuito de la figura 8.52 (pp. 353–355) el interruptor estuvo cerrado mucho tiempo y se abre en $t = 0$.
+Se pide la tensión $v_L(t)$ de la bobina para $t > 0$.
+
+*Planteo.*
+Con el interruptor cerrado el capacitor está en cortocircuito y, en régimen, la bobina es otro cortocircuito: la batería alimenta sólo el resistor de 4 Ω.
+Al abrir, el capacitor queda en serie con el resistor y la bobina: un *RLC* en serie con fuente de cd.
+Se aplican los cuatro pasos a la corriente $i$ del lazo, cuyo valor final es cero porque el capacitor termina abierto, y después $v_L = L\,di/dt$.
+
+*Ecuaciones.*
+Los valores iniciales se obtienen del régimen anterior, y la pendiente inicial, de la LTK del lazo en $0^+$:
+
+$$
+i(0) = \frac{12}{4},
+\qquad
+v_C(0) = 0,
+\qquad
+12 = 4\,i(0^+) + v_L(0^+) + v_C(0^+)
+$$
+
+Los parámetros del lazo son
 
 $$
 \alpha = \frac{4}{2 \cdot 0.008} = 250\,\text{s}^{-1},
@@ -1773,8 +2515,13 @@ $$
 \omega_d \approx \omega_0
 $$
 
-muy subamortiguado ($\zeta = 0.022$).
-Con $i = e^{-250t}(A\cos 11\,180t + B\,\text{sen}\,11\,180t)$, las condiciones dan $A = 3$ y $B = 250 \cdot 3/11\,180 = 0.0671$, y la tensión de la bobina es
+El amortiguamiento es escaso ($\zeta = 0.022$): $\omega_d = 11\,177.5\,\text{rad/s}$ difiere de $\omega_0$ en menos de 0.03 %, y se toma $\omega_d = 11\,180\,\text{rad/s}$, como el libro.
+
+*Solución.*
+Con el interruptor cerrado la bobina lleva $i(0) = 3\,\text{A}$.
+Al abrir, la LTK da $v_L(0^+) = 12 - 4 \cdot 3 - 0 = 0$, de modo que $di(0^+)/dt = 0$, e $i(\infty) = 0$.
+Con $i = e^{-250t}(A\cos 11\,180t + B\,\text{sen}\,11\,180t)$, las condiciones dan $A = 3$ y $-250A + 11\,180B = 0$, es decir $B = 250 \cdot 3/11\,180 = 0.0671$.
+Al derivar, los términos en coseno se cancelan, porque su coeficiente es $-\alpha A + \omega_d B = 0$, y queda el seno con el coeficiente $-(\omega_d A + \alpha B) = -(33\,540 + 17)\,\text{A/s}$:
 
 $$
 v_L(t) = L\,\frac{di}{dt} = -268\,e^{-250t}\,\text{sen}\,11\,180t\,\text{V}
@@ -1782,6 +2529,11 @@ $$
 
 El libro toma el pico donde el seno vale 1, en $t_0 = \pi/(2 \cdot 11\,180) = 140.5\,\mu\text{s}$, y obtiene $v_L(t_0) = -268e^{-250t_0} = -259\,\text{V}$.
 El máximo exacto de $e^{-\alpha t}\,\text{sen}\,\omega_d t$ está antes, donde $\tan\omega_d t = \omega_d/\alpha$, a los 138.5 µs, y vale prácticamente lo mismo ($-259.2\,\text{V}$).
+
+*Verificación.*
+La amplitud se puede estimar sin resolver el circuito, con la impedancia característica de la sección 8.3: una corriente de 3 A que oscila en un lazo con $Z_0 = \sqrt{L/C} = \sqrt{0.008/10^{-6}} = 89.44\,\Omega$ produce una tensión de amplitud $3 \cdot 89.44 = 268.3\,\text{V}$, el coeficiente de $v_L$.
+La LTK da además la tensión del capacitor, $v_C = 12 - 4i - v_L$: en $t = 0$ vale $12 - 12 - 0 = 0$, la condición inicial, y en el instante del pico, con $i = 0.13\,\text{A}$, vale $12 - 0.5 + 259.2 = 270.7\,\text{V}$.
+Esa es la tensión que aparece entre los contactos del interruptor.
 
 ??? example "Código del ejemplo 8.16"
 
@@ -1816,13 +2568,58 @@ En una transmisión digital, el receptor recibe números; un convertidor digital
 Para recuperar una señal continua se la pasa por un circuito **suavizador**, que puede ser un *RLC*.
 Es el nombre del título de la sección, el que usan estos apuntes y las diapositivas; en el texto y en el resumen el libro también lo llama circuito «de alisamiento», «alisador» o «nivelador» (pp. 353–357).
 
+### Ejemplo 8.17 del libro: un suavizador ante una escalera
+
 En el ejemplo 8.17 del libro (pp. 355–356), la escalera vale 4 V entre 0 y 1 s, 10 V entre 1 y 2 s, $-2\,\text{V}$ entre 2 y 3 s y cero después, y alimenta un *RLC* en serie de 1 Ω, 1 H y 1 F con la salida en el capacitor.
+Se pide la tensión de salida $v_0(t)$.
 
 ![Figura 8.54 b): fuente vs con el + arriba entre los nodos 0 y 1; el resistor de 1 Ω del nodo 1 al 2 y el inductor de 1 H del nodo 2 al 3; el capacitor de 1 F del nodo 3 a tierra, con la salida v0 positiva arriba.](img/cap08/fig-8-54.png)
 
+*Planteo.*
 El libro lo resuelve sólo con *PSpice*.
+A mano se resuelve por superposición: la escalera es la suma de cuatro escalones, uno por cada salto, y el circuito es lineal y parte del reposo, de modo que la salida es la suma de las respuestas a cada escalón.
+Cada una de ellas es la respuesta desde el reposo de la sección 8.5, multiplicada por la altura del salto y desplazada al instante en que ocurre.
+
+*Ecuaciones.*
+Los saltos son de $+4\,\text{V}$ en $t = 0$, $+6\,\text{V}$ en 1 s, $-12\,\text{V}$ en 2 s y $+2\,\text{V}$ en 3 s:
+
+$$
+v_s(t) = 4u(t) + 6u(t - 1) - 12u(t - 2) + 2u(t - 3)\,\text{V}
+$$
+
+Los parámetros del lazo son $\alpha = R/(2L) = 0.5\,\text{s}^{-1}$, $\omega_0 = 1\,\text{rad/s}$ y $\omega_d = \sqrt{1 - 0.25} = 0.8660\,\text{rad/s}$, con $\alpha/\omega_d = 0.5774$.
+La respuesta a un escalón unitario desde el reposo es, para $t > 0$,
+
+$$
+g(t) = 1 - e^{-0.5t}\left(\cos 0.8660t + 0.5774\,\text{sen}\,0.8660t\right)
+$$
+
+y cero para $t < 0$, de modo que
+
+$$
+v_0(t) = 4g(t) + 6g(t - 1) - 12g(t - 2) + 2g(t - 3)\,\text{V}
+$$
+
+*Solución.*
+La respuesta unitaria vale $g(1) = 0.34030$, $g(2) = 0.84943$, $g(3) = 1.12435$ y $g(4) = 1.15312$, y con esos cuatro valores se obtiene la salida en los instantes de los saltos:
+
+| $t$ (s) | Suma | $v_0$ (V) |
+|:--|:--|:--|
+| 1 | $4 \cdot 0.34030$ | 1.361 |
+| 2 | $4 \cdot 0.84943 + 6 \cdot 0.34030$ | 5.440 |
+| 3 | $4 \cdot 1.12435 + 6 \cdot 0.84943 - 12 \cdot 0.34030$ | 5.510 |
+| 4 | $4 \cdot 1.15312 + 6 \cdot 1.12435 - 12 \cdot 0.84943 + 2 \cdot 0.34030$ | 1.846 |
+
+La salida llega a un máximo de 6.51 V a los 2.47 s, baja hasta $-1.14\,\text{V}$ a los 5.88 s y después tiende a cero.
+
+*Verificación.*
+La integración numérica de las ecuaciones del lazo, tramo por tramo y con la escalera como fuente, da 1.3612, 5.4395, 5.5104 y 1.8461 V en 1, 2, 3 y 4 s, y el máximo de 6.508 V a los 2.467 s.
+La simulación en ngspice de la caja de código, con la escalera descrita por tramos, da los mismos cuatro valores.
+
+*Interpretación.*
 Con $\alpha = 0.5$ y $\omega_0 = 1\,\text{rad/s}$, el circuito tiene $\zeta = 0.5$: su respuesta a un escalón tendría un sobrepaso de 16 % y llegaría al pico a los $\pi/\omega_d = 3.63\,\text{s}$, mucho después de que termina cada escalón de 1 s.
 Por eso la salida no alcanza a seguir los saltos: es una curva suave que sigue a la escalera con retraso.
+El escalón de 10 V termina a los 2 s y la salida sigue subiendo casi medio segundo más, sin pasar de 6.51 V; el de $-2\,\text{V}$ aparece en la salida como un mínimo de $-1.14\,\text{V}$, casi 3 s después de terminado.
 Un suavizador mejor (menos retrasado) tendría una frecuencia natural más cercana a la de muestreo; el diseño de esos filtros es tema del capítulo 14.
 
 ??? example "Código del ejemplo 8.17"
@@ -1857,6 +2654,7 @@ Un suavizador mejor (menos retrasado) tendría una frecuencia natural más cerca
 | Frecuencias naturales | $s_{1,2} = -\alpha \pm \sqrt{\alpha^2 - \omega_0^2}$ | (8.10), (8.31) |
 | *RLC* en serie | $\alpha = R/(2L)$, $\omega_0 = 1/\sqrt{LC}$ | (8.11) |
 | *RLC* en paralelo | $\alpha = 1/(2RC)$, $\omega_0 = 1/\sqrt{LC}$ | (8.32) |
+| Resistencia crítica ($\alpha = \omega_0$) | $2\sqrt{L/C}$ en serie, $\tfrac{1}{2}\sqrt{L/C}$ en paralelo | 8.3, 8.4 |
 | Sobreamortiguado ($\alpha > \omega_0$) | $A_1e^{s_1t} + A_2e^{s_2t}$ | (8.14), (8.33) |
 | Críticamente amortiguado ($\alpha = \omega_0$) | $(A_1 + A_2t)\,e^{-\alpha t}$ | (8.21), (8.34) |
 | Subamortiguado ($\alpha < \omega_0$) | $e^{-\alpha t}(A_1\cos\omega_d t + A_2\,\text{sen}\,\omega_d t)$, $\omega_d = \sqrt{\omega_0^2 - \alpha^2}$ | (8.26), (8.37) |

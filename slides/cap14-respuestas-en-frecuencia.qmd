@@ -133,6 +133,58 @@ Los puntos de control: en cd el capacitor está abierto y la salida es toda la e
 Es el pasabajas de la sección 14.7, y la misma forma que tendrá el factor de un polo simple en el diagrama de Bode.
 :::
 
+## Ejemplo 14.1 del libro: módulo y fase
+
+$$
+\mathbf{H}(\omega) = \frac{1/j\omega C}{R + 1/j\omega C} = \frac{1}{1 + j\omega/\omega_0}
+$$
+
+$$
+H = \frac{1}{\sqrt{1 + (\omega/\omega_0)^2}},
+\qquad
+\phi = -\tan^{-1}\frac{\omega}{\omega_0}
+$$
+
+- Divisor de tensión; se multiplica arriba y abajo por $j\omega C$.
+- Sólo interviene el cociente $\omega/\omega_0$, con $\omega_0 = 1/RC$.
+
+::: {.ref}
+Sección 14.2, ejemplo 14.1, pp. 615–616.
+:::
+
+::: {.notes}
+El planteo es un divisor de tensión entre dos impedancias en serie: la salida es la impedancia del capacitor sobre la suma de las dos.
+Para dejar un solo término dependiente de la frecuencia se multiplican el numerador y el denominador por j omega C.
+El módulo de un cociente es el cociente de los módulos, y la fase, la del numerador, que es cero, menos la del denominador.
+La respuesta depende sólo de omega sobre omega cero: dos circuitos con el mismo producto RC tienen la misma curva.
+Errata del libro: ejemplo 14.1, p. 615, dice Vo/Vs = (1/jωC)/(R +), con el denominador incompleto; debe decir (1/jωC)/(R + 1/jωC), porque el divisor de tensión lleva en el denominador la suma de las dos impedancias en serie.
+:::
+
+## Ejemplo 14.1 del libro: valores y verificación
+
+| $\omega/\omega_0$ | 1 | 2 | 10 | 100 |
+|:--|--:|--:|--:|--:|
+| $H$ | 0.7071 | 0.4472 | 0.0995 | 0.0100 |
+| $\phi$ | −45° | −63.43° | −84.29° | −89.43° |
+| dB | −3.01 | −6.99 | −20.04 | −40.00 |
+
+- Verificación con $\mathbf{V}_R + \mathbf{V}_o = \mathbf{V}_s$: en $\omega_0$, $(0.5 + j0.5) + (0.5 - j0.5) = 1$.
+- En cuadratura se suman los cuadrados: $0.9901 + 0.0099 = 1$ en $10\,\omega_0$.
+
+::: {.ref}
+Sección 14.2, ejemplo 14.1, tabla 14.1 y figura 14.3, p. 616.
+:::
+
+::: {.notes}
+La tabla evalúa las dos expresiones; el libro da los mismos valores con dos cifras.
+El módulo decrece de 1 a 0 sin máximos, y la fase pasa de 0 a menos 90 grados.
+Por encima de diez veces omega cero, cada década divide el módulo por 10: son 20 decibeles menos, la recta del polo simple del diagrama de Bode.
+La verificación usa la otra parte del divisor, la tensión de la resistencia: sumada a la del capacitor debe dar la de la fuente.
+En omega cero son 0.5 más j 0.5 y 0.5 menos j 0.5, que suman 1.
+Como las dos tensiones están en cuadratura, lo que suma 1 son los cuadrados de los módulos y no los módulos.
+Errata del libro: ejemplo 14.1, p. 616, dice que la respuesta de la figura 14.3 se explica «en la sección 14.6.1»; debe decir sección 14.7.1, porque el filtro pasabajas se trata en el apartado 14.7.1 y la sección 14.6 es la de resonancia en paralelo.
+:::
+
 ## Ejemplo 14.2 del libro: un polo doble
 
 ![](img/cap14/fig-14-06.png){fig-alt="Figura 14.6: circuito del ejemplo 14.2. Una fuente de corriente ii(t), con la flecha hacia arriba, alimenta dos ramas en paralelo: a la izquierda, una resistencia de 4 Ω en serie con una bobina de 2 H; a la derecha, un capacitor de 0.5 F recorrido por la corriente io(t), hacia abajo." width="100%" style="max-height: 46vh"}
@@ -153,6 +205,55 @@ El denominador es un cuadrado perfecto, s más 1 al cuadrado, así que hay un ú
 Control de extremos: en cd el capacitor está abierto y la ganancia es cero, como indica el cero en el origen; a frecuencia infinita el capacitor es un corto y recibe toda la corriente, con ganancia 1.
 :::
 
+## Ejemplo 14.2 del libro: división de corriente
+
+$$
+\frac{\mathbf{I}_o}{\mathbf{I}_i} = \frac{4 + j2\omega}{4 + j2\omega + 1/(j0.5\,\omega)}
+$$
+
+$$
+\frac{\mathbf{I}_o}{\mathbf{I}_i} = \frac{s(s + 2)}{s^2 + 2s + 1},
+\qquad
+s = j\omega
+$$
+
+- En el numerador va la impedancia de la **otra** rama.
+- Se multiplica arriba y abajo por $j0.5\,\omega$.
+
+::: {.ref}
+Sección 14.2, ejemplo 14.2, p. 617.
+:::
+
+::: {.notes}
+En una división de corriente, la corriente de una rama es la total por la impedancia de la otra rama, sobre la suma de las dos.
+La rama de la izquierda es 4 más j 2 omega, y el capacitor, uno sobre j 0.5 omega.
+Al multiplicar numerador y denominador por j 0.5 omega, el numerador queda 0.5 s por 4 más 2 s, es decir s cuadrado más 2 s, y el denominador, el mismo polinomio más 1.
+Como los dos son del mismo grado, la ganancia tiende a 1 a frecuencia infinita.
+Entre los extremos el módulo supera la unidad: 1.118 en 1 radián por segundo.
+En un circuito pasivo una ganancia de corriente mayor que 1 no es una ganancia de potencia.
+:::
+
+## Ejemplo 14.2 del libro: verificación en $\omega = 1$ rad/s
+
+- $\mathbf{Z}_1 = 4 + j2\,\Omega$ y $\mathbf{Z}_C = -j2\,\Omega$: la suma es $4\,\Omega$.
+- $\mathbf{I}_o/\mathbf{I}_i = (4 + j2)/4 = 1 + j0.5 = 1.118\angle 26.57^\circ$.
+- Otra rama, por la ley de corrientes: $\mathbf{I}_1 = -j0.5\,\mathbf{I}_i$.
+- Por la ley de Ohm: $(1 - j2)/(4 + j2) = -j0.5$, el mismo valor.
+- Resultado: ceros en $0$ y $-2$; polo doble en $-1$.
+
+::: {.ref}
+Sección 14.2, ejemplo 14.2, p. 617; verificación propia.
+:::
+
+::: {.notes}
+La verificación se hace a una frecuencia, con las impedancias y sin la fórmula.
+En 1 radián por segundo la rama inductiva vale 4 más j 2 ohms y el capacitor, menos j 2: las partes imaginarias se cancelan y la suma es 4 ohms.
+El cociente da 1 más j 0.5, lo mismo que la fórmula evaluada en s igual a j.
+La corriente de la otra rama, por diferencia, es menos j 0.5 veces la de la fuente.
+Se confirma con la ley de Ohm: la tensión común es la del capacitor, 1 menos j 2 volts por ampere, y dividida por 4 más j 2 da menos j 0.5.
+El resultado del ejemplo son dos ceros, en 0 y en menos 2, y un polo doble en menos 1.
+:::
+
 # 14.3 La escala de decibeles
 
 ::: {.notes}
@@ -171,7 +272,7 @@ $$
 G_{\text{dB}} = 20\log_{10}\frac{V_2}{V_1}
 $$
 
-- 10 para potencias; 20 para tensiones y corrientes ($P \propto V^2$).
+- 10 para potencias; 20 para tensiones y corrientes, porque ${P \propto V^2}$.
 - Sólo módulos; la fase va en otro diagrama.
 :::
 ::: {.column width="45%"}
@@ -199,6 +300,33 @@ Si las potencias se escriben con tensiones sobre resistencias iguales, el cuadra
 La tabla conviene saberla de memoria: un factor 10 son 20 decibeles, un factor 2 son 6 y un factor raíz de 2 son 3; el inverso cambia el signo.
 Dos precauciones: el decibel compara magnitudes del mismo tipo, así que una transferencia de impedancia necesita una referencia; y sólo entra el módulo.
 En las redes de potencia los decibeles se usan poco para tensiones, que van en por unidad; la amplificación de una armónica por una resonancia se da como un cociente.
+:::
+
+## De potencias a tensiones: de 10 a 20
+
+$$
+G_{\text{dB}} = 10\log_{10}\frac{V_2^2/R_2}{V_1^2/R_1}
+$$
+
+$$
+G_{\text{dB}} = 20\log_{10}\frac{V_2}{V_1} - 10\log_{10}\frac{R_2}{R_1}
+$$
+
+- El exponente 2 pasa delante del logaritmo como factor.
+- Con $R_1 = R_2$ queda sólo el primer término.
+- $V_2/V_1 = 10$ y $R_2/R_1 = 4$: $20 - 6.02 = 13.98$ dB.
+
+::: {.ref}
+Sección 14.3, ecuaciones (14.8)–(14.10), figura 14.8, p. 618.
+:::
+
+::: {.notes}
+El paso de 10 a 20 no es una convención nueva: resulta de escribir las potencias con tensiones.
+La red tiene una resistencia de entrada R1 y una de carga R2; el cociente de potencias es un producto de dos factores, y el logaritmo lo separa en dos sumandos.
+El cuadrado de las tensiones pasa delante como un factor 2, y por eso aparece el 20.
+El segundo término corrige por las resistencias, y desaparece sólo si son iguales.
+Un ejemplo con valores elegidos para ilustrar: una tensión diez veces mayor sobre una resistencia cuatro veces mayor da 13.98 decibeles, lo mismo que 10 por el logaritmo de 25, el cociente de potencias.
+La ganancia de tensión es 10, pero la de potencia es 25 y no 100.
 :::
 
 # 14.4 Diagramas de Bode
@@ -307,6 +435,28 @@ Zeta menor que uno es el caso subamortiguado, un par de polos complejos conjugad
 Un cero cuadrático da las mismas curvas invertidas.
 :::
 
+## Procedimiento para trazar un diagrama de Bode
+
+1. Forma estándar: cada factor vale 1 en cd; $K$ reúne las constantes.
+2. Esquinas ordenadas de menor a mayor, con su tipo y multiplicidad.
+3. Asíntota inicial: la de $K(j\omega)^{\pm N}$, por $20\log_{10}\lvert K\rvert$ dB en $\omega = 1$.
+4. En cada esquina la pendiente cambia $\pm 20$ dB/década por factor simple.
+5. Fase: rampas de $\pm 45^\circ$/década entre $0.1$ y $10$ veces cada esquina.
+
+::: {.ref}
+Sección 14.4, tabla 14.3, pp. 619–624.
+:::
+
+::: {.notes}
+Los ejemplos 14.3 a 14.5 siguen los mismos pasos.
+Primero la forma estándar: cada factor se divide por su constante para que valga 1 en cd.
+Después se ordenan las esquinas.
+Como todos los factores valen 1 a frecuencias bajas, la asíntota inicial es la de la constante y los factores en el origen: una recta que pasa por 20 logaritmo de K en omega igual a 1.
+Avanzando hacia la derecha, cada cero simple suma 20 decibeles por década y cada polo simple los resta; un factor doble o cuadrático, el doble.
+El nivel en una esquina se calcula desde la anterior, con la pendiente del tramo.
+La fase se traza con rampas, y si se requiere la curva exacta se corrige: 3 decibeles en una esquina simple y 1 a una octava.
+:::
+
 ## Ejemplo 14.3 del libro: forma estándar
 
 $$
@@ -337,11 +487,11 @@ Multiplicando, H es 200 s sobre s cuadrado más 12 s más 20: un pasabanda de se
 
 :::: {.columns}
 ::: {.column width="62%"}
-![](img/cap14/grafica-bode-ejemplo-14-3.png){fig-alt="Gráfica propia: diagramas de Bode del ejemplo 14.3, con ω entre 0.1 y 1000 rad/s. Arriba, la magnitud exacta y la asintótica: la asíntota sube 20 dB/década, es plana en 26.02 dB entre ω = 2 y 10 y baja 20 dB/década después; la curva exacta pasa 3.18 dB debajo en las dos esquinas (22.84 dB) y tiene su máximo de 24.44 dB en ω = √20. Abajo, la fase exacta y la asintótica, de 90° a −90°, cruzando 0° en ω = √20." style="max-height: 60vh"}
+![](img/cap14/grafica-bode-ejemplo-14-3.png){fig-alt="Gráfica propia: diagramas de Bode del ejemplo 14.3, con ω entre 0.1 y 1000 rad/s. Arriba, la magnitud exacta y la asintótica: la asíntota sube 20 dB/década, es plana en 26.02 dB entre ω = 2 y 10 y baja 20 dB/década después; la curva exacta pasa 3.18 dB debajo en las dos esquinas (22.84 dB) y tiene su máximo de 24.44 dB en ω = √20. Abajo, la fase exacta y la asintótica, de 90° a −90°, cruzando 0° en ω = √20." style="max-height: 64vh"}
 :::
 ::: {.column width="38%"}
 - Esquinas: 22.84 dB, 3.18 dB bajo la meseta.
-- Máximo: 24.44 dB en $\omega = \sqrt{20} = 4.472$, con fase 0°.
+- Máximo: 24.44 dB, con fase 0°, en ${\omega = \sqrt{20} = 4.472}$.
 - Media potencia: 1.483 y 13.483 rad/s.
 - ngspice: 24.437 dB, fase nula en 4.4721.
 :::
@@ -380,11 +530,62 @@ La suma, en trazo continuo, empieza con menos 20 por década; en 5 el polo doble
 La fase parte de menos 90 grados por el polo en el origen, baja mientras actúa el polo doble, entre 0.5 y 50, y el cero la corrige; a frecuencia alta termina en menos 180 grados.
 :::
 
+## Ejemplo 14.4 del libro: los tres tramos
+
+| Tramo (rad/s) | Asíntota de $H$ | Pendiente |
+|:--|:--|:--|
+| $\omega < 5$ | $0.4/\omega$ | −20 dB/década |
+| $5 < \omega < 10$ | $10/\omega^3$ | −60 dB/década |
+| $\omega > 10$ | $1/\omega^2$ | −40 dB/década |
+
+- $K = 10/25 = 0.4$: $-7.96$ dB en $\omega = 1$ rad/s.
+- En las esquinas: $-21.94$ dB en 5 y $-40.00$ dB en 10.
+
+::: {.ref}
+Sección 14.4, ejemplo 14.4, pp. 625–626.
+:::
+
+::: {.notes}
+Se aplica el procedimiento.
+En forma estándar la constante es 10 sobre 25, 0.4.
+Por debajo de 5 sólo actúan la constante y el polo en el origen: la asíntota es 0.4 sobre omega, que vale menos 7.96 decibeles en omega igual a 1.
+En 5, la primera esquina, llega a menos 7.96 menos 20 logaritmo de 5, es decir menos 21.94 decibeles.
+Desde ahí el polo doble resta 40 por década y la pendiente es de menos 60; en 10 la asíntota vale menos 40 decibeles.
+Por encima de 10 el cero devuelve 20 por década y la pendiente queda en menos 40.
+La fase asintótica parte de menos 90 grados y termina en menos 180.
+:::
+
+## Ejemplo 14.4 del libro: curva exacta y verificación
+
+| $\omega$ (rad/s) | 1 | 5 | 10 | 100 |
+|:--|--:|--:|--:|--:|
+| Asíntota (dB) | −7.96 | −21.94 | −40.00 | −80.00 |
+| Exacto (dB) | −8.26 | −26.99 | −38.93 | −79.98 |
+| Fase exacta | −106.91° | −153.43° | −171.87° | −179.99° |
+
+- En 5: $-5.05$ dB, que son $-2(3.01) + 0.97$; en 10: $+1.07$ dB.
+- Extremos sin forma estándar: $0.4/j\omega$ y $-1/\omega^2$.
+
+::: {.ref}
+Sección 14.4, ejemplo 14.4, figura 14.15, pp. 625–626; valores exactos propios.
+:::
+
+::: {.notes}
+La tabla compara la asíntota con la curva exacta.
+Las diferencias se explican con las correcciones de cada factor.
+En 5 la curva está 5.05 decibeles debajo: 6.02 del polo doble, dos veces 3.01, menos 0.97 del cero, que está a una octava.
+En 10 está 1.07 arriba: 3.01 del cero menos dos veces 0.97 del polo doble.
+La verificación toma en cada factor sólo el término dominante.
+A frecuencias altas queda menos uno sobre omega cuadrado: menos 80 decibeles en 100 y fase de menos 180 grados.
+A frecuencias bajas, 0.4 sobre j omega: fase de menos 90.
+Resultado: pendientes de menos 20, menos 60 y menos 40 decibeles por década, y fase de menos 90 a menos 180 grados.
+:::
+
 ## Ejemplo 14.5 del libro: un «polo cuadrático» con $\zeta = 3$
 
 ![](img/cap14/fig-14-17.png){fig-alt="Figura 14.17: diagramas de Bode asintóticos del ejemplo 14.5, entre ω = 0.1 y 100. Magnitud (primer panel): la constante −20 log 100 da −40 dB; el cero 20 log|1 + jω| sube 20 dB/década desde ω = 1 y el polo cuadrático baja 40 dB/década desde ω = 10, de modo que la suma sube de −40 dB a −20 dB entre 1 y 10 y después baja con −20 dB/década. Fase (segundo panel): tan⁻¹ ω sube hasta 90° y el término del polo cuadrático baja hasta −180°; la suma sube a 45° en ω = 1, vuelve a 0° en 10 y llega a −90° en 100." width="100%" style="max-height: 44vh"}
 
-- $\mathbf{H} = 0.01(1 + j\omega)/\big[1 + j0.6\,\omega + (j\omega/10)^2\big]$: $\zeta = 3$, dos polos reales ($-1.716$ y $-58.28$).
+- $\mathbf{H} = 0.01(1 + j\omega)/\big[1 + j0.6\,\omega + (j\omega/10)^2\big]$: dos polos reales ($-1.716$ y $-58.28$).
 - Exacto en $\omega = 10$: $-35.52$ dB, lejos de la asíntota de $-20$ dB.
 
 ::: {.ref}
@@ -397,6 +598,56 @@ El libro lo dibuja igual como un polo cuadrático en 10, y por eso la asíntota 
 Errata del libro: ejemplo 14.5, p. 628, dice H_dB = 20 log₁₀100 − 20 log₁₀9900 = 39.91 dB; debe decir −39.91 dB, porque 20 log₁₀100 = 40 y 20 log₁₀9900 = 79.91.
 Errata del libro: ejemplo 14.5, p. 628, dice «puesto que ζ = 6»; debe decir ζ = 3, porque en s² + 60s + 100 el término lineal es 2ζωn = 60, con ωn = 10.
 Errata del libro: Figura 14.17, p. 627, rotula los dos paneles con b); el primero debe decir a), porque el pie de la figura llama a) al diagrama de magnitud y b) al de fase.
+:::
+
+## Ejemplo 14.5 del libro: asíntota, $\zeta = 0$ y valor exacto
+
+| $\omega$ (rad/s) | 1 | 10 | 100 |
+|:--|--:|--:|--:|
+| Asíntota del libro (dB) | −40 | −20 | −40 |
+| Libro, con $\zeta = 0$ (dB) | −36.90 | infinito | −39.91 |
+| Exacto (dB) | −38.26 | −35.52 | −41.27 |
+| Fase exacta | 13.78° | −5.71° | −59.35° |
+
+- $\omega_n = 10$ rad/s y $2\zeta\omega_n = 60$: $\zeta = 3$.
+- En $\omega = 10$ la asíntota de polo doble se aparta 15.5 dB.
+
+::: {.ref}
+Sección 14.4, ejemplo 14.5, pp. 626–628; valores exactos propios.
+:::
+
+::: {.notes}
+El libro dibuja el factor de segundo grado como un polo doble en 10.
+Con esa aproximación la magnitud es plana en menos 40 decibeles hasta 1, sube 20 por década por el cero hasta menos 20 en 10, y desde ahí baja 20 por década.
+Después controla el resultado con zeta igual a cero en tres frecuencias; la tabla agrega los valores exactos.
+En 1 y en 100 los tres se parecen.
+En 10, en cambio, la asíntota indica menos 20 y el valor exacto es menos 35.52: una diferencia de 15.5 decibeles.
+La fase también se aparta: 13.78 grados en omega igual a 1, donde la asíntota indica 45.
+La causa es que zeta vale 3: no hay un par de polos complejos, sino dos polos reales muy separados.
+:::
+
+## Ejemplo 14.5 del libro: verificación con dos polos reales
+
+$$
+\mathbf{H} = \frac{0.01\,(1 + j\omega)}{(1 + j\omega/1.716)(1 + j\omega/58.28)}
+$$
+
+- Raíces de $s^2 + 60s + 100$: $-30 \pm \sqrt{800}$.
+- Asíntota: $-40$ dB hasta 1; sube a $-35.31$ dB en 1.716.
+- Plana hasta 58.28 rad/s; después, $-20$ dB/década.
+- En $\omega = 10$: $-35.31$ dB, contra $-35.52$ dB exactos.
+
+::: {.ref}
+Sección 14.4, ejemplo 14.5, pp. 626–628; verificación propia.
+:::
+
+::: {.notes}
+La verificación traza el diagrama por otro camino, con la forma estándar que corresponde cuando zeta es mayor que 1: dos polos reales.
+Las raíces son menos 30 más y menos la raíz de 800, es decir menos 1.716 y menos 58.28; su suma es menos 60 y su producto, 100.
+Ahora las esquinas son 1, 1.716 y 58.28.
+La asíntota es plana en menos 40 hasta 1, sube 20 por década hasta menos 35.31 en la esquina del primer polo, queda plana hasta 58.28 y baja después 20 por década, hasta menos 40 en 100.
+En omega igual a 10 esta asíntota difiere sólo 0.21 decibeles del valor exacto, contra los 15.5 de la asíntota de polo doble.
+En los dos extremos las dos asíntotas coinciden.
 :::
 
 ## Ejemplo 14.6 del libro: leer $\mathbf{H}$ en un diagrama
@@ -428,11 +679,34 @@ En 5 pasa a menos 20 y en 20 a menos 40: otros dos polos simples.
 Juntando, 100 j omega sobre el producto de los tres factores de la forma estándar; al multiplicar cada paréntesis por su esquina, 1 por 5 por 20, aparece 10 a la 4 en el numerador.
 :::
 
+## Ejemplo 14.6 del libro: verificación
+
+| $\omega$ (rad/s) | 0.1 | 1 | 5 | 20 | 100 |
+|:--|--:|--:|--:|--:|--:|
+| Asíntota (dB) | 20.00 | 40.00 | 40.00 | 27.96 | 0.00 |
+| Exacto (dB) | 19.95 | 36.81 | 36.56 | 24.67 | −0.18 |
+
+- Forma estándar: $100\,j\omega/\big[(1 + j\omega)(1 + j\omega/5)(1 + j\omega/20)\big]$.
+- $1 \cdot 5 \cdot 20 = 100$ pasa al numerador: $10^4$.
+- Esquinas a menos de una década: la curva no llega a 40 dB.
+
+::: {.ref}
+Sección 14.4, ejemplo 14.6, figura 14.19, pp. 628–629; verificación propia.
+:::
+
+::: {.notes}
+La verificación recorre el camino inverso: se traza la asíntota de la función obtenida y se compara con la figura dada.
+Vale 20 decibeles en 0.1, 40 en 1 y en 5, 40 menos 20 logaritmo de 4, es decir 27.96, en 20, y cero en 100, donde la figura cruza el eje.
+Coincide con el diagrama del enunciado.
+La segunda fila da la curva exacta de esa función: como las esquinas de 1 y 5 están a menos de una década, sus correcciones se superponen y la curva nunca alcanza la meseta de 40 decibeles.
+Una observación: un diagrama de magnitud no distingue el signo de la constante; el libro la toma positiva.
+:::
+
 ## Ejemplo propio: antialiasing de una PMU
 
 :::: {.columns}
 ::: {.column width="55%"}
-![](img/cap14/grafica-bode-antialiasing.png){fig-alt="Gráfica propia: diagramas de Bode del filtro Butterworth de segundo orden con corte en 400 Hz, entre 10 Hz y 10 kHz. Arriba, la magnitud exacta y la asintótica: plana hasta 400 Hz, donde la curva exacta está en −3 dB, y después −40 dB/década; se marcan −19.1 dB en 1200 Hz (Nyquist) y −30.8 dB en 2350 Hz. Abajo, la fase exacta y la asintótica, de 0° a −180°, con −90° en 400 Hz; a 50 Hz la fase exacta es −10.18°." style="max-height: 60vh"}
+![](img/cap14/grafica-bode-antialiasing.png){fig-alt="Gráfica propia: diagramas de Bode del filtro Butterworth de segundo orden con corte en 400 Hz, entre 10 Hz y 10 kHz. Arriba, la magnitud exacta y la asintótica: plana hasta 400 Hz, donde la curva exacta está en −3 dB, y después −40 dB/década; se marcan −19.1 dB en 1200 Hz (Nyquist) y −30.8 dB en 2350 Hz. Abajo, la fase exacta y la asintótica, de 0° a −180°, con −90° en 400 Hz; a 50 Hz la fase exacta es −10.18°." style="max-height: 64vh"}
 :::
 ::: {.column width="45%"}
 - **Datos supuestos:** $f_s = 2400$ Hz; Butterworth de 2.º orden, $f_c = 400$ Hz.
@@ -585,6 +859,57 @@ En estas diapositivas la potencia reactiva de un banco lleva subíndice, Q C; Q 
 En un RLC en serie resonante, Q es el cociente entre la potencia reactiva de la bobina y la activa de la resistencia.
 :::
 
+## Origen de las frecuencias de media potencia
+
+$$
+\omega L - \frac{1}{\omega C} = \pm R
+$$
+
+$$
+\omega^2 \mp \frac{R}{L}\,\omega - \frac{1}{LC} = 0
+$$
+
+- De $\lvert\mathbf{Z}\rvert = \sqrt2R$: la reactancia neta iguala a $R$ en módulo.
+- Signo $-$: $\omega_1$, capacitivo; signo $+$: $\omega_2$, inductivo.
+- Diferencia de las raíces: $B = R/L$; producto: $1/LC = \omega_0^2$.
+
+::: {.ref}
+Sección 14.5, ecuaciones (14.32)–(14.35), pp. 631–632.
+:::
+
+::: {.notes}
+El libro da las frecuencias de media potencia como resultado de un despeje; éstos son los pasos.
+Elevando al cuadrado la condición, módulo de Z igual a raíz de 2 por R, queda que la reactancia neta vale más o menos R.
+En omega uno es menos R: el circuito es capacitivo y la corriente adelanta 45 grados.
+En omega dos es más R: es inductivo y atrasa 45 grados.
+Multiplicando por omega sobre L resulta una ecuación de segundo grado para cada signo; se conserva la raíz positiva.
+De las dos soluciones resultan las demás relaciones: la diferencia es R sobre L, el ancho de banda, y el producto es uno sobre LC, omega cero al cuadrado.
+En el ejemplo 14.7 la reactancia neta vale menos 2 y más 2 ohms en las dos frecuencias, con R de 2 ohms.
+:::
+
+## Origen de $Q$: energía almacenada y disipada
+
+$$
+Q = 2\pi\,\frac{\tfrac12LI^2}{\tfrac12I^2R\,(1/f_0)} = \frac{\omega_0L}{R}
+$$
+
+- Energía pico almacenada: $\tfrac12LI^2$, la misma en $L$ y en $C$.
+- Disipada en un período: $\tfrac12I^2R/f_0$.
+- Ejemplo 14.7: 50 mJ y 12.57 mJ; $2\pi \cdot 50/12.57 = 25$.
+
+::: {.ref}
+Sección 14.5, ecuaciones (14.36)–(14.39), p. 632.
+:::
+
+::: {.notes}
+El factor de calidad se define como 2 pi por la energía pico almacenada sobre la energía disipada en un período.
+En resonancia la energía pasa del inductor al capacitor y vuelve; el máximo de cada uno es un medio de L por I al cuadrado.
+La resistencia disipa un medio de I cuadrado R por el período, uno sobre f cero.
+El cociente da omega cero L sobre R, y como B es R sobre L, Q es también omega cero sobre B.
+Con los datos del ejemplo 14.7, 50 milijoules almacenados y 12.57 disipados por período dan 25.
+Errata del libro: ecuación (14.29), p. 631, dice P(ω) = ½ = I²R; debe decir P(ω) = ½I²R, porque la potencia media de una corriente de amplitud I en una resistencia es ½I²R, como usa la ecuación (14.30).
+:::
+
 ## Ejemplo 14.7 del libro: un circuito de alta $Q$
 
 ![](img/cap14/fig-14-24.png){fig-alt="Figura 14.24: circuito RLC en serie del ejemplo 14.7. Una fuente de 20 sen ωt, con el + arriba, alimenta en serie una resistencia R y una bobina L, en la rama superior, y un capacitor C, en la rama derecha, que cierra el lazo por abajo." width="100%" style="max-height: 46vh"}
@@ -642,8 +967,8 @@ La corriente en resonancia es la amplitud de la fuente sobre R, 10 amperes, y en
 ::: {.column width="36%"}
 - Más $Q$, banda más angosta.
 - $\lvert\mathbf{V}_C\rvert = QV_m = 500$ V: 25 veces la fuente.
-- Máximo de $\lvert\mathbf{V}_C\rvert$: 500.1 V en 49 980 rad/s.
-- ngspice: 7.071 A en 49 010.0 y 51 010.0 rad/s.
+- Máximo de $\lvert\mathbf{V}_C\rvert$: 500.1 V en $49\,980$ rad/s.
+- ngspice: 7.071 A en $49\,010.0$ y $51\,010.0$ rad/s.
 :::
 ::::
 
@@ -725,6 +1050,29 @@ Un filtro sintonizado es un resonante en serie: en su sintonía ofrece un camino
 La fórmula de las frecuencias de media potencia en función de Q vale para los dos circuitos, cada uno con su propio Q.
 :::
 
+## De la dualidad a las fórmulas
+
+$$
+\omega_{1,2} = \mp\frac{1}{2RC} + \sqrt{\left(\frac{1}{2RC}\right)^2 + \frac{1}{LC}}
+$$
+
+- Se intercambian $V$ e $I$, $\mathbf{Z}$ e $\mathbf{Y}$; $R$ por $1/R$, $L$ por $C$.
+- $R/2L$ pasa a $1/2RC$, y $B = R/L$ a $B = 1/RC$.
+- Alta $Q$: con $Q = 10$, $\sqrt{1 + (1/2Q)^2} = 1.00125$.
+
+::: {.ref}
+Sección 14.6, ecuaciones (14.45)–(14.49), pp. 634–635.
+:::
+
+::: {.notes}
+La dualidad permite escribir los resultados del circuito en paralelo sin repetir las deducciones.
+En el circuito en serie la fuente es de tensión y se suman impedancias; en el paralelo es de corriente y se suman admitancias.
+Todo resultado del primero vale para el segundo intercambiando tensión y corriente, impedancia y admitancia, R por uno sobre R, y L por C.
+Aplicado a las frecuencias de media potencia, R sobre 2L pasa a ser uno sobre 2RC.
+La forma con Q se obtiene reemplazando uno sobre 2RC por omega cero sobre 2Q.
+La raíz mide el error de la aproximación de alta Q: con Q igual a 10 vale 1.00125, de modo que el error es de 0.125 por ciento de omega cero, y decrece con el cuadrado de Q.
+:::
+
 ## Ejemplo 14.8 del libro: un paralelo con $Q = 1600$
 
 ![](img/cap14/fig-14-27.png){fig-alt="Figura 14.27: circuito RLC en paralelo del ejemplo 14.8. Una fuente de tensión de 10 sen ωt, con el + arriba, entrega la corriente io hacia la derecha a tres ramas en paralelo: la resistencia R, la bobina L y el capacitor C." width="100%" style="max-height: 42vh"}
@@ -742,6 +1090,52 @@ El factor de calidad del paralelo es R sobre omega cero L: 1600, muy alto, y el 
 Sin embargo, la fuente de la figura es de tensión y está conectada directamente sobre la resistencia: la potencia en R es la amplitud al cuadrado sobre 2R, 6.25 milivatios, a cualquier frecuencia.
 La caída a la mitad en las frecuencias de media potencia es la del circuito alimentado por una fuente de corriente, como el de la figura 14.25, con 1.25 miliamperes de amplitud.
 Errata del libro: Ejemplo 14.8, p. 636, dice que la potencia disipada en ω1 y ω2 es Vm²/4R = 3.125 mW; debe decir Vm²/2R = 6.25 mW, porque la fuente de tensión de la figura 14.27 está conectada directamente sobre R; los 3.125 mW valen si el circuito se alimenta con una fuente de corriente, como el de la figura 14.25.
+:::
+
+## Ejemplo 14.8 del libro: los parámetros
+
+- $\omega_0 = 1/\sqrt{1.6 \times 10^{-9}} = 25$ krad/s.
+- $\omega_0L = 1/\omega_0C = 5\,\Omega$: $Q = 8000/5 = 1600$.
+- $B = \omega_0/Q = 1/RC = 15.625$ rad/s.
+- Alta $Q$: $\omega_{1,2} \simeq 25\,000 \mp 7.8125$ rad/s.
+- Exactas: $24\,992.1887$ y $25\,007.8137$ rad/s.
+
+::: {.ref}
+Sección 14.6, ejemplo 14.8, ecuaciones (14.44)–(14.49), p. 636.
+:::
+
+::: {.notes}
+Los incisos a y b usan las fórmulas del circuito en paralelo.
+El producto LC es 1.6 por 10 a la menos 9, y su raíz invertida da 25 kilorradianes por segundo.
+En esa frecuencia las dos reactancias valen 5 ohms; el factor de calidad del paralelo es R sobre esa reactancia, 8000 sobre 5, es decir 1600.
+El ancho de banda, omega cero sobre Q, coincide con uno sobre RC: 15.625 radianes por segundo.
+Con un Q tan alto la aproximación es suficiente: omega cero menos y más la mitad del ancho de banda.
+La fórmula exacta da valores que se apartan de los aproximados en 0.0012 radianes por segundo, sobre 25 mil.
+:::
+
+## Ejemplo 14.8 del libro: potencia y verificación
+
+| Rama, en $\omega_0$ | Corriente |
+|:--|--:|
+| $R = 8$ kΩ | 1.25 mA |
+| $L$ (5 Ω) | 2 A |
+| $C$ (5 Ω) | 2 A, opuesta |
+
+- $QI_m = 1600 \times 1.25$ mA $= 2$ A: las reactivas se cancelan en el nodo.
+- Fuente de tensión: $P_R = 10^2/(2 \cdot 8000) = 6.25$ mW a toda frecuencia.
+- Fuente de 1.25 mA: 7.071 V y 3.125 mW en $\omega_1$ y $\omega_2$.
+
+::: {.ref}
+Sección 14.6, ejemplo 14.8, p. 636; verificación propia.
+:::
+
+::: {.notes}
+La verificación aplica la ley de Ohm a cada rama en resonancia, con los 10 volts de la fuente.
+La resistencia toma 1.25 miliamperes; el inductor, 10 sobre 5, 2 amperes, y el capacitor otros 2, opuestos.
+Las dos corrientes reactivas se cancelan en el nodo y la fuente entrega sólo 1.25 miliamperes; cada una es Q veces esa corriente.
+Para la potencia hay que observar la fuente: es de tensión y está aplicada sobre la resistencia, de modo que la potencia es 6.25 milivatios a cualquier frecuencia.
+En las frecuencias de media potencia la admitancia crece en raíz de 2 y la fuente entrega 1.768 miliamperes, pero la tensión de R no cambia.
+Con una fuente de corriente de 1.25 miliamperes, la tensión bajaría a 7.071 volts y la potencia a la mitad.
 :::
 
 ## Ejemplo 14.9 del libro: resonancia fuera de $1/\sqrt{LC}$
@@ -764,9 +1158,63 @@ En ese punto la admitancia vale 0.2 siemens y la impedancia, 5 ohms resistivos.
 Es la misma topología que un banco de capacitores conectado a una red con resistencia: por eso, en el ejemplo propio que sigue, la fase nula y el máximo del barrido no coinciden.
 :::
 
+## Ejemplo 14.9 del libro: la admitancia
+
+$$
+\mathbf{Y} = j0.1\,\omega + 0.1 + \frac{1}{2 + j2\omega}
+$$
+
+$$
+\operatorname{Im}\mathbf{Y} = 0.1\,\omega - \frac{2\omega}{4 + 4\omega^2} = 0
+$$
+
+- $0.1\,(4 + 4\omega^2) = 2$, es decir $\omega^2 = 4$.
+- $\operatorname{Re}\mathbf{Y} = 0.1 + 2/20 = 0.2$ S: $\mathbf{Z} = 5\,\Omega$.
+- En general: $\omega_0 = \sqrt{1/LC - R_s^2/L^2} = \sqrt{5 - 1}$.
+
+::: {.ref}
+Sección 14.6, ejemplo 14.9, p. 637; fórmula general propia.
+:::
+
+::: {.notes}
+Las tres ramas están en paralelo, así que se suman admitancias.
+La única que hay que separar en parte real e imaginaria es la de la rama R-L, multiplicando por el conjugado del denominador.
+Anulando la parte imaginaria y descartando omega igual a cero, queda omega cuadrado igual a 4.
+La impedancia en resonancia es la inversa de la parte real de la admitancia, 0.2 siemens.
+La resistencia de 10 ohms no interviene en la condición, porque su admitancia es real; la que desplaza la frecuencia es la de 2 ohms en serie con la bobina.
+Con símbolos, el mismo desarrollo da una fórmula general: uno sobre LC menos R serie al cuadrado sobre L al cuadrado, bajo la raíz.
+Aquí es 5 menos 1: la resistencia en serie baja la frecuencia de resonancia.
+:::
+
+## Ejemplo 14.9 del libro: verificación con corrientes
+
+| Rama, con 1 A en $\omega = 2$ rad/s | Corriente |
+|:--|--:|
+| Capacitor de 0.1 F | $j1$ A |
+| Resistencia de 10 Ω | $0.5$ A |
+| Rama de 2 Ω y 2 H | $0.5 - j1$ A |
+| Suma | $1$ A |
+
+- Tensión común: 5 V, en fase con la fuente.
+- Fase nula en 2 rad/s; máximo de $\lvert\mathbf{Z}\rvert$, 5.410 Ω, en 2.389 rad/s.
+
+::: {.ref}
+Sección 14.6, ejemplo 14.9, p. 637; verificación propia.
+:::
+
+::: {.notes}
+La verificación alimenta el circuito con 1 ampere en 2 radianes por segundo.
+La tensión es de 5 volts, y la ley de Ohm da la corriente de cada rama: j 1 ampere en el capacitor, 0.5 en la resistencia de 10 ohms y 0.5 menos j 1 en la rama R-L.
+La suma es 1 ampere real, la corriente de la fuente: las partes reactivas del capacitor y de la bobina se cancelan.
+El máximo del módulo de la impedancia no está en esa frecuencia: un barrido numérico lo ubica en 2.389 radianes por segundo, con 5.410 ohms.
+Y en uno sobre raíz de LC, 2.236, el módulo es 5.345 ohms.
+Fase nula, uno sobre raíz de LC y módulo máximo son aquí tres frecuencias distintas.
+Resultado: omega cero igual a 2 radianes por segundo.
+:::
+
 ## Ejemplo propio: el banco y la red de tres barras
 
-![](img/cap10/grafica-red-tres-barras.png){fig-alt="Gráfica propia del capítulo 10: diagrama unifilar de la red de tres barras. Arriba, la barra 1 a la izquierda y la barra 3 a la derecha, unidas por la línea 1-3 de 120 km y 14.4 + j48 Ω. Abajo, al centro, la barra 2, unida a la 1 por la línea de 80 km y 9.6 + j32 Ω y a la 3 por la de 50 km y 6 + j20 Ω. En la barra 1, un generador detrás de j25 Ω; en la barra 3, una red externa detrás de j8 Ω; en la barra 2, una carga de 200 + j60 Ω y un banco de capacitores de j1 mS. Al pie: datos supuestos, 132 kV, 50 Hz, por fase, valores de pico." style="max-height: 44vh"}
+![](img/cap10/grafica-red-tres-barras.png){fig-alt="Gráfica propia del capítulo 10: diagrama unifilar de la red de tres barras. Arriba, la barra 1 a la izquierda y la barra 3 a la derecha, unidas por la línea 1-3 de 120 km y 14.4 + j48 Ω. Abajo, al centro, la barra 2, unida a la 1 por la línea de 80 km y 9.6 + j32 Ω y a la 3 por la de 50 km y 6 + j20 Ω. En la barra 1, un generador detrás de j25 Ω; en la barra 3, una red externa detrás de j8 Ω; en la barra 2, una carga de 200 + j60 Ω y un banco de capacitores de j1 mS. Al pie: datos supuestos, 132 kV, 50 Hz, por fase, valores de pico." style="max-height: 51vh"}
 
 - **Datos supuestos:** la red del [capítulo 10](cap10-analisis-senoidal-en-estado-estable.html); a la armónica $h$: $hX_L$, $X_C/h$, $R$ igual.
 - La carga no lineal es una fuente de corriente armónica en la barra 2.
@@ -839,8 +1287,8 @@ De la regla se deduce una conclusión útil sin cálculo: cuanto más débil es 
 ![](img/cap14/grafica-resonancia-banco-red.png){fig-alt="Gráfica propia: módulo de la impedancia vista desde la barra 2 con el banco de 1 mS, en función del orden armónico h entre 1 y 15. Sin la carga, un pico agudo de 4988 Ω en h = 7.32, exactamente sobre la línea vertical de la estimación √(Scc/QC) = 7.32. Con la carga de 200 + j60 Ω, un pico más bajo y ancho, de 1166 Ω en h = 8.28."}
 :::
 ::: {.column width="36%"}
-- Sin carga: 4988 Ω en $h = 7.321$.
-- Con carga: 1166.08 Ω en $h = 8.2815$ (414.08 Hz).
+- Sin carga: 4988 Ω en ${h = 7.321}$.
+- Con carga: 1166.08 Ω en ${h = 8.2815}$ (414.08 Hz).
 - La carga desplaza el pico y lo amortigua.
 - Fase nula en $h = 8.240$, no en el pico.
 :::
@@ -940,6 +1388,32 @@ Un pasabanda también se puede formar con un pasabajas y un pasaaltas en cascada
 Para tener ganancia se requieren elementos activos.
 :::
 
+## Origen de las frecuencias de corte
+
+$$
+H_{\text{pasabanda}} = \frac{R}{\sqrt{R^2 + X^2}},
+\qquad
+X = \omega L - \frac{1}{\omega C}
+$$
+
+- Pasabajas y pasaaltas: $H = 1/\sqrt2$ cuando $\omega RC = 1$.
+- Pasabanda y rechazabanda: $H = 1/\sqrt2$ cuando $X = \pm R$.
+- Son $\omega_1$ y $\omega_2$ de la sección 14.5, con $B = R/L$.
+- $\mathbf{H}_{\text{pasabanda}} + \mathbf{H}_{\text{rechazabanda}} = 1$.
+
+::: {.ref}
+Sección 14.7, ecuaciones (14.50)–(14.57), pp. 638–642.
+:::
+
+::: {.notes}
+Las frecuencias de corte de la tabla se obtienen igualando el módulo a uno sobre raíz de 2 de su máximo, que en los cuatro circuitos es 1.
+En el pasabajas y en el pasaaltas la condición es la misma: omega RC igual a 1, es decir, la reactancia del capacitor igual a la resistencia.
+Los dos usan el mismo circuito y difieren sólo en el elemento del que se toma la salida.
+En el pasabanda y el rechazabanda conviene la reactancia neta X: los dos módulos valen 0.707 donde X es más o menos R.
+Es la condición de media potencia del circuito resonante en serie, así que los cortes son omega uno y omega dos.
+Las dos salidas son las dos partes de la tensión de un mismo lazo y suman 1; como están en cuadratura, lo que suma 1 en módulo son los cuadrados.
+:::
+
 ## Ejemplo 14.10 del libro: clasificar por los extremos
 
 ![](img/cap14/fig-14-39.png){fig-alt="Figura 14.39: circuito del ejemplo 14.10. Una fuente vi(t), con el + arriba, alimenta una bobina L en serie; detrás de ella, una resistencia R y un capacitor C en paralelo, y la salida vo(t), + arriba, sobre el capacitor." width="100%" style="max-height: 42vh"}
@@ -956,6 +1430,54 @@ Se pide reconocer el tipo de filtro y su frecuencia de corte.
 La bobina va en serie y, a la salida, la resistencia y el capacitor en paralelo: la división de tensión con R en paralelo con uno sobre sC da R sobre s cuadrado RLC más sL más R.
 El método abreviado de la tabla de tipos son los extremos: en cd la bobina es un corto y el capacitor un abierto, y la salida es toda la entrada; a frecuencia infinita la bobina se abre y la salida se anula. Es un pasabajas, y de segundo orden.
 Para el corte se iguala el cuadrado del módulo a un medio; con los valores del libro, y omega en kilorradianes por segundo, queda una ecuación bicuadrada, 16 omega a la cuarta menos 7 omega cuadrado menos 1 igual a cero, cuya raíz positiva da 742 radianes por segundo.
+:::
+
+## Ejemplo 14.10 del libro: la ecuación del corte
+
+$$
+\mathbf{H}(\omega) = \frac{1}{1 - \omega^2LC + j\omega L/R}
+$$
+
+$$
+(1 - \omega_c^2LC)^2 + \left(\frac{\omega_cL}{R}\right)^2 = 2
+$$
+
+- $LC = 4 \times 10^{-6}$ s² y $L/R = 10^{-3}$ s.
+- Con $\omega_c$ en krad/s: $16\,\omega_c^4 - 7\,\omega_c^2 - 1 = 0$.
+- $\omega_c^2 = 0.55094$: $\omega_c = 742$ rad/s (118.1 Hz).
+
+::: {.ref}
+Sección 14.7, ejemplo 14.10, pp. 640–641.
+:::
+
+::: {.notes}
+Dividiendo por R, la función queda con dos productos: LC en el término real y L sobre R en el imaginario.
+El corte es donde el módulo cae a uno sobre raíz de 2 del valor de cd, que es 1: el cuadrado del módulo del denominador debe valer 2.
+Con los datos, LC es 4 por 10 a la menos 6 y L sobre R, un milisegundo.
+Trabajando con omega en kilorradianes por segundo los coeficientes quedan simples, y resulta una ecuación bicuadrada.
+Sus soluciones para omega cuadrado son 0.55094 y un valor negativo, que se descarta.
+La raíz es 0.7423 kilorradianes por segundo: 742 radianes por segundo, unos 118 hertz.
+:::
+
+## Ejemplo 14.10 del libro: verificación
+
+- En 742.255 rad/s: $\mathbf{Z}_p = 203.77 - j604.99\,\Omega$; $j\omega L = j1484.51\,\Omega$.
+- Divisor: $\mathbf{H} = 0.7071\angle{-148.34^\circ}$.
+- Polo cuadrático: $\omega_n = 500$ rad/s, $\zeta = 0.25$.
+- Pico de 2.066 (6.30 dB) en 467.7 rad/s; $H(\omega_n) = 2$.
+- Resultado: pasabajas de 2.º orden, $\omega_c = 742$ rad/s.
+
+::: {.ref}
+Sección 14.7, ejemplo 14.10, pp. 640–641; verificación propia.
+:::
+
+::: {.notes}
+La verificación evalúa el divisor con las impedancias en la frecuencia obtenida, sin la fórmula.
+El paralelo de la resistencia y el capacitor vale 203.77 menos j 604.99 ohms, y la bobina, j 1484.51.
+El cociente tiene módulo 0.7071, como debe ser en el corte, con fase de menos 148 grados.
+La forma estándar agrega una lectura que el libro no hace: el denominador es un polo cuadrático con omega n de 500 radianes por segundo y zeta de 0.25.
+Como zeta es menor que 0.707, la respuesta tiene un pico de 2.066, unos 6.3 decibeles, en 467.7 radianes por segundo, antes de caer.
+Por eso el corte de menos 3 decibeles respecto de cd queda por encima de omega n.
 :::
 
 ## Ejemplo 14.11 del libro: un rechazabanda para 200 Hz
@@ -987,6 +1509,32 @@ El rechazabanda es el RLC en serie con la salida tomada sobre la bobina y el cap
 El ancho de banda en radianes por segundo es 200 pi; como B es R sobre L, la bobina resulta de 0.2387 henrys.
 La frecuencia de rechazo es la resonante, 400 pi radianes por segundo, y de uno sobre raíz de LC se obtiene el capacitor de 2.653 microfarads.
 En 200 hertz la combinación de L y C es un corto, y la salida se anula.
+:::
+
+## Ejemplo 14.11 del libro: $Q = 2$ y verificación
+
+| $f$ (Hz) | 50 | 156.16 | 200 | 256.16 | 1000 |
+|:--|--:|--:|--:|--:|--:|
+| $X$ (Ω) | −1125 | −150 | 0 | +150 | +1440 |
+| $H$ | 0.991 | 0.707 | 0 | 0.707 | 0.995 |
+
+- $Q = \omega_0/B = 2$: no es de alta $Q$.
+- Media potencia exacta, con (14.33): 156.16 y 256.16 Hz.
+- En 150 y 250 Hz, $H$ vale 0.759 y 0.669.
+
+::: {.ref}
+Sección 14.7, ejemplo 14.11, ecuación (14.56), p. 642; verificación propia.
+:::
+
+::: {.notes}
+El factor de calidad es la frecuencia central sobre el ancho de banda, 200 sobre 100: sólo 2.
+Con un Q tan bajo las frecuencias de media potencia no son simétricas alrededor de 200 hertz.
+La fórmula exacta da 156.16 y 256.16 hertz: su diferencia es de 100 hertz y su media geométrica, de 200.
+La verificación evalúa la función con los elementos obtenidos.
+En 200 hertz las dos reactancias valen 300 ohms y se cancelan: la salida es nula.
+En las dos frecuencias de media potencia la reactancia neta es de 150 ohms, igual a R en módulo, y el módulo es 0.707.
+Lejos de la muesca la señal pasa: 0.991 en 50 hertz y 0.995 en 1 kilohertz.
+Resultado: L de 0.2387 henrys y C de 2.653 microfarads.
 :::
 
 ## El filtro sintonizado: un $RLC$ en serie en la barra
@@ -1074,9 +1622,9 @@ Como antes, el esquema reduce la red a una rama; los barridos resuelven la red c
 :::
 ::: {.column width="36%"}
 - 1000 Ω a 50 Hz, capacitiva.
-- Mínimo $R = 5.57\,\Omega$ en $h = 4.7$.
-- $\mathbf{Z}_f(5) = 28.153\angle 78.59^\circ\,\Omega$: ya inductiva.
-- ngspice: 5.5714 Ω en 235.000 Hz.
+- Mínimo $R = 5.57\,\Omega$ en ${h = 4.7}$.
+- En $h = 5$, ya inductiva: ${\mathbf{Z}_f = 28.153\angle 78.59^\circ\,\Omega}$.
+- ngspice: mínimo de 5.5714 Ω en 235.000 Hz.
 :::
 ::::
 
@@ -1101,9 +1649,9 @@ Un barrido lineal de ngspice de la rama sola, con los datos supuestos, confirma 
 :::
 ::: {.column width="36%"}
 - Mínimo: 5.47 Ω en $h = 4.704$.
-- Pico nuevo: 251.22 Ω en $h = 4.060$.
+- Pico nuevo: 251.22 Ω en ${h = 4.060}$.
 - En $h = 5$: 20.55 Ω, contra 121.23 Ω con el banco.
-- En $h = 7$: 66.1 Ω, contra 353.0 Ω.
+- En $h = 7$: 66.1 Ω en lugar de 353.0 Ω.
 :::
 ::::
 
@@ -1241,6 +1789,31 @@ El libro forma el circuito con valores normalizados, 1.6 kilohms y 400 ohms, que
 El signo menos de la ganancia es una inversión de fase, que no cambia el módulo.
 :::
 
+## Ejemplo 14.12 del libro: verificación en 500 Hz
+
+| Elemento, con $V_i = 1$ V | Corriente |
+|:--|--:|
+| $R_i = 400\,\Omega$ | 2.500 mA |
+| $R_f = 1.6$ kΩ | 1.763 mA |
+| $C_f = 0.2\,\mu\text{F}$ | 1.772 mA, en cuadratura |
+
+- $\mathbf{Z}_f = 795.8 - j800.0\,\Omega$; $\mathbf{V}_o = -1.989 + j2.000$ V.
+- $\lvert\mathbf{V}_o\rvert = 2.821$ V, cerca de $4/\sqrt2 = 2.828$.
+- Nodo inversor: $\sqrt{1.763^2 + 1.772^2} = 2.500$ mA.
+
+::: {.ref}
+Sección 14.8, ejemplo 14.12, p. 646; verificación propia.
+:::
+
+::: {.notes}
+La verificación usa los valores normalizados, con 1 volt de entrada en 500 hertz, y las corrientes del nodo de la entrada inversora, que está a cero volts.
+La impedancia de realimentación, 1600 ohms en paralelo con el capacitor, vale 795.8 menos j 800 ohms, y la salida, menos esa impedancia sobre 400.
+Su módulo es 2.821, un 0.3 por ciento menor que 4 sobre raíz de 2, porque 500 hertz queda apenas por encima del corte real, 497.4 hertz.
+La corriente que entra por Ri, 2.5 miliamperes, debe salir por la realimentación: 1.763 por la resistencia y 1.772 por el capacitor, en cuadratura, cuya suma es 2.5.
+El libro imprime 397.5 ohms para Ri, la cuarta parte de 1.59 kilohms ya redondeado.
+Resultado: Rf de 1.6 kilohms, Ri de 400 ohms y Cf de 0.2 microfarads.
+:::
+
 ## Pasabanda: tres etapas en cascada
 
 :::: {.columns}
@@ -1274,6 +1847,30 @@ En la frecuencia central el módulo no es Rf sobre Ri: cada etapa todavía aten�
 Se debe tener en cuenta la notación: omega 1 y omega 2 son las esquinas de cada etapa, no las frecuencias de media potencia del conjunto.
 Coinciden aproximadamente sólo si las dos esquinas están muy separadas; si no, cada factor de primer orden sigue atenuando en la esquina del otro.
 El ejemplo siguiente lo muestra con números.
+:::
+
+## Origen de la ganancia en la banda
+
+$$
+\mathbf{H}(\omega) = -\frac{R_f}{R_i}\,\frac{j\omega\,\omega_2}{(\omega_1 + j\omega)(\omega_2 + j\omega)}
+$$
+
+- Denominador: $\omega_1\omega_2 - \omega^2 + j\omega(\omega_1 + \omega_2)$.
+- En $\omega_0$ la parte real se anula: queda $j\omega_0(\omega_1 + \omega_2)$.
+- $\lvert\mathbf{H}(\omega_0)\rvert = (R_f/R_i)\,\omega_2/(\omega_1 + \omega_2)$.
+- Con esquinas en 250 y 3000 Hz: $3000/3250 = 0.923$.
+
+::: {.ref}
+Sección 14.8, ecuaciones (14.71)–(14.73), p. 645.
+:::
+
+::: {.notes}
+El factor que acompaña a Rf sobre Ri en la ganancia de la banda se obtiene escribiendo la función con las dos esquinas y evaluando en la frecuencia central.
+Al desarrollar el producto del denominador aparece una parte real, omega uno por omega dos menos omega cuadrado.
+En omega cero esa parte se anula, porque omega cero al cuadrado es el producto de las esquinas.
+Queda sólo el término imaginario, que se simplifica con el j omega cero del numerador.
+El módulo es Rf sobre Ri por omega dos sobre la suma de las esquinas, y la fase, 180 grados, la de las tres inversiones.
+Con las esquinas del ejemplo que sigue, 250 y 3000 hertz, el factor vale 0.923: por eso para una ganancia de 10 se requiere un inversor de 10.83.
 :::
 
 ## Ejemplo 14.13 del libro: el pedido
@@ -1329,7 +1926,7 @@ Errata del libro: ejemplo 14.13, p. 648, dice «Sea j2π × 25°»; debe decir �
 ![](img/cap14/grafica-pasabanda-activo.png){fig-alt="Gráfica propia: módulo de la función de transferencia del pasabanda activo del ejemplo 14.13 entre 10 Hz y 100 kHz, en escala logarítmica de frecuencia. El máximo, 10, está en 866 Hz. En las esquinas de diseño, 250 y 3000 Hz, el módulo es 7.63; la recta horizontal de 0.707 K = 7.07 corta la curva en 216 Hz y 3466 Hz, las frecuencias de media potencia reales."}
 :::
 ::: {.column width="36%"}
-- En 250 y 3000 Hz: 7.634, el 76.3 % de $K$.
+- En 250 y 3000 Hz: 7.634, que es el 76.3 % de $K$.
 - Media potencia real: 216.36 y 3466.36 Hz.
 - Banda de 3250 Hz, no de 2750.
 - ngspice, operacionales ideales: lo mismo.
@@ -1412,6 +2009,30 @@ Expresar una red en por unidad es dividir todas las impedancias por la impedanci
 Errata del libro: problema de práctica 14.14, p. 651, da en la respuesta «R₁′ = R₂′ = 1 061 kΩ»; debe decir 1.061 kΩ, porque con capacitores de 1 F que pasan a 15 nF y K_f = 2π × 10⁴ resulta K_m = 1/(15 × 10⁻⁹ · 2π × 10⁴) = 1061, y las resistencias de 1 Ω pasan a 1061 Ω.
 :::
 
+## Origen de las fórmulas de escalamiento
+
+$$
+\omega_0' = \frac{1}{\sqrt{L'C'}} = \frac{K_f}{\sqrt{LC}}
+$$
+
+- Magnitud: $j\omega L' = K_m\,j\omega L$ y $1/j\omega C' = K_m/j\omega C$.
+- El capacitor se **divide** por $K_m$, y $L'C' = LC$.
+- Frecuencia: $jK_f\omega L' = j\omega L$; $L$ y $C$ se dividen por $K_f$.
+- $L'C' = LC/K_f^2$: $\omega_0' = K_f\omega_0$ y $B' = K_fB$.
+
+::: {.ref}
+Sección 14.9, ecuaciones (14.78)–(14.85), pp. 649–650.
+:::
+
+::: {.notes}
+Las dos reglas resultan de exigir que cada impedancia cambie como se pide.
+En el escalamiento de magnitud la impedancia de cada elemento se multiplica por Km a la misma frecuencia: el inductor se multiplica por Km, y el capacitor se divide, porque su impedancia es inversamente proporcional a C.
+El producto LC no cambia, y con él la frecuencia de resonancia.
+En el de frecuencia, cada elemento debe tener a la frecuencia Kf por omega la impedancia que tenía a omega: el inductor y el capacitor se dividen por Kf, y la resistencia queda igual.
+Ahora el producto LC queda dividido por Kf al cuadrado, y la resonancia y el ancho de banda se multiplican por Kf.
+Un error frecuente es multiplicar el capacitor por Km, como los otros dos elementos.
+:::
+
 ## Ejemplo 14.14 del libro: Butterworth a 50 kHz
 
 ![](img/cap14/fig-14-48.png){fig-alt="Figura 14.48: a) filtro pasabajas Butterworth normalizado: fuente vs con resistencia de 1 Ω, capacitor de 0.765 F a tierra, bobina de 1.848 H en serie, capacitor de 1.848 F a tierra, bobina de 0.765 H en serie y carga de 1 Ω, sobre la que se mide vo. b) el mismo filtro escalado: 10 kΩ, 243.5 pF, 58.82 mH, 588.2 pF, una bobina rotulada «24.35 H» (debe decir mH) y 10 kΩ."}
@@ -1431,6 +2052,57 @@ Cada bobina se multiplica por Km sobre Kf y cada capacitor se divide por el prod
 Resolviendo la escalera, el prototipo tiene ganancia 0.5 en cd, por el divisor entre las dos resistencias, y en un radián por segundo está 3.01 decibeles más abajo; el circuito escalado da el mismo resultado en 50 kilohertz.
 Errata del libro: ejemplo 14.14, p. 651, compara el circuito escalado con el prototipo de la «figura 1.48a)»; debe decir figura 14.48a), porque el prototipo de este ejemplo es el de la figura 14.48a), como dice su enunciado.
 Errata del libro: figura 14.48b), p. 651, rotula la segunda bobina con «24.35 H»; debe decir 24.35 mH, porque L₂′ = 0.765 × 10⁴/(π × 10⁵) = 0.02435 H, como calcula el texto del ejemplo.
+:::
+
+## Ejemplo 14.14 del libro: los factores
+
+$$
+\frac{K_m}{K_f} = 3.1831 \times 10^{-2},
+\qquad
+\frac{1}{K_mK_f} = 3.1831 \times 10^{-10}
+$$
+
+| Prototipo | 1 Ω | 1.848 H | 0.765 H | 1.848 F | 0.765 F |
+|:--|--:|--:|--:|--:|--:|
+| Escalado | 10 kΩ | 58.82 mH | 24.35 mH | 588.2 pF | 243.5 pF |
+
+- $K_f$ es un cociente de frecuencias **angulares**: $2\pi \cdot 50 \times 10^3/1$.
+
+::: {.ref}
+Sección 14.9, ejemplo 14.14, ecuación (14.86), p. 651.
+:::
+
+::: {.notes}
+El prototipo corta en 1 radián por segundo y se pide que corte en 50 kilohertz: es un escalamiento de frecuencia, y el factor es el cociente de las dos frecuencias angulares, pi por 10 a la 5.
+Las resistencias pasan de 1 ohm a 10 kilohms: es un escalamiento de magnitud, con factor 10 a la 4.
+Se aplican los dos a la vez.
+Cada inductor se multiplica por Km sobre Kf, 3.1831 por 10 a la menos 2, y cada capacitor por uno sobre el producto, 3.1831 por 10 a la menos 10.
+Así, la bobina de 1.848 henrys pasa a 58.82 milihenrys y el capacitor de 0.765 farads, a 243.5 picofarads.
+Los valores quedan en el orden de los que se consiguen comercialmente, que es el propósito del escalamiento.
+:::
+
+## Ejemplo 14.14 del libro: verificación
+
+| Prototipo, $\omega$ (rad/s) | Escalado, $f$ (kHz) | $\lvert\mathbf{H}\rvert$ | dB respecto de cd |
+|:--|--:|--:|--:|
+| 0.5 | 25 | 0.49902 | −0.017 |
+| 1 | 50 | 0.35346 | −3.013 |
+| 2 | 100 | 0.03120 | −24.096 |
+| 10 | 500 | 0.00005 | −79.994 |
+
+- El mismo $\lvert\mathbf{H}\rvert$ en $\omega$ y en $K_f\omega$; en cd, 0.5.
+- Reactancias en el corte, por $K_m$: 1.848 Ω pasa a 18.48 kΩ.
+
+::: {.ref}
+Sección 14.9, ejemplo 14.14, figura 14.48, p. 651; verificación propia.
+:::
+
+::: {.notes}
+La verificación resuelve la escalera completa, en el prototipo y en el circuito escalado, y compara el módulo en frecuencias correspondientes.
+Los dos dan el mismo resultado en toda la curva: 0.5 en cd, por el divisor entre las dos resistencias, y 3.013 decibeles menos en el corte.
+Una octava por encima la atenuación es de 24.1 decibeles y una década por encima, de 80: es la pendiente de menos 80 decibeles por década de un filtro de cuarto orden.
+Los 3.013, y no 3.010, se deben a que los valores del prototipo están dados con tres decimales.
+Otra comprobación es la de las impedancias en el corte, que deben quedar multiplicadas por Km: la bobina de 1.848 ohms pasa a 18.48 kilohms.
 :::
 
 ## Ejemplo propio: el filtro de quinta, escalado
@@ -1522,6 +2194,54 @@ Errata del libro: ejemplo 14.15, p. 653, dice H(ω) = 1/(9 + j16π × 10⁻³); 
 Errata del libro: ejemplo 14.15, p. 652, dice «la tensión de salida vs»; debe decir de entrada, porque vs es la fuente que excita el circuito, mientras que la salida es vo, la tensión del capacitor.
 :::
 
+## Ejemplo 14.15 del libro: qué debe mostrar el barrido
+
+| $f$ (Hz) | 1 | 100 | 179.05 | 500 | 1000 |
+|:--|--:|--:|--:|--:|--:|
+| $H$ | 0.1111 | 0.0970 | 0.0786 | 0.0375 | 0.0196 |
+| dB | −19.08 | −20.26 | −22.10 | −28.53 | −34.16 |
+| $\phi$ | −0.32° | −29.18° | −45.00° | −70.30° | −79.85° |
+
+- Divisor: $\mathbf{H} = 1000/(9000 + j8\omega)$.
+- Paso lineal: $999/49 = 20.4$ Hz; sólo 9 puntos bajo el corte.
+
+::: {.ref}
+Sección 14.10, ejemplo 14.15, figura 14.52, pp. 652–653; valores propios.
+:::
+
+::: {.notes}
+Antes de simular conviene saber qué debe mostrar la gráfica, para elegir los extremos del barrido y reconocer un resultado erróneo.
+El paralelo de la salida es mil sobre uno más j omega por 10 a la menos 3, y el divisor con 8 kilohms da mil sobre nueve mil más j 8 omega.
+El corte está donde la parte imaginaria del denominador iguala a la real: allí el módulo es 0.111 sobre raíz de 2, 0.0786, y la fase menos 45 grados.
+La curva parte de 0.111 y decrece sin máximos.
+Con 50 puntos entre 1 y 1000 hertz el paso es de 20.4 hertz, y sólo 9 puntos quedan por debajo del corte.
+El barrido lineal alcanza para una gráfica en escala lineal como la del libro; para un diagrama de Bode corresponde uno por década.
+:::
+
+## Ejemplo 14.15 del libro: verificación por Thevenin
+
+$$
+\mathbf{V}_{Th} = \frac{\mathbf{V}_s}{9},
+\qquad
+R_{Th} = 8 \parallel 1 = 0.8889\ \text{k}\Omega
+$$
+
+- $\tau = R_{Th}C = 0.8889$ ms.
+- $\omega_c = 1/\tau = 1125$ rad/s: $f_c = 179.05$ Hz.
+- Sin la carga de 1 kΩ: ganancia 1 y corte en 19.9 Hz.
+
+::: {.ref}
+Sección 14.10, ejemplo 14.15, p. 652; verificación propia.
+:::
+
+::: {.notes}
+La verificación usa el equivalente de Thevenin visto desde el capacitor, sin escribir el divisor con impedancias.
+La tensión de circuito abierto es el divisor resistivo, un noveno de la fuente, y la resistencia, 8 kilohms en paralelo con 1 kilohm, 888.9 ohms.
+El capacitor queda en un circuito RC simple con constante de tiempo de 0.8889 milisegundos.
+La ganancia de cd es un noveno, y la frecuencia de corte, uno sobre la constante de tiempo: 1125 radianes por segundo, 179.05 hertz, lo mismo que con la función de transferencia.
+El equivalente muestra además el efecto de la carga: la resistencia de 1 kilohm baja la ganancia de 1 a un noveno y sube el corte nueve veces respecto del RC sin carga.
+:::
+
 ## Ejemplo 14.16 del libro: el circuito en PSpice
 
 ![](img/cap14/fig-14-55.png){fig-alt="Figura 14.55: esquema de PSpice del ejemplo 14.16. La fuente de ca V1 (ACMAG = 10 V, ACPHASE = 0) alimenta en serie R1 = 2 Ω y L1 = 10 mH; el capacitor C1 = 4u (4 µF) va del extremo de L1 a la tierra, nodo 0, y un marcador de tensión V señala el nodo superior de C1." width="100%" style="max-height: 46vh"}
@@ -1539,6 +2259,7 @@ A diferencia del ejemplo 14.15, que es de primer orden, este circuito es de segu
 Antes de simular conviene estimar dónde: uno sobre raíz de LC da 5 kilorradianes por segundo, unos 796 hertz, y el factor de calidad es 25.
 Por eso el libro barre por década entre 300 y 3000 hertz, un intervalo que contiene la resonancia.
 La diapositiva siguiente muestra la netlist de ngspice y qué se pierde con ese barrido.
+Errata del libro: ejemplo 14.16, p. 654, dice f₀ = ω/2π = 795.8 Hz; debe decir f₀ = ω₀/2π, porque la frecuencia que se convierte a hertz es la resonante, ω₀ = 5 krad/s, de la misma línea.
 :::
 
 ## Ejemplo 14.16 del libro: lo que el barrido no muestra
@@ -1633,6 +2354,31 @@ Como la frecuencia va con la inversa de la raíz de la capacidad, un factor de 2
 La resistencia R no cambia la frecuencia, pero fija el factor de calidad y con él la selectividad.
 :::
 
+## Ejemplo 14.17 del libro: verificación
+
+| $f_0$ | $C$ | $\omega_0L$ | $1/\omega_0C$ |
+|:--|--:|--:|--:|
+| 1600 kHz | 9.895 nF | 10.05 Ω | 10.05 Ω |
+| 540 kHz | 86.87 nF | 3.393 Ω | 3.393 Ω |
+
+- Reactancias iguales en cada extremo de la banda.
+- Con 9.9 y 86.9 nF: 1599.6 y 539.9 kHz.
+- $(1600/540)^2 = 2.963^2 = 8.78$.
+
+::: {.ref}
+Sección 14.12.1, ejemplo 14.17, p. 659; verificación propia.
+:::
+
+::: {.notes}
+En resonancia las dos reactancias son iguales, y la verificación las calcula por separado en cada extremo de la banda.
+En 1600 kilohertz la bobina de 1 microhenry tiene 10.05 ohms, y el capacitor de 9.895 nanofarads, lo mismo.
+En 540 kilohertz las dos valen 3.393 ohms, con 86.87 nanofarads.
+En el otro sentido, los valores redondeados a 9.9 y 86.9 nanofarads resuenan en 1599.6 y 539.9 kilohertz.
+El extremo alto de la banda corresponde al capacitor menor.
+El cociente de capacidades es el cuadrado del cociente de frecuencias: 2.963 al cuadrado, 8.78.
+Resultado: el capacitor debe variar entre 9.9 y 86.9 nanofarads.
+:::
+
 ## Ejemplo 14.18 del libro: el pasabanda BP2
 
 :::: {.columns}
@@ -1640,7 +2386,9 @@ La resistencia R no cambia la frecuencia, pero fija el factor de calidad y con �
 ![](img/cap14/esquema-ejemplo-14-18.png){fig-alt="Esquema propio del ejemplo 14.18: pasabanda RLC en serie BP2. Una fuente vi, con el + arriba, alimenta en serie una bobina L = 0.616 H y un capacitor C = 69.36 nF; una resistencia R = 600 Ω va de ahí a la línea inferior, y la salida vo, + arriba, se toma sobre R. Al pie: centro en 770 Hz, de 697 a 852 Hz." width="100%"}
 :::
 ::: {.column width="45%"}
-- $B = 2\pi(852 - 697) = 973.9$ rad/s.
+$$
+B = 2\pi(852 - 697) = 973.9\,\text{rad/s}
+$$
 
 $$
 L = \frac{R}{B} = 0.616\,\text{H}
@@ -1662,6 +2410,30 @@ El libro lo diseña como el RLC en serie de la figura 14.35, con la salida sobre
 El ancho de banda en radianes por segundo es 2 pi por la diferencia, 973.9; como en el circuito en serie B es R sobre L, la bobina es de 0.616 henrys.
 El capacitor se obtiene de la frecuencia central: 69.36 nanofarads.
 Una comprobación: la media geométrica de 697 y 852 es 770.6 hertz, casi el centro pedido; el factor de calidad, 770 sobre 155, es menor que 5, así que las fórmulas aproximadas de alta Q no serían válidas aquí.
+:::
+
+## Ejemplo 14.18 del libro: verificación en los tonos
+
+| $f$ (Hz) | 697 | 770 | 852 | 941 | 1209 |
+|:--|--:|--:|--:|--:|--:|
+| $H$ | 0.710 | 1.000 | 0.705 | 0.446 | 0.211 |
+| dB | −2.97 | 0.00 | −3.04 | −7.01 | −13.52 |
+
+- $Q = 4838.1/973.9 = 4.97$.
+- Media potencia con (14.33): 696.4 y 851.4 Hz.
+- Los tonos vecinos se atenúan sólo 3 dB.
+
+::: {.ref}
+Sección 14.12.2, ejemplo 14.18, ecuación (14.54), p. 661; verificación propia.
+:::
+
+::: {.notes}
+El enunciado no da el ancho de banda: el libro lo toma entre los tonos vecinos, 697 y 852 hertz, como frecuencias de media potencia.
+La verificación evalúa el módulo de la función del pasabanda con los elementos obtenidos, en los cuatro tonos del grupo bajo y en el más bajo del grupo alto.
+En 770 hertz las dos reactancias valen unos 2980 ohms y la salida es la entrada.
+Las frecuencias de media potencia exactas son 696.4 y 851.4 hertz: el ancho es de 155 hertz y el centro, 770.
+Los tonos vecinos se atenúan sólo 3 decibeles: con ese ancho de banda, un único circuito de segundo orden distingue poco un tono del siguiente, y por eso el esquema del libro pone detectores después de los filtros.
+Resultado: L de 0.616 henrys y C de 69.36 nanofarads.
 :::
 
 ## Ejemplo 14.19 del libro: la red de separación
@@ -1696,6 +2468,31 @@ Para que los dos cortes coincidan en el cruce de 2.5 kilohertz, el capacitor se 
 Con resistencias iguales y el mismo corte, las dos funciones de transferencia suman exactamente 1, y los cuadrados de sus módulos también: en el cruce cada altavoz recibe la mitad de la potencia, y entre los dos reproducen todo el espectro sin hueco ni realce.
 :::
 
+## Ejemplo 14.19 del libro: reparto y verificación
+
+| $f$ (Hz) | 250 | 2500 | 25 000 |
+|:--|--:|--:|--:|
+| $H_1$ (agudos) | 0.0995 | 0.7071 | 0.9950 |
+| $H_2$ (graves) | 0.9950 | 0.7071 | 0.0995 |
+
+- En 2.5 kHz las ramas son $6 - j6$ y $6 + j6\,\Omega$: paralelo $72/12 = 6\,\Omega$.
+- $L/C = 36 = R^2$: carga de 6 Ω a toda frecuencia.
+- $H_1^2 + H_2^2 = 0.0099 + 0.9901 = 1$ en 250 Hz.
+
+::: {.ref}
+Sección 14.12.3, ejemplo 14.19, p. 662; verificación propia.
+:::
+
+::: {.notes}
+Las dos ramas están en paralelo sobre la fuente, de modo que cada una es un divisor independiente: se iguala a 2 pi por la frecuencia de cruce el corte de cada una.
+En el cruce las dos reactancias valen 6 ohms, lo mismo que cada altavoz, y cada rama entrega 0.707 de la tensión.
+Una década por debajo, el de graves recibe casi todo y el de agudos, un 10 por ciento; una década por encima, a la inversa.
+La verificación usa la impedancia que ve el amplificador, que no interviene en el diseño.
+En el cruce las ramas son 6 menos j 6 y 6 más j 6: el producto es 72 y la suma 12, de modo que el paralelo vale 6 ohms resistivos.
+Como L sobre C es igual a R al cuadrado, eso vale a toda frecuencia.
+Resultado: C de 10.61 microfarads y L de 382 microhenrys.
+:::
+
 # 14.13 Resumen
 
 ::: {.notes}
@@ -1707,7 +2504,7 @@ Se reúnen las fórmulas del capítulo y las dos reglas agregadas para la red, y
 | Idea | Fórmula |
 |:--|:--|
 | Función de transferencia | $\mathbf{H} = \mathbf{Y}/\mathbf{X}$; ceros $\mathbf{H} = 0$, polos $\mathbf{H} \to \infty$ |
-| Bode | $20\log_{10}H$; $\pm 20$ dB/década por cero o polo; 3 dB en la esquina |
+| Bode | $20\log_{10}H$; $\pm 20$ dB/déc por cero o polo; 3 dB en la esquina |
 | Resonancia en serie | $\omega_0 = 1/\sqrt{LC}$, $Q = \omega_0L/R$, $B = R/L$, $V_C = QV_m$ |
 | Resonancia en paralelo | $Q = \omega_0RC$, $B = 1/RC$, $I_C = QI_m$ |
 | Filtros activos | $\mathbf{H} = -\mathbf{Z}_f/\mathbf{Z}_i$; $K = (R_f/R_i)\,\omega_2/(\omega_1 + \omega_2)$ |
