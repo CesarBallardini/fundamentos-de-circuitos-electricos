@@ -118,6 +118,8 @@ las respuestas: los archivos sueltos la repiten de otra forma y las pruebas comp
   entrada se mide con una fuente de prueba de 1 A (la tensión en volts es la resistencia en ohms); un conductor que
   importa, con una fuente de 0 V. Valores derivados con llaves: `{20/(20/9)**2}`.
 - **En el navegador**: cada bloque de Python y de Octave tiene «Ejecutar» y «Editar» (`docs/assets/js/run-embed.js`).
+  La salida muestra con KaTeX lo que el programa escribe entre signos `$` (las funciones del tiempo), en Python y en
+  la consola de Octave; `make ejecutar-check` compara el texto original.
   Python corre con Pyodide 314.0.6 (NumPy y SciPy de Pyodide, apenas más viejos que los locales); Octave, en una
   consola de JupyterLite con Octave 10.3 (`tools/octave-lite/`), que escribe el `.m` en su carpeta temporal y llama
   a la función. Por eso cada archivo se basta solo (no lee ni escribe otros archivos) y no usa nada posterior a

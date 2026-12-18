@@ -7,7 +7,9 @@
 // - El código que se corre localmente es el de la página (el texto del bloque), escrito en una carpeta temporal:
 //   Python con `uv run --frozen python -I -X utf8`, Octave con octave-cli (del PATH o, en Windows, la instalación de
 //   Chocolatey).
-// - Las salidas se comparan exactas, salvo los fines de línea y los espacios al final de cada línea.
+// - Las salidas se comparan exactas, salvo los fines de línea y los espacios al final de cada línea. La página muestra
+//   con KaTeX las fórmulas que el programa escribe entre signos $: para comparar se toma el texto original, que KaTeX
+//   guarda en cada fórmula (textoOriginal).
 // - Python: los bloques corren de a uno en la misma página (Pyodide se carga una vez). Octave: cada bloque abre su
 //   consola (un núcleo nuevo, unos 4 s) y la cierra al terminar.
 // - Las cajas «Código del …» se cargan al abrirlas (docs/assets/js/cajas-diferidas.js): se abren todas antes de
@@ -82,12 +84,22 @@ function runLocal(language, filename, code) {
 
 // ---------------------------------------------------------------- corridas en el navegador
 
+// Texto que escribió el programa: cada fórmula de KaTeX vuelve a ser `$fuente$`. Se instala en cada página y en cada
+// consola (addInitScript, más abajo) como window.textoOriginal.
+function instalarTextoOriginal() {
+  window.textoOriginal = (o) => {
+    const c = o.cloneNode(true);
+    for (const k of c.querySelectorAll('.katex')) k.replaceWith(`$${k.querySelector('annotation').textContent}$`);
+    return c.textContent;
+  };
+}
+
 async function runPython(page, root) {
   await root.evaluate((r) => r.querySelector('.run-embed__run').click());
   await root.locator('.spice-status[data-state="ok"], .spice-status[data-state="error"]').waitFor({ state: 'attached', timeout: 180000 });
   return {
     state: await root.locator('.spice-status').getAttribute('data-state'),
-    out: await root.locator('.run-embed__output').evaluate((o) => o.textContent),
+    out: await root.locator('.run-embed__output').evaluate((o) => window.textoOriginal(o)),
   };
 }
 
@@ -105,7 +117,7 @@ async function runOctave(page, root) {
       .evaluate(() => {
         const outs = [...document.querySelectorAll('.jp-CodeConsole-content .jp-OutputArea-output')];
         return {
-          text: outs.map((o) => o.textContent).join(''),
+          text: outs.map(window.textoOriginal).join(''),
           stderr: outs.some((o) => o.matches('[data-mime-type="application/vnd.jupyter.stderr"]') || o.querySelector('[data-mime-type="application/vnd.jupyter.stderr"]')),
         };
       })
@@ -127,6 +139,7 @@ async function runOctave(page, root) {
 const norm = (s) => s.replace(/\r\n/g, '\n').replace(/[ \t]+$/gm, '').replace(/\n+$/, '');
 const browser = await chromium.launch();
 const context = await browser.newContext();
+await context.addInitScript(instalarTextoOriginal);
 let total = 0;
 const failed = [];
 try {

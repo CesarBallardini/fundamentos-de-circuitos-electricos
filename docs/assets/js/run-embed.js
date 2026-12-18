@@ -197,6 +197,22 @@ class Runner {
   }
 }
 
+// ---------------------------------------------------------------- fórmulas en la salida
+
+// Los programas escriben las funciones del tiempo en LaTeX entre signos $ (las mismas cadenas que usan las páginas de
+// respuestas). La salida las muestra con KaTeX, que el sitio ya carga (mkdocs.yml). Repetir la llamada no cambia
+// nada: lo ya convertido no conserva los signos $. `node` puede ser del documento de la consola de Octave, que
+// escribe la salida dentro de un <pre>: por eso ignoredTags no lo incluye, como hace KaTeX por omisión.
+function renderMath(node) {
+  if (typeof window.renderMathInElement !== 'function' || !node.textContent.includes('$')) return;
+  window.renderMathInElement(node, {
+    delimiters: [{ left: '$', right: '$', display: false }],
+    ignoredTags: ['script', 'noscript', 'style', 'textarea', 'code', 'option'],
+    ignoredClasses: ['run-embed__stderr'],
+    throwOnError: false,
+  });
+}
+
 // ---------------------------------------------------------------- bloque de Python
 
 class PythonRunner extends Runner {
@@ -241,6 +257,7 @@ class PythonRunner extends Runner {
     );
     this.runBtn.disabled = false;
     this.stopBtn.hidden = true;
+    renderMath(this.output);
     if (!this.output.textContent) this.output.append(el('span', { class: 'run-embed__hint', text: '(sin salida)' }));
     if (result.ok) this.setStatus('ok', `Correcto · ${seconds(result.elapsedMs)}`);
     else this.setStatus('error', result.stopped ? 'Detenido' : `Error · ${seconds(result.elapsedMs)}`);
@@ -271,6 +288,13 @@ function liteAvailable() {
 function octaveCommand(name, source) {
   const text = source.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\r?\n/g, '\\n');
   return `cd(tempdir); fid = fopen('${name}.m', 'w'); fputs(fid, "${text}\\n"); fclose(fid); clear ${name}; ${name}`;
+}
+
+// La hoja de estilos de KaTeX de la página, también en el documento de la consola.
+function shareKatexStyles(doc) {
+  if (doc.querySelector('link[data-run-embed-katex]')) return;
+  const link = document.querySelector('link[rel="stylesheet"][href*="katex"]');
+  if (link) doc.head.append(el('link', { rel: 'stylesheet', href: link.href, 'data-run-embed-katex': '' }));
 }
 
 class OctaveRunner extends Runner {
@@ -323,17 +347,32 @@ class OctaveRunner extends Runner {
   }
 
   // La consola es del mismo origen: se mira su DOM para saber cuándo aparece la
-  // primera salida (o un error) y mostrarlo en la píldora de estado.
+  // primera salida (o un error) y mostrarlo en la píldora de estado. Mientras la
+  // consola está abierta, las fórmulas de cada salida se convierten cuando el
+  // texto deja de cambiar (la salida llega por partes, y una parte puede cortar
+  // una fórmula).
   watchOutput(t0) {
     clearInterval(this.timer);
+    let reported = false;
+    let previous = '';
     this.timer = setInterval(() => {
       const doc = this.frame && this.frame.contentDocument;
-      const out = doc && doc.querySelector('.jp-OutputArea-output');
-      if (!out) return;
-      clearInterval(this.timer);
-      this.runBtn.disabled = false;
-      const failed = out.matches('[data-mime-type="application/vnd.jupyter.stderr"]') || out.querySelector('[data-mime-type="application/vnd.jupyter.stderr"]');
-      this.setStatus(failed ? 'error' : 'ok', `${failed ? 'Error' : 'Correcto'} · ${seconds(performance.now() - t0)}`);
+      const outs = doc ? [...doc.querySelectorAll('.jp-OutputArea-output')] : [];
+      if (!outs.length) return;
+      const stderr = '[data-mime-type="application/vnd.jupyter.stderr"]';
+      const isError = (out) => out.matches(stderr) || out.querySelector(stderr);
+      if (!reported) {
+        reported = true;
+        this.runBtn.disabled = false;
+        const failed = isError(outs[0]);
+        this.setStatus(failed ? 'error' : 'ok', `${failed ? 'Error' : 'Correcto'} · ${seconds(performance.now() - t0)}`);
+      }
+      const text = outs.map((out) => out.textContent).join('');
+      if (text === previous) {
+        shareKatexStyles(doc);
+        for (const out of outs) if (!isError(out)) renderMath(out);
+      }
+      previous = text;
     }, 250);
   }
 
