@@ -201,9 +201,9 @@ class Runner {
 
 // Los programas escriben las funciones del tiempo en LaTeX entre signos $ (las mismas cadenas que usan las páginas de
 // respuestas). La salida las muestra con KaTeX, que el sitio ya carga (mkdocs.yml). Repetir la llamada no cambia
-// nada: lo ya convertido no conserva los signos $. `node` puede ser del documento de la consola de Octave, que
+// nada: lo ya convertido no conserva los signos $. Se exporta para tools/run_embed.test.mjs. `node` puede ser del documento de la consola de Octave, que
 // escribe la salida dentro de un <pre>: por eso ignoredTags no lo incluye, como hace KaTeX por omisión.
-function renderMath(node) {
+export function renderMath(node) {
   if (typeof window.renderMathInElement !== 'function' || !node.textContent.includes('$')) return;
   window.renderMathInElement(node, {
     delimiters: [{ left: '$', right: '$', display: false }],

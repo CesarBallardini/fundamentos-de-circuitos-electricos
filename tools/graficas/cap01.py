@@ -13,7 +13,7 @@ from esquemas import AZUL, TEXTO_2, corriente, dibujo, elm, guardar  # noqa: E40
 NODO = {'color': AZUL, 'fontsize': 24}
 
 
-def calefactor_red(destinos):
+def calefactor_red(destinos: list[pathlib.Path]) -> None:
     """El ejemplo de la sección 1.5: la red de 50 Hz alimenta un calefactor; i entra por el + del calefactor."""
     x1, alto = 6, 6
     with dibujo() as d:
@@ -31,7 +31,7 @@ def calefactor_red(destinos):
     guardar(d, destinos, 'esquema-calefactor-red')
 
 
-def fuente_que_absorbe(destinos):
+def fuente_que_absorbe(destinos: list[pathlib.Path]) -> None:
     """El ejemplo de la sección 1.6: cuatro elementos entre los nodos a y b, todos con v_ab = 10 V (+ en a)."""
     paso, alto = 4.5, 6
     xs = [paso * k for k in range(4)]
@@ -61,7 +61,7 @@ def fuente_que_absorbe(destinos):
     guardar(d, destinos, 'esquema-fuente-que-absorbe')
 
 
-def main():
+def main() -> None:
     """Dibuja los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:

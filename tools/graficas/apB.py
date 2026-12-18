@@ -11,6 +11,7 @@ import cmath
 import math
 import pathlib
 import sys
+from typing import TYPE_CHECKING
 
 import matplotlib
 
@@ -23,6 +24,10 @@ from matplotlib.patches import FancyArrowPatch  # noqa: E402
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import esquemas  # noqa: E402
 from esquemas import elm, nodo, ohm, secundario  # noqa: E402
+
+if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
 
 AZUL = '#257de0'
 NARANJA = '#f47230'
@@ -53,7 +58,7 @@ A = cmath.rect(1, math.radians(120))
 Z12, Z13, Z23, ZC = 9.6 + 32j, 14.4 + 48j, 6 + 20j, 200 + 60j
 
 
-def tensiones_red():
+def tensiones_red() -> tuple[complex, complex]:
     """Resuelve la red de tres barras del capítulo 10 y devuelve V2 y V3 en kV."""
     y12, y13, y23 = 1 / Z12, 1 / Z13, 1 / Z23
     y_bus = np.array(
@@ -68,19 +73,27 @@ def tensiones_red():
     return complex(v[1]), complex(v[2])
 
 
-def polar(modulo, angulo_grados):
+def polar(modulo: float, angulo_grados: float) -> complex:
     """Número complejo a partir de módulo y ángulo en grados."""
     return cmath.rect(modulo, math.radians(angulo_grados))
 
 
-def guardar(fig, destinos, nombre):
+def guardar(fig: Figure, destinos: list[pathlib.Path], nombre: str) -> None:
     """Guarda la figura en cada carpeta de salida y la cierra."""
     for carpeta in destinos:
         fig.savefig(carpeta / nombre, dpi=150)
     plt.close(fig)
 
 
-def flecha(ax, origen, fin, color, ancho=3.0, estilo='-', cabeza=22):
+def flecha(
+    ax: Axes,
+    origen: complex,
+    fin: complex,
+    color: str,
+    ancho: float = 3.0,
+    estilo: str = '-',
+    cabeza: float = 22,
+) -> None:
     """Dibuja un fasor como flecha entre dos puntos del plano complejo."""
     ax.add_patch(
         FancyArrowPatch(
@@ -97,7 +110,7 @@ def flecha(ax, origen, fin, color, ancho=3.0, estilo='-', cabeza=22):
     )
 
 
-def operador_a(destinos):
+def operador_a(destinos: list[pathlib.Path]) -> None:
     """Los fasores 1, a y a² desde el origen, y su suma punta con cola, que cierra un triángulo."""
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 5.4))
     for ax in (ax1, ax2):
@@ -146,7 +159,7 @@ def operador_a(destinos):
     guardar(fig, destinos, 'grafica-operador-a.png')
 
 
-def redondeo_caida(destinos):
+def redondeo_caida(destinos: list[pathlib.Path]) -> None:
     """La caída V2 - V3 y el error que deja calcularla con valores redondeados en polar o en rectangular."""
     v2, v3 = tensiones_red()
     caida = v2 - v3
@@ -210,7 +223,7 @@ def redondeo_caida(destinos):
     guardar(fig, destinos, 'grafica-redondeo-caida.png')
 
 
-def tension(x, alto, rotulo, loc):
+def tension(x: float, alto: float, rotulo: str, loc: str) -> None:
     """La tensión de una barra respecto de la tierra: bornes abiertos en (x, alto) y (x, 0), con + arriba.
 
     loc = 'top' pone los rótulos a la izquierda del tramo vertical; 'bot', a la derecha.
@@ -221,7 +234,7 @@ def tension(x, alto, rotulo, loc):
     elm.Ground()
 
 
-def esquema_potencia_barra(destinos):
+def esquema_potencia_barra(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original de la sección B.2: la barra 2 con la carga y el banco, la corriente de cada uno y V2."""
     alto, x0, xc, xb = 7.5, 0, 5, 9
     with esquemas.dibujo() as d:
@@ -252,7 +265,7 @@ def esquema_potencia_barra(destinos):
     esquemas.guardar(d, destinos, 'esquema-potencia-barra-2')
 
 
-def esquema_linea_2_3(destinos):
+def esquema_linea_2_3(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original del complemento: la línea 2-3, con las tensiones de sus barras, la caída y la corriente."""
     alto, x2, x3 = 4, 0, 10
     with esquemas.dibujo() as d:
@@ -280,7 +293,7 @@ def esquema_linea_2_3(destinos):
     esquemas.guardar(d, destinos, 'esquema-linea-2-3')
 
 
-def esquemas_propios(destinos):
+def esquemas_propios(destinos: list[pathlib.Path]) -> None:
     """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
     with matplotlib.rc_context():
         matplotlib.rcdefaults()
@@ -288,7 +301,7 @@ def esquemas_propios(destinos):
         esquema_linea_2_3(destinos)
 
 
-def main():
+def main() -> None:
     """Dibuja las gráficas y los esquemas en cada carpeta pasada como argumento."""
     destinos = [pathlib.Path(carpeta) for carpeta in sys.argv[1:]]
     for carpeta in destinos:

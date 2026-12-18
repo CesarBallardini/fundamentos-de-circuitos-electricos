@@ -12,6 +12,7 @@ import cmath
 import math
 import pathlib
 import sys
+from typing import TYPE_CHECKING, Any
 
 import matplotlib
 
@@ -25,6 +26,12 @@ from schemdraw.segments import SegmentText  # noqa: E402
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import esquemas  # noqa: E402
 from esquemas import NOTA, elm, nodo, secundario  # noqa: E402
+
+if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
+    from collections.abc import Sequence
+
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
 
 AZUL = '#257de0'
 NARANJA = '#f47230'
@@ -68,14 +75,16 @@ Z_B = 22.0
 Z_C = (220**2 / 3300) * cmath.exp(1j * math.acos(0.8))
 
 
-def guardar(fig, destinos, nombre):
+def guardar(fig: Figure, destinos: list[pathlib.Path], nombre: str) -> None:
     """Guarda la figura en cada carpeta de salida y la cierra."""
     for carpeta in destinos:
         fig.savefig(carpeta / nombre, dpi=150)
     plt.close(fig)
 
 
-def flecha(ax, origen, fin, color, ancho=3.0, estilo='-', cabeza=24):
+def flecha(
+    ax: Axes, origen: complex, fin: complex, color: str, ancho: float = 3.0, estilo: str = '-', cabeza: float = 24
+) -> None:
     """Dibuja un fasor como flecha entre dos puntos del plano complejo."""
     ax.add_patch(
         FancyArrowPatch(
@@ -92,7 +101,7 @@ def flecha(ax, origen, fin, color, ancho=3.0, estilo='-', cabeza=24):
     )
 
 
-def plano(ax, limite, unidad='V'):
+def plano(ax: Axes, limite: float, unidad: str = 'V') -> None:
     """Ejes cuadrados centrados en el origen, sin grilla."""
     ax.set_xlim(-limite, limite)
     ax.set_ylim(-limite, limite)
@@ -104,7 +113,7 @@ def plano(ax, limite, unidad='V'):
     ax.set_ylabel(f'Im ({unidad})')
 
 
-def fasores_fase_linea(destinos):
+def fasores_fase_linea(destinos: list[pathlib.Path]) -> None:
     """Tensiones de fase y de línea de una red de 220/380 V en secuencia abc."""
     fases = {'an': V_AN, 'bn': V_BN, 'cn': V_CN}
     lineas = {'ab': V_AN - V_BN, 'bc': V_BN - V_CN, 'ca': V_CN - V_AN}
@@ -146,7 +155,7 @@ def fasores_fase_linea(destinos):
     guardar(fig, destinos, 'grafica-fasores-fase-linea.png')
 
 
-def potencia_instantanea(destinos):
+def potencia_instantanea(destinos: list[pathlib.Path]) -> None:
     """Tensiones de fase y potencia instantánea por fase y total de una carga balanceada."""
     theta = math.acos(FP)
     s_fase = P_TOTAL / FP / 3
@@ -189,7 +198,7 @@ def potencia_instantanea(destinos):
     guardar(fig, destinos, 'grafica-potencia-instantanea.png')
 
 
-def neutro_cortado(destinos):
+def neutro_cortado(destinos: list[pathlib.Path]) -> None:
     """Corrimiento del neutro de la carga desbalanceada al cortarse el neutro."""
     admitancias = [1 / Z_A, 1 / Z_B, 1 / Z_C]
     fuentes = [V_AN, V_BN, V_CN]
@@ -237,7 +246,7 @@ def neutro_cortado(destinos):
     guardar(fig, destinos, 'grafica-neutro-cortado.png')
 
 
-def componentes_simetricas(destinos):
+def componentes_simetricas(destinos: list[pathlib.Path]) -> None:
     """Corrientes de la carga de cuatro hilos (con neutro) como suma de sus componentes simétricas."""
     corrientes = [V_AN / Z_A, V_BN / Z_B, V_CN / Z_C]
     i_a, i_b, i_c = corrientes
@@ -300,13 +309,13 @@ class Wattimetro(elm.Source):
     sale del círculo hacia la línea de referencia.
     """
 
-    def __init__(self, **kwargs):
+    def __init__(self, **kwargs: Any) -> None:
         """El círculo de la fuente de schemdraw, sin signos, con la W en el centro."""
         super().__init__(**kwargs)
         self.segments.append(SegmentText((0.5, 0), 'W', fontsize=18))
 
 
-def esquema_alimentador(destinos):
+def esquema_alimentador(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 12.3: equivalente por fase del alimentador de 13.2 kV y la planta."""
     xa, alto = 13, 7
     with esquemas.dibujo() as d:
@@ -344,10 +353,18 @@ def esquema_alimentador(destinos):
     esquemas.guardar(d, destinos, 'esquema-alimentador')
 
 
-FILAS = {'a': 12, 'b': 6, 'c': 0}
+FILAS: dict[str, float] = {'a': 12, 'b': 6, 'c': 0}
 
 
-def rama(desde, sentido, resistencia, reactancia, reactivo=elm.Inductor, loc='bot', largo=6):
+def rama(
+    desde: tuple[float, float],
+    sentido: str,
+    resistencia: str,
+    reactancia: str,
+    reactivo: type[elm.Element] = elm.Inductor,
+    loc: str = 'bot',
+    largo: float = 6,
+) -> None:
     """Una impedancia R + jX como resistor y bobina (o capacitor) en serie, con un tramo de conductor a cada lado."""
     tramo = (largo - 4) / 2
     getattr(elm.Line(), sentido)().at(desde).length(tramo)
@@ -356,7 +373,7 @@ def rama(desde, sentido, resistencia, reactancia, reactivo=elm.Inductor, loc='bo
     getattr(elm.Line(), sentido)().length(tramo)
 
 
-def fuente_estrella(rotulos, x_n=0):
+def fuente_estrella(rotulos: Sequence[str], x_n: float = 0) -> float:
     """Tres fuentes horizontales con el − en el neutro común n (a la izquierda) y el + en a, b, c.
 
     Devuelve la abscisa de los terminales a, b y c.
@@ -371,7 +388,7 @@ def fuente_estrella(rotulos, x_n=0):
     return x_n + 5
 
 
-def fuente_delta(rotulos, x_s=4, x_izq=0):
+def fuente_delta(rotulos: Sequence[str], x_s: float = 4, x_izq: float = 0) -> float:
     """Tres fuentes en delta dibujadas en escalera: Vab entre a y b, Vbc entre b y c, Vca por la izquierda.
 
     Cada fuente tiene el + en el primer terminal de su nombre (Vab: + en a). rotulos son los de Vab, Vbc y Vca.
@@ -392,7 +409,9 @@ def fuente_delta(rotulos, x_s=4, x_izq=0):
     return x_s
 
 
-def carga_delta(x_1, x_2, resistencia, reactancia, reactivo=elm.Inductor):
+def carga_delta(
+    x_1: float, x_2: float, resistencia: str, reactancia: str, reactivo: type[elm.Element] = elm.Inductor
+) -> None:
     """Una delta balanceada en escalera: AB y BC en la vertical x_1, CA en la vertical x_2 (la línea b termina en B).
 
     Las flechas de las corrientes de fase van de A a B, de B a C y de C a A.
@@ -408,7 +427,7 @@ def carga_delta(x_1, x_2, resistencia, reactancia, reactivo=elm.Inductor):
     nodo((x_1, y_c), 'C', loc='bot', ofst=(0, -0.1))
 
 
-def esquema_ejemplo_12_3(destinos):
+def esquema_ejemplo_12_3(destinos: list[pathlib.Path]) -> None:
     """Ejemplo 12.3 del libro (sin figura): fuente en estrella de 100 V a 10° y delta de 8 + j4 Ω por rama."""
     with esquemas.dibujo() as d:
         x_t = fuente_estrella(
@@ -434,7 +453,7 @@ def esquema_ejemplo_12_3(destinos):
     esquemas.guardar(d, destinos, 'esquema-ejemplo-12-3')
 
 
-def esquema_ejemplo_12_4(destinos):
+def esquema_ejemplo_12_4(destinos: list[pathlib.Path]) -> None:
     """Ejemplo 12.4 del libro (sin figura): fuente en delta de 330 V y delta de 20 − j15 Ω por rama."""
     with esquemas.dibujo() as d:
         x_t = fuente_delta(
@@ -458,7 +477,7 @@ def esquema_ejemplo_12_4(destinos):
     esquemas.guardar(d, destinos, 'esquema-ejemplo-12-4')
 
 
-def esquema_ejemplo_12_5(destinos):
+def esquema_ejemplo_12_5(destinos: list[pathlib.Path]) -> None:
     """Ejemplo 12.5 del libro (sin figura): fuente en delta de 210 V y estrella de 40 + j25 Ω por fase."""
     with esquemas.dibujo() as d:
         x_t = fuente_delta(
@@ -483,7 +502,7 @@ def esquema_ejemplo_12_5(destinos):
     esquemas.guardar(d, destinos, 'esquema-ejemplo-12-5')
 
 
-def esquema_banco_por_fase(destinos):
+def esquema_banco_por_fase(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 12.7, por fase: la planta como R y L, y el banco en estrella como C_Y."""
     xc, xp, alto = 8, 16, 8
     with esquemas.dibujo() as d:
@@ -517,7 +536,7 @@ def esquema_banco_por_fase(destinos):
     esquemas.guardar(d, destinos, 'esquema-banco-por-fase')
 
 
-def esquema_banco_conexiones(destinos):
+def esquema_banco_conexiones(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 12.7: el banco de 82.98 kvar en delta y en estrella sobre las líneas."""
     with esquemas.dibujo() as d:
         # En delta: C_ab y C_bc en la vertical x_1, C_ca en la vertical x_2 (la línea b termina en B).
@@ -553,12 +572,12 @@ def esquema_banco_conexiones(destinos):
     esquemas.guardar(d, destinos, 'esquema-banco-conexiones')
 
 
-def separar_filas(paso):
+def separar_filas(paso: float) -> None:
     """Fija la separación vertical entre las filas de las fases a, b y c (6 para las ramas R + jX en vertical)."""
     FILAS.update(a=2 * paso, b=paso, c=0)
 
 
-def carga_estrella_cuatro_hilos(x_1, x_n):
+def carga_estrella_cuatro_hilos(x_1: float, x_n: float) -> None:
     """Las tres cargas monofásicas del tablero de 220/380 V, de cada línea al neutro N de la carga."""
     for fase, potencia in zip('abc', ('4.4 kW', '2.2 kW', '3.3 kVA, fp 0.8'), strict=True):
         y = FILAS[fase]
@@ -575,7 +594,7 @@ def carga_estrella_cuatro_hilos(x_1, x_n):
     nodo((x_n, FILAS['b']), 'N', loc='right', ofst=(0.15, 0))
 
 
-def fuente_tablero():
+def fuente_tablero() -> float:
     """La fuente en estrella de 220/380 V de los ejemplos de cuatro hilos; devuelve la abscisa de a, b y c."""
     x_t = fuente_estrella(
         (
@@ -589,7 +608,7 @@ def fuente_tablero():
     return x_t
 
 
-def esquema_cuatro_hilos(destinos):
+def esquema_cuatro_hilos(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 12.8: carga desbalanceada de cuatro hilos, con un corte en el neutro."""
     separar_filas(4.5)
     with esquemas.dibujo() as d:
@@ -616,7 +635,7 @@ def esquema_cuatro_hilos(destinos):
     esquemas.guardar(d, destinos, 'esquema-cuatro-hilos')
 
 
-def wattimetro(punto, hacia_b, rotulo):
+def wattimetro(punto: tuple[float, float], hacia_b: str, rotulo: str) -> None:
     """Un wattímetro en serie con la línea que pasa por punto; su bobina de tensión baja (o sube) hasta la línea b.
 
     Los ± marcan la entrada de la bobina de corriente (a la izquierda) y el extremo de la bobina de tensión que va a
@@ -632,7 +651,7 @@ def wattimetro(punto, hacia_b, rotulo):
     elm.Label().at((borde[0] + 0.4, borde[1] + signo * 0.4)).label('±', fontsize=18)
 
 
-def esquema_dos_wattimetros(destinos):
+def esquema_dos_wattimetros(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 12.10.1: W1 en la línea a y W2 en la c, con las bobinas de tensión a b."""
     separar_filas(4.5)
     with esquemas.dibujo() as d:
@@ -657,7 +676,7 @@ def esquema_dos_wattimetros(destinos):
     esquemas.guardar(d, destinos, 'esquema-dos-wattimetros')
 
 
-def esquemas_propios(destinos):
+def esquemas_propios(destinos: list[pathlib.Path]) -> None:
     """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
     with matplotlib.rc_context():
         matplotlib.rcdefaults()
@@ -671,7 +690,7 @@ def esquemas_propios(destinos):
         esquema_dos_wattimetros(destinos)
 
 
-def main():
+def main() -> None:
     """Dibuja las cuatro gráficas y los esquemas en cada carpeta pasada como argumento."""
     destinos = [pathlib.Path(carpeta) for carpeta in sys.argv[1:]]
     for carpeta in destinos:

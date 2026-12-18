@@ -12,6 +12,7 @@ Uso: uv run --frozen --group graficas python -X utf8 -I tools/graficas/cap14.py 
 import math
 import pathlib
 import sys
+from typing import TYPE_CHECKING, Any, overload
 
 import matplotlib
 
@@ -23,6 +24,13 @@ import numpy as np  # noqa: E402
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import esquemas  # noqa: E402
 from esquemas import NOTA, elm, nodo, secundario  # noqa: E402
+
+if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
+    from collections.abc import Callable, Sequence
+
+    import numpy.typing as npt
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
 
 AZUL = '#257de0'
 NARANJA = '#f47230'
@@ -71,14 +79,16 @@ R_FILTRO = H_SINTONIA * X_L_FILTRO / Q_FILTRO
 FC_PMU, FS_PMU, F_RED = 400.0, 2400.0, 50.0
 
 
-def guardar(fig, destinos, nombre):
+def guardar(fig: Figure, destinos: list[pathlib.Path], nombre: str) -> None:
     """Guarda la figura en cada carpeta de salida y la cierra."""
     for carpeta in destinos:
         fig.savefig(carpeta / nombre, dpi=150)
     plt.close(fig)
 
 
-def extremo(funcion, inferior, superior, signo=1.0, pasos=200):
+def extremo(
+    funcion: Callable[[float], float], inferior: float, superior: float, signo: float = 1.0, pasos: int = 200
+) -> tuple[float, float]:
     """Busca por sección áurea el máximo (signo 1) o el mínimo (signo -1) de una función unimodal en un intervalo."""
     razon = (math.sqrt(5) - 1) / 2
     a, b = inferior, superior
@@ -93,7 +103,7 @@ def extremo(funcion, inferior, superior, signo=1.0, pasos=200):
     return x, funcion(x)
 
 
-def raiz(funcion, a, b, pasos=200):
+def raiz(funcion: Callable[[float], float], a: float, b: float, pasos: int = 200) -> float:
     """Busca por bisección una raíz de la función en [a, b] (los signos en los extremos deben ser opuestos)."""
     fa = funcion(a)
     for _ in range(pasos):
@@ -106,7 +116,7 @@ def raiz(funcion, a, b, pasos=200):
     return (a + b) / 2
 
 
-def anotar(ax, texto, xy, xytext, **kw):
+def anotar(ax: Axes, texto: str, xy: tuple[float, float], xytext: tuple[float, float], **kw: Any) -> None:
     """Rótulo con una línea fina hasta el punto."""
     ax.annotate(
         texto,
@@ -119,10 +129,14 @@ def anotar(ax, texto, xy, xytext, **kw):
     )
 
 
-def bode_ejemplo_14_3(destinos):
+def bode_ejemplo_14_3(destinos: list[pathlib.Path]) -> None:
     """Ejemplo 14.3 del libro: diagramas de Bode exactos y asintóticos de 200 jw/((jw + 2)(jw + 10))."""
 
-    def h(w):
+    @overload
+    def h(w: float) -> complex: ...
+    @overload
+    def h(w: np.ndarray) -> npt.NDArray[np.complex128]: ...
+    def h(w: float | np.ndarray) -> complex | npt.NDArray[np.complex128]:
         return 200j * w / ((1j * w + 2) * (1j * w + 10))
 
     w = np.logspace(-1, 3, 2001)
@@ -132,9 +146,9 @@ def bode_ejemplo_14_3(destinos):
     # Asíntotas: 10 jw hasta la esquina de 2, meseta de 20 log 20 hasta 10, después -20 dB/década.
     asintota = np.where(w < 2, 20 * np.log10(10 * w), np.where(w < 10, 20 * np.log10(20), 20 * np.log10(200 / w)))
 
-    def fase_asintotica(x):
+    def fase_asintotica(x: float) -> float:
         # 90° del cero en el origen, menos dos rampas de 45°/década, entre p/10 y 10p.
-        def rampa(p):
+        def rampa(p: float) -> float:
             return 0.0 if x <= p / 10 else 90.0 if x >= 10 * p else 45.0 * (math.log10(x / p) + 1)
 
         return 90.0 - rampa(2) - rampa(10)
@@ -174,12 +188,16 @@ def bode_ejemplo_14_3(destinos):
     guardar(fig, destinos, 'grafica-bode-ejemplo-14-3.png')
 
 
-def resonancia_serie(destinos):
+def resonancia_serie(destinos: list[pathlib.Path]) -> None:
     """Ejemplo 14.7 del libro: amplitud de la corriente en función de w, con otras dos resistencias para comparar Q."""
     w0 = 1 / math.sqrt(L_7 * C_7)
     w = np.linspace(44e3, 56e3, 4001)
 
-    def corriente(x, r):
+    @overload
+    def corriente(x: float, r: float) -> float: ...
+    @overload
+    def corriente(x: np.ndarray, r: float) -> npt.NDArray[np.floating]: ...
+    def corriente(x: float | np.ndarray, r: float) -> float | npt.NDArray[np.floating]:
         return VM_7 / np.abs(r + 1j * (x * L_7 - 1 / (x * C_7)))
 
     a = R_7 / (2 * L_7)
@@ -220,11 +238,15 @@ def resonancia_serie(destinos):
     guardar(fig, destinos, 'grafica-resonancia-serie.png')
 
 
-def pasabanda_activo(destinos):
+def pasabanda_activo(destinos: list[pathlib.Path]) -> None:
     """Ejemplo 14.13 del libro: módulo de la función de transferencia, esquinas de diseño y -3 dB reales."""
     k_rf = K_13 * (F1_13 + F2_13) / F2_13
 
-    def h(f):
+    @overload
+    def h(f: float) -> complex: ...
+    @overload
+    def h(f: np.ndarray) -> npt.NDArray[np.complex128]: ...
+    def h(f: float | np.ndarray) -> complex | npt.NDArray[np.complex128]:
         return k_rf * (1j * f / F1_13) / ((1 + 1j * f / F1_13) * (1 + 1j * f / F2_13))
 
     f0 = math.sqrt(F1_13 * F2_13)
@@ -258,7 +280,7 @@ def pasabanda_activo(destinos):
     guardar(fig, destinos, 'grafica-pasabanda-activo.png')
 
 
-def y_bus(h, banco=False, filtro=False, carga=True):
+def y_bus(h: float, banco: bool = False, filtro: bool = False, carga: bool = True) -> npt.NDArray[np.complex128]:
     """Matriz de admitancias de barra a la armónica h, con las fuentes de tensión apagadas."""
     y = np.zeros((3, 3), dtype=complex)
     for (i, k), z in LINEAS.items():
@@ -278,17 +300,17 @@ def y_bus(h, banco=False, filtro=False, carga=True):
     return y
 
 
-def z_filtro(h):
+def z_filtro(h: float) -> complex:
     """Impedancia del filtro sintonizado (R, L y C en serie) a la armónica h."""
     return complex(R_FILTRO, X_L_FILTRO * h - X_C_FILTRO / h)
 
 
-def z_22(h, **kw):
+def z_22(h: float, **kw: bool) -> float:
     """Módulo de la impedancia vista desde la barra 2 a la armónica h."""
     return abs(np.linalg.inv(y_bus(h, **kw))[1, 1])
 
 
-def filtro_sintonizado(destinos):
+def filtro_sintonizado(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original: módulo de la impedancia del filtro sintonizado en función del orden armónico."""
     h = np.linspace(1, 15, 2801)
     z = np.array([abs(z_filtro(x)) for x in h])
@@ -322,7 +344,7 @@ def filtro_sintonizado(destinos):
     guardar(fig, destinos, 'grafica-filtro-sintonizado.png')
 
 
-def resonancia_banco_red(destinos):
+def resonancia_banco_red(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original: barrido de la barra 2 con el banco, sin la carga y con ella, y la estimación sqrt(XC/Xred)."""
     z_red = np.linalg.inv(y_bus(1, carga=False))[1, 1]
     h_est = math.sqrt((1 / B_BANCO) / z_red.imag)
@@ -362,7 +384,7 @@ def resonancia_banco_red(destinos):
     guardar(fig, destinos, 'grafica-resonancia-banco-red.png')
 
 
-def barrido_banco_filtro(destinos):
+def barrido_banco_filtro(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original: barrido de la barra 2 sin compensación, con el banco y con el filtro sintonizado."""
     h = np.linspace(1, 15, 2801)
     sin = np.array([z_22(x) for x in h])
@@ -398,11 +420,15 @@ def barrido_banco_filtro(destinos):
     guardar(fig, destinos, 'grafica-barrido-banco-filtro.png')
 
 
-def bode_antialiasing(destinos):
+def bode_antialiasing(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original: diagramas de Bode del filtro antialiasing de la PMU (Butterworth de segundo orden)."""
     zeta = 1 / math.sqrt(2)
 
-    def h(f):
+    @overload
+    def h(f: float) -> complex: ...
+    @overload
+    def h(f: np.ndarray) -> npt.NDArray[np.complexfloating]: ...
+    def h(f: float | np.ndarray) -> complex | npt.NDArray[np.complexfloating]:
         x = np.asarray(f) / FC_PMU
         return 1 / (1 + 2j * zeta * x - x**2)
 
@@ -447,21 +473,21 @@ def bode_antialiasing(destinos):
     guardar(fig, destinos, 'grafica-bode-antialiasing.png')
 
 
-def fuente_tension(alto, rotulo):
+def fuente_tension(alto: float, rotulo: str) -> None:
     """Fuente de tensión vertical en x = 0, de 0 a alto, con el + arriba y el rótulo a la izquierda."""
     elm.Line().up().at((0, 0)).length((alto - 3) / 2)
     elm.SourceV().up().label(rotulo, loc='top', ofst=0.3)
     elm.Line().up().toy(alto)
 
 
-def salida(x, alto, rotulo='$v_o$'):
+def salida(x: float, alto: float, rotulo: str = '$v_o$') -> None:
     """Bornes de salida en x, con la tensión rotulada entre ellos (+ arriba, − abajo)."""
     elm.Dot(open=True).at((x, alto))
     elm.Dot(open=True).at((x, 0))
     elm.Gap().down().at((x, alto)).toy(0).label(('+', rotulo, '−'), loc='bot', color=esquemas.AZUL)
 
 
-def esquema_antialiasing(destinos):
+def esquema_antialiasing(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original de la sección 14.4: el Butterworth de segundo orden como RLC en serie, salida en C."""
     xc, xs, alto = 9.9, 11.9, 6
     with esquemas.dibujo() as d:
@@ -482,7 +508,9 @@ def esquema_antialiasing(destinos):
     esquemas.guardar(d, destinos, 'esquema-antialiasing')
 
 
-def rama_vertical(x, alto, elementos, previo=1.0, largo=3):
+def rama_vertical(
+    x: float, alto: float, elementos: Sequence[tuple[type[elm.Element], str]], previo: float = 1.0, largo: float = 3
+) -> None:
     """Una rama de la barra (y = alto) a tierra (y = 0) con elementos en serie [(clase, rótulo)], de arriba abajo.
 
     largo es el de cada símbolo con sus terminales: 2 en lugar de 3 achica los esquemas de varias ramas altas, para
@@ -496,7 +524,9 @@ def rama_vertical(x, alto, elementos, previo=1.0, largo=3):
     elm.Line().down().at((x, y)).toy(0)
 
 
-def equivalente_barra_2(compensacion, fuente, nombre_comp, nota_comp):
+def equivalente_barra_2(
+    compensacion: Sequence[tuple[type[elm.Element], str]], fuente: str, nombre_comp: str, nota_comp: str
+) -> None:
     """La barra 2 a la armónica h: la carga no lineal (fuente de corriente), la red, la carga y la compensación."""
     xr, xq, xc = 0, 6, 12
     ancho = 20 if len(compensacion) == 1 else 21.5
@@ -523,7 +553,7 @@ def equivalente_barra_2(compensacion, fuente, nombre_comp, nota_comp):
     secundario(ancho / 2, -1.5, nota_comp)
 
 
-def esquema_banco_red(destinos):
+def esquema_banco_red(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original de la sección 14.6: la barra 2 con el banco de 1 mS, a la armónica h."""
     with esquemas.dibujo() as d:
         equivalente_barra_2(
@@ -535,7 +565,7 @@ def esquema_banco_red(destinos):
     esquemas.guardar(d, destinos, 'esquema-banco-red')
 
 
-def esquema_filtro_quinta(destinos):
+def esquema_filtro_quinta(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original de la sección 14.7: la barra 2 con el filtro sintonizado en 4.7 en lugar del banco."""
     with esquemas.dibujo() as d:
         equivalente_barra_2(
@@ -547,7 +577,7 @@ def esquema_filtro_quinta(destinos):
     esquemas.guardar(d, destinos, 'esquema-filtro-quinta')
 
 
-def esquema_filtro_escalado(destinos):
+def esquema_filtro_escalado(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original de la sección 14.9: el filtro de quinta y sus tres versiones escaladas, una rama por caso."""
     casos = [
         ('132 kV, 50 Hz', '5.5714 Ω', '150.93 mH', '3.0390 µF'),
@@ -572,7 +602,7 @@ def esquema_filtro_escalado(destinos):
     esquemas.guardar(d, destinos, 'esquema-filtro-escalado')
 
 
-def esquema_ejemplo_14_11(destinos):
+def esquema_ejemplo_14_11(destinos: list[pathlib.Path]) -> None:
     """El ejemplo 14.11 del libro: rechazabanda RLC en serie para 200 Hz, salida en L y C (figura 14.37)."""
     xc, xs, alto = 6, 9, 8
     with esquemas.dibujo() as d:
@@ -589,7 +619,7 @@ def esquema_ejemplo_14_11(destinos):
     esquemas.guardar(d, destinos, 'esquema-ejemplo-14-11')
 
 
-def esquema_ejemplo_14_12(destinos):
+def esquema_ejemplo_14_12(destinos: list[pathlib.Path]) -> None:
     """El ejemplo 14.12 del libro: pasabajas activo de ganancia 4 y corte en 500 Hz (figura 14.42)."""
     with esquemas.dibujo() as d:
         op = elm.Opamp(leads=True).right().at((6, 0)).anchor('in1')
@@ -619,7 +649,7 @@ def esquema_ejemplo_14_12(destinos):
     esquemas.guardar(d, destinos, 'esquema-ejemplo-14-12')
 
 
-def esquema_ejemplo_14_18(destinos):
+def esquema_ejemplo_14_18(destinos: list[pathlib.Path]) -> None:
     """El ejemplo 14.18 del libro: pasabanda RLC en serie BP2, de 697 a 852 Hz, salida en R (figura 14.35)."""
     xs, alto = 12, 6
     with esquemas.dibujo() as d:
@@ -638,7 +668,7 @@ def esquema_ejemplo_14_18(destinos):
     esquemas.guardar(d, destinos, 'esquema-ejemplo-14-18')
 
 
-def esquemas_propios(destinos):
+def esquemas_propios(destinos: list[pathlib.Path]) -> None:
     """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
     with matplotlib.rc_context():
         matplotlib.rcdefaults()
@@ -651,7 +681,7 @@ def esquemas_propios(destinos):
         esquema_ejemplo_14_18(destinos)
 
 
-def main():
+def main() -> None:
     """Dibuja las gráficas y los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:

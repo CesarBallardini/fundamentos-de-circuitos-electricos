@@ -5,15 +5,19 @@ Uso: uv run --frozen --group graficas python -X utf8 -I tools/graficas/cap02.py 
 
 import pathlib
 import sys
+from typing import TYPE_CHECKING
 
 # python -I no agrega la carpeta del script a sys.path; el estilo común vive junto a este archivo.
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from esquemas import AZUL, TEXTO_2, corriente, dibujo, elm, guardar, nodo, secundario  # noqa: E402
 
+if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
+    import schemdraw
+
 MAS_V_MENOS = ('+', '$v$', '−')
 
 
-def resistor_suelto(d, x, entra_por_arriba):
+def resistor_suelto(d: schemdraw.Drawing, x: float, entra_por_arriba: bool) -> None:
     """Un resistor vertical con terminales abiertos, su tensión v y la flecha de i entrando por arriba o por abajo."""
     elm.Dot(open=True).at((x, 0))
     elm.Line().down().length(1.5)
@@ -26,7 +30,7 @@ def resistor_suelto(d, x, entra_por_arriba):
         corriente(d, (x, -5.7), 'up', loc='top')
 
 
-def convencion_pasiva(destinos):
+def convencion_pasiva(destinos: list[pathlib.Path]) -> None:
     """a) i entra por el +: v = iR; b) i entra por el −: v = −iR; c) una batería que alimenta un resistor."""
     with dibujo() as d:
         for x, arriba, titulo, ley in (
@@ -52,7 +56,7 @@ def convencion_pasiva(destinos):
     guardar(d, destinos, 'esquema-convencion-pasiva')
 
 
-def red_tres_barras(destinos):
+def red_tres_barras(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 2.3: generador en la barra 1, tres líneas y cargas en las barras 2 y 3."""
     numero = {'loc': 'bot', 'color': AZUL, 'fontsize': 24, 'ofst': (0.35, 0.1)}
     with dibujo() as d:
@@ -87,7 +91,7 @@ def red_tres_barras(destinos):
     guardar(d, destinos, 'esquema-red-tres-barras')
 
 
-def lazo_fuente_dependiente(destinos):
+def lazo_fuente_dependiente(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 2.4: un lazo con 18 V, R1, una fuente 4i controlada por corriente y R2."""
     with dibujo() as d:
         elm.SourceV().up().at((0, 0)).label('18 V', loc='top')
@@ -102,7 +106,7 @@ def lazo_fuente_dependiente(destinos):
     guardar(d, destinos, 'esquema-lazo-fuente-dependiente')
 
 
-def calentador_cable(destinos):
+def calentador_cable(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 2.2: un calentador de 1500 W alimentado por un alargue de dos conductores."""
     with dibujo() as d:
         elm.SourceV().up().at((0, 0)).label('220 V', loc='top')
@@ -122,7 +126,7 @@ def calentador_cable(destinos):
     guardar(d, destinos, 'esquema-calentador-cable')
 
 
-def red_escalera(destinos):
+def red_escalera(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 2.6: fuente de 30 V y la escalera R1, R2, R3, R4 con los nodos 1, a y b."""
     with dibujo() as d:
         piso = 0
@@ -150,7 +154,7 @@ def red_escalera(destinos):
     guardar(d, destinos, 'esquema-red-escalera')
 
 
-def puente_delta(destinos):
+def puente_delta(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 2.7: fuente de 100 V entre a y b y un puente con la delta a-c-d."""
     a, c, dd, b = (5, 6), (1.5, 3), (8.5, 3), (5, 0)
     with dibujo() as d:
@@ -177,7 +181,7 @@ def puente_delta(destinos):
     guardar(d, destinos, 'esquema-puente-delta')
 
 
-def alimentador(destinos):
+def alimentador(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 2.8: diez lámparas en paralelo al final de un alimentador de 1 Ω."""
     with dibujo() as d:
         elm.SourceV().up().at((0, 0)).label('220 V', loc='top')
@@ -200,7 +204,7 @@ def alimentador(destinos):
     guardar(d, destinos, 'esquema-alimentador')
 
 
-def main():
+def main() -> None:
     """Dibuja los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:

@@ -30,6 +30,8 @@ import math
 import pathlib
 import re
 import sys
+import types
+from typing import Any
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RESERVADAS = ('metodo', 'nota')
@@ -37,13 +39,21 @@ MINIATURA_PX = 160  # ancho de la miniatura de una figura en el bloque del probl
 # Pestañas de la caja de código, en orden: extensión del archivo suelto, título de la pestaña, lenguaje del bloque.
 PESTANAS = (('cir', 'SPICE (Interactivo)', 'spice'), ('py', 'Python', 'python'), ('m', 'Octave', 'matlab'))
 
+# El módulo de soluciones de un capítulo o, en las pruebas, un SimpleNamespace con los mismos nombres: los dos
+# dan sus atributos (TITULO, ARCHIVO, SECCIONES, problema_N_M) sin declararlos.
+type Soluciones = types.ModuleType | types.SimpleNamespace
+# Un archivo suelto del problema: (pestaña, lenguaje, ruta desde la raíz del repositorio).
+type Archivo = tuple[str, str, str]
+# Los valores de las respuestas son números, complejos, cadenas, listas o escalares y arreglos de NumPy: se
+# reconocen en tiempo de ejecución (isinstance, hasattr(valor, 'tolist')), así que van como Any.
 
-def menos(texto):
+
+def menos(texto: str) -> str:
     """El signo menos tipográfico (U+2212) en lugar del guion, fuera de las fórmulas."""
     return texto.replace('-', '−')
 
 
-def es_fasor(valor):
+def es_fasor(valor: Any) -> bool:
     """Si el valor (o alguno de una lista) es un complejo con parte imaginaria apreciable."""
     if isinstance(valor, (list, tuple)):
         return any(es_fasor(v) for v in valor)
@@ -52,7 +62,7 @@ def es_fasor(valor):
     return isinstance(valor, complex) and abs(valor.imag) >= 1e-12 * max(1.0, abs(valor.real))
 
 
-def formatear(valor):
+def formatear(valor: Any) -> str:
     """Texto de una respuesta: 4 cifras significativas, fasores en forma polar, listas separadas por comas."""
     if isinstance(valor, (bool, str)):
         return str(valor)
@@ -79,12 +89,12 @@ def formatear(valor):
     return str(valor)
 
 
-def en_linea(texto):
+def en_linea(texto: object) -> str:
     """El texto en un solo renglón: un salto de línea partiría el párrafo del bloque."""
     return str(texto).replace('\n', ' ')
 
 
-def respuesta(resultado):
+def respuesta(resultado: dict[str, Any]) -> str:
     """Las magnitudes de un resultado como «nombre = valor», separadas por punto y coma."""
     partes = []
     for nombre, valor in resultado.items():
@@ -99,17 +109,17 @@ def respuesta(resultado):
     return '; '.join(partes)
 
 
-def imagen_de_figura(clave, figura):
+def imagen_de_figura(clave: str, figura: str) -> str:
     """Ruta de la imagen de una figura del libro, relativa a docs/respuestas/: img/cap02/fig-2-68.png."""
     return f'img/{clave}/fig-{figura.replace(".", "-")}.png'
 
 
-def ancla(numero):
+def ancla(numero: str) -> str:
     """El id de la fila de un problema: «2.4» da «p2-4»."""
     return 'p' + numero.replace('.', '-')
 
 
-def miniaturas(clave, numero, figuras):
+def miniaturas(clave: str, numero: str, figuras: dict[str, list[str]]) -> str:
     """Las miniaturas enlazadas de las figuras del libro que usa el problema, o '' si no usa ninguna.
 
     Flotan a la derecha del bloque (align=right), así el número y la respuesta quedan a la izquierda, a la vista.
@@ -123,7 +133,7 @@ def miniaturas(clave, numero, figuras):
     return ' '.join(partes)
 
 
-def archivos_del_problema(clave, numero):
+def archivos_del_problema(clave: str, numero: str) -> list[Archivo]:
     """Los archivos sueltos del problema que existen: [(pestaña, lenguaje, ruta desde la raíz)], en orden."""
     carpeta = ROOT / 'docs' / 'respuestas' / 'src' / clave / 'problemas'
     base = 'problema_' + numero.replace('.', '_')
@@ -134,7 +144,7 @@ def archivos_del_problema(clave, numero):
     ]
 
 
-def caja_de_codigo(titulo, archivos):
+def caja_de_codigo(titulo: str, archivos: list[Archivo]) -> list[str]:
     """Caja plegada `??? example` con una pestaña por archivo; cada pestaña incluye el suyo con un snippet.
 
     archivos: [(pestaña, lenguaje, ruta desde la raíz del repositorio)]. Los apuntes usan la misma forma, escrita a
@@ -147,7 +157,7 @@ def caja_de_codigo(titulo, archivos):
     return lineas
 
 
-def bloque(clave, numero, resultado, figuras):
+def bloque(clave: str, numero: str, resultado: dict[str, Any], figuras: dict[str, list[str]]) -> list[str]:
     """Las líneas del bloque de un problema: miniaturas, número y respuesta, método y nota, y la caja de código.
 
     El bloque es un <div class="problema" id="p2-4" markdown>: el id permite enlazarlo
@@ -169,7 +179,7 @@ def bloque(clave, numero, resultado, figuras):
     return [*lineas, '</div>', '']
 
 
-def figuras_del_capitulo(clave):
+def figuras_del_capitulo(clave: str) -> dict[str, list[str]]:
     """{problema: [figuras]} de src/<clave>/figuras.json, o {} si el capítulo no lo tiene.
 
     Falla si falta la imagen de alguna figura, para no publicar una miniatura rota.
@@ -186,7 +196,7 @@ def figuras_del_capitulo(clave):
     return figuras
 
 
-def pagina(modulo, clave, figuras=None):
+def pagina(modulo: Soluciones, clave: str, figuras: dict[str, list[str]] | None = None) -> str:
     """El Markdown completo de la página de respuestas; `figuras` da las figuras del libro de cada problema."""
     figuras = figuras or {}
     numero = int(clave[3:]) if clave.startswith('cap') else clave
@@ -229,17 +239,19 @@ def pagina(modulo, clave, figuras=None):
     return texto
 
 
-def cargar(clave):
+def cargar(clave: str) -> types.ModuleType:
     """Importa docs/respuestas/src/<clave>/soluciones_<clave>.py."""
     ruta = ROOT / 'docs' / 'respuestas' / 'src' / clave / f'soluciones_{clave}.py'
     sys.path.insert(0, str(ruta.parent))
     spec = importlib.util.spec_from_file_location(f'soluciones_{clave}', ruta)
+    if spec is None or spec.loader is None:
+        raise ImportError(f'{ruta}: no se puede importar')
     modulo = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(modulo)
     return modulo
 
 
-def main(clave):
+def main(clave: str) -> None:
     """Escribe la página de respuestas del capítulo."""
     modulo = cargar(clave)
     salida = ROOT / 'docs' / 'respuestas' / f'{modulo.ARCHIVO}.md'

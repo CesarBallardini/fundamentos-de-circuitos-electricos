@@ -10,7 +10,7 @@ import sys
 import pymupdf
 
 
-def main(pdf, page, x0, y0, x1, y1, out, dpi='200'):
+def main(pdf: str, page: str, x0: str, y0: str, x1: str, y1: str, out: str, dpi: str = '200') -> None:
     """Recorta el rectángulo (en puntos PDF) de la página indicada y lo guarda como PNG (200 ppp por omisión)."""
     doc = pymupdf.open(pdf)
     rect = pymupdf.Rect(float(x0), float(y0), float(x1), float(y1)) & doc[int(page) - 1].rect

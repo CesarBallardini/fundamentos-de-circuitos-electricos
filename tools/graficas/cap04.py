@@ -17,7 +17,7 @@ NODO = {'loc': 'bot', 'color': AZUL, 'fontsize': 24, 'ofst': (0.35, 0.1)}
 SECUNDARIO = {'color': TEXTO_2, 'fontsize': 16}
 
 
-def dos_generadores(destinos):
+def dos_generadores(destinos: list[pathlib.Path]) -> None:
     """Sección 4.3: G1 y G2 inyectan 10 A y 5 A en las barras 1 y 2; tres líneas y una carga de 5 Ω en la barra 3."""
     piso = -5
     with dibujo() as d:
@@ -58,7 +58,7 @@ def dos_generadores(destinos):
     guardar(d, destinos, 'esquema-dos-generadores')
 
 
-def escalera(destinos):
+def escalera(destinos: list[pathlib.Path]) -> None:
     """Sección 4.4: 36 V con 6 Ω, 12 Ω en A, 2 Ω de A a B, fuente de 3 A hacia B y carga de 12 Ω con v_B."""
     piso = -4.5
     with dibujo() as d:
@@ -86,13 +86,14 @@ def escalera(destinos):
     guardar(d, destinos, 'esquema-escalera')
 
 
-def barra_de_carga(destinos):
+def barra_de_carga(destinos: list[pathlib.Path]) -> None:
     """Sección 4.6: generadores A (250 V, 0.5 Ω) y B (240 V, 1 Ω) que alimentan la barra 3 por dos líneas."""
     piso = -4.5
     with dibujo() as d:
         elm.Line().up().at((0, piso)).length(0.75)
         fuente_a = elm.SourceV().up().label('250 V', loc='bot')
         elm.Line().up().toy(0)
+        b3: elm.Element | None = None
         # De izquierda a derecha: resistencia interna de A, línea 1-3, línea 2-3 y resistencia interna de B; el
         # papel de cada resistor va arriba de su valor, para no chocar con los números de barra.
         for valor, papel, barra in (
@@ -111,6 +112,8 @@ def barra_de_carga(destinos):
         fuente_b = elm.SourceV().down().reverse().label('240 V', loc='top')
         elm.Line().down().toy(piso)
         elm.Line().left().tox(0)
+        if b3 is None:
+            raise RuntimeError('la lista de resistores no tiene la barra 3, de la que cuelga la carga')
 
         elm.Line().down().at(b3.center).length(0.75)
         carga = elm.Resistor().down().label('$R_L = 10\\,\\Omega$', loc='bot')
@@ -122,7 +125,7 @@ def barra_de_carga(destinos):
     guardar(d, destinos, 'esquema-barra-de-carga')
 
 
-def puente(destinos):
+def puente(destinos: list[pathlib.Path]) -> None:
     """Sección 4.10.2: puente de 10 V con R1 = R3 = 1 kΩ, R2 = 2 kΩ, Rx = 2.1 kΩ y galvanómetro de 50 Ω."""
     xi, xd, abajo = 4.5, 10.5, -7
     with dibujo() as d:
@@ -152,7 +155,7 @@ def puente(destinos):
     guardar(d, destinos, 'esquema-puente-sensibilidad')
 
 
-def main():
+def main() -> None:
     """Dibuja los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:

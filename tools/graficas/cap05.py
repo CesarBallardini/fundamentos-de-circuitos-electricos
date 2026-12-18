@@ -5,13 +5,17 @@ Uso: uv run --frozen --group graficas python -X utf8 -I tools/graficas/cap05.py 
 
 import pathlib
 import sys
+from typing import TYPE_CHECKING
 
 # python -I no agrega la carpeta del script a sys.path; el estilo común vive junto a este archivo.
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from esquemas import AZUL, NOTA, corriente, dibujo, elm, guardar, nodo  # noqa: E402
 
+if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
+    import schemdraw
 
-def no_inversor_carga(destinos):
+
+def no_inversor_carga(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 5.5: no inversor de ganancia 10 con una carga de 2 kΩ."""
     with dibujo() as d:
         op = elm.Opamp(leads=True).at((6, 0)).anchor('in1')
@@ -44,7 +48,7 @@ def no_inversor_carga(destinos):
     guardar(d, destinos, 'esquema-no-inversor-carga')
 
 
-def tension_residual(destinos):
+def tension_residual(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 5.6: sumador de las tres tensiones de fase con cuatro resistores iguales."""
     with dibujo() as d:
         piso = 1.2
@@ -79,7 +83,7 @@ def tension_residual(destinos):
     guardar(d, destinos, 'esquema-tension-residual')
 
 
-def shunt_con_modo_comun(d, x):
+def shunt_con_modo_comun(d: schemdraw.Drawing, x: float) -> tuple[tuple[float, float], tuple[float, float]]:
     """El shunt de 0.75 mΩ con v2 abajo y v1 arriba, la corriente de 100 A y los 2 V de modo común en v1.
 
     Devuelve los puntos (x, 3) de v1 y (x, 0) de v2, de donde salen los conductores hacia el amplificador.
@@ -103,7 +107,7 @@ def shunt_con_modo_comun(d, x):
     return v1, v2
 
 
-def shunt_diferencial(destinos):
+def shunt_diferencial(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 5.7: shunt de 100 A / 75 mV, 2 V de modo común, restador."""
     with dibujo() as d:
         v1, v2 = shunt_con_modo_comun(d, 0)
@@ -134,7 +138,14 @@ def shunt_diferencial(destinos):
     guardar(d, destinos, 'esquema-shunt-diferencial')
 
 
-def inversor(d, entrada, r_entrada, r_retro, salida_rotulo, etapa):
+def inversor(
+    d: schemdraw.Drawing,
+    entrada: tuple[float, float],
+    r_entrada: str,
+    r_retro: str,
+    salida_rotulo: str,
+    etapa: str,
+) -> tuple[float, float]:
     """Una etapa inversora que arranca en el punto entrada: resistor de entrada, amplificador y retroalimentación.
 
     Devuelve el punto de salida, ya con su nodo rotulado.
@@ -160,7 +171,7 @@ def inversor(d, entrada, r_entrada, r_retro, salida_rotulo, etapa):
     return (salida_x + 1, op.out[1])
 
 
-def cadena_rele(destinos):
+def cadena_rele(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 5.8: transformador auxiliar, resistor de carga y dos inversores en cascada."""
     with dibujo() as d:
         alto = 3
@@ -188,22 +199,22 @@ def cadena_rele(destinos):
     guardar(d, destinos, 'esquema-cadena-rele')
 
 
-def shunt_ai(destinos):
+def shunt_ai(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 5.10: el mismo shunt medido con un amplificador de instrumentación."""
     with dibujo() as d:
         v1, v2 = shunt_con_modo_comun(d, 0)
-        r_int = {'fontsize': 18}
+        letra_r = 18  # tamaño de los rótulos de los resistores
         xj = 6.2  # columna de RG y de las uniones con los resistores R de la primera etapa
         # Conductores: 50 Ω del lado de v1 hasta la entrada + del amplificador 1, 20 Ω del lado de v2 hasta el 2.
         a1 = elm.Opamp(leads=True).right().flip().at((xj + 0.8, 6)).anchor('in2')
         elm.Line().right().at(v1).length(2.6)
         elm.Line().up().toy(a1.in2[1])
-        elm.Resistor().right().label('50 Ω', **r_int)
+        elm.Resistor().right().label('50 Ω', fontsize=letra_r)
         elm.Line().right().tox(a1.in2[0])
         a2 = elm.Opamp(leads=True).right().at((xj + 0.8, -3)).anchor('in2')
         elm.Line().right().at(v2).length(2.6)
         elm.Line().down().toy(a2.in2[1])
-        elm.Resistor().right().label('20 Ω', loc='bot', **r_int)
+        elm.Resistor().right().label('20 Ω', loc='bot', fontsize=letra_r)
         elm.Line().right().tox(a2.in2[0])
         elm.Label().at((4.1, 1.5)).label('conductores', **NOTA)
         # Primera etapa: R de cada salida a su entrada inversora y RG entre las dos entradas inversoras.
@@ -211,17 +222,17 @@ def shunt_ai(destinos):
         j1, j2 = (xj, 3.5), (xj, -0.5)
         elm.Line().left().at(a1.in1).tox(xj)
         elm.Line().down().toy(j1[1])
-        elm.Resistor().right().at(j1).tox(salida_x).label('$R$', loc='bot', **r_int)
+        elm.Resistor().right().at(j1).tox(salida_x).label('$R$', loc='bot', fontsize=letra_r)
         elm.Line().up().toy(a1.out[1])
         elm.Line().left().tox(a1.out[0])
         elm.Line().left().at(a2.in1).tox(xj)
         elm.Line().up().toy(j2[1])
-        elm.Resistor().right().at(j2).tox(salida_x).label('$R$', **r_int)
+        elm.Resistor().right().at(j2).tox(salida_x).label('$R$', fontsize=letra_r)
         elm.Line().down().toy(a2.out[1])
         elm.Line().left().tox(a2.out[0])
         elm.Dot().at(j1)
         elm.Dot().at(j2)
-        elm.Resistor().down().at(j1).label('$R_G = 1282$ Ω', loc='bot', **r_int)
+        elm.Resistor().down().at(j1).label('$R_G = 1282$ Ω', loc='bot', fontsize=letra_r)
         elm.Line().down().toy(j2[1])
         # Etapa final: restador de cuatro resistores R.
         vo1, vo2 = (salida_x, a1.out[1]), (salida_x, a2.out[1])
@@ -230,26 +241,26 @@ def shunt_ai(destinos):
         a3 = elm.Opamp(leads=True).right().at((salida_x + 5.4, 2)).anchor('in1')
         elm.Line().right().at(vo1).length(0.8)
         elm.Line().down().toy(a3.in1[1])
-        elm.Resistor().right().label('$R$', **r_int)
+        elm.Resistor().right().label('$R$', fontsize=letra_r)
         elm.Line().right().tox(a3.in1[0])
         va3 = (a3.in1[0] - 0.6, a3.in1[1])
         elm.Dot().at(va3)
         salida3_x = a3.out[0] + 0.6
         elm.Line().up().at(va3).length(1.5)
-        elm.Resistor().right().tox(salida3_x).label('$R$', **r_int)
+        elm.Resistor().right().tox(salida3_x).label('$R$', fontsize=letra_r)
         elm.Line().down().toy(a3.out[1])
         elm.Line().right().at(a3.out).tox(salida3_x + 1)
         elm.Dot(open=True)
         nodo((salida3_x, a3.out[1]), '$v_o$', loc='bot', ofst=None, fontsize=22)
         elm.Line().right().at(vo2).length(0.8)
         elm.Line().up().toy(0)
-        elm.Resistor().right().label('$R$', loc='bot', **r_int)
+        elm.Resistor().right().label('$R$', loc='bot', fontsize=letra_r)
         vb3 = (va3[0], 0)
         elm.Line().right().tox(vb3[0])
         elm.Line().up().toy(a3.in2[1])
         elm.Line().right().tox(a3.in2[0])
         elm.Dot().at(vb3)
-        elm.Resistor().down().at(vb3).label('$R$', loc='bot', **r_int)
+        elm.Resistor().down().at(vb3).label('$R$', loc='bot', fontsize=letra_r)
         elm.Ground()
         for op, numero in ((a1, '1'), (a2, '2'), (a3, '3')):
             elm.Label().at((op.center[0] - 0.25, op.center[1])).label(numero, **NOTA)
@@ -257,7 +268,7 @@ def shunt_ai(destinos):
     guardar(d, destinos, 'esquema-shunt-ai')
 
 
-def main():
+def main() -> None:
     """Dibuja los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:

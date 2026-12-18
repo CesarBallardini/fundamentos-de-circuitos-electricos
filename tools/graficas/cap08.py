@@ -6,6 +6,7 @@ Uso: uv run --frozen --group graficas python -X utf8 -I tools/graficas/cap08.py 
 import math
 import pathlib
 import sys
+from typing import TYPE_CHECKING
 
 import matplotlib
 
@@ -18,6 +19,10 @@ import numpy as np  # noqa: E402
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import esquemas  # noqa: E402
 from esquemas import elm, nodo_suelto, secundario, tierra  # noqa: E402
+
+if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
+    import numpy.typing as npt
+    from matplotlib.figure import Figure
 
 AZUL = '#257de0'
 NARANJA = '#f47230'
@@ -49,27 +54,31 @@ L_RED = 13_200**2 / 250e6 / OMEGA_RED
 R_RED = 13_200**2 / 250e6 / 10
 C_BANCO = 6e6 / (OMEGA_RED * 13_200**2)
 
+# Un instante o una grilla de instantes: las funciones del tiempo de este capítulo aceptan los dos y devuelven
+# un valor o una grilla de valores.
+type Tiempo = float | npt.NDArray[np.float64]
 
-def guardar(fig, destinos, nombre):
+
+def guardar(fig: Figure, destinos: list[pathlib.Path], nombre: str) -> None:
     """Guarda la figura en cada carpeta de salida y la cierra."""
     for carpeta in destinos:
         fig.savefig(carpeta / nombre, dpi=150)
     plt.close(fig)
 
 
-def escalon_desde_reposo(t_seconds, alpha, omega_0):
+def escalon_desde_reposo(t_seconds: Tiempo, alpha: float, omega_0: float) -> Tiempo:
     """Fracción del valor final de un escalón subamortiguado que parte de v(0) = 0, dv(0)/dt = 0."""
     omega_d = math.sqrt(omega_0**2 - alpha**2)
     envolvente = np.exp(-alpha * t_seconds)
     return 1 - envolvente * (np.cos(omega_d * t_seconds) + alpha / omega_d * np.sin(omega_d * t_seconds))
 
 
-def primer_maximo_seno_amortiguado(alpha, omega_d):
+def primer_maximo_seno_amortiguado(alpha: float, omega_d: float) -> float:
     """Instante exacto del primer máximo de e^(-αt) sen(ωd t): donde tan(ωd t) = ωd/α."""
     return math.atan2(omega_d, alpha) / omega_d
 
 
-def tres_casos(destinos):
+def tres_casos(destinos: list[pathlib.Path]) -> None:
     """Ejemplo 8.5: el mismo RLC en paralelo (1 H, 10 mF, v(0) = 5 V) con tres resistores."""
     # Constantes de los apuntes; los mínimos se calculan exactos, donde se anula dv/dt.
     # Sobreamortiguado: -2 a_1 e^(-2t) = 50 a_2 e^(-50t).
@@ -81,13 +90,13 @@ def tres_casos(destinos):
     c_cos, s_sen = -8 * 5 + 6 * (-20 / 3), -8 * (-20 / 3) - 6 * 5
     t_sub = math.atan2(-c_cos, s_sen) / 6
 
-    def sobre(t):
+    def sobre(t: Tiempo) -> Tiempo:
         return a_1 * np.exp(-2 * t) + a_2 * np.exp(-50 * t)
 
-    def critico(t):
+    def critico(t: Tiempo) -> Tiempo:
         return (5 - 50 * t) * np.exp(-10 * t)
 
-    def sub(t):
+    def sub(t: Tiempo) -> Tiempo:
         return (5 * np.cos(6 * t) - 20 / 3 * np.sin(6 * t)) * np.exp(-8 * t)
 
     t_seconds = np.linspace(0, 1.0, 800)
@@ -111,13 +120,13 @@ def tres_casos(destinos):
     guardar(fig, destinos, 'grafica-tres-casos.png')
 
 
-def conexion_banco(destinos):
+def conexion_banco(destinos: list[pathlib.Path]) -> None:
     """Conexión de un banco descargado en el pico de la tensión: modelo de cd del ejemplo de la sección 8.5."""
     alpha = R_RED / (2 * L_RED)
     omega_0 = 1 / math.sqrt(L_RED * C_BANCO)
     omega_d = math.sqrt(omega_0**2 - alpha**2)
 
-    def corriente(t):
+    def corriente(t: Tiempo) -> Tiempo:
         return V_M / (omega_d * L_RED) * np.exp(-alpha * t) * np.sin(omega_d * t)
 
     t_seconds = np.linspace(0, 6e-3, 6000)
@@ -171,16 +180,16 @@ def conexion_banco(destinos):
     guardar(fig, destinos, 'grafica-conexion-banco.png')
 
 
-def filtro_lc(destinos):
+def filtro_lc(destinos: list[pathlib.Path]) -> None:
     """Tensión de la carga del filtro LC (1 mH, 2 mF, 800 V) ante un escalón de 100 A, con tres R_d."""
     inductancia, capacidad, i_o = 1e-3, 2e-3, 100.0
     omega_0 = 1 / math.sqrt(inductancia * capacidad)
     z_0 = math.sqrt(inductancia / capacidad)
 
-    def con_rd_de_t(t):
+    def con_rd_de_t(t: Tiempo) -> Tiempo:
         return 800 - 100 * np.exp(-500 * t) * np.sin(500 * t)
 
-    def critico_de_t(t):
+    def critico_de_t(t: Tiempo) -> Tiempo:
         return 800 - i_o / capacidad * t * np.exp(-omega_0 * t)
 
     t_seconds = np.linspace(0, 20e-3, 4000)
@@ -218,7 +227,7 @@ def filtro_lc(destinos):
     guardar(fig, destinos, 'grafica-filtro-lc.png')
 
 
-def ttr(destinos):
+def ttr(destinos: list[pathlib.Path]) -> None:
     """Tensión transitoria de restablecimiento con L_s = 2.2185 mH, C = 20 nF y tres resistores."""
     capacidad = 20e-9
     omega_0 = 1 / math.sqrt(L_RED * capacidad)
@@ -258,7 +267,7 @@ def ttr(destinos):
     guardar(fig, destinos, 'grafica-ttr.png')
 
 
-def esquema_back_to_back(destinos):
+def esquema_back_to_back(destinos: list[pathlib.Path]) -> None:
     """Ejemplo de la sección 8.3: el banco 1, cargado a V_m, se descarga sobre el banco 2 por 20 µH y 0.05 Ω."""
     x0, x1, alto = 0, 15, 4.5
     with esquemas.dibujo() as d:
@@ -290,7 +299,7 @@ def esquema_back_to_back(destinos):
     esquemas.guardar(d, destinos, 'esquema-back-to-back')
 
 
-def esquema_conexion_banco(destinos):
+def esquema_conexion_banco(destinos: list[pathlib.Path]) -> None:
     """Ejemplo de la sección 8.5: la red como fuente de cd V_m detrás de R_s y L_s, y el banco descargado."""
     x0, x1, alto = 0, 17, 4.5
     with esquemas.dibujo() as d:
@@ -320,7 +329,7 @@ def esquema_conexion_banco(destinos):
     esquemas.guardar(d, destinos, 'esquema-conexion-banco')
 
 
-def esquema_filtro_lc(destinos):
+def esquema_filtro_lc(destinos: list[pathlib.Path]) -> None:
     """Ejemplo de la sección 8.6: bus de 800 V, L con R_d en paralelo, C y la carga de 100 A (fuente de corriente)."""
     xa, xs, xo, xc = 0, 3, 11, 15
     alto, arriba = 4.5, 7
@@ -361,7 +370,7 @@ def esquema_filtro_lc(destinos):
     esquemas.guardar(d, destinos, 'esquema-filtro-lc')
 
 
-def esquema_ttr(destinos):
+def esquema_ttr(destinos: list[pathlib.Path]) -> None:
     """Ejemplo de la sección 8.7: fuente de cd V_m, L_s, C y R en la barra, y el interruptor que abre la falla."""
     xa, xb, xr, xf = 0, 9, 12.5, 19
     alto = 4.5
@@ -398,7 +407,7 @@ def esquema_ttr(destinos):
     esquemas.guardar(d, destinos, 'esquema-ttr')
 
 
-def main():
+def main() -> None:
     """Dibuja las gráficas y los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:

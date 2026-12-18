@@ -7,8 +7,9 @@
 #    línea de comandos de Windows);
 # 2. las pruebas, siempre, en paralelo (pytest-xdist; cada archivo de pruebas en un mismo proceso, para que los
 #    lotes de Octave de una carpeta corran una sola vez);
-# 3. el sitio (make docs), si cambió algo de lo que lo construye;
-# 4. las diapositivas, si cambió algo de lo que las genera: se generan todas (nunca un mazo suelto dentro de
+# 3. las pruebas de JavaScript (make test-js), si cambió un script del sitio o de tools/;
+# 4. el sitio (make docs), si cambió algo de lo que lo construye;
+# 5. las diapositivas, si cambió algo de lo que las genera: se generan todas (nunca un mazo suelto dentro de
 #    slides/) y se revisan sólo los mazos cambiados, o todos si cambió algo común (_quarto.yml, estilo.scss, una
 #    imagen fuera de img/capNN/, check_slides.mjs o la imagen de Quarto).
 #
@@ -37,6 +38,13 @@ fi
 
 echo '== pruebas'
 "$make" test PYTEST_ARGS='-n auto --dist loadfile'
+
+echo '== pruebas de JavaScript'
+if hay '^(docs/assets/js/|tools/[a-z_]+(\.test)?\.mjs$|tools/package)'; then
+  "$make" test-js
+else
+  echo 'sin cambios que las afecten: no se corren'
+fi
 
 echo '== sitio'
 sitio='^(docs/|mkdocs\.yml$|tools/[a-z_]+_hook\.py$|tools/octave-lite/|tools/construir_octave_lite\.py$'

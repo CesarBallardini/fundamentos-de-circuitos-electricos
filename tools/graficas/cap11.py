@@ -11,6 +11,7 @@ Uso: uv run --frozen --group graficas python -X utf8 -I tools/graficas/cap11.py 
 import math
 import pathlib
 import sys
+from typing import TYPE_CHECKING, cast
 
 import matplotlib
 
@@ -23,6 +24,13 @@ from matplotlib.patches import FancyArrowPatch  # noqa: E402
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import esquemas  # noqa: E402
 from esquemas import NOTA, elm, nodo, secundario  # noqa: E402
+
+if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
+    from collections.abc import Callable
+
+    import numpy.typing as npt
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
 
 AZUL = '#257de0'
 AZUL_OSCURO = '#1a4f8f'
@@ -75,14 +83,14 @@ Z_TRAMO_1, Z_TRAMO_2 = 1.2 + 2.4j, 0.9 + 1.8j
 Z_CARGA_B, Z_CARGA_C, Z_BANCO = 60 + 30j, 80 + 40j, -250j
 
 
-def guardar(fig, destinos, nombre):
+def guardar(fig: Figure, destinos: list[pathlib.Path], nombre: str) -> None:
     """Guarda la figura en cada carpeta de salida y la cierra."""
     for carpeta in destinos:
         fig.savefig(carpeta / nombre, dpi=150)
     plt.close(fig)
 
 
-def biseccion(funcion, inferior, superior):
+def biseccion(funcion: Callable[[float], float], inferior: float, superior: float) -> float:
     """Raíz de una función continua que cambia de signo entre los dos extremos."""
     f_inferior = funcion(inferior)
     for _ in range(80):
@@ -95,7 +103,7 @@ def biseccion(funcion, inferior, superior):
     return (inferior + superior) / 2
 
 
-def potencia_instantanea(destinos):
+def potencia_instantanea(destinos: list[pathlib.Path]) -> None:
     """Ejemplo 11.1: v(t), i(t) y p(t) con su promedio, durante un período de la tensión."""
     periodo_ms = 2 * math.pi / OMEGA_1 * 1000
     promedio = 0.5 * V_M * I_M * math.cos(THETA_V - THETA_I)
@@ -155,7 +163,7 @@ def potencia_instantanea(destinos):
     guardar(fig, destinos, 'grafica-potencia-instantanea.png')
 
 
-def corriente_armonicos(t_s):
+def corriente_armonicos(t_s: float | np.ndarray) -> float | np.ndarray:
     """Corriente instantánea del ejemplo de los armónicos (A)."""
     return sum(
         math.sqrt(2) * valor_rms * np.cos(orden * OMEGA_RED * t_s + math.radians(fase))
@@ -163,7 +171,7 @@ def corriente_armonicos(t_s):
     )
 
 
-def derivada_armonicos(t_s):
+def derivada_armonicos(t_s: float) -> float:
     """Derivada de la corriente con armónicos (A/s)."""
     return sum(
         -math.sqrt(2) * valor_rms * orden * OMEGA_RED * math.sin(orden * OMEGA_RED * t_s + math.radians(fase))
@@ -171,7 +179,7 @@ def derivada_armonicos(t_s):
     )
 
 
-def armonicos(destinos):
+def armonicos(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original: corriente con armónicos, su fundamental y su valor eficaz."""
     i_rms = math.sqrt(sum(valor_rms**2 for valor_rms, _ in ARMONICAS.values()))
     t_ms = np.linspace(0, 20, 4001)
@@ -214,25 +222,32 @@ def armonicos(destinos):
     guardar(fig, destinos, 'grafica-armonicos.png')
 
 
-def perdidas_kw(fp):
+def perdidas_kw(fp: float) -> float:
     """Pérdidas trifásicas del alimentador con la tensión de la planta fija (kW)."""
     corriente = P_PLANTA / (3 * V_FASE * fp)
     return 3 * corriente**2 * R_ALIMENTADOR / 1000
 
 
-def potencia_banco_mvar(fp_final):
+def potencia_banco_mvar(fp_final: float) -> float:
     """Potencia reactiva del banco para llevar la planta de FP_INICIAL a fp_final (Mvar)."""
     return P_PLANTA * (math.tan(math.acos(FP_INICIAL)) - math.tan(math.acos(fp_final))) / 1e6
 
 
-def flecha(ax, origen, fin, color, ancho=3.0, estilo='-|>'):
+def flecha(
+    ax: Axes,
+    origen: tuple[float, float],
+    fin: tuple[float, float],
+    color: str,
+    ancho: float = 3.0,
+    estilo: str = '-|>',
+) -> None:
     """Dibuja una flecha entre dos puntos (x, y)."""
     ax.add_patch(
         FancyArrowPatch(origen, fin, arrowstyle=estilo, mutation_scale=24, color=color, lw=ancho, shrinkA=0, shrinkB=0)
     )
 
 
-def correccion_fp(destinos):
+def correccion_fp(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original del banco: triángulos de potencia y efecto del fp final sobre el banco y las pérdidas."""
     p_mw = P_PLANTA / 1e6
     q_1 = p_mw * math.tan(math.acos(FP_INICIAL))
@@ -310,21 +325,26 @@ def correccion_fp(destinos):
     guardar(fig, destinos, 'grafica-correccion-fp.png')
 
 
-def potencia_envio(resistencia, delta_grados):
+def potencia_envio(
+    resistencia: float | np.ndarray, delta_grados: float | np.ndarray
+) -> np.complex128 | npt.NDArray[np.complex128]:
     """Potencia compleja trifásica que la barra A inyecta en la línea (MVA), con V_B atrasada delta_grados."""
     v_b = V_B_KV * np.exp(-1j * np.radians(delta_grados))
-    return V_A_KV * np.conj((V_A_KV - v_b) / (resistencia + 1j * X_LINEA))
+    # cast: los stubs de numpy pierden el dtype en np.exp y np.conj (dtype[Any]) e infieren float64 para el producto.
+    return cast(
+        'np.complex128 | npt.NDArray[np.complex128]', V_A_KV * np.conj((V_A_KV - v_b) / (resistencia + 1j * X_LINEA))
+    )
 
 
-def texto_negativo(valor, formato):
+def texto_negativo(valor: float, formato: str) -> str:
     """Número con el signo menos tipográfico."""
     return format(valor, formato).replace('-', '−')
 
 
-def flujo_dos_barras(destinos):
+def flujo_dos_barras(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original: potencia transportada por la línea en función del ángulo y de la resistencia."""
-    exacta = potencia_envio(R_LINEA, DELTA_GRADOS)
-    sin_r = potencia_envio(0.0, DELTA_GRADOS)
+    exacta = complex(potencia_envio(R_LINEA, DELTA_GRADOS))
+    sin_r = complex(potencia_envio(0.0, DELTA_GRADOS))
     p_maxima = V_A_KV * V_B_KV / X_LINEA
     r_q_nula = biseccion(lambda r: float(np.imag(potencia_envio(r, DELTA_GRADOS))), 0.0, R_LINEA)
     print(
@@ -386,7 +406,7 @@ def flujo_dos_barras(destinos):
     guardar(fig, destinos, 'grafica-flujo-dos-barras.png')
 
 
-def balance_alimentador(destinos):
+def balance_alimentador(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original del alimentador: las potencias complejas de los elementos sumadas en el plano P–Q."""
     v_s = V_FASE
     y_1, y_2 = 1 / Z_TRAMO_1, 1 / Z_TRAMO_2
@@ -462,7 +482,7 @@ def balance_alimentador(destinos):
 MAS_MENOS = ('+', '', '−')
 
 
-def fuente_fasorial(x, abajo, arriba, rotulo):
+def fuente_fasorial(x: float, abajo: float, arriba: float, rotulo: str) -> elm.Element:
     """Una fuente de tensión fasorial vertical (círculo con + y −, el + arriba), con el rótulo a la izquierda."""
     elm.Line().up().at((x, abajo)).length((arriba - abajo - 3) / 2)
     fuente = elm.SourceV().up().label(rotulo, loc='top', ofst=0.3)
@@ -470,7 +490,7 @@ def fuente_fasorial(x, abajo, arriba, rotulo):
     return fuente
 
 
-def rama_rl(x, arriba, abajo, r, x_l, loc='bot', previo=0.5):
+def rama_rl(x: float, arriba: float, abajo: float, r: str, x_l: str, loc: str = 'bot', previo: float = 0.5) -> None:
     """Una rama vertical con un resistor y un inductor en serie, de arriba hacia abajo, con conductor hasta abajo."""
     elm.Line().down().at((x, arriba)).length(previo)
     elm.Resistor().down().label(r, loc=loc)
@@ -478,7 +498,7 @@ def rama_rl(x, arriba, abajo, r, x_l, loc='bot', previo=0.5):
     elm.Line().down().toy(abajo)
 
 
-def esquema_ejemplo_11_2(destinos):
+def esquema_ejemplo_11_2(destinos: list[pathlib.Path]) -> None:
     """El ejemplo 11.2 del libro, sin figura: 120∠0° V aplicados a Z = 30 − j70 Ω (resistor y capacitor en serie)."""
     ancho, alto = 6, 5
     with esquemas.dibujo() as d:
@@ -495,7 +515,7 @@ def esquema_ejemplo_11_2(destinos):
     esquemas.guardar(d, destinos, 'esquema-ejemplo-11-2')
 
 
-def esquema_ejemplo_11_9(destinos):
+def esquema_ejemplo_11_9(destinos: list[pathlib.Path]) -> None:
     """El ejemplo 11.9 del libro, sin figura: la carga en serie que resulta, 25.98 Ω y 212.2 µF, con v e i dadas."""
     ancho, alto = 8, 8
     with esquemas.dibujo() as d:
@@ -515,7 +535,7 @@ def esquema_ejemplo_11_9(destinos):
     esquemas.guardar(d, destinos, 'esquema-ejemplo-11-9')
 
 
-def esquema_ejemplo_11_15(destinos):
+def esquema_ejemplo_11_15(destinos: list[pathlib.Path]) -> None:
     """El ejemplo 11.15 del libro, sin figura: carga de 4 kW con fp 0.8 atrasado y el capacitor en paralelo."""
     xc, xl, alto = 5, 10, 7
     with esquemas.dibujo() as d:
@@ -536,7 +556,7 @@ def esquema_ejemplo_11_15(destinos):
     esquemas.guardar(d, destinos, 'esquema-ejemplo-11-15')
 
 
-def esquema_dos_barras(destinos):
+def esquema_dos_barras(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 11.6: la línea entre las barras A y B, por fase y en valores eficaces."""
     xb, alto = 11, 6
     with esquemas.dibujo() as d:
@@ -560,7 +580,7 @@ def esquema_dos_barras(destinos):
     esquemas.guardar(d, destinos, 'esquema-dos-barras')
 
 
-def esquema_alimentador(destinos):
+def esquema_alimentador(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 11.7: alimentador radial de dos tramos, dos cargas y un banco, por fase."""
     xb, xc, xk, alto = 8, 16, 20, 8
     with esquemas.dibujo() as d:
@@ -595,7 +615,7 @@ def esquema_alimentador(destinos):
     esquemas.guardar(d, destinos, 'esquema-alimentador')
 
 
-def esquema_banco_planta(destinos):
+def esquema_banco_planta(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 11.8: planta de 3 MW con fp 0.78, alimentador y banco, por fase."""
     xp, xc, alto = 10, 14, 7
     with esquemas.dibujo() as d:
@@ -624,7 +644,7 @@ def esquema_banco_planta(destinos):
     esquemas.guardar(d, destinos, 'esquema-banco-planta')
 
 
-def esquemas_propios(destinos):
+def esquemas_propios(destinos: list[pathlib.Path]) -> None:
     """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
     with matplotlib.rc_context():
         matplotlib.rcdefaults()
@@ -636,7 +656,7 @@ def esquemas_propios(destinos):
         esquema_banco_planta(destinos)
 
 
-def main():
+def main() -> None:
     """Dibuja las gráficas y los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:

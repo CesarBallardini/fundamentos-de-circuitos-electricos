@@ -1,6 +1,12 @@
 """Pruebas del hook que saca el contenido de las cajas «Código del …» a archivos propios (tools/)."""
 
-from cajas_diferidas_hook import diferir, nombre_de_archivo
+from typing import cast
+
+from mkdocs.config.defaults import MkDocsConfig
+from mkdocs.structure.files import File, Files
+from mkdocs.structure.pages import Page
+
+from cajas_diferidas_hook import diferir, nombre_de_archivo, on_page_content
 
 CUERPO = (
     '<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" '
@@ -51,3 +57,20 @@ def test_otras_cajas_y_admoniciones_no_cambian():
         ]
     )
     assert diferir(pagina) == (pagina, {})
+
+
+def test_el_hook_escribe_las_cajas_junto_a_la_pagina(tmp_path):
+    archivo = File('respuestas/cap08.md', str(tmp_path / 'docs'), str(tmp_path / 'site'), use_directory_urls=True)
+    # Config.__new__ de mkdocs está anotado como «-> Config», así que pyright no ve que MkDocsConfig() da una
+    # MkDocsConfig.
+    config = cast('MkDocsConfig', MkDocsConfig())
+    pagina = Page(None, archivo, config)
+    html = on_page_content(f'<p>A.</p>\n{caja("Código del problema 8.1")}', pagina, config, Files([archivo]))
+    assert 'href="cajas/problema-8-1.html"' in html
+    assert 'tabbed-set' not in html
+    escrito = tmp_path / 'site' / 'respuestas' / 'cap08' / 'cajas' / 'problema-8-1.html'
+    assert escrito.read_bytes() == diferir(caja('Código del problema 8.1'))[1]['problema-8-1.html'].encode()
+    # Una página sin cajas no crea la carpeta.
+    otro = File('apuntes/cap01.md', str(tmp_path / 'docs'), str(tmp_path / 'site'), use_directory_urls=True)
+    assert on_page_content('<p>Sin cajas.</p>', Page(None, otro, config), config, Files([otro])) == '<p>Sin cajas.</p>'
+    assert not (tmp_path / 'site' / 'apuntes').exists()

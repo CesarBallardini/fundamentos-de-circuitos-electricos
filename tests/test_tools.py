@@ -37,7 +37,9 @@ def test_cmap_parte_en_bloques_de_cien():
     ],
 )
 def test_tablas_de_glifos(font, key, expected):
-    assert table_for(font)[key] == expected
+    tabla = table_for(font)
+    assert tabla is not None
+    assert tabla[key] == expected
 
 
 def test_fuentes_de_texto_no_se_tocan():
@@ -80,6 +82,93 @@ def _drawing(rect, kinds, fill=None, color=(0, 0, 0)):
 )
 def test_is_decoration(drawing, expected):
     assert is_decoration(drawing, AREA) is expected
+
+
+def test_sections_de_capitulos_y_apendices():
+    from extract_pages import sections
+
+    doc = pymupdf.open()
+    for _ in range(7):
+        doc.new_page()
+    toc = [
+        [1, 'Capítulo 1. Variables eléctricas ', 1],
+        [1, 'Capítulo 2. Leyes básicas', 3],
+        [1, 'Apéndice A. Ecuaciones simultáneas', 5],
+        [1, 'Apéndice B. Números complejos', 6],
+    ]
+    doc.set_toc(toc)
+    # Cada uno termina en la página anterior a la del siguiente (0-based); el último, en la última del PDF.
+    assert sections(doc) == [
+        ('cap01', 'Variables eléctricas', 0, 1),
+        ('cap02', 'Leyes básicas', 2, 3),
+        ('apA', 'Ecuaciones simultáneas', 4, 4),
+        ('apB', 'Números complejos', 5, 6),
+    ]
+    doc.set_toc([[1, 'Prefacio', 1], [1, 'Índice', 7]])
+    assert sections(doc) == []
+
+
+def test_texto_de_la_pagina_en_orden_de_lectura():
+    from extract_pages import page_text, text_lines
+
+    doc = pymupdf.open()
+    pagina = doc.new_page(width=600, height=800)
+    assert page_text(pagina) == ''
+    assert text_lines(pagina) == []
+    pagina.insert_text((60, 500), 'Abajo.', fontname='tiro', fontsize=9)
+    pagina.insert_text((60, 100), 'Arriba.', fontname='tiro', fontsize=9)
+    texto = page_text(pagina)
+    assert texto.index('Arriba.') < texto.index('Abajo.')
+    lineas = sorted(text_lines(pagina), key=lambda par: par[0].y0)
+    assert [t for _, t in lineas] == ['Arriba.', 'Abajo.']
+    assert lineas[0][0].y1 < 105 and lineas[1][0].y0 > 485
+
+
+def test_figure_regions_con_su_rotulo_y_sin_el_texto():
+    from extract_pages import figure_regions
+
+    doc = pymupdf.open()
+    pagina = doc.new_page(width=600, height=800)
+    pagina.draw_rect(pymupdf.Rect(100, 100, 200, 180))
+    pagina.draw_line((120, 120), (180, 160))
+    pagina.insert_text((205, 145), '5 V', fontname='tiro', fontsize=8)  # rótulo junto al dibujo
+    pagina.insert_text((60, 400), 'Un párrafo del texto corrido, lejos de la figura y bastante largo.', fontsize=9)
+    [region] = figure_regions(pagina)
+    rotulo = pagina.search_for('5 V')[0]
+    assert region.contains(pymupdf.Rect(100, 100, 200, 180))
+    assert region.contains(rotulo)
+    assert region.y1 < 390
+
+
+def _fuente_con_codificacion(doc, codificacion):
+    """Una fuente Type 1 (sin página) cuya /Encoding es `codificacion`: un nombre o un diccionario aparte."""
+    if codificacion.startswith('<<'):
+        xref = doc.get_new_xref()
+        doc.update_object(xref, codificacion)
+        codificacion = f'{xref} 0 R'
+    fuente = doc.get_new_xref()
+    doc.update_object(
+        fuente, f'<< /Type /Font /Subtype /Type1 /BaseFont /MathematicalPi-One /Encoding {codificacion} >>'
+    )
+    return fuente
+
+
+def test_differences_y_codificacion_base():
+    from fix_pdf_unicode import base_decoder, differences
+
+    doc = pymupdf.open()
+    mac = _fuente_con_codificacion(
+        doc, '<< /Type /Encoding /BaseEncoding /MacRomanEncoding /Differences [32 /H11005 /H11001 40 /H9266] >>'
+    )
+    assert differences(doc, mac) == {32: 'H11005', 33: 'H11001', 40: 'H9266'}
+    assert base_decoder(doc, mac)(0x8A) == 'ä'  # en MacRoman; en cp1252 sería «Š»
+    win = _fuente_con_codificacion(doc, '/WinAnsiEncoding')
+    assert differences(doc, win) == {}
+    decode = base_decoder(doc, win)
+    assert decode(0x8A) == 'Š'
+    assert decode(0x81) == '\x81'  # sin carácter en cp1252: queda el código
+    sin_tabla = _fuente_con_codificacion(doc, '<< /Type /Encoding /BaseEncoding /WinAnsiEncoding >>')
+    assert differences(doc, sin_tabla) == {}
 
 
 def test_formatear_respuestas():

@@ -57,6 +57,15 @@ repos:
         language: system
         types: [python]
 
+      # Tipos de tools/ y tests/ ([tool.pyright] en pyproject.toml). Mira el proyecto entero, no sólo los archivos
+      # cambiados: un cambio de firma rompe a quien la llama en otro archivo.
+      - id: pyright
+        name: pyright (tipos de tools/ y tests/)
+        entry: uv run --frozen --group doc --group book --group exercises --group graficas pyright
+        language: system
+        types: [python]
+        pass_filenames: false
+
       - id: uv-lock-check
         name: uv lock --check
         description: falla si uv.lock no está al día con pyproject.toml

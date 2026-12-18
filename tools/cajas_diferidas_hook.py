@@ -13,6 +13,12 @@ nombres de archivo quedan como estaban. La búsqueda del sitio ya no indexa el c
 import html
 import re
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
+    from mkdocs.config.defaults import MkDocsConfig
+    from mkdocs.structure.files import Files
+    from mkdocs.structure.pages import Page
 
 CAJA = re.compile(
     r'(?P<apertura><details class="example">\s*<summary>(?P<titulo>Código del (?P<que>[^<]+))</summary>)'
@@ -30,7 +36,7 @@ def diferir(contenido: str) -> tuple[str, dict[str, str]]:
     """Devuelve el HTML de la página con las cajas vacías y, por archivo, el HTML de cada caja."""
     archivos: dict[str, str] = {}
 
-    def reemplazo(m: re.Match) -> str:
+    def reemplazo(m: re.Match[str]) -> str:
         base = nombre_de_archivo(m['que'])
         nombre, n = f'{base}.html', 2
         while nombre in archivos:
@@ -43,7 +49,7 @@ def diferir(contenido: str) -> tuple[str, dict[str, str]]:
     return CAJA.sub(reemplazo, contenido), archivos
 
 
-def on_page_content(html_pagina, page, config, files, **kwargs):
+def on_page_content(html_pagina: str, page: Page, config: MkDocsConfig, files: Files, **kwargs: object) -> str:
     """Escribe las cajas de la página en cajas/ junto a ella y las deja vacías en la página."""
     contenido, archivos = diferir(html_pagina)
     if archivos:

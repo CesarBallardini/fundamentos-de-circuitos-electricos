@@ -19,6 +19,7 @@ import json
 import pathlib
 import re
 import sys
+from typing import Any, cast
 
 import pymupdf
 
@@ -26,7 +27,7 @@ PAGE_DPI = 150
 FIG_DPI = 200
 
 
-def sections(doc):
+def sections(doc: pymupdf.Document) -> list[tuple[str, str, int, int]]:
     """(clave, título, primera página 0-based, última 0-based) de capítulos y apéndices."""
     toc = doc.get_toc()
     out = []
@@ -44,7 +45,7 @@ def sections(doc):
     return out
 
 
-def merge(rects, gap):
+def merge(rects: list[pymupdf.Rect], gap: float) -> list[pymupdf.Rect]:
     """Une los rectángulos que se tocan o quedan a menos de `gap` puntos, hasta que no quede ninguno por unir."""
     rects = [pymupdf.Rect(r) for r in rects]
     changed = True
@@ -64,7 +65,7 @@ def merge(rects, gap):
     return rects
 
 
-def is_decoration(drawing, area):
+def is_decoration(drawing: dict[str, Any], area: pymupdf.Rect) -> bool:
     """Marcas de corte, filetes de columna y los recuadros grises de "Ejemplo" o "Problema de práctica"."""
     r = drawing['rect']
     if r.get_area() >= 0.5 * area.get_area():
@@ -82,10 +83,12 @@ def is_decoration(drawing, area):
     return False
 
 
-def text_lines(page):
+def text_lines(page: pymupdf.Page) -> list[tuple[pymupdf.Rect, str]]:
     """Devuelve las líneas de texto de la página como pares (rectángulo, texto)."""
     lines = []
-    for block in page.get_text('dict')['blocks']:
+    # get_text da un str o un dict según el formato pedido y su tipo no lo distingue: con 'dict' es un dict.
+    contenido = cast('dict[str, Any]', page.get_text('dict'))
+    for block in contenido['blocks']:
         for line in block.get('lines', []):
             text = ''.join(s['text'] for s in line['spans']).strip()
             if text:
@@ -93,7 +96,7 @@ def text_lines(page):
     return lines
 
 
-def figure_regions(page):
+def figure_regions(page: pymupdf.Page) -> list[pymupdf.Rect]:
     """Detecta las figuras de la página: fotos y grupos de dibujos vectoriales, con sus rótulos."""
     area = page.rect
     lines = text_lines(page)
@@ -125,13 +128,13 @@ def figure_regions(page):
     return merge(regions, 2)
 
 
-def page_text(page):
+def page_text(page: pymupdf.Page) -> str:
     """Devuelve el texto de la página por bloques, en orden de lectura aproximado."""
     blocks = page.get_text('blocks', sort=True)
     return '\n\n'.join(b[4].strip() for b in blocks if b[6] == 0 and b[4].strip())
 
 
-def main(pdf, work_root, libro, keys):
+def main(pdf: str, work_root: str | pathlib.Path, libro: str | pathlib.Path, keys: set[str]) -> None:
     """Procesa cada capítulo o apéndice pedido (todos si `keys` está vacío)."""
     doc = pymupdf.open(pdf)
     work_root, libro = pathlib.Path(work_root), pathlib.Path(libro)
@@ -142,7 +145,7 @@ def main(pdf, work_root, libro, keys):
         (work / 'pages').mkdir(parents=True, exist_ok=True)
         img = libro / 'img' / key
         img.mkdir(parents=True, exist_ok=True)
-        manifest = {'key': key, 'title': title, 'pdf_pages': [first + 1, last + 1], 'pages': []}
+        manifest: dict[str, Any] = {'key': key, 'title': title, 'pdf_pages': [first + 1, last + 1], 'pages': []}
         for pno in range(first, last + 1):
             page = doc[pno]
             stem = f'p{pno + 1:04d}'

@@ -12,21 +12,26 @@ import logging
 import os
 import shutil
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from mkdocs.exceptions import PluginError
+
+if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
+    from mkdocs.config.defaults import MkDocsConfig
 
 DIST = Path(__file__).resolve().parent.parent / '.cache' / 'octave-lite' / 'dist'
 log = logging.getLogger('mkdocs.hooks.octave_lite')
 
 
-def _copiar(origen: Path, destino: Path) -> None:
+def _copiar(origen: str, destino: str) -> None:
+    """Enlace duro de origen en destino o, si el sistema de archivos no lo permite, una copia."""
     try:
         os.link(origen, destino)
     except OSError:
         shutil.copy2(origen, destino)
 
 
-def on_post_build(config, **kwargs):
+def on_post_build(config: MkDocsConfig, **kwargs: object) -> None:
     """Copia el sitio de Octave a <sitio>/octave/."""
     if not (DIST / 'repl' / 'index.html').exists():
         if os.environ.get('MKDOCS_OCTAVE_OBLIGATORIO') == '1':

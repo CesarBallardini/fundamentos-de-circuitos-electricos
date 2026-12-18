@@ -12,6 +12,7 @@ Uso: uv run --frozen --group graficas python -X utf8 -I tools/graficas/cap16.py 
 import math
 import pathlib
 import sys
+from typing import TYPE_CHECKING, Protocol, overload
 
 import matplotlib
 
@@ -25,6 +26,12 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import esquemas  # noqa: E402
 from esquemas import elm, nodo, secundario  # noqa: E402
 from schemdraw import dsp  # noqa: E402
+
+if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
+    from collections.abc import Callable
+
+    import numpy.typing as npt
+    from matplotlib.figure import Figure
 
 AZUL = '#257de0'
 NARANJA = '#f47230'
@@ -76,33 +83,49 @@ L_LAZO = X_LAZO / OMEGA_RED
 C_SERIE = 1 / (OMEGA_RED * X_SERIE)
 
 
-def guardar(fig, destinos, nombre):
+def guardar(fig: Figure, destinos: list[pathlib.Path], nombre: str) -> None:
     """Guarda la figura en cada carpeta de salida y la cierra."""
     for carpeta in destinos:
         fig.savefig(carpeta / nombre, dpi=150)
     plt.close(fig)
 
 
-def maximo(funcion, desde, hasta):
+def maximo(funcion: Callable[[float], float], desde: float, hasta: float) -> tuple[float, float]:
     """Máximo exacto (optimización acotada) de una función escalar en un intervalo."""
     resultado = optimize.minimize_scalar(
         lambda t: -funcion(t), bounds=(desde, hasta), method='bounded', options={'xatol': 1e-13}
     )
+    # minimize_scalar admite métodos propios que devuelven cualquier objeto; con 'bounded' es un OptimizeResult.
+    if not isinstance(resultado, optimize.OptimizeResult):
+        raise TypeError(f'minimize_scalar devolvió {type(resultado).__name__}, no un OptimizeResult')
     return resultado.x, float(funcion(resultado.x))
 
 
-def suma_residuos(num, den):
+class Senal(Protocol):
+    """Función del tiempo que devuelve un valor para un instante y un arreglo para un arreglo de instantes."""
+
+    @overload
+    def __call__(self, t: float) -> float: ...
+    @overload
+    def __call__(self, t: np.ndarray) -> np.ndarray: ...
+
+
+def suma_residuos(num: npt.ArrayLike, den: npt.ArrayLike) -> Senal:
     """Función del tiempo (forma cerrada) que es la inversa de num/den por fracciones parciales."""
     residuos, polos, _ = signal.residue(num, den)
 
-    def f(t):
+    @overload
+    def f(t: float) -> float: ...
+    @overload
+    def f(t: np.ndarray) -> np.ndarray: ...
+    def f(t: float | np.ndarray) -> float | np.ndarray:
         t = np.asarray(t, dtype=float)
         return sum((r * np.exp(p * t)).real for r, p in zip(residuos, polos, strict=True))
 
     return f
 
 
-def superposicion(destinos):
+def superposicion(destinos: list[pathlib.Path]) -> None:
     """Ejemplo 16.4 del libro: v1(t) y sus tres partes por superposición (ejemplo 16.5)."""
     den = np.polymul([1, 1], [1, 2])
     partes = [
@@ -137,7 +160,7 @@ def superposicion(destinos):
     guardar(fig, destinos, 'grafica-superposicion.png')
 
 
-def carga_atrapada(destinos):
+def carga_atrapada(destinos: list[pathlib.Path]) -> None:
     """Reconexión del banco con la fuente Vm cos(ωt) y tres tensiones iniciales del banco."""
     casos = [(0.0, 'banco descargado', AZUL), (-V_M, 'carga atrapada $-V_m$', NARANJA), (V_M, 'carga $+V_m$', AGUA)]
     den = np.polymul([1, 0, OMEGA_RED**2], [L_RED * C_BANCO, R_RED * C_BANCO, 1])
@@ -181,7 +204,7 @@ def carga_atrapada(destinos):
     guardar(fig, destinos, 'grafica-carga-atrapada.png')
 
 
-def alimentador_estado(destinos):
+def alimentador_estado(destinos: list[pathlib.Path]) -> None:
     """Simulación del modelo de estado x' = Ax + Bu del tramo de alimentador con scipy.signal.lsim."""
     a = np.array([[-1 / (R_CARGA * C_TRAMO), 1 / C_TRAMO], [-1 / L_TRAMO, -R_TRAMO / L_TRAMO]])
     b = np.array([[0, -1 / C_TRAMO], [1 / L_TRAMO, 0]])
@@ -243,7 +266,7 @@ def alimentador_estado(destinos):
     guardar(fig, destinos, 'grafica-alimentador-estado.png')
 
 
-def polos_regulador(destinos):
+def polos_regulador(destinos: list[pathlib.Path]) -> None:
     """Lugar de los polos del lazo de regulación al variar K, y respuesta al escalón para dos ganancias."""
     den_abierto = np.polymul(np.polymul([TAU_A, 1], [TAU_E, 1]), [TAU_G, 1])
     k_critico = den_abierto[1] * den_abierto[2] / den_abierto[0] - den_abierto[3]
@@ -289,7 +312,7 @@ def polos_regulador(destinos):
     guardar(fig, destinos, 'grafica-polos-regulador.png')
 
 
-def compensacion_serie(destinos):
+def compensacion_serie(destinos: list[pathlib.Path]) -> None:
     """Polos de la línea compensada (y su corrimiento con una resistencia negativa) y la corriente de falla."""
     fig, (ax_p, ax_i) = plt.subplots(1, 2, figsize=(14, 5.8), gridspec_kw={'width_ratios': [1, 1.5]})
     for r_neg, color in ((0, AZUL), (5, AGUA), (10, TEXTO_2), (15, NARANJA)):
@@ -335,14 +358,14 @@ def compensacion_serie(destinos):
     guardar(fig, destinos, 'grafica-compensacion-serie.png')
 
 
-def tension(x, arriba, abajo, rotulo):
+def tension(x: float, arriba: float, abajo: float, rotulo: str) -> None:
     """La tensión entre dos alturas de la vertical x: + arriba, − abajo y el rótulo al medio, en azul."""
     for y, signo in ((arriba, '+'), (abajo, '−')):
         elm.Label().at((x, y)).label(signo, color=esquemas.AZUL, fontsize=22)
     elm.Label().at((x + 0.3, (arriba + abajo) / 2)).label(rotulo, color=esquemas.AZUL, halign='left')
 
 
-def esquema_carga_atrapada(destinos):
+def esquema_carga_atrapada(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 16.3, inciso a): el banco reconectado, en s, con la carga atrapada v0/s."""
     ancho, alto = 10, 7
     with esquemas.dibujo() as d:
@@ -367,7 +390,7 @@ def esquema_carga_atrapada(destinos):
     esquemas.guardar(d, destinos, 'esquema-carga-atrapada')
 
 
-def esquema_alimentador(destinos):
+def esquema_alimentador(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 16.5: tramo R-L, banco C, carga Rc y la corriente de perturbación id."""
     xc, xr, xi, alto = 9, 13, 17, 6
     with esquemas.dibujo() as d:
@@ -403,7 +426,7 @@ def esquema_alimentador(destinos):
     esquemas.guardar(d, destinos, 'esquema-alimentador-estado')
 
 
-def esquema_compensacion_serie(destinos):
+def esquema_compensacion_serie(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 16.6: lazo de falla de la línea con compensación serie, por fase."""
     ancho, alto = 15, 6
     with esquemas.dibujo() as d:
@@ -433,7 +456,7 @@ def esquema_compensacion_serie(destinos):
     esquemas.guardar(d, destinos, 'esquema-compensacion-serie')
 
 
-def esquema_lazo_regulacion(destinos):
+def esquema_lazo_regulacion(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 16.6.1: diagrama de bloques del lazo de regulación de tensión, en s."""
     senal = {'color': esquemas.AZUL, 'loc': 'top'}
     etapas = [
@@ -480,7 +503,7 @@ def esquema_lazo_regulacion(destinos):
     esquemas.guardar(d, destinos, 'esquema-lazo-regulacion')
 
 
-def esquemas_propios(destinos):
+def esquemas_propios(destinos: list[pathlib.Path]) -> None:
     """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
     with matplotlib.rc_context():
         matplotlib.rcdefaults()
@@ -490,7 +513,7 @@ def esquemas_propios(destinos):
         esquema_lazo_regulacion(destinos)
 
 
-def main():
+def main() -> None:
     """Genera las cinco gráficas y los esquemas en cada carpeta indicada en la línea de comandos."""
     destinos = [pathlib.Path(carpeta) for carpeta in sys.argv[1:]]
     for carpeta in destinos:

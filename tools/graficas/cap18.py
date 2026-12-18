@@ -7,12 +7,19 @@ import cmath
 import math
 import pathlib
 import sys
+from typing import TYPE_CHECKING, Any, overload
 
 import matplotlib
 
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+
+if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
+    from collections.abc import Callable
+
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
 
 AZUL = '#257de0'
 NARANJA = '#f47230'
@@ -52,14 +59,14 @@ TAU = 0.045
 N_PMU = 48
 
 
-def guardar(fig, destinos, nombre):
+def guardar(fig: Figure, destinos: list[pathlib.Path], nombre: str) -> None:
     """Guarda la figura en cada carpeta de salida y la cierra."""
     for carpeta in destinos:
         fig.savefig(carpeta / nombre, dpi=150)
     plt.close(fig)
 
 
-def raiz(funcion, a, b, pasos=200):
+def raiz(funcion: Callable[[float], float], a: float, b: float, pasos: int = 200) -> float:
     """Busca por bisección una raíz de la función en [a, b] (los signos en los extremos deben ser opuestos)."""
     fa = funcion(a)
     for _ in range(pasos):
@@ -72,7 +79,7 @@ def raiz(funcion, a, b, pasos=200):
     return (a + b) / 2
 
 
-def anotar(ax, texto, xy, xytext, **kw):
+def anotar(ax: Axes, texto: str, xy: tuple[float, float], xytext: tuple[float, float], **kw: Any) -> None:
     """Rótulo con una línea fina hasta el punto."""
     ax.annotate(
         texto,
@@ -85,17 +92,21 @@ def anotar(ax, texto, xy, xytext, **kw):
     )
 
 
-def senc(x):
+def senc(x: float | np.ndarray) -> float | np.ndarray:
     """Función senc del libro: el seno de x dividido por x, que vale 1 en x = 0."""
     return np.sinc(np.asarray(x) / math.pi)
 
 
-def i_falla(t):
+@overload
+def i_falla(t: float) -> float: ...
+@overload
+def i_falla(t: np.ndarray) -> np.ndarray: ...
+def i_falla(t: float | np.ndarray) -> float | np.ndarray:
     """Corriente de falla con asimetría máxima: Im (e^{-t/tau} - cos wt) para t >= 0."""
     return I_M * (np.exp(-np.asarray(t) / TAU) - np.cos(W_RED * np.asarray(t)))
 
 
-def serie_a_transformada(destinos):
+def serie_a_transformada(destinos: list[pathlib.Path]) -> None:
     """Tren de pulsos A = 10, tau = 2 (capítulo 17): T cn sobre la envolvente A tau senc(w tau/2) para T = 10 y 40."""
     a, ancho = 10.0, 2.0
     w = np.linspace(-3.2 * math.pi, 3.2 * math.pi, 4001)
@@ -120,7 +131,7 @@ def serie_a_transformada(destinos):
     guardar(fig, destinos, 'grafica-serie-a-transformada.png')
 
 
-def cd_decreciente(destinos):
+def cd_decreciente(destinos: list[pathlib.Path]) -> None:
     """Corriente de falla asimétrica en el tiempo y espectro de amplitud de su componente de cd (tau = 45 y 90 ms)."""
     t_p = raiz(lambda t: -math.exp(-t / TAU) / TAU + W_RED * math.sin(W_RED * t), 0.005, 0.0105)
     i_p = float(i_falla(t_p))
@@ -165,17 +176,17 @@ def cd_decreciente(destinos):
     guardar(fig, destinos, 'grafica-cd-decreciente.png')
 
 
-def espectro_falla(w, t_c):
+def espectro_falla(w: float | np.ndarray, t_c: float) -> np.ndarray:
     """Transformada de la corriente de falla entre 0 y t_c: suma de tres términos (1 - e^{(p - jw)tc})/(jw - p)."""
     w = np.asarray(w, dtype=float)
 
-    def termino(p):
+    def termino(p: complex) -> np.ndarray:
         return (1 - np.exp((p - 1j * w) * t_c)) / (1j * w - p)
 
     return I_M * (termino(-1 / TAU) - 0.5 * termino(1j * W_RED) - 0.5 * termino(-1j * W_RED))
 
 
-def energia_falla(destinos):
+def energia_falla(destinos: list[pathlib.Path]) -> None:
     """Densidad espectral de energía de la corriente de falla despejada en el primer cero después de 100 ms."""
     t_c = raiz(lambda t: float(i_falla(t)), 0.1045, 0.1055)
     # I^2 t en el tiempo, forma cerrada
@@ -188,7 +199,7 @@ def energia_falla(destinos):
     # Parseval: energía por hertz en frecuencias positivas, 2|F(2 pi f)|^2; regla del punto medio (no toca 50 Hz)
     paso = 1e-3
 
-    def banda(f_a, f_b):
+    def banda(f_a: float, f_b: float) -> float:
         f_m = np.arange(f_a + paso / 2, f_b, paso)
         return float(np.sum(2 * np.abs(espectro_falla(2 * math.pi * f_m, t_c)) ** 2) * paso)
 
@@ -219,7 +230,7 @@ def energia_falla(destinos):
     guardar(fig, destinos, 'grafica-energia-falla.png')
 
 
-def aliasing(destinos):
+def aliasing(destinos: list[pathlib.Path]) -> None:
     """Armónica 25 muestreada con 24 muestras por ciclo y frecuencia aparente en función de la real."""
     fs = 24 * F_RED
     t = np.linspace(0, T_RED, 4001)
@@ -253,7 +264,7 @@ def aliasing(destinos):
     guardar(fig, destinos, 'grafica-aliasing.png')
 
 
-def fasores_ventana():
+def fasores_ventana() -> tuple[np.ndarray, np.ndarray]:
     """Fasor eficaz de la corriente de falla, referido a t = 0, con la DFT de un ciclo (N = 48).
 
     Una ventana por cada muestra hasta 200 ms; devuelve los instantes de fin de ventana y los fasores.
@@ -274,7 +285,7 @@ def fasores_ventana():
     return np.array(fin), np.array(fasor)
 
 
-def dft_ciclo(destinos):
+def dft_ciclo(destinos: list[pathlib.Path]) -> None:
     """Respuesta de la DFT de un ciclo como filtro y módulo estimado de la corriente de falla con N = 48."""
     f = np.linspace(-200, 400, 6001)
     h = np.abs(senc(math.pi * (f - F_RED) * T_RED))
@@ -312,7 +323,7 @@ def dft_ciclo(destinos):
     guardar(fig, destinos, 'grafica-dft-ciclo.png')
 
 
-def tve_ventana(destinos):
+def tve_ventana(destinos: list[pathlib.Path]) -> None:
     """TVE y error de módulo del fasor de la corriente de falla según dónde termina la ventana de un ciclo."""
     fin, fasor = fasores_ventana()
     verdadero = -I_RMS  # 10 kA eficaces a 180°
@@ -344,7 +355,7 @@ def tve_ventana(destinos):
     guardar(fig, destinos, 'grafica-tve-ventana.png')
 
 
-def main():
+def main() -> None:
     """Dibuja las gráficas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:

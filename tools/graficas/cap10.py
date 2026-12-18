@@ -13,17 +13,27 @@ import functools
 import math
 import pathlib
 import sys
+from typing import TYPE_CHECKING, overload
 
 import matplotlib
 
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+from matplotlib.patches import Circle  # noqa: E402
 
 # python -I no agrega la carpeta del script a sys.path; el estilo común de los esquemas vive junto a este archivo.
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import esquemas  # noqa: E402
 from esquemas import elm, linea, nodo, ohm  # noqa: E402
+
+if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
+    from collections.abc import Callable
+
+    import numpy.typing as npt
+    import schemdraw
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
 
 AZUL = '#257de0'
 NARANJA = '#f47230'
@@ -56,15 +66,21 @@ X_RED_EXTERNA = 8.0
 Z_CARGA = complex(200, 60)
 B_BANCO = 1e-3
 
+# Un instante o una grilla de instantes: las funciones del tiempo de este capítulo aceptan los dos y devuelven
+# un valor o una grilla de valores.
+type Tiempo = float | npt.NDArray[np.float64]
 
-def guardar(fig, destinos, nombre):
+
+def guardar(fig: Figure, destinos: list[pathlib.Path], nombre: str) -> None:
     """Guarda la figura en cada carpeta de salida y la cierra."""
     for carpeta in destinos:
         fig.savefig(carpeta / nombre, dpi=150)
     plt.close(fig)
 
 
-def extremo(funcion, inferior, superior, signo=1.0, pasos=200):
+def extremo(
+    funcion: Callable[[float], float], inferior: float, superior: float, signo: float = 1.0, pasos: int = 200
+) -> tuple[float, float]:
     """Busca por sección áurea el máximo (signo 1) o el mínimo (signo -1) de una función unimodal en un intervalo."""
     razon = (math.sqrt(5) - 1) / 2
     a, b = inferior, superior
@@ -79,12 +95,17 @@ def extremo(funcion, inferior, superior, signo=1.0, pasos=200):
     return x, funcion(x)
 
 
-def superposicion(destinos):
+def superposicion(destinos: list[pathlib.Path]) -> None:
     """Ejemplo 10.6 del libro: las tres componentes de v_o y su suma en un período común de 2 pi s."""
     v_2 = 10 / (1 + 4j + (-5j * 4) / (4 - 5j))
     v_3 = 10j / (10j + 1 + (-2j * 4) / (4 - 2j)) * (-2j)
 
-    def v_o(t):
+    # v_o se evalúa en la grilla, para la gráfica, y en instantes sueltos, dentro de extremo().
+    @overload
+    def v_o(t: float) -> float: ...
+    @overload
+    def v_o(t: npt.NDArray[np.float64]) -> npt.NDArray[np.float64]: ...
+    def v_o(t: Tiempo) -> Tiempo:
         return -1 + abs(v_2) * np.cos(2 * t + cmath.phase(v_2)) + abs(v_3) * np.cos(5 * t + cmath.phase(v_3))
 
     t = np.linspace(0, 2 * math.pi, 20001)
@@ -127,7 +148,7 @@ def superposicion(destinos):
     guardar(fig, destinos, 'grafica-superposicion.png')
 
 
-def y_bus(h, con_banco=True):
+def y_bus(h: float, con_banco: bool = True) -> npt.NDArray[np.complex128]:
     """Matriz de admitancias de barra a la armónica h, con las fuentes de tensión apagadas."""
     y = np.zeros((3, 3), dtype=complex)
     for (i, j), z in LINEAS.items():
@@ -144,12 +165,12 @@ def y_bus(h, con_banco=True):
     return y
 
 
-def z_barra_2(h, con_banco=True):
+def z_barra_2(h: float, con_banco: bool = True) -> float:
     """Módulo de la impedancia vista desde la barra 2 a la armónica h."""
     return abs(np.linalg.inv(y_bus(h, con_banco))[1, 1])
 
 
-def barrido_armonico(destinos):
+def barrido_armonico(destinos: list[pathlib.Path]) -> None:
     """Ejemplo de la armónica: impedancia vista desde la barra 2 en función del orden armónico."""
     h = np.linspace(1, 15, 2801)
     con = np.array([z_barra_2(x) for x in h])
@@ -204,14 +225,14 @@ def barrido_armonico(destinos):
     guardar(fig, destinos, 'grafica-barrido-armonico.png')
 
 
-def fuente(ax, x, y, radio=0.32):
+def fuente(ax: Axes, x: float, y: float, radio: float = 0.32) -> None:
     """Dibuja una fuente de tensión senoidal: un círculo con una onda adentro."""
-    ax.add_patch(plt.Circle((x, y), radio, fill=False, color=TEXTO, lw=2.2))
+    ax.add_patch(Circle((x, y), radio, fill=False, color=TEXTO, lw=2.2))
     u = np.linspace(-0.6, 0.6, 60) * radio
     ax.plot(x + u, y + 0.35 * radio * np.sin(u / radio * math.pi / 0.6), color=TEXTO, lw=2.0)
 
 
-def red_tres_barras(destinos):
+def red_tres_barras(destinos: list[pathlib.Path]) -> None:
     """Diagrama unifilar de la red de tres barras de los ejemplos originales, con sus datos."""
     fig, ax = plt.subplots(figsize=(12, 4.9))
     ax.set_xlim(0, 12)
@@ -278,7 +299,7 @@ def red_tres_barras(destinos):
 secundario = functools.partial(esquemas.secundario, fontsize=20)
 
 
-def fuente_detras_de_reactancia(x, piso, alto, fem, reactancia, lado):
+def fuente_detras_de_reactancia(x: float, piso: float, alto: float, fem: str, reactancia: str, lado: str) -> None:
     """Una fuente de tensión (+ arriba) en serie con su reactancia, de la tierra (piso) a la barra (alto).
 
     lado = 'izquierda' pone los rótulos a la izquierda del tramo vertical; 'derecha', a la derecha.
@@ -291,7 +312,7 @@ def fuente_detras_de_reactancia(x, piso, alto, fem, reactancia, lado):
     elm.Line().up().toy(alto)
 
 
-def red_por_fase(h):
+def red_por_fase(h: int) -> None:
     """La red de tres barras por fase a la armónica h, en el dibujo actual.
 
     Con h = 1 las dos fuentes de tensión están encendidas; con h > 1 están en corto (sólo quedan sus reactancias) y
@@ -365,21 +386,21 @@ def red_por_fase(h):
     nodo((x2 - 3, piso), '0', loc='bot', ofst=(0.5, -0.1))
 
 
-def esquema_red_tres_barras(destinos):
+def esquema_red_tres_barras(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original de la sección 10.2: la red de tres barras por fase, con fuentes, líneas, carga y banco."""
     with esquemas.dibujo() as d:
         red_por_fase(1)
     esquemas.guardar(d, destinos, 'esquema-red-tres-barras')
 
 
-def esquema_quinta_armonica(destinos):
+def esquema_quinta_armonica(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original de la sección 10.4: la misma red a 250 Hz, con la corriente armónica en la barra 2."""
     with esquemas.dibujo() as d:
         red_por_fase(5)
     esquemas.guardar(d, destinos, 'esquema-quinta-armonica')
 
 
-def bornes_barra(d, x, alto, desde):
+def bornes_barra(d: schemdraw.Drawing, x: float, alto: float, desde: float) -> None:
     """Los bornes de la barra 1 en x (arriba) y la tierra (abajo), con la tensión V_1 y la corriente I_G hacia la red.
 
     desde es la abscisa donde arranca el tramo recto sobre el que se dibuja la flecha de I_G.
@@ -391,7 +412,7 @@ def bornes_barra(d, x, alto, desde):
     secundario(x + 0.9, alto + 0.6, 'barra 1')
 
 
-def esquema_generador_norton(destinos):
+def esquema_generador_norton(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original de la sección 10.5: el generador en sus formas de Thevenin y de Norton, desde la barra 1."""
     alto = 4.5
     with esquemas.dibujo() as d:
@@ -426,7 +447,7 @@ def esquema_generador_norton(destinos):
     esquemas.guardar(d, destinos, 'esquema-generador-norton')
 
 
-def esquema_thevenin_barra(destinos):
+def esquema_thevenin_barra(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original de la sección 10.6: el equivalente de Thevenin de la barra 2, con la falla y la carga nueva."""
     alto, xn, xf, xc = 6, 8.5, 10, 15
     with esquemas.dibujo() as d:
@@ -458,7 +479,7 @@ def esquema_thevenin_barra(destinos):
     esquemas.guardar(d, destinos, 'esquema-thevenin-barra')
 
 
-def esquemas_propios(destinos):
+def esquemas_propios(destinos: list[pathlib.Path]) -> None:
     """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
     with matplotlib.rc_context():
         matplotlib.rcdefaults()
@@ -468,7 +489,7 @@ def esquemas_propios(destinos):
         esquema_thevenin_barra(destinos)
 
 
-def main():
+def main() -> None:
     """Dibuja las gráficas y los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:

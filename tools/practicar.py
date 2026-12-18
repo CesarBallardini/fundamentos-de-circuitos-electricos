@@ -34,6 +34,10 @@ import re
 import shutil
 import struct
 import sys
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
+    from collections.abc import Callable
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 INICIO = '<!-- practicar:inicio -->'
@@ -61,23 +65,30 @@ MAXIMO_FIGURAS = 8  # problemas con figura por diapositiva
 MAXIMO_PROBLEMAS = 12  # con los que no tienen figura; las notas llevan una frase por problema
 PALABRAS_NOTAS = (60, 200)
 
+# {problema: [figuras del libro]}, de figuras.json.
+type Figuras = dict[str, list[str]]
+# {figura: (ancho, alto)} en px de su imagen.
+type Tamanos = dict[str, tuple[int, int]]
+# {problema: {'pagina': página impresa, 'tema': frase}}, de practicar.json.
+type Datos = dict[str, dict[str, Any]]
 
-def clave_numerica(numero):
+
+def clave_numerica(numero: str) -> tuple[int, ...]:
     """Orden de los números de problema: 4.9 antes que 4.10."""
     return tuple(int(x) for x in numero.split('.'))
 
 
-def ancla(numero):
+def ancla(numero: str) -> str:
     """El id de la fila de un problema en la página de respuestas: «4.10» da «p4-10»."""
     return 'p' + numero.replace('.', '-')
 
 
-def nombre_de_figura(figura):
+def nombre_de_figura(figura: str) -> str:
     """Archivo de la imagen de una figura del libro: «4.78» da «fig-4-78.png»."""
     return f'fig-{figura.replace(".", "-")}.png'
 
 
-def tamano_png(ruta):
+def tamano_png(ruta: pathlib.Path) -> tuple[int, int]:
     """Ancho y alto en px de una imagen PNG, leídos del encabezado IHDR."""
     with open(ruta, 'rb') as f:
         cabecera = f.read(24)
@@ -86,7 +97,7 @@ def tamano_png(ruta):
     return struct.unpack('>II', cabecera[16:24])
 
 
-def seccion_para_practicar(texto):
+def seccion_para_practicar(texto: str) -> tuple[int, int] | None:
     """(inicio, fin) de la sección «## Para practicar» de un texto, en caracteres.
 
     Va desde su título hasta el título siguiente de nivel 1 o 2, la marca de inicio del bloque generado o el final.
@@ -99,16 +110,18 @@ def seccion_para_practicar(texto):
     return m.start(), s.start() if s else len(texto)
 
 
-def celdas(fila):
+def celdas(fila: str) -> list[str]:
     """Las celdas de una fila de tabla Markdown, sin los bordes."""
     return [c.strip() for c in fila.strip().strip('|').split('|')]
 
 
-def tabla(texto):
+def tabla(texto: str) -> tuple[list[str], list[list[str]], list[tuple[int, int]]] | None:
     """(encabezado, filas, (inicio, fin) de cada fila) de la primera tabla Markdown del texto, o None."""
     lineas = texto.splitlines(keepends=True)
     posicion = 0
-    encabezado, filas, lugares = None, [], []
+    encabezado: list[str] | None = None
+    filas: list[list[str]] = []
+    lugares: list[tuple[int, int]] = []
     for linea in lineas:
         if linea.startswith('|'):
             if encabezado is None:
@@ -124,7 +137,7 @@ def tabla(texto):
     return encabezado, filas, lugares
 
 
-def columna_recomendada(encabezado):
+def columna_recomendada(encabezado: list[str]) -> int | None:
     """Índice de la columna con los problemas recomendados: «Para empezar» o, si es la única, «Problemas»."""
     for nombre in ('Para empezar', 'Problemas'):
         if nombre in encabezado:
@@ -132,7 +145,7 @@ def columna_recomendada(encabezado):
     return None
 
 
-def problemas_de_la_tabla(texto):
+def problemas_de_la_tabla(texto: str) -> list[tuple[str, str]]:
     """[(problema, sección)] de la columna recomendada de la tabla «Para practicar», o [] si no la hay."""
     seccion = seccion_para_practicar(texto)
     if not seccion:
@@ -144,7 +157,8 @@ def problemas_de_la_tabla(texto):
     k = columna_recomendada(encabezado)
     if k is None:
         return []
-    vistos, problemas = set(), []
+    vistos: set[str] = set()
+    problemas: list[tuple[str, str]] = []
     for fila in filas:
         for numero in NUMERO.findall(re.sub(r'\]\([^)]*\)', ']', fila[k])):
             if numero not in vistos:
@@ -153,18 +167,20 @@ def problemas_de_la_tabla(texto):
     return problemas
 
 
-def archivo(carpeta, clave, extension):
-    """El único archivo <clave>-*.<extensión> de una carpeta, o None."""
+def archivo(carpeta: str, clave: str, extension: str) -> pathlib.Path:
+    """El único archivo <clave>-*.<extensión> de una carpeta; falla si no hay ninguno."""
     hallados = sorted((ROOT / carpeta).glob(f'{clave}-*.{extension}'))
-    return hallados[0] if hallados else None
+    if not hallados:
+        raise FileNotFoundError(f'no hay {carpeta}/{clave}-*.{extension}')
+    return hallados[0]
 
 
-def cargar_json(ruta):
+def cargar_json(ruta: pathlib.Path) -> dict[str, Any]:
     """El contenido de un JSON, o {} si no existe."""
     return json.loads(ruta.read_text(encoding='utf-8')) if ruta.exists() else {}
 
 
-def celda(figuras, tamanos):
+def celda(figuras: list[str], tamanos: Tamanos) -> tuple[float, float, bool, float]:
     """(ancho, alto, apiladas, escala) de la celda de un problema con sus figuras.
 
     Las figuras van lado a lado o, si así no entran a lo ancho, apiladas; a ESCALA, salvo que la celda no quepa
@@ -181,7 +197,7 @@ def celda(figuras, tamanos):
     return ancho * escala + juntas, alto * escala + ALTO_ROTULO, False, escala
 
 
-def alto_de_la_grilla(medidas):
+def alto_de_la_grilla(medidas: list[tuple[float, float]]) -> float:
     """Alto que ocupan celdas (ancho, alto) puestas en filas de ANCHO_UTIL, como las acomoda el navegador."""
     alto, fila_ancho, fila_alto = 0.0, 0.0, 0.0
     for w, h in medidas:
@@ -193,7 +209,7 @@ def alto_de_la_grilla(medidas):
     return alto + fila_alto
 
 
-def alto_sin_figura(problemas):
+def alto_sin_figura(problemas: list[str]) -> int:
     """Alto de la línea «Sin figura: …» con esos problemas (0 si no hay): uno o más renglones."""
     if not problemas:
         return 0
@@ -201,7 +217,7 @@ def alto_sin_figura(problemas):
     return ALTO_SIN_FIGURA + ALTO_RENGLON * (math.ceil(caracteres * ANCHO_LETRA / ANCHO_UTIL) - 1)
 
 
-def entra(grupo, figuras, tamanos):
+def entra(grupo: list[str], figuras: Figuras, tamanos: Tamanos) -> bool:
     """Si los problemas de un grupo caben en una diapositiva: en el área útil y con MAXIMO_FIGURAS."""
     medidas = [celda(figuras[p], tamanos)[:2] for p in grupo if figuras.get(p)]
     sin_figura = [p for p in grupo if not figuras.get(p)]
@@ -209,7 +225,12 @@ def entra(grupo, figuras, tamanos):
     return len(medidas) <= MAXIMO_FIGURAS and alto <= ALTO_UTIL
 
 
-def repartir(problemas, figuras, tamanos, admite=None):
+def repartir(
+    problemas: list[str],
+    figuras: Figuras,
+    tamanos: Tamanos,
+    admite: Callable[[list[str]], bool] | None = None,
+) -> list[list[str]]:
     """Reparte los problemas, en orden, en diapositivas que entren (ver `entra`), con MAXIMO_PROBLEMAS.
 
     Busca las menos diapositivas posibles y, entre los repartos con esa cantidad, el más parejo (la menor suma de
@@ -217,7 +238,7 @@ def repartir(problemas, figuras, tamanos, admite=None):
     `admite(grupo)`, si se da, descarta además los grupos que no cumplen otra condición (la extensión de las notas).
     """
     # mejor[i]: (diapositivas, suma de cuadrados, inicio del último grupo) para los primeros i problemas.
-    mejor = [(0, 0, 0)] + [(math.inf, math.inf, 0)] * len(problemas)
+    mejor: list[tuple[float, float, int]] = [(0, 0, 0)] + [(math.inf, math.inf, 0)] * len(problemas)
     for i in range(1, len(problemas) + 1):
         for j in range(max(0, i - MAXIMO_PROBLEMAS), i):
             grupo = problemas[j:i]
@@ -225,7 +246,8 @@ def repartir(problemas, figuras, tamanos, admite=None):
                 continue
             candidato = (mejor[j][0] + 1, mejor[j][1] + (i - j) ** 2, j)
             mejor[i] = min(mejor[i], candidato)
-    grupos, i = [], len(problemas)
+    grupos: list[list[str]] = []
+    i = len(problemas)
     while i:
         j = mejor[i][2]
         grupos.insert(0, problemas[j:i])
@@ -233,18 +255,18 @@ def repartir(problemas, figuras, tamanos, admite=None):
     return grupos
 
 
-def lista(elementos):
+def lista(elementos: list[str]) -> str:
     """«a», «a y b», «a, b y c»."""
     return elementos[0] if len(elementos) == 1 else ', '.join(elementos[:-1]) + ' y ' + elementos[-1]
 
 
-def rango_de_paginas(paginas):
+def rango_de_paginas(paginas: list[int]) -> str:
     """«p. 162» o «pp. 162–164»."""
     a, b = min(paginas), max(paginas)
     return f'p. {a}' if a == b else f'pp. {a}–{b}'
 
 
-def celda_markdown(clave, problema, figuras, tamanos, enlace):
+def celda_markdown(clave: str, problema: str, figuras: list[str], tamanos: Tamanos, enlace: str) -> str:
     """El Markdown de la celda de un problema: su número y sus figuras, todo dentro del enlace a la respuesta."""
     _, _, apiladas, escala = celda(figuras, tamanos)
     imagenes = []
@@ -258,7 +280,7 @@ def celda_markdown(clave, problema, figuras, tamanos, enlace):
     return f'[{rotulo}{" ".join(imagenes)}]({enlace}){{style="{estilo}"}}'
 
 
-def notas(grupo, secciones, datos, figuras):
+def notas(grupo: list[str], secciones: dict[str, str], datos: Datos, figuras: Figuras) -> str:
     """Las notas del presentador de una diapositiva de figuras: qué secciones cubre y qué practica cada problema.
 
     Falla si no tienen entre PALABRAS_NOTAS[0] y PALABRAS_NOTAS[1] palabras.
@@ -270,9 +292,9 @@ def notas(grupo, secciones, datos, figuras):
     return '\n'.join(lineas)
 
 
-def lineas_de_notas(grupo, secciones, datos, figuras):
+def lineas_de_notas(grupo: list[str], secciones: dict[str, str], datos: Datos, figuras: Figuras) -> list[str]:
     """Las oraciones de las notas de una diapositiva de figuras, una por renglón."""
-    nombres = []
+    nombres: list[str] = []
     for p in grupo:
         # «Problemas de mayor extensión» queda «problemas de «mayor extensión»».
         nombre = re.sub(r'^Problemas? de ', '', secciones[p])
@@ -293,10 +315,18 @@ def lineas_de_notas(grupo, secciones, datos, figuras):
     return lineas
 
 
-def bloque(clave, pagina_de_respuestas, problemas, secciones, figuras, tamanos, datos):
+def bloque(
+    clave: str,
+    pagina_de_respuestas: str,
+    problemas: list[str],
+    secciones: dict[str, str],
+    figuras: Figuras,
+    tamanos: Tamanos,
+    datos: Datos,
+) -> str:
     """El Markdown de las diapositivas de figuras, entre las marcas de inicio y fin."""
 
-    def admite(grupo):
+    def admite(grupo: list[str]) -> bool:
         palabras = len(' '.join(lineas_de_notas(grupo, secciones, datos, figuras)).split())
         return palabras <= PALABRAS_NOTAS[1]
 
@@ -319,7 +349,7 @@ def bloque(clave, pagina_de_respuestas, problemas, secciones, figuras, tamanos, 
     return '\n'.join(partes) + '\n'
 
 
-def quitar_bloque(texto):
+def quitar_bloque(texto: str) -> str:
     """El texto sin el bloque generado (de la marca de inicio a la de fin)."""
     i = texto.find(INICIO)
     if i < 0:
@@ -329,7 +359,7 @@ def quitar_bloque(texto):
     return antes + '\n' + ('\n' + despues if despues else '')
 
 
-def poner_bloque(texto, nuevo):
+def poner_bloque(texto: str, nuevo: str) -> str:
     """El mazo con el bloque `nuevo` justo después de la diapositiva «Para practicar», en lugar del anterior."""
     texto = quitar_bloque(texto)
     seccion = seccion_para_practicar(texto)
@@ -339,18 +369,19 @@ def poner_bloque(texto, nuevo):
     return antes + '\n\n' + nuevo + ('\n' + despues if despues else '')
 
 
-def enlazar_apuntes(texto, pagina_de_respuestas):
+def enlazar_apuntes(texto: str, pagina_de_respuestas: str) -> str:
     """Los apuntes con los números de la columna recomendada de «Para practicar» enlazados a su respuesta."""
     seccion = seccion_para_practicar(texto)
     datos = tabla(texto[seccion[0] : seccion[1]]) if seccion else None
     k = columna_recomendada(datos[0]) if datos else None
-    if k is None:
+    if seccion is None or datos is None or k is None:
         return texto
-    partes, ultimo = [], 0
+    partes: list[str] = []
+    ultimo = 0
     for inicio, fin in datos[2]:
         inicio, fin = inicio + seccion[0], fin + seccion[0]
         columnas = texto[inicio:fin].split('|')
-        elementos = []
+        elementos: list[str] = []
         for elemento in columnas[k + 1].split(','):
             elemento = elemento.strip()
             if NUMERO.fullmatch(elemento):
@@ -362,7 +393,7 @@ def enlazar_apuntes(texto, pagina_de_respuestas):
     return ''.join(partes) + texto[ultimo:]
 
 
-def paginas_del_libro(clave):
+def paginas_del_libro(clave: str) -> dict[str, int]:
     """{problema: página impresa donde empieza} según el texto de las páginas del libro (book/work/capNN/pages/).
 
     Cuenta desde el encabezado «Problemas»; un renglón que empieza con el número de un problema (con o sin
@@ -371,7 +402,8 @@ def paginas_del_libro(clave):
     pueden quedar preguntas de repaso con los mismos números), vale la primera que no es anterior a la del problema
     previo.
     """
-    candidatas, empezado = {}, False
+    candidatas: dict[str, list[int]] = {}
+    empezado = False
     for ruta in sorted((ROOT / 'book' / 'work' / clave / 'pages').glob('p*.txt')):
         lineas = [x.strip() for x in ruta.read_text(encoding='utf-8').splitlines()]
         if not empezado:
@@ -386,7 +418,8 @@ def paginas_del_libro(clave):
             resto = m.group(2) or next((x for x in lineas[i + 1 :] if x), '')
             if re.match(r'[¿¡]?[A-ZÁÉÍÓÚÑ][a-záéíóúñ]|[a-h]\) ', resto):
                 candidatas.setdefault(m.group(1), []).append(int(ruta.stem[1:]) - 28)
-    paginas, previa = {}, 0
+    paginas: dict[str, int] = {}
+    previa = 0
     for problema in sorted(candidatas, key=clave_numerica):
         siguientes = [p for p in candidatas[problema] if p >= previa]
         if siguientes:
@@ -394,13 +427,13 @@ def paginas_del_libro(clave):
     return paginas
 
 
-def problemas_recomendados(clave):
+def problemas_recomendados(clave: str) -> list[tuple[str, str]]:
     """[(problema, sección)] del mazo o, si el mazo no tiene la columna «Para empezar», de los apuntes."""
     problemas = problemas_de_la_tabla(archivo('slides', clave, 'qmd').read_text(encoding='utf-8'))
     return problemas or problemas_de_la_tabla(archivo('docs/apuntes', clave, 'md').read_text(encoding='utf-8'))
 
 
-def completar_paginas(clave):
+def completar_paginas(clave: str) -> None:
     """Agrega a practicar.json los problemas recomendados que faltan, con su página y el tema vacío."""
     ruta = ROOT / 'docs' / 'respuestas' / 'src' / clave / 'practicar.json'
     datos = cargar_json(ruta)
@@ -415,10 +448,10 @@ def completar_paginas(clave):
     ruta.write_text(texto, encoding='utf-8', newline='\n')
 
 
-def preparar_figuras(clave, problemas, figuras):
+def preparar_figuras(clave: str, problemas: list[str], figuras: Figuras) -> Tamanos:
     """Copia a slides/img/<clave>/ las figuras que faltan y devuelve {figura: (ancho, alto)} de las del mazo."""
     destino = ROOT / 'slides' / 'img' / clave
-    tamanos = {}
+    tamanos: Tamanos = {}
     for p in problemas:
         for f in figuras.get(p, []):
             imagen = destino / nombre_de_figura(f)
@@ -429,7 +462,7 @@ def preparar_figuras(clave, problemas, figuras):
     return tamanos
 
 
-def revisar(problemas, datos, anclas):
+def revisar(problemas: list[str], datos: Datos, anclas: set[str]) -> None:
     """Falla si a algún problema le falta el ancla en la página de respuestas, la página o el tema."""
     sin_ancla = [p for p in problemas if ancla(p) not in anclas]
     sin_datos = [p for p in problemas if not (datos.get(p, {}).get('pagina') and datos.get(p, {}).get('tema'))]
@@ -439,14 +472,14 @@ def revisar(problemas, datos, anclas):
         raise ValueError(f'sin página o tema en practicar.json: {", ".join(sin_datos)}')
 
 
-def escribir(ruta, texto):
+def escribir(ruta: pathlib.Path, texto: str) -> None:
     """Escribe el texto con fin de línea LF, sólo si cambió."""
     if ruta.read_text(encoding='utf-8') != texto:
         ruta.write_text(texto, encoding='utf-8', newline='\n')
         print(f'{ruta.relative_to(ROOT).as_posix()}: actualizado')
 
 
-def capitulo(clave):
+def capitulo(clave: str) -> None:
     """Escribe las diapositivas de figuras del mazo y los enlaces de los apuntes de un capítulo."""
     respuestas = archivo('docs/respuestas', clave, 'md')
     src = ROOT / 'docs' / 'respuestas' / 'src' / clave
@@ -466,7 +499,7 @@ def capitulo(clave):
     print(f'{clave}: {len(problemas)} problemas, {diapositivas} diapositivas, sin figura: {sin_figura}')
 
 
-def main(argumentos):
+def main(argumentos: list[str]) -> None:
     """Corre sobre los capítulos pedidos o, sin ninguno, sobre todos los que tienen página de respuestas."""
     paginas = argumentos[:1] == ['--paginas']
     claves = argumentos[1:] if paginas else argumentos

@@ -10,6 +10,7 @@ Uso: uv run --frozen --group graficas python -X utf8 -I tools/graficas/apA.py sl
 
 import pathlib
 import sys
+from typing import TYPE_CHECKING
 
 import matplotlib
 
@@ -23,6 +24,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import esquemas  # noqa: E402
 from cap10 import red_por_fase  # noqa: E402
 from esquemas import elm  # noqa: E402
+
+if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
+    from matplotlib.figure import Figure
 
 AZUL = '#257de0'
 NARANJA = '#f47230'
@@ -55,14 +59,14 @@ NO_NULOS_LU_RENGLONES = [1918, 64_574, 1_990_198, 15_960_398]
 NO_NULOS_LU_COLAMD = [1426, 36_310, 635_750, 3_432_176]
 
 
-def guardar(fig, destinos, nombre):
+def guardar(fig: Figure, destinos: list[pathlib.Path], nombre: str) -> None:
     """Guarda la figura en cada carpeta de salida y la cierra."""
     for carpeta in destinos:
         fig.savefig(carpeta / nombre, dpi=150)
     plt.close(fig)
 
 
-def almacenamiento(destinos):
+def almacenamiento(destinos: list[pathlib.Path]) -> None:
     """Números que hay que guardar según el número de barras: Z_bus llena frente a los factores L y U dispersos."""
     llena = [n * n for n in BARRAS]
     fig, ax = plt.subplots(figsize=(9, 6.6))
@@ -103,7 +107,7 @@ def almacenamiento(destinos):
     guardar(fig, destinos, 'grafica-almacenamiento.png')
 
 
-def esquema_compensacion_linea(destinos):
+def esquema_compensacion_linea(destinos: list[pathlib.Path]) -> None:
     """Ejemplo original de rango uno: la red completa con la fuente alfa entre las barras 3 y 2.
 
     La fuente inyecta alfa en la barra 2 y la saca de la barra 3, en paralelo con la línea 2-3, que sigue
@@ -124,14 +128,14 @@ def esquema_compensacion_linea(destinos):
     esquemas.guardar(d, destinos, 'esquema-compensacion-linea-2-3')
 
 
-def esquemas_propios(destinos):
+def esquemas_propios(destinos: list[pathlib.Path]) -> None:
     """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de la gráfica."""
     with matplotlib.rc_context():
         matplotlib.rcdefaults()
         esquema_compensacion_linea(destinos)
 
 
-def main():
+def main() -> None:
     """Dibuja la gráfica y los esquemas en cada carpeta pasada como argumento."""
     destinos = [pathlib.Path(carpeta) for carpeta in sys.argv[1:]]
     for carpeta in destinos:

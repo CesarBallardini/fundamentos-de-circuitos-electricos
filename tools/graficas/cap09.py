@@ -11,6 +11,7 @@ import cmath
 import math
 import pathlib
 import sys
+from typing import TYPE_CHECKING
 
 import matplotlib
 
@@ -23,6 +24,12 @@ from matplotlib.patches import Arc, FancyArrowPatch  # noqa: E402
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import esquemas  # noqa: E402
 from esquemas import elm, nodo, secundario  # noqa: E402
+
+if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
+    from collections.abc import Callable
+
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
 
 AZUL = '#257de0'
 NARANJA = '#f47230'
@@ -58,14 +65,14 @@ I_CONSUMO = cmath.rect(1000, math.radians(-10))
 LIMITE_LINEA_1 = 550.0
 
 
-def guardar(fig, destinos, nombre):
+def guardar(fig: Figure, destinos: list[pathlib.Path], nombre: str) -> None:
     """Guarda la figura en cada carpeta de salida y la cierra."""
     for carpeta in destinos:
         fig.savefig(carpeta / nombre, dpi=150)
     plt.close(fig)
 
 
-def flecha(ax, origen, fin, color, ancho=3.0):
+def flecha(ax: Axes, origen: complex, fin: complex, color: str, ancho: float = 3.0) -> None:
     """Dibuja un fasor como flecha entre dos puntos del plano complejo."""
     ax.add_patch(
         FancyArrowPatch(
@@ -81,7 +88,7 @@ def flecha(ax, origen, fin, color, ancho=3.0):
     )
 
 
-def plano_complejo(ax, limites_re, limites_im):
+def plano_complejo(ax: Axes, limites_re: tuple[float, float], limites_im: tuple[float, float]) -> None:
     """Prepara unos ejes con la misma escala en Re e Im y los ejes coordenados marcados."""
     ax.set_xlim(*limites_re)
     ax.set_ylim(*limites_im)
@@ -92,7 +99,7 @@ def plano_complejo(ax, limites_re, limites_im):
     ax.set_ylabel('Im')
 
 
-def fasor_giratorio(destinos):
+def fasor_giratorio(destinos: list[pathlib.Path]) -> None:
     """Ejemplo de la barra B: la flecha V e^{jωt} gira y su parte real es v_B(t)."""
     amplitud_kv = abs(V_B_KV)
     fase_rad = cmath.phase(V_B_KV)
@@ -169,7 +176,7 @@ def fasor_giratorio(destinos):
     guardar(fig, destinos, 'grafica-fasor-giratorio.png')
 
 
-def dos_barras(destinos):
+def dos_barras(destinos: list[pathlib.Path]) -> None:
     """Ejemplo de la barra: V_A, V_B y la diferencia que queda aplicada a la línea."""
     v_a = complex(V_A_KV, 0)
     diferencia = v_a - V_B_KV
@@ -205,7 +212,7 @@ def dos_barras(destinos):
     guardar(fig, destinos, 'grafica-dos-barras.png')
 
 
-def banco(destinos):
+def banco(destinos: list[pathlib.Path]) -> None:
     """Ejemplo del banco: corrientes de la carga, del banco y del alimentador, referidas a la tensión de fase."""
     v_m = math.sqrt(2) * 13_200 / math.sqrt(3)
     i_carga = v_m / complex(40, 30)
@@ -234,7 +241,7 @@ def banco(destinos):
     guardar(fig, destinos, 'grafica-banco.png')
 
 
-def corrientes_lineas(alfa_grados):
+def corrientes_lineas(alfa_grados: float) -> tuple[complex, complex]:
     """Corrientes de las dos líneas en paralelo con un desfasador ideal de ángulo alfa al comienzo de la línea 2."""
     suma = Z_LINEA_1 + Z_LINEA_2
     i_circ = V_A_KV * 1000 * (cmath.exp(1j * math.radians(alfa_grados)) - 1) / suma
@@ -243,7 +250,7 @@ def corrientes_lineas(alfa_grados):
     return i_1, i_2
 
 
-def biseccion(funcion, inferior, superior):
+def biseccion(funcion: Callable[[float], float], inferior: float, superior: float) -> float:
     """Raíz de una función continua que cambia de signo entre los dos extremos."""
     f_inferior = funcion(inferior)
     for _ in range(80):
@@ -256,7 +263,7 @@ def biseccion(funcion, inferior, superior):
     return (inferior + superior) / 2
 
 
-def desfasador(destinos):
+def desfasador(destinos: list[pathlib.Path]) -> None:
     """Ejemplo del transformador desfasador: módulo de las corrientes de línea en función de alfa."""
     alfa_grados = np.linspace(-4, 10, 600)
     modulos = np.array([[abs(i) for i in corrientes_lineas(a)] for a in alfa_grados])
@@ -316,7 +323,7 @@ MAS_MENOS = ('+', '', '−')
 MENOS_MAS = ('−', '', '+')
 
 
-def fuente_ca(x, abajo, arriba, rotulo, fasorial=True):
+def fuente_ca(x: float, abajo: float, arriba: float, rotulo: str, fasorial: bool = True) -> elm.Element:
     """Una fuente de ca vertical de abajo hacia arriba, con el + arriba y su rótulo a la izquierda.
 
     En el dominio fasorial es el círculo con + y − del libro; en el temporal, el círculo con la senoide y los signos
@@ -331,7 +338,7 @@ def fuente_ca(x, abajo, arriba, rotulo, fasorial=True):
     return fuente
 
 
-def esquema_inductor(destinos):
+def esquema_inductor(destinos: list[pathlib.Path]) -> None:
     """El ejemplo 9.8 del libro, que no tiene figura: 12 cos(60t + 45°) V aplicada a un inductor de 0.1 H."""
     x1, alto = 5, 5
     with esquemas.dibujo() as d:
@@ -347,7 +354,7 @@ def esquema_inductor(destinos):
     esquemas.guardar(d, destinos, 'esquema-inductor')
 
 
-def esquema_dos_barras(destinos):
+def esquema_dos_barras(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 9.3: las barras A y B en los extremos de una línea, medidas por PMU."""
     xb, alto = 8, 6
     with esquemas.dibujo() as d:
@@ -372,7 +379,7 @@ def esquema_dos_barras(destinos):
     esquemas.guardar(d, destinos, 'esquema-dos-barras')
 
 
-def esquema_linea(destinos):
+def esquema_linea(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 9.5: la línea corta de 80 km entre las barras A y B, como R y L en serie."""
     xb, alto = 11, 6
     with esquemas.dibujo() as d:
@@ -394,7 +401,7 @@ def esquema_linea(destinos):
     esquemas.guardar(d, destinos, 'esquema-linea')
 
 
-def esquema_banco(destinos):
+def esquema_banco(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 9.7: carga de 40 + j30 Ω por fase con un banco de capacitores en la barra."""
     xn, xc, xr, alto = 5, 8, 12, 7.5
     with esquemas.dibujo() as d:
@@ -425,7 +432,7 @@ def esquema_banco(destinos):
     esquemas.guardar(d, destinos, 'esquema-banco')
 
 
-def esquema_desfasador(destinos):
+def esquema_desfasador(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 9.8: dos líneas en paralelo de A a B y un desfasador ideal en la línea 2."""
     xr, xb, y1, y2 = 5, 14, 5, 9.5
     with esquemas.dibujo() as d:
@@ -462,7 +469,7 @@ def esquema_desfasador(destinos):
     esquemas.guardar(d, destinos, 'esquema-desfasador')
 
 
-def esquemas_propios(destinos):
+def esquemas_propios(destinos: list[pathlib.Path]) -> None:
     """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
     with matplotlib.rc_context():
         matplotlib.rcdefaults()
@@ -473,7 +480,7 @@ def esquemas_propios(destinos):
         esquema_desfasador(destinos)
 
 
-def main():
+def main() -> None:
     """Dibuja las gráficas y los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:

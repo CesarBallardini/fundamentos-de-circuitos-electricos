@@ -13,7 +13,7 @@ from esquemas import AZUL, corriente, dibujo, elm, guardar, lazo, nodo, secundar
 NODO = {'color': AZUL, 'fontsize': 24}
 
 
-def superlazo_tres_lazos(destinos):
+def superlazo_tres_lazos(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 3.5: 36 V, fuente de 2 A compartida por los lazos 1 y 2, y tres resistores."""
     alto = 4.5
     xa, xb, xc, xd = 0, 5, 10, 15
@@ -48,13 +48,13 @@ def superlazo_tres_lazos(destinos):
     guardar(d, destinos, 'esquema-superlazo-tres-lazos')
 
 
-def barra(x, y, numero):
+def barra(x: float, y: float, numero: str) -> None:
     """Una barra: punto azul con su número arriba y a la derecha, entre los conductores que llegan."""
     elm.Dot(color=AZUL).at((x, y))
     elm.Label().at((x + 0.45, y + 0.5)).label(numero, **NODO)
 
 
-def red_tres_barras(destinos):
+def red_tres_barras(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 3.6: tres barras, tres líneas, Norton en la barra 1 y 2 A en la barra 3."""
     x0, x1, x2, x3, x4 = 0, 3.5, 9.5, 15.5, 19
     arriba, piso = 3, -5
@@ -102,7 +102,7 @@ def red_tres_barras(destinos):
     guardar(d, destinos, 'esquema-red-tres-barras')
 
 
-def escalera(destinos):
+def escalera(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 3.7: 30 V, 2 Ω, 4 Ω, 8 Ω y el paralelo de 6 Ω y 12 Ω."""
     alto = 4.5
     xa, x1, x2, x3 = 0, 5, 10, 14
@@ -131,7 +131,7 @@ def escalera(destinos):
     guardar(d, destinos, 'esquema-escalera')
 
 
-def amplificador_resistor_emisor(destinos):
+def amplificador_resistor_emisor(destinos: list[pathlib.Path]) -> None:
     """El ejemplo original de la sección 3.9: npn con V_BB, R_B, R_E, R_C y V_CC, con β = 100 y V_BE = 0.7 V."""
     with dibujo() as d:
         q = elm.BjtNpn(circle=True).scale(1.4).at((6, 0)).anchor('base')
@@ -176,7 +176,7 @@ def amplificador_resistor_emisor(destinos):
     guardar(d, destinos, 'esquema-amplificador-resistor-emisor')
 
 
-def main():
+def main() -> None:
     """Dibuja los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
     for carpeta in destinos:

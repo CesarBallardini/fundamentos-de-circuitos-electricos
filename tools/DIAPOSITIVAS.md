@@ -135,6 +135,10 @@ típico (los signos de las corrientes que salen) y cómo conecta con lo que sigu
   la grilla de muestreo, para que coincidan con el texto.
   Ruff sólo sobre el script propio (`uv run --frozen ruff format tools/graficas/capNN.py` y `ruff check` igual): otros
   agentes pueden estar editando los demás scripts de la carpeta.
+  Cada función lleva anotaciones de tipos (ruff ANN en `tools/`), y pyright las revisa:
+  `uv run --frozen --group graficas pyright tools/graficas/capNN.py`. Los tipos de puntos, elementos y rótulos son los
+  de `esquemas.py` (`XY`, `elm.Element`, `Nota`). Un cambio en un script que no debe cambiar las figuras se comprueba
+  generándolas antes y después en una carpeta de borrador y comparando los PNG byte a byte.
 - Una figura alta y angosta queda chica con el límite de 55vh: se le da más alto con
   `{style="max-height: 64vh"}`, que es lo máximo que entra en el portátil antes del pie si nada sigue a la figura;
   con una viñeta y la referencia debajo, 60vh.
