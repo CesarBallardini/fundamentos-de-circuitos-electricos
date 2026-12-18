@@ -73,6 +73,10 @@ Z_A = 11.0
 Z_B = 22.0
 Z_C = (220**2 / 3300) * cmath.exp(1j * math.acos(0.8))
 
+# Los esquemas de este capítulo que el mazo muestra chicos llevan sus textos secundarios a 20 pt (no a los 16 de
+# NOTA), para que midan al menos 16 px en un portátil de 1366x768.
+NOTA_ANCHO = 20
+
 
 def guardar(fig: Figure, destinos: list[pathlib.Path], nombre: str) -> None:
     """Guarda la figura en cada carpeta de salida y la cierra."""
@@ -329,7 +333,7 @@ class Wattimetro(elm.Source):
     def __init__(self, **kwargs: Any) -> None:
         """El círculo de la fuente de schemdraw, sin signos, con la W en el centro."""
         super().__init__(**kwargs)
-        self.segments.append(SegmentText((0.5, 0), 'W', fontsize=18))
+        self.segments.append(SegmentText((0.5, 0), 'W', fontsize=NOTA_ANCHO))
 
 
 def esquema_alimentador(destinos: list[pathlib.Path]) -> None:
@@ -465,8 +469,8 @@ def esquema_ejemplo_12_3(destinos: list[pathlib.Path]) -> None:
         esquemas.corriente(d, (x_1, FILAS['a'] - 0.1), 'down', '$\\mathbf{I}_{AB}$', loc='top')
         esquemas.corriente(d, (x_1, FILAS['b'] - 0.1), 'down', '$\\mathbf{I}_{BC}$', loc='top')
         esquemas.corriente(d, (x_2, FILAS['c'] + 0.1), 'up', '$\\mathbf{I}_{CA}$', loc='top')
-        secundario((x_1 + x_2) / 2, FILAS['a'] + 1.6, 'carga en delta, balanceada')
-        secundario(1.5, FILAS['a'] + 1.6, 'secuencia abc')
+        secundario((x_1 + x_2) / 2, FILAS['a'] + 1.6, 'carga en delta, balanceada', fontsize=NOTA_ANCHO)
+        secundario(1.5, FILAS['a'] + 1.6, 'secuencia abc', fontsize=NOTA_ANCHO)
     esquemas.guardar(d, destinos, 'esquema-ejemplo-12-3')
 
 
@@ -489,8 +493,8 @@ def esquema_ejemplo_12_4(destinos: list[pathlib.Path]) -> None:
         esquemas.corriente(d, (x_1, FILAS['a'] - 0.1), 'down', '$\\mathbf{I}_{AB}$', loc='top')
         esquemas.corriente(d, (x_1, FILAS['b'] - 0.1), 'down', '$\\mathbf{I}_{BC}$', loc='top')
         esquemas.corriente(d, (x_2, FILAS['c'] + 0.1), 'up', '$\\mathbf{I}_{CA}$', loc='top')
-        secundario((x_1 + x_2) / 2, FILAS['a'] + 1.6, 'carga en delta, balanceada')
-        secundario(x_t / 2, FILAS['a'] + 1.6, 'fuente en delta, secuencia abc')
+        secundario((x_1 + x_2) / 2, FILAS['a'] + 1.6, 'carga en delta, balanceada', fontsize=NOTA_ANCHO)
+        secundario(x_t / 2, FILAS['a'] + 1.6, 'fuente en delta, secuencia abc', fontsize=NOTA_ANCHO)
     esquemas.guardar(d, destinos, 'esquema-ejemplo-12-4')
 
 
@@ -514,8 +518,8 @@ def esquema_ejemplo_12_5(destinos: list[pathlib.Path]) -> None:
             rama((x_1, y), 'right', '40 Ω', '$j25$ Ω', loc='top')
         elm.Line().down().at((x_n, FILAS['a'])).toy(FILAS['c'])
         nodo((x_n, FILAS['b']), 'N', loc='right', ofst=(0.15, 0))
-        secundario((x_1 + x_n) / 2, FILAS['a'] + 1.6, 'carga en estrella, balanceada')
-        secundario(x_t / 2, FILAS['a'] + 1.6, 'fuente en delta, secuencia abc')
+        secundario((x_1 + x_n) / 2, FILAS['a'] + 1.6, 'carga en estrella, balanceada', fontsize=NOTA_ANCHO)
+        secundario(x_t / 2, FILAS['a'] + 1.6, 'fuente en delta, secuencia abc', fontsize=NOTA_ANCHO)
     esquemas.guardar(d, destinos, 'esquema-ejemplo-12-5')
 
 
@@ -526,8 +530,8 @@ def esquema_banco_por_fase(destinos: list[pathlib.Path]) -> None:
         elm.Line().up().at((0, 0)).length(2.5)
         elm.SourceV().up().label('$\\mathbf{V}_{an} = 219.4\\angle 0^\\circ$ V', loc='top', ofst=0.3)
         elm.Line().up().toy(alto)
-        secundario(-3.0, 1.2, 'barra de 220/380 V')
-        secundario(-3.0, 0.6, '50 Hz, por fase')
+        secundario(-3.0, 1.3, 'barra de 220/380 V', fontsize=NOTA_ANCHO)
+        secundario(-3.0, 0.6, '50 Hz, por fase', fontsize=NOTA_ANCHO)
         elm.Line().right().tox(xp)
         esquemas.corriente(d, (1.2, alto), 'right', '$\\mathbf{I}_L$')
         nodo((xc, alto), 'A')
@@ -536,20 +540,20 @@ def esquema_banco_por_fase(destinos: list[pathlib.Path]) -> None:
         elm.Capacitor().down().label('$C_Y = 1829$ µF', loc='bot')
         elm.Line().down().toy(0)
         esquemas.corriente(d, (xc, alto - 0.3), 'down', '$\\mathbf{I}_C$', loc='bot')
-        secundario(xc - 1.6, alto / 2, 'banco')
+        secundario(xc - 1.6, alto / 2, 'banco', fontsize=NOTA_ANCHO)
         # Planta: 150 kW con fp 0.75, como impedancia en estrella.
         elm.Line().down().at((xp, alto)).length(1)
         esquemas.corriente(d, (xp, alto - 0.1), 'down', '$\\mathbf{I}_P$', loc='bot')
         elm.Resistor().down().label('0.5415 Ω', loc='bot')
         elm.Inductor().down().label('$j0.4776$ Ω', loc='bot')
         elm.Line().down().toy(0)
-        secundario(xp - 1.8, alto / 2 + 0.6, 'planta')
-        secundario(xp - 1.8, alto / 2, '150 kW')
-        secundario(xp - 1.8, alto / 2 - 0.6, 'fp 0.75')
+        secundario(xp - 1.8, alto / 2 + 0.7, 'planta', fontsize=NOTA_ANCHO)
+        secundario(xp - 1.8, alto / 2, '150 kW', fontsize=NOTA_ANCHO)
+        secundario(xp - 1.8, alto / 2 - 0.7, 'fp 0.75', fontsize=NOTA_ANCHO)
         elm.Line().left().tox(0)
         elm.Dot().at((xc, 0))
         nodo((xc, 0), 'N', loc='bot', ofst=(0, -0.1))
-        secundario(xp / 2, alto + 1.5, 'datos supuestos')
+        secundario(xp / 2, alto + 1.5, 'datos supuestos', fontsize=NOTA_ANCHO)
     esquemas.guardar(d, destinos, 'esquema-banco-por-fase')
 
 
@@ -573,7 +577,7 @@ def esquema_banco_conexiones(destinos: list[pathlib.Path]) -> None:
         elm.Line().up().toy(y_a)
         for fase in 'abc':
             elm.Dot().at((x_1, FILAS[fase]))
-        secundario(x_2 / 2, y_a + 1.6, 'en delta: 380 V por capacitor')
+        secundario(x_2 / 2, y_a + 1.6, 'en delta: 380 V por capacitor', fontsize=NOTA_ANCHO)
         # En estrella: un capacitor de cada línea al neutro del banco.
         x_0 = x_2 + 5
         x_n = x_0 + 7
@@ -585,7 +589,7 @@ def esquema_banco_conexiones(destinos: list[pathlib.Path]) -> None:
             elm.Line().right().tox(x_n)
         elm.Line().down().at((x_n, y_a)).toy(y_c)
         nodo((x_n, y_b), 'N', loc='right', ofst=(0.15, 0))
-        secundario((x_0 + x_n) / 2, y_a + 1.6, 'en estrella: 219.4 V por capacitor')
+        secundario((x_0 + x_n) / 2, y_a + 1.6, 'en estrella: 219.4 V por capacitor', fontsize=NOTA_ANCHO)
     esquemas.guardar(d, destinos, 'esquema-banco-conexiones')
 
 
@@ -606,7 +610,7 @@ def carga_estrella_cuatro_hilos(x_1: float, x_n: float) -> None:
         else:
             elm.Resistor().right().label('11 Ω' if fase == 'a' else '22 Ω')
         elm.Line().right().tox(x_n)
-        secundario(x_1 + (4 if fase == 'c' else 2.5), y - 0.8, potencia)
+        secundario(x_1 + (4 if fase == 'c' else 2.5), y - 0.8, potencia, fontsize=NOTA_ANCHO)
     elm.Line().down().at((x_n, FILAS['a'])).toy(FILAS['c'])
     nodo((x_n, FILAS['b']), 'N', loc='right', ofst=(0.15, 0))
 
@@ -641,13 +645,13 @@ def esquema_cuatro_hilos(destinos: list[pathlib.Path]) -> None:
         y_0 = FILAS['c'] - 2.5
         elm.Line().down().at((0, FILAS['c'])).toy(y_0)
         elm.Line().right().tox(x_t + 1)
-        elm.Switch().right().label('corte', loc='top', **NOTA)
+        elm.Switch().right().label('corte', loc='top', color=NOTA['color'], fontsize=NOTA_ANCHO)
         elm.Line().right().tox(x_n)
         elm.Line().up().toy(FILAS['c'])
         esquemas.corriente(d, (x_n - 1.5, y_0), 'left', '$\\mathbf{I}_a + \\mathbf{I}_b + \\mathbf{I}_c$', loc='bot')
-        secundario((x_t + x_n) / 2 + 2, y_0 + 0.6, 'neutro')
-        secundario(2.5, FILAS['a'] + 1.6, 'tablero de 220/380 V, 50 Hz')
-        secundario((x_1 + x_n) / 2, FILAS['a'] + 1.6, 'cargas monofásicas (datos supuestos)')
+        secundario((x_t + x_n) / 2 + 2, y_0 + 0.6, 'neutro', fontsize=NOTA_ANCHO)
+        secundario(2.5, FILAS['a'] + 1.6, 'tablero de 220/380 V, 50 Hz', fontsize=NOTA_ANCHO)
+        secundario((x_1 + x_n) / 2, FILAS['a'] + 1.6, 'cargas monofásicas (datos supuestos)', fontsize=NOTA_ANCHO)
     separar_filas(6)
     esquemas.guardar(d, destinos, 'esquema-cuatro-hilos')
 
@@ -664,8 +668,8 @@ def wattimetro(punto: tuple[float, float], hacia_b: str, rotulo: str) -> None:
     borde = (medidor.center[0], medidor.center[1] + signo * 0.5)
     elm.Line().at(borde).to((borde[0], FILAS['b']))
     elm.Dot().at((borde[0], FILAS['b']))
-    elm.Label().at((medidor.start[0] + 0.3, y - signo * 0.45)).label('±', fontsize=18)
-    elm.Label().at((borde[0] + 0.4, borde[1] + signo * 0.4)).label('±', fontsize=18)
+    elm.Label().at((medidor.start[0] + 0.3, y - signo * 0.45)).label('±', fontsize=NOTA_ANCHO)
+    elm.Label().at((borde[0] + 0.4, borde[1] + signo * 0.4)).label('±', fontsize=NOTA_ANCHO)
 
 
 def esquema_dos_wattimetros(destinos: list[pathlib.Path]) -> None:
@@ -687,8 +691,8 @@ def esquema_dos_wattimetros(destinos: list[pathlib.Path]) -> None:
         elm.Line(ls='--').down().at((0, FILAS['c'])).toy(y_0)
         elm.Line(ls='--').right().tox(x_n)
         elm.Line(ls='--').up().toy(FILAS['c'])
-        secundario((x_t + x_n) / 2, y_0 - 0.7, 'neutro: sólo en la carga de cuatro hilos')
-        secundario((x_1 + x_n) / 2, FILAS['a'] + 1.6, 'carga de cuatro hilos de la sección 12.8')
+        secundario((x_t + x_n) / 2, y_0 - 0.7, 'neutro: sólo en la carga de cuatro hilos', fontsize=NOTA_ANCHO)
+        secundario((x_1 + x_n) / 2, FILAS['a'] + 1.6, 'carga de cuatro hilos de la sección 12.8', fontsize=NOTA_ANCHO)
     separar_filas(6)
     esquemas.guardar(d, destinos, 'esquema-dos-wattimetros')
 
