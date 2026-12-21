@@ -1,6 +1,6 @@
 """Pruebas de los ayudantes comunes de los esquemas de circuitos (src/coursetools/figures/esquemas.py).
 
-Necesitan schemdraw, del grupo graficas; el trabajo test de CI no lo instala, y allí el módulo se salta:
+Necesitan schemdraw, del grupo graficas (el trabajo test de CI lo instala); sin él, el módulo se salta:
 uv run --frozen --group graficas pytest tests/coursetools/test_esquemas.py -q -p no:xdist
 """
 

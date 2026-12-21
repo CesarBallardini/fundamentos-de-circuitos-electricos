@@ -22,7 +22,7 @@ PPTX_LOOP := for f in cap*.qmd ap*.qmd; do [ -e "$$f" ] || continue; quarto rend
 
 .PHONY: help install lint format test test-js docs docs-serve octave-lite ejecutar-check precommit pr-check book-unicode \
         book-extract book-check ngspice-image wasm clean quarto-image playwright-image slides slides-serve slides-pptx \
-        slides-check
+        slides-check letra-cajas
 
 help: ## Muestra la lista de objetivos
 	@grep -E '^[a-zA-Z0-9_-]+:.*## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*## "}; {printf "\033[36m%-16s\033[0m %s\n", $$1, $$2}'
@@ -127,6 +127,17 @@ else
 slides-check:
 	@mkdir -p slides/_capturas
 	"$(NODE)" tools/check_slides.mjs slides/_site slides/_capturas $(MAZOS)
+endif
+
+# La letra de las imágenes propias se revisa con tests/coursetools/test_letra.py contra las cajas que mide esto.
+ifeq ($(NODE),)
+letra-cajas: playwright-image ## Mide en slides/_site las cajas de las imágenes propias (tests/coursetools/data/cajas_mazos.json)
+	$(DOCKER_RUN) --init --ipc=host -v "$(HOST_DIR)/slides/_site:/site:ro" \
+	  -v "$(HOST_DIR)/tools/medir_mazos.mjs:/opt/check/medir_mazos.mjs:ro" -v "$(HOST_DIR)/tests/coursetools/data:/out" \
+	  -w /opt/check $(PLAYWRIGHT_IMAGE) node medir_mazos.mjs /site /out/cajas_mazos.json
+else
+letra-cajas:
+	"$(NODE)" tools/medir_mazos.mjs slides/_site tests/coursetools/data/cajas_mazos.json
 endif
 
 clean: ## Borra el sitio construido, las diapositivas generadas y las cachés
