@@ -30,7 +30,8 @@ Material de estudio previo al curso *Power Grid Topology Optimization*, sobre el
 - **Ejercicios** (`docs/exercises/`): ejemplos de los capítulos 1, 2, 3 y 10 en SPICE, Python y Octave.
 - **En el navegador**: ngspice compilado a WebAssembly simula los bloques `spice` dentro de las páginas, y los
   programas de Python (Pyodide) y Octave (JupyterLite) de las cajas de código tienen «Ejecutar» y «Editar». Cada caja
-  se carga al abrirla.
+  se carga al abrirla. Dos botones del encabezado ocultan el índice del curso y el de la página
+  (`docs/assets/js/ocultar-indices.js`).
 - **Libro** (`docs/libro/`): los capítulos convertidos a Markdown; se publican fuera de la navegación.
 - **Código** (`src/`): los programas de los ejemplos, los ejercicios y los problemas (`src/course/`), que las
   páginas incluyen y el sitio publica en `<parte>/src/`, y las herramientas que construyen el material

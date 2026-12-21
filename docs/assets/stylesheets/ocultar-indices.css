@@ -1,0 +1,41 @@
+/* Botones del encabezado que ocultan o muestran el índice del curso (izquierda) y el índice de la página (derecha):
+   docs/assets/js/ocultar-indices.js. Cada botón aparece sólo en los anchos en que Material muestra su costado como
+   barra lateral; por debajo el costado es un cajón y el botón no haría nada. */
+
+.md-header__button.fce-ocultar-indice {
+  display: none;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.md-header__button.fce-ocultar-indice[aria-pressed="true"] {
+  opacity: 0.6;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-header__button.fce-ocultar-indice--izquierda:not([hidden]) {
+    display: inline-block;
+  }
+
+  .fce-ocultar-izquierda .md-sidebar--primary {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 60em) {
+  .md-header__button.fce-ocultar-indice--derecha:not([hidden]) {
+    display: inline-block;
+  }
+
+  .fce-ocultar-derecha .md-sidebar--secondary {
+    display: none;
+  }
+}
+
+@media print {
+  .md-header__button.fce-ocultar-indice {
+    display: none;
+  }
+}

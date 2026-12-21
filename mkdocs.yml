@@ -94,6 +94,8 @@ extra_javascript:
   # Cajas «Código del …» que se cargan al abrirlas (ver hooks).
   - path: assets/js/cajas-diferidas.js
     type: module
+  # Botones del encabezado que ocultan el índice del curso (izquierda) y el índice de la página (derecha).
+  - assets/js/ocultar-indices.js
 
 extra_css:
   - https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css
@@ -101,6 +103,7 @@ extra_css:
   - assets/stylesheets/run-embed.css
   # Bloques de las páginas de respuestas (un problema por bloque, miniaturas a la derecha).
   - assets/stylesheets/respuestas.css
+  - assets/stylesheets/ocultar-indices.css
 
 # Copia el sitio de JupyterLite con Octave (make octave-lite) a octave/ después de cada build, saca el contenido de
 # las cajas «Código del …» a archivos que se cargan al abrirlas y publica el código del curso (src/course/) en
