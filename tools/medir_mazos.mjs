@@ -1,22 +1,29 @@
 // Mide, en cada mazo de slides/_site a 1366x768 (el portátil), el tamaño en pantalla de cada imagen propia
 // (img/<módulo>/grafica-*.png y esquema-*.png). coursetools.medir_letra lo cruza con el tamaño de la letra de cada
-// PNG; la salida es tests/coursetools/data/cajas_mazos.json (make letra-cajas, después de make slides).
+// PNG. La salida es {mazos, usos}: los mazos medidos y cada uso de una imagen propia en ellos; make letra-cajas
+// (después de make slides) la funde con tests/coursetools/data/cajas_mazos.json (medir_letra --actualizar).
 //
-// Uso: node medir_mazos.mjs <dir del sitio> <salida.json>
+// Uso: node medir_mazos.mjs <dir del sitio> <salida.json> [mazo.html ...]   (sin mazos, todos)
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 
-const [siteDir, salida] = process.argv.slice(2);
+const [siteDir, salida, ...pedidos] = process.argv.slice(2);
 if (!siteDir || !salida) {
-  console.error('Uso: node medir_mazos.mjs <dir del sitio> <salida.json>');
+  console.error('Uso: node medir_mazos.mjs <dir del sitio> <salida.json> [mazo.html ...]');
   process.exit(2);
 }
 
 const PROPIA = /img\/\w+\/(?:grafica|esquema)-[\w-]+\.png$/;
-const mazos = fs.readdirSync(siteDir).filter((f) => /^(cap|ap)\w.*\.html$/.test(f)).sort();
+const todos = fs.readdirSync(siteDir).filter((f) => /^(cap|ap)\w.*\.html$/.test(f)).sort();
+const ajenos = pedidos.filter((m) => !todos.includes(m));
+if (ajenos.length) {
+  console.error('Mazos que no están en', siteDir, ajenos);
+  process.exit(2);
+}
+const mazos = pedidos.length ? todos.filter((m) => pedidos.includes(m)) : todos;
 const browser = await chromium.launch();
 const filas = [];
 for (const mazo of mazos) {
@@ -64,5 +71,6 @@ if (sinCargar.length) {
   console.error('Imágenes sin cargar o sin tamaño:', sinCargar.map((f) => `${f.mazo} d${f.diapositiva} ${f.src}`));
   process.exit(1);
 }
-fs.writeFileSync(salida, `${JSON.stringify(filas, null, 1)}\n`);
+fs.mkdirSync(path.dirname(salida), { recursive: true });
+fs.writeFileSync(salida, `${JSON.stringify({ mazos, usos: filas }, null, 1)}\n`);
 console.log(filas.length, 'usos de imágenes propias en', mazos.length, 'mazos');

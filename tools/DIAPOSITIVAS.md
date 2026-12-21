@@ -133,9 +133,10 @@ típico (los signos de las corrientes que salen) y cómo conecta con lo que sigu
   la figura en pulgadas con la misma letra en puntos, se recorta el margen en blanco o la imagen pasa a su propia
   diapositiva. Lo comprueba `tests/coursetools/test_letra.py`, con las cajas de cada imagen en los mazos guardadas
   en `tests/coursetools/data/cajas_mazos.json`; un capítulo solo se revisa con
-  `uv run --frozen --group graficas python -I -X utf8 -m coursetools.medir_letra capNN`. Si cambia la proporción de
-  una imagen, una diapositiva que muestra una imagen propia o una imagen nueva entra en un mazo, se vuelven a medir
-  las cajas con `make slides letra-cajas`.
+  `uv run --frozen --group graficas python -I -X utf8 -m coursetools.medir_letra capNN`. `make pr-check` vuelve a
+  medir las cajas de los mazos que revisa (y de todo mazo que muestre una imagen propia cambiada): si alguna se
+  movió más de medio px, el JSON cambia, entra en el commit y la prueba se repite con él. Fuera de pr-check, después
+  de `make slides`: `make letra-cajas` (todos los mazos, unos 3 min) o `make letra-cajas MAZOS="capNN-….html"`.
   Los picos y cruces que el script imprime o rotula se calculan exactos (raíz de la derivada, bisección), no se leen de
   la grilla de muestreo, para que coincidan con el texto.
   Ruff sólo sobre el script propio (`uv run --frozen ruff format src/coursetools/figures/capNN.py` y `ruff check` igual): otros
