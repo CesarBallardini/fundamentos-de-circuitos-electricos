@@ -5,6 +5,7 @@ tests/coursetools/data/cajas_mazos.json. Necesita matplotlib y schemdraw, del gr
 uv run --frozen --group graficas pytest tests/coursetools/test_letra.py -q
 """
 
+import json
 import textwrap
 
 import pytest
@@ -14,18 +15,24 @@ pytest.importorskip('schemdraw')
 import matplotlib as mpl
 
 from coursetools.medir_letra import (
+    CAJAS,
     MINIMO_PX,
     Caja,
+    Medicion,
     Medida,
     Uso,
+    actualizar,
+    actualizar_cajas,
     cargar_cajas,
     letra_px,
+    main,
     medir_modulo,
     modulos,
     proporcion_cambiada,
     referencias,
     referencias_medidas,
     revisar_modulo,
+    texto_cajas,
 )
 
 VOLVER_A_MEDIR = 'Después de cambiar un mazo o el tamaño de una imagen: make slides letra-cajas.'
@@ -166,3 +173,91 @@ def test_medir_modulo_anota_el_texto_visible_mas_chico_de_cada_imagen_propia(tmp
     assert (tmp_path / 'otra.png').exists()
     assert mpl.rcParams['font.size'] == letra_antes
     assert capsys.readouterr().out == ''
+
+
+# --- La fusión de una medición nueva con las cajas guardadas (make letra-cajas, make pr-check) ---
+
+A = 'cap97-a.html'
+B = 'cap98-b.html'
+
+
+def fila(mazo: str, diapositiva: int, w: float = 750, h: float = 400, titulo: str = '', src: str = '') -> Caja:
+    return Caja(
+        mazo=mazo,
+        diapositiva=diapositiva,
+        src=src or f'img/{mazo[:5]}/grafica-a.png',
+        w=w,
+        h=h,
+        nw=1500,
+        nh=750,
+        fit='contain',
+        titulo=titulo,
+    )
+
+
+def test_actualizar_deja_igual_lo_que_se_movio_menos_de_medio_px():
+    guardadas = [fila(A, 1), fila(B, 2), fila(B, 5)]
+    medicion = Medicion(mazos=[B], usos=[fila(B, 2, w=750.4, h=399.6), fila(B, 5)])
+    assert actualizar_cajas(guardadas, medicion) == (guardadas, [])
+
+
+def test_actualizar_reemplaza_la_caja_que_se_movio():
+    medicion = Medicion(mazos=[B], usos=[fila(B, 2, h=398.5)])
+    cajas, cambios = actualizar_cajas([fila(A, 1), fila(B, 2)], medicion)
+    assert cajas == [fila(A, 1), fila(B, 2, h=398.5)]
+    assert cambios == ['~ cap98 d2 img/cap98/grafica-a.png: 750×400 → 750×398.5 px (PNG 1500×750 → 1500×750)']
+
+
+def test_actualizar_agrega_y_quita_usos_y_conserva_el_orden_por_mazo():
+    guardadas = [fila(A, 1), fila(B, 2), fila(B, 5)]
+    medicion = Medicion(mazos=[A, B], usos=[fila(A, 1), fila(B, 2), fila(B, 7)])
+    cajas, cambios = actualizar_cajas(guardadas, medicion)
+    assert cajas == [fila(A, 1), fila(B, 2), fila(B, 7)]
+    assert cambios == ['+ cap98 d7 img/cap98/grafica-a.png', '- cap98 d5 img/cap98/grafica-a.png']
+
+
+def test_un_mazo_medido_sin_imagenes_pierde_sus_cajas():
+    cajas, cambios = actualizar_cajas([fila(A, 1), fila(B, 2)], Medicion(mazos=[B], usos=[]))
+    assert cajas == [fila(A, 1)]
+    assert cambios == ['- cap98 d2 img/cap98/grafica-a.png']
+
+
+def test_una_imagen_repetida_en_la_diapositiva_se_empareja_por_orden():
+    guardadas = [fila(B, 2, w=700), fila(B, 2, w=500)]
+    cajas, cambios = actualizar_cajas(guardadas, Medicion(mazos=[B], usos=[fila(B, 2, w=700), fila(B, 2, w=480)]))
+    assert cajas == [fila(B, 2, w=700), fila(B, 2, w=480)]
+    assert len(cambios) == 1
+
+
+def test_un_titulo_nuevo_cuenta_como_cambio():
+    _, cambios = actualizar_cajas([fila(B, 2)], Medicion(mazos=[B], usos=[fila(B, 2, titulo='Otro título')]))
+    assert len(cambios) == 1
+
+
+def test_actualizar_no_reescribe_el_archivo_si_nada_se_movio(tmp_path):
+    guardado = tmp_path / 'cajas.json'
+    guardado.write_text(texto_cajas([fila(A, 1), fila(B, 2)]), encoding='utf-8', newline='\n')
+    antes = guardado.read_bytes()
+    medicion = tmp_path / 'medicion.json'
+    medicion.write_text(json.dumps(Medicion(mazos=[A, B], usos=[fila(A, 1, w=750.3), fila(B, 2)])), encoding='utf-8')
+    assert actualizar(medicion, guardado) == []
+    assert guardado.read_bytes() == antes
+
+
+def test_actualizar_reescribe_el_archivo_con_la_caja_nueva(tmp_path):
+    guardado = tmp_path / 'cajas.json'
+    guardado.write_text(texto_cajas([fila(A, 1)]), encoding='utf-8', newline='\n')
+    medicion = tmp_path / 'medicion.json'
+    medicion.write_text(json.dumps(Medicion(mazos=[A], usos=[fila(A, 1, w=740)])), encoding='utf-8')
+    assert len(actualizar(medicion, guardado)) == 1
+    assert guardado.read_bytes() == texto_cajas([fila(A, 1, w=740)]).encode()
+
+
+def test_texto_cajas_reproduce_el_archivo_guardado():
+    # El formato de medir_mazos.mjs: fundir una medición sin cambios no puede reescribir el archivo de otra forma.
+    assert texto_cajas(cargar_cajas()).encode() == CAJAS.read_bytes()
+
+
+def test_main_actualizar_pide_un_archivo(capsys):
+    assert main(['--actualizar']) == 2
+    assert 'Uso' in capsys.readouterr().err

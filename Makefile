@@ -22,7 +22,7 @@ PPTX_LOOP := for f in cap*.qmd ap*.qmd; do [ -e "$$f" ] || continue; quarto rend
 
 .PHONY: help install lint format test test-js docs docs-serve octave-lite ejecutar-check precommit pr-check book-unicode \
         book-extract book-check ngspice-image wasm clean quarto-image playwright-image slides slides-serve slides-pptx \
-        slides-check letra-cajas
+        slides-check letra-cajas letra-medir
 
 help: ## Muestra la lista de objetivos
 	@grep -E '^[a-zA-Z0-9_-]+:.*## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*## "}; {printf "\033[36m%-16s\033[0m %s\n", $$1, $$2}'
@@ -129,17 +129,23 @@ slides-check:
 	"$(NODE)" tools/check_slides.mjs slides/_site slides/_capturas $(MAZOS)
 endif
 
-# La letra de las imágenes propias se revisa con tests/coursetools/test_letra.py contra las cajas que mide esto.
+# La letra de las imágenes propias se revisa con tests/coursetools/test_letra.py contra las cajas que mide esto: se
+# miden los MAZOS pedidos (todos si está vacío) en slides/_medidas/ y se funden con tests/coursetools/data/cajas_mazos.json,
+# que sólo cambia donde una caja se movió más de medio px (make pr-check lo corre después de slides-check).
+letra-cajas: letra-medir ## Mide en slides/_site las cajas de las imágenes propias (tests/coursetools/data/cajas_mazos.json)
+	uv run --frozen --group graficas python -I -X utf8 -m coursetools.medir_letra --actualizar slides/_medidas/cajas.json
+
 ifeq ($(NODE),)
-letra-cajas: playwright-image ## Mide en slides/_site las cajas de las imágenes propias (tests/coursetools/data/cajas_mazos.json)
+letra-medir: playwright-image
+	@mkdir -p slides/_medidas
 	$(DOCKER_RUN) --init --ipc=host -v "$(HOST_DIR)/slides/_site:/site:ro" \
-	  -v "$(HOST_DIR)/tools/medir_mazos.mjs:/opt/check/medir_mazos.mjs:ro" -v "$(HOST_DIR)/tests/coursetools/data:/out" \
-	  -w /opt/check $(PLAYWRIGHT_IMAGE) node medir_mazos.mjs /site /out/cajas_mazos.json
+	  -v "$(HOST_DIR)/tools/medir_mazos.mjs:/opt/check/medir_mazos.mjs:ro" -v "$(HOST_DIR)/slides/_medidas:/out" \
+	  -w /opt/check $(PLAYWRIGHT_IMAGE) node medir_mazos.mjs /site /out/cajas.json $(MAZOS)
 else
-letra-cajas:
-	"$(NODE)" tools/medir_mazos.mjs slides/_site tests/coursetools/data/cajas_mazos.json
+letra-medir:
+	"$(NODE)" tools/medir_mazos.mjs slides/_site slides/_medidas/cajas.json $(MAZOS)
 endif
 
 clean: ## Borra el sitio construido, las diapositivas generadas y las cachés
-	rm -rf site/ .pytest_cache/ .ruff_cache/ .cache/ slides/_site/ slides/_pptx/ slides/_capturas/ slides/.quarto/
+	rm -rf site/ .pytest_cache/ .ruff_cache/ .cache/ slides/_site/ slides/_pptx/ slides/_capturas/ slides/_medidas/ slides/.quarto/
 	find src tests tools -name __pycache__ -prune -exec rm -rf {} +

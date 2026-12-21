@@ -13,6 +13,8 @@ pudo cambiar y hay que volver a medir los mazos.
 
 Uso (desde la raíz del repo; sin módulos, todos):
 uv run --frozen --group graficas python -I -X utf8 -m coursetools.medir_letra [capNN ...]
+uv run --frozen --group graficas python -I -X utf8 -m coursetools.medir_letra --actualizar slides/_medidas/cajas.json
+(lo segundo lo hace make letra-cajas: funde una medición nueva de los mazos con CAJAS).
 """
 
 import contextlib
@@ -44,6 +46,8 @@ FIGURAS = RAIZ / 'src' / 'coursetools' / 'figures'
 PREFIJOS = ('grafica-', 'esquema-')
 MINIMO_PX = 16.0
 TOLERANCIA_PROPORCION = 0.03
+# Una caja vuelta a medir que se movió menos que esto se toma como la misma (Node local y Docker difieren en décimas).
+TOLERANCIA_CAJA_PX = 0.5
 # Una imagen propia en un mazo: img/<módulo>/<nombre>.png (el módulo de src/coursetools/figures que la dibuja).
 REFERENCIA = re.compile(r'img/(\w+)/((?:grafica|esquema)-[\w-]+\.png)')
 
@@ -82,6 +86,84 @@ def cargar_cajas(ruta: Path = CAJAS) -> list[Caja]:
     """Las cajas medidas de cada uso de una imagen propia en los mazos."""
     cajas: list[Caja] = json.loads(ruta.read_text(encoding='utf-8'))
     return cajas
+
+
+class Medicion(TypedDict):
+    """Lo que escribe tools/medir_mazos.mjs: los mazos medidos y cada uso de una imagen propia en ellos."""
+
+    mazos: list[str]
+    usos: list[Caja]
+
+
+def texto_cajas(cajas: list[Caja]) -> str:
+    """El JSON de las cajas con el formato de tools/medir_mazos.mjs (sangría de 1, fin de línea al final)."""
+    return json.dumps(cajas, indent=1, ensure_ascii=False) + '\n'
+
+
+def lugar(caja: Caja) -> str:
+    """Dónde está el uso, para los mensajes: «cap11 d86 img/cap11/grafica-….png»."""
+    return f'{caja["mazo"].split("-")[0]} d{caja["diapositiva"]} {caja["src"]}'
+
+
+def misma_caja(vieja: Caja, nueva: Caja) -> bool:
+    """Si una medida nueva es la misma caja: misma PNG y título, y a lo sumo TOLERANCIA_CAJA_PX en ancho y alto."""
+    return (
+        abs(vieja['w'] - nueva['w']) <= TOLERANCIA_CAJA_PX
+        and abs(vieja['h'] - nueva['h']) <= TOLERANCIA_CAJA_PX
+        and (vieja['nw'], vieja['nh'], vieja['fit'], vieja['titulo'])
+        == (nueva['nw'], nueva['nh'], nueva['fit'], nueva['titulo'])
+    )
+
+
+def actualizar_cajas(guardadas: list[Caja], medicion: Medicion) -> tuple[list[Caja], list[str]]:
+    """Funde una medición de algunos mazos con las cajas guardadas; devuelve las cajas y los cambios.
+
+    Los usos de los mazos medidos se emparejan por mazo, diapositiva, imagen y número de repetición en la
+    diapositiva. Un uso que sigue siendo la misma caja (misma_caja) conserva la fila guardada, para que la diferencia
+    de fracciones de px entre Node local y la imagen Docker no reescriba el archivo; los mazos no medidos quedan como
+    estaban.
+    """
+    medidos = set(medicion['mazos'])
+
+    def con_clave(cajas: Iterable[Caja]) -> list[tuple[tuple[str, int, str, int], Caja]]:
+        vistas: Counter[tuple[str, int, str]] = Counter()
+        pares: list[tuple[tuple[str, int, str, int], Caja]] = []
+        for c in cajas:
+            k = (c['mazo'], c['diapositiva'], c['src'])
+            pares.append(((*k, vistas[k]), c))
+            vistas[k] += 1
+        return pares
+
+    viejas = dict(con_clave(c for c in guardadas if c['mazo'] in medidos))
+    cambios: list[str] = []
+    medidas: list[Caja] = []
+    for clave, nueva in con_clave(medicion['usos']):
+        vieja = viejas.pop(clave, None)
+        if vieja is None:
+            cambios.append(f'+ {lugar(nueva)}')
+            medidas.append(nueva)
+        elif misma_caja(vieja, nueva):
+            medidas.append(vieja)
+        else:
+            cambios.append(
+                f'~ {lugar(nueva)}: {vieja["w"]:g}×{vieja["h"]:g} → {nueva["w"]:g}×{nueva["h"]:g} px'
+                f' (PNG {vieja["nw"]}×{vieja["nh"]} → {nueva["nw"]}×{nueva["nh"]})'
+            )
+            medidas.append(nueva)
+    cambios += [f'- {lugar(vieja)}' for vieja in viejas.values()]
+    # Un mazo está entero entre las guardadas o entero entre las medidas: el orden estable por mazo conserva el de
+    # las diapositivas dentro de cada uno.
+    cajas = sorted([c for c in guardadas if c['mazo'] not in medidos] + medidas, key=lambda c: c['mazo'])
+    return cajas, cambios
+
+
+def actualizar(medicion_json: Path, ruta: Path = CAJAS) -> list[str]:
+    """Funde la medición con las cajas guardadas en ruta y la reescribe si algo cambió; devuelve los cambios."""
+    medicion: Medicion = json.loads(medicion_json.read_text(encoding='utf-8'))
+    cajas, cambios = actualizar_cajas(cargar_cajas(ruta), medicion)
+    if cambios:
+        ruta.write_text(texto_cajas(cajas), encoding='utf-8', newline='\n')
+    return cambios
 
 
 def modulo_de(caja: Caja) -> str:
@@ -211,8 +293,19 @@ def revisar_modulo(modulo: str, cajas: Iterable[Caja], carpeta: Path) -> list[Us
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Imprime la letra de cada uso de las imágenes de los módulos pedidos; 1 si alguno no cumple."""
+    """Imprime la letra de cada uso de las imágenes de los módulos pedidos; 1 si alguno no cumple.
+
+    Con --actualizar MEDICION.json, en cambio, funde esa medición de tools/medir_mazos.mjs con CAJAS e imprime lo
+    que cambió.
+    """
     pedidos = argv if argv is not None else sys.argv[1:]
+    if pedidos[:1] == ['--actualizar']:
+        if len(pedidos) != 2:
+            print('Uso: python -m coursetools.medir_letra --actualizar MEDICION.json', file=sys.stderr)
+            return 2
+        cambios = actualizar(Path(pedidos[1]))
+        print('\n'.join(cambios) if cambios else f'{CAJAS.relative_to(RAIZ)}: sin cambios')
+        return 0
     cajas = cargar_cajas()
     errores = 0
     if referencias() != referencias_medidas(cajas):
