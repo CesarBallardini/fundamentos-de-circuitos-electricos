@@ -16,11 +16,18 @@ el método y la nota, dentro de un <div class="problema" id="pN-M"> (el ancla qu
 
 Si existe src/course/respuestas/capNN/figuras.json ({"2.4": ["2.68"], …}, lo escribe
 coursetools.recortar_figuras_problemas), el bloque de cada problema lleva la miniatura de cada figura del libro que
-usa, enlazada a la imagen completa de docs/respuestas/img/capNN/.
+usa, enlazada a la imagen completa de docs/respuestas/img/capNN/. Un problema que describe su circuito sólo con
+palabras lleva un esquema propio: src/course/respuestas/capNN/esquemas.json ({"7.83": ["esquema-problema-7-83"]})
+lo agrega después de las figuras del libro; la imagen, docs/respuestas/img/capNN/esquema-problema-7-83.png, la
+dibuja coursetools.figures.respuestas_capNN.
 
 Si existen los archivos sueltos del problema, src/course/respuestas/capNN/problemas/problema_N_M.{cir,py,m}, el
 bloque termina con una caja plegada, «Código del problema N.M», con una pestaña por archivo (SPICE, Python, Octave)
 que lo incluye con un snippet.
+
+Si existe src/course/respuestas/capNN/desarrollo/problema_N_M.md, el desarrollo paso a paso del problema (Markdown,
+sin encabezados), va antes de esa caja en otra caja plegada, «Desarrollo del problema N.M», que lo incluye con un
+snippet; el hook coursetools.hooks.cajas_diferidas la carga recién al abrirla, como las de código.
 """
 
 import cmath
@@ -110,7 +117,12 @@ def respuesta(resultado: dict[str, Any]) -> str:
 
 
 def imagen_de_figura(clave: str, figura: str) -> str:
-    """Ruta de la imagen de una figura del libro, relativa a docs/respuestas/: img/cap02/fig-2-68.png."""
+    """Ruta de una figura, relativa a docs/respuestas/: «2.68» da img/cap02/fig-2-68.png.
+
+    Un esquema propio, «esquema-problema-7-83», da img/cap07/esquema-problema-7-83.png.
+    """
+    if figura.startswith('esquema-'):
+        return f'img/{clave}/{figura}.png'
     return f'img/{clave}/fig-{figura.replace(".", "-")}.png'
 
 
@@ -129,7 +141,10 @@ def miniaturas(clave: str, numero: str, figuras: dict[str, list[str]]) -> str:
         ruta = imagen_de_figura(clave, figura)
         # La miniatura es la imagen completa achicada: loading="lazy" la baja recién cuando se acerca a la vista.
         atributos = f'align=right width="{MINIATURA_PX}" loading="lazy"'
-        partes.append(f'[![Figura {figura} del libro]({ruta}){{ {atributos} }}]({ruta})')
+        alternativo = (
+            f'Esquema del problema {numero}' if figura.startswith('esquema-') else f'Figura {figura} del libro'
+        )
+        partes.append(f'[![{alternativo}]({ruta}){{ {atributos} }}]({ruta})')
     return ' '.join(partes)
 
 
@@ -142,6 +157,17 @@ def archivos_del_problema(clave: str, numero: str) -> list[Archivo]:
         for extension, pestana, lenguaje in PESTANAS
         if (carpeta / f'{base}.{extension}').exists()
     ]
+
+
+def desarrollo_del_problema(clave: str, numero: str) -> str | None:
+    """La ruta desde la raíz del desarrollo del problema, si existe: src/course/respuestas/cap03/desarrollo/….md."""
+    ruta = f'src/course/respuestas/{clave}/desarrollo/problema_{numero.replace(".", "_")}.md'
+    return ruta if (ROOT / ruta).exists() else None
+
+
+def caja_de_desarrollo(numero: str, ruta: str) -> list[str]:
+    """Caja plegada `??? note` que incluye el desarrollo del problema con un snippet, sangrado dentro de la caja."""
+    return [f'??? note "Desarrollo del problema {numero}"', '', f'    --8<-- "{ruta}"', '']
 
 
 def caja_de_codigo(titulo: str, archivos: list[Archivo]) -> list[str]:
@@ -158,7 +184,7 @@ def caja_de_codigo(titulo: str, archivos: list[Archivo]) -> list[str]:
 
 
 def bloque(clave: str, numero: str, resultado: dict[str, Any], figuras: dict[str, list[str]]) -> list[str]:
-    """Las líneas del bloque de un problema: miniaturas, número y respuesta, método y nota, y la caja de código.
+    """Las líneas del bloque de un problema: miniaturas, número y respuesta, método y nota, desarrollo y código.
 
     El bloque es un <div class="problema" id="p2-4" markdown>: el id permite enlazarlo
     (cap02-leyes-basicas.md#p2-4) sin un encabezado por problema, que llenaría la tabla de contenidos.
@@ -173,6 +199,9 @@ def bloque(clave: str, numero: str, resultado: dict[str, Any], figuras: dict[str
         metodo = f'{metodo} *Nota: {resultado["nota"]}*'
     if metodo:
         lineas += [en_linea(metodo), '']
+    desarrollo = desarrollo_del_problema(clave, numero)
+    if desarrollo:
+        lineas += caja_de_desarrollo(numero, desarrollo)
     archivos = archivos_del_problema(clave, numero)
     if archivos:
         lineas += caja_de_codigo(f'Código del problema {numero}', archivos)
@@ -180,14 +209,16 @@ def bloque(clave: str, numero: str, resultado: dict[str, Any], figuras: dict[str
 
 
 def figuras_del_capitulo(clave: str) -> dict[str, list[str]]:
-    """{problema: [figuras]} de src/<clave>/figuras.json, o {} si el capítulo no lo tiene.
+    """{problema: [figuras]} de src/<clave>/figuras.json y, después, de esquemas.json; {} si no hay ninguno.
 
     Falla si falta la imagen de alguna figura, para no publicar una miniatura rota.
     """
-    ruta = ROOT / 'src' / 'course' / 'respuestas' / clave / 'figuras.json'
-    if not ruta.exists():
-        return {}
-    figuras = json.loads(ruta.read_text(encoding='utf-8'))
+    figuras: dict[str, list[str]] = {}
+    for nombre in ('figuras.json', 'esquemas.json'):
+        ruta = ROOT / 'src' / 'course' / 'respuestas' / clave / nombre
+        if ruta.exists():
+            for numero, lista in json.loads(ruta.read_text(encoding='utf-8')).items():
+                figuras.setdefault(numero, []).extend(lista)
     for lista in figuras.values():
         for figura in lista:
             imagen = ROOT / 'docs' / 'respuestas' / imagen_de_figura(clave, figura)
@@ -208,7 +239,7 @@ def pagina(modulo: Soluciones, clave: str, figuras: dict[str, list[str]] | None 
         'No provienen del apéndice de respuestas del libro.',
     ]
     cuerpo = []
-    hay_fasores = hay_codigo = False
+    hay_fasores = hay_codigo = hay_desarrollo = False
     for seccion, numeros in modulo.SECCIONES.items():
         if not seccion[0].isdigit():
             titulo = seccion
@@ -221,6 +252,7 @@ def pagina(modulo: Soluciones, clave: str, figuras: dict[str, list[str]] | None 
             resultado = getattr(modulo, f'problema_{numero}_{n}')()
             hay_fasores = hay_fasores or any(es_fasor(v) for v in resultado.values())
             hay_codigo = hay_codigo or bool(archivos_del_problema(clave, f'{numero}.{n}'))
+            hay_desarrollo = hay_desarrollo or desarrollo_del_problema(clave, f'{numero}.{n}') is not None
             cuerpo += bloque(clave, f'{numero}.{n}', resultado, figuras)
     unidades = 'Las magnitudes van en unidades del SI'
     lineas.append(f'{unidades} y los fasores en forma polar (módulo∠ángulo).' if hay_fasores else f'{unidades}.')
@@ -229,6 +261,11 @@ def pagina(modulo: Soluciones, clave: str, figuras: dict[str, list[str]] | None 
             'La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python',
             'y Octave: tres programas sueltos, que se pueden copiar y correr por separado, y que las pruebas comparan',
             'con estas respuestas.',
+        ]
+    if hay_desarrollo:
+        lineas += [
+            'Los problemas desarrollados tienen además la caja «Desarrollo del problema», con el planteo, las',
+            'ecuaciones, la solución y su verificación.',
         ]
     texto = '\n'.join([*lineas, '', *cuerpo]).rstrip('\n') + '\n'
     # Un '\f' o '\b' escrito sin r'' en el módulo se vuelve un carácter de control y rompe KaTeX en silencio.

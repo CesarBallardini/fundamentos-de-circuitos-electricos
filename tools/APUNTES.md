@@ -31,8 +31,16 @@ Las mismas reglas de originalidad de `tools/DIAPOSITIVAS.md`, sin excepciones:
 3. Una sección `## N.M <título>` por cada sección del libro, en su orden, con subsecciones `###` por idea. Cada sección
    explica el concepto, da las fórmulas, la intuición física, los casos particulares y los errores típicos.
 4. Ejemplos resueltos junto a la sección que aplican, como
-   `### Ejemplo: <tema>` (original) o `### Ejemplo 2.5 del libro: <tema>`, con enunciado, planteo, solución paso a
-   paso y verificación (por ejemplo, el balance de potencia). Cada número se verifica con un cálculo en Python.
+   `### Ejemplo propio 2.3: <tema>` (original) o `### Ejemplo 2.5 del libro: <tema>`, con enunciado, planteo,
+   solución paso a paso y verificación (por ejemplo, el balance de potencia). Cada número se verifica con un cálculo
+   en Python. El número de un ejemplo propio es el de su mazo («Ejemplo resuelto 3 (original)» del capítulo 2 da
+   «Ejemplo propio 2.3»); cada ejemplo propio de un mazo está en los apuntes con su figura, sus pasos rotulados y su
+   caja «Código del ejemplo propio 2.3» (`propio_2_3.{py,m,cir}`). Los títulos de antes, `### Ejemplo: <tema>`, se
+   renombran al completar el capítulo, sin duplicar el desarrollo.
+   Después de cada ejemplo del libro va su problema de práctica, `#### Problema de práctica 2.5: <tema>`: el pedido
+   con palabras propias y la página, la respuesta del libro (con su errata, si la tiene), los mismos pasos rotulados,
+   la figura si tiene circuito y la caja «Código del problema de práctica 2.5» (`practica_2_5.{py,m,cir}`, con sus
+   pruebas junto a las de los ejemplos).
    **Todos los ejemplos del libro** están en los apuntes, cada uno desarrollado bajo su propio encabezado
    `### Ejemplo 2.5 del libro: <tema>`: enunciado en una línea con la página, la figura si tiene circuito, y los
    pasos rotulados *Planteo.*, *Ecuaciones.*, *Solución.* y *Verificación.*, con los valores intermedios (con las
@@ -149,6 +157,28 @@ uv run --frozen pytest -q tests/course/apuntes/capNN tests/course/exercises/capN
 - Releer la página buscando frases que se parezcan al libro y reescribirlas.
 - Comprobar cada resultado numérico de los ejemplos con Python.
 - Ningún archivo nombra una IA, un modelo, su fabricante ni un asistente.
+
+## Inventario
+
+Cada ejemplo y ejercicio tiene su figura (si describe un circuito con valores para calcular), su desarrollo paso a
+paso y su caja de código (Python y Octave, y SPICE si hay un circuito que ngspice pueda calcular). El inventario de
+cada capítulo da el veredicto de cada ítem, y `coursetools.auditar_ejemplos` comprueba lo que exige:
+
+- `src/course/apuntes/capNN/inventario.json`: «ejemplo N.M», «práctica N.M» y «propio N.k»;
+  `src/course/respuestas/capNN/inventario.json`: «N.M», cada problema de fin de capítulo.
+- Cada entrada es `{"circuito": true, "spice": true, "motivo": ""}`. Un circuito: dos o más elementos conectados, o
+  una fuente con una carga, con valores para calcular (un capacitor solo con su tensión dada no lo es). `spice`:
+  ngspice calcula lo pedido (cd, ca o transitorio); un circuito sin SPICE lleva el motivo («pide un diseño», «es
+  simbólico»). null en los dos mientras el ítem no se revisó: así entran los problemas de práctica antes de estar
+  en la página.
+- Con veredicto, el ítem tiene que estar en su página con tres o más pasos rotulados (uno de verificación), la caja
+  con sus pestañas y, si es un circuito, una imagen `fig-…` o `esquema-…` en su sección (en las respuestas,
+  `figuras.json` o `esquemas.json`). Todo ítem de las páginas tiene que estar en el inventario.
+
+```sh
+uv run --frozen python -I -X utf8 -m coursetools.auditar_ejemplos capNN   # cuenta por clase y lista lo que falta
+uv run --frozen pytest -q tests/coursetools/test_auditar_ejemplos.py
+```
 
 ## Convenciones comunes (apuntes, diapositivas, respuestas)
 
