@@ -1,0 +1,14 @@
+Problema de practica 3.5 - dos mallas con dos fuentes (figura 3.19)
+* Nodos: q (abajo a la izquierda), s (+ de la fuente de 12 V), t (arriba al centro), u (+ de la fuente de 8 V),
+* w (abajo a la derecha); el nodo 0 es el pie del resistor de 12 ohm.
+V12 s q DC 12
+R2 s t 2
+R12 t 0 12
+R4 0 q 4
+R9 t u 9
+V8 u w DC 8
+R3 w 0 3
+* respuesta: i1 = (v(s)-v(t))/2
+* respuesta: i2 = (v(t)-v(u))/9
+.op
+.end

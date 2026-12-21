@@ -1,0 +1,16 @@
+Ejemplo propio 3.4 - tres lazos con un superlazo
+V36 a 0 DC 36
+R2 a b 2
+I2 0 b DC 2
+R4a b c 4
+R6 c 0 6
+R4b c d 4
+R8 d 0 8
+* respuesta: i1 = (v(a)-v(b))/2
+* respuesta: i2 = (v(b)-v(c))/4
+* respuesta: i3 = (v(c)-v(d))/4
+* respuesta: vb = v(b)
+* respuesta: vc = v(c)
+* respuesta: vd = v(d)
+.op
+.end

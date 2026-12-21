@@ -1,0 +1,15 @@
+Problema de practica 3.2 - analisis nodal con una fuente controlada (figura 3.6)
+* Vix (0 V) mide ix, la corriente que baja por el resistor de 4 ohm.
+I10 0 1 DC 10
+R3 1 2 3
+R2 1 3 2
+R4 2 x 4
+Vix x 0 DC 0
+R6 3 0 6
+* F1 = 4 ix lleva corriente del nodo 3 al nodo 2
+F1 3 2 Vix 4
+* respuesta: v1 = v(1)
+* respuesta: v2 = v(2)
+* respuesta: v3 = v(3)
+.op
+.end

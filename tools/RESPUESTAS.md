@@ -121,7 +121,9 @@ del capítulo 10), en `src/course/respuestas/capNN/desarrollo/problema_N_M.md`:
   la nombra con la misma frase de `docs/respuestas/erratas-de-enunciados.md`.
 - Si el problema tiene un circuito, su figura está en el bloque (la del libro, de `figuras.json`, o un esquema
   propio, de `esquemas.json`), y el desarrollo se refiere a sus nodos y elementos con los nombres de la figura.
-- Después de escribirlo: `python -m coursetools.generar_respuestas capNN` y, para mirar la caja abierta, `make docs`.
+- Después de escribirlo: `python -m coursetools.generar_respuestas capNN`, `tools/check_markdown.sh
+  src/course/respuestas/capNN/desarrollo/*.md` (el control de la página no lee lo que entra por un snippet) y, para
+  mirar la caja abierta, `make docs`.
 
 ## Código de cada problema
 

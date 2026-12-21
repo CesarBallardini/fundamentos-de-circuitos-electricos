@@ -1,0 +1,15 @@
+Ejemplo propio 3.6 - el mismo circuito por los dos metodos (escalera)
+V30 a 0 DC 30
+R2 a 1 2
+R4 1 0 4
+R8 1 2 8
+R6 2 0 6
+R12 2 0 12
+* i1 sale por el + de la fuente; i2 va por el de 8 ohm; i3 baja por el de 12 ohm.
+* respuesta: v1 = v(1)
+* respuesta: v2 = v(2)
+* respuesta: i1 = -i(v30)
+* respuesta: i2 = (v(1)-v(2))/8
+* respuesta: i3 = v(2)/12
+.op
+.end

@@ -1,0 +1,23 @@
+Problema de practica 3.9 - matriz de lazo por inspeccion (figura 3.30)
+* Nodos: s (+ de la fuente de 24 V), t (vertice superior del rombo), l (izquierdo), c (centro), r (derecho);
+* el vertice inferior y la linea de abajo son el nodo 0.
+V24 s 0 DC 24
+R50 s t 50
+R40 t l 40
+R80 l 0 80
+R30 t c 30
+R10 l c 10
+V12 t r DC 12
+R20 c r 20
+R60 r 0 60
+* fuente de 10 V con el - arriba (centro) y el + abajo
+V10 0 c DC 10
+* i1 por el de 50 ohm (s -> t); i5 baja por el de 60 ohm; i3 - i5 va de r a c por el de 20 ohm;
+* i1 - i4 baja por el de 80 ohm; i1 - i2 va de t a l por el de 40 ohm.
+* respuesta: i1 = (v(s)-v(t))/50
+* respuesta: i2 = (v(s)-v(t))/50-(v(t)-v(l))/40
+* respuesta: i3 = v(r)/60+(v(r)-v(c))/20
+* respuesta: i4 = (v(s)-v(t))/50-v(l)/80
+* respuesta: i5 = v(r)/60
+.op
+.end

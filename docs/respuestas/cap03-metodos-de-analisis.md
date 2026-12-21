@@ -7,6 +7,8 @@ Las magnitudes van en unidades del SI.
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
 y Octave: tres programas sueltos, que se pueden copiar y correr por separado, y que las pruebas comparan
 con estas respuestas.
+Los problemas desarrollados tienen además la caja «Desarrollo del problema», con el planteo, las
+ecuaciones, la solución y su verificación.
 
 ## Secciones 3.2 y 3.3
 
@@ -17,6 +19,10 @@ con estas respuestas.
 **3.1** — Ix = 3 mA
 
 LCK en el único nodo libre: (v − 9)/1k + v/2k + (v − 6)/4k = 0.
+
+??? note "Desarrollo del problema 3.1"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_1.md"
 
 ??? example "Código del problema 3.1"
 
@@ -48,6 +54,10 @@ LCK en el único nodo libre: (v − 9)/1k + v/2k + (v − 6)/4k = 0.
 
 LCK en v1 y v2; sistema 2×2.
 
+??? note "Desarrollo del problema 3.2"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_2.md"
+
 ??? example "Código del problema 3.2"
 
     === "SPICE (Interactivo)"
@@ -77,6 +87,10 @@ LCK en v1 y v2; sistema 2×2.
 **3.3** — I1 = 4 A; I2 = 2 A; I3 = 1.333 A; I4 = 0.6667 A; vo = 40 V
 
 LCK en vo: 10 − 2 = vo(1/10 + 1/20 + 1/30 + 1/60); luego ley de Ohm.
+
+??? note "Desarrollo del problema 3.3"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_3.md"
 
 ??? example "Código del problema 3.3"
 
@@ -108,6 +122,10 @@ LCK en vo: 10 − 2 = vo(1/10 + 1/20 + 1/30 + 1/60); luego ley de Ohm.
 
 Los dos nodos sólo se acoplan por la fuente de 2 A: LCK en cada uno por separado.
 
+??? note "Desarrollo del problema 3.4"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_4.md"
+
 ??? example "Código del problema 3.4"
 
     === "SPICE (Interactivo)"
@@ -137,6 +155,10 @@ Los dos nodos sólo se acoplan por la fuente de 2 A: LCK en cada uno por separad
 **3.5** — vo = 20 V
 
 LCK en el nodo superior: (vo − 30)/2k + (vo − 20)/5k + vo/4k = 0.
+
+??? note "Desarrollo del problema 3.5"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_5.md"
 
 ??? example "Código del problema 3.5"
 
@@ -168,6 +190,10 @@ LCK en el nodo superior: (vo − 30)/2k + (vo − 20)/5k + vo/4k = 0.
 
 Supernodo vo–R con vo − vR = 10: (vo − 12)/4 + vo/6 + (vo − 10)/2 = 0.
 
+??? note "Desarrollo del problema 3.6"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_6.md"
+
 ??? example "Código del problema 3.6"
 
     === "SPICE (Interactivo)"
@@ -197,6 +223,10 @@ Supernodo vo–R con vo − vR = 10: (vo − 12)/4 + vo/6 + (vo − 10)/2 = 0.
 **3.7** — Vx = 5.714 V
 
 LCK: 2 = Vx/10 + Vx/20 + 0.2Vx.
+
+??? note "Desarrollo del problema 3.7"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_7.md"
 
 ??? example "Código del problema 3.7"
 
@@ -228,6 +258,10 @@ LCK: 2 = Vx/10 + Vx/20 + 0.2Vx.
 
 LCK en A y B con vC = 4vo; sistema 2×2.
 
+??? note "Desarrollo del problema 3.8"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_8.md"
+
 ??? example "Código del problema 3.8"
 
     === "SPICE (Interactivo)"
@@ -257,6 +291,10 @@ LCK en A y B con vC = 4vo; sistema 2×2.
 **3.9** — Ib = 79.34 mA
 
 Supernodo A–B con vA − vB = 60Ib e Ib = (24 − vA)/250.
+
+??? note "Desarrollo del problema 3.9"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_9.md"
 
 ??? example "Código del problema 3.9"
 
@@ -288,6 +326,10 @@ Supernodo A–B con vA − vB = 60Ib e Ib = (24 − vA)/250.
 
 LCK en L, M y R con Io = vL/8; sistema 3×3.
 
+??? note "Desarrollo del problema 3.10"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_10.md"
+
 ??? example "Código del problema 3.10"
 
     === "SPICE (Interactivo)"
@@ -317,6 +359,10 @@ LCK en L, M y R con Io = vL/8; sistema 3×3.
 **3.11** — vo = 18.86 V; p 1 Ω = 293.9 W; p 2 Ω = 177.8 W; p 4 Ω = 238 W
 
 LCK en Vo con vT = −12 V: (vo − 36)/1 + vo/2 + (vo + 12)/4 = 0; p = v²/R.
+
+??? note "Desarrollo del problema 3.11"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_11.md"
 
 ??? example "Código del problema 3.11"
 
@@ -348,6 +394,10 @@ LCK en Vo con vT = −12 V: (vo − 36)/1 + vo/2 + (vo + 12)/4 = 0; p = v²/R.
 
 LCK en A y B con Ix = vA/2; sistema 2×2.
 
+??? note "Desarrollo del problema 3.12"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_12.md"
+
 ??? example "Código del problema 3.12"
 
     === "SPICE (Interactivo)"
@@ -377,6 +427,10 @@ LCK en A y B con Ix = vA/2; sistema 2×2.
 **3.13** — v1 = 8 V; v2 = 8 V
 
 LCK en v1 y v2; la corriente de la rama serie es (v1 − v2 − 2)/2.
+
+??? note "Desarrollo del problema 3.13"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_13.md"
 
 ??? example "Código del problema 3.13"
 
@@ -408,6 +462,10 @@ LCK en v1 y v2; la corriente de la rama serie es (v1 − v2 − 2)/2.
 
 LCK en A y B; sistema 2×2.
 
+??? note "Desarrollo del problema 3.14"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_14.md"
+
 ??? example "Código del problema 3.14"
 
     === "SPICE (Interactivo)"
@@ -437,6 +495,10 @@ LCK en A y B; sistema 2×2.
 **3.15** — io = 29.45 A; p 6 S = 144.6 W; p 5 S = 129.6 W; p 3 S = 12 W
 
 Supernodo L–M y LCK en R; p = Gv².
+
+??? note "Desarrollo del problema 3.15"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_15.md"
 
 ??? example "Código del problema 3.15"
 
@@ -468,6 +530,10 @@ Supernodo L–M y LCK en R; p = Gv².
 
 v3 = 13 V; supernodo v1–v2 con v1 = 3v2.
 
+??? note "Desarrollo del problema 3.16"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_16.md"
+
 ??? example "Código del problema 3.16"
 
     === "SPICE (Interactivo)"
@@ -497,6 +563,10 @@ v3 = 13 V; supernodo v1–v2 con v1 = 3v2.
 **3.17** — i1 = 1.731 A
 
 LCK en T y B con io = (60 − vT)/4. *Nota: El enunciado pide i1 y la figura sólo marca io; se toma i1 = io.*
+
+??? note "Desarrollo del problema 3.17"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_17.md"
 
 ??? example "Código del problema 3.17"
 
@@ -528,6 +598,10 @@ LCK en T y B con io = (60 − vT)/4. *Nota: El enunciado pide i1 y la figura só
 
 Supernodo 1–3 y LCK en el nodo 2.
 
+??? note "Desarrollo del problema 3.18"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_18.md"
+
 ??? example "Código del problema 3.18"
 
     === "SPICE (Interactivo)"
@@ -557,6 +631,10 @@ Supernodo 1–3 y LCK en el nodo 2.
 **3.19** — v1 = 10 V; v2 = 4.933 V; v3 = 12.27 V
 
 LCK en v1, v2 y v3; sistema 3×3.
+
+??? note "Desarrollo del problema 3.19"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_19.md"
 
 ??? example "Código del problema 3.19"
 
@@ -588,6 +666,10 @@ LCK en v1, v2 y v3; sistema 3×3.
 
 Un solo supernodo con los tres nodos: v1/4 + v2/1 + v3/4 = 0, v1 − v3 = 12, v1 − v2 = 2(v3/4).
 
+??? note "Desarrollo del problema 3.20"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_20.md"
+
 ??? example "Código del problema 3.20"
 
     === "SPICE (Interactivo)"
@@ -617,6 +699,10 @@ Un solo supernodo con los tres nodos: v1/4 + v2/1 + v3/4 = 0, v1 − v3 = 12, v1
 **3.21** — v1 = 1 V; v2 = 3 V
 
 Toda la corriente de la fuente llega a v2: v2 = 3 V; con vX = v2 − 3vo, LCK en v1.
+
+??? note "Desarrollo del problema 3.21"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_21.md"
 
 ??? example "Código del problema 3.21"
 
@@ -648,6 +734,10 @@ Toda la corriente de la fuente llega a v2: v2 = 3 V; con vX = v2 − 3vo, LCK en
 
 LCK en v1 y v2 con vY = −5vo y vo = 12 − v1.
 
+??? note "Desarrollo del problema 3.22"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_22.md"
+
 ??? example "Código del problema 3.22"
 
     === "SPICE (Interactivo)"
@@ -677,6 +767,10 @@ LCK en v1 y v2 con vY = −5vo y vo = 12 − v1.
 **3.23** — vo = 22.34 V
 
 LCK en A y en el supernodo B–C con vB − vC = 2Vo.
+
+??? note "Desarrollo del problema 3.23"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_23.md"
 
 ??? example "Código del problema 3.23"
 
@@ -708,6 +802,10 @@ LCK en A y en el supernodo B–C con vB − vC = 2Vo.
 
 LCK en A, M y B (el nodo C queda fijado por los 2 A); sistema 3×3.
 
+??? note "Desarrollo del problema 3.24"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_24.md"
+
 ??? example "Código del problema 3.24"
 
     === "SPICE (Interactivo)"
@@ -737,6 +835,10 @@ LCK en A, M y B (el nodo C queda fijado por los 2 A); sistema 3×3.
 **3.25** — v1 = 25.52 V; v2 = 22.05 V; v3 = 14.84 V; v4 = 15.06 V
 
 LCK en los cuatro nodos; G·v = i de 4×4.
+
+??? note "Desarrollo del problema 3.25"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_25.md"
 
 ??? example "Código del problema 3.25"
 
@@ -768,6 +870,10 @@ LCK en los cuatro nodos; G·v = i de 4×4.
 
 LCK en v1, v2 y v3 con io = (v1 − v3)/10; sistema 3×3.
 
+??? note "Desarrollo del problema 3.26"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_26.md"
+
 ??? example "Código del problema 3.26"
 
     === "SPICE (Interactivo)"
@@ -797,6 +903,10 @@ LCK en v1, v2 y v3 con io = (v1 − v3)/10; sistema 3×3.
 **3.27** — v1 = 0.8977 V; v2 = 0.375 V; v3 = 1.352 V
 
 LCK en v1, v2 y v3 con io = 4v2; sistema 3×3.
+
+??? note "Desarrollo del problema 3.27"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_27.md"
 
 ??? example "Código del problema 3.27"
 
@@ -828,6 +938,10 @@ LCK en v1, v2 y v3 con io = 4v2; sistema 3×3.
 
 LCK en a, b, c y d (cada fuente en serie con su resistor); sistema 4×4.
 
+??? note "Desarrollo del problema 3.28"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_28.md"
+
 ??? example "Código del problema 3.28"
 
     === "SPICE (Interactivo)"
@@ -857,6 +971,10 @@ LCK en a, b, c y d (cada fuente en serie con su resistor); sistema 4×4.
 **3.29** — V1 = −0.7708 V; V2 = 1.209 V; V3 = 2.309 V; V4 = 0.7076 V
 
 LCK en los cuatro nodos; G·v = i de 4×4.
+
+??? note "Desarrollo del problema 3.29"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_29.md"
 
 ??? example "Código del problema 3.29"
 
@@ -888,6 +1006,10 @@ LCK en los cuatro nodos; G·v = i de 4×4.
 
 LTK en el lazo 40 Ω–120 V: Io = 120/40; LCK en vo: vo = 80·2Io. *Nota: Los dos conductores verticales cruzan las líneas horizontales de n1 y de vo sin punto ni salto. El libro dibuja un salto en los cruces sin unión (figura 3.77), así que por su convención serían uniones; pero entonces n1 y vo quedarían en cortocircuito con tierra (vo = 0) e Io seguiría valiendo 3 A. Se toman como cruces sin conexión, la única lectura en que vo no se anula.*
 
+??? note "Desarrollo del problema 3.30"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_30.md"
+
 ??? example "Código del problema 3.30"
 
     === "SPICE (Interactivo)"
@@ -918,6 +1040,10 @@ LTK en el lazo 40 Ω–120 V: Io = 120/40; LCK en vo: vo = 80·2Io. *Nota: Los d
 
 Supernodo v1–v2 con v2 − v1 = 4Io = v3 y LCK en v3; vo = v1 − v3.
 
+??? note "Desarrollo del problema 3.31"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_31.md"
+
 ??? example "Código del problema 3.31"
 
     === "SPICE (Interactivo)"
@@ -947,6 +1073,10 @@ Supernodo v1–v2 con v2 − v1 = 4Io = v3 y LCK en v3; vo = v1 − v3.
 **3.32** — v1 = 2 V; v2 = 12 V; v3 = −8 V
 
 Las tres fuentes de tensión fijan los nodos: v2 = 12, v1 = v2 − 10, v3 = v2 − 20.
+
+??? note "Desarrollo del problema 3.32"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_32.md"
 
 ??? example "Código del problema 3.32"
 
@@ -980,6 +1110,10 @@ Las tres fuentes de tensión fijan los nodos: v2 = 12, v1 = v2 − 10, v3 = v2 �
 
 Los dos tienen 4 nodos (el a, un K4 con una rama doble; el b, un K4): basta llevar una rama fuera del contorno para quitar el cruce. *Nota: Todo grafo de 4 nodos es plano. El redibujo se da por sus lazos, cada uno con los elementos de su contorno.*
 
+??? note "Desarrollo del problema 3.33"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_33.md"
+
 ??? example "Código del problema 3.33"
 
     === "Python"
@@ -1004,6 +1138,10 @@ Los dos tienen 4 nodos (el a, un K4 con una rama doble; el b, un K4): basta llev
 
 a) es una rueda: B al centro y A–E–C–D en el contorno. b) es un K5 sin la rama M–D: triángulo A–B–C con M adentro y D afuera. *Nota: Con 5 nodos, sólo el K5 completo no es plano, y ninguno de los dos lo es. En b) la línea del 4 Ω toca el lateral derecho sin salto y se toma como unión; si fuera un cruce, el circuito también es plano.*
 
+??? note "Desarrollo del problema 3.34"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_34.md"
+
 ??? example "Código del problema 3.34"
 
     === "Python"
@@ -1027,6 +1165,10 @@ a) es una rueda: B al centro y A–E–C–D en el contorno. b) es un K5 sin la 
 **3.35** — vo = 20 V
 
 LTK en los dos lazos: 7k i1 − 5k i2 = 10, −5k i1 + 9k i2 = 20; vo = 4k i2.
+
+??? note "Desarrollo del problema 3.35"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_35.md"
 
 ??? example "Código del problema 3.35"
 
@@ -1058,6 +1200,10 @@ LTK en los dos lazos: 7k i1 − 5k i2 = 10, −5k i1 + 9k i2 = 20; vo = 4k i2.
 
 LTK: 10 i1 − 6 i2 = 12, −6 i1 + 8 i2 = −10; vo = 6(i1 − i2).
 
+??? note "Desarrollo del problema 3.36"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_36.md"
+
 ??? example "Código del problema 3.36"
 
     === "SPICE (Interactivo)"
@@ -1087,6 +1233,10 @@ LTK: 10 i1 − 6 i2 = 12, −6 i1 + 8 i2 = −10; vo = 6(i1 − i2).
 **3.37** — vo = 1.111 V
 
 LTK con vo = −2 i1: 6 i1 − i2 = −3, −9 i1 + 6 i2 = 3.
+
+??? note "Desarrollo del problema 3.37"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_37.md"
 
 ??? example "Código del problema 3.37"
 
@@ -1118,6 +1268,10 @@ LTK con vo = −2 i1: 6 i1 − i2 = −3, −9 i1 + 6 i2 = 3.
 
 Superlazo i1–i2 con i2 − i1 = 4; i3 = −2 por la fuente de 2 A; LTK en i4; Io = i3 − i4.
 
+??? note "Desarrollo del problema 3.38"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_38.md"
+
 ??? example "Código del problema 3.38"
 
     === "SPICE (Interactivo)"
@@ -1147,6 +1301,10 @@ Superlazo i1–i2 con i2 − i1 = 4; i3 = −2 por la fuente de 2 A; LTK en i4; 
 **3.39** — i1 = 0.8 A; i2 = −0.9 A
 
 LTK con Ix = i1 − i2: 8 i1 − 4 i2 = 10, −6 i1 + 8 i2 = −12.
+
+??? note "Desarrollo del problema 3.39"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_39.md"
 
 ??? example "Código del problema 3.39"
 
@@ -1178,6 +1336,10 @@ LTK con Ix = i1 − i2: 8 i1 − 4 i2 = 10, −6 i1 + 8 i2 = −12.
 
 LTK en los tres lazos; io = i1. *Nota: El puente está equilibrado (6/4 = 6/4): el 2 kΩ no conduce e io = 30/(2k + 10k ∥ 10k).*
 
+??? note "Desarrollo del problema 3.40"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_40.md"
+
 ??? example "Código del problema 3.40"
 
     === "SPICE (Interactivo)"
@@ -1207,6 +1369,10 @@ LTK en los tres lazos; io = i1. *Nota: El puente está equilibrado (6/4 = 6/4): 
 **3.41** — i = 1.188 A
 
 LTK en los tres lazos; i = i3 − i2.
+
+??? note "Desarrollo del problema 3.41"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_41.md"
 
 ??? example "Código del problema 3.41"
 
@@ -1238,6 +1404,10 @@ LTK en los tres lazos; i = i3 − i2.
 
 LTK en los tres lazos; sistema 3×3.
 
+??? note "Desarrollo del problema 3.42"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_42.md"
+
 ??? example "Código del problema 3.42"
 
     === "SPICE (Interactivo)"
@@ -1267,6 +1437,10 @@ LTK en los tres lazos; sistema 3×3.
 **3.43** — vab = 53.33 V; io = 1.778 A
 
 LTK en los tres lazos; io = i3 y vab = 30 io.
+
+??? note "Desarrollo del problema 3.43"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_43.md"
 
 ??? example "Código del problema 3.43"
 
@@ -1298,6 +1472,10 @@ LTK en los tres lazos; io = i3 y vab = 30 io.
 
 Superlazo i2–i3 con i3 − i2 = 3 y LTK en i1; io = i2 − i1.
 
+??? note "Desarrollo del problema 3.44"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_44.md"
+
 ??? example "Código del problema 3.44"
 
     === "SPICE (Interactivo)"
@@ -1327,6 +1505,10 @@ Superlazo i2–i3 con i3 − i2 = 3 y LTK en i1; io = i2 − i1.
 **3.45** — i = 8.561 A
 
 Superlazo i1–i2 con i2 − i1 = 4 y LTK en i3 e i4; i = i3.
+
+??? note "Desarrollo del problema 3.45"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_45.md"
 
 ??? example "Código del problema 3.45"
 
@@ -1358,6 +1540,10 @@ Superlazo i1–i2 con i2 − i1 = 4 y LTK en i3 e i4; i = i3.
 
 LTK con vo = 3 i1: 11 i1 − 8 i2 = 12, −2 i1 + 14 i2 = 0.
 
+??? note "Desarrollo del problema 3.46"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_46.md"
+
 ??? example "Código del problema 3.46"
 
     === "SPICE (Interactivo)"
@@ -1387,6 +1573,10 @@ LTK con vo = 3 i1: 11 i1 − 8 i2 = 12, −2 i1 + 14 i2 = 0.
 **3.47** — v1 = 10 V; v2 = 4.933 V; v3 = 12.27 V
 
 Las dos fuentes de corriente fijan iA = 5 e iB = 3; LTK en iC, iD, iE; tensiones por ley de Ohm.
+
+??? note "Desarrollo del problema 3.47"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_47.md"
 
 ??? example "Código del problema 3.47"
 
@@ -1418,6 +1608,10 @@ Las dos fuentes de corriente fijan iA = 5 e iB = 3; LTK en iC, iD, iE; tensiones
 
 LTK en los cuatro lazos (en kΩ y mA); la corriente que baja es i2 − i3.
 
+??? note "Desarrollo del problema 3.48"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_48.md"
+
 ??? example "Código del problema 3.48"
 
     === "SPICE (Interactivo)"
@@ -1447,6 +1641,10 @@ LTK en los cuatro lazos (en kΩ y mA); la corriente que baja es i2 − i3.
 **3.49** — vo = 33.78 V; io = 10.67 A
 
 Superlazo de los dos lazos inferiores con i2 − i1 = 2io e io = −i1; LTK en el lazo superior.
+
+??? note "Desarrollo del problema 3.49"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_49.md"
 
 ??? example "Código del problema 3.49"
 
@@ -1478,6 +1676,10 @@ Superlazo de los dos lazos inferiores con i2 − i1 = 2io e io = −i1; LTK en e
 
 Superlazo i2–i3 con i3 − i2 = 3io y LTK en i1; io = i1.
 
+??? note "Desarrollo del problema 3.50"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_50.md"
+
 ??? example "Código del problema 3.50"
 
     === "SPICE (Interactivo)"
@@ -1507,6 +1709,10 @@ Superlazo i2–i3 con i3 − i2 = 3io y LTK en i1; io = i1.
 **3.51** — vo = 20 V
 
 i1 = 5 A; LTK en los dos lazos inferiores; vo = 4(i2 − i3).
+
+??? note "Desarrollo del problema 3.51"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_51.md"
 
 ??? example "Código del problema 3.51"
 
@@ -1538,6 +1744,10 @@ i1 = 5 A; LTK en los dos lazos inferiores; vo = 4(i2 − i3).
 
 Superlazo i2–i3 con i3 − i2 = 3 y vo = 2(i1 − i2); LTK en i1.
 
+??? note "Desarrollo del problema 3.52"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_52.md"
+
 ??? example "Código del problema 3.52"
 
     === "SPICE (Interactivo)"
@@ -1567,6 +1777,10 @@ Superlazo i2–i3 con i3 − i2 = 3 y vo = 2(i1 − i2); LTK en i1.
 **3.53** — I1 = 1.62 mA; I2 = −1.02 mA; I3 = −2.461 mA; I4 = −3 mA; I5 = −2.423 mA
 
 I4 = −3 mA por la fuente del borde; LTK en los otros cuatro lazos (en kΩ y mA).
+
+??? note "Desarrollo del problema 3.53"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_53.md"
 
 ??? example "Código del problema 3.53"
 
@@ -1598,6 +1812,10 @@ I4 = −3 mA por la fuente del borde; LTK en los otros cuatro lazos (en kΩ y mA
 
 LTK en los tres lazos (en kΩ y mA).
 
+??? note "Desarrollo del problema 3.54"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_54.md"
+
 ??? example "Código del problema 3.54"
 
     === "SPICE (Interactivo)"
@@ -1627,6 +1845,10 @@ LTK en los tres lazos (en kΩ y mA).
 **3.55** — I1 = −1 A; I2 = 0 A; I3 = 2 A
 
 Supernodo TL–TR (vTL − vTR = 10), vBL = 8 V y LCK en X: vTR = 4 V, vX = 8 V. *Nota: Las diagonales se cruzan sin salto: se toma el cruce como nodo, al que llegan las cuatro ramas con I1, I2, I3 y la fuente de 1 A. Se resolvió por nodos, más corto que por lazos.*
+
+??? note "Desarrollo del problema 3.55"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_55.md"
 
 ??? example "Código del problema 3.55"
 
@@ -1658,6 +1880,10 @@ Supernodo TL–TR (vTL − vTR = 10), vBL = 8 V y LCK en X: vTR = 4 V, vX = 8 V.
 
 LTK en los tres lazos; v1 = 2 i3, v2 = 2 i2.
 
+??? note "Desarrollo del problema 3.56"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_56.md"
+
 ??? example "Código del problema 3.56"
 
     === "SPICE (Interactivo)"
@@ -1687,6 +1913,10 @@ LTK en los tres lazos; v1 = 2 i3, v2 = 2 i2.
 **3.57** — R = 3.231 kΩ; V1 = 28 V; V2 = 72 V
 
 Un solo lazo: V2 = 4k·io, V1 = 100 − V2 y R ∥ 3k = V1/io.
+
+??? note "Desarrollo del problema 3.57"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_57.md"
 
 ??? example "Código del problema 3.57"
 
@@ -1718,6 +1948,10 @@ Un solo lazo: V2 = 4k·io, V1 = 100 − V2 y R ∥ 3k = V1/io.
 
 LTK en los tres lazos; por simetría i2 = 0 e i3 = −i1.
 
+??? note "Desarrollo del problema 3.58"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_58.md"
+
 ??? example "Código del problema 3.58"
 
     === "SPICE (Interactivo)"
@@ -1747,6 +1981,10 @@ LTK en los tres lazos; por simetría i2 = 0 e i3 = −i1.
 **3.59** — vo = 480 V; Io = 3 A
 
 LTK en el lazo B: 40 Io = 120; el lazo C lleva 2Io y vo = 80·2Io. *Nota: Igual que en el 3.30, los cruces de los conductores verticales se toman sin conexión.*
+
+??? note "Desarrollo del problema 3.59"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_59.md"
 
 ??? example "Código del problema 3.59"
 
@@ -1778,6 +2016,10 @@ LTK en el lazo B: 40 Io = 120; el lazo C lleva 2Io y vo = 80·2Io. *Nota: Igual 
 
 io = −i1 e i3 = 0.5io; LTK en los dos lazos inferiores; p = Ri².
 
+??? note "Desarrollo del problema 3.60"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_60.md"
+
 ??? example "Código del problema 3.60"
 
     === "SPICE (Interactivo)"
@@ -1807,6 +2049,10 @@ io = −i1 e i3 = 0.5io; LTK en los dos lazos inferiores; p = Ri².
 **3.61** — io/is = −0.3
 
 i1 = is; LTK en los otros dos lazos con vo = 30(i1 − i2); io = i3.
+
+??? note "Desarrollo del problema 3.61"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_61.md"
 
 ??? example "Código del problema 3.61"
 
@@ -1838,6 +2084,10 @@ i1 = is; LTK en los otros dos lazos con vo = 30(i1 − i2); io = i3.
 
 Un superlazo con los tres lazos: 4 i1 + 8 i2 + 2 i3 = 60, i2 − i1 = 4, i2 − i3 = 2 i1.
 
+??? note "Desarrollo del problema 3.62"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_62.md"
+
 ??? example "Código del problema 3.62"
 
     === "SPICE (Interactivo)"
@@ -1867,6 +2117,10 @@ Un superlazo con los tres lazos: 4 i1 + 8 i2 + 2 i3 = 60, i2 − i1 = 4, i2 − 
 **3.63** — vx = −4 V; ix = 2.105 A
 
 LCK en N: −vx/2 = 3 + vx/4, vx = −4 V; LCK en T con ix = (50 − vT)/10.
+
+??? note "Desarrollo del problema 3.63"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_63.md"
 
 ??? example "Código del problema 3.63"
 
@@ -1898,6 +2152,10 @@ LCK en N: −vx/2 = 3 + vx/4, vx = −4 V; LCK en T con ix = (50 − vT)/10.
 
 LCK en A y en el supernodo B–M, con io = (vA − vM)/10 y vo = vA − vB.
 
+??? note "Desarrollo del problema 3.64"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_64.md"
+
 ??? example "Código del problema 3.64"
 
     === "SPICE (Interactivo)"
@@ -1928,6 +2186,10 @@ LCK en A y en el supernodo B–M, con io = (vA − vM)/10 y vo = vA − vB.
 
 LTK en los cinco lazos; sistema 5×5.
 
+??? note "Desarrollo del problema 3.65"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_65.md"
+
 ??? example "Código del problema 3.65"
 
     === "SPICE (Interactivo)"
@@ -1957,6 +2219,10 @@ LTK en los cinco lazos; sistema 5×5.
 **3.66** — ecuaciones = 30i1 − 4i2 − 6i3 − 2i4 = −12, −4i1 + 30i2 − 2i4 − 6i5 = −16, −6i1 + 18i3 − 4i4 = 30, −2i1 − 2i2 − 4i3 + 12i4 − 4i5 = 0, −6i2 − 4i4 + 18i5 = −32; i1 = −0.2779 A; i2 = −1.049 A; i3 = 1.468 A; i4 = −0.4761 A; i5 = −2.233 A
 
 LTK en los cinco lazos (Ω y V); se resuelve el sistema 5×5.
+
+??? note "Desarrollo del problema 3.66"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_66.md"
 
 ??? example "Código del problema 3.66"
 
@@ -1990,6 +2256,10 @@ LTK en los cinco lazos (Ω y V); se resuelve el sistema 5×5.
 
 G por inspección (diagonal: suma de conductancias; fuera: menos la conductancia común); la fuente dependiente se escribe como fuente y luego se reemplaza Vo.
 
+??? note "Desarrollo del problema 3.67"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_67.md"
+
 ??? example "Código del problema 3.67"
 
     === "SPICE (Interactivo)"
@@ -2019,6 +2289,10 @@ G por inspección (diagonal: suma de conductancias; fuera: menos la conductancia
 **3.68** — Vo = 32.36 V
 
 Nodal por inspección en A y B (la rama 25 Ω–24 V como fuente de Norton).
+
+??? note "Desarrollo del problema 3.68"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_68.md"
 
 ??? example "Código del problema 3.68"
 
@@ -2050,6 +2324,10 @@ Nodal por inspección en A y B (la rama 25 Ω–24 V como fuente de Norton).
 
 G por inspección y vector de fuentes de corriente que entran a cada nodo.
 
+??? note "Desarrollo del problema 3.69"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_69.md"
+
 ??? example "Código del problema 3.69"
 
     === "SPICE (Interactivo)"
@@ -2079,6 +2357,10 @@ G por inspección y vector de fuentes de corriente que entran a cada nodo.
 **3.70** — ecuaciones = 3V1 = 4 + 4ix, 5V2 = −2 − 4ix, con ix = 2V1; V1 = −0.8 V; V2 = 0.88 V
 
 G diagonal por inspección (no hay conductancia entre V1 y V2); se reemplaza ix.
+
+??? note "Desarrollo del problema 3.70"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_70.md"
 
 ??? example "Código del problema 3.70"
 
@@ -2110,6 +2392,10 @@ G diagonal por inspección (no hay conductancia entre V1 y V2); se reemplaza ix.
 
 R por inspección y tensiones de fuente de cada lazo.
 
+??? note "Desarrollo del problema 3.71"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_71.md"
+
 ??? example "Código del problema 3.71"
 
     === "SPICE (Interactivo)"
@@ -2139,6 +2425,10 @@ R por inspección y tensiones de fuente de cada lazo.
 **3.72** — ecuaciones = 7i1 − 2i2 = 8, −2i1 + 6i2 − 4i3 = 4, −4i2 + 5i3 − i4 = −10, −i3 + 5i4 = −4; i1 = 0.7727 A; i2 = −1.295 A; i3 = −3.33 A; i4 = −1.466 A
 
 R por inspección: en la diagonal, la suma de resistencias del lazo; fuera, menos la compartida.
+
+??? note "Desarrollo del problema 3.72"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_72.md"
 
 ??? example "Código del problema 3.72"
 
@@ -2170,6 +2460,10 @@ R por inspección: en la diagonal, la suma de resistencias del lazo; fuera, meno
 
 R por inspección (i2 e i4 no comparten resistor: su borde común es un conductor).
 
+??? note "Desarrollo del problema 3.73"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_73.md"
+
 ??? example "Código del problema 3.73"
 
     === "SPICE (Interactivo)"
@@ -2200,6 +2494,10 @@ R por inspección (i2 e i4 no comparten resistor: su borde común es un conducto
 
 R por inspección; cada fuente suma si la corriente horaria sale por su borne +.
 
+??? note "Desarrollo del problema 3.74"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_74.md"
+
 ??? example "Código del problema 3.74"
 
     === "Python"
@@ -2220,9 +2518,15 @@ R por inspección; cada fuente suma si la corriente horaria sale por su borne +.
 
 <div class="problema" id="p3-75" markdown>
 
+[![Figura 3.103 del libro](img/cap03/fig-3-103.png){ align=right width="160" loading="lazy" }](img/cap03/fig-3-103.png)
+
 **3.75** — i1 = −3 A; i2 = 0 A; i3 = 3 A
 
 Netlist de ngspice (análisis .op); las corrientes de lazo son las de los arcos de 30 Ω.
+
+??? note "Desarrollo del problema 3.75"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_75.md"
 
 ??? example "Código del problema 3.75"
 
@@ -2248,9 +2552,15 @@ Netlist de ngspice (análisis .op); las corrientes de lazo son las de los arcos 
 
 <div class="problema" id="p3-76" markdown>
 
+[![Figura 3.76 del libro](img/cap03/fig-3-76.png){ align=right width="160" loading="lazy" }](img/cap03/fig-3-76.png)
+
 **3.76** — v1 = 0.8977 V; v2 = 0.375 V; v3 = 1.352 V
 
 Netlist de ngspice; la fuente io = 4v2 es una G (fuente de corriente controlada por tensión).
+
+??? note "Desarrollo del problema 3.76"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_76.md"
 
 ??? example "Código del problema 3.76"
 
@@ -2282,6 +2592,10 @@ Netlist de ngspice; la fuente io = 4v2 es una G (fuente de corriente controlada 
 
 Netlist de ngspice; 2ix = 2(V1/2) es una G de 1 S controlada por V1.
 
+??? note "Desarrollo del problema 3.77"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_77.md"
+
 ??? example "Código del problema 3.77"
 
     === "SPICE (Interactivo)"
@@ -2311,6 +2625,10 @@ Netlist de ngspice; 2ix = 2(V1/2) es una G de 1 S controlada por V1.
 **3.78** — v1 = −3 V; v2 = 4.5 V; v3 = −15 V
 
 Netlist de ngspice; 2i = 2(v3/4) es una E de ganancia 0.5 controlada por v3.
+
+??? note "Desarrollo del problema 3.78"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_78.md"
 
 ??? example "Código del problema 3.78"
 
@@ -2342,6 +2660,10 @@ Netlist de ngspice; 2i = 2(v3/4) es una E de ganancia 0.5 controlada por v3.
 
 Netlist de ngspice (análisis .op).
 
+??? note "Desarrollo del problema 3.79"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_79.md"
+
 ??? example "Código del problema 3.79"
 
     === "SPICE (Interactivo)"
@@ -2372,6 +2694,10 @@ Netlist de ngspice (análisis .op).
 
 Netlist de ngspice; 6Io = 6(−v4/2) es una E de ganancia −3 controlada por v4.
 
+??? note "Desarrollo del problema 3.80"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_80.md"
+
 ??? example "Código del problema 3.80"
 
     === "SPICE (Interactivo)"
@@ -2396,9 +2722,15 @@ Netlist de ngspice; 6Io = 6(−v4/2) es una E de ganancia −3 controlada por v4
 
 <div class="problema" id="p3-81" markdown>
 
+[![Figura 3.12 del libro](img/cap03/fig-3-12.png){ align=right width="160" loading="lazy" }](img/cap03/fig-3-12.png)
+
 **3.81** — v1 = 26.67 V; v2 = 6.667 V; v3 = 173.3 V; v4 = −46.67 V
 
 Netlist de ngspice; 3vx es una E de ganancia 3 controlada por v1 − v4.
+
+??? note "Desarrollo del problema 3.81"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_81.md"
 
 ??? example "Código del problema 3.81"
 
@@ -2424,9 +2756,15 @@ Netlist de ngspice; 3vx es una E de ganancia 3 controlada por v1 − v4.
 
 <div class="problema" id="p3-82" markdown>
 
+[![Esquema del problema 3.82](img/cap03/esquema-problema-3-82.png){ align=right width="160" loading="lazy" }](img/cap03/esquema-problema-3-82.png)
+
 **3.82** — red = R1 de 1 a 2, R2 de 2 a tierra, R3 de 3 a tierra, R4 de 3 a 4, R5 de 1 a 3; 100 V de 4 a tierra; 4 A que entra a 1; fuente de corriente de 1 a 3 controlada por la corriente del amperímetro de 0 V del nodo 5; fuente de tensión de 3 (+) a 2 (−) controlada por v1 − v3; v1 = $1.15\times 10^{4}$ V; v2 = 4646 V; v3 = 9789 V; v4 = 100 V
 
 Se dibuja un nodo por número y un elemento por línea; las tensiones, por análisis nodal y ngspice. *Nota: El nodo 5 sólo toca la fuente de 0 V: su corriente es nula y la fuente controlada F1 no aporta.*
+
+??? note "Desarrollo del problema 3.82"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_82.md"
 
 ??? example "Código del problema 3.82"
 
@@ -2452,9 +2790,15 @@ Se dibuja un nodo por número y un elemento por línea; las tensiones, por anál
 
 <div class="problema" id="p3-83" markdown>
 
+[![Esquema del problema 3.83](img/cap03/esquema-problema-3-83.png){ align=right width="160" loading="lazy" }](img/cap03/esquema-problema-3-83.png)
+
 **3.83** — red = fuente de 20 V en el nodo 1; 20 Ω de 1 a 2; del nodo 2 a tierra: 50 Ω, la serie 70 Ω–30 Ω (por el nodo 3) y la fuente de 2 A; v2 = −12.5 V
 
 LCK en el nodo 2 con la serie 70 + 30 Ω; ngspice lo confirma.
+
+??? note "Desarrollo del problema 3.83"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_83.md"
 
 ??? example "Código del problema 3.83"
 
@@ -2488,6 +2832,10 @@ LCK en el nodo 2 con la serie 70 + 30 Ω; ngspice lo confirma.
 
 Salida: vo = 50Io·20k = 10⁶ Io; entrada: Io = (vo/100 − 3 mV)/4k; se despeja Io.
 
+??? note "Desarrollo del problema 3.84"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_84.md"
+
 ??? example "Código del problema 3.84"
 
     === "SPICE (Interactivo)"
@@ -2512,9 +2860,15 @@ Salida: vo = 50Io·20k = 10⁶ Io; entrada: Io = (vo/100 − 3 mV)/4k; se despej
 
 <div class="problema" id="p3-85" markdown>
 
+[![Esquema del problema 3.85](img/cap03/esquema-problema-3-85.png){ align=right width="160" loading="lazy" }](img/cap03/esquema-problema-3-85.png)
+
 **3.85** — RL = 9 Ω
 
 p = V²RL/(9 + RL)² es máxima cuando dp/dRL = 0, es decir RL = 9 Ω. *Nota: La condición RL = Rth (máxima transferencia de potencia) se demuestra en el capítulo 4.*
+
+??? note "Desarrollo del problema 3.85"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_85.md"
 
 ??? example "Código del problema 3.85"
 
@@ -2539,6 +2893,10 @@ p = V²RL/(9 + RL)² es máxima cuando dp/dRL = 0, es decir RL = 9 Ω. *Nota: La
 **3.86** — vo = −74.72 mV
 
 LTK de entrada: 30 mV = 1k I + 2k·401 I; vo = −400 I·5k.
+
+??? note "Desarrollo del problema 3.86"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_86.md"
 
 ??? example "Código del problema 3.86"
 
@@ -2570,6 +2928,10 @@ LTK de entrada: 30 mV = 1k I + 2k·401 I; vo = −400 I·5k.
 
 Dos divisores: v1 = vs·500/2500; vo = −60v1·400/600.
 
+??? note "Desarrollo del problema 3.87"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_87.md"
+
 ??? example "Código del problema 3.87"
 
     === "SPICE (Interactivo)"
@@ -2599,6 +2961,10 @@ Dos divisores: v1 = vs·500/2500; vo = −60v1·400/600.
 **3.88** — vo/vs = −80
 
 LCK en A y en la salida, con Io = (vA − vo/1000)/2k y vo = −40Io·10k.
+
+??? note "Desarrollo del problema 3.88"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_88.md"
 
 ??? example "Código del problema 3.88"
 
@@ -2630,6 +2996,10 @@ LCK en A y en la salida, con Io = (vA − vo/1000)/2k y vo = −40Io·10k.
 
 LTK base–emisor: IB = (3 + 0.7 − VBE)/100k; LTK colector–emisor: VCE = 15 − 1k·βIB.
 
+??? note "Desarrollo del problema 3.89"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_89.md"
+
 ??? example "Código del problema 3.89"
 
     === "SPICE (Interactivo)"
@@ -2660,6 +3030,10 @@ LTK base–emisor: IB = (3 + 0.7 − VBE)/100k; LTK colector–emisor: VCE = 15 
 
 IE = vo/500, IB = IE/(1 + β); LTK de entrada.
 
+??? note "Desarrollo del problema 3.90"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_90.md"
+
 ??? example "Código del problema 3.90"
 
     === "Python"
@@ -2683,6 +3057,10 @@ IE = vo/500, IB = IE/(1 + β); LTK de entrada.
 **3.91** — IB = 0.6105 μA; VCE = 8.34 V; vo = 0.04908 V
 
 Thevenin de la base (0.75 V, 1.5 kΩ); LTK de entrada con IE = 201 IB; LTK colector–emisor. *Nota: La pila de 3 V no tiene polaridad marcada: se toma su borne + arriba, como la de 9 V.*
+
+??? note "Desarrollo del problema 3.91"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_91.md"
 
 ??? example "Código del problema 3.91"
 
@@ -2714,6 +3092,10 @@ Thevenin de la base (0.75 V, 1.5 kΩ); LTK de entrada con IE = 201 IB; LTK colec
 
 LTK 12 V → 5 kΩ → 10 kΩ → base–emisor → 4 kΩ, con 101 IB en el 5 kΩ y en el 4 kΩ.
 
+??? note "Desarrollo del problema 3.92"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_92.md"
+
 ??? example "Código del problema 3.92"
 
     === "SPICE (Interactivo)"
@@ -2740,9 +3122,15 @@ LTK 12 V → 5 kΩ → 10 kΩ → base–emisor → 4 kΩ, con 101 IB en el 5 k�
 
 <div class="problema" id="p3-93" markdown>
 
+[![Figura 3.34 del libro](img/cap03/fig-3-34.png){ align=right width="160" loading="lazy" }](img/cap03/fig-3-34.png)
+
 **3.93** — i1 = 1.333 A; i2 = 1.333 A; i3 = 2.667 A
 
 Nodos A y B: (vA − 24)/4 + vA/2 + (vA + 2vB)/2 + (vA − vB) = 0 y (vB − vA) + vB/8 + vB/4 − (vA + 2vB)/2 = 0. *Nota: Se toma el ejercicio 3.11 como el ejemplo 3.11, que el libro resuelve con PSpice; el problema 3.11 ya se resolvió a mano más arriba.*
+
+??? note "Desarrollo del problema 3.93"
+
+    --8<-- "src/course/respuestas/cap03/desarrollo/problema_3_93.md"
 
 ??? example "Código del problema 3.93"
 

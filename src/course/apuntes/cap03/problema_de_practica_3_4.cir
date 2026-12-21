@@ -1,0 +1,15 @@
+Problema de practica 3.4 - supernodo de tres nodos (figura 3.14)
+* Vi (0 V) mide i, la corriente que baja por el resistor de 2 ohm.
+V10 1 2 DC 10
+Vi 1 p DC 0
+R2 p 0 2
+R4 2 0 4
+R3 3 0 3
+R6 1 3 6
+* H1 = 5 i, con su + en el nodo 3
+H1 3 2 Vi 5
+* respuesta: v1 = v(1)
+* respuesta: v2 = v(2)
+* respuesta: v3 = v(3)
+.op
+.end

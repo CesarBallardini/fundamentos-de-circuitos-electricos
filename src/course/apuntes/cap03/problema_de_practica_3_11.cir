@@ -1,0 +1,17 @@
+Problema de practica 3.11 - fuente de corriente controlada por corriente (figura 3.36)
+* Nodos: l (izquierda), lx (entre el amperimetro Vi1 y el resistor de 4 ohm), r (derecha), s (+ de la fuente de 10 V).
+* Vi1 (0 V) mide i1, la corriente que va por el resistor de 4 ohm de l hacia r.
+R2a l s 2
+V10 s 0 DC 10
+R1 l 0 1
+I2 l r DC 2
+Vi1 l lx DC 0
+R4 lx r 4
+* F1 copia i1 y la lleva de r hacia tierra
+F1 r 0 Vi1 1
+R2b r 0 2
+* respuesta: i1 = i(vi1)
+* respuesta: i2 = v(l)/1
+* respuesta: i3 = v(r)/2
+.op
+.end

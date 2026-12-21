@@ -1,0 +1,15 @@
+Problema de practica 3.12 - transistor con resistor de emisor (figura 3.42)
+* Modelo de continua del transistor: VBE (0.7 V) entre base y emisor y F1 = beta IB del colector al emisor.
+V5 s 0 DC 5
+RB s b 10k
+VBE b e DC 0.7
+F1 c e VBE 100
+RC x c 500
+V12 x 0 DC 12
+RE e 0 200
+* respuesta: IB = i(vbe)
+* respuesta: IC = (v(x)-v(c))/500
+* respuesta: vo = v(e)
+* respuesta: VCE = v(c)-v(e)
+.op
+.end

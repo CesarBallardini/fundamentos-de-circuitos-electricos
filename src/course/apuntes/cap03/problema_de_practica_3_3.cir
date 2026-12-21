@@ -1,0 +1,12 @@
+Problema de practica 3.3 - supernodo con dos resistores (figura 3.11)
+* Nodos: s (+ de la fuente de 7 V), a (tension v), b (+ de la fuente de 3 V).
+V7 s 0 DC 7
+R4 s a 4
+R3 a 0 3
+V3 b a DC 3
+R2 b 0 2
+R6 b 0 6
+* respuesta: v = v(a)
+* respuesta: i = v(b)/2
+.op
+.end

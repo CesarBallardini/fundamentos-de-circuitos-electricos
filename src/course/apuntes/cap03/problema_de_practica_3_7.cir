@@ -1,0 +1,15 @@
+Problema de practica 3.7 - superlazo y un lazo mas (figura 3.25)
+* Nodos: t (linea superior, + de la fuente de 6 V), m (union del 2 ohm central, la fuente de 3 A y el de 4 ohm),
+* p (entre la fuente de 3 A y el de 1 ohm), r (union del 2 ohm de la derecha, el de 4 ohm y el de 8 ohm).
+V6 t 0 DC 6
+R2a t m 2
+I3 m p DC 3
+R1 p 0 1
+R4 m r 4
+R2b t r 2
+R8 r 0 8
+* respuesta: i1 = -i(v6)
+* respuesta: i2 = v(r)/8
+* respuesta: i3 = (v(t)-v(r))/2
+.op
+.end
