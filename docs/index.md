@@ -18,6 +18,9 @@ El código de las cajas se ejecuta en el navegador, sin instalación: los circui
 programas de Python y Octave tienen los botones «Ejecutar» y «Editar». La primera vez se descargan unos 6 MB para
 Python y unos 75 MB para Octave. El [Simulador SPICE](simulador.md) muestra cómo editar y simular un circuito.
 
+En una pantalla ancha, dos botones del encabezado ocultan el índice del curso (a la izquierda) y el índice de la
+página (a la derecha), para que el texto ocupe todo el ancho; la elección se mantiene al pasar a otra página.
+
 ## Convenciones
 
 - Las páginas del libro se citan con su número impreso; las de los apéndices, como las imprime el libro (A-1, A-9).
