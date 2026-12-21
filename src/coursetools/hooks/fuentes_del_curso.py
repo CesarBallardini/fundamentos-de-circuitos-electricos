@@ -3,7 +3,9 @@
 Las páginas incluyen cada archivo con pymdownx.snippets, y el sitio sirve además los archivos sueltos: los ejercicios
 resueltos enlazan a los programas de sus carpetas (exercises/src/cap01/practica_1_7.py), y quien tenga guardada la
 dirección de uno la sigue encontrando. src/course/<parte>/<resto> se publica como <parte>/src/<resto>; lo que Python
-genera al correr el código (__pycache__/) y los archivos ocultos quedan afuera, como en docs/.
+genera al correr el código (__pycache__/) y los archivos ocultos quedan afuera, como en docs/. También el Markdown
+(los desarrollos de las respuestas, desarrollo/problema_N_M.md): las páginas lo incluyen con un snippet, y publicado
+MkDocs lo convertiría en una página suelta fuera de la navegación.
 """
 
 import pathlib
@@ -23,7 +25,7 @@ def fuentes(curso: pathlib.Path) -> list[tuple[str, pathlib.Path]]:
     resultado = []
     for ruta in sorted(curso.rglob('*')):
         partes = ruta.relative_to(curso).parts
-        if not ruta.is_file() or any(p == '__pycache__' or p.startswith('.') for p in partes):
+        if not ruta.is_file() or ruta.suffix == '.md' or any(p == '__pycache__' or p.startswith('.') for p in partes):
             continue
         parte, *resto = partes
         resultado.append(('/'.join([parte, 'src', *resto]), ruta))

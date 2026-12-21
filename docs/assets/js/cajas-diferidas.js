@@ -1,4 +1,4 @@
-// Cajas «Código del …» que se cargan al abrirlas.
+// Cajas «Código del …» y «Desarrollo del …» que se cargan al abrirlas.
 //
 // El hook coursetools.hooks.cajas_diferidas saca el contenido de cada caja a cajas/<nombre>.html, junto a la
 // página, y deja en la caja sólo un enlace a ese archivo (<p class="caja-diferida">). Al abrir la caja, este
@@ -11,7 +11,9 @@
 //   --md-indicator-x y --md-indicator-width;
 // - las pestañas enlazadas (content.tabs.link): la última pestaña elegida (SPICE, Python u Octave) se elige también
 //   en las cajas que se abren después y en las que ya están abiertas;
-// - el simulador de las netlists (spice-embed.js) y «Ejecutar» de Python y Octave (run-embed.js).
+// - el simulador de las netlists (spice-embed.js) y «Ejecutar» de Python y Octave (run-embed.js);
+// - las fórmulas, con el mismo KaTeX de la página (window.renderArithmatex, de javascripts/katex.js): el desarrollo
+//   de una respuesta las trae, y en el HTML del archivo todavía son texto.
 //
 // Si el archivo no llega, la caja muestra el aviso y el enlace, y vuelve a intentarlo al abrirla otra vez.
 // Funciona con navigation.instant (document$) y con cargas normales.
@@ -93,7 +95,8 @@ async function cargar(details) {
   details.dataset.cajaDiferida = 'cargando';
   const enlace = marcador.querySelector('a');
   const original = marcador.innerHTML;
-  marcador.textContent = 'Cargando el código…';
+  const que = /^\s*Desarrollo/.test(details.querySelector('summary')?.textContent ?? '') ? 'el desarrollo' : 'el código';
+  marcador.textContent = `Cargando ${que}…`;
   try {
     const respuesta = await fetch(enlace.href);
     if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
@@ -106,9 +109,10 @@ async function cargar(details) {
     prepararPestanas(details);
     initSpiceEmbeds(details);
     initRunEmbeds(details);
+    if (typeof window.renderArithmatex === 'function') window.renderArithmatex(details);
   } catch (error) {
     marcador.innerHTML = original;
-    marcador.prepend(`No se pudo cargar el código (${error.message}). `);
+    marcador.prepend(`No se pudo cargar ${que} (${error.message}). `);
     delete details.dataset.cajaDiferida;
   }
 }

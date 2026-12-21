@@ -31,6 +31,9 @@
     }
   }
 
+  // Para el contenido que llega después de cargar la página (las cajas diferidas, docs/assets/js/cajas-diferidas.js).
+  window.renderArithmatex = renderMath;
+
   if (typeof window.document$ !== 'undefined' && typeof window.document$.subscribe === 'function') {
     window.document$.subscribe(function () {
       renderMath(document);

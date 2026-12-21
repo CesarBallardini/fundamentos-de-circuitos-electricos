@@ -4,6 +4,7 @@ import sys
 import types
 
 import numpy as np
+import pytest
 
 from coursetools import generar_respuestas
 from coursetools.generar_respuestas import en_linea, es_fasor, formatear, menos, pagina, respuesta
@@ -106,3 +107,45 @@ def test_cargar_importa_el_modulo_con_su_carpeta_en_el_path(tmp_path, monkeypatc
     assert modulo.ARCHIVO == 'cap02-leyes-basicas'
     assert sys.path[0] == str(carpeta)
     assert '**2.1** — R = 10 Ω\n\nLey de Ohm\n' in pagina(modulo, 'cap02')
+
+
+def test_el_desarrollo_va_en_su_caja_entre_el_metodo_y_el_codigo(tmp_path, monkeypatch):
+    monkeypatch.setattr(generar_respuestas, 'ROOT', tmp_path)
+    base = tmp_path / 'src' / 'course' / 'respuestas' / 'cap09'
+    (base / 'desarrollo').mkdir(parents=True)
+    (base / 'problemas').mkdir()
+    (base / 'desarrollo' / 'problema_9_1.md').write_text('*Planteo.*\n', encoding='utf-8')
+    (base / 'problemas' / 'problema_9_1.py').write_text('print(5)\n', encoding='utf-8')
+    modulo = _modulo(problema_9_1=lambda: {'V [V]': 5.0, 'metodo': 'Ley de Ohm.'}, problema_9_2=lambda: {'I [A]': 1.0})
+    texto = pagina(modulo, 'cap09')
+    assert (
+        '**9.1** — V = 5 V\n\nLey de Ohm.\n\n'
+        '??? note "Desarrollo del problema 9.1"\n\n'
+        '    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_1.md"\n\n'
+        '??? example "Código del problema 9.1"\n'
+    ) in texto
+    # Sin archivo de desarrollo, no hay caja; la introducción nombra la caja sólo si el capítulo tiene alguna.
+    assert 'Desarrollo del problema 9.2' not in texto
+    assert 'Los problemas desarrollados tienen además la caja «Desarrollo del problema»' in texto
+    (base / 'desarrollo' / 'problema_9_1.md').unlink()
+    assert '«Desarrollo del problema»' not in pagina(modulo, 'cap09')
+
+
+def test_un_esquema_propio_va_despues_de_las_figuras_del_libro(tmp_path, monkeypatch):
+    monkeypatch.setattr(generar_respuestas, 'ROOT', tmp_path)
+    src = tmp_path / 'src' / 'course' / 'respuestas' / 'cap07'
+    src.mkdir(parents=True)
+    (src / 'figuras.json').write_text('{"7.1": ["7.81"]}', encoding='utf-8')
+    (src / 'esquemas.json').write_text('{"7.1": ["esquema-problema-7-1"], "7.83": ["esquema-problema-7-83"]}')
+    img = tmp_path / 'docs' / 'respuestas' / 'img' / 'cap07'
+    img.mkdir(parents=True)
+    for nombre in ('fig-7-81', 'esquema-problema-7-1', 'esquema-problema-7-83'):
+        (img / f'{nombre}.png').write_bytes(b'')
+    figuras = generar_respuestas.figuras_del_capitulo('cap07')
+    assert figuras == {'7.1': ['7.81', 'esquema-problema-7-1'], '7.83': ['esquema-problema-7-83']}
+    texto = generar_respuestas.miniaturas('cap07', '7.83', figuras)
+    assert texto.startswith('[![Esquema del problema 7.83](img/cap07/esquema-problema-7-83.png)')
+    # Sin su PNG, la página no se genera.
+    (img / 'esquema-problema-7-83.png').unlink()
+    with pytest.raises(FileNotFoundError, match='esquema-problema-7-83'):
+        generar_respuestas.figuras_del_capitulo('cap07')

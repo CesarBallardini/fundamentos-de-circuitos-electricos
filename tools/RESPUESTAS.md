@@ -32,6 +32,18 @@ Recién con el capítulo resuelto se comparan sus respuestas con las del apéndi
   «Repita el problema X» (o «el problema anterior») hereda la figura de X. Lo que el recorte automático no resuelve se corrige en
   `src/capNN/figuras_ajustes.json` (formato en el docstring del script), nunca editando el PNG o el JSON generado.
   Cada recorte se mira antes de publicarlo: sin restos del pie, sin rótulos cortados, sin texto del enunciado.
+- `src/course/respuestas/capNN/desarrollo/problema_N_M.md`: el desarrollo paso a paso del problema (sección
+  «Desarrollo de cada problema»). Si existe, el generador lo incluye en la caja plegada «Desarrollo del problema
+  N.M», entre el método y la caja de código; el hook `coursetools.hooks.cajas_diferidas` la carga al abrirla.
+- `src/course/respuestas/capNN/esquemas.json` (`{"7.83": ["esquema-problema-7-83"]}`) y
+  `docs/respuestas/img/capNN/esquema-problema-N-M.png`: el esquema propio de un problema que describe su circuito
+  sólo con palabras. Lo dibuja `src/coursetools/figures/respuestas_capNN.py`, con el estilo de `esquemas.py` y la
+  carpeta de salida como argumento (`uv run --frozen --group graficas python -X utf8 -I -m
+  coursetools.figures.respuestas_capNN docs/respuestas/img/capNN`); el generador pone su miniatura después de las
+  figuras del libro. Va aparte de `figuras.json`, que el recorte reescribe entero y `coursetools.practicar` copia a
+  los mazos.
+- `src/course/respuestas/capNN/inventario.json`: el veredicto de cada problema (`circuito`, `spice`, `motivo`; null
+  mientras no se revisó). Lo comprueba `coursetools.auditar_ejemplos` (sección «Inventario» de `tools/APUNTES.md`).
 
 ## Reglas
 
@@ -89,6 +101,27 @@ Recién con el capítulo resuelto se comparan sus respuestas con las del apéndi
   `solve_ivp`, `quad`). Toda cadena con LaTeX va con `r''`: un `\f` o `\b` sueltos se vuelven caracteres de control,
   y el generador rechaza la página. Un corchete seguido de paréntesis, `[…](…)`, Markdown lo lee como enlace: se
   separan con `·`.
+
+## Desarrollo de cada problema
+
+Cada problema se desarrolla como los ejemplos del libro en los apuntes (el modelo es el ejemplo 10.3 de los apuntes
+del capítulo 10), en `src/course/respuestas/capNN/desarrollo/problema_N_M.md`:
+
+- Markdown sin encabezados (la caja va dentro del bloque del problema): párrafos rotulados en cursiva, en este
+  orden, `*Planteo.*` (qué se pide, el circuito con palabras propias, las incógnitas y las convenciones de signo),
+  `*Ecuaciones.*` (las leyes aplicadas, con los valores), `*Solución.*` (el álgebra, con los valores intermedios y
+  las cifras que hagan falta para reproducir el resultado) y `*Verificación.*` (una comprobación independiente: un
+  balance de potencia, otro método, un caso límite). Los pasos pueden tomar otros rótulos cuando el problema lo
+  pide (`*Tensión de circuito abierto.*`, `*Corriente de cortocircuito.*`), pero siempre hay tres o más y uno de
+  verificación, que es lo que exige `coursetools.auditar_ejemplos`.
+- El enunciado no se copia: el planteo lo describe con palabras propias, como el docstring de la función.
+- Las fórmulas con `$…$` y `$$…$$`, como en los apuntes (valen sus reglas de KaTeX); los resultados coinciden con los
+  de `soluciones_capNN.py` y con las cifras de la página.
+- Registro impersonal y descriptivo (viñeta «Registro» de `tools/APUNTES.md`); un problema con errata de enunciado
+  la nombra con la misma frase de `docs/respuestas/erratas-de-enunciados.md`.
+- Si el problema tiene un circuito, su figura está en el bloque (la del libro, de `figuras.json`, o un esquema
+  propio, de `esquemas.json`), y el desarrollo se refiere a sus nodos y elementos con los nombres de la figura.
+- Después de escribirlo: `python -m coursetools.generar_respuestas capNN` y, para mirar la caja abierta, `make docs`.
 
 ## Código de cada problema
 

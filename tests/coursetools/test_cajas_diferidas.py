@@ -1,4 +1,4 @@
-"""Pruebas del hook que saca el contenido de las cajas «Código del …» a archivos propios."""
+"""Pruebas del hook que saca el contenido de las cajas «Código del …» y «Desarrollo del …» a archivos propios."""
 
 from typing import cast
 
@@ -22,6 +22,8 @@ def caja(titulo, cuerpo=CUERPO):
 def test_nombre_de_archivo():
     assert nombre_de_archivo('ejemplo 13.3') == 'ejemplo-13-3'
     assert nombre_de_archivo('problema B.4') == 'problema-b-4'
+    assert nombre_de_archivo('problema de práctica 3.1') == 'problema-de-practica-3-1'
+    assert nombre_de_archivo('ejemplo propio 2.3') == 'ejemplo-propio-2-3'
 
 
 def test_la_caja_queda_con_un_enlace_y_su_contenido_va_al_archivo():
@@ -48,11 +50,30 @@ def test_cada_caja_tiene_su_archivo_y_un_nombre_repetido_lleva_numero():
     assert 'tabbed-set' not in html
 
 
+def test_el_desarrollo_de_un_problema_tambien_se_difiere():
+    cuerpo = '<p><em>Planteo.</em> <span class="arithmatex">\\(v = iR\\)</span></p>\n'
+    pagina = '\n'.join(
+        [
+            f'<details class="note">\n<summary>Desarrollo del problema 3.1</summary>\n{cuerpo}</details>',
+            caja('Código del problema 3.1'),
+        ]
+    )
+    html, archivos = diferir(pagina)
+    assert list(archivos) == ['desarrollo-problema-3-1.html', 'problema-3-1.html']
+    assert '<a href="cajas/desarrollo-problema-3-1.html">Ver el desarrollo</a>' in html
+    assert '<a href="cajas/problema-3-1.html">Ver el código</a>' in html
+    assert 'arithmatex' not in html
+    assert archivos['desarrollo-problema-3-1.html'].endswith(cuerpo)
+    assert '<title>Desarrollo del problema 3.1</title>' in archivos['desarrollo-problema-3-1.html']
+
+
 def test_otras_cajas_y_admoniciones_no_cambian():
     pagina = '\n'.join(
         [
             caja('Solución'),
             '<details class="note">\n<summary>Código del ejemplo 1.1</summary>\n<p>x</p>\n</details>',
+            '<details class="example">\n<summary>Desarrollo del problema 1.1</summary>\n<p>x</p>\n</details>',
+            '<details class="note">\n<summary>Desarrollos varios</summary>\n<p>x</p>\n</details>',
             '<div class="admonition warning"><p class="admonition-title">Errata del libro</p></div>',
         ]
     )
