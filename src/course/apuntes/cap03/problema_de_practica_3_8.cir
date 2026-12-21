@@ -1,0 +1,16 @@
+Problema de practica 3.8 - matriz nodal por inspeccion (figura 3.28)
+R10 1 0 10
+R5 1 2 5
+R1 1 3 1
+R4 3 4 4
+* I1 lleva 1 A del nodo 3 al nodo 2; I2 y I3 inyectan desde tierra en los nodos 2 y 4.
+I1 3 2 DC 1
+I2 0 2 DC 2
+R2 4 0 2
+I3 0 4 DC 3
+* respuesta: v1 = v(1)
+* respuesta: v2 = v(2)
+* respuesta: v3 = v(3)
+* respuesta: v4 = v(4)
+.op
+.end

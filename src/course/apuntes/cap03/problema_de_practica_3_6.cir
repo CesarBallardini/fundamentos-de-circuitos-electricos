@@ -1,0 +1,18 @@
+Problema de practica 3.6 - tres lazos y una fuente controlada (figura 3.21)
+* Nodos: a (+ de la fuente de 20 V), b (centro), c (derecha, - de la fuente controlada), k (arriba a la izquierda).
+* Vio (0 V) mide Io, la corriente que sube por el lado izquierdo hacia el resistor de 6 ohm.
+V20 a 0 DC 20
+Vio a k DC 0
+R6 k c 6
+R4 a b 4
+R2 b 0 2
+R8 b c 8
+* H1 = 10 Io, con su + abajo (nodo 0)
+H1 0 c Vio 10
+* i1 sube por la fuente de 20 V; i2 - i3 circula de b a c por el de 8 ohm.
+* respuesta: i1 = -i(v20)
+* respuesta: i2 = (v(b)-v(c))/8+i(vio)
+* respuesta: i3 = i(vio)
+* respuesta: Io = i(vio)
+.op
+.end

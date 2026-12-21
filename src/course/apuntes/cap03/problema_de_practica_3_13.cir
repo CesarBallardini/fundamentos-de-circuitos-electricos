@@ -1,0 +1,15 @@
+Problema de practica 3.13 - una carga en el colector (figura 3.45)
+* Modelo de continua del transistor: VBE (0.7 V) entre base y emisor y F1 = beta IB del colector al emisor.
+V1 s 0 DC 1
+RB s b 120k
+VBE b 0 DC 0.7
+F1 c 0 VBE 80
+RC x c 20k
+V10 x 0 DC 10
+RL c 0 20k
+* respuesta: IB = i(vbe)
+* respuesta: IC = i(vbe)*80
+* respuesta: vo = v(c)
+* respuesta: Io = v(c)/20e3
+.op
+.end

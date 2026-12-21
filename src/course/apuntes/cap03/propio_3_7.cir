@@ -1,0 +1,18 @@
+Ejemplo propio 3.7 - amplificador con resistor de emisor
+* Modelo de continua del transistor: VBE (0.7 V) entre base y emisor y F1 = beta IB del colector al emisor.
+VBB s 0 DC 5
+RB s b 100k
+VBE b e DC 0.7
+F1 c e VBE 100
+RC x c 2k
+VCC x 0 DC 12
+RE e 0 1k
+* respuesta: IB = i(vbe)
+* respuesta: IC = (v(x)-v(c))/2e3
+* respuesta: IE = v(e)/1e3
+* respuesta: VB = v(b)
+* respuesta: VE = v(e)
+* respuesta: VC = v(c)
+* respuesta: VCE = v(c)-v(e)
+.op
+.end

@@ -39,8 +39,9 @@ Las mismas reglas de originalidad de `tools/DIAPOSITIVAS.md`, sin excepciones:
    renombran al completar el capítulo, sin duplicar el desarrollo.
    Después de cada ejemplo del libro va su problema de práctica, `#### Problema de práctica 2.5: <tema>`: el pedido
    con palabras propias y la página, la respuesta del libro (con su errata, si la tiene), los mismos pasos rotulados,
-   la figura si tiene circuito y la caja «Código del problema de práctica 2.5» (`practica_2_5.{py,m,cir}`, con sus
-   pruebas junto a las de los ejemplos).
+   la figura si tiene circuito y la caja «Código del problema de práctica 2.5» (`problema_de_practica_2_5.{py,m,cir}`,
+   con sus pruebas junto a las de los ejemplos; el nombre no es `practica_2_5`, que ya usan los programas de los
+   ejercicios resueltos en `src/course/exercises/` y que repetido rompería los módulos de las pruebas).
    **Todos los ejemplos del libro** están en los apuntes, cada uno desarrollado bajo su propio encabezado
    `### Ejemplo 2.5 del libro: <tema>`: enunciado en una línea con la página, la figura si tiene circuito, y los
    pasos rotulados *Planteo.*, *Ecuaciones.*, *Solución.* y *Verificación.*, con los valores intermedios (con las

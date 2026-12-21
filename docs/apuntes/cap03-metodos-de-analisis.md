@@ -350,6 +350,65 @@ Entregado neto: $200 - 33.33 = 166.67\,\text{W}$, igual a lo absorbido.
         --8<-- "src/course/apuntes/cap03/ejemplo_3_1.m"
         ```
 
+#### Problema de práctica 3.1: dos nodos con fuentes de corriente opuestas
+
+Se piden las tensiones de nodo de un circuito como el del ejemplo 3.1, con una fuente de 1 A que entra al nodo 1 y una de 4 A que sale del nodo 2 (p. 85).
+Respuesta del libro: $v_1 = -2\,\text{V}$, $v_2 = -14\,\text{V}$.
+
+![Circuito del problema de práctica 3.1: fuente de 1 A que inyecta corriente desde tierra en el nodo 1, resistor de 2 Ω del nodo 1 a tierra, resistor de 6 Ω entre los nodos 1 y 2, resistor de 7 Ω del nodo 2 a tierra y fuente de 4 A que saca corriente del nodo 2 hacia tierra.](img/cap03/fig-3-04.png)
+
+*Planteo.*
+Los dos nodos superiores, 1 y 2, son las incógnitas; la línea inferior es la referencia.
+Al nodo 1 entra 1 A de su fuente; del nodo 2 salen 4 A por la suya, lo que en la convención «resistores salen, fuentes entran» es una corriente de fuente de $-4\,\text{A}$.
+
+*Ecuaciones.*
+
+$$
+\begin{aligned}
+\text{nodo 1:}\quad & \frac{v_1}{2} + \frac{v_1 - v_2}{6} = 1 \\
+\text{nodo 2:}\quad & \frac{v_2 - v_1}{6} + \frac{v_2}{7} = -4
+\end{aligned}
+$$
+
+Multiplicadas por 6 y por 42 quedan $4v_1 - v_2 = 6$ y $-7v_1 + 13v_2 = -168$.
+
+*Solución.*
+De la primera, $v_2 = 4v_1 - 6$; en la segunda, $-7v_1 + 52v_1 - 78 = -168$, es decir $45v_1 = -90$:
+
+$$
+v_1 = -2\,\text{V},
+\qquad
+v_2 = 4(-2) - 6 = -14\,\text{V}
+$$
+
+Las dos tensiones son negativas porque la fuente de 4 A saca del nodo 2 más corriente que la que la de 1 A inyecta en el nodo 1: los 3 A de diferencia suben desde tierra por los resistores de 2 Ω y de 7 Ω.
+
+*Verificación (balance de potencia).*
+Por el resistor de 2 Ω sube 1 A, por el de 6 Ω pasan $12/6 = 2\,\text{A}$ del nodo 1 al 2 y por el de 7 Ω suben $14/7 = 2\,\text{A}$: al nodo 2 llegan $2 + 2 = 4\,\text{A}$, los que saca la fuente.
+Los resistores absorben $2 + 24 + 28 = 54\,\text{W}$.
+La fuente de 4 A lleva su corriente de $-14\,\text{V}$ a 0 V y entrega $56\,\text{W}$; la de 1 A lleva la suya de 0 V a $-2\,\text{V}$ y absorbe $2\,\text{W}$.
+Entregado neto: $56 - 2 = 54\,\text{W}$.
+
+??? example "Código del problema de práctica 3.1"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_1.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_3_1.py"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_3_1.m"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_1.m"
+        ```
+
 ### Ejemplo 3.2 del libro: tres nodos y una fuente de corriente controlada
 
 Se piden las tensiones de los tres nodos de un circuito alimentado por una fuente de 3 A, en el que una fuente de corriente controlada extrae del nodo 3 el doble de la corriente $i_x$ del resistor de 2 Ω (pp. 86–88).
@@ -446,7 +505,71 @@ La tensión negativa del nodo 3 tiene esa explicación: la fuente controlada ret
         --8<-- "src/course/apuntes/cap03/ejemplo_3_2.m"
         ```
 
-Los problemas de práctica 3.1 y 3.2 del libro (pp. 85 y 88) repiten estos dos casos con otros valores y son adecuados para practicar el procedimiento antes de pasar a las fuentes de tensión.
+#### Problema de práctica 3.2: tres nodos y una fuente controlada entre dos de ellos
+
+Se piden las tres tensiones de nodo de un circuito con una fuente de 10 A y una fuente de corriente controlada $4i_x$, donde $i_x$ es la corriente del resistor de 4 Ω (p. 88).
+Respuesta del libro: $v_1 = 80\,\text{V}$, $v_2 = -64\,\text{V}$, $v_3 = 156\,\text{V}$.
+
+![Circuito del problema de práctica 3.2: fuente de 10 A que inyecta corriente desde tierra en el nodo 1; resistor de 3 Ω entre los nodos 1 y 2 y de 2 Ω entre los nodos 1 y 3; resistor de 4 Ω del nodo 2 a tierra, con la corriente ix hacia abajo; resistor de 6 Ω del nodo 3 a tierra; fuente controlada 4ix que lleva corriente del nodo 3 al nodo 2.](img/cap03/fig-3-06.png)
+
+*Planteo.*
+Las incógnitas son $v_1$, $v_2$ y $v_3$.
+La fuente controlada saca $4i_x$ del nodo 3 y la entrega al nodo 2.
+Su corriente se expresa con las tensiones de nodo: $i_x = v_2/4$, así que $4i_x = v_2$.
+
+*Ecuaciones.*
+LCK en cada nodo, con lo que sale a la izquierda y lo que entra a la derecha:
+
+$$
+\begin{aligned}
+\text{nodo 1:}\quad & \frac{v_1 - v_2}{3} + \frac{v_1 - v_3}{2} = 10 \\
+\text{nodo 2:}\quad & \frac{v_2}{4} = \frac{v_1 - v_2}{3} + v_2 \\
+\text{nodo 3:}\quad & \frac{v_3}{6} + v_2 = \frac{v_1 - v_3}{2}
+\end{aligned}
+$$
+
+Multiplicadas por 6, 12 y 6 y ordenadas: $5v_1 - 2v_2 - 3v_3 = 60$, $4v_1 + 5v_2 = 0$ y $3v_1 - 6v_2 - 4v_3 = 0$.
+
+*Solución.*
+La segunda da $v_2 = -0.8\,v_1$.
+En la tercera, $3v_1 + 4.8v_1 = 4v_3$, es decir $v_3 = 1.95\,v_1$.
+En la primera, $5v_1 + 1.6v_1 - 5.85v_1 = 60$, es decir $0.75\,v_1 = 60$:
+
+$$
+v_1 = 80\,\text{V},
+\qquad
+v_2 = -64\,\text{V},
+\qquad
+v_3 = 156\,\text{V}
+$$
+
+De ahí $i_x = -64/4 = -16\,\text{A}$: la corriente del resistor de 4 Ω sube, y la fuente controlada vale $4i_x = -64\,\text{A}$, es decir, lleva 64 A del nodo 2 al nodo 3.
+
+*Verificación (balance de potencia).*
+Los resistores absorben $144^2/3 + 76^2/2 + 64^2/4 + 156^2/6 = 6912 + 2888 + 1024 + 4056 = 14\,880\,\text{W}$.
+La fuente de 10 A entrega $10 \cdot 80 = 800\,\text{W}$.
+La fuente controlada lleva $4i_x$ de $v_3$ a $v_2$ y entrega $(v_2 - v_3) \cdot 4i_x = (-220)(-64) = 14\,080\,\text{W}$.
+Entregado: $800 + 14\,080 = 14\,880\,\text{W}$, igual a lo absorbido.
+
+??? example "Código del problema de práctica 3.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_3_2.py"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_3_2.m"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_2.m"
+        ```
 
 *Libro: sección 3.2, ecuaciones (3.1)–(3.9), figuras 3.1–3.6, ejemplos 3.1–3.2, pp. 82–88.*
 
@@ -599,6 +722,77 @@ Con el análisis nodal modificado de la nota anterior, la corriente de la fuente
 
 La conclusión que el libro saca de esa línea, $v_2 = v_1 + 2$, ya corresponde a la ecuación correcta.
 
+#### Problema de práctica 3.3: un supernodo entre dos ramas a tierra
+
+Se piden la tensión $v$ del resistor de 3 Ω y la corriente $i$ del resistor de 2 Ω en un circuito con una fuente de 7 V y una fuente de 3 V entre dos nodos (p. 90).
+Respuesta del libro: $v = -0.2\,\text{V}$, $i = 1.4\,\text{A}$.
+
+![Circuito del problema de práctica 3.3: fuente de 7 V a la izquierda, con el terminal + arriba, y resistor de 4 Ω hasta un nodo con un resistor de 3 Ω a tierra, cuya tensión es v; de ese nodo, una fuente de 3 V con el terminal + a la derecha hasta otro nodo, del que bajan un resistor de 2 Ω, con la corriente i hacia abajo, y uno de 6 Ω.](img/cap03/fig-3-11.png)
+
+*Planteo.*
+Con la referencia en la línea inferior, el terminal $+$ de la fuente de 7 V está a 7 V.
+Sean $v_a = v$ la tensión del nodo del resistor de 3 Ω y $v_b$ la del nodo de los resistores de 2 Ω y 6 Ω.
+La fuente de 3 V une $a$ y $b$, ninguno en la referencia: forman un supernodo, con el terminal $+$ en $b$.
+Quedan dos incógnitas, $v_a$ y $v_b$, con la LCK del supernodo y la restricción de la fuente.
+
+*Ecuaciones.*
+Por la frontera del supernodo salen las corrientes de los cuatro resistores; no entra ninguna fuente de corriente:
+
+$$
+\frac{v_a - 7}{4} + \frac{v_a}{3} + \frac{v_b}{2} + \frac{v_b}{6} = 0,
+\qquad
+v_b - v_a = 3
+$$
+
+Multiplicada por 12, la primera queda $7v_a + 8v_b = 21$.
+
+*Solución.*
+Con $v_b = v_a + 3$: $7v_a + 8v_a + 24 = 21$, es decir $15v_a = -3$:
+
+$$
+v = v_a = -0.2\,\text{V},
+\qquad
+v_b = 2.8\,\text{V},
+\qquad
+i = \frac{v_b}{2} = 1.4\,\text{A}
+$$
+
+*Verificación (análisis de lazo y balance de potencia).*
+Con tres lazos horarios, $i_1$ (fuente de 7 V, 4 Ω, 3 Ω), $i_2$ (3 Ω, fuente de 3 V, 2 Ω) e $i_3$ (2 Ω, 6 Ω), y la fuente de 3 V recorrida de $-$ a $+$ en el lazo 2:
+
+$$
+\begin{bmatrix} 7 & -3 & 0 \\ -3 & 5 & -2 \\ 0 & -2 & 8 \end{bmatrix}
+\begin{bmatrix} i_1 \\ i_2 \\ i_3 \end{bmatrix}
+=
+\begin{bmatrix} 7 \\ 3 \\ 0 \end{bmatrix}
+\quad\Rightarrow\quad
+i_1 = 1.8\,\text{A},\;\; i_2 = 1.8667\,\text{A},\;\; i_3 = 0.4667\,\text{A}
+$$
+
+De ahí $v = 3(i_1 - i_2) = -0.2\,\text{V}$ e $i = i_2 - i_3 = 1.4\,\text{A}$, como por el método nodal.
+La fuente de 7 V entrega $7 \cdot 1.8 = 12.6\,\text{W}$ y la de 3 V, con $i_2 = 1.8667\,\text{A}$ saliendo por su terminal $+$, $5.6\,\text{W}$.
+Los resistores absorben $12.96 + 0.0133 + 3.92 + 1.3067 = 18.2\,\text{W}$ (4 Ω, 3 Ω, 2 Ω y 6 Ω), igual a $12.6 + 5.6\,\text{W}$.
+
+??? example "Código del problema de práctica 3.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_3_3.py"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_3_3.m"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_3.m"
+        ```
+
 ### Ejemplo 3.4 del libro: dos supernodos y una fuente controlada
 
 Cuatro nodos, una fuente de 20 V entre los nodos 1 y 2 y una fuente controlada de valor $3v_x$ entre los nodos 3 y 4, donde $v_x$ es la tensión del resistor de 3 Ω que une los nodos 1 y 4; se piden las cuatro tensiones de nodo (pp. 91–92).
@@ -691,7 +885,70 @@ Las potencias son grandes porque la fuente controlada tiene ganancia 3 sobre una
 
 Las ecuaciones (3.4.6) y (3.4.7) que siguen ya están calculadas con la sustitución correcta.
 
-De los problemas de práctica de la sección, el 3.4 (p. 93) es el que agrega algo nuevo: su supernodo abarca tres nodos (el libro lo cita como ejemplo de ese caso, p. 89), con una LCK y dos restricciones.
+#### Problema de práctica 3.4: un supernodo de tres nodos
+
+Se piden las tres tensiones de nodo, por análisis nodal, de un circuito con una fuente de 10 V entre los nodos 1 y 2 y una fuente de tensión controlada $5i$ entre los nodos 2 y 3, donde $i$ es la corriente del resistor de 2 Ω (p. 93).
+Respuesta del libro: $v_1 = 3.043\,\text{V}$, $v_2 = -6.956\,\text{V}$, $v_3 = 0.6522\,\text{V}$.
+
+![Circuito del problema de práctica 3.4: fuente de 10 V del nodo v1 (terminal +) al nodo v2; fuente controlada 5i del nodo v2 (terminal −) al nodo v3 (terminal +); resistor de 6 Ω entre v1 y v3 por arriba; a tierra, 2 Ω en v1 con la corriente i hacia abajo, 4 Ω en v2 y 3 Ω en v3.](img/cap03/fig-3-14.png)
+
+*Planteo.*
+Las dos fuentes de tensión están encadenadas: la de 10 V une los nodos 1 y 2, y la controlada, los nodos 2 y 3.
+Los tres nodos forman un único supernodo (el libro cita este circuito como ejemplo de ese caso, p. 89), con una LCK y dos restricciones.
+El resistor de 6 Ω une dos nodos del supernodo: queda dentro del contorno y no aparece en la LCK.
+La variable de control es $i = v_1/2$, la corriente que baja por el resistor de 2 Ω.
+
+*Ecuaciones.*
+
+$$
+\begin{aligned}
+\text{supernodo:}\quad & \frac{v_1}{2} + \frac{v_2}{4} + \frac{v_3}{3} = 0 \\
+\text{fuente de 10 V:}\quad & v_1 - v_2 = 10 \\
+\text{fuente controlada:}\quad & v_3 - v_2 = 5i = 2.5\,v_1
+\end{aligned}
+$$
+
+*Solución.*
+Las restricciones dan $v_2 = v_1 - 10$ y $v_3 = v_2 + 2.5v_1 = 3.5v_1 - 10$.
+En la LCK multiplicada por 12, $6v_1 + 3(v_1 - 10) + 4(3.5v_1 - 10) = 0$, es decir $23v_1 = 70$:
+
+$$
+v_1 = \frac{70}{23} = 3.0435\,\text{V},
+\qquad
+v_2 = -6.9565\,\text{V},
+\qquad
+v_3 = 0.6522\,\text{V}
+$$
+
+Redondeado a cuatro cifras, $v_2 = -6.957\,\text{V}$; el libro escribe $-6.956$, con la última cifra truncada.
+
+*Verificación (corrientes y balance de potencia).*
+La corriente de control es $i = 1.5217\,\text{A}$, y la fuente controlada vale $5i = 7.6087\,\text{V} = v_3 - v_2$.
+Por el resistor de 6 Ω circulan $(v_1 - v_3)/6 = 0.3986\,\text{A}$ del nodo 1 al nodo 3; por el de 4 Ω suben $1.7391\,\text{A}$ y por el de 3 Ω bajan $0.2174\,\text{A}$.
+La LCK del nodo 1 da la corriente de la fuente de 10 V: salen por su terminal $+$ $1.5217 + 0.3986 = 1.9203\,\text{A}$, que entrega $19.2029\,\text{W}$.
+La del nodo 3 da la de la fuente controlada: llegan $0.3986\,\text{A}$ por el resistor de 6 Ω y bajan $0.2174\,\text{A}$, de modo que $0.1812\,\text{A}$ entran por su terminal $+$ y la fuente absorbe $7.6087 \cdot 0.18116 = 1.3784\,\text{W}$.
+En el nodo 2 se cumple la LCK: llegan $1.7391\,\text{A}$ desde la referencia y $0.1812\,\text{A}$ de la fuente controlada, y los $1.9203\,\text{A}$ salen por la fuente de 10 V.
+Los resistores absorben $4.6314 + 12.0983 + 0.1418 + 0.9531 = 17.825\,\text{W}$ (2 Ω, 4 Ω, 3 Ω y 6 Ω), igual a $19.2029 - 1.3784\,\text{W}$.
+
+??? example "Código del problema de práctica 3.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_3_4.py"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_3_4.m"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_4.m"
+        ```
 
 *Libro: sección 3.3, ecuaciones (3.10)–(3.12), figuras 3.7–3.14, ejemplos 3.3–3.4, pp. 88–93.*
 
@@ -899,6 +1156,75 @@ Balance de potencia: la fuente de 15 V entrega $15 \cdot 1 = 15\,\text{W}$ y la 
     Escribir $R\,(i_j - i_k)$ en la ecuación del lazo $k$.
     En el lazo que se está recorriendo, su propia corriente va siempre primero: $R\,(i_k - i_j)$.
 
+#### Problema de práctica 3.5: dos mallas con una fuente en cada una
+
+Se piden las corrientes de malla $i_1$ e $i_2$ de un circuito de dos mallas con una fuente de 12 V en la izquierda, una de 8 V en la derecha y un resistor de 12 Ω en la rama común (p. 96).
+Respuesta del libro: $i_1 = \tfrac{2}{3}\,\text{A}$, $i_2 = 0\,\text{A}$.
+
+![Circuito del problema de práctica 3.5: malla izquierda con la fuente de 12 V (terminal + arriba), un resistor de 2 Ω arriba y uno de 4 Ω abajo; malla derecha con un resistor de 9 Ω arriba, la fuente de 8 V (terminal + arriba) a la derecha y un resistor de 3 Ω abajo; resistor de 12 Ω en la rama común; corrientes de malla i1 e i2 en sentido horario.](img/cap03/fig-3-19.png)
+
+*Planteo.*
+Dos mallas, dos incógnitas; las dos corrientes son horarias.
+En la rama común, el resistor de 12 Ω, $i_1$ baja e $i_2$ sube.
+La malla 1 recorre la fuente de 12 V de $-$ a $+$ (una subida); la malla 2 recorre la de 8 V de $+$ a $-$ (una caída).
+
+*Ecuaciones.*
+
+$$
+\begin{aligned}
+\text{malla 1:}\quad & -12 + 2i_1 + 12(i_1 - i_2) + 4i_1 = 0 \\
+\text{malla 2:}\quad & 9i_2 + 8 + 3i_2 + 12(i_2 - i_1) = 0
+\end{aligned}
+$$
+
+Ordenadas: $18i_1 - 12i_2 = 12$ y $-12i_1 + 24i_2 = -8$, o, divididas por 2 y por 4, $3i_1 - 2i_2 = 2$ y $-3i_1 + 6i_2 = -2$.
+
+*Solución.*
+La suma de las dos últimas cancela $i_1$ y deja $4i_2 = 0$:
+
+$$
+i_2 = 0\,\text{A},
+\qquad
+i_1 = \frac{2}{3} = 0.6667\,\text{A}
+$$
+
+La malla 2 queda sin corriente porque la tensión del resistor de 12 Ω, $12 \cdot \tfrac23 = 8\,\text{V}$, es igual a la de la fuente de 8 V: los resistores de 9 Ω y 3 Ω no tienen tensión.
+
+*Verificación (análisis nodal).*
+Con la referencia en el pie del resistor de 12 Ω, el nodo superior $v$ se une a la referencia por tres ramas: la de la fuente de 12 V con 6 Ω en serie, el resistor de 12 Ω y la de la fuente de 8 V con 12 Ω en serie.
+La LCK de ese nodo es
+
+$$
+\frac{v - 12}{6} + \frac{v}{12} + \frac{v - 8}{12} = 0
+\quad\Rightarrow\quad
+\frac{v}{3} = \frac{8}{3}
+\quad\Rightarrow\quad
+v = 8\,\text{V}
+$$
+
+La rama de la derecha lleva $(8 - 8)/12 = 0\,\text{A}$, es decir $i_2 = 0$, y la de la izquierda, $(12 - 8)/6 = 0.6667\,\text{A} = i_1$.
+Balance de potencia: la fuente de 12 V entrega $12 \cdot \tfrac23 = 8\,\text{W}$, la de 8 V no entrega ni absorbe, y los resistores de 2 Ω, 12 Ω y 4 Ω absorben $\left(\tfrac23\right)^2 \cdot 18 = 8\,\text{W}$.
+
+??? example "Código del problema de práctica 3.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_3_5.py"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_3_5.m"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_5.m"
+        ```
+
 ### Ejemplo 3.6 del libro: tres lazos con una fuente controlada por corriente
 
 Un circuito de tres lazos, alimentado por una fuente de 24 V, tiene una fuente de tensión controlada de valor $4I_o$, donde $I_o$ es la corriente del resistor de 10 Ω; se busca $I_o$ (pp. 96–97).
@@ -979,6 +1305,90 @@ Para este circuito el análisis nodal resultó más corto: una ecuación contra 
 
         ```matlab title="ejemplo_3_6.m"
         --8<-- "src/course/apuntes/cap03/ejemplo_3_6.m"
+        ```
+
+#### Problema de práctica 3.6: tres lazos y una fuente controlada por la corriente de un lazo
+
+Se pide, por análisis de lazo, la corriente $I_o$ de un circuito de tres lazos con una fuente de 20 V y una fuente de tensión controlada de valor $10I_o$ (p. 98).
+Respuesta del libro: $I_o = -5\,\text{A}$.
+
+![Circuito del problema de práctica 3.6: lazo inferior izquierdo con la fuente de 20 V (terminal + arriba), un resistor de 4 Ω arriba y uno de 2 Ω a la derecha; lazo inferior derecho con el resistor de 2 Ω, uno de 8 Ω arriba y la fuente controlada 10io a la derecha, con el terminal − arriba; lazo superior con un resistor de 6 Ω arriba y los de 4 Ω y 8 Ω abajo; la corriente Io sube por el lado izquierdo del lazo superior; corrientes i1, i2 e i3 en sentido horario.](img/cap03/fig-3-21.png)
+
+*Planteo.*
+Las corrientes de lazo son horarias: $i_1$ abajo a la izquierda, $i_2$ abajo a la derecha e $i_3$ arriba.
+La flecha de $I_o$ está en el lado izquierdo del lazo 3, que sólo recorre $i_3$, y apunta hacia arriba, el sentido horario de ese lazo: $I_o = i_3$.
+La figura rotula la fuente controlada $10i_o$, con minúscula; se trata de la misma corriente $I_o$.
+El lazo 2 recorre la fuente controlada hacia abajo, de $-$ a $+$: es una subida de $10I_o = 10i_3$.
+
+*Ecuaciones.*
+
+$$
+\begin{aligned}
+\text{lazo 1:}\quad & -20 + 4(i_1 - i_3) + 2(i_1 - i_2) = 0 \\
+\text{lazo 2:}\quad & 2(i_2 - i_1) + 8(i_2 - i_3) - 10i_3 = 0 \\
+\text{lazo 3:}\quad & 6i_3 + 8(i_3 - i_2) + 4(i_3 - i_1) = 0
+\end{aligned}
+$$
+
+$$
+\begin{bmatrix} 6 & -2 & -4 \\ -2 & 10 & -18 \\ -4 & -8 & 18 \end{bmatrix}
+\begin{bmatrix} i_1 \\ i_2 \\ i_3 \end{bmatrix}
+=
+\begin{bmatrix} 20 \\ 0 \\ 0 \end{bmatrix}
+$$
+
+La matriz no es simétrica: el $-18$ de la segunda fila incluye el aporte de la fuente controlada.
+
+*Solución.*
+El determinante vale $\Delta = -224$.
+Por eliminación: la suma de la segunda y la tercera ecuación da $-6i_1 + 2i_2 = 0$, es decir $i_2 = 3i_1$.
+Con eso, la primera queda $6i_1 - 6i_1 - 4i_3 = 20$: el término de $i_1$ se cancela y $i_3 = -5$.
+Entonces la tercera da $-4i_1 - 24i_1 - 90 = 0$, es decir $i_1 = -90/28 = -3.2143\,\text{A}$:
+
+$$
+I_o = i_3 = -5\,\text{A},
+\qquad
+i_1 = -3.2143\,\text{A},
+\qquad
+i_2 = 3i_1 = -9.6429\,\text{A}
+$$
+
+El signo de $I_o$ indica que la corriente del resistor de 6 Ω circula hacia la izquierda y baja por el lado izquierdo.
+
+*Verificación (análisis nodal).*
+Con la referencia en la línea inferior, el nodo $A$ de la izquierda (terminal $+$ de la fuente de 20 V) está a 20 V, y el nodo $C$ de la derecha es el terminal $-$ de la fuente controlada, cuyo terminal $+$ está en la referencia: $0 - v_C = 10I_o$.
+El resistor de 6 Ω une directamente $A$ y $C$, así que $I_o = (20 - v_C)/6$.
+Las dos relaciones dan $v_C = -10(20 - v_C)/6$, es decir $4v_C = 200$:
+
+$$
+v_C = 50\,\text{V},
+\qquad
+I_o = \frac{20 - 50}{6} = -5\,\text{A}
+$$
+
+Este camino obtiene $I_o$ sin resolver ningún sistema.
+La LCK del nodo central, $(v_B - 20)/4 + v_B/2 + (v_B - 50)/8 = 0$, da $v_B = 90/7 = 12.857\,\text{V}$, y la corriente que baja por el resistor de 2 Ω, $6.4286\,\text{A}$, es $i_1 - i_2$.
+Balance de potencia: la fuente de 20 V tiene $i_1 = -3.2143\,\text{A}$ saliendo por su terminal $+$ y absorbe $64.286\,\text{W}$; la controlada, con $10I_o = -50\,\text{V}$ y $i_2 = -9.6429\,\text{A}$ saliendo por su terminal $+$, entrega $482.143\,\text{W}$.
+Los resistores absorben $12.755 + 82.653 + 172.449 + 150 = 417.857\,\text{W}$ (4 Ω, 2 Ω, 8 Ω y 6 Ω), igual a $482.143 - 64.286\,\text{W}$.
+
+??? example "Código del problema de práctica 3.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_3_6.py"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_3_6.m"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_6.m"
         ```
 
 *Libro: sección 3.4, ecuaciones (3.13)–(3.16), figuras 3.15–3.21, ejemplos 3.5–3.6, pp. 93–98.*
@@ -1160,9 +1570,86 @@ Con el análisis nodal este circuito pediría tres ecuaciones (cuatro nodos meno
         --8<-- "src/course/apuntes/cap03/ejemplo_3_7.m"
         ```
 
-### Ejemplo: tres lazos con un superlazo
+#### Problema de práctica 3.7: un superlazo con un resistor en serie con la fuente
 
-Ejemplo original.
+Se piden, por análisis de lazo, las corrientes $i_1$, $i_2$ e $i_3$ de un circuito con una fuente de 6 V y una fuente de 3 A en la rama central, en serie con un resistor de 1 Ω (p. 100).
+Respuesta del libro: $i_1 = 3.474\,\text{A}$, $i_2 = 0.4737\,\text{A}$, $i_3 = 1.1052\,\text{A}$.
+
+![Circuito del problema de práctica 3.7: fuente de 6 V a la izquierda (terminal + arriba) unida a la línea superior; en la rama central, de arriba abajo, un resistor de 2 Ω, la fuente de 3 A con la flecha hacia abajo y un resistor de 1 Ω; a la derecha, un resistor de 2 Ω desde la línea superior y uno de 8 Ω hasta la línea inferior; un resistor de 4 Ω une la rama central, entre el resistor de 2 Ω y la fuente de 3 A, con la rama de la derecha; corrientes i1 a la izquierda, i2 abajo a la derecha e i3 arriba a la derecha, en sentido horario.](img/cap03/fig-3-25.png)
+
+*Planteo.*
+La fuente de 3 A está en la rama que comparten los lazos 1 y 2.
+En esa rama $i_1$ baja, $i_2$ sube y la flecha apunta hacia abajo, de modo que la restricción es
+
+$$
+i_1 - i_2 = 3
+$$
+
+Los lazos 1 y 2 forman un superlazo, que excluye la fuente y el resistor de 1 Ω en serie con ella: su corriente queda fijada por la fuente y su tensión no hace falta.
+El contorno del superlazo recorre la fuente de 6 V, el resistor de 2 Ω central (compartido con el lazo 3), el de 4 Ω (también compartido con el lazo 3) y el de 8 Ω.
+
+*Ecuaciones.*
+
+$$
+\begin{aligned}
+\text{superlazo:}\quad & -6 + 2(i_1 - i_3) + 4(i_2 - i_3) + 8i_2 = 0 \\
+\text{lazo 3:}\quad & 2(i_3 - i_1) + 2i_3 + 4(i_3 - i_2) = 0
+\end{aligned}
+$$
+
+*Solución.*
+El lazo 3 da $8i_3 = 2i_1 + 4i_2$, y con $i_1 = i_2 + 3$, $i_3 = 0.75\,i_2 + 0.75$.
+En el superlazo, $2i_1 + 12i_2 - 6i_3 = 6$ queda $2i_2 + 6 + 12i_2 - 4.5i_2 - 4.5 = 6$, es decir $9.5\,i_2 = 4.5$:
+
+$$
+i_2 = \frac{9}{19} = 0.47368\,\text{A},
+\qquad
+i_1 = \frac{66}{19} = 3.47368\,\text{A},
+\qquad
+i_3 = \frac{21}{19} = 1.10526\,\text{A}
+$$
+
+Redondeado a cinco cifras, $i_3 = 1.1053\,\text{A}$; el libro escribe 1.1052, con la última cifra truncada.
+
+*Verificación (análisis nodal).*
+Con la referencia en la línea inferior, la línea superior está a 6 V.
+Sean $v_M$ el nodo de la rama central donde se une el resistor de 4 Ω y $v_R$ el nodo de la derecha donde se unen los resistores de 2 Ω, 4 Ω y 8 Ω.
+La fuente de 3 A saca 3 A del nodo $M$; el resistor de 1 Ω no interviene en ninguna LCK de esos nodos:
+
+$$
+\begin{aligned}
+\text{nodo } M\text{:}\quad & \frac{v_M - 6}{2} + \frac{v_M - v_R}{4} + 3 = 0 \\
+\text{nodo } R\text{:}\quad & \frac{v_R - 6}{2} + \frac{v_R - v_M}{4} + \frac{v_R}{8} = 0
+\end{aligned}
+$$
+
+Multiplicadas por 4 y por 8 quedan $3v_M - v_R = 0$ y $-2v_M + 7v_R = 24$, de donde $v_M = 24/19 = 1.2632\,\text{V}$ y $v_R = 72/19 = 3.7895\,\text{V}$.
+Por el resistor de 8 Ω bajan $v_R/8 = 0.47368\,\text{A} = i_2$; por el de 2 Ω de la derecha, $(6 - v_R)/2 = 1.10526\,\text{A} = i_3$; por el de 2 Ω central, $(6 - v_M)/2 = 2.36842\,\text{A} = i_1 - i_3$.
+Balance de potencia: el resistor de 1 Ω lleva los 3 A y su extremo superior está a 3 V, así que la fuente de 3 A lleva su corriente de $v_M = 1.2632\,\text{V}$ a 3 V y entrega $3 \cdot 1.7368 = 5.2105\,\text{W}$; la de 6 V entrega $6 \cdot i_1 = 20.8421\,\text{W}$.
+Los resistores absorben $11.2188 + 2.4432 + 1.5956 + 1.7950 + 9 = 26.0526\,\text{W}$ (2 Ω central, 2 Ω de la derecha, 4 Ω, 8 Ω y 1 Ω), igual a $20.8421 + 5.2105\,\text{W}$.
+
+??? example "Código del problema de práctica 3.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_3_7.py"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_3_7.m"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_7.m"
+        ```
+
+### Ejemplo propio 3.4: tres lazos con un superlazo
+
 Un circuito plano tiene una línea inferior (nodo 0) y cuatro nodos superiores $a$, $b$, $c$, $d$ unidos en fila.
 Sus elementos son:
 
@@ -1189,6 +1676,7 @@ $$
 i_2 - i_1 = 2
 $$
 
+*Ecuaciones.*
 LTK en el superlazo (fuente de 36 V, 2 Ω, 4 Ω, 6 Ω) y en el lazo 3 (6 Ω, 4 Ω, 8 Ω):
 
 $$
@@ -1224,6 +1712,26 @@ $$
 da otra vez $v_b = 32\,\text{V}$, $v_c = 16\,\text{V}$ y $v_d = 10.67\,\text{V}$.
 Potencias: la fuente de 36 V entrega $36 \cdot 2 = 72\,\text{W}$ y la de 2 A, que eleva su corriente de 0 a 32 V, entrega $64\,\text{W}$.
 Los resistores absorben $8 + 64 + 42.67 + 7.11 + 14.22 = 136\,\text{W}$ (2 Ω, 4 Ω entre $b$ y $c$, 6 Ω, 4 Ω entre $c$ y $d$, 8 Ω), igual a lo entregado.
+
+??? example "Código del ejemplo propio 3.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap03/propio_3_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_3_4.py"
+        --8<-- "src/course/apuntes/cap03/propio_3_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_3_4.m"
+        --8<-- "src/course/apuntes/cap03/propio_3_4.m"
+        ```
 
 *Libro: sección 3.5, ecuaciones (3.17)–(3.20), figuras 3.22–3.25, ejemplo 3.7, pp. 98–100.*
 
@@ -1424,6 +1932,76 @@ El neto entregado es $69.44\,\text{W}$, igual a lo que absorben los siete resist
         --8<-- "src/course/apuntes/cap03/ejemplo_3_8.m"
         ```
 
+#### Problema de práctica 3.8: otra matriz de conductancias por inspección
+
+Se pide escribir por inspección las ecuaciones de tensión de nodo de un circuito con cuatro nodos, cinco resistores y tres fuentes de corriente (p. 103).
+Respuesta del libro: el sistema $\mathbf{G}\mathbf{v} = \mathbf{i}$ con las matrices de la *Solución*; el libro no lo resuelve.
+
+![Circuito del problema de práctica 3.8: nodos v1 a la izquierda, v2 en el centro, v3 arriba al centro y v4 arriba a la derecha; resistor de 10 Ω de v1 a tierra, de 5 Ω de v1 a v2, de 1 Ω de v1 a v3 y de 4 Ω de v3 a v4; fuente de 1 A de v3 hacia v2; fuente de 2 A de tierra hacia v2; resistor de 2 Ω de v4 a tierra y fuente de 3 A de tierra hacia v4.](img/cap03/fig-3-28.png)
+
+*Planteo.*
+Sólo hay resistores y fuentes de corriente independientes: el sistema se escribe por inspección.
+Conductancias en siemens: $0.1$ (10 Ω), $0.2$ (5 Ω), $1$ (1 Ω), $0.25$ (4 Ω) y $0.5$ (2 Ω).
+Corrientes de fuente que entran a cada nodo: al nodo 1, ninguna; al nodo 2, los 2 A desde la referencia y el 1 A que llega del nodo 3; del nodo 3 sale ese 1 A; al nodo 4 entran 3 A.
+
+*Ecuaciones.*
+En la diagonal, la suma de las conductancias de cada nodo; fuera de ella, menos la conductancia que une cada par:
+
+$$
+\begin{aligned}
+G_{11} &= 0.1 + 0.2 + 1 = 1.3, & G_{22} &= 0.2, & G_{33} &= 1 + 0.25 = 1.25, & G_{44} &= 0.25 + 0.5 = 0.75 \\
+G_{12} &= -0.2, & G_{13} &= -1, & G_{34} &= -0.25, & G_{14} &= G_{23} = G_{24} = 0
+\end{aligned}
+$$
+
+*Solución.*
+
+$$
+\begin{bmatrix} 1.3 & -0.2 & -1 & 0 \\ -0.2 & 0.2 & 0 & 0 \\ -1 & 0 & 1.25 & -0.25 \\ 0 & 0 & -0.25 & 0.75 \end{bmatrix}
+\begin{bmatrix} v_1 \\ v_2 \\ v_3 \\ v_4 \end{bmatrix}
+=
+\begin{bmatrix} 0 \\ 3 \\ -1 \\ 3 \end{bmatrix}
+$$
+
+Es el sistema del libro.
+El nodo 2 sólo tiene el resistor de 5 Ω: la fuente de 1 A entre los nodos 3 y 2 no agrega conductancia, y por eso $G_{23} = 0$.
+Resuelto, aunque el libro no lo pide: la segunda fila da $v_2 = v_1 + 15$, la cuarta $v_3 = 3v_4 - 12$, y al reemplazar en las otras dos resulta $34\,v_3 = 360$:
+
+$$
+v_1 = \frac{210}{17} = 12.353\,\text{V},
+\qquad
+v_2 = \frac{465}{17} = 27.353\,\text{V},
+\qquad
+v_3 = \frac{180}{17} = 10.588\,\text{V},
+\qquad
+v_4 = \frac{128}{17} = 7.529\,\text{V}
+$$
+
+*Verificación.*
+Las sumas de fila son $0.1$, $0$, $0$ y $0.5\,\text{S}$, las conductancias a la referencia de cada nodo (10 Ω en el nodo 1, 2 Ω en el nodo 4): la matriz está bien leída.
+Balance de potencia con las tensiones obtenidas: la fuente de 2 A eleva su corriente de 0 a 27.353 V y entrega $54.706\,\text{W}$; la de 3 A, de 0 a 7.529 V, entrega $22.588\,\text{W}$; la de 1 A lleva su corriente del nodo 3 al nodo 2, de menor a mayor potencial, y entrega $16.765\,\text{W}$.
+Los resistores absorben $15.260 + 45.000 + 3.114 + 2.339 + 28.346 = 94.059\,\text{W}$ (10 Ω, 5 Ω, 1 Ω, 4 Ω y 2 Ω), igual a $54.706 + 22.588 + 16.765\,\text{W}$.
+
+??? example "Código del problema de práctica 3.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_3_8.py"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_3_8.m"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_8.m"
+        ```
+
 ### Ejemplo 3.9 del libro: la matriz de resistencias por inspección
 
 Se pide escribir por inspección las ecuaciones de lazo de un circuito plano con cinco lazos, diez resistores y cuatro fuentes de tensión (pp. 103–104).
@@ -1529,7 +2107,98 @@ El total, $17.64\,\text{W}$, es lo que absorben los diez resistores:
         --8<-- "src/course/apuntes/cap03/ejemplo_3_9.m"
         ```
 
-Los problemas de práctica 3.8 y 3.9 (pp. 103–104) piden lo mismo para otros dos circuitos y traen la matriz como respuesta: sirven para comprobar la lectura del circuito, que es donde se cometen los errores.
+#### Problema de práctica 3.9: otra matriz de resistencias por inspección
+
+Se pide escribir por inspección las ecuaciones de corriente de lazo de un circuito plano con cinco lazos, siete resistores y tres fuentes de tensión (p. 104).
+Respuesta del libro: el sistema $\mathbf{R}\mathbf{i} = \mathbf{v}$ de la *Solución*; el libro no lo resuelve.
+
+![Circuito del problema de práctica 3.9: a la izquierda, la fuente de 24 V (terminal + arriba) y un resistor de 50 Ω por arriba hasta el vértice superior de un rombo; lados izquierdos del rombo con resistores de 40 Ω y 80 Ω; lados derechos con la fuente de 12 V (terminal + arriba) y un resistor de 60 Ω; el vértice superior se une con el centro por 30 Ω y el centro con el vértice inferior por la fuente de 10 V, con el terminal − arriba; el vértice izquierdo se une con el centro por 10 Ω y el centro con el vértice derecho por 20 Ω; el vértice inferior se une con la fuente de 24 V por la línea inferior; corrientes i1 en el lazo exterior izquierdo e i2 a i5 en los cuatro triángulos del rombo, en sentido horario.](img/cap03/fig-3-30.png)
+
+*Planteo.*
+El cruce del centro del rombo es un nodo: allí se unen los resistores de 30 Ω, 10 Ω y 20 Ω y la fuente de 10 V.
+Los cinco lazos son el exterior izquierdo ($i_1$: fuente de 24 V, 50 Ω, 40 Ω y 80 Ω) y los cuatro triángulos del rombo: arriba a la izquierda ($i_2$: 40 Ω, 30 Ω y 10 Ω), arriba a la derecha ($i_3$: 30 Ω, fuente de 12 V y 20 Ω), abajo a la izquierda ($i_4$: 10 Ω, 80 Ω y fuente de 10 V) y abajo a la derecha ($i_5$: 20 Ω, 60 Ω y fuente de 10 V).
+Sólo hay resistores y fuentes de tensión independientes: el sistema se escribe por inspección.
+
+*Ecuaciones.*
+En la diagonal, la suma de las resistencias de cada lazo; fuera de ella, menos la resistencia que comparten dos lazos:
+
+$$
+\begin{gathered}
+R_{11} = 50 + 40 + 80 = 170, \qquad R_{22} = 40 + 30 + 10 = 80, \qquad R_{33} = 30 + 20 = 50, \\
+R_{44} = 10 + 80 = 90, \qquad R_{55} = 20 + 60 = 80, \\
+R_{12} = -40, \qquad R_{14} = -80, \qquad R_{23} = -30, \qquad R_{24} = -10, \qquad R_{35} = -20
+\end{gathered}
+$$
+
+Los lazos 4 y 5 comparten sólo la fuente de 10 V, sin resistor: $R_{45} = 0$.
+A la derecha va la suma de las subidas de tensión de las fuentes en el sentido horario de cada lazo: el lazo 1 sube 24 V; el lazo 3 recorre la fuente de 12 V de $+$ a $-$ y baja 12 V; el lazo 4 recorre la de 10 V hacia abajo, de $-$ a $+$, y sube 10 V; el lazo 5 la recorre hacia arriba y baja 10 V.
+
+*Solución.*
+
+$$
+\begin{bmatrix}
+170 & -40 & 0 & -80 & 0 \\
+-40 & 80 & -30 & -10 & 0 \\
+0 & -30 & 50 & 0 & -20 \\
+-80 & -10 & 0 & 90 & 0 \\
+0 & 0 & -20 & 0 & 80
+\end{bmatrix}
+\begin{bmatrix} i_1 \\ i_2 \\ i_3 \\ i_4 \\ i_5 \end{bmatrix}
+=
+\begin{bmatrix} 24 \\ 0 \\ -12 \\ 10 \\ -10 \end{bmatrix}
+$$
+
+Es el sistema del libro.
+Resuelto, aunque el libro no lo pide:
+
+$$
+i_1 = 0.44229\,\text{A},
+\quad
+i_2 = 0.22190\,\text{A},
+\quad
+i_3 = -0.17429\,\text{A},
+\quad
+i_4 = 0.52891\,\text{A},
+\quad
+i_5 = -0.16857\,\text{A}
+$$
+
+*Verificación (análisis nodal y balance de potencia).*
+Con la referencia en la línea inferior, el centro del rombo está a $-10\,\text{V}$ y el terminal $+$ de la fuente de 24 V, a 24 V.
+Las incógnitas son el vértice izquierdo $v_L$ y el derecho $v_R$; el superior está a $v_R + 12$ por la fuente de 12 V, que forma un supernodo con esos dos vértices.
+La LCK del vértice izquierdo y la del supernodo, multiplicadas por 80 y por 600, son
+
+$$
+11\,v_L - 2\,v_R = -56,
+\qquad
+-15\,v_L + 87\,v_R = -776
+$$
+
+y dan $v_L = -6.9299\,\text{V}$ y $v_R = -10.1143\,\text{V}$, con el vértice superior a $1.8857\,\text{V}$.
+De ahí $i_1 = (24 - 1.8857)/50 = 0.44229\,\text{A}$ e $i_5 = v_R/60 = -0.16857\,\text{A}$, como por el análisis de lazo.
+Balance de potencia: la fuente de 24 V entrega $24\,i_1 = 10.6149\,\text{W}$, la de 12 V entrega $-12\,i_3 = 2.0915\,\text{W}$ y la de 10 V, recorrida hacia abajo por $i_4 - i_5 = 0.69748\,\text{A}$, entrega $6.9748\,\text{W}$.
+Los resistores absorben $9.7809 + 1.9428 + 0.6003 + 4.7090 + 0.9426 + 0.0007 + 1.7050 = 19.681\,\text{W}$ (50, 40, 80, 30, 10, 20 y 60 Ω), igual a $10.6149 + 2.0915 + 6.9748\,\text{W}$.
+La matriz es simétrica, como corresponde a un circuito sin fuentes dependientes.
+
+??? example "Código del problema de práctica 3.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_3_9.py"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_3_9.m"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_9.m"
+        ```
 
 ### De la matriz de conductancias a la matriz de admitancias de barra
 
@@ -1548,9 +2217,8 @@ Las diferencias con este capítulo están en las fuentes y las cargas, no en la 
 En un flujo de carga no se conocen las corrientes inyectadas sino las potencias, $S_k = V_k I_k^{*}$, que dependen del producto de incógnitas; el sistema deja de ser lineal y se resuelve por iteraciones (Newton-Raphson), que en cada paso usan $\mathbf{Y}_{\text{bus}}$.
 La aproximación de **flujo de carga de continua** vuelve a un sistema lineal con la misma estructura, $\mathbf{B}'\,\boldsymbol{\theta} = \mathbf{P}$: la matriz se forma por inspección con las susceptancias de las líneas y las incógnitas son los ángulos de las tensiones.
 
-### Ejemplo: red de tres barras armada por inspección
+### Ejemplo propio 3.5: red de tres barras armada por inspección
 
-Ejemplo original.
 Una red de continua tiene tres barras (1, 2 y 3) y el nodo de referencia 0.
 Tres líneas unen las barras: 1-2 de $2\,\Omega$, 1-3 de $4\,\Omega$ y 2-3 de $5\,\Omega$.
 En la barra 2 hay una carga de $10\,\Omega$ y en la barra 3 una de $5\,\Omega$, ambas a la referencia.
@@ -1560,8 +2228,11 @@ Se piden las tensiones de barra, la corriente en cada línea y las pérdidas; lu
 ![Red original de tres barras: barras 1, 2 y 3 en fila, unidas por las líneas 1-2 de 2 Ω y 2-3 de 5 Ω, y por arriba la línea 1-3 de 4 Ω; en la barra 1, el generador como fuente de 10 A que inyecta desde tierra en paralelo con 20 Ω; cargas de 10 Ω en la barra 2 y de 5 Ω en la barra 3 a tierra; en la barra 3, un generador de 2 A que inyecta desde tierra.](img/cap03/esquema-red-tres-barras.png)
 
 *Planteo.*
+Con el generador de la barra 1 representado por su equivalente de Norton, la red tiene sólo resistores y fuentes de corriente independientes: la matriz nodal se escribe por inspección, con las tres tensiones de barra como incógnitas.
 Conductancias en siemens: líneas $0.5$, $0.25$ y $0.2$; cargas $0.1$ y $0.2$; resistencia interna del generador $0.05$.
-Por inspección:
+
+*Ecuaciones.*
+En la diagonal, la suma de las conductancias de cada barra; fuera de ella, menos la de la línea que une cada par; a la derecha, las corrientes inyectadas:
 
 $$
 \mathbf{G} =
@@ -1584,13 +2255,14 @@ $$
 Las sumas de fila, $0.05$, $0.1$ y $0.2$, son las conductancias a la referencia de cada barra.
 
 *Solución.*
+Por Cramer, con $\Delta = 0.1215$, $\Delta_1 = 5.4$, $\Delta_2 = 4.32$ y $\Delta_3 = 3.78$, las tensiones resultan múltiplos exactos de $1/9$:
 
 $$
-v_1 = 44.44\,\text{V},
+v_1 = \frac{400}{9} = 44.44\,\text{V},
 \qquad
-v_2 = 35.56\,\text{V},
+v_2 = \frac{320}{9} = 35.56\,\text{V},
 \qquad
-v_3 = 31.11\,\text{V}
+v_3 = \frac{280}{9} = 31.11\,\text{V}
 $$
 
 Corrientes en las líneas, $g\,(v_k - v_j)$: $4.444\,\text{A}$ de 1 a 2, $3.333\,\text{A}$ de 1 a 3 y $0.889\,\text{A}$ de 2 a 3.
@@ -1619,6 +2291,26 @@ $$
 
 Toda la potencia hacia la barra 3 pasa ahora por la barra 2: la línea 1-2 lleva $7.222\,\text{A}$ (antes $4.444\,\text{A}$), la 2-3 lleva $3.111\,\text{A}$, la tensión de la barra 3 cae de 31.1 V a 25.6 V y las pérdidas en las líneas suben a $152.7\,\text{W}$.
 Ese es el tipo de compromiso que evalúa una optimización de topología: cada línea que se abre o se cierra es un cambio de rango uno en la matriz nodal, de bajo costo de recálculo, cuyo efecto sobre cargas de líneas, tensiones y pérdidas hay que medir.
+
+??? example "Código del ejemplo propio 3.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap03/propio_3_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_3_5.py"
+        --8<-- "src/course/apuntes/cap03/propio_3_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_3_5.m"
+        --8<-- "src/course/apuntes/cap03/propio_3_5.m"
+        ```
 
 *Libro: sección 3.6, ecuaciones (3.21)–(3.26), figuras 3.26–3.30, ejemplos 3.8–3.9, pp. 100–104.*
 
@@ -1682,55 +2374,89 @@ Saber los dos sirve también para comprobar: resolver por un método y verificar
 !!! warning "Errata del libro"
     Sección 3.7, p. 105, dice que para circuitos con transistores no hay otro método que el análisis de lazo; debe decir que sirven los dos métodos, porque el propio ejemplo 3.13 del libro resuelve un circuito con transistor también por análisis nodal.
 
-El ejemplo de la sección 3.9 de estos apuntes muestra que, con el modelo del transistor, el nodal resulta incluso directo.
+El ejemplo propio 3.7, en la sección 3.9, muestra que, con el modelo del transistor, el nodal resulta incluso directo.
 Lo que sí hace falta, con cualquiera de los dos, es reemplazar antes el transistor por su modelo con fuente controlada (p. 109).
 
-### Ejemplo: el mismo circuito por los dos métodos
+### Ejemplo propio 3.6: el mismo circuito por los dos métodos
 
-Ejemplo original.
 Una escalera de resistores se alimenta con una fuente de 30 V entre el nodo 0 (referencia) y el nodo $a$.
 De $a$ al nodo 1 hay $2\,\Omega$; del nodo 1 a la referencia, $4\,\Omega$; del nodo 1 al nodo 2, $8\,\Omega$; del nodo 2 a la referencia, dos resistores en paralelo de $6\,\Omega$ y $12\,\Omega$.
 Se pide resolverla por los dos métodos y comparar el trabajo.
 
 ![Escalera original: fuente de 30 V de tierra (nodo 0) al nodo a, con el terminal + en a; resistor de 2 Ω de a al nodo 1; resistor de 4 Ω del nodo 1 a tierra; resistor de 8 Ω del nodo 1 al nodo 2; resistores de 6 Ω y 12 Ω en paralelo del nodo 2 a tierra; corrientes de lazo i1, i2, i3 en sentido horario.](img/cap03/esquema-escalera.png)
 
-*Cálculo previo.*
+*Planteo.*
+Antes de escribir ecuaciones se cuentan las de cada método.
 Hay $b = 6$ ramas y $n = 4$ nodos, así que $l = 3$ lazos.
 Nodal: $3 - 1 = 2$ ecuaciones (la fuente fija $v_a = 30\,\text{V}$).
 Lazos: $3 - 0 = 3$ ecuaciones.
-Conviene el nodal.
+Conviene el nodal; aquí se hacen los dos para comparar.
 
-*Por análisis nodal.*
+*Ecuaciones.*
+Por análisis nodal, con $v_1$ y $v_2$ como incógnitas:
 
 $$
 \begin{bmatrix} \tfrac12 + \tfrac14 + \tfrac18 & -\tfrac18 \\[2pt] -\tfrac18 & \tfrac18 + \tfrac16 + \tfrac1{12} \end{bmatrix}
 \begin{bmatrix} v_1 \\ v_2 \end{bmatrix}
 =
 \begin{bmatrix} 30/2 \\ 0 \end{bmatrix}
-\quad\Rightarrow\quad
-v_1 = 18\,\text{V},\;\; v_2 = 6\,\text{V}
 $$
 
-(La fuente de tensión con su resistor de 2 Ω en serie entra como una corriente $30/2$ hacia el nodo 1 más una conductancia $1/2$ en la diagonal.)
-
-*Por análisis de lazo.*
-Lazo 1: fuente, 2 Ω y 4 Ω; lazo 2: 4 Ω, 8 Ω y 6 Ω; lazo 3: 6 Ω y 12 Ω.
+La fuente de tensión con su resistor de 2 Ω en serie entra como una corriente $30/2$ hacia el nodo 1 más una conductancia $1/2$ en la diagonal.
+Por análisis de lazo, con el lazo 1 en la fuente, el resistor de 2 Ω y el de 4 Ω, el lazo 2 en los de 4 Ω, 8 Ω y 6 Ω, y el lazo 3 en los de 6 Ω y 12 Ω:
 
 $$
 \begin{bmatrix} 6 & -4 & 0 \\ -4 & 18 & -6 \\ 0 & -6 & 18 \end{bmatrix}
 \begin{bmatrix} i_1 \\ i_2 \\ i_3 \end{bmatrix}
 =
 \begin{bmatrix} 30 \\ 0 \\ 0 \end{bmatrix}
-\quad\Rightarrow\quad
-i_1 = 6\,\text{A},\;\; i_2 = 1.5\,\text{A},\;\; i_3 = 0.5\,\text{A}
 $$
 
-*Comparación.*
+*Solución.*
+Nodal: la segunda fila, $-\tfrac18 v_1 + \tfrac38 v_2 = 0$, da $v_1 = 3v_2$; en la primera, $\tfrac78 \cdot 3v_2 - \tfrac18 v_2 = \tfrac{20}{8} v_2 = 15$:
+
+$$
+v_2 = 6\,\text{V},
+\qquad
+v_1 = 18\,\text{V}
+$$
+
+De lazo: la tercera fila da $i_3 = i_2/3$; la segunda, $-4i_1 + 16i_2 = 0$, es decir $i_2 = i_1/4$; la primera, $6i_1 - i_1 = 30$:
+
+$$
+i_1 = 6\,\text{A},
+\qquad
+i_2 = 1.5\,\text{A},
+\qquad
+i_3 = 0.5\,\text{A}
+$$
+
+*Verificación (comparación de los dos métodos y balance de potencia).*
 Las dos soluciones coinciden: $v_1 = 4(i_1 - i_2) = 18\,\text{V}$ y $v_2 = 12\,i_3 = 6\,\text{V}$.
 Corrientes de rama: 6 A en el de 2 Ω, 4.5 A en el de 4 Ω, 1.5 A en el de 8 Ω, 1 A en el de 6 Ω y 0.5 A en el de 12 Ω.
 La fuente entrega $30 \cdot 6 = 180\,\text{W}$ y los resistores absorben $72 + 81 + 18 + 6 + 3 = 180\,\text{W}$.
 El lazo 3 existe sólo porque hay dos resistores en paralelo; reemplazándolos por su equivalente de 4 Ω, el análisis de lazo también bajaría a dos ecuaciones.
 Simplificar antes de plantear es parte de la elección.
+
+??? example "Código del ejemplo propio 3.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap03/propio_3_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_3_6.py"
+        --8<-- "src/course/apuntes/cap03/propio_3_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_3_6.m"
+        --8<-- "src/course/apuntes/cap03/propio_3_6.m"
+        ```
 
 *Libro: sección 3.7, pp. 104–105.*
 
@@ -1861,6 +2587,74 @@ Balance de potencia: la fuente de 120 V entrega $120 \cdot 1.935 = 232.3\,\text{
         --8<-- "src/course/apuntes/cap03/ejemplo_3_10.m"
         ```
 
+#### Problema de práctica 3.10: una fuente de corriente entre dos nodos
+
+Se piden, con el simulador, las tensiones de nodo de un circuito con una fuente de 2 A entre los nodos 1 y 2, cinco resistores y una fuente de 200 V en el nodo 3 (p. 106).
+Respuesta del libro: $V_1 = 240\,\text{V}$, $V_2 = 57.14\,\text{V}$, $V_3 = 200\,\text{V}$; el valor de $V_1$ es una errata.
+
+!!! warning "Errata del libro"
+    Problema de práctica 3.10, p. 106, dice $V_1 = 240\,\text{V}$; debe decir $V_1 = -40\,\text{V}$, porque la fuente de 2 A saca su corriente del nodo 1 por los resistores de 30 Ω y 60 Ω a tierra: $V_1/30 + V_1/60 = -2$.
+
+Todo indica que el signo menos se imprimió como un 2; $V_2$ y $V_3$ están bien.
+
+![Circuito del problema de práctica 3.10: fuente de 2 A en la rama superior, que lleva corriente del nodo 1 al nodo 2; del nodo 1 bajan a la referencia un resistor de 30 Ω y, en diagonal, uno de 60 Ω; del nodo 2 bajan, en diagonal, uno de 50 Ω y uno de 25 Ω; un resistor de 100 Ω une el nodo 2 con el nodo 3, y del nodo 3 baja a la referencia (nodo 0) la fuente de 200 V, con el terminal + arriba.](img/cap03/fig-3-33.png)
+
+*Planteo.*
+El libro dibuja el circuito en el editor de esquemas; aquí se plantea a mano el análisis nodal que el simulador resuelve.
+La fuente de 200 V va de la referencia al nodo 3: $V_3 = 200\,\text{V}$ es dato y quedan dos incógnitas, $V_1$ y $V_2$.
+La fuente de 2 A es la única conexión entre el nodo 1 y el resto del circuito, fuera de la referencia: el nodo 1 no comparte ningún resistor con el nodo 2, y su ecuación queda desacoplada.
+
+*Ecuaciones.*
+Con la convención «resistores salen, fuentes entran», del nodo 1 sale la corriente de la fuente y al nodo 2 entra:
+
+$$
+\begin{aligned}
+\text{nodo 1:}\quad & \frac{V_1}{30} + \frac{V_1}{60} = -2 \\
+\text{nodo 2:}\quad & \frac{V_2}{50} + \frac{V_2}{25} + \frac{V_2 - 200}{100} = 2
+\end{aligned}
+$$
+
+Multiplicadas por 60 y por 100: $3V_1 = -120$ y $7V_2 - 200 = 200$.
+
+*Solución.*
+
+$$
+V_1 = -40\,\text{V},
+\qquad
+V_2 = \frac{400}{7} = 57.143\,\text{V},
+\qquad
+V_3 = 200\,\text{V}
+$$
+
+La matriz nodal es diagonal: cada tensión sale de su propia ecuación.
+$V_1$ es negativa porque los 2 A que la fuente retira del nodo 1 sólo pueden llegar desde la referencia, subiendo por los resistores de 30 Ω y 60 Ω.
+
+*Verificación (balance de potencia).*
+La fuente de 200 V entrega $(200 - 57.143)/100 = 1.4286\,\text{A}$ por su terminal $+$, es decir $285.714\,\text{W}$.
+La de 2 A lleva su corriente del nodo 1 ($-40\,\text{V}$) al nodo 2 ($57.143\,\text{V}$), de menor a mayor potencial, y entrega $2 \cdot 97.143 = 194.286\,\text{W}$.
+Los resistores absorben $53.333 + 26.667 + 65.306 + 130.612 + 204.082 = 480.000\,\text{W}$ (30, 60, 50, 25 y 100 Ω), igual a $285.714 + 194.286\,\text{W}$.
+Con $V_1 = 240\,\text{V}$ el balance no cerraría: los resistores del nodo 1 absorberían $2880\,\text{W}$ y la fuente de 2 A tomaría potencia en lugar de entregarla.
+
+??? example "Código del problema de práctica 3.10"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_10.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_3_10.py"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_3_10.m"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_10.m"
+        ```
+
 ### Ejemplo 3.11 del libro: fuente de tensión controlada por tensión
 
 Se piden tres corrientes de un circuito alimentado con 24 V que tiene una fuente de tensión controlada de valor $3v_o$, donde $v_o$ es la tensión del resistor de 4 Ω de la derecha; el libro las obtiene con PSpice (pp. 106–107).
@@ -1951,10 +2745,67 @@ El problema 3.93 del libro pide este mismo cálculo a mano.
         --8<-- "src/course/apuntes/cap03/ejemplo_3_11.m"
         ```
 
-!!! warning "Errata del libro"
-    Problema de práctica 3.10, p. 106, dice $V_1 = 240\,\text{V}$; debe decir $V_1 = -40\,\text{V}$, porque la fuente de 2 A saca su corriente del nodo 1 por los resistores de 30 Ω y 60 Ω a tierra: $V_1/30 + V_1/60 = -2$.
+#### Problema de práctica 3.11: fuente de corriente controlada por corriente
 
-Todo indica que el signo menos se imprimió como un 2; $V_2$ y $V_3$ están bien (ver la página de ejercicios).
+Se piden, con el simulador, las corrientes $i_1$, $i_2$ e $i_3$ de un circuito con una fuente de 10 V, una fuente de 2 A y una fuente de corriente controlada que copia la corriente $i_1$ del resistor de 4 Ω (p. 107).
+Respuesta del libro: $i_1 = -0.4286\,\text{A}$, $i_2 = 2.286\,\text{A}$, $i_3 = 2\,\text{A}$.
+
+![Circuito del problema de práctica 3.11: a la izquierda, un resistor de 2 Ω en serie con la fuente de 10 V (terminal + arriba) baja de un nodo a la referencia; del mismo nodo bajan un resistor de 1 Ω, con la corriente i2, y sale hacia la derecha la fuente de 2 A; por arriba, un resistor de 4 Ω con la corriente i1 hacia la derecha une ese nodo con el de la derecha; del nodo de la derecha bajan la fuente controlada i1, con la flecha hacia abajo, y un resistor de 2 Ω con la corriente i3.](img/cap03/fig-3-36.png)
+
+*Planteo.*
+El circuito tiene dos nodos además de la referencia: $L$, a la izquierda, y $R$, a la derecha.
+La fuente de 2 A y el resistor de 4 Ω están en paralelo entre $L$ y $R$; la variable de control es $i_1 = (v_L - v_R)/4$.
+En SPICE, una fuente controlada por corriente (elemento F) toma la corriente de control de una fuente de tensión: el netlist de la caja de código intercala para eso una fuente de 0 V en serie con el resistor de 4 Ω.
+
+*Ecuaciones.*
+Con la convención «resistores salen, fuentes entran»:
+
+$$
+\begin{aligned}
+\text{nodo } L\text{:}\quad & \frac{v_L - 10}{2} + \frac{v_L}{1} + \frac{v_L - v_R}{4} = -2 \\
+\text{nodo } R\text{:}\quad & \frac{v_R - v_L}{4} + \frac{v_R}{2} = 2 - i_1
+\end{aligned}
+$$
+
+*Solución.*
+En el nodo $R$, el primer término es $-i_1$ y se cancela con el $-i_1$ de la derecha: $v_R/2 = 2$, es decir $v_R = 4\,\text{V}$ e $i_3 = 2\,\text{A}$.
+La fuente controlada retira de $R$ exactamente la corriente que llega por el resistor de 4 Ω, y el resistor de 2 Ω recibe sólo los 2 A de la fuente independiente.
+La ecuación del nodo $L$, multiplicada por 4, queda $7v_L - v_R = 12$, de donde $v_L = 16/7 = 2.2857\,\text{V}$:
+
+$$
+i_1 = \frac{2.2857 - 4}{4} = -0.42857\,\text{A},
+\qquad
+i_2 = \frac{v_L}{1} = 2.2857\,\text{A},
+\qquad
+i_3 = 2\,\text{A}
+$$
+
+El signo de $i_1$ indica que la corriente del resistor de 4 Ω circula de derecha a izquierda.
+
+*Verificación (LCK y balance de potencia).*
+Por la rama de la fuente de 10 V suben $(10 - 2.2857)/2 = 3.8571\,\text{A}$ hacia $L$; de $L$ salen $2.2857\,\text{A}$ por el resistor de 1 Ω, 2 A por la fuente y $-0.4286\,\text{A}$ por el de 4 Ω, que suman $3.8571\,\text{A}$.
+La fuente de 10 V entrega $38.571\,\text{W}$; la de 2 A lleva su corriente de 2.2857 V a 4 V y entrega $3.429\,\text{W}$; la controlada lleva $0.4286\,\text{A}$ de la referencia a 4 V y entrega $1.714\,\text{W}$.
+Los resistores absorben $29.755 + 5.224 + 0.735 + 8 = 43.714\,\text{W}$ (2 Ω de la izquierda, 1 Ω, 4 Ω y 2 Ω de la derecha), igual a $38.571 + 3.429 + 1.714\,\text{W}$.
+
+??? example "Código del problema de práctica 3.11"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_11.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_3_11.py"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_3_11.m"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_11.m"
+        ```
 
 *Libro: sección 3.8, figuras 3.31–3.36, ejemplos 3.10–3.11, pp. 105–107; apéndice D.*
 
@@ -2108,7 +2959,7 @@ Los resistores absorben $0.5445 + 6.806\,\text{mW}$ (20 kΩ y 100 Ω) y el trans
 Casi toda la potencia se disipa en el transistor, porque la mayor parte de los 6 V queda entre colector y emisor.
 
 El resultado depende directamente de $\beta$: con $\beta = 100$ la corriente de colector se duplicaría, a $16.5\,\text{mA}$, y $v_o$ bajaría a $4.35\,\text{V}$.
-El ejemplo original del final de la sección muestra cómo un resistor en el emisor reduce esa dependencia.
+El ejemplo propio 3.7, al final de la sección, muestra cómo un resistor en el emisor reduce esa dependencia.
 
 ??? example "Código del ejemplo 3.12"
 
@@ -2128,6 +2979,79 @@ El ejemplo original del final de la sección muestra cómo un resistor en el emi
 
         ```matlab title="ejemplo_3_12.m"
         --8<-- "src/course/apuntes/cap03/ejemplo_3_12.m"
+        ```
+
+#### Problema de práctica 3.12: transistor con un resistor en el emisor
+
+Se piden la tensión de salida $v_o$ y la tensión colector-emisor $V_{CE}$ de un transistor con $\beta = 100$ y $V_{BE} = 0.7\,\text{V}$, cuya base recibe una fuente de 5 V a través de 10 kΩ, con 500 Ω del colector a una fuente de 12 V y 200 Ω del emisor a la referencia (p. 110).
+Respuesta del libro: $v_o = 2.876\,\text{V}$, $V_{CE} = 1.984\,\text{V}$; el valor de $V_{CE}$ es una errata.
+
+!!! warning "Errata del libro"
+    Problema de práctica 3.12, p. 110, dice $V_{CE} = 1.984\,\text{V}$; debe decir $V_{CE} = 2.005\,\text{V}$, porque la LTK del lazo de colector da $V_{CE} = 12 - 500\,I_C - v_o = 12 - 7.119 - 2.876$.
+
+![Circuito del problema de práctica 3.12: fuente de 5 V (terminal + arriba) y resistor de 10 kΩ hasta la base de un transistor npn, con VBE entre base y emisor; resistor de 500 Ω del colector a una fuente de 12 V (terminal + arriba), con VCE entre colector y emisor; resistor de 200 Ω del emisor a la referencia, con la salida vo en sus extremos.](img/cap03/fig-3-42.png)
+
+*Planteo.*
+A diferencia del ejemplo 3.12, el emisor no está en la referencia: por el resistor de 200 Ω circula $I_E = I_B + I_C = (1 + \beta) I_B$, y los dos lazos comparten ese resistor.
+El lazo de entrada recorre la fuente de 5 V, el resistor de 10 kΩ, la juntura base-emisor y el resistor de 200 Ω; el de salida, la fuente de 12 V, el resistor de 500 Ω, los terminales colector-emisor y el mismo resistor de 200 Ω.
+Se supone el modo activo y se comprueba al final.
+
+*Ecuaciones.*
+
+$$
+\begin{aligned}
+\text{lazo de entrada:}\quad & -5 + 10\,\text{k}\Omega \cdot I_B + 0.7 + 200\,(1 + \beta)\,I_B = 0 \\
+\text{lazo de salida:}\quad & -12 + 500\,I_C + V_{CE} + v_o = 0, \qquad v_o = 200\,I_E
+\end{aligned}
+$$
+
+*Solución.*
+Desde la base, el resistor de emisor se ve multiplicado por $1 + \beta = 101$:
+
+$$
+I_B = \frac{5 - 0.7}{10\,\text{k}\Omega + 101 \cdot 200\,\Omega} = \frac{4.3}{30.2\,\text{k}\Omega} = 142.38\,\mu\text{A}
+$$
+
+Entonces $I_C = 100\,I_B = 14.238\,\text{mA}$ e $I_E = 101\,I_B = 14.381\,\text{mA}$:
+
+$$
+v_o = 200\,I_E = 2.8762\,\text{V},
+\qquad
+V_{CE} = 12 - 500 \cdot 14.238\,\text{mA} - 2.8762 = 12 - 7.1192 - 2.8762 = 2.0046\,\text{V}
+$$
+
+*Verificación (análisis nodal y balance de potencia).*
+Con el modelo del transistor, la fuente de 0.7 V une base y emisor: forman un supernodo con $V_B = V_E + 0.7$.
+Al supernodo entran $I_B = (5 - V_B)/10\,\text{k}\Omega$ y $\beta I_B$ por la fuente controlada; sale $V_E/200$:
+
+$$
+(1 + \beta)\,\frac{4.3 - V_E}{10\,\text{k}\Omega} = \frac{V_E}{200\,\Omega}
+\quad\Rightarrow\quad
+V_E = \frac{101 \cdot 200 \cdot 4.3}{30.2\,\text{k}\Omega} = 2.8762\,\text{V} = v_o
+$$
+
+En el colector, $V_C = 12 - 500\,\beta I_B = 4.8808\,\text{V}$, y $V_{CE} = V_C - V_E = 2.0046\,\text{V}$: mayor que 0.2 V, de modo que el modo activo supuesto es válido.
+Balance de potencia: las fuentes entregan $5 \cdot 142.38\,\mu\text{A} + 12 \cdot 14.238\,\text{mA} = 0.712 + 170.861 = 171.573\,\text{mW}$.
+Los resistores absorben $0.203 + 101.366 + 41.361\,\text{mW}$ (10 kΩ, 500 Ω y 200 Ω) y el transistor $V_{BE} I_B + V_{CE} I_C = 0.100 + 28.543\,\text{mW}$; la suma es $171.573\,\text{mW}$.
+
+??? example "Código del problema de práctica 3.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_3_12.py"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_3_12.m"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_12.m"
         ```
 
 ### Ejemplo 3.13 del libro: base alimentada por un divisor
@@ -2211,9 +3135,74 @@ Los resistores absorben $0.0169 + 0.00245 + 2.0306\,\text{mW}$ (100 kΩ, 200 kΩ
         --8<-- "src/course/apuntes/cap03/ejemplo_3_13.m"
         ```
 
-### Ejemplo: amplificador con resistor de emisor, por los dos métodos
+#### Problema de práctica 3.13: una carga en el colector
 
-Ejemplo original.
+Se piden la tensión de salida $v_o$ y la corriente $I_o$ de la carga de 20 kΩ en un circuito con un transistor de $\beta = 80$ y $V_{BE} = 0.7\,\text{V}$, cuya base recibe una fuente de 1 V a través de 120 kΩ y cuyo colector va a una fuente de 10 V a través de 20 kΩ (p. 112).
+Respuesta del libro: $v_o = 3\,\text{V}$, $I_o = 150\,\mu\text{A}$.
+
+![Circuito del problema de práctica 3.13: fuente de 1 V (terminal + arriba) y resistor de 120 kΩ hasta la base de un transistor npn, con VBE entre base y emisor y el emisor en la referencia; el colector es el nodo de salida, unido por un resistor de 20 kΩ a una fuente de 10 V (terminal + arriba) y por un resistor de carga de 20 kΩ a la referencia, con la corriente Io hacia abajo y la tensión vo.](img/cap03/fig-3-45.png)
+
+*Planteo.*
+El emisor está en la referencia: la base queda a 0.7 V y el lazo de entrada da $I_B$ sin depender de la salida.
+En el colector se unen tres ramas: el resistor de 20 kΩ que viene de la fuente de 10 V, la carga de 20 kΩ y el transistor, que extrae $I_C = \beta I_B$.
+Se supone el modo activo y se comprueba al final.
+
+*Ecuaciones.*
+
+$$
+\begin{aligned}
+\text{lazo de entrada:}\quad & -1 + 120\,\text{k}\Omega \cdot I_B + 0.7 = 0 \\
+\text{nodo del colector:}\quad & \frac{10 - v_o}{20\,\text{k}\Omega} = \beta I_B + \frac{v_o}{20\,\text{k}\Omega}
+\end{aligned}
+$$
+
+*Solución.*
+
+$$
+I_B = \frac{0.3}{120\,\text{k}\Omega} = 2.5\,\mu\text{A},
+\qquad
+I_C = 80 \cdot 2.5\,\mu\text{A} = 200\,\mu\text{A}
+$$
+
+Multiplicada por 20 kΩ, la LCK del colector queda $10 - v_o = 4 + v_o$:
+
+$$
+v_o = 3\,\text{V},
+\qquad
+I_o = \frac{3\,\text{V}}{20\,\text{k}\Omega} = 150\,\mu\text{A}
+$$
+
+Por el resistor que viene de la fuente llegan $(10 - 3)/20\,\text{k}\Omega = 350\,\mu\text{A}$: 200 μA entran al colector y 150 μA a la carga.
+
+*Verificación (equivalente de Thévenin y balance de potencia).*
+Vistos desde el colector, la fuente de 10 V y los dos resistores de 20 kΩ forman un divisor: equivalen a 5 V detrás de 10 kΩ.
+El transistor extrae 200 μA de ese equivalente, y la tensión cae a $5 - 10\,\text{k}\Omega \cdot 200\,\mu\text{A} = 3\,\text{V}$, el mismo $v_o$.
+Modo de operación: $V_{CE} = v_o = 3\,\text{V}$, mayor que 0.2 V; el modo activo supuesto es válido.
+Balance de potencia: las fuentes entregan $1 \cdot 2.5\,\mu\text{A} + 10 \cdot 350\,\mu\text{A} = 0.0025 + 3.5 = 3.5025\,\text{mW}$.
+Los resistores absorben $0.00075 + 2.45 + 0.45\,\text{mW}$ (120 kΩ, 20 kΩ de la fuente y 20 kΩ de la carga) y el transistor $0.7 \cdot 2.5\,\mu\text{A} + 3 \cdot 200\,\mu\text{A} = 0.00175 + 0.6\,\text{mW}$; la suma es $3.5025\,\text{mW}$.
+
+??? example "Código del problema de práctica 3.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_3_13.py"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_3_13.m"
+        --8<-- "src/course/apuntes/cap03/problema_de_practica_3_13.m"
+        ```
+
+### Ejemplo propio 3.7: amplificador con resistor de emisor, por los dos métodos
+
 Un transistor npn con $\beta = 100$ y $V_{BE} = 0.7\,\text{V}$ se polariza así:
 
 | Elemento | Entre nodos | Valor |
@@ -2228,18 +3217,31 @@ Se piden las corrientes del transistor, las tensiones de sus terminales y el bal
 
 ![Amplificador original con resistor de emisor: transistor npn con β = 100 y VBE = 0.7 V; fuente VBB de 5 V de tierra al nodo s (terminal + en s); RB de 100 kΩ de s a la base, con IB entrando a la base; RC de 2 kΩ del colector al nodo x, con IC bajando hacia el colector; fuente VCC de 12 V de tierra a x (terminal + en x); RE de 1 kΩ del emisor a tierra, con IE saliendo del emisor.](img/cap03/esquema-amplificador-resistor-emisor.png)
 
-*Por análisis de lazo.*
-Con el modelo, el lazo de entrada recorre $V_{BB}$, $R_B$, la fuente de 0.7 V y $R_E$; por $R_E$ circula $I_E = (1 + \beta) I_B$:
+*Planteo.*
+El transistor se reemplaza por su modelo de continua: una fuente de 0.7 V entre base y emisor y una fuente controlada $\beta I_B$ del colector al emisor.
+Se supone el modo activo y se comprueba al final.
+El circuito se resuelve por análisis de lazo y se verifica por análisis nodal.
+Por $R_E$ circulan las corrientes de base y de colector: $I_E = I_B + \beta I_B = (1 + \beta) I_B$.
+
+*Ecuaciones.*
+El lazo de entrada recorre $V_{BB}$, $R_B$, la fuente de 0.7 V del modelo y $R_E$; el de salida, $V_{CC}$, $R_C$ y el colector:
 
 $$
--V_{BB} + R_B I_B + V_{BE} + R_E (1 + \beta) I_B = 0
-\quad\Rightarrow\quad
+-V_{BB} + R_B I_B + V_{BE} + R_E (1 + \beta) I_B = 0,
+\qquad
+V_C = V_{CC} - R_C\,\beta I_B
+$$
+
+*Solución.*
+
+$$
 I_B = \frac{V_{BB} - V_{BE}}{R_B + (1 + \beta) R_E} = \frac{4.3}{201\,\text{k}\Omega} = 21.39\,\mu\text{A}
 $$
 
-Entonces $I_C = 2.139\,\text{mA}$ e $I_E = 2.161\,\text{mA}$.
+Entonces $I_C = 2.139\,\text{mA}$ e $I_E = 2.161\,\text{mA}$; $V_E = R_E I_E = 2.161\,\text{V}$, $V_B = V_E + 0.7 = 2.861\,\text{V}$ y $V_C = 12 - 2\,\text{k}\Omega \cdot 2.139\,\text{mA} = 7.721\,\text{V}$.
+$V_{CE} = V_C - V_E = 5.561\,\text{V}$, superior a 0.2 V con amplio margen: el transistor está en modo activo y el modelo era válido.
 
-*Por análisis nodal.*
+*Verificación (análisis nodal y balance de potencia).*
 La fuente de 0.7 V une base y emisor, ninguno en la referencia: es un supernodo $\{B, E\}$ con la restricción $V_B = V_E + 0.7$.
 Al supernodo entran $I_B = (V_{BB} - V_B)/R_B$ por $R_B$ y $\beta I_B$ por la fuente controlada; sale $V_E/R_E$ por $R_E$:
 
@@ -2249,19 +3251,33 @@ $$
 V_E = \frac{(1 + \beta) R_E\,(V_{BB} - 0.7)}{R_B + (1 + \beta) R_E} = \frac{101 \cdot 4.3}{201} = 2.161\,\text{V}
 $$
 
-En el colector, $V_C = V_{CC} - R_C\,\beta I_B = 12 - 2\,\text{k}\Omega \cdot 2.139\,\text{mA} = 7.721\,\text{V}$.
 Las dos vías coinciden: $V_E = R_E I_E$.
-
-*Resultados y comprobación del modo.*
-$V_B = 2.861\,\text{V}$, $V_E = 2.161\,\text{V}$, $V_C = 7.721\,\text{V}$, y $V_{CE} = 5.561\,\text{V}$, superior a 0.2 V con amplio margen: el transistor está en modo activo y el modelo era válido.
-
-*Balance de potencia.*
 Las fuentes entregan $5 \cdot 21.39\,\mu\text{A} + 12 \cdot 2.139\,\text{mA} = 0.107 + 25.672 = 25.779\,\text{mW}$.
 Los resistores absorben $0.046 + 4.669 + 9.153 = 13.868\,\text{mW}$ ($R_B$, $R_E$, $R_C$) y el transistor $V_{BE} I_B + V_{CE} I_C = 0.015 + 11.896 = 11.911\,\text{mW}$; la suma es $25.779\,\text{mW}$.
 
 *Efecto del resistor de emisor.*
 Desde la base, $R_E$ «se ve» multiplicado por $1 + \beta$: el denominador de $I_B$ es $R_B + 101\,\text{k}\Omega$.
 Eso estabiliza el punto de operación frente a la dispersión de $\beta$: con $\beta = 200$ la corriente de colector sube a $2.857\,\text{mA}$ (un 34 % más), mientras que sin $R_E$ pasaría de $4.3$ a $8.6\,\text{mA}$ y el transistor se saturaría (la fórmula daría $V_C$ negativa).
+
+??? example "Código del ejemplo propio 3.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap03/propio_3_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_3_7.py"
+        --8<-- "src/course/apuntes/cap03/propio_3_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_3_7.m"
+        --8<-- "src/course/apuntes/cap03/propio_3_7.m"
+        ```
 
 *Libro: sección 3.9, ecuaciones (3.27)–(3.32), figuras 3.37–3.45, ejemplos 3.12–3.13, pp. 107–112.*
 

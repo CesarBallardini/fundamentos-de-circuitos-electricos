@@ -1,0 +1,14 @@
+Problema de practica 3.10 - tensiones de nodo con el simulador (figura 3.33)
+* I2 lleva 2 A del nodo 1 al nodo 2.
+I2 1 2 DC 2
+R30 1 0 30
+R60 1 0 60
+R50 2 0 50
+R25 2 0 25
+R100 2 3 100
+V200 3 0 DC 200
+* respuesta: V1 = v(1)
+* respuesta: V2 = v(2)
+* respuesta: V3 = v(3)
+.op
+.end

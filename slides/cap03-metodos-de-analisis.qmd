@@ -2130,14 +2130,14 @@ Sección 3.9, ejemplo 3.12, ecuaciones (3.12.1) a (3.12.3), p. 110.
 :::
 
 ::: {.notes}
-En el lazo de entrada, la fuente de 4 V menos los 0.7 V de la juntura quedan sobre el resistor de 20 kΩ: 3.3 V, que dan 165 microamperes de base.
+En el lazo de entrada, los 4 V menos los 0.7 V de la juntura dejan 3.3 V sobre el resistor de 20 kΩ: 165 microamperes de base.
 La ganancia de 50 da 8.25 mA de colector.
 En el lazo de salida, la caída en el resistor de 100 Ω es 0.825 V, y la tensión entre colector y emisor, que es la salida, 5.175 V.
-Ese valor supera con amplio margen los 0.2 V de la saturación, y la corriente de base es positiva: el modo activo se confirma.
+Supera los 0.2 V de la saturación y la corriente de base es positiva: el modo activo se confirma.
 Con el modelo, el análisis nodal da el mismo resultado: la base queda a 0.7 V y cada LCK reproduce una de las dos ecuaciones.
 En el balance, las fuentes entregan 0.66 y 49.5 mW; los resistores absorben 0.54 y 6.81 mW, y el transistor, 42.81 mW.
-Casi toda la potencia se disipa en el transistor, porque la mayor parte de los 6 V queda entre colector y emisor.
 El resultado depende directamente de beta: con beta igual a 100, la corriente de colector sería 16.5 mA y la salida bajaría a 4.35 V.
+Errata del libro: problema de práctica 3.12, p. 110, dice VCE = 1.984 V; debe decir VCE = 2.005 V, porque la LTK del lazo de colector da VCE = 12 − 500 IC − vo = 12 − 7.119 − 2.876.
 :::
 
 ## Ejemplo 3.13 del libro: base con divisor
