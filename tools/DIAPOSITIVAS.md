@@ -128,14 +128,19 @@ típico (los signos de las corrientes que salen) y cómo conecta con lo que sigu
   `fig-N-MM` queda para las figuras del libro.
   Los ayudantes comunes (`secundario`, `nodo`, `nodo_suelto`, `tierra`, `lazo`, `ohm`, `linea`, `NOTA`) se importan
   de `esquemas.py`, no se copian al script (ver `tools/APUNTES.md`).
-  Los rótulos de un esquema se leen en el portátil con al menos unos 18 px, medidos en la captura: si la diapositiva
-  achica un esquema ancho, se agranda la letra (`secundario(…, fontsize=20)`), se recorta el margen en blanco o el
-  esquema pasa a su propia diapositiva.
+  Todo texto de una gráfica o un esquema propio mide al menos 16 px en el portátil (1366×768) donde un mazo lo
+  muestra: si la diapositiva achica una imagen ancha, se agranda la letra (`secundario(…, fontsize=20)`), se achica
+  la figura en pulgadas con la misma letra en puntos, se recorta el margen en blanco o la imagen pasa a su propia
+  diapositiva. Lo comprueba `tests/coursetools/test_letra.py`, con las cajas de cada imagen en los mazos guardadas
+  en `tests/coursetools/data/cajas_mazos.json`; un capítulo solo se revisa con
+  `uv run --frozen --group graficas python -I -X utf8 -m coursetools.medir_letra capNN`. Si cambia la proporción de
+  una imagen, una diapositiva que muestra una imagen propia o una imagen nueva entra en un mazo, se vuelven a medir
+  las cajas con `make slides letra-cajas`.
   Los picos y cruces que el script imprime o rotula se calculan exactos (raíz de la derivada, bisección), no se leen de
   la grilla de muestreo, para que coincidan con el texto.
   Ruff sólo sobre el script propio (`uv run --frozen ruff format src/coursetools/figures/capNN.py` y `ruff check` igual): otros
   agentes pueden estar editando los demás scripts de la carpeta.
-  Cada función lleva anotaciones de tipos (ruff ANN en `tools/`), y pyright las revisa:
+  Cada función lleva anotaciones de tipos (ruff ANN en `src/coursetools/`), y pyright las revisa:
   `uv run --frozen --group graficas pyright src/coursetools/figures/capNN.py`. Los tipos de puntos, elementos y rótulos son los
   de `esquemas.py` (`XY`, `elm.Element`, `Nota`). Un cambio en un script que no debe cambiar las figuras se comprueba
   generándolas antes y después en una carpeta de borrador y comparando los PNG byte a byte.
@@ -150,8 +155,9 @@ típico (los signos de las corrientes que salen) y cómo conecta con lo que sigu
 - Ángulos negativos con llaves: `\angle{-2.84^\circ}`, `\angle{-\theta}`, en apuntes, mazos y ejercicios. KaTeX
   toma `\angle -2.84^\circ` como una resta y separa el signo («∠ − 2.84°»). En los rótulos de las gráficas
   (mathtext de matplotlib) pasa lo mismo.
-- Una gráfica de dos paneles para todo el ancho se dibuja de unos 11–13 × 5.4 pulgadas con letra de 18: con 13–15
-  pulgadas de ancho las marcas quedan de unos 10 px en el portátil.
+- Una gráfica de dos paneles para todo el ancho (una caja de unos 1200 × 424 px en el portátil) se dibuja de unos
+  11–13 × 4.6–5.8 pulgadas. En esa caja manda el alto: la letra queda de pt / 72 × 424 / alto en pulgadas px, y 16 pt
+  en 5.8 pulgadas de alto dan 16.2 px.
 - Si no hay página de ejercicios del capítulo, «Para practicar» cita los problemas del libro y la página de
   respuestas, si existe.
 - Los apéndices: el mazo se titula «Apéndice X: …» y cita las páginas como las imprime el libro («A-1», «A-8»), no

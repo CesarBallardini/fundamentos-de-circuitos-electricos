@@ -200,9 +200,10 @@ uv run --frozen pytest -q tests/course/apuntes/capNN tests/course/exercises/capN
   (texto gris), `nodo`, `nodo_suelto`, `tierra`, `lazo`, `ohm`, `linea` y `NOTA`; una variante se pide con sus
   parámetros (`nodo(p, '$a$', loc='bot', fontsize=22)`, `functools.partial(secundario, fontsize=20)`). Al mover un
   ayudante se corren todos los scripts antes y después y los PNG tienen que salir idénticos (sha256).
-  Los rótulos de un esquema se leen en el portátil (1366×768) con al menos unos 18 px: un esquema ancho, que la
-  diapositiva achica, pide letra más grande, menos margen en blanco (`d.config(margin=…)`, rótulos sin LaTeX de
-  más) o una diapositiva propia; se mide en la captura. El script se corre con
+  Todo texto de una gráfica o un esquema propio mide al menos 16 px en el portátil (1366×768) donde un mazo lo
+  muestra: una imagen ancha, que la diapositiva achica, pide letra más grande, menos margen en blanco
+  (`d.config(margin=…)`, rótulos sin LaTeX de más) o una diapositiva propia. Lo comprueba
+  `tests/coursetools/test_letra.py` (detalles en `tools/DIAPOSITIVAS.md`). El script se corre con
   `uv run --frozen --group graficas python -X utf8 -I -m coursetools.figures.capNN slides/img/capNN docs/apuntes/img/capNN`
   (`-X utf8` para que Windows imprima Ω y °; `-I` ignora `PYTHONIOENCODING`).
   Ruff sólo sobre el script propio (`uv run --frozen ruff format src/coursetools/figures/capNN.py` y `ruff check` igual): otros

@@ -72,6 +72,7 @@ make pr-check      # antes de un commit: pre-commit, pruebas, y el sitio y los m
 make ejecutar-check PAGINAS="respuestas/cap02-leyes-basicas/"  # corre en el navegador sus bloques y compara
 make slides-serve  # diapositivas con recarga en vivo en http://127.0.0.1:4200/
 make slides-check  # verifica las diapositivas en teléfono, tableta y portátil
+make letra-cajas   # mide las cajas de las imágenes propias en los mazos (después de make slides)
 make slides-pptx   # un .pptx por capítulo en slides/_pptx
 make help          # todos los objetivos
 ```
