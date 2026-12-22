@@ -1,0 +1,15 @@
+Ejemplo propio 4.3 - reduccion de una escalera
+* s: + de la fuente de 36 V; A y B: nodos de la escalera.
+V36 s 0 DC 36
+R6 s A 6
+R12a A 0 12
+R2 A B 2
+I3 0 B DC 3
+R12b B 0 12
+* respuesta: vB = v(B)
+* respuesta: vB nodal = v(B)
+* respuesta: vA = v(A)
+* respuesta: P de 36 V = -36*i(v36)
+* respuesta: P de 3 A = 3*v(B)
+.op
+.end

@@ -1,0 +1,17 @@
+Problema de practica 1.10 - el metodo de seis pasos en el problema 1.20 (figura 1.31)
+* Nodos: a (+ de la fuente de 30 V), b (nodo central superior), c (nodo superior derecho), 0 abajo.
+* El elemento de 12 V se modela con una fuente de 12 V; los que tienen corriente indicada, con fuentes de corriente.
+* VIo (0 V) mide Io, la corriente del elemento superior de 28 V, que controla H6 = 5 Io.
+V1 a 0 DC 30
+VE2 a b DC 12
+I3 b 0 DC 3
+I4 b c DC 1
+VIo b d DC 0
+I5 d c DC 2
+* Fuente dependiente 5Io con el - en c y el + en tierra
+H6 0 c VIo 5
+* respuesta: Vo = v(b)
+* respuesta: vC = v(c)
+* respuesta: v28 = v(b)-v(c)
+.op
+.end

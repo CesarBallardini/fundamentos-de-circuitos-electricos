@@ -1,0 +1,38 @@
+Problema de practica 4.14 - el problema de practica 4.9 con fuentes de prueba (figura 4.34)
+* s: + de la fuente de 6 V; m: nodo de la fuente controlada; Vix (0 V) mide Ix, de m hacia a por el 3 ohm.
+* Dos puntos de cada barrido de cd: Ip = 0 y 1 A (copias _i0, _i1); Vp = 0 y 1 V (copias _v0, _v1).
+* i(vvp) es la corriente que entra al + de Vp: la que sale del circuito por a.
+V6_i0 s_i0 0 DC 6
+R5_i0 s_i0 m_i0 5
+F1_i0 0 m_i0 Vix_i0 1.5
+R3_i0 m_i0 u_i0 3
+Vix_i0 u_i0 a_i0 DC 0
+R4_i0 a_i0 0 4
+Ip_i0 0 a_i0 DC 0
+V6_i1 s_i1 0 DC 6
+R5_i1 s_i1 m_i1 5
+F1_i1 0 m_i1 Vix_i1 1.5
+R3_i1 m_i1 u_i1 3
+Vix_i1 u_i1 a_i1 DC 0
+R4_i1 a_i1 0 4
+Ip_i1 0 a_i1 DC 1
+V6_v0 s_v0 0 DC 6
+R5_v0 s_v0 m_v0 5
+F1_v0 0 m_v0 Vix_v0 1.5
+R3_v0 m_v0 u_v0 3
+Vix_v0 u_v0 a_v0 DC 0
+R4_v0 a_v0 0 4
+Vvp_v0 a_v0 0 DC 0
+V6_v1 s_v1 0 DC 6
+R5_v1 s_v1 m_v1 5
+F1_v1 0 m_v1 Vix_v1 1.5
+R3_v1 m_v1 u_v1 3
+Vix_v1 u_v1 a_v1 DC 0
+R4_v1 a_v1 0 4
+Vvp_v1 a_v1 0 DC 1
+* respuesta: VTh = v(a_i0)
+* respuesta: RTh = v(a_i1)-v(a_i0)
+* respuesta: IN = i(vvp_v0)
+* respuesta: GN = i(vvp_v0)-i(vvp_v1)
+.op
+.end

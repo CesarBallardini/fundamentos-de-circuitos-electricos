@@ -1,0 +1,36 @@
+Ejemplo propio 2.7 - diez lamparas de 100 W al final de un alimentador de 1 ohm
+* En paralelo: fuente, alimentador y diez lamparas de 484 ohm entre l y tierra.
+V1 f 0 DC 220
+Ralim f l 1
+RL1 l 0 484
+RL2 l 0 484
+RL3 l 0 484
+RL4 l 0 484
+RL5 l 0 484
+RL6 l 0 484
+RL7 l 0 484
+RL8 l 0 484
+RL9 l 0 484
+RL10 l 0 484
+* En serie: la misma fuente y el mismo alimentador con las diez lamparas una tras otra.
+V2 g 0 DC 220
+Ralim2 g s1 1
+RS1 s1 s2 484
+RS2 s2 s3 484
+RS3 s3 s4 484
+RS4 s4 s5 484
+RS5 s5 s6 484
+RS6 s6 s7 484
+RS7 s7 s8 484
+RS8 s8 s9 484
+RS9 s9 s10 484
+RS10 s10 0 484
+* respuesta: I = -i(v1)
+* respuesta: VL = v(l)
+* respuesta: p por lámpara = v(l)*v(l)/484
+* respuesta: pérdida en el alimentador = (v(f)-v(l))*(-i(v1))
+* respuesta: I en serie = -i(v2)
+* respuesta: V por lámpara en serie = v(s10)
+* respuesta: p por lámpara en serie = v(s10)*v(s10)/484
+.op
+.end

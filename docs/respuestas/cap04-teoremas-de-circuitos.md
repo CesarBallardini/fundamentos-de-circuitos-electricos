@@ -7,6 +7,8 @@ Las magnitudes van en unidades del SI.
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
 y Octave: tres programas sueltos, que se pueden copiar y correr por separado, y que las pruebas comparan
 con estas respuestas.
+Los problemas desarrollados tienen además la caja «Desarrollo del problema», con el planteo, las
+ecuaciones, la solución y su verificación.
 
 ## Sección 4.2
 
@@ -17,6 +19,10 @@ con estas respuestas.
 **4.1** — io con 1 V = 0.1 A; io con 10 V = 1 A
 
 Reducción serie-paralelo con 1 V (Req = 1 + 8∥8 = 5 Ω) y linealidad: io crece con la fuente.
+
+??? note "Desarrollo del problema 4.1"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_1.md"
 
 ??? example "Código del problema 4.1"
 
@@ -48,6 +54,10 @@ Reducción serie-paralelo con 1 V (Req = 1 + 8∥8 = 5 Ω) y linealidad: io crec
 
 Divisores de corriente en la escalera con 1 A; por linealidad, 1 µA da una tensión un millón de veces menor.
 
+??? note "Desarrollo del problema 4.2"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_2.md"
+
 ??? example "Código del problema 4.2"
 
     === "SPICE (Interactivo)"
@@ -77,6 +87,10 @@ Divisores de corriente en la escalera con 1 A; por linealidad, 1 µA da una tens
 **4.3** — a) vo = 0.5 V; a) io = 0.5 A; b) vo = 5 V; b) io = 5 A; c) vo = 5 V; c) io = 0.5 A
 
 Análisis nodal en b y d con vs = 1 V; luego linealidad y escalado de las resistencias.
+
+??? note "Desarrollo del problema 4.3"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_3.md"
 
 ??? example "Código del problema 4.3"
 
@@ -108,6 +122,10 @@ Análisis nodal en b y d con vs = 1 V; luego linealidad y escalado de las resist
 
 Se supone io = 1 A: se requiere una fuente de 6 A; por linealidad io = 9/6.
 
+??? note "Desarrollo del problema 4.4"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_4.md"
+
 ??? example "Código del problema 4.4"
 
     === "SPICE (Interactivo)"
@@ -137,6 +155,10 @@ Se supone io = 1 A: se requiere una fuente de 6 A; por linealidad io = 9/6.
 **4.5** — vo = 4.5 V
 
 Con vo = 1 V la fuente debería valer 3.333 V; por linealidad vo = 15/3.333.
+
+??? note "Desarrollo del problema 4.5"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_5.md"
 
 ??? example "Código del problema 4.5"
 
@@ -168,6 +190,10 @@ Con vo = 1 V la fuente debería valer 3.333 V; por linealidad vo = 15/3.333.
 
 Linealidad: Vo = k·Vs con k = 4/12 = 1/3. *Nota: El encabezado de la tabla repite Vs en la columna de salida; se lee como Vo.*
 
+??? note "Desarrollo del problema 4.6"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_6.md"
+
 ??? example "Código del problema 4.6"
 
     === "Python"
@@ -191,6 +217,10 @@ Linealidad: Vo = k·Vs con k = 4/12 = 1/3. *Nota: El encabezado de la tabla repi
 **4.7** — Vo = 0.8889 V
 
 Con Vo = 1 V la fuente debería valer 4.5 V; por linealidad Vo = 4/4.5.
+
+??? note "Desarrollo del problema 4.7"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_7.md"
 
 ??? example "Código del problema 4.7"
 
@@ -224,6 +254,10 @@ Con Vo = 1 V la fuente debería valer 4.5 V; por linealidad Vo = 4/4.5.
 
 Superposición: cada fuente sola ve un divisor de tensión hacia el nodo Vo.
 
+??? note "Desarrollo del problema 4.8"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_8.md"
+
 ??? example "Código del problema 4.8"
 
     === "SPICE (Interactivo)"
@@ -253,6 +287,10 @@ Superposición: cada fuente sola ve un divisor de tensión hacia el nodo Vo.
 **4.9** — vo = 7 V; vo por 6 A = 4 V; vo por 18 V = 3 V
 
 Superposición: divisor de corriente para la fuente de 6 A y divisor de tensión para la de 18 V.
+
+??? note "Desarrollo del problema 4.9"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_9.md"
 
 ??? example "Código del problema 4.9"
 
@@ -284,6 +322,10 @@ Superposición: divisor de corriente para la fuente de 6 A y divisor de tensión
 
 Superposición con la fuente dependiente activa; en cada caso, LTK en la única malla: Vab = vx − 3Vab.
 
+??? note "Desarrollo del problema 4.10"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_10.md"
+
 ??? example "Código del problema 4.10"
 
     === "SPICE (Interactivo)"
@@ -313,6 +355,10 @@ Superposición con la fuente dependiente activa; en cada caso, LTK en la única 
 **4.11** — io = 1.8 A; io por 6 A = 1.6 A; io por 30 V = 0.2 A; vo = 18 V; vo por 6 A = 16 V; vo por 30 V = 2 V
 
 Superposición con la fuente dependiente activa: análisis nodal en L y M para cada fuente.
+
+??? note "Desarrollo del problema 4.11"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_11.md"
 
 ??? example "Código del problema 4.11"
 
@@ -344,6 +390,10 @@ Superposición con la fuente dependiente activa: análisis nodal en L y M para c
 
 Superposición: análisis nodal en B y C con una fuente por vez.
 
+??? note "Desarrollo del problema 4.12"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_12.md"
+
 ??? example "Código del problema 4.12"
 
     === "SPICE (Interactivo)"
@@ -373,6 +423,10 @@ Superposición: análisis nodal en B y C con una fuente por vez.
 **4.13** — vo = 8.696 V; vo por 2 A = 4.348 V; vo por 4 A = 6.957 V; vo por 12 V = −2.609 V
 
 Superposición: las fuentes de corriente reparten su corriente entre 10 Ω y 8 Ω + 5 Ω; la de 12 V ve el divisor 5/(5 + 8 + 10).
+
+??? note "Desarrollo del problema 4.13"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_13.md"
 
 ??? example "Código del problema 4.13"
 
@@ -404,6 +458,10 @@ Superposición: las fuentes de corriente reparten su corriente entre 10 Ω y 8 �
 
 Superposición: análisis nodal en M y R con una fuente por vez.
 
+??? note "Desarrollo del problema 4.14"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_14.md"
+
 ??? example "Código del problema 4.14"
 
     === "SPICE (Interactivo)"
@@ -433,6 +491,10 @@ Superposición: análisis nodal en M y R con una fuente por vez.
 **4.15** — i = 1.875 A; i por 20 V = 2.5 A; i por 2 A = 0.375 A; i por 16 V = −1 A; p 3 Ω = 10.55 W
 
 Superposición para i; la potencia se calcula con la corriente total (p = 3i²), porque no se superpone.
+
+??? note "Desarrollo del problema 4.15"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_15.md"
 
 ??? example "Código del problema 4.15"
 
@@ -464,6 +526,10 @@ Superposición para i; la potencia se calcula con la corriente total (p = 3i²),
 
 Superposición: análisis nodal en b, c y d con una fuente por vez.
 
+??? note "Desarrollo del problema 4.16"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_16.md"
+
 ??? example "Código del problema 4.16"
 
     === "SPICE (Interactivo)"
@@ -493,6 +559,10 @@ Superposición: análisis nodal en b, c y d con una fuente por vez.
 **4.17** — vx = −8.571 V; vx por 90 V = 14.29 V; vx por 6 A = −17.14 V; vx por 40 V = −5.714 V
 
 Superposición: análisis nodal en b y c con una fuente por vez.
+
+??? note "Desarrollo del problema 4.17"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_17.md"
 
 ??? example "Código del problema 4.17"
 
@@ -524,6 +594,10 @@ Superposición: análisis nodal en b y c con una fuente por vez.
 
 Superposición con la fuente dependiente activa: análisis nodal en b y c para cada fuente.
 
+??? note "Desarrollo del problema 4.18"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_18.md"
+
 ??? example "Código del problema 4.18"
 
     === "SPICE (Interactivo)"
@@ -553,6 +627,10 @@ Superposición con la fuente dependiente activa: análisis nodal en b y c para c
 **4.19** — vx = −26.67 V; vx por 6 A = −16 V; vx por 4 A = −10.67 V
 
 Superposición con la fuente dependiente activa: LCK en el nodo superior, con vBR = 4ix.
+
+??? note "Desarrollo del problema 4.19"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_19.md"
 
 ??? example "Código del problema 4.19"
 
@@ -586,6 +664,10 @@ Superposición con la fuente dependiente activa: LCK en el nodo superior, con vB
 
 Fuentes de corriente en paralelo: 4 A con 10∥20∥40 Ω; de nuevo a fuente de tensión.
 
+??? note "Desarrollo del problema 4.20"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_20.md"
+
 ??? example "Código del problema 4.20"
 
     === "SPICE (Interactivo)"
@@ -615,6 +697,10 @@ Fuentes de corriente en paralelo: 4 A con 10∥20∥40 Ω; de nuevo a fuente de 
 **4.21** — vo = 8 V; io = 0.6667 A
 
 12 V con 6 Ω pasa a 2 A ∥ 6 Ω; 4 A en 6∥3 = 2 Ω dan vo; io vuelve al circuito original.
+
+??? note "Desarrollo del problema 4.21"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_21.md"
 
 ??? example "Código del problema 4.21"
 
@@ -646,6 +732,10 @@ Fuentes de corriente en paralelo: 4 A con 10∥20∥40 Ω; de nuevo a fuente de 
 
 Rama izquierda: −10 V con 10 Ω → −1 A ∥ 10 Ω; rama derecha: 2 A ∥ 10 Ω; 1 A sobre 10∥10∥4.
 
+??? note "Desarrollo del problema 4.22"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_22.md"
+
 ??? example "Código del problema 4.22"
 
     === "SPICE (Interactivo)"
@@ -675,6 +765,10 @@ Rama izquierda: −10 V con 10 Ω → −1 A ∥ 10 Ω; rama derecha: 2 A ∥ 10
 **4.23** — i 8 Ω = 1 A; p 8 Ω = 8 W
 
 3 A ∥ 10 Ω → 30 V con 10 Ω (18 Ω con el de 8 Ω); 15 V con 3 Ω → 5 A ∥ 3 Ω; LCK en M.
+
+??? note "Desarrollo del problema 4.23"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_23.md"
 
 ??? example "Código del problema 4.23"
 
@@ -706,6 +800,10 @@ Rama izquierda: −10 V con 10 Ω → −1 A ∥ 10 Ω; rama derecha: 2 A ∥ 10
 
 40 V con 8 Ω → 5 A ∥ 8 Ω; 3 A ∥ 10 Ω (rama b–c) → 30 V con 10 Ω; LCK en b y c con Vx = 40 − vb. *Nota: El enunciado pide «la tensión» sin nombrarla; se da Vx, la única rotulada, y la tensión del 10 Ω vertical.*
 
+??? note "Desarrollo del problema 4.24"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_24.md"
+
 ??? example "Código del problema 4.24"
 
     === "SPICE (Interactivo)"
@@ -735,6 +833,10 @@ Rama izquierda: −10 V con 10 Ω → −1 A ∥ 10 Ω; rama derecha: 2 A ∥ 10
 **4.25** — vo = −6.6 V
 
 Las tres fuentes de corriente con su resistor en paralelo pasan a fuentes de tensión en serie; queda un lazo de 20 Ω.
+
+??? note "Desarrollo del problema 4.25"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_25.md"
 
 ??? example "Código del problema 4.25"
 
@@ -766,6 +868,10 @@ Las tres fuentes de corriente con su resistor en paralelo pasan a fuentes de ten
 
 6 A ∥ 2 Ω → 12 V con 2 Ω; 3 A ∥ 5 Ω → 15 V con 5 Ω; LTK en el lazo que queda con la de 20 V.
 
+??? note "Desarrollo del problema 4.26"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_26.md"
+
 ??? example "Código del problema 4.26"
 
     === "SPICE (Interactivo)"
@@ -795,6 +901,10 @@ Las tres fuentes de corriente con su resistor en paralelo pasan a fuentes de ten
 **4.27** — vx = −48 V
 
 Izquierda: 40 V con 8 Ω; derecha: 10 A ∥ 20 Ω → 200 V con 20 Ω; lazo único de 40 Ω.
+
+??? note "Desarrollo del problema 4.27"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_27.md"
 
 ??? example "Código del problema 4.27"
 
@@ -826,6 +936,10 @@ Izquierda: 40 V con 8 Ω; derecha: 10 A ∥ 20 Ω → 200 V con 20 Ω; lazo úni
 
 La fuente dependiente con el 3 Ω pasa a una fuente de tensión Vo = 4Io en serie que se opone a la caída del 3 Ω; LTK en el lazo.
 
+??? note "Desarrollo del problema 4.28"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_28.md"
+
 ??? example "Código del problema 4.28"
 
     === "SPICE (Interactivo)"
@@ -855,6 +969,10 @@ La fuente dependiente con el 3 Ω pasa a una fuente de tensión Vo = 4Io en seri
 **4.29** — vo = 3 V
 
 La fuente de 3 mA está en serie con el 1 kΩ (las otras ramas van de T a R): vo = 3 mA · 1 kΩ.
+
+??? note "Desarrollo del problema 4.29"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_29.md"
 
 ??? example "Código del problema 4.29"
 
@@ -886,6 +1004,10 @@ La fuente de 3 mA está en serie con el 1 kΩ (las otras ramas van de T a R): vo
 
 0.7ix ∥ 10 Ω → fuente 7ix en serie con 10 Ω, y con el 60 Ω, 70 Ω; LCK en b con ix = (12 − vb)/24.
 
+??? note "Desarrollo del problema 4.30"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_30.md"
+
 ??? example "Código del problema 4.30"
 
     === "SPICE (Interactivo)"
@@ -916,6 +1038,10 @@ La fuente de 3 mA está en serie con el 1 kΩ (las otras ramas van de T a R): vo
 
 Las dos fuentes de tensión con su resistor en serie pasan a fuentes de corriente; LCK en el nodo central con vb = 12 − vx.
 
+??? note "Desarrollo del problema 4.31"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_31.md"
+
 ??? example "Código del problema 4.31"
 
     === "SPICE (Interactivo)"
@@ -945,6 +1071,10 @@ Las dos fuentes de tensión con su resistor en serie pasan a fuentes de corrient
 **4.32** — ix = 1.6 A
 
 0.5ix ∥ 10 Ω → fuente 5ix en serie con 10 Ω y el 40 Ω; LCK en b con ix = (60 − vb)/15.
+
+??? note "Desarrollo del problema 4.32"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_32.md"
 
 ??? example "Código del problema 4.32"
 
@@ -978,6 +1108,10 @@ Las dos fuentes de tensión con su resistor en serie pasan a fuentes de corrient
 
 a) divisor de tensión y 10∥40; b) LCK en el terminal 1 y 30∥60.
 
+??? note "Desarrollo del problema 4.33"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_33.md"
+
 ??? example "Código del problema 4.33"
 
     === "SPICE (Interactivo)"
@@ -1007,6 +1141,10 @@ a) divisor de tensión y 10∥40; b) LCK en el terminal 1 y 30∥60.
 **4.34** — VTh = 92 V; RTh = 28 Ω
 
 VTh: tensión de circuito abierto (análisis nodal); RTh: fuentes apagadas, reducción serie-paralelo.
+
+??? note "Desarrollo del problema 4.34"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_34.md"
 
 ??? example "Código del problema 4.34"
 
@@ -1038,6 +1176,10 @@ VTh: tensión de circuito abierto (análisis nodal); RTh: fuentes apagadas, redu
 
 Thevenin entre los extremos del 5 Ω (RTh = 6∥3 + 12∥4) y divisor de tensión con el 5 Ω.
 
+??? note "Desarrollo del problema 4.35"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_35.md"
+
 ??? example "Código del problema 4.35"
 
     === "SPICE (Interactivo)"
@@ -1067,6 +1209,10 @@ Thevenin entre los extremos del 5 Ω (RTh = 6∥3 + 12∥4) y divisor de tensió
 **4.36** — VTh = 10 V; RTh = 8 Ω; i = 0.5 A
 
 Thevenin visto por el 12 Ω: VTh = 40 − 30 V, RTh = 10∥40; i = VTh/(RTh + 12).
+
+??? note "Desarrollo del problema 4.36"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_36.md"
 
 ??? example "Código del problema 4.36"
 
@@ -1098,6 +1244,10 @@ Thevenin visto por el 12 Ω: VTh = 40 − 30 V, RTh = 10∥40; i = VTh/(RTh + 12
 
 IN: corriente de cortocircuito (el 12 Ω queda en corto); RN = 12∥(20 + 40).
 
+??? note "Desarrollo del problema 4.37"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_37.md"
+
 ??? example "Código del problema 4.37"
 
     === "SPICE (Interactivo)"
@@ -1127,6 +1277,10 @@ IN: corriente de cortocircuito (el 12 Ω queda en corto); RN = 12∥(20 + 40).
 **4.38** — VTh = 19.2 V; RTh = 5 Ω; Vo = 12.8 V
 
 Thevenin visto por el 10 Ω: RTh = 1 + 5∥20; Vo por divisor de tensión. *Nota: El enunciado nombra un RL que la figura no tiene; se toma como carga el 10 Ω, sobre el que está Vo.*
+
+??? note "Desarrollo del problema 4.38"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_38.md"
 
 ??? example "Código del problema 4.38"
 
@@ -1158,6 +1312,10 @@ Thevenin visto por el 10 Ω: RTh = 1 + 5∥20; Vo por divisor de tensión. *Nota
 
 VTh por análisis nodal en L y M; RTh = 16 + 5∥20 (la fuente de 3 A se abre).
 
+??? note "Desarrollo del problema 4.39"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_39.md"
+
 ??? example "Código del problema 4.39"
 
     === "SPICE (Interactivo)"
@@ -1187,6 +1345,10 @@ VTh por análisis nodal en L y M; RTh = 16 + 5∥20 (la fuente de 3 A se abre).
 **4.40** — VTh = 60 V; RTh = 2.857 kΩ
 
 VTh de circuito abierto; RTh con una fuente de prueba de 1 A (hay fuentes dependientes).
+
+??? note "Desarrollo del problema 4.40"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_40.md"
 
 ??? example "Código del problema 4.40"
 
@@ -1218,6 +1380,10 @@ VTh de circuito abierto; RTh con una fuente de prueba de 1 A (hay fuentes depend
 
 VTh: tensión de circuito abierto (análisis nodal); RTh: fuentes apagadas, reducción serie-paralelo.
 
+??? note "Desarrollo del problema 4.41"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_41.md"
+
 ??? example "Código del problema 4.41"
 
     === "SPICE (Interactivo)"
@@ -1247,6 +1413,10 @@ VTh: tensión de circuito abierto (análisis nodal); RTh: fuentes apagadas, redu
 **4.42** — VTh = 10 V; RTh = 10 Ω
 
 VTh = va − vb por análisis nodal; RTh con las fuentes apagadas, por análisis nodal con 1 A.
+
+??? note "Desarrollo del problema 4.42"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_42.md"
 
 ??? example "Código del problema 4.42"
 
@@ -1278,6 +1448,10 @@ VTh = va − vb por análisis nodal; RTh con las fuentes apagadas, por análisis
 
 Sin el 6 Ω: va = 10 V (divisor) y vb = 10 V (2 A · 5 Ω), RTh = 10∥10 + 5; ix = −VTh/(RTh + 6).
 
+??? note "Desarrollo del problema 4.43"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_43.md"
+
 ??? example "Código del problema 4.43"
 
     === "SPICE (Interactivo)"
@@ -1307,6 +1481,10 @@ Sin el 6 Ω: va = 10 V (divisor) y vb = 10 V (2 A · 5 Ω), RTh = 10∥10 + 5; i
 **4.44** — a) VTh = 4 V; a) RTh = 3.857 Ω; b) VTh = 15 V; b) RTh = 3.214 Ω
 
 Análisis nodal a circuito abierto; RTh con las fuentes apagadas: 1 + 4∥(5 + 3 + 2) y 5∥(4 + 5).
+
+??? note "Desarrollo del problema 4.44"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_44.md"
 
 ??? example "Código del problema 4.44"
 
@@ -1338,6 +1516,10 @@ Análisis nodal a circuito abierto; RTh con las fuentes apagadas: 1 + 4∥(5 + 3
 
 IN: divisor de corriente entre los dos 6 Ω con a-b en corto; RN = 4∥(6 + 6).
 
+??? note "Desarrollo del problema 4.45"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_45.md"
+
 ??? example "Código del problema 4.45"
 
     === "SPICE (Interactivo)"
@@ -1367,6 +1549,10 @@ IN: divisor de corriente entre los dos 6 Ω con a-b en corto; RN = 4∥(6 + 6).
 **4.46** — IN = 2 A; RN = 10 Ω
 
 IN: divisor de corriente entre los dos 10 Ω con a-b en corto; RN = 20∥(10 + 10). *Nota: El pie de la figura 4.101 también menciona este problema; se usa la figura 4.113, que cita el enunciado.*
+
+??? note "Desarrollo del problema 4.46"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_46.md"
 
 ??? example "Código del problema 4.46"
 
@@ -1398,6 +1584,10 @@ IN: divisor de corriente entre los dos 10 Ω con a-b en corto; RN = 20∥(10 + 1
 
 LCK en a; la fuente 2Vx en paralelo equivale a una conductancia de 2 S, así que RTh = 12∥60∥0.5 Ω.
 
+??? note "Desarrollo del problema 4.47"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_47.md"
+
 ??? example "Código del problema 4.47"
 
     === "SPICE (Interactivo)"
@@ -1427,6 +1617,10 @@ LCK en a; la fuente 2Vx en paralelo equivale a una conductancia de 2 S, así que
 **4.48** — IN = 3 A; RN = −4 Ω
 
 VTh de circuito abierto; RTh con una fuente de prueba de 1 A (hay fuentes dependientes).
+
+??? note "Desarrollo del problema 4.48"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_48.md"
 
 ??? example "Código del problema 4.48"
 
@@ -1458,6 +1652,10 @@ VTh de circuito abierto; RTh con una fuente de prueba de 1 A (hay fuentes depend
 
 IN = VTh/RTh con el equivalente de Thevenin del problema 4.34 (transformación de fuente).
 
+??? note "Desarrollo del problema 4.49"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_49.md"
+
 ??? example "Código del problema 4.49"
 
     === "SPICE (Interactivo)"
@@ -1487,6 +1685,10 @@ IN = VTh/RTh con el equivalente de Thevenin del problema 4.34 (transformación d
 **4.50** — IN = −0.4 A; RN = 10 Ω; i = 2.4 A
 
 Norton de la izquierda (RN = 4 + 6); con la fuente de 4 A y el 5 Ω, LCK en a.
+
+??? note "Desarrollo del problema 4.50"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_50.md"
 
 ??? example "Código del problema 4.50"
 
@@ -1518,6 +1720,10 @@ Norton de la izquierda (RN = 4 + 6); con la fuente de 4 A y el 5 Ω, LCK en a.
 
 Corrientes de cortocircuito por análisis nodal; RN = 4∥(6∥3 + 2) y 2∥(4 + 6∥3).
 
+??? note "Desarrollo del problema 4.51"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_51.md"
+
 ??? example "Código del problema 4.51"
 
     === "SPICE (Interactivo)"
@@ -1547,6 +1753,10 @@ Corrientes de cortocircuito por análisis nodal; RN = 4∥(6∥3 + 2) y 2∥(4 +
 **4.52** — VTh = −80 V; RTh = 2 kΩ
 
 Io = 6 V/3 kΩ; la fuente 20Io circula por el 2 kΩ: VTh = −20Io·2 kΩ; RTh = 2 kΩ.
+
+??? note "Desarrollo del problema 4.52"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_52.md"
 
 ??? example "Código del problema 4.52"
 
@@ -1578,6 +1788,10 @@ Io = 6 V/3 kΩ; la fuente 20Io circula por el 2 kΩ: VTh = −20Io·2 kΩ; RTh =
 
 VTh de circuito abierto; RTh con una fuente de prueba de 1 A (hay fuentes dependientes).
 
+??? note "Desarrollo del problema 4.53"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_53.md"
+
 ??? example "Código del problema 4.53"
 
     === "SPICE (Interactivo)"
@@ -1607,6 +1821,10 @@ VTh de circuito abierto; RTh con una fuente de prueba de 1 A (hay fuentes depend
 **4.54** — VTh = 2 V; RTh = −16.67 Ω
 
 VTh de circuito abierto; RTh con una fuente de prueba de 1 A (hay fuentes dependientes).
+
+??? note "Desarrollo del problema 4.54"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_54.md"
 
 ??? example "Código del problema 4.54"
 
@@ -1638,6 +1856,10 @@ VTh de circuito abierto; RTh con una fuente de prueba de 1 A (hay fuentes depend
 
 VTh de circuito abierto; RTh con una fuente de prueba de 1 A (hay fuentes dependientes).
 
+??? note "Desarrollo del problema 4.55"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_55.md"
+
 ??? example "Código del problema 4.55"
 
     === "SPICE (Interactivo)"
@@ -1667,6 +1889,10 @@ VTh de circuito abierto; RTh con una fuente de prueba de 1 A (hay fuentes depend
 **4.56** — IN = −0.3 mA; RN = 20 kΩ; Vo = −0.2857 V
 
 Norton visto por el 1 kΩ: RN = 10 + 2 + 12∥24 kΩ; Vo = IN·(RN∥1 kΩ). *Nota: El pie de la figura 4.83 también menciona este problema; se usa la figura 4.122, que cita el enunciado.*
+
+??? note "Desarrollo del problema 4.56"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_56.md"
 
 ??? example "Código del problema 4.56"
 
@@ -1698,6 +1924,10 @@ Norton visto por el 1 kΩ: RN = 10 + 2 + 12∥24 kΩ; Vo = IN·(RN∥1 kΩ). *No
 
 VTh de circuito abierto; RTh con una fuente de prueba de 1 A (hay fuentes dependientes).
 
+??? note "Desarrollo del problema 4.57"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_57.md"
+
 ??? example "Código del problema 4.57"
 
     === "SPICE (Interactivo)"
@@ -1728,6 +1958,10 @@ VTh de circuito abierto; RTh con una fuente de prueba de 1 A (hay fuentes depend
 
 Fuente de prueba en el terminal de carga con vs apagada: la corriente es nula, RTh infinita. *Nota: La carga ve una fuente de corriente ideal (sólo tiene equivalente de Norton, de conductancia nula).*
 
+??? note "Desarrollo del problema 4.58"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_58.md"
+
 ??? example "Código del problema 4.58"
 
     === "Python"
@@ -1751,6 +1985,10 @@ Fuente de prueba en el terminal de carga con vs apagada: la corriente es nula, R
 **4.59** — VTh = 40 V; RTh = 22.5 Ω; IN = 1.778 A; RN = 22.5 Ω
 
 Las dos ramas de 60 Ω se reparten los 8 A; VTh = va − vb; con la fuente abierta, RTh = (10 + 20)∥(50 + 40).
+
+??? note "Desarrollo del problema 4.59"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_59.md"
 
 ??? example "Código del problema 4.59"
 
@@ -1782,6 +2020,10 @@ Las dos ramas de 60 Ω se reparten los 8 A; VTh = va − vb; con la fuente abier
 
 VTh por análisis nodal (supernodo con las dos fuentes de tensión); RTh = (4 + 6)∥5.
 
+??? note "Desarrollo del problema 4.60"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_60.md"
+
 ??? example "Código del problema 4.60"
 
     === "SPICE (Interactivo)"
@@ -1811,6 +2053,10 @@ VTh por análisis nodal (supernodo con las dos fuentes de tensión); RTh = (4 + 
 **4.61** — VTh = 9.6 V; RTh = 1.2 Ω; IN = 8 A; RN = 1.2 Ω
 
 Análisis nodal en T, a y M; RTh con las fuentes en corto, por análisis nodal con 1 A.
+
+??? note "Desarrollo del problema 4.61"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_61.md"
 
 ??? example "Código del problema 4.61"
 
@@ -1842,6 +2088,10 @@ Análisis nodal en T, a y M; RTh con las fuentes en corto, por análisis nodal c
 
 Sin fuentes independientes VTh = 0; RTh con una fuente de prueba de 1 A en a.
 
+??? note "Desarrollo del problema 4.62"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_62.md"
+
 ??? example "Código del problema 4.62"
 
     === "SPICE (Interactivo)"
@@ -1871,6 +2121,10 @@ Sin fuentes independientes VTh = 0; RTh con una fuente de prueba de 1 A en a.
 **4.63** — IN = 0 A; RN = −3.333 Ω
 
 Sin fuentes independientes IN = 0; RN con una fuente de prueba: vo = 2/3 de la tensión aplicada. *Nota: RN es negativa: la fuente dependiente entrega más corriente de la que absorben los resistores.*
+
+??? note "Desarrollo del problema 4.63"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_63.md"
 
 ??? example "Código del problema 4.63"
 
@@ -1902,6 +2156,10 @@ Sin fuentes independientes IN = 0; RN con una fuente de prueba: vo = 2/3 de la t
 
 Sin fuentes independientes VTh = 0; con 1 A en a, LCK en m da vm = −2 V y RTh = vm/1 A + 1 Ω. *Nota: RTh es negativa por la fuente dependiente.*
 
+??? note "Desarrollo del problema 4.64"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_64.md"
+
 ??? example "Código del problema 4.64"
 
     === "SPICE (Interactivo)"
@@ -1931,6 +2189,10 @@ Sin fuentes independientes VTh = 0; con 1 A en a, LCK en m da vm = −2 V y RTh 
 **4.65** — VTh = 24 V; RTh = 5 Ω; relación = $V_o = 24 - 5I_o$ (Vo en V, Io en A)
 
 Equivalente de Thevenin visto por la carga: divisor 32·12/16 y RTh = 2 + 4∥12.
+
+??? note "Desarrollo del problema 4.65"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_65.md"
 
 ??? example "Código del problema 4.65"
 
@@ -1964,6 +2226,10 @@ Equivalente de Thevenin visto por la carga: divisor 32·12/16 y RTh = 2 + 4∥12
 
 Thevenin entre los extremos de R: RTh = 2∥(3 + 5); R = RTh y p = VTh²/(4RTh).
 
+??? note "Desarrollo del problema 4.66"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_66.md"
+
 ??? example "Código del problema 4.66"
 
     === "SPICE (Interactivo)"
@@ -1993,6 +2259,10 @@ Thevenin entre los extremos de R: RTh = 2∥(3 + 5); R = RTh y p = VTh²/(4RTh).
 **4.67** — a) R = 25 Ω; b) p máx = 7.84 W
 
 Thevenin entre T y B: dos divisores de tensión (VTh = 8 − 36 V) y RTh = 80∥20 + 10∥90.
+
+??? note "Desarrollo del problema 4.67"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_67.md"
 
 ??? example "Código del problema 4.67"
 
@@ -2024,6 +2294,10 @@ Thevenin entre T y B: dos divisores de tensión (VTh = 8 − 36 V) y RTh = 80∥
 
 i del 10 Ω en función de R: i = (80 − 8R)/(30R + 200); su módulo es máximo en R = 0. *Nota: R es la resistencia interna de la fuente, no la carga: la potencia en la carga es máxima con la menor resistencia de fuente posible.*
 
+??? note "Desarrollo del problema 4.68"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_68.md"
+
 ??? example "Código del problema 4.68"
 
     === "SPICE (Interactivo)"
@@ -2053,6 +2327,10 @@ i del 10 Ω en función de R: i = (80 − 8R)/(30R + 200); su módulo es máximo
 **4.69** — VTh = −243.6 V; RTh = −1.364 kΩ; R = ∣RTh∣ = 1.364 kΩ; p formal VTh²/(4∣RTh∣) = 10.88 W
 
 VTh por análisis nodal en m y n; RTh con una fuente de prueba de 1 A (la fuente dependiente realimenta a través del 22 kΩ). *Nota: Con los datos impresos RTh resulta negativa: la potencia VTh²R/(R + RTh)² crece sin límite cerca de R = ∣RTh∣, así que no hay un máximo finito; se da el valor formal de la fórmula con ∣RTh∣.*
+
+??? note "Desarrollo del problema 4.69"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_69.md"
 
 ??? example "Código del problema 4.69"
 
@@ -2084,6 +2362,10 @@ VTh por análisis nodal en m y n; RTh con una fuente de prueba de 1 A (la fuente
 
 A circuito abierto Vx = 0 y la fuente dependiente se anula; RTh con una fuente de prueba de 1 A.
 
+??? note "Desarrollo del problema 4.70"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_70.md"
+
 ??? example "Código del problema 4.70"
 
     === "SPICE (Interactivo)"
@@ -2113,6 +2395,10 @@ A circuito abierto Vx = 0 y la fuente dependiente se anula; RTh con una fuente d
 **4.71** — VTh = −192 V; R = 8 kΩ; p máx = 1.152 W
 
 vo = 2 V por divisor; la fuente −240 V con 10 kΩ y 40 kΩ: VTh por divisor, RTh = 10∥40 kΩ.
+
+??? note "Desarrollo del problema 4.71"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_71.md"
 
 ??? example "Código del problema 4.71"
 
@@ -2144,6 +2430,10 @@ vo = 2 V por divisor; la fuente −240 V con 10 kΩ y 40 kΩ: VTh por divisor, R
 
 VTh = 4 A·2 Ω + 2 A·6 Ω + 20 V (la corriente de 4 A no circula por el 4 Ω ni el 6 Ω a circuito abierto); RTh = 2 + 4 + 6.
 
+??? note "Desarrollo del problema 4.72"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_72.md"
+
 ??? example "Código del problema 4.72"
 
     === "SPICE (Interactivo)"
@@ -2173,6 +2463,10 @@ VTh = 4 A·2 Ω + 2 A·6 Ω + 20 V (la corriente de 4 A no circula por el 4 Ω n
 **4.73** — VTh = 30 V; R = 10.83 Ω; p máx = 20.77 W
 
 Thevenin entre L y N: dos divisores (40 V y 10 V) y RTh = 10∥20 + 25∥5.
+
+??? note "Desarrollo del problema 4.73"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_73.md"
 
 ??? example "Código del problema 4.73"
 
@@ -2204,6 +2498,10 @@ Thevenin entre L y N: dos divisores (40 V y 10 V) y RTh = 10∥20 + 25∥5.
 
 Thevenin entre L y N: diferencia de dos divisores de tensión; con vs en corto, R1∥R2 en serie con R3∥R4.
 
+??? note "Desarrollo del problema 4.74"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_74.md"
+
 ??? example "Código del problema 4.74"
 
     === "Python"
@@ -2227,6 +2525,10 @@ Thevenin entre L y N: diferencia de dos divisores de tensión; con vs en corto, 
 **4.75** — R = 1 kΩ
 
 Millman: VTh = 2 V y RTh = R/3; VTh²/(4R/3) = 3 mW.
+
+??? note "Desarrollo del problema 4.75"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_75.md"
 
 ??? example "Código del problema 4.75"
 
@@ -2254,6 +2556,10 @@ Millman: VTh = 2 V y RTh = R/3; VTh²/(4R/3) = 3 mW.
 
 Análisis nodal en Python y simulación en ngspice (VTh = voc, RTh = voc/isc). *Nota: El libro pide PSpice; se usa ngspice: la prueba simula la netlist problema-4-76.cir a circuito abierto y en corto.*
 
+??? note "Desarrollo del problema 4.76"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_76.md"
+
 ??? example "Código del problema 4.76"
 
     === "SPICE (Interactivo)"
@@ -2278,9 +2584,15 @@ Análisis nodal en Python y simulación en ngspice (VTh = voc, RTh = voc/isc). *
 
 <div class="problema" id="p4-77" markdown>
 
+[![Figura 4.111 del libro](img/cap04/fig-4-111.png){ align=right width="160" loading="lazy" }](img/cap04/fig-4-111.png)
+
 **4.77** — a) VTh = 4 V; a) RTh = 3.857 Ω; b) VTh = 15 V; b) RTh = 3.214 Ω
 
 Análisis nodal en Python y simulación en ngspice (VTh = voc, RTh = voc/isc). *Nota: El libro pide PSpice; se usa ngspice: la prueba simula la netlist problema-4-77.cir a circuito abierto y en corto.*
+
+??? note "Desarrollo del problema 4.77"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_77.md"
 
 ??? example "Código del problema 4.77"
 
@@ -2306,9 +2618,15 @@ Análisis nodal en Python y simulación en ngspice (VTh = voc, RTh = voc/isc). *
 
 <div class="problema" id="p4-78" markdown>
 
+[![Figura 4.118 del libro](img/cap04/fig-4-118.png){ align=right width="160" loading="lazy" }](img/cap04/fig-4-118.png)
+
 **4.78** — VTh = −80 V; RTh = 2 kΩ
 
 Análisis nodal en Python y simulación en ngspice (VTh = voc, RTh = voc/isc). *Nota: El libro pide PSpice; se usa ngspice: la prueba simula la netlist problema-4-78.cir a circuito abierto y en corto.*
+
+??? note "Desarrollo del problema 4.78"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_78.md"
 
 ??? example "Código del problema 4.78"
 
@@ -2340,6 +2658,10 @@ Análisis nodal en Python y simulación en ngspice (VTh = voc, RTh = voc/isc). *
 
 Análisis nodal en Python y simulación en ngspice (VTh = voc, RTh = voc/isc). *Nota: El libro pide PSpice; se usa ngspice: la prueba simula la netlist problema-4-79.cir a circuito abierto y en corto.*
 
+??? note "Desarrollo del problema 4.79"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_79.md"
+
 ??? example "Código del problema 4.79"
 
     === "SPICE (Interactivo)"
@@ -2369,6 +2691,10 @@ Análisis nodal en Python y simulación en ngspice (VTh = voc, RTh = voc/isc). *
 **4.80** — VTh = 40 V; RTh = 22.5 Ω
 
 Análisis nodal en Python y simulación en ngspice (VTh = voc, RTh = voc/isc). *Nota: El libro pide PSpice; se usa ngspice: la prueba simula la netlist problema-4-80.cir a circuito abierto y en corto.*
+
+??? note "Desarrollo del problema 4.80"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_80.md"
 
 ??? example "Código del problema 4.80"
 
@@ -2400,6 +2726,10 @@ Análisis nodal en Python y simulación en ngspice (VTh = voc, RTh = voc/isc). *
 
 Análisis nodal en Python y simulación en ngspice (VTh = voc, RTh = voc/isc). *Nota: El libro pide PSpice; se usa ngspice: la prueba simula la netlist problema-4-81.cir a circuito abierto y en corto.*
 
+??? note "Desarrollo del problema 4.81"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_81.md"
+
 ??? example "Código del problema 4.81"
 
     === "SPICE (Interactivo)"
@@ -2426,11 +2756,23 @@ Análisis nodal en Python y simulación en ngspice (VTh = voc, RTh = voc/isc). *
 
 <div class="problema" id="p4-82" markdown>
 
+[![Esquema del problema 4.82](img/cap04/esquema-problema-4-82.png){ align=right width="160" loading="lazy" }](img/cap04/esquema-problema-4-82.png)
+
 **4.82** — p = 42.6 W
 
 RTh = voc/isc = 0.6 Ω; i = 12/(0.6 + 2) y p = 2i².
 
+??? note "Desarrollo del problema 4.82"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_82.md"
+
 ??? example "Código del problema 4.82"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap04/problemas/problema_4_82.cir"
+        ```
 
     === "Python"
 
@@ -2452,6 +2794,10 @@ RTh = voc/isc = 0.6 Ω; i = 12/(0.6 + 2) y p = 2i².
 
 VTh = voc y RTh = voc/isc.
 
+??? note "Desarrollo del problema 4.83"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_83.md"
+
 ??? example "Código del problema 4.83"
 
     === "Python"
@@ -2470,9 +2816,15 @@ VTh = voc y RTh = voc/isc.
 
 <div class="problema" id="p4-84" markdown>
 
+[![Esquema del problema 4.84](img/cap04/esquema-problema-4-84.png){ align=right width="160" loading="lazy" }](img/cap04/esquema-problema-4-84.png)
+
 **4.84** — VTh = 12 V; RTh = 0.4444 Ω
 
 i = 10.8/4; la caída interna 1.2 V es RTh·i.
+
+??? note "Desarrollo del problema 4.84"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_84.md"
 
 ??? example "Código del problema 4.84"
 
@@ -2498,7 +2850,17 @@ i = 10.8/4; la caída interna 1.2 V es RTh·i.
 
 VTh = v + (v/R)·RTh en cada medición: sistema lineal 2×2; luego divisor de tensión.
 
+??? note "Desarrollo del problema 4.85"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_85.md"
+
 ??? example "Código del problema 4.85"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap04/problemas/problema_4_85.cir"
+        ```
 
     === "Python"
 
@@ -2522,7 +2884,17 @@ VTh = v + (v/R)·RTh en cada medición: sistema lineal 2×2; luego divisor de te
 
 V = VTh − RTh·i con las filas de 8 Ω y 14 Ω; luego i = VTh/(RTh + R) y p = VTh²/(4RTh). *Nota: La tabla da 8 V para R = 2 Ω, pero con 1.5 A la tensión debe ser 3 V (V = iR); la corriente de esa fila coincide con el equivalente (18/12 = 1.5 A).*
 
+??? note "Desarrollo del problema 4.86"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_86.md"
+
 ??? example "Código del problema 4.86"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap04/problemas/problema_4_86.cir"
+        ```
 
     === "Python"
 
@@ -2540,11 +2912,23 @@ V = VTh − RTh·i con las filas de 8 Ω y 14 Ω; luego i = VTh/(RTh + R) y p = 
 
 <div class="problema" id="p4-87" markdown>
 
+[![Esquema del problema 4.87](img/cap04/esquema-problema-4-87.png){ align=right width="160" loading="lazy" }](img/cap04/esquema-problema-4-87.png)
+
 **4.87** — a) Is = 9.976 mA; a) Rs = 199.5 kΩ; b) lectura con 4 kΩ = 9.779 mA
 
 Divisor de corriente Is·Rs/(Rs + Rm) con Rm = 20 Ω y 2020 Ω; luego Rm = 4020 Ω. *Nota: Se toma el resistor agregado en serie con el amperímetro; en paralelo, los datos llevan a una Rs negativa.*
 
+??? note "Desarrollo del problema 4.87"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_87.md"
+
 ??? example "Código del problema 4.87"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap04/problemas/problema_4_87.cir"
+        ```
 
     === "Python"
 
@@ -2567,6 +2951,10 @@ Divisor de corriente Is·Rs/(Rs + Rm) con Rm = 20 Ω y 2020 Ω; luego Rm = 4020 
 **4.88** — VTh = 72 V; RTh = 44 kΩ; a) Io con 500 Ω = 1.548 mA; b) Io con 0 Ω = 1.565 mA
 
 Thevenin visto por la rama a-b sin el 2 kΩ; Io = VTh/(RTh + 2 kΩ + Ri). *Nota: Se toma el amperímetro en serie con el 2 kΩ, que es la rama de Io.*
+
+??? note "Desarrollo del problema 4.88"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_88.md"
 
 ??? example "Código del problema 4.88"
 
@@ -2598,6 +2986,10 @@ Thevenin visto por la rama a-b sin el 2 kΩ; Io = VTh/(RTh + 2 kΩ + Ri). *Nota:
 
 Análisis nodal con el amperímetro como cortocircuito; en b) la fuente va en la diagonal L–N. *Nota: Las dos lecturas coinciden, como anticipa el teorema de reciprocidad.*
 
+??? note "Desarrollo del problema 4.89"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_89.md"
+
 ??? example "Código del problema 4.89"
 
     === "SPICE (Interactivo)"
@@ -2628,6 +3020,10 @@ Análisis nodal con el amperímetro como cortocircuito; en b) la fuente va en la
 
 Equilibrio del puente: R1/R2 = R3/Rx; la escala del potenciómetro es lineal.
 
+??? note "Desarrollo del problema 4.90"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_90.md"
+
 ??? example "Código del problema 4.90"
 
     === "Python"
@@ -2652,6 +3048,10 @@ Equilibrio del puente: R1/R2 = R3/Rx; la escala del potenciómetro es lineal.
 
 Equilibrio: Rx = Rp·R3/R1; R3/R1 = 10/50 en a) y 100/50 en b). *Nota: Es válido cualquier par con esa razón; se eligió R1 = 1 kΩ.*
 
+??? note "Desarrollo del problema 4.91"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_91.md"
+
 ??? example "Código del problema 4.91"
 
     === "Python"
@@ -2675,6 +3075,10 @@ Equilibrio: Rx = Rp·R3/R1; R3/R1 = 10/50 en a) y 100/50 en b). *Nota: Es válid
 **4.92** — equilibrado = sí; VTh con 18 kΩ = −20.62 V; R = 6.398 kΩ; p máx = 16.62 mW
 
 Equilibrio: 3k·10k = 6k·5k. Con 18 kΩ, Thevenin entre a y b (el 2 kΩ de la fuente entra en RTh).
+
+??? note "Desarrollo del problema 4.92"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_92.md"
 
 ??? example "Código del problema 4.92"
 
@@ -2708,6 +3112,10 @@ Equilibrio: 3k·10k = 6k·5k. Con 18 kΩ, Thevenin entre a y b (el 2 kΩ de la f
 
 Transformación de la fuente dependiente y LTK en el único lazo.
 
+??? note "Desarrollo del problema 4.93"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_93.md"
+
 ??? example "Código del problema 4.93"
 
     === "Python"
@@ -2732,7 +3140,17 @@ Transformación de la fuente dependiente y LTK en el único lazo.
 
 Divisor de tensión y resistencia de salida; en b) Thevenin de 1.5 V y 100 Ω con la carga.
 
+??? note "Desarrollo del problema 4.94"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_94.md"
+
 ??? example "Código del problema 4.94"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap04/problemas/problema_4_94.cir"
+        ```
 
     === "Python"
 
@@ -2750,9 +3168,15 @@ Divisor de tensión y resistencia de salida; en b) Thevenin de 1.5 V y 100 Ω co
 
 <div class="problema" id="p4-95" markdown>
 
+[![Esquema del problema 4.95](img/cap04/esquema-problema-4-95.png){ align=right width="160" loading="lazy" }](img/cap04/esquema-problema-4-95.png)
+
 **4.95** — VTh = 5.333 V; RTh = 66.67 kΩ
 
 Resistencia del voltímetro = sensibilidad × escala; sistema lineal 2×2 en VTh y RTh.
+
+??? note "Desarrollo del problema 4.95"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_95.md"
 
 ??? example "Código del problema 4.95"
 
@@ -2777,6 +3201,10 @@ Resistencia del voltímetro = sensibilidad × escala; sistema lineal 2×2 en VTh
 **4.96** — VTh = 5.143 V; RTh = 37.14 Ω; a) R = 20 Ω; b) R = 0 Ω; b) i máx = 0.1385 A
 
 Thevenin entre 3 y 2; a) divisor Vo = VTh·R/(R + RTh) = 1.8 V; b) la corriente VTh/(R + RTh) es máxima con R = 0.
+
+??? note "Desarrollo del problema 4.96"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_96.md"
 
 ??? example "Código del problema 4.96"
 
@@ -2808,6 +3236,10 @@ Thevenin entre 3 y 2; a) divisor Vo = VTh·R/(R + RTh) = 1.8 V; b) la corriente 
 
 Divisor de tensión entre B y E; RTh = 6∥4 kΩ con la fuente de 12 V en corto.
 
+??? note "Desarrollo del problema 4.97"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_97.md"
+
 ??? example "Código del problema 4.97"
 
     === "SPICE (Interactivo)"
@@ -2832,9 +3264,15 @@ Divisor de tensión entre B y E; RTh = 6∥4 kΩ con la fuente de 12 V en corto.
 
 <div class="problema" id="p4-98" markdown>
 
+[![Figura 4.66 del libro](img/cap04/fig-4-66.png){ align=right width="160" loading="lazy" }](img/cap04/fig-4-66.png)
+
 **4.98** — i 40 Ω = 0.1984 A; p 40 Ω = 1.575 W
 
 Análisis nodal en los vértices del galvanómetro (T y B). *Nota: La figura no marca la polaridad de la batería; se da el módulo de la corriente.*
+
+??? note "Desarrollo del problema 4.98"
+
+    --8<-- "src/course/respuestas/cap04/desarrollo/problema_4_98.md"
 
 ??? example "Código del problema 4.98"
 

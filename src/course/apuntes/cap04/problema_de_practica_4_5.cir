@@ -1,0 +1,34 @@
+Problema de practica 4.5 - superposicion con tres fuentes (figura 4.14)
+* l: + de la fuente de 16 V; a y b: extremos del paralelo de 2 ohm y 4 A (la fuente lleva corriente de a a b);
+* c: + de la fuente de 12 V. I = (v(b) - v(c))/8.
+* Copias: _1 con la de 16 V sola, _2 con la de 12 V sola, _3 con la de 4 A sola, _t con las tres.
+V16_1 l_1 0 DC 16
+R6_1 l_1 a_1 6
+R2_1 a_1 b_1 2
+I4_1 a_1 b_1 DC 0
+R8_1 b_1 c_1 8
+V12_1 c_1 0 DC 0
+V16_2 l_2 0 DC 0
+R6_2 l_2 a_2 6
+R2_2 a_2 b_2 2
+I4_2 a_2 b_2 DC 0
+R8_2 b_2 c_2 8
+V12_2 c_2 0 DC 12
+V16_3 l_3 0 DC 0
+R6_3 l_3 a_3 6
+R2_3 a_3 b_3 2
+I4_3 a_3 b_3 DC 4
+R8_3 b_3 c_3 8
+V12_3 c_3 0 DC 0
+V16_t l_t 0 DC 16
+R6_t l_t a_t 6
+R2_t a_t b_t 2
+I4_t a_t b_t DC 4
+R8_t b_t c_t 8
+V12_t c_t 0 DC 12
+* respuesta: I por 16 V = (v(b_1)-v(c_1))/8
+* respuesta: I por 12 V = (v(b_2)-v(c_2))/8
+* respuesta: I por 4 A = (v(b_3)-v(c_3))/8
+* respuesta: I = (v(b_t)-v(c_t))/8
+.op
+.end

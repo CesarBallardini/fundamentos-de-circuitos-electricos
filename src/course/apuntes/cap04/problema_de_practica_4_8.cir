@@ -1,0 +1,25 @@
+Problema de practica 4.8 - Thevenin a la izquierda de a-b (figura 4.30)
+* s: + de la fuente de 12 V; m: nodo de la fuente de 2 A; a: terminal (b es la referencia).
+* Copias: _o terminales abiertos (VTh); _p con 1 A inyectado en a (RTh = lo que sube v(a)); _c con la carga de 1 ohm.
+V12_o s_o 0 DC 12
+R6a_o s_o m_o 6
+I2_o 0 m_o DC 2
+R6b_o m_o a_o 6
+R4_o a_o 0 4
+V12_p s_p 0 DC 12
+R6a_p s_p m_p 6
+I2_p 0 m_p DC 2
+R6b_p m_p a_p 6
+R4_p a_p 0 4
+Ip_p 0 a_p DC 1
+V12_c s_c 0 DC 12
+R6a_c s_c m_c 6
+I2_c 0 m_c DC 2
+R6b_c m_c a_c 6
+R4_c a_c 0 4
+RL_c a_c 0 1
+* respuesta: VTh = v(a_o)
+* respuesta: RTh = v(a_p)-v(a_o)
+* respuesta: I = v(a_c)/1
+.op
+.end

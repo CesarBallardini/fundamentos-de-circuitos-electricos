@@ -1,0 +1,13 @@
+Ejemplo propio 2.6 - un puente con una delta (circuito original, sin transformar)
+* b es la referencia.
+V1 a 0 DC 100
+Rac a c 20
+Rad a d 50
+Rcd c d 30
+Rcb c 0 14
+Rdb d 0 5
+* respuesta: Rab = 100/(-i(v1))
+* respuesta: i = -i(v1)
+* respuesta: icd = (v(c)-v(d))/30
+.op
+.end

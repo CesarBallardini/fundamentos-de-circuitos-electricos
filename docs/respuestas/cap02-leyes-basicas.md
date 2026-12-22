@@ -7,6 +7,8 @@ Las magnitudes van en unidades del SI.
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
 y Octave: tres programas sueltos, que se pueden copiar y correr por separado, y que las pruebas comparan
 con estas respuestas.
+Los problemas desarrollados tienen además la caja «Desarrollo del problema», con el planteo, las
+ecuaciones, la solución y su verificación.
 
 ## Sección 2.2
 
@@ -15,6 +17,10 @@ con estas respuestas.
 **2.1** — i = 3.2 mA
 
 Ley de Ohm: i = v/R.
+
+??? note "Desarrollo del problema 2.1"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_1.md"
 
 ??? example "Código del problema 2.1"
 
@@ -38,6 +44,10 @@ Ley de Ohm: i = v/R.
 
 p = v²/R, así que R = v²/p con los valores nominales.
 
+??? note "Desarrollo del problema 2.2"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_2.md"
+
 ??? example "Código del problema 2.2"
 
     === "Python"
@@ -59,6 +69,10 @@ p = v²/R, así que R = v²/p con los valores nominales.
 **2.3** — r = 18.43 cm
 
 R = ρL/A con A = πr²; ρ del silicio de la tabla 2.1.
+
+??? note "Desarrollo del problema 2.3"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_3.md"
 
 ??? example "Código del problema 2.3"
 
@@ -83,6 +97,10 @@ R = ρL/A con A = πr²; ρ del silicio de la tabla 2.1.
 **2.4** — a) i = 30 mA; b) i = 20 mA
 
 Ley de Ohm con el único resistor conectado en cada posición.
+
+??? note "Desarrollo del problema 2.4"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_4.md"
 
 ??? example "Código del problema 2.4"
 
@@ -116,6 +134,10 @@ Ley de Ohm con el único resistor conectado en cada posición.
 
 Conteo de vértices y segmentos; l = b − n + 1. *Nota: Se cuenta como nodo todo vértice del dibujo, incluida la esquina inferior izquierda, donde se unen sólo dos ramas; si se la fusiona con sus dos ramas quedan 8 nodos, 14 ramas y los mismos 7 lazos.*
 
+??? note "Desarrollo del problema 2.5"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_5.md"
+
 ??? example "Código del problema 2.5"
 
     === "Python"
@@ -140,6 +162,10 @@ Conteo de vértices y segmentos; l = b − n + 1. *Nota: Se cuenta como nodo tod
 
 Conteo de caminos entre los nodos marcados; l = b − n + 1. *Nota: Las cuatro puntas laterales no tienen punto y se toman como esquinas de una rama. Si se las contara como nodos, habría 12 nodos y 19 ramas, con los mismos 8 lazos independientes.*
 
+??? note "Desarrollo del problema 2.6"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_6.md"
+
 ??? example "Código del problema 2.6"
 
     === "Python"
@@ -163,6 +189,10 @@ Conteo de caminos entre los nodos marcados; l = b − n + 1. *Nota: Las cuatro p
 **2.7** — ramas = 6; nodos = 4
 
 Una rama por elemento; un nodo por cada unión de elementos.
+
+??? note "Desarrollo del problema 2.7"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_7.md"
 
 ??? example "Código del problema 2.7"
 
@@ -190,6 +220,10 @@ Una rama por elemento; un nodo por cada unión de elementos.
 
 LCK en los nodos A, Q y N, en ese orden.
 
+??? note "Desarrollo del problema 2.8"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_8.md"
+
 ??? example "Código del problema 2.8"
 
     === "Python"
@@ -213,6 +247,10 @@ LCK en los nodos A, Q y N, en ese orden.
 **2.9** — i1 = 14 A; i2 = −2 A; i3 = 10 A
 
 LCK en los nodos A, B y TR.
+
+??? note "Desarrollo del problema 2.9"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_9.md"
 
 ??? example "Código del problema 2.9"
 
@@ -238,6 +276,10 @@ LCK en los nodos A, B y TR.
 
 LCK en los nodos izquierdo y derecho.
 
+??? note "Desarrollo del problema 2.10"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_10.md"
+
 ??? example "Código del problema 2.10"
 
     === "Python"
@@ -261,6 +303,10 @@ LCK en los nodos izquierdo y derecho.
 **2.11** — V1 = 6 V; V2 = 3 V
 
 LTK en cada malla: V1 = 1 + 5; 5 = 2 + V2.
+
+??? note "Desarrollo del problema 2.11"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_11.md"
 
 ??? example "Código del problema 2.11"
 
@@ -286,6 +332,10 @@ LTK en cada malla: V1 = 1 + 5; 5 = 2 + V2.
 
 LTK recorriendo los elementos desde la referencia.
 
+??? note "Desarrollo del problema 2.12"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_12.md"
+
 ??? example "Código del problema 2.12"
 
     === "Python"
@@ -309,6 +359,10 @@ LTK recorriendo los elementos desde la referencia.
 **2.13** — I1 = 12 A; I2 = −10 A; I3 = 5 A; I4 = −2 A
 
 LCK en los nodos TR, n3, n2 y TL.
+
+??? note "Desarrollo del problema 2.13"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_13.md"
 
 ??? example "Código del problema 2.13"
 
@@ -334,6 +388,10 @@ LCK en los nodos TR, n3, n2 y TL.
 
 LTK: potenciales de nodo recorriendo fuentes conocidas desde la referencia.
 
+??? note "Desarrollo del problema 2.14"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_14.md"
+
 ??? example "Código del problema 2.14"
 
     === "Python"
@@ -357,6 +415,10 @@ LTK: potenciales de nodo recorriendo fuentes conocidas desde la referencia.
 **2.15** — v = 10 V; ix = −2 A
 
 LTK en las mallas izquierda (v = 12 − 2) y derecha.
+
+??? note "Desarrollo del problema 2.15"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_15.md"
 
 ??? example "Código del problema 2.15"
 
@@ -388,6 +450,10 @@ LTK en las mallas izquierda (v = 12 − 2) y derecha.
 
 LTK en la única malla: i = 6/8 A; Vo = 9 − 6i.
 
+??? note "Desarrollo del problema 2.16"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_16.md"
+
 ??? example "Código del problema 2.16"
 
     === "SPICE (Interactivo)"
@@ -417,6 +483,10 @@ LTK en la única malla: i = 6/8 A; Vo = 9 − 6i.
 **2.17** — v1 = 2 V; v2 = −22 V; v3 = 10 V
 
 LTK por las fuentes desde la referencia.
+
+??? note "Desarrollo del problema 2.17"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_17.md"
 
 ??? example "Código del problema 2.17"
 
@@ -448,6 +518,10 @@ LTK por las fuentes desde la referencia.
 
 LTK en la malla; Vab por la rama de 5 Ω y 8 V.
 
+??? note "Desarrollo del problema 2.18"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_18.md"
+
 ??? example "Código del problema 2.18"
 
     === "SPICE (Interactivo)"
@@ -477,6 +551,10 @@ LTK en la malla; Vab por la rama de 5 Ω y 8 V.
 **2.19** — I = −2 A; p 3 Ω = 12 W; p sum. 12 V = −24 W; p sum. 10 V = 20 W; p sum. −8 V = 16 W
 
 LTK en la malla; p = v·i con la convención de fuente. *Nota: Una potencia suministrada negativa indica que la fuente absorbe: la de 12 V se carga.*
+
+??? note "Desarrollo del problema 2.19"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_19.md"
 
 ??? example "Código del problema 2.19"
 
@@ -508,6 +586,10 @@ LTK en la malla; p = v·i con la convención de fuente. *Nota: Una potencia sumi
 
 LTK: 36 = 4io + 5io.
 
+??? note "Desarrollo del problema 2.20"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_20.md"
+
 ??? example "Código del problema 2.20"
 
     === "SPICE (Interactivo)"
@@ -537,6 +619,10 @@ LTK: 36 = 4io + 5io.
 **2.21** — Vx = 4.167 V
 
 LTK en la malla con Vx = 5i.
+
+??? note "Desarrollo del problema 2.21"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_21.md"
 
 ??? example "Código del problema 2.21"
 
@@ -568,6 +654,10 @@ LTK en la malla con Vx = 5i.
 
 LCK en M y ley de Ohm en el lazo de 4 Ω y 6 Ω. *Nota: La fuente controlada entrega −98.8 W: absorbe 98.8 W.*
 
+??? note "Desarrollo del problema 2.22"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_22.md"
+
 ??? example "Código del problema 2.22"
 
     === "SPICE (Interactivo)"
@@ -597,6 +687,10 @@ LCK en M y ley de Ohm en el lazo de 4 Ω y 6 Ω. *Nota: La fuente controlada ent
 **2.23** — vx = 2 V; p 12 Ω = 1.92 W
 
 Reducción serie-paralelo y divisores.
+
+??? note "Desarrollo del problema 2.23"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_23.md"
 
 ??? example "Código del problema 2.23"
 
@@ -628,6 +722,10 @@ Reducción serie-paralelo y divisores.
 
 Io por la malla izquierda; Vo = −αIo·(R3 ∥ R4). Con R iguales, Vo/Vs = −α/4.
 
+??? note "Desarrollo del problema 2.24"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_24.md"
+
 ??? example "Código del problema 2.24"
 
     === "SPICE (Interactivo)"
@@ -657,6 +755,10 @@ Io por la malla izquierda; Vo = −αIo·(R3 ∥ R4). Con R iguales, Vo/Vs = −
 **2.25** — i 20 kΩ = 0.1 A; v 20 kΩ = 2000 V; p 20 kΩ = 200 W
 
 Ley de Ohm en la red izquierda; divisor en la derecha. *Nota: La ganancia 0.01 de la fuente controlada se toma en A/V.*
+
+??? note "Desarrollo del problema 2.25"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_25.md"
 
 ??? example "Código del problema 2.25"
 
@@ -690,6 +792,10 @@ Ley de Ohm en la red izquierda; divisor en la derecha. *Nota: La ganancia 0.01 d
 
 v = 16·io común a todos; ix = Σ v/R; p = v·ix.
 
+??? note "Desarrollo del problema 2.26"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_26.md"
+
 ??? example "Código del problema 2.26"
 
     === "SPICE (Interactivo)"
@@ -719,6 +825,10 @@ v = 16·io común a todos; ix = Σ v/R; p = v·ix.
 **2.27** — Vo = 6.4 V
 
 Divisor de tensión.
+
+??? note "Desarrollo del problema 2.27"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_27.md"
 
 ??? example "Código del problema 2.27"
 
@@ -750,6 +860,10 @@ Divisor de tensión.
 
 Reducción serie-paralelo y Ohm.
 
+??? note "Desarrollo del problema 2.28"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_28.md"
+
 ??? example "Código del problema 2.28"
 
     === "SPICE (Interactivo)"
@@ -779,6 +893,10 @@ Reducción serie-paralelo y Ohm.
 **2.29** — Req = 1.625 Ω
 
 Reducción desde el extremo.
+
+??? note "Desarrollo del problema 2.29"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_29.md"
 
 ??? example "Código del problema 2.29"
 
@@ -810,6 +928,10 @@ Reducción desde el extremo.
 
 Reducción desde el extremo: 6 + 2 ∥ 8.
 
+??? note "Desarrollo del problema 2.30"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_30.md"
+
 ??? example "Código del problema 2.30"
 
     === "SPICE (Interactivo)"
@@ -839,6 +961,10 @@ Reducción desde el extremo: 6 + 2 ∥ 8.
 **2.31** — i1 = 11.2 A; i2 = 1.6 A; i3 = 9.6 A; i4 = 6.4 A; i5 = 3.2 A
 
 Reducción serie-paralelo; Ohm en cada rama.
+
+??? note "Desarrollo del problema 2.31"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_31.md"
 
 ??? example "Código del problema 2.31"
 
@@ -870,6 +996,10 @@ Reducción serie-paralelo; Ohm en cada rama.
 
 Los cuatro resistores van del nodo central a la referencia: divisor de corriente.
 
+??? note "Desarrollo del problema 2.32"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_32.md"
+
 ??? example "Código del problema 2.32"
 
     === "SPICE (Interactivo)"
@@ -899,6 +1029,10 @@ Los cuatro resistores van del nodo central a la referencia: divisor de corriente
 **2.33** — v = 3 V; i = 6 A
 
 Conductancias: en paralelo se suman; en serie, G1G2/(G1 + G2).
+
+??? note "Desarrollo del problema 2.33"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_33.md"
 
 ??? example "Código del problema 2.33"
 
@@ -930,6 +1064,10 @@ Conductancias: en paralelo se suman; en serie, G1G2/(G1 + G2).
 
 Reducción desde el extremo; p = V²/Req.
 
+??? note "Desarrollo del problema 2.34"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_34.md"
+
 ??? example "Código del problema 2.34"
 
     === "SPICE (Interactivo)"
@@ -959,6 +1097,10 @@ Reducción desde el extremo; p = V²/Req.
 **2.35** — Vo = 8 V; Io = 0.2 A
 
 El cable une los puntos medios: (70 ∥ 30) en serie con (20 ∥ 5); LCK.
+
+??? note "Desarrollo del problema 2.35"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_35.md"
 
 ??? example "Código del problema 2.35"
 
@@ -990,6 +1132,10 @@ El cable une los puntos medios: (70 ∥ 30) en serie con (20 ∥ 5); LCK.
 
 Reducción serie-paralelo y divisores de tensión.
 
+??? note "Desarrollo del problema 2.36"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_36.md"
+
 ??? example "Código del problema 2.36"
 
     === "SPICE (Interactivo)"
@@ -1020,7 +1166,17 @@ Reducción serie-paralelo y divisores de tensión.
 
 LTK da la corriente: 20 − 10 − 10i + 30 = 0; R = 10 V/i.
 
+??? note "Desarrollo del problema 2.37"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_37.md"
+
 ??? example "Código del problema 2.37"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_37.cir"
+        ```
 
     === "Python"
 
@@ -1043,6 +1199,10 @@ LTK da la corriente: 20 − 10 − 10i + 30 = 0; R = 10 V/i.
 **2.38** — Req = 12.5 Ω; io = 3.2 A
 
 Reducción serie-paralelo; io = 40/Req.
+
+??? note "Desarrollo del problema 2.38"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_38.md"
 
 ??? example "Código del problema 2.38"
 
@@ -1074,6 +1234,10 @@ Reducción serie-paralelo; io = 40/Req.
 
 Se identifican los nodos que unen los conductores y se reduce serie-paralelo.
 
+??? note "Desarrollo del problema 2.39"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_39.md"
+
 ??? example "Código del problema 2.39"
 
     === "SPICE (Interactivo)"
@@ -1103,6 +1267,10 @@ Se identifican los nodos que unen los conductores y se reduce serie-paralelo.
 **2.40** — Req = 5 Ω; I = 2 A
 
 Reducción desde el extremo; I = 10/Req.
+
+??? note "Desarrollo del problema 2.40"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_40.md"
 
 ??? example "Código del problema 2.40"
 
@@ -1134,6 +1302,10 @@ Reducción desde el extremo; I = 10/Req.
 
 Req = 30 + 60 ∥ (R + 10 + 4) = 50, despejando R.
 
+??? note "Desarrollo del problema 2.41"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_41.md"
+
 ??? example "Código del problema 2.41"
 
     === "Python"
@@ -1157,6 +1329,10 @@ Req = 30 + 60 ∥ (R + 10 + 4) = 50, despejando R.
 **2.42** — a) Rab = 4 Ω; b) Rab = 5.818 Ω
 
 Reducción serie-paralelo. *Nota: En b los dos tramos verticales del centro, apenas desplazados en el dibujo, se toman como un mismo nodo, al que llegan 4 Ω, 3 Ω, 8 Ω, 5 Ω, 10 Ω y 4 Ω.*
+
+??? note "Desarrollo del problema 2.42"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_42.md"
 
 ??? example "Código del problema 2.42"
 
@@ -1188,6 +1364,10 @@ Reducción serie-paralelo. *Nota: En b los dos tramos verticales del centro, ape
 
 Reducción serie-paralelo.
 
+??? note "Desarrollo del problema 2.43"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_43.md"
+
 ??? example "Código del problema 2.43"
 
     === "SPICE (Interactivo)"
@@ -1217,6 +1397,10 @@ Reducción serie-paralelo.
 **2.44** — Rab = 4 Ω
 
 El conductor superior pone en paralelo los 20 Ω.
+
+??? note "Desarrollo del problema 2.44"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_44.md"
 
 ??? example "Código del problema 2.44"
 
@@ -1248,6 +1432,10 @@ El conductor superior pone en paralelo los 20 Ω.
 
 Reducción serie-paralelo, identificando el nodo C del conductor derecho.
 
+??? note "Desarrollo del problema 2.45"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_45.md"
+
 ??? example "Código del problema 2.45"
 
     === "SPICE (Interactivo)"
@@ -1278,6 +1466,10 @@ Reducción serie-paralelo, identificando el nodo C del conductor derecho.
 
 Reducción a una sola resistencia en serie (24 Ω); I = 48/Req.
 
+??? note "Desarrollo del problema 2.46"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_46.md"
+
 ??? example "Código del problema 2.46"
 
     === "SPICE (Interactivo)"
@@ -1307,6 +1499,10 @@ Reducción a una sola resistencia en serie (24 Ω); I = 48/Req.
 **2.47** — Rab = 24 Ω
 
 El conductor c–f pone en paralelo 5 ∥ 20 y 6 ∥ 3; luego todo en serie.
+
+??? note "Desarrollo del problema 2.47"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_47.md"
 
 ??? example "Código del problema 2.47"
 
@@ -1340,6 +1536,10 @@ El conductor c–f pone en paralelo 5 ∥ 20 y 6 ∥ 3; luego todo en serie.
 
 Ra = (R1R2 + R2R3 + R3R1)/R1 y análogas (cada lado de la delta, opuesto a su brazo).
 
+??? note "Desarrollo del problema 2.48"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_48.md"
+
 ??? example "Código del problema 2.48"
 
     === "Python"
@@ -1363,6 +1563,10 @@ Ra = (R1R2 + R2R3 + R3R1)/R1 y análogas (cada lado de la delta, opuesto a su br
 **2.49** — a) R1 (a) = 4 Ω; a) R2 (b) = 4 Ω; a) R3 (c) = 4 Ω; b) R1 (a) = 18 Ω; b) R2 (b) = 6 Ω; b) R3 (c) = 3 Ω
 
 R1 = RbRc/(Ra + Rb + Rc) y análogas: producto de los lados que llegan al terminal sobre la suma.
+
+??? note "Desarrollo del problema 2.49"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_49.md"
 
 ??? example "Código del problema 2.49"
 
@@ -1388,6 +1592,10 @@ R1 = RbRc/(Ra + Rb + Rc) y análogas: producto de los lados que llegan al termin
 
 Puente equilibrado: Req = 2R ∥ 2R = R; p = I²Req.
 
+??? note "Desarrollo del problema 2.50"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_50.md"
+
 ??? example "Código del problema 2.50"
 
     === "Python"
@@ -1411,6 +1619,10 @@ Puente equilibrado: Req = 2R ∥ 2R = R; p = I²Req.
 **2.51** — a) Rab = 9.231 Ω; b) Rab = 36.25 Ω
 
 a: puente equilibrado (el 10 Ω central no conduce). b: delta A–M–C a estrella y serie-paralelo.
+
+??? note "Desarrollo del problema 2.51"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_51.md"
 
 ??? example "Código del problema 2.51"
 
@@ -1442,6 +1654,10 @@ a: puente equilibrado (el 10 Ω central no conduce). b: delta A–M–C a estrel
 
 Análisis nodal inyectando 1 A entre los terminales.
 
+??? note "Desarrollo del problema 2.52"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_52.md"
+
 ??? example "Código del problema 2.52"
 
     === "SPICE (Interactivo)"
@@ -1471,6 +1687,10 @@ Análisis nodal inyectando 1 A entre los terminales.
 **2.53** — a) Rab = 142.3 Ω; b) Rab = 33.33 Ω
 
 a: delta A–P–Q a estrella y serie-paralelo. b: análisis nodal inyectando 1 A.
+
+??? note "Desarrollo del problema 2.53"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_53.md"
 
 ??? example "Código del problema 2.53"
 
@@ -1502,6 +1722,10 @@ a: delta A–P–Q a estrella y serie-paralelo. b: análisis nodal inyectando 1 
 
 Con el otro par abierto, el 60 Ω (o el 50 Ω) no conduce: serie-paralelo.
 
+??? note "Desarrollo del problema 2.54"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_54.md"
+
 ??? example "Código del problema 2.54"
 
     === "SPICE (Interactivo)"
@@ -1531,6 +1755,10 @@ Con el otro par abierto, el 60 Ω (o el 50 Ω) no conduce: serie-paralelo.
 **2.55** — Io = 0.9974 A
 
 Delta T–L–R a estrella, reducción serie-paralelo e Io = 24/Req.
+
+??? note "Desarrollo del problema 2.55"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_55.md"
 
 ??? example "Código del problema 2.55"
 
@@ -1562,6 +1790,10 @@ Delta T–L–R a estrella, reducción serie-paralelo e Io = 24/Req.
 
 Delta A–B–C a estrella y divisor de tensión.
 
+??? note "Desarrollo del problema 2.56"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_56.md"
+
 ??? example "Código del problema 2.56"
 
     === "SPICE (Interactivo)"
@@ -1591,6 +1823,10 @@ Delta A–B–C a estrella y divisor de tensión.
 **2.57** — Req = 12.21 Ω; I = 1.638 A
 
 Análisis nodal inyectando 1 A entre A y la referencia; I = 20/Req.
+
+??? note "Desarrollo del problema 2.57"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_57.md"
 
 ??? example "Código del problema 2.57"
 
@@ -1624,6 +1860,10 @@ Análisis nodal inyectando 1 A entre A y la referencia; I = 20/Req.
 
 LCK en el paralelo con la lámpara a 120 V; LTK en la malla.
 
+??? note "Desarrollo del problema 2.58"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_58.md"
+
 ??? example "Código del problema 2.58"
 
     === "Python"
@@ -1648,6 +1888,10 @@ LCK en el paralelo con la lámpara a 120 V; LTK en la malla.
 
 Conservación de la potencia: la fuente entrega 120 W = 100 V·I. *Nota: Se toman 30, 40 y 50 W como las potencias que las lámparas absorben en este circuito.*
 
+??? note "Desarrollo del problema 2.59"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_59.md"
+
 ??? example "Código del problema 2.59"
 
     === "Python"
@@ -1666,11 +1910,23 @@ Conservación de la potencia: la fuente entrega 120 W = 100 V·I. *Nota: Se toma
 
 <div class="problema" id="p2-60" markdown>
 
+[![Esquema del problema 2.60](img/cap02/esquema-problema-2-60.png){ align=right width="160" loading="lazy" }](img/cap02/esquema-problema-2-60.png)
+
 **2.60** — I 30 W = 4.8 A; I 40 W = 3.6 A; I 50 W = 2.88 A
 
 R = p/I² con la corriente del 2.59; en paralelo cada una recibe 100 V: I = 100/R. *Nota: Se conservan las resistencias deducidas en el 2.59. Si 30, 40 y 50 W fueran en cambio los valores nominales a 100 V, las corrientes serían p/100: 0.3, 0.4 y 0.5 A.*
 
+??? note "Desarrollo del problema 2.60"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_60.md"
+
 ??? example "Código del problema 2.60"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_60.cir"
+        ```
 
     === "Python"
 
@@ -1693,6 +1949,10 @@ R = p/I² con la corriente del 2.59; en paralelo cada una recibe 100 V: I = 100/
 **2.61** — lámparas = R1 y R3; I = 1.255 A; costo = 1.35 USD
 
 Seis pares posibles: I = √(70/(Rx ∥ Ry)) debe quedar entre 1.14 y 1.26 A; se elige el más barato. *Nota: La fuente se toma como de potencia fija, 70 W. También cumplen R2 y R3, dos R2 o dos R3, pero cuestan más; la elección incluye la lámpara de tamaño no estándar.*
+
+??? note "Desarrollo del problema 2.61"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_61.md"
 
 ??? example "Código del problema 2.61"
 
@@ -1718,6 +1978,10 @@ Seis pares posibles: I = √(70/(Rx ∥ Ry)) debe quedar entre 1.14 y 1.26 A; se
 
 p = Σ v·i; W = p·t; costo = W·tarifa de 6 centavos por kWh.
 
+??? note "Desarrollo del problema 2.62"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_62.md"
+
 ??? example "Código del problema 2.62"
 
     === "Python"
@@ -1736,11 +2000,23 @@ p = Σ v·i; W = p·t; costo = W·tarifa de 6 centavos por kWh.
 
 <div class="problema" id="p2-63" markdown>
 
+[![Esquema del problema 2.63](img/cap02/esquema-problema-2-63.png){ align=right width="160" loading="lazy" }](img/cap02/esquema-problema-2-63.png)
+
 **2.63** — R derivación = 0.04002 Ω; p derivación = 0.9996 W
 
 En paralelo con el medidor: misma tensión (0.2 V); la derivación lleva el resto de la corriente.
 
+??? note "Desarrollo del problema 2.63"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_63.md"
+
 ??? example "Código del problema 2.63"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_63.cir"
+        ```
 
     === "Python"
 
@@ -1764,6 +2040,10 @@ En paralelo con el medidor: misma tensión (0.2 V); la derivación lleva el rest
 
 Con Rx = 0 circula la corriente máxima; con Rx al máximo, la mínima.
 
+??? note "Desarrollo del problema 2.64"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_64.md"
+
 ??? example "Código del problema 2.64"
 
     === "Python"
@@ -1782,9 +2062,15 @@ Con Rx = 0 circula la corriente máxima; con Rx al máximo, la mínima.
 
 <div class="problema" id="p2-65" markdown>
 
+[![Esquema del problema 2.65](img/cap02/esquema-problema-2-65.png){ align=right width="160" loading="lazy" }](img/cap02/esquema-problema-2-65.png)
+
 **2.65** — Rn = 4000 Ω
 
 Rn = Vfe/Ife − Rm.
+
+??? note "Desarrollo del problema 2.65"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_65.md"
 
 ??? example "Código del problema 2.65"
 
@@ -1804,11 +2090,23 @@ Rn = Vfe/Ife − Rm.
 
 <div class="problema" id="p2-66" markdown>
 
+[![Esquema del problema 2.66](img/cap02/esquema-problema-2-66.png){ align=right width="160" loading="lazy" }](img/cap02/esquema-problema-2-66.png)
+
 **2.66** — a) Rn = 800 kΩ; b) p = 2 mW
 
 Ife = 1/(20 kΩ/V) = 50 μA; Rn = 50/Ife − Rm; p = Ife²·Rn.
 
+??? note "Desarrollo del problema 2.66"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_66.md"
+
 ??? example "Código del problema 2.66"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_66.cir"
+        ```
 
     === "Python"
 
@@ -1831,6 +2129,10 @@ Ife = 1/(20 kΩ/V) = 50 μA; Rn = 50/Ife − Rm; p = Ife²·Rn.
 **2.67** — a) Vo = 4 V; b) Vo' = 2.857 V; c) error 6 kΩ = 28.57 %; d) error 36 kΩ = 6.25 %
 
 Divisor de corriente; el voltímetro queda en paralelo con 4 kΩ.
+
+??? note "Desarrollo del problema 2.67"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_67.md"
 
 ??? example "Código del problema 2.67"
 
@@ -1862,6 +2164,10 @@ Divisor de corriente; el voltímetro queda en paralelo con 4 kΩ.
 
 Reducción serie-paralelo con y sin el 1 Ω del amperímetro.
 
+??? note "Desarrollo del problema 2.68"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_68.md"
+
 ??? example "Código del problema 2.68"
 
     === "SPICE (Interactivo)"
@@ -1891,6 +2197,10 @@ Reducción serie-paralelo con y sin el 1 Ω del amperímetro.
 **2.69** — a) Vo sin medidor = 1.29 V; a) Vo con medidor = 1.278 V; b) Vo sin medidor = 10 V; b) Vo con medidor = 9.302 V; c) Vo sin medidor = 30.77 V; c) Vo con medidor = 25 V
 
 Divisor de tensión; el medidor pone 100 kΩ en paralelo con R2.
+
+??? note "Desarrollo del problema 2.69"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_69.md"
 
 ??? example "Código del problema 2.69"
 
@@ -1922,6 +2232,10 @@ Divisor de tensión; el medidor pone 100 kΩ en paralelo con R2.
 
 Divisores de tensión; al mover la tierra se resta va a todas las tensiones de nodo.
 
+??? note "Desarrollo del problema 2.70"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_70.md"
+
 ??? example "Código del problema 2.70"
 
     === "SPICE (Interactivo)"
@@ -1952,6 +2266,10 @@ Divisores de tensión; al mover la tierra se resta va a todas las tensiones de n
 
 Ley de Ohm en la malla: RL = Vs/iL − R1.
 
+??? note "Desarrollo del problema 2.71"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_71.md"
+
 ??? example "Código del problema 2.71"
 
     === "Python"
@@ -1975,6 +2293,10 @@ Ley de Ohm en la malla: RL = Vs/iL − R1.
 **2.72** — Vo = 5 V
 
 Puente simétrico (sin corriente en el 2 Ω); divisor.
+
+??? note "Desarrollo del problema 2.72"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_72.md"
 
 ??? example "Código del problema 2.72"
 
@@ -2006,6 +2328,10 @@ Puente simétrico (sin corriente en el 2 Ω); divisor.
 
 Divisor de corriente: I/2 en cada rama si R = 20 + Rx.
 
+??? note "Desarrollo del problema 2.73"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_73.md"
+
 ??? example "Código del problema 2.73"
 
     === "Python"
@@ -2030,6 +2356,10 @@ Divisor de corriente: I/2 en cada rama si R = 20 + Rx.
 
 Alta: sólo R3; media: R2 + R3; baja: R1 + R2 + R3. R total = 6 V/I menos fusible y motor.
 
+??? note "Desarrollo del problema 2.74"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_74.md"
+
 ??? example "Código del problema 2.74"
 
     === "Python"
@@ -2053,6 +2383,10 @@ Alta: sólo R3; media: R2 + R3; baja: R1 + R2 + R3. R total = 6 V/I menos fusibl
 **2.75** — Rab = 2 Ω
 
 Cada puente es simétrico (1 Ω): su rama central no conduce y vale 2 ∥ 2 = 1 Ω, nivel por nivel.
+
+??? note "Desarrollo del problema 2.75"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_75.md"
 
 ??? example "Código del problema 2.75"
 
@@ -2086,6 +2420,10 @@ Cada puente es simétrico (1 Ω): su rama central no conduce y vale 2 ∥ 2 = 1 
 
 Puentes simétricos anidados: cada uno vale 1 Ω visto desde su entrada; Rab = 1 + 1.
 
+??? note "Desarrollo del problema 2.76"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_76.md"
+
 ??? example "Código del problema 2.76"
 
     === "SPICE (Interactivo)"
@@ -2114,6 +2452,10 @@ Puentes simétricos anidados: cada uno vale 1 Ω visto desde su entrada; Rab = 1
 
 Búsqueda exhaustiva de combinaciones serie-paralelo con 1, 2, … resistores; la primera exacta. *Nota: Hay otras combinaciones con el mismo número mínimo de resistores; ninguna usa menos.*
 
+??? note "Desarrollo del problema 2.77"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_77.md"
+
 ??? example "Código del problema 2.77"
 
     === "Python"
@@ -2137,6 +2479,10 @@ Búsqueda exhaustiva de combinaciones serie-paralelo con 1, 2, … resistores; l
 **2.78** — vo/vs = $\dfrac{1-\alpha}{2-\alpha}$
 
 El cursor unido a tierra anula αR; divisor de tensión entre R y (1 − α)R.
+
+??? note "Desarrollo del problema 2.78"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_78.md"
 
 ??? example "Código del problema 2.78"
 
@@ -2162,6 +2508,10 @@ El cursor unido a tierra anula αR; divisor de tensión entre R y (1 − α)R.
 
 i = p/v = 40 mA; Rx toma los 3 V restantes.
 
+??? note "Desarrollo del problema 2.79"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_79.md"
+
 ??? example "Código del problema 2.79"
 
     === "Python"
@@ -2186,7 +2536,17 @@ i = p/v = 40 mA; Rx toma los 3 V restantes.
 
 Con la misma tensión de salida, p = v²/R: v² = 120 V². *Nota: Se modela el amplificador como una fuente de tensión ideal (sin resistencia interna).*
 
+??? note "Desarrollo del problema 2.80"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_80.md"
+
 ??? example "Código del problema 2.80"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap02/problemas/problema_2_80.cir"
+        ```
 
     === "Python"
 
@@ -2209,6 +2569,10 @@ Con la misma tensión de salida, p = v²/R: v² = 120 V². *Nota: Se modela el a
 **2.81** — R1 = 38 kΩ; R2 = 3.333 kΩ
 
 Rp = R2 ∥ 5k = 0.05·Req = 2 kΩ; R1 = Req − Rp.
+
+??? note "Desarrollo del problema 2.81"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_81.md"
 
 ??? example "Código del problema 2.81"
 
@@ -2233,6 +2597,10 @@ Rp = R2 ∥ 5k = 0.05·Req = 2 kΩ; R1 = Req − Rp.
 **2.82** — a) R12 = 88.33 Ω; b) R13 = 108.3 Ω; c) R14 = 100 Ω
 
 Los terminales libres no conducen: serie-paralelo entre los dos elegidos. *Nota: El rectángulo del dibujo es el contorno del encapsulado (la muesca lo indica), no un conductor.*
+
+??? note "Desarrollo del problema 2.82"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_82.md"
 
 ??? example "Código del problema 2.82"
 
@@ -2263,6 +2631,10 @@ Los terminales libres no conducen: serie-paralelo entre los dos elegidos. *Nota:
 **2.83** — R1 = 500 Ω; R2 = 360 Ω; I fusible = 49.79 mA; V dispositivo 1 = 8.963 V; V dispositivo 2 = 23.9 V
 
 Divisor R1–R2 diseñado sin la caída del fusible; luego se verifica con ella por análisis nodal. *Nota: Es un diseño posible entre muchos: cualquier corriente de R2 hasta 35 mA respeta el fusible. Los 2 Ω del fusible bajan las tensiones a unos 23.9 V y 8.96 V, menos de 0.5 % de error.*
+
+??? note "Desarrollo del problema 2.83"
+
+    --8<-- "src/course/respuestas/cap02/desarrollo/problema_2_83.md"
 
 ??? example "Código del problema 2.83"
 

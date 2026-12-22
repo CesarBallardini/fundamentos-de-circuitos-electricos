@@ -1,172 +1,202 @@
 {
  "ejemplo 2.1": {
-  "circuito": null,
-  "spice": null,
+  "circuito": false,
+  "spice": false,
   "motivo": ""
  },
  "práctica 2.1": {
-  "circuito": null,
-  "spice": null,
+  "circuito": false,
+  "spice": false,
   "motivo": ""
  },
  "ejemplo 2.2": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 2.2": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 2.3": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 2.3": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "la incógnita es la resistencia; ngspice necesita su valor"
  },
  "ejemplo 2.4": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide contar ramas, nodos y lazos"
  },
  "práctica 2.4": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide contar ramas, nodos y lazos"
  },
  "ejemplo 2.5": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 2.5": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 2.6": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 2.6": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 2.7": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 2.7": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 2.8": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 2.8": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 2.9": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 2.9": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 2.10": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 2.10": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 2.11": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 2.11": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 2.12": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 2.12": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 2.13": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 2.13": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 2.14": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide una transformación de resistencias, sin tensiones ni corrientes que simular"
  },
  "práctica 2.14": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide una transformación de resistencias, sin tensiones ni corrientes que simular"
  },
  "ejemplo 2.15": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 2.15": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 2.16": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 2.16": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 2.17": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide un diseño"
  },
  "práctica 2.17": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide un diseño"
+ },
+ "propio 2.1": {
+  "circuito": true,
+  "spice": true,
   "motivo": ""
+ },
+ "propio 2.3": {
+  "circuito": true,
+  "spice": true,
+  "motivo": ""
+ },
+ "propio 2.5": {
+  "circuito": true,
+  "spice": true,
+  "motivo": ""
+ },
+ "propio 2.6": {
+  "circuito": true,
+  "spice": true,
+  "motivo": ""
+ },
+ "propio 2.7": {
+  "circuito": true,
+  "spice": true,
+  "motivo": ""
+ },
+ "propio 2.8": {
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide contar ramas, nodos y lazos de una red sin valores"
  }
 }

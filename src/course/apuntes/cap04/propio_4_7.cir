@@ -1,0 +1,33 @@
+Ejemplo propio 4.7 - sensibilidad de un puente casi equilibrado
+* t: + de la fuente de 10 V; P y Q: puntos medios; Rm: el galvanometro, I = (v(P) - v(Q))/50 de P hacia Q.
+* Copias: _a con Rx = 2.1 kohm, y _b, _c, _d con 2002, 2020 y 2200 ohm.
+V_a t_a 0 DC 10
+R1_a t_a P_a 1k
+R2_a P_a 0 2k
+R3_a t_a Q_a 1k
+Rx_a Q_a 0 2100
+Rm_a P_a Q_a 50
+V_b t_b 0 DC 10
+R1_b t_b P_b 1k
+R2_b P_b 0 2k
+R3_b t_b Q_b 1k
+Rx_b Q_b 0 2002
+Rm_b P_b Q_b 50
+V_c t_c 0 DC 10
+R1_c t_c P_c 1k
+R2_c P_c 0 2k
+R3_c t_c Q_c 1k
+Rx_c Q_c 0 2020
+Rm_c P_c Q_c 50
+V_d t_d 0 DC 10
+R1_d t_d P_d 1k
+R2_d P_d 0 2k
+R3_d t_d Q_d 1k
+Rx_d Q_d 0 2200
+Rm_d P_d Q_d 50
+* respuesta: I = (v(P_a)-v(Q_a))/50
+* respuesta: I con 2002 Ω = (v(P_b)-v(Q_b))/50
+* respuesta: I con 2020 Ω = (v(P_c)-v(Q_c))/50
+* respuesta: I con 2200 Ω = (v(P_d)-v(Q_d))/50
+.op
+.end

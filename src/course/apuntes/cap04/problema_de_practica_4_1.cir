@@ -1,0 +1,14 @@
+Problema de practica 4.1 - proporcionalidad en un divisor de corriente (figura 4.3)
+* Dos copias: is = 15 A (_15) e is = 30 A (_30); o: nodo de la salida vo.
+I_15 0 1_15 DC 15
+R2_15 1_15 0 2
+R6_15 1_15 o_15 6
+R4_15 o_15 0 4
+I_30 0 1_30 DC 30
+R2_30 1_30 0 2
+R6_30 1_30 o_30 6
+R4_30 o_30 0 4
+* respuesta: vo con 15 A = v(o_15)
+* respuesta: vo con 30 A = v(o_30)
+.op
+.end

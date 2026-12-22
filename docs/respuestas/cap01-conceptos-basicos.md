@@ -7,6 +7,8 @@ Las magnitudes van en unidades del SI.
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
 y Octave: tres programas sueltos, que se pueden copiar y correr por separado, y que las pruebas comparan
 con estas respuestas.
+Los problemas desarrollados tienen además la caja «Desarrollo del problema», con el planteo, las
+ecuaciones, la solución y su verificación.
 
 ## Sección 1.3
 
@@ -15,6 +17,10 @@ con estas respuestas.
 **1.1** — a) q = −0.1039 C; b) q = −0.1987 C; c) q = −3.941 C; d) q = −26.08 C
 
 q = −n·e, con e = 1.602×10⁻¹⁹ C. *Nota: El signo negativo es el de la carga del electrón; en módulo son las mismas cifras.*
+
+??? note "Desarrollo del problema 1.1"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_1.md"
 
 ??? example "Código del problema 1.1"
 
@@ -38,6 +44,10 @@ q = −n·e, con e = 1.602×10⁻¹⁹ C. *Nota: El signo negativo es el de la c
 
 i = dq/dt, derivando cada expresión (regla del producto en e).
 
+??? note "Desarrollo del problema 1.2"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_2.md"
+
 ??? example "Código del problema 1.2"
 
     === "Python"
@@ -59,6 +69,10 @@ i = dq/dt, derivando cada expresión (regla del producto en e).
 **1.3** — a) q = $3t+1$ C; b) q = $t^2+5t$ mC; c) q = $2\sin(10t+\pi/6)+1$ μC; d) q = $0.16-e^{-30t}\,(0.16\cos 40t+0.12\sin 40t)$ C
 
 q(t) = q(0) + ∫₀ᵗ i dτ. *Nota: En a la condición inicial impresa como «a(0) = 1 C» se toma como q(0) = 1 C.*
+
+??? note "Desarrollo del problema 1.3"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_3.md"
 
 ??? example "Código del problema 1.3"
 
@@ -82,6 +96,10 @@ q(t) = q(0) + ∫₀ᵗ i dτ. *Nota: En a la condición inicial impresa como «
 
 q = I·t con corriente constante.
 
+??? note "Desarrollo del problema 1.4"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_4.md"
+
 ??? example "Código del problema 1.4"
 
     === "Python"
@@ -103,6 +121,10 @@ q = I·t con corriente constante.
 **1.5** — q = 25 C
 
 q = ∫₀¹⁰ (t/2) dt = t²/4 evaluada en 10 s.
+
+??? note "Desarrollo del problema 1.5"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_5.md"
 
 ??? example "Código del problema 1.5"
 
@@ -128,6 +150,10 @@ q = ∫₀¹⁰ (t/2) dt = t²/4 evaluada en 10 s.
 
 i = dq/dt: pendiente de cada tramo recto de q(t).
 
+??? note "Desarrollo del problema 1.6"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_6.md"
+
 ??? example "Código del problema 1.6"
 
     === "Python"
@@ -151,6 +177,10 @@ i = dq/dt: pendiente de cada tramo recto de q(t).
 **1.7** — i(t) = 25 A en 0 < t < 2 s, -25 A en 2 < t < 6 s, 25 A en 6 < t < 8 s
 
 i = dq/dt: pendiente de cada tramo recto de q(t). *Nota: El problema pide el gráfico; se da la corriente constante de cada tramo, que lo define.*
+
+??? note "Desarrollo del problema 1.7"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_7.md"
 
 ??? example "Código del problema 1.7"
 
@@ -176,6 +206,10 @@ i = dq/dt: pendiente de cada tramo recto de q(t). *Nota: El problema pide el gr�
 
 q = ∫ i dt, área bajo la curva i(t).
 
+??? note "Desarrollo del problema 1.8"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_8.md"
+
 ??? example "Código del problema 1.8"
 
     === "Python"
@@ -199,6 +233,10 @@ q = ∫ i dt, área bajo la curva i(t).
 **1.9** — a) q(1 s) = 10 C; b) q(3 s) = 22.5 C; c) q(5 s) = 30 C
 
 q = ∫₀ᵗ i dτ por áreas de trapecios bajo i(t).
+
+??? note "Desarrollo del problema 1.9"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_9.md"
 
 ??? example "Código del problema 1.9"
 
@@ -224,6 +262,10 @@ q = ∫₀ᵗ i dτ por áreas de trapecios bajo i(t).
 
 q = I·t con corriente constante.
 
+??? note "Desarrollo del problema 1.10"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_10.md"
+
 ??? example "Código del problema 1.10"
 
     === "Python"
@@ -245,6 +287,10 @@ q = I·t con corriente constante.
 **1.11** — q = 3672 C; W = 4406 J
 
 q = I·t; W = V·q con tensión y corriente constantes.
+
+??? note "Desarrollo del problema 1.11"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_11.md"
 
 ??? example "Código del problema 1.11"
 
@@ -268,6 +314,10 @@ q = I·t; W = V·q con tensión y corriente constantes.
 
 q(t) = ∫₀ᵗ i dτ por tramos: parábola, rectas y constante. *Nota: El problema pide el gráfico; se da q(t) por tramos y sus valores en los quiebres, que lo definen.*
 
+??? note "Desarrollo del problema 1.12"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_12.md"
+
 ??? example "Código del problema 1.12"
 
     === "Python"
@@ -289,6 +339,10 @@ q(t) = ∫₀ᵗ i dτ por tramos: parábola, rectas y constante. *Nota: El prob
 **1.13** — a) p(0.3 s) = 0.5976 W; b) W = 45.23 mJ
 
 i = dq/dt; p = v·i = 0.2π sen 8πt W; W = ∫₀^0.6 p dt en forma cerrada.
+
+??? note "Desarrollo del problema 1.13"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_13.md"
 
 ??? example "Código del problema 1.13"
 
@@ -312,6 +366,10 @@ i = dq/dt; p = v·i = 0.2π sen 8πt W; W = ∫₀^0.6 p dt en forma cerrada.
 
 q = ∫₀¹ i dt en forma cerrada; p = v·i. *Nota: Se toma q como la carga que pasó entre 0 y 1 s. La potencia absorbida es negativa: en ese instante el dispositivo entrega potencia.*
 
+??? note "Desarrollo del problema 1.14"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_14.md"
+
 ??? example "Código del problema 1.14"
 
     === "Python"
@@ -333,6 +391,10 @@ q = ∫₀¹ i dt en forma cerrada; p = v·i. *Nota: Se toma q como la carga que
 **1.15** — a) q = 1.473 C; b) p(t) = $-90e^{-4t}$ W; c) W = −22.5 J
 
 v = 5 di/dt; p = v·i; q y W integrando exponenciales en forma cerrada. *Nota: La potencia y la energía absorbidas son negativas: el dispositivo entrega energía.*
+
+??? note "Desarrollo del problema 1.15"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_15.md"
 
 ??? example "Código del problema 1.15"
 
@@ -357,6 +419,10 @@ v = 5 di/dt; p = v·i; q y W integrando exponenciales en forma cerrada. *Nota: L
 **1.16** — a) p(t) = $150t$ mW en 0–2 s, $150t-600$ mW en 2–4 s, 0 después; W de 0 a 2 s = 300 mJ; W de 2 a 4 s = −300 mJ; b) W = 0 mJ
 
 p = v·i por tramos; W = ∫₀⁴ p dt por tramos. *Nota: La potencia salta de 300 mW a −300 mW en 2 s; las dos áreas se cancelan, así que la energía neta absorbida en 0–4 s es nula.*
+
+??? note "Desarrollo del problema 1.16"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_16.md"
 
 ??? example "Código del problema 1.16"
 
@@ -384,6 +450,10 @@ p = v·i por tramos; W = ∫₀⁴ p dt por tramos. *Nota: La potencia salta de 
 
 Conservación de la potencia: Σ p = 0. *Nota: Se toman los datos como potencias absorbidas (convención pasiva): p3 > 0, el elemento 3 la recibe.*
 
+??? note "Desarrollo del problema 1.17"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_17.md"
+
 ??? example "Código del problema 1.17"
 
     === "Python"
@@ -407,6 +477,10 @@ Conservación de la potencia: Σ p = 0. *Nota: Se toman los datos como potencias
 **1.18** — p1 = −300 W; p2 = 100 W; p3 = 280 W; p4 = −32 W; p5 = −48 W
 
 Convención pasiva: p = v·i, negativa si la corriente entra por el terminal −.
+
+??? note "Desarrollo del problema 1.18"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_18.md"
 
 ??? example "Código del problema 1.18"
 
@@ -438,6 +512,10 @@ Convención pasiva: p = v·i, negativa si la corriente entra por el terminal −
 
 LCK en el nodo superior: 4 = 1 + I.
 
+??? note "Desarrollo del problema 1.19"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_19.md"
+
 ??? example "Código del problema 1.19"
 
     === "SPICE (Interactivo)"
@@ -467,6 +545,10 @@ LCK en el nodo superior: 4 = 1 + I.
 **1.20** — Vo = 18 V; V(C) = −10 V
 
 LTK en la malla izquierda: 30 = 12 + Vo.
+
+??? note "Desarrollo del problema 1.20"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_20.md"
 
 ??? example "Código del problema 1.20"
 
@@ -498,6 +580,10 @@ LTK en la malla izquierda: 30 = 12 + Vo.
 
 I = P/V; q = I·t; n = q/e.
 
+??? note "Desarrollo del problema 1.21"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_21.md"
+
 ??? example "Código del problema 1.21"
 
     === "Python"
@@ -519,6 +605,10 @@ I = P/V; q = I·t; n = q/e.
 **1.22** — q = 60 C
 
 q = I·t con corriente constante.
+
+??? note "Desarrollo del problema 1.22"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_22.md"
 
 ??? example "Código del problema 1.22"
 
@@ -542,6 +632,10 @@ q = I·t con corriente constante.
 
 W = P·t; costo = W·tarifa.
 
+??? note "Desarrollo del problema 1.23"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_23.md"
+
 ??? example "Código del problema 1.23"
 
     === "Python"
@@ -563,6 +657,10 @@ W = P·t; costo = W·tarifa.
 **1.24** — W = 0.96 kWh; costo = 8.16 centavos
 
 W = P·t; costo = W·tarifa.
+
+??? note "Desarrollo del problema 1.24"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_24.md"
 
 ??? example "Código del problema 1.24"
 
@@ -586,6 +684,10 @@ W = P·t; costo = W·tarifa.
 
 W = P·t; costo = W·tarifa.
 
+??? note "Desarrollo del problema 1.25"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_25.md"
+
 ??? example "Código del problema 1.25"
 
     === "Python"
@@ -607,6 +709,10 @@ W = P·t; costo = W·tarifa.
 **1.26** — a) I = 0.08 A; b) P = 0.48 W; c) W = 0.0048 kWh
 
 I = capacidad/tiempo; P = V·I; W = P·t. *Nota: El «ciclo de vida» de 10 h se toma como el tiempo en que se descarga por completo a corriente constante.*
+
+??? note "Desarrollo del problema 1.26"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_26.md"
 
 ??? example "Código del problema 1.26"
 
@@ -630,6 +736,10 @@ I = capacidad/tiempo; P = V·I; W = P·t. *Nota: El «ciclo de vida» de 10 h se
 
 q = I·t; W = ∫ v·I dt con v lineal en t; costo = W·tarifa.
 
+??? note "Desarrollo del problema 1.27"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_27.md"
+
 ??? example "Código del problema 1.27"
 
     === "Python"
@@ -651,6 +761,10 @@ q = I·t; W = ∫ v·I dt con v lineal en t; costo = W·tarifa.
 **1.28** — a) I = 0.25 A; W = 262.8 kWh; b) costo = 31.54 dólares
 
 I = P/V; W = P·t; costo = W·tarifa. *Nota: Se toma un año de 365 días.*
+
+??? note "Desarrollo del problema 1.28"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_28.md"
 
 ??? example "Código del problema 1.28"
 
@@ -674,6 +788,10 @@ I = P/V; W = P·t; costo = W·tarifa. *Nota: Se toma un año de 365 días.*
 
 W = Σ P·t; costo = W·tarifa.
 
+??? note "Desarrollo del problema 1.29"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_29.md"
+
 ??? example "Código del problema 1.29"
 
     === "Python"
@@ -696,6 +814,10 @@ W = Σ P·t; costo = W·tarifa.
 
 Cargo fijo más cada escalón por su tarifa.
 
+??? note "Desarrollo del problema 1.30"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_30.md"
+
 ??? example "Código del problema 1.30"
 
     === "Python"
@@ -717,6 +839,10 @@ Cargo fijo más cada escalón por su tarifa.
 **1.31** — W = 350.4 kWh; costo = 42.05 dólares
 
 W = Σ P·t por día, por 365 días; costo = W·tarifa. *Nota: Se toma un año de 365 días.*
+
+??? note "Desarrollo del problema 1.31"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_31.md"
 
 ??? example "Código del problema 1.31"
 
@@ -742,6 +868,10 @@ W = Σ P·t por día, por 365 días; costo = W·tarifa. *Nota: Se toma un año d
 
 t = q/I.
 
+??? note "Desarrollo del problema 1.32"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_32.md"
+
 ??? example "Código del problema 1.32"
 
     === "Python"
@@ -763,6 +893,10 @@ t = q/I.
 **1.33** — q = 6 C
 
 q = I·t con corriente constante.
+
+??? note "Desarrollo del problema 1.33"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_33.md"
 
 ??? example "Código del problema 1.33"
 
@@ -788,6 +922,10 @@ q = I·t con corriente constante.
 
 W = Σ P·Δt sobre los escalones; P media = W/24 h. *Nota: Los escalones se leen del eje horario de la figura: 6–8 de la mañana y 6–10 de la noche. «Potencia promedio por hora» se toma como la potencia media del día.*
 
+??? note "Desarrollo del problema 1.34"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_34.md"
+
 ??? example "Código del problema 1.34"
 
     === "Python"
@@ -812,6 +950,10 @@ W = Σ P·Δt sobre los escalones; P media = W/24 h. *Nota: Los escalones se lee
 
 W = Σ P·Δt con escalones de 5 min = 1/12 h. *Nota: Las marcas 8.05, 8.10, … del eje se leen como horas y minutos (8:05, 8:10, …).*
 
+??? note "Desarrollo del problema 1.35"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_35.md"
+
 ??? example "Código del problema 1.35"
 
     === "Python"
@@ -833,6 +975,10 @@ W = Σ P·Δt con escalones de 5 min = 1/12 h. *Nota: Las marcas 8.05, 8.10, …
 **1.36** — a) I = 4 A; b) t = 6667 días
 
 I = capacidad/t; t = capacidad/I. *Nota: Se supone que toda la capacidad nominal se entrega a cualquier corriente.*
+
+??? note "Desarrollo del problema 1.36"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_36.md"
 
 ??? example "Código del problema 1.36"
 
@@ -856,6 +1002,10 @@ I = capacidad/t; t = capacidad/I. *Nota: Se supone que toda la capacidad nominal
 
 W = V·q con q = 40 Ah = 144 000 C.
 
+??? note "Desarrollo del problema 1.37"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_37.md"
+
 ??? example "Código del problema 1.37"
 
     === "Python"
@@ -878,6 +1028,10 @@ W = V·q con q = 40 Ah = 144 000 C.
 
 W = P·t.
 
+??? note "Desarrollo del problema 1.38"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_38.md"
+
 ??? example "Código del problema 1.38"
 
     === "Python"
@@ -899,6 +1053,10 @@ W = P·t.
 **1.39** — W = 2.4 kWh; costo = 24 centavos
 
 W = P·t; costo = W·tarifa.
+
+??? note "Desarrollo del problema 1.39"
+
+    --8<-- "src/course/respuestas/cap01/desarrollo/problema_1_39.md"
 
 ??? example "Código del problema 1.39"
 

@@ -235,40 +235,60 @@ El libro reserva el nombre de ca para la variación senoidal; una corriente pued
 
 ![Dos gráficas de corriente en función del tiempo: a) una recta horizontal de valor constante I; b) una senoide i que oscila alrededor de cero.](img/cap01/fig-1-04.png)
 
-### Ejemplo: de la carga a la corriente y de vuelta
+### Ejemplo propio 1.1: de la carga a la corriente y de vuelta
 
-**Enunciado.**
 La carga que entra por un terminal de un elemento es $q(t) = 4\left(1 - e^{-5t}\right)\ \text{mC}$ para $t \ge 0$.
-Hallar la corriente $i(t)$ y sus valores en $t = 0$ y en $t = 0.2\ \text{s}$; calcular la carga que entra entre $t = 0$ y $t = 0.2\ \text{s}$, y a cuántas cargas elementales equivale.
+Se piden la corriente $i(t)$ y sus valores en $t = 0$ y en $t = 0.2\ \text{s}$, la carga que entra entre $t = 0$ y $t = 0.2\ \text{s}$, y a cuántas cargas elementales equivale.
 
-**Planteo.**
+*Planteo.*
 La carga crece desde cero y se acerca a 4 mC, como la de un capacitor que se carga.
 Su pendiente es grande al principio y casi nula después, así que la corriente debería comenzar en un máximo y decaer.
+Se recorren las dos ecuaciones de la sección: la (1.1) para pasar de la carga a la corriente, y la (1.2) para volver de la corriente a la carga.
 
-**Solución.**
-Derivando con la ecuación (1.1), y recordando que mC/s es mA:
+*Ecuaciones.*
+
+$$
+i = \frac{dq}{dt}, \qquad Q = \int_{0}^{0.2} i\,dt, \qquad n = \frac{Q}{|e|}
+$$
+
+*Solución.*
+Derivando, y recordando que mC/s es mA:
 
 $$
 i(t) = \frac{dq}{dt} = 4\cdot 5\,e^{-5t} = 20\,e^{-5t}\ \text{mA}
 $$
 
-En los instantes pedidos, $i(0) = 20\ \text{mA}$ e $i(0.2) = 20\,e^{-1} \approx 7.36\ \text{mA}$.
+En los instantes pedidos, $i(0) = 20\ \text{mA}$ e $i(0.2) = 20\,e^{-1} = 7.3576\ \text{mA}$.
 
-La carga transferida se obtiene de la ecuación (1.2):
-
-$$
-Q = \int_{0}^{0.2} 20\,e^{-5t}\,dt = \left[-4\,e^{-5t}\right]_{0}^{0.2} = 4\left(1 - e^{-1}\right) \approx 2.53\ \text{mC}
-$$
-
-En número de cargas elementales:
+La carga transferida es
 
 $$
-n = \frac{2.53\times10^{-3}\ \text{C}}{1.602\times10^{-19}\ \text{C}} \approx 1.58\times10^{16}
+Q = \int_{0}^{0.2} 20\,e^{-5t}\,dt = \left[-4\,e^{-5t}\right]_{0}^{0.2} = 4\left(1 - e^{-1}\right) = 2.5285\ \text{mC}
 $$
 
-**Verificación.**
+y en número de cargas elementales
+
+$$
+n = \frac{2.5285\times10^{-3}\ \text{C}}{1.602\times10^{-19}\ \text{C}} = 1.578\times10^{16}
+$$
+
+*Verificación.*
 El resultado coincide con $q(0.2) - q(0) = 4(1 - e^{-1})$ mC, como debe ser: integrar la derivada devuelve la diferencia de la función original.
 Integrando hasta $t \to \infty$ se obtiene 4 mC, el valor final de $q(t)$.
+
+??? example "Código del ejemplo propio 1.1"
+
+    === "Python"
+
+        ```python title="propio_1_1.py"
+        --8<-- "src/course/apuntes/cap01/propio_1_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_1_1.m"
+        --8<-- "src/course/apuntes/cap01/propio_1_1.m"
+        ```
 
 ### Ejemplo 1.1 del libro: la carga de 4600 electrones
 
@@ -309,6 +329,44 @@ El orden de magnitud también es coherente: 1 C reúne unos $6.24\times10^{18}$ 
 
         ```matlab title="ejemplo_1_1.m"
         --8<-- "src/course/apuntes/cap01/ejemplo_1_1.m"
+        ```
+
+#### Problema de práctica 1.1: la carga de dos millones de protones
+
+Se pide la carga que suman dos millones de protones (p. 8).
+Respuesta del libro: $q = +3.204\times10^{-13}\ \text{C}$.
+
+*Planteo.*
+Es el ejemplo 1.1 con partículas de signo opuesto: cada protón lleva la carga elemental positiva, $+1.602\times10^{-19}$ C.
+La carga del conjunto debe ser positiva y, como en el ejemplo, de un orden de magnitud pequeño.
+
+*Ecuaciones.*
+
+$$
+q = n\,|e|, \qquad n = 2\times10^{6}
+$$
+
+*Solución.*
+
+$$
+q = 2\times10^{6} \times 1.602\times10^{-19}\ \text{C} = 3.204\times10^{-13}\ \text{C} = 0.3204\ \text{pC}
+$$
+
+*Comprobación.*
+La proporción con el ejemplo 1.1 da el mismo resultado sin repetir el producto: la cantidad de partículas crece en un factor $2\times10^{6}/4600 = 434.78$, y $434.78 \times 7.369\times10^{-16} = 3.204\times10^{-13}$ C, con el signo cambiado porque las partículas son protones.
+
+??? example "Código del problema de práctica 1.1"
+
+    === "Python"
+
+        ```python title="problema_de_practica_1_1.py"
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_1_1.m"
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_1.m"
         ```
 
 ### Ejemplo 1.2 del libro: de la carga a la corriente
@@ -364,6 +422,51 @@ que coincide con $10\pi$ en las cuatro cifras.
         --8<-- "src/course/apuntes/cap01/ejemplo_1_2.m"
         ```
 
+#### Problema de práctica 1.2: de una carga exponencial a la corriente
+
+Se cambia la carga del ejemplo 1.2 por $q = 10 - 10e^{-2t}$ mC y se pide la corriente en $t = 0.5$ s (p. 8).
+Respuesta del libro: $i = 7.36\ \text{mA}$.
+
+*Planteo.*
+Como en el ejemplo, el dato es la carga y la incógnita la corriente, que se obtiene derivando con la ecuación (1.1).
+La carga parte de cero y crece hacia 10 mC con una pendiente que disminuye, de modo que la corriente es positiva y decreciente.
+
+*Ecuaciones.*
+La constante no aporta a la derivada, y la de la exponencial agrega el factor $-2$:
+
+$$
+i = \frac{dq}{dt} = -10 \times (-2)\,e^{-2t} = 20\,e^{-2t}\ \text{mA}
+$$
+
+*Solución.*
+
+$$
+i(0.5) = 20\,e^{-1} = 20 \times 0.367879 = 7.3576\ \text{mA} \approx 7.36\ \text{mA}
+$$
+
+*Comprobación.*
+El cociente incremental centrado, con un paso de 1 ms, no usa la derivada obtenida: $q(0.501) = 6.3285558$ mC y $q(0.499) = 6.3138406$ mC, de modo que
+
+$$
+i(0.5) \approx \frac{6.3285558 - 6.3138406}{0.002} = 7.3576\ \text{mA}
+$$
+
+que coincide en las cinco cifras.
+
+??? example "Código del problema de práctica 1.2"
+
+    === "Python"
+
+        ```python title="problema_de_practica_1_2.py"
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_1_2.m"
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_2.m"
+        ```
+
 ### Ejemplo 1.3 del libro: de la corriente a la carga
 
 Por un terminal circula $i = 3t^2 - t$ A y se pide la carga total que entra entre $t = 1$ s y $t = 2$ s (p. 9).
@@ -412,7 +515,47 @@ La corriente media del intervalo es $5.5\ \text{C} / 1\ \text{s} = 5.5$ A, entre
         --8<-- "src/course/apuntes/cap01/ejemplo_1_3.m"
         ```
 
-Para practicar esta sección con las respuestas del libro a la vista: el problema de práctica 1.2 (derivar una exponencial) y el 1.3 (integrar una corriente definida por tramos).
+#### Problema de práctica 1.3: la carga de una corriente por tramos
+
+Por un elemento circulan 2 A constantes entre 0 y 1 s y $2t^2$ A a partir de 1 s; se pide la carga que entra entre 0 y 2 s (p. 9).
+Respuesta del libro: $Q = 6.667\ \text{C}$.
+
+*Planteo.*
+La incógnita es la carga transferida, que da la ecuación (1.2).
+La corriente cambia de expresión en $t = 1$ s, así que la integral se parte en dos tramos y cada uno se integra con su propia expresión.
+Las dos expresiones valen 2 A en $t = 1$ s: la corriente no tiene saltos.
+
+*Ecuaciones.*
+
+$$
+Q = \int_{0}^{1} 2\,dt + \int_{1}^{2} 2t^2\,dt, \qquad \int 2t^2\,dt = \frac{2t^3}{3}
+$$
+
+*Solución.*
+El primer tramo es un rectángulo de 2 A por 1 s, 2 C.
+El segundo vale $\tfrac23\left(2^3 - 1^3\right) = \tfrac{14}{3} = 4.6667$ C.
+
+$$
+Q = 2 + 4.6667 = 6.6667\ \text{C} = \frac{20}{3}\ \text{C}
+$$
+
+*Comprobación.*
+La regla de Simpson es exacta para un polinomio de segundo grado; en el segundo tramo, con $i(1) = 2$ A, $i(1.5) = 4.5$ A e $i(2) = 8$ A, da $\tfrac16(2 + 4 \times 4.5 + 8) = \tfrac{28}{6} = 4.6667$ C, el mismo valor.
+La corriente media de los 2 s es $6.6667/2 = 3.33$ A, entre el mínimo de 2 A y el máximo de 8 A.
+
+??? example "Código del problema de práctica 1.3"
+
+    === "Python"
+
+        ```python title="problema_de_practica_1_3.py"
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_1_3.m"
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_3.m"
+        ```
 
 *Libro: sección 1.3, ecuaciones (1.1) y (1.2), figuras 1.3–1.5, ejemplos 1.1–1.3.*
 
@@ -525,6 +668,47 @@ Los dos caminos coinciden porque son la misma operación en otro orden: $\Delta 
         --8<-- "src/course/apuntes/cap01/ejemplo_1_4.m"
         ```
 
+#### Problema de práctica 1.4: la tensión a partir de la energía
+
+Llevar una carga $q$ del punto $a$ al punto $b$ requiere $-30$ J; se pide $v_{ab}$ para a) $q = 2$ C y b) $q = -6$ C (p. 12).
+Respuesta del libro: a) $-15$ V, b) $5$ V.
+
+*Planteo.*
+La incógnita es la tensión $v_{ab}$, y los datos son la energía del traslado y la carga trasladada.
+La energía es la misma en los dos casos y nada indica que la tensión cambie durante el traslado, así que la derivada de (1.3) se reduce a un cociente.
+El signo negativo de la energía indica que el traslado, en lugar de pedir energía, la entrega.
+
+*Ecuaciones.*
+
+$$
+v_{ab} = \frac{w}{q}, \qquad w = -30\ \text{J}
+$$
+
+*Solución.*
+
+- a) $v_{ab} = -30/2 = -15\ \text{V}$.
+- b) $v_{ab} = -30/(-6) = 5\ \text{V}$.
+
+Con la misma energía, la tensión cambia de signo cuando cambia el signo de la carga, como se anticipó en «De la definición al cálculo».
+
+*Comprobación.*
+El producto $q\,v_{ab}$ tiene que devolver la energía dada, en joules porque $1\ \text{C} \times 1\ \text{V} = 1\ \text{J}$: en a) $2 \times (-15) = -30$ J y en b) $(-6) \times 5 = -30$ J.
+Las magnitudes también guardan la proporción esperada: la carga de b) es tres veces mayor en valor absoluto, y su tensión, tres veces menor ($15/5 = 3$).
+
+??? example "Código del problema de práctica 1.4"
+
+    === "Python"
+
+        ```python title="problema_de_practica_1_4.py"
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_1_4.m"
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_4.m"
+        ```
+
 *Libro: sección 1.4, ecuaciones (1.3) y (1.4), figuras 1.6 y 1.7; ejemplo 1.4 (sección 1.5).*
 
 ## 1.5 Potencia y energía
@@ -630,7 +814,7 @@ Esta ecuación es la verificación más útil del curso: si al final de un ejerc
 
 Para usarla hay que respetar tres condiciones:
 
-- **Todos los elementos.** La suma incluye las fuentes, independientes y dependientes, además de los elementos pasivos; si falta uno, la suma da su potencia con el signo cambiado, y así se calcula a veces una potencia desconocida (ejemplo «una fuente que absorbe potencia», sección 1.6).
+- **Todos los elementos.** La suma incluye las fuentes, independientes y dependientes, además de los elementos pasivos; si falta uno, la suma da su potencia con el signo cambiado, y así se calcula a veces una potencia desconocida (ejemplo propio 1.4, «una fuente que absorbe potencia», sección 1.6).
 - **Una sola convención.** Todas las potencias se escriben como absorbidas, cada una con el signo que le da la convención pasiva; también puede escribirse como «suma de las entregadas = suma de las absorbidas», con todos los términos positivos.
 - **El mismo instante.** La ecuación vale instante por instante, no sólo en promedio: en un circuito con señales variables, lo que un elemento entrega en $t$ lo absorben los demás en ese mismo $t$.
 
@@ -657,7 +841,7 @@ En un intervalo $dt$ el elemento absorbe $dw = p\,dt$; sumando desde $t_0$ hasta
 Las mismas tres observaciones de la carga valen aquí:
 
 - la integral da la energía intercambiada **en el intervalo**, no la energía almacenada en el elemento, para la que haría falta conocer su valor inicial;
-- los tramos con $p < 0$ restan: una energía total nula en un intervalo no implica que la potencia haya sido nula (ejemplo «una potencia que cambia de signo»);
+- los tramos con $p < 0$ restan: una energía total nula en un intervalo no implica que la potencia haya sido nula (ejemplo propio 1.2, «una potencia que cambia de signo»);
 - gráficamente, $w$ es el área bajo la curva de $p(t)$, con su signo.
 
 Dividiendo la energía de un intervalo por su duración se obtiene la **potencia media** de ese intervalo, $P = w/\Delta t$, que es el valor constante que habría transferido la misma energía en el mismo tiempo.
@@ -673,60 +857,77 @@ Con un consumo medio de 1.1 W duraría unas 14 h.
     El kW mide la rapidez con que se usa la energía; el kWh mide la energía usada.
     «Consumí 300 kW este mes» mezcla las dos ideas: lo que se consume en un mes son kWh.
 
-### Ejemplo: una potencia que cambia de signo
+### Ejemplo propio 1.2: una potencia que cambia de signo
 
-**Enunciado.**
 Por un elemento circula $i = 2\,\operatorname{sen}(\pi t)\ \text{A}$, que entra por su terminal $+$, y la tensión entre sus terminales es $v = 5\cos(\pi t)\ \text{V}$.
-Escribir $p(t)$, evaluarla en $t = 0.125\ \text{s}$ y en $t = 0.75\ \text{s}$, y calcular la energía absorbida entre 0 y 0.5 s y entre 0 y 1 s.
+Se piden $p(t)$, sus valores en $t = 0.125\ \text{s}$ y en $t = 0.75\ \text{s}$, y la energía absorbida entre 0 y 0.5 s y entre 0 y 1 s.
 
-**Planteo.**
+*Planteo.*
 La corriente entra por el $+$, así que se aplica la convención pasiva sin cambios: $p = vi$ es la potencia absorbida.
 La tensión y la corriente están desfasadas un cuarto de período (cuando una es máxima la otra vale cero), y eso hará que el producto cambie de signo.
 
-**Solución.**
-Con la identidad $\operatorname{sen}x\cos x = \tfrac12\operatorname{sen}2x$:
+*Ecuaciones.*
+Con la identidad $\operatorname{sen}x\cos x = \tfrac12\operatorname{sen}2x$, y la energía de la ecuación (1.9):
 
 $$
-p(t) = v\,i = 10\,\operatorname{sen}(\pi t)\cos(\pi t) = 5\,\operatorname{sen}(2\pi t)\ \text{W}
+p(t) = v\,i = 10\,\operatorname{sen}(\pi t)\cos(\pi t) = 5\,\operatorname{sen}(2\pi t)\ \text{W}, \qquad w = \int_{0}^{t} p\,dt
 $$
 
-- $p(0.125) = 5\,\operatorname{sen}(\pi/4) \approx 3.54\ \text{W}$: el elemento absorbe.
+*Solución.*
+
+- $p(0.125) = 5\,\operatorname{sen}(\pi/4) = 3.5355\ \text{W}$: el elemento absorbe.
 - $p(0.75) = 5\,\operatorname{sen}(1.5\pi) = -5\ \text{W}$: el elemento entrega 5 W.
 
-Con la ecuación (1.9):
-
 $$
-w_{0\to0.5} = \int_{0}^{0.5} 5\,\operatorname{sen}(2\pi t)\,dt = \frac{5}{2\pi}\left[-\cos(2\pi t)\right]_{0}^{0.5} = \frac{5}{\pi} \approx 1.59\ \text{J}
+w_{0\to0.5} = \int_{0}^{0.5} 5\,\operatorname{sen}(2\pi t)\,dt = \frac{5}{2\pi}\left[-\cos(2\pi t)\right]_{0}^{0.5} = \frac{5}{\pi} = 1.5915\ \text{J}
 $$
 
 $$
 w_{0\to1} = \int_{0}^{1} 5\,\operatorname{sen}(2\pi t)\,dt = 0
 $$
 
-**Interpretación.**
+*Verificación.*
+Las dos potencias se recalculan multiplicando los valores de $v$ e $i$ en cada instante, sin la identidad: en 0.125 s, $v = 5\cos(\pi/8) = 4.6194$ V, $i = 2\operatorname{sen}(\pi/8) = 0.76537$ A y $p = 3.5355$ W; en 0.75 s, $v = -3.5355$ V, $i = 1.41421$ A y $p = -5.0000$ W.
+La energía del primer medio segundo es el área de un semiciclo de una senoide de 5 W de pico y 0.5 s de duración, cuyo valor medio es $2/\pi$ del pico: $\tfrac{2}{\pi} \times 5 \times 0.5 = 5/\pi$ J.
+En el segundo medio segundo la potencia es la misma curva con el signo cambiado, y por eso la energía de 0 a 1 s es nula.
+
 Durante medio segundo el elemento acumula 1.59 J y durante el medio segundo siguiente los devuelve: en un período completo no consume nada.
 Así se comportan los inductores y los capacitores (capítulo 6); un resistor, en cambio, nunca tiene potencia negativa, como muestra el ejemplo siguiente.
 El ejemplo 1.5 del libro, más abajo, compara un elemento con $v$ proporcional a $i$ y otro con $v$ proporcional a $di/dt$.
 
-### Ejemplo: un resistor en la red de 50 Hz
+??? example "Código del ejemplo propio 1.2"
 
-**Enunciado.**
+    === "Python"
+
+        ```python title="propio_1_2.py"
+        --8<-- "src/course/apuntes/cap01/propio_1_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_1_2.m"
+        --8<-- "src/course/apuntes/cap01/propio_1_2.m"
+        ```
+
+### Ejemplo propio 1.3: un resistor en la red de 50 Hz
+
 Un calefactor se conecta a la red; su tensión es $v = 300\cos(100\pi t)\ \text{V}$ y la corriente que entra por su terminal $+$ es $i = 4\cos(100\pi t)\ \text{A}$.
-Hallar $p(t)$, la energía que absorbe en un período, su potencia media y la energía que consume en 3 h de uso.
+Se piden $p(t)$, la energía que absorbe en un período, su potencia media y la energía que consume en 3 h de uso.
 
 ![Lazo con dos elementos. A la izquierda, la red de 50 Hz como fuente senoidal de tensión v = 300 cos(100πt) V, con el + arriba; a la derecha, el calefactor como un resistor con su tensión v, el + arriba y el − abajo. La corriente i = 4 cos(100πt) A circula por el conductor superior desde la fuente hacia el calefactor y entra por su terminal +.](img/cap01/esquema-calefactor-red.png)
 
-**Planteo.**
+*Planteo.*
 Tensión y corriente están en fase (suben y bajan juntas), de modo que su producto nunca es negativo.
 El período de una señal de 50 Hz es $T = 1/50 = 20\ \text{ms}$.
 
-**Solución.**
+*Ecuaciones.*
 Con la identidad $\cos^2 x = \tfrac12(1 + \cos 2x)$:
 
 $$
-p(t) = v\,i = 1200\cos^2(100\pi t) = 600 + 600\cos(200\pi t)\ \text{W}
+p(t) = v\,i = 1200\cos^2(100\pi t) = 600 + 600\cos(200\pi t)\ \text{W}, \qquad w_T = \int_{0}^{T} p\,dt, \qquad P = \frac{w_T}{T}
 $$
 
+*Solución.*
 La potencia oscila entre 0 W y 1200 W, al doble de la frecuencia de la red.
 En un período, el término coseno integra cero y queda sólo el término constante:
 
@@ -740,9 +941,30 @@ $$
 w = 600\ \text{W} \times 3\ \text{h} = 1800\ \text{Wh} = 1.8\ \text{kWh} = 6.48\ \text{MJ}
 $$
 
-**Verificación.**
+*Verificación.*
 $p(t) \ge 0$ en todo instante: el elemento siempre absorbe, como corresponde a un resistor.
+La tensión y la corriente guardan en todo instante el cociente $300/4 = 75\ \Omega$; la simulación de la caja representa el calefactor con ese resistor, integra $p = v^2/75$ durante 20 ms y obtiene 12 J, una media de 600 W y un máximo de 1200 W.
 El valor medio, 600 W, es la mitad del pico de 1200 W; esta relación entre valor medio y valor máximo se formaliza en el capítulo 11 con los valores eficaces.
+
+??? example "Código del ejemplo propio 1.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap01/propio_1_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_1_3.py"
+        --8<-- "src/course/apuntes/cap01/propio_1_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_1_3.m"
+        --8<-- "src/course/apuntes/cap01/propio_1_3.m"
+        ```
 
 ### Ejemplo 1.5 del libro: la misma corriente con dos leyes
 
@@ -782,7 +1004,7 @@ El último paso usa la identidad $\operatorname{sen}x\cos x = \tfrac12\operatorn
 *Solución.*
 
 - a) $p = 75\cos^2(0.18\pi) = 75 \times 0.71289 \approx 53.47\ \text{W}$ (el libro redondea la última cifra y escribe 53.48 W), positiva como en todo resistor.
-- b) Con $2250\pi = 7068.58$ y $\operatorname{sen}(0.36\pi) = 0.90483$, $p = -7068.58 \times 0.90483 \approx -6396\ \text{W} = -6.396\ \text{kW}$: en ese instante el elemento devuelve energía, como el del ejemplo «una potencia que cambia de signo».
+- b) Con $2250\pi = 7068.58$ y $\operatorname{sen}(0.36\pi) = 0.90483$, $p = -7068.58 \times 0.90483 \approx -6396\ \text{W} = -6.396\ \text{kW}$: en ese instante el elemento devuelve energía, como el del ejemplo propio 1.2.
 
 *Comprobación.*
 Se calculan la tensión y la corriente en el instante pedido y se multiplican los dos números, sin pasar por la expresión de $p(t)$.
@@ -810,6 +1032,61 @@ En b) la potencia es una senoide de media nula y amplitud $2250\pi \approx 7069$
 
 !!! warning "Errata del libro"
     El ejemplo 1.5, p. 13, dice $p = v_i$ en el caso a), con $i$ como subíndice; debe decir $p = vi$, porque es el producto de la tensión por la corriente.
+
+#### Problema de práctica 1.5: otras dos leyes del elemento
+
+Con la misma corriente del ejemplo 1.5, se pide la potencia en $t = 5$ ms para a) $v = 2i$ V y b) $v = 10 + 5\int_0^t i\,dt$ V (p. 13).
+Respuesta del libro: a) 17.27 W, b) 29.7 W.
+
+*Planteo.*
+La corriente sigue entrando por el terminal $+$, de modo que $p = vi$ es la potencia absorbida.
+En $t = 5$ ms el argumento vale $60\pi \times 0.005 = 0.3\pi$ rad, es decir, 54°, y
+
+$$
+\cos(0.3\pi) = 0.5877853, \qquad \operatorname{sen}(0.3\pi) = 0.8090170, \qquad i = 5 \times 0.5877853 = 2.938926\ \text{A}
+$$
+
+La ley b) suma una tensión constante de 10 V y un término proporcional a la carga que entró desde $t = 0$, como la de un capacitor cargado (capítulo 6).
+
+*Ecuaciones.*
+
+- a) $p = vi = 2i^2 = 50\cos^2(60\pi t)\ \text{W}$.
+- b) La integral de la corriente es la carga que entró desde $t = 0$:
+
+$$
+\int_0^t 5\cos(60\pi x)\,dx = \frac{5}{60\pi}\operatorname{sen}(60\pi t) = 0.02652582\operatorname{sen}(60\pi t)\ \text{C}, \qquad p = \left[10 + 5 \times 0.02652582\operatorname{sen}(60\pi t)\right] i
+$$
+
+*Solución.*
+
+- a) $p = 50 \times 0.5877853^2 = 50 \times 0.3454915 = 17.27\ \text{W}$.
+- b) La integral vale $0.02652582 \times 0.8090170 = 0.02145984$ C, la tensión $v = 10 + 5 \times 0.02145984 = 10.10730$ V, y $p = 10.10730 \times 2.938926 = 29.70\ \text{W}$.
+
+En b) casi toda la potencia proviene del término constante de 10 V, que aporta $10 \times 2.938926 = 29.39$ W; el término de la integral agrega 0.32 W.
+
+*Comprobación.*
+En a) se multiplican los dos números del instante, sin la expresión de $p(t)$: $v = 2 \times 2.938926 = 5.877853$ V y $p = 5.877853 \times 2.938926 = 17.27$ W.
+En b) la integral se calcula sin la primitiva, con la regla de Simpson y los valores de la corriente en 0, 2.5 y 5 ms (5, 4.455033 y 2.938926 A):
+
+$$
+\int_0^{0.005} i\,dt \approx \frac{0.005}{6}\left(5 + 4 \times 4.455033 + 2.938926\right) = 0.02146588\ \text{C}
+$$
+
+que difiere de la primitiva en 0.03 % y lleva a $v = 10.10733$ V y $p = 29.70$ W, el mismo valor con cuatro cifras.
+
+??? example "Código del problema de práctica 1.5"
+
+    === "Python"
+
+        ```python title="problema_de_practica_1_5.py"
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_1_5.m"
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_5.m"
+        ```
 
 ### Ejemplo 1.6 del libro: la energía de una lámpara
 
@@ -857,7 +1134,44 @@ Como referencia de escala, la batería de teléfono de 15.4 Wh citada más arrib
         --8<-- "src/course/apuntes/cap01/ejemplo_1_6.m"
         ```
 
-De los problemas de práctica de esta sección, el 1.5 repite el ejemplo 1.5 con una tensión que incluye una integral de la corriente, y el 1.6 despeja el tiempo en lugar de la energía.
+#### Problema de práctica 1.6: el tiempo que tarda una estufa en consumir 30 kJ
+
+Un elemento de estufa toma 15 A de una línea de 120 V; se pide el tiempo que tarda en consumir 30 kJ (p. 13).
+Respuesta del libro: $t = 16.667\ \text{s}$.
+
+*Planteo.*
+Es el ejemplo 1.6 al revés: se conoce la energía y se busca el tiempo.
+La potencia no es un dato, pero sale de $p = vi$ con la tensión de la línea y la corriente del elemento, ambas constantes.
+Con potencia constante, la energía es el producto $w = p\,\Delta t$.
+
+*Ecuaciones.*
+
+$$
+p = v\,i, \qquad \Delta t = \frac{w}{p}
+$$
+
+*Solución.*
+
+$$
+p = 120\ \text{V} \times 15\ \text{A} = 1800\ \text{W}, \qquad \Delta t = \frac{30\,000\ \text{J}}{1800\ \text{W}} = 16.667\ \text{s}
+$$
+
+*Comprobación.*
+Por el camino de la carga, con la definición (1.3): en $50/3 = 16.667$ s pasan $q = 15 \times 50/3 = 250$ C, y cada coulomb entrega 120 J al recorrer el elemento, $120 \times 250 = 30\,000$ J.
+
+??? example "Código del problema de práctica 1.6"
+
+    === "Python"
+
+        ```python title="problema_de_practica_1_6.py"
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_1_6.m"
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_6.m"
+        ```
 
 *Libro: sección 1.5, ecuaciones (1.5)–(1.9), figuras 1.8–1.10, ejemplos 1.5 y 1.6.*
 
@@ -872,7 +1186,7 @@ De los elementos activos, los que más se usan en los modelos son las fuentes, q
 
 La clasificación se refiere a la energía neta, no a la potencia de un instante.
 Un inductor o un capacitor pueden tener potencia negativa durante un intervalo (ejemplo 1.5, caso b), pero sólo devuelven energía que absorbieron antes: siguen siendo pasivos.
-A la inversa, un elemento activo puede absorber potencia en un circuito dado, como la fuente del ejemplo «una fuente que absorbe potencia»: es activo por lo que puede hacer, no por lo que hace en cada caso.
+A la inversa, un elemento activo puede absorber potencia en un circuito dado, como la fuente del ejemplo propio 1.4: es activo por lo que puede hacer, no por lo que hace en cada caso.
 
 ### Fuentes independientes ideales
 
@@ -1020,9 +1334,66 @@ Los datos son, entonces, coherentes entre sí, y ésa es la razón de fondo por 
         --8<-- "src/course/apuntes/cap01/ejemplo_1_7.m"
         ```
 
-### Ejemplo: una fuente que absorbe potencia
+#### Problema de práctica 1.7: balance con una fuente de tensión controlada
 
-**Enunciado.**
+Se pide la potencia que absorbe o entrega cada uno de los cuatro elementos del circuito de la figura 1.16 (p. 17).
+Respuesta del libro: $p_1 = -40$ W, $p_2 = 16$ W, $p_3 = 9$ W, $p_4 = 15$ W.
+
+![Circuito del problema de práctica 1.7: a la izquierda el elemento p1 con 5 V (+ arriba), del que sale una corriente de 8 A hacia la derecha por el conductor superior; en ese conductor, una fuente de 2 V (p2) con el + a la izquierda; en el centro, una fuente de tensión dependiente 0.6I (p3, rombo con el + arriba) por la que bajan 3 A; a la derecha, el elemento p4 con 3 V (+ arriba), al que llega I = 5 A por el conductor superior.](img/cap01/fig-1-16.png)
+
+*Planteo.*
+Las incógnitas son las cuatro potencias, escritas como potencias absorbidas.
+Se llama $l$ al punto de unión superior izquierdo y $m$ al conductor superior a la derecha de la fuente de 2 V, que une la fuente dependiente con el elemento 4; el conductor inferior es la referencia.
+La fuente dependiente tiene polaridad $+/-$: es una fuente de tensión, controlada por la corriente $I$ del elemento 4 (una FTCC), y vale $0.6I = 0.6 \times 5 = 3$ V, la misma tensión que el elemento 4, que está conectado a los mismos dos puntos.
+Los 8 A que salen del elemento 1 recorren la fuente de 2 V, porque no hay derivación entre ellos, y entran por su terminal $+$.
+
+*Ecuaciones.*
+Con la convención pasiva, $p = +vi$ si la corriente entra por el $+$ y $p = -vi$ si sale por él:
+
+$$
+p_1 = -5 \times 8, \qquad p_2 = 2 \times 8, \qquad p_3 = (0.6\,I) \times 3, \qquad p_4 = 3 \times I
+$$
+
+*Solución.*
+
+| Elemento | Tensión | Corriente y terminal | Potencia absorbida | Estado |
+|---|---|---|---|---|
+| 1 | 5 V | 8 A, sale por el $+$ | $-5\cdot8 = -40$ W | entrega 40 W |
+| 2: fuente de 2 V | 2 V | 8 A, entra por el $+$ | $2\cdot8 = 16$ W | absorbe |
+| 3: fuente $0.6I$ | 3 V | 3 A, entra por el $+$ | $3\cdot3 = 9$ W | absorbe |
+| 4 | 3 V | 5 A, entra por el $+$ | $3\cdot5 = 15$ W | absorbe |
+
+En este circuito sólo el elemento 1 entrega potencia: las dos fuentes, la independiente de 2 V y la dependiente, la absorben.
+
+*Comprobación.*
+El balance de potencia se cumple: $-40 + 16 + 9 + 15 = 0$.
+Los datos de la figura son coherentes con las leyes del capítulo 2: al nodo $m$ llegan 8 A y salen $3 + 5 = 8$ A, y en el lazo de la izquierda la tensión de 5 V del elemento 1 es igual a la suma de las de la fuente de 2 V y de la fuente dependiente, $2 + 3 = 5$ V.
+La simulación de la caja, con los elementos 1 y 4 representados por fuentes de corriente de 8 A y 5 A, da las mismas cuatro potencias.
+
+??? example "Código del problema de práctica 1.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_1_7.py"
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_1_7.m"
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_7.m"
+        ```
+
+Los mismos cálculos, planteados como un sistema de análisis nodal modificado, están en la [página de ejercicios del capítulo](../exercises/sadiku-cap01.md).
+
+### Ejemplo propio 1.4: una fuente que absorbe potencia
+
 Cuatro elementos están conectados entre los mismos dos nodos $a$ y $b$, de modo que todos tienen $v_{ab} = 10\ \text{V}$ (el $+$ en $a$):
 
 | Elemento | Tipo | Corriente |
@@ -1034,14 +1405,21 @@ Cuatro elementos están conectados entre los mismos dos nodos $a$ y $b$, de modo
 
 ![Cuatro ramas verticales en paralelo entre el conductor superior, nodo a, y el inferior, nodo b. De izquierda a derecha: 1, fuente de corriente independiente de 6 A con la flecha hacia a; 2, resistor con la tensión v_ab, el + en a, y la corriente i_x = 4 A que baja desde a; 3, fuente de corriente controlada (rombo) de valor 0.5 i_x con la flecha hacia a; 4, fuente de tensión de 10 V con el + en a.](img/cap01/esquema-fuente-que-absorbe.png)
 
-Hallar la potencia de cada elemento y la corriente de la fuente de tensión, y decir si esa fuente entrega o absorbe.
+Se piden la potencia de cada elemento y la corriente de la fuente de tensión, y si esa fuente entrega o absorbe.
 
-**Planteo.**
+*Planteo.*
 Todavía no se dispone de las leyes de Kirchhoff (capítulo 2), pero no hacen falta: con tres potencias conocidas, la cuarta se obtiene de la ecuación (1.8).
 Como en toda fuente de tensión ideal, su corriente no es un dato sino una consecuencia del resto del circuito.
-
-**Solución.**
 Para cada elemento, «entra por $a$» equivale a «entra por el $+$».
+
+*Ecuaciones.*
+Con la convención pasiva y el balance de potencia:
+
+$$
+p_1 = -10 \times 6, \qquad p_2 = 10\,i_x, \qquad p_3 = -10 \times 0.5\,i_x, \qquad p_1 + p_2 + p_3 + p_4 = 0
+$$
+
+*Solución.*
 
 - $p_1 = -10\cdot 6 = -60\ \text{W}$: la fuente de corriente entrega 60 W.
 - $p_2 = 10\cdot 4 = 40\ \text{W}$: el resistor absorbe 40 W.
@@ -1055,11 +1433,30 @@ $$
 
 La potencia es positiva, así que la fuente de 10 V absorbe 40 W; su corriente es $40/10 = 4\ \text{A}$ y entra por su terminal $+$.
 
-**Verificación.**
+*Verificación.*
 Adelantando la ley de corrientes de Kirchhoff: al nodo $a$ llegan $6 + 2 = 8\ \text{A}$ desde las dos fuentes de corriente, y salen $4 + 4 = 8\ \text{A}$ hacia el resistor y la fuente de tensión.
+La simulación de la caja, con el resistor de $10/4 = 2.5\ \Omega$, obtiene la corriente de la fuente de 10 V sin usar el balance: 4 A, que entran por su terminal $+$.
 La fuente de tensión se comporta como una batería en carga: es un elemento activo que, en este circuito, recibe energía.
 
-El problema de práctica 1.7 del libro (figura 1.16) repite el balance del ejemplo 1.7 con otro circuito de cuatro elementos y sirve para ejercitar la lectura de los terminales.
+??? example "Código del ejemplo propio 1.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap01/propio_1_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_1_4.py"
+        --8<-- "src/course/apuntes/cap01/propio_1_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_1_4.m"
+        --8<-- "src/course/apuntes/cap01/propio_1_4.m"
+        ```
 
 *Libro: sección 1.6, figuras 1.11–1.15, ejemplo 1.7 (p. 16).*
 
@@ -1152,6 +1549,45 @@ Con el valor más preciso de la carga, $1.602\times10^{-19}$ C, la corriente es 
 !!! warning "Errata del libro"
     El ejemplo 1.8, p. 18, dice que el electrón fluye en dirección opuesta al flujo de electrones; debe decir que la corriente circula en sentido opuesto al movimiento de los electrones, porque eso indica el signo negativo de $i$ y eso muestra la figura 1.18.
 
+#### Problema de práctica 1.8: la potencia del haz de un tubo de imagen
+
+El haz de un tubo de imagen lleva $10^{13}$ electrones por segundo y lo acelera una diferencia de potencial de 30 kV; se pide la potencia del haz (p. 18).
+Respuesta del libro: $p = 48\ \text{mW}$.
+
+*Planteo.*
+Es el camino directo de la sección «Tubo de rayos catódicos»: primero la corriente del haz a partir del flujo de electrones, después la potencia con la tensión de aceleración.
+Como en el ejemplo 1.8, se usa la carga del electrón redondeada a $1.6\times10^{-19}$ C en valor absoluto, y para la potencia cuenta el valor absoluto de la corriente.
+
+*Ecuaciones.*
+
+$$
+|i| = |e|\,\frac{dN}{dt}, \qquad p = V_o\,|i|
+$$
+
+*Solución.*
+
+$$
+|i| = 1.6\times10^{-19}\ \text{C} \times 10^{13}\ \text{s}^{-1} = 1.6\times10^{-6}\ \text{A} = 1.6\ \mu\text{A}, \qquad p = 30\,000\ \text{V} \times 1.6\times10^{-6}\ \text{A} = 0.048\ \text{W} = 48\ \text{mW}
+$$
+
+*Comprobación.*
+Por la energía de cada electrón: al recorrer 30 kV gana $1.6\times10^{-19} \times 30\,000 = 4.8\times10^{-15}$ J, y $10^{13}$ electrones por segundo suman $4.8\times10^{-15} \times 10^{13} = 0.048$ J cada segundo, 48 mW.
+Con la carga más precisa, $1.602\times10^{-19}$ C, resulta 48.06 mW.
+
+??? example "Código del problema de práctica 1.8"
+
+    === "Python"
+
+        ```python title="problema_de_practica_1_8.py"
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_1_8.m"
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_8.m"
+        ```
+
 ### Factura de electricidad
 
 La factura tiene dos partes: un cargo fijo, que se paga aunque el consumo sea nulo porque la conexión a la red tiene su propio costo, y un cargo por la **energía** medida en kWh (el libro deja de lado, por ahora, los cargos por demanda y por factor de potencia).
@@ -1173,16 +1609,21 @@ Para calcular una factura por bloques:
 
 En la tarifa del libro el precio del kWh disminuye con el consumo; hay tarifas con el orden inverso, en las que los bloques altos cuestan más, y el procedimiento es el mismo.
 
-### Ejemplo: tarifa por bloques
+### Ejemplo propio 1.5: tarifa por bloques
 
-**Enunciado.**
 Una tarifa residencial cobra un cargo fijo de USD 8.50, los primeros 150 kWh a USD 0.14, los 250 kWh siguientes a USD 0.11 y el resto a USD 0.08.
-Calcular la factura de un mes con 520 kWh, el costo medio del kWh y el costo del kWh número 521.
+Se piden la factura de un mes con 520 kWh, el costo medio del kWh y el costo del kWh número 521.
 
-**Planteo.**
+*Planteo.*
 Los primeros 150 kWh van al primer bloque, los 250 siguientes completan el segundo (hasta 400 kWh), y los $520 - 400 = 120$ kWh restantes van al tercero.
 
-**Solución.**
+*Ecuaciones.*
+
+$$
+\text{factura} = 8.50 + 0.14\,E_1 + 0.11\,E_2 + 0.08\,E_3, \qquad \text{costo medio} = \frac{\text{factura}}{E_1 + E_2 + E_3}
+$$
+
+*Solución.*
 
 | Concepto | kWh | Precio (USD/kWh) | Importe (USD) |
 |---|---|---|---|
@@ -1192,10 +1633,11 @@ Los primeros 150 kWh van al primer bloque, los 250 siguientes completan el segun
 | Bloque 3 | 120 | 0.08 | 9.60 |
 | **Total** | **520** | | **66.60** |
 
-El costo medio es $66.60 / 520 \approx 0.128$ USD/kWh, mientras que un kWh adicional cuesta sólo USD 0.08 (el precio del último bloque).
+El costo medio es $66.60 / 520 = 0.1281$ USD/kWh, mientras que un kWh adicional cuesta sólo USD 0.08 (el precio del último bloque).
 
-**Verificación.**
+*Verificación.*
 Los kWh de los tres bloques suman $150 + 250 + 120 = 520$.
+Por el camino que usa más abajo el ejemplo 1.9 del libro: los 520 kWh al precio del último bloque importan $520 \times 0.08 = 41.60$ USD; el recargo de los primeros 150 kWh es $150 \times 0.06 = 9.00$ USD y el de los 250 siguientes, $250 \times 0.03 = 7.50$ USD; con el cargo fijo, $41.60 + 9.00 + 7.50 + 8.50 = 66.60$ USD.
 
 !!! warning "Error típico"
     Aplicar a todo el consumo el precio del bloque en el que cae el total: $520 \times 0.08 + 8.50 = 50.10$ USD, un resultado incorrecto.
@@ -1203,6 +1645,20 @@ Los kWh de los tres bloques suman $150 + 250 + 120 = 520$.
 !!! note "Costo medio y costo marginal"
     El costo medio reparte todo el importe entre todos los kWh; el costo marginal es lo que cuesta un kWh más.
     La distinción reaparece en la operación de sistemas de potencia, donde el despacho de generación y los precios de la energía se deciden con costos marginales.
+
+??? example "Código del ejemplo propio 1.5"
+
+    === "Python"
+
+        ```python title="propio_1_5.py"
+        --8<-- "src/course/apuntes/cap01/propio_1_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_1_5.m"
+        --8<-- "src/course/apuntes/cap01/propio_1_5.m"
+        ```
 
 ### Ejemplo 1.9 del libro: una factura de 700 kWh
 
@@ -1246,7 +1702,7 @@ La diferencia con el error típico de aplicar el último precio a todo el consum
 Los kWh de los tres bloques suman $100 + 200 + 400 = 700$.
 
 El costo medio baja a medida que el consumo crece, por dos razones: el cargo fijo se reparte entre más kWh y los kWh adicionales son los de menor precio.
-El problema de práctica 1.9 del libro lo muestra con la misma tarifa y un consumo menor.
+El problema de práctica 1.9, a continuación, lo muestra con la misma tarifa y un consumo menor.
 
 ??? example "Código del ejemplo 1.9"
 
@@ -1267,6 +1723,52 @@ El problema de práctica 1.9 del libro lo muestra con la misma tarifa y un consu
 
 !!! warning "Errata del libro"
     El ejemplo 1.9, p. 19, dice que el costo promedio es de 10.2 centavos/kWh; debe decir 10.3 centavos/kWh, porque $72/700 = 0.1029$ dólares por kWh.
+
+#### Problema de práctica 1.9: el costo medio de un mes de 400 kWh
+
+Con la tarifa del ejemplo 1.9, se pide el costo medio del kWh en un mes en que la casa consume sólo 400 kWh (p. 19).
+Respuesta del libro: 13.5 centavos/kWh.
+
+*Planteo.*
+Las incógnitas son la factura y el costo medio.
+Los primeros dos bloques se llenan, con 100 kWh y 200 kWh, y el tercero recibe el resto, $400 - 300 = 100$ kWh.
+El cargo fijo de USD 12.00 no cambia con el consumo.
+
+*Ecuaciones.*
+
+$$
+\text{factura} = 12 + 0.16\,E_1 + 0.10\,E_2 + 0.06\,E_3, \qquad \text{costo medio} = \frac{\text{factura}}{E_1 + E_2 + E_3}
+$$
+
+*Solución.*
+
+| Concepto | kWh | Precio (USD/kWh) | Importe (USD) |
+|---|---|---|---|
+| Cargo fijo | — | — | 12.00 |
+| Bloque 1 | 100 | 0.16 | 16.00 |
+| Bloque 2 | 200 | 0.10 | 20.00 |
+| Bloque 3 | 100 | 0.06 | 6.00 |
+| **Total** | **400** | | **54.00** |
+
+El costo medio es $54/400 = 0.135$ USD/kWh, 13.5 centavos, contra 10.29 centavos con 700 kWh.
+
+*Comprobación.*
+Por el camino del ejemplo 1.9: los 400 kWh a 6 centavos importan USD 24.00, el recargo de los primeros 100 kWh es USD 10.00 y el de los 200 siguientes, USD 8.00; con el cargo fijo, $24 + 10 + 8 + 12 = 54$ USD.
+La diferencia con el mes de 700 kWh son los 300 kWh del tercer bloque, $300 \times 0.06 = 18$ USD, y en efecto $72 - 54 = 18$.
+
+??? example "Código del problema de práctica 1.9"
+
+    === "Python"
+
+        ```python title="problema_de_practica_1_9.py"
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_1_9.m"
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_9.m"
+        ```
 
 *Libro: sección 1.7, figuras 1.17 y 1.18, tabla 1.3, ejemplos 1.8 (p. 18) y 1.9 (p. 19).*
 
@@ -1364,7 +1866,7 @@ $$
 i_1 = \frac{2 - 5}{2} = -1.5\ \text{A}, \qquad i_2 = \frac{2}{8} = 0.25\ \text{A}, \qquad i_3 = \frac{2 + 3}{4} = 1.25\ \text{A}
 $$
 
-**Paso 5.**
+**Paso 5: verificación.**
 Las tres corrientes suman $-1.5 + 0.25 + 1.25 = 0$, como se impuso.
 El libro verifica además las tensiones de los dos lazos de la figura 1.21, recorridos en sentido horario y contando como positivas las caídas.
 El resistor de 2 Ω tiene $3\ \text{V}$ con el $+$ a la izquierda, el de 8 Ω tiene $2\ \text{V}$ con el $+$ arriba y el de 4 Ω tiene $5\ \text{V}$ con el $+$ a la izquierda:
@@ -1436,6 +1938,73 @@ La corriente pedida sería 1.86 veces mayor: la polaridad que el enunciado omite
 
         ```matlab title="ejemplo_1_10.m"
         --8<-- "src/course/apuntes/cap01/ejemplo_1_10.m"
+        ```
+
+#### Problema de práctica 1.10: el método aplicado a un problema del capítulo
+
+El problema de práctica propone aplicar el método a algunos de los problemas más difíciles del final del capítulo, sin datos propios ni respuesta (p. 23).
+Aquí se aplica al [problema 1.20](../respuestas/cap01-conceptos-basicos.md#p1-20), que pide la tensión $V_o$ en el circuito de la figura 1.31 (p. 26).
+
+![Circuito del problema 1.20: fuente de 30 V a la izquierda (+ arriba), de la que suben 6 A; en el conductor superior, un elemento de 12 V (+ a la izquierda) recorrido por 6 A hacia la derecha; en el centro, un elemento vertical con la tensión Vo (+ arriba) por el que bajan 3 A; dos elementos de 28 V (+ a la izquierda) en paralelo hacia la derecha, el superior recorrido por Io = 2 A y el del medio por 1 A; a la derecha, una fuente de tensión dependiente 5Io con el − arriba, por la que bajan 3 A.](img/cap01/fig-1-31.png)
+
+*Paso 1: definir.*
+Se pide $V_o$, la tensión del elemento central, con el $+$ arriba.
+La figura da todas las corrientes y las tensiones de los elementos de 12 V y de 28 V; los elementos son cajas de las que no se conoce la ley, de modo que la respuesta tiene que salir de las conexiones y no de una relación entre tensión y corriente.
+La fuente dependiente tiene polaridad $+/-$: es una fuente de tensión controlada por la corriente $I_o$ del elemento superior de 28 V.
+
+*Paso 2: reunir lo que se sabe.*
+Se rotulan el nodo $a$ (terminal $+$ de la fuente de 30 V), el nodo $b$ (punto de unión central superior), el nodo $c$ (punto de unión superior derecho) y la referencia, el conductor inferior.
+Entre $a$ y $b$ está el elemento de 12 V, con el $+$ en $a$; entre $b$ y la referencia, el elemento de tensión $V_o$; entre $b$ y $c$, los dos elementos de 28 V con el $+$ en $b$; entre $c$ y la referencia, la fuente $5I_o = 5 \times 2 = 10$ V con el $-$ en $c$.
+
+*Paso 3: elegir el camino.*
+Hay dos recorridos cerrados que contienen a $V_o$: la malla de la izquierda (fuente de 30 V, elemento de 12 V, elemento central) y el lazo de la derecha (elemento central, un elemento de 28 V, fuente dependiente).
+Cada uno da $V_o$ con una sola ecuación; se elige la malla de la izquierda, que no depende de la fuente controlada, y el otro lazo queda para la verificación.
+
+*Paso 4: resolver.*
+Recorrida en sentido horario, con las caídas positivas, la LTK en la malla de la izquierda da
+
+$$
+-30 + 12 + V_o = 0 \quad\Longrightarrow\quad V_o = 18\ \text{V}
+$$
+
+*Paso 5: verificación.*
+Por el lazo de la derecha: la fuente dependiente fija $v_c = -10$ V (el $-$ está en $c$), y el elemento de 28 V da $v_b = v_c + 28 = 18$ V, que es $V_o$.
+Las corrientes también cierran: al nodo $b$ llegan 6 A y salen $3 + 1 + 2 = 6$ A; al nodo $c$ llegan $1 + 2 = 3$ A, los que bajan por la fuente dependiente.
+El balance de potencia, con la convención pasiva:
+
+| Elemento | Cálculo | Potencia absorbida |
+|---|---|---|
+| Fuente de 30 V | 6 A salen por su $+$: $-30 \cdot 6$ | $-180$ W (entrega) |
+| Elemento de 12 V | $12 \cdot 6$ | 72 W |
+| Elemento $V_o$ | $18 \cdot 3$ | 54 W |
+| Elemento superior de 28 V | $28 \cdot 2$ | 56 W |
+| Elemento del medio de 28 V | $28 \cdot 1$ | 28 W |
+| Fuente $5I_o$ | 3 A entran por su $-$: $-10 \cdot 3$ | $-30$ W (entrega) |
+
+Las dos fuentes entregan $180 + 30 = 210$ W y los cuatro elementos absorben $72 + 54 + 56 + 28 = 210$ W.
+
+*Paso 6: decidir.*
+Las tres comprobaciones coinciden: $V_o = 18$ V, con el terminal $+$ arriba a mayor potencial.
+Si alguna no hubiera cerrado, correspondía revisar la lectura de las polaridades, origen habitual de los errores en este tipo de circuito, y volver al paso 3.
+
+??? example "Código del problema de práctica 1.10"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_10.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_1_10.py"
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_1_10.m"
+        --8<-- "src/course/apuntes/cap01/problema_de_practica_1_10.m"
         ```
 
 *Libro: sección 1.8, figuras 1.19–1.21, ejemplo 1.10 (pp. 21–22).*

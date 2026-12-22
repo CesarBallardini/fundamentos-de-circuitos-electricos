@@ -1,0 +1,14 @@
+Ejemplo propio 2.5 - una red en escalera
+V1 n1 0 DC 30
+R1 n1 a 4
+R2 a 0 12
+R3 a b 2
+R4 b 0 4
+* respuesta: Req = 30/(-i(v1))
+* respuesta: i = -i(v1)
+* respuesta: va = v(a)
+* respuesta: vb = v(b)
+* respuesta: iR2 = v(a)/12
+* respuesta: iR3 = (v(a)-v(b))/2
+.op
+.end

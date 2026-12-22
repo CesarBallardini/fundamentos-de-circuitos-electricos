@@ -1,0 +1,9 @@
+Problema de practica 4.2 - escalera con la fuente de 10 V (figura 4.5)
+* s: terminal + de la fuente; o: nodo de la salida Vo.
+V10 s 0 DC 10
+R5 s 0 5
+R12 s o 12
+R8 o 0 8
+* respuesta: Vo = v(o)
+.op
+.end

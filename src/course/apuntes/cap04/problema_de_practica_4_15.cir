@@ -1,0 +1,16 @@
+Problema de practica 4.15 - potencia en la carga de una fuente de 1 V con 2 kohm (figura 4.55 modificada)
+* Tres valores del barrido: RL = 1 kohm, 2 kohm y 4 kohm (copias _1k, _2k, _4k); l: nodo de la carga.
+V1_1k p_1k 0 DC 1
+R1_1k p_1k l_1k 2000
+R2_1k l_1k 0 1000
+V1_2k p_2k 0 DC 1
+R1_2k p_2k l_2k 2000
+R2_2k l_2k 0 2000
+V1_4k p_4k 0 DC 1
+R1_4k p_4k l_4k 2000
+R2_4k l_4k 0 4000
+* respuesta: p máx = v(l_2k)*v(l_2k)/2000
+* respuesta: p con 1 kΩ = v(l_1k)*v(l_1k)/1000
+* respuesta: p con 4 kΩ = v(l_4k)*v(l_4k)/4000
+.op
+.end

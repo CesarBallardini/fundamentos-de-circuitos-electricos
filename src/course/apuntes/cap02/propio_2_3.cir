@@ -1,0 +1,16 @@
+Ejemplo propio 2.3 - lazo con una fuente de tension controlada por corriente
+* a: + de la fuente de 18 V; b: + de la fuente controlada; c: extremo derecho de R2.
+* Vi (0 V) mide la corriente horaria i, que controla H1 = 4 i.
+V18 a 0 DC 18
+R1 a b1 2
+Vi b1 b DC 0
+H1 b c Vi 4
+R2 c 0 3
+* respuesta: i = i(vi)
+* respuesta: vR1 = v(a)-v(b1)
+* respuesta: vdep = v(b)-v(c)
+* respuesta: vR2 = v(c)
+* respuesta: p entregada = 18*(-i(v18))
+* respuesta: p absorbida = (v(a)-v(b1)+v(b)-v(c)+v(c))*i(vi)
+.op
+.end

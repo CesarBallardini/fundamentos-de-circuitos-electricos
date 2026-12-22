@@ -1,0 +1,15 @@
+Problema 2.60 - las tres lamparas del 2.59 en paralelo con 100 V
+* Cada lampara es un resistor R = p/I^2 con la corriente en serie del 2.59, I = 1.2 A.
+* Una fuente de 0 V en serie con cada lampara mide su corriente (positiva de n hacia la lampara).
+V1 n 0 DC 100
+V30 n a 0
+R30 a 0 {30/1.2**2}
+V40 n b 0
+R40 b 0 {40/1.2**2}
+V50 n c 0
+R50 c 0 {50/1.2**2}
+* respuesta: I 30 W = i(v30)
+* respuesta: I 40 W = i(v40)
+* respuesta: I 50 W = i(v50)
+.op
+.end

@@ -1,0 +1,12 @@
+Problema de practica 4.16 - modelo del amplificador, 9 V con 2.5 ohm, y dos altavoces
+* a: terminal del amplificador. Copias: _20 con el altavoz de 20 ohm, _10 con el de 10 ohm.
+Vs_20 s_20 0 DC 9
+Rs_20 s_20 a_20 2.5
+RL_20 a_20 0 20
+Vs_10 s_10 0 DC 9
+Rs_10 s_10 a_10 2.5
+RL_10 a_10 0 10
+* respuesta: vL con 20 Ω = v(a_20)
+* respuesta: v con 10 Ω = v(a_10)
+.op
+.end

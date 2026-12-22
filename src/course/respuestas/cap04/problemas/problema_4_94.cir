@@ -1,0 +1,22 @@
+Problema 4.94 - atenuador en L disenado en a) (figura 4.150)
+* Generador: Vg = 12 V con Rg = 100 ohm. Rs = 7*Rp - 100 en serie y Rp = 800/7 ohm en derivacion.
+* Nodos: g (fuente), s (tras Rg), o (salida). Copia _c: carga de 50 ohm con VI de 0 V en serie para su corriente.
+* Copia _v: salida abierta (Vo/Vg = 0.125); copia _r: Vg apagada y 1 A en la salida (Req = v(o_r) = 100 ohm).
+VG_c g_c 0 DC 12
+RG_c g_c s_c 100
+RS_c s_c o_c {7*800/7-100}
+RP_c o_c 0 {800/7}
+VI o_c l_c DC 0
+RL_c l_c 0 50
+VG_v g_v 0 DC 12
+RG_v g_v s_v 100
+RS_v s_v o_v {7*800/7-100}
+RP_v o_v 0 {800/7}
+RG_r s_r 0 100
+RS_r s_r o_r {7*800/7-100}
+RP_r o_r 0 {800/7}
+I1_r 0 o_r DC 1
+* Las copias _v y _r deben dar v(o_v)/12 = 0.125 y v(o_r) = 100.
+* respuesta: b) i con 50 Ω = i(vi)
+.op
+.end

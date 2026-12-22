@@ -1253,6 +1253,7 @@ La corriente de cortocircuito se verifica por superposición.
 La fuente de 2 A sola se reparte entre la rama de 4 Ω y la de 16 Ω y aporta 0.4 A; la de 12 V sola alimenta la serie de 4 y 16 Ω y aporta 0.6 A.
 La segunda verificación usa una carga de 4 Ω, que es un valor supuesto: el equivalente de Norton reparte 1 A en partes iguales, 0.5 A en la carga y 2 V en los terminales.
 En el circuito completo, la carga en paralelo con el resistor de 5 Ω da 2.222 Ω; u vale 16.4 V, por la rama de la derecha circulan 0.9 A y la tensión entre a y b es 2 V.
+Errata del libro: problema de práctica 4.11, p. 147, dice RN = 4 Ω; debe decir RN = 3 Ω, porque con las fuentes apagadas quedan (3 + 3) ∥ 6 = 3 Ω entre a y b.
 :::
 
 ## Ejemplo 4.12 del libro: Norton con una fuente controlada

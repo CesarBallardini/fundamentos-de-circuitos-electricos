@@ -154,6 +154,35 @@ def puente(destinos: list[pathlib.Path]) -> None:
     guardar(d, destinos, 'esquema-puente-sensibilidad')
 
 
+def amplificador_altavoz(destinos: list[pathlib.Path]) -> None:
+    """Problema de práctica 4.16: el amplificador como vs en serie con Rs, y un altavoz RL en sus terminales."""
+    abajo, xt = -4.5, 6.0
+    with dibujo() as d:
+        elm.Line().up().at((0, abajo)).length(0.75)
+        elm.SourceV().up().label('$v_s$', loc='bot')
+        elm.Line().up().toy(0)
+        elm.Resistor().right().label('$R_s$')
+        elm.Line().right().tox(xt)
+        elm.Dot(open=True)
+        elm.Line().right().length(2)
+        elm.Line().down().length(0.75)
+        elm.Resistor().down().label('$R_L$', loc='bot').label(('+', '$v_L$', '−'), color=AZUL)
+        elm.Line().down().toy(abajo)
+        elm.Line().left().tox(xt)
+        elm.Dot(open=True)
+        elm.Line().left().tox(0)
+
+        # El recuadro de trazos encierra el modelo del amplificador; el altavoz queda afuera.
+        for desde, hasta in (((-1.6, 1.3), (xt, 1.3)), ((xt, 1.3), (xt, abajo - 0.6))):
+            elm.Line().at(desde).to(hasta).linestyle('--').color(TEXTO_2)
+        for desde, hasta in (((xt, abajo - 0.6), (-1.6, abajo - 0.6)), ((-1.6, abajo - 0.6), (-1.6, 1.3))):
+            elm.Line().at(desde).to(hasta).linestyle('--').color(TEXTO_2)
+        elm.Label().at(((xt - 1.6) / 2, 1.85)).label('amplificador', **SECUNDARIO)
+        elm.Label().at((xt + 2, 1.75)).label('altavoz', **SECUNDARIO)
+        elm.Label().at((xt + 2, 1.05)).label('20 Ω o 10 Ω', **SECUNDARIO)
+    guardar(d, destinos, 'esquema-amplificador-altavoz')
+
+
 def main() -> None:
     """Dibuja los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
@@ -163,6 +192,7 @@ def main() -> None:
     escalera(destinos)
     barra_de_carga(destinos)
     puente(destinos)
+    amplificador_altavoz(destinos)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,15 @@
+Problema de practica 1.7 - potencia de cada elemento (figura 1.16)
+* El elemento 1 entrega 8 A por su terminal + y el elemento 4 deja bajar I = 5 A:
+* los dos se modelan con fuentes de corriente. VI (0 V) mide la corriente I que controla H3 = 0.6 I.
+I1 0 l DC 8
+V2 l m DC 2
+H3 m 0 VI 0.6
+VI m n4 DC 0
+I4 n4 0 DC 5
+* Potencia absorbida = tension del + al - por la corriente que entra por el +.
+* respuesta: p1 = -v(l)*8
+* respuesta: p2 = (v(l)-v(m))*i(v2)
+* respuesta: p3 = v(m)*i(h3)
+* respuesta: p4 = v(n4)*i(vi)
+.op
+.end

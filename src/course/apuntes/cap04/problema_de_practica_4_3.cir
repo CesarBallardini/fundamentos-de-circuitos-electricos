@@ -1,0 +1,23 @@
+Problema de practica 4.3 - superposicion con una fuente de 8 A y una de 20 V (figura 4.8)
+* o: nodo de vo; m: nodo de la fuente de 8 A; r: terminal + de la fuente de 20 V.
+* Copias: _a con la de 8 A sola (20 V en corto), _b con la de 20 V sola (8 A abierta), _c con las dos.
+R2_a o_a 0 2
+R3_a o_a m_a 3
+I8_a 0 m_a DC 8
+R5_a m_a r_a 5
+V20_a r_a 0 DC 0
+R2_b o_b 0 2
+R3_b o_b m_b 3
+I8_b 0 m_b DC 0
+R5_b m_b r_b 5
+V20_b r_b 0 DC 20
+R2_c o_c 0 2
+R3_c o_c m_c 3
+I8_c 0 m_c DC 8
+R5_c m_c r_c 5
+V20_c r_c 0 DC 20
+* respuesta: vo por 8 A = v(o_a)
+* respuesta: vo por 20 V = v(o_b)
+* respuesta: vo = v(o_c)
+.op
+.end

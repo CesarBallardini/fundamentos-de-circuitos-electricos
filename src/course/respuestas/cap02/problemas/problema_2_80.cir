@@ -1,0 +1,10 @@
+Problema 2.80 - un altavoz de 10 ohm cambiado por uno de 4 ohm
+* El amplificador es una fuente de tension ideal; 12 W en 10 ohm fijan v = sqrt(120) V.
+* Copia a: el altavoz de 10 ohm (12 W); copia b: el de 4 ohm con la misma tension.
+VA a 0 DC {sqrt(120)}
+RA a 0 10
+VB b 0 DC {sqrt(120)}
+RB b 0 4
+* respuesta: p 4 Ω = v(b)*(-i(vb))
+.op
+.end

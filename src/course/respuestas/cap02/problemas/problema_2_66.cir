@@ -1,0 +1,9 @@
+Problema 2.66 - voltimetro de 20 kohm/V llevado de 10 V a 50 V
+* Medidor: Rm = 10 V * 20 kohm/V = 200 kohm. Rn = 800 kohm en serie; 50 V en los terminales.
+* La corriente del circuito resulta 50 uA, la de fondo de escala.
+V1 t 0 DC 50
+RN t m 800k
+RM m 0 200k
+* respuesta: b) p = (v(t)-v(m))*(-i(v1))
+.op
+.end

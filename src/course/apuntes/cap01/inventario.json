@@ -1,102 +1,127 @@
 {
  "ejemplo 1.1": {
-  "circuito": null,
-  "spice": null,
+  "circuito": false,
+  "spice": false,
   "motivo": ""
  },
  "práctica 1.1": {
-  "circuito": null,
-  "spice": null,
+  "circuito": false,
+  "spice": false,
   "motivo": ""
  },
  "ejemplo 1.2": {
-  "circuito": null,
-  "spice": null,
+  "circuito": false,
+  "spice": false,
   "motivo": ""
  },
  "práctica 1.2": {
-  "circuito": null,
-  "spice": null,
+  "circuito": false,
+  "spice": false,
   "motivo": ""
  },
  "ejemplo 1.3": {
-  "circuito": null,
-  "spice": null,
+  "circuito": false,
+  "spice": false,
   "motivo": ""
  },
  "práctica 1.3": {
-  "circuito": null,
-  "spice": null,
+  "circuito": false,
+  "spice": false,
   "motivo": ""
  },
  "ejemplo 1.4": {
-  "circuito": null,
-  "spice": null,
+  "circuito": false,
+  "spice": false,
   "motivo": ""
  },
  "práctica 1.4": {
-  "circuito": null,
-  "spice": null,
+  "circuito": false,
+  "spice": false,
   "motivo": ""
  },
  "ejemplo 1.5": {
-  "circuito": null,
-  "spice": null,
+  "circuito": false,
+  "spice": false,
   "motivo": ""
  },
  "práctica 1.5": {
-  "circuito": null,
-  "spice": null,
+  "circuito": false,
+  "spice": false,
   "motivo": ""
  },
  "ejemplo 1.6": {
-  "circuito": null,
-  "spice": null,
+  "circuito": false,
+  "spice": false,
   "motivo": ""
  },
  "práctica 1.6": {
-  "circuito": null,
-  "spice": null,
+  "circuito": false,
+  "spice": false,
   "motivo": ""
  },
  "ejemplo 1.7": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 1.7": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 1.8": {
-  "circuito": null,
-  "spice": null,
+  "circuito": false,
+  "spice": false,
   "motivo": ""
  },
  "práctica 1.8": {
-  "circuito": null,
-  "spice": null,
+  "circuito": false,
+  "spice": false,
   "motivo": ""
  },
  "ejemplo 1.9": {
-  "circuito": null,
-  "spice": null,
+  "circuito": false,
+  "spice": false,
   "motivo": ""
  },
  "práctica 1.9": {
-  "circuito": null,
-  "spice": null,
+  "circuito": false,
+  "spice": false,
   "motivo": ""
  },
  "ejemplo 1.10": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 1.10": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
+  "motivo": ""
+ },
+ "propio 1.1": {
+  "circuito": false,
+  "spice": false,
+  "motivo": ""
+ },
+ "propio 1.2": {
+  "circuito": false,
+  "spice": false,
+  "motivo": ""
+ },
+ "propio 1.3": {
+  "circuito": true,
+  "spice": true,
+  "motivo": ""
+ },
+ "propio 1.4": {
+  "circuito": true,
+  "spice": true,
+  "motivo": ""
+ },
+ "propio 1.5": {
+  "circuito": false,
+  "spice": false,
   "motivo": ""
  }
 }

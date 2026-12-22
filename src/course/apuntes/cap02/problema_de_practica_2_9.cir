@@ -1,0 +1,15 @@
+Problema de practica 2.9 - resistencia equivalente con una fuente de prueba de 1 A (figura 2.36)
+* t: terminal superior; 0: terminal inferior; A, B, C arriba y P (A'), D abajo, de izquierda a derecha.
+I1 0 t DC 1
+R2 t A 2
+R1 0 P 1
+R6 A P 6
+R3 A B 3
+R4v B P 4
+R4 B C 4
+R5 C D 5
+R3b D P 3
+* Con 1 A inyectado, v(t) en volts es Req en ohms.
+* respuesta: Req = v(t)
+.op
+.end

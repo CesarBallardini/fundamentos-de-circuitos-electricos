@@ -1,0 +1,28 @@
+Problema de practica 4.9 - Thevenin con una fuente controlada 1.5 Ix (figura 4.34)
+* s: + de la fuente de 6 V; m: nodo de la fuente controlada; Vix (0 V) mide Ix, de m hacia a por el 3 ohm.
+* F1 inyecta 1.5 Ix desde tierra en m. Copias: _o abierta, _p con 1 A en a, _c con a en corto (Vsc).
+V6_o s_o 0 DC 6
+R5_o s_o m_o 5
+F1_o 0 m_o Vix_o 1.5
+R3_o m_o u_o 3
+Vix_o u_o a_o DC 0
+R4_o a_o 0 4
+V6_p s_p 0 DC 6
+R5_p s_p m_p 5
+F1_p 0 m_p Vix_p 1.5
+R3_p m_p u_p 3
+Vix_p u_p a_p DC 0
+R4_p a_p 0 4
+Ip_p 0 a_p DC 1
+V6_c s_c 0 DC 6
+R5_c s_c m_c 5
+F1_c 0 m_c Vix_c 1.5
+R3_c m_c u_c 3
+Vix_c u_c a_c DC 0
+R4_c a_c 0 4
+Vsc_c a_c 0 DC 0
+* respuesta: VTh = v(a_o)
+* respuesta: RTh = v(a_p)-v(a_o)
+* respuesta: isc = i(vsc_c)
+.op
+.end

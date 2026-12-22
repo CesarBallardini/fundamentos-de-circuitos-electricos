@@ -1,0 +1,23 @@
+Problema de practica 4.4 - superposicion con una fuente controlada 0.1 vx (figura 4.11)
+* s: terminal + de la fuente de 10 V; x: nodo de vx. G inyecta 0.1 v(x) desde tierra en x.
+* Copias: _a con la de 10 V sola, _b con la de 2 A sola, _c con las dos.
+V10_a s_a 0 DC 10
+R20_a s_a x_a 20
+I2_a 0 x_a DC 0
+R4_a x_a 0 4
+G1_a 0 x_a x_a 0 0.1
+V10_b s_b 0 DC 0
+R20_b s_b x_b 20
+I2_b 0 x_b DC 2
+R4_b x_b 0 4
+G1_b 0 x_b x_b 0 0.1
+V10_c s_c 0 DC 10
+R20_c s_c x_c 20
+I2_c 0 x_c DC 2
+R4_c x_c 0 4
+G1_c 0 x_c x_c 0 0.1
+* respuesta: vx por 10 V = v(x_a)
+* respuesta: vx por 2 A = v(x_b)
+* respuesta: vx = v(x_c)
+.op
+.end

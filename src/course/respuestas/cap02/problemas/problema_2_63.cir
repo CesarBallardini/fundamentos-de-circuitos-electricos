@@ -1,0 +1,11 @@
+Problema 2.63 - derivacion de un amperimetro de 100 ohm y 2 mA para 5 A
+* La fuente de 5 A entra al nodo n; el medidor (100 ohm) y la derivacion quedan en paralelo entre n y 0.
+* La derivacion es la calculada, 0.2 V / 4.998 A; una fuente de 0 V mide su corriente.
+* La corriente del medidor resulta v(n)/100 = 2 mA (fondo de escala).
+I1 0 n DC 5
+RM n 0 100
+VSH n s 0
+RSH s 0 {0.2/4.998}
+* respuesta: p derivación = v(n)*i(vsh)
+.op
+.end

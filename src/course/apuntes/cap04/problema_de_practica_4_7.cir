@@ -1,0 +1,12 @@
+Problema de practica 4.7 - transformacion con una fuente controlada 2 ix (figura 4.22)
+* t: nodo superior; Vix (0 V) mide ix, que baja por el 10 ohm; r: terminal - (arriba) de la fuente controlada.
+* H1: v(r) - v(0) = -2 ix, porque el + de la fuente controlada esta abajo.
+I4 0 t DC 4
+R10 t u 10
+Vix u 0 DC 0
+R5 t r 5
+H1 r 0 Vix -2
+* respuesta: ix = i(vix)
+* respuesta: v = v(t)
+.op
+.end

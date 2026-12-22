@@ -1,0 +1,13 @@
+Problema 4.87 - transductor (Is en paralelo con Rs) medido con un amperimetro de 20 ohm
+* Con i = Is*Rs/(Rs+Rm) para Rm = 20 ohm (9.975 mA) y Rm = 2020 ohm (9.876 mA):
+* Rs = (9.876m*2020 - 9.975m*20)/(9.975m - 9.876m), Is = 9.975m*(Rs+20)/Rs.
+* Nodo t: borne positivo del transductor (b = 0). Inciso b): 4 kohm en serie con el amperimetro.
+* VAM es una fuente de 0 V que mide la corriente; RAM, la resistencia interna del amperimetro.
+IS 0 t DC {9.975e-3*((9.876e-3*2020-9.975e-3*20)/(9.975e-3-9.876e-3)+20)/((9.876e-3*2020-9.975e-3*20)/(9.975e-3-9.876e-3))}
+RS t 0 {(9.876e-3*2020-9.975e-3*20)/(9.975e-3-9.876e-3)}
+R4K t m 4000
+VAM m n DC 0
+RAM n 0 20
+* respuesta: b) lectura con 4 kΩ = i(vam)
+.op
+.end

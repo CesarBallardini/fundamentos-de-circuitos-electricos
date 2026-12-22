@@ -1,0 +1,13 @@
+Problema 2.37 - el resistor que toma 10 V (figura 2.101)
+* Sustitucion: R se reemplaza por una fuente de 10 V con la misma polaridad (+ del lado de la fuente de 20 V);
+* la corriente de la malla es la de R, y R = 10 V / i.
+* Nodos: p (+ de la fuente de 20 V), q (entre R y 10 ohm), r (- de la fuente de 30 V); b es la referencia.
+V20 p 0 DC 20
+VR p q DC 10
+R10 q r 10
+* Fuente de 30 V con el - arriba (en r) y el + abajo (en la referencia).
+V30 0 r DC 30
+* i(vr) entra por el + de VR: es la corriente horaria de la malla.
+* respuesta: R = 10/i(vr)
+.op
+.end
