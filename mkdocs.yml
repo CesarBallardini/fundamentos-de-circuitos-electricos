@@ -40,6 +40,8 @@ theme:
   features:
     - content.tabs.link
     - content.code.copy
+    # «Anterior» y «Siguiente» al pie de cada página, con el título del capítulo vecino en el orden de nav
+    - navigation.footer
     - navigation.top
   palette:
     - scheme: default

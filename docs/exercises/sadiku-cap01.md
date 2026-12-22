@@ -4,19 +4,58 @@ Ejemplos y problemas de práctica de Alexander y Sadiku, *Fundamentos de circuit
 en tres entornos que deben coincidir: **SPICE** (ngspice, en esta misma página), **Python** (NumPy/SciPy) y
 **GNU Octave**, con el mismo formato que los del [capítulo 3](sadiku-cap03.md).
 
-## Qué ejercicios se eligieron
+## Los ejercicios del capítulo
 
-Casi todos los ejemplos del capítulo 1 son cálculos con una sola fórmula: la carga que pasa a partir de una
-corriente, la corriente como derivada de la carga, la energía que consume un aparato o su costo en la factura.
-No hay en ellos un circuito que simular, y un netlist de SPICE no agregaría nada al cálculo. Por eso esta página
-reúne sólo los tres ejercicios del capítulo que son circuitos con varios elementos, donde se puede comprobar la
-idea central del capítulo: **la potencia se conserva**.
+Los [apuntes del capítulo 1](../apuntes/cap01-conceptos-basicos.md) desarrollan paso a paso los diez ejemplos del
+libro y sus diez problemas de práctica: planteo, ecuaciones, solución, comprobación contra la respuesta del libro y
+el código en Python y Octave que hace las cuentas. La mayoría son cálculos con una sola fórmula (la carga que pasa a
+partir de una corriente, la corriente como derivada de la carga, la energía que consume un aparato o su costo en la
+factura), sin un circuito que simular. Esta página resuelve además, con SPICE y como sistema matricial, los tres que
+son circuitos con varios elementos, donde se comprueba la idea central del capítulo: **la potencia se conserva**.
 
-| Ejercicio | Sección | Qué muestra |
-|---|---|---|
-| Ejemplo 1.7 | 1.6 | Potencia de cada elemento, con una fuente de corriente dependiente |
-| Problema de práctica 1.7 | 1.6 | Lo mismo con una fuente de tensión dependiente |
-| Ejemplo 1.10 | 1.8 | Un circuito con dos fuentes resuelto paso a paso |
+| Ejercicio | Sección | Qué se calcula | En esta página |
+|---|---|---|---|
+| [Ejemplo 1.1][ap#e11] | 1.3 | La carga de 4600 electrones | |
+| [Problema de práctica 1.1][ap#p11] | 1.3 | La carga de dos millones de protones | |
+| [Ejemplo 1.2][ap#e12] | 1.3 | La corriente a partir de la carga | |
+| [Problema de práctica 1.2][ap#p12] | 1.3 | La corriente de una carga exponencial | |
+| [Ejemplo 1.3][ap#e13] | 1.3 | La carga a partir de la corriente | |
+| [Problema de práctica 1.3][ap#p13] | 1.3 | La carga de una corriente por tramos | |
+| [Ejemplo 1.4][ap#e14] | 1.4 | La tensión de una lámpara | |
+| [Problema de práctica 1.4][ap#p14] | 1.4 | La tensión a partir de la energía | |
+| [Ejemplo 1.5][ap#e15] | 1.5 | La potencia con dos leyes del elemento | |
+| [Problema de práctica 1.5][ap#p15] | 1.5 | Otras dos leyes del elemento | |
+| [Ejemplo 1.6][ap#e16] | 1.5 | La energía de una lámpara | |
+| [Problema de práctica 1.6][ap#p16] | 1.5 | El tiempo en que una estufa consume 30 kJ | |
+| [Ejemplo 1.7][ap#e17] | 1.6 | La potencia de cada elemento, con una fuente de corriente dependiente | [Ejemplo 1.7](#ejemplo-17-potencia-de-cada-elemento) |
+| [Problema de práctica 1.7][ap#p17] | 1.6 | Lo mismo con una fuente de tensión dependiente | [Problema de práctica 1.7](#problema-de-practica-17) |
+| [Ejemplo 1.8][ap#e18] | 1.7 | La tensión que acelera el haz de un tubo de imagen | |
+| [Problema de práctica 1.8][ap#p18] | 1.7 | La potencia del haz | |
+| [Ejemplo 1.9][ap#e19] | 1.7 | Una factura de 700 kWh | |
+| [Problema de práctica 1.9][ap#p19] | 1.7 | El costo medio de un mes de 400 kWh | |
+| [Ejemplo 1.10][ap#e110] | 1.8 | La corriente por un resistor, con el método de seis pasos | [Ejemplo 1.10](#ejemplo-110-corriente-por-un-resistor) |
+| [Problema de práctica 1.10][ap#p110] | 1.8 | El método aplicado a un problema del capítulo | |
+
+[ap#e11]: ../apuntes/cap01-conceptos-basicos.md#ejemplo-11-del-libro-la-carga-de-4600-electrones
+[ap#p11]: ../apuntes/cap01-conceptos-basicos.md#problema-de-practica-11-la-carga-de-dos-millones-de-protones
+[ap#e12]: ../apuntes/cap01-conceptos-basicos.md#ejemplo-12-del-libro-de-la-carga-a-la-corriente
+[ap#p12]: ../apuntes/cap01-conceptos-basicos.md#problema-de-practica-12-de-una-carga-exponencial-a-la-corriente
+[ap#e13]: ../apuntes/cap01-conceptos-basicos.md#ejemplo-13-del-libro-de-la-corriente-a-la-carga
+[ap#p13]: ../apuntes/cap01-conceptos-basicos.md#problema-de-practica-13-la-carga-de-una-corriente-por-tramos
+[ap#e14]: ../apuntes/cap01-conceptos-basicos.md#ejemplo-14-del-libro-la-tension-de-una-lampara
+[ap#p14]: ../apuntes/cap01-conceptos-basicos.md#problema-de-practica-14-la-tension-a-partir-de-la-energia
+[ap#e15]: ../apuntes/cap01-conceptos-basicos.md#ejemplo-15-del-libro-la-misma-corriente-con-dos-leyes
+[ap#p15]: ../apuntes/cap01-conceptos-basicos.md#problema-de-practica-15-otras-dos-leyes-del-elemento
+[ap#e16]: ../apuntes/cap01-conceptos-basicos.md#ejemplo-16-del-libro-la-energia-de-una-lampara
+[ap#p16]: ../apuntes/cap01-conceptos-basicos.md#problema-de-practica-16-el-tiempo-que-tarda-una-estufa-en-consumir-30-kj
+[ap#e17]: ../apuntes/cap01-conceptos-basicos.md#ejemplo-17-del-libro-balance-de-potencia-con-una-fuente-controlada
+[ap#p17]: ../apuntes/cap01-conceptos-basicos.md#problema-de-practica-17-balance-con-una-fuente-de-tension-controlada
+[ap#e18]: ../apuntes/cap01-conceptos-basicos.md#ejemplo-18-del-libro-la-tension-que-acelera-el-haz
+[ap#p18]: ../apuntes/cap01-conceptos-basicos.md#problema-de-practica-18-la-potencia-del-haz-de-un-tubo-de-imagen
+[ap#e19]: ../apuntes/cap01-conceptos-basicos.md#ejemplo-19-del-libro-una-factura-de-700-kwh
+[ap#p19]: ../apuntes/cap01-conceptos-basicos.md#problema-de-practica-19-el-costo-medio-de-un-mes-de-400-kwh
+[ap#e110]: ../apuntes/cap01-conceptos-basicos.md#ejemplo-110-del-libro-el-metodo-aplicado
+[ap#p110]: ../apuntes/cap01-conceptos-basicos.md#problema-de-practica-110-el-metodo-aplicado-a-un-problema-del-capitulo
 
 ## Convención pasiva y conservación de la potencia
 
