@@ -7,6 +7,8 @@ Las magnitudes van en unidades del SI.
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
 y Octave: tres programas sueltos, que se pueden copiar y correr por separado, y que las pruebas comparan
 con estas respuestas.
+Los problemas desarrollados tienen además la caja «Desarrollo del problema», con el planteo, las
+ecuaciones, la solución y su verificación.
 
 ## Sección 7.2
 
@@ -18,7 +20,17 @@ con estas respuestas.
 
 Cociente v/i para R; la constante de tiempo es la inversa del coeficiente del exponente.
 
+??? note "Desarrollo del problema 7.1"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_1.md"
+
 ??? example "Código del problema 7.1"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_1.cir"
+        ```
 
     === "Python"
 
@@ -41,6 +53,10 @@ Cociente v/i para R; la constante de tiempo es la inversa del coeficiente del ex
 **7.2** — RTh = 60 Ω; τ = 30 ms
 
 Resistencia de Thevenin vista por el capacitor con la fuente de tensión en cortocircuito.
+
+??? note "Desarrollo del problema 7.2"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_2.md"
 
 ??? example "Código del problema 7.2"
 
@@ -72,6 +88,10 @@ Resistencia de Thevenin vista por el capacitor con la fuente de tensión en cort
 
 τ = RTh·C con la resistencia equivalente vista desde el capacitor.
 
+??? note "Desarrollo del problema 7.3"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_3.md"
+
 ??? example "Código del problema 7.3"
 
     === "SPICE (Interactivo)"
@@ -101,6 +121,10 @@ Resistencia de Thevenin vista por el capacitor con la fuente de tensión en cort
 **7.4** — τ = 0.02 s; v(0+) = 40 V; v(∞) = 0 V; v(t) = $40e^{-50t}$ V
 
 v(0) = 40 V (capacitor abierto en cd); descarga en 2 kΩ con τ = RC.
+
+??? note "Desarrollo del problema 7.4"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_4.md"
 
 ??? example "Código del problema 7.4"
 
@@ -132,6 +156,10 @@ v(0) = 40 V (capacitor abierto en cd); descarga en 2 kΩ con τ = RC.
 
 vC(0) por divisor de tensión; al abrirse la llave el capacitor se descarga en 5 + 4 Ω; i = vC/9.
 
+??? note "Desarrollo del problema 7.5"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_5.md"
+
 ??? example "Código del problema 7.5"
 
     === "SPICE (Interactivo)"
@@ -161,6 +189,10 @@ vC(0) por divisor de tensión; al abrirse la llave el capacitor se descarga en 5
 **7.6** — τ = 0.08 s; v(0+) = 4 V; v(∞) = 0 V; v(t) = $4e^{-12.5t}$ V
 
 v(0) por divisor de tensión; después, descarga en 2 kΩ con τ = RC.
+
+??? note "Desarrollo del problema 7.6"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_6.md"
 
 ??? example "Código del problema 7.6"
 
@@ -192,6 +224,10 @@ v(0) por divisor de tensión; después, descarga en 2 kΩ con τ = RC.
 
 Divisor de tensión antes y después; τ = (20 kΩ∥30 kΩ)·C. *Nota: El polo común de la llave está en el cable que une el 20 kΩ con el capacitor, así que la fuente sigue conectada: no es una descarga pura sino el paso de un divisor (8 V) a otro (7.2 V).*
 
+??? note "Desarrollo del problema 7.7"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_7.md"
+
 ??? example "Código del problema 7.7"
 
     === "SPICE (Interactivo)"
@@ -222,7 +258,17 @@ Divisor de tensión antes y después; τ = (20 kΩ∥30 kΩ)·C. *Nota: El polo 
 
 R = v/i, C = τ/R; la energía es proporcional a v², que decae con constante τ/2.
 
+??? note "Desarrollo del problema 7.8"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_8.md"
+
 ??? example "Código del problema 7.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_8.cir"
+        ```
 
     === "Python"
 
@@ -245,6 +291,10 @@ R = v/i, C = τ/R; la energía es proporcional a v², que decae con constante τ
 **7.9** — τ = 12 s; vo(0+) = 4 V; vo(∞) = 0 V; vo(t) = $4e^{-t/12}$ V
 
 vo(0) por divisor de tensión; descarga en 4 kΩ.
+
+??? note "Desarrollo del problema 7.9"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_9.md"
 
 ??? example "Código del problema 7.9"
 
@@ -275,6 +325,10 @@ vo(0) por divisor de tensión; descarga en 4 kΩ.
 **7.10** — τ = 0.06 s; vo(0+) = 9 V; vo(∞) = 0 V; vo(t) = $9e^{-16.67t}$ V; t a un tercio = 65.92 ms
 
 vo(0) por divisor de tensión; descarga en 3 kΩ; e^(−t/τ) = 1/3 da t = τ·ln 3.
+
+??? note "Desarrollo del problema 7.10"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_10.md"
 
 ??? example "Código del problema 7.10"
 
@@ -308,6 +362,10 @@ vo(0) por divisor de tensión; descarga en 3 kΩ; e^(−t/τ) = 1/3 da t = τ·l
 
 io(0) con el inductor en cortocircuito; después el inductor ve 4 + 8 Ω, τ = L/R.
 
+??? note "Desarrollo del problema 7.11"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_11.md"
+
 ??? example "Código del problema 7.11"
 
     === "SPICE (Interactivo)"
@@ -337,6 +395,10 @@ io(0) con el inductor en cortocircuito; después el inductor ve 4 + 8 Ω, τ = L
 **7.12** — τ = 0.5 s; i(0+) = 4 A; i(∞) = 0 A; i(t) = $4e^{-2t}$ A
 
 El inductor en cortocircuito toma toda la corriente de 12 V/3 Ω; después se descarga en 4 Ω.
+
+??? note "Desarrollo del problema 7.12"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_12.md"
 
 ??? example "Código del problema 7.12"
 
@@ -368,7 +430,17 @@ El inductor en cortocircuito toma toda la corriente de 12 V/3 Ω; después se de
 
 R = v/i, L = Rτ; la potencia v·i = 80e^(−2000t) mW se integra de 0 a 0.5 ms.
 
+??? note "Desarrollo del problema 7.13"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_13.md"
+
 ??? example "Código del problema 7.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_13.cir"
+        ```
 
     === "Python"
 
@@ -391,6 +463,10 @@ R = v/i, L = Rτ; la potencia v·i = 80e^(−2000t) mW se integra de 0 a 0.5 ms.
 **7.14** — RTh = 24 kΩ; τ = 0.2083 µs
 
 τ = L/RTh con la resistencia vista desde el inductor.
+
+??? note "Desarrollo del problema 7.14"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_14.md"
 
 ??? example "Código del problema 7.14"
 
@@ -422,6 +498,10 @@ R = v/i, L = Rτ; la potencia v·i = 80e^(−2000t) mW se integra de 0 a 0.5 ms.
 
 τ = L/RTh; en a) los resistores de arriba están en paralelo y forman un lazo con 12 Ω.
 
+??? note "Desarrollo del problema 7.15"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_15.md"
+
 ??? example "Código del problema 7.15"
 
     === "SPICE (Interactivo)"
@@ -452,6 +532,10 @@ R = v/i, L = Rτ; la potencia v·i = 80e^(−2000t) mW se integra de 0 a 0.5 ms.
 
 τ = Leq/RTh; en b) L1 y L2 están en paralelo, igual que R1 y R2, y R3 queda en serie con ellos.
 
+??? note "Desarrollo del problema 7.16"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_16.md"
+
 ??? example "Código del problema 7.16"
 
     === "Python"
@@ -475,6 +559,10 @@ R = v/i, L = Rτ; la potencia v·i = 80e^(−2000t) mW se integra de 0 a 0.5 ms.
 **7.17** — τ = 0.0625 s; vo(0+) = −2 V; vo(∞) = 0 V; vo(t) = $-2e^{-16t}$ V; i(t) = $2e^{-16t}$ A
 
 Con la fuente en cortocircuito el inductor ve 1 + 3 Ω; vo es la caída en el 1 Ω, vo = −i·1 Ω.
+
+??? note "Desarrollo del problema 7.17"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_17.md"
 
 ??? example "Código del problema 7.17"
 
@@ -506,6 +594,10 @@ Con la fuente en cortocircuito el inductor ve 1 + 3 Ω; vo es la caída en el 1 
 
 Con v = 0 el inductor ve 2 Ω∥3 Ω; la corriente del inductor se reparte entre 2 Ω y 3 Ω.
 
+??? note "Desarrollo del problema 7.18"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_18.md"
+
 ??? example "Código del problema 7.18"
 
     === "SPICE (Interactivo)"
@@ -535,6 +627,10 @@ Con v = 0 el inductor ve 2 Ω∥3 Ω; la corriente del inductor se reparte entre
 **7.19** — τ = 0.2 s; i(0+) = 2 A; i(∞) = 0 A; i(t) = $2e^{-5t}$ A
 
 LCK en b: i = 0.5i + vb/40, vb = 20i; la resistencia equivalente vista por L es 10 + 20 Ω.
+
+??? note "Desarrollo del problema 7.19"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_19.md"
 
 ??? example "Código del problema 7.19"
 
@@ -566,7 +662,17 @@ LCK en b: i = 0.5i + vb/40, vb = 20i; la resistencia equivalente vista por L es 
 
 R = v/i, L = Rτ; la energía del inductor decae con e^(−2t/τ).
 
+??? note "Desarrollo del problema 7.20"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_20.md"
+
 ??? example "Código del problema 7.20"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap07/problemas/problema_7_20.cir"
+        ```
 
     === "Python"
 
@@ -589,6 +695,10 @@ R = v/i, L = Rτ; la energía del inductor decae con e^(−2t/τ).
 **7.21** — R = 13.33 Ω
 
 Energía Li²/2 = 1 J da i = 1 A; Thevenin en a y el inductor en cortocircuito en cd.
+
+??? note "Desarrollo del problema 7.21"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_21.md"
 
 ??? example "Código del problema 7.21"
 
@@ -613,6 +723,10 @@ Energía Li²/2 = 1 J da i = 1 A; Thevenin en a y el inductor en cortocircuito e
 **7.22** — τ = 0.4 s; i(0+) = 10 A; i(∞) = 0 A; i(t) = $10e^{-2.5t}$ A; v(t) = $-40e^{-2.5t}$ V
 
 τ = L/(1 + 5∥20) Ω; la corriente vuelve por 5∥20 Ω, así que v = −4i.
+
+??? note "Desarrollo del problema 7.22"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_22.md"
 
 ??? example "Código del problema 7.22"
 
@@ -644,6 +758,10 @@ Energía Li²/2 = 1 J da i = 1 A; Thevenin en a y el inductor en cortocircuito e
 
 El inductor ve 2 Ω∥(3 + 1) Ω; vx se obtiene del divisor 1/(3 + 1) aplicado a vo.
 
+??? note "Desarrollo del problema 7.23"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_23.md"
+
 ??? example "Código del problema 7.23"
 
     === "SPICE (Interactivo)"
@@ -674,6 +792,10 @@ El inductor ve 2 Ω∥(3 + 1) Ω; vx se obtiene del divisor 1/(3 + 1) aplicado a
 
 Cada cambio de valor es un escalón y cada cambio de pendiente una rampa, desplazados al instante en que ocurren. *Nota: d) también se escribe 2 − 7u(t) + 5u(t − 1).*
 
+??? note "Desarrollo del problema 7.24"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_24.md"
+
 ??? example "Código del problema 7.24"
 
     === "Python"
@@ -695,6 +817,10 @@ Cada cambio de valor es un escalón y cada cambio de pendiente una rampa, despla
 **7.25** — a) i(t) = 0 para t < −2, 1 para −2 < t < 2, 2 para t > 2 (dos saltos de 1); b) v(t) = rampa $t$ para 0 < t < 3, 3 para 3 < t < 5, 7 para 5 < t < 8, −1 para t > 8
 
 Se suman los términos tramo por tramo, en los instantes donde cambia alguno.
+
+??? note "Desarrollo del problema 7.25"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_25.md"
 
 ??? example "Código del problema 7.25"
 
@@ -720,6 +846,10 @@ Se suman los términos tramo por tramo, en los instantes donde cambia alguno.
 
 Saltos con escalones y cambios de pendiente con rampas desplazadas. *Nota: b) es (4 − t)[u(t − 2) − u(t − 4)] y d) es −t[u(t − 1) − u(t − 2)].*
 
+??? note "Desarrollo del problema 7.26"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_26.md"
+
 ??? example "Código del problema 7.26"
 
     === "Python"
@@ -744,6 +874,10 @@ Saltos con escalones y cambios de pendiente con rampas desplazadas. *Nota: b) es
 
 Cada salto de la escalera es un escalón con la altura del salto.
 
+??? note "Desarrollo del problema 7.27"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_27.md"
+
 ??? example "Código del problema 7.27"
 
     === "Python"
@@ -765,6 +899,10 @@ Cada salto de la escalera es un escalón con la altura del salto.
 **7.28** — i(t) = 0 para t < 0, $t$ para 0 < t < 1, 1 para 1 < t < 2, $2-t$ para 2 < t < 3, −1 para 3 < t < 4, 0 para t > 4
 
 Suma de los términos en cada intervalo entre instantes de cambio.
+
+??? note "Desarrollo del problema 7.28"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_28.md"
 
 ??? example "Código del problema 7.28"
 
@@ -788,6 +926,10 @@ Suma de los términos en cada intervalo entre instantes de cambio.
 
 El escalón fija dónde empieza la exponencial; la propiedad f(t)δ(t − a) = f(a)δ(t − a) en c).
 
+??? note "Desarrollo del problema 7.29"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_29.md"
+
 ??? example "Código del problema 7.29"
 
     === "Python"
@@ -809,6 +951,10 @@ El escalón fija dónde empieza la exponencial; la propiedad f(t)δ(t − a) = f
 **7.30** — a) = 4; b) = −1
 
 Propiedad de selección: la integral vale el resto del integrando en el instante del impulso.
+
+??? note "Desarrollo del problema 7.30"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_30.md"
 
 ??? example "Código del problema 7.30"
 
@@ -832,6 +978,10 @@ Propiedad de selección: la integral vale el resto del integrando en el instante
 
 Propiedad de selección del impulso en t = 2 y en t = 0.
 
+??? note "Desarrollo del problema 7.31"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_31.md"
+
 ??? example "Código del problema 7.31"
 
     === "Python"
@@ -853,6 +1003,10 @@ Propiedad de selección del impulso en t = 2 y en t = 0.
 **7.32** — a) = $t-1$ para t > 0 (y −1 para t < 0), es decir $r(t)-1$; b) = 4.5; c) = 16
 
 a) el escalón vale 1 a partir de 0; b) área del triángulo bajo la rampa de 1 a 4; c) selección en t = 2, dentro del intervalo de integración.
+
+??? note "Desarrollo del problema 7.32"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_32.md"
 
 ??? example "Código del problema 7.32"
 
@@ -876,6 +1030,10 @@ a) el escalón vale 1 a partir de 0; b) área del triángulo bajo la rampa de 1 
 
 i = (1/L)∫v dt; la integral de un impulso es un escalón: 20 mV·s/10 mH = 2 A.
 
+??? note "Desarrollo del problema 7.33"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_33.md"
+
 ??? example "Código del problema 7.33"
 
     === "Python"
@@ -897,6 +1055,10 @@ i = (1/L)∫v dt; la integral de un impulso es un escalón: 20 mV·s/10 mH = 2 A
 **7.34** — a) = $\delta(t-1)$; b) = $u(t-6)$; c) = $4\cos(4t)\,u(t-3) -0.5366\,\delta(t-3)$
 
 a) u(t − 1)u(t + 1) = u(t − 1); b) r(t − 6)u(t − 2) = r(t − 6); c) regla del producto y f(t)δ(t − 3) = f(3)δ(t − 3), con sen 12 = −0.5366.
+
+??? note "Desarrollo del problema 7.34"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_34.md"
 
 ??? example "Código del problema 7.34"
 
@@ -920,6 +1082,10 @@ a) u(t − 1)u(t + 1) = u(t − 1); b) r(t − 6)u(t − 2) = r(t − 6); c) reg
 
 Ecuación homogénea: x = x(0)e^(st), con s = −2 en a) y s = 3/2 en b). *Nota: b) crece sin límite: el coeficiente positivo corresponde a una resistencia equivalente negativa.*
 
+??? note "Desarrollo del problema 7.35"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_35.md"
+
 ??? example "Código del problema 7.35"
 
     === "Python"
@@ -941,6 +1107,10 @@ Ecuación homogénea: x = x(0)e^(st), con s = −2 en a) y s = 3/2 en b). *Nota:
 **7.36** — a) v(t) = $1 - e^{-t}$; b) v(t) = $-3 - 3e^{t/2}$
 
 Solución particular constante más la homogénea, con la constante fijada por v(0).
+
+??? note "Desarrollo del problema 7.36"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_36.md"
 
 ??? example "Código del problema 7.36"
 
@@ -964,6 +1134,10 @@ Solución particular constante más la homogénea, con la constante fijada por v
 
 Forma τ dv/dt + v = v(∞): τ = 4 s y v(∞) = 10 V; v(t) = v(∞) + [v(0) − v(∞)]e^(−t/τ).
 
+??? note "Desarrollo del problema 7.37"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_37.md"
+
 ??? example "Código del problema 7.37"
 
     === "Python"
@@ -985,6 +1159,10 @@ Forma τ dv/dt + v = v(∞): τ = 4 s y v(∞) = 10 V; v(t) = v(∞) + [v(0) −
 **7.38** — τ = 0.3333 s; i(0+) = 0 A; i(∞) = 0.6667 A; i(t) = $0.6667 - 0.6667e^{-3t}$ A
 
 τ = 1/3 s e i(∞) = 2/3 A; respuesta de escalón desde cero.
+
+??? note "Desarrollo del problema 7.38"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_38.md"
 
 ??? example "Código del problema 7.38"
 
@@ -1011,6 +1189,10 @@ Forma τ dv/dt + v = v(∞): τ = 4 s y v(∞) = 10 V; v(t) = v(∞) + [v(0) −
 **7.39** — a) v, t < 0 = 4 V; a) τ = 8 s; a) v(t), t > 0 = $20 - 16e^{-t/8}$ V; b) v, t < 0 = 4 V; b) τ = 6 s; b) v(t), t > 0 = $12 - 8e^{-t/6}$ V
 
 Valores de cd antes y después de la maniobra (capacitor abierto) y τ = RTh·C. *Nota: En a) la llave se abre en t = 0 y en b) se cierra, según el sentido de las flechas. En b), antes, la fuente de 2 A fija 8 V sobre 4 Ω y v = 12 − 8 = 4 V; después la llave pone en cortocircuito 4 Ω y 2 A.*
+
+??? note "Desarrollo del problema 7.39"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_39.md"
 
 ??? example "Código del problema 7.39"
 
@@ -1042,6 +1224,10 @@ Valores de cd antes y después de la maniobra (capacitor abierto) y τ = RTh·C.
 
 Capacitor abierto en cd antes y después; τ = RTh·C. *Nota: a) Se toma que la llave pasa del contacto de 12 V al de 4 V, según la flecha. b) El cruce del cable del 2 Ω con el del 4 Ω se lee como unión (sin puente); en cd no circula corriente por 4 Ω, así que v = 6 A·2 Ω = 12 V con la llave abierta o cerrada y no hay transitorio.*
 
+??? note "Desarrollo del problema 7.40"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_40.md"
+
 ??? example "Código del problema 7.40"
 
     === "SPICE (Interactivo)"
@@ -1071,6 +1257,10 @@ Capacitor abierto en cd antes y después; τ = RTh·C. *Nota: a) Se toma que la 
 **7.41** — τ = 5 s; v(0+) = 0 V; v(∞) = 10 V; v(t) = $10 - 10e^{-t/5}$ V
 
 v(0) = 0 (el capacitor se descargó en 30 Ω); Thevenin de 10 V y 5 Ω después.
+
+??? note "Desarrollo del problema 7.41"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_41.md"
 
 ??? example "Código del problema 7.41"
 
@@ -1102,6 +1292,10 @@ v(0) = 0 (el capacitor se descargó en 30 Ω); Thevenin de 10 V y 5 Ω después.
 
 a) carga desde 0 hacia el Thevenin de 8 V y 4/3 Ω; b) descarga de 8 V en 4 Ω.
 
+??? note "Desarrollo del problema 7.42"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_42.md"
+
 ??? example "Código del problema 7.42"
 
     === "SPICE (Interactivo)"
@@ -1131,6 +1325,10 @@ a) carga desde 0 hacia el Thevenin de 8 V y 4/3 Ω; b) descarga de 8 V en 4 Ω.
 **7.43** — i, t < 0 = 0.8 A; τ = 480 s; i(0+) = 0.8 A; i(∞) = 0 A; i(t) = $0.8e^{-t/480}$ A
 
 Antes: LCK en a con el capacitor abierto, (80 − v)/40 + 0.5v/80 = v/80, v = 64 V. Después: la resistencia equivalente vista por C es v/(i − 0.5i) = 160 Ω.
+
+??? note "Desarrollo del problema 7.43"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_43.md"
 
 ??? example "Código del problema 7.43"
 
@@ -1162,6 +1360,10 @@ Antes: LCK en a con el capacitor abierto, (80 − v)/40 + 0.5v/80 = v/80, v = 64
 
 v del capacitor de 10 V a 4 V con τ = (6∥3)·2 s; i = C dv/dt.
 
+??? note "Desarrollo del problema 7.44"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_44.md"
+
 ??? example "Código del problema 7.44"
 
     === "SPICE (Interactivo)"
@@ -1191,6 +1393,10 @@ v del capacitor de 10 V a 4 V con τ = (6∥3)·2 s; i = C dv/dt.
 **7.45** — τ = 0.03012 s; vo(0+) = 1 V; vo(∞) = 0.01198 V; vo(t) = $0.01198 + 0.988e^{-33.2t}$ V
 
 Thevenin visto por el capacitor: 6·40/(20 040) V y 10 kΩ + 20 kΩ∥40 Ω. *Nota: Se usa el 40 Ω impreso; probablemente es 40 kΩ (errata), con lo que vo = 4 − 3e^(−14.29t) V y τ = 70 ms.*
+
+??? note "Desarrollo del problema 7.45"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_45.md"
 
 ??? example "Código del problema 7.45"
 
@@ -1222,6 +1428,10 @@ Thevenin visto por el capacitor: 6·40/(20 040) V y 10 kΩ + 20 kΩ∥40 Ω. *No
 
 Transformación de fuente: 30 V con 6 Ω; τ = 8 Ω·0.25 F; v(0) = 0 porque is = 0 antes.
 
+??? note "Desarrollo del problema 7.46"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_46.md"
+
 ??? example "Código del problema 7.46"
 
     === "SPICE (Interactivo)"
@@ -1251,6 +1461,10 @@ Transformación de fuente: 30 V con 6 Ω; τ = 8 Ω·0.25 F; v(0) = 0 porque is 
 **7.47** — τ = 1 s; v(t), 0 < t < 1 = $24 - 24e^{-t}$ V; v(1) = 15.17 V; v(t), t > 1 = $30 - 14.83e^{-(t-1)}$ V
 
 El capacitor ve 2 + 8 Ω; v(∞) = 24 V con la primera fuente y 6 + 24 V con las dos; se encadenan las dos respuestas de escalón.
+
+??? note "Desarrollo del problema 7.47"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_47.md"
 
 ??? example "Código del problema 7.47"
 
@@ -1282,6 +1496,10 @@ El capacitor ve 2 + 8 Ω; v(∞) = 24 V con la primera fuente y 6 + 24 V con las
 
 Antes: 1 A en 10 Ω, capacitor abierto. Después la fuente se apaga y C se descarga en 30 Ω; i = C dv/dt.
 
+??? note "Desarrollo del problema 7.48"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_48.md"
+
 ??? example "Código del problema 7.48"
 
     === "SPICE (Interactivo)"
@@ -1311,6 +1529,10 @@ Antes: 1 A en 10 Ω, capacitor abierto. Después la fuente se apaga y C se desca
 **7.49** — τ = 5 s; v(t), 0 < t < 1 = $8 - 8e^{-t/5}$ V; v(1) = 1.45 V; v(t), t > 1 = $1.45e^{-(t-1)/5}$ V
 
 Pulso = 2u(t) − 2u(t − 1): carga hacia 8 V con τ = 10 Ω·0.5 F y descarga desde v(1).
+
+??? note "Desarrollo del problema 7.49"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_49.md"
 
 ??? example "Código del problema 7.49"
 
@@ -1342,6 +1564,10 @@ Pulso = 2u(t) − 2u(t − 1): carga hacia 8 V con τ = 10 Ω·0.5 F y descarga 
 
 Capacitor descargado al cerrar: cortocircuito en t = 0+ y abierto en régimen; τ = C·[R3∥(R1 + R2)]. *Nota: La llave se cierra en t = 0 según la flecha; antes, la fuente de corriente quedaría abierta, y se supone el capacitor descargado.*
 
+??? note "Desarrollo del problema 7.50"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_50.md"
+
 ??? example "Código del problema 7.50"
 
     === "SPICE (Interactivo)"
@@ -1368,9 +1594,15 @@ Capacitor descargado al cerrar: cortocircuito en t = 0+ y abierto en régimen; �
 
 <div class="problema" id="p7-51" markdown>
 
+[![Figura 7.48 del libro](img/cap07/fig-7-48.png){ align=right width="160" loading="lazy" }](img/cap07/fig-7-48.png)
+
 **7.51** — i(t) = $\dfrac{V_s}{R} + \left(I_0 - \dfrac{V_s}{R}\right)e^{-t/\tau}$, con $\tau = L/R$
 
 LTK Vs = Ri + L di/dt, separación de variables e integración entre t = 0 (i = I0) y t.
+
+??? note "Desarrollo del problema 7.51"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_51.md"
 
 ??? example "Código del problema 7.51"
 
@@ -1395,6 +1627,10 @@ LTK Vs = Ri + L di/dt, separación de variables e integración entre t = 0 (i = 
 **7.52** — i, t < 0 = 2 A; i(t), t > 0 = 2 A; τ = 0.625 s
 
 El inductor es un cortocircuito en cd antes y después: la rama de 40 Ω queda en paralelo con un corto y no cambia nada; i(0) = i(∞) = 2 A. *Nota: La constante de tiempo existe, pero el salto i(0) − i(∞) es nulo y no hay transitorio.*
+
+??? note "Desarrollo del problema 7.52"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_52.md"
 
 ??? example "Código del problema 7.52"
 
@@ -1426,6 +1662,10 @@ El inductor es un cortocircuito en cd antes y después: la rama de 40 Ω queda e
 
 Inductor en cortocircuito antes de la maniobra; después, descarga en la resistencia que le queda. *Nota: Según las flechas, la llave de a) se cierra y la de b) se abre. En b), antes, el inductor pone en cortocircuito a 4 Ω y 2 Ω y toma los 6 A.*
 
+??? note "Desarrollo del problema 7.53"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_53.md"
+
 ??? example "Código del problema 7.53"
 
     === "SPICE (Interactivo)"
@@ -1455,6 +1695,10 @@ Inductor en cortocircuito antes de la maniobra; después, descarga en la resiste
 **7.54** — a) i, t < 0 = 1 A; a) τ = 0.5 s; a) i(t), t > 0 = $0.8571 + 0.1429e^{-2t}$ A; b) i, t < 0 = 2 A; b) τ = 0.4444 s; b) i(t), t > 0 = $3 - e^{-2.25t}$ A
 
 Divisores de corriente (a) y Millman (b) en cd antes y después; τ = L/RTh. *Nota: Las dos llaves se cierran en t = 0, según las flechas. En b) el Thevenin después es 13.5 V con 1.5 Ω.*
+
+??? note "Desarrollo del problema 7.54"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_54.md"
 
 ??? example "Código del problema 7.54"
 
@@ -1486,6 +1730,10 @@ Divisores de corriente (a) y Millman (b) en cd antes y después; τ = L/RTh. *No
 
 Antes: io = (4io − 24)/3 da io = 24 A y vP = 96 V; i = 48 A en régimen. Después la rama de 3 Ω queda abierta, io = 0, la fuente dependiente es un cortocircuito y L se descarga en 2 Ω. *Nota: Se toma que la llave pasa del contacto de la rama de 24 V al de la rama de 20 V, según la flecha; esta última queda en paralelo con la fuente dependiente y no influye en v.*
 
+??? note "Desarrollo del problema 7.55"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_55.md"
+
 ??? example "Código del problema 7.55"
 
     === "SPICE (Interactivo)"
@@ -1515,6 +1763,10 @@ Antes: io = (4io − 24)/3 da io = 24 A y vP = 96 V; i = 48 A en régimen. Despu
 **7.56** — i(0) = 2 A; i(∞) = 1.6 A; τ = 0.05 s; v(0+) = −4 V; v(∞) = 0 V; v(t) = $-4e^{-20t}$ V
 
 Antes: nodal en b con L en cortocircuito, vb(1/12 + 1/20 + 1/6 + 1/5) = 2 + 4, vb = 12 V. Después: Thevenin en b de 16 V y 4 Ω; v = L di/dt. *Nota: La llave se abre en t = 0, según la flecha.*
+
+??? note "Desarrollo del problema 7.56"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_56.md"
 
 ??? example "Código del problema 7.56"
 
@@ -1546,6 +1798,10 @@ Antes: nodal en b con L en cortocircuito, vb(1/12 + 1/20 + 1/6 + 1/5) = 2 + 4, v
 
 Antes, inductores en cortocircuito: 12 V sobre el paralelo de 6, 5 y 20 Ω. La llave cerrada pone las ramas en cortocircuito y cada una decae con su propia constante de tiempo. *Nota: La llave se cierra en t = 0, según la flecha.*
 
+??? note "Desarrollo del problema 7.57"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_57.md"
+
 ??? example "Código del problema 7.57"
 
     === "SPICE (Interactivo)"
@@ -1575,6 +1831,10 @@ Antes, inductores en cortocircuito: 12 V sobre el paralelo de 6, 5 y 20 Ω. La l
 **7.58** — τ = 0.0625 s; vo(0+) = 10 V; vo(∞) = 15 V; vo(t) = $15 - 5e^{-16t}$ V; i(t) = $5 + 5e^{-16t}$ A
 
 i(∞) = 20/(1 + 3) A, τ = (1/4)/4 s; vo = v − 1 Ω·i.
+
+??? note "Desarrollo del problema 7.58"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_58.md"
 
 ??? example "Código del problema 7.58"
 
@@ -1606,6 +1866,10 @@ i(∞) = 20/(1 + 3) A, τ = (1/4)/4 s; vo = v − 1 Ω·i.
 
 Thevenin en a (6 V, 2 Ω); i del inductor de 0 a 1 A con τ = 1.5/6 s; vo = L di/dt.
 
+??? note "Desarrollo del problema 7.59"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_59.md"
+
 ??? example "Código del problema 7.59"
 
     === "SPICE (Interactivo)"
@@ -1635,6 +1899,10 @@ Thevenin en a (6 V, 2 Ω); i del inductor de 0 a 1 A con τ = 1.5/6 s; vo = L di
 **7.60** — τ = 2 s; v(0+) = 16 V; v(∞) = 0 V; v(t) = $16e^{-t/2}$ V
 
 τ = L/(5∥20 Ω); la corriente del inductor va de 0 a 4 A y v = L di/dt.
+
+??? note "Desarrollo del problema 7.60"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_60.md"
 
 ??? example "Código del problema 7.60"
 
@@ -1666,6 +1934,10 @@ Thevenin en a (6 V, 2 Ω); i del inductor de 0 a 1 A con τ = 1.5/6 s; vo = L di
 
 τ = L/R = 0.5/4 s; i de 5 A a 10 A; v = L di/dt.
 
+??? note "Desarrollo del problema 7.61"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_61.md"
+
 ??? example "Código del problema 7.61"
 
     === "SPICE (Interactivo)"
@@ -1695,6 +1967,10 @@ Thevenin en a (6 V, 2 Ω); i del inductor de 0 a 1 A con τ = 1.5/6 s; vo = L di
 **7.62** — τ = 1 s; i(t), 0 < t < 1 = $0.1667 - 0.1667e^{-t}$ A; i(1) = 0.1054 A; i(t), t > 1 = $0.5 - 0.3946e^{-(t-1)}$ A
 
 Superposición de dos respuestas de escalón con τ = L/(3∥6 Ω) = 1 s: i = (1/6)(1 − e^(−t))u(t) + (1/3)(1 − e^(−(t − 1)))u(t − 1).
+
+??? note "Desarrollo del problema 7.62"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_62.md"
 
 ??? example "Código del problema 7.62"
 
@@ -1726,6 +2002,10 @@ Superposición de dos respuestas de escalón con τ = L/(3∥6 Ω) = 1 s: i = (1
 
 Antes: inductor en cortocircuito, i = 10/5 A. Después la fuente vale 0 y L ve 5∥20 Ω.
 
+??? note "Desarrollo del problema 7.63"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_63.md"
+
 ??? example "Código del problema 7.63"
 
     === "SPICE (Interactivo)"
@@ -1756,6 +2036,10 @@ Antes: inductor en cortocircuito, i = 10/5 A. Después la fuente vale 0 y L ve 5
 
 Antes: el inductor en serie con 2 Ω queda en paralelo con 3 Ω, vo = 1.667 V e iL = 0.8333 A. Después: Thevenin de 3.333 V y 2 Ω sobre el inductor; vo = L di/dt. *Nota: La llave se cierra en t = 0, según la flecha.*
 
+??? note "Desarrollo del problema 7.64"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_64.md"
+
 ??? example "Código del problema 7.64"
 
     === "SPICE (Interactivo)"
@@ -1785,6 +2069,10 @@ Antes: el inductor en serie con 2 Ω queda en paralelo con 3 Ω, vo = 1.667 V e 
 **7.65** — τ = 0.5 s; i(t), 0 < t < 1 = $2 - 2e^{-2t}$ A; i(1) = 1.729 A; i(t), t > 1 = $1.729e^{-2(t-1)}$ A
 
 Thevenin del lado de la fuente (8 V, 4 Ω): subida hacia 2 A y descarga desde i(1), τ = 0.5 s.
+
+??? note "Desarrollo del problema 7.65"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_65.md"
 
 ??? example "Código del problema 7.65"
 
@@ -1818,6 +2106,10 @@ Thevenin del lado de la fuente (8 V, 4 Ω): subida hacia 2 A y descarga desde i(
 
 Tierra virtual: la corriente vs/20 kΩ carga el paralelo RC de realimentación; τ = RfC.
 
+??? note "Desarrollo del problema 7.66"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_66.md"
+
 ??? example "Código del problema 7.66"
 
     === "SPICE (Interactivo)"
@@ -1847,6 +2139,10 @@ Tierra virtual: la corriente vs/20 kΩ carga el paralelo RC de realimentación; 
 **7.67** — τ = 0.03 s; vo(0+) = 5 V; vo(∞) = 0 V; vo(t) = $5e^{-33.33t}$ V
 
 vo = v (seguidor). En el nodo común, (vL − v)/R + (vL − v)/R + vL/R = 0, vL = 2v/3; en el capacitor C dv/dt = (vL − v)/R = −v/(3R): τ = 3RC.
+
+??? note "Desarrollo del problema 7.67"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_67.md"
 
 ??? example "Código del problema 7.67"
 
@@ -1878,6 +2174,10 @@ vo = v (seguidor). En el nodo común, (vL − v)/R + (vL − v)/R + vL/R = 0, vL
 
 Amplificador no inversor: vo = 2·4 V desde que se cierra la llave. *Nota: Con el amplificador operacional ideal, la salida es una fuente de tensión: el capacitor de salida no forma una constante de tiempo y vo salta a 8 V (antes valía 0).*
 
+??? note "Desarrollo del problema 7.68"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_68.md"
+
 ??? example "Código del problema 7.68"
 
     === "SPICE (Interactivo)"
@@ -1907,6 +2207,10 @@ Amplificador no inversor: vo = 2·4 V desde que se cierra la llave. *Nota: Con e
 **7.69** — τ = 3000 s; vo(0+) = 0 V; vo(∞) = −48 V; vo(t) = $-48 + 48e^{-t/3000}$ V
 
 Tierra virtual: 0.4 mA entran al paralelo RC de realimentación; vo(∞) = −(120/10)·4 V, τ = RfC. *Nota: Con los 25 mF impresos τ es de 3000 s (50 min); si fueran 25 µF, τ = 3 s. Capacitor descargado antes de cerrar la llave.*
+
+??? note "Desarrollo del problema 7.69"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_69.md"
 
 ??? example "Código del problema 7.69"
 
@@ -1938,6 +2242,10 @@ Tierra virtual: 0.4 mA entran al paralelo RC de realimentación; vo(∞) = −(1
 
 La entrada inversora sigue a vs; la corriente vs/20 kΩ, constante, sale del capacitor, que se carga linealmente: vo = vs + vs·t/(RC), RC = 0.1 s. *Nota: vo crece sin límite en el modelo ideal hasta que el amplificador se satura. Capacitor descargado en t = 0.*
 
+??? note "Desarrollo del problema 7.70"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_70.md"
+
 ??? example "Código del problema 7.70"
 
     === "Python"
@@ -1961,6 +2269,10 @@ La entrada inversora sigue a vs; la corriente vs/20 kΩ, constante, sale del cap
 **7.71** — τ = 0.2 s; v(0+) = 0 V; v(∞) = 6 V; v(t) = $6 - 6e^{-5t}$ V
 
 La salida es una fuente ideal de 6 V; carga RC con τ = 20 kΩ·10 µF. *Nota: Se lee el dato «v0 = 0» como la tensión inicial del capacitor.*
+
+??? note "Desarrollo del problema 7.71"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_71.md"
 
 ??? example "Código del problema 7.71"
 
@@ -1992,6 +2304,10 @@ La salida es una fuente ideal de 6 V; carga RC con τ = 20 kΩ·10 µF. *Nota: S
 
 La salida del seguidor es 3 V; el capacitor va de −2 V a 3 V con τ = RC = 0.1 s; io = (3 − v)/R.
 
+??? note "Desarrollo del problema 7.72"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_72.md"
+
 ??? example "Código del problema 7.72"
 
     === "SPICE (Interactivo)"
@@ -2021,6 +2337,10 @@ La salida del seguidor es 3 V; el capacitor va de −2 V a 3 V con τ = RC = 0.1
 **7.73** — τ = 0.2 s; vo(0+) = −6 V; vo(∞) = 0 V; vo(t) = $-6e^{-5t}$ V; v(t) = $4 - 3e^{-5t}$ V
 
 La entrada inversora es tierra virtual: R1 y C forman un RC serie con τ = R1C; la corriente (4 − v)/R1 pasa por Rf y vo = −Rf·i.
+
+??? note "Desarrollo del problema 7.73"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_73.md"
 
 ??? example "Código del problema 7.73"
 
@@ -2052,6 +2372,10 @@ La entrada inversora es tierra virtual: R1 y C forman un RC serie con τ = R1C; 
 
 Toda la corriente is llega a la tierra virtual y sale por la realimentación: vo = −10 kΩ·is. *Nota: El RC en serie con la fuente de corriente sólo cambia la tensión del nodo de la fuente (τ = 0.1 s), no vo, que salta a −0.1 V.*
 
+??? note "Desarrollo del problema 7.74"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_74.md"
+
 ??? example "Código del problema 7.74"
 
     === "SPICE (Interactivo)"
@@ -2081,6 +2405,10 @@ Toda la corriente is llega a la tierra virtual y sale por la realimentación: vo
 **7.75** — τ = 0.02 s; vo(0+) = 3 V; vo(∞) = 6 V; vo(t) = $6 - 3e^{-50t}$ V; io(t), t > 0 = −0.2 mA; v(t) = $-2 + 3e^{-50t}$ V
 
 La entrada inversora sigue a vs = 4 V; por el paralelo RC circula siempre la corriente de 20 kΩ, io = −0.2 mA; v va de 1 V a −2 V con τ = 10 kΩ·2 µF; vo = vs − v.
+
+??? note "Desarrollo del problema 7.75"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_75.md"
 
 ??? example "Código del problema 7.75"
 
@@ -2114,6 +2442,10 @@ La entrada inversora sigue a vs = 4 V; por el paralelo RC circula siempre la cor
 
 Simulación .tran en ngspice de problema-7-76.cir (pulso como PWL); coincide con la solución analítica del 7.49.
 
+??? note "Desarrollo del problema 7.76"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_76.md"
+
 ??? example "Código del problema 7.76"
 
     === "SPICE (Interactivo)"
@@ -2143,6 +2475,10 @@ Simulación .tran en ngspice de problema-7-76.cir (pulso como PWL); coincide con
 **7.77** — τ = 1 s; v(0+) = −12 V; v(∞) = −24 V; v(t) = $-24 + 12e^{-t}$ V
 
 Simulación .tran de problema-7-77.cir; a mano: v(0) = 12 − 24 V, v(∞) = 0 − 24 V y τ = (6 + 20∥5) Ω·0.1 F.
+
+??? note "Desarrollo del problema 7.77"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_77.md"
 
 ??? example "Código del problema 7.77"
 
@@ -2174,6 +2510,10 @@ Simulación .tran de problema-7-77.cir; a mano: v(0) = 12 − 24 V, v(∞) = 0 �
 
 Simulación .tran de problema-7-78.cir; a mano: i(0) por divisores con L en cortocircuito, Thevenin en n de 72 V y 2 Ω después, τ = 2 H/6 Ω.
 
+??? note "Desarrollo del problema 7.78"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_78.md"
+
 ??? example "Código del problema 7.78"
 
     === "SPICE (Interactivo)"
@@ -2203,6 +2543,10 @@ Simulación .tran de problema-7-78.cir; a mano: i(0) por divisores con L en cort
 **7.79** — τ = 0.0375 s; io(0+) = 4 A; io(∞) = −0.5 A; io(t) = $-0.5 + 4.5e^{-26.67t}$ A
 
 Simulación .tran de problema-7-79.cir; a mano: io(0) = 12/3 A (L en cortocircuito), io(∞) = −4/8 A y τ = L/(8∥4 Ω).
+
+??? note "Desarrollo del problema 7.79"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_79.md"
 
 ??? example "Código del problema 7.79"
 
@@ -2234,6 +2578,10 @@ Simulación .tran de problema-7-79.cir; a mano: io(0) = 12/3 A (L en cortocircui
 
 Antes, el inductor pone en cortocircuito 5 Ω y 6 Ω y toma 30/10 A. Después, la parte izquierda queda sola (30 V en 10 + 5 Ω) y el inductor se descarga en 6∥3 Ω; simulación de problema-7-80.cir. *Nota: El enunciado no aclara si a) pide los valores inmediatamente antes o después de la maniobra; se dan los dos.*
 
+??? note "Desarrollo del problema 7.80"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_80.md"
+
 ??? example "Código del problema 7.80"
 
     === "SPICE (Interactivo)"
@@ -2263,6 +2611,10 @@ Antes, el inductor pone en cortocircuito 5 Ω y 6 Ω y toma 30/10 A. Después, l
 **7.81** — τ = 0.5 s; i(t), 0 < t < 1 = $2 - 2e^{-2t}$ A; i(1) = 1.729 A; i(t), t > 1 = $1.729e^{-2(t-1)}$ A
 
 Simulación .tran en ngspice de problema-7-81.cir (pulso como PWL); coincide con la solución analítica del 7.65.
+
+??? note "Desarrollo del problema 7.81"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_81.md"
 
 ??? example "Código del problema 7.81"
 
@@ -2294,6 +2646,10 @@ Simulación .tran en ngspice de problema-7-81.cir (pulso como PWL); coincide con
 
 R = τ/C.
 
+??? note "Desarrollo del problema 7.82"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_82.md"
+
 ??? example "Código del problema 7.82"
 
     === "Python"
@@ -2312,9 +2668,15 @@ R = τ/C.
 
 <div class="problema" id="p7-83" markdown>
 
+[![Esquema del problema 7.83](img/cap07/esquema-problema-7-83.png){ align=right width="160" loading="lazy" }](img/cap07/esquema-problema-7-83.png)
+
 **7.83** — τ = 510 s; t = 637.2 s; velocidad = 6.277 m/s; velocidad = 22.6 km/h
 
 v = 120(1 − e^(−t/τ)) = 85.6 V da t = τ·ln[120/(120 − 85.6)]; velocidad = 4 km/t.
+
+??? note "Desarrollo del problema 7.83"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_83.md"
 
 ??? example "Código del problema 7.83"
 
@@ -2340,9 +2702,15 @@ v = 120(1 − e^(−t/τ)) = 85.6 V da t = τ·ln[120/(120 − 85.6)]; velocidad
 
 <div class="problema" id="p7-84" markdown>
 
+[![Esquema del problema 7.84](img/cap07/esquema-problema-7-84.png){ align=right width="160" loading="lazy" }](img/cap07/esquema-problema-7-84.png)
+
 **7.84** — τ = 20 ms; t 60 % = 18.33 ms
 
 i = I(1 − e^(−t/τ)) = 0.6I da t = τ·ln 2.5, τ = L/R.
+
+??? note "Desarrollo del problema 7.84"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_84.md"
 
 ??? example "Código del problema 7.84"
 
@@ -2374,6 +2742,10 @@ i = I(1 − e^(−t/τ)) = 0.6I da t = τ·ln 2.5, τ = L/R.
 
 Encendida: descarga de 75 V a 30 V con τ = (4 MΩ∥120 Ω)·6 µF. Apagada: carga de 30 V a 75 V hacia 120 V con τ = 4 MΩ·6 µF = 24 s, t = 24·ln 2. *Nota: b) se toma como el tiempo con la lámpara apagada; el período completo suma el tiempo encendida.*
 
+??? note "Desarrollo del problema 7.85"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_85.md"
+
 ??? example "Código del problema 7.85"
 
     === "SPICE (Interactivo)"
@@ -2404,6 +2776,10 @@ Encendida: descarga de 75 V a 30 V con τ = (4 MΩ∥120 Ω)·6 µF. Apagada: ca
 
 v = 12(1 − e^(−t/RC)) = 8 V da t = RC·ln 3, en los dos extremos de R.
 
+??? note "Desarrollo del problema 7.86"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_86.md"
+
 ??? example "Código del problema 7.86"
 
     === "SPICE (Interactivo)"
@@ -2433,6 +2809,10 @@ v = 12(1 − e^(−t/RC)) = 8 V da t = RC·ln 3, en los dos extremos de R.
 **7.87** — τ = 0.1 s; i 400 Ω en 100 ms = 0.4415 A
 
 i(0) = 120/100 A en la bobina; después circula por 100 + 400 Ω con τ = L/R = 0.1 s. *Nota: Se da el módulo: la corriente en 400 Ω invierte su sentido respecto del que tenía con la fuente conectada (0.3 A).*
+
+??? note "Desarrollo del problema 7.87"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_87.md"
 
 ??? example "Código del problema 7.87"
 
@@ -2466,6 +2846,10 @@ i(0) = 120/100 A en la bobina; después circula por 100 + 400 Ω con τ = L/R = 
 
 Diferenciador si τ < 0.1T, es decir T > 10τ; integrador si τ > 10T, es decir T < τ/10. *Nota: En a), con la salida en el capacitor no se obtiene un diferenciador: se interpreta la pregunta como la duración mínima con que el circuito actúa como diferenciador (salida en el resistor).*
 
+??? note "Desarrollo del problema 7.88"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_88.md"
+
 ??? example "Código del problema 7.88"
 
     === "SPICE (Interactivo)"
@@ -2490,9 +2874,15 @@ Diferenciador si τ < 0.1T, es decir T > 10τ; integrador si τ > 10T, es decir 
 
 <div class="problema" id="p7-89" markdown>
 
+[![Esquema del problema 7.89](img/cap07/esquema-problema-7-89.png){ align=right width="160" loading="lazy" }](img/cap07/esquema-problema-7-89.png)
+
 **7.89** — L máximo = 0.2 H
 
 τ = L/R < 0.1T da L < 0.1·T·R.
+
+??? note "Desarrollo del problema 7.89"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_89.md"
 
 ??? example "Código del problema 7.89"
 
@@ -2518,6 +2908,10 @@ Diferenciador si τ < 0.1T, es decir T > 10τ; integrador si τ > 10T, es decir 
 
 Divisor Rs/(Rp + Rs) = 1/10; el capacitor ve Rp∥Rs, τ = (Rp∥Rs)·Cs.
 
+??? note "Desarrollo del problema 7.90"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_90.md"
+
 ??? example "Código del problema 7.90"
 
     === "Python"
@@ -2542,6 +2936,10 @@ Divisor Rs/(Rp + Rs) = 1/10; el capacitor ve Rp∥Rs, τ = (Rp∥Rs)·Cs.
 
 Con la llave cerrada el inductor lleva 0.24 A; al abrirse, esa corriente decae en R con τ = L/R y debe valer 10 mA en t = 5 s: R = (L/5 s)·ln(0.24/0.01).
 
+??? note "Desarrollo del problema 7.91"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_91.md"
+
 ??? example "Código del problema 7.91"
 
     === "Python"
@@ -2565,6 +2963,10 @@ Con la llave cerrada el inductor lleva 0.24 A; al abrirse, esa corriente decae e
 **7.92** — i subida = 20 µA; i bajada = −8 mA
 
 i = C dv/dt: una onda cuadrada de 20 µA durante 2 ms y −8 mA durante 5 µs, que se repite.
+
+??? note "Desarrollo del problema 7.92"
+
+    --8<-- "src/course/respuestas/cap07/desarrollo/problema_7_92.md"
 
 ??? example "Código del problema 7.92"
 

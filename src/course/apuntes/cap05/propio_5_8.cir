@@ -1,0 +1,79 @@
+Ejemplo propio 5.8 - el shunt medido con un amplificador de instrumentacion
+* v1 (2 V) y v2 (2.075 V) por conductores de 50 ohm y 20 ohm a las entradas no inversoras p1 y p2; R = 25 kohm de
+* o1 a n1 y de n2 a o2, RG = 50000/39 ohm de n1 a n2; restador: o1 por R a a, R de a a o, o2 por R a b, Rb de b a
+* tierra. Copias: _a ideal; _m modelo del 741; _c ideal, Rb 1 % bajo, v1 = v2 = 2 V; _d y _e amplificador de
+* diferencia de la seccion 5.7 con los conductores en serie con R1 y R3 (_e: v1 = v2 = 2 V).
+* Amplificador ideal: fuente E de ganancia 1e9 de la salida a tierra, controlada por v(+) - v(-); con 1e6, la
+* primera etapa, de ganancia alta, se apartaria del ideal en una parte en 1e4.
+* Modelo de la figura 5.4 con los valores del 741 (seccion 5.9): Ri entre las entradas y E = A*(v+ - v-) detras
+* de Ro.
+.subckt opamp inp inn out A=2e5 Rin=2Meg Rout=50
+Ri  inp inn {Rin}
+E1  x 0 inp inn {A}
+Ro  x out {Rout}
+.ends opamp
+V1_a x1_a 0 DC 2
+V2_a x2_a 0 DC 2.075
+Rc1_a x1_a p1_a 50
+Rc2_a x2_a p2_a 20
+Ra_a o1_a n1_a 25e3
+RG_a n1_a n2_a 1282.0512820512822
+Rb_a n2_a o2_a 25e3
+R1_a o1_a a_a 25e3
+R2_a a_a o_a 25e3
+R3_a o2_a b_a 25e3
+R4_a b_a 0 25e3
+E1_a o1_a 0 p1_a n1_a 1e9
+E2_a o2_a 0 p2_a n2_a 1e9
+E3_a o_a 0 b_a a_a 1e9
+V1_m x1_m 0 DC 2
+V2_m x2_m 0 DC 2.075
+Rc1_m x1_m p1_m 50
+Rc2_m x2_m p2_m 20
+Ra_m o1_m n1_m 25e3
+RG_m n1_m n2_m 1282.0512820512822
+Rb_m n2_m o2_m 25e3
+R1_m o1_m a_m 25e3
+R2_m a_m o_m 25e3
+R3_m o2_m b_m 25e3
+R4_m b_m 0 25e3
+X1_m p1_m n1_m o1_m opamp
+X2_m p2_m n2_m o2_m opamp
+X3_m b_m a_m o_m opamp
+V1_c x1_c 0 DC 2
+V2_c x2_c 0 DC 2
+Rc1_c x1_c p1_c 50
+Rc2_c x2_c p2_c 20
+Ra_c o1_c n1_c 25e3
+RG_c n1_c n2_c 1282.0512820512822
+Rb_c n2_c o2_c 25e3
+R1_c o1_c a_c 25e3
+R2_c a_c o_c 25e3
+R3_c o2_c b_c 25e3
+R4_c b_c 0 24750
+E1_c o1_c 0 p1_c n1_c 1e9
+E2_c o2_c 0 p2_c n2_c 1e9
+E3_c o_c 0 b_c a_c 1e9
+V1_d x1_d 0 DC 2
+V2_d x2_d 0 DC 2.075
+R1_d x1_d a_d 5050
+R2_d a_d o_d 200e3
+R3_d x2_d b_d 5020
+R4_d b_d 0 200e3
+E_d o_d 0 b_d a_d 1e9
+V1_e x1_e 0 DC 2
+V2_e x2_e 0 DC 2
+R1_e x1_e a_e 5050
+R2_e a_e o_e 200e3
+R3_e x2_e b_e 5020
+R4_e b_e 0 200e3
+E_e o_e 0 b_e a_e 1e9
+* respuesta: a) vo1 = v(o1_a)
+* respuesta: a) vo2 = v(o2_a)
+* respuesta: a) vo = v(o_a)
+* respuesta: b) vo con el 741 = v(o_m)
+* respuesta: b) vo del diferencial con conductores = v(o_d)
+* respuesta: b) modo común del diferencial con conductores = v(o_e)
+* respuesta: c) modo común = v(o_c)
+.op
+.end

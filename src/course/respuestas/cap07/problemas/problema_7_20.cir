@@ -1,0 +1,26 @@
+Problema 7.20 - R = 4 ohm y L = 0.08 H con i(0) = 30 A: tau, energia inicial y fraccion disipada en 10 ms
+* Nodo a: terminal + del inductor; i(Vm) es i, de a hacia el resistor (la flecha de la figura).
+* La corriente del inductor sube de 0 a a: L1 va de 0 a a con IC = 30 A, y v(a) = 120 V en t = 0.
+* R y L son los valores hallados; la simulacion mide R = v/i, tau, L = R*tau, w(0) y la energia en R.
+* Vt no forma parte del circuito: pone un punto de tiempo en 10 ms, el borde de la integral.
+Vm a a2 0
+R1 a2 0 4
+L1 0 a 0.08 IC=30
+Vt tm 0 PWL(0 0 10m 1 20m 1)
+.options method=gear
+.tran 20u 0.2 0 0.1m uic
+.meas tran rr find par('v(a)/i(Vm)') at=5m
+.meas tran i0 find i(Vm) at=1u
+.meas tran x1 find i(Vm) at=5m
+.meas tran x2 find i(Vm) at=20m
+.meas tran tau param='0.015/ln(x1/x2)'
+.meas tran ll param='rr*tau'
+.meas tran w0 param='0.5*ll*i0*i0'
+.meas tran wr integ par('v(a)*i(Vm)') from=0 to=10m
+.meas tran frac param='wr/w0'
+* respuesta: a) L = ll
+* respuesta: a) R = rr
+* respuesta: b) τ = tau
+* respuesta: c) w(0) = w0
+* respuesta: d) fracción en 10 ms = frac
+.end

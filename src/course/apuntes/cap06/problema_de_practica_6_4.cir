@@ -1,0 +1,10 @@
+Problema de practica 6.4 - corriente de la figura 6.11 en un capacitor de 1 mF descargado
+* I1 inyecta en el nodo a la rampa de 0 a 100 mA en 2 ms, constante despues.
+I1 0 a PWL(0 0 2m 100m 6m 100m)
+C1 a 0 1m ic=0
+.tran 10u 6m uic
+.meas tran v2 find v(a) at=2m
+.meas tran v5 find v(a) at=5m
+* respuesta: v(2 ms) = v2
+* respuesta: v(5 ms) = v5
+.end

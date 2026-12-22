@@ -1,0 +1,23 @@
+Problema de practica 7.10 - capacitor de 1/3 F al que se conecta en t = 0 una fuente de -5 V por 6 ohm (figura 7.44)
+* La llave se cierra en t = 0.5 ns; v = v(a); la fuente de 5 V tiene el menos arriba: v(d) = -5 V.
+V10 s 0 10
+R2 s a 2
+C1 a 0 0.333333333333
+S1 a b k 0 llave
+Vk k 0 PWL(0 0 1n 1)
+R6 b d 6
+V5 0 d 5
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 1m 6 0 2m
+.meas tran v0 find v(a) at=1n
+.meas tran x1 find v(a) at=0.25
+.meas tran x2 find v(a) at=1
+.meas tran xf find v(a) at=6
+.meas tran tau param='(1-0.25)/ln((x1-xf)/(x2-xf))'
+.meas tran v05 find v(a) at=0.5
+* respuesta: v(0) = v0
+* respuesta: v(∞) = xf
+* respuesta: τ = tau
+* respuesta: v(0.5 s) = v05
+.end

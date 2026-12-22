@@ -1,0 +1,20 @@
+Problema 5.85 - realimentacion R de un no inversor que entrega 10 mW a 10 kohm
+* Figura 5.104: vs = 2 V en la entrada no inversora; 40 kohm de la entrada inversora n a tierra, R de n a la
+* salida o y la carga de 10 kohm de o a tierra. 10 mW en 10 kohm piden vo = sqrt(10e-3*1e4) = 10 V.
+* Copia _1: el amplificador ideal deja vn = vp = 2 V (fuente VN_1) y la salida en 10 V (fuente VO_1, que
+* tambien alimenta la carga). Como no entra corriente al amplificador, la corriente de los 40 kohm,
+* v(n_1)/40e3, llega toda por R desde la salida: R = (v(o_1) - v(n_1))/(v(n_1)/40e3).
+* Copia _2: el no inversor con el R hallado (160 kohm) y un amplificador ideal (fuente E de ganancia 1e6 de la
+* salida a tierra, controlada por v(+) - v(-)): la potencia en la carga, v(o_2)^2/1e4, da 10 mW.
+VO_1 o_1 0 DC {sqrt(10e-3*1e4)}
+RL_1 o_1 0 10e3
+VN_1 n_1 0 DC 2.0
+R40_1 n_1 0 40e3
+VS_2 s_2 0 DC 2.0
+R40_2 n_2 0 40e3
+R_2 n_2 o_2 160e3
+RL_2 o_2 0 10e3
+E1_2 o_2 0 s_2 n_2 1e6
+* respuesta: R = (v(o_1) - v(n_1))/(v(n_1)/40e3)
+.op
+.end

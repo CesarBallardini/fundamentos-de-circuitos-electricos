@@ -1,0 +1,25 @@
+Problema 5.39 - entrada v2 que da vo = -16.5 V (figura 5.76)
+* Sumador inversor con 50 kohm de realimentacion; entran +2 V por 10 kohm (nodo a), v2 por 20 kohm (nodo b) y
+* -1 V por 50 kohm (nodo c). Es un problema inverso: en la copia _1 la fuente VO_1 fija la salida en -16.5 V y la
+* fuente controlada E2_1 ajusta v2 hasta que la entrada inversora queda en 0 V, la tierra virtual del amplificador
+* ideal con la entrada no inversora a tierra. La copia _2 es el sumador con el v2 hallado (3 V) y un amplificador
+* ideal (fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-)): debe dar v(o_2) = -16.5 V.
+V1_1 a_1 0 DC 2.0
+R1_1 a_1 n_1 10e3
+R2_1 b_1 n_1 20e3
+V3_1 0 c_1 DC 1.0
+R3_1 c_1 n_1 50e3
+R4_1 n_1 o_1 50e3
+VO_1 o_1 0 DC -16.5
+E2_1 b_1 0 0 n_1 1e6
+V1_2 a_2 0 DC 2.0
+R1_2 a_2 n_2 10e3
+V2_2 b_2 0 DC 3.0
+R2_2 b_2 n_2 20e3
+V3_2 0 c_2 DC 1.0
+R3_2 c_2 n_2 50e3
+R4_2 n_2 o_2 50e3
+E1_2 o_2 0 0 n_2 1e6
+* respuesta: v2 = v(b_1)
+.op
+.end

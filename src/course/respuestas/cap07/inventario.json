@@ -1,462 +1,462 @@
 {
  "7.1": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.2": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.3": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.4": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.5": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.6": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.7": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.8": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.9": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.10": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.11": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.12": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.13": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.14": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.15": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.16": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es simbólico: pide las constantes de tiempo con R1, R2, R3, L, L1 y L2 literales"
  },
  "7.17": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.18": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.19": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.20": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.21": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide un diseño: el valor de R que deja 1 J en el inductor en estado estable"
  },
  "7.22": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.23": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.24": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "señales definidas por tramos que se escriben con funciones singulares, sin circuito"
  },
  "7.25": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "gráficas de señales dadas con escalones y rampas, sin circuito"
  },
  "7.26": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "formas de onda que se escriben con escalones y rampas, sin circuito"
  },
  "7.27": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "forma de onda escalonada que se escribe con escalones, sin circuito"
  },
  "7.28": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "gráfica de una suma de rampas y escalones, sin circuito"
  },
  "7.29": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "gráficas de exponenciales con escalones y de un impulso, sin circuito"
  },
  "7.30": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "integrales con la propiedad de selección del impulso, sin circuito"
  },
  "7.31": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "integrales con la propiedad de selección del impulso, sin circuito"
  },
  "7.32": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "integrales de un escalón, una rampa y un impulso, sin circuito"
  },
  "7.33": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un inductor solo con su tensión dada (un impulso): i = (1/L)∫v dτ, sin circuito"
  },
  "7.34": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "derivadas de productos con escalones, rampas y una senoide, sin circuito"
  },
  "7.35": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "ecuaciones diferenciales dadas, sin circuito"
  },
  "7.36": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "ecuaciones diferenciales dadas, sin circuito"
  },
  "7.37": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "da la ecuación diferencial del circuito, no sus elementos"
  },
  "7.38": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "da la ecuación diferencial del circuito, no sus elementos"
  },
  "7.39": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.40": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.41": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.42": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.43": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.44": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.45": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.46": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.47": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.48": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.49": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.50": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.51": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es simbólico: deduce la ecuación (7.60) con Vs, R, L e I0 literales"
  },
  "7.52": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.53": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.54": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.55": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.56": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.57": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.58": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.59": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.60": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.61": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.62": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.63": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.64": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.65": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.66": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.67": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.68": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.69": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.70": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide una función del tiempo, vo(t), sin un valor en un instante dado que una netlist pueda medir"
  },
  "7.71": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.72": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.73": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.74": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.75": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.76": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.77": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.78": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.79": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.80": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.81": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.82": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "sólo la relación τ = RC entre la constante de tiempo y el capacitor, sin circuito"
  },
  "7.83": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.84": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.85": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.86": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.87": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.88": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "7.89": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide un diseño: el valor máximo de L para que τ < 0.1T"
  },
  "7.90": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide un diseño: Rs y Cs que dan la atenuación 10 y τ = 15 µs"
  },
  "7.91": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide un diseño: el valor de R que mantiene 10 mA durante 5 s"
  },
  "7.92": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un capacitor solo con su tensión dada, sin circuito"
  }
 }

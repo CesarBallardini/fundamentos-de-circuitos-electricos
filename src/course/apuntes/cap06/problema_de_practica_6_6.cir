@@ -1,0 +1,12 @@
+Problema de practica 6.6 - capacitancia equivalente de la figura 6.17
+* Una rampa de 1 V/s entre a y 0: la corriente que entra por a, en amperes, es Ceq en farads (i = Ceq dv/dt).
+V1 a 0 PWL(0 0 1 1)
+C50 a m 50u
+C70 a m 70u
+C20 m 0 20u
+C60 m x 60u
+C120 x 0 120u
+.tran 10m 1 uic
+.meas tran ceq find par('-i(v1)') at=0.5
+* respuesta: Ceq = ceq
+.end

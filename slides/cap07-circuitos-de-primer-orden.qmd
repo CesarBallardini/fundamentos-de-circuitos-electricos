@@ -976,11 +976,12 @@ Sección 7.5, ejemplo 7.10, p. 277.
 :::
 
 ::: {.notes}
-Con los tres datos, la tensión es 30 menos 15 e a la menos 0.5 t, que vale 20.90 V al segundo y 27.97 V a los 4 segundos, dos constantes de tiempo.
-Para comprobar se calcula la corriente de carga, C por la derivada: 3.75 e a la menos 0.5 t miliamperes, que en cero más coincide con 30 menos 15 sobre 4 kΩ.
-La LTK en la malla de la posición B se cumple en todo instante: la caída en el resistor, 15 por la exponencial, más la tensión del capacitor dan 30 V.
-El balance de energía: la fuente entrega 7.5 milicoulombs a 30 V, 225 milijoules; el capacitor gana 168.75 y el resistor disipa 56.25.
-La diapositiva siguiente explica por qué la fórmula sirve también para una variable que no es de estado.
+La tensión es 30 menos 15 e a la menos 0.5 t: 20.90 V al segundo y 27.97 V a los 4 segundos, dos constantes de tiempo.
+La corriente de carga, C por la derivada, es 3.75 e a la menos 0.5 t miliamperes; en cero más coincide con 30 menos 15 sobre 4 kΩ.
+La LTK de la malla B se cumple siempre: 15 por la exponencial en el resistor más la tensión del capacitor dan 30 V.
+Balance de energía: la fuente entrega 7.5 milicoulombs a 30 V, 225 milijoules; el capacitor gana 168.75 y el resistor disipa 56.25.
+Errata del libro: problema de práctica 7.10, p. 278, dice v(t) = −5 + 15e⁻²ᵗ V y v(0.5) = 0.5182 V; debe decir v(t) = 6.25 + 3.75e⁻²ᵗ V y v(0.5) = 7.630 V, porque con el interruptor cerrado el capacitor tiende a la tensión que fijan las dos fuentes con el divisor de 2 Ω y 6 Ω, v(∞) = (10 · 6 − 5 · 2)/8 = 6.25 V, y no a la de la fuente de 5 V.
+La diapositiva siguiente explica por qué la fórmula vale para una variable que no es de estado.
 :::
 
 ## La fórmula vale para toda variable

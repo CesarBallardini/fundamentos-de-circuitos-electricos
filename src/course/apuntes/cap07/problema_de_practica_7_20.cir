@@ -1,0 +1,9 @@
+Problema de practica 7.20 - recarga de 2 mF hasta 80 V con 5 mA constantes (figura 7.75, unidad de flash)
+* La fuente de corriente inyecta 5 mA en el capacitor descargado (uic).
+I1 0 c 5m
+C1 c 0 2m IC=0
+.options method=gear
+.tran 10m 40 0 20m uic
+.meas tran tc when v(c)=80
+* respuesta: e) t de recarga = tc
+.end

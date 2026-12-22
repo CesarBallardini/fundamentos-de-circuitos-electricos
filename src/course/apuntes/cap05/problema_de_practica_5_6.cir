@@ -1,0 +1,19 @@
+Problema de practica 5.6 - sumador de tres entradas con carga (figura 5.23)
+* 1.5 V por 20 kohm, 2 V por 10 kohm y 1.2 V por 6 kohm a la entrada inversora n; 8 kohm de n a la salida o;
+* carga de 4 kohm de o a tierra.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-).
+* Vio (0 V) mide la corriente io que sale del amplificador hacia o.
+Va a 0 DC 1.5
+Vb b 0 DC 2
+Vc c 0 DC 1.2
+Ra a n 20e3
+Rb b n 10e3
+Rc c n 6e3
+Rf n o 8e3
+RL o 0 4e3
+E1 o_y 0 0 n 1e6
+Vio o_y o 0
+* respuesta: vo = v(o)
+* respuesta: io = i(vio)
+.op
+.end

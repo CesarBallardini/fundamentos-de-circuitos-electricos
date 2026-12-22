@@ -1,0 +1,19 @@
+Problema de practica 5.4 - convertidores de corriente a tension (figura 5.15)
+* Datos supuestos: is = 10 uA. Copia _a: R = 120 kohm de la entrada inversora n a la salida o.
+* Copia _b: R1 = 10 kohm de n al nodo x, R2 = 1 kohm de x a tierra, R3 = 10 kohm de x a la salida o.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-).
+Is_a 0 n_a DC 10u
+R_a n_a o_a 120e3
+E_a o_a 0 0 n_a 1e6
+Is_b 0 n_b DC 10u
+R1_b n_b x_b 10e3
+R2_b x_b 0 1e3
+R3_b x_b o_b 10e3
+E_b o_b 0 0 n_b 1e6
+* respuesta: a) vo = v(o_a)
+* respuesta: a) vo/is = v(o_a)/10e-6
+* respuesta: b) vx = v(x_b)
+* respuesta: b) vo = v(o_b)
+* respuesta: b) vo/is = v(o_b)/10e-6
+.op
+.end

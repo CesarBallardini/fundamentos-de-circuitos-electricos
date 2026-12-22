@@ -1,0 +1,18 @@
+Problema de practica 5.8 - amplificador para instrumentos (figura 5.27)
+* Seguidores: 8.00 V da la salida x y 8.01 V la salida y. x por 20 kohm a la entrada inversora a, 40 kohm de a a
+* la salida o; y por 20 kohm a la entrada no inversora b, 40 kohm de b a tierra; carga de 10 kohm de o a tierra.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-).
+V1 s1 0 DC 8.00
+V2 s2 0 DC 8.01
+E1 x 0 s1 x 1e6
+E2 y 0 s2 y 1e6
+R1 x a 20e3
+R2 a o 40e3
+R3 y b 20e3
+R4 b 0 40e3
+RL o 0 10e3
+E3 o 0 b a 1e6
+* respuesta: vo = v(o)
+* respuesta: io = v(o)/10e3
+.op
+.end

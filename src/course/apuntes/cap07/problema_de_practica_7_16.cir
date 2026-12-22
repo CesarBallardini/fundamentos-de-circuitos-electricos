@@ -1,0 +1,20 @@
+Problema de practica 7.16 - escalon de 2 V en un amplificador no inversor con R3 y C a la salida (figura 7.62)
+* El amplificador operacional es una fuente E de ganancia 1e6; n es la entrada inversora, x la salida, vo = v(o).
+Vi i 0 PWL(0 0 1n 2)
+R1 n 0 20k
+Rf n x 40k
+E1 x 0 i n 1e6
+R2 x 0 10k
+R3 x o 10k
+C1 o 0 2u
+.options method=gear
+.tran 10u 0.3 0 50u
+.meas tran x1 find v(o) at=10m
+.meas tran x2 find v(o) at=40m
+.meas tran xf find v(o) at=0.3
+.meas tran tau param='(40m-10m)/ln((x1-xf)/(x2-xf))'
+.meas tran vo20 find v(o) at=20m
+* respuesta: vo(∞) = xf
+* respuesta: τ = tau
+* respuesta: vo(20 ms) = vo20
+.end

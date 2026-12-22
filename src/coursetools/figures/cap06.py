@@ -1,5 +1,8 @@
 """Esquemas propios del capítulo 6: la unidad de un banco a 50 Hz, el banco de 33 kV, el contactor y el Rogowski.
 
+También la fuente que alimenta un solo capacitor o inductor, de los ejemplos y problemas de práctica 6.2, 6.3, 6.8
+y 6.9.
+
 Uso:
 uv run --frozen --group graficas python -X utf8 -I -m coursetools.figures.cap06 slides/img/cap06 docs/apuntes/img/cap06
 """
@@ -117,6 +120,54 @@ def integrador_rogowski(destinos: list[pathlib.Path]) -> None:
     guardar(d, destinos, 'esquema-integrador-rogowski')
 
 
+def fuente_y_elemento(
+    destinos: list[pathlib.Path],
+    nombre: str,
+    fuente: str,
+    rotulo: str,
+    elemento: str,
+    valor: str,
+    nota: str = '',
+) -> None:
+    """Una fuente (+ o flecha arriba) que alimenta un capacitor o un inductor, con v (+ arriba) e i hacia abajo.
+
+    fuente es 'sen' (tensión senoidal), 'v' (tensión) o 'i' (corriente); elemento es 'C' o 'L'. Con una fuente de
+    tensión se dibuja la corriente i del elemento; con una de corriente, la flecha de la fuente ya la indica.
+    nota es un texto secundario debajo del elemento, como la corriente inicial.
+    """
+    simbolos = {'sen': elm.SourceSin, 'v': elm.SourceV, 'i': elm.SourceI}
+    with dibujo() as d:
+        elm.Line().up().at((0, 0)).length(1)
+        f = simbolos[fuente]().up().label(rotulo, loc='top')
+        if fuente == 'sen':  # el símbolo de la fuente senoidal no trae la polaridad
+            f.label(('−', '', '+'), loc='bot')
+        elm.Line().up().toy(5)
+        elm.Line().right().length(4)
+        elm.Line().down().length(1)
+        cuerpo = elm.Capacitor() if elemento == 'C' else elm.Inductor()
+        cuerpo.down().label(valor, loc='bot', ofst=0.3).label(('+', '$v$', '−'), loc='top', color=AZUL)
+        if fuente != 'i':
+            corriente(d, (4, 4.8), 'down', loc='bot')
+        elm.Line().down().toy(0)
+        elm.Line().left().tox(0)
+        if nota:
+            secundario(2, -0.8, nota)
+    guardar(d, destinos, nombre)
+
+
+# Ejemplos y problemas de práctica con un solo elemento: (nombre, fuente, rótulo, elemento, valor, nota).
+FUENTE_Y_ELEMENTO = [
+    ('esquema-capacitor-5uf-coseno', 'sen', '$v = 10\\cos 6000t$ V', 'C', '5 µF', ''),
+    ('esquema-capacitor-2uf-exponencial', 'i', '$i = 6e^{-3000t}$ mA', 'C', '2 µF', 'descargado en $t = 0$'),
+    ('esquema-inductor-0-1h', 'i', '$i = 10te^{-5t}$ A', 'L', '0.1 H', ''),
+    ('esquema-inductor-5h', 'v', '$v = 30t^2$ V', 'L', '5 H', '$i(0) = 0$'),
+    ('esquema-capacitor-10uf-seno', 'sen', '$v = 50\\,\\mathrm{sen}\\,2000t$ V', 'C', '10 µF', ''),
+    ('esquema-capacitor-100uf', 'i', '$i = 50\\,\\mathrm{sen}\\,120\\pi t$ mA', 'C', '100 µF', '$v(0) = 0$'),
+    ('esquema-inductor-1mh', 'i', '$i = 20\\cos 100t$ mA', 'L', '1 mH', ''),
+    ('esquema-inductor-2h', 'v', '$v = 10(1 - t)$ V', 'L', '2 H', '$i(0) = 2$ A'),
+]
+
+
 def main() -> None:
     """Dibuja los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
@@ -126,6 +177,8 @@ def main() -> None:
     banco_desbalance(destinos)
     bobina_contactor(destinos)
     integrador_rogowski(destinos)
+    for nombre, fuente, rotulo, elemento, valor, nota in FUENTE_Y_ELEMENTO:
+        fuente_y_elemento(destinos, nombre, fuente, rotulo, elemento, valor, nota)
 
 
 if __name__ == '__main__':

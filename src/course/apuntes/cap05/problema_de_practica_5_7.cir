@@ -1,0 +1,23 @@
+Problema de practica 5.7 - amplificador de diferencia de ganancia 4 (figura 5.24)
+* Diseno: R1 = R3 = 10 kohm, R2 = R4 = 40 kohm. v1 por R1 a la entrada inversora a, R2 de a a la salida o;
+* v2 por R3 a la entrada no inversora b, R4 de b a tierra.
+* Copias: _d con v1 = 1 V y v2 = 1.5 V; _c con v1 = v2 = 1 V (modo comun).
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-).
+V1_d x1_d 0 DC 1
+V2_d x2_d 0 DC 1.5
+R1_d x1_d a_d 10e3
+R2_d a_d o_d 40e3
+R3_d x2_d b_d 10e3
+R4_d b_d 0 40e3
+E_d o_d 0 b_d a_d 1e6
+V1_c x1_c 0 DC 1
+V2_c x2_c 0 DC 1
+R1_c x1_c a_c 10e3
+R2_c a_c o_c 40e3
+R3_c x2_c b_c 10e3
+R4_c b_c 0 40e3
+E_c o_c 0 b_c a_c 1e6
+* respuesta: vo con 1 V y 1.5 V = v(o_d)
+* respuesta: vo con 1 V en las dos = v(o_c)
+.op
+.end

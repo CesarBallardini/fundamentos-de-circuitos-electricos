@@ -7,6 +7,8 @@ Las magnitudes van en unidades del SI.
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
 y Octave: tres programas sueltos, que se pueden copiar y correr por separado, y que las pruebas comparan
 con estas respuestas.
+Los problemas desarrollados tienen además la caja «Desarrollo del problema», con el planteo, las
+ecuaciones, la solución y su verificación.
 
 ## Sección 6.2
 
@@ -15,6 +17,10 @@ con estas respuestas.
 **6.1** — i(t) = $10(1-3t)e^{-3t}$ A; p(t) = $20t(1-3t)e^{-6t}$ W
 
 i = C dv/dt (regla del producto) y p = v·i.
+
+??? note "Desarrollo del problema 6.1"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_1.md"
 
 ??? example "Código del problema 6.1"
 
@@ -38,6 +44,10 @@ i = C dv/dt (regla del producto) y p = v·i.
 
 v = √(2w/C) y luego i = C dv/dt. *Nota: La energía no fija el signo de v: con v = −1000 cos 377t V la corriente cambia de signo.*
 
+??? note "Desarrollo del problema 6.2"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_2.md"
+
 ??? example "Código del problema 6.2"
 
     === "Python"
@@ -59,6 +69,10 @@ v = √(2w/C) y luego i = C dv/dt. *Nota: La energía no fija el signo de v: con
 **6.3** — i media = 0.48 A
 
 i media = C·Δv/Δt.
+
+??? note "Desarrollo del problema 6.3"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_3.md"
 
 ??? example "Código del problema 6.3"
 
@@ -88,6 +102,10 @@ i media = C·Δv/Δt.
 
 v(t) = v(0) + (1/C)∫₀ᵗ i dτ.
 
+??? note "Desarrollo del problema 6.4"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_4.md"
+
 ??? example "Código del problema 6.4"
 
     === "Python"
@@ -111,6 +129,10 @@ v(t) = v(0) + (1/C)∫₀ᵗ i dτ.
 **6.5** — i(t) = 20 en 0 < t < 2 ms; −20 en 2 < t < 6 ms; 20 en 6 < t < 8 ms mA
 
 i = C dv/dt con la pendiente de cada tramo.
+
+??? note "Desarrollo del problema 6.5"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_5.md"
 
 ??? example "Código del problema 6.5"
 
@@ -136,6 +158,10 @@ i = C dv/dt con la pendiente de cada tramo.
 
 i = C dv/dt con la pendiente de cada tramo.
 
+??? note "Desarrollo del problema 6.6"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_6.md"
+
 ??? example "Código del problema 6.6"
 
     === "Python"
@@ -157,6 +183,10 @@ i = C dv/dt con la pendiente de cada tramo.
 **6.7** — v(t) = $10+0.04t^2$ V
 
 v(t) = v(0) + (1/C)∫₀ᵗ i dτ = 10 + 4×10⁻³ t²/(2·0.05).
+
+??? note "Desarrollo del problema 6.7"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_7.md"
 
 ??? example "Código del problema 6.7"
 
@@ -180,6 +210,10 @@ v(t) = v(0) + (1/C)∫₀ᵗ i dτ = 10 + 4×10⁻³ t²/(2·0.05).
 
 Continuidad de v en t = 0 e i(0) = C dv/dt(0); w = Cv²/2; i = C dv/dt.
 
+??? note "Desarrollo del problema 6.8"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_8.md"
+
 ??? example "Código del problema 6.8"
 
     === "Python"
@@ -201,6 +235,10 @@ Continuidad de v en t = 0 e i(0) = C dv/dt(0); w = Cv²/2; i = C dv/dt.
 **6.9** — v(2 s) = 13.62 V; p(2 s) = 70.68 W
 
 v = (1/C)∫₀ᵗ i dτ y p = v·i.
+
+??? note "Desarrollo del problema 6.9"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_9.md"
 
 ??? example "Código del problema 6.9"
 
@@ -232,6 +270,10 @@ v = (1/C)∫₀ᵗ i dτ y p = v·i.
 
 i = C dv/dt con la pendiente de cada tramo (16 V/µs). *Nota: Las corrientes de 32 kA resultan de rampas de microsegundos sobre 2 mF; el dato es el impreso.*
 
+??? note "Desarrollo del problema 6.10"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_10.md"
+
 ??? example "Código del problema 6.10"
 
     === "Python"
@@ -256,6 +298,10 @@ i = C dv/dt con la pendiente de cada tramo (16 V/µs). *Nota: Las corrientes de 
 
 v(t) = v(0) + (1/C)∫₀ᵗ i dτ por tramos (pendiente i/C).
 
+??? note "Desarrollo del problema 6.11"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_11.md"
+
 ??? example "Código del problema 6.11"
 
     === "Python"
@@ -274,9 +320,15 @@ v(t) = v(0) + (1/C)∫₀ᵗ i dτ por tramos (pendiente i/C).
 
 <div class="problema" id="p6-12" markdown>
 
+[![Esquema del problema 6.12](img/cap06/esquema-problema-6-12.png){ align=right width="160" loading="lazy" }](img/cap06/esquema-problema-6-12.png)
+
 **6.12** — p(t) = $-7197e^{-4000t}$ W
 
 p = v(C dv/dt + v/R). *Nota: Con 100 mF el capacitor domina y la combinación entrega energía (p < 0). Si el dato fuera 100 µF, p = −4.2e^(−4000t) W.*
+
+??? note "Desarrollo del problema 6.12"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_12.md"
 
 ??? example "Código del problema 6.12"
 
@@ -301,6 +353,10 @@ p = v(C dv/dt + v/R). *Nota: Con 100 mF el capacitor domina y la combinación en
 **6.13** — v1 = 30 V; v2 = 40 V
 
 Capacitores abiertos en cd: una sola malla de 60 Ω y divisor de tensión.
+
+??? note "Desarrollo del problema 6.13"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_13.md"
 
 ??? example "Código del problema 6.13"
 
@@ -328,9 +384,15 @@ Capacitores abiertos en cd: una sola malla de 60 Ω y divisor de tensión.
 
 <div class="problema" id="p6-14" markdown>
 
+[![Esquema del problema 6.14](img/cap06/esquema-problema-6-14.png){ align=right width="160" loading="lazy" }](img/cap06/esquema-problema-6-14.png)
+
 **6.14** — Ceq = 36 pF
 
 Cada rama serie (producto sobre suma) y luego las dos en paralelo (suma).
+
+??? note "Desarrollo del problema 6.14"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_14.md"
 
 ??? example "Código del problema 6.14"
 
@@ -356,9 +418,15 @@ Cada rama serie (producto sobre suma) y luego las dos en paralelo (suma).
 
 <div class="problema" id="p6-15" markdown>
 
+[![Esquema del problema 6.15](img/cap06/esquema-problema-6-15.png){ align=right width="160" loading="lazy" }](img/cap06/esquema-problema-6-15.png)
+
 **6.15** — a) w 20 µF = 100 mJ; a) w 30 µF = 150 mJ; b) w 20 µF = 36 mJ; b) w 30 µF = 24 mJ
 
 w = Cv²/2 en paralelo; en serie, carga común q = Ceq·V y w = q²/(2C).
+
+??? note "Desarrollo del problema 6.15"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_15.md"
 
 ??? example "Código del problema 6.15"
 
@@ -390,6 +458,10 @@ w = Cv²/2 en paralelo; en serie, carga común q = Ceq·V y w = q²/(2C).
 
 Se despeja C de 14 + C·80/(C + 80) = 30.
 
+??? note "Desarrollo del problema 6.16"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_16.md"
+
 ??? example "Código del problema 6.16"
 
     === "Python"
@@ -413,6 +485,10 @@ Se despeja C de 14 + C·80/(C + 80) = 30.
 **6.17** — a) Ceq = 3 F; b) Ceq = 8 F; c) Ceq = 1 F
 
 Reducción serie-paralelo desde el extremo alejado de los terminales.
+
+??? note "Desarrollo del problema 6.17"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_17.md"
 
 ??? example "Código del problema 6.17"
 
@@ -444,6 +520,10 @@ Reducción serie-paralelo desde el extremo alejado de los terminales.
 
 Cada lado: C ∥ (C serie C) = 6 µF; el centro: C ∥ C = 8 µF; las tres partes en serie.
 
+??? note "Desarrollo del problema 6.18"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_18.md"
+
 ??? example "Código del problema 6.18"
 
     === "SPICE (Interactivo)"
@@ -473,6 +553,10 @@ Cada lado: C ∥ (C serie C) = 6 µF; el centro: C ∥ C = 8 µF; las tres parte
 **6.19** — Ceq = 10 µF
 
 Reducción serie-paralelo desde el lado derecho.
+
+??? note "Desarrollo del problema 6.19"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_19.md"
 
 ??? example "Código del problema 6.19"
 
@@ -504,6 +588,10 @@ Reducción serie-paralelo desde el lado derecho.
 
 Cada grupo en paralelo (2, 6 y 12 µF) y los tres en serie.
 
+??? note "Desarrollo del problema 6.20"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_20.md"
+
 ??? example "Código del problema 6.20"
 
     === "SPICE (Interactivo)"
@@ -533,6 +621,10 @@ Cada grupo en paralelo (2, 6 y 12 µF) y los tres en serie.
 **6.21** — Ceq = 2.5 µF
 
 Reducción de la escalera desde el extremo: 3, 6, 3, 5 y 2.5 µF.
+
+??? note "Desarrollo del problema 6.21"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_21.md"
 
 ??? example "Código del problema 6.21"
 
@@ -564,6 +656,10 @@ Reducción de la escalera desde el extremo: 3, 6, 3, 5 y 2.5 µF.
 
 Los cables oblicuos unen los vértices con los terminales; quedan grupos en paralelo y en serie. *Nota: Se leen los lados oblicuos de la figura como cables sin elementos.*
 
+??? note "Desarrollo del problema 6.22"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_22.md"
+
 ??? example "Código del problema 6.22"
 
     === "SPICE (Interactivo)"
@@ -593,6 +689,10 @@ Los cables oblicuos unen los vértices con los terminales; quedan grupos en para
 **6.23** — a) v 4 µF = 60 V; a) v 2 µF = 60 V; a) v 6 µF = 20 V; a) v 3 µF = 40 V; b) w 4 µF = 7.2 mJ; b) w 2 µF = 3.6 mJ; b) w 6 µF = 1.2 mJ; b) w 3 µF = 2.4 mJ
 
 Ceq y carga total; la carga se reparte en serie igual y en paralelo según C; w = Cv²/2.
+
+??? note "Desarrollo del problema 6.23"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_23.md"
 
 ??? example "Código del problema 6.23"
 
@@ -624,6 +724,10 @@ Ceq y carga total; la carga se reparte en serie igual y en paralelo según C; w 
 
 Reducción a 20 µF tras el de 30 µF; carga común en serie y divisor capacitivo; w = Cv²/2.
 
+??? note "Desarrollo del problema 6.24"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_24.md"
+
 ??? example "Código del problema 6.24"
 
     === "SPICE (Interactivo)"
@@ -654,6 +758,10 @@ Reducción a 20 µF tras el de 30 µF; carga común en serie y divisor capacitiv
 
 a) Carga común q = Ceq vs y v = q/C. b) Tensión común: i = C dv/dt con dv/dt = is/(C1 + C2).
 
+??? note "Desarrollo del problema 6.25"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_25.md"
+
 ??? example "Código del problema 6.25"
 
     === "Python"
@@ -672,9 +780,15 @@ a) Carga común q = Ceq vs y v = q/C. b) Tensión común: i = C dv/dt con dv/dt 
 
 <div class="problema" id="p6-26" markdown>
 
+[![Esquema del problema 6.26](img/cap06/esquema-problema-6-26.png){ align=right width="160" loading="lazy" }](img/cap06/esquema-problema-6-26.png)
+
 **6.26** — a) C total = 35 µF; b) q 5 µF = 0.75 mC; b) q 10 µF = 1.5 mC; b) q 20 µF = 3 mC; c) w = 0.3938 J
 
 C total = ΣC; q = Cv con 150 V en cada uno; w = C total·v²/2.
+
+??? note "Desarrollo del problema 6.26"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_26.md"
 
 ??? example "Código del problema 6.26"
 
@@ -704,6 +818,10 @@ C total = ΣC; q = Cv con 150 V en cada uno; w = C total·v²/2.
 
 La serie de los cuatro da la mínima (C/4); el paralelo, la máxima (4C).
 
+??? note "Desarrollo del problema 6.27"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_27.md"
+
 ??? example "Código del problema 6.27"
 
     === "Python"
@@ -727,6 +845,10 @@ La serie de los cuatro da la mínima (C/4); el paralelo, la máxima (4C).
 **6.28** — Ceq = 22.39 µF
 
 Análisis nodal con admitancias proporcionales a C (equivale a una transformación Δ-Y).
+
+??? note "Desarrollo del problema 6.28"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_28.md"
 
 ??? example "Código del problema 6.28"
 
@@ -758,6 +880,10 @@ Análisis nodal con admitancias proporcionales a C (equivale a una transformaci�
 
 Reducción serie-paralelo; en b el cable horizontal pone en paralelo los capacitores de cada mitad.
 
+??? note "Desarrollo del problema 6.29"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_29.md"
+
 ??? example "Código del problema 6.29"
 
     === "SPICE (Interactivo)"
@@ -788,6 +914,10 @@ Reducción serie-paralelo; en b el cable horizontal pone en paralelo los capacit
 
 vo = (1/C)∫₀ᵗ is dτ por tramos sobre el capacitor de 3 µF (la serie lleva la misma corriente).
 
+??? note "Desarrollo del problema 6.30"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_30.md"
+
 ??? example "Código del problema 6.30"
 
     === "Python"
@@ -812,6 +942,10 @@ vo = (1/C)∫₀ᵗ is dτ por tramos sobre el capacitor de 3 µF (la serie llev
 
 Ceq = 10 µF, v = (1/Ceq)∫ is dτ por tramos, y cada corriente es (C/Ceq)·is.
 
+??? note "Desarrollo del problema 6.31"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_31.md"
+
 ??? example "Código del problema 6.31"
 
     === "Python"
@@ -835,6 +969,10 @@ Ceq = 10 µF, v = (1/Ceq)∫ is dτ por tramos, y cada corriente es (C/Ceq)·is.
 **6.32** — a) v1(t) = $1300-1250e^{-2t}$ V; a) v2(t) = $270-250e^{-2t}$ V; b) w 12 µF = 4.235 J; b) w 20 µF = 0.3169 J; b) w 40 µF = 0.6339 J
 
 v(t) = v(0) + (1/C)∫₀ᵗ i dτ; el par en paralelo integra con 60 µF; w = Cv²/2 en t = 0.5 s.
+
+??? note "Desarrollo del problema 6.32"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_32.md"
 
 ??? example "Código del problema 6.32"
 
@@ -866,6 +1004,10 @@ v(t) = v(0) + (1/C)∫₀ᵗ i dτ; el par en paralelo integra con 60 µF; w = C
 
 Divisor capacitivo en vacío; capacitancia vista con la fuente anulada. *Nota: El equivalente es la fuente de 7.5 V en serie con un capacitor de 10 F (con cargas iniciales nulas).*
 
+??? note "Desarrollo del problema 6.33"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_33.md"
+
 ??? example "Código del problema 6.33"
 
     === "SPICE (Interactivo)"
@@ -896,6 +1038,10 @@ Divisor capacitivo en vacío; capacitancia vista con la fuente anulada. *Nota: E
 
 v = L di/dt y p = v·i.
 
+??? note "Desarrollo del problema 6.34"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_34.md"
+
 ??? example "Código del problema 6.34"
 
     === "SPICE (Interactivo)"
@@ -924,6 +1070,10 @@ v = L di/dt y p = v·i.
 
 L = v·Δt/Δi con di/dt constante.
 
+??? note "Desarrollo del problema 6.35"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_35.md"
+
 ??? example "Código del problema 6.35"
 
     === "Python"
@@ -945,6 +1095,10 @@ L = v·Δt/Δi con di/dt constante.
 **6.36** — a) v(t) = $0.36(1-2t)e^{-2t}$ V; b) p(1 s) = −0.1978 W; c) w(1 s) = 0.0989 J
 
 v = L di/dt, p = v·i, w = Li²/2.
+
+??? note "Desarrollo del problema 6.36"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_36.md"
 
 ??? example "Código del problema 6.36"
 
@@ -974,6 +1128,10 @@ v = L di/dt, p = v·i, w = Li²/2.
 
 v = L di/dt; en t = π/200 s la corriente es máxima (4 A) y w = Li²/2.
 
+??? note "Desarrollo del problema 6.37"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_37.md"
+
 ??? example "Código del problema 6.37"
 
     === "SPICE (Interactivo)"
@@ -1002,6 +1160,10 @@ v = L di/dt; en t = π/200 s la corriente es máxima (4 A) y w = Li²/2.
 
 v = L di/dt por tramos (regla del producto).
 
+??? note "Desarrollo del problema 6.38"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_38.md"
+
 ??? example "Código del problema 6.38"
 
     === "Python"
@@ -1023,6 +1185,10 @@ v = L di/dt por tramos (regla del producto).
 **6.39** — i(t) = $5t^3+5t^2+20t+1$ A
 
 i(t) = i(0) + (1/L)∫₀ᵗ v dτ.
+
+??? note "Desarrollo del problema 6.39"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_39.md"
 
 ??? example "Código del problema 6.39"
 
@@ -1047,6 +1213,10 @@ i(t) = i(0) + (1/L)∫₀ᵗ v dτ.
 **6.40** — v(1 ms) = 25 V; v(3 ms) = 0 V; v(5 ms) = −25 V
 
 v = L di/dt con la pendiente del tramo de cada instante (±5 A/ms).
+
+??? note "Desarrollo del problema 6.40"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_40.md"
 
 ??? example "Código del problema 6.40"
 
@@ -1075,6 +1245,10 @@ v = L di/dt con la pendiente del tramo de cada instante (±5 A/ms).
 **6.41** — i(1 s) = 5.977 A; w(1 s) = 35.72 J
 
 i(t) = i(0) + (1/L)∫₀ᵗ v dτ = 10t − 4.7 + 5e^(−2t); w = Li²/2.
+
+??? note "Desarrollo del problema 6.41"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_41.md"
 
 ??? example "Código del problema 6.41"
 
@@ -1106,6 +1280,10 @@ i(t) = i(0) + (1/L)∫₀ᵗ v dτ = 10t − 4.7 + 5e^(−2t); w = Li²/2.
 
 i(t) = i(0) + (1/L)∫₀ᵗ v dτ por tramos. *Nota: Se toma v = 0 después de t = 5 s, donde termina la figura.*
 
+??? note "Desarrollo del problema 6.42"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_42.md"
+
 ??? example "Código del problema 6.42"
 
     === "Python"
@@ -1128,6 +1306,10 @@ i(t) = i(0) + (1/L)∫₀ᵗ v dτ por tramos. *Nota: Se toma v = 0 después de 
 
 w = Li²/2 (parte de energía nula).
 
+??? note "Desarrollo del problema 6.43"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_43.md"
+
 ??? example "Código del problema 6.43"
 
     === "Python"
@@ -1146,9 +1328,15 @@ w = Li²/2 (parte de energía nula).
 
 <div class="problema" id="p6-44" markdown>
 
+[![Esquema del problema 6.44](img/cap06/esquema-problema-6-44.png){ align=right width="160" loading="lazy" }](img/cap06/esquema-problema-6-44.png)
+
 **6.44** — a) vL(t) = $-2e^{-400t}$ V; b) vR(t) = $-2e^{-400t}$ V; c) ¿vR + vL = 0? = no: vale −4e^(−400t) V; lo que se anula es vL − vR (LTK en el lazo); d) w(0) = 125 µJ
 
 vL = L di/dt; elementos en paralelo tienen la misma tensión; w = Li²/2. *Nota: Con vR = −2e^(−400t) V el resistor lleva −1e^(−400t) mA, que no anula la corriente del reactor: para que el par sea un lazo aislado se necesita otro elemento; el problema sólo pide tensiones.*
+
+??? note "Desarrollo del problema 6.44"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_44.md"
 
 ??? example "Código del problema 6.44"
 
@@ -1174,6 +1362,10 @@ vL = L di/dt; elementos en paralelo tienen la misma tensión; w = Li²/2. *Nota:
 
 i(t) = (1/L)∫₀ᵗ v dτ por tramos. *Nota: La figura no da unidades: se toma t en segundos y v en volts.*
 
+??? note "Desarrollo del problema 6.45"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_45.md"
+
 ??? example "Código del problema 6.45"
 
     === "Python"
@@ -1197,6 +1389,10 @@ i(t) = (1/L)∫₀ᵗ v dτ por tramos. *Nota: La figura no da unidades: se toma
 **6.46** — vC = 0 V; iL = 2 A; wC = 0 J; wL = 1 J
 
 En cd: reactor en corto y capacitor abierto; divisor de corriente entre 4 Ω y 2 Ω.
+
+??? note "Desarrollo del problema 6.46"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_46.md"
 
 ??? example "Código del problema 6.46"
 
@@ -1228,6 +1424,10 @@ En cd: reactor en corto y capacitor abierto; divisor de corriente entre 4 Ω y 2
 
 En cd vC = R·iL; C(R iL)² = L iL² da R = √(L/C).
 
+??? note "Desarrollo del problema 6.47"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_47.md"
+
 ??? example "Código del problema 6.47"
 
     === "Python"
@@ -1251,6 +1451,10 @@ En cd vC = R·iL; C(R iL)² = L iL² da R = √(L/C).
 **6.48** — i = 3 mA; v = 60 V
 
 Reactor en corto y capacitor abierto: 5 mA sobre 30 kΩ ∥ 20 kΩ; i es la corriente del 20 kΩ.
+
+??? note "Desarrollo del problema 6.48"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_48.md"
 
 ??? example "Código del problema 6.48"
 
@@ -1284,6 +1488,10 @@ Reactor en corto y capacitor abierto: 5 mA sobre 30 kΩ ∥ 20 kΩ; i es la corr
 
 Reducción serie-paralelo: 5 + 10 = 15 mH, en paralelo con 10 y 10 mH.
 
+??? note "Desarrollo del problema 6.49"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_49.md"
+
 ??? example "Código del problema 6.49"
 
     === "SPICE (Interactivo)"
@@ -1308,9 +1516,15 @@ Reducción serie-paralelo: 5 + 10 = 15 mH, en paralelo con 10 y 10 mH.
 
 <div class="problema" id="p6-50" markdown>
 
+[![Esquema del problema 6.50](img/cap06/esquema-problema-6-50.png){ align=right width="160" loading="lazy" }](img/cap06/esquema-problema-6-50.png)
+
 **6.50** — Leq = 20 mH
 
 Ramas serie (suma) y luego en paralelo (producto sobre suma).
+
+??? note "Desarrollo del problema 6.50"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_50.md"
 
 ??? example "Código del problema 6.50"
 
@@ -1342,6 +1556,10 @@ Ramas serie (suma) y luego en paralelo (producto sobre suma).
 
 El grupo en paralelo vale 10 mH; 25 + 10 = 35 mH en paralelo con 10 mH.
 
+??? note "Desarrollo del problema 6.51"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_51.md"
+
 ??? example "Código del problema 6.51"
 
     === "SPICE (Interactivo)"
@@ -1371,6 +1589,10 @@ El grupo en paralelo vale 10 mH; 25 + 10 = 35 mH en paralelo con 10 mH.
 **6.52** — Leq = 3.75 H
 
 Reducción serie-paralelo: 5 + 10 = 15 H en paralelo con 5 H.
+
+??? note "Desarrollo del problema 6.52"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_52.md"
 
 ??? example "Código del problema 6.52"
 
@@ -1402,6 +1624,10 @@ Reducción serie-paralelo: 5 + 10 = 15 H en paralelo con 5 H.
 
 Reducción serie-paralelo de los triángulos interiores.
 
+??? note "Desarrollo del problema 6.53"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_53.md"
+
 ??? example "Código del problema 6.53"
 
     === "SPICE (Interactivo)"
@@ -1431,6 +1657,10 @@ Reducción serie-paralelo de los triángulos interiores.
 **6.54** — Leq = 7 H
 
 El 10 H está en corto por el cable paralelo; el resto, serie-paralelo. *Nota: El cable horizontal bajo el 10 H une sus dos extremos, así que no lleva corriente.*
+
+??? note "Desarrollo del problema 6.54"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_54.md"
 
 ??? example "Código del problema 6.54"
 
@@ -1462,6 +1692,10 @@ El 10 H está en corto por el cable paralelo; el resto, serie-paralelo. *Nota: E
 
 a) 2L ∥ L/2 = 0.4L, más L. b) L/2 + L/2 por el marco, en paralelo con la L central.
 
+??? note "Desarrollo del problema 6.55"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_55.md"
+
 ??? example "Código del problema 6.55"
 
     === "SPICE (Interactivo)"
@@ -1491,6 +1725,10 @@ a) 2L ∥ L/2 = 0.4L, más L. b) L/2 + L/2 por el marco, en paralelo con la L ce
 **6.56** — Leq/L = 0.625
 
 Los arcos son cables: cada nodo interior queda unido a su terminal por tres L en paralelo.
+
+??? note "Desarrollo del problema 6.56"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_56.md"
 
 ??? example "Código del problema 6.56"
 
@@ -1522,6 +1760,10 @@ Los arcos son cables: cada nodo interior queda unido a su terminal por tres L en
 
 LCK y LTK en derivadas de corriente con di/dt = 1 A/s: Leq es la tensión entre a y b.
 
+??? note "Desarrollo del problema 6.57"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_57.md"
+
 ??? example "Código del problema 6.57"
 
     === "SPICE (Interactivo)"
@@ -1552,6 +1794,10 @@ LCK y LTK en derivadas de corriente con di/dt = 1 A/s: Leq es la tensión entre 
 
 v = L di/dt con la pendiente de cada tramo.
 
+??? note "Desarrollo del problema 6.58"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_58.md"
+
 ??? example "Código del problema 6.58"
 
     === "Python"
@@ -1575,6 +1821,10 @@ v = L di/dt con la pendiente de cada tramo.
 **6.59** — a) v1 = $v_1=\dfrac{L_1}{L_1+L_2}v_s$; a) v2 = $v_2=\dfrac{L_2}{L_1+L_2}v_s$; b) i1 = $i_1=\dfrac{L_2}{L_1+L_2}i_s$; b) i2 = $i_2=\dfrac{L_1}{L_1+L_2}i_s$
 
 a) di/dt común. b) Flujo ∫v dτ común: i = (1/L)∫v dτ.
+
+??? note "Desarrollo del problema 6.59"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_59.md"
 
 ??? example "Código del problema 6.59"
 
@@ -1600,6 +1850,10 @@ a) di/dt común. b) Flujo ∫v dτ común: i = (1/L)∫v dτ.
 
 Tensión impuesta por la fuente; io(t) = io(0) + (1/L)∫₀ᵗ v dτ. *Nota: La figura dibuja el símbolo de fuente de corriente con un valor en volts; se la toma como fuente de tensión, que es lo que indica su valor (con una fuente de corriente faltaría la corriente inicial del 3 H).*
 
+??? note "Desarrollo del problema 6.60"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_60.md"
+
 ??? example "Código del problema 6.60"
 
     === "Python"
@@ -1623,6 +1877,10 @@ Tensión impuesta por la fuente; io(t) = io(0) + (1/L)∫₀ᵗ v dτ. *Nota: La
 **6.61** — a) Leq = 6.667 mH; a) i1(t) = $e^{-t}$ mA; a) i2(t) = $2e^{-t}$ mA; b) vo(t) = $-20e^{-t}$ µV; c) w 20 mH (1 s) = 1.353 nJ
 
 Leq en paralelo, divisor de corriente i1 = is·10/30, vo = Leq dis/dt, w = Li²/2. *Nota: El divisor supone que las corrientes iniciales siguen la misma proporción (1 mA y 2 mA).*
+
+??? note "Desarrollo del problema 6.61"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_61.md"
 
 ??? example "Código del problema 6.61"
 
@@ -1654,6 +1912,10 @@ Leq en paralelo, divisor de corriente i1 = is·10/30, vo = Leq dis/dt, w = Li²/
 
 Divisor inductivo de tensión (15/40) e integración en cada reactor. *Nota: Los datos no fijan i2(0) (i1(0) = −10 mA es el único inicial dado): se supone que la corriente total no tiene parte constante, i(t) = −100e^(−3t) mA.*
 
+??? note "Desarrollo del problema 6.62"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_62.md"
+
 ??? example "Código del problema 6.62"
 
     === "Python"
@@ -1678,6 +1940,10 @@ Divisor inductivo de tensión (15/40) e integración en cada reactor. *Nota: Los
 
 vo = L d(i1 + i2)/dt por tramos; los saltos de 4 A dan impulsos de L·Δi = 8 V·s.
 
+??? note "Desarrollo del problema 6.63"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_63.md"
+
 ??? example "Código del problema 6.63"
 
     === "Python"
@@ -1701,6 +1967,10 @@ vo = L d(i1 + i2)/dt por tramos; los saltos de 4 A dan impulsos de L·Δi = 8 V�
 **6.64** — a) i = −6 A; b) v(0⁺) = 36 V; c) v(∞) = 0 V
 
 Reactor en corto en cd; continuidad de su corriente; LTK 12 = 4i + v.
+
+??? note "Desarrollo del problema 6.64"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_64.md"
 
 ??? example "Código del problema 6.64"
 
@@ -1732,6 +2002,10 @@ Reactor en corto en cd; continuidad de su corriente; LTK 12 = 4i + v.
 
 w = Li²/2; i(t) = i(0) − (1/L)∫₀ᵗ v dτ en cada reactor; energía a la caja = ∫₀^∞ v·i dt. *Nota: La caja recibe sólo unos 0.5 mJ de los 80 J almacenados: la tensión es de milivolts.*
 
+??? note "Desarrollo del problema 6.65"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_65.md"
+
 ??? example "Código del problema 6.65"
 
     === "SPICE (Interactivo)"
@@ -1760,6 +2034,10 @@ w = Li²/2; i(t) = i(0) − (1/L)∫₀ᵗ v dτ en cada reactor; energía a la 
 
 Ecuación L di/dt = −i, de primer orden: i = i(0)e^(−t/L). *Nota: La otra elección de signo (v = i) da i = 2e^(50t) A, que crece sin límite.*
 
+??? note "Desarrollo del problema 6.66"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_66.md"
+
 ??? example "Código del problema 6.66"
 
     === "Python"
@@ -1780,9 +2058,15 @@ Ecuación L di/dt = −i, de primer orden: i = i(0)e^(−t/L). *Nota: La otra el
 
 <div class="problema" id="p6-67" markdown>
 
+[![Esquema del problema 6.67](img/cap06/esquema-problema-6-67.png){ align=right width="160" loading="lazy" }](img/cap06/esquema-problema-6-67.png)
+
 **6.67** — vo(t) = $-100(1-\cos 50t)$ mV; vo(t) con vo(0) = 100 mV = $100\cos 50t$ mV
 
 vo = −(1/RC)∫₀ᵗ vi dτ, con 1/RC = 500 s⁻¹. *Nota: El enunciado no da vo(0). Con vo(0) = 0 aparece el término constante −100 mV; si el capacitor comienza con vo(0) = 100 mV, queda sólo la parte alterna, 100 cos 50t mV.*
+
+??? note "Desarrollo del problema 6.67"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_67.md"
 
 ??? example "Código del problema 6.67"
 
@@ -1802,9 +2086,15 @@ vo = −(1/RC)∫₀ᵗ vi dτ, con 1/RC = 500 s⁻¹. *Nota: El enunciado no da
 
 <div class="problema" id="p6-68" markdown>
 
+[![Esquema del problema 6.68](img/cap06/esquema-problema-6-68.png){ align=right width="160" loading="lazy" }](img/cap06/esquema-problema-6-68.png)
+
 **6.68** — t saturación = 6 s
 
 vo = −(1/RC)·10·t = −2t V llega a −12 V.
+
+??? note "Desarrollo del problema 6.68"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_68.md"
 
 ??? example "Código del problema 6.68"
 
@@ -1830,11 +2120,15 @@ vo = −(1/RC)·10·t = −2t V llega a −12 V.
 
 <div class="problema" id="p6-69" markdown>
 
-[![Figura 6.88 del libro](img/cap06/fig-6-88.png){ align=right width="160" loading="lazy" }](img/cap06/fig-6-88.png)
+[![Figura 6.88 del libro](img/cap06/fig-6-88.png){ align=right width="160" loading="lazy" }](img/cap06/fig-6-88.png) [![Esquema del problema 6.69](img/cap06/esquema-problema-6-69.png){ align=right width="160" loading="lazy" }](img/cap06/esquema-problema-6-69.png)
 
 **6.69** — vo(t) = rectas que unen 0 en 0 ms; −5 en 1 ms; −7.5 en 2 ms; 2.5 en 4 ms; 5 en 5 ms; 0 en 6 ms; 0 después µV
 
 vo = −(1/RC)∫₀ᵗ vi dτ por tramos, RC = 4 s.
+
+??? note "Desarrollo del problema 6.69"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_69.md"
 
 ??? example "Código del problema 6.69"
 
@@ -1854,9 +2148,15 @@ vo = −(1/RC)∫₀ᵗ vi dτ por tramos, RC = 4 s.
 
 <div class="problema" id="p6-70" markdown>
 
+[![Esquema del problema 6.70](img/cap06/esquema-problema-6-70.png){ align=right width="160" loading="lazy" }](img/cap06/esquema-problema-6-70.png)
+
 **6.70** — R = 100 kΩ; C = 0.2 µF
 
 Integrador inversor (R en la entrada, C de la salida a la entrada inversora) con RC = 20 ms. *Nota: Diseño posible, comprobado en la prueba con la netlist problema-6-70.cir; hay otros.*
+
+??? note "Desarrollo del problema 6.70"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_70.md"
 
 ??? example "Código del problema 6.70"
 
@@ -1876,9 +2176,15 @@ Integrador inversor (R en la entrada, C de la salida a la entrada inversora) con
 
 <div class="problema" id="p6-71" markdown>
 
+[![Esquema del problema 6.71](img/cap06/esquema-problema-6-71.png){ align=right width="160" loading="lazy" }](img/cap06/esquema-problema-6-71.png)
+
 **6.71** — R1 = 500 kΩ; R2 = 125 kΩ; R3 = 50 kΩ
 
 Integrador sumador: cada entrada por su resistor a la entrada inversora y C de realimentación. *Nota: Diseño posible, comprobado en la prueba con la netlist problema-6-71.cir; hay otros.*
+
+??? note "Desarrollo del problema 6.71"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_71.md"
 
 ??? example "Código del problema 6.71"
 
@@ -1903,6 +2209,10 @@ Integrador sumador: cada entrada por su resistor a la entrada inversora y C de r
 **6.72** — vo(1.5 ms) = 5.625 mV
 
 Dos integradores inversores: el primero da una rampa y el segundo una parábola.
+
+??? note "Desarrollo del problema 6.72"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_72.md"
 
 ??? example "Código del problema 6.72"
 
@@ -1934,6 +2244,10 @@ Dos integradores inversores: el primero da una rampa y el segundo una parábola.
 
 Ganancia 2 del no inversor y LCK en la entrada no inversora: la corriente de C es vi/R.
 
+??? note "Desarrollo del problema 6.73"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_73.md"
+
 ??? example "Código del problema 6.73"
 
     === "Python"
@@ -1958,6 +2272,10 @@ Ganancia 2 del no inversor y LCK en la entrada no inversora: la corriente de C e
 
 vo = −RC dvi/dt, con RC = 0.2 ms y pendientes de ±10 V/s.
 
+??? note "Desarrollo del problema 6.74"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_74.md"
+
 ??? example "Código del problema 6.74"
 
     === "Python"
@@ -1976,9 +2294,15 @@ vo = −RC dvi/dt, con RC = 0.2 ms y pendientes de ±10 V/s.
 
 <div class="problema" id="p6-75" markdown>
 
+[![Esquema del problema 6.75](img/cap06/esquema-problema-6-75.png){ align=right width="160" loading="lazy" }](img/cap06/esquema-problema-6-75.png)
+
 **6.75** — vo = −30 mV
 
 vo = −RC dvi/dt, con RC = 2.5 s.
+
+??? note "Desarrollo del problema 6.75"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_75.md"
 
 ??? example "Código del problema 6.75"
 
@@ -2004,9 +2328,15 @@ vo = −RC dvi/dt, con RC = 2.5 s.
 
 <div class="problema" id="p6-76" markdown>
 
+[![Esquema del problema 6.76](img/cap06/esquema-problema-6-76.png){ align=right width="160" loading="lazy" }](img/cap06/esquema-problema-6-76.png)
+
 **6.76** — vo(t) = −10 en 0 < t < 5 ms; 5 en 5 < t < 15 ms V
 
 vo = −RC dvi/dt, con RC = 0.5 s.
+
+??? note "Desarrollo del problema 6.76"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_76.md"
 
 ??? example "Código del problema 6.76"
 
@@ -2032,6 +2362,10 @@ vo = −RC dvi/dt, con RC = 0.5 s.
 
 vi = −(Ri/Rf)vo − RiC dvo/dt por tramos; hay saltos de 8 V en t = 1 s y t = 3 s.
 
+??? note "Desarrollo del problema 6.77"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_77.md"
+
 ??? example "Código del problema 6.77"
 
     === "Python"
@@ -2050,9 +2384,15 @@ vi = −(Ri/Rf)vo − RiC dvo/dt por tramos; hay saltos de 8 V en t = 1 s y t = 
 
 <div class="problema" id="p6-78" markdown>
 
+[![Esquema del problema 6.78](img/cap06/esquema-problema-6-78.png){ align=right width="160" loading="lazy" }](img/cap06/esquema-problema-6-78.png)
+
 **6.78** — integrador A = entradas 10 sen 2t por 1 MΩ, x por 500 kΩ y −v por 1 MΩ; C = 1 µF; x(0) = 0; integrador B = entrada x por 1 MΩ; C = 1 µF; salida v con v(0) = 2 V; inversor = 1 MΩ y 1 MΩ: da −v
 
-Se despeja la derivada mayor y se integra dos veces; la realimentación de x da el término 2v'. *Nota: Diseño posible, comprobado en la prueba con la netlist problema-6-78.cir; hay otros.*
+Se despeja la derivada mayor y se integra dos veces; la realimentación de x da el término 2v'. *Nota: El enunciado da la segunda condición inicial como vo(0) = 0; se la toma como v'o(0) = 0. Diseño posible, comprobado en la prueba con la netlist problema-6-78.cir; hay otros.*
+
+??? note "Desarrollo del problema 6.78"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_78.md"
 
 ??? example "Código del problema 6.78"
 
@@ -2072,9 +2412,15 @@ Se despeja la derivada mayor y se integra dos veces; la realimentación de x da 
 
 <div class="problema" id="p6-79" markdown>
 
+[![Esquema del problema 6.79](img/cap06/esquema-problema-6-79.png){ align=right width="160" loading="lazy" }](img/cap06/esquema-problema-6-79.png)
+
 **6.79** — integrador = f por 1 MΩ y w por 250 kΩ; C = 1 µF; w(0) = −1 V; inversor = 1 MΩ y 1 MΩ: y = −w
 
 y' = f − 4y integrado con realimentación de la salida (peso 4). *Nota: El enunciado da la condición inicial como v(0); se la toma como y(0). Diseño posible, comprobado en la prueba con la netlist problema-6-79.cir; hay otros.*
+
+??? note "Desarrollo del problema 6.79"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_79.md"
 
 ??? example "Código del problema 6.79"
 
@@ -2100,6 +2446,10 @@ y' = f − 4y integrado con realimentación de la salida (peso 4). *Nota: El enu
 
 Se sigue la señal: cada integrador con RC = 1 s cambia el signo e integra; el sumador pondera. *Nota: La figura une el terminal −f(t) al nodo de suma sin resistor; se lo toma como entrada de peso 1 (1 MΩ, igual que Rf).*
 
+??? note "Desarrollo del problema 6.80"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_80.md"
+
 ??? example "Código del problema 6.80"
 
     === "Python"
@@ -2118,9 +2468,15 @@ Se sigue la señal: cada integrador con RC = 1 s cambia el signo e integra; el s
 
 <div class="problema" id="p6-81" markdown>
 
+[![Esquema del problema 6.81](img/cap06/esquema-problema-6-81.png){ align=right width="160" loading="lazy" }](img/cap06/esquema-problema-6-81.png)
+
 **6.81** — integrador A = f por 500 kΩ y v por 200 kΩ; C = 1 µF: da v'; integrador B = v' por 1 MΩ; C = 1 µF: da −v; inversor = 1 MΩ y 1 MΩ: da v
 
 v'' = −2f − 5v integrado dos veces; los pesos 2 y 5 resultan de R = 1/(peso·C). *Nota: Sin condiciones iniciales dadas, los capacitores parten descargados. Diseño posible, comprobado en la prueba con la netlist problema-6-81.cir; hay otros.*
+
+??? note "Desarrollo del problema 6.81"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_81.md"
 
 ??? example "Código del problema 6.81"
 
@@ -2140,9 +2496,15 @@ v'' = −2f − 5v integrado dos veces; los pesos 2 y 5 resultan de R = 1/(peso�
 
 <div class="problema" id="p6-82" markdown>
 
+[![Esquema del problema 6.82](img/cap06/esquema-problema-6-82.png){ align=right width="160" loading="lazy" }](img/cap06/esquema-problema-6-82.png)
+
 **6.82** — Ri = 100 kΩ; Rf = 900 kΩ; C = 5 µF
 
 No inversor con impedancia de realimentación Rf + 1/(sC): 1 + Rf/Ri = 10 y 1/(RiC) = 2. *Nota: Diseño posible, comprobado en la prueba con la netlist problema-6-82.cir; hay otros.*
+
+??? note "Desarrollo del problema 6.82"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_82.md"
 
 ??? example "Código del problema 6.82"
 
@@ -2168,6 +2530,10 @@ No inversor con impedancia de realimentación Rf + 1/(sC): 1 + Rf/Ri = 10 y 1/(R
 
 La serie reparte la tensión (300 V cada uno) y el paralelo suma la capacitancia.
 
+??? note "Desarrollo del problema 6.83"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_83.md"
+
 ??? example "Código del problema 6.83"
 
     === "Python"
@@ -2189,6 +2555,10 @@ La serie reparte la tensión (300 V cada uno) y el paralelo suma la capacitancia
 **6.84** — p(t) = $0.2\pi\sin(2\pi t)\sin^2(\pi t)$ µW; p(0.5 s) = 0 W; w(0.5 s) = 100 nJ
 
 v = L di/dt, p = v·i, w = Li²/2; en t = 0.5 s la corriente es máxima y di/dt = 0.
+
+??? note "Desarrollo del problema 6.84"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_84.md"
 
 ??? example "Código del problema 6.84"
 
@@ -2220,6 +2590,10 @@ v = L di/dt, p = v·i, w = Li²/2; en t = 0.5 s la corriente es máxima y di/dt 
 
 v = L di/dt: L = 5 V/(4 A/1 ms).
 
+??? note "Desarrollo del problema 6.85"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_85.md"
+
 ??? example "Código del problema 6.85"
 
     === "Python"
@@ -2238,9 +2612,15 @@ v = L di/dt: L = 5 V/(4 A/1 ms).
 
 <div class="problema" id="p6-86" markdown>
 
+[![Esquema del problema 6.86](img/cap06/esquema-problema-6-86.png){ align=right width="160" loading="lazy" }](img/cap06/esquema-problema-6-86.png)
+
 **6.86** — v(t) = $(0.4+20t)e^{-10t}$ V
 
 v = Ri + L di/dt = 24te^(−10t) + 0.4(1 − 10t)e^(−10t).
+
+??? note "Desarrollo del problema 6.86"
+
+    --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_86.md"
 
 ??? example "Código del problema 6.86"
 

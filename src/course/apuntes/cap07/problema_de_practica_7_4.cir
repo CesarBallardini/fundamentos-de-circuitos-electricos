@@ -1,0 +1,18 @@
+Problema de practica 7.4 - fuente de 5 A que se desconecta en t = 0 de una red con 2 H (figura 7.18)
+* Abrir la llave en serie con la fuente de corriente equivale a llevar la fuente a cero (en 1 ns); i(Vm) es i.
+I1 0 t PWL(0 5 1n 0)
+R8 t 0 8
+R12 t m 12
+R5 m 0 5
+Vm m m2 0
+L1 m2 0 2
+.options method=gear
+.tran 1m 5 0 2m
+.meas tran i0 find i(Vm) at=1n
+.meas tran x1 find i(Vm) at=0.25
+.meas tran x2 find i(Vm) at=1
+.meas tran tau param='(1-0.25)/ln(x1/x2)'
+* respuesta: i(0) = i0
+* respuesta: τ = tau
+* respuesta: i(1 s) = x2
+.end

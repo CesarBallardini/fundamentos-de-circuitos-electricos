@@ -25,6 +25,7 @@ Cada número de problema lleva a su respuesta.
 | [5.93](cap05-amplificadores-operacionales.md#p5-93) | La condición que independiza iL de RL es R1R2 = R3R4. | R1R4 = R2R3. |
 | [6.12](cap06-capacitores-e-inductores.md#p6-12) | El capacitor es de 100 mF; quizá sea 100 µF. | 100 mF; la nota da el resultado con 100 µF. |
 | [6.60](cap06-capacitores-e-inductores.md#p6-60) | El símbolo de fuente de corriente lleva un valor en volts. | Una fuente de tensión. |
+| [6.78](cap06-capacitores-e-inductores.md#p6-78) | La segunda condición inicial se da como vo(0) = 0. | v'o(0) = 0. |
 | [6.79](cap06-capacitores-e-inductores.md#p6-79) | La condición inicial se da como v(0). | y(0). |
 | [7.45](cap07-circuitos-de-primer-orden.md#p7-45) | Un resistor de 40 Ω; probablemente es de 40 kΩ. | 40 Ω; la nota da el resultado con 40 kΩ. |
 | [7.69](cap07-circuitos-de-primer-orden.md#p7-69) | Un capacitor de 25 mF da τ = 3000 s; quizá sea 25 µF. | 25 mF; con 25 µF, τ = 3 s. |

@@ -1,0 +1,13 @@
+Problema de practica 6.10 - energia almacenada en cd (figura 6.28)
+* El .op abre el capacitor y pone el inductor en corto por si solo.
+I1 0 a 4
+R1 a 0 3
+L1 a b 0.25
+R2 b 0 1
+C1 b 0 2
+* respuesta: vC = v(b)
+* respuesta: iL = i(l1)
+* respuesta: wC = 0.5*2*v(b)*v(b)
+* respuesta: wL = 0.5*0.25*i(l1)*i(l1)
+.op
+.end

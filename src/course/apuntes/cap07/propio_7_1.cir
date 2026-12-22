@@ -1,0 +1,15 @@
+Ejemplo propio 7.1 - unidad de 5 uF cargada a 10.778 kV que se descarga en un resistor de 20 Mohm
+* v = v(a); Bp da la potencia del resistor, v(a)^2/R, para integrarla con .meas.
+C1 a 0 5u IC=10777.754868
+R1 a 0 20Meg
+Bp p 0 V=v(a)*v(a)/20e6
+Rp p 0 1
+.options method=gear
+.tran 0.5 600 0 0.5 uic
+.meas tran t75 when v(a)=75
+.meas tran v60 find v(a) at=60
+.meas tran w integ v(p) from=0 to=600
+* respuesta: t hasta 75 V = t75
+* respuesta: v(60 s) = v60
+* respuesta: W = w
+.end

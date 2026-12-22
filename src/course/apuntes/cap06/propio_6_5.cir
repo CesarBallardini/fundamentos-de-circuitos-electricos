@@ -1,0 +1,17 @@
+Ejemplo propio 6.5 - la bobina de un contactor (110 V, Rw = 220 ohm, L = 1.5 H)
+* Conexion: con uic la bateria aplica 110 V desde t = 0 a la bobina sin corriente.
+V1 a 0 110
+Rw a b 220
+L1 b 0 1.5 ic=0
+* Descarga por el diodo de rueda libre, ideal (un corto): la bobina con 0.5 A se cierra sobre su propia Rw.
+L2 c d 1.5 ic=0.5
+Vi d 0 0
+Rw2 0 c 220
+.tran 10u 150m uic
+.meas tran i5 find i(l1) at=5m
+.meas tran i0 find i(l1) at=150m
+.meas tran disipada integ par('220*i(vi)*i(vi)') from=0 to=150m
+* respuesta: b) i(5 ms) = i5
+* respuesta: a) I0 = i0
+* respuesta: verificación: energía disipada = disipada
+.end

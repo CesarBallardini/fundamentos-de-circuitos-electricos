@@ -1,0 +1,27 @@
+Ejemplo propio 7.6 - bobina de disparo de 22 ohm y 0.11 H con la bateria a 110 V, 88 V y 77 V
+* Tres copias del circuito, una por tension; cada bobina parte sin corriente (uic); i(Vmk) es su corriente.
+V1 s1 0 110
+R1 s1 a1 22
+Vm1 a1 b1 0
+L1 b1 0 0.11 IC=0
+V2 s2 0 88
+R2 s2 a2 22
+Vm2 a2 b2 0
+L2 b2 0 0.11 IC=0
+V3 s3 0 77
+R3 s3 a3 22
+Vm3 a3 b3 0
+L3 b3 0 0.11 IC=0
+.options method=gear
+.tran 2u 80m 0 5u uic
+.meas tran td1 when i(Vm1)=3
+.meas tran td2 when i(Vm2)=3
+.meas tran td3 when i(Vm3)=3
+.meas tran itau find i(Vm1) at=5m
+.meas tran ifin find i(Vm1) at=80m
+* respuesta: td con 110 V = td1
+* respuesta: td con 88 V = td2
+* respuesta: td con 77 V = td3
+* respuesta: i(τ) con 110 V = itau
+* respuesta: i(∞) = ifin
+.end

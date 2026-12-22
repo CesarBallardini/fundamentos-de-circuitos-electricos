@@ -279,6 +279,80 @@ Una simulación del mismo modelo en ngspice (sección 5.9) da $v(o) = -3.99994\,
 !!! warning "Errata del libro"
     Ejemplo 5.1, p. 179, dice $200v_x = 301v_1 - 100v_O$ para el nodo 1; debe decir $200v_s = 301v_1 - 100v_o$, porque el circuito no tiene ninguna $v_x$, y $v_O$, la tensión del nodo $O$, es la salida $v_o$.
 
+#### Problema de práctica 5.1: el no inversor con el modelo del 741
+
+Se pide la ganancia de lazo cerrado $v_o/v_s$ del circuito de la figura 5.7 con el mismo 741 del ejemplo 5.1, y la corriente de salida $i_o$ con $v_s = 1\,\text{V}$ (p. 179).
+Respuesta del libro: $v_o/v_s = 9.00041$ e $i_o = 0.657\,\text{mA}$, con una errata que se explica al final.
+
+![Circuito del problema de práctica 5.1: la fuente vs, con el + arriba, va de tierra a la entrada no inversora del 741; la entrada inversora está unida a tierra por 5 kΩ y a la salida por 40 kΩ; la carga de 20 kΩ va de la salida a tierra, con vo positiva arriba, y la corriente io sale del amplificador hacia la derecha.](img/cap05/fig-5-07.png)
+
+*Planteo.*
+Es el no inversor que el ejemplo 5.2 resuelve con el modelo ideal, ahora con el modelo de la figura 5.4: $R_i = 2\,\text{M}\Omega$ entre las entradas y la fuente $A\,v_d$, con $A = 2 \times 10^5$, en serie con $R_o = 50\,\Omega$.
+La fuente fija la entrada no inversora, $v_2 = v_s$.
+Quedan dos incógnitas, la tensión $v_1$ de la entrada inversora y la salida $v_o$, con $v_d = v_s - v_1$; se usa la convención «corrientes que salen del nodo» del ejemplo 5.1.
+
+*Ecuaciones.*
+Entrada inversora (salen corrientes a tierra por 5 kΩ, a la salida por 40 kΩ y hacia la entrada no inversora por $R_i$):
+
+$$
+\frac{v_1}{5\,\text{k}\Omega} + \frac{v_1 - v_o}{40\,\text{k}\Omega} + \frac{v_1 - v_s}{2\,\text{M}\Omega} = 0
+$$
+
+Salida (salen hacia la entrada inversora, hacia la carga y hacia la fuente controlada por $R_o$):
+
+$$
+\frac{v_o - v_1}{40\,\text{k}\Omega} + \frac{v_o}{20\,\text{k}\Omega} + \frac{v_o - A\,(v_s - v_1)}{50\,\Omega} = 0
+$$
+
+*Solución.*
+Con $v_s = 1\,\text{V}$ el sistema de 2 × 2 da
+
+$$
+v_1 = 0.9999548\,\text{V},
+\qquad
+v_o = 8.999593\,\text{V},
+\qquad
+\frac{v_o}{v_s} = 8.99959
+$$
+
+y entre las entradas quedan $v_d = v_s - v_1 = 45.16\,\mu\text{V}$.
+La corriente de salida es la que toman el divisor y la carga (la de $R_i$ llega al nodo de la entrada inversora, no al de la salida):
+
+$$
+i_o = \frac{v_o - v_1}{40\,\text{k}\Omega} + \frac{v_o}{20\,\text{k}\Omega} = 0.199991 + 0.449980 = 0.649971\,\text{mA}
+$$
+
+*Verificación.*
+La tensión entre las entradas tiene que bastar para que la fuente controlada sostenga la salida más la caída en $R_o$: $(v_o + R_o\,i_o)/A = (8.999593 + 0.032499)/(2 \times 10^5) = 45.16\,\mu\text{V}$, el mismo valor.
+La fórmula del no inversor con ganancia finita (sección 5.5), con $\beta = 5/45 = 1/9$, da $9/(1 + 9/(2 \times 10^5)) = 8.99960$; difiere en la sexta cifra porque no incluye $R_i$ ni $R_o$.
+La simulación del mismo modelo en ngspice (código de este problema) da $v_o/v_s = 8.99959$ e $i_o = 0.649971\,\text{mA}$.
+
+??? example "Código del problema de práctica 5.1"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_1.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_5_1.py"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_5_1.m"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_1.m"
+        ```
+
+!!! warning "Errata del libro"
+    Problema de práctica 5.1, p. 179, dice que con el modelo no ideal la ganancia es 9.00041 y la corriente 0.657 mA; debe decir 8.99959 y 0.650 mA, porque con $A$ finita la ganancia queda **por debajo** de la ideal: el factor $1/(1 + 1/(A\beta))$ es menor que 1.
+
+Son los valores que da el modelo de la figura 5.4; el ejemplo 5.2 del libro repite los impresos.
+Aquí $\beta = 1/9$ y el defecto es $9 \cdot 9/A = 4.1 \times 10^{-4}$, que es la diferencia con 9 que aparece en el libro con el signo cambiado.
+
 *Libro: sección 5.2, ecuaciones (5.1)–(5.4), tabla 5.1, figuras 5.1–5.7, ejemplo 5.1, pp. 176–179.*
 
 ## 5.3 Amplificador operacional ideal
@@ -410,9 +484,65 @@ El análisis nodal del circuito completo, con la corriente de salida como incóg
 !!! warning "Errata del libro"
     Ejemplo 5.2, p. 181, dice $i_o = 0.2 + 0.45 + 0.65\,\text{mA}$; debe decir $i_o = 0.2 + 0.45 = 0.65\,\text{mA}$, porque la corriente es la suma de dos términos.
 
+#### Problema de práctica 5.2: el inversor del ejemplo 5.1 con el modelo ideal
+
+Se pide repetir el ejemplo 5.1 (inversor con 10 kΩ de entrada, 20 kΩ de retroalimentación y $v_s = 2\,\text{V}$) con el amplificador ideal: la ganancia de lazo cerrado y la corriente del resistor de 20 kΩ (p. 181).
+Respuesta del libro: $-2$ y 0.2 mA.
+
+![Circuito del problema de práctica 5.2, el de la figura 5.6a): la fuente vs alimenta por 10 kΩ la entrada inversora del amplificador (nodo 1); 20 kΩ une el nodo 1 con la salida O; la entrada no inversora va a tierra. La parte b) de la figura, el modelo de ganancia finita, no se usa aquí.](img/cap05/fig-5-06.png)
+
+*Planteo.*
+Con el amplificador ideal, la entrada no inversora a tierra hace de la inversora una tierra virtual: $v_1 = 0$.
+La corriente del resistor de 10 kΩ depende entonces sólo de la fuente y, como no puede entrar al amplificador, recorre completa el de 20 kΩ.
+
+*Ecuaciones.*
+
+$$
+i = \frac{v_s - 0}{10\,\text{k}\Omega},
+\qquad
+i = \frac{0 - v_o}{20\,\text{k}\Omega}
+$$
+
+*Solución.*
+
+$$
+i = \frac{2\,\text{V}}{10\,\text{k}\Omega} = 0.2\,\text{mA},
+\qquad
+v_o = -20\,\text{k}\Omega \cdot 0.2\,\text{mA} = -4\,\text{V},
+\qquad
+\frac{v_o}{v_s} = -2
+$$
+
+Es la ganancia $-R_f/R_1$ de (5.9).
+
+*Verificación.*
+Balance de potencia: la fuente entrega $2\,\text{V} \cdot 0.2\,\text{mA} = 0.4\,\text{mW}$ y el amplificador, cuya salida está a $-4\,\text{V}$ y recibe los 0.2 mA, entrega $(-4\,\text{V})(-0.2\,\text{mA}) = 0.8\,\text{mW}$.
+Los resistores disipan $0.2^2 \cdot 10 = 0.4\,\text{mW}$ y $0.2^2 \cdot 20 = 0.8\,\text{mW}$: 1.2 mW en total, igual a lo entregado.
+El modelo del 741 del ejemplo 5.1 da $-1.999970$ y 0.199998 mA: el modelo ideal se aparta en 15 partes por millón.
+
+??? example "Código del problema de práctica 5.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_5_2.py"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_5_2.m"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_2.m"
+        ```
+
 ### El error de idealizar
 
-El mismo circuito, resuelto con el modelo del 741 (análisis nodal como en el ejemplo 5.1, con $A = 2 \times 10^5$, $R_i = 2\,\text{M}\Omega$ y $R_o = 50\,\Omega$), da:
+El mismo circuito, resuelto con el modelo del 741 en el problema de práctica 5.1 (análisis nodal como en el ejemplo 5.1, con $A = 2 \times 10^5$, $R_i = 2\,\text{M}\Omega$ y $R_o = 50\,\Omega$), da:
 
 | Magnitud | Modelo ideal | Modelo del 741 |
 |:--|:--|:--|
@@ -424,11 +554,6 @@ El mismo circuito, resuelto con el modelo del 741 (análisis nodal como en el ej
 La idealización cambia la cuarta cifra decimal de la ganancia.
 La tensión entre las entradas, 45.2 µV, es la necesaria para que la fuente controlada sostenga la salida y la caída en $R_o$: $(v_o + R_o i_o)/A = (9.000 + 0.032)/(2 \times 10^5) = 45.2\,\mu\text{V}$.
 
-!!! warning "Errata del libro"
-    Problema de práctica 5.1, p. 179, dice que con el modelo no ideal la ganancia es 9.00041 y la corriente 0.657 mA; debe decir 8.99959 y 0.650 mA, porque con $A$ finita la ganancia queda **por debajo** de la ideal: el factor $1/(1 + 1/(A\beta))$ es menor que 1.
-
-Son los valores que da el modelo de la figura 5.4, y el ejemplo 5.2 repite los impresos.
-Aquí $\beta = 1/9$ y el defecto es $9 \cdot 9/A = 4.1 \times 10^{-4}$, que es la diferencia con 9 que aparece en el libro con el signo cambiado.
 La sección 5.5 deduce la fórmula del no inversor con $A$ finita, $v_o/v_s = (1/\beta)/(1 + 1/(A\beta))$, que da $9/(1 + 9/(2 \times 10^5)) = 8.99960$; las resistencias $R_i$ y $R_o$ cambian sólo la última cifra.
 
 *Libro: sección 5.3, ecuaciones (5.5)–(5.7), figuras 5.8–5.9, ejemplo 5.2, pp. 179–181.*
@@ -543,6 +668,56 @@ La fuente de señal aporta menos de un tercio de la potencia: el resto proviene 
 !!! warning "Errata del libro"
     Ejemplo 5.3, p. 182, dice «Si $v_i - 0.5\,\text{V}$»; debe decir $v_i = 0.5\,\text{V}$, porque es el dato que usa la solución.
 
+#### Problema de práctica 5.3: un inversor de ganancia −3
+
+Se pide la salida del circuito de la figura 5.13, un inversor con 5 kΩ de entrada y 15 kΩ de retroalimentación alimentado con 40 mV, y la corriente del resistor de retroalimentación (p. 182).
+Respuesta del libro: $v_o = -120\,\text{mV}$ y 8 µA.
+
+![Circuito del problema de práctica 5.3: la fuente de 40 mV, con el + arriba, alimenta por 5 kΩ la entrada inversora; 15 kΩ une esa entrada con la salida vo; la entrada no inversora va a tierra.](img/cap05/fig-5-13.png)
+
+*Planteo.*
+Es la misma forma del ejemplo 5.3: la entrada inversora es una tierra virtual, la corriente del resistor de 5 kΩ la fija la fuente y sigue completa por el de 15 kΩ.
+
+*Ecuaciones.*
+
+$$
+i = \frac{40\,\text{mV} - 0}{5\,\text{k}\Omega},
+\qquad
+v_o = 0 - 15\,\text{k}\Omega \cdot i
+$$
+
+*Solución.*
+
+$$
+i = 8\,\mu\text{A},
+\qquad
+v_o = -15\,\text{k}\Omega \cdot 8\,\mu\text{A} = -120\,\text{mV}
+$$
+
+*Verificación.*
+Con (5.9), $v_o = -(15/5) \cdot 40\,\text{mV} = -120\,\text{mV}$.
+Balance de potencia: la fuente entrega $40\,\text{mV} \cdot 8\,\mu\text{A} = 0.32\,\mu\text{W}$ y el amplificador $(-0.12\,\text{V})(-8\,\mu\text{A}) = 0.96\,\mu\text{W}$; los resistores disipan $(8\,\mu\text{A})^2 \cdot 5\,\text{k}\Omega = 0.32\,\mu\text{W}$ y $(8\,\mu\text{A})^2 \cdot 15\,\text{k}\Omega = 0.96\,\mu\text{W}$.
+
+??? example "Código del problema de práctica 5.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_5_3.py"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_5_3.m"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_3.m"
+        ```
+
 ### Convertidor de corriente a tensión
 
 Si en lugar de una fuente de tensión con $R_1$ se conecta una fuente de corriente $i_s$ directamente a la entrada inversora, la LCK en ese nodo (tierra virtual, sin corriente hacia el amplificador) obliga a que toda esa corriente atraviese $R_f$:
@@ -556,7 +731,7 @@ $$
 Es el **amplificador de transresistencia** del problema de práctica 5.4 del libro: la «ganancia» $v_o/i_s = -R_f$ se mide en ohms.
 Su ventaja es que la fuente de corriente queda cargada por una tierra virtual: la tensión en sus terminales es cero, así que no hay error por la resistencia en paralelo de la fuente.
 Es el circuito que se usa para leer fotodiodos y, con resistores menores, sensores con salida en corriente.
-El inciso b) de ese problema reemplaza $R_f$ por una red en T de tres resistores, con la que se obtiene una transresistencia grande sin resistores de valor alto; conviene resolverlo con la LCK en el nodo interno de la T.
+El inciso b) de ese problema, desarrollado después del ejemplo 5.4, reemplaza $R_f$ por una red en T de tres resistores, con la que se obtiene una transresistencia grande sin resistores de valor alto.
 
 ### La entrada no inversora no siempre está a tierra
 
@@ -638,7 +813,68 @@ Los resistores disipan $0.2^2 \cdot 20 = 0.8\,\text{mW}$ y $0.2^2 \cdot 40 = 1.6
         --8<-- "src/course/apuntes/cap05/ejemplo_5_4.m"
         ```
 
-Problemas de práctica del libro que conviene hacer en esta sección: el 5.3 (un inversor con otros valores; respuesta $-120\,\text{mV}$ y 8 µA) y el 5.4 (los dos convertidores de corriente a tensión).
+#### Problema de práctica 5.4: dos convertidores de corriente a tensión
+
+Se pide demostrar que el convertidor de la figura 5.15a) tiene $v_o/i_s = -R$ y que el de la figura 5.15b) tiene $v_o/i_s = -R_1\,(1 + R_3/R_1 + R_3/R_2)$ (p. 183).
+Respuesta del libro: comprobación.
+
+![Circuitos del problema de práctica 5.4: a) la fuente de corriente is, con la flecha hacia arriba, inyecta en la entrada inversora; R une esa entrada con la salida vo; la entrada no inversora y el otro terminal de la fuente van a tierra. b) La misma fuente inyecta en la entrada inversora; R1 va de esa entrada a un nodo intermedio, del que salen R2 hacia tierra y R3 hacia la salida vo.](img/cap05/fig-5-15.png)
+
+*Planteo.*
+En los dos circuitos la entrada no inversora está a tierra: la inversora es una tierra virtual y no toma corriente, así que toda $i_s$ recorre el resistor que sale de ella, $R$ en a) y $R_1$ en b).
+En b) hay un nodo más, el nodo $x$ donde se unen $R_1$, $R_2$ y $R_3$: su tensión resulta de la caída en $R_1$, y la salida, de la LCK en ese nodo.
+
+*Ecuaciones.*
+Circuito a):
+
+$$
+i_s = \frac{0 - v_o}{R}
+$$
+
+Circuito b): la caída en $R_1$ y la LCK en $x$, donde entra $i_s$ por $R_1$ y sale por $R_2$ hacia tierra y por $R_3$ hacia la salida:
+
+$$
+v_x = 0 - R_1\,i_s,
+\qquad
+i_s = \frac{v_x}{R_2} + \frac{v_x - v_o}{R_3}
+$$
+
+*Solución.*
+En a), $v_o = -R\,i_s$, es decir, $v_o/i_s = -R$.
+En b) se despeja $v_o$ de la LCK y se reemplaza $v_x$:
+
+$$
+v_o = v_x\left(1 + \frac{R_3}{R_2}\right) - R_3\,i_s = -i_s\left(R_1 + R_3 + \frac{R_1 R_3}{R_2}\right)
+\quad\Rightarrow\quad
+\frac{v_o}{i_s} = -R_1\left(1 + \frac{R_3}{R_1} + \frac{R_3}{R_2}\right)
+$$
+
+La red en T da una transresistencia grande con resistores moderados: con $R_1 = R_3 = 10\,\text{k}\Omega$ y $R_2 = 1\,\text{k}\Omega$ (datos supuestos) resulta $-10\,\text{k}\Omega \cdot (1 + 1 + 10) = -120\,\text{k}\Omega$, la que en a) requiere un resistor de 120 kΩ.
+
+*Verificación.*
+Caso límite: con $R_2 \to \infty$ el nodo $x$ no tiene salida a tierra, $R_1$ y $R_3$ quedan en serie y la fórmula da $-(R_1 + R_3)$, la de a) con $R = R_1 + R_3$.
+Con $i_s = 10\,\mu\text{A}$ (datos supuestos), el análisis nodal de los dos circuitos completos da $v_o = -1.2\,\text{V}$ en ambos; en b), $v_x = -0.1\,\text{V}$.
+La LCK en $x$ se comprueba con esos valores: por $R_2$ suben $0.1\,\text{V}/1\,\text{k}\Omega = 100\,\mu\text{A}$ desde tierra, por $R_1$ llegan los $10\,\mu\text{A}$ de la fuente, y por $R_3$ salen hacia la salida $(-0.1 + 1.2)/10\,\text{k}\Omega = 110\,\mu\text{A}$, la suma de las dos.
+
+??? example "Código del problema de práctica 5.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_5_4.py"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_5_4.m"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_4.m"
+        ```
 
 *Libro: sección 5.4, ecuaciones (5.8)–(5.9), figuras 5.10–5.15, ejemplos 5.3–5.4, pp. 181–183.*
 
@@ -800,13 +1036,63 @@ Los resistores disipan $0.5^2 \cdot 4 = 1\,\text{mW}$ y $0.5^2 \cdot 10 = 2.5\,\
 !!! warning "Errata del libro"
     Pie de la figura 5.19, p. 185, dice «Para el ejemplo 5.9»; debe decir «Para el ejemplo 5.5», porque es el circuito que resuelve ese ejemplo, y el del ejemplo 5.9 es la figura 5.29.
 
-### Ejemplo: no inversor real con carga
+#### Problema de práctica 5.5: un no inversor alimentado por un divisor
 
-Ejemplo original.
+Se pide $v_o$ en el circuito de la figura 5.20 (p. 185): una fuente de 3 V con un divisor de 4 kΩ y 8 kΩ alimenta la entrada no inversora de un amplificador que tiene 5 kΩ de la salida a la entrada inversora y 2 kΩ de ésta a tierra.
+Respuesta del libro: 7 V.
+
+![Circuito del problema de práctica 5.5: la fuente de 3 V, con el + arriba, alimenta por 4 kΩ la entrada no inversora, que va a tierra por 8 kΩ; la entrada inversora va a tierra por 2 kΩ y a la salida vo por 5 kΩ.](img/cap05/fig-5-20.png)
+
+*Planteo.*
+La entrada no inversora no toma corriente, así que los resistores de 4 kΩ y 8 kΩ están en serie y forman un divisor que fija su tensión $v_b$.
+El resto es un no inversor, al que se aplica (5.11) con $v_i = v_b$.
+
+*Ecuaciones.*
+
+$$
+v_b = \frac{8}{4 + 8} \cdot 3\,\text{V},
+\qquad
+v_o = \left(1 + \frac{5}{2}\right) v_b
+$$
+
+*Solución.*
+$v_b = 2\,\text{V}$ y $v_o = 3.5 \cdot 2 = 7\,\text{V}$.
+
+*Verificación.*
+LCK en la entrada inversora, que está a $v_a = v_b = 2\,\text{V}$: por el resistor de 5 kΩ llegan desde la salida $(7 - 2)/5\,\text{k}\Omega = 1\,\text{mA}$ y por el de 2 kΩ bajan a tierra $2/2\,\text{k}\Omega = 1\,\text{mA}$.
+Balance de potencia del lado de la fuente: entrega $3\,\text{V} \cdot 0.25\,\text{mA} = 0.75\,\text{mW}$, que disipan los resistores de 4 kΩ (0.25 mW) y de 8 kΩ (0.5 mW).
+Del lado de la salida, el amplificador entrega $7\,\text{V} \cdot 1\,\text{mA} = 7\,\text{mW}$, que disipan los resistores de 5 kΩ (5 mW) y de 2 kΩ (2 mW).
+
+??? example "Código del problema de práctica 5.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_5_5.py"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_5_5.m"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_5.m"
+        ```
+
+### Ejemplo propio 5.2: no inversor real con carga
+
 Un no inversor con $R_1 = 10\,\text{k}\Omega$ (de la entrada $-$ a tierra) y $R_f = 90\,\text{k}\Omega$ (de la salida a la entrada $-$) recibe $v_i = 0.5\,\text{V}$ y alimenta una carga $R_L = 2\,\text{k}\Omega$.
 Se pide la salida con el modelo ideal y con el del 741 ($A = 2 \times 10^5$, $R_i = 2\,\text{M}\Omega$, $R_o = 50\,\Omega$), la resistencia de entrada y de salida que resultan, y cuánto cambia la ganancia si $A$ cae a la mitad.
 
 ![Esquema propio del ejemplo: la fuente vi = 0.5 V, con el + arriba, va de tierra a la entrada no inversora; la entrada inversora (nodo vn) está unida a tierra por R1 = 10 kΩ y a la salida vo por Rf = 90 kΩ; la carga RL = 2 kΩ va de vo a tierra. Al pie, el modelo del 741: A = 2 × 10^5, Ri = 2 MΩ, Ro = 50 Ω.](img/cap05/esquema-no-inversor-carga.png)
+
+*Planteo.*
+El circuito se resuelve dos veces: con el modelo ideal, que da la referencia, y con el modelo de la figura 5.4, que agrega $R_i$ entre las entradas y la fuente $A\,v_d$ detrás de $R_o$.
+Las resistencias de entrada y de salida se obtienen de las mismas soluciones: la primera, de la corriente que toma la entrada; la segunda, de cuánto cambia la salida al quitar la carga.
 
 *Ideal.*
 $A_v = 1 + 90/10 = 10$, así que $v_o = 5\,\text{V}$.
@@ -847,7 +1133,28 @@ Sólo con $A = 10^3$ el defecto es apreciable: la ganancia es 9.898.
 
 *Verificación.*
 Las corrientes cumplen la LCK en la salida: la carga toma $4.99974/2000 = 2.49987\,\text{mA}$ y el divisor $(4.99974 - 0.49997)/90\,\text{k}\Omega = 0.04999\,\text{mA}$, en total $2.54987\,\text{mA}$, que es lo que sale de $R_o$.
-El resultado se obtuvo también con un programa de análisis nodal modificado independiente del planteo a mano.
+El resultado se obtuvo también con un programa de análisis nodal modificado independiente del planteo a mano, y la simulación en ngspice con el subcircuito de la sección 5.9 da las mismas cifras (código de este ejemplo).
+
+??? example "Código del ejemplo propio 5.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap05/propio_5_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_5_2.py"
+        --8<-- "src/course/apuntes/cap05/propio_5_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_5_2.m"
+        --8<-- "src/course/apuntes/cap05/propio_5_2.m"
+        ```
+
 
 *Libro: sección 5.5, ecuaciones (5.10)–(5.12), figuras 5.16–5.20, ejemplo 5.5, pp. 183–185.*
 
@@ -989,12 +1296,67 @@ El análisis nodal del circuito completo da $v_a = 0$, $v_o = -8\,\text{V}$ e $i
         --8<-- "src/course/apuntes/cap05/ejemplo_5_6.m"
         ```
 
+#### Problema de práctica 5.6: sumador de tres entradas con carga
+
+Se piden $v_o$ e $i_o$ en el circuito de la figura 5.23 (p. 187): fuentes de 1.5 V por 20 kΩ, de 2 V por 10 kΩ y de 1.2 V por 6 kΩ llegan a la entrada inversora de un amplificador con 8 kΩ de retroalimentación y una carga de 4 kΩ.
+Respuesta del libro: $v_o = -3.8\,\text{V}$ e $i_o = -1.425\,\text{mA}$.
+
+![Circuito del problema de práctica 5.6: tres fuentes con el + arriba y el − a tierra, de 1.5 V, 2 V y 1.2 V, llegan por resistores de 20 kΩ, 10 kΩ y 6 kΩ a la entrada inversora; la línea que une los resistores de 20 kΩ y 6 kΩ cruza la del de 10 kΩ y se une con ella (el cruce sin salto es una unión); 8 kΩ une la entrada inversora con la salida; la entrada no inversora va a tierra; la carga de 4 kΩ va de la salida a tierra, con vo positiva arriba, y la corriente io sale del amplificador.](img/cap05/fig-5-23.png)
+
+*Planteo.*
+Es un sumador inversor como el del ejemplo 5.6: la entrada inversora es una tierra virtual, cada fuente inyecta en ella una corriente que depende sólo de su tensión y su resistor, y la suma recorre el resistor de 8 kΩ.
+La LCK en el nodo de salida da después $i_o$.
+
+*Ecuaciones.*
+
+$$
+v_o = -\left(\frac{8}{20} \cdot 1.5 + \frac{8}{10} \cdot 2 + \frac{8}{6} \cdot 1.2\right),
+\qquad
+i_o = \frac{v_o - 0}{8\,\text{k}\Omega} + \frac{v_o - 0}{4\,\text{k}\Omega}
+$$
+
+*Solución.*
+Las tres corrientes de entrada son $1.5/20 = 0.075\,\text{mA}$, $2/10 = 0.2\,\text{mA}$ y $1.2/6 = 0.2\,\text{mA}$; suman 0.475 mA, de modo que
+
+$$
+v_o = -8\,\text{k}\Omega \cdot 0.475\,\text{mA} = -(0.6 + 1.6 + 1.6) = -3.8\,\text{V}
+$$
+
+$$
+i_o = -0.475 - 0.95 = -1.425\,\text{mA}
+$$
+
+El signo indica que 1.425 mA entran al amplificador por su salida: 0.475 mA llegan por el resistor de 8 kΩ y 0.95 mA suben desde tierra por la carga.
+
+*Verificación.*
+Balance de potencia: las fuentes entregan $1.5 \cdot 0.075 + 2 \cdot 0.2 + 1.2 \cdot 0.2 = 0.7525\,\text{mW}$ y el amplificador $(-3.8\,\text{V})(-1.425\,\text{mA}) = 5.415\,\text{mW}$: 6.1675 mW.
+Los resistores disipan $0.075^2 \cdot 20 = 0.1125$, $0.2^2 \cdot 10 = 0.4$, $0.2^2 \cdot 6 = 0.24$, $0.475^2 \cdot 8 = 1.805$ y $3.8^2/4 = 3.61\,\text{mW}$, que suman 6.1675 mW.
+
+??? example "Código del problema de práctica 5.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_5_6.py"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_5_6.m"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_6.m"
+        ```
+
 !!! warning "Errata del libro"
     Recuadro del problema de práctica, p. 187, dice «Problema de práctica 5.5»; debe decir 5.6, porque así lo numera el pie de la figura 5.23.
 
-### Ejemplo: tensión residual en un relé de protección
+### Ejemplo propio 5.3: tensión residual en un relé de protección
 
-Ejemplo original.
 Un relé de protección de tierra necesita la **tensión residual**, la suma de las tres tensiones de fase, que es nula en un sistema equilibrado y aparece cuando hay una falla a tierra.
 Las tres tensiones llegan desde los transformadores de tensión, reducidas por los transformadores de entrada del relé a señales de 2 V de pico.
 Se las suma con un sumador de $R_1 = R_2 = R_3 = R_f = 10\,\text{k}\Omega$.
@@ -1036,6 +1398,28 @@ El umbral de un relé de tierra se ajusta por encima de esa residual de error; c
 
 *Verificación.*
 Los tres casos se resolvieron también con análisis nodal modificado sobre el circuito completo (tres fuentes, cuatro resistores y el amplificador ideal), barriendo $\omega t$ en una vuelta completa: la salida máxima es 0 en a), 1.400 V en b) y 19.80 mV en c).
+La simulación en ngspice de cada caso en el instante de su pico ($\omega t = 0$ en a) y b), $\omega t = 120°$ en c)) da los mismos valores.
+
+??? example "Código del ejemplo propio 5.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap05/propio_5_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_5_3.py"
+        --8<-- "src/course/apuntes/cap05/propio_5_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_5_3.m"
+        --8<-- "src/course/apuntes/cap05/propio_5_3.m"
+        ```
+
 
 *Libro: sección 5.6, ecuaciones (5.13)–(5.15), figuras 5.21–5.23, ejemplo 5.6, pp. 185–187.*
 
@@ -1190,6 +1574,11 @@ El resultado indica además que, con el mismo apareamiento, una ganancia mayor m
 
 En el ejemplo 5.7 (pp. 188–189) se pide un circuito con entradas $v_1$, $v_2$ y salida $v_o = -5v_1 + 3v_2$.
 
+*Planteo.*
+Es un problema de diseño: se eligen un circuito y sus resistores.
+Los dos coeficientes tienen signos distintos, así que $v_1$ debe pasar por un camino inversor y $v_2$ por uno no inversor.
+El libro da dos soluciones: un solo amplificador con la forma de la figura 5.24, o dos amplificadores, un inversor seguido de un sumador.
+
 *Diseño con un amplificador (el circuito de la figura 5.24).*
 Aquí se razona con la fórmula general de la sección 5.4 en lugar de (5.18).
 El coeficiente de $v_1$ sólo puede provenir del camino inversor, así que $R_2/R_1 = 5$.
@@ -1213,7 +1602,8 @@ $$
 El diseño fija sólo dos cocientes; los valores absolutos se eligen por otros criterios: ni tan bajos que carguen a las fuentes o exijan demasiada corriente a la salida, ni tan altos que las corrientes de entrada del amplificador real dejen de ser despreciables.
 Las decenas de kilohms son el rango usual.
 
-*Verificación con valores de prueba* (análisis nodal del circuito completo, distinto de la deducción):
+*Verificación con valores de prueba.*
+El análisis nodal del circuito completo, distinto de la deducción, da:
 
 | $v_1$ (V) | $v_2$ (V) | $v_b$ (V) | $v_o$ (V) | $-5v_1 + 3v_2$ |
 |:--|:--|:--|:--|:--|
@@ -1256,9 +1646,57 @@ Requiere un amplificador más, pero cada fuente ve una resistencia fija hacia un
 !!! warning "Errata del libro"
     (5.7.1), p. 188, dice $v_o = 3v_2 - 3v_1$; debe decir $v_o = 3v_2 - 5v_1$, porque es lo que pide el enunciado del ejemplo 5.7 y lo que usa la resolución.
 
-### Ejemplo: medición de corriente con un shunt y modo común
+#### Problema de práctica 5.7: un amplificador de diferencia de ganancia 4
 
-Ejemplo original.
+Se pide diseñar un amplificador de diferencia con ganancia 4 (p. 189).
+Respuesta del libro: como solución usual, $R_1 = R_3 = 10\,\text{k}\Omega$ y $R_2 = R_4 = 40\,\text{k}\Omega$.
+
+![Amplificador de diferencia de la figura 5.24, el circuito del problema de práctica 5.7: v1 llega a la entrada inversora (va) por R1 y R2 une esa entrada con la salida; v2 llega a la entrada no inversora (vb) por R3 y R4 une esa entrada con tierra.](img/cap05/fig-5-24.png)
+
+*Planteo.*
+Es un problema de diseño con el circuito de la figura 5.24.
+Ganancia 4 de un amplificador de diferencia quiere decir $v_o = 4\,(v_2 - v_1)$ para cualquier par de entradas, lo que exige dos condiciones: la ganancia (5.20) y la igualdad de cocientes (5.19), sin la cual pasa modo común.
+
+*Ecuaciones.*
+
+$$
+\frac{R_2}{R_1} = 4,
+\qquad
+\frac{R_1}{R_2} = \frac{R_3}{R_4}
+$$
+
+*Solución.*
+Las dos condiciones fijan sólo cocientes.
+Con $R_1 = 10\,\text{k}\Omega$, en el rango usual de decenas de kilohms, resulta $R_2 = 40\,\text{k}\Omega$, y el par más simple que cumple (5.19) repite los valores: $R_3 = 10\,\text{k}\Omega$ y $R_4 = 40\,\text{k}\Omega$.
+Cualquier par con $R_3/R_4 = 1/4$ sirve igual, por ejemplo 20 kΩ y 80 kΩ.
+
+*Verificación.*
+Análisis nodal del circuito diseñado con valores de prueba (datos supuestos).
+Con $v_1 = 1\,\text{V}$ y $v_2 = 1.5\,\text{V}$, el divisor da $v_b = 1.5 \cdot 40/50 = 1.2\,\text{V}$ y $v_a = 1.2\,\text{V}$; por $R_1$ circulan $(1.2 - 1)/10\,\text{k}\Omega = 20\,\mu\text{A}$ hacia la fuente $v_1$, que llegan por $R_2$ desde la salida, así que $v_o = 1.2 + 40\,\text{k}\Omega \cdot 20\,\mu\text{A} = 2\,\text{V} = 4 \cdot 0.5\,\text{V}$.
+Con $v_1 = v_2 = 1\,\text{V}$, $v_a = v_b = 0.8\,\text{V}$ y $v_o = 0.8 - 40\,\text{k}\Omega \cdot 20\,\mu\text{A} = 0$: el modo común no pasa.
+
+??? example "Código del problema de práctica 5.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_5_7.py"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_5_7.m"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_7.m"
+        ```
+
+### Ejemplo propio 5.5: medición de corriente con un shunt y modo común
+
 La corriente de un circuito de cd de una subestación se mide con un shunt de 100 A / 75 mV (es decir, $0.75\,\text{m}\Omega$).
 Los dos terminales del shunt están a unos 2 V de la tierra de la electrónica de medición, por la caída en los conductores de retorno.
 Se usa un amplificador de diferencia con $R_1 = R_3 = 5\,\text{k}\Omega$ y $R_2 = R_4 = 200\,\text{k}\Omega$, con $v_1$ en el terminal de menor potencial.
@@ -1268,6 +1706,10 @@ Se usa un amplificador de diferencia con $R_1 = R_3 = 5\,\text{k}\Omega$ y $R_2 
 - c) Expresar el error en amperes.
 
 ![Esquema propio del ejemplo: el shunt de 0.75 mΩ, vertical, recibe por abajo la corriente de 100 A desde el circuito de cd; su terminal de abajo es v2 y el de arriba v1; una fuente de 2 V, con el + hacia v1 y el − a tierra, representa la caída en el retorno. v1 llega por R1 = 5 kΩ a la entrada inversora (nodo va), unida a la salida vo por R2 = 200 kΩ; v2 llega por R3 = 5 kΩ a la entrada no inversora (nodo vb), unida a tierra por R4 = 200 kΩ.](img/cap05/esquema-shunt-diferencial.png)
+
+*Planteo.*
+La señal útil es la caída en el shunt, $v_2 - v_1 = 75\,\text{mV}$ a corriente nominal, y la perturbación, los 2 V de modo común.
+Con (5.18) se obtienen los dos coeficientes del circuito; sus semisuma y diferencia son $A_d$ y $A_{\text{cm}}$ (subsección «Origen de la aproximación de la CMRR»).
 
 *a) Resistores exactos.*
 Se cumple (5.19), $G = 200/5 = 40$, y a corriente nominal $v_1 = 2\,\text{V}$, $v_2 = 2.075\,\text{V}$:
@@ -1308,6 +1750,28 @@ Si la diferencia de potencial de tierra cambia con la carga de la instalación, 
 *Verificación.*
 El análisis nodal del circuito completo con $R_4 = 198\,\text{k}\Omega$ da $v_o = 2.97956\,\text{V}$ con la señal y $-19.70\,\text{mV}$ sólo con el modo común, iguales a los anteriores.
 La entrada $+$ queda a $2.0239\,\text{V}$; las corrientes que toman las entradas, $-4.8\,\mu\text{A}$ y $10.2\,\mu\text{A}$, son distintas, como se anticipó, aunque frente a un shunt de $0.75\,\text{m}\Omega$ no producen error.
+La simulación en ngspice de los tres casos da 3.000 V, 2.97956 V y $-19.70\,\text{mV}$.
+
+??? example "Código del ejemplo propio 5.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap05/propio_5_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_5_5.py"
+        --8<-- "src/course/apuntes/cap05/propio_5_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_5_5.m"
+        --8<-- "src/course/apuntes/cap05/propio_5_5.m"
+        ```
+
 
 *Libro: sección 5.7, ecuaciones (5.16)–(5.21), figuras 5.24–5.27, ejemplos 5.7–5.8, pp. 187–190.*
 
@@ -1409,6 +1873,55 @@ Ninguna de las dos salidas se acerca a la alimentación.
         --8<-- "src/course/apuntes/cap05/ejemplo_5_9.m"
         ```
 
+#### Problema de práctica 5.9: un seguidor y un no inversor en cascada
+
+Se piden $v_o$ e $i_o$ en el circuito de la figura 5.30 (p. 192): una fuente de 4 V alimenta un seguidor, cuya salida va a la entrada no inversora de un amplificador con 6 kΩ de retroalimentación y 4 kΩ a tierra.
+Respuesta del libro: 10 V y 1 mA.
+
+![Circuito del problema de práctica 5.9: la fuente de 4 V, con el + arriba, va a la entrada no inversora del primer amplificador, cuya salida está unida a su entrada inversora (seguidor); esa salida va a la entrada no inversora del segundo, que tiene 6 kΩ de su salida vo a su entrada inversora y 4 kΩ de ésta a tierra; la corriente io baja por el resistor de 4 kΩ.](img/cap05/fig-5-30.png)
+
+*Planteo.*
+Dos etapas en cascada que se analizan por separado: un seguidor de ganancia 1 y un no inversor, al que se aplica (5.11).
+La corriente pedida requiere la tensión de la entrada inversora del segundo amplificador, que por la regla 2 sigue a su entrada no inversora.
+
+*Ecuaciones.*
+
+$$
+v_a = 4\,\text{V},
+\qquad
+v_o = \left(1 + \frac{6}{4}\right) v_a,
+\qquad
+i_o = \frac{v_a - 0}{4\,\text{k}\Omega}
+$$
+
+*Solución.*
+$v_o = 2.5 \cdot 4 = 10\,\text{V}$ e $i_o = 4\,\text{V}/4\,\text{k}\Omega = 1\,\text{mA}$.
+
+*Verificación.*
+La misma corriente llega desde la salida por el resistor de 6 kΩ: $(10 - 4)/6\,\text{k}\Omega = 1\,\text{mA}$, y no entra al amplificador.
+El seguidor no entrega corriente, porque alimenta una entrada no inversora; la fuente de 4 V tampoco.
+La simulación del circuito completo da $v_o = 10\,\text{V}$ e $i_o = 1\,\text{mA}$.
+
+??? example "Código del problema de práctica 5.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_5_9.py"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_5_9.m"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_9.m"
+        ```
+
 ### Ejemplo 5.10 del libro: dos inversores y un sumador
 
 En el ejemplo 5.10 (pp. 192–193), con $v_1 = 1\,\text{V}$ y $v_2 = 2\,\text{V}$, se pide la salida de un circuito de tres etapas: dos inversores, uno por entrada, cuyas salidas $a$ y $b$ alimentan un sumador inversor.
@@ -1469,9 +1982,62 @@ La etapa A entrega $3/6 + 3/5 = 1.1\,\text{mA}$ (a su retroalimentación y a la 
 
 El resultado del ejemplo, 8.667 V, es correcto.
 
-### Ejemplo: cadena de medición de corriente de un relé
+#### Problema de práctica 5.10: seguidor, inversor y sumador
 
-Ejemplo original.
+Se pide $v_o$ en el circuito de la figura 5.33 con $v_1 = 2\,\text{V}$ y $v_2 = 1.5\,\text{V}$ (p. 194).
+Respuesta del libro: 9 V.
+
+![Circuito del problema de práctica 5.10: v1 va a la entrada no inversora de un seguidor; v2 llega por 10 kΩ a la entrada inversora de un inversor con 50 kΩ de retroalimentación y la entrada no inversora a tierra; la salida del seguidor por 20 kΩ y la del inversor por 30 kΩ llegan a la entrada inversora de un sumador con 60 kΩ de retroalimentación y la entrada no inversora a tierra, cuya salida es vo.](img/cap05/fig-5-33.png)
+
+*Planteo.*
+Tres etapas en cascada con amplificadores ideales: un seguidor para $v_1$ (salida $v_a$), un inversor para $v_2$ (salida $v_b$) y un sumador inversor que combina $v_a$ y $v_b$ con (5.15).
+Como en el ejemplo 5.10, conviene obtener primero la relación general.
+
+*Ecuaciones.*
+
+$$
+v_a = v_1,
+\qquad
+v_b = -\frac{50}{10}\,v_2,
+\qquad
+v_o = -\left(\frac{60}{20}\,v_a + \frac{60}{30}\,v_b\right)
+$$
+
+Encadenando, $v_o = -3\,v_1 + 10\,v_2$.
+
+*Solución.*
+$v_a = 2\,\text{V}$, $v_b = -7.5\,\text{V}$ y
+
+$$
+v_o = -(3 \cdot 2 + 2 \cdot (-7.5)) = -(6 - 15) = 9\,\text{V}
+$$
+
+*Verificación.*
+Corrientes hacia la entrada del sumador: $2\,\text{V}/20\,\text{k}\Omega = 0.1\,\text{mA}$ y $-7.5\,\text{V}/30\,\text{k}\Omega = -0.25\,\text{mA}$, en total $-0.15\,\text{mA}$; al recorrer los 60 kΩ dejan la salida en $0 - 60\,\text{k}\Omega \cdot (-0.15\,\text{mA}) = 9\,\text{V}$.
+La relación general da $-3 \cdot 2 + 10 \cdot 1.5 = 9\,\text{V}$, y ninguna etapa se acerca a una alimentación de ±15 V.
+
+??? example "Código del problema de práctica 5.10"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_10.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_5_10.py"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_5_10.m"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_10.m"
+        ```
+
+### Ejemplo propio 5.7: cadena de medición de corriente de un relé
+
 La corriente de una línea llega a un relé de protección desde un TC de relación 600/5 A.
 Dentro del relé, un transformador auxiliar de relación 1000:1 reduce los 5 A nominales del secundario a 5 mA eficaces, es decir, $5\sqrt2 = 7.071\,\text{mA}$ de pico.
 Esa corriente pasa por un **resistor de carga** $R_b = 100\,\Omega$, que la convierte en tensión.
@@ -1516,6 +2082,28 @@ La etapa inversora no los lleva a las entradas del amplificador, que están en u
 *Verificación.*
 El circuito completo (fuente de corriente, $R_b$, las dos etapas) se resolvió por análisis nodal modificado: con amplificadores ideales da exactamente las cifras de la tabla, y con el modelo del 741 en las dos etapas el canal de medición da 7.0351 V a corriente nominal, $-0.01\,\%$ respecto del ideal.
 La segunda etapa toma corriente de la salida de la primera a través de su resistor de entrada de 10 kΩ, y aun así la salida de la primera no cambia más que en la quinta cifra.
+La simulación en ngspice da las mismas tensiones, también la del canal de medición con 20 veces la nominal (140.7 V), porque los modelos lineales no saturan.
+
+??? example "Código del ejemplo propio 5.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap05/propio_5_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_5_7.py"
+        --8<-- "src/course/apuntes/cap05/propio_5_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_5_7.m"
+        --8<-- "src/course/apuntes/cap05/propio_5_7.m"
+        ```
+
 
 *Libro: sección 5.8, ecuación (5.22), figuras 5.28–5.33, ejemplos 5.9–5.10, pp. 191–194.*
 
@@ -1532,7 +2120,7 @@ Hay tres formas de representarlo, de menor a mayor realismo:
 | Macromodelo del fabricante | subcircuito provisto (en PSpice, `uA741`, `LF411`, `LM324`, `LM111`) | además: saturación, corrientes de polarización, tensión de desplazamiento | según el modelo |
 
 Los macromodelos necesitan que se conecten las fuentes de alimentación a sus patas $V^+$ y $V^-$, como en la figura 5.3; sin ellas el amplificador no funciona.
-Las dos primeras representaciones, en cambio, no saturan nunca: una simulación con ellas puede dar 140 V en la salida de un amplificador alimentado con ±12 V, como el canal de medición del ejemplo de la sección 5.8, sin ningún aviso.
+Las dos primeras representaciones, en cambio, no saturan nunca: una simulación con ellas puede dar 140 V en la salida de un amplificador alimentado con ±12 V, como el canal de medición del ejemplo propio 5.7, sin ningún aviso.
 El resultado se debe verificar con la regla (5.4).
 
 ### El modelo de la figura 5.4 como subcircuito
@@ -1597,8 +2185,7 @@ Las tres coinciden en las tres primeras cifras.
 La salida del macromodelo difiere de la del modelo simple en la cuarta cifra, 1.6 mV, porque incluye efectos de cd que la figura 5.4 no tiene, como la corriente de polarización de las entradas.
 Esa diferencia equivale a una corriente de $1.64\,\text{mV}/20\,\text{k}\Omega = 82\,\text{nA}$ en el resistor de retroalimentación.
 ngspice no incluye ese macromodelo, de modo que el código de este ejemplo usa el modelo de la figura 5.4 y reproduce la segunda fila.
-Para el no inversor del problema de práctica 5.1 el libro informa 9.0027 y 0.6502 mA con el mismo macromodelo.
-Ninguna de las dos diferencias es relevante en la práctica: la tolerancia de los resistores (1 % o 0.1 %) tiene un efecto mucho mayor.
+La diferencia no es relevante en la práctica: la tolerancia de los resistores (1 % o 0.1 %) tiene un efecto mucho mayor.
 
 ??? example "Código del ejemplo 5.11"
 
@@ -1618,6 +2205,57 @@ Ninguna de las dos diferencias es relevante en la práctica: la tolerancia de lo
 
         ```matlab title="ejemplo_5_11.m"
         --8<-- "src/course/apuntes/cap05/ejemplo_5_11.m"
+        ```
+
+#### Problema de práctica 5.11: el no inversor del problema de práctica 5.1 en un simulador
+
+Se pide repetir con PSpice el problema de práctica 5.1: la ganancia de lazo cerrado del no inversor de la figura 5.7 con el 741 y su corriente de salida con $v_s = 1\,\text{V}$ (p. 196).
+Respuesta del libro: 9.0027 y 0.6502 mA, con el macromodelo `uA741`.
+
+![Circuito del problema de práctica 5.11, el de la figura 5.7: la fuente vs va a la entrada no inversora del 741; la entrada inversora va a tierra por 5 kΩ y a la salida por 40 kΩ; la carga de 20 kΩ va de la salida a tierra y la corriente io sale del amplificador.](img/cap05/fig-5-07.png)
+
+*Planteo.*
+ngspice no trae el macromodelo `uA741`; como en el ejemplo 5.11, el amplificador se representa con el subcircuito de la sección 5.9, el modelo de la figura 5.4 con $A = 2 \times 10^5$, $R_i = 2\,\text{M}\Omega$ y $R_o = 50\,\Omega$.
+La netlist conecta la salida del subcircuito al nodo $o$ a través de una fuente de 0 V, que mide $i_o$ como la sonda IPROBE de PSpice.
+
+*Ecuaciones.*
+El simulador plantea y resuelve las ecuaciones nodales del circuito con el subcircuito, que son las dos LCK del problema de práctica 5.1.
+Las magnitudes pedidas se calculan con los resultados: $v_o/v_s = v(o)/v(p)$ y la corriente de la fuente de 0 V.
+
+*Solución.*
+La simulación da $v_o/v_s = 8.99959$ e $i_o = 0.649971\,\text{mA}$.
+
+*Verificación.*
+El mismo no inversor con tres representaciones del amplificador:
+
+| Representación | $v_o/v_s$ | $i_o$ (mA) |
+|:--|:--|:--|
+| Ideal (ejemplo 5.2) | 9 | 0.65 |
+| Modelo de la figura 5.4 (problema de práctica 5.1 a mano y esta simulación) | 8.99959 | 0.649971 |
+| Macromodelo `uA741` de PSpice (libro) | 9.0027 | 0.6502 |
+
+La simulación coincide en todas las cifras con el análisis nodal a mano del problema de práctica 5.1.
+El macromodelo da 2.7 mV más en la salida que el ideal; como en el ejemplo 5.11, la diferencia proviene de los efectos de cd que el macromodelo incluye y la figura 5.4 no.
+Las tres filas difieren en menos de 0.04 %, menos que la tolerancia de un resistor de 0.1 %.
+
+??? example "Código del problema de práctica 5.11"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_11.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_5_11.py"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_5_11.m"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_11.m"
         ```
 
 *Libro: sección 5.9, figuras 5.34–5.35, ejemplo 5.11, pp. 194–195.*
@@ -1722,6 +2360,58 @@ El análisis nodal del circuito completo, repetido para las dieciséis palabras,
 !!! warning "Errata del libro"
     P. 196, dice que «la entrada $V_1$ es el bit menos significativo»; debe decir $V_4$, porque así lo marca la figura 5.36b), donde $V_1$ es el MSB y $V_4$ el LSB.
 
+#### Problema de práctica 5.12: un CDA de tres bits
+
+Para el CDA de tres bits de la figura 5.37 (p. 198) se pide $|V_o|$ con las palabras $[V_1V_2V_3] = [010]$ y $[110]$, y las palabras que dan $|V_o| = 1.25\,\text{V}$ y $|V_o| = 1.75\,\text{V}$.
+Respuesta del libro: 0.5 V, 1.5 V, [101] y [111].
+
+![Circuito del problema de práctica 5.12: las entradas v1, v2 y v3 llegan por 10 kΩ, 20 kΩ y 40 kΩ a la entrada inversora de un amplificador con 10 kΩ de retroalimentación y la entrada no inversora a tierra; la salida es vo.](img/cap05/fig-5-37.png)
+
+*Planteo.*
+Es un sumador inversor de tres entradas con pesos en potencias de 2, como el del ejemplo 5.12.
+El enunciado no da el nivel de un bit en 1; se toma 1 V, el del ejemplo 5.12, que es el que reproducen las respuestas del libro.
+Las dos últimas preguntas recorren la conversión en el otro sentido: de la tensión a la palabra.
+
+*Ecuaciones.*
+Pesos $R_f/R_k$ en (5.23): $10/10 = 1$, $10/20 = 0.5$ y $10/40 = 0.25$, de modo que
+
+$$
+|V_o| = V_1 + 0.5\,V_2 + 0.25\,V_3 = 0.25\,\text{V} \times N
+$$
+
+donde $N$ es el número que la palabra representa en binario.
+
+*Solución.*
+a) $[010]$: $N = 2$ y $|V_o| = 0.5\,\text{V}$.
+b) $[110]$: $N = 6$ y $|V_o| = 1.5\,\text{V}$.
+c) $1.25/0.25 = 5$, que en binario es $[101]$.
+d) $1.75/0.25 = 7$, que es $[111]$, la palabra de salida máxima.
+
+*Verificación.*
+Por las corrientes, con la palabra $[101]$: los bits 1 y 3 inyectan $1\,\text{V}/10\,\text{k}\Omega = 100\,\mu\text{A}$ y $1\,\text{V}/40\,\text{k}\Omega = 25\,\mu\text{A}$, que recorren los 10 kΩ de retroalimentación y dejan la salida en $-10\,\text{k}\Omega \cdot 125\,\mu\text{A} = -1.25\,\text{V}$.
+La simulación de las cuatro palabras da 0.5, 1.5, 1.25 y 1.75 V.
+Con tres bits sólo hay ocho salidas, de 0 a 1.75 V en escalones de 0.25 V: una tensión de 1.3 V no tiene palabra exacta.
+
+??? example "Código del problema de práctica 5.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_5_12.py"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_5_12.m"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_12.m"
+        ```
+
 ### Resolución y tolerancia de la escalera ponderada
 
 Ninguna tensión entre dos escalones se puede representar: con el convertidor del ejemplo, una tensión de 1.06 V sólo se aproxima con 1.000 V o con 1.125 V.
@@ -1738,7 +2428,6 @@ $$
 
 Para 4 bits basta un resistor de 6.25 %; para 8 bits hace falta 0.39 %, y para 12 bits, 0.024 % (cálculo propio).
 Por eso los convertidores reales usan la escalera **R-2R**, que tiene sólo dos valores de resistencia (problema 5.84 del libro).
-El problema de práctica 5.12, con un CDA de tres bits, sirve para practicar la conversión en los dos sentidos: de la palabra a la tensión y de la tensión a la palabra.
 
 ### 5.10.2 Amplificadores para instrumentación
 
@@ -1861,6 +2550,55 @@ Con las dos entradas a 1 V, las salidas intermedias quedan en 1 V y $v_o = 0$; c
 !!! warning "Errata del libro"
     Ejemplo 5.8, p. 190, dice «y $v_o = v_1$, $v_b = v_2$»; debe decir $v_a = v_1$, $v_b = v_2$, porque son las entradas inversoras de A1 y A2 las que siguen a las tensiones de entrada.
 
+#### Problema de práctica 5.8: un amplificador para instrumentos con seguidores
+
+Se pide $i_o$ en el circuito de la figura 5.27 (p. 190): dos seguidores toman 8.00 V y 8.01 V, y un amplificador de diferencia con 20 kΩ y 40 kΩ en cada lado alimenta una carga de 10 kΩ.
+Respuesta del libro: 2 µA.
+
+![Circuito del problema de práctica 5.8: la entrada de 8.00 V va a la entrada no inversora de un seguidor y la de 8.01 V a la de otro; la salida del primero llega por 20 kΩ a la entrada inversora de un tercer amplificador, que tiene 40 kΩ de esa entrada a su salida; la salida del segundo llega por 20 kΩ a la entrada no inversora, que va a tierra por 40 kΩ; la carga de 10 kΩ va de la salida a tierra y la corriente io baja por ella.](img/cap05/fig-5-27.png)
+
+*Planteo.*
+Los seguidores reproducen las dos tensiones sin tomar corriente de las fuentes.
+La etapa final es un amplificador de diferencia que cumple (5.19), porque los dos lados tienen el mismo par de 20 kΩ y 40 kΩ; su ganancia es $40/20 = 2$.
+La corriente pedida es la de la carga.
+
+*Ecuaciones.*
+
+$$
+v_o = \frac{40}{20}\,(8.01 - 8.00),
+\qquad
+i_o = \frac{v_o}{10\,\text{k}\Omega}
+$$
+
+*Solución.*
+$v_o = 2 \cdot 10\,\text{mV} = 20\,\text{mV}$ e $i_o = 20\,\text{mV}/10\,\text{k}\Omega = 2\,\mu\text{A}$.
+Los 8 V comunes a las dos entradas no aparecen en la salida.
+
+*Verificación.*
+Las tensiones internas del análisis nodal: la entrada no inversora del tercer amplificador queda en $8.01 \cdot 40/60 = 5.34\,\text{V}$, y la inversora también.
+Por el resistor de 20 kΩ del lado inversor llegan $(8 - 5.34)/20\,\text{k}\Omega = 133\,\mu\text{A}$, que siguen por el de 40 kΩ y lo dejan con $40\,\text{k}\Omega \cdot 133\,\mu\text{A} = 5.32\,\text{V}$: $v_o = 5.34 - 5.32 = 0.02\,\text{V}$, el valor anterior.
+El resultado es la diferencia de dos tensiones de unos 5 V: si (5.19) se apartara en 0.1 %, $|A_{\text{cm}}| \approx 2 \cdot 0.001/3$ y los 8 V de modo común moverían la salida unos 5 mV, la cuarta parte de la señal (sección 5.7).
+
+??? example "Código del problema de práctica 5.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_5_8.py"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_5_8.m"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_8.m"
+        ```
+
 ### Ejemplo 5.13 del libro: un AI con ganancia 41
 
 En el ejemplo 5.13 (p. 199), el amplificador de instrumentación de la figura 5.38 tiene $R = 10\,\text{k}\Omega$ y $R_G = 500\,\Omega$, y recibe $v_1 = 2.011\,\text{V}$ y $v_2 = 2.017\,\text{V}$; se piden la ganancia y la salida.
@@ -1930,19 +2668,70 @@ El análisis nodal del circuito completo da los mismos valores, y con las entrad
         --8<-- "src/course/apuntes/cap05/ejemplo_5_13.m"
         ```
 
-El problema de diseño inverso es el problema de práctica 5.13: para obtener una ganancia de 142 con $R = 25\,\text{k}\Omega$ se despeja $R_G = 2R/(A_v - 1) = 50\,000/141 = 354.6\,\Omega$.
+#### Problema de práctica 5.13: la resistencia de ajuste para una ganancia de 142
 
-### Ejemplo: el shunt medido con un amplificador de instrumentación
+Se pide el valor de $R_G$ que da una ganancia de 142 en el amplificador de instrumentación de la figura 5.38 con $R = 25\,\text{k}\Omega$ (p. 199).
+Respuesta del libro: 354.6 Ω.
 
-Ejemplo original.
-Se repite la medición del shunt de la sección 5.7 (75 mV a 100 A, terminales a 2 V de la tierra de la electrónica), ahora con un AI de resistores internos $R = 25\,\text{k}\Omega$.
+![Amplificador de instrumentación de la figura 5.38, el del problema de práctica 5.13: las entradas v1 y v2 van a las entradas + de los amplificadores 1 y 2, cada uno con un resistor R de su salida a su entrada inversora y RG entre las dos entradas inversoras; el amplificador 3, con cuatro resistores R, entrega vo; b) símbolo esquemático.](img/cap05/fig-5-38.png)
+
+*Planteo.*
+Es el problema inverso del ejemplo 5.13: se conoce la ganancia y se despeja de (5.25) el resistor de ajuste.
+
+*Ecuaciones.*
+
+$$
+A_v = 1 + \frac{2R}{R_G}
+\quad\Rightarrow\quad
+R_G = \frac{2R}{A_v - 1}
+$$
+
+*Solución.*
+
+$$
+R_G = \frac{2 \cdot 25\,000}{142 - 1} = \frac{50\,000}{141} = 354.61\,\Omega
+$$
+
+*Verificación.*
+Se resuelve el circuito completo con ese $R_G$ y entradas de prueba $v_1 = 1\,\text{V}$ y $v_2 = 1.001\,\text{V}$ (datos supuestos).
+Por $R_G$ circulan $1\,\text{mV}/354.61\,\Omega = 2.82\,\mu\text{A}$, que producen $25\,\text{k}\Omega \cdot 2.82\,\mu\text{A} = 70.5\,\text{mV}$ en cada resistor $R$: $v_{o1} = 1 - 0.0705 = 0.9295\,\text{V}$ y $v_{o2} = 1.001 + 0.0705 = 1.0715\,\text{V}$.
+La etapa final entrega $v_{o2} - v_{o1} = 0.142\,\text{V}$, es decir, $A_v = 0.142/0.001 = 142$; la simulación da el mismo valor.
+
+??? example "Código del problema de práctica 5.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_5_13.py"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_5_13.m"
+        --8<-- "src/course/apuntes/cap05/problema_de_practica_5_13.m"
+        ```
+
+### Ejemplo propio 5.8: el shunt medido con un amplificador de instrumentación
+
+Se repite la medición del shunt del ejemplo propio 5.5 (75 mV a 100 A, terminales a 2 V de la tierra de la electrónica), ahora con un AI de resistores internos $R = 25\,\text{k}\Omega$.
 Además, los conductores que llevan la señal desde el shunt, con sus resistores de protección de entrada, suman 50 Ω en un lado y 20 Ω en el otro.
 
 - a) Elegir $R_G$ para una ganancia de 40 y calcular las salidas de las tres etapas a corriente nominal.
-- b) Calcular el efecto de los conductores, con el AI y con el amplificador de diferencia de la sección 5.7.
+- b) Calcular el efecto de los conductores, con el AI y con el amplificador de diferencia del ejemplo propio 5.5.
 - c) Comparar el rechazo de modo común si la etapa final tiene uno de sus resistores 1 % bajo.
 
 ![Esquema propio del ejemplo: el mismo shunt de 0.75 mΩ, con la corriente de 100 A que sube de v2 a v1 y la fuente de 2 V entre tierra y v1 (el + hacia v1). v1 llega por el conductor de 50 Ω a la entrada no inversora del amplificador 1; v2, por el de 20 Ω, a la del amplificador 2. Cada uno tiene un resistor R de su salida (vo1 y vo2) a su entrada inversora, y RG = 1282 Ω une las dos entradas inversoras. La etapa final, el amplificador 3, es un restador de cuatro resistores R: vo1 entra por la entrada inversora, vo2 por la no inversora, y la salida es vo. Al pie: R = 25 kΩ, resistores internos del AI.](img/cap05/esquema-shunt-ai.png)
+
+*Planteo.*
+$R_G$ se despeja de (5.25), y las tensiones internas se obtienen como en el ejemplo 5.13.
+Para los conductores importa una sola propiedad: si por ellos circula corriente o no.
+El desapareamiento de la etapa final se trata como en el ejemplo propio 5.5, ahora con ganancia 1 en esa etapa.
 
 *a) Ganancia y tensiones internas.*
 De (5.25), $R_G = 2R/(A_v - 1) = 50\,000/39 = 1282\,\Omega$.
@@ -1962,7 +2751,7 @@ Las salidas intermedias llevan el modo común **más** la diferencia amplificada
 Las entradas del AI no toman corriente, así que por los conductores no circula corriente y no hay caída en ellos: la salida sigue siendo 3.000 V con 50 Ω, con 20 Ω o con cualquier otro valor.
 Con el modelo del 741 en los tres amplificadores la salida es 2.99937 V, con o sin conductores (el $-0.02\,\%$ es el efecto de la ganancia finita en la primera etapa, cuya ganancia de lazo es $A/40 = 5000$).
 
-En el amplificador de diferencia de la sección 5.7, en cambio, los conductores quedan en serie con los resistores de entrada: $R_1$ pasa a 5050 Ω y $R_3$ a 5020 Ω.
+En el amplificador de diferencia del ejemplo propio 5.5, en cambio, los conductores quedan en serie con los resistores de entrada: $R_1$ pasa a 5050 Ω y $R_3$ a 5020 Ω.
 La ganancia baja y (5.19) deja de cumplirse: la salida cae a 2.9823 V ($-0.59\,\%$) y el modo común solo produce 11.6 mV, unos 0.39 A de error.
 
 *c) Un resistor 1 % bajo en la etapa final.*
@@ -1971,6 +2760,28 @@ La CMRR sube de 72.2 dB a 78.0 dB, y el error por los 2 V de modo común baja de
 
 *Verificación.*
 Los tres casos se resolvieron por análisis nodal modificado con el circuito completo (dos fuentes, conductores, siete resistores y tres amplificadores), con amplificadores ideales y con el modelo del 741.
+La simulación en ngspice da $v_{o1} = 0.5375\,\text{V}$, $v_{o2} = 3.5375\,\text{V}$ y $v_o = 3.000\,\text{V}$; 2.99937 V con el 741; 2.9823 V y 11.59 mV en el amplificador de diferencia con conductores; y $-10.05\,\text{mV}$ de modo común con el resistor 1 % bajo.
+
+??? example "Código del ejemplo propio 5.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap05/propio_5_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_5_8.py"
+        --8<-- "src/course/apuntes/cap05/propio_5_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_5_8.m"
+        --8<-- "src/course/apuntes/cap05/propio_5_8.m"
+        ```
+
 
 ### Dónde está todo esto en una red eléctrica
 
@@ -1988,10 +2799,10 @@ flowchart LR
 ```
 
 - Los **TC y TT** llevan las magnitudes de la red a valores normalizados y separan galvánicamente la alta tensión de la electrónica.
-- Los **transformadores auxiliares y los resistores de carga** convierten esas señales en tensiones de pocos voltios, como en el ejemplo de la sección 5.8.
+- Los **transformadores auxiliares y los resistores de carga** convierten esas señales en tensiones de pocos voltios, como en el ejemplo propio 5.7.
 - Los **amplificadores** (de diferencia o de instrumentación) restan el modo común que traen los cables desde el patio de la subestación, y dan dos rangos: uno preciso para la carga normal y otro amplio para las fallas.
-- Las **sumas** de fases (tensión y corriente residual) se hacen con sumadores analógicos, como en el ejemplo de la sección 5.6, o numéricamente después del conversor.
-- En los sistemas de cd de las subestaciones (baterías, cargadores) las corrientes se miden con **shunts y amplificadores de instrumentación**, como en los ejemplos de las secciones 5.7 y 5.10.
+- Las **sumas** de fases (tensión y corriente residual) se hacen con sumadores analógicos, como en el ejemplo propio 5.3, o numéricamente después del conversor.
+- En los sistemas de cd de las subestaciones (baterías, cargadores) las corrientes se miden con **shunts y amplificadores de instrumentación**, como en los ejemplos propios 5.5 y 5.8.
 
 Cuando la diferencia de potencial entre el sensor y la electrónica es de cientos de voltios, el AI no es suficiente: se requieren **amplificadores de aislamiento**, que transmiten la señal a través de una barrera (óptica, magnética o capacitiva).
 El libro los menciona entre las aplicaciones de los AI.

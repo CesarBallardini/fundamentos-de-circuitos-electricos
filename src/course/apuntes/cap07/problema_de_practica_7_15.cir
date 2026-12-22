@@ -1,0 +1,23 @@
+Problema de practica 7.15 - 4 mV por 10 kohm a un inversor con 100 kohm || 1 uF (figura 7.58)
+* La llave se cierra en t = 0.5 ns; n es la entrada inversora; v = v(n) - v(o).
+V1 s 0 4m
+R10 s a 10k
+S1 a n k 0 llave
+Vk k 0 PWL(0 0 1n 1)
+Rf n o 100k
+C1 n o 1u
+E1 o 0 0 n 1e6
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 0.1m 1.5 0 0.5m
+.meas tran x1 find v(o) at=0.05
+.meas tran x2 find v(o) at=0.2
+.meas tran xf find v(o) at=1.5
+.meas tran tau param='(0.2-0.05)/ln((x1-xf)/(x2-xf))'
+.meas tran v01 find par('v(n)-v(o)') at=0.1
+.meas tran vo01 find v(o) at=0.1
+* respuesta: vo(∞) = xf
+* respuesta: τ = tau
+* respuesta: v(0.1 s) = v01
+* respuesta: vo(0.1 s) = vo01
+.end

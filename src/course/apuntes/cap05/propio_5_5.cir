@@ -1,0 +1,31 @@
+Ejemplo propio 5.5 - amplificador de diferencia midiendo un shunt
+* v1 por R1 = 5 kohm a la entrada inversora a, R2 = 200 kohm de a a la salida o; v2 por R3 = 5 kohm a la no
+* inversora b, R4 de b a tierra. Copias: _a R4 = 200 kohm con la senal; _b R4 = 198 kohm con la senal;
+* _m R4 = 198 kohm con v1 = v2 = 2 V (solo modo comun).
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-).
+V1_a x1_a 0 DC 2
+V2_a x2_a 0 DC 2.075
+R1_a x1_a a_a 5e3
+R2_a a_a o_a 200e3
+R3_a x2_a b_a 5e3
+R4_a b_a 0 200e3
+E_a o_a 0 b_a a_a 1e6
+V1_b x1_b 0 DC 2
+V2_b x2_b 0 DC 2.075
+R1_b x1_b a_b 5e3
+R2_b a_b o_b 200e3
+R3_b x2_b b_b 5e3
+R4_b b_b 0 198e3
+E_b o_b 0 b_b a_b 1e6
+V1_m x1_m 0 DC 2
+V2_m x2_m 0 DC 2
+R1_m x1_m a_m 5e3
+R2_m a_m o_m 200e3
+R3_m x2_m b_m 5e3
+R4_m b_m 0 198e3
+E_m o_m 0 b_m a_m 1e6
+* respuesta: a) vo = v(o_a)
+* respuesta: b) vo = v(o_b)
+* respuesta: b) vo por el modo común = v(o_m)
+.op
+.end

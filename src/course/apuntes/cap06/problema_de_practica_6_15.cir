@@ -1,0 +1,34 @@
+Problema de practica 6.15 - computadora analogica para vo'' + 3vo' + 2vo = 4 cos 10t (figura 6.41)
+* R = 1 Mohm y C = 1 uF (RC = 1 s). Amplificadores ideales: fuentes controladas de ganancia 1e6.
+* Integrador 1: vo'' (nodo d2) por R, salida -vo' (nodo m1), capacitor descargado (vo'(0) = 0).
+* Integrador 2: -vo' por R, salida vo; su capacitor comienza con 2 V, el + hacia la salida (vo(0) = 2).
+* Inversor 1: -vo' da vo' (nodo d1). Inversor 2: cos 10t da -cos 10t (nodo mc).
+* Sumador: vo por R/2, vo' por R/3 y -cos 10t por R/4, con R en la realimentacion: salida vo''.
+Vf f 0 SIN(0 1 1.5915494309189535 0 0 90)
+R1 d2 n1 1meg
+C1 n1 m1 1u ic=0
+E1 m1 0 0 n1 1e6
+R2 m1 n2 1meg
+C2 n2 vo 1u ic=-2
+E2 vo 0 0 n2 1e6
+R3 m1 n3 1meg
+R4 n3 d1 1meg
+E3 d1 0 0 n3 1e6
+R5 f n4 1meg
+R6 n4 mc 1meg
+E4 mc 0 0 n4 1e6
+R7 vo n5 500k
+R8 d1 n5 333.3333333333333k
+R9 mc n5 250k
+R10 n5 d2 1meg
+E5 d2 0 0 n5 1e6
+.tran 1m 3 uic
+.meas tran v05 find v(vo) at=0.5
+.meas tran v1 find v(vo) at=1
+.meas tran v2 find v(vo) at=2
+.meas tran v3 find v(vo) at=3
+* respuesta: vo(0.5 s) = v05
+* respuesta: vo(1 s) = v1
+* respuesta: vo(2 s) = v2
+* respuesta: vo(3 s) = v3
+.end

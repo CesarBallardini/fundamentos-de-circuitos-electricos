@@ -1,0 +1,10 @@
+Problema de practica 6.3 - corriente 50 sen 120 pi t mA en un capacitor de 100 uF descargado
+* 120 pi rad/s son 60 Hz. I1 inyecta la corriente en el nodo a.
+I1 0 a SIN(0 50m 60)
+C1 a 0 100u ic=0
+.tran 1u 6m uic
+.meas tran v1 find v(a) at=1m
+.meas tran v5 find v(a) at=5m
+* respuesta: v(1 ms) = v1
+* respuesta: v(5 ms) = v5
+.end

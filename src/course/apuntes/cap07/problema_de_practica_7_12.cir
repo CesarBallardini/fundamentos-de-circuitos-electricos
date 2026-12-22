@@ -1,0 +1,23 @@
+Problema de practica 7.12 - 1.5 H con 3 A cuando se abre la llave que pone a tierra el nodo l (figura 7.52)
+* La llave esta cerrada en el punto de operacion y se abre en t = 0.5 ns; i(Vm) es i, de r hacia l.
+I1 0 r 3
+R10 r 0 10
+Vm r r2 0
+L1 r2 l 1.5
+R5 l 0 5
+S1 l 0 k 0 llave
+Vk k 0 PWL(0 1 1n 0)
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 0.2m 1 0 0.5m
+.meas tran i0 find i(Vm) at=1n
+.meas tran x1 find i(Vm) at=0.05
+.meas tran x2 find i(Vm) at=0.2
+.meas tran xf find i(Vm) at=1
+.meas tran tau param='(0.2-0.05)/ln((x1-xf)/(x2-xf))'
+.meas tran i01 find i(Vm) at=0.1
+* respuesta: i(0) = i0
+* respuesta: i(∞) = xf
+* respuesta: τ = tau
+* respuesta: i(0.1 s) = i01
+.end
