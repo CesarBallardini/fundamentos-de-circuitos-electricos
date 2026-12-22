@@ -1,0 +1,13 @@
+Problema de practica 5.9 - seguidor y no inversor en cascada (figura 5.30)
+* 4 V a un seguidor de salida x; x a la entrada no inversora del segundo amplificador, cuya entrada inversora n
+* tiene 6 kohm a la salida o y 4 kohm a tierra.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-).
+Vs s 0 DC 4
+E1 x 0 s x 1e6
+E2 o 0 x n 1e6
+Rf n o 6e3
+R1 n 0 4e3
+* respuesta: vo = v(o)
+* respuesta: io = v(n)/4e3
+.op
+.end

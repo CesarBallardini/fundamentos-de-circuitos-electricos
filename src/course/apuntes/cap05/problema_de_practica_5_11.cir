@@ -1,0 +1,19 @@
+Problema de practica 5.11 - el no inversor de la figura 5.7 con un subcircuito
+* El modelo de la figura 5.4 como subcircuito (seccion 5.9): Ri entre las entradas y la fuente E = A*(v+ - v-)
+* detras de Ro, con los valores del 741. vs = 1 V en la entrada no inversora p; 5 kohm de la entrada inversora n a
+* tierra; 40 kohm de n a la salida o; carga de 20 kohm. Vio (0 V) mide la corriente io que sale del amplificador.
+.subckt opamp inp inn out A=2e5 Rin=2Meg Rout=50
+Ri  inp inn {Rin}
+E1  x 0 inp inn {A}
+Ro  x out {Rout}
+.ends opamp
+Vs p 0 DC 1
+R1 n 0 5e3
+R2 n o 40e3
+RL o 0 20e3
+X1 p n o_y opamp
+Vio o_y o 0
+* respuesta: vo/vs = v(o)/v(p)
+* respuesta: io = i(vio)
+.op
+.end

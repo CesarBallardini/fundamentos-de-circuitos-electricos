@@ -1,0 +1,19 @@
+Problema 7.1 - R = 7 kohm y C = 5 ms / 7 kohm con v(0) = 56 V: comprobacion de tau y del tiempo a la mitad
+* Nodo a: terminal + del capacitor; i(Vm) es i, de a hacia el resistor (la flecha de la figura).
+* R y C son los valores hallados; la simulacion reproduce la descarga y mide R = v/i, tau y C = tau/R.
+C1 a 0 {0.005/7000} IC=56
+Vm a a2 0
+R1 a2 0 7k
+.options method=gear
+.tran 2u 0.05 0 10u uic
+.meas tran rr find par('v(a)/i(Vm)') at=2m
+.meas tran x1 find v(a) at=1m
+.meas tran x2 find v(a) at=4m
+.meas tran tau param='0.003/ln(x1/x2)'
+.meas tran cc param='tau/rr'
+.meas tran tmed when v(a)=28
+* respuesta: a) R = rr
+* respuesta: a) C = cc
+* respuesta: b) τ = tau
+* respuesta: c) t mitad = tmed
+.end

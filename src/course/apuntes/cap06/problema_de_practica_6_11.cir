@@ -1,0 +1,14 @@
+Problema de practica 6.11 - inductancia equivalente de la escalera de la figura 6.32
+* Una corriente en rampa de 1 A/s entra por a: la tension de a, en volts, es Leq en henrys (v = Leq di/dt).
+I1 0 a PWL(0 0 1 1)
+L50 a 0 50m
+L20a a x 20m
+L40a x 0 40m
+L100 x y 100m
+L30 y 0 30m
+L40b y z 40m
+L20b z 0 20m
+.tran 10m 1 uic
+.meas tran leq find v(a) at=0.5
+* respuesta: Leq = leq
+.end

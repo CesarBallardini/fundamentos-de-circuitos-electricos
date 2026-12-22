@@ -1,0 +1,45 @@
+Ejemplo propio 5.7 - cadena de medicion de corriente de un rele
+* Fuente de corriente de 5*sqrt(2) mA de pico hacia el nodo b, Rb = 100 ohm de b a tierra. Etapa 1: 20 kohm de b
+* a n1, 10 kohm de n1 a o1 (proteccion). Etapa 2: 10 kohm de o1 a n2, 200 kohm de n2 a o2 (medicion).
+* Copias: _n nominal ideal; _f 20 veces la nominal ideal (sin saturacion); _m nominal con el modelo del 741.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-).
+* Modelo de la figura 5.4 con los valores del 741 (seccion 5.9): Ri entre las entradas y E = A*(v+ - v-) detras
+* de Ro.
+.subckt opamp inp inn out A=2e5 Rin=2Meg Rout=50
+Ri  inp inn {Rin}
+E1  x 0 inp inn {A}
+Ro  x out {Rout}
+.ends opamp
+I_n 0 b_n DC 7.0710678118654755m
+Rb_n b_n 0 100
+R1_n b_n n1_n 20e3
+Rf_n n1_n o1_n 10e3
+R2_n o1_n n2_n 10e3
+Rg_n n2_n o2_n 200e3
+E1_n o1_n 0 0 n1_n 1e6
+E2_n o2_n 0 0 n2_n 1e6
+I_f 0 b_f DC 141.42135623730951m
+Rb_f b_f 0 100
+R1_f b_f n1_f 20e3
+Rf_f n1_f o1_f 10e3
+R2_f o1_f n2_f 10e3
+Rg_f n2_f o2_f 200e3
+E1_f o1_f 0 0 n1_f 1e6
+E2_f o2_f 0 0 n2_f 1e6
+I_m 0 b_m DC 7.0710678118654755m
+Rb_m b_m 0 100
+R1_m b_m n1_m 20e3
+Rf_m n1_m o1_m 10e3
+R2_m o1_m n2_m 10e3
+Rg_m n2_m o2_m 200e3
+X1_m 0 n1_m o1_m opamp
+X2_m 0 n2_m o2_m opamp
+* respuesta: vb = v(b_n)
+* respuesta: protección = v(o1_n)
+* respuesta: medición = v(o2_n)
+* respuesta: vb con 20 veces = v(b_f)
+* respuesta: protección con 20 veces = v(o1_f)
+* respuesta: medición con 20 veces sin saturar = v(o2_f)
+* respuesta: medición con el 741 = v(o2_m)
+.op
+.end

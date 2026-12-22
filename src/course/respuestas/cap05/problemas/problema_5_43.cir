@@ -1,0 +1,28 @@
+Problema 5.43 - realimentacion que convierte en promediador un sumador de cuatro entradas de 12 kohm
+* Un promediador da vo = -(suma de las entradas)/4. Copia _1: con las 4 entradas a 1 V, la entrada inversora
+* en 0 V (tierra virtual: fuente VN_1 de 0 V) y la salida que debe valer -1 V, toda la corriente que llega por
+* los 12 kohm pasa por Rf, de modo que Rf = (v(n_1) - (-1))/i(VN_1). Copia _2: el sumador con el Rf hallado,
+* entradas de 1 a 4 V y un amplificador ideal (fuente E de ganancia 1e6 de la salida a tierra, controlada por
+* v(+) - v(-)): debe dar v(o_2) = -2.5 V, el promedio cambiado de signo.
+V1_1 x1_1 0 DC 1.0
+R1_1 x1_1 n_1 12e3
+V2_1 x2_1 0 DC 1.0
+R2_1 x2_1 n_1 12e3
+V3_1 x3_1 0 DC 1.0
+R3_1 x3_1 n_1 12e3
+V4_1 x4_1 0 DC 1.0
+R4_1 x4_1 n_1 12e3
+VN_1 n_1 0 DC 0
+V1_2 x1_2 0 DC 1.0
+R1_2 x1_2 n_2 12e3
+V2_2 x2_2 0 DC 2.0
+R2_2 x2_2 n_2 12e3
+V3_2 x3_2 0 DC 3.0
+R3_2 x3_2 n_2 12e3
+V4_2 x4_2 0 DC 4.0
+R4_2 x4_2 n_2 12e3
+RF_2 n_2 o_2 3e3
+E1_2 o_2 0 0 n_2 1e6
+* respuesta: Rf = (v(n_1) + 1)/i(vn_1)
+.op
+.end

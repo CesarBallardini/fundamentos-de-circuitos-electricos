@@ -1,0 +1,22 @@
+Problema de practica 7.2 - 1/6 F cargado por 24 V y 6 ohm, que se desconectan en t = 0 (figura 7.10)
+* La llave esta cerrada en el punto de operacion y se abre en t = 0.5 ns; v = v(b).
+V1 s 0 24
+R6 s a 6
+S1 a b k 0 llave
+Vk k 0 PWL(0 1 1n 0)
+C1 b 0 0.166666666667
+R12 b 0 12
+R4 b 0 4
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 1m 5 0 2m
+.meas tran v0 find v(b) at=1n
+.meas tran x1 find v(b) at=0.25
+.meas tran x2 find v(b) at=1
+.meas tran tau param='(1-0.25)/ln(x1/x2)'
+.meas tran w0 param='0.5*0.166666666667*v0*v0'
+* respuesta: v(0) = v0
+* respuesta: τ = tau
+* respuesta: wC(0) = w0
+* respuesta: v(1 s) = x2
+.end

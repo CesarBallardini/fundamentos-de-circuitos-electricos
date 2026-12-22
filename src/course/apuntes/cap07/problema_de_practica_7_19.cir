@@ -1,0 +1,22 @@
+Problema de practica 7.19 - retraso de una alarma de 4 kohm que actua con 120 uA (figura 7.74)
+* Copia a: R = 0 (la alarma en paralelo con el capacitor); copia b: R = 6 kohm. La llave se cierra en t = 0.5 ns.
+* 120 uA en 4 kohm son 0.48 V: el retraso es el instante en que la tension de la alarma llega a 0.48 V.
+V1 s 0 9
+R10a s a1 10k
+Sa a1 x1 k 0 llave
+C1a x1 0 80u
+R4a x1 0 4k
+R10b s a2 10k
+Sb a2 x2 k 0 llave
+C1b x2 0 80u
+R6b x2 y2 6k
+R4b y2 0 4k
+Vk k 0 PWL(0 0 1n 1)
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 10u 0.3 0 20u
+.meas tran ta when v(x1)=0.48
+.meas tran tb when v(y2)=0.48
+* respuesta: t con R nulo = ta
+* respuesta: t con R de 6 kΩ = tb
+.end

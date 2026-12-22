@@ -1,0 +1,30 @@
+Ejemplo propio 6.7 - el integrador de una bobina de Rogowski
+* Amplificadores ideales: fuentes controladas de ganancia 1e6, con la entrada + a tierra o al desplazamiento.
+* a) La bobina entrega M di/dt = M w Im cos wt, 0.44429 V de pico a 50 Hz (fase de 90 grados: coseno); la
+* corriente es Im sen wt, maxima en 5 ms.
+Vb b 0 SIN(0 0.4442882938158366 50 0 0 90)
+Ra b na 40k
+Ca na oa 100n ic=0
+Ea oa 0 0 na 1e6
+* b) Entrada a tierra y desplazamiento de 1 mV en serie con la entrada +.
+Vd p 0 1m
+Rb 0 nb 40k
+Cb nb ob 100n ic=0
+Eb ob 0 p nb 1e6
+* c) En cd el capacitor es un circuito abierto: queda Rf con el desplazamiento, un no inversor.
+Vd2 p2 0 1m
+Rc 0 nc 40k
+Rf nc oc 10meg
+* Ganancia 1e9: con 1e6, la ganancia de 251 del no inversor se apartaria del ideal en 2.5e-4.
+Ec oc 0 p2 nc 1e9
+.tran 10u 20m uic
+.meas tran pico find par('-v(oa)') at=5m
+* La salida arranca en 1 mV (el capacitor descargado hace de seguidor) y sube con pendiente constante.
+.meas tran ob1 find v(ob) at=10m
+.meas tran ob2 find v(ob) at=20m
+.meas tran pend param='(ob2-ob1)/0.01'
+.meas tran vcd find v(oc) at=20m
+* respuesta: a) vo pico nominal = pico
+* respuesta: b) pendiente = pend
+* respuesta: c) vo en cd = vcd
+.end

@@ -1320,7 +1320,8 @@ def problema_6_78():
         'integrador B': 'entrada x por 1 MΩ; C = 1 µF; salida v con v(0) = 2 V',
         'inversor': '1 MΩ y 1 MΩ: da −v',
         'metodo': "Se despeja la derivada mayor y se integra dos veces; la realimentación de x da el término 2v'.",
-        'nota': NOTA_DISENO.format('problema-6-78.cir'),
+        'nota': "El enunciado da la segunda condición inicial como vo(0) = 0; se la toma como v'o(0) = 0. "
+        + NOTA_DISENO.format('problema-6-78.cir'),
     }
 
 

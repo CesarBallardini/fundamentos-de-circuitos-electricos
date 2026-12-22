@@ -1,0 +1,20 @@
+Problema de practica 7.17 - 12 V y 3 ohm que se conectan en t = 0 a 6 ohm y 0.5 F (figura 7.66)
+* La llave se cierra en t = 0.5 ns; v = v(b).
+V1 s 0 12
+R3 s a 3
+S1 a b k 0 llave
+Vk k 0 PWL(0 0 1n 1)
+R6 b 0 6
+C1 b 0 0.5
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 2m 15 0 5m
+.meas tran x1 find v(b) at=0.5
+.meas tran x2 find v(b) at=2
+.meas tran xf find v(b) at=15
+.meas tran tau param='(2-0.5)/ln((x1-xf)/(x2-xf))'
+.meas tran v1 find v(b) at=1
+* respuesta: v(∞) = xf
+* respuesta: τ = tau
+* respuesta: v(1 s) = v1
+.end

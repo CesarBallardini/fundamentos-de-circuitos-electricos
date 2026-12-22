@@ -1,0 +1,22 @@
+Problema de practica 7.18 - 12 A con 30 ohm que se conectan en t = 0; 2 H con i(0) = 10 A (figura 7.71)
+* La llave se cierra en t = 0.5 ns; i(Vm) es i, hacia abajo por el inductor (uic: parte de 10 A).
+I1 0 p 12
+R30 p 0 30
+S1 p q k 0 llave
+Vk k 0 PWL(0 0 1n 1)
+R6 q 0 6
+R5 q r 5
+Vm r r2 0
+L1 r2 0 2 IC=10
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e12)
+.options method=gear
+.tran 0.2m 3 0 0.5m uic
+.meas tran x1 find i(Vm) at=0.1
+.meas tran x2 find i(Vm) at=0.4
+.meas tran xf find i(Vm) at=3
+.meas tran tau param='(0.4-0.1)/ln((x1-xf)/(x2-xf))'
+.meas tran i02 find i(Vm) at=0.2
+* respuesta: i(∞) = xf
+* respuesta: τ = tau
+* respuesta: i(0.2 s) = i02
+.end

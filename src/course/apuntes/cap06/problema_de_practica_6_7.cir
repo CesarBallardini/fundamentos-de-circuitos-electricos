@@ -1,0 +1,17 @@
+Problema de practica 6.7 - tensiones de los capacitores de la figura 6.20
+* La fuente sube de 0 a 60 V en 1 ms con los capacitores descargados; en 2 ms ya estan en su valor final.
+V1 s 0 PWL(0 0 1m 60)
+C1 s a 40u
+C2 a 0 20u
+C3 a b 60u
+C4 b 0 30u
+.tran 10u 2m uic
+.meas tran mv1 find par('v(s)-v(a)') at=2m
+.meas tran mv2 find v(a) at=2m
+.meas tran mv3 find par('v(a)-v(b)') at=2m
+.meas tran mv4 find v(b) at=2m
+* respuesta: v1 = mv1
+* respuesta: v2 = mv2
+* respuesta: v3 = mv3
+* respuesta: v4 = mv4
+.end

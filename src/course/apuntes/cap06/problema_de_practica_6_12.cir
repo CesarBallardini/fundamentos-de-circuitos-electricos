@@ -1,0 +1,18 @@
+Problema de practica 6.12 - inductores con corrientes iniciales (figura 6.34)
+* La fuente impone i = -0.4 + 1.8 exp(-2t) A: EXP(1.4 -0.4 1e-12 0.5 100 1) va de 1.4 a -0.4 A con tau = 0.5 s.
+* Corrientes iniciales: 0.6 A en el de 6 H y 0.8 A en el de 3 H, de a hacia b; 1.4 A en el de 8 H.
+* Si el circuito es coherente, la corriente del de 6 H es el dato, 0.6 exp(-2t).
+I1 0 a EXP(1.4 -0.4 1e-12 0.5 100 1)
+L6 a b 6 ic=0.6
+L3 a b 3 ic=0.8
+L8 b 0 8 ic=1.4
+* Gear: con el metodo trapezoidal, el salto de di/dt en t = 0 deja una oscilacion en la tension.
+.options method=gear
+.tran 0.1m 1 uic
+.meas tran mi1 find i(l6) at=0.5
+.meas tran mi2 find i(l3) at=0.5
+.meas tran mv find v(a) at=0.5
+* respuesta: i1(0.5 s) = mi1
+* respuesta: i2(0.5 s) = mi2
+* respuesta: v(0.5 s) = mv
+.end

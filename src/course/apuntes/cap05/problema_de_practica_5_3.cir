@@ -1,0 +1,11 @@
+Problema de practica 5.3 - inversor de 5 kohm y 15 kohm (figura 5.13)
+* 40 mV por 5 kohm a la entrada inversora n; 15 kohm de n a la salida o; no inversora a tierra.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-).
+Vs s 0 DC 40m
+R1 s n 5e3
+Rf n o 15e3
+E1 o 0 0 n 1e6
+* respuesta: vo = v(o)
+* respuesta: i = (v(n)-v(o))/15e3
+.op
+.end

@@ -1,0 +1,15 @@
+Problema de practica 6.5 - dos capacitores en un circuito de cd (figura 6.13)
+* El .op abre los capacitores por si solo.
+V1 s 0 10
+R1 s a 1k
+C1 a 0 10u
+R2 a b 3k
+C2 a b 20u
+R3 b 0 6k
+* respuesta: i = -i(v1)
+* respuesta: v 10 µF = v(a)
+* respuesta: v 20 µF = v(a)-v(b)
+* respuesta: w 10 µF = 0.5*10e-6*v(a)*v(a)
+* respuesta: w 20 µF = 0.5*20e-6*(v(a)-v(b))*(v(a)-v(b))
+.op
+.end

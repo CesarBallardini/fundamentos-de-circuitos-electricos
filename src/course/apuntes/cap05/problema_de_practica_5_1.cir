@@ -1,0 +1,18 @@
+Problema de practica 5.1 - no inversor con el modelo del 741 (figura 5.7)
+* vs = 1 V en la entrada no inversora p; 5 kohm de la entrada inversora n a tierra, 40 kohm de n a la salida o,
+* carga de 20 kohm de o a tierra.
+* Modelo de ganancia finita: Ri entre las entradas y la fuente E = A*(v+ - v-) detras de Ro.
+* Vio (0 V) mide la corriente io que sale del amplificador hacia o.
+Vs p 0 DC 1
+R1 n 0 5e3
+R2 n o 40e3
+RL o 0 20e3
+Ri1 p n 2e6
+E1 o_x 0 p n 2e5
+Ro1 o_x o_y 50
+Vio o_y o 0
+* respuesta: vo/vs = v(o)/v(p)
+* respuesta: io = i(vio)
+* respuesta: vd = v(p)-v(n)
+.op
+.end

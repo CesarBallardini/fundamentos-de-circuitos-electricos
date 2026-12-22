@@ -1,0 +1,21 @@
+Problema de practica 7.3 - inductor de 1/6 H (i(0) = 5 A) con una fuente controlada 2vx (figura 7.15)
+* i(Vm) es i, hacia abajo por el inductor; vx = v(n1) - v(a); la fuente controlada es E1 (nodo d, + arriba).
+Vm n1 n1b 0
+L1 n1b 0 0.166666666667 IC=5
+R3 n1 a 3
+R1 a d 1
+E1 d 0 n1 a 2
+R5 a 0 5
+* Vt no forma parte del circuito: marca el instante 1 ns para que .meas mida inmediatamente despues de t = 0.
+Vt tm 0 PWL(0 0 1n 1)
+.options method=gear
+.tran 2u 0.2 0 10u uic
+.meas tran x1 find i(Vm) at=5m
+.meas tran x2 find i(Vm) at=20m
+.meas tran tau param='(20m-5m)/ln(x1/x2)'
+.meas tran vx0 find par('v(n1)-v(a)') at=1n
+.meas tran i10 find i(Vm) at=10m
+* respuesta: τ = tau
+* respuesta: vx(0) = vx0
+* respuesta: i(10 ms) = i10
+.end

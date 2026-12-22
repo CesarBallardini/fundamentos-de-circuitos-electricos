@@ -1,0 +1,9 @@
+Problema de practica 6.2 - capacitor de 10 uF con v = 50 sen 2000t V
+* SIN(desplazamiento amplitud frecuencia): 2000 rad/s son 318.31 Hz. i(v1) entra a la fuente por su +: la
+* corriente del capacitor es -i(v1).
+V1 a 0 SIN(0 50 318.3098861837907)
+C1 a 0 10u
+.tran 0.1u 4m
+.meas tran imax max par('-i(v1)')
+* respuesta: i máx = imax
+.end

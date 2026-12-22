@@ -1,0 +1,20 @@
+Problema de practica 7.1 - descarga de 1/3 F (vC(0) = 30 V) en 8 ohm y 12 ohm || 6 ohm (figura 7.7)
+* Nodo x: 12 ohm, 6 ohm y el de 8 ohm (vx = v(x)); nodo c: capacitor (vC = v(c)); io = (v(x) - v(c))/8.
+C1 c 0 0.333333333333 IC=30
+R8 x c 8
+R12 x 0 12
+R6 x 0 6
+* Vt no forma parte del circuito: marca el instante 1 ns para que .meas mida inmediatamente despues de t = 0.
+Vt tm 0 PWL(0 0 1n 1)
+.options method=gear
+.tran 2m 40 0 10m uic
+.meas tran x1 find v(c) at=1
+.meas tran x2 find v(c) at=4
+.meas tran tau param='(4-1)/ln(x1/x2)'
+.meas tran vx0 find v(x) at=1n
+.meas tran io0 find par('(v(x)-v(c))/8') at=1n
+* respuesta: τ = tau
+* respuesta: vx(0) = vx0
+* respuesta: io(0) = io0
+* respuesta: vC(4 s) = x2
+.end

@@ -1,0 +1,47 @@
+Ejemplo propio 5.2 - no inversor real con carga
+* vi = 0.5 V en la entrada no inversora p; R1 = 10 kohm de la entrada inversora n a tierra; Rf = 90 kohm de n a la
+* salida o; carga de 2 kohm de o a tierra. Copias: _i ideal; _m modelo del 741 con carga; _s sin carga;
+* _b con A = 1e5; _c con A = 1e3. Vio (0 V) mide la corriente que sale del amplificador ideal.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-).
+* Modelo de la figura 5.4 con los valores del 741 (seccion 5.9): Ri entre las entradas y E = A*(v+ - v-) detras
+* de Ro.
+.subckt opamp inp inn out A=2e5 Rin=2Meg Rout=50
+Ri  inp inn {Rin}
+E1  x 0 inp inn {A}
+Ro  x out {Rout}
+.ends opamp
+Vi_i p_i 0 DC 0.5
+R1_i n_i 0 10e3
+Rf_i n_i o_i 90e3
+RL_i o_i 0 2e3
+E_i o_y 0 p_i n_i 1e6
+Vio o_y o_i 0
+Vi_m p_m 0 DC 0.5
+R1_m n_m 0 10e3
+Rf_m n_m o_m 90e3
+RL_m o_m 0 2e3
+X_m p_m n_m o_m opamp
+Vi_s p_s 0 DC 0.5
+R1_s n_s 0 10e3
+Rf_s n_s o_s 90e3
+X_s p_s n_s o_s opamp
+Vi_b p_b 0 DC 0.5
+R1_b n_b 0 10e3
+Rf_b n_b o_b 90e3
+RL_b o_b 0 2e3
+X_b p_b n_b o_b opamp A=1e5
+Vi_c p_c 0 DC 0.5
+R1_c n_c 0 10e3
+Rf_c n_c o_c 90e3
+RL_c o_c 0 2e3
+X_c p_c n_c o_c opamp A=1e3
+* respuesta: vo ideal = v(o_i)
+* respuesta: io ideal = i(vio)
+* respuesta: vo = v(o_m)
+* respuesta: vd = v(p_m)-v(n_m)
+* respuesta: vo/vi = v(o_m)/v(p_m)
+* respuesta: vo sin carga = v(o_s)
+* respuesta: vo/vi con A de 1e5 = v(o_b)/v(p_b)
+* respuesta: vo/vi con A de 1e3 = v(o_c)/v(p_c)
+.op
+.end

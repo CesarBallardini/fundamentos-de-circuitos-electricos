@@ -1,0 +1,13 @@
+Ejemplo propio 6.1 - una unidad de 5 uF entre fase y neutro de 13.2 kV, 50 Hz
+* Pico de la tension de fase: 13.2 kV * sqrt(2)/sqrt(3) = 10777.75 V. i(v1) entra a la fuente por su +: la
+* corriente del capacitor es -i(v1).
+V1 a 0 SIN(0 10777.754868245986 50)
+C1 a 0 5u
+.tran 10u 40m
+.meas tran imax max par('-i(v1)')
+.meas tran wmax max par('0.5*5u*v(a)*v(a)')
+.meas tran pmax max par('-v(a)*i(v1)')
+* respuesta: Im = imax
+* respuesta: W máx = wmax
+* respuesta: p máx = pmax
+.end

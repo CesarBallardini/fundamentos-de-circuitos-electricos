@@ -1,0 +1,25 @@
+Ejemplo propio 7.4 - precarga de 10 mF desde 800 V a traves de 20 ohm
+* El capacitor parte descargado (uic); i(Vm) es la corriente; Bp y Bb dan la potencia del resistor y la de la
+* bateria para integrarlas hasta el instante del 95 % (0.5991465 s).
+V1 s 0 800
+Vm s s2 0
+R1 s2 c 20
+C1 c 0 10m IC=0
+Bp p 0 V=20*i(Vm)*i(Vm)
+Rp p 0 1
+Bb b 0 V=800*i(Vm)
+Rb b 0 1
+.options method=gear
+.tran 0.1m 1 0 0.2m uic
+.meas tran imax max i(Vm)
+.meas tran t95 when v(c)=760
+.meas tran vc95 find v(c) at=0.5991465
+.meas tran wc param='0.5*10m*vc95*vc95'
+.meas tran wr integ v(p) from=0 to=0.5991465
+.meas tran wb integ v(b) from=0 to=0.5991465
+* respuesta: I máx = imax
+* respuesta: t95 = t95
+* respuesta: W del capacitor = wc
+* respuesta: W del resistor = wr
+* respuesta: W de la batería = wb
+.end

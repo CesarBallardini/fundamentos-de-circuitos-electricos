@@ -1,0 +1,34 @@
+Ejemplo propio 5.3 - tension residual con un sumador de cuatro resistores de 10 kohm
+* va, vb, vc por R1, R2, R3 a la entrada inversora n; Rf de n a la salida o. Cada caso en el instante del pico:
+* _a equilibrado en wt = 0 (2, -1, -1 V); _b falla en la fase a en wt = 0 (0.6, -1, -1 V);
+* _c equilibrado con R2 = 10.1 kohm en wt = 120 grados (-1, 2, -1 V).
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-).
+Va_a fa_a 0 DC 2
+Vb_a fb_a 0 DC -1
+Vc_a fc_a 0 DC -1
+R1_a fa_a n_a 10e3
+R2_a fb_a n_a 10e3
+R3_a fc_a n_a 10e3
+Rf_a n_a o_a 10e3
+E_a o_a 0 0 n_a 1e6
+Va_b fa_b 0 DC 0.6
+Vb_b fb_b 0 DC -1
+Vc_b fc_b 0 DC -1
+R1_b fa_b n_b 10e3
+R2_b fb_b n_b 10e3
+R3_b fc_b n_b 10e3
+Rf_b n_b o_b 10e3
+E_b o_b 0 0 n_b 1e6
+Va_c fa_c 0 DC -1
+Vb_c fb_c 0 DC 2
+Vc_c fc_c 0 DC -1
+R1_c fa_c n_c 10e3
+R2_c fb_c n_c 10.1e3
+R3_c fc_c n_c 10e3
+Rf_c n_c o_c 10e3
+E_c o_c 0 0 n_c 1e6
+* respuesta: a) vo pico = abs(v(o_a))
+* respuesta: b) vo pico = abs(v(o_b))
+* respuesta: c) vo pico = abs(v(o_c))
+.op
+.end

@@ -241,9 +241,54 @@ Con el doble de tensión, 40 V, la carga se duplica (120 pC) y la energía se cu
 !!! warning "Errata del libro"
     La solución del ejemplo 6.1, p. 220, dice $a = 3 \times 10^{-12} \times 20 = 60$ pC; debe decir $q = \ldots$, porque es la carga de (6.1), no una variable nueva.
 
+#### Problema de práctica 6.1: tensión y energía a partir de la carga
+
+Un capacitor de 3 µF tiene una carga de 0.12 mC en una de sus placas; se piden su tensión y la energía almacenada (p. 220).
+Respuesta del libro: 40 V y 2.4 mJ.
+
+*Planteo.*
+Es el ejemplo 6.1 recorrido en sentido inverso: el dato es la carga y la incógnita, la tensión.
+La tensión resulta de (6.1) despejada, y la energía, de (6.10), que usa la carga y la capacitancia sin pasar por la tensión.
+
+*Ecuaciones.*
+
+$$
+v = \frac{q}{C},
+\qquad
+w = \frac{q^2}{2C}
+$$
+
+*Solución.*
+
+$$
+v = \frac{0.12 \times 10^{-3}}{3 \times 10^{-6}} = 40\,\text{V},
+\qquad
+w = \frac{(0.12 \times 10^{-3})^2}{2 \cdot 3 \times 10^{-6}} = 2.4 \times 10^{-3}\,\text{J} = 2.4\,\text{mJ}
+$$
+
+*Verificación.*
+Con la tensión ya calculada, (6.9) da $w = \tfrac{1}{2} \cdot 3 \times 10^{-6} \cdot 40^2 = 2.4\,\text{mJ}$, y la forma $\tfrac{1}{2}\,q\,v = \tfrac{1}{2} \cdot 0.12 \times 10^{-3} \cdot 40 = 2.4\,\text{mJ}$ da lo mismo.
+La otra placa tiene $-0.12\,\text{mC}$: la carga neta del capacitor es nula.
+
+??? example "Código del problema de práctica 6.1"
+
+    === "Python"
+
+        ```python title="problema_de_practica_6_1.py"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_6_1.m"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_1.m"
+        ```
+
 ### Ejemplo 6.2 del libro: corriente con tensión senoidal
 
 La tensión de un capacitor de 5 µF es $v(t) = 10\cos 6000t$ V; se pide su corriente (p. 220).
+
+![Esquema del ejemplo 6.2: una fuente senoidal v = 10 cos 6000t V, con el + arriba, conectada a un capacitor de 5 µF; la tensión v del capacitor tiene el + arriba y la corriente i baja por el capacitor, entrando por su +.](img/cap06/esquema-capacitor-5uf-coseno.png)
 
 *Planteo.*
 El dato es la tensión y se busca la corriente: corresponde la forma derivada (6.4), con la convención pasiva de signos.
@@ -300,9 +345,68 @@ La potencia es $p = v\,i = -1.5\,\text{sen}\,12\,000t$ W, de valor medio nulo, y
         --8<-- "src/course/apuntes/cap06/ejemplo_6_2.m"
         ```
 
+#### Problema de práctica 6.2: corriente con tensión senoidal
+
+Un capacitor de 10 µF está conectado a una fuente $v(t) = 50\,\text{sen}\,2000t$ V; se pide su corriente (p. 220).
+Respuesta del libro: $i(t) = \cos 2000t$ A.
+
+![Esquema del problema de práctica 6.2: una fuente senoidal v = 50 sen 2000t V, con el + arriba, conectada a un capacitor de 10 µF; la tensión v del capacitor tiene el + arriba y la corriente i baja por el capacitor, entrando por su +.](img/cap06/esquema-capacitor-10uf-seno.png)
+
+*Planteo.*
+Como en el ejemplo 6.2, el dato es la tensión y corresponde la forma derivada (6.4), con la convención pasiva: la corriente entra al capacitor por el terminal $+$.
+La tensión es un seno de amplitud $V_m = 50\,\text{V}$ y frecuencia angular $\omega = 2000\,\text{rad/s}$, es decir, 318.3 Hz.
+
+*Ecuaciones.*
+La derivada de $\text{sen}\,\omega t$ es $\omega\cos\omega t$:
+
+$$
+i = C\,\frac{dv}{dt} = \omega C V_m\cos\omega t
+$$
+
+*Solución.*
+La amplitud es $\omega C V_m = 2000 \cdot 10 \times 10^{-6} \cdot 50 = 1\,\text{A}$:
+
+$$
+i(t) = \cos 2000t\ \text{A}
+$$
+
+La corriente adelanta 90° a la tensión: es máxima en $t = 0$, cuando la tensión pasa por cero creciendo.
+
+*Verificación.*
+Se recorre el camino inverso con la forma integral (6.6), desde $t_0 = 0$ y con $v(0) = 0$:
+
+$$
+v(t) = \frac{1}{10 \times 10^{-6}}\int_0^t \cos 2000\tau\,d\tau = \frac{\text{sen}\,2000t}{2000 \cdot 10 \times 10^{-6}} = 50\,\text{sen}\,2000t\ \text{V}
+$$
+
+En números, en $t = 0.5\,\text{ms}$ el argumento vale 1 rad: $v = 50\,\text{sen}\,1 = 42.07\,\text{V}$ e $i = \cos 1 = 0.5403\,\text{A}$.
+La simulación en ngspice del capacitor conectado a la fuente (código de este problema) da una corriente de pico de 1 A.
+
+??? example "Código del problema de práctica 6.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_6_2.py"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_6_2.m"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_2.m"
+        ```
+
 ### Ejemplo 6.3 del libro: tensión a partir de la corriente
 
 Por un capacitor de 2 µF, inicialmente descargado, circula $i(t) = 6e^{-3000t}$ mA; se pide su tensión (pp. 220–221).
+
+![Esquema del ejemplo 6.3: una fuente de corriente i = 6e^(−3000t) mA, con la flecha hacia arriba, inyecta la corriente en el terminal superior de un capacitor de 2 µF, descargado en t = 0, cuya tensión v tiene el + arriba.](img/cap06/esquema-capacitor-2uf-exponencial.png)
 
 *Planteo.*
 Ahora el dato es la corriente, así que corresponde la forma integral (6.6), con $t_0 = 0$ y $v(0) = 0$.
@@ -349,6 +453,60 @@ Por la energía: la que entra por los terminales es $\int_0^\infty v\,i\,dt = 6 
 
         ```matlab title="ejemplo_6_3.m"
         --8<-- "src/course/apuntes/cap06/ejemplo_6_3.m"
+        ```
+
+#### Problema de práctica 6.3: tensión a partir de una corriente senoidal
+
+Por un capacitor de 100 µF circula $i(t) = 50\,\text{sen}\,120\pi t$ mA, con $v(0) = 0$; se pide su tensión en $t = 1$ ms y en $t = 5$ ms (p. 221).
+Respuesta del libro: 93.14 mV y 1.736 V.
+
+![Esquema del problema de práctica 6.3: una fuente de corriente i = 50 sen 120πt mA, con la flecha hacia arriba, inyecta la corriente en el terminal superior de un capacitor de 100 µF, con v(0) = 0, cuya tensión v tiene el + arriba.](img/cap06/esquema-capacitor-100uf.png)
+
+*Planteo.*
+El dato es la corriente: corresponde la forma integral (6.6), con $t_0 = 0$ y $v(0) = 0$, como en el ejemplo 6.3.
+La frecuencia angular es $\omega = 120\pi = 377.0\,\text{rad/s}$, es decir, 60 Hz, con un período de 16.67 ms; los dos instantes caen en la primera mitad del ciclo, mientras la corriente es positiva y el capacitor se carga.
+
+*Ecuaciones.*
+
+$$
+v(t) = \frac{1}{C}\int_0^t I_m\,\text{sen}\,\omega\tau\,d\tau = \frac{I_m}{\omega C}\left(1 - \cos\omega t\right)
+$$
+
+*Solución.*
+El factor es $I_m/(\omega C) = 0.05/(120\pi \cdot 100 \times 10^{-6}) = 1.3263\,\text{V}$:
+
+$$
+v(1\,\text{ms}) = 1.3263\,\bigl(1 - \cos 0.37699\bigr) = 1.3263 \cdot 0.070224 = 0.09314\,\text{V} = 93.14\,\text{mV}
+$$
+
+$$
+v(5\,\text{ms}) = 1.3263\,\bigl(1 - \cos 1.88496\bigr) = 1.3263 \cdot 1.30902 = 1.736\,\text{V}
+$$
+
+La tensión no oscila alrededor de cero: va de 0 a $2 \cdot 1.3263 = 2.653\,\text{V}$ y vuelve, porque el capacitor comienza descargado y la corriente comienza positiva.
+
+*Verificación.*
+Derivando el resultado se recupera el dato: $C\,dv/dt = 100 \times 10^{-6} \cdot 1.3263 \cdot 377.0\,\text{sen}\,\omega t = 0.05\,\text{sen}\,\omega t$ A.
+La simulación en ngspice de la fuente de corriente sobre el capacitor descargado da 93.137 mV en 1 ms y 1.7361 V en 5 ms.
+
+??? example "Código del problema de práctica 6.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_6_3.py"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_6_3.m"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_3.m"
         ```
 
 ### Ejemplo 6.4 del libro: tensión triangular, corriente rectangular
@@ -417,6 +575,62 @@ La energía almacenada alcanza su máximo, $\tfrac{1}{2} \cdot 200 \times 10^{-6
 
         ```matlab title="ejemplo_6_4.m"
         --8<-- "src/course/apuntes/cap06/ejemplo_6_4.m"
+        ```
+
+#### Problema de práctica 6.4: tensión con una corriente en rampa
+
+Por un capacitor de 1 mF, inicialmente descargado, circula la corriente de la figura 6.11; se pide su tensión en $t = 2$ ms y en $t = 5$ ms (p. 221).
+Respuesta del libro: 100 mV y 400 mV.
+
+![Figura 6.11 del problema de práctica 6.4: corriente i en mA en función de t en ms: sube en línea recta de 0 a 100 mA entre 0 y 2 ms y se mantiene en 100 mA hasta 6 ms.](img/cap06/fig-6-11.png)
+
+*Planteo.*
+La tensión de un capacitor descargado es la carga acumulada dividida por la capacitancia, y la carga es el área bajo la curva de la corriente, (6.6) con $v(0) = 0$.
+La corriente tiene dos tramos: una rampa de pendiente $100\,\text{mA}/2\,\text{ms} = 50\,\text{A/s}$ y luego un valor constante.
+
+*Ecuaciones.*
+
+$$
+v(t) =
+\begin{cases}
+\dfrac{1}{C}\displaystyle\int_0^t 50\tau\,d\tau = \dfrac{25t^2}{C} & 0 < t < 2\,\text{ms} \\[2ex]
+v(2\,\text{ms}) + \dfrac{0.1\,(t - 0.002)}{C} & t > 2\,\text{ms}
+\end{cases}
+$$
+
+*Solución.*
+
+$$
+v(2\,\text{ms}) = \frac{25 \cdot (0.002)^2}{10^{-3}} = 0.1\,\text{V} = 100\,\text{mV},
+\qquad
+v(5\,\text{ms}) = 0.1 + \frac{0.1 \cdot 0.003}{10^{-3}} = 0.4\,\text{V} = 400\,\text{mV}
+$$
+
+La tensión crece como una parábola mientras la corriente es una rampa, y en línea recta, a 100 V/s, cuando la corriente es constante.
+
+*Verificación.*
+Por las áreas: el triángulo de 0 a 2 ms vale $\tfrac{1}{2} \cdot 0.1 \cdot 0.002 = 100\,\mu\text{C}$ y el rectángulo de 2 a 5 ms, $0.1 \cdot 0.003 = 300\,\mu\text{C}$; los 400 µC divididos por 1 mF dan 0.4 V.
+La energía almacenada en 5 ms es $\tfrac{1}{2} \cdot 10^{-3} \cdot 0.4^2 = 80\,\mu\text{J}$.
+La simulación en ngspice, con la corriente de la figura como fuente, da 100 mV y 400 mV.
+
+??? example "Código del problema de práctica 6.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_6_4.py"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_6_4.m"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_4.m"
         ```
 
 ### Ejemplo 6.5 del libro: energía de dos capacitores en cd
@@ -500,9 +714,72 @@ Las energías de los capacitores no entran en ese balance: se acumularon durante
         --8<-- "src/course/apuntes/cap06/ejemplo_6_5.m"
         ```
 
-### Ejemplo: una unidad de un banco de capacitores a 50 Hz
+#### Problema de práctica 6.5: energía de dos capacitores en cd
 
-Ejemplo original.
+Se pide, en régimen de cd, la energía almacenada en cada capacitor del circuito de la figura 6.13 (p. 222).
+Respuesta del libro: 405 µJ y 90 µJ.
+
+![Figura 6.13 del problema de práctica 6.5: una fuente de 10 V, con el + arriba, alimenta por un resistor de 1 kΩ un nodo del que baja un capacitor de 10 µF al conductor inferior; de ese nodo sale hacia la derecha un resistor de 3 kΩ con un capacitor de 20 µF en paralelo, que llega a otro nodo del que baja un resistor de 6 kΩ.](img/cap06/fig-6-13.png)
+
+*Planteo.*
+En cd por los capacitores no circula corriente y se los reemplaza por circuitos abiertos, como en el ejemplo 6.5.
+Queda un único lazo con la fuente y los resistores de 1, 3 y 6 kΩ en serie.
+El capacitor de 10 µF tiene la tensión del nodo $a$, al que se conecta, y el de 20 µF, la del resistor de 3 kΩ, con el que está en paralelo.
+
+*Ecuaciones.*
+
+$$
+i = \frac{10}{1 + 3 + 6}\ \text{mA},
+\qquad
+v_{10} = (3 + 6)\,\text{k}\Omega \cdot i,
+\qquad
+v_{20} = 3\,\text{k}\Omega \cdot i
+$$
+
+*Solución.*
+
+$$
+i = 1\,\text{mA},
+\qquad
+v_{10} = 9\,\text{V},
+\qquad
+v_{20} = 3\,\text{V}
+$$
+
+$$
+w_{10} = \tfrac{1}{2}(10 \times 10^{-6})(9^2) = 405\,\mu\text{J},
+\qquad
+w_{20} = \tfrac{1}{2}(20 \times 10^{-6})(3^2) = 90\,\mu\text{J}
+$$
+
+*Verificación.*
+Por análisis nodal, con $v_a$ en el nodo del capacitor de 10 µF y $v_b$ en el del resistor de 6 kΩ (en kΩ y mA): en $b$, $(v_b - v_a)/3 + v_b/6 = 0$ da $v_b = \tfrac{2}{3}\,v_a$; en $a$, $(v_a - 10)/1 + (v_a - v_b)/3 = 0$ da $\tfrac{10}{9}\,v_a = 10$, es decir, $v_a = 9\,\text{V}$ y $v_b = 6\,\text{V}$.
+De ahí $v_{10} = 9\,\text{V}$ y $v_{20} = v_a - v_b = 3\,\text{V}$.
+La fuente entrega $10\,\text{V} \cdot 1\,\text{mA} = 10\,\text{mW}$, que es lo que disipan los resistores: 1, 3 y 6 mW.
+El análisis `.op` en ngspice del circuito original da las mismas tensiones.
+
+??? example "Código del problema de práctica 6.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_6_5.py"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_6_5.m"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_5.m"
+        ```
+
+### Ejemplo propio 6.1: una unidad de un banco de capacitores a 50 Hz
+
 Una unidad de capacitor de 5 µF de un banco de compensación está conectada entre fase y neutro de una red de 13.2 kV, 50 Hz.
 La tensión de fase eficaz es $13.2/\sqrt{3} = 7.621\,\text{kV}$ y su valor de pico, $V_m = 7.621\sqrt{2} = 10.778\,\text{kV}$, de modo que $v(t) = V_m\cos\omega t$ con $\omega = 2\pi \cdot 50 = 314.16\,\text{rad/s}$.
 Calcular la carga máxima, la corriente, la energía almacenada y la potencia instantánea.
@@ -547,12 +824,33 @@ $$
 La potencia oscila al doble de la frecuencia de la red y su valor medio en un ciclo es exactamente cero: la unidad toma 290 J en un cuarto de ciclo y los devuelve en el siguiente.
 
 *Verificación.*
-La derivada numérica de $v(t)$ multiplicada por $C$ reproduce $I_m$, y la integral de $p$ en un ciclo da cero (cálculo en Python).
+La derivada numérica de $v(t)$ en un ciclo, multiplicada por $C$, reproduce $I_m = 16.93\,\text{A}$ (código de este ejemplo), y la integral de $p$ en un ciclo es nula porque $\text{sen}\,2\omega t$ completa en él dos períodos.
+La simulación en ngspice de la unidad conectada a la fuente da los mismos picos: 16.93 A, 290.4 J y 91.23 kW.
 El número $\omega C V_{\text{ef}}^2 = 91.2 \times 10^3$ coincide con $p_{\max}$; es el que se usa para especificar una unidad así, 91 kvar: la **potencia reactiva** que se estudia en el capítulo 11, y este ejemplo muestra su origen.
 La energía se intercambia entre la red y el capacitor sin consumirse; lo que sí ocupa es capacidad de las líneas, que tienen que transportar esos 12 A de ida y vuelta.
 
 Una consecuencia práctica: si la unidad se desconecta cuando la corriente pasa por cero (que es cuando los interruptores cortan), la tensión está en su pico y el capacitor queda cargado a 10.8 kV con 290 J.
 Por eso las unidades llevan los resistores de descarga mencionados junto a la figura 6.8, que ocupan en el modelo el lugar de la resistencia de fuga.
+
+??? example "Código del ejemplo propio 6.1"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap06/propio_6_1.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_6_1.py"
+        --8<-- "src/course/apuntes/cap06/propio_6_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_6_1.m"
+        --8<-- "src/course/apuntes/cap06/propio_6_1.m"
+        ```
 
 *Libro: sección 6.2, ecuaciones (6.1)–(6.10), figuras 6.1–6.13, ejemplos 6.1–6.5, pp. 216–222.*
 
@@ -716,6 +1014,70 @@ La energía confirma el resultado: capacitor por capacitor, $12 + 4.8 + 16 + 0.6
         --8<-- "src/course/apuntes/cap06/ejemplo_6_6.m"
         ```
 
+#### Problema de práctica 6.6: capacitancia equivalente
+
+Se pide la capacitancia equivalente vista desde los terminales del circuito de la figura 6.17 (p. 225).
+Respuesta del libro: 40 µF.
+
+![Figura 6.17 del problema de práctica 6.6: desde el terminal superior, un capacitor de 50 µF en paralelo con uno de 70 µF lleva a un nodo del que baja un capacitor de 20 µF al conductor inferior; de ese nodo sale hacia la derecha un capacitor de 60 µF en serie con uno de 120 µF que cierra contra el conductor inferior; la flecha Ceq indica la capacitancia vista desde los terminales.](img/cap06/fig-6-17.png)
+
+*Planteo.*
+La red se reduce desde el extremo opuesto a los terminales, con las reglas de la sección: en paralelo las capacitancias se suman y en serie se suman sus inversas.
+Los capacitores de 60 µF y 120 µF están en serie, porque al nodo que los une no llega ninguna otra rama.
+Esa rama comparte sus dos nodos con el capacitor de 20 µF y queda en paralelo con él.
+Los de 50 µF y 70 µF, entre el terminal y el nodo interno, están en paralelo, y el conjunto queda en serie con el resto.
+
+*Ecuaciones.*
+
+$$
+C_s = \frac{60 \cdot 120}{60 + 120},
+\qquad
+C_{p2} = 20 + C_s,
+\qquad
+C_{p1} = 50 + 70,
+\qquad
+C_{\text{eq}} = \frac{C_{p1}\,C_{p2}}{C_{p1} + C_{p2}}
+$$
+
+*Solución.*
+
+$$
+C_s = 40\,\mu\text{F},
+\qquad
+C_{p2} = 60\,\mu\text{F},
+\qquad
+C_{p1} = 120\,\mu\text{F},
+\qquad
+C_{\text{eq}} = \frac{120 \cdot 60}{180} = 40\,\mu\text{F}
+$$
+
+*Verificación.*
+Se aplican 60 V entre los terminales (dato supuesto) y se reparte la carga en la red completa.
+La red toma $40\,\mu\text{F} \cdot 60\,\text{V} = 2400\,\mu\text{C}$, que es la carga del bloque de entrada de 120 µF: su tensión es 20 V, y el resto de la red recibe 40 V.
+Con 40 V, el capacitor de 20 µF guarda 800 µC y la rama serie de 40 µF, 1600 µC, que suman los 2400 µC; dentro de la rama, los 1600 µC dan $26.67\,\text{V}$ en el de 60 µF y $13.33\,\text{V}$ en el de 120 µF, que suman 40 V.
+La energía de los cinco capacitores, $10 + 14 + 16 + 21.33 + 10.67 = 72\,\text{mJ}$ (50, 70, 20, 60 y 120 µF), es la del equivalente, $\tfrac{1}{2} \cdot 40 \times 10^{-6} \cdot 60^2 = 72\,\text{mJ}$.
+La simulación en ngspice, con una rampa de 1 V/s entre los terminales, da una corriente de 40 µA, es decir, 40 µF.
+
+??? example "Código del problema de práctica 6.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_6_6.py"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_6_6.m"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_6.m"
+        ```
+
 ### Ejemplo 6.7 del libro: tensiones en una red serie-paralelo
 
 Una fuente de 30 V alimenta, en serie, un capacitor de 20 mF, uno de 30 mF y el paralelo de 40 mF con 20 mF; se piden las tres tensiones, con todos los capacitores inicialmente descargados (p. 225).
@@ -791,9 +1153,83 @@ De ahí $v_1 = 30 - v_a = 15\,\text{V}$, $v_2 = v_a - v_b = 10\,\text{V}$ y $v_3
         --8<-- "src/course/apuntes/cap06/ejemplo_6_7.m"
         ```
 
-### Ejemplo: desbalance en un banco de capacitores de 33 kV
+#### Problema de práctica 6.7: tensiones en una red serie-paralelo
 
-Ejemplo original.
+Una fuente de 60 V alimenta los cuatro capacitores de la figura 6.20, descargados al conectarla; se piden sus tensiones (p. 225).
+Respuesta del libro: $v_1 = 30$ V, $v_2 = 30$ V, $v_3 = 10$ V y $v_4 = 20$ V.
+
+![Figura 6.20 del problema de práctica 6.7: una fuente de 60 V, con el + arriba, alimenta un capacitor de 40 µF en serie, con tensión v1, que llega a un nodo; de ese nodo baja un capacitor de 20 µF con tensión v2 y sale un capacitor de 60 µF con tensión v3 hacia otro nodo, del que baja un capacitor de 30 µF con tensión v4; todas las tensiones tienen el + a la izquierda o arriba.](img/cap06/fig-6-20.png)
+
+*Planteo.*
+Los capacitores de 60 µF y 30 µF están en serie y llevan la misma carga; su rama queda en paralelo con el de 20 µF, y el conjunto, en serie con el de 40 µF.
+Como todos parten descargados, los elementos en serie toman la misma carga, como en el ejemplo 6.7.
+La carga del capacitor de 40 µF es la de toda la red.
+
+*Ecuaciones.*
+
+$$
+C_s = \frac{60 \cdot 30}{90},
+\qquad
+C_p = 20 + C_s,
+\qquad
+C_{\text{eq}} = \frac{40\,C_p}{40 + C_p},
+\qquad
+q = C_{\text{eq}} \cdot 60\,\text{V}
+$$
+
+$$
+v_1 = \frac{q}{40\,\mu\text{F}},
+\qquad
+v_2 = 60 - v_1,
+\qquad
+v_3 = \frac{C_s\,v_2}{60\,\mu\text{F}},
+\qquad
+v_4 = \frac{C_s\,v_2}{30\,\mu\text{F}}
+$$
+
+*Solución.*
+$C_s = 20\,\mu\text{F}$, $C_p = 40\,\mu\text{F}$, $C_{\text{eq}} = 20\,\mu\text{F}$ y $q = 1200\,\mu\text{C}$:
+
+$$
+v_1 = 30\,\text{V},
+\qquad
+v_2 = 30\,\text{V},
+\qquad
+v_3 = \frac{600\,\mu\text{C}}{60\,\mu\text{F}} = 10\,\text{V},
+\qquad
+v_4 = \frac{600\,\mu\text{C}}{30\,\mu\text{F}} = 20\,\text{V}
+$$
+
+La rama de 60 µF y 30 µF guarda $20\,\mu\text{F} \cdot 30\,\text{V} = 600\,\mu\text{C}$, y en serie el capacitor menor toma la tensión mayor.
+
+*Verificación.*
+El nodo entre los capacitores de 40, 20 y 60 µF estaba aislado y sin carga, y lo sigue estando: $-1200 + 600 + 600 = 0\,\mu\text{C}$ (la placa del de 40 µF y las del de 20 µF y el de 60 µF).
+Las tensiones cumplen la LTK: $v_1 + v_2 = 60\,\text{V}$ y $v_3 + v_4 = v_2$.
+Por energía: $18 + 9 + 3 + 6 = 36\,\text{mJ}$ (40, 20, 60 y 30 µF), igual a $\tfrac{1}{2} \cdot 20 \times 10^{-6} \cdot 60^2 = 36\,\text{mJ}$.
+La simulación en ngspice, con la fuente subiendo de 0 a 60 V en 1 ms, da las cuatro tensiones.
+
+??? example "Código del problema de práctica 6.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_6_7.py"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_6_7.m"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_7.m"
+        ```
+
+### Ejemplo propio 6.3: desbalance en un banco de capacitores de 33 kV
+
 Cada fase de un banco de compensación conectado en estrella a una red de 33 kV tiene dos grupos en serie, A y B, y cada grupo, cuatro unidades de 5 µF en paralelo.
 Cada unidad tiene su fusible: si una falla, su fusible la desconecta del grupo.
 Calcular la tensión sobre cada grupo y la capacitancia de la fase en servicio normal, con una unidad fuera en el grupo A y con dos.
@@ -823,6 +1259,7 @@ Con A en 10 µF, $v_A = 19.05 \cdot 20/30 = 12.70\,\text{kV}$, un 33 % por encim
 
 *Verificación.*
 En los tres casos la carga de A coincide con la de B (con valores eficaces, $15\,\mu\text{F} \cdot 10.89\,\text{kV} = 20\,\mu\text{F} \cdot 8.17\,\text{kV} = 0.163\,\text{C}$) y $v_A + v_B$ es la tensión de fase.
+El análisis de ca a 50 Hz en ngspice de las tres variantes de la fase da las mismas tensiones y capacitancias (código de este ejemplo).
 
 *Interpretación.*
 La falla de una unidad no se advierte desde el exterior (el banco sigue funcionando con algo menos de capacitancia), pero sobrecarga a sus vecinas, que pueden fallar a su vez en cascada.
@@ -830,6 +1267,26 @@ Por eso los bancos grandes tienen **protección de desbalance**: compara la corr
 En este banco pequeño la primera unidad perdida ya supera ese límite y obliga a sacarlo de servicio; por eso los bancos reales ponen muchas más unidades en paralelo por grupo.
 Con 12 unidades por grupo, perder una deja a las otras 11 a $2 \cdot 12/23 = 1.043$ veces su tensión normal, un 4.3 %, y el banco puede seguir en servicio con una alarma.
 Toda la protección se basa en el reparto inverso a la capacitancia de esta sección.
+
+??? example "Código del ejemplo propio 6.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap06/propio_6_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_6_3.py"
+        --8<-- "src/course/apuntes/cap06/propio_6_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_6_3.m"
+        --8<-- "src/course/apuntes/cap06/propio_6_3.m"
+        ```
 
 *Libro: sección 6.3, ecuaciones (6.11)–(6.17), figuras 6.14–6.20, ejemplos 6.6 y 6.7, pp. 222–225.*
 
@@ -949,6 +1406,8 @@ Entre dos estados, la energía intercambiada es $\tfrac{1}{2}L\left(i_2^2 - i_1^
 
 Por un inductor de 0.1 H circula $i(t) = 10te^{-5t}$ A; se piden su tensión y la energía almacenada (pp. 228–229).
 
+![Esquema del ejemplo 6.8: una fuente de corriente i = 10te^(−5t) A, con la flecha hacia arriba, hace circular la corriente por un inductor de 0.1 H de arriba hacia abajo; la tensión v del inductor tiene el + arriba.](img/cap06/esquema-inductor-0-1h.png)
+
 *Planteo.*
 El dato es la corriente: la tensión resulta de la forma derivada (6.18) y la energía, de (6.24).
 La corriente es el producto de $10t$ por $e^{-5t}$, así que se deriva con la regla del producto.
@@ -998,9 +1457,64 @@ Por el área de la tensión: $\int_0^{0.2} v\,dt = 73.58\,\text{mV·s}$, igual a
         --8<-- "src/course/apuntes/cap06/ejemplo_6_8.m"
         ```
 
+#### Problema de práctica 6.8: tensión y energía de un inductor
+
+Por un inductor de 1 mH circula $i(t) = 20\cos 100t$ mA; se piden su tensión y la energía almacenada (p. 229).
+Respuesta del libro: $v = -2\,\text{sen}\,100t$ mV y $w = 0.2\cos^2 100t$ µJ.
+
+![Esquema del problema de práctica 6.8: una fuente de corriente i = 20 cos 100t mA, con la flecha hacia arriba, hace circular la corriente por un inductor de 1 mH de arriba hacia abajo; la tensión v del inductor tiene el + arriba.](img/cap06/esquema-inductor-1mh.png)
+
+*Planteo.*
+Es el dual del problema de práctica 6.2: el dato es la corriente del inductor, y la tensión resulta de la forma derivada (6.18); la energía, de (6.24).
+
+*Ecuaciones.*
+
+$$
+v = L\,\frac{di}{dt} = -\omega L I_m\,\text{sen}\,\omega t,
+\qquad
+w = \tfrac{1}{2}\,L\,i^2 = \tfrac{1}{2}\,L I_m^2\cos^2\omega t
+$$
+
+*Solución.*
+Con $\omega L I_m = 100 \cdot 10^{-3} \cdot 0.02 = 2 \times 10^{-3}\,\text{V}$ y $\tfrac{1}{2}\,L I_m^2 = \tfrac{1}{2} \cdot 10^{-3} \cdot 0.02^2 = 0.2 \times 10^{-6}\,\text{J}$:
+
+$$
+v(t) = -2\,\text{sen}\,100t\ \text{mV},
+\qquad
+w(t) = 0.2\cos^2 100t\ \mu\text{J}
+$$
+
+La tensión atrasa 90° respecto de la corriente; la energía oscila entre 0 y 0.2 µJ al doble de la frecuencia, $w = 0.1\,(1 + \cos 200t)\ \mu\text{J}$.
+
+*Verificación.*
+La potencia que recibe el inductor, $p = v\,i = -2\,\text{sen}\,100t \cdot 20\cos 100t = -20\,\text{sen}\,200t\ \mu\text{W}$ (mV por mA), es la derivada de la energía: $dw/dt = 0.1 \cdot (-200)\,\text{sen}\,200t = -20\,\text{sen}\,200t\ \mu\text{W}$.
+La simulación en ngspice, con una fuente de corriente sobre el inductor, da una tensión mínima de $-2.000\,\text{mV}$ y una energía máxima de 0.2 µJ.
+
+??? example "Código del problema de práctica 6.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_6_8.py"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_6_8.m"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_8.m"
+        ```
+
 ### Ejemplo 6.9 del libro: corriente y energía a partir de la tensión
 
 Un inductor de 5 H sin corriente inicial recibe $v(t) = 30t^2$ V para $t > 0$ (y cero antes); se piden la corriente y la energía almacenada a los 5 s (p. 229).
+
+![Esquema del ejemplo 6.9: una fuente de tensión v = 30t² V, con el + arriba, conectada a un inductor de 5 H con i(0) = 0; la tensión v del inductor tiene el + arriba y la corriente i baja por el inductor, entrando por su +.](img/cap06/esquema-inductor-5h.png)
 
 *Planteo.*
 El dato es la tensión: corresponde la forma integral (6.21), con $t_0 = 0$ e $i(0) = 0$.
@@ -1065,10 +1579,62 @@ La corriente y la energía crecen sin límite porque la tensión aplicada no dej
 !!! warning "Errata del libro"
     La verificación del ejemplo 6.9, p. 229, dice $(1/2)Li(0)$; debe decir $(1/2)Li^2(0)$, porque es la energía inicial, que también vale cero.
 
+#### Problema de práctica 6.9: corriente y energía a partir de la tensión
+
+La tensión de un inductor de 2 H es $v = 10(1 - t)$ V, con $i(0) = 2$ A; se piden la corriente y la energía almacenada en $t = 4$ s (p. 229).
+Respuesta del libro: $-18$ A y 320 J.
+
+![Esquema del problema de práctica 6.9: una fuente de tensión v = 10(1 − t) V, con el + arriba, conectada a un inductor de 2 H con i(0) = 2 A; la tensión v del inductor tiene el + arriba y la corriente i baja por el inductor, entrando por su +.](img/cap06/esquema-inductor-2h.png)
+
+*Planteo.*
+Como en el ejemplo 6.9, el dato es la tensión y corresponde la forma integral (6.21), ahora con una corriente inicial de 2 A.
+La energía resulta de (6.24) con la corriente en $t = 4\,\text{s}$.
+
+*Ecuaciones.*
+
+$$
+i(t) = i(0) + \frac{1}{L}\int_0^t v(\tau)\,d\tau = 2 + \frac{1}{2}\int_0^t 10(1 - \tau)\,d\tau = 2 + 5t - 2.5t^2\ \text{A}
+$$
+
+*Solución.*
+
+$$
+i(4) = 2 + 20 - 40 = -18\,\text{A},
+\qquad
+w(4) = \tfrac{1}{2} \cdot 2 \cdot (-18)^2 = 324\,\text{J}
+$$
+
+La corriente crece mientras la tensión es positiva, hasta 4.5 A en $t = 1\,\text{s}$, y después decrece, pasa por cero en $t = 2.34\,\text{s}$ y cambia de sentido.
+
+*Verificación.*
+Por el área de la tensión: $\int_0^4 10(1 - t)\,dt = 40 - 80 = -40\,\text{V·s}$, que divididos por 2 H dan un cambio de $-20\,\text{A}$ desde los 2 A iniciales.
+Por la potencia: el inductor recibe $\int_0^4 v\,i\,dt = 10\int_0^4 (2 + 3t - 7.5t^2 + 2.5t^3)\,dt = 10\,(8 + 24 - 160 + 160) = 320\,\text{J}$, que sumados a los $\tfrac{1}{2} \cdot 2 \cdot 2^2 = 4\,\text{J}$ iniciales dan los 324 J.
+La simulación en ngspice da $-18\,\text{A}$ y 324 J.
+
+??? example "Código del problema de práctica 6.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_6_9.py"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_6_9.m"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_9.m"
+        ```
+
 !!! warning "Errata del libro"
     La respuesta del problema de práctica 6.9, p. 229, dice 320 J; debe decir 324 J, porque $i(4) = -18$ A y $(1/2) \cdot 2 \cdot 18^2 = 324$ J.
 
-La corriente del problema de práctica se obtiene de $i(4) = 2 + \tfrac{1}{2}\int_0^4 10(1 - t)\,dt = 2 + 5(4 - 8) = -18\,\text{A}$.
+El valor impreso coincide con la energía que el inductor recibe entre 0 y 4 s, sin los 4 J que ya tenía en $t = 0$.
 
 ### Ejemplo 6.10 del libro: energía almacenada en cd
 
@@ -1119,9 +1685,65 @@ Un análisis `.op` en ngspice del circuito original (sin abrir ni cortocircuitar
         --8<-- "src/course/apuntes/cap06/ejemplo_6_10.m"
         ```
 
-### Ejemplo: la bobina de un contactor en un sistema de 110 V cd
+#### Problema de práctica 6.10: energía almacenada en cd
 
-Ejemplo original.
+Se piden, en régimen de cd, $v_C$, $i_L$ y las energías del capacitor y del inductor del circuito de la figura 6.28 (p. 230).
+Respuesta del libro: 3 V, 3 A, 9 J y 1.125 J.
+
+![Figura 6.28 del problema de práctica 6.10: una fuente de corriente de 4 A, con la flecha hacia arriba, y un resistor de 3 Ω en paralelo; del nodo superior sale un inductor de 0.25 H, con la corriente iL hacia la derecha, hasta un nodo del que bajan un resistor de 1 Ω y un capacitor de 2 F con tensión vC, el + arriba.](img/cap06/fig-6-28.png)
+
+*Planteo.*
+En cd el inductor se reemplaza por un cortocircuito y el capacitor por un circuito abierto, como en el ejemplo 6.10.
+Quedan los resistores de 3 Ω y 1 Ω en paralelo con la fuente de 4 A: la corriente del inductor es la del resistor de 1 Ω, y $v_C$, su tensión.
+
+*Ecuaciones.*
+Divisor de corriente:
+
+$$
+i_L = \frac{3}{3 + 1} \cdot 4\,\text{A},
+\qquad
+v_C = 1\,\Omega \cdot i_L
+$$
+
+*Solución.*
+
+$$
+i_L = 3\,\text{A},
+\qquad
+v_C = 3\,\text{V},
+\qquad
+w_C = \tfrac{1}{2}(2)(3^2) = 9\,\text{J},
+\qquad
+w_L = \tfrac{1}{2}(0.25)(3^2) = 1.125\,\text{J}
+$$
+
+*Verificación.*
+El resistor de 3 Ω lleva el resto, 1 A, y tiene 3 V, la misma tensión que el de 1 Ω, porque el inductor en cd no tiene caída.
+La fuente entrega $4\,\text{A} \cdot 3\,\text{V} = 12\,\text{W}$, igual a $3 \cdot 1^2 + 1 \cdot 3^2 = 12\,\text{W}$ en los resistores.
+El análisis `.op` en ngspice del circuito original da 3 V y 3 A.
+
+??? example "Código del problema de práctica 6.10"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_10.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_6_10.py"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_6_10.m"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_10.m"
+        ```
+
+### Ejemplo propio 6.5: la bobina de un contactor en un sistema de 110 V cd
+
 La bobina de un contactor de una subestación, alimentada por la batería de 110 V cd, tiene $L = 1.5\,\text{H}$ y una resistencia de devanado $R_w = 220\,\Omega$ (el modelo de la figura 6.26, sin $C_w$).
 
 - a) Calcular la corriente y la energía en régimen de cd.
@@ -1166,8 +1788,29 @@ Al abrir el contacto, la corriente de la bobina, que no puede cambiar bruscament
 La tensión queda limitada a la caída del diodo (menos de 1 V), y los 0.1875 J se convierten en calor en el devanado.
 
 *Verificación.*
-La integral de $R_w\,i^2$ con la corriente exponencial del lazo con diodo ideal da 0.1875 J, la energía inicial (cálculo numérico en Python).
+La integral numérica de $R_w\,i^2$ con la corriente exponencial del lazo con diodo ideal da 0.1875 J, la energía inicial (código de este ejemplo).
+La simulación en ngspice del mismo lazo da 0.18749 J, y la de la conexión, 0.2598 A a los 5 ms y 0.5 A en régimen.
 La contrapartida del diodo es que el contactor tarda más en soltar, porque la corriente decae en milisegundos en lugar de microsegundos.
+
+??? example "Código del ejemplo propio 6.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap06/propio_6_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_6_5.py"
+        --8<-- "src/course/apuntes/cap06/propio_6_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_6_5.m"
+        --8<-- "src/course/apuntes/cap06/propio_6_5.m"
+        ```
 
 *Libro: sección 6.4, ecuaciones (6.18)–(6.24), figuras 6.21–6.28, ejemplos 6.8–6.10, pp. 226–230.*
 
@@ -1323,12 +1966,74 @@ Por la energía: cuando la corriente de los terminales llega a 1 A desde cero, p
         --8<-- "src/course/apuntes/cap06/ejemplo_6_11.m"
         ```
 
+#### Problema de práctica 6.11: inductancia de una red en escalera
+
+Se pide la inductancia equivalente de la red en escalera de la figura 6.32 (p. 232).
+Respuesta del libro: 25 mH.
+
+![Figura 6.32 del problema de práctica 6.11: entre los dos terminales de la izquierda, por donde se mira Leq, un inductor de 50 mH; por el conductor superior siguen 20 mH hasta un nodo con 40 mH al conductor inferior, 100 mH hasta otro nodo con 30 mH al conductor inferior, y 40 mH en serie con 20 mH, que cierra la escalera.](img/cap06/fig-6-32.png)
+
+*Planteo.*
+Los inductores se combinan como los resistores, y la escalera se reduce desde el extremo opuesto a los terminales, como en el ejemplo 6.11.
+Los inductores de 40 mH y 20 mH del final están en serie; el conjunto queda en paralelo con el de 30 mH, y así sucesivamente hacia los terminales.
+
+*Ecuaciones.*
+Con $L_a \parallel L_b = L_a L_b/(L_a + L_b)$, en mH:
+
+$$
+L_1 = (40 + 20) \parallel 30,
+\qquad
+L_2 = (100 + L_1) \parallel 40,
+\qquad
+L_{\text{eq}} = (20 + L_2) \parallel 50
+$$
+
+*Solución.*
+
+$$
+L_1 = \frac{60 \cdot 30}{90} = 20\,\text{mH},
+\qquad
+L_2 = \frac{120 \cdot 40}{160} = 30\,\text{mH},
+\qquad
+L_{\text{eq}} = \frac{50 \cdot 50}{100} = 25\,\text{mH}
+$$
+
+*Verificación.*
+Se impone en los terminales una corriente que crece a 1 A/s (dato supuesto): la tensión de entrada debe ser 25 mV.
+El inductor de 50 mH toma 0.5 A/s y la escalera otros 0.5 A/s, que producen 10 mV en el de 20 mH y dejan 15 mV en el resto.
+Con 15 mV, el de 40 mH toma 0.375 A/s y la rama de 120 mH, 0.125 A/s, que da 12.5 mV en el de 100 mH y deja 2.5 mV en el último paralelo: 0.0833 A/s en el de 30 mH y 0.0417 A/s en la rama de 60 mH, que suman los 0.125 A/s.
+La simulación en ngspice con esa rampa da 25 mV, es decir, 25 mH.
+
+??? example "Código del problema de práctica 6.11"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_11.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_6_11.py"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_6_11.m"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_11.m"
+        ```
+
 ### Ejemplo 6.12 del libro: inductores con corrientes iniciales
 
 Un inductor de 2 H alimenta el paralelo de 4 H y 12 H; la corriente total es $i(t) = 4(2 - e^{-10t})$ mA y la del inductor de 12 H tiene el valor inicial $i_2(0) = -1\,\text{mA}$ (p. 233).
 Se piden $i_1(0)$, las tres tensiones y las corrientes de las dos ramas.
 
 ![Ejemplo 6.12: la corriente i entra por un inductor de 2 H con tensión v1 y se divide entre un inductor de 4 H (corriente i1) y uno de 12 H (corriente i2), en paralelo, con tensión v2; la tensión total en los terminales es v.](img/cap06/fig-6-33.png)
+
+*Planteo.*
+La corriente total es dato, y con ella la tensión de toda la red: $v = L_{\text{eq}}\,di/dt$.
+Las corrientes de las ramas en paralelo no se reparten por un divisor, porque tienen valores iniciales propios; cada una se obtiene integrando la tensión común $v_2$ con (6.21) desde su propio valor inicial.
 
 *a) Corriente inicial de la rama de 4 H.*
 $i(0) = 4(2 - 1) = 4\,\text{mA}$, y por la LCK, $i_1(0) = 4 - (-1) = 5\,\text{mA}$.
@@ -1383,10 +2088,82 @@ Los inductores ideales no tienen pérdidas.
         --8<-- "src/course/apuntes/cap06/ejemplo_6_12.m"
         ```
 
+#### Problema de práctica 6.12: inductores con una corriente de rama dada
+
+En el circuito de la figura 6.34, $i_1(t) = 0.6e^{-2t}$ A e $i(0) = 1.4$ A; se piden a) $i_2(0)$, b) $i_2(t)$ e $i(t)$, y c) $v_1(t)$, $v_2(t)$ y $v(t)$ (p. 233).
+Respuesta del libro: a) 0.8 A; b) $(-0.4 + 1.2e^{-2t})$ A y $(-0.4 + 1.8e^{-2t})$ A; c) $-36e^{-2t}$, $-7.2e^{-2t}$ y $-28.8e^{-2t}$ V, con los valores permutados (ver la errata al final).
+
+![Figura 6.34 del problema de práctica 6.12: la corriente i entra por el terminal superior izquierdo al paralelo de un inductor de 3 H, con corriente i2, y uno de 6 H, con corriente i1, ambas hacia la derecha; la tensión del paralelo es v1, con el + a la izquierda; sigue un inductor de 8 H con tensión v2, el + arriba, que vuelve al terminal inferior; v es la tensión entre los terminales.](img/cap06/fig-6-34.png)
+
+*Planteo.*
+Es la situación inversa del ejemplo 6.12: el dato es la corriente de una rama del paralelo, $i_1$, que fija la tensión común $v_1 = 6\,di_1/dt$.
+La corriente de la otra rama se obtiene integrando esa tensión con (6.21) desde su valor inicial, que da la LCK en $t = 0$.
+La corriente total es la suma, y la tensión del inductor de 8 H resulta de su derivada.
+
+*Ecuaciones.*
+
+$$
+i_2(0) = i(0) - i_1(0),
+\qquad
+v_1 = 6\,\frac{di_1}{dt},
+\qquad
+i_2(t) = i_2(0) + \frac{1}{3}\int_0^t v_1\,d\tau,
+\qquad
+i = i_1 + i_2,
+\qquad
+v_2 = 8\,\frac{di}{dt}
+$$
+
+*Solución.*
+a) $i_2(0) = 1.4 - 0.6 = 0.8\,\text{A}$.
+
+b) Con $v_1 = 6 \cdot (-1.2e^{-2t}) = -7.2e^{-2t}$ V y $\int_0^t -7.2e^{-2\tau}\,d\tau = -3.6\,(1 - e^{-2t})$:
+
+$$
+i_2(t) = 0.8 - 1.2\,(1 - e^{-2t}) = -0.4 + 1.2e^{-2t}\ \text{A},
+\qquad
+i(t) = -0.4 + 1.8e^{-2t}\ \text{A}
+$$
+
+c) Con $di/dt = -3.6e^{-2t}$ A/s:
+
+$$
+v_1 = -7.2e^{-2t}\ \text{V},
+\qquad
+v_2 = -28.8e^{-2t}\ \text{V},
+\qquad
+v = v_1 + v_2 = -36e^{-2t}\ \text{V}
+$$
+
+Al final, $i_1 \to 0$ y por el inductor de 3 H y el de 8 H queda circulando $-0.4\,\text{A}$.
+
+*Verificación.*
+La rama de 3 H tiene que dar la misma tensión: $3\,di_2/dt = 3 \cdot (-2.4e^{-2t}) = -7.2e^{-2t}$ V.
+Con el equivalente: el paralelo vale $3 \cdot 6/9 = 2\,\text{H}$ y el total, 10 H, de modo que $v = 10\,di/dt = -36e^{-2t}$ V.
+La simulación en ngspice impone la corriente $i(t)$ con las corrientes iniciales de cada inductor y obtiene en el de 6 H, en $t = 0.5\,\text{s}$, 0.2207 A, que es el dato $0.6e^{-1}$; la tensión total en ese instante es $-13.24\,\text{V}$.
+
+??? example "Código del problema de práctica 6.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_6_12.py"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_6_12.m"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_12.m"
+        ```
+
 !!! warning "Errata del libro"
     Problema de práctica 6.12, p. 233, la respuesta c) dice $v_1 = -36e^{-2t}$, $v_2 = -7.2e^{-2t}$ y $v = -28.8e^{-2t}$ V; debe decir $v_1 = -7.2e^{-2t}$, $v_2 = -28.8e^{-2t}$ y $v = -36e^{-2t}$ V, porque en la figura 6.34 $v_1$ es la tensión del paralelo de 3 H y 6 H y $v_2$ la del inductor de 8 H: los valores están bien, pero permutados.
-
-En efecto, $v_1 = 6\,di_1/dt = -7.2e^{-2t}$ V, $v_2 = 8\,di/dt = -28.8e^{-2t}$ V y $v = v_1 + v_2 = -36e^{-2t}$ V.
 
 *Libro: sección 6.5, ecuaciones (6.25)–(6.31), tabla 6.1, figuras 6.29–6.34, ejemplos 6.11 y 6.12, pp. 230–233.*
 
@@ -1522,9 +2299,57 @@ Si la rampa continuara, el término parabólico llevaría la salida a 12 V, una 
         --8<-- "src/course/apuntes/cap06/ejemplo_6_13.m"
         ```
 
-### Ejemplo: el integrador de una bobina de Rogowski
+#### Problema de práctica 6.13: integrador con entrada constante
 
-Ejemplo original.
+El integrador de la figura 6.35b) tiene $R = 25$ kΩ y $C = 10$ µF; en $t = 0$ se aplica a su entrada una tensión de cd de 10 mV, con el capacitor descargado, y se pide la tensión de salida (p. 235).
+Respuesta del libro: $-40t$ mV.
+
+![Figura 6.35b del problema de práctica 6.13: integrador: la entrada vi pasa por el resistor R hasta el nodo a, la entrada inversora del amplificador operacional; el capacitor C va del nodo a a la salida vo, y la entrada no inversora está a tierra.](img/cap06/fig-6-35b.png)
+
+*Planteo.*
+Vale (6.35) con $v_o(0) = 0$, porque el amplificador comienza con el capacitor descargado.
+La integral de una constante es una rampa: la salida baja en línea recta, con una pendiente fijada por $RC = 25 \times 10^3 \cdot 10 \times 10^{-6} = 0.25\,\text{s}$.
+
+*Ecuaciones.*
+
+$$
+v_o(t) = -\frac{1}{RC}\int_0^t v_i\,d\tau = -\frac{v_i}{RC}\,t
+$$
+
+*Solución.*
+
+$$
+v_o(t) = -\frac{10\,\text{mV}}{0.25\,\text{s}}\,t = -40t\ \text{mV}
+$$
+
+En $t = 1\,\text{s}$ la salida vale $-40\,\text{mV}$; con una saturación supuesta de 12 V, llegaría a ella en 300 s.
+
+*Verificación.*
+Por las corrientes: por el resistor circulan $10\,\text{mV}/25\,\text{k}\Omega = 0.4\,\mu\text{A}$ constantes, que cargan el capacitor a razón de $0.4 \times 10^{-6}/10 \times 10^{-6} = 0.04\,\text{V/s}$; la tensión del capacitor, del nodo $a$ hacia la salida, es $-v_o$, que crece 40 mV por segundo.
+La simulación en ngspice, con un amplificador de ganancia $10^6$, da $-40\,\text{mV}$ en $t = 1\,\text{s}$.
+
+??? example "Código del problema de práctica 6.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_6_13.py"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_6_13.m"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_13.m"
+        ```
+
+### Ejemplo propio 6.7: el integrador de una bobina de Rogowski
+
 Una bobina de Rogowski es un arrollamiento sin núcleo de hierro que rodea al conductor cuya corriente se quiere medir.
 Su tensión de salida es proporcional a la derivada de esa corriente, $v = M\,di/dt$, donde $M$ es una constante de la bobina (la inductancia mutua del capítulo 13).
 Como no tiene hierro no se satura, y por eso se usa para medir corrientes de falla y en protecciones; a cambio, necesita un integrador que recupere $i$ a partir de $di/dt$.
@@ -1567,8 +2392,29 @@ A 50 Hz, en cambio, el capacitor conduce mucha más corriente que $R_f$: la rela
 La simulación lo confirma: con $R_f$, la amplitud de la salida en régimen difiere de la del integrador ideal en 5 partes por millón (0.35355 V en ambos casos, con cinco cifras), y el desfase adicional es de 0.18°.
 
 *Verificación.*
-Se resolvió la ecuación del integrador con $R_f$, $C\,dv_o/dt + v_o/R_f = -v_i/R$, numéricamente en Python, y se simuló el mismo circuito en ngspice durante 6 s (seis veces la constante $R_fC = 1\,\text{s}$); ambos dan 0.3535 V de pico en régimen.
+Con $R_f$, la ecuación del integrador es $C\,dv_o/dt + v_o/R_f = -v_i/R$; en régimen senoidal, su amplitud es la del integrador ideal multiplicada por $1/\sqrt{1 + 1/(\omega R_f C)^2} = 1 - 5.07 \times 10^{-6}$, y el desfase adicional es $\arctan\bigl(1/(\omega R_f C)\bigr) = 0.18^\circ$, los valores de la simulación.
+La netlist del código de este ejemplo comprueba las tres partes por separado: el integrador ideal da 0.3536 V de salida a los 5 ms, cuando la corriente es máxima; con el desplazamiento, la salida sube 0.25 V/s; y en cd, con $R_f$, queda en 0.251 V.
 La contrapartida de $R_f$ es que el efecto de una condición inicial tarda algunos segundos en extinguirse; los integradores comerciales de Rogowski eligen $R_f$ como compromiso entre esa lentitud y el error en cd.
+
+??? example "Código del ejemplo propio 6.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap06/propio_6_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_6_7.py"
+        --8<-- "src/course/apuntes/cap06/propio_6_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_6_7.m"
+        --8<-- "src/course/apuntes/cap06/propio_6_7.m"
+        ```
 
 ### 6.6.2 Diferenciador
 
@@ -1660,6 +2506,55 @@ La carga del capacitor en el pico, $0.2\,\mu\text{F} \cdot 4\,\text{V} = 0.8\,\m
 !!! warning "Errata del libro"
     La figura 6.38b), p. 236, rotula el eje vertical $v_o$ (V); debe decir $v_i$ (V), porque es la forma de onda de la entrada del ejemplo 6.14, y la salida es la de la figura 6.39.
 
+#### Problema de práctica 6.14: diferenciador con entrada en rampa
+
+El diferenciador de la figura 6.37 tiene $R = 10$ kΩ y $C = 2$ µF; con $v_i = 3t$ V, se pide la salida $v_o$ (p. 236).
+Respuesta del libro: $-60$ mV.
+
+![Figura 6.37 del problema de práctica 6.14: diferenciador: la señal vi entra por un capacitor C hasta el nodo a, la entrada inversora; un resistor R va del nodo a a la salida vo; la entrada no inversora está a tierra.](img/cap06/fig-6-37.png)
+
+*Planteo.*
+Vale (6.37), con $RC = 10 \times 10^3 \cdot 2 \times 10^{-6} = 20\,\text{ms}$.
+La entrada es una rampa de pendiente constante, 3 V/s, así que la salida es una constante, como en cada tramo del ejemplo 6.14.
+
+*Ecuaciones.*
+
+$$
+v_o = -RC\,\frac{dv_i}{dt}
+$$
+
+*Solución.*
+
+$$
+v_o = -0.02 \cdot 3 = -0.06\,\text{V} = -60\,\text{mV}
+$$
+
+para todo $t > 0$.
+
+*Verificación.*
+Por las corrientes: el capacitor tiene la tensión de la entrada, y por él circulan $C\,dv_i/dt = 2 \times 10^{-6} \cdot 3 = 6\,\mu\text{A}$, que siguen por el resistor desde la tierra virtual hacia la salida: $v_o = 0 - 10\,\text{k}\Omega \cdot 6\,\mu\text{A} = -60\,\text{mV}$.
+La simulación en ngspice, con un amplificador de ganancia $10^6$, da $-60\,\text{mV}$ en $t = 0.5\,\text{s}$.
+
+??? example "Código del problema de práctica 6.14"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_14.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_6_14.py"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_6_14.m"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_14.m"
+        ```
+
 ### El diferenciador y el ruido
 
 El libro advierte que el diferenciador casi no se usa porque amplifica el ruido.
@@ -1736,6 +2631,7 @@ $$
 -\frac{1\,\text{M}\Omega}{1\,\text{M}\Omega}\,\bigl(-v_o\bigr) = v_o
 $$
 
+*Solución.*
 El lazo queda cerrado: las tres tensiones que el primer integrador necesita en sus entradas son la fuente y dos salidas del propio circuito.
 En $t = 0$ la suma ponderada de esas entradas, cambiada de signo, es $v_o''(0) = 10\,\text{sen}\,0 - 2 \cdot 1 - (-4) = 2\,\text{V/s}^2$: la derivada primera comienza creciendo.
 Las condiciones iniciales se fijan con una batería y un interruptor sobre cada capacitor: como la entrada inversora está a 0 V, la salida de cada integrador comienza con la tensión del capacitor medida desde la salida.
@@ -1808,6 +2704,92 @@ La derivada segunda llega a 10.5 V, pero no aparece como tensión en ningún nod
 El libro valida el circuito de otra manera, recorriéndolo de la salida hacia la entrada y comprobando que cada etapa realiza la operación prevista.
 Es una práctica recomendable, pero no detecta un error de signo en una fuente; la simulación o la solución exacta, sí.
 
+#### Problema de práctica 6.15: una computadora analógica para otra ecuación
+
+Se pide un circuito de computadora analógica que resuelva
+
+$$
+\frac{d^2v_o}{dt^2} + 3\,\frac{dv_o}{dt} + 2v_o = 4\cos 10t,
+\qquad
+v_o(0) = 2\,\text{V},
+\quad
+v_o'(0) = 0
+$$
+
+para $t > 0$ (p. 240).
+Respuesta del libro: el circuito de la figura 6.41, con $RC = 1$ s.
+
+![Figura 6.41 del problema de práctica 6.15: un integrador con R y C recibe d²vo/dt² y entrega −dvo/dt; un segundo integrador con R y C, cuyo capacitor se carga con una batería de 2 V y un interruptor que se abre en t = 0, entrega vo; un inversor con R y R cambia −dvo/dt en dvo/dt y otro cambia la fuente cos(10t) en −cos(10t); un sumador con R en la realimentación recibe vo por R/2, dvo/dt por R/3 y −cos(10t) por R/4, y su salida, d²vo/dt², vuelve a la entrada del primer integrador.](img/cap06/fig-6-41.png)
+
+*Planteo.*
+Se sigue el procedimiento de la sección 6.6.3 con otra organización que la del ejemplo 6.15: la derivada segunda se forma explícitamente a la salida de un sumador y luego se integra dos veces.
+Despejando, $v_o'' = 4\cos 10t - 3v_o' - 2v_o$.
+Un sumador inversor con $R$ en la realimentación y entradas por $R/2$, $R/3$ y $R/4$ tiene ganancias $-2$, $-3$ y $-4$; si recibe $v_o$, $v_o'$ y $-\cos 10t$, su salida es $v_o''$.
+Dos integradores con $RC = 1\,\text{s}$ convierten $v_o''$ en $-v_o'$ y luego en $v_o$; dos inversores dan $v_o'$ y $-\cos 10t$.
+Las condiciones iniciales van en los capacitores: el del primer integrador, descargado ($v_o'(0) = 0$); el del segundo, cargado a 2 V con la batería, para que $v_o(0) = 2\,\text{V}$.
+
+*Ecuaciones.*
+El sumador y los dos integradores:
+
+$$
+-\left(\frac{R}{R/2}\,v_o + \frac{R}{R/3}\,v_o' + \frac{R}{R/4}\,(-\cos 10t)\right) = 4\cos 10t - 3v_o' - 2v_o = v_o''
+$$
+
+$$
+-\frac{1}{RC}\int_0^t v_o''\,d\tau = -v_o',
+\qquad
+-\frac{1}{RC}\int_0^t (-v_o')\,d\tau + v_o(0) = v_o
+$$
+
+*Solución.*
+El circuito es el de la figura 6.41; con $R = 1\,\text{M}\Omega$ y $C = 1\,\mu\text{F}$ (datos supuestos), $RC = 1\,\text{s}$, y los resistores de entrada del sumador son de 500, 333.3 y 250 kΩ.
+Para comprobarlo se calcula la solución exacta de la ecuación.
+La ecuación característica, $s^2 + 3s + 2 = (s + 1)(s + 2)$, tiene raíces $-1$ y $-2$; la solución particular para $4\cos 10t$ es $A\cos 10t + B\,\text{sen}\,10t$, y sustituyendo,
+
+$$
+-98A + 30B = 4,
+\quad
+-30A - 98B = 0
+\;\Rightarrow\;
+A = -\frac{49}{1313} = -0.03732,
+\quad
+B = \frac{15}{1313} = 0.01142
+$$
+
+Con $v_o(0) = c_1 + c_2 + A = 2$ y $v_o'(0) = -c_1 - 2c_2 + 10B = 0$ resultan $c_1 = 400/101 = 3.9604$ y $c_2 = -25/13 = -1.9231$:
+
+$$
+v_o(t) = 3.9604\,e^{-t} - 1.9231\,e^{-2t} - 0.03732\cos 10t + 0.01142\,\text{sen}\,10t\ \text{V}
+$$
+
+que vale 1.6731 V en $t = 0.5\,\text{s}$, 1.2218 V en 1 s, 0.4960 V en 2 s y 0.1754 V en 3 s.
+El transitorio se extingue en unos 5 a 8 s y queda una oscilación de amplitud $4/\sqrt{98^2 + 30^2} = 0.0390\,\text{V}$: la ecuación filtra con fuerza la excitación de 10 rad/s.
+
+*Verificación.*
+El circuito de la figura 6.41, simulado en ngspice con amplificadores de ganancia $10^6$ y el capacitor del segundo integrador cargado a 2 V, da 1.6731, 1.2218, 0.4960 y 0.1754 V en los mismos instantes.
+En los primeros 10 s, $|v_o|$ no pasa de 2 V, $|v_o'|$ de 1.35 V ni $|v_o''|$ de 5.32 V: ninguna salida se acerca a la saturación de un amplificador alimentado con $\pm 15\,\text{V}$.
+A diferencia del ejemplo 6.15, aquí la derivada segunda sí aparece como tensión de un nodo, la salida del sumador.
+
+??? example "Código del problema de práctica 6.15"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_15.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_6_15.py"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_6_15.m"
+        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_15.m"
+        ```
+
 *Libro: sección 6.6, ecuaciones (6.32)–(6.39) y (6.15.1)–(6.15.3), figuras 6.35–6.41, ejemplos 6.13–6.15, pp. 233–240.*
 
 ## 6.7 Resumen
@@ -1857,8 +2839,8 @@ Problemas del libro (pp. 242–252), con un recorrido corto sugerido y el rango 
 | Problemas de mayor extensión | [6.83](../respuestas/cap06-capacitores-e-inductores.md#p6-83), [6.86](../respuestas/cap06-capacitores-e-inductores.md#p6-86) | 6.83 a 6.86 |
 
 El problema 6.25 pide demostrar la regla de reparto de tensión entre capacitores en serie de la sección 6.3, y el 6.59, su versión para inductores.
-El 6.83 es un problema de diseño de un banco serie-paralelo con unidades de tensión nominal limitada, de la misma familia que el ejemplo del banco de 33 kV.
-El 6.68 pide el tiempo de saturación de un integrador con entrada constante, como la parte b) del ejemplo de la bobina de Rogowski, y el 6.64, con un interruptor que conmuta un inductor, adelanta el capítulo 7.
+El 6.83 es un problema de diseño de un banco serie-paralelo con unidades de tensión nominal limitada, de la misma familia que el ejemplo propio 6.3, el banco de 33 kV.
+El 6.68 pide el tiempo de saturación de un integrador con entrada constante, como la parte b) del ejemplo propio 6.7, la bobina de Rogowski, y el 6.64, con un interruptor que conmuta un inductor, adelanta el capítulo 7.
 Los problemas de computadora analógica (6.78 a 6.81) se pueden verificar simulando el circuito en ngspice, como en el ejemplo 6.15.
 Los problemas marcados con asterisco (6.28, 6.44, 6.57, 6.77) son los de mayor dificultad.
 Las preguntas de repaso de las pp. 241–242 sirven como autoevaluación rápida.

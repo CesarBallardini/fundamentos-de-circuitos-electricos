@@ -1,0 +1,21 @@
+Problema de practica 5.13 - amplificador de instrumentacion con RG = 50000/141 ohm (figura 5.38)
+* R = 25 kohm. Amplificadores 1 y 2: entradas no inversoras s1 (1 V) y s2 (1.001 V), inversoras n1 y n2, salidas
+* o1 y o2; R de o1 a n1, RG de n1 a n2, R de n2 a o2. Restador: o1 por R a la entrada inversora a, R de a a la
+* salida o; o2 por R a la no inversora b, R de b a tierra.
+* Amplificador ideal: fuente E de ganancia 1e9 de la salida a tierra, controlada por v(+) - v(-); con 1e6, la
+* primera etapa, de ganancia alta, se apartaria del ideal en una parte en 1e4.
+V1 s1 0 DC 1
+V2 s2 0 DC 1.001
+E1 o1 0 s1 n1 1e9
+E2 o2 0 s2 n2 1e9
+Ra o1 n1 25e3
+RG n1 n2 354.609929078
+Rb n2 o2 25e3
+R1 o1 a 25e3
+R2 a o 25e3
+R3 o2 b 25e3
+R4 b 0 25e3
+E3 o 0 b a 1e9
+* respuesta: Av con ese RG = v(o)/(v(s2)-v(s1))
+.op
+.end

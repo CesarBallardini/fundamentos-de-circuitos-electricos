@@ -1,0 +1,14 @@
+Problema de practica 5.5 - no inversor detras de un divisor (figura 5.20)
+* 3 V por 4 kohm a la entrada no inversora p, que tiene 8 kohm a tierra; entrada inversora n con 2 kohm a tierra
+* y 5 kohm a la salida o.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-).
+Vs s 0 DC 3
+R1 s p 4e3
+R2 p 0 8e3
+R3 n 0 2e3
+Rf n o 5e3
+E1 o 0 p n 1e6
+* respuesta: vb = v(p)
+* respuesta: vo = v(o)
+.op
+.end

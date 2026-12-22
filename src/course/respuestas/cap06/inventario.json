@@ -1,432 +1,432 @@
 {
  "6.1": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un capacitor solo con su tensión dada: i = C dv/dt, sin circuito"
  },
  "6.2": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un capacitor solo con su energía dada: v e i salen de w = Cv²/2, sin circuito"
  },
  "6.3": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un capacitor solo con su tensión dada: corriente media C·Δv/Δt, sin circuito"
  },
  "6.4": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un capacitor solo con su corriente dada: v = v(0) + (1/C)∫i dτ, sin circuito"
  },
  "6.5": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un capacitor solo con su forma de onda de tensión dada: i = C dv/dt, sin circuito"
  },
  "6.6": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un capacitor solo con su forma de onda de tensión dada: i = C dv/dt, sin circuito"
  },
  "6.7": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un capacitor solo con su corriente dada: v = v(0) + (1/C)∫i dτ, sin circuito"
  },
  "6.8": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un capacitor solo con su tensión dada: constantes de continuidad e i = C dv/dt, sin circuito"
  },
  "6.9": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un capacitor solo con su corriente dada: v = (1/C)∫i dτ y p = vi, sin circuito"
  },
  "6.10": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un capacitor solo con su forma de onda de tensión dada: i = C dv/dt, sin circuito"
  },
  "6.11": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un capacitor solo con su forma de onda de corriente dada: v = v(0) + (1/C)∫i dτ, sin circuito"
  },
  "6.12": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide una función del tiempo, p(t), sin un valor en un instante dado que una netlist pueda medir"
  },
  "6.13": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.14": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.15": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.16": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es un cálculo inverso: da Ceq = 30 µF y pide el capacitor C"
  },
  "6.17": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.18": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.19": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.20": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.21": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.22": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.23": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.24": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.25": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es simbólico: pide las reglas del divisor con C1, C2, vs e is literales"
  },
  "6.26": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.27": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "pide las combinaciones serie-paralelo extremas de cuatro capacitores iguales, sin un circuito que resolver"
  },
  "6.28": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.29": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.30": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide una función del tiempo, vo(t), sin un valor en un instante dado que una netlist pueda medir"
  },
  "6.31": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide funciones del tiempo, v(t), i1(t) e i2(t), sin un valor en un instante dado que una netlist pueda medir"
  },
  "6.32": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.33": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.34": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un inductor solo con su corriente dada: v = L di/dt y p = vi, sin circuito"
  },
  "6.35": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un inductor solo con su rampa de corriente y su tensión dadas: L = v·Δt/Δi, sin circuito"
  },
  "6.36": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un inductor solo con su corriente dada: v = L di/dt, p = vi y w = Li²/2, sin circuito"
  },
  "6.37": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un inductor solo con su corriente dada: v = L di/dt y w = Li²/2, sin circuito"
  },
  "6.38": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un inductor solo con su corriente dada: v = L di/dt, sin circuito"
  },
  "6.39": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un inductor solo con su tensión dada: i = i(0) + (1/L)∫v dτ, sin circuito"
  },
  "6.40": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un inductor solo con su forma de onda de corriente dada: v = L di/dt, sin circuito"
  },
  "6.41": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un inductor solo con su tensión dada: i = i(0) + (1/L)∫v dτ y w = Li²/2, sin circuito"
  },
  "6.42": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un inductor solo con su forma de onda de tensión dada: i = i(0) + (1/L)∫v dτ, sin circuito"
  },
  "6.43": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "energía de un inductor con su corriente final dada (w = Li²/2), sin circuito"
  },
  "6.44": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "las tensiones pedidas son funciones del tiempo y w(0) sale del dato i(0), sin un valor que una netlist calcule"
  },
  "6.45": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un reactor solo con su forma de onda de tensión dada: i = (1/L)∫v dτ, sin circuito"
  },
  "6.46": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.47": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es un cálculo inverso: pide el R que iguala las energías del capacitor y del reactor"
  },
  "6.48": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.49": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.50": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.51": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.52": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.53": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.54": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.55": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.56": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.57": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.58": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un reactor solo con su forma de onda de corriente dada: v = L di/dt, sin circuito"
  },
  "6.59": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "demostración simbólica de las reglas del divisor inductivo, sin valores"
  },
  "6.60": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide funciones del tiempo, vo(t) e io(t), sin un valor en un instante dado que una netlist pueda medir"
  },
  "6.61": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.62": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "i2(0) sale de una suposición sobre la corriente total (los datos no la fijan) y el resto son funciones del tiempo"
  },
  "6.63": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide la gráfica de vo(t), una función del tiempo con impulsos, sin un valor numérico que una netlist pueda medir"
  },
  "6.64": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.65": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.66": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un reactor solo con una condición entre su tensión y su corriente: L di/dt = −i, sin circuito"
  },
  "6.67": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide vo(t), una función del tiempo, y el enunciado no da vo(0): no hay un valor en un instante dado que una netlist pueda medir"
  },
  "6.68": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.69": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide la forma de onda de vo, una función del tiempo por tramos, sin un valor numérico que una netlist pueda medir"
  },
  "6.70": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide un diseño: R y C del integrador (la prueba de la solución lo simula con la netlist problema-6-70.cir)"
  },
  "6.71": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide un diseño: los resistores del integrador sumador (la prueba de la solución lo simula con la netlist problema-6-71.cir)"
  },
  "6.72": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.73": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "demostración simbólica: vo = (2/RC)∫vi dt, sin valores"
  },
  "6.74": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide la forma de onda de vo, una función del tiempo por tramos, sin un valor numérico que una netlist pueda medir"
  },
  "6.75": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "6.76": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide la forma de onda de vo, una función del tiempo por tramos, sin un valor numérico que una netlist pueda medir"
  },
  "6.77": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es un cálculo inverso: da la salida y pide la entrada, una función del tiempo por tramos"
  },
  "6.78": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide un diseño: la computadora analógica (la prueba de la solución la simula con la netlist problema-6-78.cir)"
  },
  "6.79": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide un diseño: la computadora analógica (la prueba de la solución la simula con la netlist problema-6-79.cir)"
  },
  "6.80": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide la ecuación diferencial que resuelve el circuito, una respuesta simbólica (la prueba de la solución simula la figura)"
  },
  "6.81": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide un diseño: la computadora analógica (la prueba de la solución la simula con la netlist problema-6-81.cir)"
  },
  "6.82": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide un diseño: Ri, Rf y C del amplificador (la prueba de la solución lo simula con la netlist problema-6-82.cir)"
  },
  "6.83": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "pide cuántos capacitores hacen falta y cómo conectarlos: una cuenta de serie y paralelo, sin un circuito dado (como el 6.27)"
  },
  "6.84": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un reactor solo con su corriente dada: v = L di/dt, p = vi y w = Li²/2, sin circuito"
  },
  "6.85": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "elegir el componente y su valor a partir de dos formas de onda: v = L di/dt, sin circuito"
  },
  "6.86": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide v(t), una función del tiempo, sin un valor en un instante dado que una netlist pueda medir"
  }
 }

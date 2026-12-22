@@ -1,0 +1,46 @@
+Problema de practica 5.12 - convertidor digital-analogico de tres bits (figura 5.37)
+* Sumador inversor: v1 (MSB) por 10 kohm, v2 por 20 kohm y v3 (LSB) por 40 kohm a la entrada inversora n;
+* 10 kohm de n a la salida o. Cuatro palabras, en copias con sufijo: _a 010, _b 110, _c 101, _d 111.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-).
+* Palabra 010
+V1_a b1_a 0 DC 0
+V2_a b2_a 0 DC 1
+V3_a b3_a 0 DC 0
+R1_a b1_a n_a 10e3
+R2_a b2_a n_a 20e3
+R3_a b3_a n_a 40e3
+Rf_a n_a o_a 10e3
+E_a o_a 0 0 n_a 1e6
+* Palabra 110
+V1_b b1_b 0 DC 1
+V2_b b2_b 0 DC 1
+V3_b b3_b 0 DC 0
+R1_b b1_b n_b 10e3
+R2_b b2_b n_b 20e3
+R3_b b3_b n_b 40e3
+Rf_b n_b o_b 10e3
+E_b o_b 0 0 n_b 1e6
+* Palabra 101
+V1_c b1_c 0 DC 1
+V2_c b2_c 0 DC 0
+V3_c b3_c 0 DC 1
+R1_c b1_c n_c 10e3
+R2_c b2_c n_c 20e3
+R3_c b3_c n_c 40e3
+Rf_c n_c o_c 10e3
+E_c o_c 0 0 n_c 1e6
+* Palabra 111
+V1_d b1_d 0 DC 1
+V2_d b2_d 0 DC 1
+V3_d b3_d 0 DC 1
+R1_d b1_d n_d 10e3
+R2_d b2_d n_d 20e3
+R3_d b3_d n_d 40e3
+Rf_d n_d o_d 10e3
+E_d o_d 0 0 n_d 1e6
+* respuesta: a) |Vo| = abs(v(o_a))
+* respuesta: b) |Vo| = abs(v(o_b))
+* respuesta: c) |Vo| con esa palabra = abs(v(o_c))
+* respuesta: d) |Vo| con esa palabra = abs(v(o_d))
+.op
+.end

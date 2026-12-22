@@ -1,0 +1,11 @@
+Problema de practica 6.9 - inductor de 2 H con v = 10(1 - t) V e i(0) = 2 A
+* Fuente de tension de comportamiento (B); la fuente de 0 V mide la corriente del inductor, de a hacia 0.
+B1 a 0 V=10*(1-time)
+Vi a b 0
+L1 b 0 2 ic=2
+.tran 1m 4 uic
+.meas tran i4 find i(vi) at=4
+.meas tran w4 find par('0.5*2*i(vi)*i(vi)') at=4
+* respuesta: i(4 s) = i4
+* respuesta: w(4 s) = w4
+.end

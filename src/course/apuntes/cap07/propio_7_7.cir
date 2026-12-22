@@ -1,0 +1,17 @@
+Ejemplo propio 7.7 - cortocircuito en una barra de 13.2 kV, 50 Hz, con tau = L/R = 45 ms
+* Fuente de fase Vm sen(wt) (falla en el cruce por cero), R y L en serie desde i = 0 (uic); i(Vm) es la corriente.
+V1 s 0 SIN(0 10777.754868 50 0 0 0)
+R1 s a 0.0537733542
+Vm a a2 0
+L1 a2 0 2.41980094m IC=0
+.options method=gear
+.tran 2u 0.12 0 2u uic
+.meas tran ipico max i(Vm) from=0 to=20m
+.meas tran i50 find i(Vm) at=50m
+.meas tran i60 find i(Vm) at=60m
+.meas tran i100 find i(Vm) at=100m
+* respuesta: i pico = ipico
+* respuesta: i(50 ms) = i50
+* respuesta: i(60 ms) = i60
+* respuesta: i(100 ms) = i100
+.end

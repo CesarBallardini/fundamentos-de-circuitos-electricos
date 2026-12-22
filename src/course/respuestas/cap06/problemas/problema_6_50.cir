@@ -1,13 +1,13 @@
 Problema 6.50 - dos ramas serie de inductores en paralelo
-* Una corriente en rampa de 1 A/ms entra por el terminal: la tension, en volts, es Leq en milihenrys
+* Rama a-m-b: 16 mH y 14 mH; rama a-q-b: 24 mH y 36 mH (b es la referencia 0).
+* Una corriente en rampa de 1 A/s entra por el terminal a: la tension, en volts, es Leq en henrys
 * (v = Leq di/dt).
-I1 0 t1 PWL(0 0 1m 1)
-La t1 x 16m
-Lb x 0 14m
-Lc t1 y 24m
-Ld y 0 36m
-.tran 10u 1m uic
-.meas tran v1 find v(t1) at=0.5m
-.meas tran l1 param='v1*1e-3'
-* respuesta: Leq = l1
+I1 0 a PWL(0 0 1 1)
+L1 a m 16m
+L2 m 0 14m
+L3 a q 24m
+L4 q 0 36m
+.tran 1m 1 0 1m uic
+.meas tran leq find v(a) at=0.5
+* respuesta: Leq = leq
 .end

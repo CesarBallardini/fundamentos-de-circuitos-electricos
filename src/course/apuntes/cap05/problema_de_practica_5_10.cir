@@ -1,0 +1,19 @@
+Problema de practica 5.10 - seguidor, inversor y sumador (figura 5.33)
+* v1 = 2 V a un seguidor de salida a; v2 = 1.5 V por 10 kohm a un inversor (entrada m, 50 kohm, salida b);
+* a por 20 kohm y b por 30 kohm a la entrada inversora n del sumador, 60 kohm de n a la salida o.
+* Amplificador ideal: fuente E de ganancia 1e6 de la salida a tierra, controlada por v(+) - v(-).
+V1 s1 0 DC 2
+V2 s2 0 DC 1.5
+E1 a 0 s1 a 1e6
+R1 s2 m 10e3
+R2 m b 50e3
+E2 b 0 0 m 1e6
+R3 a n 20e3
+R4 b n 30e3
+Rf n o 60e3
+E3 o 0 0 n 1e6
+* respuesta: va = v(a)
+* respuesta: vb = v(b)
+* respuesta: vo = v(o)
+.op
+.end

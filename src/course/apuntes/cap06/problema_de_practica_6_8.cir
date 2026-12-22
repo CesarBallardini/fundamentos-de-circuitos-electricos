@@ -1,0 +1,12 @@
+Problema de practica 6.8 - inductor de 1 mH con i = 20 cos 100t mA
+* La fase de 90 grados da un coseno; 100 rad/s son 15.915 Hz. I1 hace circular la corriente por el inductor de a
+* hacia 0, y la fuente de 0 V la mide; v(a) es la tension del inductor.
+I1 0 a SIN(0 20m 15.915494309189533 0 0 90)
+Vi a b 0
+L1 b 0 1m
+.tran 10u 70m
+.meas tran vmin min v(a)
+.meas tran wmax max par('0.5*1m*i(vi)*i(vi)')
+* respuesta: v mín = vmin
+* respuesta: w máx = wmax
+.end
