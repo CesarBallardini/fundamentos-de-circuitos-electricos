@@ -1,0 +1,28 @@
+Ejemplo propio 4.2 - dos generadores y la corriente de una linea
+* Barras 1, 2, 3; G1 y G2 inyectan desde la referencia. Copias: _t con los dos, _1 con G1 sola, _2 con G2 sola.
+I1_t 0 b1_t DC 10
+I2_t 0 b2_t DC 5
+R12_t b1_t b2_t 1
+R13_t b1_t b3_t 2
+R23_t b2_t b3_t 2
+RL_t b3_t 0 5
+I1_1 0 b1_1 DC 10
+R12_1 b1_1 b2_1 1
+R13_1 b1_1 b3_1 2
+R23_1 b2_1 b3_1 2
+RL_1 b3_1 0 5
+I2_2 0 b2_2 DC 5
+R12_2 b1_2 b2_2 1
+R13_2 b1_2 b3_2 2
+R23_2 b2_2 b3_2 2
+RL_2 b3_2 0 5
+* respuesta: v1 = v(b1_t)
+* respuesta: v2 = v(b2_t)
+* respuesta: v3 = v(b3_t)
+* respuesta: i12 = (v(b1_t)-v(b2_t))/1
+* respuesta: i13 = (v(b1_t)-v(b3_t))/2
+* respuesta: i23 = (v(b2_t)-v(b3_t))/2
+* respuesta: i13 por G1 = (v(b1_1)-v(b3_1))/2
+* respuesta: i13 por G2 = (v(b1_2)-v(b3_2))/2
+.op
+.end

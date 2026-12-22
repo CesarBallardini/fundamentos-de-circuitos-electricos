@@ -1,0 +1,15 @@
+Problema de practica 2.12 - dos paralelos en serie (figura 2.43)
+* a: + de la fuente de 15 V; n: nodo intermedio; 0: linea inferior.
+V15 a 0 DC 15
+R12 a n 12
+R6 a n 6
+R10 n 0 10
+R40 n 0 40
+* respuesta: v1 = v(a)-v(n)
+* respuesta: i1 = (v(a)-v(n))/12
+* respuesta: p1 = (v(a)-v(n))*(v(a)-v(n))/12
+* respuesta: v2 = v(n)
+* respuesta: i2 = v(n)/40
+* respuesta: p2 = v(n)*v(n)/40
+.op
+.end

@@ -1,0 +1,16 @@
+Problema 4.86 - caja negra medida con un resistor variable (figura 4.143)
+* De V = VTh - RTh*i con las filas (8 V, 1 A) y (10.5 V, 0.75 A): RTh = (10.5-8)/(1-0.75), VTh = 8+1*RTh.
+* Bornes: a y b = 0. Copia _a: R = 4 ohm; copia _b: R = RTh (maxima potencia).
+* VA y VB son fuentes de 0 V que hacen de amperimetro ideal (corriente de a hacia la carga).
+VTH_a p_a 0 DC {8+1*(10.5-8)/(1-0.75)}
+RTH_a p_a a_a {(10.5-8)/(1-0.75)}
+VA a_a c_a DC 0
+R_a c_a 0 4
+VTH_b p_b 0 DC {8+1*(10.5-8)/(1-0.75)}
+RTH_b p_b a_b {(10.5-8)/(1-0.75)}
+VB a_b c_b DC 0
+R_b c_b 0 {(10.5-8)/(1-0.75)}
+* respuesta: a) i con 4 Ω = i(va)
+* respuesta: b) p máx = v(c_b)*i(vb)
+.op
+.end

@@ -1,0 +1,14 @@
+Problema de practica 2.13 - divisor de corriente (figura 2.45)
+* N: nodo de la fuente; L: extremo superior del resistor de 3 kohm; 0: linea inferior.
+I10 0 N DC 10m
+R1k L N 1k
+R3k L 0 3k
+R5k N 0 5k
+R20k N 0 20k
+* respuesta: a) v1 = v(L)
+* respuesta: a) v2 = v(N)
+* respuesta: b) p 3 kΩ = v(L)*v(L)/3k
+* respuesta: b) p 20 kΩ = v(N)*v(N)/20k
+* respuesta: c) p fuente = v(N)*10m
+.op
+.end

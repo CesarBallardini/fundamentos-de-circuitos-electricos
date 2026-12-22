@@ -1,0 +1,16 @@
+Problema 4.85 - equivalente de Thevenin medido con dos cargas (figura 4.142)
+* De v = VTh - (v/R)*RTh con (10 kohm, 6 V) y (30 kohm, 12 V): RTh = (12-6)/(6/10k-12/30k), VTh = 6+(6/10k)*RTh.
+* Bornes: a y b = 0. Copias: _1 y _3 reproducen las mediciones; _2 lleva la carga de 20 kohm del inciso b).
+VTH_1 p_1 0 DC {6+6/10e3*(12-6)/(6/10e3-12/30e3)}
+RTH_1 p_1 a_1 {(12-6)/(6/10e3-12/30e3)}
+RL_1 a_1 0 10e3
+VTH_3 p_3 0 DC {6+6/10e3*(12-6)/(6/10e3-12/30e3)}
+RTH_3 p_3 a_3 {(12-6)/(6/10e3-12/30e3)}
+RL_3 a_3 0 30e3
+VTH_2 p_2 0 DC {6+6/10e3*(12-6)/(6/10e3-12/30e3)}
+RTH_2 p_2 a_2 {(12-6)/(6/10e3-12/30e3)}
+RL_2 a_2 0 20e3
+* Las copias _1 y _3 deben dar 6 V y 12 V.
+* respuesta: b) Vab con 20 kΩ = v(a_2)
+.op
+.end

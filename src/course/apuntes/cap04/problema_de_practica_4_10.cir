@@ -1,0 +1,16 @@
+Problema de practica 4.10 - resistencia de Thevenin negativa (figura 4.36)
+* x: nodo de vx (5 ohm a la referencia); p: entre el 10 ohm y la fuente controlada; E1: v(p) - v(a) = 4 v(x).
+* Copias: _o sin excitacion (VTh); _p con 1 A inyectado en a (RTh = lo que sube v(a)).
+R5_o x_o 0 5
+R10_o x_o p_o 10
+E1_o p_o a_o x_o 0 4
+R15_o a_o 0 15
+R5_p x_p 0 5
+R10_p x_p p_p 10
+E1_p p_p a_p x_p 0 4
+R15_p a_p 0 15
+Ip_p 0 a_p DC 1
+* respuesta: VTh = v(a_o)
+* respuesta: RTh = v(a_p)-v(a_o)
+.op
+.end

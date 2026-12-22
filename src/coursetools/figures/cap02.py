@@ -203,6 +203,21 @@ def alimentador(destinos: list[pathlib.Path]) -> None:
     guardar(d, destinos, 'esquema-alimentador')
 
 
+def fuente_senoidal_resistor(destinos: list[pathlib.Path], nombre: str, fuente: str, resistor: str) -> None:
+    """Una fuente senoidal (+ arriba) conectada a un resistor; i baja por el resistor y entra por el + de v."""
+    with dibujo() as d:
+        elm.Line().up().at((0, 0)).length(1)
+        elm.SourceSin().up().label(fuente, loc='top').label(('−', '', '+'), loc='bot')
+        elm.Line().up().toy(5)
+        elm.Line().right().length(4)
+        elm.Line().down().length(1)
+        elm.Resistor().down().label(resistor, loc='bot', ofst=0.3).label(MAS_V_MENOS, loc='top', color=AZUL)
+        corriente(d, (4, 4.8), 'down', loc='bot')
+        elm.Line().down().toy(0)
+        elm.Line().left().tox(0)
+    guardar(d, destinos, nombre)
+
+
 def main() -> None:
     """Dibuja los esquemas en cada carpeta de salida."""
     destinos = [pathlib.Path(a) for a in sys.argv[1:]]
@@ -215,6 +230,8 @@ def main() -> None:
     red_escalera(destinos)
     puente_delta(destinos)
     alimentador(destinos)
+    fuente_senoidal_resistor(destinos, 'esquema-fuente-senoidal-5k', '$v = 20\\,\\mathrm{sen}\\,\\pi t$ V', '5 kΩ')
+    fuente_senoidal_resistor(destinos, 'esquema-fuente-coseno-r', '$v = 10\\cos t$ V', '$R$')
 
 
 if __name__ == '__main__':

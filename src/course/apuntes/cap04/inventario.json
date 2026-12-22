@@ -1,182 +1,202 @@
 {
  "ejemplo 4.1": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 4.1": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 4.2": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 4.2": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 4.3": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 4.3": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 4.4": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 4.4": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 4.5": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 4.5": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 4.6": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 4.6": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 4.7": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 4.7": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 4.8": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 4.8": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 4.9": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 4.9": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 4.10": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 4.10": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 4.11": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 4.11": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 4.12": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 4.12": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 4.13": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 4.13": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 4.14": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 4.14": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 4.15": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 4.15": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 4.16": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 4.16": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 4.17": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide un cálculo inverso: la resistencia que equilibra el puente"
  },
  "práctica 4.17": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide un cálculo inverso: la resistencia que equilibra el puente"
  },
  "ejemplo 4.18": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 4.18": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
+  "motivo": ""
+ },
+ "propio 4.2": {
+  "circuito": true,
+  "spice": true,
+  "motivo": ""
+ },
+ "propio 4.3": {
+  "circuito": true,
+  "spice": true,
+  "motivo": ""
+ },
+ "propio 4.5": {
+  "circuito": true,
+  "spice": true,
+  "motivo": ""
+ },
+ "propio 4.7": {
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  }
 }

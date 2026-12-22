@@ -837,6 +837,7 @@ Reemplazando las tensiones queda 5i igual a 20, i vale 4 amperes, v1 vale 8 volt
 El signo negativo de v2 sólo dice que la polaridad real es la opuesta a la dibujada.
 Errata del libro: ejemplo 2.5, p. 40, dice 5i = 0 después de −20 + 2i + 3i = 0; debe decir 5i = 20, porque el término de la fuente pasa al otro lado con signo positivo, y sólo así resulta i = 4 A.
 Dos comprobaciones: la fuente entrega 20 por 4, 80 watts, y los resistores absorben 32 y 48 watts; y el divisor de tensión de la sección 2.5 reparte los 20 voltios en 8 y 12.
+Errata del libro: problema de práctica 2.5, p. 41, dice que se hallen vₒ y v₂; debe decir v₁ y v₂, porque la figura 2.22 rotula v₁ la tensión del resistor de 4 Ω y no tiene ninguna vₒ.
 :::
 
 ## Ejemplo resuelto 2 (ejemplo 2.8 del libro)

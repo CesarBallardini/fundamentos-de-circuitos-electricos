@@ -1,0 +1,20 @@
+Problema de practica 4.18 - puente desequilibrado (figura 4.66)
+* Vertices: t arriba, l izquierda (+ de la bateria), r derecha (la referencia), n abajo.
+* Vg (0 V) en serie con los 14 ohm del galvanometro mide la corriente de t hacia n.
+* Copias: _g con el galvanometro, _o sin el (VTh = v(t) - v(n)).
+Vb_g l_g 0 DC 16
+R20_g t_g l_g 20
+R30_g t_g 0 30
+R60_g l_g n_g 60
+R40_g n_g 0 40
+R14_g t_g q_g 14
+Vg_g q_g n_g DC 0
+Vb_o l_o 0 DC 16
+R20_o t_o l_o 20
+R30_o t_o 0 30
+R60_o l_o n_o 60
+R40_o n_o 0 40
+* respuesta: I = i(vg_g)
+* respuesta: VTh = v(t_o)-v(n_o)
+.op
+.end

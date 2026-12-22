@@ -1,0 +1,9 @@
+Problema 4.82 - bateria con una bombilla de 2 ohm
+* La bateria es su equivalente de Thevenin: VTh = 12 V (circuito abierto) y RTh = voc/isc = 12/20 ohm.
+* Bornes: a (positivo) y b = 0. La bombilla de 2 ohm va de a a b.
+VTH p 0 DC 12
+RTH p a {12/20}
+RB a 0 2
+* respuesta: p = v(a)*v(a)/2
+.op
+.end

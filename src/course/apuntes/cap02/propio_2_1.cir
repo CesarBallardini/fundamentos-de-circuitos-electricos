@@ -1,0 +1,15 @@
+Ejemplo propio 2.1 - un calentador y su cable
+* Fuente de 220 V, conductor de ida Rc/2, calentador R = 220^2/1500 ohm y conductor de vuelta Rc/2,
+* con Rc = 1.72e-8*50/1.5e-6 ohm (cobre, 2 x 25 m, 1.5 mm2).
+.param r = {220*220/1500}
+.param rc = {1.72e-8*50/1.5e-6}
+V1 a 0 DC 220
+Rida a b {rc/2}
+Rcal b c {r}
+Rvuelta c 0 {rc/2}
+* respuesta: i en serie = -i(v1)
+* respuesta: pérdida en serie = (v(a)-v(b)+v(c))*(-i(v1))
+* respuesta: v del calentador = v(b)-v(c)
+* respuesta: p del calentador = (v(b)-v(c))*(-i(v1))
+.op
+.end

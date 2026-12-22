@@ -1,0 +1,9 @@
+Problema de practica 2.2 - fuente de 2 mA y resistor de 10 kohm (figura 2.9)
+I1 0 a DC 2m
+R1 a 0 10k
+* La corriente del resistor es la de la fuente, 2 mA, y entra por su terminal + (a).
+* respuesta: v = v(a)
+* respuesta: G = 2m/v(a)
+* respuesta: p = v(a)*2m
+.op
+.end

@@ -124,7 +124,6 @@ La salida supuesta debe estar en el extremo opuesto a la fuente, para que cada p
 Y el valor supuesto es arbitrario: con $2\,\text{A}$ en lugar de $1\,\text{A}$ todas las tensiones y corrientes intermedias se duplican, la fuente calculada también, y el cociente final no cambia.
 
 El ejemplo 4.1 comprueba la proporcionalidad en un circuito con una fuente controlada, y el 4.2 aplica el recorrido hacia atrás.
-Los problemas de práctica 4.1 y 4.2 del libro (pp. 129–130) repiten los dos casos con otros circuitos.
 
 ### Ejemplo 4.1 del libro: proporcionalidad con una fuente controlada
 
@@ -232,6 +231,63 @@ Con $v_s = 24\,\text{V}$ todas las corrientes se duplican y todas las potencias 
 
 El resultado del ejemplo 4.1 para 24 V, $24/76\,\text{A}$, está bien.
 
+#### Problema de práctica 4.1: proporcionalidad en un divisor de corriente
+
+Se pide la tensión $v_o$ del resistor de 4 Ω de la figura 4.3 para dos valores de la fuente de corriente, $i_s = 15\,\text{A}$ e $i_s = 30\,\text{A}$ (p. 129).
+Respuesta del libro: $v_o = 10\,\text{V}$ y $v_o = 20\,\text{V}$.
+
+![Circuito del problema de práctica 4.1: una fuente de corriente is inyecta hacia arriba en el nodo izquierdo, del que baja un resistor de 2 Ω; un resistor de 6 Ω en la rama superior lo une con el nodo derecho, del que baja un resistor de 4 Ω con la tensión vo (+ arriba).](img/cap04/fig-4-03.png)
+
+*Planteo.*
+La única fuente independiente es $i_s$, así que $v_o = K\,i_s$, con una constante $K$ que sólo depende de los resistores.
+La fuente ve dos ramas en paralelo: el resistor de 2 Ω y la serie de los de 6 Ω y 4 Ω, que suma 10 Ω.
+
+*Ecuaciones.*
+Un divisor de corriente da la corriente $i_4$ de la rama de la derecha, y la ley de Ohm, su tensión:
+
+$$
+i_4 = \frac{2}{2 + 10}\, i_s = \frac{i_s}{6},
+\qquad
+v_o = 4\, i_4 = \frac{2}{3}\, i_s
+$$
+
+*Solución.*
+La constante es $K = 2/3\,\Omega$; tiene unidades de resistencia porque relaciona una corriente con una tensión.
+Con $i_s = 15\,\text{A}$ resulta $v_o = 10\,\text{V}$, y con $i_s = 30\,\text{A}$, $v_o = 20\,\text{V}$: al duplicar la fuente se duplica la salida.
+
+*Verificación.*
+Por análisis nodal con $i_s = 15\,\text{A}$, con $v_1$ la tensión del nodo izquierdo:
+
+$$
+\frac{v_1}{2} + \frac{v_1 - v_o}{6} = 15,
+\qquad
+\frac{v_o - v_1}{6} + \frac{v_o}{4} = 0
+$$
+
+La segunda ecuación da $v_1 = 2.5\,v_o$, y la primera queda $1.25\,v_o + 0.25\,v_o = 15$: $v_o = 10\,\text{V}$ y $v_1 = 25\,\text{V}$.
+Balance de potencia: la fuente entrega $15 \cdot 25 = 375\,\text{W}$; el resistor de 2 Ω absorbe $25^2/2 = 312.5\,\text{W}$, y por la serie circulan $2.5\,\text{A}$, que disipan $37.5\,\text{W}$ en el de 6 Ω y $25\,\text{W}$ en el de 4 Ω, en total 375 W.
+Con $i_s = 30\,\text{A}$ todas las potencias se multiplican por 4, no por 2.
+
+??? example "Código del problema de práctica 4.1"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_1.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_4_1.py"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_4_1.m"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_1.m"
+        ```
+
 ### Ejemplo 4.2 del libro: escalera resuelta hacia atrás
 
 En el ejemplo 4.2 (p. 130), una escalera alimentada por una fuente de 15 A termina en un resistor de 5 Ω; se pide la corriente $I_o$ de ese resistor suponiendo primero $I_o = 1\,\text{A}$.
@@ -280,6 +336,60 @@ Sí interviene en la potencia: la fuente tiene en sus bornes $V_2 + 6 \cdot 15 =
 
         ```matlab title="ejemplo_4_2.m"
         --8<-- "src/course/apuntes/cap04/ejemplo_4_2.m"
+        ```
+
+#### Problema de práctica 4.2: salida supuesta en un circuito con fuente de tensión
+
+Se pide la tensión $V_o$ del resistor de 8 Ω de la figura 4.5, alimentado por una fuente de 10 V, partiendo de suponer $V_o = 1\,\text{V}$ (p. 130).
+Respuesta del libro: $V_o = 4\,\text{V}$.
+
+![Circuito del problema de práctica 4.2: una fuente de 10 V (+ arriba) a la izquierda, con un resistor de 5 Ω en paralelo; un resistor de 12 Ω en la rama superior lleva al resistor de 8 Ω de la derecha, con la tensión Vo (+ arriba).](img/cap04/fig-4-05.png)
+
+*Planteo.*
+Con $V_o = 1\,\text{V}$ se recorre el circuito desde la derecha hasta la fuente, y el resultado se escala por el cociente entre la fuente real y la calculada.
+El resistor de 5 Ω está conectado directamente a los terminales de la fuente de tensión: toma su propia corriente, pero no cambia la tensión que llega a la rama de la derecha.
+
+*Ecuaciones.*
+Con $I$ la corriente de la rama de la derecha, que recorre los resistores de 12 Ω y de 8 Ω,
+
+$$
+I = \frac{V_o}{8},
+\qquad
+v_s = V_o + 12\,I,
+\qquad
+V_o^{\text{real}} = \frac{10}{v_s}\, V_o
+$$
+
+*Solución.*
+Con $V_o = 1\,\text{V}$: $I = 0.125\,\text{A}$, la caída en el resistor de 12 Ω es de 1.5 V y $v_s = 2.5\,\text{V}$.
+La fuente real es cuatro veces mayor:
+
+$$
+V_o = \frac{10}{2.5} \cdot 1\,\text{V} = 4\,\text{V}
+$$
+
+*Verificación.*
+El divisor de tensión de la rama de la derecha da lo mismo directamente: $V_o = 10 \cdot 8/(12 + 8) = 4\,\text{V}$.
+Balance de potencia: la rama de la derecha toma $10/20 = 0.5\,\text{A}$ y el resistor de 5 Ω, $2\,\text{A}$; la fuente entrega $10 \cdot 2.5 = 25\,\text{W}$, y los resistores de 5 Ω, 12 Ω y 8 Ω absorben $20 + 3 + 2 = 25\,\text{W}$.
+
+??? example "Código del problema de práctica 4.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_4_2.py"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_4_2.m"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_2.m"
         ```
 
 *Libro: sección 4.2, ecuaciones (4.1)–(4.4), figuras 4.1–4.5, ejemplos 4.1–4.2, pp. 128–130.*
@@ -345,7 +455,6 @@ Ese segundo caso es el más importante en la práctica:
 
 Con fuentes dependientes la superposición sigue valiendo, pero cada circuito parcial conserva la fuente dependiente, así que no siempre se simplifica mucho.
 Los tres ejemplos del libro recorren los tres casos: en el 4.3 cada circuito parcial es un divisor, en el 4.4 hay una fuente controlada y en el 4.5 hay tres fuentes.
-Los problemas de práctica 4.3 a 4.5 (pp. 132–135) siguen el mismo orden.
 
 !!! warning "Errores típicos"
     - Apagar también la fuente dependiente. Su valor depende del estado del circuito, no de una entrada externa: si se la apaga, el resultado es otro circuito.
@@ -421,6 +530,75 @@ La potencia del resistor de 4 Ω no se obtiene de las partes: $2^2/4 + 8^2/4 = 1
 
         ```matlab title="ejemplo_4_3.m"
         --8<-- "src/course/apuntes/cap04/ejemplo_4_3.m"
+        ```
+
+#### Problema de práctica 4.3: superposición con una fuente de corriente y una de tensión
+
+Se pide, por superposición, la tensión $v_o$ del resistor de 2 Ω de la figura 4.8, en un circuito con una fuente de 8 A y una de 20 V (p. 132).
+Respuesta del libro: $v_o = 12\,\text{V}$.
+
+![Circuito del problema de práctica 4.3: a la izquierda, un resistor de 2 Ω con la tensión vo (+ arriba); en la rama superior, un resistor de 3 Ω hasta un nodo central, donde una fuente de 8 A inyecta hacia arriba, y un resistor de 5 Ω hasta la fuente de 20 V (+ arriba) de la derecha.](img/cap04/fig-4-08.png)
+
+*Planteo.*
+Con dos fuentes independientes, $v_o = v_o' + v_o''$: $v_o'$ con la fuente de 8 A sola (la de 20 V en cortocircuito) y $v_o''$ con la de 20 V sola (la de 8 A abierta), las dos con el $+$ arriba, como $v_o$.
+
+*Ecuaciones.*
+Con la fuente de 8 A sola, el nodo central ve dos ramas a la referencia: la serie de 3 Ω y 2 Ω, que suma 5 Ω, y el resistor de 5 Ω, cuyo otro extremo queda unido a la referencia por el cortocircuito.
+Con la fuente de 20 V sola queda un solo lazo con los tres resistores en serie, y $v_o''$ es la salida de un divisor de tensión:
+
+$$
+i' = \frac{5}{5 + 5} \cdot 8,
+\qquad
+v_o' = 2\,i',
+\qquad
+v_o'' = \frac{2}{2 + 3 + 5} \cdot 20
+$$
+
+*Solución.*
+
+$$
+i' = 4\,\text{A},
+\quad
+v_o' = 8\,\text{V},
+\qquad
+v_o'' = 4\,\text{V},
+\qquad
+v_o = 8 + 4 = 12\,\text{V}
+$$
+
+La corriente de la fuente de 20 V recorre el resistor de 2 Ω de arriba hacia abajo, así que $v_o''$ es positiva.
+
+*Verificación.*
+Con las dos fuentes a la vez, la LCK en el nodo de $v_o$ y en el nodo central $m$, con el nodo de la derecha a 20 V, es
+
+$$
+\frac{v_o}{2} + \frac{v_o - v_m}{3} = 0,
+\qquad
+\frac{v_m - v_o}{3} + \frac{v_m - 20}{5} = 8
+$$
+
+La primera da $v_m = 2.5\,v_o$, y la segunda queda $0.5\,v_o + 0.5\,v_o - 4 = 8$: $v_o = 12\,\text{V}$ y $v_m = 30\,\text{V}$.
+Balance de potencia: la fuente de 8 A entrega $8 \cdot 30 = 240\,\text{W}$; por el resistor de 5 Ω circulan $(30 - 20)/5 = 2\,\text{A}$ que entran por el terminal $+$ de la fuente de 20 V, que absorbe $40\,\text{W}$; los resistores de 2 Ω, 3 Ω y 5 Ω absorben $72 + 108 + 20 = 200\,\text{W}$, y $200 + 40 = 240\,\text{W}$.
+La potencia del resistor de 2 Ω no se superpone: $8^2/2 + 4^2/2 = 40\,\text{W}$, frente a los 72 W reales.
+
+??? example "Código del problema de práctica 4.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_4_3.py"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_4_3.m"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_3.m"
         ```
 
 ### Ejemplo 4.4 del libro: superposición con una fuente controlada
@@ -519,6 +697,61 @@ Los resistores de 2 Ω, 3 Ω, 5 Ω, 1 Ω y 4 Ω absorben $(3200 + 2352 + 320 + 1
 
         ```matlab title="ejemplo_4_4.m"
         --8<-- "src/course/apuntes/cap04/ejemplo_4_4.m"
+        ```
+
+#### Problema de práctica 4.4: superposición con una fuente controlada por tensión
+
+Se pide, por superposición, la tensión $v_x$ del circuito de la figura 4.11, con una fuente de 10 V, una de 2 A y una fuente de corriente controlada $0.1v_x$ (p. 134).
+Respuesta del libro: $v_x = 12.5\,\text{V}$.
+
+![Circuito del problema de práctica 4.4: a la izquierda, una fuente de 10 V (+ arriba) y, en la rama superior, un resistor de 20 Ω hasta el nodo de tensión vx; de ese nodo a la referencia (abajo) están en paralelo una fuente de 2 A que inyecta hacia arriba, un resistor de 4 Ω y una fuente de corriente controlada 0.1vx que también inyecta hacia arriba.](img/cap04/fig-4-11.png)
+
+*Planteo.*
+El circuito tiene un solo nodo desconocido, el de $v_x$.
+Las fuentes independientes son la de 10 V y la de 2 A; la controlada se conserva en los dos circuitos parciales: $v_x = v_{x1} + v_{x2}$.
+
+*Ecuaciones.*
+Con $E$ el valor de la fuente de tensión e $I$ el de la de corriente, la LCK en el nodo de $v_x$, con las corrientes de los resistores saliendo y las de las fuentes entrando, es
+
+$$
+\frac{v_x - E}{20} + \frac{v_x}{4} = I + 0.1\,v_x
+\quad\Rightarrow\quad
+(0.05 + 0.25 - 0.1)\,v_x = \frac{E}{20} + I
+$$
+
+La fuente controlada aparece en el coeficiente de $v_x$, igual en los dos casos; las independientes, sólo a la derecha.
+
+*Solución.*
+Con la fuente de 10 V sola ($E = 10\,\text{V}$, $I = 0$): $0.2\,v_{x1} = 0.5$, $v_{x1} = 2.5\,\text{V}$.
+Con la de 2 A sola ($E = 0$, $I = 2\,\text{A}$): $0.2\,v_{x2} = 2$, $v_{x2} = 10\,\text{V}$.
+
+$$
+v_x = 2.5 + 10 = 12.5\,\text{V}
+$$
+
+*Verificación.*
+Con las dos fuentes, la misma ecuación da $0.2\,v_x = 0.5 + 2$, es decir $v_x = 12.5\,\text{V}$.
+Balance de potencia: por el resistor de 20 Ω circulan $(12.5 - 10)/20 = 0.125\,\text{A}$ hacia la fuente de 10 V, que entran por su terminal $+$, de modo que esa fuente absorbe $1.25\,\text{W}$; la de 2 A entrega $2 \cdot 12.5 = 25\,\text{W}$ y la controlada, de $1.25\,\text{A}$, entrega $15.625\,\text{W}$.
+Los resistores de 4 Ω y 20 Ω absorben $39.0625 + 0.3125 = 39.375\,\text{W}$, y $39.375 + 1.25 = 25 + 15.625 = 40.625\,\text{W}$.
+
+??? example "Código del problema de práctica 4.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_4_4.py"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_4_4.m"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_4.m"
         ```
 
 ### Ejemplo 4.5 del libro: tres fuentes
@@ -623,9 +856,81 @@ Los resistores absorben $9 + 1 + 12 + 50 = 72\,\text{W}$ (4 Ω entre $l$ y $c$, 
         --8<-- "src/course/apuntes/cap04/ejemplo_4_5.m"
         ```
 
-### Ejemplo: dos generadores y la corriente de una línea
+#### Problema de práctica 4.5: superposición con tres fuentes en un lazo
 
-Ejemplo original.
+Se pide, por superposición, la corriente $I$ del resistor de 8 Ω de la figura 4.14, en un lazo con una fuente de 16 V, una de 12 V y una fuente de 4 A en paralelo con un resistor de 2 Ω (p. 135).
+Respuesta del libro: $I = 0.75\,\text{A}$.
+
+![Circuito del problema de práctica 4.5: a la izquierda, una fuente de 16 V (+ arriba); en la rama superior, un resistor de 6 Ω, el paralelo de un resistor de 2 Ω y una fuente de 4 A cuya flecha apunta a la derecha, y un resistor de 8 Ω por el que circula I hacia la derecha; a la derecha, una fuente de 12 V (+ arriba).](img/cap04/fig-4-14.png)
+
+*Planteo.*
+Se llama $a$ al extremo izquierdo del paralelo de 2 Ω y 4 A, y $b$ al derecho.
+La corriente pedida es $I = I_1 + I_2 + I_3$, las contribuciones de la fuente de 16 V, la de 12 V y la de 4 A, todas hacia la derecha por el resistor de 8 Ω.
+Una fuente de tensión apagada es un cortocircuito y una de corriente apagada, un circuito abierto.
+
+*Ecuaciones.*
+Con la fuente de 4 A abierta, el lazo tiene los tres resistores en serie, $6 + 2 + 8 = 16\,\Omega$, y cada fuente de tensión sola impulsa su corriente por ellos.
+Con las fuentes de tensión en cortocircuito, la fuente de 4 A lleva su corriente de $a$ a $b$ y ésta vuelve de $b$ a $a$ por dos caminos: el resistor de 2 Ω, o el resto del lazo, $8 + 6 = 14\,\Omega$, que recorre el resistor de 8 Ω hacia la derecha:
+
+$$
+I_1 = \frac{16}{16},
+\qquad
+I_2 = -\frac{12}{16},
+\qquad
+I_3 = \frac{2}{2 + 14} \cdot 4
+$$
+
+$I_2$ es negativa porque la fuente de 12 V, con el $+$ arriba, impulsa corriente hacia la izquierda por el resistor de 8 Ω.
+
+*Solución.*
+
+$$
+I_1 = 1\,\text{A},
+\qquad
+I_2 = -0.75\,\text{A},
+\qquad
+I_3 = 0.5\,\text{A},
+\qquad
+I = 1 - 0.75 + 0.5 = 0.75\,\text{A}
+$$
+
+*Verificación.*
+Con las tres fuentes, la corriente del resistor de 2 Ω, de $a$ hacia $b$, es $I - 4$ (la LCK en $b$), y la LTK del lazo es
+
+$$
+16 - 6I - 2(I - 4) - 8I - 12 = 0
+\quad\Rightarrow\quad
+16\,I = 12,
+\qquad
+I = 0.75\,\text{A}
+$$
+
+Tensiones: $v_a = 16 - 6 \cdot 0.75 = 11.5\,\text{V}$, $v_b = 12 + 8 \cdot 0.75 = 18\,\text{V}$; por el resistor de 2 Ω circulan $3.25\,\text{A}$ de $b$ hacia $a$.
+Balance de potencia: la fuente de 16 V entrega $12\,\text{W}$; la de 4 A lleva su corriente de 11.5 V a 18 V y entrega $4 \cdot 6.5 = 26\,\text{W}$; a la de 12 V le entran 0.75 A por el terminal $+$ y absorbe $9\,\text{W}$.
+Los resistores de 6 Ω, 2 Ω y 8 Ω absorben $3.375 + 21.125 + 4.5 = 29\,\text{W}$, y $29 + 9 = 12 + 26 = 38\,\text{W}$.
+
+??? example "Código del problema de práctica 4.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_4_5.py"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_4_5.m"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_5.m"
+        ```
+
+### Ejemplo propio 4.2: dos generadores y la corriente de una línea
+
 Una red de cd tiene tres barras unidas por tres líneas y una carga en la barra 3, que es su único camino a la referencia:
 
 | Elemento | Entre nodos | Valor |
@@ -646,6 +951,17 @@ Toda la corriente inyectada termina en la barra 3, porque es el único camino a 
 Con G1 sola, sus 10 A van de la barra 1 a la barra 3 por dos caminos en paralelo: directo, por la línea 1-3 (2 Ω), o pasando por la barra 2, por las líneas 1-2 y 2-3 (3 Ω).
 Con G2 sola, sus 5 A van de la barra 2 a la 3 directo (2 Ω) o pasando por la barra 1 (3 Ω).
 Cada caso es un divisor de corriente entre dos ramas.
+
+*Ecuaciones.*
+Con una corriente $I$ que se reparte entre un camino de 2 Ω y otro de 3 Ω, el divisor de corriente da
+
+$$
+i_{\text{directo}} = \frac{3}{2 + 3}\, I,
+\qquad
+i_{\text{otro}} = \frac{2}{2 + 3}\, I
+$$
+
+y cada corriente de línea es la suma de las partes de G1 y de G2, con el signo que da su sentido de referencia.
 
 *Solución.*
 Divisor con G1: por el camino directo va la fracción $3/(2 + 3) = 0.6$ y por el otro $0.4$.
@@ -692,6 +1008,26 @@ Pasar generación de G1 a G2 cambia $i_{13}$ en $0.4 - 0.6 = -0.2\,\text{A}$ por
 Ese es el razonamiento de un **redespacho** por congestión.
 En el flujo de carga de cd los coeficientes equivalentes se llaman **factores de distribución de transferencia de potencia** (PTDF): la fracción de una transferencia entre dos barras que circula por cada línea.
 Se calculan con la matriz nodal de la red, una vez, y valen mientras la topología no cambie; abrir o cerrar una línea los cambia todos, y por eso la optimización de topología es una herramienta para aliviar congestiones.
+
+??? example "Código del ejemplo propio 4.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap04/propio_4_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_4_2.py"
+        --8<-- "src/course/apuntes/cap04/propio_4_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_4_2.m"
+        --8<-- "src/course/apuntes/cap04/propio_4_2.m"
+        ```
 
 *Libro: sección 4.3, figuras 4.6–4.14, ejemplos 4.3–4.5, pp. 130–135.*
 
@@ -767,7 +1103,6 @@ La transformación sirve para reducir paso a paso un circuito en escalera, alter
 
 Una fuente de tensión sin resistor en serie no se puede transformar y queda como está; es el caso de la fuente de 18 V del ejemplo 4.7.
 El ejemplo 4.6 reduce un circuito con dos fuentes independientes hasta dejar un divisor de corriente, y el 4.7 combina la transformación con una fuente controlada.
-Los problemas de práctica 4.6 y 4.7 (pp. 137–138) repiten los dos casos.
 
 ### Ejemplo 4.6 del libro: reducción por transformaciones
 
@@ -840,6 +1175,81 @@ El resistor de 2 Ω del circuito reducido disiparía $3.2^2/2 = 5.12\,\text{W}$,
 
 !!! warning "Errata del libro"
     Ejemplo 4.6, p. 137, dice $v_o\ (8 \parallel 2)(2\,\text{A})$; debe decir $v_o = (8 \parallel 2)(2\,\text{A})$, porque falta el signo igual entre $v_o$ y el producto.
+
+#### Problema de práctica 4.6: reducción con una fuente de tensión entre dos nodos
+
+Se pide, por transformación de fuentes, la corriente $i_o$ del resistor de 7 Ω de la figura 4.19, en un circuito con fuentes de 5 A, 3 A y 5 V (p. 137).
+Respuesta del libro: $i_o = 1.78\,\text{A}$.
+
+![Circuito del problema de práctica 4.6: de izquierda a derecha, un resistor de 6 Ω, una fuente de 5 A que inyecta hacia arriba y un resistor de 3 Ω, en paralelo entre el conductor superior izquierdo y la referencia; en el conductor superior, una fuente de 5 V con el − a la izquierda y el + a la derecha; después, un resistor de 7 Ω por el que baja io y una fuente de 3 A que inyecta hacia arriba; un resistor de 1 Ω en el conductor superior lleva a un resistor de 4 Ω que baja a la referencia.](img/cap04/fig-4-19.png)
+
+*Planteo.*
+Se llama 1 al nodo de la izquierda (6 Ω, 5 A y 3 Ω), 2 al del resistor de 7 Ω y la fuente de 3 A, y 3 al que une los resistores de 1 Ω y 4 Ω.
+El resistor de 7 Ω no se toca; todo lo demás se lleva a la forma de corriente en paralelo con él.
+La fuente de 5 V no tiene un resistor en serie propio, pero sí lo tendrá cuando el nodo 1 pase a la forma de tensión.
+
+*Ecuaciones.*
+
+1. En el nodo 1, los resistores de 6 Ω y 3 Ω en paralelo dan $2\,\Omega$, con la fuente de 5 A: en la forma de tensión, $5 \cdot 2 = 10\,\text{V}$ en serie con 2 Ω, con el $+$ hacia el nodo 1.
+2. La fuente de 5 V queda en serie con esa, en el mismo sentido: $15\,\text{V}$ en serie con 2 Ω, hasta el nodo 2.
+3. De vuelta a la forma de corriente: $15/2 = 7.5\,\text{A}$ que inyectan en el nodo 2, en paralelo con 2 Ω.
+4. A la derecha, los resistores de 1 Ω y 4 Ω están en serie: $5\,\Omega$ del nodo 2 a la referencia.
+
+En el nodo 2 quedan las fuentes de 7.5 A y 3 A en paralelo con 2 Ω, 7 Ω y 5 Ω:
+
+$$
+R_{eq} = \frac{1}{\tfrac12 + \tfrac17 + \tfrac15},
+\qquad
+v_2 = (7.5 + 3)\,R_{eq},
+\qquad
+i_o = \frac{v_2}{7}
+$$
+
+*Solución.*
+
+$$
+R_{eq} = \frac{70}{59} = 1.18644\,\Omega,
+\qquad
+v_2 = 10.5 \cdot 1.18644 = 12.4576\,\text{V},
+\qquad
+i_o = \frac{105}{59} = 1.7797\,\text{A}
+$$
+
+El libro redondea a 1.78 A.
+
+*Verificación.*
+En el circuito original, el nodo 1 y el nodo 2 forman un supernodo, con $v_2 = v_1 + 5$, y la LCK en el nodo 3 da $v_3 = 0.8\,v_2$.
+La LCK del supernodo es
+
+$$
+\frac{v_1}{6} + \frac{v_1}{3} + \frac{v_2}{7} + \frac{v_2 - v_3}{1} = 5 + 3
+\quad\Rightarrow\quad
+0.5\,(v_2 - 5) + \left(\tfrac17 + 0.2\right) v_2 = 8
+$$
+
+que da $v_2 = 12.4576\,\text{V}$, $v_1 = 7.4576\,\text{V}$ y $v_3 = 9.9661\,\text{V}$.
+Balance de potencia: la fuente de 5 A entrega $37.288\,\text{W}$, la de 3 A $37.373\,\text{W}$, y la de 5 V, recorrida por $5 - 7.4576/2 = 1.2712\,\text{A}$ del nodo 1 al nodo 2 (sale por su $+$), $6.356\,\text{W}$; en total, $81.017\,\text{W}$.
+Los resistores de 6 Ω, 3 Ω, 7 Ω, 1 Ω y 4 Ω absorben $9.269 + 18.539 + 22.170 + 6.208 + 24.831 = 81.017\,\text{W}$.
+
+??? example "Código del problema de práctica 4.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_4_6.py"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_4_6.m"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_6.m"
+        ```
 
 ### Ejemplo 4.7 del libro: transformación con una fuente controlada
 
@@ -921,12 +1331,65 @@ La suma de lo absorbido, $4.5 + 19.6875 + 56.8125$, da los $81\,\text{W}$.
 !!! warning "Errata del libro"
     Ejemplo 4.7, p. 138, dice «la fuente de tensión de 3 Ω»; debe decir **3 V**, porque es la fuente de 3 V de la figura 4.21b.
 
+#### Problema de práctica 4.7: transformación de una fuente controlada por corriente
+
+Se pide, por transformación de fuentes, la corriente $i_x$ del resistor de 10 Ω de la figura 4.22, en un circuito con una fuente de 4 A y una fuente de tensión controlada $2i_x$ (p. 138).
+Respuesta del libro: $i_x = 1.176\,\text{A}$.
+
 !!! warning "Errata del libro"
     P. 138, el recuadro del problema de práctica que sigue al ejemplo 4.7 dice «Problema de práctica 4.4»; debe decir **4.7**, porque así lo numera el pie de la figura 4.22.
 
-### Ejemplo: reducción de una escalera
+![Circuito del problema de práctica 4.7: una fuente de 4 A inyecta hacia arriba en el nodo superior, del que bajan un resistor de 10 Ω, recorrido por ix hacia abajo, y una rama con un resistor de 5 Ω en el conductor superior y la fuente de tensión controlada 2ix, con el − arriba y el + abajo.](img/cap04/fig-4-22.png)
 
-Ejemplo original.
+*Planteo.*
+Se llama $t$ al nodo superior, de tensión $v$, y la referencia es el conductor inferior; como $i_x$ baja por el resistor de 10 Ω, $v = 10\,i_x$.
+La fuente controlada está en serie con el resistor de 5 Ω y se puede transformar; el resistor de 10 Ω, que lleva la variable de control, se deja como está.
+
+*Ecuaciones.*
+La fuente de tensión $2i_x$ en serie con 5 Ω pasa a una fuente de corriente de $2i_x/5 = 0.4\,i_x$ en paralelo con 5 Ω.
+La flecha apunta hacia el terminal $+$ de la fuente original, que está abajo: la fuente transformada saca $0.4\,i_x$ del nodo $t$.
+Queda un solo nodo con tres resistores y dos fuentes de corriente, y su LCK es
+
+$$
+4 = i_x + \frac{v}{5} + 0.4\,i_x = i_x + 2\,i_x + 0.4\,i_x
+$$
+
+*Solución.*
+
+$$
+3.4\,i_x = 4
+\quad\Rightarrow\quad
+i_x = \frac{20}{17} = 1.1765\,\text{A},
+\qquad
+v = 11.765\,\text{V}
+$$
+
+*Verificación.*
+Sin transformar, la tensión del terminal superior de la fuente controlada es $-2i_x$, y la corriente que baja por la rama derecha es $(v + 2i_x)/5$; con $i_x = v/10$, la LCK en $t$ da $4 = 0.1\,v + 0.24\,v$, es decir $v = 11.765\,\text{V}$, igual que antes.
+Balance de potencia: la fuente de 4 A entrega $47.059\,\text{W}$; por la rama derecha bajan $2.8235\,\text{A}$, que entran a la fuente controlada por su terminal $-$, de modo que ésta entrega $2.3529 \cdot 2.8235 = 6.644\,\text{W}$; los resistores de 10 Ω y 5 Ω absorben $13.841 + 39.862 = 53.702\,\text{W}$, la suma de lo entregado.
+
+??? example "Código del problema de práctica 4.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_4_7.py"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_4_7.m"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_7.m"
+        ```
+
+### Ejemplo propio 4.3: reducción de una escalera
+
 Se busca la tensión $v_B$ del circuito:
 
 | Elemento | Entre nodos | Valor |
@@ -942,13 +1405,15 @@ Se busca la tensión $v_B$ del circuito:
 *Planteo.*
 Se reduce desde la izquierda hasta dejar una sola fuente de corriente en paralelo con la carga.
 
-*Solución.*
+*Ecuaciones.*
 
 1. La fuente de 36 V con 6 Ω en serie pasa a $36/6 = 6\,\text{A}$ en paralelo con 6 Ω.
 2. Los 6 Ω quedan en paralelo con los 12 Ω: $6 \parallel 12 = 4\,\Omega$, con la fuente de 6 A.
 3. Se vuelve a la forma de tensión: $6 \cdot 4 = 24\,\text{V}$ en serie con 4 Ω; sumando el resistor de 2 Ω, $24\,\text{V}$ en serie con 6 Ω.
 4. Otra vez a corriente: $24/6 = 4\,\text{A}$ en paralelo con 6 Ω, inyectados en $B$.
 5. En $B$ se suman las dos fuentes de corriente, $4 + 3 = 7\,\text{A}$, y los dos resistores en paralelo, $6 \parallel 12 = 4\,\Omega$.
+
+*Solución.*
 
 $$
 v_B = 7\,\text{A} \cdot 4\,\Omega = 28\,\text{V}
@@ -971,6 +1436,26 @@ Por la fuente de 36 V circulan $(36 - 26.67)/6 = 1.556\,\text{A}$: entrega $56\,
 La de 3 A eleva su corriente hasta 28 V: entrega $84\,\text{W}$.
 Los resistores absorben $14.52 + 59.26 + 0.89 + 65.33 = 140\,\text{W}$ (6 Ω, 12 Ω en $A$, 2 Ω y 12 Ω en $B$).
 Las potencias de los pasos intermedios no sirven para este balance: en el paso 1, por ejemplo, el resistor de 6 Ω en paralelo disiparía $26.67^2/6 = 118.5\,\text{W}$, no los 14.52 W reales.
+
+??? example "Código del ejemplo propio 4.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap04/propio_4_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_4_3.py"
+        --8<-- "src/course/apuntes/cap04/propio_4_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_4_3.m"
+        --8<-- "src/course/apuntes/cap04/propio_4_3.m"
+        ```
 
 *Libro: sección 4.4, ecuación (4.5), figuras 4.15–4.22, ejemplos 4.6–4.7, pp. 135–138.*
 
@@ -1073,7 +1558,6 @@ Es la idea de **fortaleza** de una fuente o de una barra, que se retoma en la se
     5. Comprobar con un valor de carga resolviendo el circuito completo.
 
 Los tres ejemplos del libro recorren los tres casos: sólo fuentes independientes (4.8), una fuente dependiente junto con una independiente (4.9) y sólo una fuente dependiente (4.10).
-Los problemas de práctica 4.8 a 4.10 (pp. 142–145) siguen el mismo orden.
 
 ### Ejemplo 4.8 del libro: una carga que cambia
 
@@ -1156,6 +1640,66 @@ En el equivalente, $R_{\text{Th}}$ disiparía $4 \cdot 3^2 = 36\,\text{W}$, mien
 
         ```matlab title="ejemplo_4_8.m"
         --8<-- "src/course/apuntes/cap04/ejemplo_4_8.m"
+        ```
+
+#### Problema de práctica 4.8: equivalente de Thevenin y la corriente de una carga
+
+Se pide el equivalente de Thevenin de lo que está a la izquierda de los terminales $a$-$b$ de la figura 4.30, y con él la corriente $I$ de la carga de 1 Ω (p. 142).
+Respuesta del libro: $V_{\text{Th}} = 6\,\text{V}$, $R_{\text{Th}} = 3\,\Omega$, $I = 1.5\,\text{A}$.
+
+![Circuito del problema de práctica 4.8: una fuente de 12 V (+ arriba) y un resistor de 6 Ω llegan a un nodo donde una fuente de 2 A inyecta hacia arriba; otro resistor de 6 Ω lleva al terminal a, del que baja un resistor de 4 Ω hasta el terminal b; entre a y b, la carga de 1 Ω con la corriente I hacia abajo.](img/cap04/fig-4-30.png)
+
+*Planteo.*
+Se retira la carga de 1 Ω.
+Se llama $m$ al nodo de la fuente de 2 A; el terminal $b$ es la referencia.
+$R_{\text{Th}}$ se obtiene apagando las fuentes (la de 12 V en cortocircuito, la de 2 A abierta) y $V_{\text{Th}}$ es la tensión de $a$ con los terminales abiertos.
+
+*Ecuaciones.*
+Con las fuentes apagadas, los dos resistores de 6 Ω quedan en serie y ese conjunto, en paralelo con el de 4 Ω.
+Con los terminales abiertos, la LCK en $m$ y en $a$ es
+
+$$
+\frac{v_m - 12}{6} + \frac{v_m - v_a}{6} = 2,
+\qquad
+\frac{v_a - v_m}{6} + \frac{v_a}{4} = 0
+$$
+
+*Solución.*
+
+$$
+R_{\text{Th}} = (6 + 6) \parallel 4 = 3\,\Omega
+$$
+
+La segunda ecuación da $v_a = 0.4\,v_m$; en la primera, $1.6\,v_m = 24$, $v_m = 15\,\text{V}$ y $V_{\text{Th}} = v_a = 6\,\text{V}$.
+Con la carga,
+
+$$
+I = \frac{V_{\text{Th}}}{R_{\text{Th}} + 1} = \frac{6}{4} = 1.5\,\text{A}
+$$
+
+*Verificación.*
+Con $a$ y $b$ en cortocircuito, la LCK en $m$ da $(v_m - 12)/6 + v_m/6 = 2$, es decir $v_m = 12\,\text{V}$, y por el segundo resistor de 6 Ω pasa $i_{sc} = 2\,\text{A}$: $V_{\text{Th}}/i_{sc} = 3\,\Omega$, el mismo valor de $R_{\text{Th}}$ por otro camino.
+En el circuito completo, con la carga de 1 Ω, el análisis nodal da $v_m = 12.75\,\text{V}$ y $v_a = 1.5\,\text{V}$, es decir $I = 1.5\,\text{A}$.
+Balance de potencia en ese caso: la fuente de 2 A entrega $25.5\,\text{W}$; a la de 12 V le entran 0.125 A por el terminal $+$ y absorbe $1.5\,\text{W}$; los resistores absorben $0.094 + 21.094 + 0.563 + 2.25 = 24\,\text{W}$ (6 Ω, 6 Ω, 4 Ω y la carga).
+
+??? example "Código del problema de práctica 4.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_4_8.py"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_4_8.m"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_8.m"
         ```
 
 ### Ejemplo 4.9 del libro: Thevenin con una fuente controlada
@@ -1250,6 +1794,66 @@ Balance: la fuente de 5 A entrega $22.22\,\text{W}$; la fuente controlada, que l
 Con las dos primeras correcciones, $i_1 = 1/6$, $i_2 = -1/18$ e $i_3 = -1/6\,\text{A}$, el valor que da el libro; con las ecuaciones tal como están impresas resultaría $i_3 = -1\,\text{A}$.
 Los resultados finales del ejemplo 4.9, $R_{\text{Th}} = 6\,\Omega$ y $V_{\text{Th}} = 20\,\text{V}$, están bien.
 
+#### Problema de práctica 4.9: Thevenin con una fuente controlada por corriente
+
+Se pide el equivalente de Thevenin del circuito de la figura 4.34 entre los terminales $a$ y $b$; el circuito tiene una fuente de 6 V y una fuente de corriente controlada $1.5I_x$ (p. 143).
+Respuesta del libro: $V_{\text{Th}} = 5.33\,\text{V}$, $R_{\text{Th}} = 0.44\,\Omega$.
+
+![Circuito del problema de práctica 4.9: una fuente de 6 V (+ arriba) y un resistor de 5 Ω llegan a un nodo del que baja una fuente de corriente controlada 1.5Ix que inyecta hacia arriba; de ese nodo, la corriente Ix circula hacia la derecha por un resistor de 3 Ω hasta el terminal a, del que baja un resistor de 4 Ω hasta el terminal b.](img/cap04/fig-4-34.png)
+
+*Planteo.*
+Se llama $m$ al nodo de la fuente controlada; $b$ es la referencia, y $I_x = (v_m - v_a)/3$.
+Como hay una fuente dependiente, $R_{\text{Th}}$ se obtiene con una fuente de prueba: se apaga la de 6 V, se inyecta 1 A en $a$ y $R_{\text{Th}} = v_a/1\,\text{A}$.
+$V_{\text{Th}}$ es la tensión de $a$ con los terminales abiertos.
+
+*Ecuaciones.*
+La LCK en $m$ y en $a$, con $i_p$ la corriente de prueba inyectada en $a$ y $E$ la fuente independiente:
+
+$$
+\frac{v_m - E}{5} + I_x - 1.5\,I_x = 0,
+\qquad
+\frac{v_a}{4} - I_x = i_p
+$$
+
+*Solución.*
+Con los terminales abiertos ($E = 6\,\text{V}$, $i_p = 0$): $I_x = v_a/4$ y $v_m = v_a + 3I_x = 1.75\,v_a$; la primera ecuación queda $(1.75\,v_a - 6)/5 = 0.125\,v_a$, es decir $1.125\,v_a = 6$:
+
+$$
+V_{\text{Th}} = \frac{16}{3} = 5.333\,\text{V}
+$$
+
+Con la prueba ($E = 0$, $i_p = 1\,\text{A}$): la primera ecuación da $v_m/5 = 0.5\,(v_m - v_a)/3$, es decir $v_m = -5\,v_a$, e $I_x = -2\,v_a$; la segunda queda $v_a/4 + 2\,v_a = 1$:
+
+$$
+R_{\text{Th}} = \frac{v_a}{1\,\text{A}} = \frac{4}{9} = 0.4444\,\Omega
+$$
+
+Sin la fuente controlada, la resistencia vista desde $a$ sería $(5 + 3) \parallel 4 = 2.667\,\Omega$; la fuente, que inyecta en $m$ 1.5 veces la corriente que sale por el resistor de 3 Ω, la reduce a 0.4444 Ω.
+
+*Verificación.*
+Con $a$ y $b$ en cortocircuito, $v_a = 0$ e $I_x = v_m/3$; la LCK en $m$ da $(v_m - 6)/5 = v_m/6$, es decir $v_m = 36\,\text{V}$, e $i_{sc} = I_x = 12\,\text{A}$.
+Entonces $V_{\text{Th}}/i_{sc} = (16/3)/12 = 4/9\,\Omega$, igual a la resistencia obtenida con la fuente de prueba.
+
+??? example "Código del problema de práctica 4.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_4_9.py"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_4_9.m"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_9.m"
+        ```
+
 ### Ejemplo 4.10 del libro: resistencia de Thevenin negativa
 
 Se pide el equivalente de Thevenin del circuito de la figura 4.35a, formado por una fuente de corriente controlada $2i_x$ y dos resistores, sin ninguna fuente independiente (pp. 143–145).
@@ -1327,6 +1931,71 @@ Entre $a$ y $b$, el circuito original entrega a la carga $64 - 16 - 32 = 16\,\te
 
         ```matlab title="ejemplo_4_10.m"
         --8<-- "src/course/apuntes/cap04/ejemplo_4_10.m"
+        ```
+
+#### Problema de práctica 4.10: resistencia de Thevenin negativa con una fuente controlada por tensión
+
+Se pide el equivalente de Thevenin entre $a$ y $b$ del circuito de la figura 4.36, que sólo tiene resistores y una fuente de tensión controlada $4v_x$ (p. 145).
+Respuesta del libro: $V_{\text{Th}} = 0\,\text{V}$, $R_{\text{Th}} = -7.5\,\Omega$.
+
+![Circuito del problema de práctica 4.10: a la izquierda, un resistor de 5 Ω con la tensión vx (+ arriba); en el conductor superior, un resistor de 10 Ω y la fuente de tensión controlada 4vx, con el + a la izquierda, hasta el terminal a; de a baja un resistor de 15 Ω hasta el terminal b, unido al conductor inferior.](img/cap04/fig-4-36.png)
+
+*Planteo.*
+Sin fuentes independientes no hay nada que produzca una tensión en vacío: $V_{\text{Th}} = 0$.
+Para $R_{\text{Th}}$ se inyecta 1 A en $a$ y se calcula $v_a$.
+Se llama $i$ a la corriente que va de $a$ hacia la izquierda por la fuente controlada, el resistor de 10 Ω y el de 5 Ω, y $p$ al nodo entre el resistor de 10 Ω y la fuente.
+
+*Ecuaciones.*
+La rama de la izquierda es una serie recorrida por $i$:
+
+$$
+v_x = 5\,i,
+\qquad
+v_p = v_x + 10\,i = 15\,i,
+\qquad
+v_a = v_p - 4v_x = -5\,i
+$$
+
+y la LCK en $a$ reparte la corriente de prueba entre esa rama y el resistor de 15 Ω:
+
+$$
+1 = \frac{v_a}{15} + i
+$$
+
+*Solución.*
+Con $i = -v_a/5$: $1 = v_a/15 - v_a/5 = -2\,v_a/15$, es decir
+
+$$
+v_a = -7.5\,\text{V},
+\qquad
+R_{\text{Th}} = -7.5\,\Omega
+$$
+
+La fuente controlada vale $4v_x = 30\,\text{V}$ y supera la caída en los resistores de su rama, $15\,i = 22.5\,\text{V}$: el terminal $a$ queda por debajo de la referencia aunque se le inyecte corriente.
+
+*Verificación.*
+Otra fuente de prueba: con 1 V aplicado entre $a$ y $b$, $i = -v_a/5 = -0.2\,\text{A}$ y la corriente que entra al circuito por $a$ es $1/15 - 0.2 = -0.1333\,\text{A}$.
+El cociente $1\,\text{V}/(-0.1333\,\text{A}) = -7.5\,\Omega$ coincide.
+Que la corriente entre por el terminal negativo de la fuente de prueba indica que el circuito le entrega potencia: la resistencia negativa es la fuente controlada vista desde afuera.
+
+??? example "Código del problema de práctica 4.10"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_10.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_4_10.py"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_4_10.m"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_10.m"
         ```
 
 *Libro: sección 4.5, ecuaciones (4.6)–(4.8), figuras 4.23–4.36, ejemplos 4.8–4.10, pp. 139–145.*
@@ -1407,7 +2076,6 @@ Dos situaciones límite:
 - si $R_{\text{Th}} = 0$ (una fuente de tensión ideal entre los terminales) no existe el equivalente de Norton, y si $R_{\text{Th}} \to \infty$ (una fuente de corriente ideal) no existe el de Thevenin; son los mismos casos en que no se puede transformar una fuente.
 
 Los dos ejemplos del libro aplican esa elección: el 4.11 calcula las tres cantidades en un circuito sin fuentes dependientes, y el 4.12 tiene una fuente controlada.
-Los problemas de práctica 4.11 y 4.12 (pp. 147–148) repiten los dos casos.
 
 ### Ejemplo 4.11 del libro: Norton por tres caminos
 
@@ -1494,6 +2162,64 @@ En el circuito completo, la carga en paralelo con el resistor de 5 Ω da $20/9 =
         --8<-- "src/course/apuntes/cap04/ejemplo_4_11.m"
         ```
 
+#### Problema de práctica 4.11: equivalente de Norton de una escalera con dos fuentes
+
+Se pide el equivalente de Norton entre $a$ y $b$ del circuito de la figura 4.42, con una fuente de 15 V y una de 4 A (p. 147).
+Respuesta del libro: $R_N = 4\,\Omega$ e $I_N = 4.5\,\text{A}$; el primer valor es una errata.
+
+![Circuito del problema de práctica 4.11: una fuente de 15 V (+ arriba) y un resistor de 3 Ω llegan a un nodo donde una fuente de 4 A inyecta hacia arriba; otro resistor de 3 Ω lleva al terminal a, del que baja un resistor de 6 Ω hasta el terminal b.](img/cap04/fig-4-42.png)
+
+!!! warning "Errata del libro"
+    Problema de práctica 4.11, p. 147, dice $R_N = 4\,\Omega$; debe decir $R_N = 3\,\Omega$, porque con las fuentes apagadas quedan $(3 + 3) \parallel 6 = 3\,\Omega$ entre $a$ y $b$.
+
+*Planteo.*
+Se llama $m$ al nodo de la fuente de 4 A; $b$ es la referencia.
+$R_N$ se obtiene con las fuentes apagadas, e $I_N$ es la corriente de cortocircuito de $a$ a $b$.
+
+*Ecuaciones.*
+Con la fuente de 15 V en cortocircuito y la de 4 A abierta, los dos resistores de 3 Ω quedan en serie y en paralelo con el de 6 Ω.
+Con $a$ y $b$ en cortocircuito, el resistor de 6 Ω no lleva corriente y la LCK en $m$ es
+
+$$
+\frac{v_m - 15}{3} + \frac{v_m}{3} = 4,
+\qquad
+I_N = \frac{v_m}{3}
+$$
+
+*Solución.*
+
+$$
+R_N = 6 \parallel 6 = 3\,\Omega,
+\qquad
+v_m = 13.5\,\text{V},
+\qquad
+I_N = 4.5\,\text{A}
+$$
+
+*Verificación.*
+Por transformaciones: 15 V con 3 Ω pasa a 5 A con 3 Ω; con la fuente de 4 A, 9 A en paralelo con 3 Ω, es decir 27 V en serie con 3 Ω; con el otro resistor de 3 Ω, 27 V en serie con 6 Ω, que vuelve a 4.5 A en paralelo con 6 Ω; en paralelo con el resistor de 6 Ω de la salida quedan 4.5 A con 3 Ω, el mismo equivalente.
+Con los terminales abiertos, el análisis nodal da $v_m = 20.25\,\text{V}$ y $V_{\text{Th}} = v_a = 13.5\,\text{V}$, que es $I_N R_N = 4.5 \cdot 3$; con $R_N = 4\,\Omega$ el producto sería 18 V, que no es la tensión en vacío del circuito.
+
+??? example "Código del problema de práctica 4.11"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_11.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_4_11.py"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_4_11.m"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_11.m"
+        ```
+
 ### Ejemplo 4.12 del libro: Norton con una fuente controlada
 
 Se piden $R_N$ e $I_N$ en $a$-$b$ para el circuito de la figura 4.43, con una fuente de 10 V y una fuente de corriente controlada $2i_x$ (p. 148).
@@ -1560,6 +2286,64 @@ Balance de potencia con esa carga: del terminal $+$ de la fuente de 10 V salen $
 !!! warning "Errata del libro"
     Ejemplo 4.12, p. 148, dice $i_s = 10/4 = 2.5\,\text{A}$; debe decir $i_x$, porque es la corriente del resistor de 4 Ω, la variable de control que usa la línea siguiente.
 
+#### Problema de práctica 4.12: Norton con una fuente controlada por la tensión de salida
+
+Se pide el equivalente de Norton entre $a$ y $b$ del circuito de la figura 4.45, con una fuente de 10 A y una fuente de tensión controlada $2v_x$, donde $v_x$ es la tensión del resistor de 2 Ω (p. 148).
+Respuesta del libro: $R_N = 1\,\Omega$, $I_N = 10\,\text{A}$.
+
+![Circuito del problema de práctica 4.12: a la izquierda, un resistor de 6 Ω y una fuente de 10 A que inyecta hacia arriba, en paralelo; en el conductor superior, la fuente de tensión controlada 2vx con el + a la izquierda, hasta el terminal a; de a baja un resistor de 2 Ω con la tensión vx (+ arriba) hasta el terminal b.](img/cap04/fig-4-45.png)
+
+*Planteo.*
+Se llama $n$ al nodo de la izquierda; $b$ es la referencia.
+La tensión de control es la de la salida, $v_x = v_a$, y la fuente controlada fija $v_n - v_a = 2v_x$, es decir $v_n = 3v_a$.
+$I_N$ es la corriente de cortocircuito; $R_N$ se obtiene con una fuente de prueba, porque hay una fuente dependiente.
+
+*Ecuaciones.*
+Los nodos $n$ y $a$ forman un supernodo; con una corriente de prueba $i_p$ inyectada en $a$ y la fuente de 10 A, su LCK es
+
+$$
+\frac{v_n}{6} + \frac{v_a}{2} = 10 + i_p,
+\qquad
+v_n = 3\,v_a
+$$
+
+*Solución.*
+Con $a$ y $b$ en cortocircuito, $v_x = 0$: la fuente controlada vale cero, $v_n = 0$, el resistor de 6 Ω no lleva corriente y los 10 A pasan por el cortocircuito:
+
+$$
+I_N = 10\,\text{A}
+$$
+
+Con la fuente de 10 A apagada e $i_p = 1\,\text{A}$: $3v_a/6 + v_a/2 = 1$, es decir $v_a = 1\,\text{V}$ y
+
+$$
+R_N = \frac{v_a}{i_p} = 1\,\Omega
+$$
+
+*Verificación.*
+Con los terminales abiertos y la fuente de 10 A: $v_a/2 + v_a/2 = 10$, es decir $V_{\text{Th}} = 10\,\text{V}$, igual a $I_N R_N = 10 \cdot 1$.
+Balance de potencia en vacío: la fuente de 10 A, a $v_n = 30\,\text{V}$, entrega $300\,\text{W}$; la controlada, de 20 V, es recorrida por 5 A que entran por su terminal $+$ y absorbe $100\,\text{W}$; los resistores de 6 Ω y 2 Ω absorben $150 + 50 = 200\,\text{W}$.
+
+??? example "Código del problema de práctica 4.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_4_12.py"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_4_12.m"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_12.m"
+        ```
+
 ### En una red de potencia: nivel de cortocircuito y fortaleza
 
 En un estudio de cortocircuito se hace exactamente el experimento de Norton: se une una barra con la referencia (una falla) y se calcula la corriente.
@@ -1574,9 +2358,8 @@ Un nivel de cortocircuito alto significa $R_{\text{Th}}$ pequeña: la barra es *
 Para cargas pequeñas la caída relativa de tensión es aproximadamente el cociente entre la potencia de la carga y la de cortocircuito, porque $R_{\text{Th}}/(R_{\text{Th}} + R_L) \approx R_{\text{Th}}/R_L$.
 El mismo número tiene una consecuencia desfavorable: los interruptores de la barra tienen que poder cortar esa corriente de falla.
 
-### Ejemplo: equivalente de una red vista desde una barra
+### Ejemplo propio 4.5: equivalente de una red vista desde una barra
 
-Ejemplo original.
 Dos generadores de cd alimentan una barra de carga, la 3:
 
 | Elemento | Entre nodos | Valor |
@@ -1650,6 +2433,26 @@ $$
 
 La corriente de falla baja de 370 A a 120 A, al 32 % (algo menos de un tercio), pero la barra se debilita: con la misma carga de 10 Ω la tensión cae a $240 \cdot 10/12 = 200\,\text{V}$, un 16.7 % por debajo de la tensión en vacío.
 Los dos efectos del mismo número son los que se ponderan en una decisión de topología: abrir líneas o separar barras es una forma real de limitar corrientes de cortocircuito que exceden la capacidad de los interruptores, y su costo es una red más débil, con peor tensión y menos caminos para la potencia.
+
+??? example "Código del ejemplo propio 4.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap04/propio_4_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_4_5.py"
+        --8<-- "src/course/apuntes/cap04/propio_4_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_4_5.m"
+        --8<-- "src/course/apuntes/cap04/propio_4_5.m"
+        ```
 
 *Libro: sección 4.6, ecuaciones (4.9)–(4.12c), figuras 4.37–4.45, ejemplos 4.11–4.12, pp. 145–148.*
 
@@ -1931,6 +2734,64 @@ El rendimiento real es del 46.9 %, no del 50 % del equivalente.
         --8<-- "src/course/apuntes/cap04/ejemplo_4_13.m"
         ```
 
+#### Problema de práctica 4.13: carga óptima con una fuente controlada
+
+Se pide el valor de $R_L$ que recibe la máxima potencia del circuito de la figura 4.52 y el valor de esa potencia (p. 152).
+Respuesta del libro: $R_L = 4.22\,\Omega$, $p_{\text{máx}} = 2.901\,\text{W}$.
+
+![Circuito del problema de práctica 4.13: una fuente de 9 V (+ arriba) y un resistor de 2 Ω con la tensión vx (+ a la izquierda) llegan a un nodo central; de ese nodo baja un resistor de 1 Ω en serie con la fuente de tensión controlada 3vx (+ arriba); un resistor de 4 Ω lleva del nodo central a la carga RL, que baja al conductor inferior.](img/cap04/fig-4-52.png)
+
+*Planteo.*
+Por (4.23), la carga óptima es $R_L = R_{\text{Th}}$, el equivalente visto desde los terminales de la carga.
+Se llama $m$ al nodo central; $v_x = 9 - v_m$.
+Como hay una fuente dependiente, $R_{\text{Th}} = V_{\text{Th}}/i_{sc}$, con la tensión en vacío y la corriente de cortocircuito.
+
+*Ecuaciones.*
+La corriente que baja por la rama del resistor de 1 Ω es $v_m - 3v_x$.
+Con los terminales abiertos, el resistor de 4 Ω no lleva corriente y $V_{\text{Th}} = v_m$; en cortocircuito se suma la corriente $v_m/4$ que va por él:
+
+$$
+\frac{9 - v_m}{2} = v_m - 3(9 - v_m)
+\qquad\text{(abierto)},
+\qquad
+\frac{9 - v_m}{2} = v_m - 3(9 - v_m) + \frac{v_m}{4}
+\qquad\text{(en corto)}
+$$
+
+*Solución.*
+Abierto: $4.5\,v_m = 31.5$, $V_{\text{Th}} = 7\,\text{V}$.
+En corto: $4.75\,v_m = 31.5$, $v_m = 6.6316\,\text{V}$ e $i_{sc} = v_m/4 = 1.6579\,\text{A}$.
+
+$$
+R_L = R_{\text{Th}} = \frac{7}{1.6579} = \frac{38}{9} = 4.2222\,\Omega,
+\qquad
+p_{\text{máx}} = \frac{V_{\text{Th}}^2}{4R_{\text{Th}}} = \frac{49}{16.889} = 2.9013\,\text{W}
+$$
+
+*Verificación.*
+En el circuito completo con $R_L = 38/9\,\Omega$, la LCK en $m$ es $31.5 = (4.5 + 9/74)\,v_m$, que da $v_m = 6.8158\,\text{V}$; la corriente de la carga es $v_m/(4 + 38/9) = 0.82895\,\text{A}$ y su potencia, $0.82895^2 \cdot 4.2222 = 2.9013\,\text{W}$.
+Con cargas vecinas la potencia es menor: $2.8992\,\text{W}$ con 4 Ω y $2.8807\,\text{W}$ con 5 Ω.
+
+??? example "Código del problema de práctica 4.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_4_13.py"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_4_13.m"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_13.m"
+        ```
+
 *Libro: sección 4.8, ecuaciones (4.21)–(4.24), figuras 4.48–4.52, ejemplo 4.13, pp. 150–152.*
 
 ## 4.9 Comprobación de teoremas de circuitos con PSpice
@@ -1950,7 +2811,7 @@ Con una fuente de tensión de prueba $V_p$, la corriente que sale del circuito p
 Dos puntos de cada barrido bastarían; con más puntos se comprueba además que la característica es una recta, es decir, que el circuito es lineal.
 
 El libro lo hace con PSpice y su editor de esquemas (fuentes ISRC y VSRC, barrido de cd y gráfico en Probe).
-Los ejemplos 4.14 y 4.15 se resuelven aquí con ngspice, que lee el mismo formato de netlist; el problema de práctica 4.14 (p. 154) pide repetir el procedimiento con el circuito del problema de práctica 4.9.
+Los ejemplos 4.14 y 4.15 se resuelven aquí con ngspice, que lee el mismo formato de netlist.
 
 ### Ejemplo 4.14 del libro: los equivalentes con PSpice
 
@@ -2020,6 +2881,66 @@ El libro obtiene lo mismo con PSpice; sus valores para Norton, $I_N = 3.335\,\te
         --8<-- "src/course/apuntes/cap04/ejemplo_4_14.m"
         ```
 
+#### Problema de práctica 4.14: el problema de práctica 4.9 con el simulador
+
+Se pide repetir con el simulador el equivalente de Thevenin del problema de práctica 4.9, el circuito de la figura 4.34 (p. 154).
+Respuesta del libro: $V_{\text{Th}} = 5.33\,\text{V}$, $R_{\text{Th}} = 0.44\,\Omega$.
+
+![Circuito del problema de práctica 4.14, el mismo del problema de práctica 4.9: una fuente de 6 V (+ arriba) y un resistor de 5 Ω llegan a un nodo del que baja una fuente de corriente controlada 1.5Ix que inyecta hacia arriba; la corriente Ix circula por un resistor de 3 Ω hasta el terminal a, del que baja un resistor de 4 Ω hasta el terminal b.](img/cap04/fig-4-34.png)
+
+*Planteo.*
+Como en el ejemplo 4.14, se conecta en $a$ una fuente de prueba y se barre su valor; dos puntos de cada barrido bastan, porque la característica es una recta.
+Una fuente de corriente $I_p$ de 0 y 1 A da $V_{\text{Th}}$ (con 0 A) y $R_{\text{Th}}$ (lo que sube $v_a$ por cada ampere); una fuente de tensión $V_p$ de 0 y 1 V da $I_N$ (con 0 V) y la pendiente $G_N = 1/R_{\text{Th}}$.
+En ngspice, la fuente controlada por corriente es un elemento `F` que lee la corriente de una fuente de 0 V en serie con el resistor de 3 Ω.
+
+*Ecuaciones.*
+La recta en los terminales y su forma de Norton son
+
+$$
+v_a = V_{\text{Th}} + R_{\text{Th}}\, I_p,
+\qquad
+i = I_N - G_N\, V_p
+$$
+
+con $i$ la corriente que sale del circuito por $a$ y entra a la fuente de prueba por su terminal $+$.
+
+*Solución.*
+Los cuatro puntos son $v_a = 5.3333\,\text{V}$ con $I_p = 0$, $v_a = 5.7778\,\text{V}$ con $I_p = 1\,\text{A}$, $i = 12\,\text{A}$ con $V_p = 0$ e $i = 9.75\,\text{A}$ con $V_p = 1\,\text{V}$:
+
+$$
+V_{\text{Th}} = 5.333\,\text{V},
+\qquad
+R_{\text{Th}} = 0.4444\,\Omega,
+\qquad
+I_N = 12\,\text{A},
+\qquad
+G_N = 2.25\,\text{S}
+$$
+
+*Verificación.*
+Los dos barridos son la misma recta: $1/G_N = 0.4444\,\Omega = R_{\text{Th}}$ y $I_N/G_N = 5.333\,\text{V} = V_{\text{Th}}$.
+Los valores coinciden con los del cálculo a mano del problema de práctica 4.9, incluida la corriente de cortocircuito de 12 A.
+
+??? example "Código del problema de práctica 4.14"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_14.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_4_14.py"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_4_14.m"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_14.m"
+        ```
+
 ### Ejemplo 4.15 del libro: barrido de la carga
 
 Se pide la potencia máxima que una fuente de 1 V con 1 kΩ en serie entrega a una carga variable $R_L$, obtenida con un barrido (figura 4.55, pp. 154–155).
@@ -2072,6 +2993,58 @@ En el máximo, la corriente es de 0.5 mA y la fuente entrega $1 \cdot 0.5\,\text
 
         ```matlab title="ejemplo_4_15.m"
         --8<-- "src/course/apuntes/cap04/ejemplo_4_15.m"
+        ```
+
+#### Problema de práctica 4.15: el barrido con una resistencia interna de 2 kΩ
+
+Se pide la máxima potencia que recibe $R_L$ si en el circuito de la figura 4.55 el resistor de 1 kΩ se reemplaza por uno de 2 kΩ (p. 155).
+Respuesta del libro: 125, sin unidad; el valor es 125 μW.
+
+![Circuito del problema de práctica 4.15, el de la figura 4.55: una fuente de 1 V (+ arriba) en serie con un resistor, que en este problema es de 2 kΩ en lugar de 1 kΩ, y una carga variable RL.](img/cap04/fig-4-55.png)
+
+*Planteo.*
+El circuito sigue teniendo la forma de un equivalente de Thevenin, ahora con $V_{\text{Th}} = 1\,\text{V}$ y $R_{\text{Th}} = 2\,\text{k}\Omega$.
+Se repite el barrido del ejemplo 4.15, de 100 Ω a 5 kΩ en pasos de 100 Ω.
+
+*Ecuaciones.*
+
+$$
+p = \left(\frac{1}{2000 + R_L}\right)^2 R_L,
+\qquad
+p_{\text{máx}} = \frac{V_{\text{Th}}^2}{4R_{\text{Th}}}
+$$
+
+*Solución.*
+El máximo del barrido está en $R_L = 2\,\text{k}\Omega$, igual a la nueva $R_{\text{Th}}$:
+
+$$
+p_{\text{máx}} = \frac{1}{4 \cdot 2000} = 125\,\mu\text{W}
+$$
+
+Duplicar la resistencia interna reduce la máxima potencia a la mitad (de 250 μW a 125 μW) y lleva el máximo a una carga dos veces mayor.
+
+*Verificación.*
+Las cargas de 1 kΩ y 4 kΩ, recíprocas respecto de 2 kΩ ($1000 \cdot 4000 = 2000^2$), reciben la misma potencia, $1000/3000^2 = 4000/6000^2 = 111.1\,\mu\text{W}$, menor que la del máximo.
+En el máximo la corriente es $1/4000 = 0.25\,\text{mA}$ y la fuente entrega $250\,\mu\text{W}$, el doble de lo que recibe la carga.
+
+??? example "Código del problema de práctica 4.15"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_15.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_4_15.py"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_4_15.m"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_15.m"
         ```
 
 *Libro: sección 4.9, figuras 4.53–4.57, ejemplos 4.14–4.15, pp. 152–155; apéndice D.*
@@ -2197,6 +3170,63 @@ El efecto de carga crece con la corriente: con 72 Ω la tensión cae un 3.2 % re
 !!! warning "Errata del libro"
     Ejemplo 4.16, p. 157, dice $i_L = v_L/R_L = 12^2/72 = 1/6\,\text{A}$; debe decir $12/72$, porque $v_L = 12\,\text{V}$ y $12^2/72$ vale 2.
 
+#### Problema de práctica 4.16: el modelo de un amplificador
+
+Un amplificador presenta 9 V en vacío y 8 V cuando se le conecta un altavoz de 20 Ω; se pide la tensión con un altavoz de 10 Ω (pp. 157–158).
+Respuesta del libro: 7.2 V.
+
+![Esquema del problema de práctica 4.16: el amplificador, dentro de un recuadro, es una fuente vs (+ arriba) en serie con su resistencia interna Rs; en sus terminales se conecta el altavoz, una resistencia RL de 20 Ω o de 10 Ω, con la tensión vL (+ arriba).](img/cap04/esquema-amplificador-altavoz.png)
+
+*Planteo.*
+El amplificador se modela como en la sección 4.10.1: una fuente $v_s$ en serie con $R_s$.
+La medición en vacío da $v_s$, y la medición con el altavoz de 20 Ω, $R_s$.
+
+*Ecuaciones.*
+
+$$
+v_s = v_{oc},
+\qquad
+i_L = \frac{v_L}{R_L},
+\qquad
+R_s = \frac{v_s - v_L}{i_L},
+\qquad
+v = \frac{R_L'}{R_s + R_L'}\, v_s
+$$
+
+con $R_L' = 10\,\Omega$ en el último paso.
+
+*Solución.*
+$v_s = 9\,\text{V}$; con el altavoz de 20 Ω, $i_L = 8/20 = 0.4\,\text{A}$ y $R_s = 1/0.4 = 2.5\,\Omega$.
+Con el de 10 Ω:
+
+$$
+v = \frac{10}{2.5 + 10} \cdot 9 = 7.2\,\text{V}
+$$
+
+*Verificación.*
+La fórmula sin pasar por la corriente da el mismo modelo: $R_s = 20\,(9/8 - 1) = 2.5\,\Omega$, y el divisor con 20 Ω reproduce la medición, $9 \cdot 20/22.5 = 8\,\text{V}$.
+Con 10 Ω la corriente es $9/12.5 = 0.72\,\text{A}$ y la tensión en los terminales, $9 - 2.5 \cdot 0.72 = 7.2\,\text{V}$; el altavoz recibe $5.184\,\text{W}$, frente a los $3.2\,\text{W}$ del de 20 Ω.
+
+??? example "Código del problema de práctica 4.16"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_16.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_4_16.py"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_16.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_4_16.m"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_16.m"
+        ```
+
 ### 4.10.2 Medición de la resistencia
 
 El puente de Wheatstone mide una resistencia desconocida $R_x$ comparándola con resistencias conocidas, sin depender de la exactitud de un voltímetro.
@@ -2252,6 +3282,8 @@ El puente equilibrado es el caso $V_{\text{Th}} = 0$ de (4.31): la corriente es 
 
 En el puente de la figura 4.63, $R_1 = 500\,\Omega$ y $R_3 = 200\,\Omega$, y el galvanómetro marca cero cuando $R_2$ se ajusta a 125 Ω; se pide $R_x$ (p. 158).
 
+![Puente de Wheatstone del ejemplo 4.17 (figura 4.63): la fuente v alimenta dos divisores en paralelo, R1 = 500 Ω arriba y R2 = 125 Ω (ajustable) abajo a la izquierda, R3 = 200 Ω arriba y Rx abajo a la derecha; el galvanómetro une los puntos medios.](img/cap04/fig-4-63.png)
+
 *Planteo.*
 Con el galvanómetro en cero, los dos puntos medios están a la misma tensión y vale la condición de equilibrio (4.30).
 No hacen falta la tensión de la fuente ni la resistencia del galvanómetro, que el enunciado no da.
@@ -2287,6 +3319,48 @@ Si la resistencia medida fuera de 51 Ω, un 2 % mayor, $v_2 = 10 \cdot 51/251 = 
 
         ```matlab title="ejemplo_4_17.m"
         --8<-- "src/course/apuntes/cap04/ejemplo_4_17.m"
+        ```
+
+#### Problema de práctica 4.17: la resistencia que equilibra el puente
+
+En un puente de Wheatstone con $R_1 = R_3 = 1\,\text{k}\Omega$, el galvanómetro marca cero cuando $R_2$ se ajusta a 3.2 kΩ; se pide la resistencia desconocida (p. 159).
+Respuesta del libro: $R_x = 3.2\,\text{k}\Omega$.
+
+![Puente de Wheatstone del problema de práctica 4.17 (figura 4.63): la fuente v alimenta dos divisores en paralelo, R1 = 1 kΩ arriba y R2 = 3.2 kΩ (ajustable) abajo a la izquierda, R3 = 1 kΩ arriba y Rx abajo a la derecha; el galvanómetro une los puntos medios.](img/cap04/fig-4-63.png)
+
+*Planteo.*
+Con el galvanómetro en cero, los dos puntos medios están a la misma tensión y vale la condición de equilibrio (4.30); no hacen falta la tensión de la fuente ni la resistencia del galvanómetro.
+
+*Ecuaciones.*
+
+$$
+R_x = \frac{R_3}{R_1}\, R_2
+$$
+
+*Solución.*
+
+$$
+R_x = \frac{1}{1} \cdot 3.2\,\text{k}\Omega = 3.2\,\text{k}\Omega
+$$
+
+Con $R_1 = R_3$, la lectura de $R_2$ en el equilibrio es directamente $R_x$.
+
+*Verificación.*
+Cada divisor por separado: $v_1 = v \cdot 3.2/(1 + 3.2) = 0.7619\,v$ y $v_2 = v \cdot 3.2/(1 + 3.2) = 0.7619\,v$, iguales para cualquier $v$.
+Los productos cruzados coinciden: $R_2 R_3 = 3.2 \cdot 1 = 3.2\,\text{k}\Omega^2$ y $R_1 R_x = 1 \cdot 3.2 = 3.2\,\text{k}\Omega^2$.
+
+??? example "Código del problema de práctica 4.17"
+
+    === "Python"
+
+        ```python title="problema_de_practica_4_17.py"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_17.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_4_17.m"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_17.m"
         ```
 
 ### Ejemplo 4.18 del libro: un puente desequilibrado
@@ -2371,9 +3445,80 @@ Balance de potencia: la fuente entrega $220 \cdot (36.311 + 264.854)\,\text{mA} 
         --8<-- "src/course/apuntes/cap04/ejemplo_4_18.m"
         ```
 
-### Ejemplo: sensibilidad de un puente casi equilibrado
+#### Problema de práctica 4.18: la corriente del galvanómetro en un puente desequilibrado
 
-Ejemplo original.
+Se pide la corriente del galvanómetro, de 14 Ω, en el puente de la figura 4.66, alimentado por una batería de 16 V (p. 160).
+Respuesta del libro: 64 mA.
+
+![Circuito del problema de práctica 4.18: un puente en forma de rombo; del vértice superior salen un resistor de 20 Ω hacia el vértice izquierdo y uno de 30 Ω hacia el derecho; del vértice inferior, uno de 60 Ω hacia el izquierdo y uno de 40 Ω hacia el derecho; el galvanómetro G en serie con un resistor de 14 Ω une el vértice superior con el inferior; la batería de 16 V, con la placa larga (+) del lado izquierdo, une los vértices izquierdo y derecho por abajo.](img/cap04/fig-4-66.png)
+
+*Planteo.*
+Se llama $t$ al vértice superior, $n$ al inferior, $l$ al izquierdo y $r$ al derecho, que es la referencia; la batería fija $v_l = 16\,\text{V}$.
+El galvanómetro con sus 14 Ω es la carga: se retira y se busca el equivalente de Thevenin entre $t$ y $n$, con $t$ como terminal positivo.
+
+*Ecuaciones.*
+Sin el galvanómetro, cada mitad es un divisor entre $l$ y $r$; con la batería en cortocircuito, $l$ y $r$ quedan unidos y cada par de resistores que llega a un mismo vértice queda en paralelo:
+
+$$
+v_t = \frac{30}{20 + 30} \cdot 16,
+\qquad
+v_n = \frac{40}{60 + 40} \cdot 16,
+\qquad
+R_{\text{Th}} = 20 \parallel 30 + 60 \parallel 40
+$$
+
+*Solución.*
+
+$$
+v_t = 9.6\,\text{V},
+\quad
+v_n = 6.4\,\text{V},
+\qquad
+V_{\text{Th}} = 3.2\,\text{V},
+\qquad
+R_{\text{Th}} = 12 + 24 = 36\,\Omega
+$$
+
+$$
+I = \frac{V_{\text{Th}}}{R_{\text{Th}} + 14} = \frac{3.2}{50} = 64\,\text{mA}
+$$
+
+La corriente va de $t$ hacia $n$ por el galvanómetro.
+
+*Verificación.*
+Con el galvanómetro conectado, la LCK en $t$ y en $n$ es
+
+$$
+\frac{v_t - 16}{20} + \frac{v_t}{30} + \frac{v_t - v_n}{14} = 0,
+\qquad
+\frac{v_n - 16}{60} + \frac{v_n}{40} + \frac{v_n - v_t}{14} = 0
+$$
+
+que da $v_t = 8.832\,\text{V}$ y $v_n = 7.936\,\text{V}$, e $I = 0.896/14 = 64\,\text{mA}$.
+Balance de potencia: la batería entrega $16 \cdot 0.4928 = 7.8848\,\text{W}$, y los resistores de 20 Ω, 30 Ω, 60 Ω, 40 Ω y 14 Ω absorben $2.5690 + 2.6001 + 1.0838 + 1.5745 + 0.0573 = 7.8848\,\text{W}$.
+
+??? example "Código del problema de práctica 4.18"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_18.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_4_18.py"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_18.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_4_18.m"
+        --8<-- "src/course/apuntes/cap04/problema_de_practica_4_18.m"
+        ```
+
+### Ejemplo propio 4.7: sensibilidad de un puente casi equilibrado
+
 Un puente se alimenta con $v = 10\,\text{V}$ y tiene $R_1 = R_3 = 1\,\text{k}\Omega$ y $R_2 = 2\,\text{k}\Omega$, así que está equilibrado con $R_x = 2\,\text{k}\Omega$.
 La resistencia medida sube a $R_x = 2.1\,\text{k}\Omega$ (un 5 % más) y el galvanómetro tiene $R_m = 50\,\Omega$.
 Se pide la corriente del galvanómetro y cómo depende del desequilibrio.
@@ -2382,6 +3527,17 @@ Se pide la corriente del galvanómetro y cómo depende del desequilibrio.
 
 *Planteo.*
 Thevenin desde los terminales del galvanómetro, con el terminal de $v_1$ (unión de $R_1$ y $R_2$) como positivo.
+
+*Ecuaciones.*
+Las ecuaciones (4.31), con las salidas de los dos divisores:
+
+$$
+V_{\text{Th}} = \frac{R_2}{R_1 + R_2}\, v - \frac{R_x}{R_3 + R_x}\, v,
+\qquad
+R_{\text{Th}} = R_1 \parallel R_2 + R_3 \parallel R_x,
+\qquad
+I = \frac{V_{\text{Th}}}{R_{\text{Th}} + R_m}
+$$
 
 *Solución.*
 
@@ -2415,6 +3571,26 @@ El galvanómetro carga a los dos divisores: las tensiones con él conectado ya n
 Para desequilibrios pequeños la corriente es casi proporcional al cambio de $R_x$: unos 1.6 μA por cada 0.1 %.
 Un galvanómetro que resuelve 1 μA detecta entonces variaciones de menos de una parte en mil.
 Es el principio de los sensores con galgas extensométricas o con termorresistencias: el elemento sensible es $R_x$ y el puente convierte su pequeño cambio de resistencia en una señal que parte de cero.
+
+??? example "Código del ejemplo propio 4.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap04/propio_4_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_4_7.py"
+        --8<-- "src/course/apuntes/cap04/propio_4_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_4_7.m"
+        --8<-- "src/course/apuntes/cap04/propio_4_7.m"
+        ```
 
 *Libro: sección 4.10, ecuaciones (4.25)–(4.31), figuras 4.58–4.66, ejemplos 4.16–4.18, pp. 155–160.*
 

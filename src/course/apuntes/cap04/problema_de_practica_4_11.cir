@@ -1,0 +1,25 @@
+Problema de practica 4.11 - equivalente de Norton (figura 4.42)
+* s: + de la fuente de 15 V; m: nodo de la fuente de 4 A; a: terminal (b es la referencia).
+* Copias: _o abierta (VTh); _p con 1 A en a (RN = lo que sube v(a)); _c con a en corto (IN = i(vsc)).
+V15_o s_o 0 DC 15
+R3a_o s_o m_o 3
+I4_o 0 m_o DC 4
+R3b_o m_o a_o 3
+R6_o a_o 0 6
+V15_p s_p 0 DC 15
+R3a_p s_p m_p 3
+I4_p 0 m_p DC 4
+R3b_p m_p a_p 3
+R6_p a_p 0 6
+Ip_p 0 a_p DC 1
+V15_c s_c 0 DC 15
+R3a_c s_c m_c 3
+I4_c 0 m_c DC 4
+R3b_c m_c a_c 3
+R6_c a_c 0 6
+Vsc_c a_c 0 DC 0
+* respuesta: RN = v(a_p)-v(a_o)
+* respuesta: IN = i(vsc_c)
+* respuesta: VTh = v(a_o)
+.op
+.end

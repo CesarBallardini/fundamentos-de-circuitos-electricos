@@ -1,0 +1,16 @@
+Ejemplo propio 1.4 - una fuente que absorbe potencia
+* Cuatro ramas en paralelo entre a y tierra (el nodo b). El resistor fija ix = 10/2.5 = 4 A;
+* Vx (0 V) mide ix, que controla F3 = 0.5 ix.
+I1 0 a DC 6
+Vx a x DC 0
+R2 x 0 2.5
+F3 0 a Vx 0.5
+V4 a 0 DC 10
+* Potencia absorbida = tension del + al - por la corriente que entra por el +.
+* respuesta: p1 = -v(a)*6
+* respuesta: p2 = v(a)*i(vx)
+* respuesta: p3 = -v(a)*0.5*i(vx)
+* respuesta: p4 = v(a)*i(v4)
+* respuesta: i4 = i(v4)
+.op
+.end

@@ -1,0 +1,26 @@
+Problema de practica 4.13 - carga de maxima potencia (figura 4.52)
+* s: + de la fuente de 9 V; m: nodo central; d: + de la fuente controlada, E1 = 3 vx con vx = v(s) - v(m).
+* Copias: _o con a abierto (VTh), _c con a en corto (isc = i(vsc)), _l con la carga RL = 38/9 ohm.
+V9_o s_o 0 DC 9
+R2_o s_o m_o 2
+R1_o m_o d_o 1
+E1_o d_o 0 s_o m_o 3
+R4_o m_o a_o 4
+Rabierto_o a_o 0 1e12
+V9_c s_c 0 DC 9
+R2_c s_c m_c 2
+R1_c m_c d_c 1
+E1_c d_c 0 s_c m_c 3
+R4_c m_c a_c 4
+Vsc_c a_c 0 DC 0
+V9_l s_l 0 DC 9
+R2_l s_l m_l 2
+R1_l m_l d_l 1
+E1_l d_l 0 s_l m_l 3
+R4_l m_l a_l 4
+RL_l a_l 0 4.222222222222
+* respuesta: VTh = v(a_o)
+* respuesta: RTh = v(a_o)/i(vsc_c)
+* respuesta: p máx = v(a_l)*v(a_l)/4.222222222222
+.op
+.end

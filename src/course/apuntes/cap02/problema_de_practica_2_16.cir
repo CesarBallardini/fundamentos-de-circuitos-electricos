@@ -1,0 +1,30 @@
+Problema de practica 2.16 - diez lamparas en paralelo y diez en serie, de 40 W cada una
+* Paralelo: cada lampara recibe 110 V y disipa 40 W, R = 110^2/40 = 302.5 ohm. Vm mide la corriente de una.
+Vp p 0 DC 110
+Vm p p1 DC 0
+RP1 p1 0 302.5
+RP2 p 0 302.5
+RP3 p 0 302.5
+RP4 p 0 302.5
+RP5 p 0 302.5
+RP6 p 0 302.5
+RP7 p 0 302.5
+RP8 p 0 302.5
+RP9 p 0 302.5
+RP10 p 0 302.5
+* Serie: las diez disipan 400 W con 110 V, I = 400/110 A, y cada una R = 40/I^2 = 3.025 ohm.
+Vs s0 0 DC 110
+RS1 s0 s1 3.025
+RS2 s1 s2 3.025
+RS3 s2 s3 3.025
+RS4 s3 s4 3.025
+RS5 s4 s5 3.025
+RS6 s5 s6 3.025
+RS7 s6 s7 3.025
+RS8 s7 s8 3.025
+RS9 s8 s9 3.025
+RS10 s9 0 3.025
+* respuesta: i paralelo = i(vm)
+* respuesta: i serie = -i(vs)
+.op
+.end

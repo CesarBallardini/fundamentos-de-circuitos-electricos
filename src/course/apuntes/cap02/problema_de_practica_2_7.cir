@@ -1,0 +1,12 @@
+Problema de practica 2.7 - LCK con una fuente de corriente controlada por corriente (figura 2.26)
+* t: nodo superior; 0: linea inferior. Vio (0 V) mide io, la corriente que baja por el resistor de 2 ohm.
+I6 0 t DC 6
+Vio t x DC 0
+R2 x 0 2
+* F1 lleva io/4 del nodo superior a la linea inferior (la flecha apunta hacia abajo)
+F1 t 0 Vio 0.25
+R8 t 0 8
+* respuesta: vo = v(t)
+* respuesta: io = i(vio)
+.op
+.end

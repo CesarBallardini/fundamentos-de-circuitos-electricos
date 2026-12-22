@@ -1,0 +1,13 @@
+Problema de practica 2.5 - un solo lazo (figura 2.22)
+* 0: abajo a la izquierda; a: + de la fuente de 10 V; b: arriba a la derecha; c: abajo a la derecha.
+V10 a 0 DC 10
+R4 a b 4
+* Fuente de 8 V con el + abajo (c) y el - arriba (b)
+V8 c b DC 8
+R2 c 0 2
+* i horaria: la que sale de la fuente de 10 V por su +, -i(v10).
+* respuesta: i = -i(v10)
+* respuesta: v1 = v(a)-v(b)
+* respuesta: v2 = -v(c)
+.op
+.end

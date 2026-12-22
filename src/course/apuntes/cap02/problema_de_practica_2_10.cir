@@ -1,0 +1,14 @@
+Problema de practica 2.10 - Rab con una fuente de prueba de 1 A (figura 2.39)
+* a: terminal superior; 0: terminal b (unido al nodo inferior central); x, y, z: nodos internos.
+I1 0 a DC 1
+R8 a x 8
+R20 x y 20
+R5 x y 5
+R1 y z 1
+R20d x z 20
+R18 x 0 18
+R9 x 0 9
+R2 0 z 2
+* respuesta: Rab = v(a)
+.op
+.end

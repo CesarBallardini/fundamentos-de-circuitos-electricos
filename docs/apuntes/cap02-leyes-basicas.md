@@ -277,6 +277,42 @@ El valor obtenido es el de la plancha en funcionamiento: la resistencia de un el
         --8<-- "src/course/apuntes/cap02/ejemplo_2_1.m"
         ```
 
+#### Problema de práctica 2.1: la corriente de un tostador
+
+Se pide la corriente que toma un tostador cuyo elemento calefactor es un resistor de $12\,\Omega$ conectado a $110\,\text{V}$ (p. 34).
+Respuesta del libro: $i = 9.167\,\text{A}$.
+
+*Planteo.*
+Es el ejemplo 2.1 con la incógnita cambiada: se conocen la resistencia y la tensión, y se busca la corriente.
+Como en el ejemplo, el elemento es un resistor que convierte en calor toda la energía que recibe, y la corriente se toma con la convención pasiva.
+
+*Ecuaciones.*
+La ley de Ohm despejada para la corriente: $i = v/R$.
+
+*Solución.*
+
+$$
+i = \frac{v}{R} = \frac{110}{12} = 9.167\,\text{A}
+$$
+
+*Verificación.*
+Las tres formas de la potencia coinciden: $vi = 110 \cdot 9.1667 = 1008.3\,\text{W}$, $i^2R = 9.1667^2 \cdot 12 = 1008.3\,\text{W}$ y $v^2/R = 12\,100/12 = 1008.3\,\text{W}$.
+Un tostador de alrededor de 1 kW es un valor habitual para ese aparato, de modo que el orden de magnitud también es razonable.
+
+??? example "Código del problema de práctica 2.1"
+
+    === "Python"
+
+        ```python title="problema_de_practica_2_1.py"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_2_1.m"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_1.m"
+        ```
+
 ### Ejemplo 2.2 del libro: corriente, conductancia y potencia
 
 Una fuente de $30\,\text{V}$ alimenta un resistor de $5\,\text{k}\Omega$; se piden la corriente $i$, la conductancia $G$ y la potencia $p$ del resistor (p. 34).
@@ -329,10 +365,60 @@ Balance de potencia: la misma corriente sale de la fuente por su terminal $+$, d
         --8<-- "src/course/apuntes/cap02/ejemplo_2_2.m"
         ```
 
+#### Problema de práctica 2.2: fuente de corriente y resistor
+
+En el circuito de la figura 2.9 se piden la tensión $v$, la conductancia $G$ y la potencia $p$ del resistor (p. 34).
+Respuesta del libro: $v = 20\,\text{V}$, $G = 100\,\mu\text{S}$, $p = 40\,\text{mW}$.
+
+![Figura 2.9 del libro: una fuente de corriente de 2 mA con la flecha hacia arriba, conectada a un resistor de 10 kΩ; la corriente i baja por el resistor, cuya tensión v tiene el + arriba.](img/cap02/fig-2-09.png)
+
+*Planteo.*
+Es el ejemplo 2.2 con la fuente cambiada: ahora la fuente fija la corriente y no la tensión.
+La fuente y el resistor forman un único lazo, de modo que la corriente del resistor es la de la fuente, $i = 2\,\text{mA}$, y entra por el terminal $+$ de $v$: la ley de Ohm se escribe sin signo.
+
+*Ecuaciones.*
+La ley de Ohm, $v = iR$; la conductancia, $G = 1/R$; y la potencia, $p = vi$.
+
+*Solución.*
+
+$$
+v = iR = 2\times10^{-3} \cdot 10\times10^{3} = 20\,\text{V},
+\qquad
+G = \frac{1}{10\times10^{3}} = 100\,\mu\text{S},
+\qquad
+p = vi = 20 \cdot 2\times10^{-3} = 40\,\text{mW}
+$$
+
+*Verificación.*
+Las otras dos formas de la potencia dan lo mismo: $i^2R = (2\times10^{-3})^2 \cdot 10^{4} = 40\,\text{mW}$ y $v^2G = 400 \cdot 10^{-4} = 40\,\text{mW}$.
+Balance de potencia: la fuente tiene los mismos $20\,\text{V}$ con el $+$ arriba y su corriente sale por ese terminal, de modo que entrega $20 \cdot 2\,\text{mA} = 40\,\text{mW}$, lo que el resistor absorbe.
+
+??? example "Código del problema de práctica 2.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_2_2.py"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_2_2.m"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_2.m"
+        ```
+
 ### Ejemplo 2.3 del libro: una fuente que varía en el tiempo
 
 Una fuente de tensión $v = 20 \operatorname{sen} \pi t\,\text{V}$ se conecta a un resistor de $5\,\text{k}\Omega$; se piden la corriente y la potencia del resistor (p. 35).
 El libro no dibuja el circuito: es la misma conexión de la figura 2.8 con otra fuente.
+
+![Esquema propio del ejemplo 2.3: una fuente senoidal v = 20 sen πt V, con el + arriba, conectada a un resistor de 5 kΩ; la corriente i baja por el resistor y entra por el + de su tensión v.](img/cap02/esquema-fuente-senoidal-5k.png)
 
 *Planteo.*
 La ley de Ohm no exige que la tensión sea constante: relaciona los valores de $v$ e $i$ en cada instante.
@@ -394,9 +480,53 @@ El promedio de la potencia y el valor eficaz se retoman en el capítulo 11.
         --8<-- "src/course/apuntes/cap02/ejemplo_2_3.m"
         ```
 
-### Ejemplo: un calentador y su cable
+#### Problema de práctica 2.3: corriente y resistencia a partir de la potencia
 
-Ejemplo original.
+Un resistor conectado a una fuente $v = 10\cos t\,\text{V}$ absorbe una potencia instantánea de $20\cos^2 t\,\text{mW}$; se piden la corriente $i$ y la resistencia $R$ (p. 35).
+Respuesta del libro: $i = 2\cos t\,\text{mA}$, $R = 5\,\text{k}\Omega$.
+
+![Esquema propio del problema de práctica 2.3: una fuente senoidal v = 10 cos t V, con el + arriba, conectada a un resistor R; la corriente i baja por el resistor y entra por el + de su tensión v.](img/cap02/esquema-fuente-coseno-r.png)
+
+*Planteo.*
+Es el ejemplo 2.3 al revés: se conocen la tensión y la potencia en cada instante, y se buscan la corriente y la resistencia.
+El resistor tiene la tensión de la fuente, y con la convención pasiva $p = vi$ en cada instante; la corriente se obtiene dividiendo la potencia por la tensión, salvo en los instantes en que $\cos t = 0$, en los que las dos valen cero.
+
+*Ecuaciones.*
+
+$$
+i(t) = \frac{p(t)}{v(t)}, \qquad R = \frac{v(t)}{i(t)}
+$$
+
+*Solución.*
+
+$$
+i = \frac{20\cos^2 t\,\text{mW}}{10\cos t\,\text{V}} = 2\cos t\,\text{mA},
+\qquad
+R = \frac{10\cos t\,\text{V}}{2\cos t\,\text{mA}} = 5\,\text{k}\Omega
+$$
+
+El cociente $v/i$ no depende del instante, como corresponde a un resistor lineal; la corriente está en fase con la tensión.
+
+*Verificación.*
+Con $R = 5\,\text{k}\Omega$ se reconstruye la potencia dada: $v^2/R = 100\cos^2 t/5000 = 0.02\cos^2 t\,\text{W} = 20\cos^2 t\,\text{mW}$.
+En un instante cualquiera, $t = 1\,\text{s}$: $\cos 1 = 0.540302$, $v = 5.40302\,\text{V}$, $i = 1.080605\,\text{mA}$ y $vi = 5.83853\,\text{mW}$, igual a $20 \cdot 0.540302^2 = 5.83853\,\text{mW}$.
+
+??? example "Código del problema de práctica 2.3"
+
+    === "Python"
+
+        ```python title="problema_de_practica_2_3.py"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_2_3.m"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_3.m"
+        ```
+
+### Ejemplo propio 2.1: un calentador y su cable
+
 Un calentador de $1500\,\text{W}$ para $220\,\text{V}$ se conecta con un alargue de cobre de $25\,\text{m}$ de dos conductores de $1.5\,\text{mm}^2$ de sección.
 Se pide la resistencia, la corriente y la conductancia del calentador, y la caída de tensión y la pérdida en el alargue.
 
@@ -406,6 +536,9 @@ Se pide la resistencia, la corriente y la conductancia del calentador, y la caí
 El calentador se modela como un resistor.
 Conocidas $p$ y $v$, conviene $p = v^2/R$.
 El alargue tiene dos conductores, ida y vuelta, así que el largo recorrido por la corriente es $\ell = 50\,\text{m}$.
+
+*Ecuaciones.*
+Para el calentador, $R = v^2/p$, $i = p/v$ y $G = 1/R$; para el alargue, $R_c = \rho\,\ell/A$, con la resistividad del cobre de la tabla 2.1, $\rho = 1.72\times10^{-8}\,\Omega\cdot\text{m}$.
 
 *Solución.*
 
@@ -428,6 +561,26 @@ Pérdida: $i^2 R_c = 26.65\,\text{W}$.
 El cálculo supuso que la corriente es la del calentador solo.
 Resolviendo el conjunto como dos resistores en serie (sección 2.5), $i = 220/(32.27 + 0.5733) = 6.699\,\text{A}$ y la pérdida en el cable es $25.73\,\text{W}$: la aproximación erraba en menos del 4 %.
 Con esa corriente el calentador recibe $216.2\,\text{V}$ y entrega $1448\,\text{W}$, menos que su valor nominal.
+
+??? example "Código del ejemplo propio 2.1"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap02/propio_2_1.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_2_1.py"
+        --8<-- "src/course/apuntes/cap02/propio_2_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_2_1.m"
+        --8<-- "src/course/apuntes/cap02/propio_2_1.m"
+        ```
 
 *Libro: sección 2.2, ecuaciones (2.1)–(2.11), figuras 2.1–2.7, tabla 2.1, ejemplos 2.1–2.3, pp. 30–35.*
 
@@ -545,9 +698,57 @@ En el nodo 2 entran $-0.182 + 2 = 1.818\,\text{A}$ y salen $10.91/6 = 1.818\,\te
         --8<-- "src/course/apuntes/cap02/ejemplo_2_4.m"
         ```
 
-### Ejemplo: topología de una red de tres barras
+#### Problema de práctica 2.4: ramas, nodos y conexiones de otro circuito
 
-Ejemplo original.
+Se piden las ramas y los nodos del circuito de la figura 2.14 y qué elementos están en serie o en paralelo (p. 37).
+Respuesta del libro: cinco ramas y tres nodos; los resistores de $1\,\Omega$ y $2\,\Omega$ están en paralelo, y también el de $4\,\Omega$ y la fuente de $10\,\text{V}$.
+
+![Figura 2.14 del libro: a la izquierda, dos resistores verticales de 1 Ω y 2 Ω; arriba, un resistor de 5 Ω; a la derecha, una fuente de 10 V con el + arriba y un resistor vertical de 4 Ω; un conductor inferior une todas las ramas.](img/cap02/fig-2-14.png)
+
+*Planteo.*
+Como en el ejemplo 2.4, cada elemento es una rama, y los nodos se obtienen agrupando los puntos unidos por conductores ideales.
+Dos elementos están en paralelo si unen el mismo par de nodos, y en serie si comparten un nodo al que no llega nada más.
+
+*Solución.*
+Hay $b = 5$ ramas: los resistores de $1\,\Omega$, $2\,\Omega$, $5\,\Omega$ y $4\,\Omega$, y la fuente de $10\,\text{V}$.
+Hay $n = 3$ nodos: el 1 reúne los extremos superiores de los resistores de $1\,\Omega$ y $2\,\Omega$ con el izquierdo del de $5\,\Omega$; el 2 reúne el extremo derecho del de $5\,\Omega$ con los superiores de la fuente y del resistor de $4\,\Omega$; el 3 es toda la línea inferior.
+
+| Rama | Entre nodos |
+|:--|:--|
+| Resistor de $1\,\Omega$ | 1 y 3 |
+| Resistor de $2\,\Omega$ | 1 y 3 |
+| Resistor de $5\,\Omega$ | 1 y 2 |
+| Fuente de 10 V | 2 y 3 |
+| Resistor de $4\,\Omega$ | 2 y 3 |
+
+Los resistores de $1\,\Omega$ y $2\,\Omega$ unen los nodos 1 y 3: están en paralelo.
+La fuente y el resistor de $4\,\Omega$ unen los nodos 2 y 3: están en paralelo.
+El resistor de $5\,\Omega$ no está en serie con ningún elemento, porque a cada uno de sus nodos llegan otros dos.
+Por la ecuación (2.12) hay $l = 5 - 3 + 1 = 3$ lazos independientes: las tres ventanas del dibujo.
+La figura 2.15 del libro, que muestra la respuesta, rotula $3\,\Omega$ el resistor que la figura 2.14 da como $5\,\Omega$; el valor no cambia la topología.
+
+*Verificación.*
+Al resolver el circuito, los elementos en paralelo tienen la misma tensión.
+La fuente fija el nodo 2 en $10\,\text{V}$, que es también la tensión del resistor de $4\,\Omega$.
+La LCK en el nodo 1, $(10 - v_1)/5 = v_1/1 + v_1/2$, da $v_1 = 20/17 = 1.1765\,\text{V}$, la tensión común de los resistores de $1\,\Omega$ y $2\,\Omega$, que llevan $1.1765\,\text{A}$ y $0.5882\,\text{A}$.
+Por el de $5\,\Omega$ pasan $(10 - 1.1765)/5 = 1.7647\,\text{A}$, la suma de esas dos corrientes: el resistor de $5\,\Omega$ está en serie con el paralelo de los dos, no con uno solo.
+
+??? example "Código del problema de práctica 2.4"
+
+    === "Python"
+
+        ```python title="problema_de_practica_2_4.py"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_2_4.m"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_4.m"
+        ```
+
+### Ejemplo propio 2.8: topología de una red de tres barras
+
 Una red de potencia simple tiene un nodo de referencia 0 (tierra) y tres barras, 1, 2 y 3.
 Sus elementos son:
 
@@ -564,6 +765,14 @@ Sus elementos son:
 
 Se pide contar ramas, nodos y lazos independientes, e identificar elementos en serie o en paralelo.
 
+*Planteo.*
+Como en el ejemplo 2.4, cada elemento es una rama y se describe por los dos nodos que une (la tabla anterior).
+Los nodos son las tres barras y la tierra.
+
+*Ecuaciones.*
+El número de lazos independientes es $l = b - n + 1$ (ecuación 2.12).
+Dos ramas están en paralelo si unen el mismo par de nodos, y en serie si comparten un nodo al que no llega ninguna otra rama.
+
 *Solución.*
 Hay $b = 6$ ramas y $n = 4$ nodos, así que $l = 6 - 4 + 1 = 3$.
 Un conjunto independiente es: el lazo 0-1-2-0 (fuente, $R_{12}$, $R_2$), el triángulo de líneas 1-2-3-1 ($R_{12}$, $R_{23}$, $R_{13}$) y el lazo 0-2-3-0 ($R_2$, $R_{23}$, $R_3$); cada uno agrega una rama nueva ($V_s$, luego $R_{13}$, luego $R_3$).
@@ -574,6 +783,20 @@ Esta red no se puede resolver con reducciones serie-paralelo; hace falta la tran
 *Verificación.*
 Si se abre la línea $R_{13}$ (por mantenimiento, por ejemplo), quedan $b = 5$ ramas y $l = 5 - 4 + 1 = 2$ lazos: desapareció el triángulo de líneas.
 Abrir o cerrar líneas cambia $l$ sin cambiar $n$; es lo que hace la optimización de topología de una red.
+
+??? example "Código del ejemplo propio 2.8"
+
+    === "Python"
+
+        ```python title="propio_2_8.py"
+        --8<-- "src/course/apuntes/cap02/propio_2_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_2_8.m"
+        --8<-- "src/course/apuntes/cap02/propio_2_8.m"
+        ```
 
 *Libro: sección 2.3, ecuación (2.12), figuras 2.10–2.15, ejemplo 2.4, pp. 35–37.*
 
@@ -645,7 +868,7 @@ La LCK vale para cualquier superficie cerrada que corte al circuito, no sólo pa
 Se demuestra sumando las ecuaciones de todos los nodos encerrados: la corriente de cada rama interior aparece dos veces, con signos opuestos, y se cancela; quedan sólo las corrientes de las ramas que cruzan la frontera.
 Un nodo es el caso particular de una frontera contraída a un punto.
 Es útil para obtener una corriente sin calcular lo que ocurre en su interior.
-En la red de tres barras de la sección 2.3, una frontera que encierra las barras 2 y 3 es cruzada por las líneas $R_{12}$ y $R_{13}$ y por las cargas $R_2$ y $R_3$: la corriente que llega por las dos líneas es igual a la que toman las dos cargas, cualquiera sea la corriente de $R_{23}$.
+En la red de tres barras del ejemplo propio 2.8, una frontera que encierra las barras 2 y 3 es cruzada por las líneas $R_{12}$ y $R_{13}$ y por las cargas $R_2$ y $R_3$: la corriente que llega por las dos líneas es igual a la que toman las dos cargas, cualquiera sea la corriente de $R_{23}$.
 
 **Fuentes de corriente en paralelo.**
 Dos redes son equivalentes cuando tienen la misma relación entre tensión y corriente en sus terminales.
@@ -734,8 +957,6 @@ El conteo es consistente: con $b$ ramas hay $2b$ incógnitas ($v$ e $i$ de cada 
 En la práctica no se escriben las $2b$ ecuaciones por separado.
 Si la ley de Ohm se sustituye al plantear cada término, quedan como incógnitas sólo las corrientes o sólo las tensiones, y en un circuito de un solo lazo o de un solo par de nodos, una única incógnita; así se resuelven los ejemplos 2.5 a 2.8.
 
-Los problemas de práctica 2.5 a 2.8 del libro (pp. 41–43) repiten estos cuatro casos con otros valores y sirven para comprobar el manejo de los signos antes de seguir.
-
 ### Ejemplo 2.5 del libro: un solo lazo
 
 En un lazo con una fuente de $20\,\text{V}$ y dos resistores, de $2\,\Omega$ y $3\,\Omega$, se piden las tensiones $v_1$ y $v_2$ con las polaridades de la figura (p. 40).
@@ -808,9 +1029,65 @@ Con el divisor de tensión de la sección 2.5, los $20\,\text{V}$ se reparten en
 !!! warning "Errata del libro"
     Ejemplo 2.5, p. 40, dice $5i = 0$ después de $-20 + 2i + 3i = 0$; debe decir $5i = 20$, porque el término de la fuente pasa al otro lado con signo positivo, y sólo así resulta $i = 4\,\text{A}$.
 
-### Ejemplo: lazo con una fuente dependiente
+#### Problema de práctica 2.5: un lazo con dos fuentes de tensión
 
-Ejemplo original.
+Se piden las tensiones de los dos resistores del lazo de la figura 2.22 (p. 41).
+Respuesta del libro: $12\,\text{V}$ y $-6\,\text{V}$.
+
+![Figura 2.22 del libro: lazo con una fuente de 10 V a la izquierda (+ arriba), un resistor de 4 Ω arriba con la tensión v1 (+ a la izquierda), una fuente de 8 V a la derecha con el + abajo y un resistor de 2 Ω abajo con la tensión v2 (+ a la izquierda).](img/cap02/fig-2-22.png)
+
+!!! warning "Errata del libro"
+    Problema de práctica 2.5, p. 41, dice que se hallen $v_o$ y $v_2$; debe decir $v_1$ y $v_2$, porque la figura 2.22 rotula $v_1$ la tensión del resistor de $4\,\Omega$ y no tiene ninguna $v_o$.
+
+*Planteo.*
+Todos los elementos están en serie: una sola corriente $i$, que se toma en sentido horario, sale de la fuente de $10\,\text{V}$ por su terminal $+$.
+Esa corriente entra al resistor de $4\,\Omega$ por el $+$ de $v_1$, de modo que $v_1 = 4i$; al de $2\,\Omega$ lo recorre de derecha a izquierda y entra por el $-$ de $v_2$, de modo que $v_2 = -2i$.
+La fuente de $8\,\text{V}$ tiene el $+$ abajo: al recorrerla de arriba hacia abajo se pasa de $-$ a $+$, una subida.
+
+*Ecuaciones.*
+LTK en sentido horario, con las caídas positivas:
+
+$$
+-10 + v_1 - 8 - v_2 = 0
+\quad\Longrightarrow\quad
+-10 + 4i - 8 + 2i = 0
+$$
+
+*Solución.*
+$6i = 18$, de donde $i = 3\,\text{A}$, y
+
+$$
+v_1 = 4 \cdot 3 = 12\,\text{V}, \qquad v_2 = -2 \cdot 3 = -6\,\text{V}
+$$
+
+Las dos fuentes empujan la corriente en el mismo sentido: sus tensiones se suman, $10 + 8 = 18\,\text{V}$, y se reparten entre los dos resistores en la proporción $4 : 2$.
+
+*Verificación.*
+Balance de potencia: los resistores absorben $4 \cdot 3^2 + 2 \cdot 3^2 = 36 + 18 = 54\,\text{W}$.
+La corriente sale por el $+$ de la fuente de $10\,\text{V}$, que entrega $30\,\text{W}$, y también por el $+$ de la de $8\,\text{V}$, que entrega $24\,\text{W}$: $30 + 24 = 54\,\text{W}$.
+
+??? example "Código del problema de práctica 2.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_2_5.py"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_2_5.m"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_5.m"
+        ```
+
+### Ejemplo propio 2.3: lazo con una fuente dependiente
+
 Un único lazo, recorrido en sentido horario, contiene en este orden:
 
 | Elemento | Valor | Orientación respecto de $i$ |
@@ -828,12 +1105,19 @@ Se pide $i$, la tensión de cada elemento y el balance de potencia.
 Al recorrer el lazo en el sentido de $i$, en la fuente de 18 V se entra por el terminal $-$ y en los otros tres elementos por el $+$.
 La tensión de la fuente dependiente se escribe directamente en función de la incógnita $i$.
 
-*Solución.*
+*Ecuaciones.*
+LTK en el sentido de $i$, con la ley de Ohm en cada resistor:
 
 $$
 -18 + 2i + 4i + 3i = 0
+$$
+
+*Solución.*
+
+$$
+9i = 18
 \quad\Rightarrow\quad
-i = \frac{18}{9} = 2\,\text{A}
+i = 2\,\text{A}
 $$
 
 Tensiones: $v_{R_1} = 4\,\text{V}$, $v_{\text{dep}} = 4 \cdot 2 = 8\,\text{V}$, $v_{R_2} = 6\,\text{V}$; suman $18\,\text{V}$, como exige la LTK.
@@ -843,6 +1127,26 @@ La fuente de 18 V entrega $18 \cdot 2 = 36\,\text{W}$.
 Absorben: $R_1$, $2^2 \cdot 2 = 8\,\text{W}$; la fuente dependiente, $8 \cdot 2 = 16\,\text{W}$; $R_2$, $2^2 \cdot 3 = 12\,\text{W}$.
 Total absorbido: $36\,\text{W}$.
 Una fuente controlada por su propia corriente y orientada así se comporta como un resistor de $4\,\Omega$.
+
+??? example "Código del ejemplo propio 2.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap02/propio_2_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_2_3.py"
+        --8<-- "src/course/apuntes/cap02/propio_2_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_2_3.m"
+        --8<-- "src/course/apuntes/cap02/propio_2_3.m"
+        ```
 
 ### Ejemplo 2.6 del libro: LTK con una fuente controlada por tensión
 
@@ -917,6 +1221,62 @@ Una resistencia negativa entrega potencia en lugar de disiparla, y por eso la fu
         --8<-- "src/course/apuntes/cap02/ejemplo_2_6.m"
         ```
 
+#### Problema de práctica 2.6: un lazo con una fuente controlada por tensión
+
+Se piden $v_x$ y $v_o$ en el circuito de la figura 2.24 (p. 41).
+Respuesta del libro: $v_x = 10\,\text{V}$, $v_o = -5\,\text{V}$.
+
+![Figura 2.24 del libro: lazo con una fuente de 35 V a la izquierda (+ arriba), un resistor de 10 Ω arriba con la tensión vx (+ a la izquierda), una fuente de tensión controlada 2vx a la derecha (+ arriba) y un resistor de 5 Ω abajo con la tensión vo (+ a la izquierda).](img/cap02/fig-2-24.png)
+
+*Planteo.*
+Es el caso del ejemplo 2.6: un solo lazo, con una fuente de tensión controlada por la tensión $v_x$ de un resistor del mismo lazo.
+Con la corriente $i$ en sentido horario, $i$ entra al resistor de $10\,\Omega$ por el $+$ de $v_x$ y al de $5\,\Omega$ por el $-$ de $v_o$:
+
+$$
+v_x = 10i, \qquad v_o = -5i
+$$
+
+La fuente controlada tiene el $+$ arriba: al recorrerla hacia abajo hay una caída de $2v_x$.
+
+*Ecuaciones.*
+
+$$
+-35 + v_x + 2v_x - v_o = 0
+\quad\Longrightarrow\quad
+-35 + 10i + 20i + 5i = 0
+$$
+
+*Solución.*
+$35i = 35$, es decir $i = 1\,\text{A}$, y
+
+$$
+v_x = 10\,\text{V}, \qquad v_o = -5\,\text{V}
+$$
+
+*Verificación.*
+Balance de potencia: el resistor de $10\,\Omega$ absorbe $10\,\text{W}$ y el de $5\,\Omega$, $5\,\text{W}$; la fuente controlada, con $2v_x = 20\,\text{V}$ y la corriente entrando por su $+$, absorbe $20\,\text{W}$.
+El total absorbido, $35\,\text{W}$, es lo que entrega la fuente de $35\,\text{V}$ con $1\,\text{A}$ saliendo por su $+$.
+
+??? example "Código del problema de práctica 2.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_2_6.py"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_2_6.m"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_6.m"
+        ```
+
 ### Ejemplo 2.7 del libro: LCK con una fuente controlada por corriente
 
 Entre el nodo $a$ y el conductor inferior hay tres ramas en paralelo: una fuente de corriente de $3\,\text{A}$, una fuente de corriente controlada de valor $0.5i_o$ y un resistor de $4\,\Omega$, por el que circula $i_o$; se piden $i_o$ y $v_o$ (p. 42).
@@ -978,6 +1338,57 @@ Sumada con la del resistor, $\tfrac{1}{4} - \tfrac{1}{8} = \tfrac{1}{8}\,\text{S
 !!! warning "Error típico"
     Tratar el valor de una fuente controlada como un dato.
     Su valor se conoce sólo después de resolver: en la ecuación se escribe en función de la variable de control, y esa variable se relaciona con las incógnitas mediante la ley de Ohm, con su signo.
+
+#### Problema de práctica 2.7: un nodo con una fuente controlada por corriente
+
+Se piden $v_o$ e $i_o$ en el circuito de la figura 2.26 (p. 42).
+Respuesta del libro: $v_o = 8\,\text{V}$, $i_o = 4\,\text{A}$.
+
+![Figura 2.26 del libro: cuatro ramas en paralelo entre un conductor superior y uno inferior: una fuente de 6 A con la flecha hacia arriba, un resistor de 2 Ω por el que baja io, una fuente de corriente controlada io/4 con la flecha hacia abajo y un resistor de 8 Ω con la tensión vo (+ arriba).](img/cap02/fig-2-26.png)
+
+*Planteo.*
+Es el caso del ejemplo 2.7: las cuatro ramas unen los mismos dos nodos y tienen la misma tensión $v_o$, con el $+$ arriba.
+La corriente $i_o$ entra al resistor de $2\,\Omega$ por el $+$, de modo que $i_o = v_o/2$; la fuente controlada saca $i_o/4$ del nodo superior.
+
+*Ecuaciones.*
+LCK en el nodo superior: lo que entra por la fuente de $6\,\text{A}$ sale por las otras tres ramas.
+
+$$
+6 = i_o + \frac{i_o}{4} + \frac{v_o}{8}, \qquad i_o = \frac{v_o}{2}
+$$
+
+*Solución.*
+
+$$
+6 = \frac{v_o}{2} + \frac{v_o}{8} + \frac{v_o}{8} = \frac{3v_o}{4}
+\quad\Longrightarrow\quad
+v_o = 8\,\text{V}, \qquad i_o = 4\,\text{A}
+$$
+
+Los $6\,\text{A}$ se reparten en $4\,\text{A}$ por el resistor de $2\,\Omega$, $1\,\text{A}$ por la fuente controlada y $1\,\text{A}$ por el resistor de $8\,\Omega$.
+
+*Verificación.*
+Balance de potencia: la fuente de $6\,\text{A}$ entrega $6 \cdot 8 = 48\,\text{W}$; los resistores absorben $4^2 \cdot 2 = 32\,\text{W}$ y $8^2/8 = 8\,\text{W}$, y la fuente controlada, cuya corriente entra por el terminal $+$ de $v_o$, absorbe $8 \cdot 1 = 8\,\text{W}$; $32 + 8 + 8 = 48\,\text{W}$.
+
+??? example "Código del problema de práctica 2.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_2_7.py"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_2_7.m"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_7.m"
+        ```
 
 ### Ejemplo 2.8 del libro: dos lazos con un nodo común
 
@@ -1049,6 +1460,61 @@ Esta idea, tomar tensiones de nodo como incógnitas, es el análisis nodal del c
 
 !!! warning "Errata del libro"
     Ejemplo 2.8, p. 43, dice $v_2 = 6\,\text{A}$ y $v_3 = 6\,\text{A}$; debe decir $v_2 = 6\,\text{V}$ y $v_3 = 6\,\text{V}$, porque son tensiones, $3 \cdot 2$ y $6 \cdot 1$ en ohms por amperes.
+
+#### Problema de práctica 2.8: corrientes y tensiones de dos lazos
+
+Se piden las tres corrientes y las tres tensiones de los resistores del circuito de la figura 2.28 (p. 43).
+Respuesta del libro: $v_1 = 3\,\text{V}$, $v_2 = 2\,\text{V}$, $v_3 = 5\,\text{V}$, $i_1 = 1.5\,\text{A}$, $i_2 = 0.25\,\text{A}$, $i_3 = 1.25\,\text{A}$.
+
+![Figura 2.28 del libro: fuente de 5 V a la izquierda (+ arriba); resistor de 2 Ω arriba a la izquierda con v1 (+ a la izquierda) e i1 hacia la derecha; resistor de 8 Ω vertical en el centro con v2 (+ arriba) e i2 hacia abajo; resistor de 4 Ω arriba a la derecha con v3 (+ a la izquierda) e i3 hacia la derecha; fuente de 3 V a la derecha con el + abajo.](img/cap02/fig-2-28.png)
+
+*Planteo.*
+Es el mismo circuito del ejemplo 1.10, ahora con todas sus tensiones y corrientes.
+Hay seis incógnitas: la ley de Ohm da tres relaciones, $v_1 = 2i_1$, $v_2 = 8i_2$ y $v_3 = 4i_3$, porque cada corriente entra por el $+$ de su tensión; las otras tres salen de la LCK en el nodo central y de la LTK en los dos lazos.
+La fuente de $3\,\text{V}$ tiene el $+$ abajo, de modo que el extremo derecho del resistor de $4\,\Omega$ está a $-3\,\text{V}$ de la línea inferior.
+
+*Ecuaciones.*
+
+$$
+i_1 = i_2 + i_3, \qquad -5 + v_1 + v_2 = 0, \qquad -v_2 + v_3 - 3 = 0
+$$
+
+*Solución.*
+De las dos LTK, $v_1 = 5 - v_2$ y $v_3 = v_2 + 3$; en la LCK, con la ley de Ohm,
+
+$$
+\frac{5 - v_2}{2} = \frac{v_2}{8} + \frac{v_2 + 3}{4}
+\quad\Longrightarrow\quad
+20 - 4v_2 = v_2 + 2v_2 + 6
+\quad\Longrightarrow\quad
+v_2 = 2\,\text{V}
+$$
+
+Entonces $v_1 = 3\,\text{V}$, $v_3 = 5\,\text{V}$, $i_1 = 3/2 = 1.5\,\text{A}$, $i_2 = 2/8 = 0.25\,\text{A}$ e $i_3 = 5/4 = 1.25\,\text{A}$.
+
+*Verificación.*
+Los valores coinciden con los del ejemplo 1.10, que resolvió el mismo circuito por análisis nodal y por análisis de lazo: allí $v_1 = 2\,\text{V}$ era la tensión del nodo central, la $v_2$ de aquí.
+Balance de potencia: la fuente de $5\,\text{V}$ entrega $5 \cdot 1.5 = 7.5\,\text{W}$ y la de $3\,\text{V}$, cuya corriente $i_3$ sale por su $+$, $3 \cdot 1.25 = 3.75\,\text{W}$; los resistores absorben $4.5 + 0.5 + 6.25 = 11.25\,\text{W}$.
+
+??? example "Código del problema de práctica 2.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_2_8.py"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_2_8.m"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_8.m"
+        ```
 
 *Libro: sección 2.4, ecuaciones (2.13)–(2.23), figuras 2.16–2.28, ejemplos 2.5–2.8, pp. 37–43.*
 
@@ -1364,6 +1830,60 @@ Control de razonabilidad: el resultado debe superar los $12\,\Omega$ de los dos 
         --8<-- "src/course/apuntes/cap02/ejemplo_2_9.m"
         ```
 
+#### Problema de práctica 2.9: resistencia equivalente de una escalera
+
+Se pide la resistencia equivalente $R_{eq}$ entre los terminales del circuito de la figura 2.36 (p. 48).
+Respuesta del libro: $R_{eq} = 6\,\Omega$.
+
+![Figura 2.36 del libro: desde los terminales de la izquierda, un resistor de 2 Ω arriba y uno de 1 Ω abajo llegan a un resistor vertical de 6 Ω; sigue un resistor de 3 Ω arriba hasta un resistor vertical de 4 Ω; al final, un resistor de 4 Ω arriba, uno de 5 Ω vertical a la derecha y uno de 3 Ω abajo cierran la última ventana.](img/cap02/fig-2-36.png)
+
+*Planteo.*
+Como en el ejemplo 2.9, se reduce desde el extremo más alejado de los terminales.
+Los resistores de $4\,\Omega$ (arriba), $5\,\Omega$ y $3\,\Omega$ (abajo) de la última ventana forman un único camino entre los extremos del resistor vertical de $4\,\Omega$: están en serie, y esa serie está en paralelo con él.
+El conductor inferior une los extremos de abajo de los resistores verticales de $6\,\Omega$ y $4\,\Omega$, de modo que forman un solo nodo.
+
+*Ecuaciones.*
+Serie, $R_s = R_1 + R_2$; paralelo de dos, $R_p = R_1R_2/(R_1 + R_2)$.
+
+*Solución.*
+
+$$
+(4 + 5 + 3) \parallel 4 = \frac{12 \cdot 4}{16} = 3\,\Omega,
+\qquad
+(3 + 3) \parallel 6 = 3\,\Omega
+$$
+
+$$
+R_{eq} = 2 + 3 + 1 = 6\,\Omega
+$$
+
+Los resistores de $2\,\Omega$ y $1\,\Omega$ están en serie con el resto, aunque uno esté arriba y el otro abajo: la corriente que entra por un terminal recorre los dos.
+
+*Verificación.*
+Con una corriente de $1\,\text{A}$ entre los terminales, la potencia absorbida por todos los resistores tiene que ser $R_{eq} \cdot 1^2 = 6\,\text{W}$.
+La tensión del resistor de $6\,\Omega$ es $1 \cdot 3 = 3\,\text{V}$, de modo que lleva $0.5\,\text{A}$ y la rama de $3\,\Omega$ los otros $0.5\,\text{A}$; el resistor vertical de $4\,\Omega$ tiene $0.5 \cdot 3 = 1.5\,\text{V}$ y lleva $0.375\,\text{A}$, y la serie de $12\,\Omega$, $0.125\,\text{A}$.
+Las potencias suman $2 + 1 + 0.5^2 \cdot 6 + 0.5^2 \cdot 3 + 0.375^2 \cdot 4 + 0.125^2 \cdot 12 = 2 + 1 + 1.5 + 0.75 + 0.5625 + 0.1875 = 6\,\text{W}$.
+
+??? example "Código del problema de práctica 2.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_2_9.py"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_2_9.m"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_9.m"
+        ```
+
 ### Ejemplo 2.10 del libro: resistencia equivalente con resistores que se cruzan
 
 Se pide la resistencia $R_{ab}$ entre los terminales $a$ y $b$ de una red de ocho resistores, dos de los cuales se cruzan en el dibujo (pp. 48–49).
@@ -1436,6 +1956,61 @@ La potencia total de los ocho resistores es $10 + 0.16 + 0.48 + 0.24 + 0.16 + 0.
         --8<-- "src/course/apuntes/cap02/ejemplo_2_10.m"
         ```
 
+#### Problema de práctica 2.10: resistencia equivalente con diagonales
+
+Se pide $R_{ab}$ en el circuito de la figura 2.39 (p. 49).
+Respuesta del libro: $R_{ab} = 11\,\Omega$.
+
+![Figura 2.39 del libro: del terminal a sale un resistor de 8 Ω hasta un nodo central x; desde x salen un resistor de 20 Ω por arriba y uno de 5 Ω hacia un nodo de la derecha, una diagonal de 20 Ω hacia la esquina inferior derecha, una diagonal de 18 Ω hacia el terminal b y un resistor vertical de 9 Ω hacia el nodo inferior central; un resistor de 1 Ω baja por la derecha hasta la esquina inferior derecha, y uno de 2 Ω une esa esquina con el nodo inferior central, que un conductor une con b.](img/cap02/fig-2-39.png)
+
+*Planteo.*
+Se nombran los nodos: $x$ el nodo central al que llega el resistor de $8\,\Omega$, $y$ el nodo de la derecha donde terminan los resistores de $20\,\Omega$ (arriba) y $5\,\Omega$, y $z$ la esquina inferior derecha.
+El terminal $b$ y el nodo inferior central están unidos por un conductor: son el mismo nodo.
+Los resistores de $20\,\Omega$ y $5\,\Omega$ unen $x$ con $y$ (paralelo); el de $1\,\Omega$ va de $y$ a $z$; la diagonal de $20\,\Omega$ va de $x$ a $z$; los de $18\,\Omega$ y $9\,\Omega$ van de $x$ a $b$, y el de $2\,\Omega$ de $z$ a $b$.
+
+*Ecuaciones.*
+Serie, $R_s = R_1 + R_2$; paralelo, $1/R_p = \sum 1/R_k$.
+
+*Solución.*
+
+$$
+20 \parallel 5 = 4\,\Omega,
+\qquad
+(4 + 1) \parallel 20 = 4\,\Omega \quad \text{(de $x$ a $z$)}
+$$
+
+$$
+18 \parallel 9 \parallel (4 + 2) = \frac{1}{1/18 + 1/9 + 1/6} = 3\,\Omega \quad \text{(de $x$ a $b$)},
+\qquad
+R_{ab} = 8 + 3 = 11\,\Omega
+$$
+
+*Verificación.*
+Con $1\,\text{A}$ entrando por $a$, la potencia absorbida tiene que ser $11\,\text{W}$.
+La tensión de $x$ a $b$ es $3\,\text{V}$: el resistor de $18\,\Omega$ lleva $1/6\,\text{A}$, el de $9\,\Omega$ $1/3\,\text{A}$ y el camino por $z$ $0.5\,\text{A}$, que da $2\,\text{V}$ de $x$ a $z$ y $1\,\text{V}$ en el resistor de $2\,\Omega$.
+De $x$ a $z$, la diagonal de $20\,\Omega$ lleva $0.1\,\text{A}$ y el camino superior $0.4\,\text{A}$, que se reparten $0.08\,\text{A}$ por el de $20\,\Omega$ y $0.32\,\text{A}$ por el de $5\,\Omega$.
+Potencias: $8 + 0.5 + 1 + 0.5 + 0.2 + 0.128 + 0.512 + 0.16 = 11\,\text{W}$.
+
+??? example "Código del problema de práctica 2.10"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_10.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_2_10.py"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_2_10.m"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_10.m"
+        ```
+
 ### Ejemplo 2.11 del libro: conductancia equivalente
 
 Se pide la conductancia equivalente $G_{\text{eq}}$ entre dos terminales de una red de cuatro resistores cuyos valores están dados en siemens: $6\,\text{S}$ entre los terminales y, también entre ellos, $5\,\text{S}$ en serie con el paralelo de $8\,\text{S}$ y $12\,\text{S}$ (pp. 49–50).
@@ -1491,6 +2066,59 @@ En serie, la tensión mayor queda sobre la conductancia menor.
 
         ```matlab title="ejemplo_2_11.m"
         --8<-- "src/course/apuntes/cap02/ejemplo_2_11.m"
+        ```
+
+#### Problema de práctica 2.11: conductancia equivalente
+
+Se pide la conductancia equivalente $G_{eq}$ del circuito de la figura 2.41, cuyos elementos están dados como conductancias (p. 50).
+Respuesta del libro: $G_{eq} = 4\,\text{S}$.
+
+![Figura 2.41 del libro: del conductor superior bajan una conductancia de 8 S a la izquierda y una de 4 S a la derecha, hasta un conductor horizontal intermedio; de ahí bajan una de 2 S a la izquierda, hasta el terminal inferior, y una de 6 S a la derecha; una de 12 S une el extremo inferior de la de 6 S con el terminal inferior.](img/cap02/fig-2-41.png)
+
+*Planteo.*
+Con conductancias las reglas se invierten respecto de las resistencias: en paralelo se suman, y en serie se combinan como $G_1G_2/(G_1 + G_2)$ (ejemplo 2.11).
+El conductor horizontal intermedio une los extremos inferiores de las conductancias de $8\,\text{S}$ y $4\,\text{S}$: las dos van del conductor superior a ese nodo y están en paralelo.
+Las de $6\,\text{S}$ y $12\,\text{S}$ forman un único camino del nodo intermedio al terminal inferior y están en serie; ese camino está en paralelo con la de $2\,\text{S}$.
+
+*Ecuaciones.*
+
+$$
+G_{\text{paralelo}} = G_1 + G_2,
+\qquad
+G_{\text{serie}} = \frac{G_1G_2}{G_1 + G_2}
+$$
+
+*Solución.*
+
+$$
+8 + 4 = 12\,\text{S},
+\qquad
+2 + \frac{6 \cdot 12}{6 + 12} = 2 + 4 = 6\,\text{S},
+\qquad
+G_{eq} = \frac{12 \cdot 6}{12 + 6} = 4\,\text{S}
+$$
+
+*Verificación.*
+Con resistencias: $1/8 \parallel 1/4 = 1/12\,\Omega$; $1/6 + 1/12 = 0.25\,\Omega$, en paralelo con $0.5\,\Omega$, da $1/6\,\Omega$; en total, $1/12 + 1/6 = 0.25\,\Omega$, es decir $G_{eq} = 1/0.25 = 4\,\text{S}$.
+
+??? example "Código del problema de práctica 2.11"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_11.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_2_11.py"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_2_11.m"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_11.m"
         ```
 
 ### Ejemplo 2.12 del libro: reducir y volver
@@ -1556,6 +2184,70 @@ Balance de potencia: la fuente entrega $12 \cdot 2 = 24\,\text{W}$; los resistor
         --8<-- "src/course/apuntes/cap02/ejemplo_2_12.m"
         ```
 
+#### Problema de práctica 2.12: tensiones, corrientes y potencias de dos paralelos en serie
+
+En el circuito de la figura 2.43 se piden $v_1$ y $v_2$, $i_1$ e $i_2$, y las potencias disipadas en los resistores de $12\,\Omega$ y $40\,\Omega$ (p. 51).
+Respuesta del libro: $v_1 = 5\,\text{V}$, $i_1 = 416.7\,\text{mA}$, $p_1 = 2.083\,\text{W}$, $v_2 = 10\,\text{V}$, $i_2 = 250\,\text{mA}$, $p_2 = 2.5\,\text{W}$.
+
+![Figura 2.43 del libro: fuente de 15 V a la izquierda (+ arriba); del nodo superior salen un resistor de 12 Ω, con v1 (+ a la izquierda) e i1 hacia la derecha, y uno de 6 Ω, hasta un nodo intermedio; de ese nodo bajan a la línea inferior un resistor de 10 Ω y uno de 40 Ω, con v2 (+ arriba) e i2 hacia abajo.](img/cap02/fig-2-43.png)
+
+*Planteo.*
+El conductor del resistor de $6\,\Omega$ cruza el conductor vertical que baja del de $12\,\Omega$; el cruce sin salto es una unión, de modo que los dos resistores van del nodo superior al mismo nodo intermedio $n$ y están en paralelo.
+Los de $10\,\Omega$ y $40\,\Omega$ unen $n$ con la línea inferior y también están en paralelo.
+Como en el ejemplo 2.12, se reduce el circuito, se calculan las tensiones con el divisor de tensión y se vuelve al circuito original con la ley de Ohm.
+
+*Ecuaciones.*
+
+$$
+v_2 = \frac{R_{\text{abajo}}}{R_{\text{arriba}} + R_{\text{abajo}}} \cdot 15,
+\qquad
+v_1 = 15 - v_2
+$$
+
+*Solución.*
+$R_{\text{arriba}} = 12 \parallel 6 = 4\,\Omega$ y $R_{\text{abajo}} = 10 \parallel 40 = 8\,\Omega$:
+
+$$
+v_2 = \frac{8}{12} \cdot 15 = 10\,\text{V},
+\qquad
+v_1 = 5\,\text{V}
+$$
+
+$$
+i_1 = \frac{5}{12} = 416.7\,\text{mA},
+\quad
+p_1 = \frac{5^2}{12} = 2.083\,\text{W},
+\qquad
+i_2 = \frac{10}{40} = 250\,\text{mA},
+\quad
+p_2 = \frac{10^2}{40} = 2.5\,\text{W}
+$$
+
+*Verificación.*
+La fuente entrega $15/12 = 1.25\,\text{A}$.
+Por los resistores de arriba pasan $0.41667 + 5/6 = 0.41667 + 0.83333 = 1.25\,\text{A}$, y por los de abajo $1 + 0.25 = 1.25\,\text{A}$: se cumple la LCK en los dos nodos.
+Balance de potencia: $15 \cdot 1.25 = 18.75\,\text{W}$ entregados, y $2.0833 + 4.1667 + 10 + 2.5 = 18.75\,\text{W}$ absorbidos.
+
+??? example "Código del problema de práctica 2.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_2_12.py"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_2_12.m"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_12.m"
+        ```
+
 ### Ejemplo 2.13 del libro: divisor de corriente y balance de potencia
 
 Una fuente de corriente de $30\,\text{mA}$ alimenta un resistor de $9\,\text{k}\Omega$ en paralelo con una rama de $6\,\text{k}\Omega$ y $12\,\text{k}\Omega$ en serie; se piden la tensión $v_o$, la potencia que entrega la fuente y la que absorbe cada resistor (pp. 51–52).
@@ -1619,9 +2311,70 @@ Dentro de la rama serie, el divisor de tensión reparte esos $180\,\text{V}$ en 
 !!! warning "Errata del libro"
     Ejemplo 2.13, pp. 51 y 52, dice «los resistores de 6 y 12 Ω» y «el resistor de 6 Ω»; debe decir 6 y 12 kΩ, y 6 kΩ, porque así están en la figura 2.44, y sólo con kiloohms la suma da los 18 kΩ y la potencia los 0.6 W que el propio libro calcula.
 
-### Ejemplo: una red en escalera
+#### Problema de práctica 2.13: una fuente de corriente y tres ramas
 
-Ejemplo original.
+En el circuito de la figura 2.45 se piden a) $v_1$ y $v_2$, b) la potencia disipada en los resistores de $3\,\text{k}\Omega$ y $20\,\text{k}\Omega$, y c) la potencia que entrega la fuente de corriente (p. 52).
+Respuesta del libro: a) $15\,\text{V}$ y $20\,\text{V}$; b) $75\,\text{mW}$ y $20\,\text{mW}$; c) $200\,\text{mW}$.
+
+![Figura 2.45 del libro: una fuente de 10 mA con la flecha hacia arriba en el centro; a su derecha, resistores verticales de 5 kΩ y 20 kΩ (v2, + arriba); a su izquierda, un resistor de 1 kΩ arriba lleva a un resistor vertical de 3 kΩ (v1, + arriba).](img/cap02/fig-2-45.png)
+
+*Planteo.*
+La fuente inyecta $10\,\text{mA}$ en el nodo superior $N$.
+Del nodo $N$ a la línea inferior hay tres caminos: el resistor de $5\,\text{k}\Omega$, el de $20\,\text{k}\Omega$ y la serie de $1\,\text{k}\Omega$ y $3\,\text{k}\Omega$; los tres tienen la tensión $v_2$.
+La tensión $v_1$ es la parte de $v_2$ que queda en el resistor de $3\,\text{k}\Omega$.
+
+*Ecuaciones.*
+
+$$
+v_2 = 10\,\text{mA} \cdot (5 \parallel 20 \parallel 4)\,\text{k}\Omega,
+\qquad
+v_1 = \frac{3}{1 + 3}\,v_2
+$$
+
+*Solución.*
+
+$$
+5 \parallel 20 \parallel 4 = \frac{1}{0.2 + 0.05 + 0.25} = 2\,\text{k}\Omega,
+\qquad
+v_2 = 20\,\text{V},
+\qquad
+v_1 = 15\,\text{V}
+$$
+
+$$
+p_{3\text{k}} = \frac{15^2}{3000} = 75\,\text{mW},
+\qquad
+p_{20\text{k}} = \frac{20^2}{20\,000} = 20\,\text{mW},
+\qquad
+p_{\text{fuente}} = 20 \cdot 10\,\text{mA} = 200\,\text{mW}
+$$
+
+*Verificación.*
+Divisor de corriente: por el de $5\,\text{k}\Omega$ pasan $4\,\text{mA}$, por el de $20\,\text{k}\Omega$ $1\,\text{mA}$ y por la rama serie $5\,\text{mA}$; suman los $10\,\text{mA}$ de la fuente.
+Balance de potencia: $80 + 20 + 25 + 75 = 200\,\text{mW}$ en los resistores de $5$, $20$, $1$ y $3\,\text{k}\Omega$, lo que entrega la fuente.
+
+??? example "Código del problema de práctica 2.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_2_13.py"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_2_13.m"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_13.m"
+        ```
+
+### Ejemplo propio 2.5: una red en escalera
+
 Una fuente de $30\,\text{V}$ está conectada entre el nodo 1 ($+$) y tierra.
 
 | Resistor | Valor | Entre |
@@ -1638,6 +2391,9 @@ Se pide la corriente $i$ de la fuente, las tensiones $v_a$ y $v_b$ y las corrien
 *Planteo.*
 Es una escalera: tramos en serie ($R_1$, $R_3$) y peldaños a tierra ($R_2$, $R_4$).
 Se reduce desde el extremo lejano y se vuelve con divisores.
+
+*Ecuaciones.*
+Serie, $R_s = R_1 + R_2$; paralelo de dos, $R_p = R_1R_2/(R_1 + R_2)$; divisor de tensión, $v_k = \frac{R_k}{R_1 + R_2}\,v$; divisor de corriente, $i_1 = \frac{R_2}{R_1 + R_2}\,i$.
 
 *Solución (reducir).*
 $R_3$ y $R_4$ están en serie (al nodo $b$ no llega nada más): $6\,\Omega$.
@@ -1665,6 +2421,26 @@ Sobre la rama $R_3 + R_4$ hay $15\,\text{V}$, y otro divisor de tensión da $v_b
 LCK en $a$: $1.25 + 2.5 = 3.75\,\text{A}$.
 La fuente entrega $30 \cdot 3.75 = 112.5\,\text{W}$; los resistores absorben $3.75^2 \cdot 4 = 56.25$, $1.25^2 \cdot 12 = 18.75$, $2.5^2 \cdot 2 = 12.5$ y $2.5^2 \cdot 4 = 25\,\text{W}$, que suman $112.5\,\text{W}$.
 
+??? example "Código del ejemplo propio 2.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap02/propio_2_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_2_5.py"
+        --8<-- "src/course/apuntes/cap02/propio_2_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_2_5.m"
+        --8<-- "src/course/apuntes/cap02/propio_2_5.m"
+        ```
+
 *Libro: sección 2.6, ecuaciones (2.33)–(2.45), figuras 2.31–2.45, ejemplos 2.9–2.13, pp. 45–52.*
 
 ## 2.7 Transformaciones estrella-delta
@@ -1674,7 +2450,7 @@ La fuente entrega $30 \cdot 3.75 = 112.5\,\text{W}$; los resistores absorben $3.
 ![Red puente: fuente vs en serie con R1 alimenta un rombo formado por R2, R3, R5 y R6, con R4 cruzando entre los vértices laterales.](img/cap02/fig-2-46.png)
 
 En el puente de la figura 2.46 ningún par de resistores del rombo está en serie ni en paralelo: cada vértice tiene tres ramas.
-La red de tres barras de la sección 2.3 tiene el mismo problema.
+La red de tres barras del ejemplo propio 2.8 tiene el mismo problema.
 La solución es reemplazar un grupo de tres resistores por otro grupo de tres que sea equivalente visto desde sus tres terminales, elegido de modo que después sí aparezcan combinaciones serie y paralelo.
 
 Los dos grupos de tres terminales son:
@@ -1832,6 +2608,52 @@ $$
 El numerador es el mismo en las tres; el denominador es la rama de la estrella **opuesta** al lado de la delta que se calcula, es decir, la que no toca ninguno de los dos vértices de ese lado.
 Para aplicar la transformación se quitan las tres ramas de la estrella y su nodo central, y se conectan los tres lados de la delta entre los terminales.
 
+#### Problema de práctica 2.14: de estrella a delta
+
+Se pide la red delta equivalente a la red estrella de la figura 2.51 (p. 56).
+Respuesta del libro: $R_a = 140\,\Omega$, $R_b = 70\,\Omega$, $R_c = 35\,\Omega$.
+
+![Figura 2.51 del libro: red estrella con R1 = 10 Ω hacia el terminal a, R2 = 20 Ω hacia el terminal b y R3 = 40 Ω hacia el terminal c.](img/cap02/fig-2-51.png)
+
+*Planteo.*
+Es el camino inverso del ejemplo 2.14.
+En la delta, $R_a$ es el lado opuesto al vértice $a$ (entre $b$ y $c$), $R_b$ el opuesto a $b$ y $R_c$ el opuesto a $c$.
+
+*Ecuaciones.*
+Las ecuaciones (2.53) a (2.55): el numerador común es $R_1R_2 + R_2R_3 + R_3R_1$ y cada lado se divide por la rama de la estrella opuesta.
+
+*Solución.*
+
+$$
+R_1R_2 + R_2R_3 + R_3R_1 = 200 + 800 + 400 = 1400\,\Omega^2
+$$
+
+$$
+R_a = \frac{1400}{10} = 140\,\Omega,
+\qquad
+R_b = \frac{1400}{20} = 70\,\Omega,
+\qquad
+R_c = \frac{1400}{40} = 35\,\Omega
+$$
+
+*Verificación.*
+La transformación inversa, ecuaciones (2.49) a (2.51), devuelve la estrella: $\Sigma = 245\,\Omega$, $R_1 = 70 \cdot 35/245 = 10\,\Omega$, $R_2 = 35 \cdot 140/245 = 20\,\Omega$ y $R_3 = 140 \cdot 70/245 = 40\,\Omega$.
+Entre $a$ y $b$, con $c$ abierto, la estrella presenta $10 + 20 = 30\,\Omega$, y la delta $35 \parallel (140 + 70) = 35 \cdot 210/245 = 30\,\Omega$.
+
+??? example "Código del problema de práctica 2.14"
+
+    === "Python"
+
+        ```python title="problema_de_practica_2_14.py"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_2_14.m"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_14.m"
+        ```
+
 ### Caso equilibrado
 
 Las redes están equilibradas cuando los tres resistores de cada una son iguales: $R_1 = R_2 = R_3 = R_Y$ y $R_a = R_b = R_c = R_\Delta$ (ecuación 2.56).
@@ -1857,9 +2679,8 @@ Este caso es el habitual en sistemas trifásicos equilibrados, donde cargas y bo
     Se busca un triángulo (o una estrella) cuya transformación deje resistores en serie o en paralelo.
     La transformación conserva las tensiones de los tres terminales, pero no las corrientes internas: una vez reducido el circuito, las corrientes de los resistores originales se calculan volviendo al circuito original con las tensiones de nodo.
 
-### Ejemplo: un puente con una delta
+### Ejemplo propio 2.6: un puente con una delta
 
-Ejemplo original.
 Una fuente de $100\,\text{V}$ está entre los nodos $a$ ($+$) y $b$.
 Del nodo $a$ salen dos resistores hacia los nodos $c$ y $d$; entre $c$ y $d$ hay un resistor que cruza, y desde $c$ y $d$ otros dos bajan a $b$ (la forma de la figura 2.46 sin $R_1$).
 La notación de dos subíndices indica los nodos de cada resistor:
@@ -1875,6 +2696,9 @@ Se pide $R_{ab}$, la corriente $i$ de la fuente y la corriente en $R_{cd}$.
 *Planteo.*
 Los resistores de 20, 50 y 30 Ω forman la delta $a$-$c$-$d$.
 Se la reemplaza por una estrella con nodo central $n$; los resistores de 14 y 5 Ω quedan en serie con ramas de la estrella.
+
+*Ecuaciones.*
+Ecuaciones (2.49) a (2.51) para la estrella; después, serie, paralelo y la ley de Ohm con las tensiones de nodo de $c$ y $d$.
 
 *Solución (transformar).*
 La suma de la delta es $\Sigma = 20 + 50 + 30 = 100\,\Omega$.
@@ -1911,6 +2735,26 @@ Corrientes que salen de $a$ por los resistores originales: $(100 - 35)/20 = 3.25
 LCK en $c$: entran $3.25\,\text{A}$, salen $0.75$ hacia $d$ y $2.5$ hacia $b$.
 Potencias absorbidas: $211.25 + 153.125 + 16.875 + 87.5 + 31.25 = 500\,\text{W}$, igual a $100 \cdot 5$ entregados por la fuente.
 El puente estaría equilibrado ($i_{cd} = 0$) si $R_{ac}R_{db} = R_{ad}R_{cb}$; aquí $100 \ne 700$.
+
+??? example "Código del ejemplo propio 2.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap02/propio_2_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_2_6.py"
+        --8<-- "src/course/apuntes/cap02/propio_2_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_2_6.m"
+        --8<-- "src/course/apuntes/cap02/propio_2_6.m"
+        ```
 
 !!! warning "Error típico"
     Buscar la corriente de $R_{cd}$ en una rama de la estrella.
@@ -2000,6 +2844,67 @@ Por el resistor de $5\,\Omega$ circulan sólo $(74.75 - 70.82)/5 = 0.79\,\text{A
         --8<-- "src/course/apuntes/cap02/ejemplo_2_15.m"
         ```
 
+#### Problema de práctica 2.15: un puente alimentado por una fuente
+
+En el circuito de puente de la figura 2.54 se piden $R_{ab}$ e $i$ (p. 58).
+Respuesta del libro: $R_{ab} = 40\,\Omega$, $i = 2.5\,\text{A}$.
+
+![Figura 2.54 del libro: una fuente de 100 V entre los terminales a y b; la corriente i entra por a y pasa por un resistor de 13 Ω hasta el nodo superior del puente; de ahí bajan 24 Ω a la izquierda y 10 Ω a la derecha; un resistor de 20 Ω une los dos nodos intermedios; de ellos bajan 30 Ω y 50 Ω hasta la línea de b.](img/cap02/fig-2-54.png)
+
+*Planteo.*
+Se nombran los nodos del puente: $p$ el superior, $m$ el intermedio de la izquierda y $q$ el de la derecha.
+Ningún par de resistores del puente está en serie ni en paralelo; como en el ejemplo 2.15, se transforma la delta $p$-$m$-$q$, formada por los resistores de $24\,\Omega$ ($p$-$m$), $10\,\Omega$ ($p$-$q$) y $20\,\Omega$ ($m$-$q$), en una estrella.
+
+*Ecuaciones.*
+Ecuaciones (2.49) a (2.51): cada rama de la estrella es el producto de los dos lados de la delta que llegan a su vértice, dividido por $\Sigma = 24 + 10 + 20 = 54\,\Omega$.
+
+*Solución.*
+
+$$
+R_p = \frac{24 \cdot 10}{54} = 4.4444\,\Omega,
+\qquad
+R_m = \frac{24 \cdot 20}{54} = 8.8889\,\Omega,
+\qquad
+R_q = \frac{10 \cdot 20}{54} = 3.7037\,\Omega
+$$
+
+La rama $R_m$ queda en serie con el resistor de $30\,\Omega$ y la $R_q$ con el de $50\,\Omega$, y esos dos caminos están en paralelo:
+
+$$
+(8.8889 + 30) \parallel (3.7037 + 50) = \frac{38.8889 \cdot 53.7037}{92.5926} = 22.5556\,\Omega
+$$
+
+$$
+R_{ab} = 13 + 4.4444 + 22.5556 = 40\,\Omega,
+\qquad
+i = \frac{100}{40} = 2.5\,\text{A}
+$$
+
+*Verificación.*
+Análisis nodal del circuito original, sin transformación: $v_p = 100 - 13 \cdot 2.5 = 67.5\,\text{V}$, y la LCK en $m$ y en $q$ da $v_m = 43.5\,\text{V}$ y $v_q = 52.5\,\text{V}$.
+Las corrientes son $1\,\text{A}$ por el de $24\,\Omega$, $1.5\,\text{A}$ por el de $10\,\Omega$, $0.45\,\text{A}$ de $q$ a $m$ por el de $20\,\Omega$, $1.45\,\text{A}$ por el de $30\,\Omega$ y $1.05\,\text{A}$ por el de $50\,\Omega$.
+En $p$ entran $2.5\,\text{A}$ y salen $1 + 1.5$; en la línea de $b$ llegan $1.45 + 1.05 = 2.5\,\text{A}$.
+
+??? example "Código del problema de práctica 2.15"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_15.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_2_15.py"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_2_15.m"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_15.m"
+        ```
+
 *Libro: sección 2.7, ecuaciones (2.46)–(2.57), figuras 2.46–2.54, ejemplos 2.14–2.15, pp. 52–58.*
 
 ## 2.8 Aplicaciones
@@ -2015,7 +2920,6 @@ Con $N$ lámparas iguales y una tensión de línea $V_o$ hay dos conexiones posi
 - **en paralelo**, cada lámpara recibe $V_o$ y funciona independientemente de las demás; así se cablea una vivienda;
 - **en serie**, cada lámpara recibe $V_o/N$; el cableado es más simple, pero un solo filamento cortado abre todo el circuito, y para localizarlo hay que probar lámpara por lámpara.
 
-El libro propone repetir la comparación con números en su problema de práctica 2.16 (p. 60), con diez lámparas en cada conexión.
 En los dos casos se supone que los cables de conexión son conductores ideales.
 
 ### Ejemplo 2.16 del libro: tres lámparas y una batería
@@ -2081,11 +2985,69 @@ La batería ve $4.05 \parallel 3.24 = 1.8\,\Omega$, y $9/1.8 = 5\,\text{A}$, la 
 !!! warning "Errata del libro"
     Ejemplo 2.16, p. 60, dice $R_2 = 1.945\,\Omega$ y $R_3 = 1.297\,\Omega$, calculados con $2.777\,\text{A}$; debe decir $R_2 = 1.944\,\Omega$ y $R_3 = 1.296\,\Omega$, porque la corriente es $I_2 = 25/9 = 2.778\,\text{A}$, el valor que el libro obtuvo dos líneas antes, y con esos resistores $9\,\text{V}$ dan otra vez $2.778\,\text{A}$.
 
+#### Problema de práctica 2.16: diez lámparas en paralelo y diez en serie
+
+Con la figura 2.55, diez lámparas de $40\,\text{W}$ se conectan en paralelo a una toma de $110\,\text{V}$, y otras diez se conectan en serie a la misma tensión; se pide la corriente de cada lámpara en los dos casos (p. 60).
+Respuesta del libro: $0.364\,\text{A}$ en paralelo y $3.64\,\text{A}$ en serie.
+
+![Figura 2.55 del libro: a) N lámparas en paralelo con una toma de tensión Vo; b) N lámparas en serie, en un anillo alimentado por la misma toma.](img/cap02/fig-2-55.png)
+
+*Planteo.*
+La respuesta del libro corresponde a que cada lámpara disipe sus $40\,\text{W}$ en su conexión: en serie se trata de lámparas para ese uso, con una tensión nominal de $110/10 = 11\,\text{V}$.
+En los dos casos las diez lámparas toman $400\,\text{W}$ de la toma.
+En paralelo cada lámpara tiene los $110\,\text{V}$; en serie, una sola corriente recorre las diez, que se reparten la tensión por igual.
+
+*Ecuaciones.*
+
+$$
+I_{\text{toma}} = \frac{10 \cdot 40}{110},
+\qquad
+i_{\text{paralelo}} = \frac{I_{\text{toma}}}{10},
+\qquad
+i_{\text{serie}} = I_{\text{toma}}
+$$
+
+*Solución.*
+
+$$
+I_{\text{toma}} = \frac{400}{110} = 3.636\,\text{A},
+\qquad
+i_{\text{paralelo}} = 0.364\,\text{A},
+\qquad
+i_{\text{serie}} = 3.64\,\text{A}
+$$
+
+Las resistencias son muy distintas: en paralelo, $R = 110^2/40 = 302.5\,\Omega$ por lámpara; en serie, $R = 40/3.6364^2 = 3.025\,\Omega$ por lámpara, con $11\,\text{V}$ cada una.
+Una lámpara de $40\,\text{W}$ para $110\,\text{V}$ conectada en una serie de diez tendría sólo $11\,\text{V}$ y llevaría $110/3025 = 0.0364\,\text{A}$, la centésima parte de la potencia.
+
+*Verificación.*
+Cada lámpara disipa $40\,\text{W}$: $110 \cdot 0.36364 = 40\,\text{W}$ en paralelo y $11 \cdot 3.6364 = 40\,\text{W}$ en serie.
+La simulación de las dos conexiones, con esas resistencias, da las mismas corrientes.
+
+??? example "Código del problema de práctica 2.16"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_16.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_2_16.py"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_16.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_2_16.m"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_16.m"
+        ```
+
 En una instalación real además hay que contar la resistencia de los cables, que en los ejemplos anteriores se supuso nula.
 
-### Ejemplo: caída de tensión en un alimentador
+### Ejemplo propio 2.7: caída de tensión en un alimentador
 
-Ejemplo original.
 Diez lámparas de $100\,\text{W}$ para $220\,\text{V}$ se conectan en paralelo al final de un alimentador cuya resistencia total (ida y vuelta) es $1\,\Omega$.
 La fuente es de $220\,\text{V}$.
 Se pide la tensión que reciben las lámparas, la potencia de cada una y la pérdida en el alimentador; y comparar con las mismas lámparas conectadas en serie.
@@ -2095,6 +3057,9 @@ Se pide la tensión que reciben las lámparas, la potencia de cada una y la pér
 *Planteo.*
 Cada lámpara, tomada como resistor lineal con su valor nominal: $R_L = 220^2/100 = 484\,\Omega$.
 Las diez en paralelo: $484/10 = 48.4\,\Omega$, en serie con el alimentador.
+
+*Ecuaciones.*
+La corriente de la serie, $I = V/(R_{\text{par}} + R_{\text{alim}})$; la tensión de las lámparas, por el divisor de tensión, $V_L = \frac{R_{\text{par}}}{R_{\text{par}} + R_{\text{alim}}}\,V$; la potencia de cada lámpara, $V_L^2/R_L$.
 
 *Solución.*
 
@@ -2117,6 +3082,26 @@ Las lámparas de una guirnalda en serie se fabrican para $V_o/N$, no para $V_o$.
 !!! note "Sobre el modelo"
     Un filamento incandescente es un resistor no lineal: su resistencia en frío es mucho menor que en caliente.
     Tomar $R_L$ del valor nominal es una aproximación razonable cerca de la tensión nominal, pero no en el caso en serie.
+
+??? example "Código del ejemplo propio 2.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap02/propio_2_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_2_7.py"
+        --8<-- "src/course/apuntes/cap02/propio_2_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_2_7.m"
+        --8<-- "src/course/apuntes/cap02/propio_2_7.m"
+        ```
 
 ### Potenciómetro
 
@@ -2237,7 +3222,6 @@ Esta última igualdad se lee directamente en el circuito: los dos resistores est
 Para un rango de $0$ a $1\,\text{A}$: $R_n = (50\times10^{-6} \cdot 2000)/(1 - 50\times10^{-6}) = 0.1000\,\Omega$, y el amperímetro completo presenta $0.1\,\Omega$ al circuito.
 Por la derivación circulan $0.99995\,\text{A}$ y por el mecanismo sus $50\,\mu\text{A}$; la caída de tensión a plena escala es la del mecanismo solo, $0.1\,\text{V}$.
 En un amperímetro de varios rangos un interruptor elige la derivación, y cuanto mayor es el rango, menor es $R_n$: con el mismo mecanismo, $1.0005\,\Omega$ para $100\,\text{mA}$ y $10.05\,\Omega$ para $10\,\text{mA}$.
-El problema de práctica 2.17 del libro (p. 64) pide ese diseño con otro mecanismo.
 
 !!! warning "Errata del libro"
     P. 62, dice que el resistor en paralelo con el mecanismo tiene «resistencia $R_m$»; debe decir $R_n$, porque $R_m$ es la resistencia del mecanismo.
@@ -2247,6 +3231,55 @@ El problema de práctica 2.17 del libro (p. 64) pide ese diseño con otro mecani
 
 !!! warning "Errata del libro"
     (2.61), p. 62, dice $R_m = \frac{I_m}{I_{fs} - I_m}\,I_m$; debe decir $R_n = \frac{I_m R_m}{I_{fs} - I_m}$, porque lo que se despeja es $R_n$, el resistor que se diseña, y $R_m$ es un dato del mecanismo.
+
+#### Problema de práctica 2.17: un amperímetro de tres rangos
+
+Con el arreglo de la figura 2.61 y un mecanismo de corriente de plena escala $I_m = 1\,\text{mA}$ y resistencia $R_m = 50\,\Omega$, se piden los resistores en derivación para los rangos a) $0$–$1\,\text{A}$, b) $0$–$100\,\text{mA}$ y c) $0$–$10\,\text{mA}$ (p. 64).
+Respuesta del libro: $0.05\,\Omega$, $0.505\,\Omega$ y $5.556\,\Omega$.
+
+![Figura 2.61 del libro: amperímetro de una escala; la corriente I entra y se reparte entre el medidor Rm (corriente Im) y un resistor en derivación Rn (corriente In).](img/cap02/fig-2-61.png)
+
+*Planteo.*
+En cada rango, a plena escala, entra por las sondas $I_{fs}$ y el mecanismo debe llevar exactamente $I_m$; el resto, $I_{fs} - I_m$, pasa por la derivación, que tiene la misma tensión que el mecanismo.
+
+*Ecuaciones.*
+La ecuación (2.61), en su forma corregida:
+
+$$
+R_n = \frac{I_m R_m}{I_{fs} - I_m},
+\qquad
+I_m R_m = 10^{-3} \cdot 50 = 0.05\,\text{V}
+$$
+
+*Solución.*
+
+$$
+R_{n,1\,\text{A}} = \frac{0.05}{0.999} = 0.05005\,\Omega,
+\qquad
+R_{n,100\,\text{mA}} = \frac{0.05}{0.099} = 0.50505\,\Omega,
+\qquad
+R_{n,10\,\text{mA}} = \frac{0.05}{0.009} = 5.5556\,\Omega
+$$
+
+El libro redondea el primer valor a $0.05\,\Omega$; con esa derivación el rango llega a $1.001\,\text{A}$, una diferencia de $0.1\,\%$.
+
+*Verificación.*
+En cada rango la derivación lleva $I_{fs} - I_m$ con la tensión del mecanismo: $0.999 \cdot 0.05005 = 0.05\,\text{V}$, $0.099 \cdot 0.50505 = 0.05\,\text{V}$ y $0.009 \cdot 5.5556 = 0.05\,\text{V}$.
+La resistencia que el amperímetro presenta al circuito, $R_m \parallel R_n = 0.05\,\text{V}/I_{fs}$, es $0.05\,\Omega$, $0.5\,\Omega$ y $5\,\Omega$: cuanto mayor es el rango, menor es la resistencia.
+
+??? example "Código del problema de práctica 2.17"
+
+    === "Python"
+
+        ```python title="problema_de_practica_2_17.py"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_17.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_2_17.m"
+        --8<-- "src/course/apuntes/cap02/problema_de_practica_2_17.m"
+        ```
 
 ### Medición de resistencia: el óhmetro
 

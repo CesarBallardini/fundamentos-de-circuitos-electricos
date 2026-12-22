@@ -1,0 +1,12 @@
+Problema de practica 2.11 - conductancia equivalente (figura 2.41), con las resistencias 1/G
+* T: terminal superior; 0: terminal inferior; M: nodo intermedio; R: abajo a la derecha.
+I1 0 T DC 1
+R8S T M {1/8}
+R4S T M {1/4}
+R2S M 0 {1/2}
+R6S M R {1/6}
+R12S 0 R {1/12}
+* Con 1 A inyectado, 1/v(T) es Geq en siemens.
+* respuesta: Geq = 1/v(T)
+.op
+.end

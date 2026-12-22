@@ -1,0 +1,12 @@
+Problema de practica 2.6 - LTK con una fuente de tension controlada por tension (figura 2.24)
+* 0: abajo a la izquierda; a: + de la fuente de 35 V; b: arriba a la derecha; c: abajo a la derecha.
+V35 a 0 DC 35
+R10 a b 10
+* Fuente controlada 2 vx, con el + arriba (b) y vx = v(a) - v(b)
+E1 b c a b 2
+R5 c 0 5
+* respuesta: i = -i(v35)
+* respuesta: vx = v(a)-v(b)
+* respuesta: vo = -v(c)
+.op
+.end

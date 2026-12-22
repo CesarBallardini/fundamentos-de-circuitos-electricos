@@ -1,0 +1,13 @@
+Problema de practica 4.6 - transformacion de fuentes (figura 4.19)
+* Nodo 1: 6 ohm, 5 A y 3 ohm; la fuente de 5 V tiene el + en el nodo 2; nodo 3: entre 1 ohm y 4 ohm.
+R6 1 0 6
+I5 0 1 DC 5
+R3 1 0 3
+V5 2 1 DC 5
+R7 2 0 7
+I3 0 2 DC 3
+R1 2 3 1
+R4 3 0 4
+* respuesta: io = v(2)/7
+.op
+.end

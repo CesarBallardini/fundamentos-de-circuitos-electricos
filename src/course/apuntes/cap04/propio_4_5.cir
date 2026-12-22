@@ -1,0 +1,40 @@
+Ejemplo propio 4.5 - equivalente de una red vista desde la barra 3
+* ga, gb: + de los generadores A y B; 1, 2, 3: barras.
+* Copias: _o barra 3 abierta (VTh), _c barra 3 en corto (IN), _l con la carga de 10 ohm,
+* _s con la carga y la linea 1-3 abierta (sin R13).
+VA_o ga_o 0 DC 250
+RA_o ga_o b1_o 0.5
+R13_o b1_o b3_o 0.5
+VB_o gb_o 0 DC 240
+RB_o gb_o b2_o 1
+R23_o b2_o b3_o 1
+Rabierto_o b3_o 0 1e12
+VA_c ga_c 0 DC 250
+RA_c ga_c b1_c 0.5
+R13_c b1_c b3_c 0.5
+VB_c gb_c 0 DC 240
+RB_c gb_c b2_c 1
+R23_c b2_c b3_c 1
+Vsc_c b3_c 0 DC 0
+VA_l ga_l 0 DC 250
+RA_l ga_l b1_l 0.5
+R13_l b1_l b3_l 0.5
+VB_l gb_l 0 DC 240
+RB_l gb_l b2_l 1
+R23_l b2_l b3_l 1
+RL_l b3_l 0 10
+VA_s ga_s 0 DC 250
+RA_s ga_s b1_s 0.5
+VB_s gb_s 0 DC 240
+RB_s gb_s b2_s 1
+R23_s b2_s b3_s 1
+RL_s b3_s 0 10
+* respuesta: VTh = v(b3_o)
+* respuesta: IN = i(vsc_c)
+* respuesta: RTh = v(b3_o)/i(vsc_c)
+* respuesta: V3 = v(b3_l)
+* respuesta: v1 = v(b1_l)
+* respuesta: v2 = v(b2_l)
+* respuesta: V3 sin 1-3 = v(b3_s)
+.op
+.end
