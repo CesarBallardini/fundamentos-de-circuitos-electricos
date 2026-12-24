@@ -210,11 +210,12 @@ las respuestas: los archivos sueltos la repiten de otra forma y las pruebas comp
   0, y el aviso cambia la salida en el navegador: usar `AbsTol` 1e-12 o mayor.
 - **Qué problemas llevan `.cir`**: los que tienen un circuito con valores y cuya simulación da al menos una de las
   magnitudes pedidas. No llevan: los de diseño cuya respuesta es sólo un componente (R, Vs), los de conteo de
-  topología, la LCK o la LTK sobre elementos genéricos, las transformaciones (estrella-delta), y los de potencia o
-  costo sin un circuito.
-  Una respuesta que es una función del tiempo en texto («$13.75\cos 377t$») sí lleva `.cir`: la netlist da su
-  fasor (valor pico, referencia coseno), y la prueba lo compara con el de la `Senoide` de la que sale el texto
-  (`SENOIDES` y `esperado_spice` en `test_problemas_cap09.py`, para los problemas 9.28, 9.38 y 9.40).
+  topología, la LCK o la LTK sobre elementos genéricos, las transformaciones (estrella-delta), los de potencia o
+  costo sin un circuito, y un elemento solo con su forma de onda dada (9.28, 9.29: ley de Ohm o V = I/(jωC)).
+  Una respuesta de un circuito que es una función del tiempo en texto («$17.89\cos(3t - 18.43^\circ)$») sí
+  lleva `.cir`: la netlist da su fasor (valor pico, referencia coseno), y la prueba lo compara con el de la
+  `Senoide` de la que sale el texto (`SENOIDES` y `esperado_spice` en `test_problemas_cap09.py` para 9.38 y
+  9.40, y en `test_problemas_cap10.py` para 10.88).
 - **Pruebas** (`test_problemas_capNN.py`): para cada problema, `cajas.python` compara `resolver()` con
   `problema_N_M()` (rel 1e-9, texto exacto) y también la salida de `main()` releída (rel 1e-5); `cajas.octave` lee la
   salida del `.m` (rel 1e-5) y `cajas.spice` evalúa las líneas `* respuesta:` (rel 1e-6, convirtiendo la clave a SI

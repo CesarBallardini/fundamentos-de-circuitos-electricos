@@ -137,12 +137,12 @@
  "9.28": {
   "circuito": false,
   "spice": false,
-  "motivo": "un resistor solo con su tensión dada (la de la fuente): ley de Ohm, sin circuito; la caja conserva la netlist que comprueba el fasor"
+  "motivo": "un resistor solo con su tensión dada (la de la fuente): ley de Ohm, sin circuito"
  },
  "9.29": {
   "circuito": false,
   "spice": false,
-  "motivo": "un capacitor solo con su corriente dada: V = I/(jωC), sin circuito; la caja conserva la netlist que comprueba el fasor"
+  "motivo": "un capacitor solo con su corriente dada: V = I/(jωC), sin circuito"
  },
  "9.30": {
   "circuito": true,

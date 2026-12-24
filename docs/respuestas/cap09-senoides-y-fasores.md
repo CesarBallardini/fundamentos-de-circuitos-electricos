@@ -730,12 +730,6 @@ Ley de Ohm: en un resistor la corriente está en fase con la tensión.
 
 ??? example "Código del problema 9.28"
 
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/respuestas/cap09/problemas/problema_9_28.cir"
-        ```
-
     === "Python"
 
         ```python title="problema_9_28.py"
@@ -761,12 +755,6 @@ V = I/(jωC) con I = 4∠−65° A y ωC = 2 S: la tensión se atrasa 90° de la
     --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_29.md"
 
 ??? example "Código del problema 9.29"
-
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/respuestas/cap09/problemas/problema_9_29.cir"
-        ```
 
     === "Python"
 

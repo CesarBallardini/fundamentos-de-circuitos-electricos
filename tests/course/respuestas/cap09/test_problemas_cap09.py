@@ -4,7 +4,7 @@ problema_9_N() de soluciones_cap09.py es la fuente de verdad: el .py (su resolve
 imprime el .m y las líneas `* respuesta:` del .cir tienen que dar los mismos números. Cada problema tiene su .py y
 su .m; el .cir, sólo si tiene un circuito cuya simulación calcula alguna de las respuestas.
 
-Una respuesta que es una función del tiempo, en texto («13.75 cos 377t»), se comprueba en el .cir por su fasor
+Una respuesta que es una función del tiempo, en texto («17.89 cos(3t − 18.43°)»), se comprueba en el .cir por su fasor
 (valor pico, referencia coseno), el de la Senoide de la que soluciones_cap09.py saca ese texto.
 """
 
@@ -19,7 +19,6 @@ CON_CIRCUITO = [n for n in s.PROBLEMAS if (CARPETA / f'problema_9_{n}.cir').exis
 
 # Las Senoides de las respuestas en texto que tienen .cir, por clave de la respuesta.
 SENOIDES = {
-    28: lambda: {'i(t) [A]': s._senoides_9_28()['i']},
     38: lambda: {
         f'{parte}) {x}(t) [{unidad}]': s._senoides_9_38()[f'{parte} {x}']
         for parte in 'ab'
