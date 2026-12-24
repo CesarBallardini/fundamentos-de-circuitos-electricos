@@ -1,0 +1,22 @@
+Problema de practica 8.4 - 50 V y 10 ohm en a; 1/9 F y 5 ohm en b; 1 H en el contacto comun
+* El conmutador une p con x (posición a) hasta 1 ns y con b después. Vm mide i, hacia abajo por el inductor.
+V1 s 0 50
+R10 s x 10
+Sa x p ca 0 llave
+Vca ca 0 PWL(0 1 1n 0)
+Sb p b cb 0 llave
+Vcb cb 0 PWL(0 0 1n 1)
+C1 b c {1/9}
+R5 c 0 5
+Vm p p2 0
+L1 p2 0 1
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 1m 2 0 1m
+.meas tran i0 find i(Vm) at=100n
+.meas tran i05 find i(Vm) at=0.5
+.meas tran i1 find i(Vm) at=1
+* respuesta: i(0) = i0
+* respuesta: i(0.5 s) = i05
+* respuesta: i(1 s) = i1
+.end

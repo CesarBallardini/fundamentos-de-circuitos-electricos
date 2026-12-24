@@ -1,0 +1,16 @@
+Problema de practica 8.16 - 12 V, 4 ohm, 1 uF en paralelo con un interruptor que se abre, y 8 mH
+* El interruptor se abre en 1 ns (los tiempos se miden desde ahí); vC = v(x) - v(y).
+V1 s 0 12
+R4 s x 4
+C1 x y 1u
+Sw x y ctl 0 llave
+Vctl ctl 0 PWL(0 1 1n 0)
+L1 y 0 8m
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 10n 0.2m 0 10n
+.meas tran vc50 find par('v(x)-v(y)') at=50.001u
+.meas tran vc100 find par('v(x)-v(y)') at=100.001u
+* respuesta: vC(50 µs) = vc50
+* respuesta: vC(100 µs) = vc100
+.end

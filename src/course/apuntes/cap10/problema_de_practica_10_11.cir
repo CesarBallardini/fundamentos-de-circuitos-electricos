@@ -1,0 +1,15 @@
+Problema de practica 10.11 - seguidor con dos capacitores (figura 10.32), omega = 5000 rad/s
+* El amplificador ideal es una fuente E de ganancia 1e9 entre sus entradas (+ en y, - en o); Vm, en serie con su
+* salida, mide io.
+V1 s 0 AC 2 0
+R1 s x 10k
+C1 x o 10n
+R2 x y 20k
+C2 y 0 20n
+E1 oo 0 y o 1e9
+Vm oo o 0
+* respuesta: Vo = v(o)
+* respuesta: io = i(vm)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 5000/(2 pi) Hz
+.ac lin 1 795.7747154594767 795.7747154594767
+.end

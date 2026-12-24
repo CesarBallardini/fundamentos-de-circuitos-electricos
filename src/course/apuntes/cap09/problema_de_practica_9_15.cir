@@ -1,0 +1,14 @@
+Problema de practica 9.15 - puente de ca equilibrado a 6 MHz (figura 9.37)
+* Fuente de 10 V (dato supuesto). Rama izquierda: Z1 = 4.8 k arriba, Z2 = 10 ohm + 0.25 uH abajo (nodo m1);
+* rama derecha: Z3 = 12 k arriba, Zx = 25 ohm + 0.625 uH abajo (nodo m2). Equilibrio: v(m1) = v(m2).
+Vs s 0 DC 0 AC 10
+R1 s m1 4.8k
+R2 m1 k 10
+L2 k 0 0.25u
+R3 s m2 12k
+Rx m2 x 25
+Lx x 0 0.625u
+* respuesta: V1 = v(m1)
+* respuesta: V2 = v(m2)
+.ac lin 1 6Meg 6Meg
+.end

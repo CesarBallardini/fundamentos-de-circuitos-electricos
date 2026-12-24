@@ -1,0 +1,20 @@
+Problema de practica 10.8 - equivalente de Thevenin (figura 10.24)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Copia a circuito abierto (1) y copia con las fuentes anuladas y 1 A de prueba que entra por a (2).
+V11 s1 0 AC 30 20
+R11 s1 x1 6
+L11 x1 a1 2
+C11 a1 0 0.25
+R21 b1 0 10
+V12 s2 0 0
+R12 s2 x2 6
+L12 x2 a2 2
+C12 a2 0 0.25
+R22 b2 0 10
+Ip2 b2 a2 AC 1
+* respuesta: Vth = v(a1)-v(b1)
+* respuesta: Zth = v(a2)-v(b2)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

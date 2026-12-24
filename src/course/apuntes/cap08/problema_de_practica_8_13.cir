@@ -1,0 +1,23 @@
+Problema de practica 8.13 - el circuito de la figura 8.21 entre 0 y 2 s
+* El interruptor une p con x (posición a) hasta 1 ns y con b después. v = v(p).
+V12 s 0 12
+R1 s x 1
+R2 x 0 2
+Sa x p ca 0 llave
+Vca ca 0 PWL(0 1 1n 0)
+Sb p b cb 0 llave
+Vcb cb 0 PWL(0 0 1n 1)
+C1 p 0 {1/40}
+L1 b m 2.5
+R10 m r 10
+V10 r 0 10
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 0.1m 2 0 0.1m
+.meas tran vmax max v(p) from=0.1 to=2
+.meas tran v05 find v(p) at=0.5
+.meas tran v2 find v(p) at=2
+* respuesta: v máxima = vmax
+* respuesta: v(0.5 s) = v05
+* respuesta: v(2 s) = v2
+.end

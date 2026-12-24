@@ -1,4 +1,4 @@
-Problema 10.79 - dos inversores en cascada (figura 10.128), omega = 1000 rad/s
+Problema 10.79 - dos inversores en cascada (figura 10.122), omega = 1000 rad/s
 * Cada amplificador operacional ideal es una fuente E de ganancia 1e9 entre sus entradas (+ y -).
 V1 x 0 AC 5 0
 R1 x n1 10k

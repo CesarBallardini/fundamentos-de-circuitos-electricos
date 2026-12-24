@@ -1,4 +1,4 @@
-Problema 10.83 - analisis nodal a 159.2 Hz (figura 10.131), omega = 1000 rad/s
+Problema 10.83 - analisis nodal a 159.2 Hz (figura 10.125), omega = 1000 rad/s
 I1 0 t AC 2 0
 R1 t r 2
 R2 t 0 4

@@ -226,6 +226,88 @@ La tensión, en cambio, parte con pendiente positiva y sube de 4 V a 12 V sin so
         --8<-- "src/course/apuntes/cap08/ejemplo_8_1.m"
         ```
 
+#### Problema de práctica 8.1: el resistor que se pone en cortocircuito
+
+En el circuito de la figura 8.4 una fuente de 24 V alimenta, a través de un inductor de 0.4 H, un resistor de 10 Ω que llega al nodo superior del resistor de 2 Ω y del capacitor de 1/20 F, en paralelo; un interruptor conectado en paralelo con el resistor de 10 Ω, abierto durante mucho tiempo, se cierra en $t = 0$.
+Se piden $i$ y $v$ en $0^+$, sus derivadas en $0^+$ y sus valores finales (p. 316).
+Respuesta del libro: a) 2 A, 4 V; b) 50 A/s, 0 V/s; c) 12 A, 24 V.
+
+![Circuito del problema de práctica 8.1: fuente de 24 V a la derecha con el + arriba; el inductor de 0.4 H, con la corriente i hacia la izquierda, y el resistor de 10 Ω en la rama superior; un interruptor que se cierra en t = 0 en paralelo con el resistor de 10 Ω; a la izquierda, el capacitor de 1/20 F, con v positiva arriba, y el resistor de 2 Ω, en paralelo a tierra.](img/cap08/fig-8-04.png)
+
+*Planteo.*
+Se resuelven los tres circuitos resistivos de la sección 8.2.
+En $0^-$ el interruptor está abierto y el circuito en régimen: el inductor es un cortocircuito, el capacitor un circuito abierto, y la fuente alimenta los resistores de 10 Ω y 2 Ω en serie.
+En $0^+$ el interruptor anula el resistor de 10 Ω; el inductor se trata como una fuente de corriente $i(0^+)$ y el capacitor como una fuente de tensión $v(0^+)$.
+Para $t \to \infty$ el circuito vuelve al régimen de cd con el interruptor cerrado.
+
+*Ecuaciones.*
+En $0^-$, con el capacitor a la tensión del resistor de 2 Ω:
+
+$$
+i(0^-) = \frac{24}{10 + 2},
+\qquad
+v(0^-) = 2\,i(0^-)
+$$
+
+En $0^+$, la LCK del nodo superior reparte la corriente del inductor entre el resistor de 2 Ω y el capacitor, y la LTK del lazo de la fuente, sin el resistor de 10 Ω, da la tensión del inductor:
+
+$$
+i_C(0^+) = i(0^+) - \frac{v(0^+)}{2},
+\qquad
+v_L(0^+) = 24 - v(0^+)
+$$
+
+*Solución.*
+Antes de la maniobra $i(0^-) = 2\,\text{A}$ y $v(0^-) = 4\,\text{V}$, que se mantienen en $0^+$.
+En $0^+$ la corriente del capacitor es $2 - 4/2 = 0$ y la tensión del inductor, $24 - 4 = 20\,\text{V}$:
+
+$$
+\frac{dv(0^+)}{dt} = \frac{0}{1/20} = 0,
+\qquad
+\frac{di(0^+)}{dt} = \frac{20}{0.4} = 50\,\text{A/s}
+$$
+
+Al final el inductor es un cortocircuito, el capacitor queda a la tensión de la fuente y toda la corriente pasa por el resistor de 2 Ω:
+
+$$
+i(\infty) = \frac{24}{2} = 12\,\text{A},
+\qquad
+v(\infty) = 24\,\text{V}
+$$
+
+*Verificación.*
+Para $t > 0$, la LCK $i = v/2 + \tfrac{1}{20}\,dv/dt$ y la LTK $24 = 0.4\,di/dt + v$ dan $v'' + 10v' + 50v = 1200$: $\alpha = 5\,\text{s}^{-1}$ y $\omega_0 = \sqrt{50} = 7.0711\,\text{rad/s}$, un caso subamortiguado con $\omega_d = 5\,\text{rad/s}$.
+Con $v(0) = 4\,\text{V}$ y $dv(0)/dt = 0$ resulta
+
+$$
+v(t) = 24 - 20\,e^{-5t}\left(\cos 5t + \text{sen}\,5t\right)\,\text{V},
+\qquad
+i(t) = \frac{v}{2} + \frac{1}{20}\,\frac{dv}{dt} = 12 - 10\,e^{-5t}\cos 5t\,\text{A}
+$$
+
+La corriente parte de $12 - 10 = 2\,\text{A}$ con pendiente $-10 \cdot (-5) = 50\,\text{A/s}$, y la tensión parte de 4 V con pendiente nula, los valores de los incisos a) y b).
+Un análisis `.tran` en ngspice da $i(0^+) = 2\,\text{A}$, $v(0^+) = 4\,\text{V}$, $v(0.2\,\text{s}) = 13.8335\,\text{V}$ (la fórmula da 13.8335 V) y, a los 4 s, 12 A y 24 V.
+
+??? example "Código del problema de práctica 8.1"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_1.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_8_1.py"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_8_1.m"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_1.m"
+        ```
+
 ### Ejemplo 8.2 del libro: tres variables y sus derivadas
 
 En el circuito de la figura 8.5 (pp. 317–319), una fuente $3u(t)$ A entra al nodo *a*, donde hay un resistor de 2 Ω a tierra (tensión $v_R$); un resistor de 4 Ω une *a* con el nodo *b*, y de *b* a tierra hay una rama con el capacitor de 1/2 F en serie con una fuente de 20 V y otra con el inductor de 0.6 H.
@@ -308,6 +390,81 @@ Por eso en un circuito de segundo orden no basta el valor inicial: dos respuesta
 
         ```matlab title="ejemplo_8_2.m"
         --8<-- "src/course/apuntes/cap08/ejemplo_8_2.m"
+        ```
+
+#### Problema de práctica 8.2: tres variables con dos fuentes de corriente
+
+En el circuito de la figura 8.7 una fuente $2u(t)$ A entra al nodo *a*, del que va a tierra el capacitor de 1/5 F (tensión $v_C$); un resistor de 5 Ω (tensión $v_R$, corriente $i_R$ de *a* hacia *b*) une *a* con el nodo *b*, del que van a tierra el inductor de 2 H (corriente $i_L$ hacia abajo) y una fuente de 3 A que saca corriente del nodo.
+Se piden $i_L$, $v_C$ y $v_R$ en $0^+$, sus derivadas en $0^+$ y sus valores finales (p. 319).
+Respuesta del libro: a) −3 A, 0, 0; b) 0, 10 V/s, 0; c) −1 A, 10 V, 10 V.
+
+![Circuito del problema de práctica 8.2: fuente de corriente 2u(t) A hacia arriba en el nodo a; el capacitor de 1/5 F, con vC positiva arriba y la corriente iC hacia abajo; el resistor de 5 Ω en la rama superior, con vR positiva a la izquierda y la corriente iR hacia la derecha; en el nodo b, el inductor de 2 H, con vL positiva arriba y la corriente iL hacia abajo, y una fuente de corriente de 3 A hacia abajo.](img/cap08/fig-8-07.png)
+
+*Planteo.*
+Para $t < 0$ la fuente $2u(t)$ vale cero y es un circuito abierto, y la de 3 A sigue conectada; en régimen el inductor es un cortocircuito y el capacitor un circuito abierto.
+En $0^+$ el inductor se trata como una fuente de corriente $i_L(0^+)$ y el capacitor como una fuente de tensión $v_C(0^+)$.
+Con las dos fuentes apagadas (abiertas), el capacitor, el resistor y el inductor forman un solo lazo: un *RLC* en serie.
+
+*Ecuaciones.*
+Las LCK de los nodos *a* y *b* y la tensión del resistor son
+
+$$
+2u(t) = C\,\frac{dv_C}{dt} + i_R,
+\qquad
+i_R = i_L + 3,
+\qquad
+v_R = 5\,i_R
+$$
+
+y la tensión del inductor es la del nodo *b*, $v_L = v_C - v_R$.
+
+*Solución.*
+En $0^-$ el inductor pone el nodo *b* a tierra y entrega los 3 A que saca la fuente, de modo que $i_L(0^-) = -3\,\text{A}$; el resistor no lleva corriente, $v_R(0^-) = 0$, y el nodo *a* queda a 0 V, $v_C(0^-) = 0$.
+En $0^+$ la continuidad da $i_L(0^+) = -3\,\text{A}$ y $v_C(0^+) = 0$; la LCK de *b* da $i_R(0^+) = -3 + 3 = 0$, de modo que $v_R(0^+) = 0$, y la corriente de 2 A entra íntegramente al capacitor.
+Con $v_L(0^+) = 0 - 0 = 0$:
+
+$$
+\frac{di_L(0^+)}{dt} = \frac{0}{2} = 0,
+\qquad
+\frac{dv_C(0^+)}{dt} = \frac{2}{1/5} = 10\,\text{V/s},
+\qquad
+\frac{dv_R(0^+)}{dt} = 5\,\frac{di_L(0^+)}{dt} = 0
+$$
+
+La última se obtiene al derivar $v_R = 5(i_L + 3)$, con la fuente de 3 A constante.
+Al final el inductor vuelve a poner *b* a tierra, el capacitor está abierto y los 2 A recorren el resistor:
+
+$$
+i_R(\infty) = 2\,\text{A},
+\qquad
+i_L(\infty) = 2 - 3 = -1\,\text{A},
+\qquad
+v_R(\infty) = v_C(\infty) = 5 \cdot 2 = 10\,\text{V}
+$$
+
+*Verificación.*
+El lazo serie con las fuentes apagadas tiene $\alpha = 5/(2 \cdot 2) = 1.25\,\text{s}^{-1}$ y $\omega_0 = 1/\sqrt{2 \cdot 0.2} = 1.5811\,\text{rad/s}$: subamortiguado, con $\omega_d = 0.96825\,\text{rad/s}$.
+Con $v_C(0) = 0$, $dv_C(0)/dt = 10\,\text{V/s}$ y $v_C(\infty) = 10\,\text{V}$ resulta $v_C = 10 - e^{-1.25t}(10\cos 0.96825t + 2.5820\,\text{sen}\,0.96825t)$ V, que vale 7.7668 V en $t = 1\,\text{s}$.
+Un análisis `.tran` en ngspice da $i_L(0^+) = -3\,\text{A}$, $v_C(1\,\text{s}) = 7.76677\,\text{V}$ y, a los 30 s, $i_L = -1\,\text{A}$, $v_C = 10\,\text{V}$ y $v_R = 10\,\text{V}$.
+
+??? example "Código del problema de práctica 8.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_8_2.py"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_8_2.m"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_2.m"
         ```
 
 *Libro: sección 8.2, ecuaciones (8.1a) y (8.1b), figuras 8.2–8.7, ejemplos 8.1 y 8.2, pp. 314–319.*
@@ -641,6 +798,8 @@ El efecto de la resistencia es opuesto en el circuito serie y en el paralelo: en
 En el lazo sin fuente de la figura 8.8 (p. 324) se toman $R = 40\,\Omega$, $L = 4\,\text{H}$ y $C = 1/4\,\text{F}$.
 Se piden las raíces de la ecuación característica y el tipo de respuesta natural.
 
+![Circuito del ejemplo 8.3: el lazo de la figura 8.8, con el resistor R = 40 Ω y el inductor L = 4 H en la rama superior y el capacitor C = 1/4 F a la derecha; la corriente de lazo i gira en sentido horario.](img/cap08/fig-8-08.png)
+
 *Planteo.*
 El tipo de respuesta depende sólo de los elementos, a través de $\alpha$ y $\omega_0$; las condiciones iniciales no intervienen, porque fijan las constantes y no las raíces.
 
@@ -694,6 +853,54 @@ Primero el inductor ajusta su corriente como en un circuito *RL*, y después el 
 
         ```matlab title="ejemplo_8_3.m"
         --8<-- "src/course/apuntes/cap08/ejemplo_8_3.m"
+        ```
+
+#### Problema de práctica 8.3: raíces de otro RLC en serie
+
+En el lazo sin fuente de la figura 8.8 se toman $R = 10\,\Omega$, $L = 5\,\text{H}$ y $C = 2\,\text{mF}$; se piden $\alpha$, $\omega_0$, $s_1$, $s_2$ y el tipo de respuesta natural (p. 324).
+Respuesta del libro: 1, 10, $-1 \pm j9.95$, subamortiguada.
+
+![Circuito del problema de práctica 8.3: el lazo de la figura 8.8, con el resistor R = 10 Ω y el inductor L = 5 H en la rama superior y el capacitor C = 2 mF a la derecha; la corriente de lazo i gira en sentido horario.](img/cap08/fig-8-08.png)
+
+*Planteo.*
+Como en el ejemplo 8.3, el tipo de respuesta depende sólo de $\alpha$ y $\omega_0$; las condiciones iniciales no intervienen.
+
+*Ecuaciones.*
+
+$$
+\alpha = \frac{R}{2L},
+\qquad
+\omega_0 = \frac{1}{\sqrt{LC}},
+\qquad
+s_{1,2} = -\alpha \pm \sqrt{\alpha^2 - \omega_0^2}
+$$
+
+*Solución.*
+
+$$
+\alpha = \frac{10}{2 \cdot 5} = 1\,\text{s}^{-1},
+\qquad
+\omega_0 = \frac{1}{\sqrt{5 \cdot 0.002}} = 10\,\text{rad/s}
+$$
+
+Como $\alpha < \omega_0$, la raíz es de un número negativo: $s_{1,2} = -1 \pm j\sqrt{100 - 1} = -1 \pm j9.9499$, y la respuesta es subamortiguada, $i(t) = e^{-t}(B_1\cos 9.9499t + B_2\,\text{sen}\,9.9499t)$.
+
+*Verificación.*
+La suma de las raíces es $-2 = -2\alpha$ y su producto, $1 + 99 = 100 = \omega_0^2$.
+Por la resistencia crítica, $R_c = 2\sqrt{L/C} = 2\sqrt{2500} = 100\,\Omega$, y los 10 Ω dan $\zeta = 0.1$: un amortiguamiento escaso, con una oscilación de período $2\pi/9.9499 = 0.631\,\text{s}$ dentro de una envolvente de constante de tiempo 1 s.
+
+??? example "Código del problema de práctica 8.3"
+
+    === "Python"
+
+        ```python title="problema_de_practica_8_3.py"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_8_3.m"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_3.m"
         ```
 
 ### Ejemplo 8.4 del libro: un circuito subamortiguado
@@ -770,9 +977,72 @@ Que la respuesta sea subamortiguada no significa que la oscilación sea visible:
         --8<-- "src/course/apuntes/cap08/ejemplo_8_4.m"
         ```
 
-### Ejemplo: conexión de un banco de capacitores junto a otro en servicio
+#### Problema de práctica 8.4: un conmutador que agrega un capacitor
 
-Ejemplo original.
+En el circuito de la figura 8.12 la fuente de 50 V con su resistor de 10 Ω llega a la posición *a* de un conmutador sin interrupción; la posición *b* lleva al capacitor de 1/9 F, en serie con un resistor de 5 Ω a tierra, y el contacto común va al inductor de 1 H, por el que baja la corriente $i(t)$.
+El circuito está en régimen y en $t = 0$ el conmutador pasa a *b*; se pide $i(t)$ para $t > 0$ (p. 326).
+Respuesta del libro: $i(t) = e^{-2.5t}(5\cos 1.6583t - 7.5378\,\text{sen}\,1.6583t)$ A.
+
+![Circuito del problema de práctica 8.4: fuente de 50 V con el + arriba y resistor de 10 Ω hasta la posición a del conmutador; la posición b lleva al capacitor de 1/9 F y, desde él, al resistor de 5 Ω a tierra; el contacto común, que en t = 0 pasa de a a b, va al inductor de 1 H, con la corriente i(t) hacia abajo.](img/cap08/fig-8-12.png)
+
+*Planteo.*
+En $t < 0$ el inductor es un cortocircuito y conduce la corriente de la fuente.
+El capacitor está conectado sólo por el resistor de 5 Ω, sin un camino cerrado, y se toma descargado, que es lo que supone la respuesta del libro.
+Para $t > 0$ el inductor, el capacitor y el resistor de 5 Ω forman un *RLC* en serie sin fuente; la fuente y su resistor quedan aislados.
+
+*Ecuaciones.*
+Los valores iniciales y la pendiente inicial, de la LTK del lazo en $0^+$ (la corriente $i$ sube por el resistor de 5 Ω y atraviesa el capacitor descargado):
+
+$$
+i(0) = \frac{50}{10} = 5\,\text{A},
+\qquad
+v(0) = 0,
+\qquad
+L\,\frac{di(0^+)}{dt} = -\left[5\,i(0) + v(0)\right]
+$$
+
+$$
+\alpha = \frac{5}{2 \cdot 1} = 2.5\,\text{s}^{-1},
+\qquad
+\omega_0 = \frac{1}{\sqrt{1 \cdot 1/9}} = 3\,\text{rad/s}
+$$
+
+*Solución.*
+La pendiente inicial es $di(0^+)/dt = -25\,\text{A/s}$.
+Como $\alpha < \omega_0$, el caso es subamortiguado, con $\omega_d = \sqrt{9 - 6.25} = 1.6583\,\text{rad/s}$, e $i = e^{-2.5t}(B_1\cos 1.6583t + B_2\,\text{sen}\,1.6583t)$.
+Las condiciones dan $B_1 = 5$ y $-2.5 \cdot 5 + 1.6583B_2 = -25$, es decir $B_2 = -12.5/1.6583 = -7.5378$:
+
+$$
+i(t) = e^{-2.5t}\left(5\cos 1.6583t - 7.5378\,\text{sen}\,1.6583t\right)\,\text{A},
+\qquad t > 0
+$$
+
+*Verificación.*
+Por energía: al pasar a *b* el circuito sólo almacena la energía del inductor, $\tfrac{1}{2}(1)(5^2) = 12.5\,\text{J}$, y la integral de $5\,i^2$ entre 0 e infinito da 12.500 J.
+Un análisis `.tran` en ngspice, con el conmutador modelado por dos llaves que se abren y se cierran en el mismo nanosegundo, da $i(0^+) = 5\,\text{A}$, $i(0.5\,\text{s}) = -0.62476\,\text{A}$ e $i(1\,\text{s}) = -0.65225\,\text{A}$; la fórmula da $-0.62475\,\text{A}$ y $-0.65224\,\text{A}$.
+
+??? example "Código del problema de práctica 8.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_8_4.py"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_8_4.m"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_4.m"
+        ```
+
+### Ejemplo propio 8.3: conexión de un banco de capacitores junto a otro en servicio
+
 En una barra de 13.2 kV, 50 Hz, hay dos bancos de capacitores iguales de 6 Mvar (trifásicos, en estrella con neutro a tierra).
 El banco 1 está en servicio; el banco 2 está descargado y su interruptor se cierra en el instante en que la tensión de fase pasa por su pico, el más desfavorable.
 Entre los dos bancos hay 20 µH de inductancia (barras y cables) y una resistencia total del lazo de 0.05 Ω.
@@ -783,14 +1053,15 @@ Todos los datos son supuestos, elegidos como valores ilustrativos de una subesta
 - b) Calcular las tensiones finales de los bancos y la energía disipada en el lazo.
 - c) Calcular la inductancia que limitaría el pico a 6 kA (valor supuesto como límite del interruptor).
 
-![Esquema por fase de la conexión back-to-back: a la izquierda, el banco 1, un capacitor C = 109.61 µF con la tensión v1 positiva arriba y v1(0) = Vm; por la rama superior, la inductancia L = 20 µH, la resistencia R = 0.05 Ω y el interruptor que se cierra en t = 0; a la derecha, el banco 2, otro capacitor de 109.61 µF con v2 positiva arriba y v2(0) = 0; abajo, el conductor común a tierra. La corriente de lazo i va hacia la derecha por la rama superior.](img/cap08/esquema-back-to-back.png)
+![Esquema del ejemplo propio 8.3, por fase, la conexión back-to-back: a la izquierda, el banco 1, un capacitor C = 109.61 µF con la tensión v1 positiva arriba y v1(0) = Vm; por la rama superior, la inductancia L = 20 µH, la resistencia R = 0.05 Ω y el interruptor que se cierra en t = 0; a la derecha, el banco 2, otro capacitor de 109.61 µF con v2 positiva arriba y v2(0) = 0; abajo, el conductor común a tierra. La corriente de lazo i va hacia la derecha por la rama superior.](img/cap08/esquema-back-to-back.png)
 
-*Datos por fase.*
+*Planteo.*
+Se trabaja con el equivalente por fase.
 La tensión de fase tiene un pico $V_m = \sqrt{2} \cdot 13.2/\sqrt{3} = 10.778\,\text{kV}$.
 Cada banco tiene una capacidad por fase $C = Q/(\omega V_{LL}^2) = 6 \times 10^6/(2\pi \cdot 50 \cdot 13\,200^2) = 109.61\,\mu\text{F}$ y una corriente nominal de $6 \times 10^6/(\sqrt{3} \cdot 13\,200) = 262.4\,\text{A}$ eficaces, 371.1 A de pico.
 
 *a) El circuito.*
-Durante el primer milisegundo la red casi no interviene: su inductancia (2.2 mH, ejemplo de la sección 8.5) es cien veces la del lazo entre los bancos.
+Durante el primer milisegundo la red casi no interviene: su inductancia (2.2 mH, ejemplo propio 8.4) es cien veces la del lazo entre los bancos.
 Lo que queda es un *RLC* en serie sin fuente: el banco 1 cargado a $V_m$, la inductancia y la resistencia del lazo, y el banco 2 descargado.
 Los dos capacitores en serie equivalen a $C_{\text{eq}} = C/2 = 54.81\,\mu\text{F}$, cargado a la diferencia de tensiones, $V_m$.
 La corriente de lazo parte de cero, porque la del inductor no salta, y la LTK en $0^+$ da su pendiente: toda la tensión $V_m$ queda sobre el inductor,
@@ -842,14 +1113,35 @@ La frecuencia baja a 1.62 kHz.
 
 *Verificación.*
 La integración numérica del lazo da el pico de 16 746 A a los 50.7 µs, tensiones finales de 5388.9 V y 3183.1 J disipados en la resistencia.
+El circuito del código del ejemplo, sólo el lazo con el banco 1 cargado a $V_m$ (`IC`), da en ngspice 16.746 kA a los 50.68 µs y 5.388 kV a los 10 ms.
 Un análisis `.tran` en ngspice del circuito completo, con la fuente de 50 Hz, su inductancia de 2.2 mH y el banco 1 en régimen, da un pico de 17.16 kA a los 50.7 µs.
-La diferencia de 2.5 % se debe a que el banco 1 en servicio no está a $V_m$ sino a 1.0246 $V_m$: un capacitor eleva la tensión de su barra en $1/(1 - Q/S_{cc})$, con $Q/S_{cc} = 6/250$ (sección 8.5); $16.75 \cdot 1.0246 = 17.16\,\text{kA}$.
+La diferencia de 2.5 % se debe a que el banco 1 en servicio no está a $V_m$ sino a 1.0246 $V_m$: un capacitor eleva la tensión de su barra en $1/(1 - Q/S_{cc})$, con $Q/S_{cc} = 6/250$ (ejemplo propio 8.4); $16.75 \cdot 1.0246 = 17.16\,\text{kA}$.
 La simulación muestra además que la tensión del banco 1 cae a 0.73 kV a los 104 µs: durante un instante, toda la barra queda casi sin tensión.
 
 *Interpretación.*
-La conexión *back-to-back* es mucho más severa que la conexión de un banco solo (sección 8.5), porque la fuente de la corriente es un capacitor cargado a través de una inductancia muy pequeña.
+La conexión *back-to-back* es mucho más severa que la conexión de un banco solo (ejemplo propio 8.4), porque la fuente de la corriente es un capacitor cargado a través de una inductancia muy pequeña.
 El pico y la frecuencia de esa corriente son dos de los valores que se especifican al comprar el interruptor de un banco, y cuando superan lo admisible se agregan reactores limitadores como el del inciso c).
 El reparto de la energía por mitades es el mismo que en la carga de un capacitor a través de un resistor (capítulo 7): al conectar dos capacitores a distinta tensión siempre se pierde energía, aunque no haya resistencia visible; si $R$ fuera nula, la energía se disiparía en radiación o en un arco.
+
+??? example "Código del ejemplo propio 8.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap08/propio_8_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_8_3.py"
+        --8<-- "src/course/apuntes/cap08/propio_8_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_8_3.m"
+        --8<-- "src/course/apuntes/cap08/propio_8_3.m"
+        ```
 
 *Libro: sección 8.3, ecuaciones (8.2)–(8.26), figuras 8.8–8.12, ejemplos 8.3 y 8.4, pp. 319–326.*
 
@@ -989,6 +1281,8 @@ Las dos columnas son duales (sección 8.10): se pasa de una a la otra intercambi
 En el circuito en paralelo de la figura 8.13 (pp. 328–329) se toman $L = 1\,\text{H}$ y $C = 10\,\text{mF}$, con $v(0) = 5\,\text{V}$ e $i(0) = 0$.
 Se pide $v(t)$ para tres resistores: 1.923 Ω, 5 Ω y 6.25 Ω.
 
+![Circuito del ejemplo 8.5: el paralelo de la figura 8.13, con el resistor R (1.923 Ω, 5 Ω o 6.25 Ω), el inductor L = 1 H, con I0 = 0, y el capacitor C = 10 mF, con V0 = 5 V, entre el nodo superior de tensión v y tierra.](img/cap08/fig-8-13.png)
+
 *Planteo.*
 Los elementos de almacenamiento y las condiciones iniciales son los mismos en los tres casos, de modo que $\omega_0$ no cambia.
 El resistor modifica dos cosas: el factor de amortiguamiento, y con él la forma de la respuesta, y la pendiente inicial.
@@ -1041,6 +1335,7 @@ $$
 El circuito parte con la energía del capacitor, $\tfrac{1}{2}(0.01)(5^2) = 0.125\,\text{J}$, y termina sin energía, de modo que el resistor debe disipar 0.125 J cualquiera sea su valor.
 La integral de $v^2/R$ entre 0 e infinito, calculada numéricamente con cada una de las tres expresiones, da 0.1250 J.
 En el caso crítico se puede comprobar además la segunda condición inicial: la LCK da la corriente del inductor, $i = -(v/R + C\,dv/dt) = 5t\,e^{-10t}\,\text{A}$, que parte de cero.
+Un análisis `.tran` en ngspice de los tres circuitos, con las condiciones iniciales cargadas en los elementos (`IC`), da a los 0.05 s $v = 0.23898\,\text{V}$, 1.51633 V y 1.88128 V; las tres expresiones dan 0.23899 V, 1.51633 V y 1.88129 V.
 
 *Interpretación.*
 Al subir $R$ baja el amortiguamiento, a la inversa que en el serie.
@@ -1052,6 +1347,12 @@ Las otras dos cruzan el cero una sola vez (a los 0.067 s y a los 0.1 s) y vuelve
 
 ??? example "Código del ejemplo 8.5"
 
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap08/ejemplo_8_5.cir"
+        ```
+
     === "Python"
 
         ```python title="ejemplo_8_5.py"
@@ -1062,6 +1363,63 @@ Las otras dos cruzan el cero una sola vez (a los 0.067 s y a los 0.1 s) y vuelve
 
         ```matlab title="ejemplo_8_5.m"
         --8<-- "src/course/apuntes/cap08/ejemplo_8_5.m"
+        ```
+
+#### Problema de práctica 8.5: un RLC en paralelo críticamente amortiguado
+
+En el circuito en paralelo de la figura 8.13 se toman $R = 2\,\Omega$, $L = 0.4\,\text{H}$ y $C = 25\,\text{mF}$, con $v(0) = 0$ e $i(0) = 3\,\text{A}$; se pide $v(t)$ para $t > 0$ (p. 330).
+Respuesta del libro: $v(t) = -120t\,e^{-10t}$ V.
+
+![Circuito del problema de práctica 8.5: el paralelo de la figura 8.13, con el resistor R = 2 Ω, el inductor L = 0.4 H, con I0 = 3 A hacia abajo, y el capacitor C = 25 mF, con V0 = 0, entre el nodo superior de tensión v y tierra.](img/cap08/fig-8-13.png)
+
+*Planteo.*
+El circuito no tiene fuentes: la respuesta es la natural, con $v(\infty) = 0$.
+En $0^+$ el capacitor, descargado, entrega la corriente que requiere el inductor, porque el resistor no conduce con tensión nula.
+
+*Ecuaciones.*
+De (8.32) y (8.38):
+
+$$
+\alpha = \frac{1}{2RC} = \frac{1}{2 \cdot 2 \cdot 0.025} = 10\,\text{s}^{-1},
+\qquad
+\omega_0 = \frac{1}{\sqrt{0.4 \cdot 0.025}} = 10\,\text{rad/s},
+\qquad
+\frac{dv(0)}{dt} = -\frac{v(0) + R\,i(0)}{RC} = -\frac{0 + 2 \cdot 3}{0.05}
+$$
+
+*Solución.*
+La pendiente inicial es $-120\,\text{V/s}$.
+Como $\alpha = \omega_0$, el caso es críticamente amortiguado: $v = (A_1 + A_2t)e^{-10t}$.
+El valor inicial da $A_1 = 0$ y la derivada en cero, $-10A_1 + A_2 = -120$, da $A_2 = -120$:
+
+$$
+v(t) = -120\,t\,e^{-10t}\,\text{V},
+\qquad t > 0
+$$
+
+*Verificación.*
+La LCK da la corriente del inductor, $i = -(v/R + C\,dv/dt) = (3 + 30t)\,e^{-10t}\,\text{A}$, que parte de 3 A, la segunda condición inicial.
+Por energía, el inductor parte con $\tfrac{1}{2}(0.4)(3^2) = 1.8\,\text{J}$ y el resistor disipa $\int_0^\infty v^2/2\,dt = 7200 \cdot 2/20^3 = 1.8\,\text{J}$.
+Un análisis `.tran` en ngspice con las condiciones iniciales en los elementos da $v(0.1\,\text{s}) = -4.41456\,\text{V}$ y $v(0.3\,\text{s}) = -1.79233\,\text{V}$; la fórmula da $-12e^{-1} = -4.41455\,\text{V}$ y $-36e^{-3} = -1.79233\,\text{V}$.
+
+??? example "Código del problema de práctica 8.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_8_5.py"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_8_5.m"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_5.m"
         ```
 
 ### Ejemplo 8.6 del libro: un RLC en paralelo tras una maniobra
@@ -1153,6 +1511,63 @@ La resistencia crítica del paralelo es $\tfrac{1}{2}\sqrt{L/C} = 70.7\,\Omega$;
 
         ```matlab title="ejemplo_8_6.m"
         --8<-- "src/course/apuntes/cap08/ejemplo_8_6.m"
+        ```
+
+#### Problema de práctica 8.6: un RLC en paralelo que pierde su fuente
+
+En el circuito de la figura 8.17 una fuente de corriente de 2 A alimenta, a través de un interruptor que se abre en $t = 0$, un resistor de 20 Ω, un inductor de 10 H y un capacitor de 4 mF, en paralelo; se pide la tensión $v(t)$ común para $t > 0$ (p. 331).
+Respuesta del libro: $v(t) = 66.67(e^{-10t} - e^{-2.5t})$ V.
+
+![Circuito del problema de práctica 8.6: fuente de corriente de 2 A hacia arriba y un interruptor que se abre en t = 0 en la rama superior; después, en paralelo, el resistor de 20 Ω, el inductor de 10 H y el capacitor de 4 mF, con la tensión v positiva arriba.](img/cap08/fig-8-17.png)
+
+*Planteo.*
+En $t < 0$ el circuito está en régimen: el inductor es un cortocircuito y conduce los 2 A, y la tensión común es nula.
+Al abrirse el interruptor la fuente queda separada y los tres elementos forman un *RLC* en paralelo sin fuente, con $i(0) = 2\,\text{A}$ hacia abajo por el inductor y $v(0) = 0$; el valor final es $v(\infty) = 0$.
+
+*Ecuaciones.*
+
+$$
+\alpha = \frac{1}{2 \cdot 20 \cdot 0.004} = 6.25\,\text{s}^{-1},
+\qquad
+\omega_0 = \frac{1}{\sqrt{10 \cdot 0.004}} = 5\,\text{rad/s},
+\qquad
+\frac{dv(0)}{dt} = -\frac{v(0) + R\,i(0)}{RC} = -\frac{2}{0.004}
+$$
+
+*Solución.*
+La pendiente inicial es $-500\,\text{V/s}$: el inductor mantiene sus 2 A, que ahora sólo puede tomar del capacitor.
+Como $\alpha > \omega_0$, el caso es sobreamortiguado: $s_{1,2} = -6.25 \pm \sqrt{39.0625 - 25} = -6.25 \pm 3.75$, es decir $-2.5$ y $-10$.
+Con $v = A_1e^{-2.5t} + A_2e^{-10t}$, las condiciones son $A_1 + A_2 = 0$ y $-2.5A_1 - 10A_2 = -500$, de donde $7.5A_1 = -500$, $A_1 = -66.67$ y $A_2 = 66.67$:
+
+$$
+v(t) = 66.67\left(e^{-10t} - e^{-2.5t}\right)\,\text{V},
+\qquad t > 0
+$$
+
+*Verificación.*
+La LCK da la corriente del inductor en $t = 0$: $i = -(v/R + C\,dv/dt) = -(0 - 0.004 \cdot 500) = 2\,\text{A}$, la condición inicial.
+Por energía, el inductor parte con $\tfrac{1}{2}(10)(2^2) = 20\,\text{J}$ y la integral de $v^2/20$ entre 0 e infinito da 20.00 J.
+Un análisis `.tran` en ngspice, con la fuente llevada a cero en 1 ns (abrir un interruptor en serie con una fuente de corriente equivale a anular su corriente), da $v(0.2\,\text{s}) = -31.413\,\text{V}$, el valor de la fórmula.
+La tensión es negativa todo el tiempo, con un mínimo de $-31.50\,\text{V}$ a los $\ln 4/7.5 = 0.185\,\text{s}$.
+
+??? example "Código del problema de práctica 8.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_8_6.py"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_8_6.m"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_6.m"
         ```
 
 *Libro: sección 8.4, ecuaciones (8.27)–(8.38), figuras 8.13–8.17, ejemplos 8.5 y 8.6, pp. 326–331.*
@@ -1399,10 +1814,80 @@ Con $R = 1\,\Omega$ el capacitor supera los 24 V en un 62 %, más que el límite
 !!! warning "Errata del libro"
     Figura 8.20, p. 336, dice 0, 5, 10, 15, 20, **35**, 30, 35, 40 en el eje vertical; debe decir 25 entre 20 y 30, porque la escala es uniforme, de 5 en 5.
 
-### Ejemplo: corriente de conexión de un banco de capacitores
+#### Problema de práctica 8.7: un capacitor que pasa a otra fuente
 
-Ejemplo original.
-Un banco de capacitores de 6 Mvar, 13.2 kV, 50 Hz (el del ejemplo de la sección 8.3) se conecta a una barra cuya potencia de cortocircuito es 250 MVA, con $X/R = 10$.
+En el circuito de la figura 8.21 una fuente de 12 V con un resistor de 1 Ω alimenta un resistor de 2 Ω a tierra y, en la posición *a* de un interruptor, el capacitor de 1/40 F (tensión $v$); en la posición *b* el capacitor queda en serie con un inductor de 2.5 H, un resistor de 10 Ω (tensión $v_R$, positiva del lado de la fuente) y una fuente de 10 V.
+Después de mucho tiempo en *a*, el interruptor pasa a *b* en $t = 0$; se piden $v(t)$ y $v_R(t)$ para $t > 0$ (p. 336).
+Respuesta del libro: $v(t) = 10 - (1.1547\,\text{sen}\,3.464t + 2\cos 3.464t)\,e^{-2t}$ V y $v_R(t) = 2.31\,e^{-2t}\,\text{sen}\,3.464t$ V.
+
+![Circuito del problema de práctica 8.7: fuente de 12 V con el + arriba, resistor de 1 Ω y resistor de 2 Ω a tierra; el interruptor, que en t = 0 pasa de a a b, une el capacitor de 1/40 F, con v positiva arriba, con el divisor (a) o con la rama de la derecha (b): el inductor de 2.5 H, el resistor de 10 Ω con vR positiva a la derecha, y la fuente de 10 V con el + arriba.](img/cap08/fig-8-21.png)
+
+*Planteo.*
+En $t < 0$ el capacitor, abierto en régimen, tiene la tensión del resistor de 2 Ω, y la rama del inductor, abierta en *b*, no conduce.
+Para $t > 0$ el capacitor, el inductor, el resistor de 10 Ω y la fuente de 10 V forman un *RLC* en serie con fuente, con $v(\infty) = 10\,\text{V}$.
+Sea $i$ la corriente del lazo, de *b* hacia la fuente de 10 V; el capacitor la entrega, de modo que $i = -C\,dv/dt$.
+
+*Ecuaciones.*
+
+$$
+v(0) = 12 \cdot \frac{2}{1 + 2} = 8\,\text{V},
+\qquad
+i(0) = 0,
+\qquad
+\frac{dv(0^+)}{dt} = -\frac{i(0)}{C} = 0
+$$
+
+$$
+\alpha = \frac{10}{2 \cdot 2.5} = 2\,\text{s}^{-1},
+\qquad
+\omega_0 = \frac{1}{\sqrt{2.5/40}} = 4\,\text{rad/s}
+$$
+
+*Solución.*
+Como $\alpha < \omega_0$, el caso es subamortiguado, con $\omega_d = \sqrt{16 - 4} = 3.4641\,\text{rad/s}$, y $v = 10 + e^{-2t}(A\cos 3.4641t + B\,\text{sen}\,3.4641t)$.
+El valor inicial da $A = 8 - 10 = -2$ y la derivada en cero, $-2A + 3.4641B = 0$, da $B = -4/3.4641 = -1.1547$:
+
+$$
+v(t) = 10 - \left(2\cos 3.4641t + 1.1547\,\text{sen}\,3.4641t\right)e^{-2t}\,\text{V},
+\qquad t > 0
+$$
+
+Al derivar, los términos en coseno se cancelan y queda $dv/dt = 9.2376\,e^{-2t}\,\text{sen}\,3.4641t$ V/s.
+La corriente $C\,dv/dt = 0.23094\,e^{-2t}\,\text{sen}\,3.4641t$ A entra al capacitor: viene de la fuente de 10 V y recorre el resistor del borne + al −, de modo que
+
+$$
+v_R(t) = 10 \cdot 0.23094\,e^{-2t}\,\text{sen}\,3.4641t = 2.3094\,e^{-2t}\,\text{sen}\,3.4641t\,\text{V},
+\qquad t > 0
+$$
+
+*Verificación.*
+La LTK del lazo en $0^+$, $v = L\,di/dt + 10\,i + 10$ con $i = 0$, da $di/dt = (8 - 10)/2.5 = -0.8\,\text{A/s}$, y con ella $d^2v(0^+)/dt^2 = -(di/dt)/C = 32\,\text{V/s}^2$.
+La fórmula da lo mismo: $(\alpha^2 - \omega_d^2)A - 2\alpha\omega_d B = (4 - 12)(-2) + 2 \cdot 2 \cdot 3.4641 \cdot 1.1547 = 16 + 16 = 32\,\text{V/s}^2$.
+Un análisis `.tran` en ngspice da $v(0^+) = 8\,\text{V}$, $v(0.5\,\text{s}) = 9.69885\,\text{V}$ y $v_R(0.5\,\text{s}) = 0.838559\,\text{V}$, los valores de las dos fórmulas.
+
+??? example "Código del problema de práctica 8.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_8_7.py"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_8_7.m"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_7.m"
+        ```
+
+### Ejemplo propio 8.4: corriente de conexión de un banco de capacitores
+
+Un banco de capacitores de 6 Mvar, 13.2 kV, 50 Hz (el del ejemplo propio 8.3) se conecta a una barra cuya potencia de cortocircuito es 250 MVA, con $X/R = 10$.
 La potencia de cortocircuito y la relación $X/R$ también son valores supuestos, del orden de los de una barra de distribución.
 El banco está descargado y el interruptor cierra cuando la tensión de fase pasa por su pico $V_m = 10.778\,\text{kV}$.
 
@@ -1411,10 +1896,12 @@ El banco está descargado y el interruptor cierra cuando la tensión de fase pas
 - c) Repetir si el banco conservara una carga residual de $-V_m$ (reconexión demasiado rápida).
 - d) Comparar con una simulación con la fuente senoidal real.
 
-![Esquema por fase de la conexión del banco, modelo de cd: a la izquierda, la red como una fuente de cd Vm = 10.778 kV con el + arriba; por la rama superior, su resistencia Rs = 0.0697 Ω, su inductancia Ls = 2.2185 mH y el interruptor que se cierra en t = 0; a la derecha, el banco, un capacitor C = 109.61 µF descargado, con la tensión v positiva arriba; abajo, el conductor común a tierra. La corriente i va hacia la derecha por la rama superior.](img/cap08/esquema-conexion-banco.png)
+![Esquema del ejemplo propio 8.4, por fase, la conexión del banco con el modelo de cd: a la izquierda, la red como una fuente de cd Vm = 10.778 kV con el + arriba; por la rama superior, su resistencia Rs = 0.0697 Ω, su inductancia Ls = 2.2185 mH y el interruptor que se cierra en t = 0; a la derecha, el banco, un capacitor C = 109.61 µF descargado, con la tensión v positiva arriba; abajo, el conductor común a tierra. La corriente i va hacia la derecha por la rama superior.](img/cap08/esquema-conexion-banco.png)
+
+*Planteo.*
+La red vista desde la barra es una fuente detrás de su impedancia de cortocircuito, y el banco descargado es un capacitor en reposo: el cierre aplica un escalón a un *RLC* en serie.
 
 *a) Modelo.*
-La red vista desde la barra es una fuente detrás de su impedancia de cortocircuito.
 Por fase, $X_s = V_{LL}^2/S_{cc} = 13\,200^2/(250 \times 10^6) = 0.697\,\Omega$, de modo que
 
 $$
@@ -1466,15 +1953,35 @@ La corriente está un cuarto de período adelantada respecto de la tensión: es 
 Si el banco conserva $-V_m$, la tensión que impulsa la corriente es $V_m - (-V_m) = 2V_m$: la corriente se duplica (4734 A) y la tensión oscila alrededor de $V_m$ con una amplitud inicial de $2V_m$, hasta 2.95 $V_m$ = 31.8 kV.
 Por eso los bancos tienen un bloqueo que impide reconectarlos hasta que el resistor de descarga del capítulo 7 baje la tensión residual.
 
-*d) Con la fuente senoidal.*
+*d) Verificación con la fuente senoidal.*
 Un análisis `.tran` en ngspice con la fuente $V_m\cos\omega t$, cerrando en $t = 0$, da un primer pico de corriente de 2335 A a los 0.76 ms y una tensión máxima de 20.58 kV = 1.909 $V_m$ a los 1.51 ms (la integración numérica da el mismo resultado).
 El modelo de cd sobrestima la tensión en 3.5 %, porque en 1.5 ms la fuente real ya bajó a $\cos(2\pi \cdot 50 \cdot 1.51\,\text{ms}) = 0.89$ de su pico; para la corriente, el error es de 1.3 %.
-La misma simulación con el modelo de cd reproduce 2367 A y 21.30 kV.
+La misma simulación con el modelo de cd reproduce 2367 A y 21.30 kV, y con el banco a $-V_m$, 4734 A y 31.8 kV (el circuito del código del ejemplo).
 
 *Interpretación.*
 En una red real la oscilación se amortigua mucho antes que con $\alpha = 15.7\,\text{s}^{-1}$, porque las cargas conectadas a la barra también disipan; aun así, la sobretensión de casi 2 por unidad en el primer medio ciclo de la oscilación es la que viaja por la red y la que llega a las demás instalaciones.
 Para reducirla se usan interruptores con cierre sincronizado (que cierran cuando la tensión pasa por cero, y entonces el escalón es casi nulo) o resistores o reactores de preinserción.
-Comparado con el ejemplo de la sección 8.3, la conexión de un banco solo es siete veces menos severa que la *back-to-back*: aquí la corriente la limita la inductancia de la red, de milihenrios, y allá sólo la de las barras, de microhenrios.
+Comparado con el ejemplo propio 8.3, la conexión de un banco solo es siete veces menos severa que la *back-to-back*: aquí la corriente la limita la inductancia de la red, de milihenrios, y allá sólo la de las barras, de microhenrios.
+
+??? example "Código del ejemplo propio 8.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap08/propio_8_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_8_4.py"
+        --8<-- "src/course/apuntes/cap08/propio_8_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_8_4.m"
+        --8<-- "src/course/apuntes/cap08/propio_8_4.m"
+        ```
 
 *Libro: sección 8.5, ecuaciones (8.39)–(8.45), figuras 8.18–8.21, ejemplo 8.7, pp. 331–336.*
 
@@ -1545,7 +2052,7 @@ $$
 
 La derivada del corchete es la misma de la sección 8.5, y el factor $L\omega_0^2$ que resulta es $1/C$.
 La corriente del inductor llega a $I_s(1 + e^{-\alpha\pi/\omega_d})$ en $t = \pi/\omega_d$, y la tensión común queda acotada por $I_s\sqrt{L/C}$: en el circuito en paralelo la impedancia característica acota una tensión y no una corriente.
-El ejemplo del filtro *LC* de esta sección es este caso.
+El ejemplo propio 8.5, el del filtro *LC*, es este caso.
 
 ### Ejemplo 8.8 del libro: respuesta escalón de un RLC en paralelo
 
@@ -1642,9 +2149,67 @@ La resistencia crítica es $\tfrac{1}{2}\sqrt{L/C} = 25\,\Omega$ y los 10 Ω dan
         --8<-- "src/course/apuntes/cap08/ejemplo_8_8.m"
         ```
 
-### Ejemplo: filtro *LC* de un enlace de cd ante un escalón de carga
+#### Problema de práctica 8.8: un LC en paralelo sin resistor
 
-Ejemplo original.
+En el circuito de la figura 8.24 una fuente $20u(t)$ A alimenta un capacitor de 0.2 F (tensión $v$) y un inductor de 5 H (corriente $i$ hacia abajo), en paralelo y sin resistor; se piden $i(t)$ y $v(t)$ para $t > 0$ (p. 339).
+Respuesta del libro: $i(t) = 20(1 - \cos t)$ A y $v(t) = 100\,\text{sen}\,t$ V.
+
+![Circuito del problema de práctica 8.8: fuente de corriente 20u(t) A hacia arriba; el capacitor de 0.2 F, con v positiva arriba, y el inductor de 5 H, con la corriente i hacia abajo, en paralelo.](img/cap08/fig-8-24.png)
+
+*Planteo.*
+Antes del escalón no hay fuente y los dos elementos están descargados: $i(0) = 0$ y $v(0) = 0$.
+Para $t > 0$ es el *RLC* en paralelo de la figura 8.22 con $R \to \infty$: $\alpha = 0$, y la corriente del inductor tiende a $I_s = 20\,\text{A}$.
+
+*Ecuaciones.*
+De (8.47) sin el término del resistor,
+
+$$
+\frac{d^2 i}{dt^2} + \frac{i}{LC} = \frac{20}{LC},
+\qquad
+\omega_0 = \frac{1}{\sqrt{5 \cdot 0.2}} = 1\,\text{rad/s},
+\qquad
+\frac{di(0)}{dt} = \frac{v(0)}{L} = 0
+$$
+
+*Solución.*
+Con $\alpha = 0$ es $\omega_d = \omega_0$ y $i = 20 + A\cos t + B\,\text{sen}\,t$; el valor inicial da $A = -20$ y la derivada en cero, $B = 0$:
+
+$$
+i(t) = 20\left(1 - \cos t\right)\,\text{A},
+\qquad
+v(t) = L\,\frac{di}{dt} = 5 \cdot 20\,\text{sen}\,t = 100\,\text{sen}\,t\,\text{V},
+\qquad t > 0
+$$
+
+Sin resistor la oscilación no se atenúa: la corriente oscila entre 0 y 40 A alrededor de su valor final.
+
+*Verificación.*
+La LCK, $C\,dv/dt + i = 20$, se cumple: $0.2 \cdot 100\cos t + 20 - 20\cos t = 20$.
+Por energía, en $t = \pi$ el capacitor está descargado y el inductor conduce 40 A, $\tfrac{1}{2}(5)(40^2) = 4000\,\text{J}$; la fuente entregó $\int_0^\pi 20 \cdot 100\,\text{sen}\,t\,dt = 4000\,\text{J}$.
+Un análisis `.tran` en ngspice, con integración trapezoidal (la de Gear amortigua levemente una oscilación sin pérdidas), da $i(1\,\text{s}) = 9.19395\,\text{A}$, $v(1\,\text{s}) = 84.1471\,\text{V}$ y una corriente máxima de 40.0 A.
+
+??? example "Código del problema de práctica 8.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_8_8.py"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_8_8.m"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_8.m"
+        ```
+
+### Ejemplo propio 8.5: filtro *LC* de un enlace de cd ante un escalón de carga
+
 Un convertidor (el inversor de un sistema de baterías, por ejemplo) toma su energía de un bus de 800 V a través de un filtro *LC*: un inductor de 1 mH en serie y un capacitor de 2 mF entre el bus del convertidor y tierra.
 Para amortiguar el filtro, en paralelo con el inductor hay un resistor de 0.5 Ω, que en régimen no disipa potencia porque el inductor lo cortocircuita.
 El convertidor está en vacío y en $t = 0$ empieza a tomar 100 A.
@@ -1658,11 +2223,15 @@ Los valores son supuestos, elegidos para que los cálculos den valores redondos;
 | Capacitor $C$ | $o$ y tierra | 2 mF |
 | Carga (fuente de corriente) | de $o$ a tierra | $100\,u(t)$ A |
 
-![Esquema del filtro LC: a la izquierda, el bus de cd, una fuente de 800 V con el + arriba, entre tierra y el nodo s; entre s y o, en paralelo, el inductor L = 1 mH arriba, con la corriente i hacia o, y el resistor Rd = 0.5 Ω abajo, con la tensión v positiva del lado de s; del nodo o a tierra, el capacitor C = 2 mF con vo positiva arriba y, a la derecha, la carga del convertidor, una fuente de corriente de 100u(t) A que baja de o a tierra.](img/cap08/esquema-filtro-lc.png)
+![Esquema del ejemplo propio 8.5, el filtro LC: a la izquierda, el bus de cd, una fuente de 800 V con el + arriba, entre tierra y el nodo s; entre s y o, en paralelo, el inductor L = 1 mH arriba, con la corriente i hacia o, y el resistor Rd = 0.5 Ω abajo, con la tensión v positiva del lado de s; del nodo o a tierra, el capacitor C = 2 mF con vo positiva arriba y, a la derecha, la carga del convertidor, una fuente de corriente de 100u(t) A que baja de o a tierra.](img/cap08/esquema-filtro-lc.png)
 
 - a) Mostrar que la corriente del inductor obedece a la ecuación del *RLC* en paralelo con fuente de corriente.
 - b) Calcular la corriente del inductor y la tensión $v_o$ de la carga.
 - c) Calcular la caída máxima de la tensión y compararla con el filtro sin resistor y con el resistor que da amortiguamiento crítico.
+
+*Planteo.*
+El bus es una fuente de tensión constante y el convertidor, una fuente de corriente que salta de 0 a 100 A.
+Antes del escalón no circula corriente y el capacitor está a 800 V; la variable de estado que conviene es la corriente del inductor.
 
 *a) El circuito equivalente.*
 Sea $v = 800 - v_o$ la tensión sobre el paralelo de $L$ y $R_d$, positiva del lado del bus.
@@ -1725,7 +2294,7 @@ En el caso crítico, $v = (I_o/C)\,t\,e^{-\alpha t}$ con $\alpha = \omega_0$, y 
 En la gráfica, el caso crítico es el que menos cae y no tiene sobrepaso; con 0.5 Ω la tensión cae 6 V más y, al volver, sobrepasa el valor final en sólo 1.4 V (a los 7.85 ms); sin resistor, la oscilación de ±70.7 V no se atenúa.
 
 *Verificación.*
-La integración numérica del circuito y un análisis `.tran` en ngspice dan una tensión mínima de 767.76 V a los 1.57 ms y una corriente máxima del inductor de 104.32 A.
+La integración numérica del circuito y un análisis `.tran` en ngspice dan una tensión mínima de 767.76 V a los 1.57 ms y una corriente máxima del inductor de 104.32 A; con $R_d = 0.354\,\Omega$, la caída máxima en ngspice es de 26.01 V.
 
 *Verificación por energía.*
 El resistor de amortiguamiento disipa en total $\int_0^\infty v^2/R_d\,dt = 5.000\,\text{J}$, exactamente $\tfrac{1}{2}LI_o^2$.
@@ -1737,6 +2306,26 @@ De esa diferencia, $\tfrac{1}{2}LI_o^2$ queda almacenada en el inductor y el res
 *Interpretación.*
 Sin amortiguamiento, el filtro *LC* convierte cada escalón de carga en una oscilación permanente; con el control de un convertidor agregado, esa oscilación puede incluso crecer, porque un convertidor que regula su potencia se comporta, ante pequeñas variaciones, como una resistencia negativa.
 Por eso los filtros de los convertidores se diseñan amortiguados (en este ejemplo, con $\zeta = 0.707$), y con el amortiguamiento ubicado donde no disipe en régimen.
+
+??? example "Código del ejemplo propio 8.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap08/propio_8_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_8_5.py"
+        --8<-- "src/course/apuntes/cap08/propio_8_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_8_5.m"
+        --8<-- "src/course/apuntes/cap08/propio_8_5.m"
+        ```
 
 *Libro: sección 8.6, ecuaciones (8.46)–(8.50), figuras 8.22–8.24, ejemplo 8.8, pp. 336–339.*
 
@@ -1878,6 +2467,80 @@ Ninguna de las dos fórmulas de $\alpha$ lo habría dado, porque aquí $2\alpha 
         --8<-- "src/course/apuntes/cap08/ejemplo_8_9.m"
         ```
 
+#### Problema de práctica 8.9: una fuente de corriente que se conecta
+
+En el circuito de la figura 8.28 hay tres ramas entre el nodo superior y tierra: un resistor de 10 Ω en serie con un capacitor de 1/20 F (tensión $v$), una fuente de 2 A en serie con un interruptor que se cierra en $t = 0$, y un resistor de 4 Ω en serie con un inductor de 2 H (corriente $i$ hacia abajo).
+Se piden $v$ e $i$ para $t > 0$ (p. 341).
+Respuesta del libro: $v(t) = 8(1 - e^{-5t})$ V e $i(t) = 2(1 - e^{-5t})$ A.
+
+![Circuito del problema de práctica 8.9: a la izquierda, el resistor de 10 Ω y el capacitor de 1/20 F, con v positiva arriba, en serie; al centro, la fuente de corriente de 2 A hacia arriba en serie con un interruptor que se cierra en t = 0; a la derecha, el resistor de 4 Ω y el inductor de 2 H, con la corriente i hacia abajo, en serie.](img/cap08/fig-8-28.png)
+
+*Planteo.*
+Para $t < 0$ la rama de la fuente está abierta: una fuente de corriente en serie con un interruptor abierto no entrega corriente, y el circuito está en reposo, $v(0) = 0$ e $i(0) = 0$.
+Con la fuente apagada (abierta), el resistor de 10 Ω, el capacitor, el resistor de 4 Ω y el inductor forman un solo lazo: un *RLC* en serie con $R = 14\,\Omega$.
+
+*Ecuaciones.*
+En $0^+$ el inductor no conduce, de modo que los 2 A van a la rama del capacitor; la tensión del nodo superior es $10 \cdot 2 + v(0) = 20\,\text{V}$, y como el resistor de 4 Ω no conduce, toda ella cae en el inductor:
+
+$$
+\frac{dv(0^+)}{dt} = \frac{2}{1/20} = 40\,\text{V/s},
+\qquad
+\frac{di(0^+)}{dt} = \frac{20}{2} = 10\,\text{A/s}
+$$
+
+Al final los 2 A recorren la rama del inductor, y el capacitor queda a la tensión del nodo:
+
+$$
+i(\infty) = 2\,\text{A},
+\qquad
+v(\infty) = 4 \cdot 2 = 8\,\text{V}
+$$
+
+$$
+\alpha = \frac{14}{2 \cdot 2} = 3.5\,\text{s}^{-1},
+\qquad
+\omega_0 = \frac{1}{\sqrt{2/20}} = 3.1623\,\text{rad/s}
+$$
+
+*Solución.*
+Como $\alpha > \omega_0$, el caso es sobreamortiguado: $s_{1,2} = -3.5 \pm \sqrt{12.25 - 10} = -3.5 \pm 1.5$, es decir $-2$ y $-5$.
+Con $v = 8 + A_1e^{-2t} + A_2e^{-5t}$, las condiciones son $A_1 + A_2 = -8$ y $-2A_1 - 5A_2 = 40$, de donde $A_2 = -8$ y $A_1 = 0$.
+Con $i = 2 + B_1e^{-2t} + B_2e^{-5t}$, son $B_1 + B_2 = -2$ y $-2B_1 - 5B_2 = 10$, de donde $B_2 = -2$ y $B_1 = 0$:
+
+$$
+v(t) = 8\left(1 - e^{-5t}\right)\,\text{V},
+\qquad
+i(t) = 2\left(1 - e^{-5t}\right)\,\text{A},
+\qquad t > 0
+$$
+
+Las condiciones iniciales no excitan la raíz $-2$, y las dos respuestas tienen la forma de las de un circuito de primer orden.
+
+*Verificación.*
+La LCK del nodo superior, $C\,dv/dt + i = 2$, se cumple: $\tfrac{1}{20} \cdot 40e^{-5t} + 2 - 2e^{-5t} = 2$.
+Las dos ramas tienen la misma tensión, $10\,C\,dv/dt + v = 4i + 2\,di/dt$: a la izquierda $20e^{-5t} + 8 - 8e^{-5t}$, a la derecha $8 - 8e^{-5t} + 20e^{-5t}$, las dos iguales a $8 + 12e^{-5t}$.
+Un análisis `.tran` en ngspice, con la corriente de la fuente llevada de 0 a 2 A en 1 ns, da $v(0.2\,\text{s}) = 5.05696\,\text{V}$ e $i(0.2\,\text{s}) = 1.26424\,\text{A}$, los valores de las fórmulas, y 8 V y 2 A a los 3 s.
+
+??? example "Código del problema de práctica 8.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_8_9.py"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_8_9.m"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_9.m"
+        ```
+
 ### Ejemplo 8.10 del libro: dos inductores
 
 En la figura 8.29 (pp. 341–343), una fuente $7u(t)$ V alimenta un resistor de 3 Ω y un inductor de 1/2 H, que llegan a un resistor de 1 Ω (tensión $v_o$) en paralelo con un inductor de 1/5 H.
@@ -1955,10 +2618,79 @@ Las dos raíces reales dan dos constantes de tiempo, 1/3 s y 1/10 s, que no son 
         --8<-- "src/course/apuntes/cap08/ejemplo_8_10.m"
         ```
 
-### Ejemplo: tensión transitoria de restablecimiento al despejar una falla
+#### Problema de práctica 8.10: dos capacitores separados por un resistor
 
-Ejemplo original.
-El interruptor de un alimentador de la barra de 13.2 kV del ejemplo de la sección 8.5 ($S_{cc} = 250\,\text{MVA}$, $L_s = 2.2185\,\text{mH}$) despeja una falla franca en sus propios bornes.
+En el circuito de la figura 8.32 una fuente $5u(t)$ V alimenta, a través de un resistor de 1 Ω, el nodo $v_1$, con un capacitor de 1/2 F a tierra; otro resistor de 1 Ω (tensión $v_o$, positiva del lado de $v_1$) lleva al nodo $v_2$, con un capacitor de 1/3 F a tierra.
+Se pide $v_o(t)$ para $t > 0$, con la sugerencia de hallar primero $v_1$ y $v_2$ (p. 343).
+Respuesta del libro: $v_o(t) = 2(e^{-t} - e^{-6t})$ V, $t > 0$.
+
+![Circuito del problema de práctica 8.10: fuente 5u(t) V con el + arriba; resistor de 1 Ω hasta el nodo v1, con el capacitor de 1/2 F a tierra; otro resistor de 1 Ω, con vo positiva a la izquierda, hasta el nodo v2, con el capacitor de 1/3 F a tierra.](img/cap08/fig-8-32.png)
+
+*Planteo.*
+Dos capacitores que un resistor separa no se pueden combinar: el circuito es de segundo orden, sin inductores.
+Antes del escalón los capacitores están descargados, y al final no circula corriente, de modo que $v_1(\infty) = v_2(\infty) = 5\,\text{V}$ y $v_o(\infty) = 0$.
+La ecuación característica se obtiene del determinante de las dos LCK con la fuente apagada.
+
+*Ecuaciones.*
+Las LCK de los nodos $v_1$ y $v_2$ son
+
+$$
+\frac{v_s - v_1}{1} = \frac{1}{2}\,\frac{dv_1}{dt} + \frac{v_1 - v_2}{1},
+\qquad
+\frac{v_1 - v_2}{1} = \frac{1}{3}\,\frac{dv_2}{dt}
+$$
+
+y con $v_s = 0$ y las derivadas reemplazadas por $s$,
+
+$$
+\left(2 + \tfrac{1}{2}s\right)\left(1 + \tfrac{1}{3}s\right) - 1 = \tfrac{1}{6}s^2 + \tfrac{7}{6}s + 1 = 0
+\quad\Rightarrow\quad
+s^2 + 7s + 6 = 0
+$$
+
+con raíces $-1$ y $-6$: sobreamortiguado.
+En $0^+$, $v_o(0^+) = 0$; por el primer resistor entran 5 A, que van al capacitor de 1/2 F, y el de 1/3 F no recibe corriente:
+
+$$
+\frac{dv_o(0^+)}{dt} = \frac{dv_1(0^+)}{dt} - \frac{dv_2(0^+)}{dt} = \frac{5}{1/2} - 0 = 10\,\text{V/s}
+$$
+
+*Solución.*
+Con $v_o = Ae^{-t} + Be^{-6t}$, las condiciones son $A + B = 0$ y $-A - 6B = 10$, de donde $A = 2$ y $B = -2$:
+
+$$
+v_o(t) = 2\left(e^{-t} - e^{-6t}\right)\,\text{V},
+\qquad t > 0
+$$
+
+*Verificación.*
+Siguiendo la sugerencia: la segunda LCK da $dv_2/dt = 3v_o$, y con $v_2(0) = 0$, $v_2 = 5 - 6e^{-t} + e^{-6t}$ V; entonces $v_1 = v_2 + v_o = 5 - 4e^{-t} - e^{-6t}$ V, que también parte de cero.
+La primera LCK, que no se usó, se cumple término a término: por el resistor de la fuente entran $4e^{-t} + e^{-6t}$, y salen $\tfrac{1}{2}(4e^{-t} + 6e^{-6t}) = 2e^{-t} + 3e^{-6t}$ por el capacitor y $v_o = 2e^{-t} - 2e^{-6t}$ por el segundo resistor.
+Un análisis `.tran` en ngspice da $v_o(0.5\,\text{s}) = 1.11349\,\text{V}$ y $v_o(2\,\text{s}) = 0.270658\,\text{V}$, los valores de la fórmula.
+
+??? example "Código del problema de práctica 8.10"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_10.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_8_10.py"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_8_10.m"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_10.m"
+        ```
+
+### Ejemplo propio 8.7: tensión transitoria de restablecimiento al despejar una falla
+
+El interruptor de un alimentador de la barra de 13.2 kV del ejemplo propio 8.4 ($S_{cc} = 250\,\text{MVA}$, $L_s = 2.2185\,\text{mH}$) despeja una falla franca en sus propios bornes.
 Del lado de la barra hay una capacidad a tierra de 20 nF (barras, aisladores pasantes, transformadores de medición) y el efecto amortiguador de las cargas y las líneas conectadas se representa con una resistencia de 1000 Ω a tierra.
 Se trabaja con el equivalente por fase, sin la resistencia de la fuente.
 La capacidad y la resistencia son valores supuestos, de un orden razonable para una barra de media tensión; el resultado sirve para ver la forma y el orden de magnitud, no para elegir un interruptor.
@@ -1967,7 +2699,10 @@ La capacidad y la resistencia son valores supuestos, de un orden razonable para 
 - b) Calcular la tensión que aparece entre los contactos (la tensión transitoria de restablecimiento, TTR o TRV por sus siglas en inglés): su pico, el instante del pico y la velocidad media de crecimiento.
 - c) Ver cómo cambia el pico con la resistencia de amortiguamiento.
 
-![Esquema por fase del corte de la falla, modelo de cd: a la izquierda, la red como una fuente de cd Vm = 10.778 kV con el + arriba y, en serie, su inductancia Ls = 2.2185 mH hasta el nodo de la barra; de la barra a tierra, el capacitor C = 20 nF y el resistor R = 1000 Ω en paralelo; a la derecha de la barra, el interruptor que se abre en t = 0, con la tensión v entre sus contactos positiva del lado de la barra, y después la falla franca, un conductor a tierra.](img/cap08/esquema-ttr.png)
+![Esquema del ejemplo propio 8.7, por fase, el corte de la falla con el modelo de cd: a la izquierda, la red como una fuente de cd Vm = 10.778 kV con el + arriba y, en serie, su inductancia Ls = 2.2185 mH hasta el nodo de la barra; de la barra a tierra, el capacitor C = 20 nF y el resistor R = 1000 Ω en paralelo; a la derecha de la barra, el interruptor que se abre en t = 0, con la tensión v entre sus contactos positiva del lado de la barra, y después la falla franca, un conductor a tierra.](img/cap08/esquema-ttr.png)
+
+*Planteo.*
+Se trabaja con el equivalente por fase y se reemplaza la fuente por su valor en el instante del corte; el transitorio es la respuesta escalón del circuito que queda al abrirse el interruptor.
 
 *a) El instante del corte.*
 La corriente de falla, limitada por la inductancia de la red, es $V_m/(\omega L_s) = 15.46\,\text{kA}$ de pico (10.93 kA eficaces) y atrasa 90° respecto de la tensión.
@@ -1989,7 +2724,7 @@ $$
 
 con $\omega_d = 148\,030\,\text{rad/s}$.
 Las condiciones son $v(0) = 0$ (la falla la tenía a cero), $dv(0)/dt = [i_L(0) - v(0)/R]/C = 0$ (la corriente del inductor era nula) y $v(\infty) = V_m$.
-Es la misma forma que la conexión de un capacitor en reposo de la sección 8.5:
+Es la misma forma que la conexión de un capacitor en reposo del ejemplo propio 8.4:
 
 $$
 v(t) = V_m\left[1 - e^{-\alpha t}\left(\cos\omega_d t + \frac{\alpha}{\omega_d}\,\text{sen}\,\omega_d t\right)\right]
@@ -2024,12 +2759,33 @@ El tiempo al pico casi no cambia con $R$, porque lo fija sobre todo $\omega_0$; 
 
 *Verificación.*
 La integración numérica y un análisis `.tran` en ngspice con la fuente senoidal real ($V_m\cos\omega t$, con $i_L(0) = 0$ y $v(0) = 0$) dan un pico de 17.118 kV a los 21.22 µs: en 21 µs la fuente de 50 Hz prácticamente no varió.
+El circuito del código del ejemplo, con el modelo de cd y tres copias del nodo de la barra, da en ngspice los factores de amplitud 1.588, 1.123 y 1.840 para 1000, 300 y 3000 Ω.
 
 *Interpretación.*
 Después de cortar, el medio entre los contactos tiene que recuperar su rigidez dieléctrica más rápido de lo que crece la TTR; si no, el arco se reenciende y la corriente de falla vuelve a circular.
 Por eso las normas de interruptores (por ejemplo IEC 62271-100 e IEEE C37.04, mencionadas aquí sólo como referencia) describen la TTR que un interruptor debe soportar con una envolvente que, en su forma más simple, se resume en un valor de pico y una velocidad de crecimiento: las dos magnitudes que calcula este ejemplo.
 Una capacidad mayor del lado de la barra baja $\omega_0$ y hace más lenta la TTR, y por eso a veces se agregan capacitores junto al interruptor.
 En un sistema trifásico el primer polo que corta suele soportar una tensión mayor que la de este equivalente por fase, y las normas lo tienen en cuenta con un factor que depende de la puesta a tierra de la red.
+
+??? example "Código del ejemplo propio 8.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap08/propio_8_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_8_7.py"
+        --8<-- "src/course/apuntes/cap08/propio_8_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_8_7.m"
+        --8<-- "src/course/apuntes/cap08/propio_8_7.m"
+        ```
 
 *Libro: sección 8.7, ecuaciones (8.51) y (8.52), figuras 8.25–8.32, ejemplos 8.9 y 8.10, pp. 339–343.*
 
@@ -2130,6 +2886,63 @@ Con resistores iguales, $\omega_0 = 1/(R\sqrt{C_1C_2})$ y $\zeta = \sqrt{C_1/C_2
         --8<-- "src/course/apuntes/cap08/ejemplo_8_11.m"
         ```
 
+#### Problema de práctica 8.11: dos etapas RC separadas por un seguidor
+
+En el circuito de la figura 8.34, $R_1$ lleva la fuente $v_s$ a un nodo con $C_1$ a tierra; ese nodo entra a un amplificador operacional conectado como seguidor de tensión, cuya salida alimenta por $R_2$ la salida $v_o$, con $C_2$ a tierra.
+Con $v_s = 4u(t)$ V, $R_1 = R_2 = 10\,\text{k}\Omega$, $C_1 = 20\,\mu\text{F}$ y $C_2 = 100\,\mu\text{F}$, se pide $v_o(t)$ para $t > 0$ (p. 346).
+Respuesta del libro: $v_o(t) = 4 - 5e^{-t} + e^{-5t}$ V, $t > 0$.
+
+![Circuito del problema de práctica 8.11: fuente vs con el + arriba; R1 hasta un nodo con C1 a tierra, unido a la entrada no inversora de un amplificador operacional cuya salida está unida a la entrada inversora; desde la salida, R2 hasta el terminal vo, con C2 a tierra.](img/cap08/fig-8-34.png)
+
+*Planteo.*
+Sea $v_1$ la tensión de $C_1$.
+El seguidor copia $v_1$ en su salida sin tomar corriente de $C_1$, de modo que las dos etapas no se cargan entre sí: la primera es un *RC* alimentado por $v_s$ y la segunda, un *RC* alimentado por $v_1$.
+Los capacitores parten descargados y, al final, sin corriente por los resistores, $v_o(\infty) = 4\,\text{V}$.
+
+*Ecuaciones.*
+Con $\tau_1 = R_1C_1 = 0.2\,\text{s}$ y $\tau_2 = R_2C_2 = 1\,\text{s}$,
+
+$$
+\tau_1\,\frac{dv_1}{dt} + v_1 = v_s,
+\qquad
+\tau_2\,\frac{dv_o}{dt} + v_o = v_1
+$$
+
+Al eliminar $v_1$, la ecuación de $v_o$ tiene la característica $(\tau_1 s + 1)(\tau_2 s + 1) = 0.2s^2 + 1.2s + 1 = 0$, es decir $s^2 + 6s + 5 = 0$: $\alpha = 3\,\text{s}^{-1}$ y $\omega_0 = \sqrt{5} = 2.2361\,\text{rad/s}$, sobreamortiguado, con raíces $-1$ y $-5$.
+Las condiciones iniciales son $v_o(0) = 0$ y $dv_o(0)/dt = [v_1(0) - v_o(0)]/\tau_2 = 0$.
+
+*Solución.*
+Con $v_o = 4 + A_1e^{-t} + A_2e^{-5t}$, las condiciones son $A_1 + A_2 = -4$ y $-A_1 - 5A_2 = 0$, de donde $A_1 = -5$ y $A_2 = 1$:
+
+$$
+v_o(t) = 4 - 5e^{-t} + e^{-5t}\,\text{V},
+\qquad t > 0
+$$
+
+*Verificación.*
+De la segunda ecuación, $v_1 = v_o + \tau_2\,dv_o/dt = 4 - 5e^{-t} + e^{-5t} + 5e^{-t} - 5e^{-5t} = 4(1 - e^{-5t})$, que es la respuesta de la primera etapa, de constante de tiempo 0.2 s.
+Un análisis `.tran` en ngspice, con el amplificador operacional como una fuente controlada de ganancia $10^6$, da $v_o(1\,\text{s}) = 2.16734\,\text{V}$ (la fórmula da $4 - 5e^{-1} + e^{-5} = 2.16734\,\text{V}$) y 4.000 V a los 12 s.
+
+??? example "Código del problema de práctica 8.11"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_11.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_8_11.py"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_8_11.m"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_11.m"
+        ```
+
 *Libro: sección 8.8, figuras 8.33 y 8.34, ejemplo 8.11, pp. 344–346.*
 
 ## 8.9 Análisis de circuitos RLC con PSpice
@@ -2151,8 +2964,11 @@ Se pide $v(t)$ entre 0 y 4 s.
 
 ![Figura 8.35: a) pulso vs de 12 V entre 0 y 2 s; b) fuente vs, resistor de 60 Ω en serie, resistor de 60 Ω a tierra, inductor de 3 H en serie y capacitor de 1/27 F a tierra con la tensión v positiva arriba.](img/cap08/fig-8-35.png)
 
-*A mano.*
+*Planteo.*
 Visto desde el inductor, la fuente con los dos resistores de 60 Ω es un equivalente de Thevenin de $12/2 = 6\,\text{V}$ (mientras dura el pulso) detrás de $60 \parallel 60 = 30\,\Omega$.
+El pulso se trata como dos maniobras: un escalón de subida en $t = 0$, con el circuito en reposo, y uno de bajada en $t = 2\,\text{s}$, que parte del estado alcanzado en ese instante.
+
+*Ecuaciones.*
 Queda un *RLC* en serie con $R = 30\,\Omega$, $L = 3\,\text{H}$ y $C = 1/27\,\text{F}$:
 
 $$
@@ -2164,6 +2980,8 @@ s_{1,2} = -5 \pm 4 = -1,\ -9
 $$
 
 Sobreamortiguado.
+
+*Solución.*
 Entre 0 y 2 s, partiendo de $v(0) = 0$ e $i(0) = 0$ hacia $v(\infty) = 6\,\text{V}$: $v = 6 + A_1e^{-t} + A_2e^{-9t}$ con $A_1 + A_2 = -6$ y $-A_1 - 9A_2 = 0$, es decir $A_2 = 0.75$ y $A_1 = -6.75$:
 
 $$
@@ -2193,7 +3011,7 @@ con $v(3) = 2.147\,\text{V}$ y $v(4) = 0.790\,\text{V}$.
 
 Con la conexión en serie, las raíces $-1$ y $-9$ se obtienen de $\alpha = R/(2L)$, y con el signo corregido la comprobación da $A_2 = 0.75$.
 
-*Con el simulador.*
+*Verificación con el simulador.*
 Este archivo reproduce el circuito con el pulso descrito por tramos:
 
 ```text
@@ -2232,6 +3050,72 @@ El máximo, 5.09 V, está inmediatamente después del final del pulso: la corrie
 
         ```matlab title="ejemplo_8_12.m"
         --8<-- "src/course/apuntes/cap08/ejemplo_8_12.m"
+        ```
+
+#### Problema de práctica 8.12: un pulso en un RLC en paralelo
+
+El pulso de 12 V y 2 s de la figura 8.35a) se aplica al circuito de la figura 8.38: la fuente $v_s$, un resistor de 5 Ω en serie y, a tierra, un capacitor de 1 mF y un inductor de 2 H, por el que baja la corriente $i$.
+Se pide $i(t)$ entre 0 y 4 s con *PSpice* (p. 348).
+Respuesta del libro: la curva de la figura 8.39, que sube hasta unos 2.4 A mientras dura el pulso y vuelve a cero después.
+
+![Circuito del problema de práctica 8.12: fuente vs con el + arriba; resistor de 5 Ω en serie; a tierra, el capacitor de 1 mF y el inductor de 2 H, con la corriente i hacia abajo.](img/cap08/fig-8-38.png)
+
+*Planteo.*
+La fuente con su resistor equivale a una fuente de corriente $v_s/5$ en paralelo con 5 Ω (Norton): queda un *RLC* en paralelo con fuente de corriente.
+El pulso se trata como dos maniobras, como en el ejemplo 8.12: entre 0 y 2 s, con $I_s = 12/5 = 2.4\,\text{A}$ y el circuito en reposo; desde 2 s, sin fuente y con el estado alcanzado.
+
+*Ecuaciones.*
+
+$$
+\alpha = \frac{1}{2 \cdot 5 \cdot 10^{-3}} = 100\,\text{s}^{-1},
+\qquad
+\omega_0 = \frac{1}{\sqrt{2 \cdot 10^{-3}}} = 22.361\,\text{rad/s}
+$$
+
+Sobreamortiguado: $s_{1,2} = -100 \pm \sqrt{10\,000 - 500}$, es decir $s_1 = -2.5321$ y $s_2 = -197.47$.
+En el primer tramo, $i(0) = 0$ y $di(0)/dt = v(0)/L = 0$; en el segundo, $i$ y $di/dt$ parten de sus valores en $t = 2\,\text{s}$.
+
+*Solución.*
+Entre 0 y 2 s, $i = 2.4 + A_1e^{s_1t} + A_2e^{s_2t}$ con $A_1 + A_2 = -2.4$ y $s_1A_1 + s_2A_2 = 0$, de donde $A_1 = -2.4312$ y $A_2 = 0.031174$:
+
+$$
+i(t) = 2.4 - 2.4312\,e^{-2.5321t} + 0.031174\,e^{-197.47t}\,\text{A},
+\qquad 0 < t < 2\,\text{s}
+$$
+
+con $i(1) = 2.2067\,\text{A}$, $i(2) = 2.38464\,\text{A}$ y $v(2) = L\,di/dt = 0.0778\,\text{V}$.
+Desde 2 s el valor final es cero; con esos dos datos,
+
+$$
+i(t) = 2.4158\,e^{-2.5321(t - 2)} - 0.031174\,e^{-197.47(t - 2)}\,\text{A},
+\qquad 2 < t < 4\,\text{s}
+$$
+
+con $i(3) = 0.19205\,\text{A}$ e $i(4) = 0.015267\,\text{A}$.
+Como en el ejemplo 8.12, el coeficiente del término rápido cambia sólo de signo: el del primer tramo ya se había extinguido en $t = 2\,\text{s}$.
+
+*Verificación.*
+Las dos raíces se separan como en un circuito con dos constantes de tiempo independientes: $1/2.5321 = 0.395\,\text{s}$ es casi $L/R = 0.4\,\text{s}$, y $1/197.47 = 5.06\,\text{ms}$, casi $RC = 5\,\text{ms}$; por eso la curva de la figura 8.39 se parece a la de un circuito *RL*.
+Un análisis `.tran` en ngspice, con el pulso descrito por tramos, da 2.20673, 2.38464, 0.192045 y 0.0152666 A en 1, 2, 3 y 4 s, los valores de las fórmulas.
+
+??? example "Código del problema de práctica 8.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_8_12.py"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_8_12.m"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_12.m"
         ```
 
 ### Ejemplo 8.13 del libro: una maniobra simulada y resuelta a mano
@@ -2307,6 +3191,52 @@ El libro gira el inductor y el capacitor en el esquema para que la corriente ent
 
         ```matlab title="ejemplo_8_13.m"
         --8<-- "src/course/apuntes/cap08/ejemplo_8_13.m"
+        ```
+
+#### Problema de práctica 8.13: el problema de práctica 8.7 en el simulador
+
+Se pide la tensión $v(t)$ del capacitor del circuito de la figura 8.21 (problema de práctica 8.7) entre 0 y 2 s, obtenida con *PSpice* (p. 349).
+Respuesta del libro: la curva de la figura 8.43, que sube de 8 V hasta algo más de 10.3 V cerca de 1 s y se asienta en 10 V.
+
+![Circuito del problema de práctica 8.13 (el de la figura 8.21): fuente de 12 V, resistor de 1 Ω y resistor de 2 Ω a tierra; el interruptor que en t = 0 pasa de a a b, con el capacitor de 1/40 F, v positiva arriba; en b, el inductor de 2.5 H, el resistor de 10 Ω y la fuente de 10 V.](img/cap08/fig-8-21.png)
+
+*Planteo.*
+La simulación necesita el interruptor de dos posiciones; en ngspice se lo modela con dos llaves controladas por tensión, una que se abre y otra que se cierra en el mismo nanosegundo, y el análisis `.tran` parte del punto de operación de cd con el interruptor en *a*.
+El cálculo a mano es el del problema de práctica 8.7, y con él se ubican los puntos que conviene medir.
+
+*Ecuaciones.*
+Del problema de práctica 8.7, $v = 10 - (2\cos 3.4641t + 1.1547\,\text{sen}\,3.4641t)\,e^{-2t}$ V.
+Su derivada es proporcional a $\text{sen}\,3.4641t$, de modo que el primer máximo está en $t = \pi/\omega_d$ y vale
+
+$$
+v_{\max} = 10 + 2\,e^{-\alpha\pi/\omega_d} = 10 + 2\,e^{-2\pi/3.4641}
+$$
+
+*Solución.*
+El máximo está en $t = \pi/3.4641 = 0.9069\,\text{s}$ y vale $10 + 2e^{-1.8138} = 10.3261\,\text{V}$.
+En $t = 0.5\,\text{s}$ la tensión vale 9.6989 V, y en $t = 2\,\text{s}$, 9.9580 V: todavía 42 mV por debajo de 10 V, poco después del mínimo de la oscilación, que está en $t = 2\pi/\omega_d = 1.814\,\text{s}$ y vale $10 - 2e^{-3.6276} = 9.947\,\text{V}$.
+
+*Verificación con el simulador.*
+El análisis `.tran` en ngspice da un máximo de 10.3261 V, $v(0.5\,\text{s}) = 9.69885\,\text{V}$ y $v(2\,\text{s}) = 9.95801\,\text{V}$, los valores de la fórmula, y la forma de la curva de la figura 8.43.
+
+??? example "Código del problema de práctica 8.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_8_13.py"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_8_13.m"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_13.m"
         ```
 
 *Libro: sección 8.9, figuras 8.35–8.43, ejemplos 8.12 y 8.13, pp. 346–349.*
@@ -2410,6 +3340,60 @@ Los valores finales también se corresponden: en el original el inductor termina
         --8<-- "src/course/apuntes/cap08/ejemplo_8_14.m"
         ```
 
+#### Problema de práctica 8.14: el dual de una fuente de corriente con dos ramas
+
+Se pide el dual del circuito de la figura 8.46 (p. 351): una fuente de 50 mA; una rama central con un capacitor de 3 F en serie con un resistor de 10 Ω; y un inductor de 4 H a la derecha.
+Respuesta del libro: el circuito de la figura 8.47.
+
+![Circuito del problema de práctica 8.14 (figura 8.46): fuente de corriente de 50 mA hacia arriba a la izquierda; al centro, el capacitor de 3 F y el resistor de 10 Ω en serie; a la derecha, el inductor de 4 H.](img/cap08/fig-8-46.png)
+
+*Planteo.*
+Se aplica el procedimiento gráfico: un nodo 1 dentro de la malla de la izquierda, un nodo 2 dentro de la de la derecha y la referencia por fuera del dibujo.
+La fuente está sólo en la malla 1; el capacitor y el resistor, en serie, son compartidos por las dos mallas; el inductor está sólo en la malla 2.
+Dos elementos en serie compartidos por las mismas mallas pasan a ser dos elementos en paralelo entre los mismos nodos.
+
+*Solución.*
+
+| Elemento del original | Mallas | Elemento del dual | Entre los nodos |
+|:--|:--|:--|:--|
+| Fuente de 50 mA | 1 | fuente de 50 mV | de 0 a 1, con el + en 1 |
+| Capacitor de 3 F | 1 y 2 | inductor de 3 H | 1 y 2 |
+| Resistor de 10 Ω | 1 y 2 | conductancia de 10 S, es decir 0.1 Ω | 1 y 2 |
+| Inductor de 4 H | 2 | capacitor de 4 F | 2 y 0 |
+
+La fuente de 50 mA sube por la rama izquierda e impulsa la corriente de la malla 1 en sentido horario, de modo que su dual fija el nodo 1 en +50 mV.
+
+![Dual del problema de práctica 8.14 (figura 8.47): fuente de 50 mV con el + arriba; en la rama superior, el inductor de 3 H en paralelo con el resistor de 0.1 Ω; a la derecha, el capacitor de 4 F a tierra.](img/cap08/fig-8-47.png)
+
+*Verificación.*
+Con $i_1 = 50\,\text{mA}$ fijada por la fuente, la malla 2 del original es $4\,di_2/dt + 10\,(i_2 - i_1) + \tfrac{1}{3}\int (i_2 - i_1)\,dt = 0$; con $v_1 = 50\,\text{mV}$ fijada por la fuente, el nodo 2 del dual es $4\,dv_2/dt + 10\,(v_2 - v_1) + \tfrac{1}{3}\int (v_2 - v_1)\,dt = 0$: la misma ecuación con $v$ en lugar de $i$.
+Con las fuentes apagadas, el original es un *RLC* en serie (10 Ω, 4 H, 3 F) y el dual, uno en paralelo (0.1 Ω, 3 H, 4 F):
+
+$$
+\alpha = \frac{10}{2 \cdot 4} = 1.25\,\text{s}^{-1}
+\quad\text{y}\quad
+\alpha = \frac{1}{2 \cdot 0.1 \cdot 4} = 1.25\,\text{s}^{-1};
+\qquad
+\omega_0 = \frac{1}{\sqrt{12}} = 0.28868\,\text{rad/s}
+\quad\text{en los dos}
+$$
+
+Los valores finales también se corresponden: en el original el capacitor termina abierto y los 50 mA recorren el inductor; en el dual el inductor termina en cortocircuito y el capacitor queda a 50 mV.
+
+??? example "Código del problema de práctica 8.14"
+
+    === "Python"
+
+        ```python title="problema_de_practica_8_14.py"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_8_14.m"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_14.m"
+        ```
+
 ### Ejemplo 8.15 del libro: el dual de tres mallas
 
 Se pide el dual del circuito de la figura 8.48 (pp. 351–352), de tres mallas, con una fuente de 10 V, un capacitor de 2 F, un inductor de 5 H, un resistor de 20 Ω y una fuente de corriente de 3 A.
@@ -2471,6 +3455,70 @@ El dual hereda esa propiedad, con los papeles cambiados.
         --8<-- "src/course/apuntes/cap08/ejemplo_8_15.m"
         ```
 
+#### Problema de práctica 8.15: el dual de tres mallas con dos fuentes
+
+Se pide el dual del circuito de la figura 8.50 (p. 352): un resistor de 5 Ω en la rama superior; debajo, un capacitor de 0.2 F y un inductor de 4 H en serie entre los extremos; un resistor de 3 Ω desde el punto común de esos dos elementos hasta la rama inferior; una fuente de corriente de 2 A a la izquierda y una fuente de tensión a la derecha.
+Respuesta del libro: el circuito de la figura 8.51.
+
+![Circuito del problema de práctica 8.15 (figura 8.50): resistor de 5 Ω en la rama superior; debajo, el capacitor de 0.2 F y el inductor de 4 H en serie, con el resistor de 3 Ω a tierra desde su punto común; a la izquierda, la fuente de corriente de 2 A hacia arriba; a la derecha, una fuente de tensión con el + arriba, rotulada sólo «2» en el libro (es de 20 V).](img/cap08/fig-8-50.png)
+
+!!! warning "Errata del libro"
+    Figura 8.50, p. 352, dice «2» junto a la fuente de tensión, sin unidad; debe decir 20 V, porque en el dual de la figura 8.51 esa fuente se convierte en la fuente de 20 A.
+
+*Planteo.*
+Las tres mallas son la superior (malla 2: el resistor de 5 Ω, el capacitor y el inductor), la inferior izquierda (malla 1: la fuente de 2 A, el capacitor y el resistor de 3 Ω) y la inferior derecha (malla 3: el resistor de 3 Ω, el inductor y la fuente de 20 V).
+Se marcan los nodos 1, 2 y 3 dentro de ellas y la referencia por fuera; los elementos compartidos son el capacitor (mallas 1 y 2), el inductor (2 y 3) y el resistor de 3 Ω (1 y 3).
+
+*Solución.*
+
+| Elemento del original | Mallas | Elemento del dual | Entre los nodos |
+|:--|:--|:--|:--|
+| Fuente de 2 A | 1 | fuente de 2 V | de 0 a 1, con el + en 1 |
+| Capacitor de 0.2 F | 1 y 2 | inductor de 0.2 H | 1 y 2 |
+| Resistor de 5 Ω | 2 | conductancia de 5 S, es decir 1/5 Ω | 2 y 0 |
+| Inductor de 4 H | 2 y 3 | capacitor de 4 F | 2 y 3 |
+| Resistor de 3 Ω | 1 y 3 | conductancia de 3 S, es decir 1/3 Ω | 1 y 3 |
+| Fuente de 20 V | 3 | fuente de 20 A | del nodo 3 a 0 |
+
+La fuente de 2 A sube por la izquierda, en el sentido horario de la malla 1, y su dual tiene el + en el nodo 1.
+La fuente de 20 V tiene el + arriba: al recorrer la malla 3 en sentido horario se baja por ella del + al −, en contra de la corriente de malla, y por eso su dual saca la corriente del nodo 3 hacia la referencia.
+
+![Dual del problema de práctica 8.15 (figura 8.51): fuente de 2 V con el + arriba en el nodo 1; el inductor de 0.2 H del nodo 1 al nodo 2; el resistor de 1/5 Ω del nodo 2 a tierra; el capacitor de 4 F del nodo 2 al nodo 3; el resistor de 1/3 Ω en la rama superior, del nodo 1 al nodo 3; la fuente de corriente de 20 A hacia abajo, del nodo 3 a tierra.](img/cap08/fig-8-51.png)
+
+*Verificación.*
+Con $i_1 = 2\,\text{A}$ fijada por la fuente, las mallas 2 y 3 del original son
+
+$$
+5\,i_2 + 5\int (i_2 - i_1)\,dt + 4\,\frac{d(i_2 - i_3)}{dt} = 0,
+\qquad
+4\,\frac{d(i_3 - i_2)}{dt} + 3\,(i_3 - i_1) + 20 = 0
+$$
+
+y con $v_1 = 2\,\text{V}$, los nodos 2 y 3 del dual son las mismas ecuaciones con $v$ en lugar de $i$: en el nodo 2, la conductancia de 5 S, el inductor de 0.2 H ($\tfrac{1}{0.2}\int$) y el capacitor de 4 F; en el nodo 3, el capacitor, la conductancia de 3 S y los 20 A que salen.
+Con las fuentes apagadas, el determinante de las mallas 2 y 3 del original y el de los nodos 2 y 3 del dual, multiplicados por $s$, son el mismo polinomio:
+
+$$
+\left(5 + \frac{5}{s} + 4s\right)(3 + 4s) - (4s)^2 = 0
+\quad\Rightarrow\quad
+32s^2 + 35s + 15 = 0
+$$
+
+con $\alpha = 35/64 = 0.54688\,\text{s}^{-1}$ y $\omega_0 = \sqrt{15/32} = 0.68465\,\text{rad/s}$ en los dos circuitos: subamortiguados, con las mismas raíces.
+
+??? example "Código del problema de práctica 8.15"
+
+    === "Python"
+
+        ```python title="problema_de_practica_8_15.py"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_8_15.m"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_15.m"
+        ```
+
 *Libro: sección 8.10, tabla 8.1, figuras 8.44–8.51, ejemplos 8.14 y 8.15, pp. 350–352.*
 
 ## 8.11 Aplicaciones
@@ -2482,12 +3530,12 @@ Con lo que se sabe hasta aquí, que son fuentes de cd y maniobras, el libro anal
 
 La parte del encendido que genera la alta tensión (figura 8.52) es un *RLC* en serie: la batería de 12 V, la resistencia de 4 Ω del cableado, la bobina de encendido (8 mH) y un capacitor de 1 µF (el «condensador») en paralelo con el interruptor que abre el circuito (el platino o el encendido electrónico).
 
-![Figura 8.52: batería de 12 V, resistor de 4 Ω y capacitor de 1 µF con tensión vC, en paralelo con un interruptor que se abre en t = 0; inductor de 8 mH (bobina de encendido) con tensión vL y corriente i hacia abajo; a la derecha, la bujía.](img/cap08/fig-8-52.png)
-
 ### Ejemplo 8.16 del libro: la tensión de la bobina de encendido
 
 En el circuito de la figura 8.52 (pp. 353–355) el interruptor estuvo cerrado mucho tiempo y se abre en $t = 0$.
 Se pide la tensión $v_L(t)$ de la bobina para $t > 0$.
+
+![Figura 8.52: batería de 12 V, resistor de 4 Ω y capacitor de 1 µF con tensión vC, en paralelo con un interruptor que se abre en t = 0; inductor de 8 mH (bobina de encendido) con tensión vL y corriente i hacia abajo; a la derecha, la bujía.](img/cap08/fig-8-52.png)
 
 *Planteo.*
 Con el interruptor cerrado el capacitor está en cortocircuito y, en régimen, la bobina es otro cortocircuito: la batería alimenta sólo el resistor de 4 Ω.
@@ -2561,6 +3609,64 @@ Esa es la tensión que aparece entre los contactos del interruptor.
 Los 259 V están lejos de los 6000 a 10 000 V que necesita la bujía; la bobina de encendido es en realidad un transformador (capítulo 13) que multiplica esa tensión.
 El mecanismo es el de la sección 8.3: al abrir el interruptor, la energía magnética de la bobina ($\tfrac{1}{2} \cdot 0.008 \cdot 3^2 = 36\,\text{mJ}$) pasa al capacitor, y la corriente $i$ y la tensión $v_L$ oscilan a 1.78 kHz.
 Sin el capacitor, la corriente se cortaría bruscamente y el arco se produciría en los contactos del interruptor en lugar de en la bujía.
+
+#### Problema de práctica 8.16: la tensión del capacitor del encendido
+
+En el circuito de encendido de la figura 8.52 (el del ejemplo 8.16), se pide la tensión $v_C$ del capacitor para $t > 0$ (p. 355).
+Respuesta del libro: $v_C(t) = 12 - 12e^{-250t}\cos 11\,180t + 267.7e^{-250t}\,\text{sen}\,11\,180t$ V.
+
+![Circuito del problema de práctica 8.16 (el de la figura 8.52): batería de 12 V, resistor de 4 Ω y capacitor de 1 µF, con vC, en paralelo con el interruptor que se abre en t = 0; bobina de 8 mH con la corriente i hacia abajo.](img/cap08/fig-8-52.png)
+
+*Planteo.*
+Es el mismo lazo serie del ejemplo 8.16, con otra variable: la tensión del capacitor, cuyo valor final es el de la batería.
+El interruptor cerrado mantenía el capacitor descargado y la bobina con la corriente de régimen.
+
+*Ecuaciones.*
+
+$$
+v_C(0) = 0,
+\qquad
+i(0) = \frac{12}{4} = 3\,\text{A},
+\qquad
+\frac{dv_C(0^+)}{dt} = \frac{i(0)}{C} = \frac{3}{10^{-6}} = 3 \times 10^6\,\text{V/s},
+\qquad
+v_C(\infty) = 12\,\text{V}
+$$
+
+Del ejemplo 8.16, $\alpha = 250\,\text{s}^{-1}$ y $\omega_0 = 11\,180\,\text{rad/s}$; el caso es subamortiguado, con $\omega_d = 11\,177.5\,\text{rad/s}$.
+
+*Solución.*
+Con $v_C = 12 + e^{-250t}(A\cos\omega_d t + B\,\text{sen}\,\omega_d t)$, el valor inicial da $A = -12$ y la derivada en cero, $-250A + \omega_dB = 3 \times 10^6$, da $B = (3 \times 10^6 - 3000)/11\,177.5 = 268.13$:
+
+$$
+v_C(t) = 12 - 12\,e^{-250t}\cos 11\,177.5t + 268.13\,e^{-250t}\,\text{sen}\,11\,177.5t\,\text{V}
+$$
+
+El libro escribe 267.7, que coincide con $268 - 0.268$: la resta de la verificación siguiente hecha con el coeficiente de $v_L$ redondeado a 268 V.
+
+*Verificación.*
+La LTK del lazo da $v_C = 12 - 4i - v_L$, con $i$ y $v_L$ del ejemplo 8.16: el término en coseno es $-4 \cdot 3 = -12$, y el término en seno, $268.39 - 4 \cdot 0.06710 = 268.13$, el mismo coeficiente.
+Un análisis `.tran` en ngspice da $v_C(50\,\mu\text{s}) = 142.357\,\text{V}$ y $v_C(100\,\mu\text{s}) = 242.004\,\text{V}$; la fórmula da 142.356 V y 242.003 V.
+
+??? example "Código del problema de práctica 8.16"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_16.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_8_16.py"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_16.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_8_16.m"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_16.m"
+        ```
 
 ### 8.11.2 Circuitos suavizadores
 
@@ -2640,6 +3746,63 @@ Un suavizador mejor (menos retrasado) tendría una frecuencia natural más cerca
 
         ```matlab title="ejemplo_8_17.m"
         --8<-- "src/course/apuntes/cap08/ejemplo_8_17.m"
+        ```
+
+#### Problema de práctica 8.17: otra escalera en el suavizador
+
+Se pide repetir el ejemplo 8.17 con la salida del convertidor D/A de la figura 8.56: 8 V entre 0 y 1 s, 7 V entre 1 y 2 s, $-3\,\text{V}$ entre 2 y 3 s, $-1\,\text{V}$ entre 3 y 4 s y cero después (p. 356).
+Respuesta del libro: la curva de la figura 8.57 (simulación con *PSpice*).
+
+![Escalera del problema de práctica 8.17 (figura 8.56): vs vale 8 V entre 0 y 1 s, 7 V entre 1 y 2 s, −3 V entre 2 y 3 s, −1 V entre 3 y 4 s y cero después; el eje vertical rotula los valores negativos como «ñ1» y «ñ3», que son −1 y −3.](img/cap08/fig-8-56.png)
+
+![Circuito del problema de práctica 8.17 (figura 8.54 b): fuente vs entre los nodos 0 y 1; el resistor de 1 Ω del nodo 1 al 2 y el inductor de 1 H del nodo 2 al 3; el capacitor de 1 F del nodo 3 a tierra, con la salida v0.](img/cap08/fig-8-54.png)
+
+*Planteo.*
+Como en el ejemplo 8.17, el circuito es lineal y parte del reposo: la salida es la suma de las respuestas a los escalones de la escalera, cada una igual a la respuesta unitaria $g(t)$ multiplicada por la altura del salto y desplazada al instante en que ocurre.
+
+*Ecuaciones.*
+Los saltos son de $+8\,\text{V}$ en $t = 0$, $-1\,\text{V}$ en 1 s, $-10\,\text{V}$ en 2 s, $+2\,\text{V}$ en 3 s y $+1\,\text{V}$ en 4 s:
+
+$$
+v_0(t) = 8g(t) - g(t - 1) - 10g(t - 2) + 2g(t - 3) + g(t - 4)\,\text{V}
+$$
+
+con la respuesta unitaria del ejemplo 8.17, $g(t) = 1 - e^{-0.5t}(\cos 0.8660t + 0.5774\,\text{sen}\,0.8660t)$, que vale $g(1) = 0.34030$, $g(2) = 0.84943$, $g(3) = 1.12435$, $g(4) = 1.15312$ y $g(5) = 1.07459$.
+
+*Solución.*
+
+| $t$ (s) | Suma | $v_0$ (V) |
+|:--|:--|:--|
+| 1 | $8 \cdot 0.34030$ | 2.722 |
+| 2 | $8 \cdot 0.84943 - 0.34030$ | 6.455 |
+| 3 | $8 \cdot 1.12435 - 0.84943 - 10 \cdot 0.34030$ | 4.742 |
+| 4 | $8 \cdot 1.15312 - 1.12435 - 10 \cdot 0.84943 + 2 \cdot 0.34030$ | 0.287 |
+| 5 | $8 \cdot 1.07459 - 1.15312 - 10 \cdot 1.12435 + 2 \cdot 0.84943 + 0.34030$ | $-1.761$ |
+
+La salida llega a un máximo de 6.80 V a los 2.26 s, baja hasta $-1.85\,\text{V}$ a los 5.29 s y después tiende a cero.
+
+*Verificación.*
+Un análisis `.tran` en ngspice, con la escalera descrita por tramos, da 2.7224, 6.4551, 4.74242, 0.286973, $-1.7608$ y $-1.48937\,\text{V}$ en 1, 2, 3, 4, 5 y 6 s; la suma de las respuestas unitarias da 2.7224, 6.4551, 4.7424, 0.28697, $-1.7608$ y $-1.4894\,\text{V}$.
+Como en el ejemplo 8.17, la salida sigue a la escalera con retraso y sin sus saltos: el escalón de $-3\,\text{V}$ aparece como un mínimo de $-1.85\,\text{V}$ más de 2 s después.
+
+??? example "Código del problema de práctica 8.17"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_17.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_8_17.py"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_17.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_8_17.m"
+        --8<-- "src/course/apuntes/cap08/problema_de_practica_8_17.m"
         ```
 
 *Libro: sección 8.11, figuras 8.52–8.57, ejemplos 8.16 y 8.17, pp. 353–356.*

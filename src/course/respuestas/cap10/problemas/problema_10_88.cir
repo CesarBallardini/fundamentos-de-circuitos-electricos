@@ -1,0 +1,18 @@
+Problema 10.88 - dos partes acopladas por fuentes controladas (figura 10.130), omega = 4 rad/s
+* Nodos: s (+ de la fuente de 6 cos 4t V), p (entre 4 ohm y 20 mF), q (+ de la fuente 0.5vo), b (nodo
+* superior de 4io, 10 ohm y 2 H), c (entre 2 H y 25 mF, vo = v(c)). Vm mide io, que baja por la fuente 0.5vo.
+* La fuente F de 4io lleva la corriente de b a tierra (flecha hacia abajo).
+V1 s 0 AC 6 0
+R1 s p 4
+C1 p q 20m
+Vm q m 0
+E1 m 0 c 0 0.5
+F1 b 0 Vm 4
+R2 b 0 10
+L1 b c 2
+C2 c 0 25m
+* respuesta: vo(t) = v(c)
+* respuesta: io(t) = i(vm)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 4/(2 pi) Hz
+.ac lin 1 0.6366197723675814 0.6366197723675814
+.end

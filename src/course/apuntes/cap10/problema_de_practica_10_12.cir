@@ -1,0 +1,11 @@
+Problema de practica 10.12 - no inversor con un capacitor (figura 10.34), omega = 1000 rad/s
+* El amplificador ideal es una fuente E de ganancia 1e9 entre sus entradas (+ en s, - en n). Con vs = 1 V, G = v(o).
+V1 s 0 AC 1 0
+E1 o 0 s n 1e9
+Rg n 0 10k
+Rf n o 10k
+Cf n o 1u
+* respuesta: G = v(o)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 1000/(2 pi) Hz
+.ac lin 1 159.15494309189535 159.15494309189535
+.end

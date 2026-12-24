@@ -1,4 +1,4 @@
-Problema 10.64 - equivalente de Norton entre dos nodos (figura 10.113)
+Problema 10.64 - equivalente de Norton entre dos nodos (figura 10.107)
 * El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
 * un capacitor de 1/X F.
 * Dos copias: con la fuente anulada y 1 A de prueba que entra por a y sale por b (ZN), y con a y b en corto

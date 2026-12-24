@@ -1,0 +1,20 @@
+Ejemplo 8.5 - RLC paralelo sin fuente, 1 H y 10 mF, v(0) = 5 V, i(0) = 0, con 1.923, 5 y 6.25 ohm
+* Tres copias del circuito, una por resistor (nodos a, b, c); las condiciones iniciales con IC y uic.
+Ra a 0 1.923
+La a 0 1 ic=0
+Ca a 0 10m ic=5
+Rb b 0 5
+Lb b 0 1 ic=0
+Cb b 0 10m ic=5
+Rc c 0 6.25
+Lc c 0 1 ic=0
+Cc c 0 10m ic=5
+.options method=gear
+.tran 0.1m 0.2 0 0.1m uic
+.meas tran va find v(a) at=0.05
+.meas tran vb find v(b) at=0.05
+.meas tran vc find v(c) at=0.05
+* respuesta: v(0.05 s) (R = 1.923 Ω) = va
+* respuesta: v(0.05 s) (R = 5 Ω) = vb
+* respuesta: v(0.05 s) (R = 6.25 Ω) = vc
+.end

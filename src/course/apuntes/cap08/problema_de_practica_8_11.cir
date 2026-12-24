@@ -1,0 +1,16 @@
+Problema de practica 8.11 - 4u(t) V; 10 kohm y 20 uF; seguidor; 10 kohm y 100 uF
+* El amplificador operacional es una fuente E de ganancia 1e6 con la salida unida a la entrada inversora;
+* vs es una PWL que sube en 1 ns.
+Vs s 0 PWL(0 0 1n 4)
+R1 s n1 10k
+C1 n1 0 20u
+E1 a 0 n1 a 1e6
+R2 a o 10k
+C2 o 0 100u
+.options method=gear
+.tran 1m 12 0 1m
+.meas tran vo1 find v(o) at=1
+.meas tran voinf find v(o) at=12
+* respuesta: vo(1 s) = vo1
+* respuesta: vo(∞) = voinf
+.end

@@ -1,0 +1,21 @@
+Problema 10.40 - superposicion de una fuente de ca y una de cd (figura 10.85)
+* Una copia del circuito por frecuencia. Nodos: s (+ de la fuente de 10 cos 4t V), a (nodo superior
+* del inductor), b (+ de la fuente de 8 V). io baja por el inductor de 1 H.
+* Copia 0 (continua): la fuente de 8 V (como fuente ac de 8 V), la de 10 cos 4t V en corto y el
+* inductor como un corto (V0l, que mide io).
+R1_0 0 a0 4
+V0l a0 0 0
+R2_0 a0 b0 2
+V2_0 b0 0 AC 8
+* Copia 4 (omega = 4 rad/s): la fuente 10/0 grados, la de 8 V en corto; Vm4 mide io.
+V1_4 s4 0 AC 10 0
+R1_4 s4 a4 4
+Vm4 a4 m4 0
+L1_4 m4 0 4
+R2_4 a4 0 2
+* respuesta: io(t) w0 = i(v0l)
+* respuesta: io(t) w4 = i(vm4)
+* Un solo punto de frecuencia: omega = 1 rad/s, f = 1/(2 pi) Hz; cada copia lleva L y C multiplicados
+* por su pulsacion, asi que jL y 1/(jC) son las impedancias a esa pulsacion.
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

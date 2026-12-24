@@ -1,0 +1,13 @@
+Problema de practica 9.13 - desfasador RC de dos etapas con salida atrasada (figura 9.34)
+* Las impedancias se simulan a omega = 1 rad/s: -j10 ohm es un capacitor de 0.1 F.
+* La fuente es de 10 V (eficaces): v(o)/10 es Vo/Vi, y su modulo, la salida en V eficaces.
+Vi i 0 DC 0 AC 10
+R1 i v1 10
+C1 v1 0 0.1
+R2 v1 o 10
+C2 o 0 0.1
+* respuesta: Vo/Vi = v(o)/10
+* respuesta: Vo = mag(v(o))
+* omega = 1 rad/s: f = omega/(2 pi) = 0.1591549431 Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

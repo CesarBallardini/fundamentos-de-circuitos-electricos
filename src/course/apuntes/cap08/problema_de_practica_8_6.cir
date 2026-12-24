@@ -1,0 +1,15 @@
+Problema de practica 8.6 - 2 A que un interruptor desconecta en t = 0; 20 ohm, 10 H y 4 mF en paralelo
+* Abrir el interruptor en serie con la fuente de corriente equivale a llevar su corriente a cero: la fuente es
+* una PWL que baja de 2 A a 0 en 1 ns. Vm mide la corriente del inductor, hacia abajo; v = v(n).
+I1 0 n PWL(0 2 1n 0)
+R1 n 0 20
+Vm n n2 0
+L1 n2 0 10
+C1 n 0 4m
+.options method=gear
+.tran 0.1m 2 0 0.1m
+.meas tran i0 find i(Vm) at=100n
+.meas tran v02 find v(n) at=0.2
+* respuesta: i(0) = i0
+* respuesta: v(0.2 s) = v02
+.end

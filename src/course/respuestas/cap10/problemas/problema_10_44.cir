@@ -1,0 +1,19 @@
+Problema 10.44 - superposicion de dos fuentes de pulsaciones distintas (figura 10.89)
+* is = 12 cos(6t + 10) A entra en a; vs = 50 sen 2t V (+ arriba) en b, fasor 50/-90 grados.
+* Nodos: a (16 ohm a tierra, vx = v(a)), n (entre 20 ohm y 5 H), b (+ de vs).
+* Copia 6 (omega = 6 rad/s): vs en corto.
+I1_6 0 a6 AC 12 10
+R1_6 a6 0 16
+R2_6 a6 n6 20
+L1_6 n6 0 30
+* Copia 2 (omega = 2 rad/s): is abierta.
+R1_2 a2 0 16
+R2_2 a2 n2 20
+L1_2 n2 b2 10
+V1_2 b2 0 AC 50 -90
+* respuesta: vx(t) w6 = v(a6)
+* respuesta: vx(t) w2 = v(a2)
+* Un solo punto de frecuencia: omega = 1 rad/s, f = 1/(2 pi) Hz; cada copia lleva L y C multiplicados
+* por su pulsacion, asi que jL y 1/(jC) son las impedancias a esa pulsacion.
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

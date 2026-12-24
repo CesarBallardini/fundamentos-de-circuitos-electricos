@@ -7,6 +7,8 @@ Las magnitudes van en unidades del SI.
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
 y Octave: tres programas sueltos, que se pueden copiar y correr por separado, y que las pruebas comparan
 con estas respuestas.
+Los problemas desarrollados tienen además la caja «Desarrollo del problema», con el planteo, las
+ecuaciones, la solución y su verificación.
 
 ## Sección 8.2
 
@@ -17,6 +19,10 @@ con estas respuestas.
 **8.1** — α = 2.5 Np/s; ω0 = 1.118 rad/s; caso = sobreamortiguado; i(0+) = 2 A; di/dt(0+) = −4 A/s; i(∞) = 0 A; i(t) = $1.224e^{-0.2639t} + 0.7764e^{-4.736t}$ A; v(0+) = 12 V; dv/dt(0+) = −5 V/s; v(∞) = 0 V; v(t) = $11.59e^{-0.2639t} + 0.4098e^{-4.736t}$ V
 
 Valores en cd antes de abrir; después, lazo RLC serie sin fuente: L·di/dt = v − 10i, C·dv/dt = −i. *Nota: La flecha de la llave se aleja del contacto: la llave se abre en t = 0.*
+
+??? note "Desarrollo del problema 8.1"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_1.md"
 
 ??? example "Código del problema 8.1"
 
@@ -48,6 +54,10 @@ Valores en cd antes de abrir; después, lazo RLC serie sin fuente: L·di/dt = v 
 
 Antes, cd con la llave abierta; en 0+, vC e iL continuos y LCK en b; al final, inductor en corto. *Nota: La flecha de la llave gira hacia el contacto: se toma que la llave se cierra en t = 0 y conecta el 60 kΩ.*
 
+??? note "Desarrollo del problema 8.2"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_2.md"
+
 ??? example "Código del problema 8.2"
 
     === "SPICE (Interactivo)"
@@ -77,6 +87,10 @@ Antes, cd con la llave abierta; en 0+, vC e iL continuos y LCK en b; al final, i
 **8.3** — α = 160.2 Np/s; ω0 = 12.65 rad/s; caso = sobreamortiguado; iL(0+) = 0 A; diL/dt(0+) = 0 A/s; iL(∞) = 0.4 A; iL(t) = $0.4 - 0.4006e^{-0.5002t} + 0.0006264e^{-319.9t}$ A; vC(0+) = −10 V; dvC/dt(0+) = 8 V/s; vC(∞) = 6 V; vC(t) = $6 - 16e^{-0.5002t} + 7.842\times 10^{-6}e^{-319.9t}$ V; vR(0+) = 0 V; dvR/dt(0+) = 8 V/s; vR(∞) = 16 V; vR(t) = $16 - 16e^{-0.5002t} + 7.842\times 10^{-6}e^{-319.9t}$ V
 
 Antes, cd sin la fuente de 2 A (va = 0); en 0+, LCK en a con vC e iL continuos; al final, cd.
+
+??? note "Desarrollo del problema 8.3"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_3.md"
 
 ??? example "Código del problema 8.3"
 
@@ -108,6 +122,10 @@ Antes, cd sin la fuente de 2 A (va = 0); en 0+, LCK en a con vC e iL continuos; 
 
 Antes, cd con 40 V; después, la fuente de tensión es un corto y entra la de 4 A; LCK y LTK.
 
+??? note "Desarrollo del problema 8.4"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_4.md"
+
 ??? example "Código del problema 8.4"
 
     === "SPICE (Interactivo)"
@@ -137,6 +155,10 @@ Antes, cd con 40 V; después, la fuente de tensión es un corto y entra la de 4 
 **8.5** — i(0+) = 0 A; v(0+) = 0 V; di/dt(0+) = 4 A/s; dv/dt(0+) = 0 V/s; i(∞) = 2.4 A; v(∞) = 9.6 V
 
 Todo descargado en 0+; dvC/dt = 4 A/C da di/dt; en cd, divisor de corriente 4 Ω y 6 Ω.
+
+??? note "Desarrollo del problema 8.5"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_5.md"
 
 ??? example "Código del problema 8.5"
 
@@ -168,6 +190,10 @@ Todo descargado en 0+; dvC/dt = 4 A/C da di/dt; en cd, divisor de corriente 4 Ω
 
 En 0+ vC = 0 e iL = 0; la corriente Vs/Rs carga el capacitor; en cd, divisor Rs y R. *Nota: dvR/dt = R·vL/L = 0 y dvL/dt = dvC/dt − R·diL/dt = Vs/(Rs·C) en 0+.*
 
+??? note "Desarrollo del problema 8.6"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_6.md"
+
 ??? example "Código del problema 8.6"
 
     === "Python"
@@ -188,9 +214,15 @@ En 0+ vC = 0 e iL = 0; la corriente Vs/Rs carga el capacitor; en cd, divisor Rs 
 
 <div class="problema" id="p8-7" markdown>
 
+[![Esquema del problema 8.7](img/cap08/esquema-problema-8-7.png){ align=right width="160" loading="lazy" }](img/cap08/esquema-problema-8-7.png)
+
 **8.7** — α = $5\times 10^{7}$ Np/s; ω0 = $3.162\times 10^{4}$ rad/s; caso = sobreamortiguado
 
 α = R/2L y ω0 = 1/√(LC); se comparan.
+
+??? note "Desarrollo del problema 8.7"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_7.md"
 
 ??? example "Código del problema 8.7"
 
@@ -214,6 +246,10 @@ En 0+ vC = 0 e iL = 0; la corriente Vs/Rs carga el capacitor; en cd, divisor Rs 
 
 Raíces de s² + 4s + 10 = 0; constantes con i(0) y di(0)/dt.
 
+??? note "Desarrollo del problema 8.8"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_8.md"
+
 ??? example "Código del problema 8.8"
 
     === "Python"
@@ -235,6 +271,10 @@ Raíces de s² + 4s + 10 = 0; constantes con i(0) y di(0)/dt.
 **8.9** — α = 5 Np/s; ω0 = 5 rad/s; caso = críticamente amortiguado; i(t) = $(10 + 50t)e^{-5t}$ A
 
 Raíz doble s = −5: i = (A + Bt)e^(−5t), con A = i(0) y B − 5A = di(0)/dt.
+
+??? note "Desarrollo del problema 8.9"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_9.md"
 
 ??? example "Código del problema 8.9"
 
@@ -258,6 +298,10 @@ Raíz doble s = −5: i = (A + Bt)e^(−5t), con A = i(0) y B − 5A = di(0)/dt.
 
 Raíces −1 y −4; constantes con v(0) y dv(0)/dt.
 
+??? note "Desarrollo del problema 8.10"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_10.md"
+
 ??? example "Código del problema 8.10"
 
     === "Python"
@@ -280,6 +324,10 @@ Raíces −1 y −4; constantes con v(0) y dv(0)/dt.
 
 Raíz doble s = −1: v = (A + Bt)e^(−t).
 
+??? note "Desarrollo del problema 8.11"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_11.md"
+
 ??? example "Código del problema 8.11"
 
     === "Python"
@@ -298,9 +346,15 @@ Raíz doble s = −1: v = (A + Bt)e^(−t).
 
 <div class="problema" id="p8-12" markdown>
 
+[![Esquema del problema 8.12](img/cap08/esquema-problema-8-12.png){ align=right width="160" loading="lazy" }](img/cap08/esquema-problema-8-12.png)
+
 **8.12** — C crítico = 6 mF; a) sobreamortiguado = C > 6 mF; b) críticamente amortiguado = C = 6 mF; c) subamortiguado = C < 6 mF
 
 α = R/2L = 16.67 Np/s fijo; se compara con ω0 = 1/√(LC).
+
+??? note "Desarrollo del problema 8.12"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_12.md"
 
 ??? example "Código del problema 8.12"
 
@@ -326,6 +380,10 @@ Raíz doble s = −1: v = (A + Bt)e^(−t).
 
 Req = 2√(L/C) para α = ω0; luego el paralelo 60 Ω ∥ R = Req. *Nota: La respuesta natural del lazo serie supone los bornes unidos (por ejemplo, una fuente de tensión apagada); con los bornes abiertos no circularía corriente.*
 
+??? note "Desarrollo del problema 8.13"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_13.md"
+
 ??? example "Código del problema 8.13"
 
     === "Python"
@@ -349,6 +407,10 @@ Req = 2√(L/C) para α = ω0; luego el paralelo 60 Ω ∥ R = Req. *Nota: La re
 **8.14** — α = 1.25 Np/s; ω0 = 1 rad/s; caso = sobreamortiguado; v(0+) = 0 V; dv/dt(0+) = −2 V/s; v(∞) = 0 V; v(t) = $-1.333e^{-0.5t} + 1.333e^{-2t}$ V
 
 iL(0) = 20/40 A por el lazo de la fuente; después, RLC serie con C·dv/dt = −i. *Nota: El capacitor estaba desconectado y se toma descargado, v(0) = 0. La conexión antes de la interrupción sólo garantiza que la corriente del inductor no se corte.*
+
+??? note "Desarrollo del problema 8.14"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_14.md"
 
 ??? example "Código del problema 8.14"
 
@@ -378,6 +440,10 @@ iL(0) = 20/40 A por el lazo de la fuente; después, RLC serie con C·dv/dt = −
 
 C = iL/(dvC/dt) término a término; L = 1/(s1·s2·C) y R = −(s1 + s2)·L.
 
+??? note "Desarrollo del problema 8.15"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_15.md"
+
 ??? example "Código del problema 8.15"
 
     === "Python"
@@ -401,6 +467,10 @@ C = iL/(dvC/dt) término a término; L = 1/(s1·s2·C) y R = −(s1 + s2)·L.
 **8.16** — α = 20 Np/s; ω0 = 20 rad/s; caso = críticamente amortiguado; i(0+) = 0 A; di/dt(0+) = −9.6 A/s; i(∞) = 0 A; i(t) = $-9.6te^{-20t}$ A
 
 vC(0) = 30·40/50 V; después, RLC serie de 100 Ω; L·di/dt(0+) = −vC(0). *Nota: La flecha de la llave se aleja del contacto: la llave se abre en t = 0.*
+
+??? note "Desarrollo del problema 8.16"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_16.md"
 
 ??? example "Código del problema 8.16"
 
@@ -432,6 +502,10 @@ vC(0) = 30·40/50 V; después, RLC serie de 100 Ω; L·di/dt(0+) = −vC(0). *No
 
 Antes, el capacitor toma la tensión del 4 Ω; después, RLC serie con 10 Ω, i(0) = 0.
 
+??? note "Desarrollo del problema 8.17"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_17.md"
+
 ??? example "Código del problema 8.17"
 
     === "SPICE (Interactivo)"
@@ -461,6 +535,10 @@ Antes, el capacitor toma la tensión del 4 Ω; después, RLC serie con 10 Ω, i(
 **8.18** — α = 0.5 Np/s; ω0 = 2 rad/s; ωd = 1.936 rad/s; caso = subamortiguado; v(0+) = 0 V; dv/dt(0+) = −4 V/s; v(∞) = 0 V; v(t) = $-2.066e^{-0.5t}\sin(1.936t)$ V
 
 En cd el inductor cortocircuita el nodo; después, RLC paralelo: C·dv/dt(0+) = −iL(0). *Nota: La flecha de la llave se aleja del contacto: la llave se abre en t = 0.*
+
+??? note "Desarrollo del problema 8.18"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_18.md"
 
 ??? example "Código del problema 8.18"
 
@@ -492,6 +570,10 @@ En cd el inductor cortocircuita el nodo; después, RLC paralelo: C·dv/dt(0+) = 
 
 iL(0) = 12 A y v(0) = 0; después, lazo LC sin pérdidas: ω0 = 1/√(LC). *Nota: La llave se abre (la flecha se aleja del contacto). El terminal + del capacitor va por el cable de la derecha a la referencia, así que la corriente del inductor lo carga con v positiva.*
 
+??? note "Desarrollo del problema 8.19"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_19.md"
+
 ??? example "Código del problema 8.19"
 
     === "SPICE (Interactivo)"
@@ -521,6 +603,10 @@ iL(0) = 12 A y v(0) = 0; después, lazo LC sin pérdidas: ω0 = 1/√(LC). *Nota
 **8.20** — α = 2 Np/s; ω0 = 2.828 rad/s; ωd = 2 rad/s; caso = subamortiguado; i(0+) = 6 A; di/dt(0+) = 0 A/s; i(∞) = 0 A; i(t) = $e^{-2t}(6\cos(2t) + 6\sin(2t))$ A
 
 Antes, la fuente fija vC = 12 V e i = 12/2 A; después, RLC serie: L·di/dt = vC − 2i.
+
+??? note "Desarrollo del problema 8.20"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_20.md"
 
 ??? example "Código del problema 8.20"
 
@@ -552,6 +638,10 @@ Antes, la fuente fija vC = 12 V e i = 12/2 A; después, RLC serie: L·di/dt = vC
 
 v(0) por divisor 12 Ω / (60 ∥ 40) Ω; después, RLC serie con 6 + 24 Ω. *Nota: El cruce del cable de la llave con la vertical de 15 Ω y 60 Ω es una unión (nodo a). La llave se abre en t = 0.*
 
+??? note "Desarrollo del problema 8.21"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_21.md"
+
 ??? example "Código del problema 8.21"
 
     === "SPICE (Interactivo)"
@@ -578,9 +668,15 @@ v(0) por divisor 12 Ω / (60 ∥ 40) Ω; después, RLC serie con 6 + 24 Ω. *Not
 
 <div class="problema" id="p8-22" markdown>
 
+[![Esquema del problema 8.22](img/cap08/esquema-problema-8-22.png){ align=right width="160" loading="lazy" }](img/cap08/esquema-problema-8-22.png)
+
 **8.22** — C = 5 µF; L = 0.2 H
 
 Se igualan los coeficientes con s² + s/(RC) + 1/(LC). *Nota: R, L y C van los tres en paralelo; α = 50 Np/s y ω0 = 1000 rad/s (subamortiguado).*
+
+??? note "Desarrollo del problema 8.22"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_22.md"
 
 ??? example "Código del problema 8.22"
 
@@ -606,6 +702,10 @@ Se igualan los coeficientes con s² + s/(RC) + 1/(LC). *Nota: R, L y C van los t
 
 α = 1/(2R·Ct) con Ct = C + 10 mF; se comprueba que ω0 > α (subamortiguado).
 
+??? note "Desarrollo del problema 8.23"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_23.md"
+
 ??? example "Código del problema 8.23"
 
     === "Python"
@@ -629,6 +729,10 @@ Se igualan los coeficientes con s² + s/(RC) + 1/(LC). *Nota: R, L y C van los t
 **8.24** — α = 5 Np/s; ω0 = 20 rad/s; ωd = 19.36 rad/s; caso = subamortiguado; i(0+) = 4 A; di/dt(0+) = 0 A/s; i(∞) = 0 A; i(t) = $e^{-5t}(4\cos(19.36t) + 1.033\sin(19.36t))$ A
 
 En cd el inductor toma los 4 A; después, RLC paralelo con di/dt(0+) = v(0)/L = 0. *Nota: El capacitor estaba desconectado y se toma descargado, v(0) = 0.*
+
+??? note "Desarrollo del problema 8.24"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_24.md"
 
 ??? example "Código del problema 8.24"
 
@@ -660,6 +764,10 @@ En cd el inductor toma los 4 A; después, RLC paralelo con di/dt(0+) = v(0)/L = 
 
 Antes, cd con 30 V; después, el inductor va a la referencia: RLC paralelo; io = C·dvo/dt. *Nota: La flecha va del contacto de la fuente al de la referencia: en t = 0 el inductor deja la fuente de 30 V y pasa a 0.*
 
+??? note "Desarrollo del problema 8.25"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_25.md"
+
 ??? example "Código del problema 8.25"
 
     === "SPICE (Interactivo)"
@@ -690,6 +798,10 @@ Antes, cd con 30 V; después, el inductor va a la referencia: RLC paralelo; io =
 
 Respuesta forzada 10/5; raíces −1 ± j2; constantes con i(0) y di(0)/dt.
 
+??? note "Desarrollo del problema 8.26"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_26.md"
+
 ??? example "Código del problema 8.26"
 
     === "Python"
@@ -711,6 +823,10 @@ Respuesta forzada 10/5; raíces −1 ± j2; constantes con i(0) y di(0)/dt.
 **8.27** — α = 2 Np/s; ω0 = 2.828 rad/s; ωd = 2 rad/s; caso = subamortiguado; v(∞) = 3 V; v(t) = $3 - e^{-2t}(3\cos(2t) + 3\sin(2t))$ V
 
 Respuesta forzada 24/8; raíces −2 ± j2.
+
+??? note "Desarrollo del problema 8.27"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_27.md"
 
 ??? example "Código del problema 8.27"
 
@@ -734,6 +850,10 @@ Respuesta forzada 24/8; raíces −2 ± j2.
 
 Se divide por L: s² + 8s + 10 = 0, raíces −4 ± √6; forzada i = 2C.
 
+??? note "Desarrollo del problema 8.28"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_28.md"
+
 ??? example "Código del problema 8.28"
 
     === "Python"
@@ -756,6 +876,10 @@ Se divide por L: s² + 8s + 10 = 0, raíces −4 ± √6; forzada i = 2C.
 
 Forzada = constante/a0; natural según las raíces; constantes con x(0) y dx(0)/dt.
 
+??? note "Desarrollo del problema 8.29"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_29.md"
+
 ??? example "Código del problema 8.29"
 
     === "Python"
@@ -777,6 +901,10 @@ Forzada = constante/a0; natural según las raíces; constantes con x(0) y dx(0)/
 **8.30** — a) C = 0.15 µF; b) caso = sobreamortiguado
 
 iL = C·dvC/dt término a término; raíces reales distintas −2000 y −4000.
+
+??? note "Desarrollo del problema 8.30"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_30.md"
 
 ??? example "Código del problema 8.30"
 
@@ -801,6 +929,10 @@ iL = C·dvC/dt término a término; raíces reales distintas −2000 y −4000.
 **8.31** — vL(0+) = 80 V; vC(0+) = 40 V
 
 Antes, cd sin la fuente de 2 A: iL = 1 A y vC = 40 V; en 0+, LCK en a con iL y vC continuos.
+
+??? note "Desarrollo del problema 8.31"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_31.md"
 
 ??? example "Código del problema 8.31"
 
@@ -832,6 +964,10 @@ Antes, cd sin la fuente de 2 A: iL = 1 A y vC = 40 V; en 0+, LCK en a con iL y v
 
 Antes, la fuente de 2 A circula por 2 Ω y 4 Ω: v = −(8 + 4) V; después, RLC serie con 50 V.
 
+??? note "Desarrollo del problema 8.32"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_32.md"
+
 ??? example "Código del problema 8.32"
 
     === "SPICE (Interactivo)"
@@ -861,6 +997,10 @@ Antes, la fuente de 2 A circula por 2 Ω y 4 Ω: v = −(8 + 4) V; después, RLC
 **8.33** — α = 2.5 Np/s; ω0 = 0.5 rad/s; caso = sobreamortiguado; v(0+) = 10 V; dv/dt(0+) = −0.5 V/s; v(∞) = 20 V; v(t) = $20 - 10.21e^{-0.05051t} + 0.2052e^{-4.949t}$ V
 
 Antes, 3 A en 10 ∥ 5 Ω dan v = 10 V e iL = 2 A; después, RLC serie con Thevenin 20 V y 5 Ω. *Nota: La llave se abre en t = 0 (la flecha se aleja del contacto).*
+
+??? note "Desarrollo del problema 8.33"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_33.md"
 
 ??? example "Código del problema 8.33"
 
@@ -892,6 +1032,10 @@ Antes, 3 A en 10 ∥ 5 Ω dan v = 10 V e iL = 2 A; después, RLC serie con Theve
 
 v(0) = 20 V, i(0) = 0; después, la fuente apagada es un corto que deja un lazo LC sin pérdidas. *Nota: La fuente apagada pone el nodo a en la referencia y cortocircuita el 5 Ω: la respuesta no se amortigua.*
 
+??? note "Desarrollo del problema 8.34"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_34.md"
+
 ??? example "Código del problema 8.34"
 
     === "SPICE (Interactivo)"
@@ -921,6 +1065,10 @@ v(0) = 20 V, i(0) = 0; después, la fuente apagada es un corto que deja un lazo 
 **8.35** — α = 1 Np/s; ω0 = 2.236 rad/s; ωd = 2 rad/s; caso = subamortiguado; v(0+) = 8 V; dv/dt(0+) = 0 V/s; v(∞) = 12 V; v(t) = $12 - e^{-t}(4\cos(2t) + 2\sin(2t))$ V
 
 RLC serie que pasa de 8 V a 12 V; dv/dt(0+) = i(0)/C = 0. *Nota: Según la flecha, la llave pasa del contacto de 8 V al de 12 V.*
+
+??? note "Desarrollo del problema 8.35"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_35.md"
 
 ??? example "Código del problema 8.35"
 
@@ -952,6 +1100,10 @@ RLC serie que pasa de 8 V a 12 V; dv/dt(0+) = i(0)/C = 0. *Nota: Según la flech
 
 Antes, sólo la fuente de 20 V: v = 20 V; después, Thevenin 15 V y 5 Ω: RLC serie de 8 Ω.
 
+??? note "Desarrollo del problema 8.36"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_36.md"
+
 ??? example "Código del problema 8.36"
 
     === "SPICE (Interactivo)"
@@ -981,6 +1133,10 @@ Antes, sólo la fuente de 20 V: v = 20 V; después, Thevenin 15 V y 5 Ω: RLC se
 **8.37** — α = 4 Np/s; ω0 = 4 rad/s; caso = críticamente amortiguado; i(0+) = 5 A; di/dt(0+) = −20 A/s; i(∞) = 0 A; i(t) = $5e^{-4t}$ A
 
 Antes, cd: P = 30 V, Q = 10 V, T = 20 V; i = 20/6 + 10/6 A. Después, RLC serie con 6 ∥ 12 Ω. *Nota: La llave se abre en t = 0 (la flecha se aleja del contacto); sin ella, P queda en serie entre dos 6 Ω.*
+
+??? note "Desarrollo del problema 8.37"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_37.md"
 
 ??? example "Código del problema 8.37"
 
@@ -1012,6 +1168,10 @@ Antes, cd: P = 30 V, Q = 10 V, T = 20 V; i = 20/6 + 10/6 A. Después, RLC serie 
 
 Antes, 2 A por el inductor y 10 ∥ 15 Ω: vC = 5 Ω·0.8 A; después, RLC serie con 5 ∥ 20 Ω.
 
+??? note "Desarrollo del problema 8.38"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_38.md"
+
 ??? example "Código del problema 8.38"
 
     === "SPICE (Interactivo)"
@@ -1041,6 +1201,10 @@ Antes, 2 A por el inductor y 10 ∥ 15 Ω: vC = 5 Ω·0.8 A; después, RLC serie
 **8.39** — α = 24 Np/s; ω0 = 2.828 rad/s; caso = sobreamortiguado; v(0+) = 0 V; dv/dt(0+) = 0 V/s; v(∞) = −6 V; v(t) = $-6 + 6.021e^{-0.1672t} - 0.02105e^{-47.83t}$ V
 
 Thevenin en a: 24 V y 12 Ω; RLC serie con 30 V en el otro extremo; condiciones iniciales nulas.
+
+??? note "Desarrollo del problema 8.39"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_39.md"
 
 ??? example "Código del problema 8.39"
 
@@ -1072,6 +1236,10 @@ Thevenin en a: 24 V y 12 Ω; RLC serie con 30 V en el otro extremo; condiciones 
 
 Antes, divisor de corriente 6 Ω / 2 Ω: i = 3 A; después, RLC serie de 20 Ω con 24 − 12 V. *Nota: El capacitor estaba desconectado en b y se toma descargado, vC(0) = 0.*
 
+??? note "Desarrollo del problema 8.40"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_40.md"
+
 ??? example "Código del problema 8.40"
 
     === "SPICE (Interactivo)"
@@ -1101,6 +1269,10 @@ Antes, divisor de corriente 6 Ω / 2 Ω: i = 3 A; después, RLC serie de 20 Ω c
 **8.41** — α = 2 Np/s; ω0 = 5 rad/s; ωd = 4.583 rad/s; caso = subamortiguado; i(0+) = 0 A; di/dt(0+) = 3.333 A/s; i(∞) = 0 A; i(t) = $0.7274e^{-2t}\sin(4.583t)$ A
 
 Antes, divisor 25 Ω / 5 Ω: vC = 16.67 V; la llave pone en corto el 5 Ω de arriba: Thevenin 20 V, 4 Ω. *Nota: El cable de la llave cruza en recto la vertical del 5 Ω de arriba y del 5 Ω de abajo: es una unión, así que la llave queda en paralelo con el 5 Ω de arriba. La flecha gira hacia el contacto: se cierra.*
+
+??? note "Desarrollo del problema 8.41"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_41.md"
 
 ??? example "Código del problema 8.41"
 
@@ -1132,6 +1304,10 @@ Antes, divisor 25 Ω / 5 Ω: vC = 16.67 V; la llave pone en corto el 5 Ω de arr
 
 Antes, cd: va = 4 V y vb = va − 12 V; después, a queda en la referencia y b ve −12 V con 6 Ω. *Nota: El cable vertical de la fuente de 2 A cruza en recto el cable de a: es una unión, así que la fuente va de b a a y la llave une a con la referencia. La flecha gira hacia el contacto: se cierra. Con la otra lectura la fuente de 2 A quedaría en serie con la llave abierta antes de t = 0, lo que no es posible.*
 
+??? note "Desarrollo del problema 8.42"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_42.md"
+
 ??? example "Código del problema 8.42"
 
     === "SPICE (Interactivo)"
@@ -1162,6 +1338,10 @@ Antes, cd: va = 4 V y vb = va − 12 V; después, a queda en la referencia y b v
 
 R = 2Lα; ω0² = ωd² + α² = 1/(LC).
 
+??? note "Desarrollo del problema 8.43"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_43.md"
+
 ??? example "Código del problema 8.43"
 
     === "Python"
@@ -1180,9 +1360,15 @@ R = 2Lα; ω0² = ωd² + α² = 1/(LC).
 
 <div class="problema" id="p8-44" markdown>
 
+[![Esquema del problema 8.44](img/cap08/esquema-problema-8-44.png){ align=right width="160" loading="lazy" }](img/cap08/esquema-problema-8-44.png)
+
 **8.44** — α = 500 Np/s; ω0 = $1\times 10^{4}$ rad/s; caso = subamortiguado
 
 α = R/2L frente a ω0 = 1/√(LC).
+
+??? note "Desarrollo del problema 8.44"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_44.md"
 
 ??? example "Código del problema 8.44"
 
@@ -1209,6 +1395,10 @@ R = 2Lα; ω0² = ωd² + α² = 1/(LC).
 **8.45** — α = 0.5 Np/s; ω0 = 1.414 rad/s; ωd = 1.323 rad/s; caso = subamortiguado; i(0+) = 1 A; di/dt(0+) = 0 A/s; i(∞) = 4 A; i(t) = $4 - e^{-0.5t}(3\cos(1.323t) + 1.134\sin(1.323t))$ A; v(0+) = 0 V; dv/dt(0+) = 6 V/s; v(∞) = 0 V; v(t) = $4.536e^{-0.5t}\sin(1.323t)$ V
 
 Forzada i = 4 A; RLC paralelo con di/dt(0+) = v(0)/L = 0; v = L·di/dt.
+
+??? note "Desarrollo del problema 8.45"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_45.md"
 
 ??? example "Código del problema 8.45"
 
@@ -1240,6 +1430,10 @@ Forzada i = 4 A; RLC paralelo con di/dt(0+) = v(0)/L = 0; v = L·di/dt.
 
 La fuente con 2 kΩ es una Norton para el LC paralelo: s² + s/(RC) + 1/(LC) = 0; iL(∞) = 12 V/2 kΩ.
 
+??? note "Desarrollo del problema 8.46"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_46.md"
+
 ??? example "Código del problema 8.46"
 
     === "SPICE (Interactivo)"
@@ -1269,6 +1463,10 @@ La fuente con 2 kΩ es una Norton para el LC paralelo: s² + s/(RC) + 1/(LC) = 0
 **8.47** — α = 10 Np/s; ω0 = 10 rad/s; caso = críticamente amortiguado; vo(0+) = 0 V; dvo/dt(0+) = 200 V/s; vo(∞) = 0 V; vo(t) = $200te^{-10t}$ V
 
 Antes, divisor 5 Ω / 10 Ω hacia el inductor (iL = 1 A, vo = 0); la llave une a y b: RLC paralelo. *Nota: Los extremos de la llave bajan en recto hasta los nodos del 10 Ω (los cruces son uniones), así que la llave lo pone en cortocircuito. La flecha gira hacia el contacto: se cierra.*
+
+??? note "Desarrollo del problema 8.47"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_47.md"
 
 ??? example "Código del problema 8.47"
 
@@ -1300,6 +1498,10 @@ Antes, divisor 5 Ω / 10 Ω hacia el inductor (iL = 1 A, vo = 0); la llave une a
 
 Antes, 6 V por 2 + 1 Ω: 2 A suben por el inductor, v = 2 V; después, M a tierra: RLC paralelo. *Nota: La flecha gira hacia el contacto: la llave se cierra en t = 0 y deja la rama de 6 V y 2 Ω en cortocircuito, aparte del resto.*
 
+??? note "Desarrollo del problema 8.48"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_48.md"
+
 ??? example "Código del problema 8.48"
 
     === "SPICE (Interactivo)"
@@ -1329,6 +1531,10 @@ Antes, 6 V por 2 + 1 Ω: 2 A suben por el inductor, v = 2 V; después, M a tierr
 **8.49** — α = 2 Np/s; ω0 = 2 rad/s; caso = críticamente amortiguado; i(0+) = 6 A; di/dt(0+) = 0 A/s; i(∞) = 3 A; i(t) = $3 + (3 + 6t)e^{-2t}$ A
 
 En cd el inductor toma 3 A de la rama de 12 V y los 3 A de la fuente; después, RLC paralelo. *Nota: La llave se abre en t = 0 (la flecha se aleja del contacto).*
+
+??? note "Desarrollo del problema 8.49"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_49.md"
 
 ??? example "Código del problema 8.49"
 
@@ -1360,6 +1566,10 @@ En cd el inductor toma 3 A de la rama de 12 V y los 3 A de la fuente; después, 
 
 Antes, i = 30/10 A; después, Norton 9 A con 8 Ω: RLC paralelo, di/dt(0+) = 0.
 
+??? note "Desarrollo del problema 8.50"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_50.md"
+
 ??? example "Código del problema 8.50"
 
     === "SPICE (Interactivo)"
@@ -1390,6 +1600,10 @@ Antes, i = 30/10 A; después, Norton 9 A con 8 Ω: RLC paralelo, di/dt(0+) = 0.
 
 Antes, el inductor lleva io y v = 0; después, LC sin pérdidas: C·dv/dt(0+) = −io. *Nota: La llave se abre en t = 0 (la flecha se aleja del contacto) y R queda sólo con la fuente.*
 
+??? note "Desarrollo del problema 8.51"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_51.md"
+
 ??? example "Código del problema 8.51"
 
     === "Python"
@@ -1411,6 +1625,10 @@ Antes, el inductor lleva io y v = 0; después, LC sin pérdidas: C·dv/dt(0+) = 
 **8.52** — ω0 = 500 rad/s; R = 20.83 Ω; C = 80 µF
 
 ω0 = √(α² + ωd²) da C con L; α = 1/(2RC) da R.
+
+??? note "Desarrollo del problema 8.52"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_52.md"
 
 ??? example "Código del problema 8.52"
 
@@ -1438,7 +1656,17 @@ Antes, el inductor lleva io y v = 0; después, LC sin pérdidas: C·dv/dt(0+) = 
 
 LCK en a con v = L·di/dt: LC·i'' + (L/80)·i' + i = 1.5; se divide por LC.
 
+??? note "Desarrollo del problema 8.53"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_53.md"
+
 ??? example "Código del problema 8.53"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap08/problemas/problema_8_53.cir"
+        ```
 
     === "Python"
 
@@ -1461,6 +1689,10 @@ LCK en a con v = L·di/dt: LC·i'' + (L/80)·i' + i = 1.5; se divide por LC.
 **8.54** — α = 1252 Np/s; ω0 = 132.3 rad/s; caso = sobreamortiguado; i(0+) = 4 A; di/dt(0+) = 0 A/s; i(∞) = 0 A; i(t) = $4.011e^{-7.006t} - 0.01125e^{-2498t}$ A; v(0+) = 200 V; dv/dt(0+) = −1400 V/s; v(∞) = 0 V; v(t) = $200e^{-7.006t} - 0.0004512e^{-2498t}$ V
 
 Antes, 9 A en 40 ∥ 50 Ω: v = 200 V, i = 4 A; después, el capacitor y la rama RL con 20 Ω.
+
+??? note "Desarrollo del problema 8.54"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_54.md"
 
 ??? example "Código del problema 8.54"
 
@@ -1492,6 +1724,10 @@ Antes, 9 A en 40 ∥ 50 Ω: v = 200 V, i = 4 A; después, el capacitor y la rama
 
 LCK: 0.1·dv/dt = i/4 + i e i = −0.5·d(v + 2i)/dt; resulta di/dt = −7.25i y dv/dt = 12.5i. *Nota: Una raíz es nula: la carga total de los capacitores, corregida por la fuente dependiente, se conserva y v tiende a un valor constante, no a cero.*
 
+??? note "Desarrollo del problema 8.55"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_55.md"
+
 ??? example "Código del problema 8.55"
 
     === "SPICE (Interactivo)"
@@ -1521,6 +1757,10 @@ LCK: 0.1·dv/dt = i/4 + i e i = −0.5·d(v + 2i)/dt; resulta di/dt = −7.25i y
 **8.56** — α = 15.12 Np/s; ω0 = 15.81 rad/s; ωd = 4.608 rad/s; caso = subamortiguado; i(0+) = 0 A; di/dt(0+) = −80 A/s; i(∞) = −2 A; i(t) = $-2 + e^{-15.12t}(2\cos(4.608t) - 10.8\sin(4.608t))$ A
 
 LTK en el lazo y LCK en el paralelo RC: s² + 30.25s + 250 = 0; condiciones iniciales nulas. *Nota: La llave se cierra en t = 0 (la flecha gira hacia el contacto). La flecha de i apunta hacia arriba, contra la corriente que impone la fuente, por eso i(∞) = −2 A.*
+
+??? note "Desarrollo del problema 8.56"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_56.md"
 
 ??? example "Código del problema 8.56"
 
@@ -1552,6 +1792,10 @@ LTK en el lazo y LCK en el paralelo RC: s² + 30.25s + 250 = 0; condiciones inic
 
 Antes, iL = 16/8 A y vC = 16 V; después, las dos ramas forman un RLC serie de 20 Ω. *Nota: La llave se abre en t = 0. ix baja por la rama del capacitor, así que es la corriente del lazo con signo cambiado.*
 
+??? note "Desarrollo del problema 8.57"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_57.md"
+
 ??? example "Código del problema 8.57"
 
     === "SPICE (Interactivo)"
@@ -1581,6 +1825,10 @@ Antes, iL = 16/8 A y vC = 16 V; después, las dos ramas forman un RLC serie de 2
 **8.58** — α = 1 Np/s; ω0 = 2 rad/s; ωd = 1.732 rad/s; caso = subamortiguado; v(0+) = 4 V; dv/dt(0+) = −8 V/s; v(∞) = 0 V; v(t) = $e^{-t}(4\cos(1.732t) - 2.309\sin(1.732t))$ V
 
 Antes, v = 4 V (sin corriente en cd) e iL = 0; después, RLC paralelo sin fuente.
+
+??? note "Desarrollo del problema 8.58"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_58.md"
 
 ??? example "Código del problema 8.58"
 
@@ -1612,6 +1860,10 @@ Antes, v = 4 V (sin corriente en cd) e iL = 0; después, RLC paralelo sin fuente
 
 iL(0) = 40/20 A; después, RLC serie 16 Ω, 4 H y 1/16 F con C·dv/dt = −i. *Nota: El capacitor estaba desconectado y se toma descargado, v(0) = 0.*
 
+??? note "Desarrollo del problema 8.59"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_59.md"
+
 ??? example "Código del problema 8.59"
 
     === "SPICE (Interactivo)"
@@ -1642,6 +1894,10 @@ iL(0) = 40/20 A; después, RLC serie 16 Ω, 4 H y 1/16 F con C·dv/dt = −i. *N
 
 LCK en a y LTK en la malla de 3 Ω: s² + 7s + 6 = 0; al final, i1 toma los 4 A (corto directo).
 
+??? note "Desarrollo del problema 8.60"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_60.md"
+
 ??? example "Código del problema 8.60"
 
     === "SPICE (Interactivo)"
@@ -1666,9 +1922,15 @@ LCK en a y LTK en la malla de 3 Ω: s² + 7s + 6 = 0; al final, i1 toma los 4 A 
 
 <div class="problema" id="p8-61" markdown>
 
+[![Figura 8.66 del libro](img/cap08/fig-8-66.png){ align=right width="160" loading="lazy" }](img/cap08/fig-8-66.png)
+
 **8.61** — α = 3.5 Np/s; ω0 = 3.162 rad/s; caso = sobreamortiguado; i(0+) = 0 A; i(∞) = 2.4 A; i(t) = $2.4 - 2.667e^{-2t} + 0.2667e^{-5t}$ A; v(0+) = 0 V; v(∞) = 9.6 V; v(t) = $9.6 - 16e^{-2t} + 6.4e^{-5t}$ V
 
 C·dvC/dt = 4 − vC/4 − iL y L·diL/dt = vC − 6iL: s² + 7s + 10 = 0, raíces −2 y −5.
+
+??? note "Desarrollo del problema 8.61"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_61.md"
 
 ??? example "Código del problema 8.61"
 
@@ -1699,6 +1961,10 @@ C·dvC/dt = 4 − vC/4 − iL y L·diL/dt = vC − 6iL: s² + 7s + 10 = 0, raíc
 **8.62** — α = 3 Np/s; ω0 = 3 rad/s; caso = críticamente amortiguado; vR(0+) = 10 V; dvR/dt(0+) = −60 V/s; vR(∞) = 10 V; vR(t) = $10 - 60te^{-3t}$ V
 
 RLC paralelo con la fuente y R como Norton; v(0+) = 0, C·dv/dt(0+) = 10/3 A; vR = 10 − v.
+
+??? note "Desarrollo del problema 8.62"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_62.md"
 
 ??? example "Código del problema 8.62"
 
@@ -1732,6 +1998,10 @@ RLC paralelo con la fuente y R como Norton; v(0+) = 0, C·dv/dt(0+) = 10/3 A; vR
 
 Salida del integrador: dvo/dt = −vs/(RC); en el inductor, vo = L·di/dt. *Nota: Es una ecuación de segundo orden sin término en di/dt ni en i: la salida es la doble integral de vs.*
 
+??? note "Desarrollo del problema 8.63"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_63.md"
+
 ??? example "Código del problema 8.63"
 
     === "Python"
@@ -1756,6 +2026,10 @@ Salida del integrador: dvo/dt = −vs/(RC); en el inductor, vo = L·di/dt. *Nota
 
 LCK en x y en la entrada no inversora (vo = vy por el seguidor); se elimina vx.
 
+??? note "Desarrollo del problema 8.64"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_64.md"
+
 ??? example "Código del problema 8.64"
 
     === "Python"
@@ -1776,11 +2050,21 @@ LCK en x y en la entrada no inversora (vo = vy por el seguidor); se elimina vx.
 
 [![Figura 8.110 del libro](img/cap08/fig-8-110.png){ align=right width="160" loading="lazy" }](img/cap08/fig-8-110.png)
 
-**8.65** — ecuación = $\frac{d^2v_o}{dt^2} - \frac{v_o}{R^2C^2} = 0$; ecuación numérica = $\frac{d^2v_o}{dt^2} - 100v_o = 0$; raíces = 10, −10 1/s; caso = inestable (raíces reales de signo opuesto); vo(0+) = 0 V; dvo/dt(0+) = 20 V/s; vo(∞) = 0 V; vo(t) = $e^{10t} - e^{-10t}$ V
+**8.65** — ecuación = $\frac{d^2v_o}{dt^2} - \frac{v_o}{R^2C^2} = 0$; ecuación numérica = $\frac{d^2v_o}{dt^2} - 100v_o = 0$; raíces = 10, −10 1/s; caso = inestable (raíces reales de signo opuesto); vo(0+) = 0 V; dvo/dt(0+) = 20 V/s; vo(t) = $e^{10t} - e^{-10t}$ V
 
 Cada integrador da dvsalida/dt = −ventrada/(RC); la salida 1 vale −v1 y vo = −v2. *Nota: Dos inversiones en el lazo dan realimentación positiva: la respuesta crece sin límite (en un amplificador real, hasta saturarse).*
 
+??? note "Desarrollo del problema 8.65"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_65.md"
+
 ??? example "Código del problema 8.65"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap08/problemas/problema_8_65.cir"
+        ```
 
     === "Python"
 
@@ -1803,6 +2087,10 @@ Cada integrador da dvsalida/dt = −ventrada/(RC); la salida 1 vale −v1 y vo =
 **8.66** — ecuación = $\frac{d^2v_o}{dt^2} + 3.333\times 10^{6}\frac{dv_o}{dt} + 1.389\times 10^{12}v_o = 1.389\times 10^{12}v_s$; α = $1.667\times 10^{6}$ Np/s; ω0 = $1.179\times 10^{6}$ rad/s; caso = sobreamortiguado
 
 LCK en x y en la entrada no inversora, con vo igual a esa entrada; se elimina vx.
+
+??? note "Desarrollo del problema 8.66"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_66.md"
 
 ??? example "Código del problema 8.66"
 
@@ -1827,6 +2115,10 @@ LCK en x y en la entrada no inversora, con vo igual a esa entrada; se elimina vx
 **8.67** — ecuación = $\frac{d^2v_o}{dt^2} + 2\frac{dv_o}{dt} + v_o = -\frac{dv_{en}}{dt}$; α = 1 Np/s; ω0 = 1 rad/s; caso = críticamente amortiguado; vo(0+) = 0 V; dvo/dt(0+) = −1 V/s; vo(∞) = 0 V; vo(t) = $-te^{-t}$ V
 
 vo = −R2C2·dva/dt; LCK en a: va'' + 2va' + va = ven (RC = 1 s); para el escalón, vo = −dva/dt. *Nota: Se toman los capacitores descargados en t = 0. Con R1C1 = R1C2 = R2C2 = 1 s la respuesta es críticamente amortiguada.*
+
+??? note "Desarrollo del problema 8.67"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_67.md"
 
 ??? example "Código del problema 8.67"
 
@@ -1860,6 +2152,10 @@ vo = −R2C2·dva/dt; LCK en a: va'' + 2va' + va = ven (RC = 1 s); para el escal
 
 RLC serie desde cero; comprobado con ngspice (problema-8-68.cir).
 
+??? note "Desarrollo del problema 8.68"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_68.md"
+
 ??? example "Código del problema 8.68"
 
     === "SPICE (Interactivo)"
@@ -1889,6 +2185,10 @@ RLC serie desde cero; comprobado con ngspice (problema-8-68.cir).
 **8.69** — α = 0.2 Np/s; ω0 = 0.2 rad/s; caso = críticamente amortiguado; i(0+) = 2 A; di/dt(0+) = 3 A/s; i(∞) = 0 A; i(t) = $(2 + 3.4t)e^{-0.2t}$ A; i(20 s) = 1.282 A
 
 RLC paralelo sin fuente, di/dt(0) = v(0)/L; comprobado con ngspice (problema-8-69.cir).
+
+??? note "Desarrollo del problema 8.69"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_69.md"
 
 ??? example "Código del problema 8.69"
 
@@ -1920,6 +2220,10 @@ RLC paralelo sin fuente, di/dt(0) = v(0)/L; comprobado con ngspice (problema-8-6
 
 LTK en la rama RL y LCK en a: s² + 3.833s + 3.75 = 0; comprobado con ngspice (problema-8-70.cir).
 
+??? note "Desarrollo del problema 8.70"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_70.md"
+
 ??? example "Código del problema 8.70"
 
     === "SPICE (Interactivo)"
@@ -1949,6 +2253,10 @@ LTK en la rama RL y LCK en a: s² + 3.833s + 3.75 = 0; comprobado con ngspice (p
 **8.71** — α = 5.356 Np/s; ω0 = 1.581 rad/s; caso = sobreamortiguado; v(0+) = 60 V; dv/dt(0+) = −102.7 V/s; v(∞) = 30 V; v(t) = $30 + 20.67e^{-0.2387t} + 9.335e^{-10.47t}$ V
 
 Estados vC e iL con vb eliminado por la LCK; v salta en 0+ porque las fuentes entran bruscamente; comprobado con ngspice (problema-8-71.cir).
+
+??? note "Desarrollo del problema 8.71"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_71.md"
 
 ??? example "Código del problema 8.71"
 
@@ -1980,6 +2288,10 @@ Estados vC e iL con vb eliminado por la LCK; v salta en 0+ porque las fuentes en
 
 Antes, el capacitor se carga a 10 V; después, alimenta 2 kΩ y la rama RL; comprobado con ngspice (problema-8-72.cir).
 
+??? note "Desarrollo del problema 8.72"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_72.md"
+
 ??? example "Código del problema 8.72"
 
     === "SPICE (Interactivo)"
@@ -2010,6 +2322,10 @@ Antes, el capacitor se carga a 10 V; después, alimenta 2 kΩ y la rama RL; comp
 
 La misma respuesta del 8.25; ngspice la reproduce (problema-8-73.cir).
 
+??? note "Desarrollo del problema 8.73"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_73.md"
+
 ??? example "Código del problema 8.73"
 
     === "Python"
@@ -2036,6 +2352,10 @@ La misma respuesta del 8.25; ngspice la reproduce (problema-8-73.cir).
 
 Nodos del dual = mallas del original; 8v1 − 6v2 = 9 y −6v1 + 11v2 − v3 = 0 con v3 = −3. *Nota: El enunciado no formula una pregunta: se comprueba que el circuito redibujado es el dual del original y se resuelve. La fuente de 3 A va contra el sentido horario de su malla, de ahí la fuente dual de 3 V con + en la referencia.*
 
+??? note "Desarrollo del problema 8.74"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_74.md"
+
 ??? example "Código del problema 8.74"
 
     === "Python"
@@ -2059,6 +2379,10 @@ Nodos del dual = mallas del original; 8v1 − 6v2 = 9 y −6v1 + 11v2 − v3 = 0
 **8.75** — dual = 12 A del nodo 0 al 1, 0.1 Ω entre 1 y 3, 0.5 H entre 1 y 2, 0.25 Ω entre 2 y 0, 2 F entre 2 y 3, 24 A del nodo 3 al 0
 
 Un nodo por malla (1 arriba a la izquierda, 2 abajo a la izquierda, 3 a la derecha) y uno de referencia por el exterior; cada elemento se reemplaza por su dual. *Nota: Las ecuaciones de nodos del dual coinciden con las de mallas del original (sentido horario).*
+
+??? note "Desarrollo del problema 8.75"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_75.md"
 
 ??? example "Código del problema 8.75"
 
@@ -2084,6 +2408,10 @@ Un nodo por malla (1 arriba a la izquierda, 2 abajo a la izquierda, 3 a la derec
 
 Un nodo por malla (1 y 2 arriba, 3 y 4 abajo, de izquierda a derecha) y la referencia por el exterior; cada elemento se reemplaza por su dual. *Nota: La fuente de 2 A va contra el sentido horario de la malla 4: la fuente dual de 2 V tiene el + en la referencia.*
 
+??? note "Desarrollo del problema 8.76"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_76.md"
+
 ??? example "Código del problema 8.76"
 
     === "Python"
@@ -2107,6 +2435,10 @@ Un nodo por malla (1 y 2 arriba, 3 y 4 abajo, de izquierda a derecha) y la refer
 **8.77** — dual = 1 H entre 1 y 0, 0.25 F entre 1 y 2, 1 Ω entre 2 y 3, 0.5 Ω entre 3 y 4, 0.3333 Ω entre 3 y 0, 12 A del nodo 3 al 0, 5 V con + en 4 y − en 0
 
 Mallas: 1 entre 1 F y 0.25 H, 2 entre 0.25 H y 1 Ω, 3 la central (1, 2 y 3 Ω, 12 V) y 4 entre 5 A y 2 Ω; la referencia es el exterior. *Nota: Los cruces rectos de la vertical del inductor con los cables del recuadro son uniones, así que 1 F, 0.25 H y 1 Ω quedan en paralelo entre el nodo de la izquierda y la referencia.*
+
+??? note "Desarrollo del problema 8.77"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_77.md"
 
 ??? example "Código del problema 8.77"
 
@@ -2134,6 +2466,10 @@ Mallas: 1 entre 1 F y 0.25 H, 2 entre 0.25 H y 1 Ω, 3 la central (1, 2 y 3 Ω, 
 
 RLC paralelo subamortiguado; el primer pico es el primer cero de dv/dt después de t = 0. *Nota: La tensión parte de su máximo (12 V) y el primer pico después de la maniobra es el negativo.*
 
+??? note "Desarrollo del problema 8.78"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_78.md"
+
 ??? example "Código del problema 8.78"
 
     === "SPICE (Interactivo)"
@@ -2158,9 +2494,15 @@ RLC paralelo subamortiguado; el primer pico es el primer cero de dv/dt después 
 
 <div class="problema" id="p8-79" markdown>
 
+[![Esquema del problema 8.79](img/cap08/esquema-problema-8-79.png){ align=right width="160" loading="lazy" }](img/cap08/esquema-problema-8-79.png)
+
 **8.79** — C = 434 µF
 
 α = ω0 en el RLC paralelo: C = L/(4R²). *Nota: La frecuencia de 60 Hz no interviene en la condición de amortiguamiento crítico.*
+
+??? note "Desarrollo del problema 8.79"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_79.md"
 
 ??? example "Código del problema 8.79"
 
@@ -2182,9 +2524,15 @@ RLC paralelo subamortiguado; el primer pico es el primer cero de dv/dt después 
 
 <div class="problema" id="p8-80" markdown>
 
+[![Esquema del problema 8.80](img/cap08/esquema-problema-8-80.png){ align=right width="160" loading="lazy" }](img/cap08/esquema-problema-8-80.png)
+
 **8.80** — L = 4.167 H; C = 12 nF
 
 R/L = −(s1 + s2) y 1/(LC) = s1·s2 con s = −1/τ.
+
+??? note "Desarrollo del problema 8.80"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_80.md"
 
 ??? example "Código del problema 8.80"
 
@@ -2204,9 +2552,15 @@ R/L = −(s1 + s2) y 1/(LC) = s1·s2 con s = −1/τ.
 
 <div class="problema" id="p8-81" markdown>
 
+[![Esquema del problema 8.81](img/cap08/esquema-problema-8-81.png){ align=right width="160" loading="lazy" }](img/cap08/esquema-problema-8-81.png)
+
 **8.81** — C = 625 µF; L = 2.533 µH
 
 La envolvente e^(−αt) da α; ωd y α dan ω0.
+
+??? note "Desarrollo del problema 8.81"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_81.md"
 
 ??? example "Código del problema 8.81"
 
@@ -2231,6 +2585,10 @@ La envolvente e^(−αt) da α; ωd y α dan ω0.
 **8.82** — α = 0.26 Np/s; ω0 = 0.1789 rad/s; caso = sobreamortiguado; v(0+) = 0 V; dv/dt(0+) = 2.4 V/s; v(∞) = 0 V; v(t) = $6.36e^{-0.07132t} - 6.36e^{-0.4487t}$ V
 
 Dos capacitores y dos resistores: s² + 0.52s + 0.032 = 0, sobreamortiguado; v sube y vuelve a 0. *Nota: v0 = 60u(t) V se interpreta como C1 cargado a 60 V cuando la llave se cierra en t = 0 (la flecha gira hacia el contacto); C2 parte descargado.*
+
+??? note "Desarrollo del problema 8.82"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_82.md"
 
 ??? example "Código del problema 8.82"
 
@@ -2261,6 +2619,10 @@ Dos capacitores y dos resistores: s² + 0.52s + 0.032 = 0, sobreamortiguado; v s
 **8.83** — ecuación = $LC\frac{d^2v}{dt^2} + RC\frac{dv}{dt} + L\frac{di_D}{dt} + Ri_D + v = v_s$; con iD = f(v) = $LC\frac{d^2v}{dt^2} + \left(RC + Lf'(v)\right)\frac{dv}{dt} + Rf(v) + v = v_s$
 
 LTK en el lazo de la fuente y LCK en el nodo v; di/dt = C·d²v/dt² + diD/dt.
+
+??? note "Desarrollo del problema 8.83"
+
+    --8<-- "src/course/respuestas/cap08/desarrollo/problema_8_83.md"
 
 ??? example "Código del problema 8.83"
 

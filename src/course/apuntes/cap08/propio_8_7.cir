@@ -1,0 +1,28 @@
+Ejemplo propio 8.7 - TTR: Vm = 10.778 kV detras de 2.2185 mH; 20 nF y 1000 ohm a tierra en la barra
+* Modelo de cd por fase: en el cero de corriente el inductor no conduce y la barra está a 0 V (IC y uic).
+* Copias con 1000 ohm (a), 300 ohm (b) y 3000 ohm (c); v = tensión de la barra = tensión entre contactos.
+V1 s 0 10777.8
+La s a 2.21848m ic=0
+Vca a ca 0
+Ca ca 0 20n ic=0
+Ra a 0 1000
+Lb s b 2.21848m ic=0
+Cb b 0 20n ic=0
+Rb b 0 300
+Lc s c 2.21848m ic=0
+Cc c 0 20n ic=0
+Rc c 0 3000
+.options method=gear
+.tran 2n 60u 0 2n uic
+.meas tran va max v(a)
+* El máximo de v está donde dv/dt = 0, es decir donde la corriente del capacitor se anula.
+.meas tran ta when i(Vca)=0 td=1u cross=1
+.meas tran vb max v(b)
+.meas tran vc max v(c)
+.meas tran fb param='vb/10777.8'
+.meas tran fc param='vc/10777.8'
+* respuesta: v máxima = va
+* respuesta: t del pico = ta
+* respuesta: factor con R = 300 Ω = fb
+* respuesta: factor con R = 3000 Ω = fc
+.end

@@ -98,12 +98,12 @@ function r = amortiguamiento(f)
 end
 
 function r = transitorio(nombre, unidad, f, escala, con_derivada)
-  % Valor inicial, derivada inicial, valor final y la expresión de una respuesta, con la unidad en la clave.
+  % Valor inicial, derivada inicial y la expresión de una respuesta, con la unidad en la clave.
+  % No hay valor final: una raíz es positiva y la respuesta crece sin límite.
   r = {[nombre '(0+) [' unidad ']'], f.inicial * escala};
   if con_derivada
     r(end + 1, :) = {['d' nombre '/dt(0+) [' unidad '/s]'], f.derivada0 * escala};
   end
-  r(end + 1, :) = {[nombre '(∞) [' unidad ']'], f.final * escala};
   r(end + 1, :) = {[nombre '(t) [' unidad ']'], formula(f, escala)};
 end
 

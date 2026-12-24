@@ -1,4 +1,4 @@
-Problema 10.71 - no inversor con un capacitor en la realimentacion (figura 10.120), omega = 2 rad/s
+Problema 10.71 - no inversor con un capacitor en la realimentacion (figura 10.114), omega = 2 rad/s
 * Cada amplificador operacional ideal es una fuente E de ganancia 1e9 entre sus entradas (+ y -).
 V1 s 0 AC 8 30
 E1 o 0 s n 1e9

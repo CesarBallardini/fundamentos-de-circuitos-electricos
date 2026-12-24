@@ -1,0 +1,27 @@
+Ejemplo 9.15 - puente de ca equilibrado a 2 kHz (figura 9.37)
+* Fuente de 10 V (la del listado de PSpice del libro).
+* La rama izquierda es Z1 = 1 k arriba y Z2 = 4.2 k abajo (nodo m1),
+* la derecha Z3 = 1.5 Meg || 12 pF arriba y Zx abajo (nodo m2). Dos copias del puente: Zx en serie y en
+* paralelo, con los valores que da el equilibrio (a = omega R3 C3).
+.param w = {2*3.141592653589793*2000}
+.param a = {w*1.5e6*12e-12}
+.param rs = {6.3e6/(1 + a*a)}
+.param cs = {(1 + a*a)/(w*6.3e6*a)}
+Vs s 0 DC 0 AC 10
+* Puente con Zx en serie: Rs y Cs
+R1 s m1 1k
+R2 m1 0 4.2k
+R3 s m2 1.5Meg
+C3 s m2 12p
+Rs m2 x {rs}
+Cs x 0 {cs}
+* Puente con Zx en paralelo: 6.3 Meg || 12/4.2 pF
+R3p s p2 1.5Meg
+C3p s p2 12p
+Rp p2 0 6.3Meg
+Cp p2 0 {12p/4.2}
+* respuesta: V1 = v(m1)
+* respuesta: V2 serie = v(m2)
+* respuesta: V2 paralelo = v(p2)
+.ac lin 1 2000 2000
+.end

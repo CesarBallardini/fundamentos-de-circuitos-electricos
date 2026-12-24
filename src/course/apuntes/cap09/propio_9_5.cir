@@ -1,0 +1,14 @@
+Ejemplo propio 9.5 - carga de 40 + j30 ohm con un banco de capacitores en derivacion, 50 Hz (datos supuestos)
+* Tension de fase de pico: sqrt(2)*13.2 kV/sqrt(3) = 10777.75 V; Ialim sale por el + de la fuente.
+* Dos fuentes de 0 V en serie miden las corrientes de la carga y del banco.
+V1 a 0 DC 0 AC 10777.754868245986
+Vcarga a c 0
+R1 c m 40
+L1 m 0 0.09549296585513721
+Vbanco a k 0
+C1 k 0 3.819718634205488e-05
+* respuesta: Icarga = i(vcarga)
+* respuesta: Ibanco = i(vbanco)
+* respuesta: Ialim = -i(v1)
+.ac lin 1 50 50
+.end

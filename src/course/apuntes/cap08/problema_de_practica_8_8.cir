@@ -1,0 +1,14 @@
+Problema de practica 8.8 - 20u(t) A con 0.2 F y 5 H en paralelo, sin resistor
+* La fuente es una PWL que sube en 1 ns; integración trapezoidal (sin pérdidas). Vm mide i, hacia abajo.
+I1 0 n PWL(0 0 1n 20)
+C1 n 0 0.2
+Vm n n2 0
+L1 n2 0 5
+.tran 1m 8 0 1m
+.meas tran i1 find i(Vm) at=1
+.meas tran v1 find v(n) at=1
+.meas tran imax max i(Vm) from=0 to=6
+* respuesta: i(1 s) = i1
+* respuesta: v(1 s) = v1
+* respuesta: i máxima = imax
+.end

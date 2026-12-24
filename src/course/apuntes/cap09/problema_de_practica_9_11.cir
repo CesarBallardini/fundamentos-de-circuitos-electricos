@@ -1,0 +1,10 @@
+Problema de practica 9.11 - divisor de tension a 10 rad/s (figura 9.27)
+* La fuente es el fasor 10 con fase 75 grados; vo es la tension del capacitor, + arriba (nodo o).
+Vs s 0 DC 0 AC 10 75
+L1 s o 0.5
+R1 s o 10
+C1 o 0 0.05
+* respuesta: Vo = v(o)
+* omega = 10 rad/s: f = omega/(2 pi) = 1.591549431 Hz
+.ac lin 1 1.5915494309189535 1.5915494309189535
+.end

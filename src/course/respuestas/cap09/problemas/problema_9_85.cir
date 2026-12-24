@@ -1,0 +1,18 @@
+Problema 9.85 - puente de Wien con los valores del ejemplo (datos supuestos)
+* Nodos t (arriba, + de la fuente), l (izquierda) y r (derecha); la referencia 0 es el vertice de abajo.
+* R1 = 2 kohm de t a l; R2 + C2 en serie de l a 0 (nodo m entre ellos); R3 = 1 kohm de t a r;
+* R4 || C4 de r a 0. R2 = R4 = 1 kohm y C2 = C4 = 1 uF cumplen R1/R3 = R2/R4 + C4/C2.
+* El medidor ve d = v(l) - v(r) (fuente E de ganancia 1). En el equilibrio se anulan sus dos partes; la
+* imaginaria cambia de signo justo alli, y el barrido fino alrededor de 159 Hz ubica ese cruce.
+Vs t 0 DC 0 AC 1
+R1 t l 2k
+R2 l m 1k
+C2 m 0 1u
+R3 t r 1k
+R4 r 0 1k
+C4 r 0 1u
+Ed d 0 l r 1
+.meas ac f0 when vi(d)=0
+* respuesta: ejemplo f = f0
+.ac lin 20001 150 170
+.end

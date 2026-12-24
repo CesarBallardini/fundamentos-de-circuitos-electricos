@@ -1,4 +1,4 @@
-Problema 10.49 - transformacion de una fuente de corriente (figura 10.98), omega = 200 rad/s
+Problema 10.49 - transformacion de una fuente de corriente (figura 10.94), omega = 200 rad/s
 * 8 sen(200t + 30) A = 8 cos(200t - 60) A. i va por el resistor de 3 ohm, de a hacia b.
 R1 a 0 5
 I1 0 a AC 8 -60

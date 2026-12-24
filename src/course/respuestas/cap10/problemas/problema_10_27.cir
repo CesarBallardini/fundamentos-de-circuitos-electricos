@@ -1,4 +1,4 @@
-Problema 10.27 - corrientes de malla con dos fuentes (figura 10.76)
+Problema 10.27 - corrientes de malla con dos fuentes (figura 10.75)
 * El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
 * un capacitor de 1/X F.
 * I1 sale por el + de V1; I2 entra por el + de V2.

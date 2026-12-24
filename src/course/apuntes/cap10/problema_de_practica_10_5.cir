@@ -1,0 +1,30 @@
+Problema de practica 10.5 - superposicion (figura 10.8)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Tres copias: con la fuente de tension sola (1), con la de corriente sola (2) y con las dos (3).
+* En cada una, Vmk mide Io, que baja por el resistor de 8 ohm.
+R11 l1 y1 8
+Vm1 y1 0 0
+C11 l1 m1 0.5
+L11 m1 0 4
+R21 m1 r1 6
+V11 r1 0 AC 10 30
+R12 l2 y2 8
+Vm2 y2 0 0
+C12 l2 m2 0.5
+L12 m2 0 4
+R22 m2 0 6
+I12 0 m2 AC 2 0
+R13 l3 y3 8
+Vm3 y3 0 0
+C13 l3 m3 0.5
+L13 m3 0 4
+R23 m3 r3 6
+I13 r3 m3 AC 2 0
+V13 r3 0 AC 10 30
+* respuesta: Io con la fuente de tensión = i(vm1)
+* respuesta: Io con la fuente de corriente = i(vm2)
+* respuesta: Io = i(vm3)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

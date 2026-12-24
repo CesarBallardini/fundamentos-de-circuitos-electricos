@@ -1,4 +1,4 @@
-Problema 10.43 - superposicion con una fuente de corriente y una de tension (figura 10.87), omega = 2 rad/s
+Problema 10.43 - superposicion con una fuente de corriente y una de tension (figura 10.88), omega = 2 rad/s
 * Vm (0 V) mide ix, de b hacia a por la rama de 3 ohm y 1/8 F.
 I1 0 a AC 5 10
 L1 a 0 4

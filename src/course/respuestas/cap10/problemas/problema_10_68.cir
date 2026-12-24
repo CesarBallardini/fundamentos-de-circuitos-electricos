@@ -1,4 +1,4 @@
-Problema 10.68 - Thevenin con dos fuentes controladas (figura 10.117), omega = 10 rad/s
+Problema 10.68 - Thevenin con dos fuentes controladas (figura 10.111), omega = 10 rad/s
 * 6 sen 10t V = 6 cos(10t - 90) V. Vm (0 V) mide io; E1 es la fuente vo/3 = v(p)/3; F1 inyecta 4 io en p.
 * Copia a circuito abierto.
 V11 x1 0 AC 6 -90

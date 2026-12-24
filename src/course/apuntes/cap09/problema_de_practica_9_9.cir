@@ -1,0 +1,13 @@
+Problema de practica 9.9 - circuito RL serie: 5 sen 10t V, 4 ohm y 0.2 H (figura 9.17)
+* Analisis .ac de un solo punto: 5 sen 10t es el fasor 5 con fase -90 grados (referencia coseno).
+* i sale por el + de la fuente: i = -i(vs); v es la tension del inductor, + arriba (nodo b).
+Vs a 0 DC 0 AC 5 -90
+R1 a b 4
+L1 b 0 0.2
+* respuesta: I = -i(vs)
+* respuesta: V = v(b)
+* respuesta: φi en seno = 180/pi*ph(-i(vs)) + 90
+* respuesta: φv en seno = 180/pi*ph(v(b)) + 90
+* omega = 10 rad/s: f = omega/(2 pi) = 1.591549431 Hz
+.ac lin 1 1.5915494309189535 1.5915494309189535
+.end

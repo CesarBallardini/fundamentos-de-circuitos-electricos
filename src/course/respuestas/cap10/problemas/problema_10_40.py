@@ -4,8 +4,8 @@ Figura 10.85: fuente de 10 cos 4t V con 4 Ω en serie hasta el nodo A; de A a ti
 io, hacia abajo); de A a B 2 Ω, y en B una fuente de 8 V de continua.
 
 Continua: el inductor es un corto, A queda a tierra e io = 8/2 = 4 A. Alterna (ω = 4 rad/s, la fuente de 8 V en
-corto): LCK en A, (10 − VA)/4 = VA/(j4) + VA/2, e io = VA/(j4). Las dos respuestas se suman en el tiempo; no
-hay .cir porque la respuesta es una función del tiempo con dos frecuencias (0 y 4 rad/s).
+corto): LCK en A, (10 − VA)/4 = VA/(j4) + VA/2, e io = VA/(j4). Las dos respuestas se suman en el tiempo; el
+.cir calcula cada término con una copia del circuito por frecuencia (0 y 4 rad/s).
 """
 
 import cmath

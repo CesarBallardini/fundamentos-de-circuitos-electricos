@@ -1,0 +1,11 @@
+Problema de practica 9.14 - desfasador RL de dos etapas a 5 kHz (figura 9.36)
+* Con Vi = 1 V (fasor 1 0), el fasor v(o) es la salida.
+Vi i 0 DC 0 AC 1
+L1 i a 1m
+R1 a 0 10
+L2 a o 2m
+R2 o 0 50
+* respuesta: Vo = v(o)
+* respuesta: atraso = -180/pi*ph(v(o))
+.ac lin 1 5000 5000
+.end

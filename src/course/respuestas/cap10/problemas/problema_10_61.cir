@@ -1,4 +1,4 @@
-Problema 10.61 - Thevenin con una fuente controlada por corriente (figura 10.110)
+Problema 10.61 - Thevenin con una fuente controlada por corriente (figura 10.104)
 * El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
 * un capacitor de 1/X F.
 * Vm (0 V) mide Ix, que baja por el capacitor; F1 inyecta 1.5 Ix en el terminal a.

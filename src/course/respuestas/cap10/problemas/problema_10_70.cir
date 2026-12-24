@@ -1,4 +1,4 @@
-Problema 10.70 - integrador con perdidas (figura 10.119), omega = 4e4 rad/s
+Problema 10.70 - integrador con perdidas (figura 10.113), omega = 4e4 rad/s
 * Cada amplificador operacional ideal es una fuente E de ganancia 1e9 entre sus entradas (+ y -).
 V1 s 0 AC 2 0
 R1 s n 50k

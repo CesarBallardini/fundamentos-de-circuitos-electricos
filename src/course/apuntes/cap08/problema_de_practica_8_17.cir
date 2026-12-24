@@ -1,0 +1,21 @@
+Problema de practica 8.17 - escalera de 8, 7, -3 y -1 V en un RLC serie de 1 ohm, 1 H y 1 F
+* La escalera es una PWL con flancos de 1 ns; vo = v(c).
+Vs s 0 PWL(0 0 1n 8 1 8 1.000000001 7 2 7 2.000000001 -3 3 -3 3.000000001 -1 4 -1 4.000000001 0)
+R1 s a 1
+L1 a c 1
+C1 c 0 1
+.options method=gear
+.tran 1m 6.1 0 1m
+.meas tran vo1 find v(c) at=1
+.meas tran vo2 find v(c) at=2
+.meas tran vo3 find v(c) at=3
+.meas tran vo4 find v(c) at=4
+.meas tran vo5 find v(c) at=5
+.meas tran vo6 find v(c) at=6
+* respuesta: vo(1 s) = vo1
+* respuesta: vo(2 s) = vo2
+* respuesta: vo(3 s) = vo3
+* respuesta: vo(4 s) = vo4
+* respuesta: vo(5 s) = vo5
+* respuesta: vo(6 s) = vo6
+.end

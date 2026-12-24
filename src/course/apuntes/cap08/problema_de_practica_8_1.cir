@@ -1,0 +1,24 @@
+Problema de practica 8.1 - 24 V, 0.4 H, 10 ohm que un interruptor pone en cortocircuito, 2 ohm y 1/20 F
+* El interruptor se cierra en 1 ns. Vm mide i, del lado de la fuente hacia el inductor; v = v(n).
+V1 s 0 24
+Vm s s2 0
+L1 s2 x 0.4
+R10 x n 10
+Sw x n ctl 0 llave
+Vctl ctl 0 PWL(0 0 1n 1)
+R2 n 0 2
+C1 n 0 {1/20}
+.model llave sw(vt=0.5 vh=0.1 ron=1e-6 roff=1e18)
+.options method=gear
+.tran 0.1m 4 0 0.1m
+.meas tran i0 find i(Vm) at=100n
+.meas tran v0 find v(n) at=100n
+.meas tran v02 find v(n) at=0.2
+.meas tran iinf find i(Vm) at=4
+.meas tran vinf find v(n) at=4
+* respuesta: i(0+) = i0
+* respuesta: v(0+) = v0
+* respuesta: v(0.2 s) = v02
+* respuesta: i(∞) = iinf
+* respuesta: v(∞) = vinf
+.end

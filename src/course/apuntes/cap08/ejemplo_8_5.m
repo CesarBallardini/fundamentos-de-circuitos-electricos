@@ -13,6 +13,7 @@ function ejemplo_8_5()
     [c1, c2] = coeficientes(alfa, omega0, v0, dv0);
     r(end + 1, :) = {sprintf('%s1 (R = %g Ω) [V]', casos{k, 2}, R), c1};
     r(end + 1, :) = {sprintf('%s2 (R = %g Ω) [%s]', casos{k, 2}, R, casos{k, 3}), c2};
+    r(end + 1, :) = {sprintf('v(0.05 s) (R = %g Ω) [V]', R), valor(alfa, omega0, c1, c2, 0.05)};
   end
   imprimir(r);
 end
@@ -55,5 +56,18 @@ function [c1, c2] = coeficientes(alfa, omega0, x0, dx0)
     omega_d = sqrt(omega0^2 - alfa^2);
     c1 = x0;
     c2 = (dx0 + alfa * x0) / omega_d;
+  end
+end
+
+function x = valor(alfa, omega0, c1, c2, t)
+  % x(t) - x(inf) con los coeficientes de coeficientes(), en el instante t.
+  if abs(alfa - omega0) <= 1e-9 * omega0
+    x = (c1 + c2 * t) * exp(-alfa * t);
+  elseif alfa > omega0
+    raiz = sqrt(alfa^2 - omega0^2);
+    x = c1 * exp((-alfa + raiz) * t) + c2 * exp((-alfa - raiz) * t);
+  else
+    omega_d = sqrt(omega0^2 - alfa^2);
+    x = exp(-alfa * t) * (c1 * cos(omega_d * t) + c2 * sin(omega_d * t));
   end
 end

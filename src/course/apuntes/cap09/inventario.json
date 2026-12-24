@@ -1,152 +1,172 @@
 {
  "ejemplo 9.1": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "lectura de los parámetros de una senoide, sin circuito"
  },
  "práctica 9.1": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "lectura de los parámetros de una senoide, sin circuito"
  },
  "ejemplo 9.2": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "comparación de fases de dos senoides, sin circuito"
  },
  "práctica 9.2": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "comparación de fases de dos senoides, sin circuito"
  },
  "ejemplo 9.3": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "aritmética de números complejos, sin circuito"
  },
  "práctica 9.3": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "aritmética de números complejos, sin circuito"
  },
  "ejemplo 9.4": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "conversión de senoides a fasores, sin circuito"
  },
  "práctica 9.4": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "conversión de senoides a fasores, sin circuito"
  },
  "ejemplo 9.5": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "conversión de fasores a senoides, sin circuito"
  },
  "práctica 9.5": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "conversión de fasores a senoides, sin circuito"
  },
  "ejemplo 9.6": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "suma de dos senoides con fasores, sin circuito"
  },
  "práctica 9.6": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "suma de dos senoides con fasores, sin circuito"
  },
  "ejemplo 9.7": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "ecuación integrodiferencial dada, sin circuito"
  },
  "práctica 9.7": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "ecuación integrodiferencial dada, sin circuito"
  },
  "ejemplo 9.8": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un inductor solo con su tensión dada no es un circuito (la netlist .ac de la caja se conserva como comprobación)"
  },
  "práctica 9.8": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un capacitor solo con su tensión dada no es un circuito"
  },
  "ejemplo 9.9": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 9.9": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 9.10": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 9.10": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 9.11": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 9.11": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 9.12": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 9.12": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 9.13": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 9.13": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 9.14": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 9.14": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 9.15": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 9.15": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
+  "motivo": ""
+ },
+ "propio 9.1": {
+  "circuito": false,
+  "spice": false,
+  "motivo": "aritmética de fasores de dos tensiones de barra: la línea entre ellas no tiene valor"
+ },
+ "propio 9.3": {
+  "circuito": true,
+  "spice": true,
+  "motivo": ""
+ },
+ "propio 9.5": {
+  "circuito": true,
+  "spice": true,
+  "motivo": ""
+ },
+ "propio 9.7": {
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  }
 }

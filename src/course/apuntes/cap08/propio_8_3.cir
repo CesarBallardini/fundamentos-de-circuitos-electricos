@@ -1,0 +1,21 @@
+Ejemplo propio 8.3 - conexion back-to-back: dos bancos de 109.61 uF, lazo de 20 uH y 0.05 ohm
+* Modelo por fase sin la red: el banco 1 parte de Vm = 10.778 kV, el banco 2 descargado (IC y uic).
+* Vm mide la corriente de lazo i, del banco 1 al banco 2; R1 y R2 son la resistencia del lazo y una
+* resistencia de 1 Mohm que da camino de cd a cada banco.
+C1 a 0 109.61u ic=10777.8
+L1 a b 20u ic=0
+R1 b c 0.05
+Vm c d 0
+C2 d 0 109.61u ic=0
+Rp1 a 0 1meg
+Rp2 d 0 1meg
+.options method=gear
+.tran 0.1u 10m 0 0.1u uic
+.meas tran ipico max i(Vm) from=0 to=100u
+* El máximo de i está donde di/dt = 0, es decir donde la tensión del inductor se anula.
+.meas tran tpico when v(a)=v(b) cross=1
+.meas tran vfin find v(d) at=10m
+* respuesta: i pico = ipico
+* respuesta: t del pico = tpico
+* respuesta: tensión final = vfin
+.end

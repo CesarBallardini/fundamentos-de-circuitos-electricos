@@ -1,6 +1,6 @@
 """Problema 10.51 (Alexander y Sadiku, 3.ª ed., sección 10.5): el problema 10.42 por transformación de fuentes.
 
-Es el circuito del problema 10.42 (figura 10.86). Cada fuente de tensión con su impedancia en serie
+Es el circuito del problema 10.42 (figura 10.87). Cada fuente de tensión con su impedancia en serie
 pasa a una fuente de corriente: 20 V con j10 Ω da −j2 A en paralelo con j10 Ω, y 30∠45° V con 60 Ω da
 0.5∠45° A en paralelo con 60 Ω. Todo queda en paralelo en el nodo A (el cable une A con B):
 VA = (−j2 + 0.5∠45°)/(1/j10 + 1/50 + 1/(−j40) + 1/60), e Io = VA/(−j40) + (VA − 30∠45°)/60.

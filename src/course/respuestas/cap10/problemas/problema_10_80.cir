@@ -1,4 +1,4 @@
-Problema 10.80 - dos amplificadores con realimentacion global (figura 10.129), omega = 1000 rad/s
+Problema 10.80 - dos amplificadores con realimentacion global (figura 10.123), omega = 1000 rad/s
 * Cada amplificador operacional ideal es una fuente E de ganancia 1e9 entre sus entradas (+ y -).
 V1 s 0 AC 4 -60
 C1 s n1 0.1u

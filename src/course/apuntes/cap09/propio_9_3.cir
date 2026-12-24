@@ -1,0 +1,12 @@
+Ejemplo propio 9.3 - linea de 132 kV y 80 km entre dos barras, 50 Hz (datos supuestos)
+* Las barras son fuentes ideales: VA = 107777.5 V con fase 0 y VB = 105200 V con fase -12 (amplitudes de pico).
+* La linea es R = 9.6 ohm en serie con L = 32/(100 pi) H; I sale por el + de VA: I = -i(va).
+VA a 0 DC 0 AC 107777.54868245985 0
+VB b 0 DC 0 AC 105200 -12
+R1 a m 9.6
+L1 m b 0.10185916357881302
+* respuesta: I = -i(va)
+* respuesta: VR = v(a) - v(m)
+* respuesta: VX = v(m) - v(b)
+.ac lin 1 50 50
+.end

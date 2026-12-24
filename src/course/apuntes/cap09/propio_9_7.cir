@@ -1,0 +1,15 @@
+Ejemplo propio 9.7 - transformador desfasador ideal en la linea 2, alfa = 4 grados, 50 Hz (datos supuestos)
+* Con VA ideal, el desfasador ideal equivale a alimentar la linea 2 con otra fuente de VA con fase alfa.
+* Linea 1: 9.6 ohm + 32/(100 pi) H; linea 2: 14.4 ohm + 48/(100 pi) H; consumo de 1000 A a -10 grados en B.
+VA a 0 DC 0 AC 107777.54868245985 0
+VA2 p 0 DC 0 AC 107777.54868245985 4
+R1 a m1 9.6
+L1 m1 b 0.10185916357881302
+R2 p m2 14.4
+L2 m2 b 0.15278874536821951
+IL b 0 DC 0 AC 1000 -10
+* respuesta: I1 = -i(va)
+* respuesta: I2 = -i(va2)
+* respuesta: VB = v(b)
+.ac lin 1 50 50
+.end

@@ -1,0 +1,20 @@
+Problema de practica 10.14 - dos fuentes de tension flotantes (figura 10.40)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Nodos: n, x, t y r como en la figura; Vm mide Ix, que la fuente H usa como corriente de control.
+I1 0 n AC 4 60
+R1 n 0 2
+Vm n n2 0
+R2 n2 p 1
+L1 p x 2
+C1 x 0 1
+L2 x q 2
+R3 q r 1
+V1 n t AC 12 0
+C2 t r 4
+H1 r 0 Vm 4
+* respuesta: Vx = v(x)
+* respuesta: Ix = i(vm)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

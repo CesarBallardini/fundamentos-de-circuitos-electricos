@@ -1,4 +1,4 @@
-Problema 10.66 - Thevenin y Norton con una fuente controlada (figura 10.115), omega = 10 rad/s
+Problema 10.66 - Thevenin y Norton con una fuente controlada (figura 10.109), omega = 10 rad/s
 * 2 sen 10t A = 2 cos(10t - 90) A. G1 inyecta 2 vo = 2 v(n) en el terminal p.
 * Copia a circuito abierto.
 I11 0 n1 AC 2 -90

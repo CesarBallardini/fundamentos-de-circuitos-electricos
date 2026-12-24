@@ -1,0 +1,50 @@
+Ejemplo propio 10.7 - equivalente de Thevenin de la barra 2 y nivel de cortocircuito (datos supuestos)
+* Tres copias de la red por fase a 50 Hz, con L = X/omega y C = B/omega con cinco cifras (omega = 100 pi): (1) con un
+* cortocircuito franco en la barra 2, medido por Vcc1 (0 V); (2) con la carga nueva de 400 + j120 ohm en la
+* barra 2; (3) sin la linea 2-3 y con el cortocircuito en la barra 2, medido por Vcc3.
+V_1G g_1 0 AC 112k 6
+LG_1 g_1 b1_1 79.577m
+V_1R r_1 0 AC 108k 0
+LR_1 r_1 b3_1 25.465m
+R12_1 b1_1 a_1 9.6
+L12_1 a_1 b2_1 101.86m
+R13_1 b1_1 b_1 14.4
+L13_1 b_1 b3_1 152.79m
+R23_1 b2_1 c_1 6
+L23_1 c_1 b3_1 63.662m
+RC_1 b2_1 d_1 200
+LC_1 d_1 0 190.99m
+CB_1 b2_1 0 3.1831u
+Vcc1 b2_1 0 0
+V_2G g_2 0 AC 112k 6
+LG_2 g_2 b1_2 79.577m
+V_2R r_2 0 AC 108k 0
+LR_2 r_2 b3_2 25.465m
+R12_2 b1_2 a_2 9.6
+L12_2 a_2 b2_2 101.86m
+R13_2 b1_2 b_2 14.4
+L13_2 b_2 b3_2 152.79m
+R23_2 b2_2 c_2 6
+L23_2 c_2 b3_2 63.662m
+RC_2 b2_2 d_2 200
+LC_2 d_2 0 190.99m
+CB_2 b2_2 0 3.1831u
+RN_2 b2_2 n_2 400
+LN_2 n_2 0 381.97m
+V_3G g_3 0 AC 112k 6
+LG_3 g_3 b1_3 79.577m
+V_3R r_3 0 AC 108k 0
+LR_3 r_3 b3_3 25.465m
+R12_3 b1_3 a_3 9.6
+L12_3 a_3 b2_3 101.86m
+R13_3 b1_3 b_3 14.4
+L13_3 b_3 b3_3 152.79m
+RC_3 b2_3 d_3 200
+LC_3 d_3 0 190.99m
+CB_3 b2_3 0 3.1831u
+Vcc3 b2_3 0 0
+* respuesta: Icc = i(vcc1)
+* respuesta: V2 con la carga nueva = v(b2_2)
+* respuesta: Icc sin la línea 2-3 = i(vcc3)
+.ac lin 1 50 50
+.end
