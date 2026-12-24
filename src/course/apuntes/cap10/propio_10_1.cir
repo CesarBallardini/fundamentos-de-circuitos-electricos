@@ -1,0 +1,23 @@
+Ejemplo propio 10.1 - red de tres barras, 50 Hz, fasores de pico (datos supuestos)
+* Cada reactancia es un inductor de L = X/omega y el banco un capacitor de C = B/omega con cinco cifras, con omega = 100 pi.
+* Vm12 (0 V), en serie con la linea 1-2, mide I12.
+VG g 0 AC 112k 6
+LG g 1 79.577m
+VR r 0 AC 108k 0
+LR r 3 25.465m
+Vm12 1 p 0
+R12 p a 9.6
+L12 a 2 101.86m
+R13 1 b 14.4
+L13 b 3 152.79m
+R23 2 c 6
+L23 c 3 63.662m
+RC 2 d 200
+LC d 0 190.99m
+CB 2 0 3.1831u
+* respuesta: V1 = v(1)
+* respuesta: V2 = v(2)
+* respuesta: V3 = v(3)
+* respuesta: I12 = i(vm12)
+.ac lin 1 50 50
+.end

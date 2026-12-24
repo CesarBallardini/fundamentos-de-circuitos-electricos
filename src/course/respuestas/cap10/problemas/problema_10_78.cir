@@ -1,4 +1,4 @@
-Problema 10.78 - no inversor con una red RC en la entrada (figura 10.127), omega = 400 rad/s
+Problema 10.78 - no inversor con una red RC en la entrada (figura 10.121), omega = 400 rad/s
 * Cada amplificador operacional ideal es una fuente E de ganancia 1e9 entre sus entradas (+ y -).
 V1 x 0 AC 2 -90
 R1 x a 10k

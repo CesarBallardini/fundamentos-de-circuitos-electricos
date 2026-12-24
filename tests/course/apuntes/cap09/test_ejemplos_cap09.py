@@ -49,6 +49,10 @@ LIBRO = {
             'Cx serie [pF]': 58.69,
             'Rx paralelo [MΩ]': 6.3,
             'Cx paralelo [pF]': 2.857,
+            # Con Vs = 10 V (la del listado de PSpice del libro), los dos puntos medios quedan a 10·4.2/5.2 V.
+            'V1 [V]': 10 * 4.2 / 5.2,
+            'V2 serie [V]': 10 * 4.2 / 5.2,
+            'V2 paralelo [V]': 10 * 4.2 / 5.2,
         },
         5e-4,
     ),

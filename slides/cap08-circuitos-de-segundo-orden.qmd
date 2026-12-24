@@ -2032,13 +2032,13 @@ Sección 8.10, ejemplo 8.15, figuras 8.48 y 8.49, pp. 351–352; verificación p
 :::
 
 ::: {.notes}
-Para verificar el dual se escriben las ecuaciones de malla del original y las de nodo del dual y se comparan.
-En la malla 1, la fuente de 10 V queda aplicada al capacitor de 2 F, cuya tensión es un medio de la integral de la diferencia de corrientes.
-En la malla 2 se suman la tensión del capacitor, la del inductor de 5 H y la del resistor de 20 Ω, que comparte con la malla 3.
-En el dual, la fuente de 10 A queda aplicada al inductor de 2 H, y en el nodo 2 se suman la corriente de ese inductor, la del capacitor de 5 F y la de la conductancia de 20 S.
-Son las mismas ecuaciones con otra letra.
-Las soluciones también se corresponden: con la primera ecuación, la segunda se reduce a una de primer orden, con valor final menos 2.5 y constante de tiempo de 0.25 s, en amperes en un circuito y en volts en el otro.
-Aunque hay dos elementos de almacenamiento, el circuito no es de segundo orden, porque la fuente ideal impone la tensión del capacitor; el dual hereda esa propiedad.
+Se comparan las ecuaciones de malla del original con las de nodo del dual.
+En la malla 1, la fuente de 10 V queda aplicada al capacitor de 2 F, cuya tensión es la integral de la diferencia de corrientes sobre 2.
+La malla 2 suma las tensiones del capacitor, del inductor de 5 H y del resistor de 20 Ω, compartido con la malla 3.
+En el dual, la fuente de 10 A queda aplicada al inductor de 2 H, y el nodo 2 suma las corrientes de ese inductor, del capacitor de 5 F y de la conductancia de 20 S.
+Son las mismas ecuaciones con otra letra; con la primera, la segunda se reduce a una de primer orden, con valor final menos 2.5 y constante de tiempo de 0.25 s, en amperes o en volts.
+No es de segundo orden: la fuente ideal impone la tensión del capacitor, y el dual hereda esa propiedad.
+Errata del libro: figura 8.50, p. 352, dice «2» junto a la fuente de tensión, sin unidad; debe decir 20 V, porque en el dual de la figura 8.51 esa fuente se convierte en la fuente de 20 A.
 :::
 
 # 8.11 Aplicaciones

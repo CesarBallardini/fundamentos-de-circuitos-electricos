@@ -1,4 +1,4 @@
-Problema 10.26 - dos mallas con una fuente en seno (figura 10.75), omega = 1000 rad/s
+Problema 10.26 - dos mallas con una fuente en seno (figura 10.74), omega = 1000 rad/s
 * 20 sen 1000t V = 20 cos(1000t - 90) V. Vm (0 V) mide io, que baja por el inductor.
 V1 s 0 AC 10 0
 R1 s a 2k

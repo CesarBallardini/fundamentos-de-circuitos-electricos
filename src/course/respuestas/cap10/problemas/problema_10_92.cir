@@ -1,4 +1,4 @@
-Problema 10.92 - oscilador con un tanque LC (figura 10.140)
+Problema 10.92 - oscilador con un tanque LC (figura 10.134)
 * La red de realimentacion con Ro = 100 kohm, alimentada con 1 V: f0 es la frecuencia donde su salida p esta
 * en fase con la entrada (un barrido .ac y una medicion). A esa frecuencia, 11 vm(p) = 1.
 V1 o 0 AC 1 0

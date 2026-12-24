@@ -1,0 +1,14 @@
+Problema 10.94 - comprobacion del oscilador de Colpitts de 50 kHz (circuito de la figura 10.135)
+* La red de realimentacion con los valores elegidos: C1 = C2 = 20 nF, L = 1.0132118 mH. Datos supuestos: el
+* amplificador tiene 1 kohm de resistencia de salida (Ro), sin la cual C1 no influye; Ri se omite porque
+* Ri >> XC2, como pide el problema 10.93. Con 1 V en la salida ideal (nodo o), a es la salida real (C1 a
+* tierra), x el nodo de C2. f0 es la frecuencia donde v(x) es real (desfase de 180 grados).
+V1 o 0 AC 1 0
+Ro o a 1k
+C1 a 0 20n
+L1 a x 1.0132118364233778m
+C2 x 0 20n
+.ac lin 20001 40k 60k
+.meas ac f0 when vi(x)=0
+* respuesta: f0 = f0
+.end

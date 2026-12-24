@@ -7,6 +7,8 @@ Las magnitudes van en unidades del SI y los fasores en forma polar (módulo∠á
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
 y Octave: tres programas sueltos, que se pueden copiar y correr por separado, y que las pruebas comparan
 con estas respuestas.
+Los problemas desarrollados tienen además la caja «Desarrollo del problema», con el planteo, las
+ecuaciones, la solución y su verificación.
 
 ## Sección 9.2
 
@@ -15,6 +17,10 @@ con estas respuestas.
 **9.1** — a) Vm = 50 V; b) T = 0.2094 s; c) f = 4.775 Hz; d) v(10 ms) = 44.48 V
 
 T = 2π/ω, f = 1/T; en t = 10 ms el argumento es 0.3 rad + 10° = 27.19°.
+
+??? note "Desarrollo del problema 9.1"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_1.md"
 
 ??? example "Código del problema 9.1"
 
@@ -38,6 +44,10 @@ T = 2π/ω, f = 1/T; en t = 10 ms el argumento es 0.3 rad + 10° = 27.19°.
 
 f = ω/2π; en t = 2 ms el argumento es π rad − 25° = 155°.
 
+??? note "Desarrollo del problema 9.2"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_2.md"
+
 ??? example "Código del problema 9.2"
 
     === "Python"
@@ -59,6 +69,10 @@ f = ω/2π; en t = 2 ms el argumento es π rad − 25° = 155°.
 **9.3** — a) f(t) = $4\cos(\omega t - 120^\circ)$; b) f(t) = $2\cos(6t + 90^\circ)$; c) f(t) = $10\cos(\omega t + 110^\circ)$
 
 sen x = cos(x − 90°); un signo menos suma o resta 180° a la fase.
+
+??? note "Desarrollo del problema 9.3"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_3.md"
 
 ??? example "Código del problema 9.3"
 
@@ -82,6 +96,10 @@ sen x = cos(x − 90°); un signo menos suma o resta 180° a la fase.
 
 cos x = sen(x + 90°); −sen x = cos(x + 90°).
 
+??? note "Desarrollo del problema 9.4"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_4.md"
+
 ??? example "Código del problema 9.4"
 
     === "Python"
@@ -104,6 +122,10 @@ cos x = sen(x + 90°); −sen x = cos(x + 90°).
 
 Se expresa v1 en coseno (60° − 90° = −30°) y se restan las fases.
 
+??? note "Desarrollo del problema 9.5"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_5.md"
+
 ??? example "Código del problema 9.5"
 
     === "Python"
@@ -125,6 +147,10 @@ Se expresa v1 en coseno (60° − 90° = −30°) y se restan las fases.
 **9.6** — a) relación = i se adelanta a v; a) desfase = 20°; b) relación = v2 se adelanta a v1; b) desfase = 170°; c) x(t) = $13.93\cos(2t - 21.04^\circ)$; c) relación = y se adelanta a x; c) desfase = 9.238°
 
 Todas en coseno con amplitud positiva; el desfase es la diferencia de fases en (−180°, 180°]. *Nota: En b) −20 cos 377t = 20 cos(377t + 180°); se informa el desfase menor que 180°, así que v2 adelanta 170° (lo mismo que atrasarse 190°).*
+
+??? note "Desarrollo del problema 9.6"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_6.md"
 
 ??? example "Código del problema 9.6"
 
@@ -150,6 +176,10 @@ Todas en coseno con amplitud positiva; el desfase es la diferencia de fases en (
 
 f(0) = 1 y df/dφ = j·f, la ecuación de e^(jφ); se confirma numéricamente con la serie de Taylor.
 
+??? note "Desarrollo del problema 9.7"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_7.md"
+
 ??? example "Código del problema 9.7"
 
     === "Python"
@@ -171,6 +201,10 @@ f(0) = 1 y df/dφ = j·f, la ecuación de e^(jφ); se confirma numéricamente co
 **9.8** — a) z = −0.4243 + j4.97; b) z = 0.415 − j0.6283; c) z = 109.3 − j31.07
 
 Polar a rectangular con cos y sen; producto y cociente en polar, suma en rectangular.
+
+??? note "Desarrollo del problema 9.8"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_8.md"
 
 ??? example "Código del problema 9.8"
 
@@ -194,6 +228,10 @@ Polar a rectangular con cos y sen; producto y cociente en polar, suma en rectang
 
 Sumas en rectangular; productos y cocientes multiplicando módulos y sumando ángulos.
 
+??? note "Desarrollo del problema 9.9"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_9.md"
+
 ??? example "Código del problema 9.9"
 
     === "Python"
@@ -215,6 +253,10 @@ Sumas en rectangular; productos y cocientes multiplicando módulos y sumando án
 **9.10** — a) z = 22.6∠−61.86°; b) z = 12.5∠36.87°
 
 Suma en forma rectangular; producto y cociente en forma polar.
+
+??? note "Desarrollo del problema 9.10"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_10.md"
 
 ??? example "Código del problema 9.10"
 
@@ -238,6 +280,10 @@ Suma en forma rectangular; producto y cociente en forma polar.
 
 Cada señal en la forma Am cos(ωt + φ) con Am > 0; el fasor es Am∠φ.
 
+??? note "Desarrollo del problema 9.11"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_11.md"
+
 ??? example "Código del problema 9.11"
 
     === "Python"
@@ -259,6 +305,10 @@ Cada señal en la forma Am cos(ωt + φ) con Am > 0; el fasor es Am∠φ.
 **9.12** — a) z = 118.3∠−39.45°; b) z = 10.45∠−104.02°; c) z = 1.849∠−39.45°
 
 Suma y resta en rectangular; el conjugado cambia el signo del ángulo.
+
+??? note "Desarrollo del problema 9.12"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_12.md"
 
 ??? example "Código del problema 9.12"
 
@@ -282,6 +332,10 @@ Suma y resta en rectangular; el conjugado cambia el signo del ángulo.
 
 Álgebra de complejos; el determinante 2×2 es ad − bc. *Nota: En b) −6∠50° es 6∠−130°: el signo menos suma 180° al ángulo.*
 
+??? note "Desarrollo del problema 9.13"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_13.md"
+
 ??? example "Código del problema 9.13"
 
     === "Python"
@@ -303,6 +357,10 @@ Suma y resta en rectangular; el conjugado cambia el signo del ángulo.
 **9.14** — a) z = 0.7788∠169.71°; b) z = 11.71∠−99.44°; c) z = 338.4∠8.22°
 
 Álgebra de complejos en rectangular y polar. *Nota: En c) se toma la raíz principal (la de ángulo en (−90°, 90°]); la otra raíz cambia el signo.*
+
+??? note "Desarrollo del problema 9.14"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_14.md"
 
 ??? example "Código del problema 9.14"
 
@@ -326,6 +384,10 @@ Suma y resta en rectangular; el conjugado cambia el signo del ángulo.
 
 Determinante 2×2 como ad − bc; el 3×3 por cofactores de la primera fila.
 
+??? note "Desarrollo del problema 9.15"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_15.md"
+
 ??? example "Código del problema 9.15"
 
     === "Python"
@@ -347,6 +409,10 @@ Determinante 2×2 como ad − bc; el 3×3 por cofactores de la primera fila.
 **9.16** — a) fasor = 10∠−105.00°; b) fasor = 5∠−100.00°; c) fasor = 5∠−36.87°
 
 Coseno con amplitud positiva; en c) 4 cos 2t ↔ 4 y 3 sen 2t ↔ −j3, y se suman.
+
+??? note "Desarrollo del problema 9.16"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_16.md"
 
 ??? example "Código del problema 9.16"
 
@@ -370,6 +436,10 @@ Coseno con amplitud positiva; en c) 4 cos 2t ↔ 4 y 3 sen 2t ↔ −j3, y se su
 
 Suma de fasores 10∠−60° + 12∠30° (están en cuadratura).
 
+??? note "Desarrollo del problema 9.17"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_17.md"
+
 ??? example "Código del problema 9.17"
 
     === "Python"
@@ -391,6 +461,10 @@ Suma de fasores 10∠−60° + 12∠30° (están en cuadratura).
 **9.18** — a) v1(t) = $60\cos(t + 15^\circ)$ V; b) v2(t) = $10\cos(40t + 53.13^\circ)$ V; c) i1(t) = $2.8\cos(377t - 60^\circ)$ A; d) i2(t) = $1.3\cos(1000t - 112.6^\circ)$ A
 
 Cada fasor en forma polar Am∠φ da Am cos(ωt + φ).
+
+??? note "Desarrollo del problema 9.18"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_18.md"
 
 ??? example "Código del problema 9.18"
 
@@ -414,6 +488,10 @@ Cada fasor en forma polar Am∠φ da Am cos(ωt + φ).
 
 Cada término a fasor (sen x = cos(x − 90°)), suma de complejos y vuelta al tiempo.
 
+??? note "Desarrollo del problema 9.19"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_19.md"
+
 ??? example "Código del problema 9.19"
 
     === "Python"
@@ -435,6 +513,10 @@ Cada término a fasor (sen x = cos(x − 90°)), suma de complejos y vuelta al t
 **9.20** — Z = 2.5∠90.00° Ω
 
 Z = V/I = 10∠110°/4∠20°: una reactancia inductiva pura, j2.5 Ω.
+
+??? note "Desarrollo del problema 9.20"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_20.md"
 
 ??? example "Código del problema 9.20"
 
@@ -458,6 +540,10 @@ Z = V/I = 10∠110°/4∠20°: una reactancia inductiva pura, j2.5 Ω.
 
 Suma de fasores; integrar es dividir el fasor por jω. *Nota: En c) la integral parte de 0, así que se suma la constante que anula h(0): h(t) = 1.25 − 1.25 cos 40t + 0.25 sen 40t.*
 
+??? note "Desarrollo del problema 9.21"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_21.md"
+
 ??? example "Código del problema 9.21"
 
     === "Python"
@@ -479,6 +565,10 @@ Suma de fasores; integrar es dividir el fasor por jω. *Nota: En c) la integral 
 **9.22** — fasor = 454.4∠33.89° V; resultado = $454.4\cos(5t + 33.89^\circ)$ V
 
 Derivar es multiplicar por jω y la integral es dividir por jω: V(10 + j20 + j0.4).
+
+??? note "Desarrollo del problema 9.22"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_22.md"
 
 ??? example "Código del problema 9.22"
 
@@ -502,6 +592,10 @@ Derivar es multiplicar por jω y la integral es dividir por jω: V(10 + j20 + j0
 
 Suma de fasores; sen(ωt + 45°) tiene fasor 1∠−45°.
 
+??? note "Desarrollo del problema 9.23"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_23.md"
+
 ??? example "Código del problema 9.23"
 
     === "Python"
@@ -523,6 +617,10 @@ Suma de fasores; sen(ωt + 45°) tiene fasor 1∠−45°.
 **9.24** — a) v(t) = $7.071\cos(t + 45^\circ)$ V; b) v(t) = $3.43\cos(4t - 111^\circ)$ V
 
 Con fasores la ecuación queda V(jω + 5 + 4/jω) = fuente; se despeja V. *Nota: Se busca la respuesta de estado estable (sin la parte transitoria ni constantes de integración).*
+
+??? note "Desarrollo del problema 9.24"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_24.md"
 
 ??? example "Código del problema 9.24"
 
@@ -546,6 +644,10 @@ Con fasores la ecuación queda V(jω + 5 + 4/jω) = fuente; se despeja V. *Nota:
 
 I = fuente/(coeficientes con d/dt → jω y ∫ → 1/jω). *Nota: Respuesta de estado estable.*
 
+??? note "Desarrollo del problema 9.25"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_25.md"
+
 ??? example "Código del problema 9.25"
 
     === "Python"
@@ -568,6 +670,10 @@ I = fuente/(coeficientes con d/dt → jω y ∫ → 1/jω). *Nota: Respuesta de 
 
 I(j2 + 2 + 1/j2) = 1, es decir I = 1/(2 + j1.5).
 
+??? note "Desarrollo del problema 9.26"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_26.md"
+
 ??? example "Código del problema 9.26"
 
     === "Python"
@@ -589,6 +695,10 @@ I(j2 + 2 + 1/j2) = 1, es decir I = 1/(2 + j1.5).
 **9.27** — V = 0.2894∠−92.44° V; v(t) = $0.2894\cos(377t - 92.44^\circ)$ V
 
 V(j377 + 50 + 100/j377) = 110∠−10°.
+
+??? note "Desarrollo del problema 9.27"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_27.md"
 
 ??? example "Código del problema 9.27"
 
@@ -613,6 +723,10 @@ V(j377 + 50 + 100/j377) = 110∠−10°.
 **9.28** — i(t) = $13.75\cos(377t)$ A
 
 Ley de Ohm: en un resistor la corriente está en fase con la tensión.
+
+??? note "Desarrollo del problema 9.28"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_28.md"
 
 ??? example "Código del problema 9.28"
 
@@ -642,6 +756,10 @@ Ley de Ohm: en un resistor la corriente está en fase con la tensión.
 
 V = I/(jωC) con I = 4∠−65° A y ωC = 2 S: la tensión se atrasa 90° de la corriente.
 
+??? note "Desarrollo del problema 9.29"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_29.md"
+
 ??? example "Código del problema 9.29"
 
     === "SPICE (Interactivo)"
@@ -666,9 +784,15 @@ V = I/(jωC) con I = 4∠−65° A y ωC = 2 S: la tensión se atrasa 90° de la
 
 <div class="problema" id="p9-30" markdown>
 
+[![Esquema del problema 9.30](img/cap09/esquema-problema-9-30.png){ align=right width="160" loading="lazy" }](img/cap09/esquema-problema-9-30.png)
+
 **9.30** — IR = 2.5∠20.00° mA; iR(t) = $2.5\cos(60t + 20^\circ)$ mA; IC = 0.3∠110.00° A; iC(t) = $0.3\cos(60t + 110^\circ)$ A
 
 Cada rama ve toda la tensión: IR = V/R e IC = jωC·V.
+
+??? note "Desarrollo del problema 9.30"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_30.md"
 
 ??? example "Código del problema 9.30"
 
@@ -694,9 +818,15 @@ Cada rama ve toda la tensión: IR = V/R e IC = jωC·V.
 
 <div class="problema" id="p9-31" markdown>
 
+[![Esquema del problema 9.31](img/cap09/esquema-problema-9-31.png){ align=right width="160" loading="lazy" }](img/cap09/esquema-problema-9-31.png)
+
 **9.31** — Z = 127.7∠−51.21° Ω; I = 0.07832∠51.21° A; i(t) = $0.07832\cos(2t + 51.21^\circ)$ A
 
 Z = R + jωL + 1/(jωC) = 80 + j0.48 − j100 Ω; I = V/Z.
+
+??? note "Desarrollo del problema 9.31"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_31.md"
 
 ??? example "Código del problema 9.31"
 
@@ -728,6 +858,10 @@ Z = R + jωL + 1/(jωC) = 80 + j0.48 − j100 Ω; I = V/Z.
 
 Ley de Ohm fasorial: IL = V/Z.
 
+??? note "Desarrollo del problema 9.32"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_32.md"
+
 ??? example "Código del problema 9.32"
 
     === "SPICE (Interactivo)"
@@ -752,9 +886,15 @@ Ley de Ohm fasorial: IL = V/Z.
 
 <div class="problema" id="p9-33" markdown>
 
+[![Esquema del problema 9.33](img/cap09/esquema-problema-9-33.png){ align=right width="160" loading="lazy" }](img/cap09/esquema-problema-9-33.png)
+
 **9.33** — VL = 69.82 V
 
 VR y VL están en cuadratura, así que sus módulos cumplen V² = VR² + VL². *Nota: Los 110 V y 85 V son módulos (lecturas de voltímetro), así que no se restan: 110 − 85 = 25 V sería un error.*
+
+??? note "Desarrollo del problema 9.33"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_33.md"
 
 ??? example "Código del problema 9.33"
 
@@ -780,7 +920,17 @@ VR y VL están en cuadratura, así que sus módulos cumplen V² = VR² + VL². *
 
 vo es la tensión de la rama LC serie: es nula cuando jωL + 1/(jωC) = 0, ω = 1/√(LC).
 
+??? note "Desarrollo del problema 9.34"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_34.md"
+
 ??? example "Código del problema 9.34"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_34.cir"
+        ```
 
     === "Python"
 
@@ -805,6 +955,10 @@ vo es la tensión de la rama LC serie: es nula cuando jωL + 1/(jωC) = 0, ω = 
 **9.35** — I = 4.789∠−16.70° A; i(t) = $4.789\cos(200t - 16.7^\circ)$ A
 
 Z = 10 − j1 + j4 Ω; I = Vs/Z.
+
+??? note "Desarrollo del problema 9.35"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_35.md"
 
 ??? example "Código del problema 9.35"
 
@@ -836,6 +990,10 @@ Z = 10 − j1 + j4 Ω; I = Vs/Z.
 
 Reducción serie-paralelo: Z = 2k + 1k ∥ (j20 + (−j500 ∥ 1k)) Ω; I = Vs/Z.
 
+??? note "Desarrollo del problema 9.36"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_36.md"
+
 ??? example "Código del problema 9.36"
 
     === "SPICE (Interactivo)"
@@ -865,6 +1023,10 @@ Reducción serie-paralelo: Z = 2k + 1k ∥ (j20 + (−j500 ∥ 1k)) Ω; I = Vs/Z
 **9.37** — Y = 0.2512∠−5.71° S
 
 Las admitancias en paralelo se suman: 0.25 − j0.125 + j0.1 S.
+
+??? note "Desarrollo del problema 9.37"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_37.md"
 
 ??? example "Código del problema 9.37"
 
@@ -896,6 +1058,10 @@ Las admitancias en paralelo se suman: 0.25 − j0.125 + j0.1 S.
 
 a) V = Is·(4 ∥ −j2) e i = V/4; b) cada rama ve toda la fuente: i = 50/(4 − j3), v por divisor.
 
+??? note "Desarrollo del problema 9.38"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_38.md"
+
 ??? example "Código del problema 9.38"
 
     === "SPICE (Interactivo)"
@@ -925,6 +1091,10 @@ a) V = Is·(4 ∥ −j2) e i = V/4; b) cada rama ve toda la fuente: i = 50/(4 �
 **9.39** — Zeq = 28.95∠71.60° Ω; I = 0.4145∠−71.60° A
 
 Zeq = 4 + j20 + 16 ∥ j11 Ω; I = V/Zeq.
+
+??? note "Desarrollo del problema 9.39"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_39.md"
 
 ??? example "Código del problema 9.39"
 
@@ -956,6 +1126,10 @@ Zeq = 4 + j20 + 16 ∥ j11 Ω; I = V/Zeq.
 
 Z(ω) = jω + 2 ∥ 1/(j0.05ω) para cada ω; io = 4/Z.
 
+??? note "Desarrollo del problema 9.40"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_40.md"
+
 ??? example "Código del problema 9.40"
 
     === "SPICE (Interactivo)"
@@ -985,6 +1159,10 @@ Z(ω) = jω + 2 ∥ 1/(j0.05ω) para cada ω; io = 4/Z.
 **9.41** — V = 6.325∠−18.43° V; v(t) = $6.325\cos(t - 18.43^\circ)$ V
 
 Divisor de tensión entre 1 Ω y (1 + j) ∥ (−j) Ω.
+
+??? note "Desarrollo del problema 9.41"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_41.md"
 
 ??? example "Código del problema 9.41"
 
@@ -1016,6 +1194,10 @@ Divisor de tensión entre 1 Ω y (1 + j) ∥ (−j) Ω.
 
 Divisor de tensión con 50 ∥ −j100 Ω y j20 Ω; la fuente es 60∠−90° V.
 
+??? note "Desarrollo del problema 9.42"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_42.md"
+
 ??? example "Código del problema 9.42"
 
     === "SPICE (Interactivo)"
@@ -1045,6 +1227,10 @@ Divisor de tensión con 50 ∥ −j100 Ω y j20 Ω; la fuente es 60∠−90° V.
 **9.43** — Io = 0.4997∠−28.85° A
 
 Io = V/[50 + j80 ∥ (100 − j40)].
+
+??? note "Desarrollo del problema 9.43"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_43.md"
 
 ??? example "Código del problema 9.43"
 
@@ -1076,6 +1262,10 @@ Io = V/[50 + j80 ∥ (100 − j40)].
 
 Z = 5 + 4 ∥ j2 ∥ (3 − j1) Ω; i = Vs/Z.
 
+??? note "Desarrollo del problema 9.44"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_44.md"
+
 ??? example "Código del problema 9.44"
 
     === "SPICE (Interactivo)"
@@ -1105,6 +1295,10 @@ Z = 5 + 4 ∥ j2 ∥ (3 − j1) Ω; i = Vs/Z.
 **9.45** — Io = −5 A
 
 Dos divisores de corriente; el 2 Ω en serie con la fuente de corriente no influye.
+
+??? note "Desarrollo del problema 9.45"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_45.md"
 
 ??? example "Código del problema 9.45"
 
@@ -1136,6 +1330,10 @@ Dos divisores de corriente; el 2 Ω en serie con la fuente de corriente no influ
 
 Divisor de corriente entre 4 ∥ j2 Ω y 3 − j1 Ω.
 
+??? note "Desarrollo del problema 9.46"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_46.md"
+
 ??? example "Código del problema 9.46"
 
     === "SPICE (Interactivo)"
@@ -1165,6 +1363,10 @@ Divisor de corriente entre 4 ∥ j2 Ω y 3 − j1 Ω.
 **9.47** — Is = 0.4608∠52.63° A; is(t) = $0.4608\cos(2000t + 52.63^\circ)$ A
 
 Z = 2 + (−j10) ∥ (20 + j4) Ω; Is = V/Z.
+
+??? note "Desarrollo del problema 9.47"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_47.md"
 
 ??? example "Código del problema 9.47"
 
@@ -1196,6 +1398,10 @@ Z = 2 + (−j10) ∥ (20 + j4) Ω; Is = V/Z.
 
 Divisor de tensión hasta b (j20 ∥ (30 − j20) Ω) y luego Ix = Vb/(30 − j20).
 
+??? note "Desarrollo del problema 9.48"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_48.md"
+
 ??? example "Código del problema 9.48"
 
     === "SPICE (Interactivo)"
@@ -1225,6 +1431,10 @@ Divisor de tensión hasta b (j20 ∥ (30 − j20) Ω) y luego Ix = Vb/(30 − j2
 **9.49** — Vs = 1.414∠−135.00° V; vs(t) = $1.414\cos(200t - 135^\circ)$ V
 
 Se recorre hacia atrás: Vb = Ix(1 − j), I = Ix + Vb/j2, Vs = Vb + 2I.
+
+??? note "Desarrollo del problema 9.49"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_49.md"
 
 ??? example "Código del problema 9.49"
 
@@ -1256,6 +1466,10 @@ Se recorre hacia atrás: Vb = Ix(1 − j), I = Ix + Vb/j2, Vs = Vb + 2I.
 
 Divisor de corriente entre −j10 Ω y j10 + 20 Ω; vx = 20·I. *Nota: La «ñ» impresa debajo de vx en la figura es el signo menos de su polaridad (+ arriba).*
 
+??? note "Desarrollo del problema 9.50"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_50.md"
+
 ??? example "Código del problema 9.50"
 
     === "SPICE (Interactivo)"
@@ -1285,6 +1499,10 @@ Divisor de corriente entre −j10 Ω y j10 + 20 Ω; vx = 20·I. *Nota: La «ñ»
 **9.51** — Is = 25∠−53.13° A; is(t) = $25\cos(2t - 53.13^\circ)$ A
 
 La rama de salida lleva 5 A; Va = 5(2 + j1 − j5) V; Is = Va/1 + 5.
+
+??? note "Desarrollo del problema 9.51"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_51.md"
 
 ??? example "Código del problema 9.51"
 
@@ -1316,6 +1534,10 @@ La rama de salida lleva 5 A; Va = 5(2 + j1 − j5) V; Is = Va/1 + 5.
 
 Corriente de la rama b desde Vo, Va = Vo − j5·Ib y LCK en a.
 
+??? note "Desarrollo del problema 9.52"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_52.md"
+
 ??? example "Código del problema 9.52"
 
     === "SPICE (Interactivo)"
@@ -1345,6 +1567,10 @@ Corriente de la rama b desde Vo, Va = Vo − j5·Ib y LCK en a.
 **9.53** — Io = 8.874∠−21.67° A
 
 Análisis nodal con la fuente y su 2 Ω pasados a equivalente de Norton.
+
+??? note "Desarrollo del problema 9.53"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_53.md"
 
 ??? example "Código del problema 9.53"
 
@@ -1376,6 +1602,10 @@ Análisis nodal con la fuente y su 2 Ω pasados a equivalente de Norton.
 
 Desde la carga hacia la fuente: Vc = Io(1 − j1), LCK en c, y en b la corriente de la fuente vuelve por (2 − j2) ∥ j4.
 
+??? note "Desarrollo del problema 9.54"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_54.md"
+
 ??? example "Código del problema 9.54"
 
     === "SPICE (Interactivo)"
@@ -1405,6 +1635,10 @@ Desde la carga hacia la fuente: Vc = Io(1 − j1), LCK en c, y en b la corriente
 **9.55** — Z = 16.64∠−80.31° Ω
 
 IZ = Vo/j8; LCK en b da Vb; Z = (Vb − Vo)/IZ.
+
+??? note "Desarrollo del problema 9.55"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_55.md"
 
 ??? example "Código del problema 9.55"
 
@@ -1438,6 +1672,10 @@ IZ = Vo/j8; LCK en b da Vb; Z = (Vb − Vo)/IZ.
 
 Z = 12 − j53.05 + (j22.62 ∥ 40) Ω.
 
+??? note "Desarrollo del problema 9.56"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_56.md"
+
 ??? example "Código del problema 9.56"
 
     === "SPICE (Interactivo)"
@@ -1467,6 +1705,10 @@ Z = 12 − j53.05 + (j22.62 ∥ 40) Ω.
 **9.57** — Yen = 0.3492∠−24.78° S
 
 Zen = 1 + j2 ∥ (2 − j1) Ω; Yen = 1/Zen.
+
+??? note "Desarrollo del problema 9.57"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_57.md"
 
 ??? example "Código del problema 9.57"
 
@@ -1498,6 +1740,10 @@ Zen = 1 + j2 ∥ (2 − j1) Ω; Yen = 1/Zen.
 
 Paralelo de 400 − j50 Ω y 1000 + j1000 Ω.
 
+??? note "Desarrollo del problema 9.58"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_58.md"
+
 ??? example "Código del problema 9.58"
 
     === "SPICE (Interactivo)"
@@ -1527,6 +1773,10 @@ Paralelo de 400 − j50 Ω y 1000 + j1000 Ω.
 **9.59** — Zen = 3.691∠42.81° Ω
 
 Paralelo de j5 Ω y 5 − j0.4 Ω.
+
+??? note "Desarrollo del problema 9.59"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_59.md"
 
 ??? example "Código del problema 9.59"
 
@@ -1558,6 +1808,10 @@ Paralelo de j5 Ω y 5 − j0.4 Ω.
 
 Reducción serie-paralelo. *Nota: La impedancia del capacitor aparece impresa como «ñj50 Ω»; la «ñ» es un signo menos mal convertido, así que vale −j50 Ω.*
 
+??? note "Desarrollo del problema 9.60"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_60.md"
+
 ??? example "Código del problema 9.60"
 
     === "SPICE (Interactivo)"
@@ -1587,6 +1841,10 @@ Reducción serie-paralelo. *Nota: La impedancia del capacitor aparece impresa co
 **9.61** — Zeq = 1.118∠26.57° Ω
 
 Suma de las cuatro admitancias. *Nota: El terminal superior llega al marco exterior, que es un solo nodo: rodea la figura y toca el extremo externo de cada impedancia; el terminal inferior llega, por la diagonal, al nodo central. Las cuatro impedancias quedan en paralelo entre los terminales.*
+
+??? note "Desarrollo del problema 9.61"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_61.md"
 
 ??? example "Código del problema 9.61"
 
@@ -1618,6 +1876,10 @@ Suma de las cuatro admitancias. *Nota: El terminal superior llega al marco exter
 
 Con una corriente de prueba I: v = 50I y V = I(50 + j20 − j100) + 2v, así que Zen = 150 − j80 Ω.
 
+??? note "Desarrollo del problema 9.62"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_62.md"
+
 ??? example "Código del problema 9.62"
 
     === "SPICE (Interactivo)"
@@ -1647,6 +1909,10 @@ Con una corriente de prueba I: v = 50I y V = I(50 + j20 − j100) + 2v, así que
 **9.63** — ZT = 35.37∠−11.30° Ω
 
 Análisis nodal con 1 A inyectado en el terminal: ZT es la tensión resultante. *Nota: El 10 Ω inferior y el −j16 Ω inferior forman una rama serie de n a g.*
+
+??? note "Desarrollo del problema 9.63"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_63.md"
 
 ??? example "Código del problema 9.63"
 
@@ -1678,6 +1944,10 @@ Análisis nodal con 1 A inyectado en el terminal: ZT es la tensión resultante. 
 
 ZT = 4 + (−j10) ∥ (6 + j8) Ω; I = V/ZT.
 
+??? note "Desarrollo del problema 9.64"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_64.md"
+
 ??? example "Código del problema 9.64"
 
     === "SPICE (Interactivo)"
@@ -1707,6 +1977,10 @@ ZT = 4 + (−j10) ∥ (6 + j8) Ω; I = V/ZT.
 **9.65** — ZT = 6.917∠9.10° Ω; I = 17.35∠0.90° A
 
 ZT = 2 + (4 − j6) ∥ (3 + j4) Ω; I = V/ZT.
+
+??? note "Desarrollo del problema 9.65"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_65.md"
 
 ??? example "Código del problema 9.65"
 
@@ -1738,6 +2012,10 @@ ZT = 2 + (4 − j6) ∥ (3 + j4) Ω; I = V/ZT.
 
 Dos divisores de tensión; Vab = Va − Vb.
 
+??? note "Desarrollo del problema 9.66"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_66.md"
+
 ??? example "Código del problema 9.66"
 
     === "SPICE (Interactivo)"
@@ -1767,6 +2045,10 @@ Dos divisores de tensión; Vab = Va − Vb.
 **9.67** — a) Yen = 0.01482∠−20.22° S; b) Yen = 0.0197∠74.56° S
 
 a) 60 + j20 ∥ (60 − j80) Ω; b) −j50 + 30 ∥ 60 ∥ (40 + j10) Ω; Y = 1/Z. *Nota: En b) el 60 Ω diagonal va del nodo del 30 Ω a la esquina inferior derecha, que es el nodo de referencia: queda en paralelo con el 30 Ω.*
+
+??? note "Desarrollo del problema 9.67"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_67.md"
 
 ??? example "Código del problema 9.67"
 
@@ -1798,6 +2080,10 @@ a) 60 + j20 ∥ (60 − j80) Ω; b) −j50 + 30 ∥ 60 ∥ (40 + j10) Ω; Y = 1/
 
 Suma de las admitancias de las ramas.
 
+??? note "Desarrollo del problema 9.68"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_68.md"
+
 ??? example "Código del problema 9.68"
 
     === "SPICE (Interactivo)"
@@ -1827,6 +2113,10 @@ Suma de las admitancias de las ramas.
 **9.69** — Yeq = 1.789∠21.81° S
 
 Con admitancias, en paralelo se suman y en serie se combinan como resistencias en paralelo.
+
+??? note "Desarrollo del problema 9.69"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_69.md"
 
 ??? example "Código del problema 9.69"
 
@@ -1858,6 +2148,10 @@ Con admitancias, en paralelo se suman y en serie se combinan como resistencias e
 
 Análisis nodal con 1 A inyectado entre terminales.
 
+??? note "Desarrollo del problema 9.70"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_70.md"
+
 ??? example "Código del problema 9.70"
 
     === "SPICE (Interactivo)"
@@ -1887,6 +2181,10 @@ Análisis nodal con 1 A inyectado entre terminales.
 **9.71** — Zeq = 2.473∠−64.65° Ω
 
 Análisis nodal con 1 A inyectado entre terminales. *Nota: En el cruce del lado derecho (el cable del 2 Ω con la vertical que une j4 y −j2) se lee una unión: es el nodo del terminal superior.*
+
+??? note "Desarrollo del problema 9.71"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_71.md"
 
 ??? example "Código del problema 9.71"
 
@@ -1918,6 +2216,10 @@ Análisis nodal con 1 A inyectado entre terminales. *Nota: En el cruce del lado 
 
 Análisis nodal con 1 A inyectado entre a y b. *Nota: Los −j9 Ω de t–u y u–q están en serie (u no toca nada más); los tres j6 Ω forman un triángulo a–t–p que también se resuelve con estrella-delta.*
 
+??? note "Desarrollo del problema 9.72"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_72.md"
+
 ??? example "Código del problema 9.72"
 
     === "SPICE (Interactivo)"
@@ -1948,6 +2250,10 @@ Análisis nodal con 1 A inyectado entre a y b. *Nota: Los −j9 Ω de t–u y u�
 
 Análisis nodal con 1 A inyectado entre a y b.
 
+??? note "Desarrollo del problema 9.73"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_73.md"
+
 ??? example "Código del problema 9.73"
 
     === "SPICE (Interactivo)"
@@ -1974,9 +2280,15 @@ Análisis nodal con 1 A inyectado entre a y b.
 
 <div class="problema" id="p9-74" markdown>
 
+[![Esquema del problema 9.74](img/cap09/esquema-problema-9-74.png){ align=right width="160" loading="lazy" }](img/cap09/esquema-problema-9-74.png)
+
 **9.74** — ω = 1000 rad/s; R = 10 Ω; L = 10 mH; Vo/Vi = 0.3333∠90.00°
 
 Dos etapas R serie y L en derivación (salida en la segunda L) con R = ωL: Vo/Vi = −X²/(R² − X² + j3RX) = j/3. *Nota: Hay otras respuestas válidas: una sola etapa RL sólo se acerca a 90° cuando ωL es mucho menor que R, y cualquier par R = ωL sirve a la frecuencia elegida.*
+
+??? note "Desarrollo del problema 9.74"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_74.md"
 
 ??? example "Código del problema 9.74"
 
@@ -2002,9 +2314,15 @@ Dos etapas R serie y L en derivación (salida en la segunda L) con R = ωL: Vo/V
 
 <div class="problema" id="p9-75" markdown>
 
+[![Esquema del problema 9.75](img/cap09/esquema-problema-9-75.png){ align=right width="160" loading="lazy" }](img/cap09/esquema-problema-9-75.png)
+
 **9.75** — ω = 1000 rad/s; R = 1 kΩ; C = 1 µF; Vo/Vi = 0.3333∠90.00°; vo(t) con vi = sen ωt = $\tfrac{1}{3}\cos(1000t)$
 
 cos ωt = sen(ωt + 90°): hace falta adelantar 90°. Dos etapas C serie y R en derivación con 1/(ωC) = R dan Vo/Vi = j/3. *Nota: Hay otras respuestas válidas (por ejemplo, el desfasador RL del 9.74); la salida es un tercio de la entrada, así que se puede agregar un amplificador de ganancia 3.*
+
+??? note "Desarrollo del problema 9.75"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_75.md"
 
 ??? example "Código del problema 9.75"
 
@@ -2034,6 +2352,10 @@ cos ωt = sen(ωt + 90°): hace falta adelantar 90°. Dos etapas C serie y R en 
 
 Todo en coseno con amplitud positiva y se restan las fases. *Nota: En b) la diferencia es exactamente 180°: las dos están en oposición y es equivalente decir que v1 adelanta o atrasa 180°.*
 
+??? note "Desarrollo del problema 9.76"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_76.md"
+
 ??? example "Código del problema 9.76"
 
     === "Python"
@@ -2057,6 +2379,10 @@ Todo en coseno con amplitud positiva y se restan las fases. *Nota: En b) la dife
 **9.77** — a) desfase = −51.49°; b) f = 1.592 MHz
 
 Vo/Vi = 1/(1 + jωRC): la salida se atrasa arctan(ωRC); 45° cuando ωRC = 1.
+
+??? note "Desarrollo del problema 9.77"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_77.md"
 
 ??? example "Código del problema 9.77"
 
@@ -2082,9 +2408,15 @@ Vo/Vi = 1/(1 + jωRC): la salida se atrasa arctan(ωRC); 45° cuando ωRC = 1.
 
 <div class="problema" id="p9-78" markdown>
 
+[![Esquema del problema 9.78](img/cap09/esquema-problema-9-78.png){ align=right width="160" loading="lazy" }](img/cap09/esquema-problema-9-78.png)
+
 **9.78** — R = 13.33 Ω; X = 6 Ω
 
 Yeq = 1/R + 1/(8 + j(6 − X)) = 0.2 S, real: X = 6 Ω y 1/R = 0.2 − 0.125 S.
+
+??? note "Desarrollo del problema 9.78"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_78.md"
 
 ??? example "Código del problema 9.78"
 
@@ -2109,6 +2441,10 @@ Yeq = 1/R + 1/(8 + j(6 − X)) = 0.2 S, real: X = 6 Ω y 1/R = 0.2 − 0.125 S.
 **9.79** — Vo/Vi = 0.1536∠140.19°; a) desfase = 140.2°; b) tipo = adelanto; c) |Vo| = 18.44 V
 
 Se recorre la escalera desde la salida (Vo = 1) hacia la entrada.
+
+??? note "Desarrollo del problema 9.79"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_79.md"
 
 ??? example "Código del problema 9.79"
 
@@ -2140,6 +2476,10 @@ Se recorre la escalera desde la salida (Vo = 1) hacia la entrada.
 
 Divisor de tensión Vo = Vi·jωL/(R + 50 + jωL); el adelanto es 90° − arctan(ωL/(R + 50)), 45° cuando R + 50 = ωL.
 
+??? note "Desarrollo del problema 9.80"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_80.md"
+
 ??? example "Código del problema 9.80"
 
     === "SPICE (Interactivo)"
@@ -2170,6 +2510,10 @@ Divisor de tensión Vo = Vi·jωL/(R + 50 + jωL); el adelanto es 90° − arcta
 
 Equilibrio Zx = Z3·Z2/Z1 = 3(600 + 1/jωC2): una resistencia de 1.8 kΩ en serie con C2/3. *Nota: El resultado no depende de la frecuencia.*
 
+??? note "Desarrollo del problema 9.81"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_81.md"
+
 ??? example "Código del problema 9.81"
 
     === "Python"
@@ -2188,9 +2532,15 @@ Equilibrio Zx = Z3·Z2/Z1 = 3(600 + 1/jωC2): una resistencia de 1.8 kΩ en seri
 
 <div class="problema" id="p9-82" markdown>
 
+[![Figura 9.38 del libro](img/cap09/fig-9-38.png){ align=right width="160" loading="lazy" }](img/cap09/fig-9-38.png)
+
 **9.82** — Cx = 2 µF
 
 Equilibrio R1/(jωCx) = R2/(jωCs): Cx = (R1/R2)·Cs.
+
+??? note "Desarrollo del problema 9.82"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_82.md"
 
 ??? example "Código del problema 9.82"
 
@@ -2210,9 +2560,15 @@ Equilibrio R1/(jωCx) = R2/(jωCs): Cx = (R1/R2)·Cs.
 
 <div class="problema" id="p9-83" markdown>
 
+[![Figura 9.38 del libro](img/cap09/fig-9-38.png){ align=right width="160" loading="lazy" }](img/cap09/fig-9-38.png)
+
 **9.83** — Lx = 104.2 mH
 
 Equilibrio R1·jωLx = R2·jωLs: Lx = (R2/R1)·Ls.
+
+??? note "Desarrollo del problema 9.83"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_83.md"
 
 ??? example "Código del problema 9.83"
 
@@ -2238,6 +2594,10 @@ Equilibrio R1·jωLx = R2·jωLs: Lx = (R2/R1)·Ls.
 
 Equilibrio Rx + jωLx = R2·R3·(1/R1 + jωCs): se igualan partes real e imaginaria, Rx = R2R3/R1 y Lx = R2R3Cs.
 
+??? note "Desarrollo del problema 9.84"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_84.md"
+
 ??? example "Código del problema 9.84"
 
     === "Python"
@@ -2262,7 +2622,17 @@ Equilibrio Rx + jωLx = R2·R3·(1/R1 + jωCs): se igualan partes real e imagina
 
 Equilibrio (R2 + 1/jωC2)(1/R4 + jωC4) = R1/R3; la parte imaginaria se anula con ω²R2R4C2C4 = 1. *Nota: El ejemplo usa R1 = 2 kΩ y R2 = R3 = R4 = 1 kΩ, C2 = C4 = 1 µF, que cumplen la condición de las partes reales.*
 
+??? note "Desarrollo del problema 9.85"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_85.md"
+
 ??? example "Código del problema 9.85"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap09/problemas/problema_9_85.cir"
+        ```
 
     === "Python"
 
@@ -2287,6 +2657,10 @@ Equilibrio (R2 + 1/jωC2)(1/R4 + jωC4) = R1/R3; la parte imaginaria se anula co
 **9.86** — Z = 227.9∠−18.31° Ω
 
 Suma de admitancias e inversa.
+
+??? note "Desarrollo del problema 9.86"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_86.md"
 
 ??? example "Código del problema 9.86"
 
@@ -2318,6 +2692,10 @@ Suma de admitancias e inversa.
 
 Paralelo de 50 − j39.79 Ω, 80 + j125.7 Ω y 100 Ω.
 
+??? note "Desarrollo del problema 9.87"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_87.md"
+
 ??? example "Código del problema 9.87"
 
     === "SPICE (Interactivo)"
@@ -2347,6 +2725,10 @@ Paralelo de 50 − j39.79 Ω, 80 + j125.7 Ω y 100 Ω.
 **9.88** — a) Z = 120.4∠−4.76° Ω; b) Z = 136.5∠−28.44° Ω
 
 A mitad de frecuencia las reactancias inductivas se reducen a la mitad y las capacitivas se duplican.
+
+??? note "Desarrollo del problema 9.88"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_88.md"
 
 ??? example "Código del problema 9.88"
 
@@ -2378,6 +2760,10 @@ A mitad de frecuencia las reactancias inductivas se reducen a la mitad y las cap
 
 La susceptancia −1/(ωL) del inductor debe cancelar la de la carga: ωL = 1/B.
 
+??? note "Desarrollo del problema 9.89"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_89.md"
+
 ??? example "Código del problema 9.89"
 
     === "Python"
@@ -2401,6 +2787,10 @@ La susceptancia −1/(ωL) del inductor debe cancelar la de la carga: ωL = 1/B.
 **9.90** — R = 102.8 Ω; L = 378.9 mH
 
 I = 50/80 A; el módulo de 80 + R + jX es 145/I y el de R + jX es 110/I; restando los cuadrados resulta R.
+
+??? note "Desarrollo del problema 9.90"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_90.md"
 
 ??? example "Código del problema 9.90"
 
@@ -2426,6 +2816,10 @@ I = 50/80 A; el módulo de 80 + R + jX es 145/I y el de R + jX es 110/I; restand
 
 La reactancia del capacitor, −1/(ωC), cancela la parte imaginaria del paralelo.
 
+??? note "Desarrollo del problema 9.91"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_91.md"
+
 ??? example "Código del problema 9.91"
 
     === "Python"
@@ -2447,6 +2841,10 @@ La reactancia del capacitor, −1/(ωC), cancela la parte imaginaria del paralel
 **9.92** — a) Zo = 471.4∠13.50° Ω; b) γ = 0.2121∠61.50°
 
 Raíz de un complejo: raíz del módulo y mitad del ángulo. *Nota: Se toma la raíz principal; la otra difiere en 180° (signo opuesto).*
+
+??? note "Desarrollo del problema 9.92"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_92.md"
 
 ??? example "Código del problema 9.92"
 
@@ -2471,6 +2869,10 @@ Raíz de un complejo: raíz del módulo y mitad del ángulo. *Nota: Se toma la r
 **9.93** — IL = 3.592∠−38.66° A
 
 Todo en serie: IL = Vs/(Zs + 2Zl + ZL).
+
+??? note "Desarrollo del problema 9.93"
+
+    --8<-- "src/course/respuestas/cap09/desarrollo/problema_9_93.md"
 
 ??? example "Código del problema 9.93"
 

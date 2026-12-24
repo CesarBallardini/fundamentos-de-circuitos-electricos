@@ -1,0 +1,15 @@
+Problema 10.41 - respuesta de un RC serie a una suma de dos senoides (figura 10.86)
+* vs = 6 cos 2t + 4 sen 4t V: fasores 6/0 grados (omega = 2) y 4/-90 grados (omega = 4).
+* Nodos: s (+ de la fuente), o (entre el capacitor de 0.25 F y el resistor de 2 ohm); vo = v(o).
+V1_2 s2 0 AC 6 0
+C1_2 s2 o2 0.5
+R1_2 o2 0 2
+V1_4 s4 0 AC 4 -90
+C1_4 s4 o4 1
+R1_4 o4 0 2
+* respuesta: vo(t) w2 = v(o2)
+* respuesta: vo(t) w4 = v(o4)
+* Un solo punto de frecuencia: omega = 1 rad/s, f = 1/(2 pi) Hz; cada copia lleva L y C multiplicados
+* por su pulsacion, asi que jL y 1/(jC) son las impedancias a esa pulsacion.
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

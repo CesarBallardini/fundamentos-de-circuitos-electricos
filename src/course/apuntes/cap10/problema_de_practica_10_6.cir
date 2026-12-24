@@ -1,0 +1,17 @@
+Problema de practica 10.6 - superposicion con dos frecuencias (figura 10.15), un solo .ac a 5 rad/s
+* Copia 1 (fuente de 30 sen 5t V = 30 cos(5t - 90) V, la de corriente abierta).
+V11 s1 0 AC 30 -90
+R11 s1 o1 8
+C11 o1 0 0.2
+L11 o1 0 1
+* Copia 2 (fuente de 2 cos 10t A, la de tension en corto): para simularla a 5 rad/s, la bobina y el capacitor
+* se escalan por 10/5 (2 H y 0.4 F tienen a 5 rad/s las impedancias de 1 H y 0.2 F a 10 rad/s).
+R12 o2 0 8
+C12 o2 0 0.4
+L12 o2 0 2
+I12 0 o2 AC 2 0
+* respuesta: Vo a 5 rad/s = v(o1)
+* respuesta: Vo a 10 rad/s = v(o2)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 5/(2 pi) Hz
+.ac lin 1 0.7957747154594768 0.7957747154594768
+.end

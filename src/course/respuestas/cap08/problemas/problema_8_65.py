@@ -146,11 +146,13 @@ def amortiguamiento(f):
 
 
 def transitorio(nombre, unidad, f, escala=1.0, derivada=True):
-    """Valor inicial, derivada inicial, valor final y la expresión de una respuesta, con la unidad en la clave."""
+    """Valor inicial, derivada inicial y la expresión de una respuesta, con la unidad en la clave.
+
+    No hay valor final: una raíz es positiva y la respuesta crece sin límite.
+    """
     resultado = {f'{nombre}(0+) [{unidad}]': f.inicial * escala}
     if derivada:
         resultado[f'd{nombre}/dt(0+) [{unidad}/s]'] = f.derivada0 * escala
-    resultado[f'{nombre}(∞) [{unidad}]'] = f.final * escala
     resultado[f'{nombre}(t) [{unidad}]'] = formula(f, escala)
     return resultado
 

@@ -1,0 +1,13 @@
+Problema 9.34 - 50 cos wt V, 2 ohm y la rama 5 mF + 20 mH, cuya tension es vo
+* Nodos a (+ de la fuente), b (vo, arriba del capacitor), c (entre el capacitor y el inductor).
+* vo = Vs (jX)/(2 + jX), con X = wL - 1/(wC): su parte imaginaria cambia de signo justo donde X = 0,
+* que es donde vo se anula. Un barrido lineal fino alrededor de 100 rad/s ubica ese cruce.
+Vs a 0 DC 0 AC 50
+R1 a b 2
+C1 b c 5m
+L1 c 0 20m
+.meas ac f0 when vi(b)=0
+.meas ac w0 param='6.283185307179586*f0'
+* respuesta: ω = w0
+.ac lin 20001 10 20
+.end

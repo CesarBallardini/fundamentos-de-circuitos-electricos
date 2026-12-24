@@ -1,0 +1,16 @@
+Problema de practica 10.4 - superlazo en un puente (figura 10.11)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Nodos: s (+ de la fuente), t, l, r (vertices del puente) y b = 0. Vm mide Io en el resistor de 10 ohm.
+V1 s 0 AC 50 0
+Vm s s2 0
+R1 s2 t 10
+C1 t l 0.25
+L1 t r 8
+R2 l 0 5
+C2 r 0 {1/6}
+I1 l r AC 2 0
+* respuesta: Io = i(vm)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

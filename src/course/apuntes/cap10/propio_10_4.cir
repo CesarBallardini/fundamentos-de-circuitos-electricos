@@ -1,0 +1,21 @@
+Ejemplo propio 10.4 - la red de tres barras con el generador en la forma de Norton (datos supuestos)
+* El generador es una fuente de corriente de EG/(j25) = 4480 /-84 A que entra a la barra 1, con su reactancia de
+* j25 ohm (L = 25/(100 pi) H, con cinco cifras) de la barra a tierra. Las tensiones de barra son las del ejemplo propio 10.1.
+IN 0 1 AC 4480 -84
+LG 1 0 79.577m
+VR r 0 AC 108k 0
+LR r 3 25.465m
+R12 1 a 9.6
+L12 a 2 101.86m
+R13 1 b 14.4
+L13 b 3 152.79m
+R23 2 c 6
+L23 c 3 63.662m
+RC 2 d 200
+LC d 0 190.99m
+CB 2 0 3.1831u
+* respuesta: V1 = v(1)
+* respuesta: V2 = v(2)
+* respuesta: V3 = v(3)
+.ac lin 1 50 50
+.end

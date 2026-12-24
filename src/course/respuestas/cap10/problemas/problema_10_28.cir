@@ -1,4 +1,4 @@
-Problema 10.28 - dos mallas con ramas RL y RC (figura 10.77), omega = 4 rad/s
+Problema 10.28 - dos mallas con ramas RL y RC (figura 10.76), omega = 4 rad/s
 * I1 sale por el + de v1; I2 entra por el + de v2.
 V1 s 0 AC 10 0
 R1 s x 1

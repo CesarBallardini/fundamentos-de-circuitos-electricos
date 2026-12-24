@@ -1,0 +1,21 @@
+Problema de practica 8.2 - 2u(t) A y 1/5 F en a; 5 ohm de a a b; 2 H y una fuente de 3 A de b a tierra
+* La fuente de 2 A es una PWL que sube en 1 ns. Vm mide iL, hacia abajo; vC = v(a); vR = v(a) - v(b).
+I1 0 a PWL(0 0 1n 2)
+C1 a 0 0.2
+R5 a b 5
+Vm b b2 0
+L1 b2 0 2
+I3 b 0 3
+.options method=gear
+.tran 1m 30 0 1m
+.meas tran il0 find i(Vm) at=100n
+.meas tran vc1 find v(a) at=1
+.meas tran ilinf find i(Vm) at=30
+.meas tran vcinf find v(a) at=30
+.meas tran vrinf find par('v(a)-v(b)') at=30
+* respuesta: iL(0+) = il0
+* respuesta: vC(1 s) = vc1
+* respuesta: iL(∞) = ilinf
+* respuesta: vC(∞) = vcinf
+* respuesta: vR(∞) = vrinf
+.end

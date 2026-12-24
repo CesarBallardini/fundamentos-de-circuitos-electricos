@@ -1,4 +1,4 @@
-Problema 10.59 - impedancia de salida con una fuente controlada (figura 10.108)
+Problema 10.59 - impedancia de salida con una fuente controlada (figura 10.102)
 * El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
 * un capacitor de 1/X F.
 * G1 inyecta 0.2 Vo = 0.2 (v(m) - v(b)) en el nodo m. La fuente de prueba de 1 A entra por la salida s:

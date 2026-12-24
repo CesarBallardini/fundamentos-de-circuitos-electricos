@@ -1,4 +1,4 @@
-Problema 10.72 - seguidor de tension despues de un RC (figura 10.121), omega = 1e4 rad/s
+Problema 10.72 - seguidor de tension despues de un RC (figura 10.115), omega = 1e4 rad/s
 * Cada amplificador operacional ideal es una fuente E de ganancia 1e9 entre sus entradas (+ y -).
 * Vm (0 V) mide io, que baja por el resistor de 100 kohm.
 V1 s 0 AC 4 0

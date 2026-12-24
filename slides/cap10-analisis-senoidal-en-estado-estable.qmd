@@ -1997,8 +1997,9 @@ Sección 10.8, ejemplo 10.13, figura 10.36 y listado, pp. 433–434.
 ::: {.notes}
 Al sustituir, queda una sola ecuación para la tensión de salida, que resulta 1.550 volts con menos 95.18 grados, como en el listado del libro y en ngspice.
 La tensión del capacitor es 1.632 volts con menos 93.74 grados, y su corriente, que la adelanta 90 grados, 3.264 miliamperes con menos 3.74 grados.
-El control más corto no requiere resolver nada: la fase de esa corriente tiene que estar cerca de menos 5 grados, porque la tensión del capacitor es casi la de salida.
+Sin resolver nada, esa fase debe quedar cerca de menos 5 grados, porque la tensión del capacitor es casi la de salida.
 Errata del libro: ejemplo 10.13, pp. 433–434, dice IP(V_PRINT3) = −3.743E+01 en el listado, y en el texto I_o = 3.264∠−37.43° mA e i_o = 3.264 cos(1000t − 37.43°) mA; debe decir −3.743E+00, I_o = 3.264∠−3.74° mA e i_o = 3.264 cos(1000t − 3.74°) mA, porque I_o es la corriente del capacitor de 2 µF, que adelanta 90° a su tensión de 1.632∠−93.74° V.
+Errata del libro: problema de práctica 10.13, p. 434, figura 10.37, dice 10 cos 3000t A; debe decir 10 cos 3000t V, porque la fuente tiene el símbolo de una fuente de tensión y la respuesta del libro, vₒ = 0.2682 cos(3000t − 154.6°) V, corresponde a una fuente de 10 V.
 :::
 
 ## Ejemplo 10.14 del libro: un circuito dado con impedancias

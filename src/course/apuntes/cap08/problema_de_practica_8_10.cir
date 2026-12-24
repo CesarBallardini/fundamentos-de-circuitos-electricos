@@ -1,0 +1,14 @@
+Problema de practica 8.10 - 5u(t) V, 1 ohm, 1/2 F, 1 ohm y 1/3 F
+* La fuente es una PWL que sube en 1 ns; vo = v(n1) - v(n2).
+Vs s 0 PWL(0 0 1n 5)
+R1 s n1 1
+C1 n1 0 0.5
+R2 n1 n2 1
+C2 n2 0 {1/3}
+.options method=gear
+.tran 0.1m 2.5 0 0.1m
+.meas tran vo05 find par('v(n1)-v(n2)') at=0.5
+.meas tran vo2 find par('v(n1)-v(n2)') at=2
+* respuesta: vo(0.5 s) = vo05
+* respuesta: vo(2 s) = vo2
+.end

@@ -2,7 +2,8 @@
 
 Figura 9.37 a 2 kHz: Z1 = 1 kΩ, Z2 = 4.2 kΩ y Z3 = 1.5 MΩ en paralelo con 12 pF. El equilibrio,
 Zx = (Z2/Z1)·Z3, da Zx; como serie, Rx es su parte real y Cx = −1/(ω·Im Zx); como paralelo, Rp = |Zx|²/Re Zx y
-Cp = −Im Zx/(ω|Zx|²). Las impedancias van en MΩ.
+Cp = −Im Zx/(ω|Zx|²). Las impedancias van en MΩ. Con Vs = 10 V (la amplitud del listado de PSpice del libro),
+V1 (sobre Z2) y V2 (sobre Zx, en serie o en paralelo) resultan iguales: el puente queda equilibrado.
 
 Respuesta del libro: Zx = 5.993 − j1.356 MΩ; serie: 5.993 MΩ y 58.69 pF; paralelo: 6.3 MΩ y 2.857 pF (el libro
 imprime 2.852 µF, una errata).
@@ -20,12 +21,21 @@ def resolver():
     Z1, Z2 = 1e-3, 4.2e-3  # 1 kΩ y 4.2 kΩ, en MΩ
     Zx = Z2 / Z1 * Z3  # equilibrio: Zx = (Z2/Z1)·Z3
     modulo2 = abs(Zx) ** 2
+    Rs, Cs = Zx.real, -1 / (omega * Zx.imag * 1e6)  # serie, en MΩ y F
+    Rp, Cp = modulo2 / Zx.real, -Zx.imag / (omega * modulo2 * 1e6)  # paralelo, en MΩ y F
+    # Con Vs = 10 V (la amplitud del listado de PSpice del libro), los puntos medios quedan a la misma tensión.
+    Vs = 10
+    Z_serie = Rs + 1 / (1j * omega * Cs * 1e6)
+    Z_paralelo = 1 / (1 / Rp + 1j * omega * Cp * 1e6)
     return {
         'Zx [MΩ]': Zx,
-        'Rx serie [MΩ]': Zx.real,
-        'Cx serie [pF]': -1 / (omega * Zx.imag * 1e6) * 1e12,
-        'Rx paralelo [MΩ]': modulo2 / Zx.real,
-        'Cx paralelo [pF]': -Zx.imag / (omega * modulo2 * 1e6) * 1e12,
+        'Rx serie [MΩ]': Rs,
+        'Cx serie [pF]': Cs * 1e12,
+        'Rx paralelo [MΩ]': Rp,
+        'Cx paralelo [pF]': Cp * 1e12,
+        'V1 [V]': Z2 / (Z1 + Z2) * Vs,
+        'V2 serie [V]': Z_serie / (Z3 + Z_serie) * Vs,
+        'V2 paralelo [V]': Z_paralelo / (Z3 + Z_paralelo) * Vs,
     }
 
 

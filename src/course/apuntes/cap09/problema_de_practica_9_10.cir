@@ -1,0 +1,13 @@
+Problema de practica 9.10 - impedancia de entrada a 10 rad/s (figura 9.24)
+* Fuente de prueba de 1 A (fasor 1 0) en el terminal t: el fasor v(t) en volts es Zent en ohms.
+Iprueba 0 t DC 0 AC 1
+C1 t a 2m
+R1 a b 20
+* 4 mF de b a la referencia, y la rama 2 H + 50 ohm en paralelo con el.
+C2 b 0 4m
+L1 b c 2
+R2 c 0 50
+* respuesta: Zent = v(t)
+* omega = 10 rad/s: f = omega/(2 pi) = 1.591549431 Hz
+.ac lin 1 1.5915494309189535 1.5915494309189535
+.end

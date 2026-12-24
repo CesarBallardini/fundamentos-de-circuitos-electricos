@@ -223,12 +223,16 @@ def _amortiguamiento(f):
     return resultado
 
 
-def _transitorio(nombre, unidad, f, escala=1.0, derivada=True):
-    """Claves estándar de una respuesta transitoria: valor inicial, derivada inicial, valor final y la expresión."""
+def _transitorio(nombre, unidad, f, escala=1.0, derivada=True, final=True):
+    """Claves estándar de una respuesta transitoria: valor inicial, derivada inicial, valor final y la expresión.
+
+    final=False omite el valor final, que no existe cuando una raíz es positiva (la respuesta crece sin límite).
+    """
     resultado = {f'{nombre}(0+) [{unidad}]': f.inicial * escala}
     if derivada:
         resultado[f'd{nombre}/dt(0+) [{unidad}/s]'] = f.derivada0 * escala
-    resultado[f'{nombre}(∞) [{unidad}]'] = f.final * escala
+    if final:
+        resultado[f'{nombre}(∞) [{unidad}]'] = f.final * escala
     resultado[f'{nombre}(t) [{unidad}]'] = _formula(f, escala)
     return resultado
 
@@ -1385,7 +1389,7 @@ def problema_8_65():
         'ecuación': '$\\frac{d^2v_o}{dt^2} - \\frac{v_o}{R^2C^2} = 0$',
         'ecuación numérica': _edo('v_o', 0.0, f.a0, '0'),
         **_amortiguamiento(f),
-        **_transitorio('vo', 'V', f),
+        **_transitorio('vo', 'V', f, final=False),
         'metodo': 'Cada integrador da dvsalida/dt = −ventrada/(RC); la salida 1 vale −v1 y vo = −v2.',
         'nota': 'Dos inversiones en el lazo dan realimentación positiva: la respuesta crece sin límite (en un '
         'amplificador real, hasta saturarse).',

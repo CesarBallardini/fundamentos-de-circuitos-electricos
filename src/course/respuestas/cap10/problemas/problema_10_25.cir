@@ -1,4 +1,4 @@
-Problema 10.25 - dos mallas con dos fuentes de tension (figura 10.74), omega = 2 rad/s
+Problema 10.25 - dos mallas con dos fuentes de tension (figura 10.73), omega = 2 rad/s
 * 6 sen 2t V = 6 cos(2t - 90) V. Vm (0 V) mide io, que baja por el capacitor.
 V1 s 0 AC 10 0
 R1 s a 4

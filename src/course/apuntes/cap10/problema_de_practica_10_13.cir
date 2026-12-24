@@ -1,0 +1,15 @@
+Problema de practica 10.13 - una fuente dependiente (figura 10.37), omega = 3000 rad/s
+* La fuente de 10 cos 3000t es de tension (el simbolo de la figura); Vm mide io en la rama de 3 kohm.
+V1 s 0 AC 10 0
+R1 s a 2k
+C1 a 0 1u
+L1 a b 2
+R2 b 0 1k
+Vm a x 0
+R3 x d 3k
+E1 d 0 b 0 2
+* respuesta: Vo = v(b)
+* respuesta: Io = i(vm)
+* Un solo punto de frecuencia: f = omega/(2 pi) = 3000/(2 pi) Hz
+.ac lin 1 477.46482927568604 477.46482927568604
+.end

@@ -1,0 +1,35 @@
+Problema 10.47 - superposicion de tres fuentes: cd, omega = 1 y omega = 3 rad/s (figura 10.92)
+* Nodos: s (+ de 10 sen(t - 30) V, fasor 10/-120 grados), m (entre 1 ohm y 1/6 F), a (2 ohm a
+* tierra, - de la fuente de 24 V), b (+ de 24 V; 2 cos 3t A entra en b), c (entre 2 H y 4 ohm).
+* io baja por el resistor de 4 ohm; Vm mide io.
+* Copia 0 (continua): el capacitor abierto (la rama de 1 ohm queda suelta), el inductor en corto.
+R2_0 a0 0 2
+V24_0 b0 a0 AC 24
+V0l b0 c0 0
+Vm0 c0 d0 0
+R3_0 d0 0 4
+* Copia 1 (omega = 1 rad/s): la fuente de 24 V en corto, la de corriente abierta.
+V1_1 s1 0 AC 10 -120
+R1_1 s1 m1 1
+C1_1 m1 a1 {1/6}
+R2_1 a1 0 2
+V24_1 b1 a1 0
+L1_1 b1 c1 2
+Vm1 c1 d1 0
+R3_1 d1 0 4
+* Copia 3 (omega = 3 rad/s): 2/0 grados A; las dos fuentes de tension en corto.
+R1_3 0 m3 1
+C1_3 m3 a3 0.5
+R2_3 a3 0 2
+V24_3 b3 a3 0
+I1_3 0 b3 AC 2 0
+L1_3 b3 c3 6
+Vm3 c3 d3 0
+R3_3 d3 0 4
+* respuesta: io(t) w0 = i(vm0)
+* respuesta: io(t) w1 = i(vm1)
+* respuesta: io(t) w3 = i(vm3)
+* Un solo punto de frecuencia: omega = 1 rad/s, f = 1/(2 pi) Hz; cada copia lleva L y C multiplicados
+* por su pulsacion, asi que jL y 1/(jC) son las impedancias a esa pulsacion.
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

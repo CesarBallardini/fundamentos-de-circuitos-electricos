@@ -1,4 +1,4 @@
-Problema 10.89 - simulador de inductancia (figura 10.137), omega = 1000 rad/s
+Problema 10.89 - simulador de inductancia (figura 10.131), omega = 1000 rad/s
 * Cada amplificador operacional ideal es una fuente E de ganancia 1e9 entre sus entradas (+ y -).
 * Con Ven = 1 V, la impedancia de entrada es 1/Ien, con Ien = -i(v1).
 V1 n5 0 AC 1 0

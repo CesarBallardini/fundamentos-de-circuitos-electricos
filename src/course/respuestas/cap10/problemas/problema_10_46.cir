@@ -1,0 +1,23 @@
+Problema 10.46 - superposicion de tres fuentes: cd, omega = 3 y omega = 2 rad/s (figura 10.91)
+* Nodos: s (+ de 12 cos 3t V), a (nodo de vo: 1/12 F a tierra, 4 sen 2t A entra en a), b (+ de 10 V).
+* Copia 0 (continua): el capacitor abierto, el inductor de 2 H en corto (V0l), la fuente de 10 V.
+R1_0 0 a0 6
+V0l a0 b0 0
+V2_0 b0 0 AC 10
+* Copia 3 (omega = 3 rad/s): fuente 12/0 grados; la de 10 V en corto, la de corriente abierta.
+V1_3 s3 0 AC 12 0
+R1_3 s3 a3 6
+C1_3 a3 0 0.25
+L1_3 a3 0 6
+* Copia 2 (omega = 2 rad/s): 4 sen 2t A es el fasor 4/-90 grados; las dos fuentes de tension en corto.
+R1_2 a2 0 6
+C1_2 a2 0 {2/12}
+I1_2 0 a2 AC 4 -90
+L1_2 a2 0 4
+* respuesta: vo(t) w0 = v(a0)
+* respuesta: vo(t) w3 = v(a3)
+* respuesta: vo(t) w2 = v(a2)
+* Un solo punto de frecuencia: omega = 1 rad/s, f = 1/(2 pi) Hz; cada copia lleva L y C multiplicados
+* por su pulsacion, asi que jL y 1/(jC) son las impedancias a esa pulsacion.
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

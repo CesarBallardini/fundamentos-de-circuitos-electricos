@@ -1,0 +1,22 @@
+Problema de practica 10.9 - Thevenin con una fuente dependiente (figura 10.27)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Nodos: l (izquierda), a (terminal a) y b = 0. Vo = v(l) - v(a). La fuente controlada G entrega 0.2 Vo al nodo a.
+* Copia a circuito abierto (1) y copia con la fuente de 5 A anulada y 1 A de prueba que entra por a (2).
+C11 l1 x1 0.5
+R11 x1 0 4
+R21 l1 y1 8
+L11 y1 a1 4
+I11 l1 a1 AC 5 0
+G11 0 a1 l1 a1 0.2
+C12 l2 x2 0.5
+R12 x2 0 4
+R22 l2 y2 8
+L12 y2 a2 4
+G12 0 a2 l2 a2 0.2
+Ip2 0 a2 AC 1
+* respuesta: Vth = v(a1)
+* respuesta: Zth = v(a2)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

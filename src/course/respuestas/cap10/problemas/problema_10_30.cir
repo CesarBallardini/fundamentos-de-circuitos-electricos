@@ -1,4 +1,4 @@
-Problema 10.30 - tres mallas con dos fuentes (figura 10.79), omega = 100 rad/s
+Problema 10.30 - tres mallas con dos fuentes (figura 10.78), omega = 100 rad/s
 V1 s 0 AC 120 90
 R1 s a 20
 L1 a 0 0.3

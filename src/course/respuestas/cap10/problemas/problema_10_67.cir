@@ -1,4 +1,4 @@
-Problema 10.67 - Thevenin de un puente (figura 10.116)
+Problema 10.67 - Thevenin de un puente (figura 10.110)
 * El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
 * un capacitor de 1/X F.
 * Los terminales son l (a) y r (b).

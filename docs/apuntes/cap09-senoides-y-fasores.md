@@ -284,6 +284,47 @@ Los dos errores típicos son tomar el 50 por la frecuencia en hertz (es $\omega$
         --8<-- "src/course/apuntes/cap09/ejemplo_9_1.m"
         ```
 
+#### Problema de práctica 9.1: los parámetros de una senoide en seno
+
+De la senoide $5\operatorname{sen}(4\pi t - 60^\circ)$ se piden la amplitud, la fase, la frecuencia angular, el período y la frecuencia (p. 375).
+Respuesta del libro: 5, $-60^\circ$, 12.57 rad/s, 0.5 s y 2 Hz.
+
+*Planteo.*
+La expresión tiene la forma $V_m\operatorname{sen}(\omega t + \phi)$ con amplitud positiva, de modo que los parámetros se leen igual que en el ejemplo 9.1; la fase que pide el libro es la del seno, tal como está escrita.
+El enunciado no da unidad, de modo que la amplitud queda sin ella.
+
+*Ecuaciones.*
+$T = 2\pi/\omega$ (9.2) y $f = 1/T$ (9.5); para pasar a coseno, $\operatorname{sen}x = \cos(x - 90^\circ)$.
+
+*Solución.*
+Se leen la amplitud, 5, la fase, $-60^\circ$, y $\omega = 4\pi = 12.566\,\text{rad/s}$; de ellos,
+
+$$
+T = \frac{2\pi}{4\pi} = 0.5\,\text{s},
+\qquad
+f = \frac{1}{T} = 2\,\text{Hz}
+$$
+
+En la referencia coseno de los fasores la misma senoide es $5\cos(4\pi t - 150^\circ)$, con fase $-150^\circ$.
+
+*Verificación.*
+La frecuencia se obtiene también con (9.6), $f = \omega/2\pi = 4\pi/2\pi = 2\,\text{Hz}$.
+Las dos formas coinciden en $t = 0$: $5\operatorname{sen}(-60^\circ) = -4.330$ y $5\cos(-150^\circ) = -4.330$; un período después, en $t = 0.5\,\text{s}$, el argumento aumentó $4\pi \cdot 0.5 = 2\pi$ y el valor se repite.
+
+??? example "Código del problema de práctica 9.1"
+
+    === "Python"
+
+        ```python title="problema_de_practica_9_1.py"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_9_1.m"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_1.m"
+        ```
+
 ### Ejemplo 9.2 del libro: cuál de dos senoides adelanta
 
 Se pide el ángulo de fase entre $v_1 = -10\cos(\omega t + 50^\circ)$ y $v_2 = 12\operatorname{sen}(\omega t - 10^\circ)$, y cuál de las dos adelanta (pp. 375–376).
@@ -344,7 +385,47 @@ En tiempo, 30° son un doceavo de período: a 50 Hz, 1.67 ms.
         --8<-- "src/course/apuntes/cap09/ejemplo_9_2.m"
         ```
 
-Para ejercitar la sección, los problemas de práctica 9.1 y 9.2 del libro (pp. 375–376) repiten estos dos ejemplos con una senoide en seno y con un desfase mayor que 90°.
+#### Problema de práctica 9.2: un desfase mayor que 90°
+
+Se pide el ángulo de fase entre $i_1 = -4\operatorname{sen}(377t + 25^\circ)$ e $i_2 = 5\cos(377t - 40^\circ)$, y si $i_1$ adelanta o atrasa respecto de $i_2$ (p. 376).
+Respuesta del libro: 155°, $i_1$ adelanta a $i_2$.
+
+*Planteo.*
+Como en el ejemplo 9.2, las dos corrientes se llevan a coseno con amplitud positiva antes de restar las fases.
+$i_2$ ya está en esa forma; $i_1$ tiene el signo menos y el seno.
+
+*Ecuaciones.*
+De (9.10), $-\operatorname{sen}x = \cos(x + 90^\circ)$, que absorbe el signo y cambia la función en un solo paso.
+
+*Solución.*
+
+$$
+i_1 = 4\cos(377t + 25^\circ + 90^\circ) = 4\cos(377t + 115^\circ),
+\qquad
+i_2 = 5\cos(377t - 40^\circ)
+$$
+
+La diferencia de fases es $115^\circ - (-40^\circ) = 155^\circ$: **$i_1$ adelanta a $i_2$ en 155°**.
+El enunciado no da unidades para las dos corrientes, y el desfase no depende de ellas.
+
+*Verificación.*
+En seno: $i_2 = 5\operatorname{sen}(377t + 50^\circ)$ e $i_1 = 4\operatorname{sen}(377t + 25^\circ - 180^\circ) = 4\operatorname{sen}(377t - 155^\circ)$; la diferencia, $-155^\circ - 50^\circ = -205^\circ$, más una vuelta, es otra vez $155^\circ$.
+Con fasores, $\mathbf{I}_1/\mathbf{I}_2 = (4\angle 115^\circ)/(5\angle{-40^\circ}) = 0.8\angle 155^\circ$.
+En el tiempo, el máximo de $i_1$ ocurre cuando $377t = -115^\circ$ y el de $i_2$ cuando $377t = 40^\circ$: el de $i_1$ llega 155° antes.
+
+??? example "Código del problema de práctica 9.2"
+
+    === "Python"
+
+        ```python title="problema_de_practica_9_2.py"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_9_2.m"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_2.m"
+        ```
 
 *Libro: sección 9.2, ecuaciones (9.1)–(9.13), figuras 9.1–9.5, ejemplos 9.1 y 9.2, pp. 371–376.*
 
@@ -585,9 +666,9 @@ El libro las enumera y conviene repetirlas, porque son la fuente de los errores 
 Se agrega una condición: los fasores sólo sirven para senoides de **una misma frecuencia** conocida.
 Dos fuentes de frecuencias distintas se tratan por superposición, un circuito fasorial para cada frecuencia (capítulo 10).
 
-### Ejemplo: el fasor de la tensión de una barra de 50 Hz
+### Ejemplo propio 9.1: el fasor de la tensión de una barra de 50 Hz
 
-Ejemplo original, con datos supuestos: la tensión nominal y la medición de la barra B se eligieron para el ejemplo, no provienen de una red real.
+Datos supuestos: la tensión nominal y la medición de la barra B se eligieron para el ejemplo, no provienen de una red real.
 La barra A de una subestación es de 132 kV (tensión eficaz nominal entre fases), en una red de 50 Hz, y su tensión de fase se toma como referencia de ángulos: $v_A(t) = V_{mA}\cos\omega t$.
 En la barra B, al otro extremo de una línea, una unidad de medición fasorial (PMU, sincronizada por GPS con la de la barra A) registra la tensión de la misma fase como $v_B(t) = 105.2\operatorname{sen}(\omega t + 78^\circ)$ kV.
 
@@ -596,7 +677,11 @@ En la barra B, al otro extremo de una línea, una unidad de medición fasorial (
 - c) Calcular $v_B$ en $t = 2\,\text{ms}$ con el fasor y con la expresión original.
 - d) Calcular el fasor de $v_A - v_B$, la tensión que queda aplicada a la línea, y compararlo con la diferencia de las amplitudes.
 
-![Esquema propio: a la izquierda, la fuente de la barra A, v_A = V_mA cos ωt, con el + arriba, entre tierra y el nodo A; a la derecha, la fuente de la barra B, v_B = 105.2 sen(ωt + 78°) kV, medida por una PMU, con el + arriba, entre tierra y el nodo B. Entre A y B, la línea, dibujada como una impedancia, con la tensión v_A − v_B: el + del lado de A y el − del lado de B. La barra A es de 132 kV entre fases, 50 Hz.](img/cap09/esquema-dos-barras.png)
+![Esquema del ejemplo propio 9.1: a la izquierda, la fuente de la barra A, v_A = V_mA cos ωt, con el + arriba, entre tierra y el nodo A; a la derecha, la fuente de la barra B, v_B = 105.2 sen(ωt + 78°) kV, medida por una PMU, con el + arriba, entre tierra y el nodo B. Entre A y B, la línea, dibujada como una impedancia, con la tensión v_A − v_B: el + del lado de A y el − del lado de B. La barra A es de 132 kV entre fases, 50 Hz.](img/cap09/esquema-dos-barras.png)
+
+*Planteo.*
+Las dos tensiones tienen la misma frecuencia, de modo que se comparan con sus fasores: la de A es la referencia de ángulos y la de B se lleva a coseno con amplitud positiva.
+La amplitud de A se obtiene de la tensión nominal: la tensión eficaz entre fases se divide por $\sqrt{3}$ para pasar a la de fase y se multiplica por $\sqrt{2}$ para pasar a la de pico.
 
 *a) Fasores.*
 $\omega = 2\pi \cdot 50 = 314.16\,\text{rad/s}$ y $T = 1/50 = 20\,\text{ms}$.
@@ -654,6 +739,20 @@ En eficaces, la barra B está a $105.2/\sqrt{2} = 74.388\,\text{kV}$ de fase, es
 En una red de transmisión los módulos de las tensiones de barra se mantienen cerca del nominal (en general dentro de ±5 %, un valor de referencia habitual en los códigos de red), pero los ángulos difieren en varios grados, o en decenas de grados entre los extremos de un sistema extenso.
 Como el ejemplo muestra, la corriente de una línea la determina sobre todo la diferencia de ángulos y no la de módulos; con la potencia compleja del capítulo 11 se puede demostrar que, en una línea de reactancia $X$ y resistencia despreciable, la potencia activa transportada es $V_A V_B\operatorname{sen}\delta/X$ (con valores eficaces), donde $\delta$ es esa diferencia de ángulos.
 Las PMU tienen por función medir esos ángulos en tiempo real, y lo que miden son fasores en el sentido de esta sección, pero con módulo eficaz (como referencia, la norma IEEE C37.118 define así el sincrofasor, con referencia coseno).
+
+??? example "Código del ejemplo propio 9.1"
+
+    === "Python"
+
+        ```python title="propio_9_1.py"
+        --8<-- "src/course/apuntes/cap09/propio_9_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_9_1.m"
+        --8<-- "src/course/apuntes/cap09/propio_9_1.m"
+        ```
 
 ### Ejemplo 9.3 del libro: operaciones con números complejos
 
@@ -745,6 +844,56 @@ Dos de los tres ángulos del inciso caen fuera del intervalo que devuelve $\tan^
         --8<-- "src/course/apuntes/cap09/ejemplo_9_3.m"
         ```
 
+#### Problema de práctica 9.3: operaciones con complejos
+
+Se piden los complejos a) $\bigl[(5 + j2)(-1 + j4) - 5\angle 60^\circ\bigr]^*$ y b) $\dfrac{10 + j5 + 3\angle 40^\circ}{-3 + j4} + 10\angle 30^\circ$ (p. 382).
+Respuesta del libro: a) $-15.5 - j13.67$; b) $8.293 + j2.2$.
+
+*Planteo.*
+Como en el ejemplo 9.3, cada operación se hace en la forma que le conviene: el producto de dos números con partes enteras, directamente con $j^2 = -1$; las sumas y las restas, en rectangular; el cociente, en polar.
+
+*Ecuaciones.*
+Las conversiones (9.16) y las operaciones (9.18a), (9.18b), (9.18d) y (9.18g).
+
+*Solución.*
+a) El producto es $(5 + j2)(-1 + j4) = -5 + j20 - j2 + j^2\,8 = -13 + j18$, y $5\angle 60^\circ = 2.5 + j4.330$:
+
+$$
+\bigl[(-13 + j18) - (2.5 + j4.330)\bigr]^* = (-15.5 + j13.670)^* = -15.5 - j13.67
+$$
+
+b) Con $3\angle 40^\circ = 2.298 + j1.928$, el numerador es $12.298 + j6.928 = 14.116\angle 29.40^\circ$, y el denominador $-3 + j4 = 5\angle 126.87^\circ$ está en el segundo cuadrante:
+
+$$
+\frac{14.116\angle 29.40^\circ}{5\angle 126.87^\circ} = 2.8231\angle{-97.47^\circ} = -0.3672 - j2.7991
+$$
+
+$$
+-0.3672 - j2.7991 + (8.660 + j5) = 8.293 + j2.201
+$$
+
+*Verificación.*
+a) El conjugado se puede aplicar antes de operar, porque conjuga cada factor y cada término: $(5 - j2)(-1 - j4) - 5\angle{-60^\circ} = (-13 - j18) - (2.5 - j4.330) = -15.5 - j13.67$.
+b) El cociente sin pasar a polar, multiplicando por el conjugado del denominador:
+
+$$
+\frac{(12.298 + j6.928)(-3 - j4)}{25} = \frac{-9.181 - j69.978}{25} = -0.3672 - j2.7991
+$$
+
+??? example "Código del problema de práctica 9.3"
+
+    === "Python"
+
+        ```python title="problema_de_practica_9_3.py"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_9_3.m"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_3.m"
+        ```
+
 ### Ejemplo 9.4 del libro: de la senoide al fasor
 
 Se piden los fasores de $i = 6\cos(50t - 40^\circ)$ A y de $v = -4\operatorname{sen}(30t + 50^\circ)$ V (p. 382).
@@ -792,6 +941,51 @@ Como son distintas, estos dos fasores no pueden sumarse, dividirse ni dibujarse 
 
         ```matlab title="ejemplo_9_4.m"
         --8<-- "src/course/apuntes/cap09/ejemplo_9_4.m"
+        ```
+
+#### Problema de práctica 9.4: de la senoide al fasor
+
+Se piden los fasores de a) $v = -7\cos(2t + 40^\circ)$ V y b) $i = 4\operatorname{sen}(10t + 10^\circ)$ A (p. 382).
+Respuesta del libro: a) $\mathbf{V} = 7\angle 220^\circ$ V; b) $\mathbf{I} = 4\angle{-80^\circ}$ A.
+
+*Planteo.*
+Las dos senoides se llevan a coseno con amplitud positiva, como en el ejemplo 9.4: en a) hay que absorber el signo menos, y en b), cambiar el seno por un coseno.
+
+*Ecuaciones.*
+$-\cos x = \cos(x + 180^\circ)$ y $\operatorname{sen}x = \cos(x - 90^\circ)$, de (9.10).
+
+*Solución.*
+
+$$
+v = 7\cos(2t + 40^\circ + 180^\circ) = 7\cos(2t + 220^\circ)\,\text{V}
+\quad\Rightarrow\quad
+\mathbf{V} = 7\angle 220^\circ\,\text{V} = 7\angle{-140^\circ}\,\text{V}
+$$
+
+$$
+i = 4\cos(10t + 10^\circ - 90^\circ) = 4\cos(10t - 80^\circ)\,\text{A}
+\quad\Rightarrow\quad
+\mathbf{I} = 4\angle{-80^\circ}\,\text{A}
+$$
+
+Los dos ángulos de a) representan el mismo fasor; el libro da $220^\circ$ y el intervalo de $-180^\circ$ a $180^\circ$ da $-140^\circ$.
+
+*Verificación.*
+La parte real de cada fasor es el valor de la senoide en $t = 0$: $7\cos 220^\circ = -5.362\,\text{V}$ y $-7\cos 40^\circ = -5.362\,\text{V}$; $4\cos(-80^\circ) = 0.6946\,\text{A}$ y $4\operatorname{sen}10^\circ = 0.6946\,\text{A}$.
+Como en el ejemplo 9.4, las frecuencias (2 rad/s y 10 rad/s) son distintas y los dos fasores no se pueden combinar.
+
+??? example "Código del problema de práctica 9.4"
+
+    === "Python"
+
+        ```python title="problema_de_practica_9_4.py"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_9_4.m"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_4.m"
         ```
 
 ### Ejemplo 9.5 del libro: del fasor a la senoide
@@ -845,6 +1039,54 @@ La parte imaginaria de un fasor no es un valor que se observe en $t = 0$: es el 
 
         ```matlab title="ejemplo_9_5.m"
         --8<-- "src/course/apuntes/cap09/ejemplo_9_5.m"
+        ```
+
+#### Problema de práctica 9.5: del fasor a la senoide
+
+Se piden las senoides de a) $\mathbf{V} = -10\angle 30^\circ$ V y b) $\mathbf{I} = j(5 - j12)$ A (p. 383).
+Respuesta del libro: a) $v(t) = 10\cos(\omega t + 210^\circ)$ V; b) $i(t) = 13\cos(\omega t + 22.62^\circ)$ A.
+
+*Planteo.*
+Cada fasor se escribe en polar con módulo positivo y se vuelve al tiempo con (9.25); la frecuencia no se da y queda $\omega$.
+
+*Ecuaciones.*
+$-1 = 1\angle 180^\circ$, $j = 1\angle 90^\circ$ y $j^2 = -1$.
+
+*Solución.*
+a) El signo menos es un giro de 180°:
+
+$$
+\mathbf{V} = (1\angle 180^\circ)(10\angle 30^\circ) = 10\angle 210^\circ\,\text{V}
+\quad\Rightarrow\quad
+v(t) = 10\cos(\omega t + 210^\circ)\,\text{V}
+$$
+
+que es también $10\cos(\omega t - 150^\circ)$ V.
+
+b) Se distribuye el producto: $j(5 - j12) = j5 - j^2\,12 = 12 + j5$, en el primer cuadrante, con módulo $\sqrt{144 + 25} = 13$ y ángulo $\tan^{-1}(5/12) = 22.62^\circ$:
+
+$$
+\mathbf{I} = 13\angle 22.62^\circ\,\text{A}
+\quad\Rightarrow\quad
+i(t) = 13\cos(\omega t + 22.62^\circ)\,\text{A}
+$$
+
+*Verificación.*
+a) En rectangular, $-10\angle 30^\circ = -8.660 - j5$ y $10\angle 210^\circ = 10\cos 210^\circ + j10\operatorname{sen}210^\circ = -8.660 - j5$.
+b) En polar, $5 - j12 = 13\angle{-67.38^\circ}$, y el producto por $1\angle 90^\circ$ da $13\angle 22.62^\circ$.
+
+??? example "Código del problema de práctica 9.5"
+
+    === "Python"
+
+        ```python title="problema_de_practica_9_5.py"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_9_5.m"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_5.m"
         ```
 
 ### Ejemplo 9.6 del libro: la suma de dos corrientes
@@ -901,7 +1143,7 @@ Muestreada en un ciclo (Python, NumPy), la suma de las dos funciones originales 
 
 *Interpretación.*
 Las amplitudes no se suman: $4 + 5 = 9\,\text{A}$, y el resultado tiene 3.218 A, menos que cualquiera de las dos corrientes.
-Los dos fasores están separados $30^\circ - (-110^\circ) = 140^\circ$, casi en oposición, y se cancelan en parte; es el mismo fenómeno por el que un banco de capacitores reduce la corriente de un alimentador (sección 9.7).
+Los dos fasores están separados $30^\circ - (-110^\circ) = 140^\circ$, casi en oposición, y se cancelan en parte; es el mismo fenómeno por el que un banco de capacitores reduce la corriente de un alimentador (ejemplo propio 9.5).
 
 ??? example "Código del ejemplo 9.6"
 
@@ -915,6 +1157,51 @@ Los dos fasores están separados $30^\circ - (-110^\circ) = 140^\circ$, casi en 
 
         ```matlab title="ejemplo_9_6.m"
         --8<-- "src/course/apuntes/cap09/ejemplo_9_6.m"
+        ```
+
+#### Problema de práctica 9.6: la suma de dos tensiones
+
+Con $v_1 = -10\operatorname{sen}(\omega t + 30^\circ)$ V y $v_2 = 20\cos(\omega t - 45^\circ)$ V, se pide $v = v_1 + v_2$ (p. 384).
+Respuesta del libro: $v(t) = 10.66\cos(\omega t - 30.95^\circ)$ V.
+
+*Planteo.*
+Las dos tensiones tienen la misma frecuencia: como en el ejemplo 9.6, se suman sus fasores.
+Antes, $v_1$ se lleva a coseno con amplitud positiva.
+
+*Ecuaciones.*
+$-\operatorname{sen}x = \cos(x + 90^\circ)$, de modo que $v_1 = 10\cos(\omega t + 120^\circ)$ V y $\mathbf{V} = \mathbf{V}_1 + \mathbf{V}_2$.
+
+*Solución.*
+
+$$
+\mathbf{V}_1 = 10\angle 120^\circ = -5 + j8.660,
+\qquad
+\mathbf{V}_2 = 20\angle{-45^\circ} = 14.142 - j14.142
+$$
+
+$$
+\mathbf{V} = 9.142 - j5.482 = 10.66\angle{-30.95^\circ}\,\text{V}
+\quad\Rightarrow\quad
+v(t) = 10.66\cos(\omega t - 30.95^\circ)\,\text{V}
+$$
+
+*Verificación.*
+Sin fasores, con las identidades (9.9): $v_1 = -8.660\operatorname{sen}\omega t - 5\cos\omega t$ y $v_2 = 14.142\cos\omega t + 14.142\operatorname{sen}\omega t$, de modo que $v = 9.142\cos\omega t + 5.482\operatorname{sen}\omega t$.
+Con (9.12), $C = \sqrt{9.142^2 + 5.482^2} = 10.66$ y $\theta = \tan^{-1}(5.482/9.142) = 30.95^\circ$: el mismo coseno.
+La amplitud de la suma, 10.66 V, es menor que la de $v_2$, porque los dos fasores están separados 165°.
+
+??? example "Código del problema de práctica 9.6"
+
+    === "Python"
+
+        ```python title="problema_de_practica_9_6.py"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_9_6.m"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_6.m"
         ```
 
 ### Ejemplo 9.7 del libro: una ecuación integrodiferencial
@@ -987,7 +1274,52 @@ En cada término se ve la regla de la sección: el término proporcional a $i$ c
         --8<-- "src/course/apuntes/cap09/ejemplo_9_7.m"
         ```
 
-Los problemas de práctica 9.3 a 9.7 del libro (pp. 382–384) repiten estos cinco ejemplos con otros datos; el 9.4 y el 9.6 son los que más ejercitan la conversión de signos y de seno a coseno.
+#### Problema de práctica 9.7: una ecuación integrodiferencial en tensión
+
+Con el método fasorial se pide la tensión $v(t)$ de un circuito descrito por $2\,dv/dt + 5v + 10\int v\,dt = 20\cos(5t - 30^\circ)$ (p. 384).
+Respuesta del libro: $v(t) = 2.12\cos(5t - 88^\circ)$ V.
+
+*Planteo.*
+La excitación es un coseno de $\omega = 5\,\text{rad/s}$ con fasor $20\angle{-30^\circ}$; en estado estable $v(t)$ es otro coseno de la misma frecuencia.
+Como en el ejemplo 9.7, la derivada pasa a $j\omega\mathbf{V}$ y la integral a $\mathbf{V}/j\omega$.
+
+*Ecuaciones.*
+
+$$
+2j\omega\,\mathbf{V} + 5\mathbf{V} + \frac{10\,\mathbf{V}}{j\omega} = 20\angle{-30^\circ}
+\quad\Rightarrow\quad
+\mathbf{V}\,(5 + j10 - j2) = 20\angle{-30^\circ}
+$$
+
+porque $2 \cdot j5 = j10$ y $10/(j5) = -j2$.
+
+*Solución.*
+El coeficiente es $5 + j8 = 9.434\angle 57.99^\circ$, y
+
+$$
+\mathbf{V} = \frac{20\angle{-30^\circ}}{9.434\angle 57.99^\circ} = 2.120\angle{-87.99^\circ}\,\text{V}
+\quad\Rightarrow\quad
+v(t) = 2.12\cos(5t - 88.0^\circ)\,\text{V}
+$$
+
+*Verificación.*
+Se sustituye $v(t)$ en la ecuación, término por término: $5v = 10.60\cos(5t - 87.99^\circ)$, $2\,dv/dt = 21.20\cos(5t + 2.01^\circ)$ y $10\int v\,dt = 4.24\cos(5t - 177.99^\circ)$.
+Los dos últimos están en oposición y suman $16.96\cos(5t + 2.01^\circ)$; el primero está 90° detrás de esa suma.
+En cuadratura, la amplitud es $\sqrt{10.60^2 + 16.96^2} = 20.00$ y la fase, $2.01^\circ - \tan^{-1}(10.60/16.96) = 2.01^\circ - 32.01^\circ = -30.0^\circ$: el miembro derecho.
+
+??? example "Código del problema de práctica 9.7"
+
+    === "Python"
+
+        ```python title="problema_de_practica_9_7.py"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_9_7.m"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_7.m"
+        ```
 
 *Libro: sección 9.3, ecuaciones (9.14)–(9.28), figuras 9.6–9.8, tabla 9.1, ejemplos 9.3–9.7, pp. 376–384.*
 
@@ -1159,7 +1491,45 @@ El resultado es sólo la respuesta forzada: al conectar la fuente aparece ademá
         --8<-- "src/course/apuntes/cap09/ejemplo_9_8.m"
         ```
 
-El problema de práctica 9.8 del libro (p. 386) es el caso dual: la corriente de un capacitor con una tensión dada.
+#### Problema de práctica 9.8: la corriente de un capacitor
+
+La tensión $v = 6\cos(100t - 30^\circ)$ V se aplica a un capacitor de 50 µF; se pide su corriente (p. 386).
+Respuesta del libro: $30\cos(100t + 60^\circ)$ mA.
+
+*Planteo.*
+Es el caso dual del ejemplo 9.8: con la convención pasiva, la corriente del capacitor es su admitancia por la tensión.
+La tensión ya está en coseno: $\mathbf{V} = 6\angle{-30^\circ}$ V, con $\omega = 100\,\text{rad/s}$.
+
+*Ecuaciones.*
+La relación fasorial del capacitor (9.37): $\mathbf{I} = j\omega C\,\mathbf{V}$, con $\omega C = 100 \cdot 50 \times 10^{-6} = 5\,\text{mS}$.
+
+*Solución.*
+
+$$
+\mathbf{I} = (0.005\angle 90^\circ)(6\angle{-30^\circ}) = 0.03\angle 60^\circ\,\text{A}
+\quad\Rightarrow\quad
+i(t) = 30\cos(100t + 60^\circ)\,\text{mA}
+$$
+
+La corriente adelanta 90° a la tensión.
+
+*Verificación.*
+En el tiempo, $i = C\,dv/dt = 50 \times 10^{-6} \cdot \bigl[-6 \cdot 100\operatorname{sen}(100t - 30^\circ)\bigr] = -0.03\operatorname{sen}(100t - 30^\circ) = 0.03\cos(100t + 60^\circ)$ A.
+Con la impedancia, $\mathbf{Z}_C = 1/(j\omega C) = -j200\,\Omega$ y $\mathbf{I} = (6\angle{-30^\circ})/(200\angle{-90^\circ}) = 0.03\angle 60^\circ$ A.
+
+??? example "Código del problema de práctica 9.8"
+
+    === "Python"
+
+        ```python title="problema_de_practica_9_8.py"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_9_8.m"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_8.m"
+        ```
 
 *Libro: sección 9.4, ecuaciones (9.29)–(9.37), figuras 9.9–9.14, tabla 9.2, ejemplo 9.8, pp. 385–386.*
 
@@ -1386,17 +1756,84 @@ Un análisis `.ac` en ngspice a $f = 4/2\pi = 0.6366\,\text{Hz}$ da $\mathbf{V} 
         --8<-- "src/course/apuntes/cap09/ejemplo_9_9.m"
         ```
 
-### Ejemplo: la impedancia serie de una línea de 132 kV
+#### Problema de práctica 9.9: un circuito *RL* serie
 
-Ejemplo original, con datos supuestos: la longitud y los parámetros por kilómetro se eligieron del orden de los de una línea aérea de 132 kV, como valores de referencia típicos, no de una línea real.
-Las barras A y B del ejemplo de la sección 9.3 están unidas por una línea de 132 kV y 80 km, cuyo conductor tiene, a 50 Hz, una resistencia de 0.12 Ω/km y una reactancia inductiva de 0.40 Ω/km por fase.
+En el circuito de la figura 9.17, una fuente $v_s = 5\operatorname{sen}10t$ V alimenta un resistor de 4 Ω en serie con un inductor de 0.2 H; se piden la tensión $v(t)$ del inductor y la corriente $i(t)$ (p. 389).
+Respuesta del libro: $v = 2.236\operatorname{sen}(10t + 63.43^\circ)$ V, $i = 1.118\operatorname{sen}(10t - 26.57^\circ)$ A.
+
+![Figura 9.17: la fuente vs = 5 sen 10t, con el + arriba, a la izquierda; la corriente i circula hacia la derecha por un resistor de 4 Ω y vuelve por un inductor de 0.2 H, cuya tensión v tiene el + arriba.](img/cap09/fig-9-17.png)
+
+*Planteo.*
+Es el ejemplo 9.9 con un inductor en lugar del capacitor y una fuente en seno.
+En la referencia coseno, $5\operatorname{sen}10t = 5\cos(10t - 90^\circ)$ y $\mathbf{V}_s = 5\angle{-90^\circ}$ V; a $\omega = 10\,\text{rad/s}$ el inductor es $j\omega L = j2\,\Omega$.
+El circuito es un solo lazo con $\mathbf{Z} = 4 + j2 = 4.472\angle 26.57^\circ\,\Omega$, inductiva: la corriente se atrasará 26.57° respecto de la fuente.
+
+*Ecuaciones.*
+
+$$
+\mathbf{I} = \frac{\mathbf{V}_s}{4 + j2},
+\qquad
+\mathbf{V} = j2\,\mathbf{I}
+$$
+
+*Solución.*
+
+$$
+\mathbf{I} = \frac{5\angle{-90^\circ}}{4.472\angle 26.57^\circ} = 1.118\angle{-116.57^\circ}\,\text{A} = -0.5 - j1\,\text{A},
+\qquad
+\mathbf{V} = (2\angle 90^\circ)(1.118\angle{-116.57^\circ}) = 2.236\angle{-26.57^\circ}\,\text{V}
+$$
+
+En el dominio del tiempo, $i = 1.118\cos(10t - 116.57^\circ)$ A y $v = 2.236\cos(10t - 26.57^\circ)$ V; como $\cos x = \operatorname{sen}(x + 90^\circ)$, en seno, que es como las da el libro,
+
+$$
+i(t) = 1.118\operatorname{sen}(10t - 26.57^\circ)\,\text{A},
+\qquad
+v(t) = 2.236\operatorname{sen}(10t + 63.43^\circ)\,\text{V}
+$$
+
+La tensión del inductor adelanta 90° a la corriente.
+
+*Verificación.*
+LTK con fasores: la tensión del resistor es $4\mathbf{I} = -2 - j4$ V, la del inductor $\mathbf{V} = 2 - j1$ V, y su suma, $-j5 = 5\angle{-90^\circ}$ V, es la fuente.
+Balance de potencia (capítulo 11): la fuente entrega $\tfrac{1}{2}\operatorname{Re}(\mathbf{V}_s\mathbf{I}^*) = \tfrac{1}{2}\operatorname{Re}\bigl[(-j5)(-0.5 + j1)\bigr] = 2.5\,\text{W}$, y el resistor absorbe $\tfrac{1}{2} \cdot 4 \cdot 1.118^2 = 2.5\,\text{W}$; el inductor no absorbe potencia media.
+El análisis `.ac` de la caja de código, a $f = 10/2\pi = 1.5915\,\text{Hz}$ y con la fuente de fase $-90^\circ$, da los mismos dos fasores.
+
+??? example "Código del problema de práctica 9.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_9_9.py"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_9_9.m"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_9.m"
+        ```
+
+### Ejemplo propio 9.3: la impedancia serie de una línea de 132 kV
+
+Datos supuestos: la longitud y los parámetros por kilómetro se eligieron del orden de los de una línea aérea de 132 kV, como valores de referencia típicos, no de una línea real.
+Las barras A y B del ejemplo propio 9.1 están unidas por una línea de 132 kV y 80 km, cuyo conductor tiene, a 50 Hz, una resistencia de 0.12 Ω/km y una reactancia inductiva de 0.40 Ω/km por fase.
 La línea es suficientemente corta para representarla sólo con su impedancia serie (el modelo de **línea corta**, que desprecia la capacitancia entre conductores y tierra).
 
 - a) Calcular la impedancia serie por fase en forma rectangular y polar, la inductancia por kilómetro y total, y la relación $X/R$.
 - b) Calcular la admitancia serie $\mathbf{Y} = G + jB$ y comparar $G$ con $1/R$.
-- c) Con las tensiones de barra del ejemplo de la sección 9.3, $\mathbf{V}_A = 107.78\angle 0^\circ$ kV y $\mathbf{V}_B = 105.2\angle{-12^\circ}$ kV, calcular la corriente de la línea y las caídas de tensión en su resistencia y en su reactancia.
+- c) Con las tensiones de barra del ejemplo propio 9.1, $\mathbf{V}_A = 107.78\angle 0^\circ$ kV y $\mathbf{V}_B = 105.2\angle{-12^\circ}$ kV, calcular la corriente de la línea y las caídas de tensión en su resistencia y en su reactancia.
 
-![Esquema propio: la fuente V_A = 107.78∠0° kV, con el + arriba, entre tierra y el nodo A; de A a B, la línea de 132 kV y 80 km como un resistor R = 9.6 Ω en serie con un inductor jX = j32 Ω, cada uno con su + a la izquierda; la corriente I circula de A hacia B; la fuente V_B = 105.2∠−12° kV, con el + arriba, entre tierra y el nodo B.](img/cap09/esquema-linea.png)
+![Esquema del ejemplo propio 9.3: la fuente V_A = 107.78∠0° kV, con el + arriba, entre tierra y el nodo A; de A a B, la línea de 132 kV y 80 km como un resistor R = 9.6 Ω en serie con un inductor jX = j32 Ω, cada uno con su + a la izquierda; la corriente I circula de A hacia B; la fuente V_B = 105.2∠−12° kV, con el + arriba, entre tierra y el nodo B.](img/cap09/esquema-linea.png)
+
+*Planteo.*
+Con el modelo de línea corta, la línea es una impedancia serie, y los parámetros por kilómetro se multiplican por la longitud.
+Su admitancia es la inversa de esa impedancia, y la corriente es la tensión aplicada a la línea, $\mathbf{V}_A - \mathbf{V}_B$, dividida por ella.
 
 *a) Impedancia.*
 Los parámetros por kilómetro se multiplican por la longitud, porque 80 tramos de 1 km están en serie (9.59):
@@ -1421,7 +1858,7 @@ La conductancia es doce veces menor que $1/R = 104.2\,\text{mS}$: como la reacta
 Ésta es la admitancia que la línea aporta a la matriz $\mathbf{Y}_{\text{bus}}$ de la red, sumada en los elementos diagonales de las dos barras y restada en los fuera de la diagonal.
 
 *c) Corriente y caídas.*
-La tensión aplicada a la línea es la diferencia ya calculada en la sección 9.3, $\mathbf{V}_A - \mathbf{V}_B = 22.41\angle 77.43^\circ$ kV, y
+La tensión aplicada a la línea es la diferencia ya calculada en el ejemplo propio 9.1, $\mathbf{V}_A - \mathbf{V}_B = 22.41\angle 77.43^\circ$ kV, y
 
 $$
 \mathbf{I} = \frac{\mathbf{V}_A - \mathbf{V}_B}{\mathbf{Z}} = \frac{22\,410\angle 77.43^\circ}{33.41\angle 73.30^\circ} = 670.8\angle 4.13^\circ\,\text{A}
@@ -1439,12 +1876,32 @@ $$
 en fase con la corriente la primera y adelantada 90° la segunda; su suma vuelve a dar $22.41\angle 77.43^\circ$ kV, aunque sus módulos suman 27.9 kV.
 
 *Verificación.*
-Un análisis `.ac` a 50 Hz en ngspice con las dos barras como fuentes de tensión ideales (107 777.5 V con fase 0° y 105 200 V con fase −12°), un resistor de 9.6 Ω y un inductor de 101.86 mH da una corriente de fuente de $669.0 + j48.3$ A (ngspice la informa con signo cambiado, porque mide la corriente que entra por el terminal positivo), es decir $670.8\angle 4.13^\circ$ A, y una tensión en el resistor de $6.423 + j0.464$ kV.
+Un análisis `.ac` a 50 Hz en ngspice (netlist de la caja de código) con las dos barras como fuentes de tensión ideales (107 777.5 V con fase 0° y 105 200 V con fase −12°), un resistor de 9.6 Ω y un inductor de 101.86 mH da una corriente de fuente de $669.0 + j48.3$ A (ngspice la informa con signo cambiado, porque mide la corriente que entra por el terminal positivo), es decir $670.8\angle 4.13^\circ$ A, y una tensión en el resistor de $6.423 + j0.464$ kV.
 
 *Interpretación.*
 La corriente está casi en fase con $\mathbf{V}_A$ y adelanta 16.1° a $\mathbf{V}_B$; circula de A hacia B porque A está adelantada.
 La caída en la reactancia es más de tres veces la de la resistencia, y por eso los cálculos rápidos de flujos (el «flujo de potencia de cd» que usan muchas formulaciones de optimización de topología) desprecian la resistencia y tratan cada línea como una reactancia pura.
 A 60 Hz, la misma línea tendría $X = 0.40 \cdot (60/50) \cdot 80 = 38.4\,\Omega$: la reactancia es proporcional a la frecuencia, y un dato de reactancia sin su frecuencia está incompleto.
+
+??? example "Código del ejemplo propio 9.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap09/propio_9_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_9_3.py"
+        --8<-- "src/course/apuntes/cap09/propio_9_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_9_3.m"
+        --8<-- "src/course/apuntes/cap09/propio_9_3.m"
+        ```
 
 *Libro: sección 9.5, ecuaciones (9.38)–(9.50), figura 9.15, tabla 9.3, ejemplo 9.9, pp. 387–389.*
 
@@ -1503,7 +1960,7 @@ Con la LTK, la LCK y la ley de Ohm fasorial (9.40) se dispone de todo lo necesar
 !!! warning "Se suman los fasores, no los módulos"
     La LTK vale para los fasores, no para las amplitudes ni para los valores que lee un voltímetro.
     En la pregunta de repaso 9.9, un circuito *RC* serie con $|\mathbf{V}_R| = 12\,\text{V}$ y $|\mathbf{V}_C| = 5\,\text{V}$ tiene una tensión de alimentación de 13 V, no de 17 V: las dos tensiones están a 90° y se combinan como los catetos de un triángulo rectángulo.
-    El ejemplo de la línea mostró lo mismo con números de una red real.
+    El ejemplo propio 9.3 mostró lo mismo con los números de una línea de transmisión.
 
 *Libro: sección 9.6, ecuaciones (9.51)–(9.57), pp. 389–390.*
 
@@ -1577,7 +2034,7 @@ $$
 $$
 
 que es el **divisor de corriente**: cada rama recibe la fracción que indica la impedancia de la **otra**.
-Dos líneas en paralelo entre las mismas barras se reparten la corriente así, y por eso la línea de menor impedancia (la más corta, en general) se carga más; el ejemplo del transformador desfasador de la sección 9.8 muestra cómo se modifica ese reparto.
+Dos líneas en paralelo entre las mismas barras se reparten la corriente así, y por eso la línea de menor impedancia (la más corta, en general) se carga más; el ejemplo propio 9.7 muestra cómo se modifica ese reparto.
 
 ### Estrella y delta
 
@@ -1691,6 +2148,67 @@ La parte real, 3.22 Ω, no es ninguno de los resistores del circuito: es la $R(\
         --8<-- "src/course/apuntes/cap09/ejemplo_9_10.m"
         ```
 
+#### Problema de práctica 9.10: impedancia de entrada a 10 rad/s
+
+Se pide la impedancia de entrada del circuito de la figura 9.24 a $\omega = 10\,\text{rad/s}$ (p. 394).
+Respuesta del libro: $32.38 - j73.76\,\Omega$.
+
+![Figura 9.24: desde los terminales de entrada, por donde se mide Z_ent, un capacitor de 2 mF y un resistor de 20 Ω en serie llevan a un nodo; de él baja un capacitor de 4 mF a la línea inferior y sigue un inductor de 2 H en serie hasta un resistor de 50 Ω que también baja a la línea inferior.](img/cap09/fig-9-24.png)
+
+*Planteo.*
+Como en el ejemplo 9.10, el circuito se reduce desde el extremo opuesto a la entrada.
+En serie con la entrada están el capacitor de 2 mF ($\mathbf{Z}_1$) y el resistor de 20 Ω; después, el capacitor de 4 mF ($\mathbf{Z}_2$) queda en paralelo con la rama del inductor de 2 H y el resistor de 50 Ω ($\mathbf{Z}_3$):
+
+$$
+\mathbf{Z}_{\text{ent}} = \mathbf{Z}_1 + 20 + \mathbf{Z}_2 \parallel \mathbf{Z}_3
+$$
+
+*Ecuaciones.*
+Las impedancias a 10 rad/s:
+
+$$
+\mathbf{Z}_1 = \frac{1}{j10 \cdot 2 \times 10^{-3}} = -j50\,\Omega,
+\qquad
+\mathbf{Z}_2 = \frac{1}{j10 \cdot 4 \times 10^{-3}} = -j25\,\Omega,
+\qquad
+\mathbf{Z}_3 = 50 + j10 \cdot 2 = 50 + j20\,\Omega
+$$
+
+*Solución.*
+El producto es $(-j25)(50 + j20) = 500 - j1250$ y la suma, $50 - j5$:
+
+$$
+\mathbf{Z}_2 \parallel \mathbf{Z}_3 = \frac{500 - j1250}{50 - j5} = \frac{(500 - j1250)(50 + j5)}{50^2 + 5^2} = \frac{31\,250 - j60\,000}{2525} = 12.376 - j23.762\,\Omega
+$$
+
+$$
+\mathbf{Z}_{\text{ent}} = -j50 + 20 + 12.376 - j23.762 = 32.38 - j73.76\,\Omega = 80.56\angle{-66.30^\circ}\,\Omega
+$$
+
+*Verificación.*
+El paralelo con admitancias: $\mathbf{Y}_2 = j0.04\,\text{S}$ e $\mathbf{Y}_3 = (50 - j20)/2900 = 0.017241 - j0.006897\,\text{S}$; la suma, $0.017241 + j0.033103\,\text{S}$, tiene inversa $12.376 - j23.762\,\Omega$, el mismo valor.
+La netlist de la caja de código inyecta $1\angle 0^\circ$ A por los terminales y lee la tensión, que en volts es $\mathbf{Z}_{\text{ent}}$ en ohms: $32.376 - j73.762$.
+
+??? example "Código del problema de práctica 9.10"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_10.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_9_10.py"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_9_10.m"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_10.m"
+        ```
+
 ### Ejemplo 9.11 del libro: un divisor de tensión
 
 Se pide $v_o(t)$, la tensión sobre el inductor del circuito de la figura 9.25, cuya fuente es $20\cos(4t - 15^\circ)$ V (p. 394).
@@ -1766,6 +2284,74 @@ La salida adelanta 30.96° a la fuente, con el 86 % de su amplitud.
 
         ```matlab title="ejemplo_9_11.m"
         --8<-- "src/course/apuntes/cap09/ejemplo_9_11.m"
+        ```
+
+#### Problema de práctica 9.11: un divisor con un paralelo *RL*
+
+Se pide $v_o$ en el circuito de la figura 9.27 (p. 394).
+Respuesta del libro: $v_o(t) = 7.071\cos(10t - 60^\circ)$ V.
+
+![Figura 9.27: la fuente 10 cos(10t + 75°), con el + arriba, alimenta un inductor de 0.5 H en paralelo con un resistor de 10 Ω, en serie con un capacitor de 1/20 F que baja a la línea inferior; la salida v_o se toma sobre el capacitor, con el + arriba.](img/cap09/fig-9-27.png)
+
+*Planteo.*
+A $\omega = 10\,\text{rad/s}$ la fuente es $\mathbf{V}_s = 10\angle 75^\circ$ V.
+El paralelo del inductor y el resistor está en serie con el capacitor, y la salida es la tensión del capacitor: es un divisor de tensión, como en el ejemplo 9.11.
+
+*Ecuaciones.*
+
+$$
+0.5\,\text{H}:\; j10 \cdot 0.5 = j5\,\Omega,
+\qquad
+\tfrac{1}{20}\,\text{F}:\; \frac{1}{j10/20} = -j2\,\Omega
+$$
+
+$$
+\mathbf{Z}_p = \frac{j5 \cdot 10}{10 + j5} = \frac{j50\,(10 - j5)}{125} = 2 + j4\,\Omega,
+\qquad
+\mathbf{V}_o = \frac{-j2}{\mathbf{Z}_p - j2}\,\mathbf{V}_s
+$$
+
+*Solución.*
+El factor del divisor es
+
+$$
+\frac{-j2}{2 + j2} = \frac{2\angle{-90^\circ}}{2.828\angle 45^\circ} = 0.7071\angle{-135^\circ}
+$$
+
+$$
+\mathbf{V}_o = (0.7071\angle{-135^\circ})(10\angle 75^\circ) = 7.071\angle{-60^\circ}\,\text{V}
+\quad\Rightarrow\quad
+v_o(t) = 7.071\cos(10t - 60^\circ)\,\text{V}
+$$
+
+*Verificación.*
+Con una ecuación de nodo en la salida: $(\mathbf{V}_o - \mathbf{V}_s)(1/10 + 1/j5) + j0.5\,\mathbf{V}_o = 0$, con $1/10 + 1/j5 = 0.1 - j0.2\,\text{S}$, da
+
+$$
+\mathbf{V}_o = \frac{0.1 - j0.2}{0.1 + j0.3}\,\mathbf{V}_s = \frac{(0.1 - j0.2)(0.1 - j0.3)}{0.1}\,\mathbf{V}_s = (-0.5 - j0.5)\,\mathbf{V}_s
+$$
+
+y $-0.5 - j0.5 = 0.7071\angle{-135^\circ}$ es el mismo factor.
+El análisis `.ac` de la caja de código da $\mathbf{V}_o = 3.5355 - j6.1237$ V, es decir $7.071\angle{-60^\circ}$ V.
+
+??? example "Código del problema de práctica 9.11"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_11.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_9_11.py"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_9_11.m"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_11.m"
         ```
 
 ### Ejemplo 9.12 del libro: una delta dentro de la red
@@ -1859,9 +2445,80 @@ En una red de ca, a diferencia de una de cd con resistores, una tensión interna
         --8<-- "src/course/apuntes/cap09/ejemplo_9_12.m"
         ```
 
-### Ejemplo: una carga con un banco de capacitores en derivación
+#### Problema de práctica 9.12: otra delta dentro de la red
 
-Ejemplo original, con datos supuestos (la tensión de la barra y la impedancia de la carga se eligieron para el ejemplo).
+Se pide la corriente $\mathbf{I}$ de la fuente en el circuito de la figura 9.30 (p. 396).
+Respuesta del libro: $6.364\angle 3.802^\circ$ A.
+
+![Figura 9.30: la fuente de 30∠0° V, con el + arriba, entrega la corriente I al vértice superior de un rombo; del vértice superior bajan j4 Ω hacia el vértice izquierdo y −j3 Ω hacia el derecho; entre los vértices izquierdo y derecho hay 8 Ω en serie con j5 Ω; del vértice izquierdo al inferior, 5 Ω en serie con −j2 Ω, y del derecho al inferior, 10 Ω; el vértice inferior vuelve a la fuente.](img/cap09/fig-9-30.png)
+
+*Planteo.*
+Se llama $a$ al vértice superior, $b$ al izquierdo, $c$ al derecho y referencia al inferior.
+Como en el ejemplo 9.12, ningún par de impedancias está en serie o en paralelo: las ramas $a$-$b$ ($j4\,\Omega$), $a$-$c$ ($-j3\,\Omega$) y $b$-$c$ ($8 + j5\,\Omega$) forman una delta, que se convierte en una estrella de centro $n$ con (9.68).
+Después, la fuente ve $\mathbf{Z}_{an}$ en serie con el paralelo de los caminos de $n$ a la referencia por $b$ y por $c$.
+
+*Ecuaciones.*
+
+$$
+\mathbf{Z} = \mathbf{Z}_{an} + (\mathbf{Z}_{bn} + 5 - j2) \parallel (\mathbf{Z}_{cn} + 10),
+\qquad
+\mathbf{I} = \frac{30\angle 0^\circ}{\mathbf{Z}}
+$$
+
+*Solución.*
+La suma de las ramas de la delta es $j4 - j3 + 8 + j5 = 8 + j6 = 10\angle 36.87^\circ\,\Omega$, y
+
+$$
+\mathbf{Z}_{an} = \frac{j4\,(-j3)}{8 + j6} = 0.96 - j0.72\,\Omega,
+\qquad
+\mathbf{Z}_{bn} = \frac{j4\,(8 + j5)}{8 + j6} = 0.32 + j3.76\,\Omega,
+\qquad
+\mathbf{Z}_{cn} = \frac{-j3\,(8 + j5)}{8 + j6} = -0.24 - j2.82\,\Omega
+$$
+
+La parte real negativa de $\mathbf{Z}_{cn}$ no corresponde a ningún elemento: la estrella es un equivalente matemático, válido sólo para los tres vértices.
+Los dos caminos son $0.32 + j3.76 + 5 - j2 = 5.32 + j1.76\,\Omega$ y $-0.24 - j2.82 + 10 = 9.76 - j2.82\,\Omega$; su paralelo,
+
+$$
+\frac{(5.32 + j1.76)(9.76 - j2.82)}{15.08 - j1.06} = 3.7437 + j0.4074\,\Omega
+$$
+
+$$
+\mathbf{Z} = 0.96 - j0.72 + 3.7437 + j0.4074 = 4.7037 - j0.3126\,\Omega = 4.7141\angle{-3.802^\circ}\,\Omega
+$$
+
+$$
+\mathbf{I} = \frac{30\angle 0^\circ}{4.7141\angle{-3.802^\circ}} = 6.364\angle 3.802^\circ\,\text{A}
+$$
+
+*Verificación.*
+Sin conversión, por análisis nodal con $\mathbf{V}_a = 30$ V: las ecuaciones de los nodos $b$ y $c$ dan $\mathbf{V}_b = 23.031\angle{-30.09^\circ}$ V y $\mathbf{V}_c = 23.590\angle 26.13^\circ$ V, y la corriente que sale de $a$ por las dos ramas, $(30 - \mathbf{V}_b)/j4 + (30 - \mathbf{V}_c)/(-j3) = 6.364\angle 3.802^\circ$ A.
+La potencia compleja que entrega la fuente, $\tfrac{1}{2}\mathbf{V}\mathbf{I}^* = 95.25 - j6.33$ VA, es la suma de las que absorben las cinco ramas (capítulo 11).
+El análisis `.ac` de la caja de código usa el recurso de $\omega = 1\,\text{rad/s}$ del ejemplo 9.12 ($j4\,\Omega \to 4$ H, $-j3\,\Omega \to 1/3$ F, $j5\,\Omega \to 5$ H, $-j2\,\Omega \to 0.5$ F) y da $\mathbf{I} = 6.3499 + j0.4220$ A.
+
+??? example "Código del problema de práctica 9.12"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_12.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_9_12.py"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_9_12.m"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_12.m"
+        ```
+
+### Ejemplo propio 9.5: una carga con un banco de capacitores en derivación
+
+Datos supuestos: la tensión de la barra y la impedancia de la carga se eligieron para el ejemplo.
 Una barra de 13.2 kV, 50 Hz, alimenta una carga industrial que, por fase (en su estrella equivalente), se comporta como una impedancia de $40 + j30\,\Omega$.
 Se quiere instalar en la misma barra un banco de capacitores en estrella que haga que la corriente que llega por el alimentador quede en fase con la tensión.
 
@@ -1869,7 +2526,11 @@ Se quiere instalar en la misma barra un banco de capacitores en estrella que hag
 - b) Calcular los fasores de corriente de la carga, del banco y del alimentador, tomando como referencia la tensión de fase.
 - c) Calcular en cuánto se reducen la corriente del alimentador y sus pérdidas.
 
-![Esquema propio, por fase: la fuente V = V_m∠0°, la tensión de fase de la barra de 13.2 kV y 50 Hz, con el + arriba, entrega por el alimentador la corriente I_alim hacia la barra; de la barra bajan a tierra el banco, un capacitor C recorrido por I_banco, y la carga, un resistor de 40 Ω en serie con un inductor de j30 Ω, recorrida por I_carga.](img/cap09/esquema-banco.png)
+![Esquema del ejemplo propio 9.5, por fase: la fuente V = V_m∠0°, la tensión de fase de la barra de 13.2 kV y 50 Hz, con el + arriba, entrega por el alimentador la corriente I_alim hacia la barra; de la barra bajan a tierra el banco, un capacitor C recorrido por I_banco, y la carga, un resistor de 40 Ω en serie con un inductor de j30 Ω, recorrida por I_carga.](img/cap09/esquema-banco.png)
+
+*Planteo.*
+La corriente del alimentador queda en fase con la tensión cuando la admitancia total de la barra es real: el banco, en paralelo con la carga, debe anular su susceptancia.
+Con la tensión de fase como referencia, la corriente de cada rama es esa tensión por la admitancia de la rama.
 
 *a) Admitancia y capacitancia.*
 Con (9.50),
@@ -1915,12 +2576,32 @@ Las pérdidas en el alimentador son proporcionales al cuadrado de la corriente: 
 
 *Verificación.*
 Con el divisor de corriente (9.66) aplicado a la corriente del alimentador, $172.4 \cdot \mathbf{Z}_{\text{banco}}/(\mathbf{Z}_{\text{carga}} + \mathbf{Z}_{\text{banco}})$ devuelve $215.6\angle{-36.87^\circ}$ A para la carga, y el complemento, $129.3\angle 90^\circ$ A para el banco.
-Un análisis `.ac` a 50 Hz en ngspice (fuente de 10 777.75 V, carga de 40 Ω en serie con 95.49 mH, capacitor de 38.197 µF) da $172.444 - j129.333$ A en la carga, $j129.333$ A en el banco y 172.444 A, con parte imaginaria nula, en la fuente.
+Un análisis `.ac` a 50 Hz en ngspice (netlist de la caja de código: fuente de 10 777.75 V, carga de 40 Ω en serie con 95.49 mH, capacitor de 38.197 µF) da $172.444 - j129.333$ A en la carga, $j129.333$ A en el banco y 172.444 A, con parte imaginaria nula, en la fuente.
 Las corrientes de las ramas suman 344.9 A en módulo y la del alimentador es 172.4 A: la LCK vale para fasores, no para módulos.
 
 *Interpretación.*
 El banco entrega en el lugar la corriente reactiva que la carga necesita, y el alimentador deja de transportarla; en el lenguaje del capítulo 11, es un banco de $3 \cdot (7.621\,\text{kV})^2 \cdot 0.012\,\text{S} = 2.09\,\text{Mvar}$ que compensa el factor de potencia de la carga hasta la unidad.
 En una red, conectar o desconectar bancos de capacitores en derivación es una de las maniobras discretas que un problema de optimización puede decidir, junto con abrir o cerrar líneas: cada banco suma su susceptancia $\omega C$ al elemento diagonal de su barra en $\mathbf{Y}_{\text{bus}}$.
+
+??? example "Código del ejemplo propio 9.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap09/propio_9_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_9_5.py"
+        --8<-- "src/course/apuntes/cap09/propio_9_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_9_5.m"
+        --8<-- "src/course/apuntes/cap09/propio_9_5.m"
+        ```
 
 *Libro: sección 9.7, ecuaciones (9.58)–(9.69), figuras 9.18–9.29, ejemplos 9.10–9.12, pp. 390–396.*
 
@@ -2068,6 +2749,73 @@ El libro deja el diseño en ohms; para una frecuencia de trabajo de 1 kHz (dato 
         --8<-- "src/course/apuntes/cap09/ejemplo_9_13.m"
         ```
 
+#### Problema de práctica 9.13: un atraso de 90° con dos etapas *RC*
+
+Se pide un circuito *RC* cuya salida atrase 90° respecto de la entrada, y la tensión de salida cuando se aplican 10 V eficaces (p. 397).
+Respuesta del libro: el diseño de la figura 9.34 como representativo, y 3.33 V eficaces.
+
+![Figura 9.34: entre los terminales de entrada, con V_i y el + arriba, un resistor de 10 Ω en serie hasta un nodo intermedio, un capacitor de −j10 Ω de ese nodo a la línea inferior, otro resistor de 10 Ω en serie y un capacitor de −j10 Ω en derivación, sobre el que se toma la salida V_o, con el + arriba.](img/cap09/fig-9-34.png)
+
+*Planteo.*
+Es el ejemplo 9.13 con las etapas de la figura 9.31b, salida sobre el capacitor: cada etapa aislada atrasa $\tan^{-1}(\omega RC)$, 45° cuando $R = |X_C|$.
+El libro elige $R = |X_C| = 10\,\Omega$ a la frecuencia de trabajo y dos etapas en cascada; como la segunda carga a la primera, la suma de los dos atrasos se calcula.
+Se llama $\mathbf{V}_1$ al nodo intermedio.
+
+*Ecuaciones.*
+Desde $\mathbf{V}_1$ hacia la derecha se ve el capacitor de $-j10\,\Omega$ en paralelo con la segunda etapa, $10 - j10\,\Omega$:
+
+$$
+\mathbf{Z} = (-j10) \parallel (10 - j10),
+\qquad
+\frac{\mathbf{V}_1}{\mathbf{V}_i} = \frac{\mathbf{Z}}{10 + \mathbf{Z}},
+\qquad
+\frac{\mathbf{V}_o}{\mathbf{V}_1} = \frac{-j10}{10 - j10}
+$$
+
+*Solución.*
+
+$$
+\mathbf{Z} = \frac{-j10\,(10 - j10)}{10 - j20} = \frac{(-100 - j100)(10 + j20)}{500} = 2 - j6\,\Omega
+$$
+
+$$
+\frac{\mathbf{V}_1}{\mathbf{V}_i} = \frac{2 - j6}{12 - j6} = \frac{6.325\angle{-71.57^\circ}}{13.416\angle{-26.57^\circ}} = 0.4714\angle{-45^\circ},
+\qquad
+\frac{\mathbf{V}_o}{\mathbf{V}_1} = \frac{10\angle{-90^\circ}}{14.142\angle{-45^\circ}} = 0.7071\angle{-45^\circ}
+$$
+
+$$
+\frac{\mathbf{V}_o}{\mathbf{V}_i} = 0.4714 \cdot 0.7071\,\angle(-45^\circ - 45^\circ) = \frac{1}{3}\angle{-90^\circ}
+$$
+
+La salida atrasa exactamente 90°, con un tercio de la amplitud: con 10 V eficaces en la entrada, la salida es de $10/3 = 3.33$ V eficaces.
+
+*Verificación.*
+Por análisis nodal con $\mathbf{V}_i = 1$ V: la LCK en la salida, $(\mathbf{V}_o - \mathbf{V}_1)/10 + j0.1\,\mathbf{V}_o = 0$, da $\mathbf{V}_1 = (1 + j)\,\mathbf{V}_o$; la del nodo intermedio, $(\mathbf{V}_1 - 1)/10 + j0.1\,\mathbf{V}_1 + (\mathbf{V}_1 - \mathbf{V}_o)/10 = 0$, queda $(0.2 + j0.1)\,\mathbf{V}_1 - 0.1\,\mathbf{V}_o = 0.1$.
+Al sustituir, $\bigl[(1 + j)(0.2 + j0.1) - 0.1\bigr]\mathbf{V}_o = j0.3\,\mathbf{V}_o = 0.1$, y $\mathbf{V}_o = -j/3$, el mismo resultado.
+El análisis `.ac` de la caja de código, con $\omega = 1\,\text{rad/s}$ ($-j10\,\Omega \to 0.1$ F) y 10 V en la entrada, da $\mathbf{V}_o = -j3.3333$ V.
+Como en el ejemplo 9.13, el diseño vale para una sola frecuencia: la que hace $1/(\omega C) = 10\,\Omega$.
+
+??? example "Código del problema de práctica 9.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_9_13.py"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_9_13.m"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_13.m"
+        ```
+
 ### Ejemplo 9.14 del libro: un desfasador *RL* de dos etapas
 
 El circuito del ejemplo 9.14 del libro (p. 398), el de la figura 9.35a), tiene dos etapas *RL* en cascada: 150 Ω en serie y 10 mH en derivación, luego 100 Ω en serie y 5 mH en derivación, con la salida sobre el último inductor; se pide el desfase a 2 kHz.
@@ -2139,13 +2887,81 @@ Si además se conecta una carga de 100 Ω en la salida, el desfase a 2 kHz cae a
         --8<-- "src/course/apuntes/cap09/ejemplo_9_14.m"
         ```
 
-### Ejemplo: el transformador desfasador como rotación de fasores
+#### Problema de práctica 9.14: un desfasador *RL* con salida atrasada
 
-Ejemplo original, con datos supuestos: las longitudes de las líneas, el consumo de B y el límite de 550 A se eligieron para el ejemplo, y el desfasador se idealiza (sin reactancia propia).
+En el circuito *RL* de la figura 9.36 se aplica 1 V; se piden la magnitud de la salida y el desfase a 5 kHz, y si es de adelanto o de atraso (p. 398).
+Respuesta del libro: 0.172, 120.4°, de atraso.
+
+![Figura 9.36: entre los terminales de entrada, con V_i y el + arriba, un inductor de 1 mH en serie hasta un nodo intermedio, un resistor de 10 Ω de ese nodo a la línea inferior, otro inductor de 2 mH en serie y un resistor de 50 Ω en derivación, sobre el que se toma la salida V_o, con el + arriba.](img/cap09/fig-9-36.png)
+
+*Planteo.*
+Las etapas son las del ejemplo 9.14 con el resistor y el inductor intercambiados: el inductor en serie y el resistor en derivación, con la salida sobre el resistor.
+Cada etapa aislada atrasa la salida, de modo que el conjunto es de atraso.
+Se llama $\mathbf{V}_1$ al nodo intermedio y se toma $\mathbf{V}_i = 1\angle 0^\circ$ V.
+
+*Ecuaciones.*
+A 5 kHz, $\omega = 2\pi \cdot 5000 = 31\,416\,\text{rad/s}$, y los inductores valen $j31.416\,\Omega$ y $j62.832\,\Omega$.
+Desde $\mathbf{V}_1$ hacia la derecha se ve el resistor de 10 Ω en paralelo con la segunda etapa:
+
+$$
+\mathbf{Z} = 10 \parallel (50 + j62.832),
+\qquad
+\frac{\mathbf{V}_1}{\mathbf{V}_i} = \frac{\mathbf{Z}}{j31.416 + \mathbf{Z}},
+\qquad
+\frac{\mathbf{V}_o}{\mathbf{V}_1} = \frac{50}{50 + j62.832}
+$$
+
+*Solución.*
+
+$$
+\mathbf{Z} = \frac{10\,(50 + j62.832)}{60 + j62.832} = 9.2051 + j0.8324\,\Omega = 9.2426\angle 5.167^\circ\,\Omega
+$$
+
+$$
+\frac{\mathbf{V}_1}{\mathbf{V}_i} = \frac{9.2426\angle 5.167^\circ}{9.2051 + j32.248} = \frac{9.2426\angle 5.167^\circ}{33.536\angle 74.069^\circ} = 0.2756\angle{-68.902^\circ}
+$$
+
+$$
+\frac{\mathbf{V}_o}{\mathbf{V}_1} = \frac{50}{80.299\angle 51.488^\circ} = 0.6227\angle{-51.488^\circ}
+$$
+
+$$
+\mathbf{V}_o = 0.2756 \cdot 0.6227\,\angle(-68.902^\circ - 51.488^\circ) = 0.1716\angle{-120.39^\circ}\,\text{V}
+$$
+
+La salida tiene 0.172 V de amplitud y **atrasa 120.4°** a la entrada.
+
+*Verificación.*
+Las dos ecuaciones de nodo, $(\mathbf{V}_1 - 1)/j31.416 + \mathbf{V}_1/10 + (\mathbf{V}_1 - \mathbf{V}_o)/j62.832 = 0$ y $(\mathbf{V}_o - \mathbf{V}_1)/j62.832 + \mathbf{V}_o/50 = 0$, resueltas juntas, dan $\mathbf{V}_1 = 0.0992 - j0.2571$ V y $\mathbf{V}_o = -0.0868 - j0.1480$ V, los mismos fasores.
+El análisis `.ac` a 5 kHz de la caja de código da $\mathbf{V}_o = -0.08681 - j0.14803$ V y un atraso de 120.39°.
+
+??? example "Código del problema de práctica 9.14"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_14.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_9_14.py"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_9_14.m"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_14.m"
+        ```
+
+### Ejemplo propio 9.7: el transformador desfasador como rotación de fasores
+
+Datos supuestos: las longitudes de las líneas, el consumo de B y el límite de 550 A se eligieron para el ejemplo, y el desfasador se idealiza (sin reactancia propia).
 En una red de transmisión el desfasador no es un circuito *RC*: es un **transformador desfasador** (en inglés, *phase-shifting transformer*), que inserta en serie con una línea una tensión tal que la tensión de salida es la de entrada girada un ángulo $\alpha$ ajustable, sin cambiar su módulo.
 Idealizado, es la multiplicación por $e^{j\alpha}$: $\mathbf{V}_{\text{sal}} = \mathbf{V}_{\text{ent}}\,e^{j\alpha}$.
 
-La barra A ($\mathbf{V}_A = 107.78\angle 0^\circ$ kV, fuente ideal) alimenta la barra B por dos líneas en paralelo con el conductor del ejemplo de la sección 9.5: la línea 1, de 80 km, con $\mathbf{Z}_1 = 9.6 + j32\,\Omega$, y la línea 2, de 120 km, con $\mathbf{Z}_2 = 14.4 + j48\,\Omega$.
+La barra A ($\mathbf{V}_A = 107.78\angle 0^\circ$ kV, fuente ideal) alimenta la barra B por dos líneas en paralelo con el conductor del ejemplo propio 9.3: la línea 1, de 80 km, con $\mathbf{Z}_1 = 9.6 + j32\,\Omega$, y la línea 2, de 120 km, con $\mathbf{Z}_2 = 14.4 + j48\,\Omega$.
 En B se consume una corriente de $\mathbf{I}_L = 1000\angle{-10^\circ}$ A (de pico).
 El límite térmico de la línea 1 es de 550 A de pico.
 Al comienzo de la línea 2 hay un transformador desfasador ideal.
@@ -2155,9 +2971,13 @@ Al comienzo de la línea 2 hay un transformador desfasador ideal.
 - c) Calcular las corrientes y la tensión de B con $\alpha = 4^\circ$ y decir si la línea 1 queda dentro de su límite.
 - d) Determinar con qué ángulo las dos líneas llevan corrientes de igual módulo.
 
-![Esquema propio: la fuente V_A = 107.78∠0° kV, con el + arriba, entre tierra y el nodo A. De A a B van dos líneas en paralelo: la línea 1, de 80 km y límite de 550 A, un resistor de 9.6 Ω en serie con un inductor de j32 Ω, recorrida por I_1 de A hacia B; y la línea 2, de 120 km, que empieza en el desfasador ideal, dibujado como una fuente controlada (rombo) de (e^{jα} − 1) V_A con el + del lado de la línea, y sigue con un resistor de 14.4 Ω en serie con un inductor de j48 Ω, recorrida por I_2 de A hacia B. En B, una fuente de corriente I_L = 1000∠−10° A saca el consumo hacia tierra.](img/cap09/esquema-desfasador.png)
+![Esquema del ejemplo propio 9.7: la fuente V_A = 107.78∠0° kV, con el + arriba, entre tierra y el nodo A. De A a B van dos líneas en paralelo: la línea 1, de 80 km y límite de 550 A, un resistor de 9.6 Ω en serie con un inductor de j32 Ω, recorrida por I_1 de A hacia B; y la línea 2, de 120 km, que empieza en el desfasador ideal, dibujado como una fuente controlada (rombo) de (e^{jα} − 1) V_A con el + del lado de la línea, y sigue con un resistor de 14.4 Ω en serie con un inductor de j48 Ω, recorrida por I_2 de A hacia B. En B, una fuente de corriente I_L = 1000∠−10° A saca el consumo hacia tierra.](img/cap09/esquema-desfasador.png)
 
 El esquema dibuja el desfasador ideal como lo que hace en el circuito: una fuente de tensión en serie, controlada por $\mathbf{V}_A$, que suma $(e^{j\alpha} - 1)\,\mathbf{V}_A$ a la tensión de A, de modo que la línea 2 comienza en $\mathbf{V}_A e^{j\alpha}$.
+
+*Planteo.*
+Sin desfase, las dos líneas están en paralelo entre A y B y se reparten el consumo con el divisor de corriente.
+Con desfase, la línea 2 parte de otra tensión, y las corrientes se obtienen de la LCK en B y de la igualdad de la tensión de B calculada por cada camino.
 
 *a) Sin desfase.*
 Las dos líneas están en paralelo entre A y B, y el divisor de corriente (9.66) da
@@ -2221,13 +3041,33 @@ Resolviendo $|\mathbf{I}_1(\alpha)| = |\mathbf{I}_2(\alpha)|$ de la misma manera
 
 *Verificación.*
 Como $\mathbf{V}_A$ es una fuente ideal, el desfasador ideal equivale a alimentar la línea 2 con otra fuente ideal de $107.78\angle\alpha$ kV.
-Un análisis `.ac` a 50 Hz en ngspice con las dos fuentes, las dos líneas como resistor en serie con inductor y una fuente de corriente de $1000\angle{-10^\circ}$ A en B da, con $\alpha = 4^\circ$, $\mathbf{I}_1 = 505.57 - j133.07$ A, $\mathbf{I}_2 = 479.24 - j40.58$ A y $\mathbf{V}_B = 98.666 - j14.901$ kV, los valores de c) en forma rectangular; con $\alpha = 0$, 600 A y 400 A a $-10^\circ$.
+Un análisis `.ac` a 50 Hz en ngspice (netlist de la caja de código) con las dos fuentes, las dos líneas como resistor en serie con inductor y una fuente de corriente de $1000\angle{-10^\circ}$ A en B da, con $\alpha = 4^\circ$, $\mathbf{I}_1 = 505.57 - j133.07$ A, $\mathbf{I}_2 = 479.24 - j40.58$ A y $\mathbf{V}_B = 98.666 - j14.901$ kV, los valores de c) en forma rectangular; con $\alpha = 0$, 600 A y 400 A a $-10^\circ$.
 
 *Interpretación.*
 El desfasador de la red hace lo mismo que el circuito *RC* de esta sección (correr una fase) pero sin atenuar: su ganancia es $1\angle\alpha$.
 En una red mallada, la corriente se reparte entre caminos paralelos según sus impedancias, sin intervención externa; el transformador desfasador es uno de los pocos medios para cambiar ese reparto sin cambiar la topología.
 Abrir la línea 1, en cambio, enviaría los 1000 A por la línea 2: ése es el otro recurso, el que estudia la optimización de topología, y ambas se analizan con las mismas herramientas de este capítulo.
 Un transformador desfasador real tiene además su propia reactancia de dispersión en serie, que habría que sumar a $\mathbf{Z}_2$.
+
+??? example "Código del ejemplo propio 9.7"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap09/propio_9_7.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_9_7.py"
+        --8<-- "src/course/apuntes/cap09/propio_9_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_9_7.m"
+        --8<-- "src/course/apuntes/cap09/propio_9_7.m"
+        ```
 
 ### 9.8.2 Puentes de ca
 
@@ -2298,6 +3138,8 @@ Los puentes reales tienen que equilibrar también la resistencia de la bobina o 
 
 El puente de la figura 9.37 se equilibra a 2 kHz con $\mathbf{Z}_1 = 1\,\text{k}\Omega$, $\mathbf{Z}_2 = 4.2\,\text{k}\Omega$ y $\mathbf{Z}_3$ formada por 1.5 MΩ en paralelo con 12 pF; se piden los componentes de $\mathbf{Z}_x$ si se la construye a) en serie y b) en paralelo (pp. 400–401).
 
+![Figura 9.37 con los datos del ejemplo 9.15: fuente Vs a 2 kHz; en la rama izquierda, Z1 = 1 kΩ arriba y Z2 = 4.2 kΩ abajo, con V1 sobre Z2; en la rama derecha, Z3 = 1.5 MΩ en paralelo con 12 pF arriba y la incógnita Zx abajo, con V2 sobre Zx; el medidor de ca une los dos puntos medios.](img/cap09/fig-9-37.png)
+
 *Planteo.*
 El equilibrio (9.73) da el valor complejo de $\mathbf{Z}_x$ a la frecuencia de la medición.
 Como $\mathbf{Z}_1$ y $\mathbf{Z}_2$ son resistores, $\mathbf{Z}_x$ es $\mathbf{Z}_3$ multiplicada por el número real $4200/1000 = 4.2$: tiene el mismo ángulo que $\mathbf{Z}_3$ y es, como ella, capacitiva.
@@ -2344,7 +3186,7 @@ $$
 *Verificación.*
 El paralelo se obtiene también sin cálculos: si $\mathbf{Z}_x = 4.2\,\mathbf{Z}_3$ y $\mathbf{Z}_3$ es un *RC* paralelo, $\mathbf{Z}_x$ es el *RC* paralelo de $4.2 \cdot 1.5 = 6.3\,\text{M}\Omega$ y $12/4.2 = 2.857\,\text{pF}$.
 La razón es que la admitancia se divide por 4.2 término a término: $\mathbf{Y}_x = \mathbf{Y}_3/4.2 = 1/(4.2R_3) + j\omega(C_3/4.2)$.
-En ngspice, con 10 V a 2 kHz y el puente dispuesto como en la figura 9.37, los dos puntos medios quedan a $10 \cdot 4.2/5.2 = 8.0769$ V con ángulo nulo, tanto con la incógnita en serie como en paralelo: el puente está equilibrado.
+En ngspice (netlist de la caja de código), con 10 V a 2 kHz (la amplitud que usa el listado de PSpice del libro) y el puente dispuesto como en la figura 9.37, los dos puntos medios quedan a $10 \cdot 4.2/5.2 = 8.0769$ V con ángulo nulo, tanto con la incógnita en serie como en paralelo: el puente está equilibrado.
 El listado de PSpice del libro (p. 401) muestra en cambio 9.993 V con $-0.0086^\circ$ en los dos puntos.
 No es una errata: el libro simuló otra disposición de las mismas cuatro impedancias, con $\mathbf{Z}_1$ sobre $\mathbf{Z}_3$ en una rama y $\mathbf{Z}_2$ sobre $\mathbf{Z}_x$ en la otra, que también queda equilibrada porque su condición es la misma, $\mathbf{Z}_2\mathbf{Z}_3 = \mathbf{Z}_1\mathbf{Z}_x$.
 En ella, $10\,\mathbf{Z}_3/(\mathbf{Z}_1 + \mathbf{Z}_3) = 9.993\angle{-0.0086^\circ}$ V, y ngspice da los mismos números que el listado (9.9933 V y $-8.634 \times 10^{-3}$ grados).
@@ -2355,6 +3197,12 @@ La forma en paralelo no depende de la frecuencia, porque es $\mathbf{Z}_3$ con o
 La disposición que simuló el libro es también aquella a la que se refiere su comentario sobre el tamaño de las impedancias: las de arriba son de kΩ y las de abajo de MΩ, una diferencia demasiado grande para un puente real, cuyas impedancias deben ser del mismo orden.
 
 ??? example "Código del ejemplo 9.15"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap09/ejemplo_9_15.cir"
+        ```
 
     === "Python"
 
@@ -2370,6 +3218,60 @@ La disposición que simuló el libro es también aquella a la que se refiere su 
 
 !!! warning "Errata del libro"
     Ejemplo 9.15, p. 401, dice $C_x = -(-1.356)/\bigl(2\pi(2000)(5.917^2 + 1.356^2)\bigr) = 2.852\,\mu\text{F}$; debe decir $5.993^2$ en el denominador y $C_x = 2.857\,\text{pF}$ ($12\,\text{pF}/4.2$), porque la parte real de $\mathbf{Z}_x$ es 5.993 MΩ y, con las impedancias en MΩ, el cociente ($2.86 \times 10^{-6}$) lleva un factor $10^{-6}$ más; el valor impreso no resulta de ninguno de los dos números, porque con 5.917 el cociente da $2.93 \times 10^{-6}$, no 2.852.
+
+#### Problema de práctica 9.15: un puente equilibrado a 6 MHz
+
+El puente de la figura 9.37 se equilibra con $\mathbf{Z}_1$ = 4.8 kΩ, $\mathbf{Z}_2$ = 10 Ω en serie con 0.25 µH, $\mathbf{Z}_3$ = 12 kΩ y $f = 6\,\text{MHz}$; se piden los componentes en serie de $\mathbf{Z}_x$ (p. 402).
+Respuesta del libro: un resistor de 25 Ω en serie con un inductor de 0.625 µH.
+
+![Figura 9.37 con los datos del problema de práctica 9.15: fuente Vs a 6 MHz; en la rama izquierda, Z1 = 4.8 kΩ arriba y Z2 = 10 Ω en serie con 0.25 µH abajo, con V1 sobre Z2; en la rama derecha, Z3 = 12 kΩ arriba y la incógnita Zx abajo, con V2 sobre Zx; el medidor de ca une los dos puntos medios.](img/cap09/fig-9-37.png)
+
+*Planteo.*
+El equilibrio (9.73) da $\mathbf{Z}_x = (\mathbf{Z}_3/\mathbf{Z}_1)\,\mathbf{Z}_2$.
+Como $\mathbf{Z}_1$ y $\mathbf{Z}_3$ son resistores, el factor $12/4.8 = 2.5$ es real, y $\mathbf{Z}_x$ tiene el mismo ángulo que $\mathbf{Z}_2$: es inductiva y se construye con un resistor y un inductor en serie.
+
+*Ecuaciones.*
+
+$$
+\mathbf{Z}_2 = 10 + j\omega L_2,
+\qquad
+\mathbf{Z}_x = R_x + j\omega L_x = 2.5\,\mathbf{Z}_2
+$$
+
+*Solución.*
+A 6 MHz, $\omega = 2\pi \cdot 6 \times 10^6 = 3.7699 \times 10^7\,\text{rad/s}$ y $\omega L_2 = 3.7699 \times 10^7 \cdot 0.25 \times 10^{-6} = 9.4248\,\Omega$, de modo que $\mathbf{Z}_2 = 10 + j9.4248\,\Omega$ y
+
+$$
+\mathbf{Z}_x = 2.5\,(10 + j9.4248) = 25 + j23.562\,\Omega
+\quad\Rightarrow\quad
+R_x = 25\,\Omega,
+\qquad
+L_x = \frac{23.562}{3.7699 \times 10^7} = 0.625\,\mu\text{H}
+$$
+
+*Verificación.*
+Al igualar partes reales e imaginarias de $\mathbf{Z}_x = 2.5\,\mathbf{Z}_2$, $R_x = 2.5 \cdot 10\,\Omega$ y $\omega L_x = 2.5\,\omega L_2$: la frecuencia se cancela, $L_x = 2.5 \cdot 0.25 = 0.625\,\mu\text{H}$, y el puente queda equilibrado a cualquier frecuencia.
+La netlist de la caja de código arma el puente a 6 MHz con 10 V en la fuente (dato supuesto, porque el equilibrio no depende de ella) y la incógnita de 25 Ω y 0.625 µH: los dos puntos medios quedan al mismo fasor, $\mathbf{V}_1 = \mathbf{V}_2 = 0.020828 + j0.019553$ V, y por el medidor no circula corriente.
+
+??? example "Código del problema de práctica 9.15"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_15.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_9_15.py"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_9_15.m"
+        --8<-- "src/course/apuntes/cap09/problema_de_practica_9_15.m"
+        ```
 
 *Libro: sección 9.8, ecuaciones (9.70)–(9.75), figuras 9.31–9.38, ejemplos 9.13–9.15, pp. 396–402.*
 

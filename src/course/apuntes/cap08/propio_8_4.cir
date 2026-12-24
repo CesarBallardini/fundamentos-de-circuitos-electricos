@@ -1,0 +1,22 @@
+Ejemplo propio 8.4 - conexion de un banco de 109.61 uF a Vm = 10.778 kV por 0.0697 ohm y 2.2185 mH
+* Modelo de cd por fase. Copia a: banco descargado; copia b: banco con carga residual de -Vm (IC y uic).
+* Vma y Vmb miden la corriente de cada copia.
+V1 s 0 10777.8
+Ra s xa 0.069696
+La xa ya 2.21848m ic=0
+Vma ya pa 0
+Ca pa 0 109.61u ic=0
+Rb s xb 0.069696
+Lb xb yb 2.21848m ic=0
+Vmb yb pb 0
+Cb pb 0 109.61u ic=-10777.8
+.tran 0.5u 4m 0 0.5u uic
+.meas tran ia max i(Vma)
+.meas tran va max v(pa)
+.meas tran ib max i(Vmb)
+.meas tran vb max v(pb)
+* respuesta: i máxima = ia
+* respuesta: v máxima = va
+* respuesta: i máxima con −Vm = ib
+* respuesta: v máxima con −Vm = vb
+.end

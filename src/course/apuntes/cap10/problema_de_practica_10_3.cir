@@ -1,0 +1,15 @@
+Problema de practica 10.3 - analisis de lazo (figura 10.8)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Nodos: l (arriba a la izquierda), m (central), r (+ de la fuente de 10 /30). Vm mide Io, que baja por 8 ohm.
+R1 l y 8
+Vm y 0 0
+C1 l m 0.5
+L1 m 0 4
+R2 m r 6
+I1 r m AC 2 0
+V1 r 0 AC 10 30
+* respuesta: Io = i(vm)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

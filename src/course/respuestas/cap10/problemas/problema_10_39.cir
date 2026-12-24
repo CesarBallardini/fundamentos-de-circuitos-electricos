@@ -1,4 +1,4 @@
-Problema 10.39 - tres mallas con un puente (figura 10.85)
+Problema 10.39 - tres mallas con un puente (figura 10.84)
 * El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
 * un capacitor de 1/X F.
 * I1 sale por el + de V1; Vm2 mide I2, que baja por el capacitor de -j25 ohm; Vm3 mide I3, que va de a

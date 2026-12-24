@@ -7,6 +7,8 @@ Las magnitudes van en unidades del SI y los fasores en forma polar (módulo∠á
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
 y Octave: tres programas sueltos, que se pueden copiar y correr por separado, y que las pruebas comparan
 con estas respuestas.
+Los problemas desarrollados tienen además la caja «Desarrollo del problema», con el planteo, las
+ecuaciones, la solución y su verificación.
 
 ## Sección 10.2
 
@@ -17,6 +19,10 @@ con estas respuestas.
 **10.1** — I = 1.97∠5.65° A; i(t) = $1.97\cos(10t + 5.653^\circ)$ A
 
 Nodo b: (2 − Vb)/1 = Vb(j10 + 1/j10 + 1); i = (2 − Vb)/1.
+
+??? note "Desarrollo del problema 10.1"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_1.md"
 
 ??? example "Código del problema 10.1"
 
@@ -48,6 +54,10 @@ Nodo b: (2 − Vb)/1 = Vb(j10 + 1/j10 + 1); i = (2 − Vb)/1.
 
 Nodo o: (4 − Vo)/2 = Vo/(−j5) + Vo/(j4).
 
+??? note "Desarrollo del problema 10.2"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_2.md"
+
 ??? example "Código del problema 10.2"
 
     === "SPICE (Interactivo)"
@@ -77,6 +87,10 @@ Nodo o: (4 − Vo)/2 = Vo/(−j5) + Vo/(j4).
 **10.3** — Vo = 3.836∠−35.02° V; vo(t) = $3.836\cos(4t - 35.02^\circ)$ V
 
 Fasores 16∠−90° V y 2∠0° A, −j3 Ω y j8 Ω; nodo A: (Vs − Vo)/(4 − j3) + 2 = Vo/1 + Vo/(6 + j8).
+
+??? note "Desarrollo del problema 10.3"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_3.md"
 
 ??? example "Código del problema 10.3"
 
@@ -108,6 +122,10 @@ Fasores 16∠−90° V y 2∠0° A, −j3 Ω y j8 Ω; nodo A: (Vs − Vo)/(4 −
 
 j500 Ω y −j500 Ω; nodo A: (50 − VA)/2000 = VA/j500 + (VA − 30I1)/(−j500), con I1 = (50 − VA)/2000. *Nota: La solución VA = 50 V, I1 = 0 cumple la ecuación: con I1 = 0 la fuente controlada es un corto y 0.5 H en paralelo con 2 µF resuenan a 10³ rad/s (impedancia infinita), así que no circula corriente por los 2 kΩ. Es la respuesta del circuito tal como está impreso.*
 
+??? note "Desarrollo del problema 10.4"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_4.md"
+
 ??? example "Código del problema 10.4"
 
     === "SPICE (Interactivo)"
@@ -137,6 +155,10 @@ j500 Ω y −j500 Ω; nodo A: (50 − VA)/2000 = VA/j500 + (VA − 30I1)/(−j50
 **10.5** — Io = 12.4∠4.06° mA; io(t) = $12.4\cos(4000t + 4.062^\circ)$ mA
 
 j1000 Ω y −j125 Ω; nodo A con Io = (25 − VA)/2000 y la fuente controlada VB = 10Io.
+
+??? note "Desarrollo del problema 10.5"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_5.md"
 
 ??? example "Código del problema 10.5"
 
@@ -168,6 +190,10 @@ j1000 Ω y −j125 Ω; nodo A con Io = (25 − VA)/2000 y la fuente controlada V
 
 VB = Vx(20 + j10)/20; nodo B: (4Vx − VB)/20 + 3 = Vx/20.
 
+??? note "Desarrollo del problema 10.6"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_6.md"
+
 ??? example "Código del problema 10.6"
 
     === "SPICE (Interactivo)"
@@ -197,6 +223,10 @@ VB = Vx(20 + j10)/20; nodo B: (4Vx − VB)/20 + 3 = Vx/20.
 **10.7** — V = 124.1∠−153.96° V
 
 Nodo V: (120∠−15° − V)/(40 + j20) = 6∠30° + V/(−j30) + V/50.
+
+??? note "Desarrollo del problema 10.7"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_7.md"
 
 ??? example "Código del problema 10.7"
 
@@ -228,6 +258,10 @@ Nodo V: (120∠−15° − V)/(40 + j20) = 6∠30° + V/(−j30) + V/50.
 
 Nodos A y B con −j100 Ω y j20 Ω; la fuente 0.1vo sale de B y entra en A; io = (VA − VB)/40.
 
+??? note "Desarrollo del problema 10.8"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_8.md"
+
 ??? example "Código del problema 10.8"
 
     === "SPICE (Interactivo)"
@@ -257,6 +291,10 @@ Nodos A y B con −j100 Ω y j20 Ω; la fuente 0.1vo sale de B y entra en A; io 
 **10.9** — Vo = 6.154∠70.25° V; vo(t) = $6.154\cos(1000t + 70.25^\circ)$ V
 
 Nodos A y B con −j20 Ω y j10 Ω, e io = VA/20; vo = VB·30/(30 + j10).
+
+??? note "Desarrollo del problema 10.9"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_9.md"
 
 ??? example "Código del problema 10.9"
 
@@ -288,6 +326,10 @@ Nodos A y B con −j20 Ω y j10 Ω, e io = VA/20; vo = VB·30/(30 + j10).
 
 Fuente 36∠−90° A, j100 Ω y −j250 Ω; nodos A y B con la fuente 0.1VA saliendo de B. *Nota: El valor grande de vo se debe a la fuente controlada: 0.1 S por 4 kΩ da una ganancia de 400.*
 
+??? note "Desarrollo del problema 10.10"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_10.md"
+
 ??? example "Código del problema 10.10"
 
     === "SPICE (Interactivo)"
@@ -317,6 +359,10 @@ Fuente 36∠−90° A, j100 Ω y −j250 Ω; nodos A y B con la fuente 0.1VA sal
 **10.11** — Io = 0.2691∠−47.73° A
 
 Nodos B y C con Io = (4 − VC)/(−j5): (4 − VB)/2 + 2Io = (VB − VC)/2, e Io + (VB − VC)/2 = VC/j8.
+
+??? note "Desarrollo del problema 10.11"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_11.md"
 
 ??? example "Código del problema 10.11"
 
@@ -348,6 +394,10 @@ Nodos B y C con Io = (4 − VC)/(−j5): (4 − VB)/2 + 2Io = (VB − VC)/2, e I
 
 Fuente 20∠−90° A, −j20 Ω y j10 Ω; nodos A y B con io = VB/j10.
 
+??? note "Desarrollo del problema 10.12"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_12.md"
+
 ??? example "Código del problema 10.12"
 
     === "SPICE (Interactivo)"
@@ -377,6 +427,10 @@ Fuente 20∠−90° A, −j20 Ω y j10 Ω; nodos A y B con io = VB/j10.
 **10.13** — Vx = 29.36∠62.88° V
 
 Análisis nodal en B y C.
+
+??? note "Desarrollo del problema 10.13"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_13.md"
 
 ??? example "Código del problema 10.13"
 
@@ -408,6 +462,10 @@ Análisis nodal en B y C.
 
 Matriz de admitancias 2×2: nodo 1 con −20∠30° A y nodo 2 con +20∠30° A.
 
+??? note "Desarrollo del problema 10.14"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_14.md"
+
 ??? example "Código del problema 10.14"
 
     === "SPICE (Interactivo)"
@@ -437,6 +495,10 @@ Matriz de admitancias 2×2: nodo 1 con −20∠30° A y nodo 2 con +20∠30° A.
 **10.15** — I = 7.906∠43.49° A
 
 Nodos A y B con I = VA/(−j2); la fuente 2I entra en B.
+
+??? note "Desarrollo del problema 10.15"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_15.md"
 
 ??? example "Código del problema 10.15"
 
@@ -468,6 +530,10 @@ Nodos A y B con I = VA/(−j2); la fuente 2I entra en B.
 
 Nodos A y B; Vx es la tensión del inductor j4 Ω, VA − VB. *Nota: Las marcas + y − de Vx están bajo el inductor j4 Ω: se toma Vx = VA − VB.*
 
+??? note "Desarrollo del problema 10.16"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_16.md"
+
 ??? example "Código del problema 10.16"
 
     === "SPICE (Interactivo)"
@@ -497,6 +563,10 @@ Nodos A y B; Vx es la tensión del inductor j4 Ω, VA − VB. *Nota: Las marcas 
 **10.17** — Io = 9.253∠−162.12° A
 
 Nodos B y C (puente); Io = (VB − VC)/2.
+
+??? note "Desarrollo del problema 10.17"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_17.md"
 
 ??? example "Código del problema 10.17"
 
@@ -528,6 +598,10 @@ Nodos B y C (puente); Io = (VB − VC)/2.
 
 Nodos A, B y C con la fuente controlada 2VA entrando en B.
 
+??? note "Desarrollo del problema 10.18"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_18.md"
+
 ??? example "Código del problema 10.18"
 
     === "SPICE (Interactivo)"
@@ -557,6 +631,10 @@ Nodos A, B y C con la fuente controlada 2VA entrando en B.
 **10.19** — Vo = 7.682∠50.19° V
 
 Supernodo L–M (VL − VM = 12) y nodo R con la fuente 0.2VL entrando en R.
+
+??? note "Desarrollo del problema 10.19"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_19.md"
 
 ??? example "Código del problema 10.19"
 
@@ -588,6 +666,10 @@ Supernodo L–M (VL − VM = 12) y nodo R con la fuente 0.2VL entrando en R.
 
 L ∥ C = jωL/(1 − ω²LC); divisor de tensión; A es el módulo de Vm·Vo/Vs y φ su ángulo. *Nota: Como la entrada y la salida se escriben con seno, φ es directamente el ángulo de Vo/Vs; si 1 − ω²LC < 0 la arcotangente se toma en el cuadrante correcto (φ entre −90° y 0°).*
 
+??? note "Desarrollo del problema 10.20"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_20.md"
+
 ??? example "Código del problema 10.20"
 
     === "Python"
@@ -611,6 +693,10 @@ L ∥ C = jωL/(1 − ω²LC); divisor de tensión; A es el módulo de Vm·Vo/Vs
 **10.21** — a) Vo/Vi = $\dfrac{1}{1-\omega^2LC+j\omega RC}$; a) ω = 0 = 1; a) ω → ∞ = 0; a) ω² = 1/LC = $-\dfrac{j}{R}\sqrt{L/C}$; b) Vo/Vi = $\dfrac{-\omega^2LC}{1-\omega^2LC+j\omega RC}$; b) ω = 0 = 0; b) ω → ∞ = 1; b) ω² = 1/LC = $\dfrac{j}{R}\sqrt{L/C}$
 
 Divisor de tensión; en la resonancia jωL + 1/(jωC) = 0 y sólo queda R en el denominador. *Nota: a) es un pasabajos y b) un pasaaltos; en la resonancia el módulo vale √(L/C)/R, en cuadratura con la entrada.*
+
+??? note "Desarrollo del problema 10.21"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_21.md"
 
 ??? example "Código del problema 10.21"
 
@@ -636,6 +722,10 @@ Divisor de tensión; en la resonancia jωL + 1/(jωC) = 0 y sólo queda R en el 
 
 Z = (R2 + jωL) ∥ 1/(jωC) = (R2 + jωL)/(1 − ω²LC + jωR2C); Vo/Vs = Z/(R1 + Z).
 
+??? note "Desarrollo del problema 10.22"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_22.md"
+
 ??? example "Código del problema 10.22"
 
     === "Python"
@@ -660,6 +750,10 @@ Z = (R2 + jωL) ∥ 1/(jωC) = (R2 + jωL)/(1 − ω²LC + jωR2C); Vo/Vs = Z/(R
 
 Nodo V: (Vs − V)/R = jωC·V + V/(jωL + 1/jωC), y 1/(jωL + 1/jωC) = jωC/(1 − ω²LC). *Nota: En ω² = 1/LC la rama LC serie es un cortocircuito y V = 0.*
 
+??? note "Desarrollo del problema 10.23"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_23.md"
+
 ??? example "Código del problema 10.23"
 
     === "Python"
@@ -680,9 +774,15 @@ Nodo V: (Vs − V)/R = jωC·V + V/(jωL + 1/jωC), y 1/(jωL + 1/jωC) = jωC/(
 
 <div class="problema" id="p10-24" markdown>
 
+[![Figura 10.51 del libro](img/cap10/fig-10-51.png){ align=right width="160" loading="lazy" }](img/cap10/fig-10-51.png)
+
 **10.24** — I1 = 0.199∠−84.29° A; I2 = 0.995∠−84.29° A; Vo = 3.98∠5.71° V
 
 Malla 1: (2 − j5)I1 + j5I2 = 4; malla 2: j5I1 − j1I2 = 0; Vo = j4I2.
+
+??? note "Desarrollo del problema 10.24"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_24.md"
 
 ??? example "Código del problema 10.24"
 
@@ -714,6 +814,10 @@ Malla 1: (2 − j5)I1 + j5I2 = 4; malla 2: j5I1 − j1I2 = 0; Vo = j4I2.
 
 Mallas horarias con −j2 Ω y j4 Ω: (4 − j2)I1 + j2I2 = 10, j2I1 + j2I2 = −6∠−90°; io = I1 − I2.
 
+??? note "Desarrollo del problema 10.25"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_25.md"
+
 ??? example "Código del problema 10.25"
 
     === "SPICE (Interactivo)"
@@ -743,6 +847,10 @@ Mallas horarias con −j2 Ω y j4 Ω: (4 − j2)I1 + j2I2 = 10, j2I1 + j2I2 = �
 **10.26** — Io = 39.53∠−18.43° mA; io(t) = $39.53\cos(1000t - 18.43^\circ)$ mA
 
 j400 Ω y −j1000 Ω; mallas: (2000 + j400)I1 − j400I2 = 10, −j400I1 − j600I2 = −20∠−90°; io = I1 − I2.
+
+??? note "Desarrollo del problema 10.26"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_26.md"
 
 ??? example "Código del problema 10.26"
 
@@ -774,6 +882,10 @@ j400 Ω y −j1000 Ω; mallas: (2000 + j400)I1 − j400I2 = 10, −j400I1 − j6
 
 Malla 1: −j10I1 + j20I2 = 40∠30°; malla 2: j20I1 + (40 − j20)I2 = −50.
 
+??? note "Desarrollo del problema 10.27"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_27.md"
+
 ??? example "Código del problema 10.27"
 
     === "SPICE (Interactivo)"
@@ -803,6 +915,10 @@ Malla 1: −j10I1 + j20I2 = 40∠30°; malla 2: j20I1 + (40 − j20)I2 = −50.
 **10.28** — I1 = 2.741∠−41.07° A; i1(t) = $2.741\cos(4t - 41.07^\circ)$ A; I2 = 4.114∠92.00° A; i2(t) = $4.114\cos(4t + 92^\circ)$ A
 
 Ramas 1 + j4, 1 − j0.25 (común) y 1 + j4 Ω; matriz de mallas 2×2 con V = [v1, −v2].
+
+??? note "Desarrollo del problema 10.28"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_28.md"
 
 ??? example "Código del problema 10.28"
 
@@ -834,6 +950,10 @@ Ramas 1 + j4, 1 − j0.25 (común) y 1 + j4 Ω; matriz de mallas 2×2 con V = [v
 
 Mallas horarias: (5 + j5)I1 − (2 + j1)I2 = 30∠20°; −(2 + j1)I1 + (5 − j3)I2 = 0. *Nota: La fuente tiene el + a la izquierda: eleva la tensión en el sentido horario de I1.*
 
+??? note "Desarrollo del problema 10.29"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_29.md"
+
 ??? example "Código del problema 10.29"
 
     === "SPICE (Interactivo)"
@@ -863,6 +983,10 @@ Mallas horarias: (5 + j5)I1 − (2 + j1)I2 = 30∠20°; −(2 + j1)I1 + (5 − j
 **10.30** — Vo = 56.25∠33.93° V; vo(t) = $56.25\cos(100t + 33.93^\circ)$ V
 
 j30, j40, −j200 y j20 Ω; tres mallas con V = [120∠90°, 0, −80]; vo = −j200(I2 − I3). *Nota: El enunciado no nombra la incógnita; la figura marca vo sobre el capacitor: se calcula esa tensión.*
+
+??? note "Desarrollo del problema 10.30"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_30.md"
 
 ??? example "Código del problema 10.30"
 
@@ -894,6 +1018,10 @@ j30, j40, −j200 y j20 Ω; tres mallas con V = [120∠90°, 0, −80]; vo = −
 
 Tres mallas horarias; Io es la corriente de la malla central.
 
+??? note "Desarrollo del problema 10.31"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_31.md"
+
 ??? example "Código del problema 10.31"
 
     === "SPICE (Interactivo)"
@@ -924,6 +1052,10 @@ Tres mallas horarias; Io es la corriente de la malla central.
 
 I1 = 4∠−30° (fuente de corriente); malla 2: 2(I2 − I1) + j4I2 − 3Vo = 0 con Vo = 2(I1 − I2); malla 3: 3Vo − j2I3 = 0, Io = I3. *Nota: La fuente controlada tiene el − arriba, así que la tensión de B es −3Vo.*
 
+??? note "Desarrollo del problema 10.32"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_32.md"
+
 ??? example "Código del problema 10.32"
 
     === "SPICE (Interactivo)"
@@ -948,9 +1080,15 @@ I1 = 4∠−30° (fuente de corriente); malla 2: 2(I2 − I1) + j4I2 − 3Vo = 0
 
 <div class="problema" id="p10-33" markdown>
 
+[![Figura 10.64 del libro](img/cap10/fig-10-64.png){ align=right width="160" loading="lazy" }](img/cap10/fig-10-64.png)
+
 **10.33** — I = 7.906∠43.49° A
 
 I2 = 5 A; malla 1: 2I1 − j2(I1 − I3) = 20∠−90°; supermalla 3–4: −j2(I3 − I1) + j(I3 − 5) + 4I4 = 0; I4 − I3 = 2I e I = I1 − I3.
+
+??? note "Desarrollo del problema 10.33"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_33.md"
 
 ??? example "Código del problema 10.33"
 
@@ -982,6 +1120,10 @@ I2 = 5 A; malla 1: 2I1 − j2(I1 − I3) = 20∠−90°; supermalla 3–4: −j2
 
 Malla 1: (8 − j2)(I1 − I2) + (10 + j4)(I1 − I3) = j40; supermalla 2–3: 5I2 + (8 − j2)(I2 − I1) + (10 + j4)(I3 − I1) + (20 + j15)I3 = 0; I3 − I2 = 3. *Nota: Mismo circuito del ejemplo 10.10, resuelto aquí por mallas.*
 
+??? note "Desarrollo del problema 10.34"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_34.md"
+
 ??? example "Código del problema 10.34"
 
     === "SPICE (Interactivo)"
@@ -1011,6 +1153,10 @@ Malla 1: (8 − j2)(I1 − I2) + (10 + j4)(I1 − I3) = j40; supermalla 2–3: 5
 **10.35** — Io = 1.971∠−2.10° A
 
 Malla superior: (4 + j2)I1 + (1 − j3)(I1 − I3) + 8(I1 − I2) = 0; supermalla: 8(I2 − I1) + (1 − j3)(I3 − I1) + (10 − j5)I3 = 20; I3 − I2 = −j4.
+
+??? note "Desarrollo del problema 10.35"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_35.md"
 
 ??? example "Código del problema 10.35"
 
@@ -1042,6 +1188,10 @@ Malla superior: (4 + j2)I1 + (1 − j3)(I1 − I3) + 8(I1 − I2) = 0; supermall
 
 Las fuentes de corriente fijan I1 = j4 e I3 = −2; malla 2: −j3I2 + 12 + 2(I2 − I3) + 2(I2 − I1) = 0; Vo = 2(I1 − I2).
 
+??? note "Desarrollo del problema 10.36"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_36.md"
+
 ??? example "Código del problema 10.36"
 
     === "SPICE (Interactivo)"
@@ -1071,6 +1221,10 @@ Las fuentes de corriente fijan I1 = j4 e I3 = −2; malla 2: −j3I2 + 12 + 2(I2
 **10.37** — I1 = 2.38∠−96.37° A; I2 = 2.38∠143.63° A; I3 = 2.38∠23.63° A
 
 Mallas horarias IA, IB (izquierda) e IC (derecha); las corrientes de los cables marcados son I1 = IA, I2 = IB − IA, I3 = −IB. *Nota: I1, I2 e I3 se toman como las corrientes de los cables superior, medio e inferior, hacia la derecha como indican las flechas; suman cero.*
+
+??? note "Desarrollo del problema 10.37"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_37.md"
 
 ??? example "Código del problema 10.37"
 
@@ -1102,6 +1256,10 @@ Mallas horarias IA, IB (izquierda) e IC (derecha); las corrientes de los cables 
 
 I1 = 2 A; malla 2: 2(I2 − 2) + j10 − j4(I2 − I4) = 0; supermalla 3–4: j2(I3 − 2) + I3 − j4(I4 − I2) + I4 = 0; I4 − I3 = 4; Io = −I2. *Nota: Io es la corriente del cable superior que sale del + de la fuente de tensión hacia la izquierda.*
 
+??? note "Desarrollo del problema 10.38"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_38.md"
+
 ??? example "Código del problema 10.38"
 
     === "SPICE (Interactivo)"
@@ -1131,6 +1289,10 @@ I1 = 2 A; malla 2: 2(I2 − 2) + j10 − j4(I2 − I4) = 0; supermalla 3–4: j2
 **10.39** — I1 = 0.3814∠109.60° A; I2 = 0.3443∠124.41° A; I3 = 0.1455∠−60.42° A; Ix = 0.1005∠48.50° A
 
 Tres mallas horarias (izquierda, derecha y superior); Ix = I1 − I2.
+
+??? note "Desarrollo del problema 10.39"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_39.md"
 
 ??? example "Código del problema 10.39"
 
@@ -1164,7 +1326,17 @@ Tres mallas horarias (izquierda, derecha y superior); Ix = I1 − I2.
 
 Continua: el inductor es un corto, io = 8/2 = 4 A. Alterna (ω = 4): nodo A con j4 Ω y la fuente de 8 V en corto.
 
+??? note "Desarrollo del problema 10.40"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_40.md"
+
 ??? example "Código del problema 10.40"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_40.cir"
+        ```
 
     === "Python"
 
@@ -1188,7 +1360,17 @@ Continua: el inductor es un corto, io = 8/2 = 4 A. Alterna (ω = 4): nodo A con 
 
 Vo/Vs = jωRC/(1 + jωRC) = j0.5ω/(1 + j0.5ω); se aplica a cada término y se suman las respuestas.
 
+??? note "Desarrollo del problema 10.41"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_41.md"
+
 ??? example "Código del problema 10.41"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_41.cir"
+        ```
 
     === "Python"
 
@@ -1211,6 +1393,10 @@ Vo/Vs = jωRC/(1 + jωRC) = j0.5ω/(1 + j0.5ω); se aplica a cada término y se 
 **10.42** — Io' = 0.7198∠30.26° A; Io'' = 0.6108∠−149.74° A; Io = 0.109∠30.26° A
 
 Superposición: cada fuente con la otra en corto; Io es la corriente que entra en −j40 Ω ∥ (60 Ω + fuente).
+
+??? note "Desarrollo del problema 10.42"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_42.md"
 
 ??? example "Código del problema 10.42"
 
@@ -1242,6 +1428,10 @@ Superposición: cada fuente con la otra en corto; Io es la corriente que entra e
 
 j8 Ω y 3 − j4 Ω; superposición: división de corriente con la fuente de tensión en corto, y divisor con la fuente de corriente abierta.
 
+??? note "Desarrollo del problema 10.43"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_43.md"
+
 ??? example "Código del problema 10.43"
 
     === "SPICE (Interactivo)"
@@ -1272,7 +1462,17 @@ j8 Ω y 3 − j4 Ω; superposición: división de corriente con la fuente de ten
 
 ω = 6: Vx = Is·16 ∥ (20 + j30); ω = 2: Vx = 50∠−90°·16/(36 + j10). Se suman en el tiempo.
 
+??? note "Desarrollo del problema 10.44"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_44.md"
+
 ??? example "Código del problema 10.44"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_44.cir"
+        ```
 
     === "Python"
 
@@ -1296,7 +1496,17 @@ j8 Ω y 3 − j4 Ω; superposición: división de corriente con la fuente de ten
 
 I = (V1 − V2)/(20 + jωL) para cada pulsación: 16∠30°/(20 + j3) y −6∠−90°/(20 + j1.2). *Nota: Junto a la fuente de la derecha hay una etiqueta «−j1 Ω» sin elemento dibujado; se la ignora (una reactancia fija no tiene sentido con dos frecuencias distintas).*
 
+??? note "Desarrollo del problema 10.45"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_45.md"
+
 ??? example "Código del problema 10.45"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_45.cir"
+        ```
 
     === "Python"
 
@@ -1320,7 +1530,17 @@ I = (V1 − V2)/(20 + jωL) para cada pulsación: 16∠30°/(20 + j3) y −6∠�
 
 Continua: vo = 10 V (inductor en corto). ω = 3: nodo A con −j4 y j6 Ω. ω = 2: 4∠−90° A sobre 6 ∥ −j6 ∥ j4 Ω.
 
+??? note "Desarrollo del problema 10.46"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_46.md"
+
 ??? example "Código del problema 10.46"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_46.cir"
+        ```
 
     === "Python"
 
@@ -1344,7 +1564,17 @@ Continua: vo = 10 V (inductor en corto). ω = 3: nodo A con −j4 y j6 Ω. ω = 
 
 Continua: io = 24/(2 + 4) = 4 A. ω = 1 (10∠−120° V) y ω = 3 (2∠0° A): A y B quedan unidos por la fuente de 24 V en corto; división de tensión o de corriente.
 
+??? note "Desarrollo del problema 10.47"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_47.md"
+
 ??? example "Código del problema 10.47"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_47.cir"
+        ```
 
     === "Python"
 
@@ -1368,7 +1598,17 @@ Continua: io = 24/(2 + 4) = 4 A. ω = 1 (10∠−120° V) y ω = 3 (2∠0° A): 
 
 Continua: io = 24/(100 + 80 + 60) = 0.1 A. ω = 2000 (−j25, j80 Ω) y ω = 4000 (−j12.5, j160 Ω): análisis nodal con las otras fuentes anuladas. *Nota: io sube por los 100 Ω, desde la fuente de 24 V hacia el nodo superior.*
 
+??? note "Desarrollo del problema 10.48"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_48.md"
+
 ??? example "Código del problema 10.48"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_48.cir"
+        ```
 
     === "Python"
 
@@ -1393,6 +1633,10 @@ Continua: io = 24/(100 + 80 + 60) = 0.1 A. ω = 2000 (−j25, j80 Ω) y ω = 400
 **10.49** — I = 4.472∠−33.43° A; i(t) = $4.472\cos(200t - 33.43^\circ)$ A
 
 La fuente 8∠−60° A con 5 Ω en paralelo pasa a 40∠−60° V con 5 Ω en serie; I = 40∠−60°/(8 + j1 − j5).
+
+??? note "Desarrollo del problema 10.49"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_49.md"
 
 ??? example "Código del problema 10.49"
 
@@ -1424,6 +1668,10 @@ La fuente 8∠−60° A con 5 Ω en paralelo pasa a 40∠−60° V con 5 Ω en s
 
 5 V con 20 Ω pasa a 0.25 A ∥ 20 Ω ∥ −j50 Ω, y vuelve a fuente de tensión 0.25·(20 ∥ −j50) en serie con 20 ∥ −j50; divisor con j40 + 80 Ω.
 
+??? note "Desarrollo del problema 10.50"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_50.md"
+
 ??? example "Código del problema 10.50"
 
     === "SPICE (Interactivo)"
@@ -1448,9 +1696,15 @@ La fuente 8∠−60° A con 5 Ω en paralelo pasa a 40∠−60° V con 5 Ω en s
 
 <div class="problema" id="p10-51" markdown>
 
+[![Figura 10.87 del libro](img/cap10/fig-10-87.png){ align=right width="160" loading="lazy" }](img/cap10/fig-10-87.png)
+
 **10.51** — Io = 0.109∠30.26° A
 
 Cada fuente de tensión con su impedancia serie pasa a fuente de corriente (−j2 A ∥ j10 Ω y 0.5∠45° A ∥ 60 Ω); todo queda en paralelo en el nodo A; Io = VA/(−j40) + (VA − 30∠45°)/60.
+
+??? note "Desarrollo del problema 10.51"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_51.md"
 
 ??? example "Código del problema 10.51"
 
@@ -1482,6 +1736,10 @@ Cada fuente de tensión con su impedancia serie pasa a fuente de corriente (−j
 
 60 V con 2 + j4 Ω pasa a fuente de corriente; con 6 Ω vuelve a fuente de tensión; se suma −j2 Ω y se pasa otra vez a corriente, en paralelo con 5∠90° A; división de corriente con 4 − j3 Ω.
 
+??? note "Desarrollo del problema 10.52"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_52.md"
+
 ??? example "Código del problema 10.52"
 
     === "SPICE (Interactivo)"
@@ -1512,6 +1770,10 @@ Cada fuente de tensión con su impedancia serie pasa a fuente de corriente (−j
 
 Transformaciones sucesivas: 5 A ∥ 4 ∥ j2 Ω, fuente de tensión con −j3 Ω en serie, fuente de corriente ∥ 2 Ω y, al final, divisor de tensión con j4 y −j2 Ω.
 
+??? note "Desarrollo del problema 10.53"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_53.md"
+
 ??? example "Código del problema 10.53"
 
     === "SPICE (Interactivo)"
@@ -1541,6 +1803,10 @@ Transformaciones sucesivas: 5 A ∥ 4 ∥ j2 Ω, fuente de tensión con −j3 Ω
 **10.54** — V = 124.1∠−153.96° V
 
 120∠−15° V con 40 + j20 Ω pasa a fuente de corriente; se resta la de 6∠30° A que sale del nodo y se multiplica por (40 + j20) ∥ −j30 ∥ 50 Ω.
+
+??? note "Desarrollo del problema 10.54"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_54.md"
 
 ??? example "Código del problema 10.54"
 
@@ -1574,6 +1840,10 @@ Transformaciones sucesivas: 5 A ∥ 4 ∥ j2 Ω, fuente de tensión con −j3 Ω
 
 Vth a circuito abierto (divisor de tensión o de corriente); Zth con las fuentes anuladas; ZN = Zth e IN = Vth/Zth.
 
+??? note "Desarrollo del problema 10.55"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_55.md"
+
 ??? example "Código del problema 10.55"
 
     === "SPICE (Interactivo)"
@@ -1603,6 +1873,10 @@ Vth a circuito abierto (divisor de tensión o de corriente); Zth con las fuentes
 **10.56** — a) Zth = 7.211∠−33.69° Ω; a) Vth = 14.42∠−33.69° V; a) IN = 2 A; b) Zth = 5.423∠−77.47° Ω; b) Vth = 19.4∠−59.04° V; b) IN = 3.578∠18.43° A
 
 a) Zth = 6 + j4 ∥ (−j2) = 6 − j4 Ω y Vth = 2Zth. b) Zth = −j5 ∥ (j10 + 30 ∥ 60) y Vth por divisores.
+
+??? note "Desarrollo del problema 10.56"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_56.md"
 
 ??? example "Código del problema 10.56"
 
@@ -1634,6 +1908,10 @@ a) Zth = 6 + j4 ∥ (−j2) = 6 − j4 Ω y Vth = 2Zth. b) Zth = −j5 ∥ (j10 
 
 Zth = 2 + (5 − j10) ∥ j20; Vth = 60∠120°·j20/(5 + j10); IN = Vth/Zth.
 
+??? note "Desarrollo del problema 10.57"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_57.md"
+
 ??? example "Código del problema 10.57"
 
     === "SPICE (Interactivo)"
@@ -1663,6 +1941,10 @@ Zth = 2 + (5 − j10) ∥ j20; Vth = 60∠120°·j20/(5 + j10); IN = Vth/Zth.
 **10.58** — Zth = 11.18∠26.57° Ω; Vth = 55.9∠71.57° V
 
 Zth = (8 − j6) ∥ j10; Vth = 5∠45°·Zth.
+
+??? note "Desarrollo del problema 10.58"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_58.md"
 
 ??? example "Código del problema 10.58"
 
@@ -1694,6 +1976,10 @@ Zth = (8 − j6) ∥ j10; Vth = 5∠45°·Zth.
 
 Con 1 A entrando por la salida: Vo = j2 (sobre el capacitor), VA = j40(1 + 0.2Vo) y Zsal = VA + 10 − j2 = −6 + j38 Ω. *Nota: La parte real negativa se debe a la fuente controlada, que entrega potencia.*
 
+??? note "Desarrollo del problema 10.59"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_59.md"
+
 ??? example "Código del problema 10.59"
 
     === "SPICE (Interactivo)"
@@ -1723,6 +2009,10 @@ Con 1 A entrando por la salida: Vo = j2 (sobre el capacitor), VA = j40(1 + 0.2Vo
 **10.60** — a) Zth = 1.333 Ω; a) Vth = 9.615∠33.69° V; b) Zth = 4.807∠−56.31° Ω; b) Vth = 9.615∠56.31° V
 
 Análisis nodal en c y a para las tensiones a circuito abierto; Zth con las fuentes anuladas (a–b: 4 ∥ (−j4 + 10 ∥ j5); c–d: −j4 ∥ (10 ∥ j5 + 4)). *Nota: El terminal d está sobre el cable que lleva a a, así que Vcd = Vc − Va.*
+
+??? note "Desarrollo del problema 10.60"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_60.md"
 
 ??? example "Código del problema 10.60"
 
@@ -1754,6 +2044,10 @@ Análisis nodal en c y a para las tensiones a circuito abierto; Zth con las fuen
 
 A circuito abierto la corriente de los 4 Ω es −1.5Ix y la LCK en A da Ix = 2 + 1.5Ix; Zth con una fuente de prueba de 1 A en a.
 
+??? note "Desarrollo del problema 10.61"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_61.md"
+
 ??? example "Código del problema 10.61"
 
     === "SPICE (Interactivo)"
@@ -1783,6 +2077,10 @@ A circuito abierto la corriente de los 4 Ω es −1.5Ix y la LCK en A da Ix = 2 
 **10.62** — Zth = 2.29∠−103.24° Ω; Vth = 3.073∠140.19° V; vo(t) = $2.299\cos(t - 163.3^\circ)$ V
 
 Thevenin visto por los 2 Ω (−j4, j2 y −j8 Ω, con la fuente 3io); vo = Vth·2/(2 + Zth).
+
+??? note "Desarrollo del problema 10.62"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_62.md"
 
 ??? example "Código del problema 10.62"
 
@@ -1814,6 +2112,10 @@ Thevenin visto por los 2 Ω (−j4, j2 y −j8 Ω, con la fuente 3io); vo = Vth�
 
 j2000 ∥ 2000 Ω en serie con −j1000 Ω; IN es la corriente de cortocircuito (división de corriente).
 
+??? note "Desarrollo del problema 10.63"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_63.md"
+
 ??? example "Código del problema 10.63"
 
     === "SPICE (Interactivo)"
@@ -1843,6 +2145,10 @@ j2000 ∥ 2000 Ω en serie con −j1000 Ω; IN es la corriente de cortocircuito 
 **10.64** — ZN = 44.72∠63.43° Ω; IN = 3∠60.00° A
 
 Con la fuente abierta, entre a y b quedan 60 + 40 Ω en paralelo con j80 − j30 Ω: ZN = 100 ∥ j50. Va − Vb a circuito abierto con la corriente repartida entre las dos ramas; IN = Vth/ZN.
+
+??? note "Desarrollo del problema 10.64"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_64.md"
 
 ??? example "Código del problema 10.64"
 
@@ -1874,6 +2180,10 @@ Con la fuente abierta, entre a y b quedan 60 + 40 Ω en paralelo con j80 − j30
 
 Norton visto por el inductor: ZN = (2 − j2) ∥ (−j1), IN = corriente de cortocircuito; io = IN·ZN/(ZN + j8).
 
+??? note "Desarrollo del problema 10.65"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_65.md"
+
 ??? example "Código del problema 10.65"
 
     === "SPICE (Interactivo)"
@@ -1903,6 +2213,10 @@ Norton visto por el inductor: ZN = (2 − j2) ∥ (−j1), IN = corriente de cor
 **10.66** — Zth = 0.6704∠129.56° Ω; Vth = 29.79∠−3.62° V; IN = 44.43∠−133.18° A
 
 Fasores 2∠−90° A y 12∠0° V, −j10 Ω y j5 Ω; Vth por análisis nodal con la fuente 2vo; Zth con 1 A de prueba y las fuentes independientes anuladas.
+
+??? note "Desarrollo del problema 10.66"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_66.md"
 
 ??? example "Código del problema 10.66"
 
@@ -1934,6 +2248,10 @@ Fasores 2∠−90° A y 12∠0° V, −j10 Ω y j5 Ω; Vth por análisis nodal c
 
 Vth = Va − Vb con dos divisores de tensión; Zth = (13 − j5) ∥ 10 + 12 ∥ (8 + j6) con la fuente en corto.
 
+??? note "Desarrollo del problema 10.67"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_67.md"
+
 ??? example "Código del problema 10.67"
 
     === "SPICE (Interactivo)"
@@ -1963,6 +2281,10 @@ Vth = Va − Vb con dos divisores de tensión; Zth = (13 − j5) ∥ 10 + 12 ∥
 **10.68** — Zth = 1.921∠−50.19° Ω; Vth = 11.52∠−140.19° V
 
 Las dos partes se acoplan sólo por las fuentes controladas: io = (Vs − vo/3)/4 y vo = 4io·Zp con Zp = −j2 ∥ j10 = −j2.5 Ω; con 1 A de prueba, Zth = Zp/(1 + Zp/3).
+
+??? note "Desarrollo del problema 10.68"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_68.md"
 
 ??? example "Código del problema 10.68"
 
@@ -1996,6 +2318,10 @@ Las dos partes se acoplan sólo por las fuentes controladas: io = (Vs − vo/3)/
 
 Vo/Vs = −R/(1/jωC) = −jωRC; con ωRC = 1 y Vs = Vm∠−90°, Vo = −j·Vm∠−90° = Vm∠180°.
 
+??? note "Desarrollo del problema 10.69"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_69.md"
+
 ??? example "Código del problema 10.69"
 
     === "Python"
@@ -2019,6 +2345,10 @@ Vo/Vs = −R/(1/jωC) = −jωRC; con ωRC = 1 y Vs = Vm∠−90°, Vo = −j·V
 **10.70** — Vo = 0.09997∠91.43° V; vo(t) = $0.09997\cos(4\times 10^{4}t + 91.43^\circ)$ V
 
 Inversor: Vo = −(Zf/50k)·Vs con Zf = 100k ∥ (−j2.5k) Ω.
+
+??? note "Desarrollo del problema 10.70"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_70.md"
 
 ??? example "Código del problema 10.70"
 
@@ -2050,6 +2380,10 @@ Inversor: Vo = −(Zf/50k)·Vs con Zf = 100k ∥ (−j2.5k) Ω.
 
 Vo = (1 + Zf/2k)·Vs con Zf = 10k ∥ (−j10⁶) Ω; a 2 rad/s el capacitor casi no influye.
 
+??? note "Desarrollo del problema 10.71"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_71.md"
+
 ??? example "Código del problema 10.71"
 
     === "SPICE (Interactivo)"
@@ -2079,6 +2413,10 @@ Vo = (1 + Zf/2k)·Vs con Zf = 10k ∥ (−j10⁶) Ω; a 2 rad/s el capacitor cas
 **10.72** — Io = 35.78∠−26.57° µA; io(t) = $35.78\cos(10^{4}t - 26.57^\circ)$ µA
 
 El seguidor copia VA = Vs·(−j10⁵)/(50k − j10⁵) sin cargar el RC; io = VA/100k.
+
+??? note "Desarrollo del problema 10.72"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_72.md"
 
 ??? example "Código del problema 10.72"
 
@@ -2110,6 +2448,10 @@ El seguidor copia VA = Vs·(−j10⁵)/(50k − j10⁵) sin cargar el RC; io = V
 
 Con Vs = 1 V: VP = Vo (seguidor), nodo P: (VM − Vo)/R2 = jωC2·Vo, nodo M con C1 hacia Vo; Zen = Vs/Is.
 
+??? note "Desarrollo del problema 10.73"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_73.md"
+
 ??? example "Código del problema 10.73"
 
     === "SPICE (Interactivo)"
@@ -2140,6 +2482,10 @@ Con Vs = 1 V: VP = Vo (seguidor), nodo P: (VM − Vo)/R2 = jωC2·Vo, nodo M con
 
 Av = −(R2 + 1/jωC2)/(R1 + 1/jωC1); se multiplica arriba y abajo por jω y se evalúa en cada caso.
 
+??? note "Desarrollo del problema 10.74"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_74.md"
+
 ??? example "Código del problema 10.74"
 
     === "Python"
@@ -2163,6 +2509,10 @@ Av = −(R2 + 1/jωC2)/(R1 + 1/jωC1); se multiplica arriba y abajo por jω y se
 **10.75** — ganancia |Vo/Vs| = 0.125; desfase = 180°
 
 Análisis nodal en M y P con VN = VP y Vo = 3VP; con estos valores Vo/Vs = 3s²/(s² + ω0²), ω0 = 1/RC = 10⁴ rad/s, que en ω = 2000 da −0.125. *Nota: La salida queda en oposición de fase con la entrada. Con ganancia 3 el término de amortiguamiento (3 − K)ω0s se anula: el filtro está en el límite de oscilación.*
+
+??? note "Desarrollo del problema 10.75"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_75.md"
 
 ??? example "Código del problema 10.75"
 
@@ -2194,6 +2544,10 @@ Análisis nodal en M y P con VN = VP y Vo = 3VP; con estos valores Vo/Vs = 3s²/
 
 VP = Vo; nodo P: (VM − Vo)/10k = Vo/(−j2k); nodo M: (Vs − VM)/(−j4k) = (VM − Vo)/10k + (VM − Vo)/20k.
 
+??? note "Desarrollo del problema 10.76"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_76.md"
+
 ??? example "Código del problema 10.76"
 
     === "SPICE (Interactivo)"
@@ -2224,6 +2578,10 @@ VP = Vo; nodo P: (VM − Vo)/10k = Vo/(−j2k); nodo M: (Vs − VM)/(−j4k) = (
 
 VP = Vs/(1 + jωR1C1); Vo = VP(1 + Zf/R3) con Zf = R2/(1 + jωR2C2).
 
+??? note "Desarrollo del problema 10.77"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_77.md"
+
 ??? example "Código del problema 10.77"
 
     === "Python"
@@ -2247,6 +2605,10 @@ VP = Vs/(1 + jωR1C1); Vo = VP(1 + Zf/R3) con Zf = R2/(1 + jωR2C2).
 **10.78** — Vo = 3.946∠−99.46° V; vo(t) = $3.946\cos(400t - 99.46^\circ)$ V
 
 Fuente 2∠−90° V, −j10 kΩ y −j5 kΩ; Vo = 3VP; análisis nodal en A y P.
+
+??? note "Desarrollo del problema 10.78"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_78.md"
 
 ??? example "Código del problema 10.78"
 
@@ -2278,6 +2640,10 @@ Fuente 2∠−90° V, −j10 kΩ y −j5 kΩ; Vo = 3VP; análisis nodal en A y P
 
 Vo1 = −(20k ∥ −j10k)/10k·Vs; Vo = −40k/(−j5k)·Vo1.
 
+??? note "Desarrollo del problema 10.79"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_79.md"
+
 ??? example "Código del problema 10.79"
 
     === "SPICE (Interactivo)"
@@ -2307,6 +2673,10 @@ Vo1 = −(20k ∥ −j10k)/10k·Vs; Vo = −40k/(−j5k)·Vo1.
 **10.80** — Vo = 3.922∠−71.31° V; vo(t) = $3.922\cos(1000t - 71.31^\circ)$ V
 
 Entrada − del segundo: Vo1/10k + jωC2·Vo = 0, Vo1 = −j2Vo; entrada − del primero: jωC1Vs + Vo1/20k + Vo/50k = 0.
+
+??? note "Desarrollo del problema 10.80"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_80.md"
 
 ??? example "Código del problema 10.80"
 
@@ -2340,6 +2710,10 @@ Entrada − del segundo: Vo1/10k + jωC2·Vo = 0, Vo1 = −j2Vo; entrada − del
 
 Análisis .ac de un punto en ngspice; aquí, nodal modificado.
 
+??? note "Desarrollo del problema 10.81"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_81.md"
+
 ??? example "Código del problema 10.81"
 
     === "SPICE (Interactivo)"
@@ -2369,6 +2743,10 @@ Análisis .ac de un punto en ngspice; aquí, nodal modificado.
 **10.82** — Vo = 7.682∠50.19° V
 
 Simulación .ac a ω = 1 rad/s (j2 Ω → 2 H, −j4 Ω → 0.25 F); coincide con el 10.19.
+
+??? note "Desarrollo del problema 10.82"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_82.md"
 
 ??? example "Código del problema 10.82"
 
@@ -2400,6 +2778,10 @@ Simulación .ac a ω = 1 rad/s (j2 Ω → 2 H, −j4 Ω → 0.25 F); coincide co
 
 Simulación .ac de un punto a 159.2 Hz; j10 Ω y −j250 Ω.
 
+??? note "Desarrollo del problema 10.83"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_83.md"
+
 ??? example "Código del problema 10.83"
 
     === "SPICE (Interactivo)"
@@ -2429,6 +2811,10 @@ Simulación .ac de un punto a 159.2 Hz; j10 Ω y −j250 Ω.
 **10.84** — Vo = 1.664∠33.69° V
 
 Simulación .ac a ω = 1 rad/s con una fuente G para 2Vx.
+
+??? note "Desarrollo del problema 10.84"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_84.md"
 
 ??? example "Código del problema 10.84"
 
@@ -2460,6 +2846,10 @@ Simulación .ac a ω = 1 rad/s con una fuente G para 2Vx.
 
 Simulación .ac a ω = 1 rad/s; Vo es la tensión del resistor de 1 Ω.
 
+??? note "Desarrollo del problema 10.85"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_85.md"
+
 ??? example "Código del problema 10.85"
 
     === "SPICE (Interactivo)"
@@ -2489,6 +2879,10 @@ Simulación .ac a ω = 1 rad/s; Vo es la tensión del resistor de 1 Ω.
 **10.86** — V1 = 60∠30.00° V; V2 = 293.3∠−107.44° V; V3 = 110.2∠94.17° V
 
 Simulación .ac a ω = 1 rad/s; V1 es la propia fuente.
+
+??? note "Desarrollo del problema 10.86"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_86.md"
 
 ??? example "Código del problema 10.86"
 
@@ -2520,6 +2914,10 @@ Simulación .ac a ω = 1 rad/s; V1 es la propia fuente.
 
 Simulación .ac a ω = 1 rad/s (reactancias como L y C de ese valor).
 
+??? note "Desarrollo del problema 10.87"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_87.md"
+
 ??? example "Código del problema 10.87"
 
     === "SPICE (Interactivo)"
@@ -2550,7 +2948,17 @@ Simulación .ac a ω = 1 rad/s (reactancias como L y C de ese valor).
 
 Simulación .ac de un punto (ω = 4 rad/s) con una fuente E para 0.5vo y una F para 4io. *Nota: La fuente 4io extrae corriente del nodo B hacia tierra (flecha hacia abajo).*
 
+??? note "Desarrollo del problema 10.88"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_88.md"
+
 ??? example "Código del problema 10.88"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_88.cir"
+        ```
 
     === "Python"
 
@@ -2575,6 +2983,10 @@ Simulación .ac de un punto (ω = 4 rad/s) con una fuente E para 0.5vo y una F p
 **10.89** — Leq = $\dfrac{R_1R_3R_4}{R_2}C$; ejemplo Zen = 1000∠90.00° Ω
 
 Las entradas − copian Ven; nodo n1: Ven/R1 = (V2 − Ven)/R2; nodo n3: (V2 − Ven)/R3 = jωC(Ven − V4); Ien = (Ven − V4)/R4 = Ven·R2/(jωCR1R3R4). *Nota: El ejemplo usa R1 = R2 = R3 = R4 = 1 kΩ, C = 1 µF y ω = 1000 rad/s: Leq = 1 H y Zen = j1000 Ω.*
+
+??? note "Desarrollo del problema 10.89"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_89.md"
 
 ??? example "Código del problema 10.89"
 
@@ -2606,6 +3018,10 @@ Las entradas − copian Ven; nodo n1: Ven/R1 = (V2 − Ven)/R2; nodo n3: (V2 −
 
 El brazo RC da 1/(3 + j(ωRC − 1/ωRC)), real (desfase cero) cuando ωRC = 1; allí vale 1/3 y se requiere una ganancia 3 para compensarlo. *Nota: El enunciado imprime f = ½π RC; la frecuencia correcta es f = 1/(2πRC). Vo = VL − VR2 también queda en fase con Vi en esa frecuencia, porque el brazo R1–R2 es resistivo.*
 
+??? note "Desarrollo del problema 10.90"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_90.md"
+
 ??? example "Código del problema 10.90"
 
     === "SPICE (Interactivo)"
@@ -2635,6 +3051,10 @@ El brazo RC da 1/(3 + j(ωRC − 1/ωRC)), real (desfase cero) cuando ωRC = 1; 
 **10.91** — a) f0 = 177.9 kHz; b) R = 40 kΩ
 
 β = 10k/(10k + R + jωL + 1/jωC) es real en ω = 1/√(LC); oscila si 5β ≥ 1, es decir R ≤ 40 kΩ. *Nota: El enunciado pide el valor mínimo, pero 40 kΩ es el valor límite: con R menor la ganancia de lazo supera 1 (la oscilación crece) y con R mayor no hay oscilación; es un máximo.*
+
+??? note "Desarrollo del problema 10.91"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_91.md"
 
 ??? example "Código del problema 10.91"
 
@@ -2666,6 +3086,10 @@ El brazo RC da 1/(3 + j(ωRC − 1/ωRC)), real (desfase cero) cuando ωRC = 1; 
 
 El tanque LC ∥ 10 kΩ es resistivo (10 kΩ) en ω = 1/√(LC); oscila si 11·10k/(10k + Ro) ≥ 1, es decir Ro ≤ 100 kΩ. *Nota: Igual que en el 10.91, el valor pedido como mínimo es el límite superior de Ro: con Ro mayor la ganancia de lazo es menor que 1.*
 
+??? note "Desarrollo del problema 10.92"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_92.md"
+
 ??? example "Código del problema 10.92"
 
     === "SPICE (Interactivo)"
@@ -2696,6 +3120,10 @@ El tanque LC ∥ 10 kΩ es resistivo (10 kΩ) en ω = 1/√(LC); oscila si 11·1
 
 La parte imaginaria de la red de realimentación se anula cuando jωL + 1/jωC1 + 1/jωC2 = 0, ω² = (C1 + C2)/(LC1C2); allí VX/Vo = −C1/C2 y el inversor debe compensarlo. *Nota: Con un amplificador ideal (salida de impedancia nula) C1 no influiría; la condición de la sugerencia equivale a suponer una resistencia de salida finita, y así lo verifican las pruebas.*
 
+??? note "Desarrollo del problema 10.93"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_93.md"
+
 ??? example "Código del problema 10.93"
 
     === "Python"
@@ -2714,11 +3142,23 @@ La parte imaginaria de la red de realimentación se anula cuando jωL + 1/jωC1 
 
 <div class="problema" id="p10-94" markdown>
 
+[![Figura 10.135 del libro](img/cap10/fig-10-135.png){ align=right width="160" loading="lazy" }](img/cap10/fig-10-135.png)
+
 **10.94** — C1 = 20 nF; C2 = 20 nF; L = 1.013 mH; Ri = 100 kΩ; Rf = 120 kΩ; f0 = 50 kHz
 
 Se eligen C1 = C2 = 20 nF (CT = 10 nF) y L = 1/((2π·50 kHz)²CT); Ri = 100 kΩ ≫ XC2 = 159 Ω y Rf/Ri = 1.2 > C2/C1 = 1 para que arranque. *Nota: Es un diseño posible entre muchos; cualquier L, C1, C2 con LCT = 1/(2π·50 kHz)² sirve. Ri debe ser mucho mayor que XC2: con Ri = 10 kΩ la carga ya desplaza la frecuencia cerca de un 1 %.*
 
+??? note "Desarrollo del problema 10.94"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_94.md"
+
 ??? example "Código del problema 10.94"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap10/problemas/problema_10_94.cir"
+        ```
 
     === "Python"
 
@@ -2741,6 +3181,10 @@ Se eligen C1 = C2 = 20 nF (CT = 10 nF) y L = 1/((2π·50 kHz)²CT); Ri = 100 kΩ
 **10.95** — f0 = $\dfrac{1}{2\pi\sqrt{C(L_1+L_2)}}$; condición de ganancia = $R_f/R_i \ge L_1/L_2$
 
 La red se vuelve resistiva cuando jω(L1 + L2) + 1/jωC = 0, ω² = 1/(C(L1 + L2)); allí VX/Vo = −L2/L1.
+
+??? note "Desarrollo del problema 10.95"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_95.md"
 
 ??? example "Código del problema 10.95"
 
@@ -2765,6 +3209,10 @@ La red se vuelve resistiva cuando jω(L1 + L2) + 1/jωC = 0, ω² = 1/(C(L1 + L2
 **10.96** — a) V2/Vo = $\dfrac{1}{3+j(\omega L/R-R/\omega L)}$; b) f0 = $\dfrac{R}{2\pi L}$; c) relación = $R_2 = 2R_1$
 
 Con x = jωL: VM/Vo = R(R + x)/(R² + 3Rx + x²) y V2/VM = x/(R + x), de donde V2/Vo = Rx/(R² + 3Rx + x²); es real en ωL = R y vale 1/3, así que la ganancia 1 + R2/R1 debe ser 3. *Nota: R2 = 2R1 mantiene la oscilación; un R2 algo mayor la hace arrancar.*
+
+??? note "Desarrollo del problema 10.96"
+
+    --8<-- "src/course/respuestas/cap10/desarrollo/problema_10_96.md"
 
 ??? example "Código del problema 10.96"
 

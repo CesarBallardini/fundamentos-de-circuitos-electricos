@@ -1,0 +1,23 @@
+Ejemplo propio 8.5 - filtro LC de un enlace de 800 V: 1 mH con 0.5 ohm en paralelo, 2 mF, escalon de 100 A
+* Copia a: Rd = 0.5 ohm; copia b: Rd = 0.35355 ohm (amortiguamiento crítico). La carga es una fuente de corriente
+* PWL que sube en 1 ns; Vm mide la corriente del inductor de la copia a, del bus hacia la carga.
+V1 s 0 800
+Vm s s2 0
+La s2 oa 1m
+Rda s oa 0.5
+Ca oa 0 2m
+Ia oa 0 PWL(0 0 1n 100)
+Lb s ob 1m
+Rdb s ob 0.353553
+Cb ob 0 2m
+Ib ob 0 PWL(0 0 1n 100)
+.options method=gear
+.tran 1u 20m 0 1u
+.meas tran vmina min v(oa)
+.meas tran imax max i(Vm)
+.meas tran vminb min v(ob)
+.meas tran caidab param='800-vminb'
+* respuesta: vo mínima = vmina
+* respuesta: i máxima = imax
+* respuesta: caída crítica = caidab
+.end

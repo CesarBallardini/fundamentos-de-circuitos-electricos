@@ -1,4 +1,4 @@
-Problema 10.63 - equivalente de Norton (figura 10.112), omega = 200 rad/s
+Problema 10.63 - equivalente de Norton (figura 10.106), omega = 200 rad/s
 * Dos copias: con la fuente anulada y 1 A de prueba (ZN) y con el terminal en corto (IN).
 * Copia con las fuentes independientes anuladas y 1 A de prueba que entra por p.
 L12 m2 0 10

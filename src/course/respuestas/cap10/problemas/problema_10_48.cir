@@ -1,0 +1,35 @@
+Problema 10.48 - superposicion de tres fuentes: cd, 2000 y 4000 rad/s (figura 10.93)
+* Nodos: s (+ de 50 cos 2000t V, arriba a la izquierda), l (- de esa fuente; 2 sen 4000t A entra en l),
+* t (arriba al centro: 20 uF desde s, 80 ohm hacia m, 100 ohm hacia la derecha), m (entre 40 mH desde l,
+* 80 ohm y 60 ohm a tierra), r (+ de la fuente de 24 V). io sube por los 100 ohm, de r hacia t (Vm).
+* Copia 0 (continua): capacitor abierto, inductor en corto, la fuente de corriente abierta y la
+* de 50 V en corto; s y l quedan colgados de m y se omiten.
+V24_0 r0 0 AC 24
+Vm0 r0 p0 0
+R3_0 p0 t0 100
+R1_0 t0 m0 80
+R2_0 m0 0 60
+* Copia 2000: 50/0 grados V; -j25 ohm (C = 20e-6 * 2000) y j80 ohm (L = 40e-3 * 2000).
+V1_1 s1 l1 AC 50 0
+C1_1 s1 t1 0.04
+L1_1 l1 m1 80
+R1_1 t1 m1 80
+R2_1 m1 0 60
+Vm1 0 p1 0
+R3_1 p1 t1 100
+* Copia 4000: 2 sen 4000t A es 2/-90 grados; -j12.5 ohm y j160 ohm; la fuente de 50 V en corto.
+V1_2 s2 l2 0
+C1_2 s2 t2 0.08
+L1_2 l2 m2 160
+R1_2 t2 m2 80
+R2_2 m2 0 60
+I1_2 0 l2 AC 2 -90
+Vm2 0 p2 0
+R3_2 p2 t2 100
+* respuesta: io(t) w0 = i(vm0)
+* respuesta: io(t) w2000 = i(vm1)
+* respuesta: io(t) w4000 = i(vm2)
+* Un solo punto de frecuencia: omega = 1 rad/s, f = 1/(2 pi) Hz; cada copia lleva L y C multiplicados
+* por su pulsacion, asi que jL y 1/(jC) son las impedancias a esa pulsacion.
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

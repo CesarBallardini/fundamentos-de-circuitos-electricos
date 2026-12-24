@@ -1,0 +1,11 @@
+Problema de practica 10.16 - la red de Wien de un oscilador (figura 10.42)
+* La red de realimentacion positiva con R = 2.5 kohm y C = 1 nF, con Vo = 1 V, en fo = 1/(2 pi R C) = 63661.977 Hz:
+* V2/Vo = v(v2), real.
+V1 o 0 AC 1 0
+R1 o x 2.5k
+C1 x v2 1n
+R2 v2 0 2.5k
+C2 v2 0 1n
+* respuesta: V2/Vo en fo = v(v2)
+.ac lin 1 63661.97723675813 63661.97723675813
+.end

@@ -1,0 +1,20 @@
+Problema 10.45 - lazo con dos fuentes de pulsaciones distintas (figura 10.90)
+* Lazo: fuente 16 cos(10t + 30) V (+ arriba), 20 ohm (i, horaria), fuente 6 sen 4t V (+ arriba,
+* fasor 6/-90 grados) y 300 mH. Nodos: p (+ de la izquierda), q (+ de la derecha), r (- de la
+* derecha); el - de la izquierda es tierra. El rotulo -j1 ohm de la figura no tiene elemento: se ignora.
+* Copia 10 (omega = 10 rad/s): la fuente de la derecha en corto (V2_10 mide i, de q a r).
+V1_10 p10 0 AC 16 30
+R1_10 p10 q10 20
+V2_10 q10 r10 0
+L1_10 r10 0 3
+* Copia 4 (omega = 4 rad/s): la fuente de la izquierda en corto; i sale de p hacia q, -i(v1_4).
+V1_4 p4 0 0
+R1_4 p4 q4 20
+V2_4 q4 r4 AC 6 -90
+L1_4 r4 0 1.2
+* respuesta: i(t) w10 = i(v2_10)
+* respuesta: i(t) w4 = -i(v1_4)
+* Un solo punto de frecuencia: omega = 1 rad/s, f = 1/(2 pi) Hz; cada copia lleva L y C multiplicados
+* por su pulsacion, asi que jL y 1/(jC) son las impedancias a esa pulsacion.
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

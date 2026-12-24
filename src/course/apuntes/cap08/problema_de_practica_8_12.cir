@@ -1,0 +1,18 @@
+Problema de practica 8.12 - pulso de 12 V entre 0 y 2 s; 5 ohm; 1 mF y 2 H a tierra
+* El pulso es una PWL con flancos de 1 ns. Vm mide i, hacia abajo por el inductor.
+Vs s 0 PWL(0 0 1n 12 2 12 2.000000001 0)
+R1 s n 5
+C1 n 0 1m
+Vm n n2 0
+L1 n2 0 2
+.options method=gear
+.tran 1m 4.1 0 1m
+.meas tran i1 find i(Vm) at=1
+.meas tran i2 find i(Vm) at=2
+.meas tran i3 find i(Vm) at=3
+.meas tran i4 find i(Vm) at=4
+* respuesta: i(1 s) = i1
+* respuesta: i(2 s) = i2
+* respuesta: i(3 s) = i3
+* respuesta: i(4 s) = i4
+.end

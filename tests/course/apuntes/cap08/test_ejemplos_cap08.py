@@ -71,6 +71,10 @@ LIBRO = {
             'A2 (R = 5 Ω) [V/s]': -50.0,
             'B1 (R = 6.25 Ω) [V]': 5.0,
             'B2 (R = 6.25 Ω) [V]': -6.667,
+            # Las fórmulas del libro en 0.05 s (la netlist las compara con la simulación).
+            'v(0.05 s) (R = 1.923 Ω) [V]': -0.2083 * math.exp(-0.1) + 5.208 * math.exp(-2.5),
+            'v(0.05 s) (R = 5 Ω) [V]': (5 - 50 * 0.05) * math.exp(-0.5),
+            'v(0.05 s) (R = 6.25 Ω) [V]': (5 * math.cos(0.3) - 6.667 * math.sin(0.3)) * math.exp(-0.4),
         },
         1e-3,  # el libro redondea a cuatro cifras, y R = 1.923 Ω no da α = 26 exacto
     ),

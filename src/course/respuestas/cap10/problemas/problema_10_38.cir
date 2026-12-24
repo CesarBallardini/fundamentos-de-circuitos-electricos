@@ -1,4 +1,4 @@
-Problema 10.38 - mallas, supermalla y fuente de tension flotante (figura 10.84)
+Problema 10.38 - mallas, supermalla y fuente de tension flotante (figura 10.83)
 * El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
 * un capacitor de 1/X F.
 * Io sale por el + de V1 (nodo t): -i(v1).

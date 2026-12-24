@@ -1,0 +1,31 @@
+Ejemplo propio 10.3 - la red de tres barras a 250 Hz con 25 A de quinta armonica en la barra 2 (datos supuestos)
+* Las fuerzas electromotrices (de 50 Hz) estan en corto; las inductancias y el capacitor son los de 50 Hz, y el
+* analisis a 250 Hz multiplica cada reactancia inductiva por 5 y la susceptancia del banco tambien.
+* Copia a, con el banco; copia b, sin el banco.
+LGa b1a 0 79.577m
+LRa b3a 0 25.465m
+R12a b1a aa 9.6
+L12a aa b2a 101.86m
+R13a b1a ba 14.4
+L13a ba b3a 152.79m
+R23a b2a ca 6
+L23a ca b3a 63.662m
+RCa b2a da 200
+LCa da 0 190.99m
+CBa b2a 0 3.1831u
+Iha 0 b2a AC 25 0
+LGb b1b 0 79.577m
+LRb b3b 0 25.465m
+R12b b1b ab 9.6
+L12b ab b2b 101.86m
+R13b b1b bb 14.4
+L13b bb b3b 152.79m
+R23b b2b cb 6
+L23b cb b3b 63.662m
+RCb b2b db 200
+LCb db 0 190.99m
+Ihb 0 b2b AC 25 0
+* respuesta: V2 a 250 Hz = v(b2a)
+* respuesta: V2 a 250 Hz sin el banco = v(b2b)
+.ac lin 1 250 250
+.end

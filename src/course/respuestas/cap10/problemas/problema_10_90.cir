@@ -1,4 +1,4 @@
-Problema 10.90 - el puente de Wien (figura 10.138), omega = 1000 rad/s (f0 con R = 1 kohm y C = 1 uF)
+Problema 10.90 - el puente de Wien (figura 10.132), omega = 1000 rad/s (f0 con R = 1 kohm y C = 1 uF)
 * vr(l) es la parte real de VL/Vi con Vi = 1 V; en f0 la parte imaginaria es nula.
 V1 t 0 AC 1 0
 R1 t x 1k
