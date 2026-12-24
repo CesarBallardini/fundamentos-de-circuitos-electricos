@@ -20,4 +20,4 @@ La corriente está en fase con la tensión.
 
 *Verificación.*
 La potencia media con los valores pico es $\tfrac{1}{2}V_m I_m = \tfrac{1}{2} \cdot 110 \cdot 13.75 = 756.25\,\text{W}$, igual a $V_m^2/(2R) = 12100/16 = 756.25\,\text{W}$.
-La netlist de la caja simula la fuente con el resistor y da el fasor $13.75\angle 0^\circ\,\text{A}$.
+En el tiempo, $v_s/R = 110\cos 377t/8 = 13.75\cos 377t\,\text{A}$ en cada instante, sin desfase: el resistor no almacena energía.
