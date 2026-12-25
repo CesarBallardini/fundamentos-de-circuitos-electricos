@@ -1,477 +1,477 @@
 {
  "13.1": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.2": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.3": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es un cálculo inverso: da las inductancias totales de las dos conexiones en serie y pide L1, L2, M y k"
  },
  "13.4": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es simbólico: pide demostrar las fórmulas de Leq con L1, L2 y M literales"
  },
  "13.5": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.6": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "dos bobinas acopladas solas con v1 e i2 dados: i1 y v2 salen de las ecuaciones de las bobinas, sin circuito"
  },
  "13.7": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.8": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.9": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.10": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.11": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.12": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.13": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.14": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.15": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.16": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.17": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.18": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.19": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es una transformación: pide la sección T equivalente del transformador, sin un circuito que simular"
  },
  "13.20": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.21": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.22": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.23": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.24": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.25": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.26": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.27": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.28": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.29": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es un cálculo inverso: da la potencia del resistor de 10 Ω y pide k, con dos soluciones"
  },
  "13.30": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.31": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es una transformación: pide los circuitos T y Π equivalentes del transformador, sin un circuito que simular"
  },
  "13.32": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es simbólico: pide demostrar Zent con La, Lb, Ma, Mb, R y ω literales"
  },
  "13.33": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.34": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.35": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.36": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es simbólico: pide las relaciones de tensión y corriente de cuatro transformadores ideales 1:n, sin valores"
  },
  "13.37": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.38": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.39": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.40": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.41": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.42": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.43": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.44": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es simbólico: pide i1(t) e i2(t) con Vo, Vm, R, n y ω literales"
  },
  "13.45": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.46": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.47": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.48": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.49": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.50": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.51": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.52": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.53": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.54": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.55": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.56": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.57": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.58": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.59": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.60": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.61": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.62": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.63": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.64": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.65": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.66": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.67": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.68": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.69": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.70": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.71": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es simbólico: pide demostrar Zent = (1 + N1/N2)²ZL con N1, N2 y ZL literales"
  },
  "13.72": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "sólo da la potencia que el banco entrega a la carga: las corrientes salen de S/3 por unidad y de las relaciones Δ-Y, sin impedancias que simular"
  },
  "13.73": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.74": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "sólo da la potencia y el fp de la carga: las corrientes salen de S = √3·VL·IL en cada lado de la delta, sin impedancias que simular"
  },
  "13.75": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "sólo da la potencia aparente de la carga: las corrientes salen de S = √3·VL·IL en cada lado, sin impedancias que simular"
  },
  "13.76": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es un cálculo inverso: da la potencia, el fp y la tensión de la carga y pide la tensión y las corrientes del lado del transformador"
  },
  "13.77": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.78": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.79": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.80": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.81": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.82": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.83": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.84": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.85": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide un diseño: las vueltas del secundario que acoplan el altavoz de 8 Ω al amplificador de 7.2 kΩ"
  },
  "13.86": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.87": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide un diseño: la razón de vueltas que acopla el receptor de 300 Ω a la antena de 75 Ω"
  },
  "13.88": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.89": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un transformador dado sólo por sus valores nominales, sin carga: n y las corrientes salen de V2/V1 y S/V"
  },
  "13.90": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un transformador dado sólo por sus valores nominales y sus vueltas, sin carga: n, N1 y las corrientes salen de V2/V1 y S/V"
  },
  "13.91": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un transformador dado sólo por sus valores nominales, sin carga: S = V1·I1 e I2 = S/V2"
  },
  "13.92": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "13.93": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un transformador de cuatro devanados dado sólo por sus tensiones nominales, sin carga: pide conexiones, que salen de sumar tensiones con los puntos"
  },
  "13.94": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un transformador dado sólo por sus tensiones nominales, sin carga: pide la tensión de salida de cada conexión, 440 ± 110 V"
  },
  "13.95": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  }
 }

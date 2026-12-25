@@ -1,0 +1,24 @@
+Problema de practica 12.13 - tres wattimetros con el punto comun en B (figuras 12.24 y 12.33)
+* Fuente en estrella equivalente a las tensiones de linea de 200 V con Vab de referencia, secuencia abc:
+* Van = Vab/(sqrt(3) a 30 grados) = 115.47 a -30 grados V; el neutro en el nodo 0. La figura 12.24 no dibuja
+* la fuente; cualquier fuente con esas tensiones de linea da las mismas corrientes.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC {200/sqrt(3)} -30
+Vb b 0 AC {200/sqrt(3)} -150
+Vc c 0 AC {200/sqrt(3)} 90
+* delta de la figura 12.24: 10 - j5 ohm de A a B, 16 ohm de B a C, 8 + j6 ohm de C a A
+VmAB a pab 0
+RAB pab mab 10
+CAB mab b {1/5}
+VmBC b pbc 0
+RBC pbc c 16
+VmCA c pca 0
+RCA pca mca 8
+LCA mca a 6
+* Cada wattimetro lee Re(V I*) con la corriente de su linea, -i(v), y la tension de su linea al punto comun B.
+* respuesta: P1 = real((v(a)-v(b))*conj(-i(va)))
+* respuesta: P2 = real((v(b)-v(b))*conj(-i(vb)))
+* respuesta: P3 = real((v(c)-v(b))*conj(-i(vc)))
+* respuesta: PT = real((v(a)-v(b))*conj(-i(va)) + (v(c)-v(b))*conj(-i(vc)))
+.ac lin 1 0.159154943 0.159154943
+.end

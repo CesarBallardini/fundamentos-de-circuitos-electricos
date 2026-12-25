@@ -1,0 +1,19 @@
+Problema 14.89 - figura 14.106: 1 A hacia a; 10 ohm de a a tierra; 50 ohm y 10 uF de a a b; 20 ohm y 4 mH en b
+* La fuente de corriente de 1 A lleva la corriente desde tierra hacia a. Vo = v(b), la tension de la bobina.
+* Barrido lineal de 1 Hz por punto: 100, 200, 500 y 1000 Hz son puntos del barrido (uno de margen al final).
+I1 0 a dc 0 ac 1
+R1 a 0 10
+R2 a b 50
+C1 a b 10u
+R3 b 0 20
+L1 b 0 4m
+.meas ac v100 find vm(b) at=100
+.meas ac v200 find vm(b) at=200
+.meas ac v500 find vm(b) at=500
+.meas ac v1000 find vm(b) at=1000
+* respuesta: |Vo| en 100 Hz = v100
+* respuesta: |Vo| en 200 Hz = v200
+* respuesta: |Vo| en 500 Hz = v500
+* respuesta: |Vo| en 1000 Hz = v1000
+.ac lin 1002 100 1101
+.end

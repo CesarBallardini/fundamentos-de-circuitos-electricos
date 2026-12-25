@@ -1,0 +1,35 @@
+Ejemplo propio 14.4 - el filtro de quinta escalado a 60 Hz, a 13.2 kV y a las dos cosas (datos supuestos)
+* Cada rama R-L-C en serie, alimentada con 1 A de ca: vm(n) es |Z| en ohm y la fase de v(n) se anula en la sintonia.
+* (a) 60 Hz: R, L/1.2, C/1.2; (b) 13.2 kV: R/100, L/100, 100 C; (c) las dos: R/100, L/120, 100 C/1.2.
+* R = 4.7 XL/40, L = XL/w, C = 1/(XC w), con XC = 1000/(1 - 1/4.7^2), XL = XC/4.7^2 y w = 100 pi.
+* Barrido lineal de 40 a 300 Hz, un punto cada centesimo de hertz.
+.param w = {100*3.141592653589793}
+.param xc = {1000/(1-1/4.7^2)}
+.param xl = {xc/4.7^2}
+.param r = {4.7*xl/40}
+I_a 0 n_a dc 0 ac 1
+R_a n_a p_a {r}
+L_a p_a q_a {xl/w/1.2}
+C_a q_a 0 {1/(xc*w)/1.2}
+I_b 0 n_b dc 0 ac 1
+R_b n_b p_b {r/100}
+L_b p_b q_b {xl/w/100}
+C_b q_b 0 {100/(xc*w)}
+I_c 0 n_c dc 0 ac 1
+R_c n_c p_c {r/100}
+L_c p_c q_c {xl/w/120}
+C_c q_c 0 {100/(xc*w)/1.2}
+.meas ac fta when vp(n_a)=0
+.meas ac ftb when vp(n_b)=0
+.meas ac ftc when vp(n_c)=0
+.meas ac xa find vm(n_a) at=60
+.meas ac xb find vm(n_b) at=50
+.meas ac xc60 find vm(n_c) at=60
+* respuesta: a) 60 Hz: ft = fta
+* respuesta: b) 13.2 kV: ft = ftb
+* respuesta: c) 13.2 kV y 60 Hz: ft = ftc
+* respuesta: a) 60 Hz: |Zf| a la fundamental = xa
+* respuesta: b) 13.2 kV: |Zf| a la fundamental = xb
+* respuesta: c) 13.2 kV y 60 Hz: |Zf| a la fundamental = xc60
+.ac lin 26001 40 300
+.end

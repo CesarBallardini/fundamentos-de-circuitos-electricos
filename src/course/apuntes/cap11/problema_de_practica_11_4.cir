@@ -1,0 +1,19 @@
+Problema de practica 11.4 - dos fuentes de tension, 8 ohm, -j2 ohm y j4 ohm (figura 11.6)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Fasores de pico. i(vk) es la corriente que entra por el + de la fuente vk: S absorbida = 0.5*V*conj(i).
+V1 a 0 AC 40 0
+R1 a b 8
+C1 b 0 0.5
+L1 b c 4
+V2 c 0 AC 20 90
+* respuesta: Va = v(b)
+* respuesta: P fuente de 40 V = 0.5*real(v(a)*conj(i(v1)))
+* respuesta: P fuente de j20 V = 0.5*real(v(c)*conj(i(v2)))
+* respuesta: P 8 Ω = 0.5*mag(v(a)-v(b))^2/8
+* respuesta: P inductor = 0.5*real((v(b)-v(c))*conj(i(v2)))
+* respuesta: Q fuente de 40 V = 0.5*imag(v(a)*conj(i(v1)))
+* respuesta: Q fuente de j20 V = 0.5*imag(v(c)*conj(i(v2)))
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

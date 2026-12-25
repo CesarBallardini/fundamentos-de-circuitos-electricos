@@ -1,0 +1,19 @@
+Problema de practica 11.13 - la fuente encontrada, V = 224 + j88 V rms, en la figura 11.25
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Comprobacion: con V = 240.666 a 21.4477 grados, el resistor de 60 ohm absorbe 240 W. Fasores eficaces.
+V1 a 0 AC 240.66574 21.447736
+R1 a b 20
+R2 b c 30
+C1 c 0 0.1
+L1 b d 20
+R3 d 0 60
+* respuesta: V = v(a)
+* respuesta: I = -i(v1)
+* respuesta: S 20 Ω = (v(a)-v(b))*conj(-i(v1))
+* respuesta: S rama 30 − j10 Ω = v(b)*conj((v(b)-v(c))/30)
+* respuesta: S rama 60 + j20 Ω = v(b)*conj(v(d)/60)
+* respuesta: S total = v(a)*conj(-i(v1))
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

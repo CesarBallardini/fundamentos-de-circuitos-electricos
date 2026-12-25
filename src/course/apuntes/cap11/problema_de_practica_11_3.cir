@@ -1,0 +1,16 @@
+Problema de practica 11.3 - fuente de 8 V a 45 grados (pico) sobre 3 ohm en serie con j1 ohm (figura 11.4)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+V1 a 0 AC 8 45
+R1 a b 3
+L1 b 0 1
+* -i(v1) es la corriente que sale por el + de la fuente.
+* respuesta: |I| = mag(i(v1))
+* respuesta: ∠I = ph(-i(v1))*180/3.141592653589793
+* respuesta: P 3 Ω = 0.5*mag(v(a)-v(b))^2/3
+* respuesta: P inductor = 0.5*real(v(b)*conj(-i(v1)))
+* respuesta: P fuente, entregada = 0.5*real(v(a)*conj(-i(v1)))
+* respuesta: S fuente, entregada = 0.5*v(a)*conj(-i(v1))
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

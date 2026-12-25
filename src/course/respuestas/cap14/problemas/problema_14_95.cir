@@ -1,0 +1,25 @@
+Problema 14.95 - antena en serie: bobina de 240 uH con 12 ohm y el capacitor en 360 pF (a) y en 40 pF (b)
+* Una copia por extremo del capacitor, con la misma fuente de 1 V. Vma y Vmb (0 V) miden la corriente y Ha, Hb
+* la copian en los nodos ia, ib (1 V por ampere). La resonancia esta donde la corriente queda en fase con la
+* fuente; alli la tension del capacitor, v(ca) o v(cb), vale Q veces la de la fuente: 1/(w0 R C) = w0 L/R.
+V1 in 0 dc 0 ac 1
+Vma in xa 0
+Ra xa ya 12
+La ya ca 240u
+Ca ca 0 360p
+Ha ia 0 Vma 1
+Vmb in xb 0
+Rb xb yb 12
+Lb yb cb 240u
+Cb cb 0 40p
+Hb ib 0 Vmb 1
+.meas ac f0a when vp(ia)=0
+.meas ac f0b when vp(ib)=0
+.meas ac qa find vm(ca) when vp(ia)=0
+.meas ac qb find vm(cb) when vp(ib)=0
+* respuesta: a) f mínima = f0a
+* respuesta: a) f máxima = f0b
+* respuesta: b) Q en f mínima = qa
+* respuesta: b) Q en f máxima = qb
+.ac lin 60001 500k 1.7meg
+.end

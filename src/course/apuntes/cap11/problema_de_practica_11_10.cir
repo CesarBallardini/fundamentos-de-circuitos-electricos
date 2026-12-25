@@ -1,0 +1,16 @@
+Problema de practica 11.10 - fuente de 40 V rms, 10 ohm, j4 ohm y 8 - j6 ohm (figura 11.19)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Fasores eficaces: S = V I*. -i(v1) es la corriente que sale por el + de la fuente.
+V1 a 0 AC 40 0
+R1 a b 10
+L1 b 0 4
+R2 b c 8
+C1 c 0 {1/6}
+* respuesta: Irms = mag(i(v1))
+* respuesta: P = real(v(a)*conj(-i(v1)))
+* respuesta: fp = real(v(a)*conj(-i(v1)))/mag(v(a)*conj(i(v1)))
+* respuesta: P de los resistores = mag(i(v1))^2*10 + mag(v(b)-v(c))^2/8
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

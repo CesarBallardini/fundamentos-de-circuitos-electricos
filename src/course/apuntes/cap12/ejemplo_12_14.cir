@@ -1,0 +1,21 @@
+Ejemplo 12.14 - dos wattimetros en una delta, comprobacion directa con la impedancia hallada
+* Delta de 37.2402 + j9.51667 ohm por rama (Zp = 38.437 a 14.335 grados, el resultado del ejemplo) con 220 V
+* de linea; fuente en estrella de 220/sqrt(3) V con el neutro en el nodo 0, secuencia abc.
+* W1: corriente de la linea a, tension Vab; W2: corriente de la linea c, tension Vcb (figura 12.34).
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H.
+Va a 0 AC {220/sqrt(3)} 0
+Vb b 0 AC {220/sqrt(3)} -120
+Vc c 0 AC {220/sqrt(3)} 120
+* rama AB (VmAB mide la corriente de fase), BC y CA
+VmAB a pab 0
+RAB pab mab 37.2402
+LAB mab b 9.51667
+RBC b mbc 37.2402
+LBC mbc c 9.51667
+RCA c mca 37.2402
+LCA mca a 9.51667
+* respuesta: PT = real((v(a)-v(b))*conj(-i(va)) + (v(c)-v(b))*conj(-i(vc)))
+* respuesta: QT = sqrt(3)*(real((v(c)-v(b))*conj(-i(vc))) - real((v(a)-v(b))*conj(-i(va))))
+* respuesta: Ip = mag(i(vmab))
+.ac lin 1 0.159154943 0.159154943
+.end

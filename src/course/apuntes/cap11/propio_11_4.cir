@@ -1,0 +1,14 @@
+Ejemplo propio 11.4 - linea entre dos barras, por fase, 50 Hz (datos supuestos)
+* Valores eficaces de fase: VA = 132/sqrt(3) kV a 0 grados, VB = 105.2/sqrt(2) kV a -12 grados.
+* La reactancia de 32 ohm a 50 Hz es un inductor de 32/(100 pi) H. -i(va) sale por el + de VA hacia la linea.
+* Las potencias por fase, multiplicadas por tres, son las trifasicas.
+VA a 0 AC {132e3/sqrt(3)} 0
+VB b 0 AC {105.2e3/sqrt(2)} -12
+R1 a m 9.6
+L1 m b {32/(100*3.141592653589793)}
+* respuesta: I = -i(va)
+* respuesta: SA = 3*v(a)*conj(-i(va))
+* respuesta: SB = 3*v(b)*conj(-i(va))
+* respuesta: pérdidas = 3*(v(a)-v(b))*conj(-i(va))
+.ac lin 1 50 50
+.end

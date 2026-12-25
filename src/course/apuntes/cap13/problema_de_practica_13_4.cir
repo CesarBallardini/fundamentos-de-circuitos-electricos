@@ -1,0 +1,19 @@
+Problema de practica 13.4 - impedancia de entrada con la reflejada (figura 13.25)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* j8 -> 8 H, j10 -> 10 H, -j6 -> 1/6 F, j4 -> 4 H; k = 3/sqrt(8*10). Primer nodo de cada L = su punto:
+* L1 arriba (a), L2 abajo (0).
+Vs s 0 DC 0 AC 10
+R4 s a 4
+L1 a 0 8
+L2 0 b 10
+K12 L1 L2 0.33541019662496846
+C1 b c 0.16666666666666666
+R6 c d 6
+L3 d 0 4
+* respuesta: I = -i(vs)
+* respuesta: Zent = v(s)/(-i(vs))
+* respuesta: P fuente = real(v(s)*conj(-i(vs)))
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

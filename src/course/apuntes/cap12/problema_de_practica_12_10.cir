@@ -1,0 +1,27 @@
+Problema de practica 12.10 - fuente en delta y delta desbalanceada (figura 12.26)
+* Fuente en delta: Vab = 220 a 0 grados (+ en a), Vbc = 220 a 120 grados (+ en b), Vca = 220 a -120 grados
+* (+ en c), secuencia acb; 1 uohm en serie con cada fuente y el vertice c como referencia. VLa, VLb, VLc miden
+* las corrientes de linea hacia xa, xb, xc; VmAC, la de la rama de 10 ohm.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Vab a qab AC 220 0
+Rsab qab b 1u
+Vbc b qbc AC 220 120
+Rsbc qbc c 1u
+Vca c qca AC 220 -120
+Rsca qca a 1u
+Vtierra c 0 0
+VLa a xa 0
+VLb b xb 0
+VLc c xc 0
+* carga: -j5 ohm de A a B, j10 ohm de B a C, 10 ohm de A a C
+CAB xa xb {1/5}
+LBC xb xc 10
+VmAC xa pac 0
+RAC pac xc 10
+* respuesta: Ia = i(vla)
+* respuesta: Ib = i(vlb)
+* respuesta: Ic = i(vlc)
+* respuesta: P = 10*mag(i(vmac))*mag(i(vmac))
+* respuesta: S carga = (v(xa)-v(xb))*conj(i(vla)) + (v(xc)-v(xb))*conj(i(vlc))
+.ac lin 1 0.159154943 0.159154943
+.end

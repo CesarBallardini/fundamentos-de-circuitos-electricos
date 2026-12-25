@@ -7,6 +7,8 @@ Las magnitudes van en unidades del SI y los fasores en forma polar (módulo∠á
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
 y Octave: tres programas sueltos, que se pueden copiar y correr por separado, y que las pruebas comparan
 con estas respuestas.
+Los problemas desarrollados tienen además la caja «Desarrollo del problema», con el planteo, las
+ecuaciones, la solución y su verificación.
 
 ## Sección 11.2
 
@@ -15,6 +17,10 @@ con estas respuestas.
 **11.1** — p(t) = $800 + 1600\cos(100t + 60^\circ)$ W; P = 800 W
 
 i = 20 cos(50t + 60°); p = vi = ½VmIm[cos(θv − θi) + cos(2ωt + θv + θi)].
+
+??? note "Desarrollo del problema 11.1"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_1.md"
 
 ??? example "Código del problema 11.1"
 
@@ -40,6 +46,10 @@ i = 20 cos(50t + 60°); p = vi = ½VmIm[cos(θv − θi) + cos(2ωt + θv + θi)
 
 Nodal con fasores de pico; P = ½Re(VI∗) en cada elemento; L y C no absorben potencia promedio.
 
+??? note "Desarrollo del problema 11.2"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_2.md"
+
 ??? example "Código del problema 11.2"
 
     === "SPICE (Interactivo)"
@@ -64,9 +74,15 @@ Nodal con fasores de pico; P = ½Re(VI∗) en cada elemento; L y C no absorben p
 
 <div class="problema" id="p11-3" markdown>
 
+[![Esquema del problema 11.3](img/cap11/esquema-problema-11-3.png){ align=right width="160" loading="lazy" }](img/cap11/esquema-problema-11-3.png)
+
 **11.3** — P = 13.33 W
 
 P = ½Re(V I∗) con I = V/Z; sólo el resistor consume: ½·40²/60.
+
+??? note "Desarrollo del problema 11.3"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_3.md"
 
 ??? example "Código del problema 11.3"
 
@@ -98,6 +114,10 @@ P = ½Re(V I∗) con I = V/Z; sólo el resistor consume: ½·40²/60.
 
 Nodal en b con fasores de pico; P = ½|I|²R; la fuente entrega la suma (conservación).
 
+??? note "Desarrollo del problema 11.4"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_4.md"
+
 ??? example "Código del problema 11.4"
 
     === "SPICE (Interactivo)"
@@ -127,6 +147,10 @@ Nodal en b con fasores de pico; P = ½|I|²R; la fuente entrega la suma (conserv
 **11.5** — P 1 Ω = 1.416 W; P 3 H = 0 W; P 2 Ω = 5.097 W; P 0.25 F = 0 W
 
 A ω = 2: j6 Ω y −j2 Ω; nodal con fasores de pico, P = ½|I|²R.
+
+??? note "Desarrollo del problema 11.5"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_5.md"
 
 ??? example "Código del problema 11.5"
 
@@ -158,6 +182,10 @@ A ω = 2: j6 Ω y −j2 Ω; nodal con fasores de pico, P = ½|I|²R.
 
 MNA con fasores de pico (−j25 Ω, j20 Ω); P = ½|Ix|²·50.
 
+??? note "Desarrollo del problema 11.6"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_6.md"
+
 ??? example "Código del problema 11.6"
 
     === "SPICE (Interactivo)"
@@ -187,6 +215,10 @@ MNA con fasores de pico (−j25 Ω, j20 Ω); P = ½|Ix|²·50.
 **11.7** — P 10 Ω = 160 W
 
 Io = (8∠20° − 0.1Vo)/4; nodal en c y d con fasores de pico; P = ½|Vo|²/10. *Nota: La fuente 8Io se escribe como 8·(Va − Vb)/4, la corriente del 4 Ω.*
+
+??? note "Desarrollo del problema 11.7"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_7.md"
 
 ??? example "Código del problema 11.7"
 
@@ -218,6 +250,10 @@ Io = (8∠20° − 0.1Vo)/4; nodal en c y d con fasores de pico; P = ½|Vo|²/10
 
 Nodal en a y b con Io = (Va − Vb)/(−j20); P = ½|Vb|²/40.
 
+??? note "Desarrollo del problema 11.8"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_8.md"
+
 ??? example "Código del problema 11.8"
 
     === "SPICE (Interactivo)"
@@ -247,6 +283,10 @@ Nodal en a y b con Io = (Va − Vb)/(−j20); P = ½|Vb|²/40.
 **11.9** — Vo rms = 34.93∠6.37° V; P 20 kΩ = 0.04485 W
 
 Vo = Vs[1 + (10 + j6)/(2 + j4)]; I = Vo/(20 − j12) kΩ; P = |Irms|²·20 kΩ. *Nota: Vs es eficaz, así que P = Re(Vrms Irms∗), sin el ½.*
+
+??? note "Desarrollo del problema 11.9"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_9.md"
 
 ??? example "Código del problema 11.9"
 
@@ -278,6 +318,10 @@ Vo = Vs[1 + (10 + j6)/(2 + j4)]; I = Vo/(20 − j12) kΩ; P = |Irms|²·20 kΩ. 
 
 Con amplificadores ideales la salida del seguidor, la entrada − y la salida del segundo valen Vo cos ωt: ninguna R tiene tensión, P = 0 para todo R, Vo y ω. *Nota: Lectura de la figura: la R de arriba une la entrada + del segundo amplificador (que es la fuente) con su salida; la R del medio va de la salida del seguidor a la entrada −, y la de abajo de la entrada − a la salida.*
 
+??? note "Desarrollo del problema 11.10"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_10.md"
+
 ??? example "Código del problema 11.10"
 
     === "Python"
@@ -301,6 +345,10 @@ Con amplificadores ideales la salida del seguidor, la entrada − y la salida de
 **11.11** — P = 0.01275 W
 
 P = ½Im²Re(Zab), con Re(Zab) = R/(1 + ω²R²C²). *Nota: La fase de la corriente no influye; Im = 2 mA es de pico.*
+
+??? note "Desarrollo del problema 11.11"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_11.md"
 
 ??? example "Código del problema 11.11"
 
@@ -334,6 +382,10 @@ P = ½Im²Re(Zab), con Re(Zab) = R/(1 + ω²R²C²). *Nota: La fase de la corrie
 
 Thévenin en los bornes de la carga (fasores de pico); ZL = ZTh∗, Pmáx = |VTh|²/(8RTh).
 
+??? note "Desarrollo del problema 11.12"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_12.md"
+
 ??? example "Código del problema 11.12"
 
     === "SPICE (Interactivo)"
@@ -362,6 +414,10 @@ Thévenin en los bornes de la carga (fasores de pico); ZL = ZTh∗, Pmáx = |VTh
 
 ZL = ZTh∗; Pmáx = |VTh|²/(8RTh) con VTh de pico.
 
+??? note "Desarrollo del problema 11.13"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_13.md"
+
 ??? example "Código del problema 11.13"
 
     === "Python"
@@ -385,6 +441,10 @@ ZL = ZTh∗; Pmáx = |VTh|²/(8RTh) con VTh de pico.
 **11.14** — ZTh = 8.014∠−2.33° Ω; ZL = 8.014∠2.33° Ω; Pmáx = 0.0351 W
 
 Thévenin en los bornes de la carga (fasores de pico); ZL = ZTh∗, Pmáx = |VTh|²/(8RTh).
+
+??? note "Desarrollo del problema 11.14"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_14.md"
 
 ??? example "Código del problema 11.14"
 
@@ -416,6 +476,10 @@ Thévenin en los bornes de la carga (fasores de pico); ZL = ZTh∗, Pmáx = |VTh
 
 Thévenin en los bornes de la carga (fasores de pico); ZL = ZTh∗, Pmáx = |VTh|²/(8RTh).
 
+??? note "Desarrollo del problema 11.15"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_15.md"
+
 ??? example "Código del problema 11.15"
 
     === "SPICE (Interactivo)"
@@ -445,6 +509,10 @@ Thévenin en los bornes de la carga (fasores de pico); ZL = ZTh∗, Pmáx = |VTh
 **11.16** — ZTh = 4.013∠65.40° Ω; ZL = 4.013∠−65.40° Ω; Pmáx = 10.57 W
 
 Thévenin en los bornes de la carga (fasores de pico); ZL = ZTh∗, Pmáx = |VTh|²/(8RTh).
+
+??? note "Desarrollo del problema 11.16"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_16.md"
 
 ??? example "Código del problema 11.16"
 
@@ -476,6 +544,10 @@ Thévenin en los bornes de la carga (fasores de pico); ZL = ZTh∗, Pmáx = |VTh
 
 Thévenin en los bornes de la carga (fasores de pico); ZL = ZTh∗, Pmáx = |VTh|²/(8RTh).
 
+??? note "Desarrollo del problema 11.17"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_17.md"
+
 ??? example "Código del problema 11.17"
 
     === "SPICE (Interactivo)"
@@ -505,6 +577,10 @@ Thévenin en los bornes de la carga (fasores de pico); ZL = ZTh∗, Pmáx = |VTh
 **11.18** — ZTh = 23.53∠25.56° Ω; ZL = 23.53∠−25.56° Ω; Pmáx = 80.12 W
 
 Thévenin en los bornes de la carga (fasores de pico); ZL = ZTh∗, Pmáx = |VTh|²/(8RTh). *Nota: En el centro de la figura la rama vertical de las fuentes y la horizontal de 40 Ω y 80 Ω se cruzan en línea recta: es un nodo.*
+
+??? note "Desarrollo del problema 11.18"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_18.md"
 
 ??? example "Código del problema 11.18"
 
@@ -536,6 +612,10 @@ Thévenin en los bornes de la carga (fasores de pico); ZL = ZTh∗, Pmáx = |VTh
 
 Carga sólo resistiva: R = |ZTh|; P = ½|VTh/(ZTh + R)|²·R con VTh de pico.
 
+??? note "Desarrollo del problema 11.19"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_19.md"
+
 ??? example "Código del problema 11.19"
 
     === "SPICE (Interactivo)"
@@ -566,6 +646,10 @@ Carga sólo resistiva: R = |ZTh|; P = ½|VTh/(ZTh + R)|²·R con VTh de pico.
 
 Carga sólo resistiva: RL = |ZTh|; P = ½|VTh/(ZTh + RL)|²·RL con VTh de pico.
 
+??? note "Desarrollo del problema 11.20"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_20.md"
+
 ??? example "Código del problema 11.20"
 
     === "SPICE (Interactivo)"
@@ -595,6 +679,10 @@ Carga sólo resistiva: RL = |ZTh|; P = ½|VTh/(ZTh + RL)|²·RL con VTh de pico.
 **11.21** — ZTh = 19.58∠5.07° Ω; R = 19.58 Ω; Pmáx = 26.47 W
 
 Carga sólo resistiva: R = |ZTh|; P = ½|VTh/(ZTh + R)|²·R con VTh de pico.
+
+??? note "Desarrollo del problema 11.21"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_21.md"
 
 ??? example "Código del problema 11.21"
 
@@ -628,6 +716,10 @@ Carga sólo resistiva: R = |ZTh|; P = ½|VTh/(ZTh + R)|²·R con VTh de pico.
 
 i² = 16 sen²t tiene el mismo promedio que la senoide completa: Irms = 4/√2. *Nota: Se lee la figura como |4 sen t| (arcos de 0 a 4 A cada π s); la rectificación no cambia el rms.*
 
+??? note "Desarrollo del problema 11.22"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_22.md"
+
 ??? example "Código del problema 11.22"
 
     === "Python"
@@ -651,6 +743,10 @@ i² = 16 sen²t tiene el mismo promedio que la senoide completa: Irms = 4/√2. 
 **11.23** — Vrms = 5.774 V
 
 Vrms² = (1/3)·10²·1.
+
+??? note "Desarrollo del problema 11.23"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_23.md"
 
 ??? example "Código del problema 11.23"
 
@@ -676,6 +772,10 @@ Vrms² = (1/3)·10²·1.
 
 x² = 25 en todo instante: Vrms = 5.
 
+??? note "Desarrollo del problema 11.24"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_24.md"
+
 ??? example "Código del problema 11.24"
 
     === "Python"
@@ -699,6 +799,10 @@ x² = 25 en todo instante: Vrms = 5.
 **11.25** — Frms = 3.266
 
 Frms² = (16 + 16 + 0)/3.
+
+??? note "Desarrollo del problema 11.25"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_25.md"
 
 ??? example "Código del problema 11.25"
 
@@ -724,6 +828,10 @@ Frms² = (16 + 16 + 0)/3.
 
 Vrms² = (25·2 + 100·2)/4.
 
+??? note "Desarrollo del problema 11.26"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_26.md"
+
 ??? example "Código del problema 11.26"
 
     === "Python"
@@ -747,6 +855,10 @@ Vrms² = (25·2 + 100·2)/4.
 **11.27** — Irms = 2.887 A
 
 i = t en 0 < t < 5: Irms² = (1/5)∫t²dt = 25/3; Irms = 5/√3.
+
+??? note "Desarrollo del problema 11.27"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_27.md"
 
 ??? example "Código del problema 11.27"
 
@@ -772,6 +884,10 @@ i = t en 0 < t < 5: Irms² = (1/5)∫t²dt = 25/3; Irms = 5/√3.
 
 v = 4t en 0 < t < 2: Vrms² = (1/5)∫16t²dt = 128/15; P = Vrms²/R.
 
+??? note "Desarrollo del problema 11.28"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_28.md"
+
 ??? example "Código del problema 11.28"
 
     === "Python"
@@ -795,6 +911,10 @@ v = 4t en 0 < t < 2: Vrms² = (1/5)∫16t²dt = 128/15; P = Vrms²/R.
 **11.29** — Irms = 5.774 A; P 12 Ω = 400 W
 
 Cada tramo es una recta de pendiente ±2 A/s: Irms = 10/√3; P = Irms²R.
+
+??? note "Desarrollo del problema 11.29"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_29.md"
 
 ??? example "Código del problema 11.29"
 
@@ -820,6 +940,10 @@ Cada tramo es una recta de pendiente ±2 A/s: Irms = 10/√3; P = Irms²R.
 
 Vrms² = (1/4)[∫t²dt (0 a 2) + 1·2] = (8/3 + 2)/4.
 
+??? note "Desarrollo del problema 11.30"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_30.md"
+
 ??? example "Código del problema 11.30"
 
     === "Python"
@@ -843,6 +967,10 @@ Vrms² = (1/4)[∫t²dt (0 a 2) + 1·2] = (8/3 + 2)/4.
 **11.31** — Vrms = 2.944 V
 
 Vrms² = (1/2)[∫4t²dt (0 a 1) + 16] = (4/3 + 16)/2.
+
+??? note "Desarrollo del problema 11.31"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_31.md"
 
 ??? example "Código del problema 11.31"
 
@@ -868,6 +996,10 @@ Vrms² = (1/2)[∫4t²dt (0 a 1) + 16] = (4/3 + 16)/2.
 
 Irms² = (1/2)∫100t⁴dt (0 a 1) = 10; Irms = √10.
 
+??? note "Desarrollo del problema 11.32"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_32.md"
+
 ??? example "Código del problema 11.32"
 
     === "Python"
@@ -891,6 +1023,10 @@ Irms² = (1/2)∫100t⁴dt (0 a 1) = 10; Irms = √10.
 **11.33** — Irms = 3.333 A
 
 Irms² = (1/6)[2·∫25t²dt (0 a 1) + 25·2] = (50/3 + 50)/6.
+
+??? note "Desarrollo del problema 11.33"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_33.md"
 
 ??? example "Código del problema 11.33"
 
@@ -916,6 +1052,10 @@ Irms² = (1/6)[2·∫25t²dt (0 a 1) + 25·2] = (50/3 + 50)/6.
 
 Frms² = (1/3)[∫9t²dt (0 a 2) + 36] = (24 + 36)/3 = 20.
 
+??? note "Desarrollo del problema 11.34"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_34.md"
+
 ??? example "Código del problema 11.34"
 
     === "Python"
@@ -940,6 +1080,10 @@ Frms² = (1/3)[∫9t²dt (0 a 2) + 36] = (24 + 36)/3 = 20.
 
 Vrms² = (100 + 400 + 900 + 900 + 400 + 100)/6.
 
+??? note "Desarrollo del problema 11.35"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_35.md"
+
 ??? example "Código del problema 11.35"
 
     === "Python"
@@ -962,6 +1106,10 @@ Vrms² = (100 + 400 + 900 + 900 + 400 + 100)/6.
 
 Constante y senoide de otra frecuencia (cero es otra frecuencia) se suman en cuadratura: Xrms² = X0² + Xm²/2; en d) las dos son de la misma frecuencia y forman una senoide de √41 de pico.
 
+??? note "Desarrollo del problema 11.36"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_36.md"
+
 ??? example "Código del problema 11.36"
 
     === "Python"
@@ -983,6 +1131,10 @@ Constante y senoide de otra frecuencia (cero es otra frecuencia) se suman en cua
 **11.37** — Irms = 9.487 A
 
 Tres frecuencias distintas (0, 1 y 2 rad/s): Irms² = 64 + 16/2 + 36/2 = 90.
+
+??? note "Desarrollo del problema 11.37"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_37.md"
 
 ??? example "Código del problema 11.37"
 
@@ -1010,6 +1162,10 @@ Tres frecuencias distintas (0, 1 y 2 rad/s): Irms² = 64 + 16/2 + 36/2 = 90.
 
 S = Σ Vrms²/Z∗ de cada rama; fp = P/|S|.
 
+??? note "Desarrollo del problema 11.38"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_38.md"
+
 ??? example "Código del problema 11.38"
 
     === "SPICE (Interactivo)"
@@ -1034,9 +1190,15 @@ S = Σ Vrms²/Z∗ de cada rama; fp = P/|S|.
 
 <div class="problema" id="p11-39" markdown>
 
+[![Esquema del problema 11.39](img/cap11/esquema-problema-11-39.png){ align=right width="160" loading="lazy" }](img/cap11/esquema-problema-11-39.png)
+
 **11.39** — a) fp = 0.7593; fp es = atrasado; P = 6643 W; Q = 5694 VAR; b) C = 0.0003121 F
 
 S = Vrms²/Z∗; el capacitor debe aportar Qc = Q: C = Q/(ωVrms²).
+
+??? note "Desarrollo del problema 11.39"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_39.md"
 
 ??? example "Código del problema 11.39"
 
@@ -1066,6 +1228,10 @@ S = Vrms²/Z∗; el capacitor debe aportar Qc = Q: C = Q/(ωVrms²).
 
 Qc = P(tan θ1 − tan θ2); C = Qc/(ωVrms²). *Nota: Se supone que el fp final sigue atrasado (el capacitor mínimo).*
 
+??? note "Desarrollo del problema 11.40"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_40.md"
+
 ??? example "Código del problema 11.40"
 
     === "Python"
@@ -1089,6 +1255,10 @@ Qc = P(tan θ1 − tan θ2); C = Qc/(ωVrms²). *Nota: Se supone que el fp final
 **11.41** — a) Z = 7.211∠−56.31° Ω; a) fp = 0.5547; a) fp es = adelantado; b) Z = 0.4793∠21.50° Ω; b) fp = 0.9304; b) fp es = atrasado
 
 fp = cos(∠Z): adelantado si la reactancia es capacitiva (∠Z < 0), atrasado si es inductiva.
+
+??? note "Desarrollo del problema 11.41"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_41.md"
 
 ??? example "Código del problema 11.41"
 
@@ -1120,6 +1290,10 @@ fp = cos(∠Z): adelantado si la reactancia es capacitiva (∠Z < 0), atrasado s
 
 S = |S|∠cos⁻¹0.707; Irms = |S|/Vrms; Z = Vrms²/S∗; L = X/ω.
 
+??? note "Desarrollo del problema 11.42"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_42.md"
+
 ??? example "Código del problema 11.42"
 
     === "Python"
@@ -1141,6 +1315,10 @@ S = |S|∠cos⁻¹0.707; Irms = |S|/Vrms; Z = Vrms²/S∗; L = X/ω.
 **11.43** — a) Vrms = 5.477 V; b) P = 3 W
 
 Componentes de distinta frecuencia: Vrms² = 25 + 9/2 + 1/2 = 30; P = Vrms²/R.
+
+??? note "Desarrollo del problema 11.43"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_43.md"
 
 ??? example "Código del problema 11.43"
 
@@ -1165,6 +1343,10 @@ Componentes de distinta frecuencia: Vrms² = 25 + 9/2 + 1/2 = 30; P = Vrms²/R.
 **11.44** — S entregada = 98.77∠−11.25° VA
 
 MNA con fasores eficaces (Vs = 100/√2, −j12.5 Ω, j120 Ω); S = Vs Is∗.
+
+??? note "Desarrollo del problema 11.44"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_44.md"
 
 ??? example "Código del problema 11.44"
 
@@ -1194,6 +1376,10 @@ MNA con fasores eficaces (Vs = 100/√2, −j12.5 Ω, j120 Ω); S = Vs Is∗.
 
 Rms en cuadratura; P = V0·I0 + ½VmIm cos(θv − θi), con −0.5 sen 100t = 0.5 cos(100t + 90°): la parte alterna no aporta.
 
+??? note "Desarrollo del problema 11.45"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_45.md"
+
 ??? example "Código del problema 11.45"
 
     === "Python"
@@ -1215,6 +1401,10 @@ Rms en cuadratura; P = V0·I0 + ½VmIm cos(θv − θi), con −0.5 sen 100t = 0
 **11.46** — a) S = 110∠−30.00° VA; a) |S| = 110 VA; a) P = 95.26 W; a) Q = −55 VAR; a) fp = 0.8660, adelantado; b) S = 1550∠15.00° VA; b) |S| = 1550 VA; b) P = 1497 W; b) Q = 401.2 VAR; b) fp = 0.9659, atrasado; c) S = 288∠15.00° VA; c) |S| = 288 VA; c) P = 278.2 W; c) Q = 74.54 VAR; c) fp = 0.9659, atrasado; d) S = 1360∠−45.00° VA; d) |S| = 1360 VA; d) P = 961.7 W; d) Q = −961.7 VAR; d) fp = 0.7071, adelantado
 
 S = Vrms Irms∗; fp = cos(θv − θi), atrasado si la corriente atrasa (Q > 0).
+
+??? note "Desarrollo del problema 11.46"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_46.md"
 
 ??? example "Código del problema 11.46"
 
@@ -1238,6 +1428,10 @@ S = Vrms Irms∗; fp = cos(θv − θi), atrasado si la corriente atrasa (Q > 0)
 
 a) y b): amplitudes de pico, S = ½VI∗; c) S = Vrms²/Z∗; d) S = Irms²Z.
 
+??? note "Desarrollo del problema 11.47"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_47.md"
+
 ??? example "Código del problema 11.47"
 
     === "Python"
@@ -1259,6 +1453,10 @@ a) y b): amplitudes de pico, S = ½VI∗; c) S = Vrms²/Z∗; d) S = Irms²Z.
 **11.48** — a) S = 308∠−29.14° VA; b) S = 4588∠−25.84° VA; c) S = 600∠48.59° VA; d) S = 1210∠34.26° VA
 
 S = P + jQ, con Q < 0 si es capacitiva o adelantada; b) P = |Q|/tan θ; c) P = √(S² − Q²); d) |S| = Vrms²/|Z|.
+
+??? note "Desarrollo del problema 11.48"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_48.md"
 
 ??? example "Código del problema 11.48"
 
@@ -1282,6 +1480,10 @@ S = P + jQ, con Q < 0 si es capacitiva o adelantada; b) P = |Q|/tan θ; c) P = �
 
 a) Q = P tan θ; b) Q = −√(S² − P²); c) S = Vrms Irms∗; d) S = Vrms²/Z∗.
 
+??? note "Desarrollo del problema 11.49"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_49.md"
+
 ??? example "Código del problema 11.49"
 
     === "Python"
@@ -1303,6 +1505,10 @@ a) Q = P tan θ; b) Q = −√(S² − P²); c) S = Vrms Irms∗; d) S = Vrms²/
 **11.50** — a) Z = 38.72∠−36.87° Ω; b) Z = 17.36∠53.13° Ω; c) Z = 3.2∠60.00° Ω
 
 Z = Vrms²/S∗ cuando se conoce la tensión; Z = S/Irms² cuando se conoce la corriente. *Nota: En c) la tensión se toma eficaz, como en toda la sección.*
+
+??? note "Desarrollo del problema 11.50"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_50.md"
 
 ??? example "Código del problema 11.50"
 
@@ -1327,6 +1533,10 @@ Z = Vrms²/S∗ cuando se conoce la tensión; Z = S/Irms² cuando se conoce la c
 **11.51** — a) fp = 0.9956; fp es = atrasado; b) P = 31.12 W; c) Q = 2.936 VAR; d) |S| = 31.26 VA; e) S = 31.26∠5.39° VA; con fasor de pico: b) P = 15.56 W; con fasor de pico: c) Q = 1.468 VAR; con fasor de pico: d) |S| = 15.63 VA; con fasor de pico: e) S = 15.63∠5.39° VA
 
 Z = 2 + (10 − j5) ∥ (8 + j6); S = Vrms²/Z∗ = Vs Is∗. *Nota: El enunciado no indica si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas. La respuesta principal lo toma eficaz, como hace el libro desde la sección 11.4 (S = VI∗); los valores marcados «con fasor de pico» lo toman de pico (S = ½VI∗), y entonces las potencias son la mitad.*
+
+??? note "Desarrollo del problema 11.51"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_51.md"
 
 ??? example "Código del problema 11.51"
 
@@ -1358,6 +1568,10 @@ Z = 2 + (10 − j5) ∥ (8 + j6); S = Vrms²/Z∗ = Vs Is∗. *Nota: El enunciad
 
 S = SA + SB + SC (conservación, sea cual sea la conexión); I = (S/V)∗.
 
+??? note "Desarrollo del problema 11.52"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_52.md"
+
 ??? example "Código del problema 11.52"
 
     === "Python"
@@ -1381,6 +1595,10 @@ S = SA + SB + SC (conservación, sea cual sea la conexión); I = (S/V)∗.
 **11.53** — S total = 5640∠0.20° VA; a) I rms = 47∠29.80° A; con fasor de pico: a) I = 94∠29.80° A; b) fp = 1; fp es = atrasado
 
 S = SA + SB + SC; I = (S/V)∗. *Nota: El enunciado no indica si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas. La respuesta principal lo toma eficaz, como hace el libro desde la sección 11.4 (S = VI∗); los valores marcados «con fasor de pico» lo toman de pico (S = ½VI∗), y como las cargas fijan las mismas potencias, la corriente es el doble: I = (2S/V)∗.*
+
+??? note "Desarrollo del problema 11.53"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_53.md"
 
 ??? example "Código del problema 11.53"
 
@@ -1407,6 +1625,10 @@ S = SA + SB + SC; I = (S/V)∗. *Nota: El enunciado no indica si el fasor de la 
 **11.54** — S fuente = 11.45∠−153.43° VA; S −j3 Ω = 7.68∠−90.00° VA; S 4 Ω = 10.24 VA; S j5 Ω = 12.8∠90.00° VA
 
 S = V I∗ de cada elemento (absorbida, convención pasiva); la suma es cero. *Nota: El fasor sin rótulo se toma eficaz, como hace el libro desde la sección 11.4; si fuera de pico, las potencias serían la mitad.*
+
+??? note "Desarrollo del problema 11.54"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_54.md"
 
 ??? example "Código del problema 11.54"
 
@@ -1438,6 +1660,10 @@ S = V I∗ de cada elemento (absorbida, convención pasiva); la suma es cero. *N
 
 Nodal en b con fasores eficaces; S absorbida = V I∗ (las fuentes, negativas si entregan).
 
+??? note "Desarrollo del problema 11.55"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_55.md"
+
 ??? example "Código del problema 11.55"
 
     === "SPICE (Interactivo)"
@@ -1467,6 +1693,10 @@ Nodal en b con fasores eficaces; S absorbida = V I∗ (las fuentes, negativas si
 **11.56** — S entregada = 9.506∠17.08° VA
 
 Z vista = 5 ∥ [3 + j4 + (−j2 ∥ 6)]; S = Irms²·Z = Va Is∗. *Nota: El fasor sin rótulo se toma eficaz, como hace el libro desde la sección 11.4; si fuera de pico, las potencias serían la mitad.*
+
+??? note "Desarrollo del problema 11.56"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_56.md"
 
 ??? example "Código del problema 11.56"
 
@@ -1498,6 +1728,10 @@ Z vista = 5 ∥ [3 + j4 + (−j2 ∥ 6)]; S = Irms²·Z = Va Is∗. *Nota: El fa
 
 Nodal en b, c y d; S entregada por la fuente controlada = Vd·(2Vo)∗. *Nota: El enunciado no indica si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas. La respuesta principal lo toma eficaz, como hace el libro desde la sección 11.4 (S = VI∗); los valores marcados «con fasor de pico» lo toman de pico (S = ½VI∗), y entonces las potencias son la mitad.*
 
+??? note "Desarrollo del problema 11.57"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_57.md"
+
 ??? example "Código del problema 11.57"
 
     === "SPICE (Interactivo)"
@@ -1527,6 +1761,10 @@ Nodal en b, c y d; S entregada por la fuente controlada = Vd·(2Vo)∗. *Nota: E
 **11.58** — S 10 kΩ = 0.0512 VA
 
 Io = 0.2/500; la fuente 20Io alimenta 4 kΩ ∥ (10 − j2) kΩ; S = Irms²·10 kΩ. *Nota: En la figura el extremo derecho del 500 Ω baja directamente a la línea inferior: Io es la corriente de cortocircuito de la fuente de 0.2 V a través del 500 Ω.*
+
+??? note "Desarrollo del problema 11.58"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_58.md"
 
 ??? example "Código del problema 11.58"
 
@@ -1558,6 +1796,10 @@ Io = 0.2/500; la fuente 20Io alimenta 4 kΩ ∥ (10 − j2) kΩ; S = Irms²·10 
 
 Nodal en b con fasores eficaces; Q = Irms²X del inductor, −Vrms²/|X| del capacitor. *Nota: El enunciado no indica si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas. La respuesta principal lo toma eficaz, como hace el libro desde la sección 11.4 (S = VI∗); los valores marcados «con fasor de pico» lo toman de pico (S = ½VI∗), y entonces las potencias son la mitad.*
 
+??? note "Desarrollo del problema 11.59"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_59.md"
+
 ??? example "Código del problema 11.59"
 
     === "SPICE (Interactivo)"
@@ -1588,6 +1830,10 @@ Nodal en b con fasores eficaces; Q = Irms²X del inductor, −Vrms²/|X| del cap
 
 S = S1 + S2 = Vo I∗, con I = 6∠0°: Vo = S/6.
 
+??? note "Desarrollo del problema 11.60"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_60.md"
+
 ??? example "Código del problema 11.60"
 
     === "Python"
@@ -1611,6 +1857,10 @@ S = S1 + S2 = Vo I∗, con I = 6∠0°: Vo = S/6.
 **11.61** — Io rms = 66.2∠92.40° A; con fasor de pico: Io = 132.4∠92.40° A; S total = 6620∠−2.40° VA
 
 La potencia compleja se conserva sea cual sea la conexión: S = Σ Sk; Io = (S/V)∗. *Nota: El enunciado no indica si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas. La respuesta principal lo toma eficaz, como hace el libro desde la sección 11.4 (S = VI∗); los valores marcados «con fasor de pico» lo toman de pico (S = ½VI∗), y como las cargas fijan las mismas potencias, la corriente es el doble: I = (2S/V)∗.*
+
+??? note "Desarrollo del problema 11.61"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_61.md"
 
 ??? example "Código del problema 11.61"
 
@@ -1636,6 +1886,10 @@ La potencia compleja se conserva sea cual sea la conexión: S = Σ Sk; Io = (S/V
 
 De la carga hacia la fuente: I2 = (S2/V2)∗, V1 = V2 + I2(0.3 + j0.15), I1 = (S1/V1)∗, Vs = V1 + (I1 + I2)(0.2 + j0.04). *Nota: Ángulo referido a la tensión de la carga, 120∠0° V.*
 
+??? note "Desarrollo del problema 11.62"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_62.md"
+
 ??? example "Código del problema 11.62"
 
     === "Python"
@@ -1659,6 +1913,10 @@ De la carga hacia la fuente: I2 = (S2/V2)∗, V1 = V2 + I2(0.3 + j0.15), I1 = (S
 **11.63** — Io rms = 221.6∠−28.13° A; con fasor de pico: Io = 443.3∠−28.13° A
 
 S = Σ Sk (la tercera: P = Q/tan θ = 15 kW); Io = (S/V)∗. *Nota: El enunciado no indica si el fasor de la fuente es de pico o eficaz, y admite las dos lecturas. La respuesta principal lo toma eficaz, como hace el libro desde la sección 11.4 (S = VI∗); los valores marcados «con fasor de pico» lo toman de pico (S = ½VI∗), y como las cargas fijan las mismas potencias, la corriente es el doble: I = (2S/V)∗.*
+
+??? note "Desarrollo del problema 11.63"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_63.md"
 
 ??? example "Código del problema 11.63"
 
@@ -1684,6 +1942,10 @@ S = Σ Sk (la tercera: P = Q/tan θ = 15 kW); Io = (S/V)∗. *Nota: El enunciado
 
 Conservación: S(Is) + S(Vs) = S(carga) = Vrms²/Z∗; Is = [(Scarga − SVs)/V]∗. *Nota: Adelantada se lee como Q entregada negativa: SVs = 2500 − j400 VA. El fasor sin rótulo se toma eficaz, como hace el libro desde la sección 11.4; si fuera de pico, las potencias serían la mitad.*
 
+??? note "Desarrollo del problema 11.64"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_64.md"
+
 ??? example "Código del problema 11.64"
 
     === "Python"
@@ -1707,6 +1969,10 @@ Conservación: S(Is) + S(Vs) = S(carga) = Vrms²/Z∗; Is = [(Scarga − SVs)/V]
 **11.65** — P 50 kΩ = $8\times 10^{-5}$ W
 
 ωRC = 1: Vb = Vs/(1 + j), el seguidor la copia; P = Vrms²/50 kΩ con Vs rms = 4/√2.
+
+??? note "Desarrollo del problema 11.65"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_65.md"
 
 ??? example "Código del problema 11.65"
 
@@ -1738,6 +2004,10 @@ Conservación: S(Is) + S(Vs) = S(carga) = Vrms²/Z∗; Is = [(Scarga − SVs)/V]
 
 Vo = −Vs(2 + j4)/(4 + j3); I = Vo/(6 − j2) kΩ; P = Irms²·6 kΩ. *Nota: El fasor sin rótulo se toma eficaz, como hace el libro desde la sección 11.4; si fuera de pico, las potencias serían la mitad.*
 
+??? note "Desarrollo del problema 11.66"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_66.md"
+
 ??? example "Código del problema 11.66"
 
     === "SPICE (Interactivo)"
@@ -1767,6 +2037,10 @@ Vo = −Vs(2 + j4)/(4 + j3); I = Vo/(6 − j2) kΩ; P = Irms²·6 kΩ. *Nota: El
 **11.67** — a) S fuente = 0.018∠36.87° VA; b) P 12 Ω = 0.003 W
 
 Vs = (0.6/√2)∠−70° V rms; la entrada − es tierra virtual: I = Vs/(8 + j6), Vo = −I·(10 ∥ −j5); S = Vs I∗, P = Vo²/12.
+
+??? note "Desarrollo del problema 11.67"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_67.md"
 
 ??? example "Código del problema 11.67"
 
@@ -1798,6 +2072,10 @@ Vs = (0.6/√2)∠−70° V rms; la entrada − es tierra virtual: I = Vs/(8 + j
 
 S = ½Io²·Z con Z = R + jωL + 1/(jωC) (Io de pico).
 
+??? note "Desarrollo del problema 11.68"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_68.md"
+
 ??? example "Código del problema 11.68"
 
     === "Python"
@@ -1823,6 +2101,10 @@ S = ½Io²·Z con Z = R + jωL + 1/(jωC) (Io de pico).
 **11.69** — a) fp = 0.6402; fp es = atrasado; b) P = 590.2 W; c) C = 0.0001305 F
 
 S = Vrms²/Z∗; el capacitor aporta Qc = Q: C = Q/(ωVrms²).
+
+??? note "Desarrollo del problema 11.69"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_69.md"
 
 ??? example "Código del problema 11.69"
 
@@ -1852,6 +2134,10 @@ S = Vrms²/Z∗; el capacitor aporta Qc = Q: C = Q/(ωVrms²).
 
 Q = |S| sen θ = 528 VAR; C = Q/(ωVrms²).
 
+??? note "Desarrollo del problema 11.70"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_70.md"
+
 ??? example "Código del problema 11.70"
 
     === "Python"
@@ -1870,9 +2156,15 @@ Q = |S| sen θ = 528 VAR; C = Q/(ωVrms²).
 
 <div class="problema" id="p11-71" markdown>
 
+[![Esquema del problema 11.71](img/cap11/esquema-problema-11-71.png){ align=right width="160" loading="lazy" }](img/cap11/esquema-problema-11-71.png)
+
 **11.71** — S total = $2.87\times 10^{5}$∠2.00° VA; a) Zeq = 0.05018∠2.00° Ω; b) fp = 0.9994; fp es = atrasado; c) I rms = 2392∠−2.00° A
 
 S = Σ Sk (la primera: P = Q/tan θ); Zeq = Vrms²/S∗; I = (S/V)∗.
+
+??? note "Desarrollo del problema 11.71"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_71.md"
 
 ??? example "Código del problema 11.71"
 
@@ -1892,9 +2184,15 @@ S = Σ Sk (la primera: P = Q/tan θ); Zeq = Vrms²/S∗; I = (S/V)∗.
 
 <div class="problema" id="p11-72" markdown>
 
+[![Esquema del problema 11.72](img/cap11/esquema-problema-11-72.png){ align=right width="160" loading="lazy" }](img/cap11/esquema-problema-11-72.png)
+
 **11.72** — a) S2 = 948.5∠18.41° VA; a) fp2 = 0.9488; fp2 es = atrasado; b) Qc = 637.6 VAR; b) C = 0.0001175 F
 
 S2 = S − S1; para fp 0.9 atrasado el elemento en paralelo es un capacitor con Qc = P(tan θ1 − tan θ2), C = Qc/(ωVrms²).
+
+??? note "Desarrollo del problema 11.72"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_72.md"
 
 ??? example "Código del problema 11.72"
 
@@ -1917,6 +2215,10 @@ S2 = S − S1; para fp 0.9 atrasado el elemento en paralelo es un capacitor con 
 **11.73** — a) |S| = $1.221\times 10^{4}$ VA; b) I rms = 50.86 A; c) Qc = 4083 VAR; c) C = 0.000188 F; d) I rms = 43.4 A
 
 S = 10 + j7 kVA; Qc = 7 kVAR − P tan(cos⁻¹0.96); C = Qc/(ωVrms²); I = |S|/Vrms.
+
+??? note "Desarrollo del problema 11.73"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_73.md"
 
 ??? example "Código del problema 11.73"
 
@@ -1942,6 +2244,10 @@ S = 10 + j7 kVA; Qc = 7 kVAR − P tan(cos⁻¹0.96); C = Qc/(ωVrms²); I = |S|
 
 S = S1 + S2; fp = P/|S|; C = Q/(ωVrms²).
 
+??? note "Desarrollo del problema 11.74"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_74.md"
+
 ??? example "Código del problema 11.74"
 
     === "Python"
@@ -1965,6 +2271,10 @@ S = S1 + S2; fp = P/|S|; C = Q/(ωVrms²).
 **11.75** — a) S = 1839∠−3.57° VA; b) fp = 0.9981; fp es = adelantado
 
 S = Σ Vrms²/Z∗; fp = P/|S|.
+
+??? note "Desarrollo del problema 11.75"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_75.md"
 
 ??? example "Código del problema 11.75"
 
@@ -1998,6 +2308,10 @@ S = Σ Vrms²/Z∗; fp = P/|S|.
 
 Ibc = −3∠30° (la única salida de c es la fuente); nodal en b; P = Re(Vb Ibc∗). *Nota: El wattímetro lee Re(V I∗) con la tensión de su bobina de tensión y la corriente que entra por la marca ± de la bobina de corriente. La lectura es negativa porque la fuente de corriente entrega potencia hacia b. El fasor sin rótulo se toma eficaz, como hace el libro desde la sección 11.4; si fuera de pico, las potencias serían la mitad.*
 
+??? note "Desarrollo del problema 11.76"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_76.md"
+
 ??? example "Código del problema 11.76"
 
     === "SPICE (Interactivo)"
@@ -2027,6 +2341,10 @@ Ibc = −3∠30° (la única salida de c es la fuente); nodal en b; P = Re(Vb Ib
 **11.77** — P wattímetro = 157.7 W
 
 Fasores eficaces (120/√2 V, j8 Ω, −j5 Ω): mide la potencia de 15 Ω ∥ −j5 Ω. *Nota: El wattímetro lee Re(V I∗) con la tensión de su bobina de tensión y la corriente que entra por la marca ± de la bobina de corriente.*
+
+??? note "Desarrollo del problema 11.77"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_77.md"
 
 ??? example "Código del problema 11.77"
 
@@ -2058,6 +2376,10 @@ Fasores eficaces (120/√2 V, j8 Ω, −j5 Ω): mide la potencia de 15 Ω ∥ �
 
 Fasores eficaces (j4 Ω, −j3 Ω): mide la potencia de 5 + j4 + (4 ∥ −j3) Ω. *Nota: El wattímetro lee Re(V I∗) con la tensión de su bobina de tensión y la corriente que entra por la marca ± de la bobina de corriente.*
 
+??? note "Desarrollo del problema 11.78"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_78.md"
+
 ??? example "Código del problema 11.78"
 
     === "SPICE (Interactivo)"
@@ -2087,6 +2409,10 @@ Fasores eficaces (j4 Ω, −j3 Ω): mide la potencia de 5 + j4 + (4 ∥ −j3) �
 **11.79** — P wattímetro = −0.05 W
 
 MNA con fasores eficaces (j1 Ω, −j20 Ω); P = Re(Vc Ibc∗). *Nota: El wattímetro lee Re(V I∗) con la tensión de su bobina de tensión y la corriente que entra por la marca ± de la bobina de corriente. La línea vertical de la fuente 2io cruza en recto la del 10 mH: es un nodo.*
+
+??? note "Desarrollo del problema 11.79"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_79.md"
 
 ??? example "Código del problema 11.79"
 
@@ -2118,6 +2444,10 @@ MNA con fasores eficaces (j1 Ω, −j20 Ω); P = Re(Vc Ibc∗). *Nota: El wattí
 
 Irms = Vrms/|Z|; P = Vrms Irms fp. *Nota: 6.4 Ω se lee como el módulo de ZL; el ángulo es ±cos⁻¹0.825 = ±34.41° y no cambia la lectura.*
 
+??? note "Desarrollo del problema 11.80"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_80.md"
+
 ??? example "Código del problema 11.80"
 
     === "Python"
@@ -2140,6 +2470,10 @@ Irms = Vrms/|Z|; P = Vrms Irms fp. *Nota: 6.4 Ω se lee como el módulo de ZL; e
 
 Irms = P/(Vrms fp).
 
+??? note "Desarrollo del problema 11.81"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_81.md"
+
 ??? example "Código del problema 11.81"
 
     === "Python"
@@ -2158,9 +2492,15 @@ Irms = P/(Vrms fp).
 
 <div class="problema" id="p11-82" markdown>
 
+[![Esquema del problema 11.82](img/cap11/esquema-problema-11-82.png){ align=right width="160" loading="lazy" }](img/cap11/esquema-problema-11-82.png)
+
 **11.82** — a) |S| = $3.422\times 10^{4}$ VA; b) Q = $1.717\times 10^{4}$ VAR; c) Qc = 2835 VAR; d) C = 0.0001306 F
 
 S = 5 kW + 30 kVA∠cos⁻¹0.82; Qc = Q − P tan(cos⁻¹0.9); C = Qc/(ωVrms²). *Nota: El fp del motor se toma atrasado (motor de inducción).*
+
+??? note "Desarrollo del problema 11.82"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_82.md"
 
 ??? example "Código del problema 11.82"
 
@@ -2184,6 +2524,10 @@ S = 5 kW + 30 kVA∠cos⁻¹0.82; Qc = Q − P tan(cos⁻¹0.9); C = Qc/(ωVrms�
 
 S = ½V I∗ con amplitudes de pico. *Nota: Un osciloscopio muestra amplitudes: se toman de pico. Si fueran eficaces, P, S y Q se duplican.*
 
+??? note "Desarrollo del problema 11.83"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_83.md"
+
 ??? example "Código del problema 11.83"
 
     === "Python"
@@ -2205,6 +2549,10 @@ S = ½V I∗ con amplitudes de pico. *Nota: Un osciloscopio muestra amplitudes: 
 **11.84** — a) costo anual = $1.2\times 10^{5}$ USD; b) tarifa única = 0.1 USD/kWh
 
 Costo = 30·2400 + 0.04·1.2×10⁶; la tarifa única que recauda el mismo importe es costo/energía.
+
+??? note "Desarrollo del problema 11.84"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_84.md"
 
 ??? example "Código del problema 11.84"
 
@@ -2229,6 +2577,10 @@ Costo = 30·2400 + 0.04·1.2×10⁶; la tarifa única que recauda el mismo impor
 **11.85** — a) I1 rms = 20 A; a) I2 rms = 17.85∠163.26° A; a) In rms = 5.907∠−119.49° A; b) S = 4494∠7.89° VA; c) fp = 0.9905; fp es = atrasado
 
 Nodal con fasores eficaces (j5.655 Ω); S = suma de lo que entregan las dos fuentes. *Nota: Las tres corrientes se toman con el sentido de las flechas (hacia las cargas en los tres hilos), así que I1 + In + I2 = 0.*
+
+??? note "Desarrollo del problema 11.85"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_85.md"
 
 ??? example "Código del problema 11.85"
 
@@ -2260,6 +2612,10 @@ Nodal con fasores eficaces (j5.655 Ω); S = suma de lo que entregan las dos fuen
 
 Máxima transferencia: Zint = ZL∗ = 75 − jωL; la reactancia −j103.5 Ω equivale a un capacitor C = 1/(ωX) a esa frecuencia.
 
+??? note "Desarrollo del problema 11.86"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_86.md"
+
 ??? example "Código del problema 11.86"
 
     === "Python"
@@ -2281,6 +2637,10 @@ Máxima transferencia: Zint = ZL∗ = 75 − jωL; la reactancia −j103.5 Ω eq
 **11.87** — R = 1600 Ω; fp = 0.5333
 
 R = VR/I = 1.6 kΩ; fp = R/|Z|.
+
+??? note "Desarrollo del problema 11.87"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_87.md"
 
 ??? example "Código del problema 11.87"
 
@@ -2304,6 +2664,10 @@ R = VR/I = 1.6 kΩ; fp = R/|Z|.
 
 P = Vrms Irms cos θ; |S| = Vrms Irms. *Nota: Los 110 V de la línea se toman eficaces, como la corriente.*
 
+??? note "Desarrollo del problema 11.88"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_88.md"
+
 ??? example "Código del problema 11.88"
 
     === "Python"
@@ -2325,6 +2689,10 @@ P = Vrms Irms cos θ; |S| = Vrms Irms. *Nota: Los 110 V de la línea se toman ef
 **11.89** — a) |S| = $1.2\times 10^{4}$ VA; a) S = $1.2\times 10^{4}$∠38.74° VA; b) Z = 3.675∠38.74° Ω
 
 S = 12 kVA∠cos⁻¹0.78; Z = Vrms²/S∗.
+
+??? note "Desarrollo del problema 11.89"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_89.md"
 
 ??? example "Código del problema 11.89"
 
@@ -2348,6 +2716,10 @@ S = 12 kVA∠cos⁻¹0.78; Z = Vrms²/S∗.
 
 Capacidad = 2000/0.85 kVA; con P = 2300 kW la Q admisible es √(S² − P²) = 496.3 kVAR; los capacitores compensan el resto. *Nota: Se toma como límite de sobrecarga los kVA nominales (2353 kVA); la carga agregada se supone atrasada.*
 
+??? note "Desarrollo del problema 11.90"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_90.md"
+
 ??? example "Código del problema 11.90"
 
     === "Python"
@@ -2369,6 +2741,10 @@ Capacidad = 2000/0.85 kVA; con P = 2300 kW la Q admisible es √(S² − P²) = 
 **11.91** — fp = 0.8182; C = 0.000104 F
 
 fp = P/(Vrms Irms); Q = √(S² − P²); C = Q/(ωVrms²).
+
+??? note "Desarrollo del problema 11.91"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_91.md"
 
 ??? example "Código del problema 11.91"
 
@@ -2394,6 +2770,10 @@ fp = P/(Vrms Irms); Q = √(S² − P²); C = Q/(ωVrms²).
 
 S = Σ Sk; I = |S|/V. *Nota: Alimentación monofásica y 550 V eficaces.*
 
+??? note "Desarrollo del problema 11.92"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_92.md"
+
 ??? example "Código del problema 11.92"
 
     === "Python"
@@ -2416,6 +2796,10 @@ S = Σ Sk; I = |S|/V. *Nota: Alimentación monofásica y 550 V eficaces.*
 
 S = Σ Sk; motor síncrono: P = |Q|/tan θ = 1.2 kW. *Nota: Los 5 hp se toman como potencia eléctrica absorbida (rendimiento 1).*
 
+??? note "Desarrollo del problema 11.93"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_93.md"
+
 ??? example "Código del problema 11.93"
 
     === "Python"
@@ -2437,6 +2821,10 @@ S = Σ Sk; motor síncrono: P = |Q|/tan θ = 1.2 kW. *Nota: Los 5 hp se toman co
 **11.94** — a) capacitores = 484.1 kVAR; a) costo capacitores = $1.452\times 10^{4}$ USD; b) capacidad liberada = 263.2 kVA; b) ahorro = $3.158\times 10^{4}$ USD; c) conviene = sí: el ahorro supera al costo
 
 P = 700 kW fija; Qc = P(tan θ1 − tan θ2); la carga pasa a P/0.95 kVA y libera el resto.
+
+??? note "Desarrollo del problema 11.94"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_94.md"
 
 ??? example "Código del problema 11.94"
 
@@ -2462,7 +2850,17 @@ P = 700 kW fija; Qc = P(tan θ1 − tan θ2); la carga pasa a P/0.95 kVA y liber
 
 Las resistencias son fijas: P = Vs²·4/|14 + j(ωL − 1/ωC)|² es máxima cuando la reactancia se anula, ω = 1/√(LC); entonces P = Vs²·4/14². *Nota: No se puede elegir la carga conjugada; la máxima potencia posible es la de resonancia.*
 
+??? note "Desarrollo del problema 11.95"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_95.md"
+
 ??? example "Código del problema 11.95"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_95.cir"
+        ```
 
     === "Python"
 
@@ -2480,11 +2878,23 @@ Las resistencias son fijas: P = Vs²·4/|14 + j(ωL − 1/ωC)|² es máxima cua
 
 <div class="problema" id="p11-96" markdown>
 
+[![Esquema del problema 11.96](img/cap11/esquema-problema-11-96.png){ align=right width="160" loading="lazy" }](img/cap11/esquema-problema-11-96.png)
+
 **11.96** — a) ZL = 40.79∠−11.31° Ω; a) C = $6.631\times 10^{-5}$ F; b) P = 133.2 W
 
 ZL = ZTh∗ = 40 − j8 Ω (un capacitor de 1/(ωX) en serie con 40 Ω); Pmáx = VTh,rms²/(4RTh). *Nota: 146 V se toma eficaz; si fuera de pico, P sería la mitad.*
 
+??? note "Desarrollo del problema 11.96"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_96.md"
+
 ??? example "Código del problema 11.96"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap11/problemas/problema_11_96.cir"
+        ```
 
     === "Python"
 
@@ -2507,6 +2917,10 @@ ZL = ZTh∗ = 40 − j8 Ω (un capacitor de 1/(ωX) en serie con 40 Ω); Pmáx =
 **11.97** — P carga = 547.3 W
 
 I = 240/(100.2 + j22); P = Irms²·100.
+
+??? note "Desarrollo del problema 11.97"
+
+    --8<-- "src/course/respuestas/cap11/desarrollo/problema_11_97.md"
 
 ??? example "Código del problema 11.97"
 

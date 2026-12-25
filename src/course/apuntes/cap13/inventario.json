@@ -1,172 +1,192 @@
 {
  "ejemplo 13.1": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 13.1": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 13.2": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 13.2": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 13.3": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 13.3": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 13.4": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 13.4": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 13.5": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide la red T equivalente de dos bobinas acopladas: no hay fuente ni respuesta que simular"
  },
  "práctica 13.5": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide la red Π equivalente de dos bobinas acopladas: no hay fuente ni respuesta que simular"
  },
  "ejemplo 13.6": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 13.6": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 13.7": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "datos de placa de un transformador ideal (tensiones, potencia, vueltas), sin circuito"
  },
  "práctica 13.7": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "datos de placa de un transformador ideal (tensiones y corriente), sin circuito"
  },
  "ejemplo 13.8": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 13.8": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 13.9": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 13.9": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 13.10": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "potencias nominales de dos devanados reconectados, con sus tensiones y corrientes de placa: no hay fuente ni carga"
  },
  "práctica 13.10": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "potencia nominal de dos devanados reconectados, con sus datos de placa: no hay fuente ni carga"
  },
  "ejemplo 13.11": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 13.11": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 13.12": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 13.12": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "banco dado por sus tensiones de línea y la planta por su potencia y su fp: cálculo con (13.69) y (13.70), sin circuito"
  },
  "ejemplo 13.13": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 13.13": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 13.14": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 13.14": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 13.15": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "Rs no tiene valor y el libro la desprecia; el transformador ideal de fuentes controladas dejaría pasar la cd, que es justamente lo que el ejemplo descarta"
  },
  "práctica 13.15": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "relación de vueltas a partir de dos tensiones, sin circuito"
  },
  "ejemplo 13.16": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 13.16": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "ejemplo 13.17": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "práctica 13.17": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
+  "motivo": ""
+ },
+ "propio 13.1": {
+  "circuito": true,
+  "spice": true,
+  "motivo": ""
+ },
+ "propio 13.2": {
+  "circuito": true,
+  "spice": true,
+  "motivo": ""
+ },
+ "propio 13.3": {
+  "circuito": true,
+  "spice": true,
+  "motivo": ""
+ },
+ "propio 13.4": {
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  }
 }

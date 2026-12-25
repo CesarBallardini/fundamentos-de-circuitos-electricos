@@ -6,4 +6,6 @@ function ejemplo_14_17()
   capacidad = @(f0) 1 / (4 * pi^2 * f0^2 * L);
   printf('C en 1600 kHz = %.6g nF\n', capacidad(1600e3) * 1e9);
   printf('C en 540 kHz = %.6g nF\n', capacidad(540e3) * 1e9);
+  printf('f0 con la C menor = %.6g kHz\n', 1 / (2 * pi * sqrt(L * capacidad(1600e3))) / 1e3);
+  printf('f0 con la C mayor = %.6g kHz\n', 1 / (2 * pi * sqrt(L * capacidad(540e3))) / 1e3);
 end

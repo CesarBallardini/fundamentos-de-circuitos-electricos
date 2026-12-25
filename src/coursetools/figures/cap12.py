@@ -2,8 +2,8 @@
 
 Gráficas (matplotlib): fasores de fase y de línea, potencia instantánea, neutro cortado y componentes simétricas.
 Esquemas (schemdraw, estilo común de esquemas.py): los circuitos de los ejemplos originales (alimentador de 13.2 kV,
-banco de capacitores, carga de cuatro hilos, dos wattímetros) y los de los ejemplos 12.3, 12.4 y 12.5 del libro, que
-el libro no dibuja.
+banco de capacitores, carga de cuatro hilos, dos wattímetros), los de los ejemplos 12.3, 12.4 y 12.5 del libro y
+los de los problemas de práctica 12.2 (y 12.6), 12.3, 12.4, 12.5 y 12.15, que el libro no dibuja.
 
 Uso:
 uv run --frozen --group graficas python -X utf8 -I -m coursetools.figures.cap12 slides/img/cap12 docs/apuntes/img/cap12
@@ -29,6 +29,7 @@ from coursetools.figures.esquemas import NOTA, elm, nodo, secundario
 if TYPE_CHECKING:  # sólo para las anotaciones, que en Python 3.14 se evalúan recién al pedirlas
     from collections.abc import Sequence
 
+    import schemdraw
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
 
@@ -697,6 +698,140 @@ def esquema_dos_wattimetros(destinos: list[pathlib.Path]) -> None:
     esquemas.guardar(d, destinos, 'esquema-dos-wattimetros')
 
 
+# Esquemas de los problemas de práctica que el libro no dibuja (12.2 y 12.6, 12.3, 12.4, 12.5 y 12.15).
+
+
+def impedancia(desde: tuple[float, float], sentido: str, rotulo: str, loc: str = 'bot', largo: float = 6) -> None:
+    """Una impedancia dada en forma polar, como el rectángulo de schemdraw, con un tramo de conductor a cada lado."""
+    tramo = (largo - 2) / 2
+    getattr(elm.Line(), sentido)().at(desde).length(tramo)
+    getattr(elm.ResistorIEC(), sentido)().length(2).label(rotulo, loc=loc)
+    getattr(elm.Line(), sentido)().length(tramo)
+
+
+def carga_delta_polar(x_1: float, x_2: float, rotulo: str) -> None:
+    """La delta balanceada de carga_delta con cada rama dibujada como una sola impedancia en forma polar."""
+    y_a, y_b, y_c = FILAS['a'], FILAS['b'], FILAS['c']
+    elm.Line().right().at((x_1, y_a)).tox(x_2)
+    elm.Line().right().at((x_1, y_c)).tox(x_2)
+    for arriba in (y_a, y_b):
+        impedancia((x_1, arriba), 'down', rotulo)
+    impedancia((x_2, y_c), 'up', rotulo, loc='top', largo=y_a - y_c)
+    nodo((x_1, y_a), 'A')
+    nodo((x_1, y_b), 'B', loc='left', ofst=(-0.15, 0.35))
+    nodo((x_1, y_c), 'C', loc='bot', ofst=(0, -0.1))
+
+
+def corrientes_de_fase_delta(d: schemdraw.Drawing, x_1: float, x_2: float) -> None:
+    """Las flechas de IAB, IBC e ICA sobre las ramas de una delta dibujada por carga_delta o carga_delta_polar."""
+    esquemas.corriente(d, (x_1, FILAS['a'] - 0.1), 'down', '$\\mathbf{I}_{AB}$', loc='top')
+    esquemas.corriente(d, (x_1, FILAS['b'] - 0.1), 'down', '$\\mathbf{I}_{BC}$', loc='top')
+    esquemas.corriente(d, (x_2, FILAS['c'] + 0.1), 'up', '$\\mathbf{I}_{CA}$', loc='top')
+
+
+def esquema_practica_12_2(destinos: list[pathlib.Path]) -> None:
+    """Prácticas 12.2 y 12.6: generador en estrella con 0.4 + j0.3 Ω, línea de 0.6 + j0.7 Ω, carga de 24 + j19 Ω."""
+    with esquemas.dibujo() as d:
+        x_t = fuente_estrella(
+            (
+                '$\\mathbf{V}_{an} = 120\\angle 30^\\circ$ V',
+                '$\\mathbf{V}_{bn} = 120\\angle{-90^\\circ}$ V',
+                '$\\mathbf{V}_{cn} = 120\\angle 150^\\circ$ V',
+            )
+        )
+        x_a, x_carga = x_t + 6, x_t + 13
+        x_n = x_carga + 6
+        for fase in 'abc':
+            y = FILAS[fase]
+            rama((x_t, y), 'right', '0.4 Ω', '$j0.3$ Ω', loc='top')
+            nodo((x_a, y), fase)
+            rama((x_a, y), 'right', '0.6 Ω', '$j0.7$ Ω', loc='top', largo=7)
+            esquemas.corriente(d, (x_a + 0.3, y), 'right', f'$\\mathbf{{I}}_{fase}$', loc='bot')
+            nodo((x_carga, y), fase.upper())
+            rama((x_carga, y), 'right', '24 Ω', '$j19$ Ω', loc='top')
+        elm.Line().down().at((x_n, FILAS['a'])).toy(FILAS['c'])
+        nodo((x_n, FILAS['b']), 'N', loc='right', ofst=(0.15, 0))
+        arriba = FILAS['a'] + 2.2
+        secundario((x_t + x_a) / 2 - 1, arriba, 'generador en estrella, secuencia abc', fontsize=NOTA_ANCHO)
+        secundario((x_a + x_carga) / 2 + 1.5, arriba, 'línea', fontsize=NOTA_ANCHO)
+        secundario((x_carga + x_n) / 2 + 1, arriba, 'carga en estrella', fontsize=NOTA_ANCHO)
+    esquemas.guardar(d, destinos, 'esquema-practica-12-2')
+
+
+def esquema_practica_12_3(destinos: list[pathlib.Path]) -> None:
+    """Problema de práctica 12.3: fuente en estrella con VAB = 180∠−20° V y delta de 20∠40° Ω por rama."""
+    with esquemas.dibujo() as d:
+        x_t = fuente_estrella(('$\\mathbf{V}_{an}$', '$\\mathbf{V}_{bn}$', '$\\mathbf{V}_{cn}$'))
+        for fase in 'abc':
+            nodo((x_t, FILAS[fase]), fase)
+        x_1, x_2 = 13, 18
+        for fase in 'abc':
+            y = FILAS[fase]
+            elm.Line().right().at((x_t, y)).tox(x_1)
+            esquemas.corriente(d, (x_t + 2.5, y), 'right', f'$\\mathbf{{I}}_{fase}$')
+        carga_delta_polar(x_1, x_2, '20∠40° Ω')
+        corrientes_de_fase_delta(d, x_1, x_2)
+        secundario((x_1 + x_2) / 2, FILAS['a'] + 1.6, 'carga en delta, balanceada', fontsize=NOTA_ANCHO)
+        secundario(3, FILAS['a'] + 1.6, 'fuente en estrella, secuencia abc', fontsize=NOTA_ANCHO)
+        secundario(3, FILAS['c'] - 2.2, '$\\mathbf{V}_{AB} = 180\\angle{-20^\\circ}$ V', fontsize=NOTA_ANCHO)
+    esquemas.guardar(d, destinos, 'esquema-practica-12-3')
+
+
+def esquema_practica_12_4(destinos: list[pathlib.Path]) -> None:
+    """Problema de práctica 12.4: fuente en delta, delta de 18 + j12 Ω por rama e Ia = 22.5∠35° A."""
+    with esquemas.dibujo() as d:
+        x_t = fuente_delta(('$\\mathbf{V}_{ab}$', '$\\mathbf{V}_{bc}$', '$\\mathbf{V}_{ca}$'))
+        x_1, x_2 = x_t + 11, x_t + 16
+        for fase in 'abc':
+            y = FILAS[fase]
+            elm.Line().right().at((x_t, y)).tox(x_1)
+            rotulo = '$\\mathbf{I}_a = 22.5\\angle 35^\\circ$ A' if fase == 'a' else f'$\\mathbf{{I}}_{fase}$'
+            esquemas.corriente(d, (x_1 - 4, y), 'right', rotulo)
+        carga_delta(x_1, x_2, '18 Ω', '$j12$ Ω')
+        corrientes_de_fase_delta(d, x_1, x_2)
+        secundario((x_1 + x_2) / 2, FILAS['a'] + 1.6, 'carga en delta, balanceada', fontsize=NOTA_ANCHO)
+        secundario(x_t / 2, FILAS['a'] + 1.6, 'fuente en delta, secuencia abc', fontsize=NOTA_ANCHO)
+    esquemas.guardar(d, destinos, 'esquema-practica-12-4')
+
+
+def esquema_practica_12_5(destinos: list[pathlib.Path]) -> None:
+    """Problema de práctica 12.5: fuente en delta balanceada con Vab = 240∠15° V y estrella de 12 + j15 Ω."""
+    with esquemas.dibujo() as d:
+        x_t = fuente_delta(('$\\mathbf{V}_{ab} = 240\\angle 15^\\circ$ V', '$\\mathbf{V}_{bc}$', '$\\mathbf{V}_{ca}$'))
+        x_1 = x_t + 9
+        x_n = x_1 + 6
+        for fase in 'abc':
+            y = FILAS[fase]
+            elm.Line().right().at((x_t, y)).tox(x_1)
+            esquemas.corriente(d, (x_1 - 3, y), 'right', f'$\\mathbf{{I}}_{fase}$')
+            nodo((x_1, y), fase.upper())
+            rama((x_1, y), 'right', '12 Ω', '$j15$ Ω', loc='top')
+        elm.Line().down().at((x_n, FILAS['a'])).toy(FILAS['c'])
+        nodo((x_n, FILAS['b']), 'N', loc='right', ofst=(0.15, 0))
+        secundario((x_1 + x_n) / 2, FILAS['a'] + 1.6, 'carga en estrella, balanceada', fontsize=NOTA_ANCHO)
+        secundario(x_t / 2, FILAS['a'] + 1.6, 'fuente en delta, secuencia abc', fontsize=NOTA_ANCHO)
+    esquemas.guardar(d, destinos, 'esquema-practica-12-5')
+
+
+def esquema_practica_12_15(destinos: list[pathlib.Path]) -> None:
+    """Problema de práctica 12.15: dos wattímetros (como en la figura 12.35) y una delta de 30 − j40 Ω por rama."""
+    with esquemas.dibujo() as d:
+        x_w = 4
+        x_1, x_2 = x_w + 8, x_w + 13
+        for fase in 'abc':
+            y = FILAS[fase]
+            nodo((0, y), fase, loc='left', ofst=(-0.15, 0), abierto=True)
+            elm.Line().right().at((0, y)).tox(x_1)
+            esquemas.corriente(d, (x_w + 2.5, y), 'right', f'$\\mathbf{{I}}_{fase}$')
+        wattimetro((x_w, FILAS['a']), 'down', '$W_1$')
+        wattimetro((x_w, FILAS['c']), 'up', '$W_2$')
+        carga_delta(x_1, x_2, '30 Ω', '$-j40$ Ω', reactivo=elm.Capacitor)
+        corrientes_de_fase_delta(d, x_1, x_2)
+        secundario((x_1 + x_2) / 2, FILAS['a'] + 1.6, 'carga en delta, balanceada', fontsize=NOTA_ANCHO)
+        secundario(x_w, FILAS['a'] + 1.6, '440 V de línea, secuencia abc', fontsize=NOTA_ANCHO)
+    esquemas.guardar(d, destinos, 'esquema-practica-12-15')
+
+
 def esquemas_propios(destinos: list[pathlib.Path]) -> None:
     """Dibuja los esquemas con la configuración de fábrica de matplotlib, no con la de las gráficas."""
     with matplotlib.rc_context():
@@ -709,6 +844,11 @@ def esquemas_propios(destinos: list[pathlib.Path]) -> None:
         esquema_banco_conexiones(destinos)
         esquema_cuatro_hilos(destinos)
         esquema_dos_wattimetros(destinos)
+        esquema_practica_12_2(destinos)
+        esquema_practica_12_3(destinos)
+        esquema_practica_12_4(destinos)
+        esquema_practica_12_5(destinos)
+        esquema_practica_12_15(destinos)
 
 
 def main() -> None:

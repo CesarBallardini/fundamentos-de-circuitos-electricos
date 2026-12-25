@@ -1,0 +1,15 @@
+Problema de practica 11.5 - la carga adaptada ZL = 3.415 - j0.7317 ohm en la figura 11.10
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* Comprobacion: la carga encontrada, 140/41 ohm en serie con 41/30 F (-j30/41 ohm), recibe la potencia maxima.
+R1 a 0 8
+C1 a b 0.25
+I1 0 b AC 2 0
+L1 b c 10
+R2 c 0 5
+RL c d {140/41}
+CL d 0 {41/30}
+* respuesta: P en ZL = 0.5*mag(v(c)-v(d))^2/(140/41)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

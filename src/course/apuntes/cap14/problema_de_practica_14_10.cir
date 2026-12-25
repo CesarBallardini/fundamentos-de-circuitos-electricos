@@ -1,0 +1,11 @@
+Problema de practica 14.10 - pasaaltas de la figura 14.40: R1 = R2 = 100 ohm, L = 2 mH
+V1 in 0 dc 0 ac 1
+R1 in o 100
+L1 o 0 2m
+R2 o 0 100
+* Con 1 V de entrada, vm(o) es |H|; el corte es donde vale H(inf)/sqrt(2) = 0.5/sqrt(2).
+.meas ac fc when vm(o)=0.3535533905932738
+.meas ac wc param='6.283185307179586*fc'
+* respuesta: ωc = wc
+.ac lin 10001 3500 4500
+.end

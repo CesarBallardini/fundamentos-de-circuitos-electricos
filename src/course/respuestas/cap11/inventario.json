@@ -1,487 +1,487 @@
 {
  "11.1": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "tensión y corriente dadas de un elemento: p = vi y P = ½VmIm cos(θv − θi), sin circuito"
  },
  "11.2": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.3": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.4": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.5": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.6": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.7": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.8": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.9": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.10": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es simbólico: R, Vo y ω literales; la potencia es nula para cualquier valor"
  },
  "11.11": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.12": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.13": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "una fuente dada sólo por su equivalente de Thevenin, sin ω: Pmáx = |VTh|²/(8RTh), sin circuito que simular"
  },
  "11.14": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.15": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.16": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.17": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.18": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.19": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.20": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.21": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.22": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "valor eficaz de una forma de onda dada, sin circuito"
  },
  "11.23": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "valor eficaz de una forma de onda dada, sin circuito"
  },
  "11.24": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "valor eficaz de una forma de onda dada, sin circuito"
  },
  "11.25": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "valor eficaz de una forma de onda dada, sin circuito"
  },
  "11.26": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "valor eficaz de una forma de onda dada, sin circuito"
  },
  "11.27": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "valor eficaz de una forma de onda dada, sin circuito"
  },
  "11.28": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "valor eficaz de una forma de onda dada y P = Vrms²/R de un resistor solo, sin circuito"
  },
  "11.29": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "valor eficaz de una forma de onda dada y P = Irms²R de un resistor solo, sin circuito"
  },
  "11.30": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "valor eficaz de una forma de onda dada, sin circuito"
  },
  "11.31": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "valor eficaz de una forma de onda dada, sin circuito"
  },
  "11.32": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "valor eficaz de una forma de onda dada, sin circuito"
  },
  "11.33": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "valor eficaz de una forma de onda dada, sin circuito"
  },
  "11.34": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "valor eficaz de una forma de onda dada, sin circuito"
  },
  "11.35": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "valor eficaz de una forma de onda dada, sin circuito"
  },
  "11.36": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "valores eficaces de funciones dadas, sin circuito"
  },
  "11.37": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "valor eficaz de una suma de corrientes dadas, sin circuito"
  },
  "11.38": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.39": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.40": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "una carga dada sólo por su potencia y su fp: Qc = P(tan θ1 − tan θ2), sin circuito"
  },
  "11.41": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.42": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "una carga dada sólo por su potencia aparente y su fp, sin circuito"
  },
  "11.43": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un resistor solo con su tensión dada: valor eficaz y P = Vrms²/R, sin circuito"
  },
  "11.44": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.45": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "tensión y corriente dadas de una carga: valores eficaces y potencia promedio, sin circuito"
  },
  "11.46": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "potencias de pares de fasores dados, sin circuito"
  },
  "11.47": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "potencias de cargas dadas por v e i o por V o I con Z, sin circuito"
  },
  "11.48": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "potencia compleja de cargas dadas por dos datos de potencia, sin circuito"
  },
  "11.49": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "potencias complejas de cargas dadas por sus datos de potencia, fasores o impedancia, sin circuito"
  },
  "11.50": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "impedancias de cargas dadas por sus potencias, sin circuito"
  },
  "11.51": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.52": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "las cargas se dan sólo por su potencia: la respuesta sale de la conservación de la potencia compleja, sin impedancias que simular"
  },
  "11.53": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "las cargas se dan sólo por su potencia: la respuesta sale de la conservación de la potencia compleja, sin impedancias que simular"
  },
  "11.54": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.55": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.56": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.57": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.58": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.59": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.60": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "las cargas se dan sólo por su potencia: la respuesta sale de la conservación de la potencia compleja, sin impedancias que simular"
  },
  "11.61": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "las cargas se dan sólo por su potencia: la respuesta sale de la conservación de la potencia compleja, sin impedancias que simular"
  },
  "11.62": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "las cargas se dan sólo por su potencia, y la del medio con su tensión desconocida: se resuelve de la carga hacia la fuente, sin impedancias que simular"
  },
  "11.63": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "las cargas se dan sólo por su potencia: la respuesta sale de la conservación de la potencia compleja, sin impedancias que simular"
  },
  "11.64": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es inverso: la potencia de la fuente de tensión es dato e Is sale de la conservación de la potencia compleja"
  },
  "11.65": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.66": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.67": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.68": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es simbólico: R, L, C, Io y ω literales"
  },
  "11.69": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.70": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "una carga dada sólo por su potencia aparente y su fp: C = Q/(ωV²), sin circuito"
  },
  "11.71": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "las cargas se dan sólo por su potencia: la respuesta sale de la conservación de la potencia compleja, sin impedancias que simular"
  },
  "11.72": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "las cargas se dan sólo por su potencia: la respuesta sale de la conservación de la potencia compleja, sin impedancias que simular; el capacitor sale de Qc = P(tan θ1 − tan θ2)"
  },
  "11.73": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "una carga dada sólo por sus potencias activa y reactivas: Qc = Q − P tan θ2, sin circuito"
  },
  "11.74": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "las cargas se dan sólo por su potencia: la respuesta sale de la conservación de la potencia compleja, sin impedancias que simular"
  },
  "11.75": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.76": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.77": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.78": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.79": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.80": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "una carga sola dada por |Z| y su fp con la tensión aplicada: I = V/|Z| y P = VI fp, sin circuito que simular"
  },
  "11.81": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "una carga dada sólo por su potencia y su fp: I = P/(V fp), sin circuito"
  },
  "11.82": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "las cargas se dan sólo por su potencia: la respuesta sale de la conservación de la potencia compleja, sin impedancias que simular; el capacitor sale de Qc = Q − P tan θ2"
  },
  "11.83": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "tensión y corriente dadas de una carga: S = ½VI∗, sin circuito"
  },
  "11.84": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "costo de la energía con una tarifa, sin circuito"
  },
  "11.85": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.86": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "transferencia máxima: Zint = ZL∗ de una carga dada, sin fuente ni circuito que simular"
  },
  "11.87": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un circuito serie dado sólo por |Z|, I y VR: fp = R/|Z|, sin elementos que simular"
  },
  "11.88": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "tensión y corriente dadas de un circuito, con su desfase: P = VI cos θ, sin circuito"
  },
  "11.89": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "una carga dada sólo por su placa (tensión, |S|, fp): Z = V²/S∗, sin circuito"
  },
  "11.90": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "cargas dadas sólo por su potencia y su fp, sin tensión: Qc sale del límite de kVA del generador, sin circuito"
  },
  "11.91": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "una carga dada sólo por su placa (V, I, P): C = Q/(ωV²), sin circuito"
  },
  "11.92": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "las cargas se dan sólo por su potencia: la respuesta sale de la conservación de la potencia compleja, sin impedancias que simular"
  },
  "11.93": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "cuatro cargas dadas sólo por su potencia, sin tensión ni conexión: S = Σ Sk, sin circuito"
  },
  "11.94": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "una subestación dada por sus kVA y su fp, y costos: Qc = P(tan θ1 − tan θ2), sin circuito"
  },
  "11.95": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.96": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "11.97": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  }
 }

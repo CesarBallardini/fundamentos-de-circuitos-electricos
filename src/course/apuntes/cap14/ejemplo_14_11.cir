@@ -1,0 +1,19 @@
+Ejemplo 14.11 - rechazabanda RLC en serie con los elementos hallados (esquema propio)
+* R = 150 ohm; L = 150/(200 pi) H y C = 1/((400 pi)^2 L) F, sin redondear. La salida o es la rama LC.
+V1 in 0 dc 0 ac 1
+R1 in o 150
+L1 o m 0.238732414637843
+C1 m 0 2.6525823848649224e-06
+* E1 copia la tension de R, proporcional a la corriente: queda en fase con la fuente en la resonancia.
+E1 r 0 in o 1
+* Con 1 V de entrada, vm(o) es |H|; la media potencia es donde vale 1/sqrt(2).
+.meas ac f0 when vp(r)=0
+.meas ac f1 when vm(o)=0.7071067811865476 cross=1
+.meas ac f2 when vm(o)=0.7071067811865476 cross=2
+.meas ac bw param='f2-f1'
+* respuesta: f0 = f0
+* respuesta: f1 = f1
+* respuesta: f2 = f2
+* respuesta: B = bw
+.ac lin 20001 100 300
+.end

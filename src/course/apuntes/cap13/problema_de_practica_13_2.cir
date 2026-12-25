@@ -1,0 +1,17 @@
+Problema de practica 13.2 - una bobina acoplada en la rama comun (figura 13.13)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* j2 -> 2 H, j6 -> 6 H, -j4 -> 0.25 F; k = 3/sqrt(2*6). Primer nodo de cada L = su punto: L1 a la
+* izquierda (a), L2 abajo (0).
+Vs s 0 DC 0 AC 12 60
+R5 s a 5
+L1 a m 2
+L2 0 m 6
+K12 L1 L2 0.8660254037844386
+C1 m 0 0.25
+* I1 sale por el + de la fuente; I2, horaria en el lazo 2, baja por el capacitor: jwC v(m).
+* respuesta: I1 = -i(vs)
+* respuesta: I2 = v(m)*j(0.25)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

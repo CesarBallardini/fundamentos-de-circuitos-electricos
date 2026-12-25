@@ -322,6 +322,74 @@ Toda la potencia activa llega al resistor a través del acoplamiento: el lazo 2 
         --8<-- "src/course/apuntes/cap13/ejemplo_13_1.m"
         ```
 
+#### Problema de práctica 13.1: la tensión de salida de dos lazos acoplados
+
+Se pide la tensión $\mathbf{V}_o$ del circuito de la figura 13.10, de dos lazos unidos sólo por la mutua (p. 562).
+Respuesta del libro: $\mathbf{V}_o = 0.6\angle{-90^\circ}$ V.
+
+![Figura 13.10: fuente de 6∠90° V a la izquierda, con el + arriba; resistor de 4 Ω arriba hasta la bobina de j8 Ω, que baja con el punto en su terminal superior. A la derecha, la bobina de j5 Ω, con el punto en su terminal inferior, cierra el lazo 2 con un resistor de 10 Ω, sobre el que se mide Vo, + arriba. Una flecha curva marca la mutua j1 Ω; corrientes de lazo I1 e I2 en sentido horario.](img/cap13/fig-13-10.png)
+
+*Planteo.*
+El lazo 1 contiene la fuente de $6\angle 90^\circ = j6$ V, el resistor de 4 Ω y la bobina de $j8\,\Omega$; el lazo 2, la bobina de $j5\,\Omega$ y el resistor de 10 Ω, con $j\omega M = j1\,\Omega$.
+$\mathbf{I}_1$, horaria, baja por la bobina de $j8\,\Omega$ y entra por su punto, que está arriba.
+$\mathbf{I}_2$, horaria, sube por la bobina de $j5\,\Omega$ y entra por su punto, que está abajo.
+Las dos corrientes entran por los puntos, y la mutua lleva signo $+$.
+Con el $+$ de cada tensión en el punto de su bobina, $\mathbf{V}_A = j8\,\mathbf{I}_1 + j\,\mathbf{I}_2$ es la de la bobina de $j8\,\Omega$ y $\mathbf{V}_B = j5\,\mathbf{I}_2 + j\,\mathbf{I}_1$ la de la bobina de $j5\,\Omega$.
+
+*Ecuaciones.*
+El lazo 1 baja por la bobina A en el sentido de su referencia, y el lazo 2 sube por la bobina B desde su punto, también en el sentido de su referencia:
+
+$$
+(4 + j8)\,\mathbf{I}_1 + j\,\mathbf{I}_2 = j6,
+\qquad
+j\,\mathbf{I}_1 + (10 + j5)\,\mathbf{I}_2 = 0,
+\qquad
+\mathbf{V}_o = 10\,\mathbf{I}_2
+$$
+
+*Solución.*
+La segunda ecuación da $\mathbf{I}_1 = -\dfrac{10 + j5}{j}\,\mathbf{I}_2 = (-5 + j10)\,\mathbf{I}_2$, y en la primera $(4 + j8)(-5 + j10) = -100$:
+
+$$
+(-100 + j)\,\mathbf{I}_2 = j6
+\quad\Rightarrow\quad
+\mathbf{I}_2 = \frac{j6}{-100 + j} = 0.00059994 - j0.059994 = 0.059997\angle{-89.43^\circ}\,\text{A}
+$$
+
+$$
+\mathbf{V}_o = 10\,\mathbf{I}_2 = 0.59997\angle{-89.43^\circ}\,\text{V},
+\qquad
+\mathbf{I}_1 = (-5 + j10)\,\mathbf{I}_2 = 0.59694 + j0.30597 = 0.6708\angle 27.14^\circ\,\text{A}
+$$
+
+El libro aproxima $-100 + j \approx -100$ y obtiene $\mathbf{I}_2 = -j0.06$ A y $\mathbf{V}_o = 0.6\angle{-90^\circ}$ V.
+Es el circuito del ejemplo 13.6, que lo resuelve con la red T y con $\mathbf{I}_2$ en sentido antihorario: allí $\mathbf{I}_2$ tiene el signo opuesto y $\mathbf{V}_o$ es el mismo.
+
+*Verificación.*
+Con fasores eficaces, la fuente entrega $\operatorname{Re}(j6\,\mathbf{I}_1^*) = 6\,(0.30597) = 1.8358$ W.
+Los resistores disipan $4\,(0.6708)^2 + 10\,(0.059997)^2 = 1.7998 + 0.0360 = 1.8358$ W, lo mismo; las bobinas acopladas no absorben potencia promedio.
+Un análisis `.ac` en ngspice con $\omega = 1$ rad/s ($L_1 = 8$ H, $L_2 = 5$ H, $k = 1/\sqrt{40} = 0.1581$, el primer nodo de cada bobina en su punto) da $\mathbf{V}_o = 0.0059994 - j0.59994$ V.
+
+??? example "Código del problema de práctica 13.1"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_1.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_13_1.py"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_13_1.m"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_1.m"
+        ```
+
 ### Ejemplo 13.2 del libro: una corriente de lazo que recorre las dos bobinas
 
 Se piden las corrientes de lazo del circuito de la figura 13.11.
@@ -390,6 +458,78 @@ El balance de potencia también cierra: la fuente entrega $\operatorname{Re}(100
 
         ```matlab title="ejemplo_13_2.m"
         --8<-- "src/course/apuntes/cap13/ejemplo_13_2.m"
+        ```
+
+#### Problema de práctica 13.2: una bobina acoplada en la rama común
+
+Se piden las corrientes $\mathbf{I}_1$ e $\mathbf{I}_2$ del circuito de la figura 13.13, en el que la bobina de $j6\,\Omega$ está en la rama común a los dos lazos (p. 563).
+Respuesta del libro: $\mathbf{I}_1 = 2.15\angle 86.56^\circ$ A, $\mathbf{I}_2 = 3.23\angle 86.56^\circ$ A.
+
+![Figura 13.13: fuente de 12∠60° V a la izquierda, con el + arriba; arriba, un resistor de 5 Ω y una bobina horizontal de j2 Ω, con el punto en su terminal izquierdo, hasta el nodo central. Del nodo central baja la bobina de j6 Ω, con el punto en su terminal inferior. A la derecha, un capacitor de −j4 Ω cierra el lazo 2. Una flecha curva marca la mutua j3 Ω entre las dos bobinas; corrientes de lazo I1 e I2 en sentido horario.](img/cap13/fig-13-13.png)
+
+*Planteo.*
+Como en el ejemplo 13.2, primero se escribe la tensión de cada bobina con las corrientes que entran por sus puntos.
+La bobina A ($j2\,\Omega$) lleva $\mathbf{I}_1$ de izquierda a derecha, que entra por su punto.
+La bobina B ($j6\,\Omega$) lleva $\mathbf{I}_1 - \mathbf{I}_2$ hacia abajo, que sale por su punto: la corriente que entra por el punto es $\mathbf{I}_B = \mathbf{I}_2 - \mathbf{I}_1$.
+Con el $+$ en el punto de cada bobina,
+
+$$
+\mathbf{V}_A = j2\,\mathbf{I}_1 + j3\,(\mathbf{I}_2 - \mathbf{I}_1),
+\qquad
+\mathbf{V}_B = j6\,(\mathbf{I}_2 - \mathbf{I}_1) + j3\,\mathbf{I}_1
+$$
+
+*Ecuaciones.*
+El lazo 1 recorre la bobina A en el sentido de su referencia y baja por la bobina B, contra la suya; el lazo 2 sube por la bobina B, en el sentido de su referencia, y baja por el capacitor:
+
+$$
+-12\angle 60^\circ + 5\,\mathbf{I}_1 + \mathbf{V}_A - \mathbf{V}_B = 0
+\quad\Rightarrow\quad
+(5 + j2)\,\mathbf{I}_1 - j3\,\mathbf{I}_2 = 12\angle 60^\circ
+$$
+
+$$
+\mathbf{V}_B - j4\,\mathbf{I}_2 = 0
+\quad\Rightarrow\quad
+-j3\,\mathbf{I}_1 + j2\,\mathbf{I}_2 = 0
+$$
+
+El $j2$ de la diagonal del lazo 1 reúne $j2 + j6$ de las dos autoinducciones y $-2 \times j3$ de las dos mutuas: para $\mathbf{I}_1$, que entra por el punto de A y sale por el de B, las dos bobinas forman una serie opositiva.
+
+*Solución.*
+La segunda ecuación da $\mathbf{I}_2 = 1.5\,\mathbf{I}_1$, y la primera queda $(5 + j2 - j4.5)\,\mathbf{I}_1 = (5 - j2.5)\,\mathbf{I}_1 = 12\angle 60^\circ$:
+
+$$
+\mathbf{I}_1 = \frac{12\angle 60^\circ}{5.5902\angle{-26.57^\circ}} = 2.1466\angle 86.57^\circ\,\text{A},
+\qquad
+\mathbf{I}_2 = 1.5\,\mathbf{I}_1 = 3.2199\angle 86.57^\circ\,\text{A}
+$$
+
+(el libro redondea la última cifra y escribe $2.15\angle 86.56^\circ$ A y $3.23\angle 86.56^\circ$ A).
+Las dos corrientes están en fase porque su cociente, 1.5, es real.
+
+*Verificación.*
+Con fasores eficaces, la fuente entrega $\operatorname{Re}(12\angle 60^\circ \cdot \mathbf{I}_1^*) = 12\,(2.1466)\cos(26.57^\circ) = 23.04$ W, y el resistor disipa $5\,(2.1466)^2 = 5\,(4.608) = 23.04$ W.
+Un análisis `.ac` en ngspice con $\omega = 1$ rad/s ($L_A = 2$ H, $L_B = 6$ H, $C = 0.25$ F, $k = 3/\sqrt{12} = 0.8660$) da $\mathbf{I}_1 = 0.12862 + j2.14277$ A e $\mathbf{I}_2 = 0.19292 + j3.21415$ A.
+
+??? example "Código del problema de práctica 13.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_13_2.py"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_13_2.m"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_2.m"
         ```
 
 *Libro: sección 13.2, ecuaciones (13.1)–(13.22), figuras 13.1–13.13, ejemplos 13.1 y 13.2, pp. 557–563.*
@@ -590,6 +730,85 @@ El término mutuo es negativo durante todo el ciclo ($i_1$ e $i_2$ tienen siempr
 
 !!! warning "Errata del libro"
     Ejemplo 13.3, p. 567, dice $i_2 = 3.254\cos(4t - 160.6^\circ)$ A; debe decir $+160.6^\circ$, porque es el ángulo del fasor $\mathbf{I}_2 = 3.254\angle 160.6^\circ$ A que el libro obtiene antes y el que usa para calcular $i_2(1) = 3.254\cos(229.2^\circ + 160.6^\circ) = 2.824$ A.
+
+#### Problema de práctica 13.3: coeficiente de acoplamiento y energía en $t = 1.5$ s
+
+Se piden el coeficiente de acoplamiento y la energía almacenada en las bobinas acopladas en $t = 1.5$ s, en el circuito de la figura 13.18 (p. 567).
+Respuesta del libro: $k = 0.7071$, $w = 9.85$ J (ver la errata).
+
+![Figura 13.18: fuente de 20 cos 2t V a la izquierda, con el + arriba; arriba, un resistor de 4 Ω y un capacitor de 1/8 F hasta la bobina de 2 H, que baja con el punto en su terminal inferior. A la derecha, la bobina de 1 H, con el punto en su terminal inferior, cierra el lazo 2 con un resistor de 2 Ω. Una flecha curva marca la mutua de 1 H.](img/cap13/fig-13-18.png)
+
+*Planteo.*
+Los datos son $L_1 = 2$ H, $L_2 = 1$ H y $M = 1$ H, de modo que
+$$
+k = \frac{M}{\sqrt{L_1L_2}} = \frac{1}{\sqrt 2} = 0.7071
+$$
+Con $\omega = 2$ rad/s y la amplitud de la fuente como módulo de su fasor, la fuente es $20\angle 0^\circ$ V, las bobinas valen $j4$ y $j2\,\Omega$, la mutua $j\omega M = j2\,\Omega$ y el capacitor $1/(j2 \cdot 1/8) = -j4\,\Omega$.
+Corrientes de lazo horarias: $\mathbf{I}_1$ baja por la bobina de 2 H y **sale** por su punto, que está abajo; $\mathbf{I}_2$ sube por la bobina de 1 H y entra por su punto, también abajo.
+Una entra y la otra sale: la mutua lleva signo menos en las ecuaciones de lazo y en la energía (13.32).
+
+*Ecuaciones.*
+
+$$
+(4 - j4 + j4)\,\mathbf{I}_1 - j2\,\mathbf{I}_2 = 20,
+\qquad
+-j2\,\mathbf{I}_1 + (2 + j2)\,\mathbf{I}_2 = 0
+$$
+
+$$
+w = \tfrac12 L_1i_1^2 + \tfrac12 L_2i_2^2 - Mi_1i_2
+$$
+
+En el lazo 1 la reactancia del capacitor anula la de la bobina de 2 H: a 2 rad/s están en resonancia serie.
+
+*Solución.*
+La segunda ecuación da $\mathbf{I}_1 = \dfrac{2 + j2}{j2}\,\mathbf{I}_2 = (1 - j)\,\mathbf{I}_2$, y la primera queda $(4 - j4 - j2)\,\mathbf{I}_2 = 20$:
+
+$$
+\mathbf{I}_2 = \frac{20}{4 - j6} = 1.53846 + j2.30769 = 2.7735\angle 56.31^\circ\,\text{A},
+\qquad
+\mathbf{I}_1 = (1 - j)\,\mathbf{I}_2 = 3.84615 + j0.76923 = 3.9223\angle 11.31^\circ\,\text{A}
+$$
+
+En $t = 1.5$ s el argumento es $2t = 3$ rad $= 171.887^\circ$:
+
+$$
+i_1(1.5) = 3.9223\cos(171.887^\circ + 11.31^\circ) = -3.9162\,\text{A},
+\qquad
+i_2(1.5) = 2.7735\cos(171.887^\circ + 56.31^\circ) = -1.8487\,\text{A}
+$$
+
+$$
+w = \tfrac12(2)(3.9162)^2 + \tfrac12(1)(1.8487)^2 - (1)(-3.9162)(-1.8487) = 15.337 + 1.709 - 7.240 = 9.806\,\text{J}
+$$
+
+*Verificación.*
+Con las corrientes que entran por los puntos, $i_A = -i_1 = 3.9162$ A e $i_B = i_2 = -1.8487$ A, la energía lleva el signo $+$: $\tfrac12(2)(3.9162)^2 + \tfrac12(1)(1.8487)^2 + (1)(3.9162)(-1.8487) = 9.806$ J, el mismo valor.
+El balance de potencia promedio confirma las corrientes: la fuente entrega $\tfrac12\operatorname{Re}(20\,\mathbf{I}_1^*) = 10\,(3.84615) = 38.462$ W, y los resistores disipan $\tfrac12(4)(3.9223)^2 + \tfrac12(2)(2.7735)^2 = 30.769 + 7.692 = 38.462$ W.
+Un análisis `.ac` en ngspice a $f = 1/\pi$ Hz, con una línea `K` de $k = 0.7071$ y el primer nodo de cada bobina en su punto, da las mismas corrientes y $w(1.5\,\text{s}) = 9.8056$ J.
+
+??? example "Código del problema de práctica 13.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_13_3.py"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_13_3.m"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_3.m"
+        ```
+
+!!! warning "Errata del libro"
+    Problema de práctica 13.3, p. 567, dice que la energía almacenada en $t = 1.5$ s es de 9.85 J; debe decir 9.81 J, porque con $i_1(1.5) = -3.916$ A e $i_2(1.5) = -1.849$ A del circuito de la figura 13.18 la energía (13.32) vale $15.337 + 1.709 - 7.240 = 9.806$ J.
 
 *Libro: sección 13.3, ecuaciones (13.23)–(13.39), figuras 13.14–13.18, ejemplo 13.3, pp. 564–567.*
 
@@ -797,6 +1016,72 @@ El acoplamiento es holgado, $k = 5/\sqrt{20 \cdot 40} = 0.177$, y el secundario 
         --8<-- "src/course/apuntes/cap13/ejemplo_13_4.m"
         ```
 
+#### Problema de práctica 13.4: impedancia de entrada con un secundario RLC
+
+Se piden la impedancia de entrada del circuito de la figura 13.25 y la corriente de la fuente (p. 571).
+Respuesta del libro: $\mathbf{Z}_{\text{ent}} = 8.58\angle 58.05^\circ\,\Omega$, $\mathbf{I} = 1.165\angle{-58.05^\circ}$ A.
+
+![Figura 13.25: fuente de 10∠0° V a la izquierda, con el + arriba; resistor de 4 Ω arriba hasta la bobina primaria de j8 Ω, con el punto arriba. A la derecha, la bobina secundaria de j10 Ω, con el punto abajo; desde su terminal superior, un capacitor de −j6 Ω, y en el lado derecho un resistor de 6 Ω y un inductor de j4 Ω en serie hasta la línea inferior. Una flecha curva marca la mutua j3 Ω.](img/cap13/fig-13-25.png)
+
+*Planteo.*
+Es un transformador lineal: en el primario, el resistor de 4 Ω y la bobina de $j8\,\Omega$; en el secundario, la bobina de $j10\,\Omega$ y la carga de $-j6 + 6 + j4\,\Omega$; $\omega M = 3\,\Omega$.
+Sólo se pide lo que ve la fuente, y la impedancia reflejada (13.42) no depende de los puntos.
+
+*Ecuaciones.*
+
+$$
+\mathbf{Z}_{22} = j10 - j6 + 6 + j4,
+\qquad
+\mathbf{Z}_R = \frac{(\omega M)^2}{\mathbf{Z}_{22}},
+\qquad
+\mathbf{Z}_{\text{ent}} = 4 + j8 + \mathbf{Z}_R,
+\qquad
+\mathbf{I} = \frac{10}{\mathbf{Z}_{\text{ent}}}
+$$
+
+*Solución.*
+
+$$
+\mathbf{Z}_{22} = 6 + j8 = 10\angle 53.13^\circ\,\Omega,
+\qquad
+\mathbf{Z}_R = \frac{9}{6 + j8} = 0.54 - j0.72\,\Omega
+$$
+
+$$
+\mathbf{Z}_{\text{ent}} = 4.54 + j7.28 = 8.580\angle 58.05^\circ\,\Omega,
+\qquad
+\mathbf{I} = \frac{10}{8.580\angle 58.05^\circ} = 1.1655\angle{-58.05^\circ}\,\text{A}
+$$
+
+(el libro escribe 1.165 A; la diferencia está en la última cifra).
+Como en el ejemplo 13.4, el secundario inductivo se refleja con reactancia negativa, $-j0.72\,\Omega$.
+
+*Verificación.*
+Por lazos, con las dos corrientes horarias: $\mathbf{I}_1$ entra por el punto del primario e $\mathbf{I}_2$ sube por el secundario y entra por su punto, que está abajo, así que la mutua lleva signo $+$: $(4 + j8)\,\mathbf{I}_1 + j3\,\mathbf{I}_2 = 10$ y $j3\,\mathbf{I}_1 + (6 + j8)\,\mathbf{I}_2 = 0$.
+Resueltas juntas dan $\mathbf{I}_1 = 0.61676 - j0.98900$ A, la misma corriente, e $\mathbf{I}_2 = -0.32604 + j0.12634 = 0.34967\angle 158.82^\circ$ A.
+Con fasores eficaces, la fuente entrega $\operatorname{Re}(10\,\mathbf{I}^*) = 6.1676$ W; el resistor de 4 Ω disipa $4\,(1.1655)^2 = 5.4340$ W y el de 6 Ω, $6\,(0.34967)^2 = 0.7336$ W, que es también $\operatorname{Re}(\mathbf{Z}_R)\,\lvert\mathbf{I}\rvert^2 = 0.54\,(1.35851)$: la suma es 6.1676 W.
+Un análisis `.ac` en ngspice con $\omega = 1$ rad/s y $k = 3/\sqrt{80} = 0.3354$ da $\mathbf{Z}_{\text{ent}} = 4.54 + j7.28\,\Omega$.
+
+??? example "Código del problema de práctica 13.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_13_4.py"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_13_4.m"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_4.m"
+        ```
+
 ### Ejemplo 13.5 del libro: la red T de un transformador lineal
 
 Se pide la red T equivalente del transformador lineal de la figura 13.26a (p. 571).
@@ -809,7 +1094,7 @@ Antes de aplicar las fórmulas se comparan las referencias con las de la figura 
 Coinciden, así que $M$ se usa con su signo.
 
 *Ecuaciones.*
-Las de (13.46), y para la red Π, que el libro deja como problema de práctica 13.5, las de (13.48).
+Las de (13.46), que salen de igualar la matriz de impedancias de las bobinas (13.43) con la de la red T (13.45).
 
 *Solución.*
 
@@ -821,24 +1106,14 @@ L_b = L_2 - M = 4 - 2 = 2\,\text{H},
 L_c = M = 2\,\text{H}
 $$
 
-Para la red Π el numerador común es $L_1L_2 - M^2 = 40 - 4 = 36\,\text{H}^2$:
-
-$$
-L_A = \frac{36}{4 - 2} = 18\,\text{H},
-\qquad
-L_B = \frac{36}{10 - 2} = 4.5\,\text{H},
-\qquad
-L_C = \frac{36}{2} = 18\,\text{H}
-$$
-
 *Verificación.*
-Tres mediciones en los terminales tienen que dar lo mismo en las bobinas y en las dos redes.
+Tres mediciones en los terminales tienen que dar lo mismo en las bobinas y en la red T.
 
-| Medición | Bobinas acopladas | Red T | Red Π |
-|:--|:--|:--|:--|
-| Desde a-b, con c-d abierto | $L_1 = 10$ H | $8 + 2 = 10$ H | $18 \parallel (18 + 4.5) = 10$ H |
-| Desde a-b, con c-d en cortocircuito | $L_1 - M^2/L_2 = 9$ H | $8 + 2 \parallel 2 = 9$ H | $18 \parallel 18 = 9$ H |
-| Desde c-d, con a-b en cortocircuito | $L_2 - M^2/L_1 = 3.6$ H | $2 + 8 \parallel 2 = 3.6$ H | $4.5 \parallel 18 = 3.6$ H |
+| Medición | Bobinas acopladas | Red T |
+|:--|:--|:--|
+| Desde a-b, con c-d abierto | $L_1 = 10$ H | $8 + 2 = 10$ H |
+| Desde a-b, con c-d en cortocircuito | $L_1 - M^2/L_2 = 9$ H | $8 + 2 \parallel 2 = 9$ H |
+| Desde c-d, con a-b en cortocircuito | $L_2 - M^2/L_1 = 3.6$ H | $2 + 8 \parallel 2 = 3.6$ H |
 
 La segunda fila es (13.41) sin resistencias y con $\mathbf{Z}_L = 0$: la impedancia de entrada es $j\omega L_1 + \omega^2M^2/(j\omega L_2) = j\omega(L_1 - M^2/L_2)$, y el secundario en cortocircuito reduce la inductancia que se mide en el primario.
 
@@ -854,6 +1129,64 @@ La segunda fila es (13.41) sin resistencias y con $\mathbf{Z}_L = 0$: la impedan
 
         ```matlab title="ejemplo_13_5.m"
         --8<-- "src/course/apuntes/cap13/ejemplo_13_5.m"
+        ```
+
+#### Problema de práctica 13.5: la red Π del mismo transformador
+
+Se pide la red Π equivalente del transformador lineal de la figura 13.26a (p. 572).
+Respuesta del libro: $L_A = 18$ H, $L_B = 4.5$ H, $L_C = 18$ H.
+
+![Figura 13.26: a) transformador lineal con el primario de 10 H entre los terminales a y b y el secundario de 4 H entre c y d, los dos con el punto arriba, y mutua de 2 H; I1 entra por a e I2 entra por c. b) La red T equivalente del ejemplo 13.5: 8 H entre a y el nodo central, 2 H entre el nodo central y c, y 2 H del nodo central a la línea inferior b-d.](img/cap13/fig-13-26.png)
+
+*Planteo.*
+Los datos son los del ejemplo 13.5, $L_1 = 10$ H, $L_2 = 4$ H y $M = 2$ H, con las referencias de la figura 13.21: las dos corrientes entran por los puntos, y $M$ se usa con su signo.
+La red Π tiene $L_A$ en paralelo con el puerto a-b, $L_B$ en paralelo con el puerto c-d y $L_C$ entre a y c.
+
+*Ecuaciones.*
+Las de (13.48), que salen de igualar la matriz de admitancias de las bobinas (13.44) con la de la red Π (13.47):
+
+$$
+L_A = \frac{L_1L_2 - M^2}{L_2 - M},
+\qquad
+L_B = \frac{L_1L_2 - M^2}{L_1 - M},
+\qquad
+L_C = \frac{L_1L_2 - M^2}{M}
+$$
+
+*Solución.*
+El numerador común es $L_1L_2 - M^2 = 40 - 4 = 36\,\text{H}^2$:
+
+$$
+L_A = \frac{36}{4 - 2} = 18\,\text{H},
+\qquad
+L_B = \frac{36}{10 - 2} = 4.5\,\text{H},
+\qquad
+L_C = \frac{36}{2} = 18\,\text{H}
+$$
+
+*Verificación.*
+Las mismas tres mediciones de la verificación del ejemplo 13.5 dan lo mismo en las bobinas y en la red Π.
+
+| Medición | Bobinas acopladas | Red Π |
+|:--|:--|:--|
+| Desde a-b, con c-d abierto | $L_1 = 10$ H | $18 \parallel (18 + 4.5) = 10$ H |
+| Desde a-b, con c-d en cortocircuito | $L_1 - M^2/L_2 = 9$ H | $18 \parallel 18 = 9$ H |
+| Desde c-d, con a-b en cortocircuito | $L_2 - M^2/L_1 = 3.6$ H | $4.5 \parallel 18 = 3.6$ H |
+
+Con c-d en cortocircuito, $L_B$ queda anulada y $L_C$ aparece en paralelo con $L_A$; con c-d abierto, $L_C$ y $L_B$ están en serie.
+
+??? example "Código del problema de práctica 13.5"
+
+    === "Python"
+
+        ```python title="problema_de_practica_13_5.py"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_13_5.m"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_5.m"
         ```
 
 ### Ejemplo 13.6 del libro: la red T con $-M$
@@ -934,6 +1267,77 @@ El balance de potencia, con fasores eficaces, $\lvert\mathbf{I}_1\rvert^2 = 0.44
 
 !!! warning "Errata del libro"
     Figura 13.27, p. 572, dice que la fuente es de $60\angle 90^\circ$ V; debe decir $6\angle 90^\circ$ V, porque el ejemplo 13.6 dice que el circuito es el del problema de práctica 13.1 (figura 13.10, con fuente de $6\angle 90^\circ$ V) y la solución escribe la fuente como $j6$.
+
+#### Problema de práctica 13.6: el ejemplo 13.1 con la red T
+
+Se pide resolver el circuito del ejemplo 13.1 (figura 13.9) reemplazando las bobinas acopladas por su red T (p. 573).
+Respuesta del libro: $\mathbf{I}_1 = 13\angle{-49.4^\circ}$ A, $\mathbf{I}_2 = 2.91\angle 14.04^\circ$ A.
+
+![Figura 13.9, la del ejemplo 13.1: fuente de 12∠0° V a la izquierda, con el + arriba; arriba, un capacitor de −j4 Ω hasta la bobina de j5 Ω, que baja con el punto en su terminal superior. A la derecha, la bobina de j6 Ω, con el punto arriba, cierra el lazo 2 con un resistor de 12 Ω. Una flecha curva marca la mutua j3 Ω; corrientes de lazo I1 e I2 en sentido horario.](img/cap13/fig-13-09.png)
+
+*Planteo.*
+Los dos puntos están arriba, como en la figura 13.21.
+$\mathbf{I}_1$ entra por el punto de la bobina de $j5\,\Omega$, e $\mathbf{I}_2$, horaria, sale por el de la bobina de $j6\,\Omega$: la corriente que entra por ese punto es $-\mathbf{I}_2$.
+Las fórmulas (13.46) suponen corrientes entrando por los puntos, y con $-\mathbf{I}_2$ como corriente del puerto 2 se aplican con $M$ sin cambiar de signo.
+La red T une los bornes inferiores de las dos bobinas; en la figura 13.9 los dos lazos no tienen ninguna otra conexión, así que unirlos en un punto no hace circular corriente entre ellos y no cambia el circuito.
+
+*Ecuaciones.*
+Las ramas de la red T, en reactancias, son
+
+$$
+j\omega L_a = j5 - j3 = j2\,\Omega,
+\qquad
+j\omega L_b = j6 - j3 = j3\,\Omega,
+\qquad
+j\omega L_c = j3\,\Omega
+$$
+
+Por la rama común baja $\mathbf{I}_1 - \mathbf{I}_2$, y las LTK de los dos lazos son
+
+$$
+(-j4 + j2 + j3)\,\mathbf{I}_1 - j3\,\mathbf{I}_2 = 12,
+\qquad
+-j3\,\mathbf{I}_1 + (j3 + j3 + 12)\,\mathbf{I}_2 = 0
+$$
+
+Son las ecuaciones (13.1.1) y (13.1.2) del ejemplo 13.1: $j\,\mathbf{I}_1 - j3\,\mathbf{I}_2 = 12$ y $-j3\,\mathbf{I}_1 + (12 + j6)\,\mathbf{I}_2 = 0$.
+
+*Solución.*
+Como en el ejemplo 13.1, $\mathbf{I}_1 = (2 - j4)\,\mathbf{I}_2$ y $(4 - j)\,\mathbf{I}_2 = 12$:
+
+$$
+\mathbf{I}_2 = \frac{12}{4 - j} = 2.8235 + j0.7059 = 2.910\angle 14.04^\circ\,\text{A},
+\qquad
+\mathbf{I}_1 = 8.4706 - j9.8824 = 13.02\angle{-49.40^\circ}\,\text{A}
+$$
+
+(el libro escribe $13\angle{-49.4^\circ}$ A, con menos cifras).
+
+*Verificación.*
+Las corrientes coinciden con las del ejemplo 13.1, obtenidas con las bobinas acopladas y la mutua en cada ecuación.
+La tensión del puerto 2 (borne superior de la bobina de $j6\,\Omega$ respecto de la línea común) es, en la red T, la de la rama común menos la de $L_b$: $j3\,(\mathbf{I}_1 - \mathbf{I}_2) - j3\,\mathbf{I}_2 = (31.765 + j16.941) - (-2.118 + j8.471) = 33.88 + j8.47$ V.
+En el circuito original es la tensión de la bobina, $j6\,(-\mathbf{I}_2) + j3\,\mathbf{I}_1 = 33.88 + j8.47$ V, y también la del resistor, $12\,\mathbf{I}_2$.
+Un análisis `.ac` en ngspice con $\omega = 1$ rad/s, tres inductores sin acoplamiento (2 H, 3 H y 3 H) y $C = 0.25$ F da $\mathbf{I}_1 = 8.4706 - j9.8824$ A e $\mathbf{I}_2 = 2.8235 + j0.7059$ A.
+
+??? example "Código del problema de práctica 13.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_13_6.py"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_13_6.m"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_6.m"
+        ```
 
 *Libro: sección 13.4, ecuaciones (13.40)–(13.48), figuras 13.19–13.29, ejemplos 13.4–13.6, pp. 567–573.*
 
@@ -1191,6 +1595,50 @@ La carga que lleva el transformador a su régimen nominal es de $120/80 = 1.5\,\
         --8<-- "src/course/apuntes/cap13/ejemplo_13_7.m"
         ```
 
+#### Problema de práctica 13.7: datos de placa de un transformador de 3 300/110 V
+
+Por el primario de un transformador ideal de 3 300/110 V circulan 3 A; se piden la relación de vueltas, la potencia nominal en kVA y la corriente del secundario (p. 578).
+Respuesta del libro: a) $n = 1/30$, b) 9.9 kVA, c) 90 A.
+Es un cálculo con los datos de placa, sin circuito.
+
+*Planteo.*
+Las tensiones de placa son eficaces, $V_1 = 3\,300$ V y $V_2 = 110$ V; el transformador es reductor y $n < 1$.
+Con 3 A en el primario, la potencia aparente que transfiere es la misma en los dos devanados.
+
+*Ecuaciones.*
+
+$$
+n = \frac{V_2}{V_1},
+\qquad
+S = V_1I_1,
+\qquad
+I_2 = \frac{I_1}{n}
+$$
+
+*Solución.*
+
+- a) $n = 110/3\,300 = 1/30 = 0.03333$: el primario tiene 30 veces más vueltas que el secundario.
+- b) $S = 3\,300 \times 3 = 9\,900$ VA $= 9.9$ kVA.
+- c) $I_2 = 3/(1/30) = 90$ A.
+
+*Verificación.*
+Con las magnitudes del secundario, $V_2I_2 = 110 \times 90 = 9\,900$ VA, la misma potencia.
+Los amperes-vuelta coinciden: si el secundario tiene $N_2$ vueltas, el primario tiene $30N_2$, y $30N_2 \times 3 = N_2 \times 90$.
+
+??? example "Código del problema de práctica 13.7"
+
+    === "Python"
+
+        ```python title="problema_de_practica_13_7.py"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_13_7.m"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_7.m"
+        ```
+
 ### Ejemplo 13.8 del libro: reflejar y no olvidar los puntos
 
 Se piden la corriente de la fuente, la tensión de salida y la potencia compleja de la fuente del circuito de la figura 13.37 (pp. 578–579); el libro refleja la carga al primario, y aquí se refleja el primario al secundario, que obliga a considerar el signo de la fuente reflejada.
@@ -1248,6 +1696,74 @@ En ngspice, con $\omega = 1$ rad/s ($C = 1/6$ F) y el transformador ideal modela
 
         ```matlab title="ejemplo_13_8.m"
         --8<-- "src/course/apuntes/cap13/ejemplo_13_8.m"
+        ```
+
+#### Problema de práctica 13.8: un ideal 1:4 con los puntos en extremos opuestos
+
+Se piden $\mathbf{V}_o$ y la potencia compleja que entrega la fuente en el circuito de la figura 13.38 (p. 579).
+Respuesta del libro: $\mathbf{V}_o = 178.9\angle 116.56^\circ$ V, $\mathbf{S} = 2\,981.5\angle{-26.56^\circ}$ VA.
+
+![Figura 13.38: fuente de 100∠0° V rms a la izquierda, con el + arriba; resistor de 2 Ω arriba hasta el terminal superior del primario de un transformador ideal 1:4, por el que entra la corriente I1. El punto del primario está arriba y el del secundario abajo; V1 y V2 tienen el + arriba. La corriente I2 sale por el terminal superior del secundario hacia un resistor de 16 Ω y un capacitor de −j24 Ω, que baja a la línea inferior, con la tensión Vo, + arriba.](img/cap13/fig-13-38.png)
+
+*Planteo.*
+Con $N_1 : N_2 = 1 : 4$, $n = 4$.
+$\mathbf{V}_1$ tiene el $+$ en el punto y $\mathbf{V}_2$ en el terminal sin punto: por la regla 1, $\mathbf{V}_2 = -4\,\mathbf{V}_1$.
+$\mathbf{I}_1$ entra por el punto del primario; $\mathbf{I}_2$ sale por el terminal superior del secundario, de modo que dentro del devanado circula de abajo hacia arriba y entra por su punto: las dos entran, y por la regla 2, $\mathbf{I}_2 = -\mathbf{I}_1/4$.
+
+*Ecuaciones.*
+
+$$
+100 = 2\,\mathbf{I}_1 + \mathbf{V}_1,
+\qquad
+\mathbf{V}_2 = (16 - j24)\,\mathbf{I}_2,
+\qquad
+\mathbf{V}_2 = -4\,\mathbf{V}_1,
+\qquad
+\mathbf{I}_1 = -4\,\mathbf{I}_2
+$$
+
+*Solución.*
+Con $\mathbf{V}_1 = -(16 - j24)\,\mathbf{I}_2/4 = -(4 - j6)\,\mathbf{I}_2$ e $\mathbf{I}_1 = -4\,\mathbf{I}_2$, la primera ecuación queda $100 = -(8 + 4 - j6)\,\mathbf{I}_2$:
+
+$$
+\mathbf{I}_2 = \frac{-100}{12 - j6} = -6.6667 - j3.3333 = 7.4536\angle{-153.43^\circ}\,\text{A},
+\qquad
+\mathbf{I}_1 = -4\,\mathbf{I}_2 = 26.667 + j13.333 = 29.814\angle 26.57^\circ\,\text{A}
+$$
+
+$$
+\mathbf{V}_o = -j24\,\mathbf{I}_2 = -80 + j160 = 178.89\angle 116.57^\circ\,\text{V}
+$$
+
+$$
+\mathbf{S} = 100\,\mathbf{I}_1^* = 2\,666.7 - j1\,333.3 = 2\,981.4\angle{-26.57^\circ}\,\text{VA}
+$$
+
+(el libro redondea la última cifra y escribe 2 981.5 VA; los ángulos, $116.56^\circ$ y $-26.56^\circ$, también difieren en la última cifra).
+
+*Verificación.*
+Por reflexión: la carga vista desde el primario es $(16 - j24)/n^2 = 1 - j1.5\,\Omega$, y $\mathbf{I}_1 = 100/(2 + 1 - j1.5) = 26.667 + j13.333$ A, la misma; la impedancia reflejada no depende de los puntos.
+El balance cierra sin el transformador: el resistor de 2 Ω disipa $2\,(29.814)^2 = 1\,777.8$ W, el de 16 Ω $16\,(7.4536)^2 = 888.9$ W (suma 2 666.7 W), y el capacitor aporta $-24\,(7.4536)^2 = -1\,333.3$ var.
+En ngspice, con el subcircuito `ideal` de la sección 13.8 conectado como `X1 p 0 0 q` (punto del secundario en la línea común) y $C = 1/24$ F, $\mathbf{V}_o = -80 + j160$ V y $\mathbf{S} = 2\,666.7 - j1\,333.3$ VA.
+
+??? example "Código del problema de práctica 13.8"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_8.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_13_8.py"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_13_8.m"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_8.m"
         ```
 
 ### Ejemplo 13.9 del libro: cuando no se puede reflejar
@@ -1317,7 +1833,77 @@ ngspice, con el transformador ideal de fuentes controladas, da $\mathbf{I}_1 = 0
 
 Desde (13.9.6) el libro usa los signos correctos y su resultado, 5.3 W, es correcto; con las ecuaciones tal como están impresas se obtendría $\mathbf{I}_2 = 2.67$ A.
 
-### Ejemplo: la carga de un alimentador vista desde 132 kV
+#### Problema de práctica 13.9: un resistor que une los dos lados del ideal
+
+Se pide $\mathbf{V}_o$ en el circuito de la figura 13.40 (p. 580).
+Respuesta del libro: $\mathbf{V}_o = 24$ V.
+
+![Figura 13.40: fuente de 60∠0° V a la izquierda, con el + arriba; resistor de 4 Ω arriba hasta el terminal superior del primario de un transformador ideal 1:2, con el punto arriba. El secundario tiene el punto abajo; desde su terminal superior, un resistor de 2 Ω llega al nodo de la derecha, del que baja un resistor de 8 Ω. Otro resistor de 8 Ω, con la tensión Vo (+ a la izquierda), une por arriba el terminal superior del primario con el nodo de la derecha. Los terminales inferiores de los dos devanados están en la línea inferior.](img/cap13/fig-13-40.png)
+
+*Planteo.*
+El resistor de 8 Ω de arriba une el primario con el secundario fuera del transformador: como en el ejemplo 13.9, no se puede reflejar, y se resuelve por nodos con las relaciones del ideal como ecuaciones adicionales.
+Con la línea inferior como referencia, sean a el borne superior del primario, b el del secundario y c el nodo de la derecha.
+Con $N_1 : N_2 = 1 : 2$, $n = 2$.
+El primario tiene el punto en a; el secundario, en la línea común, y su tensión con el $+$ en b es $\mathbf{V}_b = -2\,\mathbf{V}_a$.
+Si $\mathbf{I}_1$ entra por el punto del primario, la corriente que entra por el punto del secundario (desde la línea común) es $-\mathbf{I}_1/2$, y es la que sale por b hacia el resistor de 2 Ω.
+
+*Ecuaciones.*
+LCK en a, en el borne b y en c:
+
+$$
+\frac{60 - \mathbf{V}_a}{4} = \frac{\mathbf{V}_a - \mathbf{V}_c}{8} + \mathbf{I}_1,
+\qquad
+\frac{\mathbf{V}_b - \mathbf{V}_c}{2} = -\frac{\mathbf{I}_1}{2},
+\qquad
+\frac{\mathbf{V}_a - \mathbf{V}_c}{8} + \frac{\mathbf{V}_b - \mathbf{V}_c}{2} = \frac{\mathbf{V}_c}{8}
+$$
+
+*Solución.*
+La segunda da $\mathbf{I}_1 = \mathbf{V}_c - \mathbf{V}_b = \mathbf{V}_c + 2\,\mathbf{V}_a$.
+La tercera, multiplicada por 8, queda $\mathbf{V}_a - \mathbf{V}_c - 8\,\mathbf{V}_a - 4\,\mathbf{V}_c = \mathbf{V}_c$, es decir, $\mathbf{V}_c = -\tfrac76\,\mathbf{V}_a$.
+La primera, multiplicada por 8, queda $120 = 19\,\mathbf{V}_a + 7\,\mathbf{V}_c = \tfrac{65}{6}\,\mathbf{V}_a$:
+
+$$
+\mathbf{V}_a = \frac{144}{13} = 11.0769\,\text{V},
+\qquad
+\mathbf{V}_c = -\frac{168}{13} = -12.9231\,\text{V},
+\qquad
+\mathbf{V}_b = -\frac{288}{13} = -22.1538\,\text{V},
+\qquad
+\mathbf{I}_1 = \frac{120}{13} = 9.2308\,\text{A}
+$$
+
+$$
+\mathbf{V}_o = \mathbf{V}_a - \mathbf{V}_c = \frac{312}{13} = 24\,\text{V}
+$$
+
+*Verificación.*
+La fuente entrega $60 \times (60 - 11.0769)/4 = 60 \times 12.2308 = 733.85$ W.
+Los resistores disipan $4\,(12.2308)^2 + 24^2/8 + (9.2308)^2/2 + (12.9231)^2/8 = 598.37 + 72 + 42.60 + 20.88 = 733.85$ W.
+El primario absorbe $\mathbf{V}_a\mathbf{I}_1 = 11.0769 \times 9.2308 = 102.25$ W y el secundario entrega $\mathbf{V}_b(-\mathbf{I}_1/2) = (-22.1538)(-4.6154) = 102.25$ W: el transformador transfiere la potencia sin absorberla.
+En ngspice, con el subcircuito `ideal` conectado como `X1 a 0 0 b`, $\mathbf{V}_o = 24$ V.
+
+??? example "Código del problema de práctica 13.9"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_9.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_13_9.py"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_13_9.m"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_9.m"
+        ```
+
+### Ejemplo propio 13.1: la carga de un alimentador vista desde 132 kV
 
 Ejemplo original, con datos supuestos.
 Una subestación reduce de 132 kV a 13.2 kV con un transformador trifásico estrella-estrella que, en este ejemplo, se supone **ideal**.
@@ -1381,6 +1967,26 @@ Resolviendo del lado de 13.2 kV, con la fuente reflejada $n\mathbf{V}_1 = 7621$ 
 
 *Verificación.*
 Un análisis `.ac` a 50 Hz en ngspice, por fase, con el transformador ideal de fuentes controladas, da $\mathbf{I}_1 = 54.35 - j29.36$ A, $|\mathbf{V}_c| = 7175.8$ V a $-2.53^\circ$ y una potencia trifásica entregada de $12.427 + j6.713$ MVA.
+
+??? example "Código del ejemplo propio 13.1"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap13/propio_13_1.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_13_1.py"
+        --8<-- "src/course/apuntes/cap13/propio_13_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_13_1.m"
+        --8<-- "src/course/apuntes/cap13/propio_13_1.m"
+        ```
 
 ### Más allá del libro: el transformador real y su impedancia de cortocircuito $u_k$
 
@@ -1446,13 +2052,17 @@ $$
 Con $t$ real (sólo toma) la matriz es simétrica y la rama equivale a un circuito Π de admitancias.
 Con $\alpha \ne 0$ los términos fuera de la diagonal difieren ($-t^*y \ne -t\,y$): la matriz de admitancias de la rama deja de ser simétrica, y la rama ya no puede representarse con elementos pasivos.
 
-### Ejemplo: impedancia de cortocircuito y el alimentador en por unidad
+### Ejemplo propio 13.2: impedancia de cortocircuito y el alimentador en por unidad
 
-Ejemplo original, con datos supuestos: el transformador del ejemplo anterior es de 40 MVA, 132/13.2 kV, con $u_k = 10$ % y $P_{cc} = 180$ kW.
+Ejemplo original, con datos supuestos: el transformador del ejemplo propio 13.1 es de 40 MVA, 132/13.2 kV, con $u_k = 10$ % y $P_{cc} = 180$ kW.
 
 - a) Calcular su impedancia serie en ohms, referida a cada lado, y en por unidad.
-- b) Rehacer el ejemplo anterior con esa impedancia, en por unidad, y comparar.
+- b) Rehacer el ejemplo propio 13.1 con esa impedancia, en por unidad, y comparar.
 - c) Calcular la corriente de un cortocircuito trifásico en bornes de 13.2 kV, con la barra de 132 kV supuesta infinita.
+
+*Planteo.*
+El transformador se modela como una impedancia serie, obtenida de $u_k$ y de $P_{cc}$, seguida de un transformador ideal; el resto del circuito, por fase, es el del ejemplo propio 13.1.
+En por unidad se toman las bases del transformador: $S_b = 40$ MVA y tensiones base de 132 y 13.2 kV, en la misma proporción que las nominales.
 
 *a) Impedancia serie.*
 En por unidad, en la base del transformador, $r = 180/40\,000 = 0.0045$ y $x = \sqrt{0.10^2 - 0.0045^2} = 0.0999$ ($X/R = 22$).
@@ -1493,7 +2103,7 @@ $$
 De vuelta a unidades físicas, con $I_{b,\text{BT}} = 40/(\sqrt3 \cdot 13.2) = 1749.5$ A e $I_{b,\text{AT}} = 174.95$ A: la corriente del alimentador es 606.5 A, la de 132 kV es 60.65 A, y la carga queda a $0.9244 \times 13.2 = 12.20$ kV.
 La tensión en bornes de 13.2 kV del transformador es $v = (z_a + z_c)\,i = 0.9817\angle{-1.70^\circ}$, o 12.96 kV.
 
-| | Transformador ideal (ejemplo anterior) | Con $u_k = 10$ % |
+| | Transformador ideal (ejemplo propio 13.1) | Con $u_k = 10$ % |
 |:--|--:|--:|
 | Tensión en la carga | 12.43 kV | 12.20 kV |
 | Corriente del alimentador | 617.7 A | 606.5 A |
@@ -1508,6 +2118,26 @@ Con la barra de 132 kV de impedancia nula, sólo $z_T$ limita la corriente: $i_{
 *Verificación.*
 El mismo cálculo en ohms referidos a 132 kV ($\mathbf{Z}_T + 100\,\mathbf{Z}_a + 100\,\mathbf{Z}_c$) da 60.65 A en 132 kV y 12.20 kV en la carga.
 En ngspice, con $\mathbf{Z}_T$ en el lado de 132 kV ($1.960\,\Omega$ en serie con 138.5 mH) antes del transformador ideal, la tensión de la carga es 7044.6 V por fase (12.20 kV entre fases), la de bornes de 13.2 kV es 7481.8 V (12.96 kV) y la potencia trifásica entregada es $11.998 + j6.950$ MVA.
+
+??? example "Código del ejemplo propio 13.2"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap13/propio_13_2.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_13_2.py"
+        --8<-- "src/course/apuntes/cap13/propio_13_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_13_2.m"
+        --8<-- "src/course/apuntes/cap13/propio_13_2.m"
+        ```
 
 *Libro: sección 13.5, ecuaciones (13.49)–(13.62), figuras 13.30–13.40, ejemplos 13.7–13.9, pp. 573–580.*
 
@@ -1639,6 +2269,53 @@ El costo es que la carga queda unida eléctricamente a la fuente, y que las dos 
 !!! warning "Errata del libro"
     Figura 13.43a, p. 582, dice que la corriente del secundario del transformador de dos devanados es de 4.2 A; debe decir 4 A, porque ese devanado es de 12 V y 48 VA ($48/12 = 4$ A) y la solución escribe $S_2 = 4(12) = 48$ VA.
 
+#### Problema de práctica 13.10: un transformador de 60 VA conectado como autotransformador
+
+Los devanados de un transformador de 60 VA y 120 V/10 V se conectan como en la figura 13.43b; se pide la potencia nominal del autotransformador que resulta (p. 583).
+Respuesta del libro: 780 VA.
+Es un cálculo con los datos de placa, sin circuito.
+
+*Planteo.*
+Como en el ejemplo 13.10, cada devanado conserva su régimen nominal: el de 120 V lleva $60/120 = 0.5$ A y el de 10 V, $60/10 = 6$ A.
+En la conexión de la figura 13.43b, el devanado de 10 V queda en serie sobre el de 120 V: la fuente se conecta a la toma, a 120 V, y la carga al extremo libre, a $120 + 10 = 130$ V, con los 6 A del devanado de 10 V.
+
+*Ecuaciones.*
+La LCK en la toma da la corriente de la fuente, y la potencia es la de la salida o la de la entrada:
+
+$$
+I_1 = 6 + 0.5,
+\qquad
+S = V_2I_2 = V_1I_1
+$$
+
+*Solución.*
+
+$$
+I_1 = 6.5\,\text{A},
+\qquad
+S = 130 \times 6 = 120 \times 6.5 = 780\,\text{VA}
+$$
+
+El mismo cobre y el mismo núcleo transfieren 13 veces la potencia del transformador de dos devanados.
+
+*Verificación.*
+La fórmula de los devanados del autotransformador da la potencia del transformador original: $780\,(1 - 120/130) = 60$ VA.
+De los 780 VA de salida, $120 \times 6 = 720$ VA pasan por conducción y $10 \times 6 = 60$ VA los agrega el devanado de 10 V, a expensas de los $120 \times 0.5 = 60$ VA que toma el de 120 V.
+
+??? example "Código del problema de práctica 13.10"
+
+    === "Python"
+
+        ```python title="problema_de_practica_13_10.py"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_13_10.m"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_10.m"
+        ```
+
 ### Ejemplo 13.11 del libro: corrientes de un autotransformador elevador
 
 Se piden las corrientes $\mathbf{I}_1$, $\mathbf{I}_2$ e $\mathbf{I}_o$ del autotransformador de la figura 13.44, con una carga $\mathbf{Z}_L = 8 + j6\,\Omega$, y la potencia compleja que recibe la carga (p. 583).
@@ -1714,7 +2391,63 @@ Cada parte del devanado maneja $(300 - 120) \times 30 = 120 \times 45 = 5\,400$ 
 
 Con los rótulos tal como están impresos, los resultados serían $\mathbf{V}_2 = 200\angle 30^\circ$ V, $\mathbf{I}_2 = 20\angle{-6.87^\circ}$ A, $\mathbf{I}_1 = 33.3\angle{-6.87^\circ}$ A, $\mathbf{I}_o = 13.3\angle 173.13^\circ$ A y 4 kVA en la carga.
 
-### Ejemplo: un autotransformador entre 132 y 66 kV
+#### Problema de práctica 13.11: un autotransformador reductor de 1 250/800 V
+
+Se piden las corrientes $\mathbf{I}_1$, $\mathbf{I}_2$ e $\mathbf{I}_o$ del autotransformador de la figura 13.45, con $V_1 = 1\,250$ V, $V_2 = 800$ V y una carga de 16 kVA (p. 584).
+Respuesta del libro: $I_1 = 12.8$ A, $I_2 = 20$ A, $I_o = 7.2$ A.
+
+![Figura 13.45: autotransformador reductor. La tensión V1, con el + arriba, se aplica al devanado completo, por cuyo extremo superior entra la corriente I1. Los puntos están en el extremo superior y en la toma. De la toma sale la corriente I2 hacia una carga de 16 kVA, con la tensión V2, + arriba; la corriente Io sube por la parte inferior del devanado hacia la toma.](img/cap13/fig-13-45.png)
+
+*Planteo.*
+Es un reductor como el de la figura 13.42a: la entrada está sobre el devanado completo y la salida entre la toma y la línea común.
+La parte serie, entre el extremo superior y la toma, tiene $1\,250 - 800 = 450$ V; la común, 800 V.
+En el autotransformador ideal las corrientes de entrada y de salida están en fase (su cociente es real), así que sólo cuentan los módulos y el factor de potencia de la carga no interviene.
+
+*Ecuaciones.*
+Sin pérdidas, la potencia aparente es la misma a la entrada y a la salida (13.64), y la LCK en la toma da la corriente de la parte común:
+
+$$
+S = V_1I_1 = V_2I_2,
+\qquad
+I_1 + I_o = I_2
+$$
+
+*Solución.*
+
+$$
+I_1 = \frac{16\,000}{1\,250} = 12.8\,\text{A},
+\qquad
+I_2 = \frac{16\,000}{800} = 20\,\text{A},
+\qquad
+I_o = 20 - 12.8 = 7.2\,\text{A}
+$$
+
+*Verificación.*
+Las vueltas de cada parte son proporcionales a su tensión, y los amperes-vuelta se compensan: $450 \times 12.8 = 800 \times 7.2 = 5\,760$ (en volts por ampere, una magnitud proporcional a los amperes-vuelta).
+Cada parte del devanado maneja $450 \times 12.8 = 800 \times 7.2 = 5\,760$ VA, que es $16\,000\,(1 - 800/1\,250)$.
+Un análisis `.ac` en ngspice, con un ideal de relación $800/450$ entre la parte serie y la común y la carga tomada como un resistor de $800^2/16\,000 = 40\,\Omega$, da 12.8 A, 20 A y 7.2 A.
+
+??? example "Código del problema de práctica 13.11"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_11.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_13_11.py"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_13_11.m"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_11.m"
+        ```
+
+### Ejemplo propio 13.3: un autotransformador entre 132 y 66 kV
 
 Ejemplo original, con datos supuestos.
 Una red de 132 kV se vincula con una de 66 kV mediante un banco trifásico de autotransformadores en estrella con neutro a tierra, de 150 MVA de potencia pasante; se lo supone ideal.
@@ -1722,6 +2455,10 @@ Una red de 132 kV se vincula con una de 66 kV mediante un banco trifásico de au
 - a) Calcular las corrientes de línea de cada lado y las de los devanados serie y común.
 - b) Calcular la potencia de los devanados y compararla con la de un transformador de dos devanados de 132/66 kV y 150 MVA.
 - c) Discutir por qué no se usa un autotransformador entre 132 y 13.2 kV.
+
+*Planteo.*
+Por fase, el banco es un solo devanado con una toma: la parte serie va de la línea de 132 kV a la toma, que es la línea de 66 kV, y la parte común va de la toma al neutro.
+El autotransformador ideal conserva la potencia y tiene la misma tensión por vuelta en todo el devanado (sección 13.6).
 
 ![Esquema propio de una fase del banco: un solo devanado con núcleo, con el terminal H arriba, la toma X al medio y el extremo inferior en el neutro a tierra. La corriente IH = 656.1 A llega desde la red de 132 kV al terminal H; la corriente IL = 1312.2 A sale por la toma X hacia la red de 66 kV, y la diferencia, IL − IH = 656.1 A, sube por el devanado común desde el neutro. El devanado serie, entre H y X, y el común, entre X y el neutro, tienen 38.11 kV cada uno, con el + arriba y el punto en su extremo superior.](img/cap13/esquema-autotransformador-132-66kv.png)
 
@@ -1762,6 +2499,26 @@ Los niveles de 500, 220, 132 y 66 kV son tensiones nominales de transmisión hab
 
 *Verificación.*
 Un análisis `.ac` en ngspice, por fase, con un transformador ideal de relación 1:1 conectado como autotransformador (devanado serie entre 132 y 66 kV, común entre 66 kV y tierra) y una carga de $66^2/150 = 29.04\,\Omega$ por fase, da 656.08 A en la línea de 132 kV, 1312.16 A en la carga, 656.08 A en el devanado común, 38.105 kV en la toma y 150.0 MW entregados.
+
+??? example "Código del ejemplo propio 13.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap13/propio_13_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_13_3.py"
+        --8<-- "src/course/apuntes/cap13/propio_13_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_13_3.m"
+        --8<-- "src/course/apuntes/cap13/propio_13_3.m"
+        ```
 
 *Libro: sección 13.6, ecuaciones (13.63)–(13.68), figuras 13.41–13.45, ejemplos 13.10 y 13.11, pp. 581–584.*
 
@@ -1883,6 +2640,53 @@ Del lado primario, $\sqrt3\,(83.14)(291.7) = 42.0$ kVA, la potencia de la carga.
 !!! warning "Errata del libro"
     Ejemplo 13.12, p. 586, dice que en el «lado primario» la conexión es en delta, con corriente de fase $I_{Lp}/\sqrt3 = 58.39$ Δ (la «Δ» está en lugar de la unidad «A») y $S = 240 \times 58.34 = 14$ kVA; debe decir lado secundario, con corriente de fase $I_{Ls}/\sqrt3 = 101.0/\sqrt3 = 58.3$ A y $S = 240 \times 58.3 = 14.0$ kVA, porque la delta de 240 V es el secundario (el propio libro lo dice en el inciso a) e $I_{Lp}/\sqrt3 = 168.4$ A.
 
+#### Problema de práctica 13.12: un banco Δ-Δ de 625/12.5 kV para una planta de 40 MW
+
+Un transformador trifásico Δ-Δ reduce una tensión de línea de 625 kV a 12.5 kV para alimentar una planta que toma 40 MW con fp 0.85 atrasado; se piden la corriente de la planta, la relación de vueltas, la corriente del primario y la potencia que lleva cada transformador (p. 586).
+Respuesta del libro: a) 2.1736 kA, b) 0.02, c) 43.47 A, d) 15.69 MVA.
+El banco se da por sus tensiones de línea y la planta por su potencia: es un cálculo con (13.69) y (13.70), sin circuito.
+
+*Planteo.*
+En una conexión Δ-Δ cada devanado tiene la tensión de línea de su lado, de modo que $n$ es directamente el cociente de las tensiones de línea.
+La potencia aparente de la planta es $S = P/\text{fp}$, y cada una de las tres unidades lleva un tercio.
+
+*Ecuaciones.*
+
+$$
+I_{Ls} = \frac{P}{\sqrt3\,V_{Ls}\,\text{fp}},
+\qquad
+n = \frac{V_{Ls}}{V_{Lp}},
+\qquad
+I_{Lp} = n\,I_{Ls},
+\qquad
+S_1 = \frac{P}{3\,\text{fp}}
+$$
+
+*Solución.*
+
+- a) $I_{Ls} = \dfrac{40 \times 10^6}{\sqrt3\,(12.5 \times 10^3)(0.85)} = 2\,173.55$ A $= 2.1736$ kA.
+- b) $n = 12.5/625 = 0.02$.
+- c) $I_{Lp} = 0.02 \times 2\,173.55 = 43.471$ A.
+- d) $S = 40/0.85 = 47.059$ MVA, y cada transformador lleva $47.059/3 = 15.686$ MVA (el libro escribe 15.69 MVA).
+
+*Verificación.*
+Del lado primario, $\sqrt3\,(625\,\text{kV})(43.471\,\text{A}) = 47.059$ MVA, la potencia aparente de la planta.
+Devanado por devanado: cada secundario lleva la corriente de fase de la delta, $2\,173.55/\sqrt3 = 1\,254.9$ A, con 12.5 kV, es decir, $12.5 \times 1\,254.9 = 15.686$ MVA.
+
+??? example "Código del problema de práctica 13.12"
+
+    === "Python"
+
+        ```python title="problema_de_practica_13_12.py"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_13_12.m"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_12.m"
+        ```
+
 ### Más allá del libro: el desfase de 30° de la conexión estrella-delta
 
 Las fórmulas (13.70)–(13.72) dan sólo módulos.
@@ -1890,7 +2694,7 @@ En las conexiones Y-Y y Δ-Δ las tensiones de línea de los dos lados están en
 En una Y-Δ, cada devanado secundario reproduce la tensión de **fase** del primario y la presenta como tensión de **línea** del secundario; como en el capítulo 12 la tensión de línea y la de fase difieren en 30°, las tensiones de línea de los dos lados quedan desfasadas 30°.
 El sentido del desfase depende de entre qué terminales del secundario se conecta cada devanado.
 
-### Ejemplo: el desfase de un banco Y-Δ de 132/13.2 kV
+### Ejemplo propio 13.4: el desfase de un banco Y-Δ de 132/13.2 kV
 
 Ejemplo original, con datos supuestos.
 Tres transformadores monofásicos ideales forman un banco de 132/13.2 kV: los primarios en estrella con el neutro a tierra, sobre una red de 132 kV de secuencia abc con $\mathbf{V}_{AN} = 76.21\angle 0^\circ$ kV; los secundarios en delta.
@@ -1901,6 +2705,10 @@ El banco alimenta una carga resistiva balanceada de 30 MW.
 - b) Calcular las tensiones de línea de los dos lados y el desfase entre ellas.
 - c) Calcular las corrientes de línea de los dos lados.
 - d) Explicar qué ocurriría si este banco se conectara en paralelo con uno estrella-estrella de la misma relación.
+
+*Planteo.*
+Cada unidad monofásica relaciona la tensión de su devanado primario, que en la estrella es la de fase, con la de su devanado secundario, que en la delta es la de línea.
+Las tensiones se escriben como fasores para seguir los ángulos, y la carga resistiva se analiza con su estrella equivalente (capítulo 12).
 
 ![Esquema propio del banco: tres transformadores 1:n apilados. Cada primario va del terminal de su fase, A, B o C, con el punto, a un neutro común N conectado a tierra; la corriente IA entra por el terminal A. Los secundarios forman la delta: el de la fase A va de a, con el punto, a b; el de la B, de b a c; el de la C, de c a a, por un conductor que rodea el banco. Los terminales a, b y c llevan a la carga de 30 MW, y la corriente Ia sale por a.](img/cap13/esquema-banco-yd1.png)
 
@@ -1939,6 +2747,26 @@ La gráfica generaliza el inciso: la corriente circulante vale $2\operatorname{s
 
 *Verificación.*
 Un análisis `.ac` a 50 Hz en ngspice con tres transformadores ideales de fuentes controladas (primarios en estrella, secundarios en delta, cada devanado de 13.2 kV con 1 µΩ en serie para que la delta no sea un lazo de fuentes de tensión) y la carga en estrella de $13.2^2/30 = 5.808\,\Omega$ por fase da $\mathbf{V}_{AB} = 132\angle 30^\circ$ kV, $\mathbf{V}_{ab} = 13.2\angle 0^\circ$ kV, $\mathbf{I}_a = 1312.16\angle{-30^\circ}$ A, $\mathbf{I}_A = 131.22\angle 0^\circ$ A y 30.0 MW.
+
+??? example "Código del ejemplo propio 13.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap13/propio_13_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_13_4.py"
+        --8<-- "src/course/apuntes/cap13/propio_13_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_13_4.m"
+        --8<-- "src/course/apuntes/cap13/propio_13_4.m"
+        ```
 
 !!! note "El desfase en los modelos de red"
     Las normas de transformadores de potencia (por ejemplo, la IEC 60076-1) designan cada conexión con letras y un número horario: la mayúscula es el lado de mayor tensión, la minúscula el de menor, y el número cuenta el atraso del lado de menor tensión en múltiplos de 30°.
@@ -2031,8 +2859,14 @@ $$
 $$
 
 es decir, $i_1 = 0.4173\cos(12\pi t - 72.61^\circ)$ A, $i_2 = 0.2114\cos(12\pi t - 75.75^\circ)$ A e $i_3 = 0.2378\cos(12\pi t + 115.69^\circ)$ A.
+
+*Verificación.*
 Un cálculo independiente en Python, con la LTK y la matriz de inductancias, da los mismos valores.
 $\mathbf{I}_2$ coincide con el libro, y se puede comprobar a mano: la rama de 70 Ω y 2 H une directamente las dos fuentes, así que $\mathbf{I}_2 = (60\angle{-10^\circ} - 40)/(70 + j24\pi)$, sin que intervengan las bobinas acopladas.
+El balance de potencia promedio también cierra (los fasores son amplitudes, con el factor $\tfrac12$).
+La fuente de $60\angle{-10^\circ}$ V entrega $\tfrac12\operatorname{Re}(60\angle{-10^\circ}\,\mathbf{I}_1^*) = 5.759$ W, y la de 40 V entrega $\tfrac12\operatorname{Re}(40\,\mathbf{I}_3^*) = -2.061$ W, es decir, recibe 2.061 W.
+Por el resistor de 100 Ω circula $0.2066\angle{-69.40^\circ}$ A, de la fuente izquierda hacia $L_1$.
+Los resistores disipan $\tfrac12(70)(0.21137)^2 + \tfrac12(100)(0.20659)^2 = 1.564 + 2.134 = 3.698$ W, que es $5.759 - 2.061$: las bobinas y el capacitor no absorben potencia promedio.
 
 ??? example "Código del ejemplo 13.13"
 
@@ -2066,6 +2900,74 @@ $\mathbf{I}_2$ coincide con el libro, y se puede comprobar a mano: la rama de 70
     Con esos dos cambios y los $k$ del libro, ngspice da $\mathbf{I}_1 = 0.4654\angle{-70.25^\circ}$ A y, en la rama de la fuente de 40 V, una corriente de $0.1095\angle 17.15^\circ$ A que **entra** por el $+$ de la fuente (el sentido opuesto a $i_3$).
     Ninguno de los dos cambios por separado es suficiente, y con los acoplamientos intercambiados del esquema los valores tampoco coinciden: la simulación del libro usó los $k$ correctamente asignados, y el intercambio de la figura 13.54 es sólo de impresión.
     Los valores de estos apuntes se obtienen de la figura 13.53.
+
+#### Problema de práctica 13.13: tres mallas y dos bobinas acopladas
+
+Se pide $i_o$ en el circuito de la figura 13.55 (p. 589; el libro lo pide con PSpice).
+Respuesta del libro: $i_o = 0.1006\cos(4t + 68.52^\circ)$ A.
+
+![Figura 13.55: fuente de 8 cos(4t + 50°) V a la izquierda, con el + arriba. Arriba, un resistor de 20 Ω hasta la bobina de 5 H, que baja con el punto en su terminal superior; a su lado, la bobina de 4 H, con el punto en su terminal inferior, sube hasta un resistor de 12 Ω y una bobina de 6 H que baja por la derecha; una flecha curva marca el acoplamiento k = 0.4. En la línea del medio, un resistor de 10 Ω va del terminal inferior de la fuente a los extremos inferiores de las dos bobinas, y un capacitor de 25 mF de ahí a la bobina de 6 H. Abajo, un resistor de 8 Ω vuelve a la fuente, con la corriente io hacia la izquierda.](img/cap13/fig-13-55.png)
+
+*Planteo.*
+Con $\omega = 4$ rad/s y la amplitud como módulo del fasor, la fuente es $8\angle 50^\circ$ V; las bobinas valen $j20$, $j16$ y $j24\,\Omega$, el capacitor $1/(j4 \times 0.025) = -j10\,\Omega$, y $M = 0.4\sqrt{5 \times 4} = 1.78885$ H, $j\omega M = j7.1554\,\Omega$.
+Se toman tres corrientes de malla horarias: $\mathbf{I}_A$ en la malla de la fuente (20 Ω, la bobina de 5 H y 10 Ω), $\mathbf{I}_B$ en la de arriba a la derecha (la bobina de 4 H, 12 Ω, la de 6 H y el capacitor) e $\mathbf{I}_C$ en la de abajo (10 Ω, el capacitor y 8 Ω); $i_o$ es $\mathbf{I}_C$.
+$\mathbf{I}_A$ baja por la bobina de 5 H y entra por su punto, arriba; $\mathbf{I}_B$ sube por la de 4 H y entra por su punto, abajo: la mutua lleva signo $+$.
+
+*Ecuaciones.*
+La malla A comparte el resistor de 10 Ω con la C, y la B comparte el capacitor con la C:
+
+$$
+(30 + j20)\,\mathbf{I}_A + j7.1554\,\mathbf{I}_B - 10\,\mathbf{I}_C = 8\angle 50^\circ
+$$
+
+$$
+j7.1554\,\mathbf{I}_A + (12 + j16 + j24 - j10)\,\mathbf{I}_B + j10\,\mathbf{I}_C = 0
+$$
+
+$$
+-10\,\mathbf{I}_A + j10\,\mathbf{I}_B + (10 - j10 + 8)\,\mathbf{I}_C = 0
+$$
+
+*Solución.*
+
+$$
+\mathbf{I}_A = 0.2288 + j0.0923 = 0.2467\angle 21.97^\circ\,\text{A},
+\qquad
+\mathbf{I}_B = -0.03928 - j0.06892 = 0.07933\angle{-119.68^\circ}\,\text{A}
+$$
+
+$$
+\mathbf{I}_C = 0.036834 + j0.093569 = 0.10056\angle 68.51^\circ\,\text{A}
+\quad\Rightarrow\quad
+i_o = 0.1006\cos(4t + 68.51^\circ)\,\text{A}
+$$
+
+(el libro redondea la última cifra y escribe $68.52^\circ$).
+
+*Verificación.*
+Balance de potencia promedio, con el factor $\tfrac12$ de los fasores de amplitud: la fuente entrega $\tfrac12\operatorname{Re}(8\angle 50^\circ \cdot \mathbf{I}_A^*) = 0.8711$ W.
+Los resistores disipan $\tfrac12(20)(0.2467)^2 + \tfrac12(10)\lvert\mathbf{I}_A - \mathbf{I}_C\rvert^2 + \tfrac12(12)(0.07933)^2 + \tfrac12(8)(0.10056)^2 = 0.6087 + 0.1842 + 0.0378 + 0.0404 = 0.8711$ W.
+Un análisis `.ac` en ngspice a $f = 2/\pi$ Hz, con una línea `K` de $k = 0.4$ y el primer nodo de cada bobina en su punto, da $i_o = 0.036834 + j0.093569$ A.
+
+??? example "Código del problema de práctica 13.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_13_13.py"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_13_13.m"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_13.m"
+        ```
 
 ### Ejemplo 13.14 del libro: un ideal con los bornes inferiores unidos
 
@@ -2141,6 +3043,76 @@ El primario absorbe $\mathbf{V}_1\mathbf{I}_1^* = 15.152 + j4.888$ VA, y el secu
         --8<-- "src/course/apuntes/cap13/ejemplo_13_14.m"
         ```
 
+#### Problema de práctica 13.14: un ideal 2:3 con los bornes inferiores comunes
+
+Se piden las tensiones $\mathbf{V}_1$ y $\mathbf{V}_2$ de los devanados del transformador ideal de la figura 13.58 (p. 591; el libro las pide con PSpice).
+Respuesta del libro: $\mathbf{V}_1 = 63.1\angle 28.65^\circ$ V, $\mathbf{V}_2 = 94.64\angle{-151.4^\circ}$ V.
+
+![Figura 13.58: fuente de 100∠20° V a la izquierda, con el + arriba. Desde su terminal superior, una rama con un resistor de 20 Ω y un inductor de j15 Ω llega por arriba al extremo derecho, y otra, más abajo, con un resistor de 10 Ω, llega al terminal superior del primario de un transformador ideal 2:3. El punto del primario está arriba y el del secundario abajo; V1 y V2 tienen el + arriba. Desde el terminal superior del secundario, un resistor de 30 Ω llega al nodo de la derecha, unido a la rama de arriba, del que baja un capacitor de −j16 Ω. Los terminales inferiores de los dos devanados están en la línea inferior.](img/cap13/fig-13-58.png)
+
+*Planteo.*
+La rama de $20 + j15\,\Omega$ une los dos lados del transformador: no se puede reflejar, y se resuelve por nodos con las relaciones del ideal.
+Con la línea inferior como referencia, sean P el borne superior del primario, S el del secundario y C el nodo de la derecha.
+Con $N_1 : N_2 = 2 : 3$, $n = 1.5$.
+$\mathbf{V}_1$ tiene el $+$ en el punto y $\mathbf{V}_2$ en el terminal sin punto: $\mathbf{V}_2 = -1.5\,\mathbf{V}_1$.
+Si $\mathbf{I}_1$ entra por el punto del primario, la corriente que entra por el punto del secundario es $-\mathbf{I}_1/1.5$, y es la que sale por S hacia el resistor de 30 Ω.
+
+*Ecuaciones.*
+LCK en P, en S y en C, con $\mathbf{V}_s = 100\angle 20^\circ$ V y $\mathbf{Z}_s = 20 + j15\,\Omega$:
+
+$$
+\frac{\mathbf{V}_s - \mathbf{V}_1}{10} = \mathbf{I}_1,
+\qquad
+\frac{\mathbf{V}_2 - \mathbf{V}_C}{30} = -\frac{\mathbf{I}_1}{1.5},
+\qquad
+\frac{\mathbf{V}_C - \mathbf{V}_s}{\mathbf{Z}_s} + \frac{\mathbf{V}_C - \mathbf{V}_2}{30} + \frac{\mathbf{V}_C}{-j16} = 0
+$$
+
+*Solución.*
+Con $\mathbf{V}_2 = -1.5\,\mathbf{V}_1$ y la primera ecuación en la segunda, $-1.5\,\mathbf{V}_1 - \mathbf{V}_C = -2(\mathbf{V}_s - \mathbf{V}_1)$, es decir, $\mathbf{V}_C = 2\,\mathbf{V}_s - 3.5\,\mathbf{V}_1$.
+En la tercera, con $1/\mathbf{Z}_s = 0.032 - j0.024$ S, queda una sola incógnita:
+
+$$
+\left(\frac{3.5}{\mathbf{Z}_s} + \frac{2}{30} + \frac{j3.5}{16}\right)\mathbf{V}_1 = \left(\frac{1}{\mathbf{Z}_s} + \frac{2}{30} + \frac{j2}{16}\right)\mathbf{V}_s
+\quad\Rightarrow\quad
+(0.17867 + j0.13475)\,\mathbf{V}_1 = (0.09867 + j0.10100)\,\mathbf{V}_s
+$$
+
+$$
+\mathbf{V}_1 = 55.372 + j30.247 = 63.094\angle 28.65^\circ\,\text{V},
+\qquad
+\mathbf{V}_2 = -1.5\,\mathbf{V}_1 = 94.642\angle{-151.35^\circ}\,\text{V}
+$$
+
+(el libro escribe $63.1$ V y $-151.4^\circ$, con menos cifras).
+Las demás magnitudes son $\mathbf{V}_C = -5.862 - j37.461$ V, $\mathbf{I}_1 = 3.8598 + j0.3955 = 3.8800\angle 5.85^\circ$ A y, en la rama de arriba, $(\mathbf{V}_s - \mathbf{V}_C)/\mathbf{Z}_s = 4.9156\angle{-1.20^\circ}$ A.
+
+*Verificación.*
+La fuente entrega $\mathbf{V}_s(\mathbf{I}_1 + 4.9145 - j0.1027)^* = 834.53 + j272.59$ VA (fasores eficaces).
+Los resistores disipan $10\,(3.8800)^2 + 20\,(4.9156)^2 + 30\,(3.8800/1.5)^2 = 150.54 + 483.26 + 200.72 = 834.53$ W, y los elementos reactivos absorben $15\,(4.9156)^2 - \lvert\mathbf{V}_C\rvert^2/16 = 362.45 - 89.86 = 272.59$ var.
+El primario absorbe $\mathbf{V}_1\mathbf{I}_1^* = 225.68 + j94.85$ VA, y el secundario entrega lo mismo: el transformador no figura en el balance.
+En ngspice, con el subcircuito `ideal` conectado como `X1 p 0 0 s` (sin las inductancias finitas del PSpice del libro), $\mathbf{V}_1 = 55.372 + j30.247$ V y $\mathbf{V}_2 = -83.057 - j45.371$ V.
+
+??? example "Código del problema de práctica 13.14"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_14.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_13_14.py"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_13_14.m"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_14.m"
+        ```
+
 *Libro: sección 13.8, figuras 13.51–13.58, ejemplos 13.13 y 13.14, pp. 586–591.*
 
 ## 13.9 Aplicaciones
@@ -2162,7 +3134,6 @@ En las redes de potencia, este último uso es el de los **transformadores de med
 
 El segundo uso se apoya en la polarización: cada etapa de un amplificador necesita una tensión de cd propia que fija su modo de operación, y una conexión directa entre etapas la alteraría.
 Cuando el transformador sólo debe aislar, su relación de vueltas es $n = 1$.
-Para el tercero, el problema de práctica 13.15 pide la relación que lleva 13.2 kV a 120 V: $13\,200/120 = 110$.
 
 ### Ejemplo 13.15 del libro: la cd no pasa al secundario
 
@@ -2209,6 +3180,50 @@ La reflejada también acota la hipótesis del libro: los 120 V quedan sobre el p
 
 !!! warning "Errata del libro"
     Pie de la figura de la p. 593, dice «Figura 13.93»; debe decir «Figura 13.63», porque es la figura que cita el texto del ejemplo 13.15 (la 13.93 es la del problema 13.24).
+
+#### Problema de práctica 13.15: la relación de un transformador de medición
+
+Se pide la relación de vueltas que reduce la tensión de línea de 13.2 kV a 120 V para el voltímetro de la figura 13.61 (p. 593).
+Respuesta del libro: 110.
+Es un cálculo con las dos tensiones, sin circuito.
+
+*Planteo.*
+En el transformador ideal la tensión por vuelta es la misma en los dos devanados, de modo que el cociente de las vueltas es el de las tensiones.
+La respuesta del libro, 110, es $N_1/N_2$, el número de vueltas del primario por cada vuelta del secundario; con la definición $n = N_2/N_1$ de (13.52), $n = 1/110$.
+
+*Ecuaciones.*
+
+$$
+\frac{N_1}{N_2} = \frac{V_1}{V_2},
+\qquad
+n = \frac{N_2}{N_1}
+$$
+
+*Solución.*
+
+$$
+\frac{N_1}{N_2} = \frac{13\,200}{120} = 110,
+\qquad
+n = \frac{1}{110} = 0.009091
+$$
+
+*Verificación.*
+La lectura del voltímetro se multiplica por la relación para obtener la tensión de la línea: $120 \times 110 = 13\,200$ V.
+Con una carga de voltímetro de impedancia alta, la corriente del primario es $n$ veces la del instrumento, del orden de microamperes.
+
+??? example "Código del problema de práctica 13.15"
+
+    === "Python"
+
+        ```python title="problema_de_practica_13_15.py"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_13_15.m"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_15.m"
+        ```
 
 ### 13.9.2 El transformador como dispositivo de acoplamiento
 
@@ -2300,6 +3315,69 @@ La fórmula de $P_L(n)$ confirma que es un máximo respecto de $n$:
 Como se vio en el capítulo 11, las redes de potencia **no** trabajan adaptadas: una carga que tomara la máxima potencia disiparía en la red tanto como recibe.
 El acoplamiento de impedancias es una herramienta de la electrónica y las comunicaciones.
 
+#### Problema de práctica 13.16: acoplar una carga de 100 Ω a la fuente
+
+Se piden la relación de vueltas del transformador ideal que acopla una carga de 100 Ω a una fuente de 30 V con resistencia interna (figura 13.64), y la tensión de la carga (p. 594).
+Respuesta del libro: $n = 0.2$, 3 V.
+El enunciado dice que la resistencia interna es de 2.5 Ω, pero la respuesta corresponde a 2.5 kΩ (ver la errata); se resuelve con $R_s = 2.5\,\text{k}\Omega$.
+
+![Figura 13.64: transformador como dispositivo de acoplamiento. A la izquierda, la fuente vs con la resistencia Rs en serie (fuente); en el centro, dentro de un recuadro a trazos, un transformador ideal 1:n con núcleo (transformador de acoplamiento); a la derecha, la resistencia de carga RL (carga).](img/cap13/fig-13-64.png)
+
+*Planteo.*
+La carga reflejada al primario es $R_L/n^2$ (13.60), y la máxima transferencia pide que sea igual a $R_s$ (13.73).
+Con la carga adaptada, la fuente ve $R_s$ en serie con $R_s$, y la tensión del primario es la mitad de la de la fuente.
+Los puntos no se dan; se toman en los terminales de arriba, $\mathbf{V}_2 = n\mathbf{V}_1$.
+
+*Ecuaciones.*
+
+$$
+n^2 = \frac{R_L}{R_s},
+\qquad
+V_1 = V_s\,\frac{R_L/n^2}{R_s + R_L/n^2},
+\qquad
+V_L = n\,V_1
+$$
+
+*Solución.*
+
+$$
+n = \sqrt{\frac{100}{2\,500}} = 0.2,
+\qquad
+V_1 = \frac{30}{2} = 15\,\text{V},
+\qquad
+V_L = 0.2 \times 15 = 3\,\text{V}
+$$
+
+Es un reductor, porque la fuente tiene más resistencia que la carga.
+
+*Verificación.*
+La carga recibe $3^2/100 = 90$ mW, que es el máximo $V_s^2/(4R_s) = 900/10\,000 = 90$ mW, y lo mismo que entra al primario, $15^2/2\,500 = 90$ mW.
+Con el valor impreso, 2.5 Ω, la relación sería $n = \sqrt{100/2.5} = 6.325$ (un elevador) y la carga quedaría a $6.325 \times 15 = 94.87$ V.
+Un análisis `.ac` en ngspice con el subcircuito `ideal` de relación 0.2 da $V_L = 3$ V y una impedancia de entrada de 2 500 Ω.
+
+??? example "Código del problema de práctica 13.16"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_16.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_13_16.py"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_16.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_13_16.m"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_16.m"
+        ```
+
+!!! warning "Errata del libro"
+    Problema de práctica 13.16, p. 594, dice que la impedancia interna de la fuente es de 2.5 Ω; debe decir 2.5 kΩ, porque la respuesta del libro, $n = 0.2$ y 3 V, sale de $n^2 = 100/2\,500$, y con 2.5 Ω resultarían $n = 6.325$ y 94.87 V.
+
 ### 13.9.3 Distribución de potencia
 
 La energía eléctrica recorre tres etapas: se genera, se transmite y se distribuye.
@@ -2312,8 +3390,6 @@ Elevar la tensión no aumenta la corriente de la línea, como podría suponerse 
 Como referencia de escala, el libro cita 1 MV como la mayor tensión de transmisión en uso al momento de su edición, y conductores de aluminio con alma de acero de hasta 40 mm de diámetro, para corrientes de hasta 1 380 A.
 La cd no admite un cambio de nivel tan simple, y por eso las redes se construyeron en ca.
 El libro da como referencia 120/240 V para los usuarios residenciales y tensiones como 460/208 V para los industriales en los Estados Unidos; en la Argentina, como valor de referencia, los usuarios reciben 220/380 V.
-
-El problema de práctica 13.17 repite el ejemplo que sigue con otra carga: doce lámparas de 60 W, el televisor y un acondicionador de 4.5 kW suman 5 570 W, y la corriente del primario es 2.321 A.
 
 ### Ejemplo 13.17 del libro: un transformador de distribución
 
@@ -2363,6 +3439,56 @@ Las dos mitades no llevan la misma corriente, pero el primario sólo percibe su 
 
         ```matlab title="ejemplo_13_17.m"
         --8<-- "src/course/apuntes/cap13/ejemplo_13_17.m"
+        ```
+
+#### Problema de práctica 13.17: el transformador de distribución con otra carga
+
+En el ejemplo 13.17 las ocho lámparas de 100 W se reemplazan por doce de 60 W y la cocina por un acondicionador de aire de 4.5 kW; se piden la potencia total y la corriente del primario (p. 596).
+Respuesta del libro: a) 5.57 kW, b) $I_p = 2.321$ A.
+
+![Figura 13.68, la del ejemplo 13.17: transformador de distribución con 2 400 V en el primario, por el que entra la corriente Ip, y un secundario con toma central a tierra, de 120 V por mitad. En este problema el televisor sigue entre el conductor superior y el central, las doce lámparas de 60 W van entre el central y el inferior en lugar de las ocho de 100 W, y el acondicionador de aire de 4.5 kW entre los dos extremos, a 240 V, en lugar de la cocina.](img/cap13/fig-13-68.png)
+
+*Planteo.*
+Es el transformador de 2 400/240 V del ejemplo 13.17, con 720 vueltas en el primario y 72 en el secundario (36 por mitad).
+Las cargas se toman como resistivas, de modo que la potencia aparente es la suma de las potencias activas.
+
+*Ecuaciones.*
+
+$$
+S = 12 \times 60 + 350 + 4\,500,
+\qquad
+I_p = \frac{S}{V_p}
+$$
+
+*Solución.*
+
+- a) $S = 720 + 350 + 4\,500 = 5\,570$ W $= 5.57$ kW.
+- b) $I_p = 5\,570/2\,400 = 2.3208$ A (el libro redondea la última cifra y escribe 2.321 A).
+
+*Verificación.*
+Carga por carga, el acondicionador toma $4\,500/240 = 18.75$ A, el televisor $350/120 = 2.917$ A y las lámparas $720/120 = 6$ A.
+La mitad del devanado que alimenta al televisor lleva $2.917 + 18.75 = 21.667$ A, y la de las lámparas, $6 + 18.75 = 24.75$ A; por el conductor central vuelve la diferencia, 3.083 A.
+Los amperes-vuelta del secundario, $36\,(21.667 + 24.75) = 1\,671$, son los del primario, $720 \times 2.3208 = 1\,671$.
+Un análisis `.ac` en ngspice con dos ideales de relación 0.05 y las cargas como resistores ($120^2/350$, $120^2/720 = 20$ y $240^2/4\,500 = 12.8\,\Omega$) da $I_p = 2.3208$ A.
+
+??? example "Código del problema de práctica 13.17"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_17.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_13_17.py"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_17.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_13_17.m"
+        --8<-- "src/course/apuntes/cap13/problema_de_practica_13_17.m"
         ```
 
 *Libro: sección 13.9, ecuación (13.73), figuras 13.59–13.68, ejemplos 13.15–13.17, pp. 591–596.*
@@ -2425,6 +3551,6 @@ Entre ellos, el 13.32 (dos transformadores lineales en cascada) y el 13.94 (un t
 Llevan el ícono de problema de diseño, entre otros, el 13.69, el 13.72 y el 13.77.
 Los problemas de la sección 13.8 piden PSpice; se resuelven igual en ngspice con las líneas `K` y el subcircuito `ideal` de la sección 13.8 de estos apuntes.
 
-Los más cercanos a los ejemplos originales de estos apuntes: el 13.38 y el 13.39 (transformador con su impedancia referida a un lado, como el ejemplo de la impedancia de cortocircuito); el 13.37 y el 13.89 a 13.91 (relaciones de vueltas y corrientes nominales); el 13.67 (autotransformador reductor con una carga en kVA); el 13.72, el 13.75 y el 13.76 (bancos trifásicos; el 13.76 con un alimentador entre el transformador y la carga, como el ejemplo de 132 kV); el 13.77 (transformador de poste alimentado desde una red de 13.2 kV); y el 13.26 (efecto de cambiar un punto).
+Los más cercanos a los ejemplos propios de estos apuntes: el 13.38 y el 13.39 (transformador con su impedancia referida a un lado, como el ejemplo propio 13.2); el 13.37 y el 13.89 a 13.91 (relaciones de vueltas y corrientes nominales); el 13.67 (autotransformador reductor con una carga en kVA); el 13.72, el 13.75 y el 13.76 (bancos trifásicos; el 13.76 con un alimentador entre el transformador y la carga, como el ejemplo propio 13.1); el 13.77 (transformador de poste alimentado desde una red de 13.2 kV); y el 13.26 (efecto de cambiar un punto).
 
 Las preguntas de repaso de la p. 598 sirven como autoevaluación rápida.

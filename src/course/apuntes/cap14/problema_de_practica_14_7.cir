@@ -1,0 +1,22 @@
+Problema de practica 14.7 - RLC en serie con el capacitor hallado, 0.625 uF (figura 14.21)
+* Fuente de 100 V de pico, R = 4 ohm, L = 25 mH. Vm (0 V) mide la corriente y H1 la copia en el nodo i.
+V1 in 0 dc 0 ac 100
+Vm in a 0
+R1 a b 4
+L1 b c 25m
+C1 c 0 0.625u
+H1 i 0 Vm 1
+* La media potencia es donde la corriente vale 25/sqrt(2) = 17.678 A; la potencia en omega0 es Imax^2 R/2.
+.meas ac f1 when vm(i)=17.677669529663689 cross=1
+.meas ac f2 when vm(i)=17.677669529663689 cross=2
+.meas ac imax max vm(i)
+.meas ac w1 param='6.283185307179586*f1'
+.meas ac w2 param='6.283185307179586*f2'
+.meas ac bw param='w2-w1'
+.meas ac p0 param='imax*imax*4/2'
+* respuesta: ω1 = w1
+* respuesta: ω2 = w2
+* respuesta: B = bw
+* respuesta: P en ω0 = p0
+.ac lin 40001 1200 1350
+.end

@@ -1,0 +1,33 @@
+Problema de practica 12.6 - potencias del Y-Y del problema de practica 12.2 (esquema propio)
+* Fuentes en estrella (fem) con el neutro n en el nodo 0: ea, eb, ec son los bornes internos; a, b, c los
+* bornes del generador, tras 0.4 + j0.3 ohm; lineas de 0.6 + j0.7 ohm hasta xa, xb, xc; carga de 24 + j19 ohm
+* en estrella con neutro xn, sin conductor de neutro.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va ea 0 AC 120 30
+Vb eb 0 AC 120 -90
+Vc ec 0 AC 120 150
+RSa ea sa 0.4
+LSa sa a 0.3
+RSb eb sb 0.4
+LSb sb b 0.3
+RSc ec sc 0.4
+LSc sc c 0.3
+RLa a la 0.6
+LLa la xa 0.7
+RLb b lb 0.6
+LLb lb xb 0.7
+RLc c lc 0.6
+LLc lc xc 0.7
+RA xa ma 24
+LA ma xn 19
+RB xb mb 24
+LB mb xn 19
+RC xc mc 24
+LC mc xn 19
+* S = V I*: la fuente absorbe -V I* con la corriente que sale por su + (-i(v)).
+* respuesta: S fuente = -(v(ea)*conj(-i(va)) + v(eb)*conj(-i(vb)) + v(ec)*conj(-i(vc)))
+* respuesta: S carga = (v(xa)-v(xn))*conj(-i(va)) + (v(xb)-v(xn))*conj(-i(vb)) + (v(xc)-v(xn))*conj(-i(vc))
+* respuesta: S impedancia interna = (v(ea)-v(a))*conj(-i(va)) + (v(eb)-v(b))*conj(-i(vb)) + (v(ec)-v(c))*conj(-i(vc))
+* respuesta: S línea = (v(a)-v(xa))*conj(-i(va)) + (v(b)-v(xb))*conj(-i(vb)) + (v(c)-v(xc))*conj(-i(vc))
+.ac lin 1 0.159154943 0.159154943
+.end

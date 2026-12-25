@@ -1,0 +1,17 @@
+Problema de practica 13.1 - tension Vo con dos lazos unidos por la mutua (figura 13.10)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* j8 -> 8 H, j5 -> 5 H; k = 1/sqrt(8*5). Primer nodo de cada L = su punto: L1 arriba (a), L2 abajo (0).
+Vs s 0 DC 0 AC 6 90
+R4 s a 4
+L1 a 0 8
+L2 0 b 5
+K12 L1 L2 0.15811388300841897
+R10 b 0 10
+* I1 baja por L1 (de a a 0); I2, horaria en el lazo 2, baja por el resistor de 10 ohm.
+* respuesta: I1 = i(l1)
+* respuesta: I2 = v(b)/10
+* respuesta: Vo = v(b)
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

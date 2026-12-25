@@ -1,0 +1,27 @@
+Problema de practica 12.4 - delta-delta de 18 + j12 ohm, comprobacion directa (esquema propio)
+* Fuente en delta con la tension hallada, Vab = VAB = 281.025 a 98.690 grados V, y las otras dos giradas -120 y
+* 120 grados; 1 uohm en serie con cada fuente y el vertice c como referencia (como en el ejemplo 12.4).
+* VLa, VLb, VLc miden las corrientes de linea; VmAB, la de la rama AB.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Vab a qab AC 281.024909 98.690068
+Rsab qab b 1u
+Vbc b qbc AC 281.024909 -21.309932
+Rsbc qbc c 1u
+Vca c qca AC 281.024909 218.690068
+Rsca qca a 1u
+Vtierra c 0 0
+VLa a xa 0
+VLb b xb 0
+VLc c xc 0
+VmAB xa pab 0
+RAB pab mab 18
+LAB mab xb 12
+RBC xb mbc 18
+LBC mbc xc 12
+RCA xc mca 18
+LCA mca xa 12
+* respuesta: IAB = i(vmab)
+* respuesta: VAB = v(xa) - v(xb)
+* respuesta: Ia = i(vla)
+.ac lin 1 0.159154943 0.159154943
+.end

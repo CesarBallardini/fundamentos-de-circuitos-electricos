@@ -1,0 +1,23 @@
+Problema de practica 12.11 - Y-Y balanceado a 100 Hz (figura 12.29)
+* Fuentes en estrella con el neutro n en el nodo 0; lineas de 2 ohm y 1.6 mH hasta xa, xb, xc; carga de
+* 10 ohm y 10 mH por fase con neutro xn, sin conductor de neutro.
+Va a 0 AC 120 60
+Vb b 0 AC 120 -60
+Vc c 0 AC 120 180
+RLa a la 2
+LLa la xa 1.6m
+RLb b lb 2
+LLb lb xb 1.6m
+RLc c lc 2
+LLc lc xc 1.6m
+RA xa ma 10
+LA ma xn 10m
+RB xb mb 10
+LB mb xn 10m
+RC xc mc 10
+LC mc xn 10m
+* respuesta: Ia = -i(va)
+* respuesta: IbB = -i(vb)
+* respuesta: VAN = v(xa) - v(xn)
+.ac lin 1 100 100
+.end

@@ -2,7 +2,8 @@
 
 Rechazabanda de la figura 14.37 (RLC en serie con la salida en la rama LC) que rechaza 200 Hz con un ancho de
 banda de 100 Hz y R = 150 Ω. Con las fórmulas del resonante en serie: B = R/L da L = R/B con B = 2π·100 rad/s,
-y ω0 = 1/√(LC) da C = 1/(ω0²L) con ω0 = 2π·200 rad/s.
+y ω0 = 1/√(LC) da C = 1/(ω0²L) con ω0 = 2π·200 rad/s. Con esos elementos, las frecuencias de media potencia
+exactas (14.33) son ω1,2 = ∓R/2L + √((R/2L)² + ω0²), y su diferencia es B.
 
 Respuesta del libro: L = 0.2387 H y C = 2.653 µF.
 """
@@ -17,7 +18,17 @@ def resolver():
     B = 2 * math.pi * 100  # rad/s
     omega0 = 2 * math.pi * 200  # rad/s
     L = R / B
-    return {'L [H]': L, 'C [µF]': 1 / (omega0**2 * L) * 1e6}
+    raiz = math.sqrt((R / (2 * L)) ** 2 + omega0**2)
+    f1 = (raiz - R / (2 * L)) / (2 * math.pi)
+    f2 = (raiz + R / (2 * L)) / (2 * math.pi)
+    return {
+        'L [H]': L,
+        'C [µF]': 1 / (omega0**2 * L) * 1e6,
+        'f0 [Hz]': omega0 / (2 * math.pi),
+        'f1 [Hz]': f1,
+        'f2 [Hz]': f2,
+        'B [Hz]': f2 - f1,
+    }
 
 
 def main():

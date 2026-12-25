@@ -1,0 +1,53 @@
+Ejemplo propio 14.3 - filtro de quinta armonica en la barra 2 de la red de tres barras (datos supuestos)
+* (n) la red por fase con la carga y el filtro (C, L y R en serie de la barra 2 a tierra), las fuentes de tension
+* apagadas y 1 A de ca inyectado en la barra 2: vm(b2_n) es |Z22| en ohm, y la corriente del filtro es la tension
+* de su resistencia, vm(g_n), dividida por R. (r) la rama del filtro sola, alimentada con 1 V: vm(m_r), la tension
+* de R, es R/|Zf|; vale 1 en la sintonia y 1/sqrt(2) donde |Zf| = sqrt(2) R.
+* Filtro: XC = 1000/(1 - 1/4.7^2), XL = XC/4.7^2, R = 4.7 XL/40 (reactancias a 50 Hz). L = X/w y C = 1/(XC w).
+* Barrido lineal de 190 a 360 Hz, un punto cada milesimo de hertz; h = f/50.
+.param w = {100*3.141592653589793}
+.param xcf = {1000/(1-1/4.7^2)}
+.param xlf = {xcf/4.7^2}
+.param rf = {4.7*xlf/40}
+I_n 0 b2_n dc 0 ac 1
+LG_n b1_n 0 {25/w}
+LR_n b3_n 0 {8/w}
+R12_n b1_n a_n 9.6
+L12_n a_n b2_n {32/w}
+R13_n b1_n b_n 14.4
+L13_n b_n b3_n {48/w}
+R23_n b2_n c_n 6
+L23_n c_n b3_n {20/w}
+RC_n b2_n d_n 200
+LC_n d_n 0 {60/w}
+CF_n b2_n e_n {1/(xcf*w)}
+LF_n e_n g_n {xlf/w}
+RF_n g_n 0 {rf}
+V_r e_r 0 dc 0 ac 1
+CF_r e_r k_r {1/(xcf*w)}
+LF_r k_r m_r {xlf/w}
+RF_r m_r 0 {rf}
+.meas ac zmin min vm(b2_n) from=225 to=245
+.meas ac zpico max vm(b2_n) from=190 to=220
+.meas ac z5 find vm(b2_n) at=250
+.meas ac z7 find vm(b2_n) at=350
+.meas ac vr5 find vm(g_n) at=250
+.meas ac if5 param='25*vr5/5.571360834518729'
+.meas ac vrmax max vm(g_n) from=195 to=215
+.meas ac imax param='vrmax/5.571360834518729'
+.meas ac ft when vp(m_r)=0
+.meas ac fa when vm(m_r)=0.7071067811865476 rise=1
+.meas ac fb when vm(m_r)=0.7071067811865476 fall=1
+.meas ac ha param='fa/50'
+.meas ac hb param='fb/50'
+* respuesta: h de media potencia, la menor = ha
+* respuesta: h de media potencia, la mayor = hb
+* respuesta: ft = ft
+* respuesta: |Z22| en el mínimo = zmin
+* respuesta: |Z22| en el pico = zpico
+* respuesta: |Z22| en h = 5 = z5
+* respuesta: |Z22| en h = 7 = z7
+* respuesta: corriente del filtro en la quinta = if5
+* respuesta: corriente máxima del filtro por ampere = imax
+.ac lin 170001 190 360
+.end

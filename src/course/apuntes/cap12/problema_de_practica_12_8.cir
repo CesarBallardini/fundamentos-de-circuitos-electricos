@@ -1,0 +1,46 @@
+Problema de practica 12.8 - dos cargas a 840 V y el banco para fp unitario (figura 12.22)
+* Fuente en estrella de 840/sqrt(3) V con el neutro en el nodo 0, 60 Hz. Carga 1: estrella de 30 + j40 ohm
+* (40 ohm = 106.103 mH). Carga 2, el motor de 48 kW con fp 0.8: estrella de impedancia constante
+* Z = VL^2/S* = 9.408 + j7.056 ohm (18.7166 mH). Dos copias: a, b, c sin el banco; a2, b2, c2 con el banco en
+* delta de 59.2591 uF por capacitor (el valor calculado).
+Va a 0 AC {840/sqrt(3)} 0
+Vb b 0 AC {840/sqrt(3)} -120
+Vc c 0 AC {840/sqrt(3)} 120
+R1a a m1a 30
+L1a m1a n1 106.103295m
+R1b b m1b 30
+L1b m1b n1 106.103295m
+R1c c m1c 30
+L1c m1c n1 106.103295m
+R2a a m2a 9.408
+L2a m2a n2 18.7166213m
+R2b b m2b 9.408
+L2b m2b n2 18.7166213m
+R2c c m2c 9.408
+L2c m2c n2 18.7166213m
+Va2 a2 0 AC {840/sqrt(3)} 0
+Vb2 b2 0 AC {840/sqrt(3)} -120
+Vc2 c2 0 AC {840/sqrt(3)} 120
+R1a2 a2 p1a 30
+L1a2 p1a q1 106.103295m
+R1b2 b2 p1b 30
+L1b2 p1b q1 106.103295m
+R1c2 c2 p1c 30
+L1c2 p1c q1 106.103295m
+R2a2 a2 p2a 9.408
+L2a2 p2a q2 18.7166213m
+R2b2 b2 p2b 9.408
+L2b2 p2b q2 18.7166213m
+R2c2 c2 p2c 9.408
+L2c2 p2c q2 18.7166213m
+Cab a2 b2 59.2590514u
+Cbc b2 c2 59.2590514u
+Cca c2 a2 59.2590514u
+* S = suma de V I* de las tres fuentes, con la corriente de linea -i(v) (sale por el + de la fuente)
+* respuesta: S = v(a)*conj(-i(va)) + v(b)*conj(-i(vb)) + v(c)*conj(-i(vc))
+* respuesta: fp = real(v(a)*conj(-i(va)))/mag(v(a)*conj(-i(va)))
+* respuesta: Qc por capacitor = imag(v(a)*conj(-i(va))) - imag(v(a2)*conj(-i(va2)))
+* respuesta: IL con fp unitario = mag(i(va2))
+* respuesta: IL sin el banco = mag(i(va))
+.ac lin 1 60 60
+.end

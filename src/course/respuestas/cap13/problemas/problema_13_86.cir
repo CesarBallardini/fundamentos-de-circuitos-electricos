@@ -1,0 +1,16 @@
+Problema 13.86 - carga de 3 ohm reflejada por un transformador de 2400 y 48 vueltas
+* Transformador ideal 1:n: d1/u1 bornes con y sin punto del primario, d2/u2 los del secundario.
+* E impone V(d2,u2) = n V(d1,u1); la fuente de 0 V mide la corriente que sale por d2, y F hace que por d1
+* entre n veces esa corriente.
+.subckt ideal d1 u1 d2 u2 n=1
+E1 x u2 d1 u1 {n}
+Vm x d2 DC 0
+F1 d1 u1 Vm {n}
+.ends ideal
+* n = 48/2400 = 0.02. Fuente de prueba de 1 V en el primario: Z reflejada = -1/i(vt).
+Vt a 0 DC 0 AC 1
+X1 a 0 b 0 ideal n=0.02
+R3 b 0 3
+* respuesta: Z reflejada = real(-1/i(vt))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

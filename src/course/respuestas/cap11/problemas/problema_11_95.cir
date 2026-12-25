@@ -1,0 +1,17 @@
+Problema 11.95 - altavoz con capacitor de acople (figura 11.98 b), fasores eficaces
+* Fuente vs de 4.6 V rms con sus 10 ohm (nodo s a b), capacitor de acople de 40 nF (b a c) y altavoz de
+* 80 mH y 4 ohm (c a 0; el 4 ohm va abajo, para leer su tension en d: la serie no cambia la corriente).
+* Barrido fino alrededor de 1/(2*pi*sqrt(LC)): fa es la frecuencia donde la corriente queda en fase con la
+* fuente (v(b) = 4.6 - 10*I real), y pb la potencia maxima del 4 ohm, vmax^2/4.
+V1 s 0 AC 4.6 0
+R1 s b 10
+C1 b c 40n
+L1 c d 80m
+R2 d 0 4
+.ac lin 20001 2800 2830
+.meas ac fa when vi(b)=0
+.meas ac vmax max vm(d)
+.meas ac pb param='vmax*vmax/4'
+* respuesta: a) f = fa
+* respuesta: b) P = pb
+.end

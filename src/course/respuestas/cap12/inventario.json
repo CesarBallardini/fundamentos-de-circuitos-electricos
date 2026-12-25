@@ -1,437 +1,437 @@
 {
  "12.1": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "secuencia y tensiones de fase de un generador, sin carga"
  },
  "12.2": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "secuencia y tensión de fase de una terna dada, sin carga"
  },
  "12.3": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "secuencia y tensión de fase de una terna dada, sin carga"
  },
  "12.4": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.5": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "tensiones de fase de una carga dadas, sin sus impedancias: las de línea son diferencias de fasores"
  },
  "12.6": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.7": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.8": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.9": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.10": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.11": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.12": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.13": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.14": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.15": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.16": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "da una corriente de fase de una delta balanceada, sin sus elementos: las demás corrientes salen de girarla 120° y la impedancia, de V/I"
  },
  "12.17": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "da una corriente de línea de una delta balanceada, sin sus elementos: las de fase salen de la relación √3∠−30°"
  },
  "12.18": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.19": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.20": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.21": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.22": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.23": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.24": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.25": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.26": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.27": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.28": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.29": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.30": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.31": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es un cálculo inverso: da la potencia y el fp de cada rama y pide la impedancia, la corriente de línea y el capacitor"
  },
  "12.32": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es un cálculo inverso: da la potencia y el fp de cada fase y pide la impedancia y las corrientes"
  },
  "12.33": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "sólo da la potencia aparente y la tensión de fase de la carga: IL y VL salen de |S| = 3·Vp·IL, sin impedancias que simular"
  },
  "12.34": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.35": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.36": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es un cálculo inverso: da la tensión y la potencia en el extremo de la carga y pide la tensión de la fuente"
  },
  "12.37": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es un cálculo inverso: da la potencia, el fp y la tensión de la carga y pide la corriente y la impedancia"
  },
  "12.38": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.39": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.40": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.41": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "sólo da la potencia, el fp y la tensión de línea de la carga: IL sale de P = √3·VL·IL·fp, sin impedancias que simular"
  },
  "12.42": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es un cálculo inverso: da la potencia de la carga y pide la corriente y la tensión de la fuente"
  },
  "12.43": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.44": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es un cálculo inverso: da la potencia compleja de la carga y la tensión en su extremo y pide la tensión y el fp de la fuente"
  },
  "12.45": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es un cálculo inverso: da la potencia, el fp y la tensión de la carga y pide la tensión del generador"
  },
  "12.46": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.47": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "sólo da las potencias de las tres cargas: IL y el fp salen de la suma de potencias complejas, sin impedancias que simular"
  },
  "12.48": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.49": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.50": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es un cálculo inverso: da la potencia total y la de una de las dos cargas y pide la impedancia de la otra"
  },
  "12.51": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.52": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.53": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.54": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.55": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.56": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.57": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.58": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.59": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.60": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.61": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.62": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.63": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.64": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.65": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.66": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.67": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "sólo da las potencias del motor y de los focos: las lecturas y la corriente del neutro salen de P/3 y de P/Vfase, sin impedancias que simular"
  },
  "12.68": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "sólo da las lecturas de línea del alternador (VL, IL, P): S, fp y valores de fase salen de las relaciones de la estrella, sin impedancias que simular"
  },
  "12.69": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "sólo da las potencias de las tres cargas y la tensión en su extremo: IL y la potencia de la fuente salen de la suma de potencias, sin impedancias de carga que simular"
  },
  "12.70": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es un cálculo inverso: da las lecturas de los dos wattímetros, VL e IL y pide el fp y la impedancia de fase"
  },
  "12.71": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.72": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.73": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.74": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.75": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "una resistencia sola (el cuerpo) con la tensión dada en sus bornes: I = V/R, sin circuito"
  },
  "12.76": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "comparación conceptual de las pérdidas I²R a igual potencia, sin valores de circuito"
  },
  "12.77": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "sólo da las potencias del generador, de la carga y de las líneas: las pérdidas del generador salen del balance de potencia activa"
  },
  "12.78": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es un cálculo inverso: da la potencia de la carga y pide el capacitor que lleva el fp a 0.95"
  },
  "12.79": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.80": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es un cálculo inverso: da dos de las tres cargas por su potencia y el total por IL, VL y fp, y pide la tercera"
  },
  "12.81": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es un cálculo inverso: da las potencias de las cargas y la tensión en su extremo y pide la tensión de la fuente"
  },
  "12.82": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "es un cálculo inverso: da la tensión en el extremo de las cargas, una de ellas sólo por su potencia, y pide la tensión de la fuente"
  },
  "12.83": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "sólo da las potencias del motor y del calefactor: IL sale de |S| = √3·VL·IL, sin impedancias que simular"
  },
  "12.84": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "sólo da las potencias del motor, del capacitor y de los focos: cada corriente sale de (S/V)*, sin impedancias que simular"
  },
  "12.85": {
-  "circuito": null,
-  "spice": null,
-  "motivo": ""
+  "circuito": true,
+  "spice": false,
+  "motivo": "pide un diseño: la resistencia por fase que da 27 kW a 240 V"
  },
  "12.86": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  },
  "12.87": {
-  "circuito": null,
-  "spice": null,
+  "circuito": true,
+  "spice": true,
   "motivo": ""
  }
 }

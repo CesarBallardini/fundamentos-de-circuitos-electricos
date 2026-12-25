@@ -645,6 +645,7 @@ La verificación por potencia compara dos cálculos independientes.
 La potencia de las tres ramas de la delta, tres veces el cuadrado de la corriente de fase por la impedancia de rama, da 9000 watts y 4500 vars.
 La que entrega la fuente según el equivalente por fase, tres veces la tensión de fase por la corriente de línea conjugada, da el mismo resultado.
 En ngspice las impedancias se realizan a una frecuencia angular de un radián por segundo, donde j 4 ohms son 4 henrys, y las corrientes coinciden con las calculadas.
+Errata del libro: problema de práctica 12.3, p. 514, dice que la segunda corriente de línea es 15.59∠−150° A; debe decir 15.59∠150° A, porque en secuencia abc I_b = I_a∠−120° con I_a = 15.59∠−90° A; con −150° las tres corrientes no sumarían cero.
 :::
 
 # 12.5 Conexión delta-delta balanceada
@@ -765,6 +766,7 @@ La segunda usa el equivalente por fase.
 La fuente en delta equivale a una estrella de 330 sobre raíz de tres, 190.53 voltios, atrasada 30 grados, y la carga, a una estrella de un tercio de la impedancia, 8.333 ohms.
 El cociente da la misma corriente de línea.
 La potencia compleja, 10 454 watts y 7841 vars capacitivos, tiene el ángulo de la impedancia: factor de potencia 0.8 adelantado.
+Errata del libro: problema de práctica 12.4, p. 516, dice V_AB = 281.5∠98.69° V; debe decir 281.0∠98.69° V, porque |I_AB| = 22.5/√3 = 12.99 A y |Z_Δ| = |18 + j12| = 21.63 Ω, cuyo producto es 281.0 V.
 :::
 
 # 12.6 Conexión delta-estrella balanceada
@@ -902,6 +904,7 @@ La verificación no usa la estrella equivalente de la fuente.
 En el circuito original, el lazo formado por la fuente a b, la línea a, las impedancias de las fases a y b y la línea b cumple la ley de tensiones: la diferencia de las corrientes de las líneas a y b, multiplicada por la impedancia de una fase, tiene que dar la tensión de la fuente.
 El producto da 210 voltios a cero grados, la referencia del enunciado, con parte imaginaria nula.
 La segunda verificación es por potencia: tres veces el cuadrado de la corriente por la impedancia da 792.8 watts y 495.5 vars, cuyo módulo, 934.9 voltamperes, coincide con raíz de tres por la tensión y la corriente de línea.
+Errata del libro: problema de práctica 12.5, p. 519, dice que la segunda corriente de línea es 7.21∠−173.66° A; debe decir 7.21∠173.66° A, porque en secuencia abc I_b = I_a∠−120° con I_a = 7.21∠−66.34° A; con −173.66° las tres corrientes no sumarían cero.
 :::
 
 # 12.7 Potencia en un sistema balanceado

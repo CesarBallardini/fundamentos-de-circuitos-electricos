@@ -1,0 +1,44 @@
+Problema 14.86 - figura 14.103: 100 V con 1 kohm, 0.5 uF (Vo), 1 kohm, fuente 0.1Vo, 1 kohm y 1 mH (I)
+* Una copia del circuito por frecuencia, todas analizadas en 1 Hz: la copia k lleva L y C multiplicados por
+* f_k/(1 Hz), con lo que wL y 1/(wC) son los del circuito original en f_k (1 Hz, 100 Hz, 1 kHz y 10 kHz).
+* Nodos de la copia k: ak (Vo, el capacitor), bk (la fuente controlada), ck; Vmk (0 V) mide I, hacia abajo
+* por la bobina. G lleva 0.1*v(ak) desde tierra hacia bk, como la flecha de la figura.
+V1 in 0 dc 0 ac 100
+* f = 1 Hz
+R11 in a1 1k
+C1 a1 0 0.5u
+R21 a1 b1 1k
+G1 0 b1 a1 0 0.1
+R31 b1 c1 1k
+Vm1 c1 m1 0
+L1 m1 0 1m
+* f = 100 Hz
+R12 in a2 1k
+C2 a2 0 50u
+R22 a2 b2 1k
+G2 0 b2 a2 0 0.1
+R32 b2 c2 1k
+Vm2 c2 m2 0
+L2 m2 0 0.1
+* f = 1 kHz
+R13 in a3 1k
+C3 a3 0 0.5m
+R23 a3 b3 1k
+G3 0 b3 a3 0 0.1
+R33 b3 c3 1k
+Vm3 c3 m3 0
+L3 m3 0 1
+* f = 10 kHz
+R14 in a4 1k
+C4 a4 0 5m
+R24 a4 b4 1k
+G4 0 b4 a4 0 0.1
+R34 b4 c4 1k
+Vm4 c4 m4 0
+L4 m4 0 10
+* respuesta: I en 1 Hz = i(vm1)
+* respuesta: I en 100 Hz = i(vm2)
+* respuesta: I en 1 kHz = i(vm3)
+* respuesta: I en 10 kHz = i(vm4)
+.ac lin 1 1 1
+.end

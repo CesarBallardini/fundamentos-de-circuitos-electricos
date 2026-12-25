@@ -1,0 +1,14 @@
+Ejemplo 14.19 - red de separacion (figura 14.66b) con los elementos hallados
+* Altavoces de 6 ohm; C = 1/(2 pi 2500 6) F y L = 6/(2 pi 2500) H, sin redondear.
+V1 in 0 dc 0 ac 1
+C1 in t 1.0610329539459689e-05
+R1 t 0 6
+L1 in w 3.819718634205488e-04
+R2 w 0 6
+* Con 1 V de entrada, vm(t) y vm(w) son |H1| y |H2|; el corte de cada rama es donde vale 1/sqrt(2).
+.meas ac fa when vm(t)=0.7071067811865476
+.meas ac fb when vm(w)=0.7071067811865476
+* respuesta: fc del pasaaltas = fa
+* respuesta: fc del pasabajas = fb
+.ac lin 20001 2000 3000
+.end

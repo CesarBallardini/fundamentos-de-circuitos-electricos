@@ -1,0 +1,20 @@
+Problema de practica 13.3 - la energia de dos bobinas acopladas en t = 1.5 s (figura 13.18, w = 2 rad/s)
+* Primer nodo de cada L = su punto: L1 y L2 con el punto abajo (0). k = 1/sqrt(2*1).
+* i(t) = Re(I e^{j2t}) en t = 1.5 s; j(3) es 3 veces la unidad imaginaria.
+Vs s 0 DC 0 AC 20 0
+R4 s a 4
+C1 a p 0.125
+L1 0 p 2
+L2 0 q 1
+K12 L1 L2 0.7071067811865475
+R2 q 0 2
+* i1 (horaria) baja por L1: -i(l1); i2 (horaria) sube por L2 y baja por el resistor de 2 ohm: v(q)/2.
+* respuesta: k = 0.7071067811865475
+* respuesta: I1 = -i(l1)
+* respuesta: I2 = v(q)/2
+* respuesta: i1(1.5 s) = real(-i(l1)*exp(j(3)))
+* respuesta: i2(1.5 s) = real(v(q)/2*exp(j(3)))
+* respuesta: w(1.5 s) = real(-i(l1)*exp(j(3)))^2 + 0.5*real(v(q)/2*exp(j(3)))^2 - real(-i(l1)*exp(j(3)))*real(v(q)/2*exp(j(3)))
+* Un solo punto de frecuencia: f = 2/(2 pi) Hz
+.ac lin 1 0.3183098861837907 0.3183098861837907
+.end

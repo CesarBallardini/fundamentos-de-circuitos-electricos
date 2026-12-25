@@ -37,6 +37,7 @@ def resolver():
         'QC [kvar]': qc / 1e3,
         'QC por capacitor [kvar]': qc / 3 / 1e3,
         'C [pF]': qc / 3 / (2 * math.pi * 60 * 240e3**2) * 1e12,
+        'fp con el banco': s.real / abs(s - 1j * qc),
     }
 
 

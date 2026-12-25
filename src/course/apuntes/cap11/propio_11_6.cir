@@ -1,0 +1,20 @@
+Ejemplo propio 11.6 - planta de 3 MW con fp 0.78 y alimentador de 1.5 + j3.0 ohm, por fase, 50 Hz (datos supuestos)
+* La planta es la impedancia que consume 1 MW y 802.281 kvar por fase a 7621.02 V: 35.335872 ohm en serie con 90.23866865 mH.
+* Dos copias del circuito: sin banco (a) y con el banco de 25.95570075 uF (b), cada una con su tension de envio calculada.
+VSA sa 0 AC 8137.079447 1.66015098
+R1A sa ma 1.5
+L1A ma pa {3/(100*3.141592653589793)}
+RPA pa na 35.335872
+LPA na 0 90.23866865m
+VSB sb 0 AC 7954.038524 2.370256366
+R1B sb mb 1.5
+L1B mb pb {3/(100*3.141592653589793)}
+RPB pb nb 35.335872
+LPB nb 0 90.23866865m
+CB pb 0 25.95570075u
+* respuesta: |Vplanta| antes = mag(v(pa))
+* respuesta: |Vplanta| después = mag(v(pb))
+* respuesta: I antes = -i(vsa)
+* respuesta: I después = -i(vsb)
+.ac lin 1 50 50
+.end

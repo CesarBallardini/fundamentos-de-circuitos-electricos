@@ -1,0 +1,15 @@
+Problema de practica 14.12 - pasaaltas activo inversor (figura 14.43) con los elementos hallados
+* Amplificador operacional ideal: fuente E de ganancia 1e8 con la entrada no inversora a tierra.
+* Ci = 0.1 uF, Ri = 1/(2 pi 2000 Ci) y Rf = 5 Ri, sin redondear.
+V1 in 0 dc 0 ac 1
+C1 in x 0.1u
+R1 x n 795.7747154594769
+R2 n o 3978.873577297384
+E1 o 0 0 n 1e8
+* Con 1 V de entrada, vm(o) es |H|; el corte es donde vale 5/sqrt(2).
+.meas ac fc when vm(o)=3.5355339059327378
+.meas ac h1m find vm(o) at=1meg
+* respuesta: fc = fc
+* respuesta: |H| en 1 MHz = h1m
+.ac dec 20000 100 1.01meg
+.end

@@ -1337,7 +1337,7 @@ def problema_12_62():
         'IbB [A]': i['Vb'],
         'metodo': 'Valores rms. Análisis nodal con la estrella equivalente y simulación .ac de la delta a 60 Hz.',
         'nota': 'Iab es la corriente que recorre la fuente Vab de a hacia b; con fuentes ideales sólo queda fijada '
-        'si las tres fuentes tienen la misma impedancia interna (en la simulación, 1 µΩ cada una).',
+        'si las tres fuentes tienen la misma impedancia interna (en la simulación, 1 mΩ cada una).',
     }
 
 

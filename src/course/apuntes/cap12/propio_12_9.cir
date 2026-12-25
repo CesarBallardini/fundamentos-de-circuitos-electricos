@@ -1,0 +1,55 @@
+Ejemplo propio 12.9 - los dos wattimetros en la planta y en la carga de cuatro hilos (datos supuestos)
+* W1 en la linea a y W2 en la c, linea comun b: P1 = Re(Vab Ia*), P2 = Re(Vcb Ic*). Fuentes en estrella de
+* 220 V a 0, -120 y 120 grados, 50 Hz, neutro en el nodo 0. Copia 1: la planta de 150 kW con fp 0.75 (estrella
+* de 0.5415 + j0.47756 ohm). Copia 2: la planta con el banco de 609.76 uF en delta. Copia 3: la carga de cuatro
+* hilos con el neutro. Copia 4: la misma con el neutro cortado (1 Gohm a tierra).
+V1a a1 0 AC 219.393102292 0
+V1b b1 0 AC 219.393102292 -120
+V1c c1 0 AC 219.393102292 120
+R1a a1 m1a 0.5415
+L1a m1a n1 0.00152011468
+R1b b1 m1b 0.5415
+L1b m1b n1 0.00152011468
+R1c c1 m1c 0.5415
+L1c m1c n1 0.00152011468
+Rn1 n1 0 1G
+V2a a2 0 AC 219.393102292 0
+V2b b2 0 AC 219.393102292 -120
+V2c c2 0 AC 219.393102292 120
+R2a a2 m2a 0.5415
+L2a m2a n2 0.00152011468
+R2b b2 m2b 0.5415
+L2b m2b n2 0.00152011468
+R2c c2 m2c 0.5415
+L2c m2c n2 0.00152011468
+Rn2 n2 0 1G
+C2ab a2 b2 0.000609762925
+C2bc b2 c2 0.000609762925
+C2ca c2 a2 0.000609762925
+V3a a3 0 AC 220 0
+V3b b3 0 AC 220 -120
+V3c c3 0 AC 220 120
+RA3 a3 n3 11
+RB3 b3 n3 22
+RC3 c3 m3 11.7333333
+LC3 m3 n3 0.02801127
+Vn3 n3 0 0
+V4a a4 0 AC 220 0
+V4b b4 0 AC 220 -120
+V4c c4 0 AC 220 120
+RA4 a4 n4 11
+RB4 b4 n4 22
+RC4 c4 m4 11.7333333
+LC4 m4 n4 0.02801127
+Rn4 n4 0 1G
+* respuesta: P1 sin el banco = real((v(a1) - v(b1))*conj(-i(v1a)))
+* respuesta: P2 sin el banco = real((v(c1) - v(b1))*conj(-i(v1c)))
+* respuesta: P1 con el banco = real((v(a2) - v(b2))*conj(-i(v2a)))
+* respuesta: P2 con el banco = real((v(c2) - v(b2))*conj(-i(v2c)))
+* respuesta: P1 con neutro = real((v(a3) - v(b3))*conj(-i(v3a)))
+* respuesta: P2 con neutro = real((v(c3) - v(b3))*conj(-i(v3c)))
+* respuesta: error de la suma de las dos lecturas = -real(v(b3)*conj(i(vn3)))
+* respuesta: P1 con el neutro cortado = real((v(a4) - v(b4))*conj(-i(v4a)))
+* respuesta: P2 con el neutro cortado = real((v(c4) - v(b4))*conj(-i(v4c)))
+.ac lin 1 50 50
+.end

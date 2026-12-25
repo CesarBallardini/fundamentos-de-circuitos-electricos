@@ -1,0 +1,28 @@
+Ejemplo propio 14.1 - filtro antialiasing de una PMU como RLC en serie (datos supuestos)
+* Butterworth de segundo orden con fc = 400 Hz: C = 1 uF, L = 1/(wn^2 C) y R = sqrt(2) sqrt(L/C), con wn = 2 pi 400
+* (ngspice no define pi en .param: va con 16 cifras).
+* Con 1 V de entrada, v(o) es H. Barrido logaritmico de 20 000 puntos por decada; las fases, en grados.
+.param wn = {2*3.141592653589793*400}
+V1 in 0 dc 0 ac 1
+R1 in a {sqrt(2)*sqrt(1/(wn*wn*1u)/1u)}
+L1 a o {1/(wn*wn*1u)}
+C1 o 0 1u
+.meas ac fc when vm(o)=0.7071067811865476
+.meas ac h1200 find vdb(o) at=1200
+.meas ac h2350 find vdb(o) at=2350
+.meas ac g50 find vm(o) at=50
+.meas ac p50 find vp(o) at=50
+.meas ac p495 find vp(o) at=49.5
+.meas ac p505 find vp(o) at=50.5
+.meas ac f50 param='57.29577951308232*p50'
+.meas ac f495 param='57.29577951308232*p495'
+.meas ac f505 param='57.29577951308232*p505'
+* respuesta: f de −3.01 dB = fc
+* respuesta: H en 1200 Hz = h1200
+* respuesta: H en 2350 Hz = h2350
+* respuesta: ganancia en 50 Hz = g50
+* respuesta: fase en 50 Hz = f50
+* respuesta: fase en 49.5 Hz = f495
+* respuesta: fase en 50.5 Hz = f505
+.ac dec 20000 1 10k
+.end

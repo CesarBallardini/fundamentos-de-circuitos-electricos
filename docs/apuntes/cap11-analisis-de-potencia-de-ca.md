@@ -309,6 +309,53 @@ La fracción del período con $p < 0$ es $55/180 = 30.6\,\%$, la que muestra la 
         --8<-- "src/course/apuntes/cap11/ejemplo_11_1.m"
         ```
 
+#### Problema de práctica 11.1: potencia instantánea con una corriente dada en seno
+
+La misma red lineal pasiva del ejemplo 11.1 tiene ahora $v(t) = 80\cos(10t + 20^\circ)$ V e $i(t) = 15\operatorname{sen}(10t + 60^\circ)$ A; se piden la potencia instantánea y la promedio que absorbe (p. 461).
+Respuesta del libro: $p(t) = 385.7 + 600\cos(20t - 10^\circ)$ W y $P = 385.7$ W.
+
+*Planteo.*
+Las dos senoides deben estar en la misma función antes de aplicar (11.5).
+Con $\operatorname{sen}x = \cos(x - 90^\circ)$, la corriente es $i(t) = 15\cos(10t - 30^\circ)$ A, de modo que $V_m = 80$ V, $\theta_v = 20^\circ$, $I_m = 15$ A, $\theta_i = -30^\circ$ y $\omega = 10$ rad/s.
+
+*Ecuaciones.*
+
+$$
+p(t) = \tfrac{1}{2}V_mI_m\cos(\theta_v - \theta_i) + \tfrac{1}{2}V_mI_m\cos(2\omega t + \theta_v + \theta_i),
+\qquad
+P = \tfrac{1}{2}V_mI_m\cos(\theta_v - \theta_i)
+$$
+
+*Solución.*
+Con $\tfrac{1}{2}V_mI_m = \tfrac{1}{2}(80)(15) = 600$ W, $\theta_v - \theta_i = 50^\circ$ y $\theta_v + \theta_i = -10^\circ$:
+
+$$
+p(t) = 600\cos 50^\circ + 600\cos(20t - 10^\circ) = 385.7 + 600\cos(20t - 10^\circ)\ \text{W},
+\qquad
+P = 385.7\,\text{W}
+$$
+
+La potencia oscila a 20 rad/s, el doble de la frecuencia de la fuente, entre $385.7 + 600 = 985.7$ W y $385.7 - 600 = -214.3$ W.
+
+*Verificación.*
+Con los fasores $\mathbf{V} = 80\angle 20^\circ$ V e $\mathbf{I} = 15\angle{-30^\circ}$ A, $\tfrac{1}{2}\mathbf{V}\mathbf{I}^* = 600\angle 50^\circ = 385.7 + j459.6$ VA, cuya parte real es $P$.
+En $t = 0$ el producto de los datos, $80\cos 20^\circ \cdot 15\operatorname{sen}60^\circ = 976.6$ W, coincide con $385.7 + 600\cos(-10^\circ) = 976.6$ W.
+Si la corriente se tomara como $15\cos(10t + 60^\circ)$, sin pasar el seno a coseno, el ángulo sería $-40^\circ$ y la potencia promedio 459.6 W: el error más frecuente en este tipo de datos.
+
+??? example "Código del problema de práctica 11.1"
+
+    === "Python"
+
+        ```python title="problema_de_practica_11_1.py"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_1.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_11_1.m"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_1.m"
+        ```
+
 ### Ejemplo 11.2 del libro: potencia promedio en una impedancia
 
 Se aplica $\mathbf{V} = 120\angle 0^\circ$ V a la impedancia $\mathbf{Z} = 30 - j70\,\Omega$ y se pide la potencia promedio que absorbe (p. 461).
@@ -364,6 +411,48 @@ La componente en cuadratura da la potencia reactiva de la sección 11.6, $-\tfra
 
         ```matlab title="ejemplo_11_2.m"
         --8<-- "src/course/apuntes/cap11/ejemplo_11_2.m"
+        ```
+
+#### Problema de práctica 11.2: potencia en una impedancia con la corriente dada
+
+Por la impedancia $\mathbf{Z} = 20\angle{-22^\circ}\,\Omega$ circula la corriente $\mathbf{I} = 10\angle 30^\circ$ A; se pide la potencia promedio que recibe (p. 462).
+Respuesta del libro: 927.2 W.
+
+*Planteo.*
+El fasor es de pico, como en toda la sección.
+Conocida la corriente, la forma directa es la de (11.11): sólo la parte resistiva de la impedancia, $R = 20\cos(-22^\circ)$, absorbe potencia promedio.
+
+*Ecuaciones.*
+
+$$
+R = |\mathbf{Z}|\cos\theta_Z,
+\qquad
+P = \tfrac{1}{2}|\mathbf{I}|^2R
+$$
+
+*Solución.*
+$R = 20\cos 22^\circ = 18.544\,\Omega$ y
+
+$$
+P = \tfrac{1}{2}(10)^2(18.544) = 927.2\,\text{W}
+$$
+
+*Verificación.*
+Por (11.8), con la tensión: $\mathbf{V} = \mathbf{Z}\mathbf{I} = 200\angle 8^\circ$ V, y $P = \tfrac{1}{2}(200)(10)\cos(8^\circ - 30^\circ) = 1000\cos 22^\circ = 927.2$ W.
+La parte imaginaria, $\tfrac{1}{2}(100)(20\operatorname{sen}(-22^\circ)) = -374.6$ VAR, es negativa porque la impedancia es capacitiva; no interviene en la potencia promedio.
+
+??? example "Código del problema de práctica 11.2"
+
+    === "Python"
+
+        ```python title="problema_de_practica_11_2.py"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_2.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_11_2.m"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_2.m"
         ```
 
 ### Ejemplo 11.3 del libro: fuente, resistor y capacitor en serie
@@ -428,6 +517,66 @@ Con la potencia compleja de la sección 11.6, la fuente entrega $\tfrac{1}{2}\ma
 
         ```matlab title="ejemplo_11_3.m"
         --8<-- "src/course/apuntes/cap11/ejemplo_11_3.m"
+        ```
+
+#### Problema de práctica 11.3: fuente, resistor e inductor en serie
+
+En el circuito de la figura 11.4 se piden la potencia promedio que absorben el resistor y el inductor, y la que entrega la fuente (p. 462).
+Respuesta del libro: 9.6 W, 0 W y 9.6 W.
+
+![Figura 11.4: fuente de 8∠45° V a la izquierda, con el + arriba; en la línea superior, un resistor de 3 Ω lleva la corriente a la derecha, donde baja por un inductor de j1 Ω hasta la línea inferior.](img/cap11/fig-11-04.png)
+
+*Planteo.*
+Es un solo lazo: la fuente de $8\angle 45^\circ$ V (pico), el resistor de 3 Ω y el inductor de $j1\,\Omega$ llevan la misma corriente $\mathbf{I}$, que sale por el terminal $+$ de la fuente.
+Con esa referencia, $\tfrac{1}{2}\operatorname{Re}(\mathbf{V}_s\mathbf{I}^*)$ es la potencia que entrega la fuente; el resistor absorbe $\tfrac{1}{2}|\mathbf{I}|^2R$ y el inductor, por (11.12), nada.
+
+*Ecuaciones.*
+La LTK en el lazo da
+
+$$
+8\angle 45^\circ = (3 + j1)\,\mathbf{I}
+$$
+
+*Solución.*
+Como $3 + j1 = 3.1623\angle 18.43^\circ\,\Omega$,
+
+$$
+\mathbf{I} = \frac{8\angle 45^\circ}{3.1623\angle 18.43^\circ} = 2.5298\angle 26.57^\circ\,\text{A},
+\qquad
+|\mathbf{I}|^2 = \frac{64}{10} = 6.4\,\text{A}^2
+$$
+
+$$
+P_R = \tfrac{1}{2}(6.4)(3) = 9.6\,\text{W},
+\qquad
+P_L = 0,
+\qquad
+P_{\text{fuente}} = \tfrac{1}{2}(8)(2.5298)\cos(45^\circ - 26.57^\circ) = 9.6\,\text{W}
+$$
+
+*Verificación.*
+Con la potencia compleja de la sección 11.6, la fuente entrega $\tfrac{1}{2}\mathbf{V}_s\mathbf{I}^* = 9.6 + j3.2$ VA, que se reparten en 9.6 W del resistor y $\tfrac{1}{2}(6.4)(j1) = j3.2$ VAR del inductor: el balance cierra en las dos partes.
+La tensión del resistor, $3\mathbf{I} = 6.788 + j3.394$ V, y la del inductor, $j\mathbf{I} = -1.131 + j2.263$ V, suman $5.657 + j5.657 = 8\angle 45^\circ$ V, la LTK.
+Un análisis `.ac` en ngspice con $\omega = 1$ rad/s ($L = 1$ H) da $|\mathbf{I}| = 2.5298$ A, 9.6 W en el resistor y en la fuente, y una potencia del inductor del orden de $10^{-16}$ W.
+
+??? example "Código del problema de práctica 11.3"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_3.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_11_3.py"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_11_3.m"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_3.m"
         ```
 
 ### Ejemplo 11.4 del libro: la potencia de cada elemento
@@ -507,6 +656,78 @@ Un análisis `.ac` en ngspice con $\omega = 1$ rad/s ($L = 10$ H, $C = 0.2$ F) d
 
 !!! warning "Errata del libro"
     Ejemplo 11.4, p. 464, dice que la tensión del inductor es $j10(\mathbf{I}_1 - \mathbf{I}_2) = 10.58\angle{-79.1^\circ} + 90^\circ$; debe decir $105.8\angle 10.9^\circ$ V, porque el módulo de la corriente, 10.58 A, se multiplica por los 10 Ω de la reactancia; la línea siguiente del libro ya usa 105.8 V, así que $P_3 = 0$ no cambia.
+
+#### Problema de práctica 11.4: dos fuentes de tensión y la potencia de cada elemento
+
+Se pide la potencia promedio que absorbe cada uno de los cinco elementos del circuito de la figura 11.6 (p. 464).
+Respuesta del libro: fuente de 40 V, $-60$ W; fuente de $j20$ V, $-40$ W; resistor, 100 W; los demás, 0 W.
+
+![Figura 11.6: fuente de 40∠0° V a la izquierda, con el + arriba; en la línea superior, un resistor de 8 Ω hasta un nodo del que baja un capacitor de −j2 Ω; desde ese nodo, un inductor de j4 Ω lleva a la fuente de 20∠90° V, a la derecha, con el + arriba.](img/cap11/fig-11-06.png)
+
+*Planteo.*
+Los fasores son de pico, como en el libro; la fuente de la derecha es $20\angle 90^\circ = j20$ V.
+Sea $\mathbf{V}_a$ la tensión del nodo central (arriba del capacitor) respecto de la línea inferior: es la única incógnita.
+Con la convención pasiva, cada elemento absorbe $\mathbf{S} = \tfrac{1}{2}\mathbf{V}\mathbf{I}^*$, con la corriente entrando por el terminal $+$ de su tensión; una fuente con $P < 0$ entrega potencia.
+
+*Ecuaciones.*
+La LCK en el nodo central es
+
+$$
+\frac{\mathbf{V}_a - 40}{8} + \frac{\mathbf{V}_a}{-j2} + \frac{\mathbf{V}_a - j20}{j4} = 0
+$$
+
+*Solución.*
+Las admitancias suman $0.125 + j0.5 - j0.25 = 0.125 + j0.25$ S, y el segundo miembro es $40/8 + j20/(j4) = 10$ A:
+
+$$
+\mathbf{V}_a = \frac{10}{0.125 + j0.25} = 16 - j32 = 35.78\angle{-63.43^\circ}\,\text{V}
+$$
+
+Las corrientes son, la del resistor de izquierda a derecha (sale por el $+$ de la fuente de 40 V), la del inductor de izquierda a derecha (entra por el $+$ de la fuente de $j20$ V) y la del capacitor hacia abajo:
+
+$$
+\mathbf{I}_R = \frac{40 - \mathbf{V}_a}{8} = 3 + j4\,\text{A},
+\qquad
+\mathbf{I}_L = \frac{\mathbf{V}_a - j20}{j4} = -13 - j4\,\text{A},
+\qquad
+\mathbf{I}_C = \frac{\mathbf{V}_a}{-j2} = 16 + j8\,\text{A}
+$$
+
+| Elemento | Cálculo | $P$ (W) | $Q$ (VAR) |
+|:--|:--|--:|--:|
+| Fuente de 40 V | $-\tfrac{1}{2}(40)\,\mathbf{I}_R^*$ | −60 | 80 |
+| Fuente de $j20$ V | $\tfrac{1}{2}(j20)\,\mathbf{I}_L^*$ | −40 | −130 |
+| Resistor de 8 Ω | $\tfrac{1}{2}\lvert\mathbf{I}_R\rvert^2(8) = \tfrac{1}{2}(25)(8)$ | 100 | 0 |
+| Inductor de $j4\,\Omega$ | $\tfrac{1}{2}\lvert\mathbf{I}_L\rvert^2(j4) = \tfrac{1}{2}(185)(j4)$ | 0 | 370 |
+| Capacitor de $-j2\,\Omega$ | $\tfrac{1}{2}\lvert\mathbf{I}_C\rvert^2(-j2) = \tfrac{1}{2}(320)(-j2)$ | 0 | −320 |
+| Suma | | 0 | 0 |
+
+Las dos fuentes entregan potencia promedio, 60 W y 40 W, y el resistor la disipa toda; la columna $P$ es la respuesta del libro.
+
+*Verificación.*
+Las dos columnas suman cero: es la conservación de la potencia compleja de la sección 11.7, que el libro no calcula para este problema.
+La LCK en el nodo central se cumple con las corrientes obtenidas: $\mathbf{I}_R = \mathbf{I}_L + \mathbf{I}_C$, $3 + j4 = (-13 - j4) + (16 + j8)$.
+Un análisis `.ac` en ngspice con $\omega = 1$ rad/s ($C = 0.5$ F, $L = 4$ H) da $\mathbf{V}_a = 16 - j32$ V y las mismas potencias de las dos fuentes y del resistor.
+
+??? example "Código del problema de práctica 11.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_11_4.py"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_11_4.m"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_4.m"
+        ```
 
 *Libro: sección 11.2, ecuaciones (11.1)–(11.12), figuras 11.1–11.6, ejemplos 11.1–11.4, pp. 458–464.*
 
@@ -673,6 +894,78 @@ La corriente de la fuente con la carga adaptada resulta $1.553\angle 0^\circ$ A:
         --8<-- "src/course/apuntes/cap11/ejemplo_11_5.m"
         ```
 
+#### Problema de práctica 11.5: la carga adaptada en un circuito con una fuente de corriente
+
+En el circuito de la figura 11.10 se piden la impedancia de carga $\mathbf{Z}_L$ que absorbe la máxima potencia promedio y esa potencia (p. 466).
+Respuesta del libro: $\mathbf{Z}_L = 3.415 - j0.7317\,\Omega$ y 1.429 W.
+
+![Figura 11.10: a la izquierda, un resistor de 8 Ω vertical; de su extremo superior, un capacitor de −j4 Ω en la línea superior lleva a un nodo al que entra desde abajo una fuente de corriente de 2 A, con la flecha hacia arriba; de ese nodo, un inductor de j10 Ω lleva a otro del que bajan un resistor de 5 Ω y, a la derecha, la carga ZL.](img/cap11/fig-11-10.png)
+
+*Planteo.*
+La fuente de 2 A es de pico.
+Se llaman b al nodo de la fuente de corriente y c al de la carga, y la línea inferior es la referencia.
+Todo lo que no es la carga se reemplaza por su equivalente de Thevenin en c; la carga óptima es la conjugada de $\mathbf{Z}_{\text{Th}}$, por (11.19), y la potencia máxima la da (11.20).
+
+*Ecuaciones.*
+Con la fuente de corriente abierta, desde c se ven en paralelo el resistor de 5 Ω y la rama serie $j10 - j4 + 8\,\Omega$.
+Sin carga, la fuente ve en b las dos ramas en paralelo, $8 - j4\,\Omega$ y $j10 + 5\,\Omega$, y la tensión de Thevenin es la del resistor de 5 Ω, por divisor de tensión:
+
+$$
+\mathbf{Z}_{\text{Th}} = 5 \parallel (8 + j6),
+\qquad
+\mathbf{V}_{\text{Th}} = 2\,\bigl[(8 - j4) \parallel (5 + j10)\bigr]\,\frac{5}{5 + j10}
+$$
+
+$$
+\mathbf{Z}_L = \mathbf{Z}_{\text{Th}}^*,
+\qquad
+P_{\text{máx}} = \frac{|\mathbf{V}_{\text{Th}}|^2}{8R_{\text{Th}}}
+$$
+
+*Solución.*
+
+$$
+\mathbf{Z}_{\text{Th}} = \frac{5(8 + j6)}{13 + j6} = \frac{700 + j150}{205} = 3.4146 + j0.7317\,\Omega
+$$
+
+En b, $(8 - j4) \parallel (5 + j10) = 6.8293 + j1.4634\,\Omega$, de modo que $\mathbf{V}_b = 13.659 + j2.927$ V y
+
+$$
+\mathbf{V}_{\text{Th}} = (13.659 + j2.927)\,\frac{5}{5 + j10} = 3.9024 - j4.8780 = 6.2470\angle{-51.34^\circ}\,\text{V}
+$$
+
+$$
+\mathbf{Z}_L = 3.415 - j0.7317\,\Omega,
+\qquad
+P_{\text{máx}} = \frac{39.024}{8 \cdot 3.4146} = 1.4286\,\text{W}
+$$
+
+La carga es capacitiva, para cancelar la reactancia inductiva que se ve desde c.
+
+*Verificación.*
+Las ecuaciones nodales del circuito completo, con la carga conectada en c (nodos a, b y c), dan una tensión en c tal que $\tfrac{1}{2}|\mathbf{V}_c/\mathbf{Z}_L|^2R_L = 1.4286$ W, la misma potencia.
+En ngspice, con $\omega = 1$ rad/s y la carga formada por $140/41 = 3.4146\,\Omega$ en serie con un capacitor de $41/30$ F ($-j0.7317\,\Omega$), la potencia del resistor de carga es 1.4286 W.
+
+??? example "Código del problema de práctica 11.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_11_5.py"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_11_5.m"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_5.m"
+        ```
+
 ### Ejemplo 11.6 del libro: la carga resistiva que recibe la máxima potencia
 
 En el circuito de la figura 11.11 la carga sólo puede ser un resistor $R_L$; se piden el valor que absorbe la máxima potencia promedio y esa potencia (p. 467).
@@ -752,6 +1045,82 @@ Una carga conjugada, $9.412 - j22.35\,\Omega$, recibiría $|\mathbf{V}_{\text{Th
 
         ```matlab title="ejemplo_11_6.m"
         --8<-- "src/course/apuntes/cap11/ejemplo_11_6.m"
+        ```
+
+#### Problema de práctica 11.6: la carga resistiva en paralelo con un resistor y un capacitor
+
+En el circuito de la figura 11.12 la resistencia $R_L$ se ajusta hasta que absorbe la máxima potencia promedio; se piden $R_L$ y esa potencia (p. 467).
+Respuesta del libro: $R_L = 30\,\Omega$ y 6.863 W.
+
+![Figura 11.12: fuente de 120∠60° V a la izquierda, con el + arriba; en la línea superior, un resistor de 80 Ω y un inductor de j60 Ω en serie llevan a un nodo del que bajan, en paralelo, un resistor de 90 Ω, un capacitor de −j30 Ω y la carga resistiva RL, a la derecha.](img/cap11/fig-11-12.png)
+
+*Planteo.*
+Los fasores son de pico.
+La carga sólo puede ser un resistor, de modo que se aplica (11.21), $R_L = |\mathbf{Z}_{\text{Th}}|$, con el equivalente de Thevenin en los terminales de $R_L$.
+Con la fuente en corto, desde la carga se ven en paralelo la rama serie de $80 + j60\,\Omega$, el resistor de 90 Ω y el capacitor; sin carga, la tensión de Thevenin es la del paralelo de 90 Ω y $-j30\,\Omega$, por divisor de tensión.
+
+*Ecuaciones.*
+
+$$
+\mathbf{Z}_p = 90 \parallel (-j30),
+\qquad
+\mathbf{Z}_{\text{Th}} = (80 + j60) \parallel \mathbf{Z}_p,
+\qquad
+\mathbf{V}_{\text{Th}} = \frac{\mathbf{Z}_p}{80 + j60 + \mathbf{Z}_p}\,(120\angle 60^\circ)
+$$
+
+$$
+R_L = |\mathbf{Z}_{\text{Th}}|,
+\qquad
+P = \tfrac{1}{2}\left|\frac{\mathbf{V}_{\text{Th}}}{\mathbf{Z}_{\text{Th}} + R_L}\right|^2R_L
+$$
+
+*Solución.*
+$\mathbf{Z}_p = -j2700/(90 - j30) = 9 - j27\,\Omega$, y con $80 + j60 + \mathbf{Z}_p = 89 + j33\,\Omega$:
+
+$$
+\mathbf{Z}_{\text{Th}} = \frac{(80 + j60)(9 - j27)}{89 + j33} = \frac{2340 - j1620}{89 + j33} = 17.181 - j24.573\,\Omega
+$$
+
+$$
+\mathbf{V}_{\text{Th}} = \frac{9 - j27}{89 + j33}\,(120\angle 60^\circ) = (0.29983\angle{-91.91^\circ})(120\angle 60^\circ) = 35.980\angle{-31.91^\circ}\,\text{V}
+$$
+
+$$
+R_L = \sqrt{17.181^2 + 24.573^2} = 29.983\,\Omega
+$$
+
+$$
+\mathbf{I} = \frac{35.980\angle{-31.91^\circ}}{47.164 - j24.573} = \frac{35.980\angle{-31.91^\circ}}{53.182\angle{-27.52^\circ}} = 0.67655\angle{-4.39^\circ}\,\text{A},
+\qquad
+P = \tfrac{1}{2}(0.67655)^2(29.983) = 6.862\,\text{W}
+$$
+
+El libro redondea $R_L$ a 30 Ω y escribe 6.863 W; la diferencia está en la última cifra (con 30 Ω la potencia también es 6.862 W, porque el máximo es plano).
+
+*Verificación.*
+La expresión cerrada de la subsección «Carga puramente resistiva» da $|\mathbf{V}_{\text{Th}}|^2/[4(|\mathbf{Z}_{\text{Th}}| + R_{\text{Th}})] = 1294.56/[4(29.983 + 17.181)] = 6.862$ W.
+Con un resistor un 10 % menor o mayor que el óptimo la potencia baja a 6.838 W y 6.842 W.
+En ngspice ($\omega = 1$ rad/s, $L = 60$ H, $C = 1/30$ F, $R_L = 29.983\,\Omega$), $\tfrac{1}{2}|\mathbf{V}_L|^2/R_L = 6.862$ W.
+
+??? example "Código del problema de práctica 11.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_11_6.py"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_11_6.m"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_6.m"
         ```
 
 *Libro: sección 11.3, ecuaciones (11.13)–(11.21), figuras 11.7–11.12, ejemplos 11.5 y 11.6, pp. 464–467.*
@@ -882,7 +1251,7 @@ $$
 
 Los valores eficaces de componentes de **distinta** frecuencia se suman como los catetos de un triángulo rectángulo, sin importar las fases.
 Con componentes de la **misma** frecuencia no: primero se suman los fasores y después se toma el módulo.
-Ésta es la herramienta del problema 11.37 y de las corrientes con armónicos del ejemplo original de esta sección.
+Ésta es la herramienta del problema 11.37 y de las corrientes con armónicos del ejemplo propio 11.3.
 
 ### Ejemplo 11.7 del libro: valor eficaz de una rampa y un escalón
 
@@ -953,6 +1322,58 @@ El valor medio de la onda es $(10 - 20)/4 = -2.5$ A, distinto del eficaz: una co
         --8<-- "src/course/apuntes/cap11/ejemplo_11_7.m"
         ```
 
+#### Problema de práctica 11.7: valor eficaz de una onda triangular
+
+Se piden el valor eficaz de la corriente de la figura 11.15 y la potencia promedio que disipa en un resistor de 9 Ω (p. 469).
+Respuesta del libro: 2.309 A y 48 W.
+
+![Figura 11.15: la corriente i(t) en función de t, una onda triangular de 4 A de pico: sube en línea recta de 0 a 4 A entre t = 0 y t = 1 s, baja a 0 en t = 2 s y se repite (picos en t = 1, 3 y 5 s).](img/cap11/fig-11-15.png)
+
+*Planteo.*
+La onda no es senoidal: se aplica la definición (11.24).
+El período es $T = 2$ s; en el primer segundo $i = 4t$ A y en el segundo $i = 4(2 - t)$ A.
+Los dos tramos son simétricos y aportan lo mismo a la integral del cuadrado.
+
+*Ecuaciones.*
+
+$$
+I_{\text{rms}}^2 = \frac{1}{2}\left[\int_0^1 (4t)^2\,dt + \int_1^2 16(2 - t)^2\,dt\right],
+\qquad
+P = I_{\text{rms}}^2R
+$$
+
+*Solución.*
+
+$$
+\int_0^1 16t^2\,dt = \frac{16}{3}\,\text{A}^2\,\text{s},
+\qquad
+I_{\text{rms}}^2 = \frac{1}{2}\left(\frac{16}{3} + \frac{16}{3}\right) = \frac{16}{3} = 5.333\,\text{A}^2,
+\qquad
+I_{\text{rms}} = \frac{4}{\sqrt{3}} = 2.309\,\text{A}
+$$
+
+$$
+P = \frac{16}{3} \cdot 9 = 48\,\text{W}
+$$
+
+*Verificación.*
+Una onda triangular es una sucesión de rampas de 0 al pico y del pico a 0, y cada una tiene el valor eficaz de la tabla de la subsección «El rms de una senoide», $X_m/\sqrt{3} = 4/\sqrt{3}$: el valor eficaz no depende de que la rampa suba o baje.
+Una senoide de 4 A de pico tendría 2.828 A eficaces, más que la triangular, porque pasa más tiempo cerca de su máximo.
+
+??? example "Código del problema de práctica 11.7"
+
+    === "Python"
+
+        ```python title="problema_de_practica_11_7.py"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_7.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_11_7.m"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_7.m"
+        ```
+
 ### Ejemplo 11.8 del libro: valor eficaz de una senoide rectificada en media onda
 
 La tensión de la figura 11.16 es una senoide de 10 V de pico rectificada en media onda; se piden su valor eficaz y la potencia promedio que disipa en un resistor de 10 Ω (p. 470).
@@ -1018,7 +1439,58 @@ El valor medio de la onda es $10/\pi = 3.183$ V, que tampoco coincide con el efi
         --8<-- "src/course/apuntes/cap11/ejemplo_11_8.m"
         ```
 
-### Ejemplo: el valor eficaz de una corriente con armónicos
+#### Problema de práctica 11.8: valor eficaz de una senoide rectificada en onda completa
+
+La tensión de la figura 11.17 es una senoide de 8 V de pico rectificada en onda completa; se piden su valor eficaz y la potencia promedio que disipa en un resistor de 6 Ω (p. 470).
+Respuesta del libro: 5.657 V y 5.334 W.
+
+![Figura 11.17: la tensión v(t) rectificada en onda completa: arcos de senoide de 8 V de pico entre 0 y π, entre π y 2π y entre 2π y 3π, todos positivos.](img/cap11/fig-11-17.png)
+
+*Planteo.*
+El período de la onda rectificada es $T = \pi$ (el eje está en radianes), y en él $v(t) = 8\operatorname{sen}t$ V.
+Se aplica la definición (11.25) a un período.
+
+*Ecuaciones.*
+
+$$
+V_{\text{rms}}^2 = \frac{1}{\pi}\int_0^{\pi} (8\operatorname{sen}t)^2\,dt,
+\qquad
+P = \frac{V_{\text{rms}}^2}{R}
+$$
+
+*Solución.*
+Con $\operatorname{sen}^2t = \tfrac{1}{2}(1 - \cos 2t)$, $\int_0^{\pi} 64\operatorname{sen}^2t\,dt = 32\pi$:
+
+$$
+V_{\text{rms}}^2 = \frac{32\pi}{\pi} = 32\,\text{V}^2,
+\qquad
+V_{\text{rms}} = \sqrt{32} = 5.657\,\text{V},
+\qquad
+P = \frac{32}{6} = 5.333\,\text{W}
+$$
+
+El libro escribe 5.334 W, que resulta de elevar al cuadrado el valor redondeado 5.657 V; la diferencia está en la última cifra.
+
+*Verificación.*
+La rectificación cambia el signo de los semiciclos negativos, pero el cuadrado no distingue el signo: el valor eficaz es el de la senoide sin rectificar, $8/\sqrt{2} = 5.657$ V, como indica la tabla de la subsección «El rms de una senoide».
+Respecto de la media onda del ejemplo 11.8, la onda completa duplica el promedio del cuadrado, y la potencia también.
+Una integración numérica por la regla del trapecio (doscientos mil intervalos, NumPy) da 5.65685 V.
+
+??? example "Código del problema de práctica 11.8"
+
+    === "Python"
+
+        ```python title="problema_de_practica_11_8.py"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_11_8.m"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_8.m"
+        ```
+
+### Ejemplo propio 11.3: el valor eficaz de una corriente con armónicos
 
 Ejemplo original, con datos supuestos: la tensión y el contenido armónico de la corriente se eligieron para el ejemplo, del orden de los de un edificio comercial con muchas cargas electrónicas.
 Una fase de la alimentación de un edificio tiene una tensión de fase senoidal de 230 V eficaces, 50 Hz, que se toma como referencia.
@@ -1032,6 +1504,10 @@ $$
 - b) Calcular la potencia promedio, la aparente y el factor de potencia, y compararlo con el coseno del ángulo de la fundamental.
 - c) Calcular en qué proporción aumentan las pérdidas en los conductores respecto de una corriente senoidal con la misma fundamental.
 - d) Calcular el pico de la corriente y su factor de cresta (pico sobre rms).
+
+*Planteo.*
+La tensión sólo tiene fundamental, y la corriente, componentes de cuatro frecuencias distintas, dadas por sus valores eficaces.
+El valor eficaz de la corriente es la suma en cuadratura de la subsección anterior; la potencia promedio sólo recibe aportes de los productos de componentes de la misma frecuencia, y la potencia aparente y el factor de potencia se calculan con las definiciones de la sección 11.5.
 
 *a) Corriente eficaz.*
 Las componentes son de frecuencias distintas, y sus valores eficaces se suman en cuadratura:
@@ -1081,6 +1557,21 @@ Muestreando $i(t)$ y $v(t) = 230\sqrt{2}\cos\omega t$ con dos millones de puntos
 *Interpretación.*
 En un sistema trifásico de cuatro hilos con cargas iguales, las fundamentales de las tres fases se cancelan en el neutro, pero las terceras armónicas están en fase entre sí y se suman: aquí el neutro llevaría $3 \cdot 30 = 90$ A aunque la carga esté equilibrada (capítulo 12).
 Para la red, una carga con armónicos ocupa capacidad de transporte (24.56 kVA) por encima de lo que consume (21.61 kW) igual que una carga inductiva, y las normas de calidad de energía limitan la THD que un usuario puede inyectar (como referencia, la IEEE 519 y la serie IEC 61000 son las más citadas).
+
+??? example "Código del ejemplo propio 11.3"
+
+    === "Python"
+
+        ```python title="propio_11_3.py"
+        --8<-- "src/course/apuntes/cap11/propio_11_3.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_11_3.m"
+        --8<-- "src/course/apuntes/cap11/propio_11_3.m"
+        ```
+
 
 *Libro: sección 11.4, ecuaciones (11.22)–(11.31), figuras 11.13–11.17, ejemplos 11.7 y 11.8, pp. 467–470.*
 
@@ -1251,6 +1742,57 @@ En el dominio del tiempo, las amplitudes de las tensiones del resistor y del cap
         --8<-- "src/course/apuntes/cap11/ejemplo_11_9.m"
         ```
 
+#### Problema de práctica 11.9: factor de potencia y potencia aparente de una impedancia
+
+Se aplica $v(t) = 150\cos(377t + 10^\circ)$ V a una carga de impedancia $\mathbf{Z} = 60 + j40\,\Omega$; se piden su factor de potencia y su potencia aparente (p. 472).
+Respuesta del libro: 0.832 atrasado y 156 VA.
+
+*Planteo.*
+El factor de potencia es el coseno del ángulo de la impedancia, por (11.37), y es atrasado porque la reactancia es positiva (inductiva).
+La amplitud de la tensión es 150 V; la potencia aparente usa los valores eficaces, con $I_{\text{rms}} = V_{\text{rms}}/|\mathbf{Z}|$.
+
+*Ecuaciones.*
+
+$$
+\text{fp} = \cos\theta_Z = \frac{R}{|\mathbf{Z}|},
+\qquad
+S = V_{\text{rms}}I_{\text{rms}} = \frac{V_{\text{rms}}^2}{|\mathbf{Z}|}
+$$
+
+*Solución.*
+$|\mathbf{Z}| = \sqrt{60^2 + 40^2} = 72.111\,\Omega$ y $\theta_Z = \tan^{-1}(40/60) = 33.69^\circ$:
+
+$$
+\text{fp} = \frac{60}{72.111} = 0.8321\ \text{atrasado}
+$$
+
+$$
+V_{\text{rms}} = \frac{150}{\sqrt{2}} = 106.07\,\text{V},
+\qquad
+I_{\text{rms}} = \frac{106.07}{72.111} = 1.4709\,\text{A},
+\qquad
+S = 106.07 \cdot 1.4709 = 156.0\,\text{VA}
+$$
+
+*Verificación.*
+Con los fasores de pico, $\mathbf{I} = 150\angle 10^\circ/(72.111\angle 33.69^\circ) = 2.0801\angle{-23.69^\circ}$ A y $\tfrac{1}{2}\mathbf{V}\mathbf{I}^* = 156.0\angle 33.69^\circ = 129.8 + j86.54$ VA: el módulo es la potencia aparente y el ángulo, el de la impedancia.
+La parte real coincide con $\tfrac{1}{2}|\mathbf{I}|^2R = \tfrac{1}{2}(2.0801)^2(60) = 129.8$ W, y $129.8/156.0 = 0.832$ es el factor de potencia.
+La fase de la tensión no interviene en ninguno de los dos resultados.
+
+??? example "Código del problema de práctica 11.9"
+
+    === "Python"
+
+        ```python title="problema_de_practica_11_9.py"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_9.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_11_9.m"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_9.m"
+        ```
+
 ### Ejemplo 11.10 del libro: factor de potencia visto desde la fuente
 
 Se piden el factor de potencia del circuito de la figura 11.18, visto desde la fuente de 30 V eficaces, y la potencia promedio que la fuente entrega (p. 472).
@@ -1325,6 +1867,70 @@ La suma, $110.66 + 14.75 = 125.41$ W, coincide con $I_{\text{rms}}^2\operatornam
 
         ```matlab title="ejemplo_11_10.m"
         --8<-- "src/course/apuntes/cap11/ejemplo_11_10.m"
+        ```
+
+#### Problema de práctica 11.10: factor de potencia de un circuito inductivo
+
+Se piden el factor de potencia del circuito de la figura 11.19, visto desde la fuente de 40 V eficaces, y la potencia promedio que entrega la fuente (p. 473).
+Respuesta del libro: 0.936 atrasado y 118 W.
+
+![Figura 11.19: fuente de 40∠0° V rms a la izquierda, con el + arriba; un resistor de 10 Ω en la línea superior lleva a un nodo del que baja un inductor de j4 Ω; desde ese nodo, un resistor de 8 Ω sigue hacia la derecha y baja por un capacitor de −j6 Ω hasta la línea inferior.](img/cap11/fig-11-19.png)
+
+*Planteo.*
+El factor de potencia que ve la fuente es el coseno del ángulo de la impedancia total: el resistor de 10 Ω en serie con el paralelo del inductor de $j4\,\Omega$ y la rama de $8 - j6\,\Omega$.
+La fuente está dada en valor eficaz, de modo que la potencia se calcula sin el factor $\tfrac{1}{2}$.
+
+*Ecuaciones.*
+
+$$
+\mathbf{Z} = 10 + \frac{j4(8 - j6)}{j4 + 8 - j6},
+\qquad
+\text{fp} = \cos(\angle\mathbf{Z}),
+\qquad
+P = V_{\text{rms}}I_{\text{rms}}\,\text{fp}
+$$
+
+*Solución.*
+El paralelo es $(24 + j32)/(8 - j2)$; multiplicando por el conjugado, con $8^2 + 2^2 = 68$, resulta $(128 + j304)/68 = 1.882 + j4.471\,\Omega$:
+
+$$
+\mathbf{Z} = 11.882 + j4.471 = 12.696\angle 20.62^\circ\,\Omega,
+\qquad
+\text{fp} = \cos 20.62^\circ = 0.9359\ \text{atrasado}
+$$
+
+porque la impedancia es inductiva.
+
+$$
+I_{\text{rms}} = \frac{40}{12.696} = 3.1507\,\text{A},
+\qquad
+P = (40)(3.1507)(0.9359) = 117.96\,\text{W}
+$$
+
+*Verificación.*
+La potencia promedio sólo se disipa en los dos resistores.
+El de 10 Ω lleva toda la corriente: $3.1507^2 \cdot 10 = 99.27$ W.
+Por el divisor de corriente, la rama de $8 - j6\,\Omega$ lleva $|\mathbf{I}_{86}| = 3.1507 \cdot 4/|8 - j2| = 3.1507 \cdot 0.48507 = 1.5283$ A, y su resistor disipa $1.5283^2 \cdot 8 = 18.69$ W.
+La suma, $99.27 + 18.69 = 117.96$ W, es la potencia de la fuente; un análisis `.ac` en ngspice con $\omega = 1$ rad/s ($L = 4$ H, $C = 1/6$ F) da los mismos 117.956 W y fp 0.93595.
+
+??? example "Código del problema de práctica 11.10"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_10.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_11_10.py"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_10.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_11_10.m"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_10.m"
         ```
 
 *Libro: sección 11.5, ecuaciones (11.32)–(11.39), figuras 11.18 y 11.19, ejemplos 11.9 y 11.10, pp. 470–473.*
@@ -1479,7 +2085,7 @@ Dibujado en el plano complejo, $\mathbf{S}$ es la hipotenusa de un triángulo re
 Por eso bastan dos datos de una carga (por ejemplo, $P$ y el fp) para completar los demás.
 Es el triángulo de impedancia ($R$, $X$, $|\mathbf{Z}|$, figura 11.21b) multiplicado por $I_{\text{rms}}^2$, por eso los ángulos coinciden.
 Con $Q > 0$ el triángulo queda en el primer cuadrante (fp atrasado) y con $Q < 0$, en el cuarto (fp adelantado), como en la figura 11.22; en el segundo y tercer cuadrante ($P < 0$) sólo puede estar un elemento que entrega potencia promedio, como una fuente o un circuito activo.
-Las gráficas del ejemplo de la sección 11.8 dibujan dos triángulos de potencia.
+Las gráficas del ejemplo propio 11.6 dibujan dos triángulos de potencia.
 
 ### Ejemplo 11.11 del libro: potencia compleja a partir de las senoides
 
@@ -1534,6 +2140,52 @@ El triángulo de potencia cierra: $\sqrt{22.5^2 + 38.97^2} = 45$ VA.
 
         ```matlab title="ejemplo_11_11.m"
         --8<-- "src/course/apuntes/cap11/ejemplo_11_11.m"
+        ```
+
+#### Problema de práctica 11.11: potencia compleja a partir de los fasores eficaces
+
+Una carga tiene $\mathbf{V}_{\text{rms}} = 110\angle 85^\circ$ V e $\mathbf{I}_{\text{rms}} = 0.4\angle 15^\circ$ A; se piden las potencias compleja, aparente, real y reactiva, el factor de potencia y la impedancia (p. 476).
+Respuesta del libro: $44\angle 70^\circ$ VA, 44 VA; 15.05 W, 41.35 VAR; 0.342 atrasado, $94.06 + j258.4\,\Omega$.
+
+*Planteo.*
+Los fasores ya son eficaces, de modo que $\mathbf{S} = \mathbf{V}_{\text{rms}}\mathbf{I}_{\text{rms}}^*$ sin el factor $\tfrac{1}{2}$; con la convención pasiva es potencia absorbida.
+Todo lo pedido se lee en $\mathbf{S}$, salvo la impedancia, que es el cociente de los fasores.
+
+*Ecuaciones.*
+
+$$
+\mathbf{S} = \mathbf{V}_{\text{rms}}\mathbf{I}_{\text{rms}}^*,
+\qquad
+\mathbf{Z} = \frac{\mathbf{V}_{\text{rms}}}{\mathbf{I}_{\text{rms}}}
+$$
+
+*Solución.*
+
+$$
+\mathbf{S} = (110\angle 85^\circ)(0.4\angle{-15^\circ}) = 44\angle 70^\circ = 15.05 + j41.35\,\text{VA}
+$$
+
+- a) Potencia compleja $44\angle 70^\circ$ VA; potencia aparente 44 VA.
+- b) Potencia real 15.05 W; potencia reactiva 41.35 VAR.
+- c) Factor de potencia $\cos 70^\circ = 0.342$ atrasado, porque $Q > 0$; impedancia $\mathbf{Z} = 110\angle 85^\circ/0.4\angle 15^\circ = 275\angle 70^\circ = 94.06 + j258.4\,\Omega$, inductiva.
+
+*Verificación.*
+Con la forma $I_{\text{rms}}^2\mathbf{Z}$ de (11.46): $0.16\,(94.06 + j258.4) = 15.05 + j41.35$ VA.
+Con $V_{\text{rms}}^2/\mathbf{Z}^*$: $12\,100/(275\angle{-70^\circ}) = 44\angle 70^\circ$ VA.
+El ángulo de $\mathbf{S}$ y el de $\mathbf{Z}$ son el mismo, 70°, la diferencia entre las fases de la tensión y de la corriente.
+
+??? example "Código del problema de práctica 11.11"
+
+    === "Python"
+
+        ```python title="problema_de_practica_11_11.py"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_11.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_11_11.m"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_11.m"
         ```
 
 ### Ejemplo 11.12 del libro: una carga dada por su potencia aparente y su factor de potencia
@@ -1603,7 +2255,62 @@ Con la corriente y la impedancia, $I_{\text{rms}}^2\mathbf{Z} = 100^2(1.0272 + j
 !!! warning "Errata del libro"
     Ejemplo 11.12, p. 477, dice «$O = S\operatorname{sen}\theta = 12\,000 \times 0.517 = 6.204$ kVA»; debe decir $Q = S\operatorname{sen}\theta = 6.204$ kVAR, porque es la potencia reactiva, que se mide en VAR; la línea siguiente del libro ya escribe $\mathbf{S} = 10.272 + j6.204$ kVA, con la letra correcta.
 
-### Ejemplo: el flujo de potencia por una línea entre dos barras
+#### Problema de práctica 11.12: una carga capacitiva dada por su potencia reactiva
+
+Una fuente senoidal entrega 10 kVAR a la carga $\mathbf{Z} = 250\angle{-75^\circ}\,\Omega$; se piden el factor de potencia, la potencia aparente y la tensión de pico (p. 477).
+Respuesta del libro: 0.2588 adelantado, 10.35 kVA (el libro escribe «+10.35 kVA») y 2.275 kV.
+
+*Planteo.*
+El ángulo de la potencia compleja es el de la impedancia, $-75^\circ$: la carga es capacitiva y la potencia reactiva que absorbe es negativa, $Q = -10$ kVAR; los 10 kVAR del enunciado son el módulo.
+Conocidos $Q$ y el ángulo, el triángulo de potencia da $S = |Q|/|\operatorname{sen}\theta|$, y de $S = V_{\text{rms}}^2/|\mathbf{Z}|$ sale la tensión.
+
+*Ecuaciones.*
+
+$$
+\text{fp} = \cos\theta,
+\qquad
+S = \frac{|Q|}{|\operatorname{sen}\theta|},
+\qquad
+V_{\text{rms}} = \sqrt{S\,|\mathbf{Z}|},
+\qquad
+V_m = \sqrt{2}\,V_{\text{rms}}
+$$
+
+*Solución.*
+
+$$
+\text{fp} = \cos(-75^\circ) = 0.2588\ \text{adelantado},
+\qquad
+S = \frac{10}{0.96593} = 10.353\,\text{kVA}
+$$
+
+$$
+V_{\text{rms}} = \sqrt{10\,353 \cdot 250} = 1608.8\,\text{V},
+\qquad
+V_m = \sqrt{2}\,(1608.8) = 2275\,\text{V} = 2.275\,\text{kV}
+$$
+
+La potencia real es $S\,\text{fp} = 2.679$ kW: una carga con fp tan bajo toma casi cuatro veces más potencia aparente que la real.
+
+*Verificación.*
+Con la tensión obtenida, $V_{\text{rms}}^2/\mathbf{Z}^* = 1608.8^2/(250\angle 75^\circ) = 10.353\angle{-75^\circ} = 2.679 - j10.000$ kVA: la potencia reactiva de partida, con su signo.
+La corriente eficaz es $1608.8/250 = 6.435$ A, y $I_{\text{rms}}^2|X| = 6.435^2 \cdot 250\operatorname{sen}75^\circ = 10.00$ kVAR.
+
+??? example "Código del problema de práctica 11.12"
+
+    === "Python"
+
+        ```python title="problema_de_practica_11_12.py"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_12.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_11_12.m"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_12.m"
+        ```
+
+### Ejemplo propio 11.4: el flujo de potencia por una línea entre dos barras
 
 Ejemplo original, con datos supuestos: es la línea de 132 kV y 80 km de los ejemplos del capítulo 9, con sus mismos datos supuestos.
 Las barras A y B de una red trifásica de 50 Hz están unidas por una línea de impedancia serie $\mathbf{Z} = 9.6 + j32\,\Omega$ por fase (modelo de línea corta).
@@ -1619,11 +2326,15 @@ $$
 (en el capítulo 9 eran $107.78\angle 0^\circ$ y $105.2\angle{-12^\circ}$ kV de pico; $74.388\sqrt{3} = 128.84$ kV).
 Conviene usar $V_B$ con cuatro o cinco cifras: la potencia reactiva de este ejemplo es la diferencia de dos números grandes, y redondear la tensión de B a 128.8 kV cambia $Q_A$ de $-7.81$ a $-7.64$ Mvar.
 
-![Esquema propio del ejemplo, por fase y en valores eficaces: a la izquierda la fuente VA = 76.210∠0° kV de la barra A y a la derecha la fuente VB = 74.388∠−12° kV de la barra B, las dos con el + arriba y unidas abajo por el neutro; entre las barras, la línea de 132 kV y 80 km, un resistor R = 9.6 Ω en serie con un inductor jX = j32 Ω, recorrida por la corriente I de A hacia B; SA sale de A y SB llega a B (datos supuestos).](img/cap11/esquema-dos-barras.png)
+![Esquema del ejemplo propio 11.4, por fase y en valores eficaces: a la izquierda la fuente VA = 76.210∠0° kV de la barra A y a la derecha la fuente VB = 74.388∠−12° kV de la barra B, las dos con el + arriba y unidas abajo por el neutro; entre las barras, la línea de 132 kV y 80 km, un resistor R = 9.6 Ω en serie con un inductor jX = j32 Ω, recorrida por la corriente I de A hacia B; SA sale de A y SB llega a B (datos supuestos).](img/cap11/esquema-dos-barras.png)
 
 - a) Calcular la corriente eficaz de la línea.
 - b) Calcular la potencia compleja trifásica que sale de A hacia la línea, la que llega a B y las pérdidas de la línea.
 - c) Deducir la fórmula de la potencia transportada por una línea sin resistencia y compararla con el resultado exacto.
+
+*Planteo.*
+Cada barra se representa por una fuente de tensión de fase, en valores eficaces, y la línea por su impedancia serie: la LTK da la corriente.
+Con ella, (11.41) da la potencia compleja de cada extremo por fase, que multiplicada por tres es la trifásica, y (11.46) aplicada a la línea da sus pérdidas, que deben ser la diferencia entre lo que sale de A y lo que llega a B.
 
 *a) Corriente.*
 
@@ -1679,6 +2390,27 @@ El cálculo exacto da otro resultado ($-7.81$ Mvar), porque con $X/R = 3.3$ la r
 
 La gráfica muestra los dos efectos: a la izquierda, que la fórmula sin resistencia sigue a la exacta en el rango de ángulos pequeños de la operación normal; a la derecha, que al agregar resistencia con $\delta$ fijo la potencia activa casi no cambia, mientras que $Q_A$ cae, se anula con $X/R = 4.49$ y termina en $-7.81$ Mvar.
 Las reglas «$P$ sigue a los ángulos, $Q$ sigue a los módulos» son tanto más exactas cuanto mayor es $X/R$, como en las líneas de 220 kV o más; en las de distribución hay que hacer el cálculo completo.
+
+??? example "Código del ejemplo propio 11.4"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap11/propio_11_4.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_11_4.py"
+        --8<-- "src/course/apuntes/cap11/propio_11_4.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_11_4.m"
+        --8<-- "src/course/apuntes/cap11/propio_11_4.m"
+        ```
+
 
 *Libro: sección 11.6, ecuaciones (11.40)–(11.51), figuras 11.20–11.22, ejemplos 11.11 y 11.12, pp. 473–477.*
 
@@ -1803,6 +2535,77 @@ De cada 100 W que entrega la fuente, 78.9 llegan a la carga, y la tensión de la
         --8<-- "src/course/apuntes/cap11/ejemplo_11_13.m"
         ```
 
+#### Problema de práctica 11.13: la tensión de la fuente a partir de la potencia de un resistor
+
+En el circuito de la figura 11.25 el resistor de 60 Ω absorbe 240 W y su corriente tiene fase cero; se piden la tensión $\mathbf{V}$ de la fuente, la potencia compleja de cada rama y la total (p. 479).
+Respuesta del libro: $\mathbf{V} = 240.67\angle 21.45^\circ$ V rms; resistor de 20 Ω, 656 VA; rama de $30 - j10\,\Omega$, $480 - j160$ VA; rama de $60 + j20\,\Omega$, $240 + j80$ VA; total, $1376 - j80$ VA.
+
+![Figura 11.25: fuente V a la izquierda, con el + arriba; un resistor de 20 Ω en la línea superior lleva a un nodo del que bajan dos ramas: un resistor de 30 Ω en serie con un capacitor de −j10 Ω, y a la derecha un inductor de j20 Ω en serie con un resistor de 60 Ω.](img/cap11/fig-11-25.png)
+
+*Planteo.*
+Los valores son eficaces.
+Se llama b al nodo del que bajan las dos ramas; $\mathbf{I}_2$ es la corriente de la rama de $60 + j20\,\Omega$ e $\mathbf{I}_1$ la de la rama de $30 - j10\,\Omega$.
+La potencia del resistor de 60 Ω fija el módulo de $\mathbf{I}_2$, y el enunciado fija su fase en cero; desde ahí el circuito se recorre hacia la fuente con la ley de Ohm, la LCK y la LTK.
+
+*Ecuaciones.*
+
+$$
+|\mathbf{I}_2|^2(60) = 240,
+\qquad
+\mathbf{V}_b = (60 + j20)\,\mathbf{I}_2,
+\qquad
+\mathbf{I}_1 = \frac{\mathbf{V}_b}{30 - j10},
+\qquad
+\mathbf{V} = 20(\mathbf{I}_1 + \mathbf{I}_2) + \mathbf{V}_b
+$$
+
+*Solución.*
+$\mathbf{I}_2 = \sqrt{240/60} = 2\angle 0^\circ$ A, y
+
+$$
+\mathbf{V}_b = 120 + j40\,\text{V},
+\qquad
+\mathbf{I}_1 = \frac{(120 + j40)(30 + j10)}{1000} = 3.2 + j2.4\,\text{A},
+\qquad
+\mathbf{I} = \mathbf{I}_1 + \mathbf{I}_2 = 5.2 + j2.4\,\text{A}
+$$
+
+$$
+\mathbf{V} = 20(5.2 + j2.4) + 120 + j40 = 224 + j88 = 240.67\angle 21.45^\circ\,\text{V}
+$$
+
+| Rama | Cálculo | $\mathbf{S}$ (VA) |
+|:--|:--|--:|
+| Resistor de 20 Ω | $\lvert\mathbf{I}\rvert^2(20) = 32.8 \cdot 20$ | 656 |
+| $30 - j10\,\Omega$ | $\lvert\mathbf{I}_1\rvert^2(30 - j10) = 16(30 - j10)$ | $480 - j160$ |
+| $60 + j20\,\Omega$ | $\lvert\mathbf{I}_2\rvert^2(60 + j20) = 4(60 + j20)$ | $240 + j80$ |
+| Total | | $1376 - j80$ |
+
+*Verificación.*
+La fuente entrega $\mathbf{V}\mathbf{I}^* = (224 + j88)(5.2 - j2.4) = 1376 - j80$ VA, la suma de las tres ramas: la conservación de la potencia compleja (11.56).
+La parte real de la rama de $60 + j20\,\Omega$ es 240 W, el dato de partida.
+Un análisis `.ac` en ngspice con la tensión obtenida ($240.666\angle 21.448^\circ$ V, $\omega = 1$ rad/s, $C = 0.1$ F, $L = 20$ H) da las mismas potencias de rama.
+
+??? example "Código del problema de práctica 11.13"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_13.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_11_13.py"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_13.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_11_13.m"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_13.m"
+        ```
+
 ### Ejemplo 11.14 del libro: dos cargas en paralelo
 
 En el circuito de la figura 11.26, una fuente de $120\angle 10^\circ$ V eficaces alimenta en paralelo $\mathbf{Z}_1 = 60\angle{-30^\circ}\,\Omega$ y $\mathbf{Z}_2 = 40\angle 45^\circ\,\Omega$; se piden la potencia aparente, la real y la reactiva totales y el factor de potencia que ve la fuente (p. 480).
@@ -1875,7 +2678,64 @@ La impedancia equivalente del paralelo, $\mathbf{Z}_1\mathbf{Z}_2/(\mathbf{Z}_1 
 !!! warning "Errata del libro"
     Ejemplo 11.14, p. 480, dice $\mathbf{I}_t = (1.532 + j1.286) + (2.457 - j1.721) = 4 - j0.435 = 4.024\angle{-6.21^\circ}$ A y $\mathbf{S}_s = 482.88\angle 16.21^\circ = 463 + j135$ VA; debe decir $3.989 - j0.435 = 4.013\angle{-6.22^\circ}$ A y $\mathbf{S}_s = 481.6\angle 16.22^\circ = 462.4 + j134.6$ VA, porque $1.532 + 2.457 = 3.989$; con la suma correcta, la comprobación coincide con el total calculado antes.
 
-### Ejemplo: el balance de potencia de un alimentador con varias cargas
+#### Problema de práctica 11.14: dos cargas dadas por su potencia y su factor de potencia
+
+Dos cargas en paralelo toman 2 kW con fp 0.75 adelantado y 4 kW con fp 0.95 atrasado; se piden el factor de potencia del conjunto y la potencia compleja que entrega la fuente (p. 480).
+Respuesta del libro: 0.9972 adelantado y $6 - j0.4495$ kVA.
+
+*Planteo.*
+De cada carga se conocen $P$ y el fp: el triángulo de potencia da $|Q| = P\tan(\cos^{-1}\text{fp})$, negativa para la carga adelantada (capacitiva) y positiva para la atrasada (inductiva).
+Por la conservación (11.56), la fuente entrega la suma de las dos potencias complejas, y el fp del conjunto es $P/S$ de esa suma.
+
+*Ecuaciones.*
+
+$$
+\mathbf{S}_k = P_k \pm jP_k\tan(\cos^{-1}\text{fp}_k),
+\qquad
+\mathbf{S} = \mathbf{S}_1 + \mathbf{S}_2,
+\qquad
+\text{fp} = \frac{P}{|\mathbf{S}|}
+$$
+
+*Solución.*
+$\tan(\cos^{-1}0.75) = 0.88192$ y $\tan(\cos^{-1}0.95) = 0.32868$:
+
+$$
+\mathbf{S}_1 = 2 - j1.7638\,\text{kVA},
+\qquad
+\mathbf{S}_2 = 4 + j1.3147\,\text{kVA},
+\qquad
+\mathbf{S} = 6 - j0.4491\,\text{kVA}
+$$
+
+$$
+|\mathbf{S}| = 6.0168\,\text{kVA},
+\qquad
+\text{fp} = \frac{6}{6.0168} = 0.9972\ \text{adelantado}
+$$
+
+porque la potencia reactiva total es negativa.
+El libro escribe $-j0.4495$ kVA; la diferencia está en la cuarta cifra.
+
+*Verificación.*
+Las potencias aparentes no se suman: $2/0.75 + 4/0.95 = 2.667 + 4.211 = 6.877$ kVA, contra los 6.017 kVA del conjunto.
+Como caso límite, si la carga capacitiva fuera resistiva (fp 1), el conjunto tendría $\mathbf{S} = 6 + j1.3147$ kVA y fp 0.977 atrasado: la carga adelantada compensa casi toda la potencia reactiva de la atrasada.
+
+??? example "Código del problema de práctica 11.14"
+
+    === "Python"
+
+        ```python title="problema_de_practica_11_14.py"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_14.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_11_14.m"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_14.m"
+        ```
+
+### Ejemplo propio 11.5: el balance de potencia de un alimentador con varias cargas
 
 Ejemplo original, con datos supuestos: las impedancias de los tramos, de las cargas y del banco se eligieron para el ejemplo, del orden de las de un alimentador rural de media tensión.
 Un alimentador radial de 13.2 kV y 50 Hz sale de la barra S de una subestación, cuya tensión se mantiene en $13.2/\sqrt{3} = 7.621$ kV eficaces de fase, y recorre dos tramos.
@@ -1889,11 +2749,15 @@ En el equivalente por fase:
 | Carga C | C y neutro | $80 + j40\,\Omega$ |
 | Banco de capacitores | C y neutro | $-j250\,\Omega$ (12.73 µF) |
 
-![Esquema propio del alimentador, por fase: la fuente VS = 7.621∠0° kV de la barra S, con el + arriba, entrega I1 al tramo 1 (1.2 Ω y j2.4 Ω en serie) hasta la barra B, de la que baja la carga B (60 Ω y j30 Ω en serie); el tramo 2 (0.9 Ω y j1.8 Ω) sigue hasta la barra C, de la que bajan la carga C (80 Ω y j40 Ω) y el banco de −j250 Ω; todas las ramas cierran por el neutro, abajo.](img/cap11/esquema-alimentador.png)
+![Esquema del ejemplo propio 11.5, el alimentador, por fase: la fuente VS = 7.621∠0° kV de la barra S, con el + arriba, entrega I1 al tramo 1 (1.2 Ω y j2.4 Ω en serie) hasta la barra B, de la que baja la carga B (60 Ω y j30 Ω en serie); el tramo 2 (0.9 Ω y j1.8 Ω) sigue hasta la barra C, de la que bajan la carga C (80 Ω y j40 Ω) y el banco de −j250 Ω; todas las ramas cierran por el neutro, abajo.](img/cap11/esquema-alimentador.png)
 
 - a) Calcular las tensiones de las barras B y C.
 - b) Calcular la potencia compleja trifásica de cada elemento y comprobar el balance.
 - c) Comparar la suma de las potencias aparentes con la potencia aparente de la fuente.
+
+*Planteo.*
+La tensión de la barra S es conocida; las incógnitas son las tensiones de las barras B y C, que resultan del análisis nodal por fase.
+Con ellas, cada elemento recibe la forma de (11.46) que corresponde a lo que se conoce de él (su corriente o su tensión), y la conservación (11.56) se comprueba sumando la tabla.
 
 *a) Tensiones.*
 Con $\mathbf{Y} = 1/\mathbf{Z}$ para cada elemento, la LCK en B y en C (análisis nodal, capítulo 10) da
@@ -1955,6 +2819,27 @@ Un análisis `.ac` a 50 Hz en ngspice (fuente de 7621.02 V, inductancias de 7.63
 *Interpretación.*
 Un programa de flujo de potencia hace el cálculo inverso: en la red real no se conocen las impedancias de las cargas sino sus potencias ($P$ y $Q$ de cada barra), y se buscan las tensiones de barra que cierran el balance de cada fila de la tabla.
 Como la potencia de una carga depende del cuadrado de la tensión, el problema deja de ser lineal y se resuelve por iteraciones (Newton-Raphson, en el curso), pero la ecuación que se itera es (11.56) aplicada a cada barra.
+
+??? example "Código del ejemplo propio 11.5"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap11/propio_11_5.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_11_5.py"
+        --8<-- "src/course/apuntes/cap11/propio_11_5.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_11_5.m"
+        --8<-- "src/course/apuntes/cap11/propio_11_5.m"
+        ```
+
 
 *Libro: sección 11.7, ecuaciones (11.52)–(11.56), figuras 11.23–11.26, ejemplos 11.13 y 11.14, pp. 477–480.*
 
@@ -2120,18 +3005,65 @@ El capacitor soporta el pico de la tensión, $120\sqrt{2} = 169.7$ V, y por eso 
         --8<-- "src/course/apuntes/cap11/ejemplo_11_15.m"
         ```
 
-### Ejemplo: un banco de capacitores para una planta industrial
+#### Problema de práctica 11.15: la capacitancia que lleva el factor de potencia a 1
+
+Una carga de 140 kVAR con fp 0.85 atrasado está alimentada por una línea de 110 V eficaces y 60 Hz; se pide la capacitancia en paralelo que lleva el fp a 1 (p. 483).
+Respuesta del libro: 30.69 mF.
+
+*Planteo.*
+Con fp unitario la potencia reactiva total debe ser cero ($\theta_2 = 0$ en (11.58)): el capacitor aporta toda la potencia reactiva de la carga, $Q_C = Q_1 = 140$ kVAR.
+La capacitancia resulta de (11.60) con $\omega = 2\pi \cdot 60 = 377$ rad/s.
+
+*Ecuaciones.*
+
+$$
+Q_C = Q_1 - P\tan\theta_2 = Q_1,
+\qquad
+C = \frac{Q_C}{\omega V_{\text{rms}}^2}
+$$
+
+*Solución.*
+
+$$
+C = \frac{140\,000}{2\pi \cdot 60 \cdot 110^2} = \frac{140\,000}{4\,561\,593} = 30.69\,\text{mF}
+$$
+
+La potencia real de la carga es $P = Q_1/\tan(\cos^{-1}0.85) = 140/0.61974 = 225.9$ kW.
+
+*Verificación.*
+Con las corrientes de la subsección «La misma fórmula con las corrientes»: la carga toma $S_1/V = (225.9/0.85)/0.110 = 2416.0$ A, con una componente en cuadratura $2416.0\operatorname{sen}31.79^\circ = 1272.7$ A; el capacitor lleva $\omega CV = 377 \cdot 0.03069 \cdot 110 = 1272.7$ A, la misma, y la corriente de línea queda en la componente activa, $P/V = 2053.6$ A.
+La reactancia del capacitor es $1/(\omega C) = 0.0864\,\Omega$: con una tensión de 110 V, 140 kVAR exigen una capacitancia de decenas de milifarads.
+
+??? example "Código del problema de práctica 11.15"
+
+    === "Python"
+
+        ```python title="problema_de_practica_11_15.py"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_15.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_11_15.m"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_15.m"
+        ```
+
+### Ejemplo propio 11.6: un banco de capacitores para una planta industrial
 
 Ejemplo original, con datos supuestos: la potencia de la planta, su factor de potencia y la impedancia del alimentador se eligieron para el ejemplo.
 Una planta industrial consume 3 MW con fp 0.78 atrasado; está conectada a una barra de 13.2 kV, 50 Hz, por un alimentador de $1.5 + j3.0\,\Omega$ por fase.
 Se instalará en la barra de la planta un banco trifásico de capacitores en estrella para llevar el fp a 0.95; se supone que la tensión en la planta se mantiene en 13.2 kV en los dos casos (el regulador de la subestación ajusta la tensión de envío).
 
-![Esquema propio del ejemplo, por fase: la fuente VS de la subestación, con el + arriba, entrega la corriente I al alimentador (1.5 Ω y j3.0 Ω en serie), que llega a la barra P de la planta, a 7.621∠0° kV de fase (13.2 kV entre fases); de la barra bajan el banco, un capacitor de 25.96 µF con su interruptor, y la planta de 3 MW con fp 0.78 atrasado, dibujada como un resistor R en serie con un inductor jX.](img/cap11/esquema-banco-planta.png)
+![Esquema del ejemplo propio 11.6, por fase: la fuente VS de la subestación, con el + arriba, entrega la corriente I al alimentador (1.5 Ω y j3.0 Ω en serie), que llega a la barra P de la planta, a 7.621∠0° kV de fase (13.2 kV entre fases); de la barra bajan el banco, un capacitor de 25.96 µF con su interruptor, y la planta de 3 MW con fp 0.78 atrasado, dibujada como un resistor R en serie con un inductor jX.](img/cap11/esquema-banco-planta.png)
 
 - a) Calcular la potencia reactiva del banco y la capacitancia por fase.
 - b) Calcular la corriente del alimentador y sus pérdidas, antes y después.
 - c) Calcular la tensión que debe tener la subestación en cada caso.
 - d) Evaluar si conviene llevar el fp hasta 1.
+
+*Planteo.*
+El banco no cambia la potencia activa de la planta, sólo la reactiva que llega por el alimentador: (11.57)–(11.60) dan su potencia y su capacitancia por fase.
+Con la tensión de la planta fija, la corriente del alimentador resulta de la potencia compleja de la planta y su banco, y con ella se calculan las pérdidas y, por la LTK, la tensión de envío, antes y después.
 
 *a) El banco.*
 $\theta_1 = \cos^{-1}0.78 = 38.74^\circ$ y $\theta_2 = \cos^{-1}0.95 = 18.19^\circ$; con (11.57)–(11.59),
@@ -2186,6 +3118,27 @@ Además, con la carga reducida (de noche, por ejemplo) un banco fijo grande deja
 *Verificación.*
 En ngspice, a 50 Hz, con la planta representada por la impedancia que consume 1 MW y 802.3 kvar por fase a 7621 V ($35.34\,\Omega$ en serie con 90.24 mH), el alimentador y una fuente de la tensión de envío calculada, la tensión en la planta resulta $7621.02\angle 0^\circ$ V en los dos casos, y la corriente de la fuente, $131.22 - j105.27$ A antes ($168.2\angle{-38.74^\circ}$ A) y $131.22 - j43.13$ A después ($138.1\angle{-18.19^\circ}$ A), con el capacitor de 25.956 µF.
 Con 4000 horas anuales equivalentes a plena carga (dato supuesto), los 41.5 kW de pérdidas evitados son unos 166 MWh por año.
+
+??? example "Código del ejemplo propio 11.6"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap11/propio_11_6.cir"
+        ```
+
+    === "Python"
+
+        ```python title="propio_11_6.py"
+        --8<-- "src/course/apuntes/cap11/propio_11_6.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_11_6.m"
+        --8<-- "src/course/apuntes/cap11/propio_11_6.m"
+        ```
+
 
 *Libro: sección 11.8, ecuaciones (11.57)–(11.61), figuras 11.27–11.29, ejemplo 11.15, pp. 481–483.*
 
@@ -2285,6 +3238,66 @@ En ngspice ($\omega = 1$ rad/s, $L = 10$ H, $C = 1/6$ F) la tensión de la carga
 !!! warning "Errata del libro"
     Ejemplo 11.16, p. 485, dice $\mathbf{S} = 150^2(8 - j6)/(20^2 + 4^2) = 423.7 - j324.6$ VA; debe decir $432.7 - j324.5$ VA, porque $22\,500 \times 8/416 = 432.7$ y $22\,500 \times 6/416 = 324.5$; los dígitos de la parte real están cambiados de lugar, y la línea siguiente del libro ya da la lectura correcta, 432.7 W.
 
+#### Problema de práctica 11.16: un wattímetro a la salida de la fuente
+
+Se pide la indicación del wattímetro del circuito de la figura 11.33 (p. 486).
+Respuesta del libro: 1437 W.
+
+![Figura 11.33: fuente de 120∠30° V rms a la izquierda, con el + arriba; la línea superior pasa por la bobina de corriente del wattímetro, con su terminal ± hacia la fuente, y sigue por un resistor de 4 Ω y un capacitor de −j2 Ω hasta un nodo del que bajan, en paralelo, un inductor de j9 Ω y un resistor de 12 Ω; la bobina de tensión tiene su terminal ± unido a la salida de la bobina de corriente y el otro, a la línea inferior.](img/cap11/fig-11-33.png)
+
+*Planteo.*
+La bobina de corriente lleva la corriente que sale de la fuente, y la bobina de tensión está conectada entre la salida de la bobina de corriente y la línea inferior, es decir, sobre la fuente.
+Por (11.63), el wattímetro indica $\operatorname{Re}(\mathbf{V}_s\mathbf{I}^*)$: la potencia promedio que entrega la fuente al resto del circuito.
+Los valores son eficaces.
+
+*Ecuaciones.*
+
+$$
+\mathbf{Z} = 4 - j2 + (j9 \parallel 12),
+\qquad
+\mathbf{I} = \frac{\mathbf{V}_s}{\mathbf{Z}},
+\qquad
+P = \operatorname{Re}(\mathbf{V}_s\mathbf{I}^*) = \frac{V_s^2\,R_{\mathbf{Z}}}{|\mathbf{Z}|^2}
+$$
+
+*Solución.*
+El paralelo es $j108/(12 + j9) = j108(12 - j9)/225 = 4.32 + j5.76\,\Omega$, y
+
+$$
+\mathbf{Z} = 8.32 + j3.76 = 9.130\angle 24.32^\circ\,\Omega,
+\qquad
+\mathbf{I} = \frac{120\angle 30^\circ}{9.130\angle 24.32^\circ} = 13.143\angle 5.68^\circ\,\text{A}
+$$
+
+$$
+P = (120)(13.143)\cos(30^\circ - 5.68^\circ) = \frac{120^2 \cdot 8.32}{83.36} = 1437.2\,\text{W}
+$$
+
+*Verificación.*
+La potencia promedio se disipa sólo en los dos resistores.
+El de 4 Ω lleva toda la corriente, $13.143^2 \cdot 4 = 690.98$ W; la tensión del paralelo es $|\mathbf{I}|\,|4.32 + j5.76| = 13.143 \cdot 7.2 = 94.63$ V, y el de 12 Ω disipa $94.63^2/12 = 746.26$ W.
+La suma, 1437.24 W, es la indicación; un análisis `.ac` en ngspice con la bobina de corriente representada por una fuente de 0 V ($\omega = 1$ rad/s, $C = 0.5$ F, $L = 9$ H) da 1437.236 W.
+
+??? example "Código del problema de práctica 11.16"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_16.cir"
+        ```
+
+    === "Python"
+
+        ```python title="problema_de_practica_11_16.py"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_16.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_11_16.m"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_16.m"
+        ```
+
 ### 11.9.2 Costo del consumo de electricidad
 
 El modelo de facturación de la sección 1.7 cobraba sólo la energía; aquí se agrega el factor de potencia.
@@ -2347,6 +3360,48 @@ El cargo de demanda es el 41 % de la factura, y el precio medio resulta de $19\,
         --8<-- "src/course/apuntes/cap11/ejemplo_11_17.m"
         ```
 
+#### Problema de práctica 11.17: la factura de una fábrica de papel
+
+Una fábrica de papel tuvo en el mes una demanda máxima de 32 000 kW y consumió 500 MWh; se pide su factura con la tarifa en dos partes del ejemplo 11.17 (p. 487).
+Respuesta del libro: USD 186 500.
+
+*Planteo.*
+Es (11.64) con la tarifa del ejemplo 11.17: USD 5.00 por kW de demanda máxima, 8 centavos por kWh para los primeros 50 000 kWh y 5 centavos por kWh para el resto.
+La energía, $500\ \text{MWh} = 500\,000$ kWh, se reparte en 50 000 kWh del primer escalón y 450 000 kWh del segundo.
+
+*Ecuaciones.*
+
+$$
+\text{Costo} = c_d\,D_{\text{máx}} + c_1W_1 + c_2(W - W_1)
+$$
+
+*Solución.*
+
+| Cargo | Cálculo | Importe |
+|:--|:--|--:|
+| Demanda | $5.00 \times 32\,000$ | USD 160 000 |
+| Energía, primeros 50 000 kWh | $0.08 \times 50\,000$ | USD 4000 |
+| Energía, 450 000 kWh restantes | $0.05 \times 450\,000$ | USD 22 500 |
+| Total del mes | | USD 186 500 |
+
+*Verificación.*
+Con toda la energía al precio del segundo escalón más el sobreprecio de los primeros 50 000 kWh: $0.05 \times 500\,000 + 0.03 \times 50\,000 = 26\,500$ USD de energía, que con los 160 000 USD de demanda dan los mismos 186 500 USD.
+Aquí el cargo de demanda es el 86 % de la factura: la demanda máxima, 32 MW, es grande en relación con la energía del mes (sostenida, daría 500 MWh en menos de 16 horas), y la tarifa cobra la capacidad reservada.
+
+??? example "Código del problema de práctica 11.17"
+
+    === "Python"
+
+        ```python title="problema_de_practica_11_17.py"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_17.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_11_17.m"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_17.m"
+        ```
+
 ### Ejemplo 11.18 del libro: multa por factor de potencia
 
 Una carga de 300 kW, alimentada a 13 kV eficaces, trabaja 520 h al mes con factor de potencia 0.8; se pide el costo mensual con una tarifa de 6 centavos por kWh, una multa del 0.1 % del cargo de energía por cada 0.01 de fp por debajo de 0.85 y un crédito igual por cada 0.01 por encima (p. 488).
@@ -2401,7 +3456,56 @@ Con esta tarifa la multa es el 0.5 % de la factura; un cargo de demanda en kVA t
         --8<-- "src/course/apuntes/cap11/ejemplo_11_18.m"
         ```
 
-### Ejemplo: una factura con cargo por demanda y recargo por factor de potencia
+#### Problema de práctica 11.18: un horno de inducción con crédito por factor de potencia
+
+Un horno de inducción de 800 kW con fp 0.88 trabaja 20 h por día durante 26 días al mes; se pide la factura con la tarifa del ejemplo 11.18 (p. 488).
+Respuesta del libro: USD 24 885.12.
+
+*Planteo.*
+La tarifa del ejemplo 11.18 cobra 6 centavos por kWh y, como el fp supera 0.85, corresponde un crédito del 0.1 % del cargo de energía por cada 0.01 de exceso.
+El exceso es $0.88 - 0.85 = 0.03$, tres centésimas: un crédito del 0.3 %, que se expresa, como en el ejemplo, como una energía $\Delta W$ que se descuenta.
+
+*Ecuaciones.*
+
+$$
+W = P\,t,
+\qquad
+\Delta W = W\,\frac{n \cdot 0.1}{100},
+\qquad
+\text{Costo} = c\,(W - \Delta W)
+$$
+
+*Solución.*
+
+$$
+W = 800\,\text{kW} \cdot 20\,\text{h} \cdot 26 = 416\,000\,\text{kWh},
+\qquad
+\Delta W = 416\,000 \cdot \frac{3 \cdot 0.1}{100} = 1248\,\text{kWh}
+$$
+
+$$
+\text{Costo} = 0.06 \cdot (416\,000 - 1248) = 0.06 \cdot 414\,752 = 24\,885.12\ \text{USD}
+$$
+
+*Verificación.*
+Con los dos conceptos por separado: el cargo de energía es $0.06 \cdot 416\,000 = 24\,960$ USD y el crédito, el 0.3 % de ese cargo, 74.88 USD; la diferencia es 24 885.12 USD.
+Si el fp fuera exactamente 0.85 no habría crédito y la factura sería de 24 960 USD.
+
+??? example "Código del problema de práctica 11.18"
+
+    === "Python"
+
+        ```python title="problema_de_practica_11_18.py"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_18.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="problema_de_practica_11_18.m"
+        --8<-- "src/course/apuntes/cap11/problema_de_practica_11_18.m"
+        ```
+
+### Ejemplo propio 11.8: una factura con cargo por demanda y recargo por factor de potencia
 
 Ejemplo original, con datos supuestos: la tarifa, los consumos y los costos del banco se eligieron para el ejemplo y no corresponden a ninguna compañía ni a ningún cuadro tarifario real.
 Una planta tuvo en el mes una demanda máxima de 1200 kW, consumió 420 MWh de energía activa y su medidor registró 380 Mvarh de energía reactiva.
@@ -2419,6 +3523,10 @@ El fp medio del mes se calcula con las energías, $\text{fp} = W_P/\sqrt{W_P^2 +
 
 - a) Calcular la factura.
 - b) Calcular la potencia de banco de capacitores que llevaría el fp medio a 0.96, si la planta trabaja 600 h al mes, y en cuánto tiempo se pagaría a USD 25 por kvar instalado.
+
+*Planteo.*
+La factura es (11.64) con un cargo fijo, un cargo por demanda, la energía en dos escalones y un recargo que depende del fp medio del mes.
+El fp medio resulta de las energías activa y reactiva registradas; el banco se dimensiona con (11.59), con la potencia reactiva media de las horas de trabajo.
 
 *a) Factura.*
 El fp medio es
@@ -2451,6 +3559,21 @@ Con un script de Python que aplica la tarifa línea por línea (redondeando haci
 *Interpretación.*
 Si la tarifa cobrara la demanda en kVA en lugar de kW, el fp bajo influiría también en ese cargo: con fp 0.742 en la hora de máxima demanda, los 1200 kW serían 1618 kVA, y con 0.96, 1250 kVA (suponiendo que el fp en esa hora es el medio del mes).
 Para la red, la señal económica es la misma que la de la sección 11.8: la potencia reactiva conviene producirla cerca de donde se consume, y las tarifas trasladan al usuario el costo de no hacerlo.
+
+??? example "Código del ejemplo propio 11.8"
+
+    === "Python"
+
+        ```python title="propio_11_8.py"
+        --8<-- "src/course/apuntes/cap11/propio_11_8.py"
+        ```
+
+    === "Octave"
+
+        ```matlab title="propio_11_8.m"
+        --8<-- "src/course/apuntes/cap11/propio_11_8.m"
+        ```
+
 
 *Libro: sección 11.9, ecuaciones (11.62)–(11.64), figuras 11.30–11.33, ejemplos 11.16–11.18, pp. 483–488.*
 

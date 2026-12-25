@@ -1,0 +1,15 @@
+Problema 13.28 - reactancia X para la maxima potencia en la carga de 20 ohm
+* Vs se reemplaza por una fuente de prueba de 1 V y el capacitor -jX por un conductor: la parte imaginaria de
+* la impedancia vista desde la fuente es la reactancia que el capacitor tiene que anular, X.
+* A w = 1 rad/s la reactancia en ohms es la inductancia en henrios: j12 -> 12 H, j15 -> 15 H, jwM = j10 -> M = 10 H.
+* Los dos puntos arriba: primer nodo de cada L. k = M/sqrt(L1 L2) = 10/sqrt(180).
+Vt s 0 DC 0 AC 1
+R8 s p 8
+L1 p 0 12
+L2 q 0 15
+K12 L1 L2 0.7453559924999299
+R20 q 0 20
+* La corriente que entra al circuito es -i(vt).
+* respuesta: X = imag(-1/i(vt))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end
