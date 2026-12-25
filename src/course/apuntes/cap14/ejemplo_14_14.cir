@@ -1,0 +1,16 @@
+Ejemplo 14.14 - Butterworth de cuarto orden escalado a 50 kHz y 10 kohm (figura 14.48b)
+* Elementos sin redondear: C1' = 0.765/(pi 1e9), L1' = 1.848e4/(pi 1e5), C2' = 1.848/(pi 1e9), L2' = 0.765e4/(pi 1e5).
+V1 in 0 dc 0 ac 1
+R1 in a 10k
+C1 a 0 2.435070629305999e-10
+L1 a b 0.05882366696676452
+C2 b 0 5.882366696676453e-10
+L2 b o 0.024350706293059986
+R2 o 0 10k
+* Con 1 V de entrada, vm(o) es |H|; el barrido de cuatro puntos pasa por 50 y 100 kHz.
+.meas ac h50 find vm(o) at=50k
+.meas ac h100 find vm(o) at=100k
+* respuesta: |H| en 50 kHz = h50
+* respuesta: |H| en 100 kHz = h100
+.ac lin 4 25k 100k
+.end

@@ -1,0 +1,27 @@
+Problema de practica 14.16 - RLC en paralelo de la figura 14.57, barrido de 1 kHz a 100 kHz
+* Fuente de 1 A hacia el nodo o; 0.4 mH, 1 uF y 1 kohm en paralelo. El libro pide 20 puntos por decada; con
+* 20000 la resonancia y la media potencia se miden sin error de interpolacion apreciable.
+I1 0 o dc 0 ac 1
+L1 o 0 0.4m
+C1 o 0 1u
+R1 o 0 1k
+.meas ac f0 when vp(o)=0
+.meas ac vmax max vdb(o)
+.meas ac fa when vm(o)=707.1067811865476 cross=1
+.meas ac fb when vm(o)=707.1067811865476 cross=2
+.meas ac bw param='fb-fa'
+.meas ac v1k find vdb(o) at=1k
+.meas ac p1k find vp(o) at=1k
+.meas ac v100k find vdb(o) at=100k
+.meas ac p100k find vp(o) at=100k
+.meas ac g1k param='p1k*57.29577951308232'
+.meas ac g100k param='p100k*57.29577951308232'
+* respuesta: f0 = f0
+* respuesta: Vo en f0 = vmax
+* respuesta: B = bw
+* respuesta: Vo en 1 kHz = v1k
+* respuesta: fase en 1 kHz = g1k
+* respuesta: Vo en 100 kHz = v100k
+* respuesta: fase en 100 kHz = g100k
+.ac dec 20000 1k 101k
+.end

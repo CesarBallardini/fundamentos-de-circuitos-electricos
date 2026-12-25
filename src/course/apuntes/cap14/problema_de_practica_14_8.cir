@@ -1,0 +1,22 @@
+Problema de practica 14.8 - RLC en paralelo (figura 14.25): R = 100 kohm, L = 20 mH, C = 5 nF
+* Fuente de corriente de 1 A hacia el nodo a: v(a) es la impedancia del paralelo, R en la resonancia.
+I1 0 a dc 0 ac 1
+R1 a 0 100k
+L1 a 0 20m
+C1 a 0 5n
+* Resonancia: tension en fase con la corriente. Media potencia: |v| = R/sqrt(2) = 70710.678 V.
+.meas ac f0 when vp(a)=0
+.meas ac f1 when vm(a)=70710.67811865476 cross=1
+.meas ac f2 when vm(a)=70710.67811865476 cross=2
+.meas ac w0 param='6.283185307179586*f0'
+.meas ac w1 param='6.283185307179586*f1'
+.meas ac w2 param='6.283185307179586*f2'
+.meas ac bw param='w2-w1'
+.meas ac q param='w0/bw'
+* respuesta: ω0 = w0
+* respuesta: ω1 = w1
+* respuesta: ω2 = w2
+* respuesta: Q = q
+* respuesta: B = bw
+.ac lin 60001 15600 16200
+.end

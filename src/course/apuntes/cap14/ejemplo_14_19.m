@@ -7,4 +7,8 @@ function ejemplo_14_19()
   omega_c = 2 * pi * 2.5e3;
   printf('C = %.6g µF\n', 1 / (omega_c * R1) * 1e6);
   printf('L = %.6g µH\n', R2 / omega_c * 1e6);
+  C = 1 / (omega_c * R1);
+  L = R2 / omega_c;
+  printf('fc del pasaaltas = %.6g kHz\n', 1 / (2 * pi * R1 * C) / 1e3);
+  printf('fc del pasabajas = %.6g kHz\n', R2 / (2 * pi * L) / 1e3);
 end

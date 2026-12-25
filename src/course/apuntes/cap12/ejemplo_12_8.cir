@@ -1,0 +1,51 @@
+Ejemplo 12.8 - dos cargas a 240 kV y el banco en delta (figura 12.22), comprobacion directa
+* Las dos cargas, cuya conexion el libro no da, se representan como estrellas de impedancia constante que a
+* 240 kV toman su potencia: Z = Vp^2/S* por fase, con Vp = 240 kV/sqrt(3) = 138.564 kV y 60 Hz.
+* Carga 1 (30 kW, fp 0.6): 691.2 kohm en serie con 2444.62 H; carga 2 (75 kVA, fp 0.8): 614.4 kohm en serie
+* con 1222.31 H. Dos copias del circuito: a, b, c sin el banco; a2, b2, c2 con el banco en delta de 635.684 pF
+* por capacitor (el valor calculado). Las fuentes tienen el neutro en el nodo 0.
+Va a 0 AC 138564.0646 0
+Vb b 0 AC 138564.0646 -120
+Vc c 0 AC 138564.0646 120
+R1a a m1a 691200
+L1a m1a n1 2444.6199
+R1b b m1b 691200
+L1b m1b n1 2444.6199
+R1c c m1c 691200
+L1c m1c n1 2444.6199
+R2a a m2a 614400
+L2a m2a n2 1222.3100
+R2b b m2b 614400
+L2b m2b n2 1222.3100
+R2c c m2c 614400
+L2c m2c n2 1222.3100
+* la misma red con el banco
+Va2 a2 0 AC 138564.0646 0
+Vb2 b2 0 AC 138564.0646 -120
+Vc2 c2 0 AC 138564.0646 120
+R1a2 a2 p1a 691200
+L1a2 p1a q1 2444.6199
+R1b2 b2 p1b 691200
+L1b2 p1b q1 2444.6199
+R1c2 c2 p1c 691200
+L1c2 p1c q1 2444.6199
+R2a2 a2 p2a 614400
+L2a2 p2a q2 1222.3100
+R2b2 b2 p2b 614400
+L2b2 p2b q2 1222.3100
+R2c2 c2 p2c 614400
+L2c2 p2c q2 1222.3100
+Cab a2 b2 635.684p
+Cbc b2 c2 635.684p
+Cca c2 a2 635.684p
+* S = suma de V I* de las tres fuentes, con la corriente de linea -i(v) (sale por el + de la fuente)
+* respuesta: S = v(a)*conj(-i(va)) + v(b)*conj(-i(vb)) + v(c)*conj(-i(vc))
+* respuesta: fp = real(v(a)*conj(-i(va)))/mag(v(a)*conj(-i(va)))
+* respuesta: IL = mag(i(va))
+* respuesta: Ia = -i(va)
+* respuesta: Ib = -i(vb)
+* respuesta: Ic = -i(vc)
+* respuesta: QC = 3*(imag(v(a)*conj(-i(va))) - imag(v(a2)*conj(-i(va2))))
+* respuesta: fp con el banco = real(v(a2)*conj(-i(va2)))/mag(v(a2)*conj(-i(va2)))
+.ac lin 1 60 60
+.end

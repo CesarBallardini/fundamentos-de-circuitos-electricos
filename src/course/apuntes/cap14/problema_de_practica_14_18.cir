@@ -1,0 +1,16 @@
+Problema de practica 14.18 - pasabanda BP6 (RLC en serie, salida en R = 600 ohm) con los elementos hallados
+* L = 600/(2 pi 268) H y C = 1/(4 pi^2 1336^2 L) F, sin redondear.
+V1 in 0 dc 0 ac 1
+L1 in m 0.3563170367729
+C1 m o 3.9828207309770385e-08
+R1 o 0 600
+* Con 1 V de entrada, vm(o) es |H|: vale 1 en la resonancia, en fase con la fuente, y 1/sqrt(2) en las
+* frecuencias de media potencia.
+.meas ac f0 when vp(o)=0
+.meas ac f1 when vm(o)=0.7071067811865476 cross=1
+.meas ac f2 when vm(o)=0.7071067811865476 cross=2
+* respuesta: f0 con L y C = f0
+* respuesta: f1 con L y C = f1
+* respuesta: f2 con L y C = f2
+.ac lin 70001 1000 1700
+.end

@@ -1,0 +1,27 @@
+Ejemplo propio 12.2 - el equivalente por fase de un alimentador de 13.2 kV (datos supuestos)
+* Fuentes en estrella de 13 200/sqrt(3) V a 0, -120 y 120 grados, 50 Hz, con el neutro n en el nodo 0; linea de
+* 2.4 ohm en serie con j3.04 ohm (9.6766 mH) hasta xa, xb, xc; planta en estrella de 52.272 + j25.3165 ohm
+* (80.585 mH) con neutro xn, unido a tierra por 1 Gohm (sin conductor de neutro).
+Va a 0 AC 7621.0235533 0
+Vb b 0 AC 7621.0235533 -120
+Vc c 0 AC 7621.0235533 120
+RLa a la 2.4
+LLa la xa 0.00967662054
+RLb b lb 2.4
+LLb lb xb 0.00967662054
+RLc c lc 2.4
+LLc lc xc 0.00967662054
+RA xa ma 52.272
+LA ma xn 0.0805848748
+RB xb mb 52.272
+LB mb xn 0.0805848748
+RC xc mc 52.272
+LC mc xn 0.0805848748
+Rn xn 0 1G
+* respuesta: Ia = -i(va)
+* respuesta: VAN = v(xa) - v(xn)
+* respuesta: VAB = v(xa) - v(xb)
+* respuesta: S carga = 3*(v(xa) - v(xn))*conj(-i(va))
+* respuesta: S barra = 3*v(a)*conj(-i(va))
+.ac lin 1 50 50
+.end

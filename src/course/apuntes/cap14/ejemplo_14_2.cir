@@ -1,0 +1,12 @@
+Ejemplo 14.2 - ganancia de corriente de la figura 14.6 en omega = 1 rad/s
+* Fuente de corriente de 1 A hacia el nodo a; una rama de 4 ohm y 2 H y otra con el capacitor de 0.5 F.
+* Vm (0 V) mide la corriente io del capacitor. El analisis es en f = 1/(2 pi) Hz, es decir omega = 1 rad/s.
+I1 0 a dc 0 ac 1
+R1 a b 4
+L1 b 0 2
+Vm a c 0
+C1 c 0 0.5
+* respuesta: |Io/Ii| en 1 rad/s = mag(i(vm))
+* respuesta: fase de Io/Ii en 1 rad/s = 180/pi*ph(i(vm))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

@@ -1,0 +1,18 @@
+Problema de practica 12.14 - dos wattimetros en una estrella, comprobacion directa (figura 12.35)
+* Estrella de 1.85205 + j18.1778 ohm por fase (Zp = 18.2719 a 84.1825 grados, el resultado), 208 V de linea,
+* secuencia abc; fuente en estrella con el neutro en el nodo 0. W1: linea a y Vab; W2: linea c y Vcb.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC {208/sqrt(3)} 0
+Vb b 0 AC {208/sqrt(3)} -120
+Vc c 0 AC {208/sqrt(3)} 120
+RA a ma 1.852055
+LA ma xn 18.177834
+RB b mb 1.852055
+LB mb xn 18.177834
+RC c mc 1.852055
+LC mc xn 18.177834
+* respuesta: P1 con la impedancia hallada = real((v(a)-v(b))*conj(-i(va)))
+* respuesta: P2 con la impedancia hallada = real((v(c)-v(b))*conj(-i(vc)))
+* respuesta: PT = real((v(a)-v(b))*conj(-i(va)) + (v(c)-v(b))*conj(-i(vc)))
+.ac lin 1 0.159154943 0.159154943
+.end

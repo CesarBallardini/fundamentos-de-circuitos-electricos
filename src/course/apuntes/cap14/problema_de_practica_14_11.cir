@@ -1,0 +1,13 @@
+Problema de practica 14.11 - pasabanda RLC en serie (figura 14.35) con los elementos hallados
+* R = 20 kohm; L = R/(2 pi 200) H y C = 1/((2 pi)^2 f1 f2 L) F, sin redondear. La salida o es la tension de R.
+V1 in 0 dc 0 ac 1
+L1 in m 15.915494309189533
+C1 m o 3.9005696417394634e-12
+R1 o 0 20k
+* Con 1 V de entrada, vm(o) es |H|; la media potencia es donde vale 1/sqrt(2).
+.meas ac f1 when vm(o)=0.7071067811865476 cross=1
+.meas ac f2 when vm(o)=0.7071067811865476 cross=2
+* respuesta: f1 con L y C = f1
+* respuesta: f2 con L y C = f2
+.ac lin 40001 20000 20400
+.end

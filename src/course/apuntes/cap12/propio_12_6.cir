@@ -1,0 +1,33 @@
+Ejemplo propio 12.6 - carga desbalanceada de cuatro hilos y el neutro cortado (datos supuestos)
+* Dos copias de la carga, alimentadas por fuentes en estrella de 220 V a 0, -120 y 120 grados, 50 Hz, con el
+* neutro n en el nodo 0: 11 ohm en a, 22 ohm en b, 11.7333 ohm en serie con j8.8 ohm (28.011 mH) en c.
+* Copia 1, con el neutro: Vn1 (0 V) mide la corriente que vuelve por el neutro. Copia 2, neutro cortado: el
+* neutro N2 de la carga queda unido a tierra por 1 Gohm.
+V1a a1 0 AC 220 0
+V1b b1 0 AC 220 -120
+V1c c1 0 AC 220 120
+RA1 a1 n1 11
+RB1 b1 n1 22
+RC1 c1 m1 11.7333333
+LC1 m1 n1 0.02801127
+Vn1 n1 0 0
+V2a a2 0 AC 220 0
+V2b b2 0 AC 220 -120
+V2c c2 0 AC 220 120
+RA2 a2 n2 11
+RB2 b2 n2 22
+RC2 c2 m2 11.7333333
+LC2 m2 n2 0.02801127
+Rn2 n2 0 1G
+* respuesta: Ia = -i(v1a)
+* respuesta: Ib = -i(v1b)
+* respuesta: Ic = -i(v1c)
+* respuesta: In = i(vn1)
+* respuesta: VNn = v(n2)
+* respuesta: VAN con el neutro cortado = v(a2) - v(n2)
+* respuesta: VBN con el neutro cortado = v(b2) - v(n2)
+* respuesta: VCN con el neutro cortado = v(c2) - v(n2)
+* respuesta: |Ib| con el neutro cortado = mag(i(v2b))
+* respuesta: S con el neutro cortado = v(a2)*conj(-i(v2a)) + v(b2)*conj(-i(v2b)) + v(c2)*conj(-i(v2c))
+.ac lin 1 50 50
+.end

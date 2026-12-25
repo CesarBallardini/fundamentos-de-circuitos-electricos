@@ -1,0 +1,52 @@
+Ejemplo propio 14.2 - resonancia del banco de la barra 2 con la red de tres barras (datos supuestos)
+* Tres copias de la red por fase, con las fuentes de tension apagadas (el generador y la red externa quedan como
+* inductancias a tierra) y 1 A de ca inyectado en la barra 2, de modo que vm(b2) es |Z22| en ohm: (c) con la carga
+* y el banco, (v) con el banco y sin la carga, (s) con la carga y sin el banco. L = X/w y C = B/w, con w = 100 pi.
+* Barrido lineal de 250 a 420 Hz, un punto cada milesimo de hertz; h = f/50.
+.param w = {100*3.141592653589793}
+I_c 0 b2_c dc 0 ac 1
+LG_c b1_c 0 {25/w}
+LR_c b3_c 0 {8/w}
+R12_c b1_c a_c 9.6
+L12_c a_c b2_c {32/w}
+R13_c b1_c b_c 14.4
+L13_c b_c b3_c {48/w}
+R23_c b2_c c_c 6
+L23_c c_c b3_c {20/w}
+RC_c b2_c d_c 200
+LC_c d_c 0 {60/w}
+CB_c b2_c 0 {1m/w}
+I_v 0 b2_v dc 0 ac 1
+LG_v b1_v 0 {25/w}
+LR_v b3_v 0 {8/w}
+R12_v b1_v a_v 9.6
+L12_v a_v b2_v {32/w}
+R13_v b1_v b_v 14.4
+L13_v b_v b3_v {48/w}
+R23_v b2_v c_v 6
+L23_v c_v b3_v {20/w}
+CB_v b2_v 0 {1m/w}
+I_s 0 b2_s dc 0 ac 1
+LG_s b1_s 0 {25/w}
+LR_s b3_s 0 {8/w}
+R12_s b1_s a_s 9.6
+L12_s a_s b2_s {32/w}
+R13_s b1_s b_s 14.4
+L13_s b_s b3_s {48/w}
+R23_s b2_s c_s 6
+L23_s c_s b3_s {20/w}
+RC_s b2_s d_s 200
+LC_s d_s 0 {60/w}
+.meas ac zc max vm(b2_c)
+.meas ac zv max vm(b2_v)
+.meas ac f0 when vp(b2_c)=0
+.meas ac h0 param='f0/50'
+.meas ac z5c find vm(b2_c) at=250
+.meas ac z5s find vm(b2_s) at=250
+* respuesta: |Z22| en el pico con la carga = zc
+* respuesta: |Z22| en el pico sin la carga = zv
+* respuesta: h de la fase nula con la carga = h0
+* respuesta: |Z22| en h = 5 con el banco = z5c
+* respuesta: |Z22| en h = 5 sin el banco = z5s
+.ac lin 170001 250 420
+.end

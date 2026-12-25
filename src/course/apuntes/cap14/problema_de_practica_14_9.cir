@@ -1,0 +1,15 @@
+Problema de practica 14.9 - resonancia de la figura 14.29
+* Fuente de 1 V; Vm (0 V) mide la corriente y H1 la copia en el nodo i. Bobina de 1 H en serie con 0.2 F y
+* 10 ohm en paralelo.
+V1 in 0 dc 0 ac 1
+Vm in a 0
+L1 a b 1
+C1 b 0 0.2
+R1 b 0 10
+H1 i 0 Vm 1
+* En la resonancia la impedancia es real: la corriente queda en fase con la fuente.
+.meas ac f0 when vp(i)=0
+.meas ac w0 param='6.283185307179586*f0'
+* respuesta: ω0 = w0
+.ac lin 20001 0.3 0.4
+.end

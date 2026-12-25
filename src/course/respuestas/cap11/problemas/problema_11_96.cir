@@ -1,0 +1,11 @@
+Problema 11.96 - amplificador de 40 + j8 ohm con su carga adaptada, 300 Hz (fasores eficaces)
+* Comprobacion con la carga hallada: fuente de 146 V rms en vacio (a), 40 ohm (a a b) y la bobina de j8 ohm
+* (b a c), L = 8/(2*pi*300); carga ZL = 40 - j8 ohm: 40 ohm (c a d) y C = 1/(2*pi*300*8) (d a 0).
+V1 a 0 AC 146 0
+R1 a b 40
+L1 b c {8/(2*3.141592653589793*300)}
+R2 c d 40
+C1 d 0 {1/(2*3.141592653589793*300*8)}
+* respuesta: b) P = mag(v(c)-v(d))^2/40
+.ac lin 1 300 300
+.end

@@ -1,0 +1,16 @@
+Problema de practica 11.16 - wattimetro a la salida de la fuente de 120 V rms a 30 grados (figura 11.33)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* La bobina de corriente es la fuente de 0 V VW (de a a b); la de tension mide v(b) respecto de 0. Fasores eficaces.
+V1 a 0 AC 120 30
+VW a b 0
+R1 b c 4
+C1 c d 0.5
+L1 d 0 9
+R2 d 0 12
+* respuesta: I = i(vw)
+* respuesta: P wattímetro = real(v(b)*conj(i(vw)))
+* respuesta: P de los resistores = mag(i(vw))^2*4 + mag(v(d))^2/12
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

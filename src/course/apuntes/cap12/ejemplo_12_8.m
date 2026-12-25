@@ -17,6 +17,7 @@ function ejemplo_12_8()
   printf('QC = %.6g kvar\n', qc / 1e3);
   printf('QC por capacitor = %.6g kvar\n', qc / 3 / 1e3);
   printf('C = %.6g pF\n', qc / 3 / (2 * pi * 60 * 240e3^2) * 1e12);
+  printf('fp con el banco = %.6g\n', real(s) / abs(s - 1j * qc));
 end
 
 function z = fasor(modulo, angulo_grados)

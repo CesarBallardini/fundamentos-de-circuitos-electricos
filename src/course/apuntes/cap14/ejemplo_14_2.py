@@ -4,11 +4,12 @@ Figura 14.6: la fuente ii alimenta dos ramas en paralelo, 4 Ω en serie con 2 H 
 que circula io. Por división de corriente, con s = jω,
 Io/Ii = (4 + 2s)/(4 + 2s + 1/(0.5s)) = 0.5s(4 + 2s)/(1 + 0.5s(4 + 2s)) = s(s + 2)/(s² + 2s + 1).
 Los ceros son las raíces del numerador y los polos las del denominador; s² + 2s + 1 = (s + 1)² da un polo doble.
-Los coeficientes van del de mayor grado al independiente.
+Los coeficientes van del de mayor grado al independiente. En ω = 1 rad/s (s = j), Io/Ii = (4 + j2)/4 = 1 + j0.5.
 
 Respuesta del libro: Io/Ii = s(s + 2)/(s² + 2s + 1); ceros en 0 y −2; polo doble en −1.
 """
 
+import cmath
 import math
 import sys
 
@@ -27,11 +28,14 @@ def resolver():
     admitancia_c = [0.5, 0.0]  # 0.5s: Io/Ii = Zrama/(Zrama + 1/0.5s), multiplicando arriba y abajo por 0.5s
     num = np.polymul(rama, admitancia_c)
     den = np.polyadd(num, [1.0])
+    ganancia = np.polyval(num, 1j) / np.polyval(den, 1j)  # en s = jω con ω = 1 rad/s
     return {
         'numerador': [float(x) for x in num],
         'denominador': [float(x) for x in den],
         'ceros': raices(*num),
         'polos': raices(*den),
+        '|Io/Ii| en 1 rad/s': abs(ganancia),
+        'fase de Io/Ii en 1 rad/s [°]': math.degrees(cmath.phase(ganancia)),
     }
 
 

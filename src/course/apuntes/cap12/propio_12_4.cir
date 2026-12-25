@@ -1,0 +1,48 @@
+Ejemplo propio 12.4 - un banco de capacitores en delta y su equivalente en estrella (datos supuestos)
+* Tres copias de la planta de 150 kW con fp 0.75 en 220/380 V, 50 Hz, como estrella de 0.5415 + j0.47756 ohm
+* (1.5201 mH) por fase: 1, sin el banco; 2, con tres capacitores de 609.76 uF en delta; 3, con tres de
+* 1829.3 uF en estrella. Fuentes en estrella de 380/sqrt(3) V a 0, -120 y 120 grados con el neutro en el nodo 0.
+V1a a1 0 AC 219.393102292 0
+V1b b1 0 AC 219.393102292 -120
+V1c c1 0 AC 219.393102292 120
+R1a a1 m1a 0.5415
+L1a m1a n1 0.00152011468
+R1b b1 m1b 0.5415
+L1b m1b n1 0.00152011468
+R1c c1 m1c 0.5415
+L1c m1c n1 0.00152011468
+V2a a2 0 AC 219.393102292 0
+V2b b2 0 AC 219.393102292 -120
+V2c c2 0 AC 219.393102292 120
+R2a a2 m2a 0.5415
+L2a m2a n2 0.00152011468
+R2b b2 m2b 0.5415
+L2b m2b n2 0.00152011468
+R2c c2 m2c 0.5415
+L2c m2c n2 0.00152011468
+C2ab a2 b2 0.000609762925
+C2bc b2 c2 0.000609762925
+C2ca c2 a2 0.000609762925
+V3a a3 0 AC 219.393102292 0
+V3b b3 0 AC 219.393102292 -120
+V3c c3 0 AC 219.393102292 120
+R3a a3 m3a 0.5415
+L3a m3a n3 0.00152011468
+R3b b3 m3b 0.5415
+L3b m3b n3 0.00152011468
+R3c c3 m3c 0.5415
+L3c m3c n3 0.00152011468
+C3a a3 k3 0.00182928878
+C3b b3 k3 0.00182928878
+C3c c3 k3 0.00182928878
+* los neutros de la planta y del banco en estrella, sin conductor de neutro (1 Gohm a tierra)
+Rn1 n1 0 1G
+Rn2 n2 0 1G
+Rn3 n3 0 1G
+Rk3 k3 0 1G
+* respuesta: IL sin el banco = mag(i(v1a))
+* respuesta: Ia con el banco = -i(v2a)
+* respuesta: IL con el banco = mag(i(v3a))
+* respuesta: I de cada capacitor en delta = mag((v(a2) - v(b2))*2*pi*50*0.000609762925)
+.ac lin 1 50 50
+.end

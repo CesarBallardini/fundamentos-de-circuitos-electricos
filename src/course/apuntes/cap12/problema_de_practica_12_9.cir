@@ -1,0 +1,26 @@
+Problema de practica 12.9 - delta desbalanceada con 200 V de linea (figura 12.24)
+* Fuente en estrella equivalente a las tensiones de linea de 200 V con Vab de referencia, secuencia abc:
+* Van = Vab/(sqrt(3) a 30 grados) = 115.47 a -30 grados V; el neutro en el nodo 0. La figura 12.24 no dibuja
+* la fuente; cualquier fuente con esas tensiones de linea da las mismas corrientes.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC {200/sqrt(3)} -30
+Vb b 0 AC {200/sqrt(3)} -150
+Vc c 0 AC {200/sqrt(3)} 90
+* delta de la figura 12.24: 10 - j5 ohm de A a B, 16 ohm de B a C, 8 + j6 ohm de C a A
+VmAB a pab 0
+RAB pab mab 10
+CAB mab b {1/5}
+VmBC b pbc 0
+RBC pbc c 16
+VmCA c pca 0
+RCA pca mca 8
+LCA mca a 6
+* respuesta: IAB = i(vmab)
+* respuesta: IBC = i(vmbc)
+* respuesta: ICA = i(vmca)
+* respuesta: Ia = -i(va)
+* respuesta: Ib = -i(vb)
+* respuesta: Ic = -i(vc)
+* respuesta: S carga = (v(a)-v(b))*conj(i(vmab)) + (v(b)-v(c))*conj(i(vmbc)) + (v(c)-v(a))*conj(i(vmca))
+.ac lin 1 0.159154943 0.159154943
+.end

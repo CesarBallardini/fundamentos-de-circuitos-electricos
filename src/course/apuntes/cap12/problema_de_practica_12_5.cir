@@ -1,0 +1,26 @@
+Problema de practica 12.5 - fuente en delta y estrella de 12 + j15 ohm (esquema propio)
+* Fuente en delta de 240 V, Vab a 15 grados, secuencia abc; 1 uohm en serie con cada fuente y el vertice c
+* como referencia. Carga en estrella con neutro xn, sin conductor de neutro.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Vab a qab AC 240 15
+Rsab qab b 1u
+Vbc b qbc AC 240 -105
+Rsbc qbc c 1u
+Vca c qca AC 240 135
+Rsca qca a 1u
+Vtierra c 0 0
+VLa a xa 0
+VLb b xb 0
+VLc c xc 0
+RA xa ma 12
+LA ma xn 15
+RB xb mb 12
+LB mb xn 15
+RC xc mc 12
+LC mc xn 15
+* respuesta: Van = v(xa) - v(xn)
+* respuesta: Ia = i(vla)
+* respuesta: Ib = i(vlb)
+* respuesta: Ic = i(vlc)
+.ac lin 1 0.159154943 0.159154943
+.end

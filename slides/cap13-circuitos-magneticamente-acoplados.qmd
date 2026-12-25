@@ -479,11 +479,11 @@ Ejemplo 13.3 del libro, figura 13.16, p. 566; gráfica propia.
 
 ::: {.notes}
 Como el libro, aquí el módulo del fasor es la amplitud, porque se piden valores instantáneos.
-Las ecuaciones de lazo dan las dos corrientes; en t igual a 1 segundo, i 1 vale menos 3.389 amperes e i 2 vale 2.824, y con el signo más, porque las dos referencias entran por los puntos, la energía es 20.74 joules.
-La gráfica muestra la energía completa: un término constante de 13.76 joules y otro al doble de la frecuencia, de la misma amplitud.
-El mínimo es exactamente cero porque la segunda ecuación de lazo da una razón real entre las corrientes: pasan por cero en el mismo instante.
-El término mutuo es negativo durante todo el ciclo y aun así la energía nunca es negativa, como garantiza k menor que uno.
+En t igual a 1 segundo, i 1 vale menos 3.389 amperes e i 2 vale 2.824; las dos referencias entran por los puntos y la energía es 20.74 joules.
+La gráfica suma un término constante de 13.76 joules y otro de la misma amplitud al doble de la frecuencia.
+El mínimo es exactamente cero porque las corrientes guardan una razón real; el término mutuo, siempre negativo, no vuelve negativa la energía porque k es menor que uno.
 Errata del libro: ejemplo 13.3, p. 567, dice i₂ = 3.254 cos(4t − 160.6°) A; debe decir +160.6°, porque es el ángulo del fasor I₂ = 3.254∠160.6° A que el libro obtiene antes y el que usa para calcular i₂(1) = 3.254 cos(229.2° + 160.6°) = 2.824 A.
+Errata del libro: problema de práctica 13.3, p. 567, dice que la energía almacenada en t = 1.5 s es de 9.85 J; debe decir 9.81 J, porque con i₁(1.5) = −3.916 A e i₂(1.5) = −1.849 A del circuito de la figura 13.18 la energía (13.32) vale 15.337 + 1.709 − 7.240 = 9.806 J.
 :::
 
 # 13.4 Transformadores lineales
@@ -2280,6 +2280,7 @@ Sin transformador, el altavoz recibe 12 por V Th al cuadrado sobre 204 al cuadra
 Con el transformador, la corriente del primario es V Th sobre 384 y la del secundario cuatro veces mayor, V Th sobre 96; la potencia es 1302 microwatts por volt al cuadrado, 4.5 veces la anterior.
 Es el máximo posible, V Th al cuadrado sobre cuatro veces 192.
 La tabla confirma que es un máximo respecto de n: con 0.20 la potencia es 1239 microwatts y con 0.30 es 1260, las dos menores.
+Errata del libro: problema de práctica 13.16, p. 594, dice que la impedancia interna de la fuente es de 2.5 Ω; debe decir 2.5 kΩ, porque la respuesta del libro, n = 0.2 y 3 V, sale de n² = 100/2 500, y con 2.5 Ω resultarían n = 6.325 y 94.87 V.
 :::
 
 ## Distribución de potencia

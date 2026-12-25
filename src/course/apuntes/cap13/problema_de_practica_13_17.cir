@@ -1,0 +1,23 @@
+Problema de practica 13.17 - el transformador de distribucion del ejemplo 13.17 con otra carga (figura 13.68)
+* Transformador ideal 1:n: d1/u1 bornes con y sin punto del primario, d2/u2 los del secundario.
+* E impone V(d2,u2) = n V(d1,u1); la fuente de 0 V mide la corriente que sale por d2, y F hace que por d1
+* entre n veces esa corriente.
+.subckt ideal d1 u1 d2 u2 n=1
+E1 x u2 d1 u1 {n}
+Vm x d2 DC 0
+F1 d1 u1 Vm {n}
+.ends ideal
+* La toma central (tierra) divide el secundario en dos mitades de 120 V: dos ideales con los primarios en
+* paralelo, n = 120/2400 cada uno. Cargas: R = V^2/P (televisor 350 W y doce lamparas de 60 W a 120 V,
+* acondicionador de 4.5 kW a 240 V).
+Vp p 0 DC 0 AC 2400
+X1 p 0 a 0 ideal n=0.05
+X2 p 0 0 b ideal n=0.05
+Rtv a 0 41.142857142857146
+Rlamparas 0 b 20
+Raire a b 12.8
+* respuesta: Ip = mag(i(vp))
+* respuesta: P total = real(v(p)*conj(-i(vp)))
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

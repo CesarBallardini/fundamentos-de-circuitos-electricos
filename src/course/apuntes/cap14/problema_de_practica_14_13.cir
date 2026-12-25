@@ -1,0 +1,23 @@
+Problema de practica 14.13 - rechazabanda activo (figura 14.47) con los elementos hallados
+* Amplificadores operacionales ideales: fuentes E de ganancia 1e8 con la entrada no inversora a tierra.
+* R = Ri = 10 kohm, Rf = 50 kohm; C1 = 1/(R w1) y C2 = 1/(R w2) con w1 = 19024.984395 y w2 = 21024.984395 rad/s.
+V1 in 0 dc 0 ac 1
+* Pasabajas inversor: R en la entrada, R en paralelo con C1 en la realimentacion.
+R1 in n1 10k
+R2 n1 v1 10k
+C1 n1 v1 5.256246098625196e-09
+E1 v1 0 0 n1 1e8
+* Pasaaltas inversor: R en serie con C2 en la entrada, R en la realimentacion.
+R3 in x 10k
+C2 x n2 4.7562460986251964e-09
+R4 n2 v2 10k
+E2 v2 0 0 n2 1e8
+* Sumador inversor: Ri = 10 kohm por entrada, Rf = 50 kohm.
+R5 v1 n3 10k
+R6 v2 n3 10k
+R7 n3 o 50k
+E3 o 0 0 n3 1e8
+* Un solo punto, f0 = 20000/(2 pi) Hz; con 1 V de entrada, vm(o) es |H|.
+* respuesta: |H| en ω0 = mag(v(o))
+.ac lin 1 3183.098861837907 3183.098861837907
+.end

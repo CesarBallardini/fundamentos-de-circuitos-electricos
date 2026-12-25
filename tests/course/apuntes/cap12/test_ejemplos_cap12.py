@@ -76,6 +76,7 @@ LIBRO = {
             'QC [kvar]': 41.4,
             'QC por capacitor [kvar]': 13.8,
             'C [pF]': 635.5,
+            'fp con el banco': 0.9,
         },
         1e-3,
     ),

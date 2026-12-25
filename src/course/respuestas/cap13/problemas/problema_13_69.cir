@@ -1,0 +1,22 @@
+Problema 13.69 - autotransformador con la carga ZL de maxima potencia
+* Transformador ideal 1:n: d1/u1 bornes con y sin punto del primario, d2/u2 los del secundario.
+* E impone V(d2,u2) = n V(d1,u1); la fuente de 0 V mide la corriente que sale por d2, y F hace que por d1
+* entre n veces esa corriente.
+.subckt ideal d1 u1 d2 u2 n=1
+E1 x u2 d1 u1 {n}
+Vm x d2 DC 0
+F1 d1 u1 Vm {n}
+.ends ideal
+* Comprobacion directa con la ZL hallada, 300 - j500 ohm. A w = 1 rad/s: 75 + j125 -> 75 ohm + 125 H;
+* 300 - j500 -> 300 ohm + 1/500 F. Ideal entre la parte comun (t a tierra, N2) y la parte serie (t a o, N1),
+* n = N1/N2 = 1.
+Vs s 0 DC 0 AC 120
+Rs s s1 75
+Ls s1 t 125
+X1 t 0 o t ideal n=1
+Vi2 o o1 DC 0
+RL o1 o2 300
+CL o2 0 0.002
+* respuesta: Pmáx = mag(i(vi2))^2*300
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

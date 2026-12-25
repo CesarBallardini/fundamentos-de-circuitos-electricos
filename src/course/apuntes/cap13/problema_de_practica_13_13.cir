@@ -1,0 +1,18 @@
+Problema de practica 13.13 - io en un circuito con dos bobinas acopladas, k = 0.4 (figura 13.55, w = 4 rad/s)
+* Primer nodo de cada L = su punto: L5 arriba (t1), L4 abajo (m). B, la linea comun, es el nodo 0.
+Vs a 0 DC 0 AC 8 50
+R20 a t1 20
+L5 t1 m 5
+L4 m t2 4
+K12 L5 L4 0.4
+R12 t2 tr 12
+L6 tr r 6
+R10 0 m 10
+C1 m r 25m
+R8 r 0 8
+* io va de r a la linea comun por el resistor de 8 ohm.
+* respuesta: Io = v(r)/8
+* respuesta: P fuente = 0.5*real(v(a)*conj(-i(vs)))
+* Un solo punto de frecuencia: f = 4/(2 pi) Hz
+.ac lin 1 0.6366197723675814 0.6366197723675814
+.end

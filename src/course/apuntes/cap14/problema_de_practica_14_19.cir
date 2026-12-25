@@ -1,0 +1,13 @@
+Problema de practica 14.19 - red de separacion (figura 14.66b) con altavoces de 8 ohm, C = 10 uF y L = 0.64 mH
+V1 in 0 dc 0 ac 1
+C1 in t 10u
+R1 t 0 8
+L1 in w 0.64m
+R2 w 0 8
+* Con 1 V de entrada, vm(t) y vm(w) son |H1| y |H2|; el corte de cada rama es donde vale 1/sqrt(2).
+.meas ac fa when vm(t)=0.7071067811865476
+.meas ac fb when vm(w)=0.7071067811865476
+* respuesta: fc = fa
+* respuesta: fc del pasabajas = fb
+.ac lin 20001 1500 2500
+.end

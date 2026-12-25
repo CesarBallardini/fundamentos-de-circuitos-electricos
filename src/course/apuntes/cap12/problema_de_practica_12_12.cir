@@ -1,0 +1,25 @@
+Problema de practica 12.12 - delta desbalanceada y la corriente dentro de la fuente (figura 12.32)
+* Fuente en delta: 1 mohm en serie con cada fuente (la misma impedancia interna en las tres, como en el
+* ejemplo 12.12) y el vertice c como referencia. La corriente de la fuente Vca de c hacia a es la que entra por
+* su borne +: i(vca). VLc mide IcC; VmAB, la corriente de la rama AB.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Vab a qab AC 220 -30
+Rsab qab b 1m
+Vbc b qbc AC 220 -150
+Rsbc qbc c 1m
+Vca c qca AC 220 90
+Rsca qca a 1m
+Vtierra c 0 0
+VLc c xc 0
+* carga: 10 + j10 ohm de A a B, 10 - j10 ohm de B a C, 10 ohm de C a A (las lineas no tienen impedancia)
+VmAB a pab 0
+RAB pab mab 10
+LAB mab b 10
+RBC b mbc 10
+CBC mbc xc {1/10}
+RCA xc a 10
+* respuesta: Ica = i(vca)
+* respuesta: IcC = i(vlc)
+* respuesta: IAB = i(vmab)
+.ac lin 1 0.159154943 0.159154943
+.end

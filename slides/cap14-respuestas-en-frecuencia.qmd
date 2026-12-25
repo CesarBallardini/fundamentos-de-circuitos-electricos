@@ -1890,6 +1890,7 @@ La primera etapa es un pasabajas inversor: su capacitor C1, en paralelo con R en
 La segunda es un pasaaltas inversor: C2, en serie con R en la entrada, fija la esquina inferior.
 La tercera es un inversor sin capacitores; el cociente Rf sobre Ri ajusta la ganancia, que no es sólo ese cociente, porque cada etapa atenúa levemente en la banda de la otra.
 Las tres inversiones dan un signo menos en total.
+Errata del libro: problema de práctica 14.13, p. 648, da en la respuesta C₁ = 4.762 nF y C₂ = 5.263 nF; debe decir C₁ = 5.263 nF y C₂ = 4.762 nF, porque C₁ está en el pasabajas, que fija la esquina inferior de 19 krad/s, y C₂ en el pasaaltas, que fija la superior de 21 krad/s; con los valores impresos la ganancia en ω₀ es 1.05K y no hay banda rechazada.
 :::
 
 ## Ejemplo 14.13 del libro: diseño de 250 a 3000 Hz

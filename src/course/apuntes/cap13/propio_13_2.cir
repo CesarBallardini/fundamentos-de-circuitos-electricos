@@ -1,0 +1,26 @@
+Ejemplo propio 13.2 - el alimentador con la impedancia de cortocircuito del transformador (datos supuestos)
+* Transformador ideal 1:n: d1/u1 bornes con y sin punto del primario, d2/u2 los del secundario.
+* E impone V(d2,u2) = n V(d1,u1); la fuente de 0 V mide la corriente que sale por d2, y F hace que por d1
+* entre n veces esa corriente.
+.subckt ideal d1 u1 d2 u2 n=1
+E1 x u2 d1 u1 {n}
+Vm x d2 DC 0
+F1 d1 u1 Vm {n}
+.ends ideal
+* Por fase, a 50 Hz. ZT referida a 132 kV, 1.9602 + j43.5159 ohm (uk = 10 %, Pcc = 180 kW en 40 MVA), antes del
+* ideal Y-Y de n = 0.1; alimentador 0.4 + j0.8 ohm y carga 10.4544 + j5.0633 ohm en 13.2 kV. L = X/(2 pi 50).
+Vs bus 0 DC 0 AC 76210.2355330306
+Rt bus t1 1.9602
+Lt t1 p 138.51532629393276m
+X1 p 0 sec 0 ideal n=0.1
+Ra sec a1 0.4
+La a1 c 2.5464790894703256m
+Rc c c1 10.4544
+Lc c1 0 16.116974958644576m
+* respuesta: |vc| = mag(v(c))/7621.02355330306
+* respuesta: |v bornes| = mag(v(sec))/7621.02355330306
+* respuesta: I en 132 kV = mag(i(vs))
+* respuesta: S desde 132 kV = 3*v(bus)*conj(-i(vs))
+* Un solo punto de frecuencia: 50 Hz
+.ac lin 1 50 50
+.end

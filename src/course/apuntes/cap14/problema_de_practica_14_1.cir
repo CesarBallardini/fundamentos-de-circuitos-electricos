@@ -1,0 +1,15 @@
+Problema de practica 14.1 - pasaaltas RL (figura 14.4) en omega0 y en 10 omega0
+* El libro no da valores: se toman R = 1 ohm y L = 1 H, asi que omega0 = R/L = 1 rad/s.
+* El analisis es en f = omega0/(2 pi) = 0.159155 Hz. La segunda copia tiene L = 10 H: a esa frecuencia
+* omega L/R = 10, como el circuito original en 10 omega0.
+V1 in 0 dc 0 ac 1
+R1 in o1 1
+L1 o1 0 1
+R2 in o2 1
+L2 o2 0 10
+* respuesta: H en ω0 = mag(v(o1))
+* respuesta: φ en ω0 = 180/pi*ph(v(o1))
+* respuesta: H en 10ω0 = mag(v(o2))
+* respuesta: φ en 10ω0 = 180/pi*ph(v(o2))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

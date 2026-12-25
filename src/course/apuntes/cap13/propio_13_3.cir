@@ -1,0 +1,24 @@
+Ejemplo propio 13.3 - una fase de un banco de autotransformadores de 132/66 kV y 150 MVA (datos supuestos)
+* Transformador ideal 1:n: d1/u1 bornes con y sin punto del primario, d2/u2 los del secundario.
+* E impone V(d2,u2) = n V(d1,u1); la fuente de 0 V mide la corriente que sale por d2, y F hace que por d1
+* entre n veces esa corriente.
+.subckt ideal d1 u1 d2 u2 n=1
+E1 x u2 d1 u1 {n}
+Vm x d2 DC 0
+F1 d1 u1 Vm {n}
+.ends ideal
+* Por fase: ideal 1:1 conectado como autotransformador; devanado serie de h (132 kV) a la toma x (66 kV),
+* comun de x al neutro (0), con los puntos en el extremo superior de cada uno. Carga 66^2/150 = 29.04 ohm por fase.
+* La fuente de 0 V mide la corriente del devanado comun, que sube desde el neutro.
+Vs h 0 DC 0 AC 76210.2355330306
+X1 h x x n0 ideal n=1
+Vcom 0 n0 DC 0
+RL x 0 29.04
+* respuesta: IH = mag(i(vs))
+* respuesta: IL = mag(v(x))/29.04
+* respuesta: I devanado común = mag(i(vcom))
+* respuesta: V devanado común = mag(v(x))
+* respuesta: S devanado serie = 3*mag(v(h)-v(x))*mag(i(vs))
+* Un solo punto de frecuencia: 50 Hz
+.ac lin 1 50 50
+.end

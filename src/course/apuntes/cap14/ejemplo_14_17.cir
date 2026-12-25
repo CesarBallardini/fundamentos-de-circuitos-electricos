@@ -1,0 +1,19 @@
+Ejemplo 14.17 - el sintonizador de AM (figura 14.63) con los dos capacitores hallados
+* L = 1 uH; C = 1/(4 pi^2 f0^2 L) para 1600 y 540 kHz, sin redondear. Dos copias, cada una con su fuente de
+* corriente de 1 A. R = 10 kohm (dato supuesto) hace de resistencia de entrada del amplificador: la frecuencia
+* de resonancia de un RLC en paralelo no depende de R.
+I1 0 a dc 0 ac 1
+R1 a 0 10k
+L1 a 0 1u
+C1 a 0 9.894646840072049e-09
+I2 0 b dc 0 ac 1
+R2 b 0 10k
+L2 b 0 1u
+C2 b 0 8.686658405550222e-08
+* En la resonancia la admitancia es real: la tension queda en fase con la corriente de la fuente.
+.meas ac f1600 when vp(a)=0
+.meas ac f540 when vp(b)=0
+* respuesta: f0 con la C menor = f1600
+* respuesta: f0 con la C mayor = f540
+.ac dec 20000 400k 2meg
+.end

@@ -1,0 +1,19 @@
+Problema de practica 12.15 - dos wattimetros en una delta de 30 - j40 ohm (esquema propio)
+* Fuente en estrella de 440/sqrt(3) V con el neutro en el nodo 0, secuencia abc; delta de 30 - j40 ohm por rama.
+* W1: corriente de la linea a, tension Vab; W2: corriente de la linea c, tension Vcb.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC {440/sqrt(3)} 0
+Vb b 0 AC {440/sqrt(3)} -120
+Vc c 0 AC {440/sqrt(3)} 120
+RAB a mab 30
+CAB mab b {1/40}
+RBC b mbc 30
+CBC mbc c {1/40}
+RCA c mca 30
+CCA mca a {1/40}
+* respuesta: P1 = real((v(a)-v(b))*conj(-i(va)))
+* respuesta: P2 = real((v(c)-v(b))*conj(-i(vc)))
+* respuesta: PT = real((v(a)-v(b))*conj(-i(va)) + (v(c)-v(b))*conj(-i(vc)))
+* respuesta: QT = sqrt(3)*(real((v(c)-v(b))*conj(-i(vc))) - real((v(a)-v(b))*conj(-i(va))))
+.ac lin 1 0.159154943 0.159154943
+.end

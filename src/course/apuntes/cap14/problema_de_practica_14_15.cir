@@ -1,0 +1,19 @@
+Problema de practica 14.15 - barrido lineal de 1 Hz a 1 kHz del circuito de la figura 14.53
+* En serie, 1 uF en paralelo con 6 kohm; la salida o sobre 2 kohm. El libro pide 100 puntos; con pasos de
+* 0.01 Hz la fase maxima medida es la de la curva y no la del punto mas cercano.
+V1 in 0 dc 0 ac 1
+C1 in o 1u
+R1 in o 6k
+R2 o 0 2k
+.meas ac h1 find vm(o) at=1
+.meas ac h1k find vm(o) at=1000
+.meas ac p1k find vp(o) at=1000
+.meas ac pmax max vp(o)
+.meas ac g1k param='p1k*57.29577951308232'
+.meas ac gmax param='pmax*57.29577951308232'
+* respuesta: |H| en 1 Hz = h1
+* respuesta: |H| en 1 kHz = h1k
+* respuesta: fase en 1 kHz = g1k
+* respuesta: fase máxima = gmax
+.ac lin 100001 1 1001
+.end

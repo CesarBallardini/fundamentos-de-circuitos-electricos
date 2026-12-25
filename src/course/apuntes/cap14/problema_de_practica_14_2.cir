@@ -1,0 +1,12 @@
+Problema de practica 14.2 - impedancia de entrada de la figura 14.7 en omega = 1 rad/s
+* Fuente de corriente de 1 A hacia el nodo a: v(a) es Vo/Ii en ohm. Ramas: 5 ohm y 0.1 F; 3 ohm y 2 H.
+* El analisis es en f = 1/(2 pi) Hz, es decir omega = 1 rad/s.
+I1 0 a dc 0 ac 1
+R1 a b 5
+C1 b 0 0.1
+R2 a c 3
+L1 c 0 2
+* respuesta: Vo/Ii en 1 rad/s, módulo = mag(v(a))
+* respuesta: Vo/Ii en 1 rad/s, fase = 180/pi*ph(v(a))
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

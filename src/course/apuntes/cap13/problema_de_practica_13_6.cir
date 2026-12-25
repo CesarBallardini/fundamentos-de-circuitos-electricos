@@ -1,0 +1,17 @@
+Problema de practica 13.6 - el ejemplo 13.1 con la red T equivalente (figura 13.9)
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+* -j4 -> 0.25 F; red T sin acoplamiento: La = 5 - 3 = 2 H, Lb = 6 - 3 = 3 H, Lc = 3 H, con los bornes
+* inferiores de las dos bobinas unidos en 0.
+Vs s 0 DC 0 AC 12
+C1 s a 0.25
+La a m 2
+Lc m 0 3
+Lb m b 3
+R12 b 0 12
+* I1 pasa por La; I2 (horaria en el lazo 2) baja por el resistor de 12 ohm.
+* respuesta: I1 = i(la)
+* respuesta: I2 = v(b)/12
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

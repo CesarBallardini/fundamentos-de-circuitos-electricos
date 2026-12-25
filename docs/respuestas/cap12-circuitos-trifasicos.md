@@ -7,6 +7,8 @@ Las magnitudes van en unidades del SI y los fasores en forma polar (módulo∠á
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
 y Octave: tres programas sueltos, que se pueden copiar y correr por separado, y que las pruebas comparan
 con estas respuestas.
+Los problemas desarrollados tienen además la caja «Desarrollo del problema», con el planteo, las
+ecuaciones, la solución y su verificación.
 
 ## Sección 12.2
 
@@ -15,6 +17,10 @@ con estas respuestas.
 **12.1** — a) Van = 230.9∠−30.00° V; a) Vbn = 230.9∠−150.00° V; a) Vcn = 230.9∠90.00° V; b) Van = 230.9∠30.00° V; b) Vbn = 230.9∠150.00° V; b) Vcn = 230.9∠−90.00° V
 
 Valores rms. |Vp| = 400/√3; en abc Vab adelanta 30° a Van, en acb la atrasa 30°. *Nota: Se toma Vab = 400∠0° V como referencia.*
+
+??? note "Desarrollo del problema 12.1"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_1.md"
 
 ??? example "Código del problema 12.1"
 
@@ -38,6 +44,10 @@ Valores rms. |Vp| = 400/√3; en abc Vab adelanta 30° a Van, en acb la atrasa 3
 
 Vcn atrasa 120° a Van, así que después de a pasa por su máximo c: secuencia acb; Vbn = Van∠+120°.
 
+??? note "Desarrollo del problema 12.2"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_2.md"
+
 ??? example "Código del problema 12.2"
 
     === "Python"
@@ -60,6 +70,10 @@ Vcn atrasa 120° a Van, así que después de a pasa por su máximo c: secuencia 
 
 Vcn atrasa 120° a Vbn: secuencia abc; Van adelanta 120° a Vbn.
 
+??? note "Desarrollo del problema 12.3"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_3.md"
+
 ??? example "Código del problema 12.3"
 
     === "Python"
@@ -78,9 +92,15 @@ Vcn atrasa 120° a Vbn: secuencia abc; Van adelanta 120° a Vbn.
 
 <div class="problema" id="p12-4" markdown>
 
+[![Esquema del problema 12.4](img/cap12/esquema-problema-12-4.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-4.png)
+
 **12.4** — Ia = 2.887∠−30.00° A; Ib = 2.887∠−150.00° A; Ic = 2.887∠90.00° A
 
 Valores rms. Equivalente por fase: Ia = (200/√3)/(40∠30°). *Nota: Se toma Van como referencia (Van = 115.5∠0° V); con otra referencia todos los ángulos se desplazan lo mismo.*
+
+??? note "Desarrollo del problema 12.4"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_4.md"
 
 ??? example "Código del problema 12.4"
 
@@ -110,6 +130,10 @@ Valores rms. Equivalente por fase: Ia = (200/√3)/(40∠30°). *Nota: Se toma V
 
 Fasores de pico: VAB = VAN − VBN = 150√3∠62°; amplitudes de pico de 259.8 V.
 
+??? note "Desarrollo del problema 12.5"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_5.md"
+
 ??? example "Código del problema 12.5"
 
     === "Python"
@@ -135,6 +159,10 @@ Fasores de pico: VAB = VAN − VBN = 150√3∠62°; amplitudes de pico de 259.8
 **12.6** — Ia = 19.68∠−26.57° A; Ib = 19.68∠−146.57° A; Ic = 19.68∠93.43° A; Vab = 381.1∠30.00° V; Vbc = 381.1∠−90.00° V; Vca = 381.1∠150.00° V; VAN = 220 V; VBN = 220∠−120.00° V; VCN = 220∠120.00° V
 
 Valores rms. Equivalente por fase: Ia = 220/(10 + j5); Vab = √3·220∠30°; VAN = Ia·Z.
+
+??? note "Desarrollo del problema 12.6"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_6.md"
 
 ??? example "Código del problema 12.6"
 
@@ -166,6 +194,10 @@ Valores rms. Equivalente por fase: Ia = 220/(10 + j5); Vab = √3·220∠30°; V
 
 Valores rms. Equivalente por fase: Ia = 440/(6 − j8) = 44∠53.13° A.
 
+??? note "Desarrollo del problema 12.7"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_7.md"
+
 ??? example "Código del problema 12.7"
 
     === "SPICE (Interactivo)"
@@ -190,9 +222,15 @@ Valores rms. Equivalente por fase: Ia = 440/(6 − j8) = 44∠53.13° A.
 
 <div class="problema" id="p12-8" markdown>
 
+[![Esquema del problema 12.8](img/cap12/esquema-problema-12-8.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-8.png)
+
 **12.8** — Ia = 5.396∠−35.11° A; Ib = 5.396∠−155.11° A; Ic = 5.396∠84.89° A; VAN = 92.84∠19.35° V; VBN = 92.84∠−100.65° V; VCN = 92.84∠139.35° V
 
 Valores rms. Equivalente por fase con la línea en serie: Ia = 100∠20°/(10.6 + j15.2).
+
+??? note "Desarrollo del problema 12.8"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_8.md"
 
 ??? example "Código del problema 12.8"
 
@@ -218,9 +256,15 @@ Valores rms. Equivalente por fase con la línea en serie: Ia = 100∠20°/(10.6 
 
 <div class="problema" id="p12-9" markdown>
 
+[![Esquema del problema 12.9](img/cap12/esquema-problema-12-9.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-9.png)
+
 **12.9** — Ia = 4.8∠−36.87° A; Ib = 4.8∠−156.87° A; Ic = 4.8∠83.13° A; In = 0 A
 
 Valores rms. Equivalente por fase: Ia = 120/(20 + j15) = 4.8∠−36.87° A; In = Ia + Ib + Ic = 0.
+
+??? note "Desarrollo del problema 12.9"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_9.md"
 
 ??? example "Código del problema 12.9"
 
@@ -251,6 +295,10 @@ Valores rms. Equivalente por fase: Ia = 120/(20 + j15) = 4.8∠−36.87° A; In 
 **12.10** — Ia = 7.641∠20.32° A; Ib = 10∠−120.00° A; Ic = 16.92∠97.38° A; In = 10.78∠90.05° A
 
 Valores rms. Con neutro ideal cada fase es independiente: Ia = 220/(27 − j10), Ib = 220∠−120°/22, Ic = 220∠120°/(12 + j5); In = Ia + Ib + Ic, de N a n por el neutro.
+
+??? note "Desarrollo del problema 12.10"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_10.md"
 
 ??? example "Código del problema 12.10"
 
@@ -284,6 +332,10 @@ Valores rms. Con neutro ideal cada fase es independiente: Ia = 220/(27 − j10),
 
 Valores rms. Vab = √3·120∠30°, IAB = Vab/Zp, Ia = √3·IAB∠−30°.
 
+??? note "Desarrollo del problema 12.11"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_11.md"
+
 ??? example "Código del problema 12.11"
 
     === "SPICE (Interactivo)"
@@ -313,6 +365,10 @@ Valores rms. Vab = √3·120∠30°, IAB = Vab/Zp, Ia = √3·IAB∠−30°.
 **12.12** — Ia = 5.5∠−45.00° A; Ib = 5.5∠−165.00° A; Ic = 5.5∠75.00° A
 
 Valores rms. Delta a estrella: ZΔ/3 = 20∠45° Ω; Ia = 110/(20∠45°) = 5.5∠−45° A.
+
+??? note "Desarrollo del problema 12.12"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_12.md"
 
 ??? example "Código del problema 12.12"
 
@@ -344,6 +400,10 @@ Valores rms. Delta a estrella: ZΔ/3 = 20∠45° Ω; Ia = 110/(20∠45°) = 5.5�
 
 Valores rms. Equivalente por fase: Ia = 110/(5 − j2); P = 3·|Ia|²·Re(ZΔ/3).
 
+??? note "Desarrollo del problema 12.13"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_13.md"
+
 ??? example "Código del problema 12.13"
 
     === "SPICE (Interactivo)"
@@ -373,6 +433,10 @@ Valores rms. Equivalente por fase: Ia = 110/(5 − j2); P = 3·|Ia|²·Re(ZΔ/3)
 **12.14** — Ia = 17.65∠−28.07° A; Ib = 17.65∠−148.07° A; Ic = 17.65∠91.93° A; literal: Ia = 12.45∠−84.85° A; literal: Ib = 33.44∠−55.62° A; literal: Ic = 44.72∠116.57° A
 
 Valores rms. Equivalente por fase: Ia = 100/(5 + j2.667); la lectura literal, por nodos. *Nota: La figura tiene dos defectos de dibujo: la fuente de 100∠−120° V tiene el + hacia n (literalmente Vbn = 100∠60°) y la línea b cruza sin puente el conductor que sube de la línea c al vértice C, lo que por la convención del libro sería una unión (b quedaría unida a C y su 1 + j2 Ω entre C y B). Se informan las corrientes del circuito Y-Δ balanceado que pide la sección y, como literal, las de la figura tal como está impresa.*
+
+??? note "Desarrollo del problema 12.14"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_14.md"
 
 ??? example "Código del problema 12.14"
 
@@ -404,6 +468,10 @@ Valores rms. Equivalente por fase: Ia = 100/(5 + j2.667); la lectura literal, po
 
 Valores rms. Equivalente por fase: (8 − j10) ∥ (12 + j5) en serie con 1 + j1 Ω. *Nota: Ia toma Van como referencia (0°).*
 
+??? note "Desarrollo del problema 12.15"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_15.md"
+
 ??? example "Código del problema 12.15"
 
     === "SPICE (Interactivo)"
@@ -432,6 +500,10 @@ Valores rms. Equivalente por fase: (8 − j10) ∥ (12 + j5) en serie con 1 + j1
 
 Valores rms. ICA = −IAC = 10∠150°, IAB = 10∠30°; cada corriente de línea es √3 veces la de fase, atrasada 30°.
 
+??? note "Desarrollo del problema 12.16"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_16.md"
+
 ??? example "Código del problema 12.16"
 
     === "Python"
@@ -453,6 +525,10 @@ Valores rms. ICA = −IAC = 10∠150°, IAB = 10∠30°; cada corriente de líne
 **12.17** — IAB = 5.774∠5.00° A; IBC = 5.774∠−115.00° A; ICA = 5.774∠125.00° A
 
 Valores rms. IAB = Ia∠30°/√3 = 5.774∠5° A, en secuencia abc.
+
+??? note "Desarrollo del problema 12.17"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_17.md"
 
 ??? example "Código del problema 12.17"
 
@@ -477,6 +553,10 @@ Valores rms. IAB = Ia∠30°/√3 = 5.774∠5° A, en secuencia abc.
 **12.18** — IAB = 46.19∠53.13° A; IBC = 46.19∠−66.87° A; ICA = 46.19∠173.13° A
 
 Valores rms. VAB = 692.8∠90° V sobre 15∠36.87° Ω.
+
+??? note "Desarrollo del problema 12.18"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_18.md"
 
 ??? example "Código del problema 12.18"
 
@@ -510,6 +590,10 @@ Valores rms. VAB = 692.8∠90° V sobre 15∠36.87° Ω.
 
 Valores rms. IAB = 173/(30 + j10); Ia = √3·IAB∠−30°.
 
+??? note "Desarrollo del problema 12.19"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_19.md"
+
 ??? example "Código del problema 12.19"
 
     === "SPICE (Interactivo)"
@@ -539,6 +623,10 @@ Valores rms. IAB = 173/(30 + j10); Ia = √3·IAB∠−30°.
 **12.20** — IAB = 14∠−36.87° A; IBC = 14∠−156.87° A; ICA = 14∠83.13° A; Ia = 24.25∠−66.87° A; Ib = 24.25∠173.13° A; Ic = 24.25∠53.13° A
 
 Valores rms. IAB = 210/(12 + j9); Ia = IAB − ICA = √3·IAB∠−30°.
+
+??? note "Desarrollo del problema 12.20"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_20.md"
 
 ??? example "Código del problema 12.20"
 
@@ -570,6 +658,10 @@ Valores rms. IAB = 210/(12 + j9); Ia = IAB − ICA = √3·IAB∠−30°.
 
 Valores rms. VAC = 230∠−60° V; IAC = VAC/(10 + j8); Ib = √3·IBC∠−30°.
 
+??? note "Desarrollo del problema 12.21"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_21.md"
+
 ??? example "Código del problema 12.21"
 
     === "SPICE (Interactivo)"
@@ -600,6 +692,10 @@ Valores rms. VAC = 230∠−60° V; IAC = VAC/(10 + j8); Ib = √3·IBC∠−30�
 
 Valores rms. Equivalente por fase: Van = 208∠−30°/√3; Z = 2 + (4 − j5) ∥ (4 + j6) Ω. *Nota: El enunciado no da ZY y llama ZL = 2 Ω a la impedancia que la figura rotula Zl, la de línea. Se toma ZY = 4 + j6 Ω, el dato del mismo problema en la edición en inglés; sin la estrella (sólo la delta) Ia valdría 15.38 A.*
 
+??? note "Desarrollo del problema 12.22"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_22.md"
+
 ??? example "Código del problema 12.22"
 
     === "SPICE (Interactivo)"
@@ -624,9 +720,15 @@ Valores rms. Equivalente por fase: Van = 208∠−30°/√3; Z = 2 + (4 − j5) 
 
 <div class="problema" id="p12-23" markdown>
 
+[![Esquema del problema 12.23](img/cap12/esquema-problema-12-23.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-23.png)
+
 **12.23** — a) IL = 13.99 A; b) W1 (línea A) = 0 W; b) W2 (línea C) = 2448 W; b) P = 2448 W
 
 Valores rms. W1 = VL·IL·cos(θ + 30°) = 0 porque θ = 60°; W2 = VL·IL·cos(θ − 30°).
+
+??? note "Desarrollo del problema 12.23"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_23.md"
 
 ??? example "Código del problema 12.23"
 
@@ -652,9 +754,15 @@ Valores rms. W1 = VL·IL·cos(θ + 30°) = 0 porque θ = 60°; W2 = VL·IL·cos(
 
 <div class="problema" id="p12-24" markdown>
 
+[![Esquema del problema 12.24](img/cap12/esquema-problema-12-24.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-24.png)
+
 **12.24** — Ia = 11.24∠−30.98° A; Ib = 11.24∠−150.98° A; Ic = 11.24∠89.02° A; IAB = 6.489∠−0.98° A; IBC = 6.489∠−120.98° A; ICA = 6.489∠119.02° A
 
 Valores rms. Equivalente por fase: Ia = 240.2/(1 + j1 + 20∠30°); IAB = Ia∠30°/√3. *Nota: Las corrientes de fase de la fuente en delta son iguales a las de la carga, por simetría.*
+
+??? note "Desarrollo del problema 12.24"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_24.md"
 
 ??? example "Código del problema 12.24"
 
@@ -688,6 +796,10 @@ Valores rms. Equivalente por fase: Ia = 240.2/(1 + j1 + 20∠30°); IAB = Ia∠3
 
 Valores rms. Estrella equivalente de la fuente y equivalente por fase con Z = 13 − j6 Ω.
 
+??? note "Desarrollo del problema 12.25"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_25.md"
+
 ??? example "Código del problema 12.25"
 
     === "SPICE (Interactivo)"
@@ -718,6 +830,10 @@ Valores rms. Estrella equivalente de la fuente y equivalente por fase con Z = 13
 
 Valores rms. Van = 72.17∠−30° V sobre 28.30∠−32.01° Ω.
 
+??? note "Desarrollo del problema 12.26"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_26.md"
+
 ??? example "Código del problema 12.26"
 
     === "SPICE (Interactivo)"
@@ -742,9 +858,15 @@ Valores rms. Van = 72.17∠−30° V sobre 28.30∠−32.01° Ω.
 
 <div class="problema" id="p12-27" markdown>
 
+[![Esquema del problema 12.27](img/cap12/esquema-problema-12-27.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-27.png)
+
 **12.27** — VL carga = 159 V; VAB = 159∠1.68° V
 
 Valores rms. Divisor de tensión por fase: |VAN| = 120.1·|6 + j4|/|8 + j5|; VL = √3·|VAN|.
+
+??? note "Desarrollo del problema 12.27"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_27.md"
 
 ??? example "Código del problema 12.27"
 
@@ -770,9 +892,15 @@ Valores rms. Divisor de tensión por fase: |VAN| = 120.1·|6 + j4|/|8 + j5|; VL 
 
 <div class="problema" id="p12-28" markdown>
 
+[![Esquema del problema 12.28](img/cap12/esquema-problema-12-28.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-28.png)
+
 **12.28** — Ia = 10.16∠−60.00° A; Ib = −10.16 A; Ic = 10.16∠60.00° A; VAN = 254∠−30.00° V; VBN = 254∠−150.00° V; VCN = 254∠90.00° V
 
 Valores rms. VAN = 254∠−30° V; Ia = VAN/(25∠30°) = 10.16∠−60° A. *Nota: Se toma VAB = 440∠0° V como referencia.*
+
+??? note "Desarrollo del problema 12.28"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_28.md"
 
 ??? example "Código del problema 12.28"
 
@@ -800,9 +928,15 @@ Valores rms. VAN = 254∠−30° V; Ia = VAN/(25∠30°) = 10.16∠−60° A. *N
 
 <div class="problema" id="p12-29" markdown>
 
+[![Esquema del problema 12.29](img/cap12/esquema-problema-12-29.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-29.png)
+
 **12.29** — S carga = 1733∠41.42° VA
 
 Valores rms. Equivalente por fase; la potencia de la carga excluye la de la línea.
+
+??? note "Desarrollo del problema 12.29"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_29.md"
 
 ??? example "Código del problema 12.29"
 
@@ -834,6 +968,10 @@ Valores rms. Equivalente por fase; la potencia de la carga excluye la de la lín
 
 Valores rms. P = 3·(208/√3)²·cos 45°/30; el neutro no lleva corriente.
 
+??? note "Desarrollo del problema 12.30"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_30.md"
+
 ??? example "Código del problema 12.30"
 
     === "SPICE (Interactivo)"
@@ -858,9 +996,15 @@ Valores rms. P = 3·(208/√3)²·cos 45°/30; el neutro no lleva corriente.
 
 <div class="problema" id="p12-31" markdown>
 
+[![Esquema del problema 12.31](img/cap12/esquema-problema-12-31.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-31.png)
+
 **12.31** — a) Zp = 7.68∠36.87° Ω; b) IL = 54.13 A; c) C = 0.0002072 F
 
 Valores rms. Zp = VL²/conj(S) por fase; la corriente mínima se logra con fp unitario. *Nota: El capacitor va en paralelo con cada rama de la delta, a la tensión de línea.*
+
+??? note "Desarrollo del problema 12.31"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_31.md"
 
 ??? example "Código del problema 12.31"
 
@@ -880,9 +1024,15 @@ Valores rms. Zp = VL²/conj(S) por fase; la corriente mínima se logra con fp un
 
 <div class="problema" id="p12-32" markdown>
 
+[![Esquema del problema 12.32](img/cap12/esquema-problema-12-32.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-32.png)
+
 **12.32** — a) ZY = 1.92∠60.00° Ω; b) Ia = 72.17∠−90.00° A; b) Ib = 72.17∠150.00° A; b) Ic = 72.17∠30.00° A
 
 Valores rms. ZY = Vp²/conj(Sfase) = 1.92∠60° Ω; Ia = 138.6∠−30°/ZY.
+
+??? note "Desarrollo del problema 12.32"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_32.md"
 
 ??? example "Código del problema 12.32"
 
@@ -902,9 +1052,15 @@ Valores rms. ZY = Vp²/conj(Sfase) = 1.92∠60° Ω; Ia = 138.6∠−30°/ZY.
 
 <div class="problema" id="p12-33" markdown>
 
+[![Esquema del problema 12.33](img/cap12/esquema-problema-12-33.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-33.png)
+
 **12.33** — IL = 7.692 A; VL = 360.3 V
 
 Valores rms. En estrella la corriente de línea es la de fase: IL = |S|/(3·Vp).
+
+??? note "Desarrollo del problema 12.33"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_33.md"
 
 ??? example "Código del problema 12.33"
 
@@ -924,9 +1080,15 @@ Valores rms. En estrella la corriente de línea es la de fase: IL = |S|/(3·Vp).
 
 <div class="problema" id="p12-34" markdown>
 
+[![Esquema del problema 12.34](img/cap12/esquema-problema-12-34.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-34.png)
+
 **12.34** — IL = 6.732 A; S = 2565∠−57.99° VA
 
 Valores rms. S = 3·|Ia|²·Z: la carga es capacitiva (Q < 0).
+
+??? note "Desarrollo del problema 12.34"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_34.md"
 
 ??? example "Código del problema 12.34"
 
@@ -952,9 +1114,15 @@ Valores rms. S = 3·|Ia|²·Z: la carga es capacitiva (Q < 0).
 
 <div class="problema" id="p12-35" markdown>
 
+[![Esquema del problema 12.35](img/cap12/esquema-problema-12-35.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-35.png)
+
 **12.35** — a) IL = 9.109 A; b) S = 3629∠22.17° VA; c) fp = 0.9261
 
 Valores rms. Equivalente por fase con las dos cargas en paralelo; fp = P/|S| (en atraso).
+
+??? note "Desarrollo del problema 12.35"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_35.md"
 
 ??? example "Código del problema 12.35"
 
@@ -980,9 +1148,15 @@ Valores rms. Equivalente por fase con las dos cargas en paralelo; fp = P/|S| (en
 
 <div class="problema" id="p12-36" markdown>
 
+[![Esquema del problema 12.36](img/cap12/esquema-problema-12-36.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-36.png)
+
 **12.36** — a) S carga = $1\times 10^{6}$∠41.41° VA; a) S fuente = $1.212\times 10^{6}$∠36.32° VA; b) P línea = $2.268\times 10^{5}$ W; c) VL fuente = 5092 V
 
 Valores rms. Equivalente por fase con Van de la carga como referencia. *Nota: Se toma 4200 V como la tensión de línea en la carga.*
+
+??? note "Desarrollo del problema 12.36"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_36.md"
 
 ??? example "Código del problema 12.36"
 
@@ -1002,9 +1176,15 @@ Valores rms. Equivalente por fase con Van de la carga como referencia. *Nota: Se
 
 <div class="problema" id="p12-37" markdown>
 
+[![Esquema del problema 12.37](img/cap12/esquema-problema-12-37.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-37.png)
+
 **12.37** — IL = 55.51 A; ZL = 2.163∠−53.13° Ω
 
 Valores rms. Fp en adelanto: el ángulo de la impedancia es negativo (carga capacitiva).
+
+??? note "Desarrollo del problema 12.37"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_37.md"
 
 ??? example "Código del problema 12.37"
 
@@ -1029,6 +1209,10 @@ Valores rms. Fp en adelanto: el ángulo de la impedancia es negativo (carga capa
 **12.38** — S carga = 1840∠53.13° VA
 
 Valores rms. Equivalente por fase: la impedancia del neutro no interviene porque In = 0. *Nota: La fuente de 110∠240° V es la de −120°: la terna es abc.*
+
+??? note "Desarrollo del problema 12.38"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_38.md"
 
 ??? example "Código del problema 12.38"
 
@@ -1060,6 +1244,10 @@ Valores rms. Equivalente por fase: la impedancia del neutro no interviene porque
 
 Valores rms. Análisis nodal con la estrella equivalente de la fuente; P = Σ|Ifase|²·Rfase.
 
+??? note "Desarrollo del problema 12.39"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_39.md"
+
 ??? example "Código del problema 12.39"
 
     === "SPICE (Interactivo)"
@@ -1090,6 +1278,10 @@ Valores rms. Análisis nodal con la estrella equivalente de la fuente; P = Σ|If
 
 Valores rms. Equivalente por fase con la delta pasada a estrella.
 
+??? note "Desarrollo del problema 12.40"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_40.md"
+
 ??? example "Código del problema 12.40"
 
     === "SPICE (Interactivo)"
@@ -1114,9 +1306,15 @@ Valores rms. Equivalente por fase con la delta pasada a estrella.
 
 <div class="problema" id="p12-41" markdown>
 
+[![Esquema del problema 12.41](img/cap12/esquema-problema-12-41.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-41.png)
+
 **12.41** — IL = 9.021 A
 
 Valores rms. IL = P/(√3·VL·fp).
+
+??? note "Desarrollo del problema 12.41"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_41.md"
 
 ??? example "Código del problema 12.41"
 
@@ -1136,9 +1334,15 @@ Valores rms. IL = P/(√3·VL·fp).
 
 <div class="problema" id="p12-42" markdown>
 
+[![Esquema del problema 12.42](img/cap12/esquema-problema-12-42.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-42.png)
+
 **12.42** — IL = 8.944 A; VL = 774.6 V
 
 Valores rms. Sólo la parte resistiva absorbe potencia: P = 3·IL²·R.
+
+??? note "Desarrollo del problema 12.42"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_42.md"
 
 ??? example "Código del problema 12.42"
 
@@ -1164,6 +1368,10 @@ Valores rms. Sólo la parte resistiva absorbe potencia: P = 3·IL²·R.
 
 Valores rms. Equivalente por fase de 12.15; S = 3·|Ia|²·Zcargas.
 
+??? note "Desarrollo del problema 12.43"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_43.md"
+
 ??? example "Código del problema 12.43"
 
     === "SPICE (Interactivo)"
@@ -1188,9 +1396,15 @@ Valores rms. Equivalente por fase de 12.15; S = 3·|Ia|²·Zcargas.
 
 <div class="problema" id="p12-44" markdown>
 
+[![Esquema del problema 12.44](img/cap12/esquema-problema-12-44.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-44.png)
+
 **12.44** — VL fuente = 375.4 V; fp fuente = 0.7344
 
 Valores rms. Equivalente por fase; fp en atraso (la fuente entrega Q > 0).
+
+??? note "Desarrollo del problema 12.44"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_44.md"
 
 ??? example "Código del problema 12.44"
 
@@ -1210,9 +1424,15 @@ Valores rms. Equivalente por fase; fp en atraso (la fuente entrega Q > 0).
 
 <div class="problema" id="p12-45" markdown>
 
+[![Esquema del problema 12.45](img/cap12/esquema-problema-12-45.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-45.png)
+
 **12.45** — IL = 834 A; VL generador = 3363 V
 
 Valores rms. Equivalente por fase con VAN de la carga como referencia. *Nota: Con 834 A la caída en la línea es mayor que la tensión de la carga; el resultado es correcto para los datos, aunque no sería un sistema realista.*
+
+??? note "Desarrollo del problema 12.45"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_45.md"
 
 ??? example "Código del problema 12.45"
 
@@ -1232,9 +1452,15 @@ Valores rms. Equivalente por fase con VAN de la carga como referencia. *Nota: Co
 
 <div class="problema" id="p12-46" markdown>
 
+[![Esquema del problema 12.46](img/cap12/esquema-problema-12-46a.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-46a.png) [![Esquema del problema 12.46](img/cap12/esquema-problema-12-46b.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-46b.png)
+
 **12.46** — P estrella = 121 W; P delta = 363 W; mayor = delta (3 veces la de la estrella)
 
 Valores rms. P = 3·V²/R con la tensión aplicada a cada resistencia.
+
+??? note "Desarrollo del problema 12.46"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_46.md"
 
 ??? example "Código del problema 12.46"
 
@@ -1260,9 +1486,15 @@ Valores rms. P = 3·V²/R con la tensión aplicada a cada resistencia.
 
 <div class="problema" id="p12-47" markdown>
 
+[![Esquema del problema 12.47](img/cap12/esquema-problema-12-47.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-47.png)
+
 **12.47** — S = $9.367\times 10^{5}$∠3.45° VA; IL = 39.19 A; fp = 0.9982
 
 Valores rms. Suma de potencias complejas; el fp resulta en atraso (Q > 0).
+
+??? note "Desarrollo del problema 12.47"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_47.md"
 
 ??? example "Código del problema 12.47"
 
@@ -1282,9 +1514,15 @@ Valores rms. Suma de potencias complejas; el fp resulta en atraso (Q > 0).
 
 <div class="problema" id="p12-48" markdown>
 
+[![Esquema del problema 12.48](img/cap12/esquema-problema-12-48.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-48.png)
+
 **12.48** — a) IaA = 24.34∠−12.65° A; a) IbB = 10.81∠−142.62° A; a) IcC = 19.27∠141.90° A; b) S fuente = $1.24\times 10^{4}$∠2.55° VA
 
 Valores rms. Análisis nodal (las impedancias de línea en serie con la delta desbalanceada).
+
+??? note "Desarrollo del problema 12.48"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_48.md"
 
 ??? example "Código del problema 12.48"
 
@@ -1310,9 +1548,15 @@ Valores rms. Análisis nodal (las impedancias de línea en serie con la delta de
 
 <div class="problema" id="p12-49" markdown>
 
+[![Esquema del problema 12.49](img/cap12/esquema-problema-12-49a.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-49a.png) [![Esquema del problema 12.49](img/cap12/esquema-problema-12-49b.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-49b.png)
+
 **12.49** — a) P delta = 5808 W; b) P estrella = 1936 W
 
 Valores rms. Potencia de cada rama |V/Z|²·R; la delta absorbe el triple.
+
+??? note "Desarrollo del problema 12.49"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_49.md"
 
 ??? example "Código del problema 12.49"
 
@@ -1338,9 +1582,15 @@ Valores rms. Potencia de cada rama |V/Z|²·R; la delta absorbe el triple.
 
 <div class="problema" id="p12-50" markdown>
 
+[![Esquema del problema 12.50](img/cap12/esquema-problema-12-50.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-50.png)
+
 **12.50** — S2 = 6648∠74.29° VA; Z2 = 8.664∠74.29° Ω
 
 Valores rms. Diferencia de potencias complejas; Z = Vp²/conj(S) por fase.
+
+??? note "Desarrollo del problema 12.50"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_50.md"
 
 ??? example "Código del problema 12.50"
 
@@ -1368,6 +1618,10 @@ Valores rms. Diferencia de potencias complejas; Z = Vp²/conj(S) por fase.
 
 Valores rms. Ley de Ohm en cada rama de la delta y LCK en A, B y C. *Nota: Por las polaridades de la figura, Vbc = 240∠120° V y Vca = 240∠−120° V: la fuente está en secuencia acb.*
 
+??? note "Desarrollo del problema 12.51"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_51.md"
+
 ??? example "Código del problema 12.51"
 
     === "SPICE (Interactivo)"
@@ -1392,9 +1646,15 @@ Valores rms. Ley de Ohm en cada rama de la delta y LCK en A, B y C. *Nota: Por l
 
 <div class="problema" id="p12-52" markdown>
 
+[![Esquema del problema 12.52](img/cap12/esquema-problema-12-52.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-52.png)
+
 **12.52** — Ia = 6∠60.00° A; Ib = 4 A; Ic = 3∠−150.00° A; In = 5.748∠40.02° A
 
 Valores rms. Ia = Van/ZAN, etc.; In = Ia + Ib + Ic, de N a n por el neutro.
+
+??? note "Desarrollo del problema 12.52"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_52.md"
 
 ??? example "Código del problema 12.52"
 
@@ -1426,6 +1686,10 @@ Valores rms. Ia = Van/ZAN, etc.; In = Ia + Ib + Ic, de N a n por el neutro.
 
 Valores rms. Millman para el neutro flotante de la carga; S = Σ|I|²·Z. *Nota: La rama de la fase a está dibujada como una bobina pero rotulada 100 Ω, sin j, así que admite dos lecturas. La respuesta principal sigue el símbolo y la toma como una reactancia inductiva j100 Ω; los valores marcados «con 100 Ω resistivo» siguen el rótulo y la toman como un resistor de 100 Ω.*
 
+??? note "Desarrollo del problema 12.53"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_53.md"
+
 ??? example "Código del problema 12.53"
 
     === "SPICE (Interactivo)"
@@ -1450,9 +1714,15 @@ Valores rms. Millman para el neutro flotante de la carga; S = Σ|I|²·Z. *Nota:
 
 <div class="problema" id="p12-54" markdown>
 
+[![Esquema del problema 12.54](img/cap12/esquema-problema-12-54.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-54.png)
+
 **12.54** — Ia = 2.625 A; Ib = 1.941∠−176.31° A; Ic = 2.625∠30.00° A; S = 1182∠48.88° VA
 
 Valores rms. Cada fase con su tensión de fase; S = Σ Vfase·conj(I).
+
+??? note "Desarrollo del problema 12.54"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_54.md"
 
 ??? example "Código del problema 12.54"
 
@@ -1484,6 +1754,10 @@ Valores rms. Cada fase con su tensión de fase; S = Σ Vfase·conj(I).
 
 Valores rms. Ley de Ohm en cada rama de la delta. *Nota: Se toma VAB = 240∠0° V como referencia; S no depende de esa elección.*
 
+??? note "Desarrollo del problema 12.55"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_55.md"
+
 ??? example "Código del problema 12.55"
 
     === "SPICE (Interactivo)"
@@ -1514,6 +1788,10 @@ Valores rms. Ley de Ohm en cada rama de la delta. *Nota: Se toma VAB = 240∠0°
 
 Valores rms. Vab = 762.1∠30° V; corrientes de fase por ley de Ohm y de línea por LCK.
 
+??? note "Desarrollo del problema 12.56"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_56.md"
+
 ??? example "Código del problema 12.56"
 
     === "SPICE (Interactivo)"
@@ -1543,6 +1821,10 @@ Valores rms. Vab = 762.1∠30° V; corrientes de fase por ley de Ohm y de línea
 **12.57** — Ia = 1.959∠−18.10° A; Ib = 1.466∠−130.55° A; Ic = 1.947∠117.82° A; VNn = 82.35∠−147.37° V
 
 Valores rms. Millman para el neutro flotante; las tres corrientes suman cero.
+
+??? note "Desarrollo del problema 12.57"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_57.md"
 
 ??? example "Código del problema 12.57"
 
@@ -1576,6 +1858,10 @@ Valores rms. Millman para el neutro flotante; las tres corrientes suman cero.
 
 Valores rms. Red completa por análisis nodal y simulación .ac de ngspice (en las pruebas); coincide con la solución por fases de 12.10.
 
+??? note "Desarrollo del problema 12.58"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_58.md"
+
 ??? example "Código del problema 12.58"
 
     === "SPICE (Interactivo)"
@@ -1605,6 +1891,10 @@ Valores rms. Red completa por análisis nodal y simulación .ac de ngspice (en l
 **12.59** — VAN = 220.6∠−34.56° V; VBN = 214.1∠−81.49° V; VCN = 49.91∠−50.59° V
 
 Valores rms. ZA = −j13.26 Ω, ZB = 40 Ω, ZC = j3.770 Ω; Millman y simulación .ac a 60 Hz. *Nota: La rama C está dibujada como bobina pero rotulada 10 mF; se toma 10 mH. Si fuera un capacitor de 10 mF, |VAN|, |VBN| y |VCN| valdrían 170.8, 171.5 y 2.486 V.*
+
+??? note "Desarrollo del problema 12.59"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_59.md"
 
 ??? example "Código del problema 12.59"
 
@@ -1636,6 +1926,10 @@ Valores rms. ZA = −j13.26 Ω, ZB = 40 Ω, ZC = j3.770 Ω; Millman y simulació
 
 Valores rms. Análisis nodal y simulación .ac de ngspice (en las pruebas).
 
+??? note "Desarrollo del problema 12.60"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_60.md"
+
 ??? example "Código del problema 12.60"
 
     === "SPICE (Interactivo)"
@@ -1666,6 +1960,10 @@ Valores rms. Análisis nodal y simulación .ac de ngspice (en las pruebas).
 
 Valores rms. Equivalente por fase: −j12 ∥ (10 + j15) en serie con 4 + j3 Ω.
 
+??? note "Desarrollo del problema 12.61"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_61.md"
+
 ??? example "Código del problema 12.61"
 
     === "SPICE (Interactivo)"
@@ -1694,7 +1992,11 @@ Valores rms. Equivalente por fase: −j12 ∥ (10 + j15) en serie con 4 + j3 Ω.
 
 **12.62** — Iab = 3.432∠−46.31° A; IbB = 10.39∠−78.40° A
 
-Valores rms. Análisis nodal con la estrella equivalente y simulación .ac de la delta a 60 Hz. *Nota: Iab es la corriente que recorre la fuente Vab de a hacia b; con fuentes ideales sólo queda fijada si las tres fuentes tienen la misma impedancia interna (en la simulación, 1 µΩ cada una).*
+Valores rms. Análisis nodal con la estrella equivalente y simulación .ac de la delta a 60 Hz. *Nota: Iab es la corriente que recorre la fuente Vab de a hacia b; con fuentes ideales sólo queda fijada si las tres fuentes tienen la misma impedancia interna (en la simulación, 1 mΩ cada una).*
+
+??? note "Desarrollo del problema 12.62"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_62.md"
 
 ??? example "Código del problema 12.62"
 
@@ -1726,6 +2028,10 @@ Valores rms. Análisis nodal con la estrella equivalente y simulación .ac de la
 
 Valores rms. Análisis nodal y simulación .ac de ngspice (en las pruebas). *Nota: La figura rotula Z1 a las impedancias de línea; se leen como Zl = 2 + j1 Ω, el dato del enunciado, y Z1 = 40 + j20 Ω es sólo la rama AB.*
 
+??? note "Desarrollo del problema 12.63"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_63.md"
+
 ??? example "Código del problema 12.63"
 
     === "SPICE (Interactivo)"
@@ -1756,6 +2062,10 @@ Valores rms. Análisis nodal y simulación .ac de ngspice (en las pruebas). *Not
 
 Valores rms. Análisis nodal con la estrella equivalente; la simulación usa la delta de fuentes.
 
+??? note "Desarrollo del problema 12.64"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_64.md"
+
 ??? example "Código del problema 12.64"
 
     === "SPICE (Interactivo)"
@@ -1785,6 +2095,10 @@ Valores rms. Análisis nodal con la estrella equivalente; la simulación usa la 
 **12.65** — IaA = 11.4∠8.67° A; IbB = 11.4∠−111.33° A; IcC = 11.4∠128.67° A
 
 Valores rms. Equivalente por fase con la fuente y la carga en estrella.
+
+??? note "Desarrollo del problema 12.65"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_65.md"
 
 ??? example "Código del problema 12.65"
 
@@ -1818,6 +2132,10 @@ Valores rms. Equivalente por fase con la fuente y la carga en estrella.
 
 Valores rms. Ley de Ohm por fase con V1n = 120.1∠0° V (abc); cada lectura es Vp²/R. *Nota: In se cuenta en el sentido de su flecha, hacia la carga: In = −(I1 + I2 + I3).*
 
+??? note "Desarrollo del problema 12.66"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_66.md"
+
 ??? example "Código del problema 12.66"
 
     === "SPICE (Interactivo)"
@@ -1848,6 +2166,10 @@ Valores rms. Ley de Ohm por fase con V1n = 120.1∠0° V (abc); cada lectura es 
 
 Valores rms. Motor: 221 kW repartidos en tres; In = Σ P/Vfase de los focos (fp 1), de la carga a la fuente.
 
+??? note "Desarrollo del problema 12.67"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_67.md"
+
 ??? example "Código del problema 12.67"
 
     === "Python"
@@ -1866,9 +2188,15 @@ Valores rms. Motor: 221 kW repartidos en tres; In = Σ P/Vfase de los focos (fp 
 
 <div class="problema" id="p12-68" markdown>
 
+[![Esquema del problema 12.68](img/cap12/esquema-problema-12-68.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-68.png)
+
 **12.68** — a) |S| = 4801 VA; b) fp = 0.9373; c) Ip = 8.4 A; d) Vp = 190.5 V
 
 Valores rms. Relaciones de la conexión en estrella.
+
+??? note "Desarrollo del problema 12.68"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_68.md"
 
 ??? example "Código del problema 12.68"
 
@@ -1888,9 +2216,15 @@ Valores rms. Relaciones de la conexión en estrella.
 
 <div class="problema" id="p12-69" markdown>
 
+[![Esquema del problema 12.69](img/cap12/esquema-problema-12-69.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-69.png)
+
 **12.69** — IL = 94.31 A; S cargas = $3.398\times 10^{4}$∠32.05° VA; S fuente = $3.961\times 10^{4}$∠−4.81° VA
 
 Valores rms. Suma de potencias complejas; la de la fuente incluye la línea.
+
+??? note "Desarrollo del problema 12.69"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_69.md"
 
 ??? example "Código del problema 12.69"
 
@@ -1910,9 +2244,15 @@ Valores rms. Suma de potencias complejas; la de la fuente incluye la línea.
 
 <div class="problema" id="p12-70" markdown>
 
+[![Esquema del problema 12.70](img/cap12/esquema-problema-12-70.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-70.png)
+
 **12.70** — P = 800 W; Q = −2771 var; fp = 0.2774; Zp = 23.09∠−73.90° Ω
 
 Valores rms. Método de los dos wattímetros: P = P1 + P2, Q = √3(P2 − P1); Zp = (240/√3)/6∠θ. *Nota: El enunciado da P1 = 1200 Ω; un wattímetro mide potencia, así que se lee 1200 W. Con P1 > P2 la fórmula da θ = −73.90°, una carga capacitiva (fp en adelanto); un motor es inductivo, así que probablemente las lecturas están intercambiadas y la impedancia sería 23.09∠73.90° Ω con fp 0.2774 en atraso. Los datos no son del todo coherentes: P/(√3·VL·IL) = 0.3208, no 0.2774.*
+
+??? note "Desarrollo del problema 12.70"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_70.md"
 
 ??? example "Código del problema 12.70"
 
@@ -1937,6 +2277,10 @@ Valores rms. Método de los dos wattímetros: P = P1 + P2, Q = √3(P2 − P1); 
 **12.71** — a) W1 = 2591 W; a) W2 = 4808 W; b) |S| = 7451 VA; S = 7451∠−6.81° VA
 
 Valores rms. Ley de Ohm en la delta, LCK en los vértices; W1 + W2 = P total aunque la carga esté desbalanceada.
+
+??? note "Desarrollo del problema 12.71"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_71.md"
 
 ??? example "Código del problema 12.71"
 
@@ -1968,6 +2312,10 @@ Valores rms. Ley de Ohm en la delta, LCK en los vértices; W1 + W2 = P total aun
 
 Valores rms. θ = −56.31° (capacitiva): W1 = VL·IL·cos(θ + 30°), W2 = VL·IL·cos(θ − 30°). *Nota: W1 tiene la bobina de corriente en la línea a y la de tensión entre a y b; W2, la de corriente en c y la de tensión entre c y b.*
 
+??? note "Desarrollo del problema 12.72"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_72.md"
+
 ??? example "Código del problema 12.72"
 
     === "SPICE (Interactivo)"
@@ -1997,6 +2345,10 @@ Valores rms. θ = −56.31° (capacitiva): W1 = VL·IL·cos(θ + 30°), W2 = VL�
 **12.73** — W1 = 2360 W; W2 = −632.5 W; P = 1728 W
 
 Valores rms. Las tres tensiones de línea valen 240 V (la delta está balanceada); corrientes de línea por LCK. *Nota: El conductor de las bobinas de tensión cruza sin puente la línea común: por la convención del libro es una unión, y cada bobina queda entre su línea y la común.*
+
+??? note "Desarrollo del problema 12.73"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_73.md"
 
 ??? example "Código del problema 12.73"
 
@@ -2028,6 +2380,10 @@ Valores rms. Las tres tensiones de línea valen 240 V (la delta está balanceada
 
 Valores rms. Millman para el centro de la estrella; las lecturas suman 3·Vp²·R/|Z|². *Nota: Como en 12.73, el cruce sin puente une las bobinas de tensión a la línea común.*
 
+??? note "Desarrollo del problema 12.74"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_74.md"
+
 ??? example "Código del problema 12.74"
 
     === "SPICE (Interactivo)"
@@ -2055,6 +2411,10 @@ Valores rms. Millman para el centro de la estrella; las lecturas suman 3·Vp²·
 **12.75** — a) I = 0.02 A; b) I = 0.2 A
 
 I = V/R; la de b) es un valor rms.
+
+??? note "Desarrollo del problema 12.75"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_75.md"
 
 ??? example "Código del problema 12.75"
 
@@ -2084,6 +2444,10 @@ I = V/R; la de b) es un valor rms.
 
 I = P/V, así que I²R = P²R/V²: a la mitad de tensión, el doble de corriente y cuatro veces las pérdidas. *Nota: Se supone la misma resistencia R del cableado y del aparato en los dos casos.*
 
+??? note "Desarrollo del problema 12.76"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_76.md"
+
 ??? example "Código del problema 12.76"
 
     === "Python"
@@ -2104,9 +2468,15 @@ I = P/V, así que I²R = P²R/V²: a la mitad de tensión, el doble de corriente
 
 <div class="problema" id="p12-77" markdown>
 
+[![Esquema del problema 12.77](img/cap12/esquema-problema-12-77.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-77.png)
+
 **12.77** — P generador = 3060 W; pérdidas generador = 320 W
 
 Balance de potencia activa: 3060 W = 2500 W + 240 W + pérdidas.
+
+??? note "Desarrollo del problema 12.77"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_77.md"
 
 ??? example "Código del problema 12.77"
 
@@ -2126,9 +2496,15 @@ Balance de potencia activa: 3060 W = 2500 W + 240 W + pérdidas.
 
 <div class="problema" id="p12-78" markdown>
 
+[![Esquema del problema 12.78](img/cap12/esquema-problema-12-78.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-78.png)
+
 **12.78** — Qc por fase = 4948 var; C = 0.0002034 F
 
 Valores rms. Corrección del fp por fase, con el capacitor a Vp = 254 V.
+
+??? note "Desarrollo del problema 12.78"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_78.md"
 
 ??? example "Código del problema 12.78"
 
@@ -2148,9 +2524,15 @@ Valores rms. Corrección del fp por fase, con el capacitor a Vp = 254 V.
 
 <div class="problema" id="p12-79" markdown>
 
+[![Esquema del problema 12.79](img/cap12/esquema-problema-12-79.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-79.png)
+
 **12.79** — Ia = 17.15∠−19.65° A; Ib = 17.15∠−139.65° A; Ic = 17.15∠100.35° A; VAN = 223∠2.97° V; VBN = 223∠−117.03° V; VCN = 223∠122.97° V
 
 Valores rms. Equivalente por fase.
+
+??? note "Desarrollo del problema 12.79"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_79.md"
 
 ??? example "Código del problema 12.79"
 
@@ -2176,9 +2558,15 @@ Valores rms. Equivalente por fase.
 
 <div class="problema" id="p12-80" markdown>
 
+[![Esquema del problema 12.80](img/cap12/esquema-problema-12-80.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-80.png)
+
 **12.80** — S2 = $2.562\times 10^{4}$∠63.57° VA; |S2| = $2.562\times 10^{4}$ VA; fp2 = 0.4451
 
 Valores rms. Diferencia de potencias complejas; fp2 en atraso (Q2 > 0).
+
+??? note "Desarrollo del problema 12.80"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_80.md"
 
 ??? example "Código del problema 12.80"
 
@@ -2198,9 +2586,15 @@ Valores rms. Diferencia de potencias complejas; fp2 en atraso (Q2 > 0).
 
 <div class="problema" id="p12-81" markdown>
 
+[![Esquema del problema 12.81](img/cap12/esquema-problema-12-81.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-81.png)
+
 **12.81** — S cargas = $4.512\times 10^{5}$∠21.45° VA; VL fuente = 516 V
 
 Valores rms. Equivalente por fase con VAN de las cargas como referencia.
+
+??? note "Desarrollo del problema 12.81"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_81.md"
 
 ??? example "Código del problema 12.81"
 
@@ -2220,9 +2614,15 @@ Valores rms. Equivalente por fase con VAN de las cargas como referencia.
 
 <div class="problema" id="p12-82" markdown>
 
+[![Esquema del problema 12.82](img/cap12/esquema-problema-12-82.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-82.png)
+
 **12.82** — VL fuente = 6745 V; S cargas = $1.749\times 10^{6}$∠38.25° VA
 
 Valores rms. Suma de las potencias de las dos cargas y equivalente por fase de la línea.
+
+??? note "Desarrollo del problema 12.82"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_82.md"
 
 ??? example "Código del problema 12.82"
 
@@ -2242,9 +2642,15 @@ Valores rms. Suma de las potencias de las dos cargas y equivalente por fase de l
 
 <div class="problema" id="p12-83" markdown>
 
+[![Esquema del problema 12.83](img/cap12/esquema-problema-12-83.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-83.png)
+
 **12.83** — S = $1.981\times 10^{5}$∠28.41° VA; IL = 238.3 A
 
 Valores rms. La potencia de entrada del motor es la de salida sobre el rendimiento.
+
+??? note "Desarrollo del problema 12.83"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_83.md"
 
 ??? example "Código del problema 12.83"
 
@@ -2270,6 +2676,10 @@ Valores rms. La potencia de entrada del motor es la de salida sobre el rendimien
 
 Valores rms. Superposición de las corrientes de cada carga a partir de su potencia compleja. *Nota: In se cuenta en el sentido de su flecha, hacia las cargas: es la corriente de los focos cambiada de signo.*
 
+??? note "Desarrollo del problema 12.84"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_84.md"
+
 ??? example "Código del problema 12.84"
 
     === "Python"
@@ -2288,9 +2698,15 @@ Valores rms. Superposición de las corrientes de cada carga a partir de su poten
 
 <div class="problema" id="p12-85" markdown>
 
+[![Esquema del problema 12.85](img/cap12/esquema-problema-12-85.png){ align=right width="160" loading="lazy" }](img/cap12/esquema-problema-12-85.png)
+
 **12.85** — R por fase = 2.133 Ω; IL = 64.95 A
 
 Valores rms. Tres resistencias iguales en estrella, 9 kW cada una. *Nota: Es un diseño posible: también sirven varios elementos por fase siempre que cada fase sume la misma resistencia.*
+
+??? note "Desarrollo del problema 12.85"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_85.md"
 
 ??? example "Código del problema 12.85"
 
@@ -2315,6 +2731,10 @@ Valores rms. Tres resistencias iguales en estrella, 9 kW cada una. *Nota: Es un 
 **12.86** — IaA = 4.869∠3.67° A; IbB = 7.149∠166.90° A; InN = 2.856∠−42.55° A
 
 Valores rms. Análisis nodal; las tres corrientes suman cero.
+
+??? note "Desarrollo del problema 12.86"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_86.md"
 
 ??? example "Código del problema 12.86"
 
@@ -2345,6 +2765,10 @@ Valores rms. Análisis nodal; las tres corrientes suman cero.
 **12.87** — In = 1.449∠−176.60° A; S1 = 1440∠29.62° VA; S2 = 1303∠33.61° VA
 
 Valores rms. Análisis nodal y simulación .ac de ngspice (en las pruebas). *Nota: In va del punto medio de las fuentes hacia las cargas por el neutro.*
+
+??? note "Desarrollo del problema 12.87"
+
+    --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_87.md"
 
 ??? example "Código del problema 12.87"
 

@@ -9,6 +9,9 @@ function ejemplo_14_2()
   printf('denominador = %s\n', lista(den));
   printf('ceros = %s\n', lista(raices(num)));
   printf('polos = %s\n', lista(raices(den)));
+  ganancia = polyval(num, 1j) / polyval(den, 1j);   % en s = jω con ω = 1 rad/s
+  printf('|Io/Ii| en 1 rad/s = %.6g\n', abs(ganancia));
+  printf('fase de Io/Ii en 1 rad/s = %.6g °\n', angle(ganancia) * 180 / pi);
 end
 
 function texto = lista(x)

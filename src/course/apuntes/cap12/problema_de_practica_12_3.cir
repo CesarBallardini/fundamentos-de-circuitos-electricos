@@ -1,0 +1,24 @@
+Problema de practica 12.3 - fuente en estrella y delta de 20 a 40 grados ohm (esquema propio)
+* Fuente en estrella con el neutro en el nodo 0: Van = VAB/(sqrt(3) a 30 grados) = 103.923 a -50 grados V.
+* Delta de 20 a 40 grados = 15.3209 + j12.8558 ohm por rama; VmXY mide la corriente de fase de cada rama.
+* omega = 1 rad/s (f = 1/(2 pi) Hz): jX ohm es una bobina de X H y -jX ohm un capacitor de 1/X F.
+Va a 0 AC {180/sqrt(3)} -50
+Vb b 0 AC {180/sqrt(3)} -170
+Vc c 0 AC {180/sqrt(3)} 70
+VmAB a pab 0
+RAB pab mab 15.3208889
+LAB mab b 12.8557522
+VmBC b pbc 0
+RBC pbc mbc 15.3208889
+LBC mbc c 12.8557522
+VmCA c pca 0
+RCA pca mca 15.3208889
+LCA mca a 12.8557522
+* respuesta: IAB = i(vmab)
+* respuesta: IBC = i(vmbc)
+* respuesta: ICA = i(vmca)
+* respuesta: Ia = -i(va)
+* respuesta: Ib = -i(vb)
+* respuesta: Ic = -i(vc)
+.ac lin 1 0.159154943 0.159154943
+.end

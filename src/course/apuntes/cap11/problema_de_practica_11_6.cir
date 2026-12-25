@@ -1,0 +1,13 @@
+Problema de practica 11.6 - la carga resistiva RL = |ZTh| = 29.98 ohm en la figura 11.12
+* El circuito viene dado con impedancias: con omega = 1 rad/s, jX ohm es un inductor de X H y -jX ohm
+* un capacitor de 1/X F.
+V1 a 0 AC 120 60
+R1 a b 80
+L1 b c 60
+R2 c 0 90
+C1 c 0 {1/30}
+RL c 0 29.983347
+* respuesta: P = 0.5*mag(v(c))^2/29.983347
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

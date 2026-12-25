@@ -10,5 +10,10 @@ function ejemplo_14_18()
   L = R / B;
   printf('B = %.6g rad/s\n', B);
   printf('L = %.6g H\n', L);
-  printf('C = %.6g nF\n', 1 / (4 * pi^2 * f0^2 * L) * 1e9);
+  C = 1 / (4 * pi^2 * f0^2 * L);
+  printf('C = %.6g nF\n', C * 1e9);
+  raiz = sqrt((R / (2 * L))^2 + 1 / (L * C));   % frecuencias de media potencia exactas (14.33)
+  printf('f0 con L y C = %.6g Hz\n', 1 / (2 * pi * sqrt(L * C)));
+  printf('f1 con L y C = %.6g Hz\n', (raiz - R / (2 * L)) / (2 * pi));
+  printf('f2 con L y C = %.6g Hz\n', (raiz + R / (2 * L)) / (2 * pi));
 end

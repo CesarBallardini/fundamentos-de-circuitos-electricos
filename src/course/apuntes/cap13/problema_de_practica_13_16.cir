@@ -1,0 +1,21 @@
+Problema de practica 13.16 - acoplar una carga de 100 ohm a una fuente de 2.5 kohm (figura 13.64)
+* Transformador ideal 1:n: d1/u1 bornes con y sin punto del primario, d2/u2 los del secundario.
+* E impone V(d2,u2) = n V(d1,u1); la fuente de 0 V mide la corriente que sale por d2, y F hace que por d1
+* entre n veces esa corriente.
+.subckt ideal d1 u1 d2 u2 n=1
+E1 x u2 d1 u1 {n}
+Vm x d2 DC 0
+F1 d1 u1 Vm {n}
+.ends ideal
+* Rs = 2.5 kohm (el enunciado dice 2.5 ohm: errata); ideal 1:n con n = 0.2, los dos puntos arriba.
+Vs s 0 DC 0 AC 30
+Rs s p 2500
+X1 p 0 q 0 ideal n=0.2
+RL q 0 100
+* respuesta: VL = v(q)
+* respuesta: V1 = v(p)
+* respuesta: Zent = v(p)/(-i(vs))
+* respuesta: P carga = mag(v(q))^2/100
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

@@ -1,0 +1,21 @@
+Problema de practica 13.11 - corrientes de un autotransformador reductor (figura 13.45)
+* Transformador ideal 1:n: d1/u1 bornes con y sin punto del primario, d2/u2 los del secundario.
+* E impone V(d2,u2) = n V(d1,u1); la fuente de 0 V mide la corriente que sale por d2, y F hace que por d1
+* entre n veces esa corriente.
+.subckt ideal d1 u1 d2 u2 n=1
+E1 x u2 d1 u1 {n}
+Vm x d2 DC 0
+F1 d1 u1 Vm {n}
+.ends ideal
+* El autotransformador es un ideal entre la parte serie (h a la toma x, 1250 - 800 = 450 V) y la comun (x a
+* tierra, 800 V), n = 800/450, con los puntos en el extremo superior de cada parte. La carga de 16 kVA a 800 V
+* se toma resistiva, 800^2/16000 = 40 ohm: los modulos de las corrientes no dependen de su factor de potencia.
+Vs h 0 DC 0 AC 1250
+X1 h x x 0 ideal n=1.7777777777777777
+RL x 0 40
+* respuesta: I1 = mag(i(vs))
+* respuesta: I2 = mag(v(x))/40
+* respuesta: Io = mag(v(x)/40+i(vs))
+* Un solo punto de frecuencia, con omega = 1 rad/s: f = 1/(2 pi) Hz
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

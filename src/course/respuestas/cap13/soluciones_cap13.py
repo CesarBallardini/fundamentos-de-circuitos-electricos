@@ -503,7 +503,7 @@ def problema_13_11():
         'izquierda; fasores de pico.',
         'nota': 'El enunciado da «ix = 4 cos 600t A y vx = 110 cos(600t + 30°)»: se leen como is y vs, las fuentes de '
         'la figura (ix es la incógnita). La corriente de la bobina de 800 mH entra por su punto; ix baja por la de '
-        '1200 mH hacia su punto, que está abajo: entra por él también, y la mutua suma (+j360·I).',
+        '1200 mH hacia su punto, que está abajo, y sale por él: la mutua resta (−j360·I).',
     }
 
 

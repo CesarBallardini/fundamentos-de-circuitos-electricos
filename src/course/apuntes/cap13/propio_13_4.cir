@@ -1,0 +1,33 @@
+Ejemplo propio 13.4 - el desfase de un banco Y-D de 132/13.2 kV con una carga de 30 MW (datos supuestos)
+* Transformador ideal 1:n: d1/u1 bornes con y sin punto del primario, d2/u2 los del secundario.
+* E impone V(d2,u2) = n V(d1,u1); la fuente de 0 V mide la corriente que sale por d2, y F hace que por d1
+* entre n veces esa corriente.
+.subckt ideal d1 u1 d2 u2 n=1
+E1 x u2 d1 u1 {n}
+Vm x d2 DC 0
+F1 d1 u1 Vm {n}
+.ends ideal
+* Primarios en estrella (pa, pb, pc al neutro 0), secundarios en delta: el de la fase A de sa (punto) a sb, el de
+* la B de sb a sc, el de la C de sc a sa, cada uno con 1 uohm en serie para que la delta no sea un lazo de fuentes
+* de tension. n = 13.2/76.21. Carga en estrella de 13.2^2/30 = 5.808 ohm por fase, con el centro en 0.
+* (ngspice no distingue mayusculas: los nodos del primario y del secundario llevan nombres distintos.)
+Va pa 0 DC 0 AC 76210.2355330306 0
+Vb pb 0 DC 0 AC 76210.2355330306 -120
+Vc pc 0 DC 0 AC 76210.2355330306 120
+XA pa 0 sa ra ideal n=0.17320508075688773
+Rda ra sb 1u
+XB pb 0 sb rb ideal n=0.17320508075688773
+Rdb rb sc 1u
+XC pc 0 sc rc ideal n=0.17320508075688773
+Rdc rc sa 1u
+Rla sa 0 5.808
+Rlb sb 0 5.808
+Rlc sc 0 5.808
+* respuesta: VAB = (v(pa)-v(pb))
+* respuesta: Vab = (v(sa)-v(sb))
+* respuesta: Ia = v(sa)/5.808
+* respuesta: IA = -i(va)
+* respuesta: P con el lado de 132 kV = real(v(pa)*conj(-i(va))+v(pb)*conj(-i(vb))+v(pc)*conj(-i(vc)))
+* Un solo punto de frecuencia: 50 Hz
+.ac lin 1 50 50
+.end

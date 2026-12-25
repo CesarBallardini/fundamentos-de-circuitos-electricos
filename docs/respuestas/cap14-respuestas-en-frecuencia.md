@@ -7,6 +7,8 @@ Las magnitudes van en unidades del SI y los fasores en forma polar (módulo∠á
 La caja «Código del problema» de cada problema trae su planteo en ngspice (si tiene un circuito), Python
 y Octave: tres programas sueltos, que se pueden copiar y correr por separado, y que las pruebas comparan
 con estas respuestas.
+Los problemas desarrollados tienen además la caja «Desarrollo del problema», con el planteo, las
+ecuaciones, la solución y su verificación.
 
 ## Sección 14.2
 
@@ -17,6 +19,10 @@ con estas respuestas.
 **14.1** — H(ω) = $\frac{j\omega/\omega_0}{1 + j\omega/\omega_0}$; H(0) = 0; H(∞) = 1
 
 Divisor de tensión entre C y R; es un pasaaltas con esquina en ω0 = 1/RC.
+
+??? note "Desarrollo del problema 14.1"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_1.md"
 
 ??? example "Código del problema 14.1"
 
@@ -41,6 +47,10 @@ Divisor de tensión entre C y R; es un pasaaltas con esquina en ω0 = 1/RC.
 **14.2** — H(s) = $\frac{0.1667s}{s + 0.6667}$; H(0) = 0; H(∞) = 0.1667
 
 Divisor de tensión: Vo = 2·I con I = Vi/(12 + 8/s). *Nota: La figura rotula la fuente como Vo; se toma como la entrada Vi. Vo es la tensión del resistor de 2 Ω solo, como marcan sus signos.*
+
+??? note "Desarrollo del problema 14.2"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_2.md"
 
 ??? example "Código del problema 14.2"
 
@@ -72,6 +82,10 @@ Divisor de tensión: Vo = 2·I con I = Vi/(12 + 8/s). *Nota: La figura rotula la
 
 Análisis nodal en s (exacto).
 
+??? note "Desarrollo del problema 14.3"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_3.md"
+
 ??? example "Código del problema 14.3"
 
     === "SPICE (Interactivo)"
@@ -102,6 +116,10 @@ Análisis nodal en s (exacto).
 
 Divisores de tensión; a) es un pasabajas de segundo orden y b) un pasaaltas.
 
+??? note "Desarrollo del problema 14.4"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_4.md"
+
 ??? example "Código del problema 14.4"
 
     === "Python"
@@ -126,6 +144,10 @@ Divisores de tensión; a) es un pasabajas de segundo orden y b) un pasaaltas.
 
 Divisores de tensión con las impedancias en s.
 
+??? note "Desarrollo del problema 14.5"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_5.md"
+
 ??? example "Código del problema 14.5"
 
     === "Python"
@@ -149,6 +171,10 @@ Divisores de tensión con las impedancias en s.
 **14.6** — H(s) = $\frac{s}{s^{2} + 3s + 1}$; H(0) = 0; H(∞) = 0
 
 Análisis nodal en s; Io = Vb/1 Ω.
+
+??? note "Desarrollo del problema 14.6"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_6.md"
 
 ??? example "Código del problema 14.6"
 
@@ -180,6 +206,10 @@ Análisis nodal en s; Io = Vb/1 Ω.
 
 Definición del decibel para tensiones: HdB = 20·log10|H|. *Nota: En c) se entiende 104.7 dB.*
 
+??? note "Desarrollo del problema 14.7"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_7.md"
+
 ??? example "Código del problema 14.7"
 
     === "Python"
@@ -201,6 +231,10 @@ Definición del decibel para tensiones: HdB = 20·log10|H|. *Nota: En c) se enti
 **14.8** — a) HdB = −26.02 dB; a) fase = 0°; b) HdB = 41.94 dB; b) fase = 0°; c) HdB = 13.01 dB; c) fase = 63.43°; d) HdB = 13.52 dB; d) fase = −34.7°
 
 Se evalúa cada H en jω = j y se toma 20·log10|H| y el ángulo.
+
+??? note "Desarrollo del problema 14.8"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_8.md"
 
 ??? example "Código del problema 14.8"
 
@@ -226,6 +260,10 @@ Se evalúa cada H en jω = j y se toma 20·log10|H| y el ángulo.
 
 Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/década.
 
+??? note "Desarrollo del problema 14.9"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_9.md"
+
 ??? example "Código del problema 14.9"
 
     === "Python"
@@ -247,6 +285,10 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
 **14.10** — forma estándar = $\frac{10}{j\omega(1 + j\omega/5)}$; esquinas = 5 rad/s; pendientes de la asíntota = −20, −40 dB/década; |H| en las esquinas = 3.01 dB; fase en las esquinas = −135°; fase en ω → 0 y en ω → ∞ = −90, −180°
 
 Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/década.
+
+??? note "Desarrollo del problema 14.10"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_10.md"
 
 ??? example "Código del problema 14.10"
 
@@ -270,6 +312,10 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
 
 Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/década.
 
+??? note "Desarrollo del problema 14.11"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_11.md"
+
 ??? example "Código del problema 14.11"
 
     === "Python"
@@ -291,6 +337,10 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
 **14.12** — forma estándar = $\frac{0.1(1 + j\omega)}{j\omega(1 + j\omega/10)}$; esquinas = 1, 10 rad/s; pendientes de la asíntota = −20, 0, −20 dB/década; |H| en las esquinas = −17.03, −22.97 dB; fase en las esquinas = −50.71, −50.71°; fase en ω → 0 y en ω → ∞ = −90, −90°
 
 Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/década.
+
+??? note "Desarrollo del problema 14.12"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_12.md"
 
 ??? example "Código del problema 14.12"
 
@@ -314,6 +364,10 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
 
 Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/década.
 
+??? note "Desarrollo del problema 14.13"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_13.md"
+
 ??? example "Código del problema 14.13"
 
     === "Python"
@@ -335,6 +389,10 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
 **14.14** — forma estándar = $\frac{2(1 + j\omega)}{j\omega(1 + j\omega/5)^{2}}$; esquinas = 1, 5 rad/s; pendientes de la asíntota = −20, 0, −40 dB/década; |H| en las esquinas = 8.69, 0.1703 dB; fase en las esquinas = −67.62, −101.3°; fase en ω → 0 y en ω → ∞ = −90, −180°
 
 Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/década.
+
+??? note "Desarrollo del problema 14.14"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_14.md"
 
 ??? example "Código del problema 14.14"
 
@@ -358,6 +416,10 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
 
 Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/década.
 
+??? note "Desarrollo del problema 14.15"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_15.md"
+
 ??? example "Código del problema 14.15"
 
     === "Python"
@@ -379,6 +441,10 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
 **14.16** — forma estándar = $\frac{0.625}{j\omega\left[1 + j0.0625\omega + (j\omega/4)^{2}\right]}$; esquinas = 4 rad/s; pendientes de la asíntota = −20, −60 dB/década; |H| en las esquinas = −4.082 dB; fase en las esquinas = −180°; fase en ω → 0 y en ω → ∞ = −90, −270°
 
 Polo en el origen y polo cuadrático (ωn = 4 rad/s, ζ = 0.125): −40 dB/década más desde ωn. *Nota: Con ζ = 0.125 la curva real tiene un pico de casi 12 dB sobre la asíntota cerca de 4 rad/s.*
+
+??? note "Desarrollo del problema 14.16"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_16.md"
 
 ??? example "Código del problema 14.16"
 
@@ -402,6 +468,10 @@ Polo en el origen y polo cuadrático (ωn = 4 rad/s, ζ = 0.125): −40 dB/déca
 
 Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/década.
 
+??? note "Desarrollo del problema 14.17"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_17.md"
+
 ??? example "Código del problema 14.17"
 
     === "Python"
@@ -423,6 +493,10 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
 **14.18** — H(0) = 0.8; ω = 0.5, 0.75, 1, 2, 5, 10 rad/s; |H| = −10.25, −22.55, −12.5, −2.893, −1.469, −4.519 dB; fase = −53.9, −1.923, 58.57, 31.77, −17.43, −48.07°; ω del mínimo de |H| = 0.7551 rad/s; |H| mínimo = −22.57 dB
 
 Se evalúa H(jω) (en lugar de MATLAB, con Python); el mínimo, en una grilla fina.
+
+??? note "Desarrollo del problema 14.18"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_18.md"
 
 ??? example "Código del problema 14.18"
 
@@ -446,6 +520,10 @@ Se evalúa H(jω) (en lugar de MATLAB, con Python); el mínimo, en una grilla fi
 
 Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/década.
 
+??? note "Desarrollo del problema 14.19"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_19.md"
+
 ??? example "Código del problema 14.19"
 
     === "Python"
@@ -468,6 +546,10 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
 
 Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/década.
 
+??? note "Desarrollo del problema 14.20"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_20.md"
+
 ??? example "Código del problema 14.20"
 
     === "Python"
@@ -489,6 +571,10 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
 **14.21** — forma estándar = $\frac{0.05j\omega(1 + j\omega/20)}{(1 + j\omega)(1 + j\omega/7.639)(1 + j\omega/52.36)}$; esquinas = 1, 7.639, 20, 52.36 rad/s; pendientes de la asíntota = 20, 0, −20, 0, −20 dB/década; |H| en las esquinas = −29.1, −28.6, −32.56, −36.89 dB; fase en las esquinas = 39.31, −24.94, −42.14, −56.51°; fase en ω → 0 y en ω → ∞ = 90, −90°
 
 Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/década. *Nota: s² + 60s + 400 = (s + 7.639)(s + 52.36): con ζ = 1.5 se trata como dos polos reales.*
+
+??? note "Desarrollo del problema 14.21"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_21.md"
 
 ??? example "Código del problema 14.21"
 
@@ -514,6 +600,10 @@ Polos y ceros de H(s); cada uno da una esquina y cambia la pendiente en ±20 dB/
 
 Cada cambio de pendiente es un cero (+20) o un polo (−20); el nivel de cd da K.
 
+??? note "Desarrollo del problema 14.22"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_22.md"
+
 ??? example "Código del problema 14.22"
 
     === "Python"
@@ -537,6 +627,10 @@ Cada cambio de pendiente es un cero (+20) o un polo (−20); el nivel de cd da K
 **14.23** — H(ω) = $\frac{j\omega}{(1 + j\omega)(1 + j\omega/10)^{2}}$
 
 Pendiente inicial de +20: cero en el origen; −20 en 1 (polo) y −40 en 10 (polo doble). *Nota: La asíntota no distingue un polo doble real de un par complejo en 10 rad/s; se toma el polo doble.*
+
+??? note "Desarrollo del problema 14.23"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_23.md"
 
 ??? example "Código del problema 14.23"
 
@@ -562,6 +656,10 @@ Pendiente inicial de +20: cero en el origen; −20 en 1 (polo) y −40 en 10 (po
 
 Esquinas leídas del diagrama y pendientes según los rótulos (−20 dB/década). *Nota: La figura no es coherente: bajar de 40 a 0 dB entre 50 y 500 (una década) exige −40 dB/década, no 20. Con los rótulos (es la forma de un preamplificador de fonocaptor) el tramo medio queda en 20 dB; si se respetan los niveles, H = 100(1 + s/500)²/((1 + s/50)²(1 + s/2122)). La esquina impresa «2,122» se lee 2122.*
 
+??? note "Desarrollo del problema 14.24"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_24.md"
+
 ??? example "Código del problema 14.24"
 
     === "Python"
@@ -582,9 +680,15 @@ Esquinas leídas del diagrama y pendientes según los rótulos (−20 dB/década
 
 <div class="problema" id="p14-25" markdown>
 
+[![Esquema del problema 14.25](img/cap14/esquema-problema-14-25.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-25.png)
+
 **14.25** — ω0 = 5000 rad/s; Z en ω0/4, ω0/2, ω0, 2ω0, 4ω0 = 2136∠−20.56°, 2022∠−8.53°, 2000, 2022∠8.53°, 2136∠20.56° Ω
 
 Z = R + j(ωL − 1/ωC) con ω0 = 1/√(LC) = 5000 rad/s.
+
+??? note "Desarrollo del problema 14.25"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_25.md"
 
 ??? example "Código del problema 14.25"
 
@@ -610,9 +714,15 @@ Z = R + j(ωL − 1/ωC) con ω0 = 1/√(LC) = 5000 rad/s.
 
 <div class="problema" id="p14-26" markdown>
 
+[![Esquema del problema 14.26](img/cap14/esquema-problema-14-26.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-26.png)
+
 **14.26** — ω0 = $4.472\times 10^{5}$ rad/s; Q = 4969; B = 90 rad/s
 
 R total = 3 + 6 Ω; ω0 = 1/√(LC), Q = ω0L/R, B = R/L.
+
+??? note "Desarrollo del problema 14.26"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_26.md"
 
 ??? example "Código del problema 14.26"
 
@@ -638,9 +748,15 @@ R total = 3 + 6 Ω; ω0 = 1/√(LC), Q = ω0L/R, B = R/L.
 
 <div class="problema" id="p14-27" markdown>
 
+[![Esquema del problema 14.27](img/cap14/esquema-problema-14-27.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-27.png)
+
 **14.27** — R = 10 Ω; L = 1 H; C = 0.000625 F; Q = 4
 
 B = R/L da L con la R elegida; ω0 = 1/√(LC) da C. *Nota: Diseño posible con R = 10 Ω elegida; cualquier R sirve con L = R/10 y C = 1/(1600L).*
+
+??? note "Desarrollo del problema 14.27"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_27.md"
 
 ??? example "Código del problema 14.27"
 
@@ -666,9 +782,15 @@ B = R/L da L con la R elegida; ω0 = 1/√(LC) da C. *Nota: Diseño posible con 
 
 <div class="problema" id="p14-28" markdown>
 
+[![Esquema del problema 14.28](img/cap14/esquema-problema-14-28.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-28.png)
+
 **14.28** — L = 0.5 H; C = $2\times 10^{-6}$ F; Q = 50
 
 L = R/B, C = 1/(ω0²L), Q = ω0/B.
+
+??? note "Desarrollo del problema 14.28"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_28.md"
 
 ??? example "Código del problema 14.28"
 
@@ -700,6 +822,10 @@ L = R/B, C = 1/(ω0²L), Q = ω0/B.
 
 Thevenin de la fuente: RLC en paralelo con R = 12 k ∥ 45 k; ω0 = 1/√(LC), Q = ω0RC, B = 1/RC. *Nota: La pulsación a de la fuente no interviene: ω0, Q y B son propios del circuito.*
 
+??? note "Desarrollo del problema 14.29"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_29.md"
+
 ??? example "Código del problema 14.29"
 
     === "SPICE (Interactivo)"
@@ -724,9 +850,15 @@ Thevenin de la fuente: RLC en paralelo con R = 12 k ∥ 45 k; ω0 = 1/√(LC), Q
 
 <div class="problema" id="p14-30" markdown>
 
+[![Esquema del problema 14.30](img/cap14/esquema-problema-14-30.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-30.png)
+
 **14.30** — C = $1.126\times 10^{-8}$ F; I = 6 A eficaces; Q = 47.12
 
 En resonancia las reactancias se anulan: I = V/R; C = 1/(ω0²L), Q = ω0L/R.
+
+??? note "Desarrollo del problema 14.30"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_30.md"
 
 ??? example "Código del problema 14.30"
 
@@ -754,9 +886,15 @@ En resonancia las reactancias se anulan: I = V/R; C = 1/(ω0²L), Q = ω0L/R.
 
 <div class="problema" id="p14-31" markdown>
 
+[![Esquema del problema 14.31](img/cap14/esquema-problema-14-31.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-31.png)
+
 **14.31** — C = 0.2 F; L = 0.05 H; B = 0.5 rad/s
 
 Q = ω0RC da C; ω0 = 1/√(LC) da L; B = ω0/Q.
+
+??? note "Desarrollo del problema 14.31"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_31.md"
 
 ??? example "Código del problema 14.31"
 
@@ -782,9 +920,15 @@ Q = ω0RC da C; ω0 = 1/√(LC) da L; B = ω0/Q.
 
 <div class="problema" id="p14-32" markdown>
 
+[![Esquema del problema 14.32](img/cap14/esquema-problema-14-32.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-32.png)
+
 **14.32** — Q = 13.42; ω0 = 4472 rad/s; B = 333.3 rad/s
 
 ω0 = 1/√(LC), Q = ω0RC, B = 1/RC.
+
+??? note "Desarrollo del problema 14.32"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_32.md"
 
 ??? example "Código del problema 14.32"
 
@@ -814,6 +958,10 @@ Q = ω0RC da C; ω0 = 1/√(LC) da L; B = ω0/Q.
 
 B = ω0/Q; ω1,2 = ∓B/2 + √(ω0² + (B/2)²).
 
+??? note "Desarrollo del problema 14.33"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_33.md"
+
 ??? example "Código del problema 14.33"
 
     === "Python"
@@ -832,9 +980,15 @@ B = ω0/Q; ω1,2 = ∓B/2 + √(ω0² + (B/2)²).
 
 <div class="problema" id="p14-34" markdown>
 
+[![Esquema del problema 14.34](img/cap14/esquema-problema-14-34.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-34.png)
+
 **14.34** — L = $1.421\times 10^{-5}$ H; C = $5.684\times 10^{-11}$ F
 
 Q = R/(ω0L) = ω0RC.
+
+??? note "Desarrollo del problema 14.34"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_34.md"
 
 ??? example "Código del problema 14.34"
 
@@ -854,9 +1008,15 @@ Q = R/(ω0L) = ω0RC.
 
 <div class="problema" id="p14-35" markdown>
 
+[![Esquema del problema 14.35](img/cap14/esquema-problema-14-35.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-35.png)
+
 **14.35** — ω0 = 1443 rad/s; B = 3.333 rad/s; Q = 433
 
 ω0 = 1/√(LC), B = 1/RC, Q = ω0/B.
+
+??? note "Desarrollo del problema 14.35"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_35.md"
 
 ??? example "Código del problema 14.35"
 
@@ -882,9 +1042,15 @@ Q = R/(ω0L) = ω0RC.
 
 <div class="problema" id="p14-36" markdown>
 
+[![Esquema del problema 14.36](img/cap14/esquema-problema-14-36.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-36.png)
+
 **14.36** — R = 40 Ω; L = $2.5\times 10^{-6}$ H; C = $1\times 10^{-5}$ F; B = 2500 rad/s; ω1 = $1.988\times 10^{5}$ rad/s; ω2 = $2.013\times 10^{5}$ rad/s
 
 En resonancia Y = 1/R; Q = ω0RC; L = 1/(ω0²C); B = ω0/Q. *Nota: Se entiende «la mitad de la banda» como la frecuencia de resonancia, donde Y es real.*
+
+??? note "Desarrollo del problema 14.36"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_36.md"
 
 ??? example "Código del problema 14.36"
 
@@ -910,9 +1076,15 @@ En resonancia Y = 1/R; Q = ω0RC; L = 1/(ω0²C); B = ω0/Q. *Nota: Se entiende 
 
 <div class="problema" id="p14-37" markdown>
 
+[![Esquema del problema 14.37](img/cap14/esquema-problema-14-37.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-37.png)
+
 **14.37** — ω0 = 5000 rad/s; Z en ω0/4, ω0/2, ω0, 2ω0, 4ω0 = 53.31∠88.47°, 133∠86.19°, 2000, 133∠−86.19°, 53.31∠−88.47° Ω
 
 Y = 1/R + j(ωC − 1/ωL) y Z = 1/Y.
+
+??? note "Desarrollo del problema 14.37"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_37.md"
 
 ??? example "Código del problema 14.37"
 
@@ -944,6 +1116,10 @@ Y = 1/R + j(ωC − 1/ωL) y Z = 1/Y.
 
 Parte imaginaria de la admitancia de entrada igual a cero. *Nota: Existe sólo si R² < L/C.*
 
+??? note "Desarrollo del problema 14.38"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_38.md"
+
 ??? example "Código del problema 14.38"
 
     === "Python"
@@ -967,6 +1143,10 @@ Parte imaginaria de la admitancia de entrada igual a cero. *Nota: Existe sólo s
 **14.39** — ω0 = 4841 rad/s; f0 = 770.5 Hz; Z(ω0) = 800 Ω
 
 Parte imaginaria de la admitancia igual a cero (factor de potencia unitario). *Nota: El máximo de |Z| (y de la tensión) está a una frecuencia algo mayor; véase el problema 14.91.*
+
+??? note "Desarrollo del problema 14.39"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_39.md"
 
 ??? example "Código del problema 14.39"
 
@@ -992,9 +1172,15 @@ Parte imaginaria de la admitancia igual a cero (factor de potencia unitario). *N
 
 <div class="problema" id="p14-40" markdown>
 
+[![Esquema del problema 14.40](img/cap14/esquema-problema-14-40.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-40.png)
+
 **14.40** — C = $1.989\times 10^{-8}$ F; L = 0.0001645 H; f0 = $8.798\times 10^{4}$ Hz; B = $2.513\times 10^{4}$ rad/s; Q = 21.99
 
 B = ω2 − ω1 = 1/RC; ω0 = √(ω1ω2); L = 1/(ω0²C); Q = ω0/B.
+
+??? note "Desarrollo del problema 14.40"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_40.md"
 
 ??? example "Código del problema 14.40"
 
@@ -1026,6 +1212,10 @@ B = ω2 − ω1 = 1/RC; ω0 = √(ω1ω2); L = 1/(ω0²C); Q = ω0/B.
 
 RLC en paralelo con L = 5 + 10 mH; B = 1/RC.
 
+??? note "Desarrollo del problema 14.41"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_41.md"
+
 ??? example "Código del problema 14.41"
 
     === "SPICE (Interactivo)"
@@ -1055,6 +1245,10 @@ RLC en paralelo con L = 5 + 10 mH; B = 1/RC.
 **14.42** — a) ω0 = 1.581 rad/s; a) Q = 0.1976; a) B = 8 rad/s; b) ω0 = 5000 rad/s; b) Q = 20; b) B = 250 rad/s
 
 a) RLC en serie con R = 8 Ω; b) RLC en paralelo con C = 3 ∥ 6 µF en serie = 2 µF.
+
+??? note "Desarrollo del problema 14.42"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_42.md"
 
 ??? example "Código del problema 14.42"
 
@@ -1086,6 +1280,10 @@ a) RLC en serie con R = 8 Ω; b) RLC en paralelo con C = 3 ∥ 6 µF en serie = 
 
 Parte imaginaria de la admitancia (o impedancia) de entrada igual a cero. *Nota: En b) la rama LC en serie se anula en 1/√(LC) y la entrada queda en cortocircuito.*
 
+??? note "Desarrollo del problema 14.43"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_43.md"
+
 ??? example "Código del problema 14.43"
 
     === "Python"
@@ -1109,6 +1307,10 @@ Parte imaginaria de la admitancia (o impedancia) de entrada igual a cero. *Nota:
 **14.44** — ω0 = 2357 rad/s; Zen(ω0) = 1 Ω
 
 Im Y = 0 en ω0 = 1/√(LC − R²C²); Zen = 1/Re Y. *Nota: Zen(ω0) = 0.999955 Ω, apenas menos de 1 Ω: la rama del capacitor casi no consume.*
+
+??? note "Desarrollo del problema 14.44"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_44.md"
 
 ??? example "Código del problema 14.44"
 
@@ -1140,6 +1342,10 @@ Im Y = 0 en ω0 = 1/√(LC − R²C²); Zen = 1/Re Y. *Nota: Zen(ω0) = 0.999955
 
 Thevenin de la fuente: R = 30 k ∥ 50 k = 18.75 kΩ; ω0 = 1/√(LC), B = 1/RC.
 
+??? note "Desarrollo del problema 14.45"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_45.md"
+
 ??? example "Código del problema 14.45"
 
     === "SPICE (Interactivo)"
@@ -1170,6 +1376,10 @@ Thevenin de la fuente: R = 30 k ∥ 50 k = 18.75 kΩ; ω0 = 1/√(LC), B = 1/RC.
 
 Análisis nodal en s; H = Vo/I.
 
+??? note "Desarrollo del problema 14.46"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_46.md"
+
 ??? example "Código del problema 14.46"
 
     === "SPICE (Interactivo)"
@@ -1196,9 +1406,15 @@ Análisis nodal en s; H = Vo/I.
 
 <div class="problema" id="p14-47" markdown>
 
+[![Esquema del problema 14.47](img/cap14/esquema-problema-14-47.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-47.png)
+
 **14.47** — H(s) = $\frac{R}{R + sL}$; fc = $7.958\times 10^{5}$ Hz
 
 H(0) = 1 y H(∞) = 0: pasabajas; |H| = 1/√2 en ωc = R/L.
+
+??? note "Desarrollo del problema 14.47"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_47.md"
 
 ??? example "Código del problema 14.47"
 
@@ -1230,6 +1446,10 @@ H(0) = 1 y H(∞) = 0: pasabajas; |H| = 1/√2 en ωc = R/L.
 
 Divisor de tensión en s; ωc de |H|² = 1/2, es decir ω⁴ + 14ω² − 1 = 0.
 
+??? note "Desarrollo del problema 14.48"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_48.md"
+
 ??? example "Código del problema 14.48"
 
     === "SPICE (Interactivo)"
@@ -1258,6 +1478,10 @@ Divisor de tensión en s; ωc de |H|² = 1/2, es decir ω⁴ + 14ω² − 1 = 0.
 
 Forma 2/(1 + jω/ωc) con ωc = 0.2 rad/s; se evalúa en ω = 2.
 
+??? note "Desarrollo del problema 14.49"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_49.md"
+
 ??? example "Código del problema 14.49"
 
     === "Python"
@@ -1281,6 +1505,10 @@ Forma 2/(1 + jω/ωc) con ωc = 0.2 rad/s; se evalúa en ω = 2.
 **14.50** — tipo = pasaaltas; fc = 318.3 Hz
 
 H(0) = 0 y H(∞) = 1; ωc = R/L = 2000 rad/s.
+
+??? note "Desarrollo del problema 14.50"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_50.md"
 
 ??? example "Código del problema 14.50"
 
@@ -1306,9 +1534,15 @@ H(0) = 0 y H(∞) = 1; ωc = R/L = 2000 rad/s.
 
 <div class="problema" id="p14-51" markdown>
 
+[![Esquema del problema 14.51](img/cap14/esquema-problema-14-51.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-51.png)
+
 **14.51** — R = 1257 Ω
 
 ωc = R/L. *Nota: La bobina va en serie y la salida se toma sobre R.*
+
+??? note "Desarrollo del problema 14.51"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_51.md"
 
 ??? example "Código del problema 14.51"
 
@@ -1328,9 +1562,15 @@ H(0) = 0 y H(∞) = 1; ωc = R/L = 2000 rad/s.
 
 <div class="problema" id="p14-52" markdown>
 
+[![Esquema del problema 14.52](img/cap14/esquema-problema-14-52.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-52.png)
+
 **14.52** — R = $2.513\times 10^{4}$ Ω
 
 ωc = R/L.
+
+??? note "Desarrollo del problema 14.52"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_52.md"
 
 ??? example "Código del problema 14.52"
 
@@ -1350,9 +1590,15 @@ H(0) = 0 y H(∞) = 1; ωc = R/L = 2000 rad/s.
 
 <div class="problema" id="p14-53" markdown>
 
+[![Esquema del problema 14.53](img/cap14/esquema-problema-14-53.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-53.png)
+
 **14.53** — R = $1.809\times 10^{4}$ Ω; L = 2.878 H; Q = 10.49
 
 ω0 = √(ω1ω2) = 1/√(LC); B = ω2 − ω1 = R/L; Q = ω0/B.
+
+??? note "Desarrollo del problema 14.53"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_53.md"
 
 ??? example "Código del problema 14.53"
 
@@ -1378,9 +1624,15 @@ H(0) = 0 y H(∞) = 1; ωc = R/L = 2000 rad/s.
 
 <div class="problema" id="p14-54" markdown>
 
+[![Esquema del problema 14.54](img/cap14/esquema-problema-14-54.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-54.png)
+
 **14.54** — R = 10 Ω; L = 20 H; C = 0.0005 F
 
 H = (s² + ω0²)/(s² + sR/L + ω0²); B = R/L = ω0/Q. *Nota: Diseño posible con R = 10 Ω elegida; cualquier R sirve con L = 2R H y C = 1/(100L).*
+
+??? note "Desarrollo del problema 14.54"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_54.md"
 
 ??? example "Código del problema 14.54"
 
@@ -1400,9 +1652,15 @@ H = (s² + ω0²)/(s² + sR/L + ω0²); B = R/L = ω0/Q. *Nota: Diseño posible 
 
 <div class="problema" id="p14-55" markdown>
 
+[![Esquema del problema 14.55](img/cap14/esquema-problema-14-55.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-55.png)
+
 **14.55** — ω1 = 9802 rad/s; ω2 = $1.02\times 10^{4}$ rad/s; f1 = 1560 Hz; f2 = 1624 Hz; Q = 25
 
 ω0 = 1/√(LC) = 10⁴ rad/s, B = R/L = 400 rad/s; ω1,2 = ∓B/2 + √(ω0² + (B/2)²).
+
+??? note "Desarrollo del problema 14.55"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_55.md"
 
 ??? example "Código del problema 14.55"
 
@@ -1432,6 +1690,10 @@ H = (s² + ω0²)/(s² + sR/L + ω0²); B = R/L = ω0/Q. *Nota: Diseño posible 
 
 Divisor de tensión del RLC en serie, multiplicando por s/L; B = R/L y ω0² = 1/LC. *Nota: En a) H(jω0) = 1 y |H| = 1/√2 donde ω² − ω0² = ±ωB, de modo que B es el ancho de banda; en b) H(jω0) = 0.*
 
+??? note "Desarrollo del problema 14.56"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_56.md"
+
 ??? example "Código del problema 14.56"
 
     === "Python"
@@ -1455,6 +1717,10 @@ Divisor de tensión del RLC en serie, multiplicando por s/L; B = R/L y ω0² = 1
 **14.57** — a) H(s) = $\frac{s}{s^{2} + 3s + 1}$; a) ω0 = 1 rad/s; a) B = 3 rad/s; b) H(s) = $\frac{s}{s^{2} + 3s + 1}$; b) ω0 = 1 rad/s; b) B = 3 rad/s; H máximo = 0.3333
 
 Análisis nodal en s; con H = ks/(s² + as + b), ω0 = √b y B = a.
+
+??? note "Desarrollo del problema 14.57"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_57.md"
 
 ??? example "Código del problema 14.57"
 
@@ -1480,9 +1746,15 @@ Análisis nodal en s; con H = ks/(s² + as + b), ω0 = √b y B = a.
 
 <div class="problema" id="p14-58" markdown>
 
+[![Esquema del problema 14.58](img/cap14/esquema-problema-14-58.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-58.png)
+
 **14.58** — ω0 = $5\times 10^{5}$ rad/s; ω1 = $4.901\times 10^{5}$ rad/s; ω2 = $5.101\times 10^{5}$ rad/s; Q = 25
 
 ω0 = 1/√(LC), B = R/L; ω1,2 = ∓B/2 + √(ω0² + (B/2)²); Q = ω0/B.
+
+??? note "Desarrollo del problema 14.58"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_58.md"
 
 ??? example "Código del problema 14.58"
 
@@ -1514,6 +1786,10 @@ Análisis nodal en s; con H = ks/(s² + as + b), ω0 = √b y B = a.
 
 Thevenin: 0.4Vi y 2.4 Ω; H = 0.4(s² + ω0²)/(s² + sB + ω0²) con B = 2.4/L.
 
+??? note "Desarrollo del problema 14.59"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_59.md"
+
 ??? example "Código del problema 14.59"
 
     === "SPICE (Interactivo)"
@@ -1544,6 +1820,10 @@ Thevenin: 0.4Vi y 2.4 Ω; H = 0.4(s² + ω0²)/(s² + sB + ω0²) con B = 2.4/L.
 
 H = K·s/(s + ωc), con H(∞) = K y |H| = K/√2 en ωc. *Nota: Un pasaaltas inversor da −10s/(s + 50), con el mismo módulo.*
 
+??? note "Desarrollo del problema 14.60"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_60.md"
+
 ??? example "Código del problema 14.60"
 
     === "Python"
@@ -1567,6 +1847,10 @@ H = K·s/(s + ωc), con H(∞) = K y |H| = K/√2 en ωc. *Nota: Un pasaaltas in
 **14.61** — a) H(s) = $\frac{1}{1 + sRC}$; b) H(s) = $\frac{sRC}{1 + sRC}$
 
 El seguidor no carga al divisor RC: Vo = V(+).
+
+??? note "Desarrollo del problema 14.61"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_61.md"
 
 ??? example "Código del problema 14.61"
 
@@ -1592,6 +1876,10 @@ El seguidor no carga al divisor RC: Vo = V(+).
 
 |H| = (f/fc)/√(1 + (f/fc)²) con fc = 1/(2πRC) = 1 kHz.
 
+??? note "Desarrollo del problema 14.62"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_62.md"
+
 ??? example "Código del problema 14.62"
 
     === "Python"
@@ -1610,9 +1898,15 @@ El seguidor no carga al divisor RC: Vo = V(+).
 
 <div class="problema" id="p14-63" markdown>
 
+[![Esquema del problema 14.63](img/cap14/esquema-problema-14-63.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-63.png)
+
 **14.63** — Ri = $1\times 10^{5}$ Ω; Rf = $1\times 10^{7}$ Ω; C = $1\times 10^{-6}$ F; H(s) del diseño = $-\frac{100s}{s + 10}$
 
 Amplificador inversor con Zi = Ri + 1/sC y Zf = Rf.
+
+??? note "Desarrollo del problema 14.63"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_63.md"
 
 ??? example "Código del problema 14.63"
 
@@ -1638,6 +1932,10 @@ Amplificador inversor con Zi = Ri + 1/sC y Zf = Rf.
 
 H = −Zf/Zi con Zi = Ri + 1/sCi y Zf = Rf ∥ 1/sCf; H(0) = H(∞) = 0.
 
+??? note "Desarrollo del problema 14.64"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_64.md"
+
 ??? example "Código del problema 14.64"
 
     === "Python"
@@ -1661,6 +1959,10 @@ H = −Zf/Zi con Zi = Ri + 1/sCi y Zf = Rf ∥ 1/sCf; H(0) = H(∞) = 0.
 **14.65** — H(ω) = $\left(1 + \frac{R_f}{R_i}\right)\frac{j\omega RC}{1 + j\omega RC}$
 
 Divisor CR en la entrada no inversora por la ganancia del no inversor. *Nota: Coincide con la expresión del enunciado (verificado numéricamente en las pruebas).*
+
+??? note "Desarrollo del problema 14.65"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_65.md"
 
 ??? example "Código del problema 14.65"
 
@@ -1686,6 +1988,10 @@ Divisor CR en la entrada no inversora por la ganancia del no inversor. *Nota: Co
 
 Nodo inversor con V(−) = V(+); se impone H(0) = 0 para el pasaaltas y H(∞) = 0 para el pasabajas. *Nota: En c) la entrada no inversora queda a tierra y H = −(R2/R1)/(1 + sR2C), un pasabajas inversor.*
 
+??? note "Desarrollo del problema 14.66"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_66.md"
+
 ??? example "Código del problema 14.66"
 
     === "Python"
@@ -1704,9 +2010,15 @@ Nodo inversor con V(−) = V(+); se impone H(0) = 0 para el pasaaltas y H(∞) =
 
 <div class="problema" id="p14-67" markdown>
 
+[![Esquema del problema 14.67](img/cap14/esquema-problema-14-67.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-67.png)
+
 **14.67** — Cf = $1\times 10^{-7}$ F; Rf = 3183 Ω; Ri = $1.273\times 10^{4}$ Ω
 
 ωc = 1/RfCf y ganancia de cd Rf/Ri. *Nota: Diseño posible con Cf = 0.1 µF elegido; hay otras elecciones válidas.*
+
+??? note "Desarrollo del problema 14.67"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_67.md"
 
 ??? example "Código del problema 14.67"
 
@@ -1726,9 +2038,15 @@ Nodo inversor con V(−) = V(+); se impone H(0) = 0 para el pasaaltas y H(∞) =
 
 <div class="problema" id="p14-68" markdown>
 
+[![Esquema del problema 14.68](img/cap14/esquema-problema-14-68.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-68.png)
+
 **14.68** — Ci = $1\times 10^{-7}$ F; Ri = 7958 Ω; Rf = $3.979\times 10^{4}$ Ω
 
 ωc = 1/RiCi y ganancia de alta frecuencia Rf/Ri. *Nota: Diseño posible con Ci = 0.1 µF elegido; hay otras elecciones válidas.*
+
+??? note "Desarrollo del problema 14.68"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_68.md"
 
 ??? example "Código del problema 14.68"
 
@@ -1754,6 +2072,10 @@ Nodo inversor con V(−) = V(+); se impone H(0) = 0 para el pasaaltas y H(∞) =
 
 Esquina 1/RC en 2 kHz; ganancia de alta frecuencia −Rf/R = −2.5 (el signo da los 180°). *Nota: Diseño posible con R = 10 kΩ elegida; el desfase en 100 MHz es 180° más 0.001°.*
 
+??? note "Desarrollo del problema 14.69"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_69.md"
+
 ??? example "Código del problema 14.69"
 
     === "Python"
@@ -1777,6 +2099,10 @@ Esquina 1/RC en 2 kHz; ganancia de alta frecuencia −Rf/R = −2.5 (el signo da
 **14.70** — a) H(s) = $\frac{1}{s^{2}R_1R_2C_1C_2 + s(R_1 + R_2)C_2 + 1}$; b) H(0) y H(∞) = 1, 0
 
 Nodal en a y b con el seguidor; H(0) = 1 y H(∞) = 0: pasabajas de segundo orden.
+
+??? note "Desarrollo del problema 14.70"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_70.md"
 
 ??? example "Código del problema 14.70"
 
@@ -1803,6 +2129,10 @@ Nodal en a y b con el seguidor; H(0) = 1 y H(∞) = 0: pasabajas de segundo orde
 **14.71** — Km = 0.005; Kf = 0.0002; R' = 0.25 Ω; L' = 1 H; C' = 1 F; ω0' = 0.9682 rad/s
 
 L' = (Km/Kf)L y C' = C/(KmKf), resueltas juntas. *Nota: El enunciado remite a la figura 14.76, que es un diagrama de Bode sin bobina ni capacitor; se supone la figura 14.79 (el tanque de 40 mH, 50 Ω y 1 µF), la que tiene una bobina y un capacitor.*
+
+??? note "Desarrollo del problema 14.71"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_71.md"
 
 ??? example "Código del problema 14.71"
 
@@ -1832,6 +2162,10 @@ L' = (Km/Kf)L y C' = C/(KmKf), resueltas juntas. *Nota: El enunciado remite a la
 
 KmKf = 10⁻⁵ y Km/Kf = 250.
 
+??? note "Desarrollo del problema 14.72"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_72.md"
+
 ??? example "Código del problema 14.72"
 
     === "Python"
@@ -1853,6 +2187,10 @@ KmKf = 10⁻⁵ y Km/Kf = 250.
 **14.73** — R = 15 Ω; L = $5\times 10^{-5}$ H; C = 0.24 F
 
 Se invierten R' = KmR, L' = (Km/Kf)L y C' = C/(KmKf).
+
+??? note "Desarrollo del problema 14.73"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_73.md"
 
 ??? example "Código del problema 14.73"
 
@@ -1876,6 +2214,10 @@ Se invierten R' = KmR, L' = (Km/Kf)L y C' = C/(KmKf).
 
 R' = KmR, L' = (Km/Kf)L, C' = C/(KmKf).
 
+??? note "Desarrollo del problema 14.74"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_74.md"
+
 ??? example "Código del problema 14.74"
 
     === "Python"
@@ -1898,6 +2240,10 @@ R' = KmR, L' = (Km/Kf)L, C' = C/(KmKf).
 
 R' = KmR, L' = (Km/Kf)L, C' = C/(KmKf).
 
+??? note "Desarrollo del problema 14.75"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_75.md"
+
 ??? example "Código del problema 14.75"
 
     === "Python"
@@ -1916,9 +2262,15 @@ R' = KmR, L' = (Km/Kf)L, C' = C/(KmKf).
 
 <div class="problema" id="p14-76" markdown>
 
+[![Esquema del problema 14.76](img/cap14/esquema-problema-14-76.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-76.png)
+
 **14.76** — R' = $2.5\times 10^{6}$ Ω; L' = $5\times 10^{-5}$ H; C' = $4\times 10^{-13}$ F
 
 R' = KmR, L' = (Km/Kf)L, C' = C/(KmKf).
+
+??? note "Desarrollo del problema 14.76"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_76.md"
 
 ??? example "Código del problema 14.76"
 
@@ -1938,9 +2290,15 @@ R' = KmR, L' = (Km/Kf)L, C' = C/(KmKf).
 
 <div class="problema" id="p14-77" markdown>
 
+[![Esquema del problema 14.77](img/cap14/esquema-problema-14-77.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-77.png)
+
 **14.77** — L = 2 H; C = 0.0003125 F; a) L' = 1200 H; a) C' = $5.208\times 10^{-7}$ F; b) L' = 0.002 H; b) C' = $3.125\times 10^{-7}$ F; c) L' = 0.0008 H; c) C' = $7.813\times 10^{-11}$ F
 
 L = R/B, C = 1/(ω0²L); L' = (Km/Kf)L, C' = C/(KmKf).
+
+??? note "Desarrollo del problema 14.77"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_77.md"
 
 ??? example "Código del problema 14.77"
 
@@ -1966,6 +2324,10 @@ L = R/B, C = 1/(ω0²L); L' = (Km/Kf)L, C' = C/(KmKf).
 
 R' = KmR, L' = (Km/Kf)L, C' = C/(KmKf); la respuesta queda igual en ω' = Kfω. *Nota: Se interpreta «escalar los elementos sensibles a la frecuencia por 10⁴» como Kf = 10⁴ y Km = 1000.*
 
+??? note "Desarrollo del problema 14.78"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_78.md"
+
 ??? example "Código del problema 14.78"
 
     === "Python"
@@ -1989,6 +2351,10 @@ R' = KmR, L' = (Km/Kf)L, C' = C/(KmKf); la respuesta queda igual en ω' = Kfω. 
 **14.79** — a) Zen(s) = $\frac{8s^{2} + 5s + 10}{s}$ Ω; b) Zen(s) = $\frac{0.8s^{2} + 50s + 1\times 10^{4}}{s}$ Ω; b) ω0 = 111.8 rad/s
 
 Zen = (8s² + 5s + 10)/s; escalado: R×10, L×0.1, C×10⁻³; ω0 donde Im Zen = 0.
+
+??? note "Desarrollo del problema 14.79"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_79.md"
 
 ??? example "Código del problema 14.79"
 
@@ -2020,6 +2386,10 @@ Zen = (8s² + 5s + 10)/s; escalado: R×10, L×0.1, C×10⁻³; ω0 donde Im Zen 
 
 Escalamiento de cada elemento; ZTh con una fuente de prueba en a-b.
 
+??? note "Desarrollo del problema 14.80"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_80.md"
+
 ??? example "Código del problema 14.80"
 
     === "SPICE (Interactivo)"
@@ -2050,6 +2420,10 @@ Escalamiento de cada elemento; ZTh con una fuente de prueba en a-b.
 
 Se iguala Z(s) de la red con la dada; b) Kf = 1000 (R y G no cambian).
 
+??? note "Desarrollo del problema 14.81"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_81.md"
+
 ??? example "Código del problema 14.81"
 
     === "Python"
@@ -2074,6 +2448,10 @@ Se iguala Z(s) de la red con la dada; b) Kf = 1000 (R y G no cambian).
 
 Kf = 200/1; Km de C' = C/(KmKf). *Nota: El circuito dibujado tiene su esquina en 1/(RfCf) = 0.5 rad/s, no en 1 rad/s; con Kf = 200 pasa a 100 rad/s. Para alcanzar 200 rad/s se requieren Kf = 400 y Km = 2500 (Ri' = 2.5 kΩ, Rf' = 5 kΩ).*
 
+??? note "Desarrollo del problema 14.82"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_82.md"
+
 ??? example "Código del problema 14.82"
 
     === "Python"
@@ -2097,6 +2475,10 @@ Kf = 200/1; Km de C' = C/(KmKf). *Nota: El circuito dibujado tiene su esquina en
 **14.83** — R1' = $1\times 10^{6}$ Ω; R2' = $2\times 10^{6}$ Ω; C1' = $1\times 10^{-13}$ F; C2' = $5\times 10^{-13}$ F
 
 R' = KmR, C' = C/(KmKf); el amplificador no cambia.
+
+??? note "Desarrollo del problema 14.83"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_83.md"
 
 ??? example "Código del problema 14.83"
 
@@ -2123,6 +2505,10 @@ R' = KmR, C' = C/(KmKf); el amplificador no cambia.
 **14.84** — H(s) = $\frac{0.2s}{s + 200}$; H(0) = 0; H(∞) = 0.2; fc = 31.83 Hz
 
 Divisor de tensión en s; barrido de ca en ngspice como comprobación.
+
+??? note "Desarrollo del problema 14.84"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_84.md"
 
 ??? example "Código del problema 14.84"
 
@@ -2154,6 +2540,10 @@ Divisor de tensión en s; barrido de ca en ngspice como comprobación.
 
 Nodal en s y forma estándar de Bode; ωc donde |H| = H(∞)/√2, confirmado con ngspice.
 
+??? note "Desarrollo del problema 14.85"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_85.md"
+
 ??? example "Código del problema 14.85"
 
     === "SPICE (Interactivo)"
@@ -2184,7 +2574,17 @@ Nodal en s y forma estándar de Bode; ωc donde |H| = H(∞)/√2, confirmado co
 
 Nodal en s con la fuente controlada; barrido lineal de 1 Hz a 10 kHz en ngspice. *Nota: La fuente controlada realimenta positivamente: H(s) tiene un polo en s = +1.019 × 10⁵ s⁻¹, así que el régimen senoidal no se alcanzaría en la práctica; la respuesta en frecuencia es la formal, la misma que da un análisis de ca.*
 
+??? note "Desarrollo del problema 14.86"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_86.md"
+
 ??? example "Código del problema 14.86"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_86.cir"
+        ```
 
     === "Python"
 
@@ -2207,6 +2607,10 @@ Nodal en s con la fuente controlada; barrido lineal de 1 Hz a 10 kHz en ngspice.
 **14.87** — H(s) = $\frac{s^{3}}{s^{3} + 6s^{2} + 5s + 1}$; H(0) = 0; H(∞) = 1; tipo = pasaaltas; ω0 = 5.147 rad/s; f0 = 0.8192 Hz
 
 Nodal en s; H(0) = 0 y H(∞) = 1; ω0 donde |H| = 1/√2.
+
+??? note "Desarrollo del problema 14.87"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_87.md"
 
 ??? example "Código del problema 14.87"
 
@@ -2238,6 +2642,10 @@ Nodal en s; H(0) = 0 y H(∞) = 1; ω0 donde |H| = 1/√2.
 
 Nodal en s; forma estándar de Bode y máximo de |H| buscado numéricamente.
 
+??? note "Desarrollo del problema 14.88"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_88.md"
+
 ??? example "Código del problema 14.88"
 
     === "SPICE (Interactivo)"
@@ -2268,7 +2676,17 @@ Nodal en s; forma estándar de Bode y máximo de |H| buscado numéricamente.
 
 Nodal en s; |Vo| crece con f en todo el intervalo.
 
+??? note "Desarrollo del problema 14.89"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_89.md"
+
 ??? example "Código del problema 14.89"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_89.cir"
+        ```
 
     === "Python"
 
@@ -2291,6 +2709,10 @@ Nodal en s; |Vo| crece con f en todo el intervalo.
 **14.90** — H(s) = $\frac{0.5s}{s + 2.5\times 10^{4}}$; H(0) = 0; H(∞) = 0.5; fc = 3979 Hz; |H| en 1 Hz, 1 kHz y 100 kHz = 0.0001257, 0.1219, 0.4996
 
 Pasaaltas: H = (R2/(R1 + R2))·s/(s + ωc), ωc = R1R2/((R1 + R2)L) = 25 krad/s.
+
+??? note "Desarrollo del problema 14.90"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_90.md"
 
 ??? example "Código del problema 14.90"
 
@@ -2322,6 +2744,10 @@ Pasaaltas: H = (R2/(R1 + R2))·s/(s + ωc), ωc = R1R2/((R1 + R2)L) = 25 krad/s.
 
 Z de entrada del tanque; barrido de ca en ngspice. *Nota: Con Q ≈ 4 las dos «resonancias» difieren: fase nula en 4841 rad/s y máximo de |V| a mayor frecuencia.*
 
+??? note "Desarrollo del problema 14.91"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_91.md"
+
 ??? example "Código del problema 14.91"
 
     === "SPICE (Interactivo)"
@@ -2351,6 +2777,10 @@ Z de entrada del tanque; barrido de ca en ngspice. *Nota: Con Q ≈ 4 las dos «
 **14.92** — ω del máximo = 1 rad/s; |H| máximo = 0.25 Ω; ω1 = 0.4142 rad/s; ω2 = 2.414 rad/s
 
 Nodal en s; máximo y media potencia de |H|, confirmados con ngspice.
+
+??? note "Desarrollo del problema 14.92"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_92.md"
 
 ??? example "Código del problema 14.92"
 
@@ -2384,6 +2814,10 @@ Nodal en s; máximo y media potencia de |H|, confirmados con ngspice.
 
 Dos divisores; |H| = 1 a toda frecuencia y la fase es −2·arctan(ωRC): un desfasador.
 
+??? note "Desarrollo del problema 14.93"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_93.md"
+
 ??? example "Código del problema 14.93"
 
     === "SPICE (Interactivo)"
@@ -2408,9 +2842,15 @@ Dos divisores; |H| = 1 a toda frecuencia y la fase es −2·arctan(ωRC): un des
 
 <div class="problema" id="p14-94" markdown>
 
+[![Esquema del problema 14.94](img/cap14/esquema-problema-14-94.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-94.png)
+
 **14.94** — R = 1165 Ω; C = $7.5\times 10^{-12}$ F; fc = $1.822\times 10^{7}$ Hz
 
 fc = 1/(2πRC) es máxima con el menor RC: resistores en paralelo y capacitores en serie. *Nota: Si sólo se puede usar un elemento de cada tipo, 1.8 kΩ y 10 pF dan 8.842 MHz.*
+
+??? note "Desarrollo del problema 14.94"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_94.md"
 
 ??? example "Código del problema 14.94"
 
@@ -2436,11 +2876,23 @@ fc = 1/(2πRC) es máxima con el menor RC: resistores en paralelo y capacitores 
 
 <div class="problema" id="p14-95" markdown>
 
+[![Esquema del problema 14.95](img/cap14/esquema-problema-14-95.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-95.png)
+
 **14.95** — a) f mínima y máxima = $5.415\times 10^{5}$, $1.624\times 10^{6}$ Hz; b) Q en cada extremo = 68.04, 204.1
 
 f0 = 1/(2π√(LC)) con cada extremo de C; Q = ω0L/R.
 
+??? note "Desarrollo del problema 14.95"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_95.md"
+
 ??? example "Código del problema 14.95"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap14/problemas/problema_14_95.cir"
+        ```
 
     === "Python"
 
@@ -2463,6 +2915,10 @@ f0 = 1/(2π√(LC)) con cada extremo de C; Q = ω0L/R.
 **14.96** — H(ω) = $\frac{R_L}{(R_i + R_L) - \omega^{2}L(R_LC_2 + R_iC_1) + j\omega\left[L + R_iR_L(C_1 + C_2) - \omega^{2}R_iR_LLC_1C_2\right]}$
 
 Nodal en los dos nodos: Va = Vo(1 + sL/RL + s²LC2) y (Vi − Va)/Ri = sC1Va + Vo(1/RL + sC2).
+
+??? note "Desarrollo del problema 14.96"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_96.md"
 
 ??? example "Código del problema 14.96"
 
@@ -2488,6 +2944,10 @@ Nodal en los dos nodos: Va = Vo(1 + sL/RL + s²LC2) y (Vi − Va)/Ri = sC1Va + V
 
 Nodal en los dos nodos, con s = jω; H(0) = 0 y H(∞) = RL/(Ri + RL).
 
+??? note "Desarrollo del problema 14.97"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_97.md"
+
 ??? example "Código del problema 14.97"
 
     === "Python"
@@ -2512,6 +2972,10 @@ Nodal en los dos nodos, con s = jω; H(0) = 0 y H(∞) = RL/(Ri + RL).
 
 B = f2 − f1 = 22 Hz y f0 = QB. *Nota: Los datos no son del todo coherentes: √(432·454) = 442.9 Hz daría Q = 20.13.*
 
+??? note "Desarrollo del problema 14.98"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_98.md"
+
 ??? example "Código del problema 14.98"
 
     === "Python"
@@ -2530,9 +2994,15 @@ B = f2 − f1 = 22 Hz y f0 = QB. *Nota: Los datos no son del todo coherentes: �
 
 <div class="problema" id="p14-99" markdown>
 
+[![Esquema del problema 14.99](img/cap14/esquema-problema-14-99.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-99.png)
+
 **14.99** — f0 = $8.165\times 10^{6}$ Hz; B = $4.189\times 10^{6}$ rad/s; B = $6.667\times 10^{5}$ Hz
 
 XL ∝ f y XC ∝ 1/f: f0 = f·√(XC/XL); L = XL/ω y B = R/L.
+
+??? note "Desarrollo del problema 14.99"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_99.md"
 
 ??? example "Código del problema 14.99"
 
@@ -2558,9 +3028,15 @@ XL ∝ f y XC ∝ 1/f: f0 = f·√(XC/XL); L = XL/ω y B = R/L.
 
 <div class="problema" id="p14-100" markdown>
 
+[![Esquema del problema 14.100](img/cap14/esquema-problema-14-100.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-100.png)
+
 **14.100** — R = 15.92 Ω
 
 ωc = 1/RC.
+
+??? note "Desarrollo del problema 14.100"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_100.md"
 
 ??? example "Código del problema 14.100"
 
@@ -2580,9 +3056,15 @@ XL ∝ f y XC ∝ 1/f: f0 = f·√(XC/XL); L = XL/ω y B = R/L.
 
 <div class="problema" id="p14-101" markdown>
 
+[![Esquema del problema 14.101](img/cap14/esquema-problema-14-101.png){ align=right width="160" loading="lazy" }](img/cap14/esquema-problema-14-101.png)
+
 **14.101** — R = 1061 Ω
 
 ωc = 1/RC.
+
+??? note "Desarrollo del problema 14.101"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_101.md"
 
 ??? example "Código del problema 14.101"
 
@@ -2607,6 +3089,10 @@ XL ∝ f y XC ∝ 1/f: f0 = f·√(XC/XL); L = XL/ω y B = R/L.
 **14.102** — a) fc = 994.7 Hz; b) fc = 1592 Hz
 
 Pasabajas de primer orden: ωc = 1/(RTh·C). *Nota: En b) la ganancia de cd baja a RL/(Rs + R + RL) = 0.5.*
+
+??? note "Desarrollo del problema 14.102"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_102.md"
 
 ??? example "Código del problema 14.102"
 
@@ -2638,6 +3124,10 @@ Pasabajas de primer orden: ωc = 1/(RTh·C). *Nota: En b) la ganancia de cd baja
 
 Divisor de tensión con Z = R1/(1 + sR1C) contra R2. *Nota: Cero en 1/(R1C) y polo en (R1 + R2)/(R1R2C), más alto: adelanta la fase.*
 
+??? note "Desarrollo del problema 14.103"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_103.md"
+
 ??? example "Código del problema 14.103"
 
     === "Python"
@@ -2661,6 +3151,10 @@ Divisor de tensión con Z = R1/(1 + sR1C) contra R2. *Nota: Cero en 1/(R1C) y po
 **14.104** — Vo(s) = $\frac{4.032\times 10^{8} s^{2} + 1.301\times 10^{13} s}{s^{4} + 6.452\times 10^{4} s^{3} + 9.508\times 10^{9} s^{2} + 2.732\times 10^{14} s + 1.626\times 10^{19}}$ V; ω de los máximos = $6.695\times 10^{4}$ rad/s; |Vo| en los máximos = 0.3154 V; ω de media potencia = $5.127\times 10^{4}$, $8.141\times 10^{4}$ rad/s
 
 Nodal en s; máximos y cruces de |Vo| buscados numéricamente y confirmados con ngspice. *Nota: Las dos ramas sintonizan en 1/√(LC) = 63.5 krad/s (10.1 kHz).*
+
+??? note "Desarrollo del problema 14.104"
+
+    --8<-- "src/course/respuestas/cap14/desarrollo/problema_14_104.md"
 
 ??? example "Código del problema 14.104"
 
