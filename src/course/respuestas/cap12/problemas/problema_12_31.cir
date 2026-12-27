@@ -1,0 +1,20 @@
+Problema 12.31 - comprobacion de la delta de Zp a 240 V de linea
+* Comprobacion directa: la delta con la impedancia hallada en a), Zp = 6.144 + j4.608 ohm por rama.
+* Con la fuente de 240 V de linea, cada fase toma 6 kW con fp 0.8 en atraso (el dato) y la corriente de
+* linea es la de b). Fuente en estrella con el neutro n en el nodo 0; a, b, c: bornes de la delta.
+* A 60 Hz, la parte reactiva de Zp es una bobina de X/(2 pi 60) H.
+Va a 0 AC {240/sqrt(3)} 0
+Vb b 0 AC {240/sqrt(3)} -120
+Vc c 0 AC {240/sqrt(3)} 120
+VmAB a pAB 0
+RAB pAB mAB 6.144
+LAB mAB b 0.0122230996295
+VmBC b pBC 0
+RBC pBC mBC 6.144
+LBC mBC c 0.0122230996295
+VmCA c pCA 0
+RCA pCA mCA 6.144
+LCA mCA a 0.0122230996295
+* respuesta: b) IL = mag(i(va))
+.ac lin 1 60 60
+.end

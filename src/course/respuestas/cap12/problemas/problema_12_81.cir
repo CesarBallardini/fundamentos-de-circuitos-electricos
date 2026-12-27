@@ -1,0 +1,49 @@
+Problema 12.81 - comprobacion de la linea de 0.02 + j0.05 ohm y las cuatro cargas a 480 V
+* Comprobacion directa: cada carga como estrella de impedancia Vp^2/(S/3)* a 480 V de linea, con su
+* neutro xn1 ... xn4, detras de la linea de 0.02 + j0.05 ohm por fase:
+* carga 1 (150 kVA, fp 0.8 en adelanto) Z1 = 1.2288 - j0.9216 ohm; carga 2 (100 kW, fp 1) Z2 = 2.304 + j0 ohm;
+* carga 3 (200 kVA, fp 0.6 en atraso) Z3 = 0.6912 + j0.9216 ohm; carga 4 (80 kW, 95 kvar) Z4 = 1.19494327391 + j1.41899513776 ohm.
+* Por linealidad, el generador va con 1 V de linea; Vref es una fuente aparte que lleva el dato, la
+* tension de linea en la carga, y k = mag(v(r))/mag(v(xa)-v(xb)) es la tension de linea del generador que
+* da ese dato. Las corrientes escalan con k y las potencias con k*k.
+* La simulacion reproduce la potencia de las cargas y la tension de linea de la fuente. Sin neutro, lo
+* que entra a las cargas por las tres lineas es sum v(x) I*. Fuente en estrella con el neutro n en el
+* nodo 0; xa, xb, xc: bornes de las cargas. A 60 Hz.
+Va a 0 AC {1/sqrt(3)} 0
+Vb b 0 AC {1/sqrt(3)} -120
+Vc c 0 AC {1/sqrt(3)} 120
+RLa a mLa 0.02
+LLa mLa xa 0.000132629119243
+RLb b mLb 0.02
+LLb mLb xb 0.000132629119243
+RLc c mLc 0.02
+LLc mLc xc 0.000132629119243
+R1A xa m1A 1.2288
+C1A m1A xn1 0.00287823609469
+R1B xb m1B 1.2288
+C1B m1B xn1 0.00287823609469
+R1C xc m1C 1.2288
+C1C m1C xn1 0.00287823609469
+R2A xa xn2 2.304
+R2B xb xn2 2.304
+R2C xc xn2 2.304
+R3A xa m3A 0.6912
+L3A m3A xn3 0.00244461992589
+R3B xb m3B 0.6912
+L3B m3B xn3 0.00244461992589
+R3C xc m3C 0.6912
+L3C m3C xn3 0.00244461992589
+R4A xa m4A 1.19494327391
+L4A m4A xn4 0.00376400150664
+R4B xb m4B 1.19494327391
+L4B m4B xn4 0.00376400150664
+R4C xc m4C 1.19494327391
+L4C m4C xn4 0.00376400150664
+* 1 Gohm da al neutro de la carga capacitiva el camino de cd que ngspice exige; no cambia nada.
+RN1 xn1 0 1G
+Vref r 0 AC 480 0
+Rref r 0 1
+* respuesta: S cargas = (mag(v(r))/mag(v(xa)-v(xb)))*(mag(v(r))/mag(v(xa)-v(xb)))*(v(xa)*conj(-i(va)) + v(xb)*conj(-i(vb)) + v(xc)*conj(-i(vc)))
+* respuesta: VL fuente = (mag(v(r))/mag(v(xa)-v(xb)))
+.ac lin 1 60 60
+.end

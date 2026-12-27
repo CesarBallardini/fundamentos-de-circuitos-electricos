@@ -26,4 +26,4 @@ $$
 
 *Verificación.*
 La integral numérica de la corriente entre 0 y 2 s, dividida por 0.5 F, da 13.6240 V.
-La energía almacenada en $t = 2\,\text{s}$, $0.5 \cdot 0.5 \cdot 13.6240^2 = 46.4035\,\text{J}$, coincide con la integral numérica de $p(t)$ entre 0 y 2 s; la netlist de la caja también da 13.6240 V y 70.681 W.
+La energía almacenada en $t = 2\,\text{s}$, $0.5 \cdot 0.5 \cdot 13.6240^2 = 46.4035\,\text{J}$, coincide con la integral numérica de $p(t)$ entre 0 y 2 s.

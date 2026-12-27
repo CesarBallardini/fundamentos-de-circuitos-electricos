@@ -18,4 +18,4 @@ $$
 $$
 
 *Verificación.*
-Con una rampa de tensión de $60/5 = 12\,\text{V/s}$, la corriente es constante e igual a $C\,dv/dt = 0.040 \cdot 12 = 0.48\,\text{A}$, el mismo valor; la netlist de la caja simula esa rampa y mide 0.48 A a mitad del intervalo.
+Con una rampa de tensión de $60/5 = 12\,\text{V/s}$, la corriente es constante e igual a $C\,dv/dt = 0.040 \cdot 12 = 0.48\,\text{A}$, el mismo valor.

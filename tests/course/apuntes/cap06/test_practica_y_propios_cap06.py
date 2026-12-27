@@ -1,10 +1,10 @@
 """Pruebas de los archivos sueltos de los problemas de práctica y de los ejemplos propios del capítulo 6.
 
-Cada uno tiene su .py y su .m, y un .cir si su inventario dice que ngspice lo resuelve (todos menos el problema de
-práctica 6.1, un capacitor solo), y su caja en los apuntes. Las versiones se comparan con la respuesta del libro
-(problemas de práctica) o con el resultado de los apuntes (ejemplos propios). Las simulaciones integran con paso
-finito y los amplificadores tienen ganancia 10⁶ (10⁹ en la parte de cd del ejemplo propio 6.7): la tolerancia de
-SPICE es al menos 1e-4.
+Cada uno tiene su .py y su .m, y un .cir si su inventario dice que ngspice lo resuelve (todos menos los problemas de
+práctica 6.1, 6.2, 6.3, 6.8 y 6.9: un capacitor o un inductor solo), y su caja en los apuntes. Las versiones se
+comparan con la respuesta del libro (problemas de práctica) o con el resultado de los apuntes (ejemplos propios).
+Las simulaciones integran con paso finito y los amplificadores tienen ganancia 10⁶ (10⁹ en la parte de cd del ejemplo
+propio 6.7): la tolerancia de SPICE es al menos 1e-4.
 """
 
 import json

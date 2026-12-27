@@ -1,0 +1,24 @@
+Problema 12.50 - comprobacion de las dos estrellas en paralelo a 240 V de linea
+* Comprobacion directa: la carga 1 (3 kW con fp 1, R1 = Vp^2/1 kW = 19.2 ohm por fase, neutro xn1)
+* en paralelo con la carga 2 hallada, Z2 = 2.34570135747 + j8.34027149321 ohm por fase (neutro xn2).
+* Las dos juntas toman 8 kVA con fp 0.6 en atraso (el dato); la simulacion reproduce la potencia de la
+* carga 2, medida con las fuentes de 0 V Vm2a, Vm2b, Vm2c. Fuente en estrella con el neutro n en el
+* nodo 0. A 60 Hz.
+Va a 0 AC {240/sqrt(3)} 0
+Vb b 0 AC {240/sqrt(3)} -120
+Vc c 0 AC {240/sqrt(3)} 120
+R1A a xn1 19.2
+R1B b xn1 19.2
+R1C c xn1 19.2
+Vm2a a p2a 0
+Vm2b b p2b 0
+Vm2c c p2c 0
+R2A p2a m2A 2.34570135747
+L2A m2A xn2 0.0221232572479
+R2B p2b m2B 2.34570135747
+L2B m2B xn2 0.0221232572479
+R2C p2c m2C 2.34570135747
+L2C m2C xn2 0.0221232572479
+* respuesta: S2 = (v(a)-v(xn2))*conj(i(vm2a)) + (v(b)-v(xn2))*conj(i(vm2b)) + (v(c)-v(xn2))*conj(i(vm2c))
+.ac lin 1 60 60
+.end

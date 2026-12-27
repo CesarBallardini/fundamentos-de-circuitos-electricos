@@ -12,7 +12,7 @@
  "ejemplo 11.2": {
   "circuito": false,
   "spice": false,
-  "motivo": "una impedancia sola con su tensión dada no es un circuito (el esquema y la netlist .ac de la caja se conservan como comprobación)"
+  "motivo": "una impedancia sola con su tensión dada no es un circuito: I = V/Z y P salen de la ley de Ohm fasorial, sin simulación (el esquema se conserva)"
  },
  "práctica 11.2": {
   "circuito": false,

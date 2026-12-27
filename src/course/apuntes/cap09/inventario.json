@@ -72,7 +72,7 @@
  "ejemplo 9.8": {
   "circuito": false,
   "spice": false,
-  "motivo": "un inductor solo con su tensión dada no es un circuito (la netlist .ac de la caja se conserva como comprobación)"
+  "motivo": "un inductor solo con su tensión dada no es un circuito, sin simulación"
  },
  "práctica 9.8": {
   "circuito": false,

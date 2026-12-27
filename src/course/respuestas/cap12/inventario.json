@@ -151,13 +151,13 @@
  },
  "12.31": {
   "circuito": true,
-  "spice": false,
-  "motivo": "es un cálculo inverso: da la potencia y el fp de cada rama y pide la impedancia, la corriente de línea y el capacitor"
+  "spice": true,
+  "motivo": "comprobación directa: el .cir simula la delta con la Zp hallada a 240 V de línea y reproduce la corriente de línea de b)."
  },
  "12.32": {
   "circuito": true,
-  "spice": false,
-  "motivo": "es un cálculo inverso: da la potencia y el fp de cada fase y pide la impedancia y las corrientes"
+  "spice": true,
+  "motivo": "comprobación directa: el .cir simula la estrella con la ZY hallada y Vab = 240∠0° V y reproduce las corrientes de línea de b)."
  },
  "12.33": {
   "circuito": true,
@@ -176,13 +176,13 @@
  },
  "12.36": {
   "circuito": true,
-  "spice": false,
-  "motivo": "es un cálculo inverso: da la tensión y la potencia en el extremo de la carga y pide la tensión de la fuente"
+  "spice": true,
+  "motivo": "comprobación directa: el .cir simula la línea de 4 + j1 Ω con la carga obtenida de 1 MVA y fp 0.75 a 4200 V (por linealidad) y reproduce las potencias, la pérdida en la línea y la tensión de línea de la fuente."
  },
  "12.37": {
   "circuito": true,
-  "spice": false,
-  "motivo": "es un cálculo inverso: da la potencia, el fp y la tensión de la carga y pide la corriente y la impedancia"
+  "spice": true,
+  "motivo": "comprobación directa: el .cir simula la estrella con la ZL hallada a 208 V de línea y reproduce la corriente de línea."
  },
  "12.38": {
   "circuito": true,
@@ -206,8 +206,8 @@
  },
  "12.42": {
   "circuito": true,
-  "spice": false,
-  "motivo": "es un cálculo inverso: da la potencia de la carga y pide la corriente y la tensión de la fuente"
+  "spice": true,
+  "motivo": "comprobación directa: el .cir simula la estrella de 30 − j40 Ω y, por linealidad con la potencia dada, reproduce la tensión y la corriente de línea."
  },
  "12.43": {
   "circuito": true,
@@ -216,13 +216,13 @@
  },
  "12.44": {
   "circuito": true,
-  "spice": false,
-  "motivo": "es un cálculo inverso: da la potencia compleja de la carga y la tensión en su extremo y pide la tensión y el fp de la fuente"
+  "spice": true,
+  "motivo": "comprobación directa: el .cir simula la línea de 1 + j3 Ω con la delta obtenida de 12 + j5 kVA a 240 V (por linealidad) y reproduce la tensión de línea y el fp de la fuente."
  },
  "12.45": {
   "circuito": true,
-  "spice": false,
-  "motivo": "es un cálculo inverso: da la potencia, el fp y la tensión de la carga y pide la tensión del generador"
+  "spice": true,
+  "motivo": "comprobación directa: el .cir simula la línea de 0.5 + j2 Ω con la estrella obtenida de 450 kW y fp 0.708 a 440 V (por linealidad) y reproduce la corriente de línea y la tensión de línea del generador."
  },
  "12.46": {
   "circuito": true,
@@ -246,8 +246,8 @@
  },
  "12.50": {
   "circuito": true,
-  "spice": false,
-  "motivo": "es un cálculo inverso: da la potencia total y la de una de las dos cargas y pide la impedancia de la otra"
+  "spice": true,
+  "motivo": "comprobación directa: el .cir simula las dos estrellas en paralelo, con la Z2 hallada, a 240 V de línea y reproduce la potencia S2 de la carga 2."
  },
  "12.51": {
   "circuito": true,
@@ -346,8 +346,8 @@
  },
  "12.70": {
   "circuito": true,
-  "spice": false,
-  "motivo": "es un cálculo inverso: da las lecturas de los dos wattímetros, VL e IL y pide el fp y la impedancia de fase"
+  "spice": true,
+  "motivo": "comprobación directa: el .cir simula la estrella con la Zp hallada a 240 V de línea y reproduce el fp; P y Q no, porque los datos del enunciado no son coherentes entre sí."
  },
  "12.71": {
   "circuito": true,
@@ -372,7 +372,7 @@
  "12.75": {
   "circuito": false,
   "spice": false,
-  "motivo": "una resistencia sola (el cuerpo) con la tensión dada en sus bornes: I = V/R, sin circuito"
+  "motivo": "una resistencia sola (el cuerpo) con la tensión dada en sus bornes: I = V/R, sin circuito ni simulación"
  },
  "12.76": {
   "circuito": false,
@@ -386,8 +386,8 @@
  },
  "12.78": {
   "circuito": true,
-  "spice": false,
-  "motivo": "es un cálculo inverso: da la potencia de la carga y pide el capacitor que lleva el fp a 0.95"
+  "spice": true,
+  "motivo": "comprobación directa: el .cir simula la estrella de 51 kW y 60 kVA a 440 V y 60 Hz con el capacitor C hallado en cada fase y reproduce la potencia reactiva de cada capacitor."
  },
  "12.79": {
   "circuito": true,
@@ -396,18 +396,18 @@
  },
  "12.80": {
   "circuito": true,
-  "spice": false,
-  "motivo": "es un cálculo inverso: da dos de las tres cargas por su potencia y el total por IL, VL y fp, y pide la tercera"
+  "spice": true,
+  "motivo": "comprobación directa: el .cir simula las tres cargas en paralelo, con la carga 2 hallada, a 208 V de línea y reproduce S2, su módulo y su fp."
  },
  "12.81": {
   "circuito": true,
-  "spice": false,
-  "motivo": "es un cálculo inverso: da las potencias de las cargas y la tensión en su extremo y pide la tensión de la fuente"
+  "spice": true,
+  "motivo": "comprobación directa: el .cir simula la línea de 0.02 + j0.05 Ω con las cuatro cargas obtenidas de sus potencias a 480 V (por linealidad) y reproduce la potencia de las cargas y la tensión de línea de la fuente."
  },
  "12.82": {
   "circuito": true,
-  "spice": false,
-  "motivo": "es un cálculo inverso: da la tensión en el extremo de las cargas, una de ellas sólo por su potencia, y pide la tensión de la fuente"
+  "spice": true,
+  "motivo": "comprobación directa: el .cir simula la línea de 2 + j6 Ω con la estrella de 400 kVA obtenida y la delta de 10 + j8 Ω a 2400 V (por linealidad) y reproduce la tensión de línea de la fuente y la potencia de las cargas."
  },
  "12.83": {
   "circuito": true,

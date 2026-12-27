@@ -1,0 +1,31 @@
+Problema 12.36 - comprobacion de la linea de 4 + j1 ohm y la carga de 1 MVA a 4200 V
+* Comprobacion directa: la carga en estrella que toma 1 MVA con fp 0.75 en atraso a 4200 V de linea,
+* ZY = Vp^2/(S/3)* = 13.23 + j11.6677632818 ohm por fase, detras de la linea de 4 + j1 ohm por fase.
+* Por linealidad, el generador va con 1 V de linea; Vref es una fuente aparte que lleva el dato, la
+* tension de linea en la carga, y k = mag(v(r))/mag(v(xa)-v(xb)) es la tension de linea del generador que
+* da ese dato. Las corrientes escalan con k y las potencias con k*k.
+* La simulacion reproduce las potencias de a), la perdida de b) y la tension de c).
+* Fuente en estrella con el neutro n en el nodo 0; xa, xb, xc: bornes de la carga; xn: su neutro. A 60 Hz.
+Va a 0 AC {1/sqrt(3)} 0
+Vb b 0 AC {1/sqrt(3)} -120
+Vc c 0 AC {1/sqrt(3)} 120
+RLa a mLa 4
+LLa mLa xa 0.00265258238486
+RLb b mLb 4
+LLb mLb xb 0.00265258238486
+RLc c mLc 4
+LLc mLc xc 0.00265258238486
+RA xa mA 13.23
+LA mA xn 0.0309497033521
+RB xb mB 13.23
+LB mB xn 0.0309497033521
+RC xc mC 13.23
+LC mC xn 0.0309497033521
+Vref r 0 AC 4200 0
+Rref r 0 1
+* respuesta: a) S carga = (mag(v(r))/mag(v(xa)-v(xb)))*(mag(v(r))/mag(v(xa)-v(xb)))*((v(xa)-v(xn))*conj(-i(va)) + (v(xb)-v(xn))*conj(-i(vb)) + (v(xc)-v(xn))*conj(-i(vc)))
+* respuesta: a) S fuente = (mag(v(r))/mag(v(xa)-v(xb)))*(mag(v(r))/mag(v(xa)-v(xb)))*(v(a)*conj(-i(va)) + v(b)*conj(-i(vb)) + v(c)*conj(-i(vc)))
+* respuesta: b) P línea = (mag(v(r))/mag(v(xa)-v(xb)))*(mag(v(r))/mag(v(xa)-v(xb)))*real((v(a)-v(xa))*conj(-i(va)) + (v(b)-v(xb))*conj(-i(vb)) + (v(c)-v(xc))*conj(-i(vc)))
+* respuesta: c) VL fuente = (mag(v(r))/mag(v(xa)-v(xb)))
+.ac lin 1 60 60
+.end

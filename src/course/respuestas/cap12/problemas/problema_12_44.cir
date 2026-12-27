@@ -1,0 +1,29 @@
+Problema 12.44 - comprobacion de la linea de 1 + j3 ohm y la delta de 12 + j5 kVA a 240 V
+* Comprobacion directa: la delta que toma 12 + j5 kVA a 240 V de linea,
+* ZD = 3 VL^2/S* = 12.2698224852 + j5.1124260355 ohm por rama, detras de la linea de 1 + j3 ohm por fase.
+* Por linealidad, el generador va con 1 V de linea; Vref es una fuente aparte que lleva el dato, la
+* tension de linea en la carga, y k = mag(v(r))/mag(v(xa)-v(xb)) es la tension de linea del generador que
+* da ese dato. Las corrientes escalan con k y las potencias con k*k.
+* La simulacion reproduce la tension de linea de la fuente y su fp (que no depende de k).
+* Fuente en estrella con el neutro n en el nodo 0; xa, xb, xc: bornes de la delta. A 60 Hz.
+Va a 0 AC {1/sqrt(3)} 0
+Vb b 0 AC {1/sqrt(3)} -120
+Vc c 0 AC {1/sqrt(3)} 120
+RLa a mLa 1
+LLa mLa xa 0.00795774715459
+RLb b mLb 1
+LLb mLb xb 0.00795774715459
+RLc c mLc 1
+LLc mLc xc 0.00795774715459
+RDAB xa mDAB 12.2698224852
+LDAB mDAB xb 0.0135611312457
+RDBC xb mDBC 12.2698224852
+LDBC mDBC xc 0.0135611312457
+RDCA xc mDCA 12.2698224852
+LDCA mDCA xa 0.0135611312457
+Vref r 0 AC 240 0
+Rref r 0 1
+* respuesta: VL fuente = (mag(v(r))/mag(v(xa)-v(xb)))
+* respuesta: fp fuente = real(v(a)*conj(-i(va)) + v(b)*conj(-i(vb)) + v(c)*conj(-i(vc)))/mag(v(a)*conj(-i(va)) + v(b)*conj(-i(vb)) + v(c)*conj(-i(vc)))
+.ac lin 1 60 60
+.end

@@ -1008,6 +1008,12 @@ Valores rms. Zp = VL²/conj(S) por fase; la corriente mínima se logra con fp un
 
 ??? example "Código del problema 12.31"
 
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap12/problemas/problema_12_31.cir"
+        ```
+
     === "Python"
 
         ```python title="problema_12_31.py"
@@ -1035,6 +1041,12 @@ Valores rms. ZY = Vp²/conj(Sfase) = 1.92∠60° Ω; Ia = 138.6∠−30°/ZY.
     --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_32.md"
 
 ??? example "Código del problema 12.32"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap12/problemas/problema_12_32.cir"
+        ```
 
     === "Python"
 
@@ -1160,6 +1172,12 @@ Valores rms. Equivalente por fase con Van de la carga como referencia. *Nota: Se
 
 ??? example "Código del problema 12.36"
 
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap12/problemas/problema_12_36.cir"
+        ```
+
     === "Python"
 
         ```python title="problema_12_36.py"
@@ -1187,6 +1205,12 @@ Valores rms. Fp en adelanto: el ángulo de la impedancia es negativo (carga capa
     --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_37.md"
 
 ??? example "Código del problema 12.37"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap12/problemas/problema_12_37.cir"
+        ```
 
     === "Python"
 
@@ -1346,6 +1370,12 @@ Valores rms. Sólo la parte resistiva absorbe potencia: P = 3·IL²·R.
 
 ??? example "Código del problema 12.42"
 
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap12/problemas/problema_12_42.cir"
+        ```
+
     === "Python"
 
         ```python title="problema_12_42.py"
@@ -1408,6 +1438,12 @@ Valores rms. Equivalente por fase; fp en atraso (la fuente entrega Q > 0).
 
 ??? example "Código del problema 12.44"
 
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap12/problemas/problema_12_44.cir"
+        ```
+
     === "Python"
 
         ```python title="problema_12_44.py"
@@ -1435,6 +1471,12 @@ Valores rms. Equivalente por fase con VAN de la carga como referencia. *Nota: Co
     --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_45.md"
 
 ??? example "Código del problema 12.45"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap12/problemas/problema_12_45.cir"
+        ```
 
     === "Python"
 
@@ -1593,6 +1635,12 @@ Valores rms. Diferencia de potencias complejas; Z = Vp²/conj(S) por fase.
     --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_50.md"
 
 ??? example "Código del problema 12.50"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap12/problemas/problema_12_50.cir"
+        ```
 
     === "Python"
 
@@ -2256,6 +2304,12 @@ Valores rms. Método de los dos wattímetros: P = P1 + P2, Q = √3(P2 − P1); 
 
 ??? example "Código del problema 12.70"
 
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap12/problemas/problema_12_70.cir"
+        ```
+
     === "Python"
 
         ```python title="problema_12_70.py"
@@ -2418,12 +2472,6 @@ I = V/R; la de b) es un valor rms.
 
 ??? example "Código del problema 12.75"
 
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/respuestas/cap12/problemas/problema_12_75.cir"
-        ```
-
     === "Python"
 
         ```python title="problema_12_75.py"
@@ -2508,6 +2556,12 @@ Valores rms. Corrección del fp por fase, con el capacitor a Vp = 254 V.
 
 ??? example "Código del problema 12.78"
 
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap12/problemas/problema_12_78.cir"
+        ```
+
     === "Python"
 
         ```python title="problema_12_78.py"
@@ -2570,6 +2624,12 @@ Valores rms. Diferencia de potencias complejas; fp2 en atraso (Q2 > 0).
 
 ??? example "Código del problema 12.80"
 
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap12/problemas/problema_12_80.cir"
+        ```
+
     === "Python"
 
         ```python title="problema_12_80.py"
@@ -2598,6 +2658,12 @@ Valores rms. Equivalente por fase con VAN de las cargas como referencia.
 
 ??? example "Código del problema 12.81"
 
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap12/problemas/problema_12_81.cir"
+        ```
+
     === "Python"
 
         ```python title="problema_12_81.py"
@@ -2625,6 +2691,12 @@ Valores rms. Suma de las potencias de las dos cargas y equivalente por fase de l
     --8<-- "src/course/respuestas/cap12/desarrollo/problema_12_82.md"
 
 ??? example "Código del problema 12.82"
+
+    === "SPICE (Interactivo)"
+
+        ```spice
+        --8<-- "src/course/respuestas/cap12/problemas/problema_12_82.cir"
+        ```
 
     === "Python"
 

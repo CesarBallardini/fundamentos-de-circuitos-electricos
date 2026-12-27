@@ -1,0 +1,20 @@
+Problema 12.70 - comprobacion de la estrella de Zp a 240 V de linea
+* Comprobacion directa: la estrella con la impedancia hallada, Zp = 6.4051261522 - j22.188007849 ohm por fase
+* (|Zp| = (240/sqrt(3))/6 y el angulo del metodo de los dos wattimetros), a 240 V de linea.
+* La simulacion reproduce el fp. P y Q no: los datos no son coherentes entre si (nota de la respuesta),
+* y con 6 A la potencia es sqrt(3)*240*6*fp, no 800 W.
+* Fuente en estrella con el neutro n en el nodo 0; xn: neutro de la carga. A 60 Hz, la parte reactiva
+* negativa de Zp es un capacitor de 1/(2 pi 60 |X|) F.
+Va a 0 AC {240/sqrt(3)} 0
+Vb b 0 AC {240/sqrt(3)} -120
+Vc c 0 AC {240/sqrt(3)} 120
+RA a mA 6.4051261522
+CA mA xn 0.000119550272513
+RB b mB 6.4051261522
+CB mB xn 0.000119550272513
+RC c mC 6.4051261522
+CC mC xn 0.000119550272513
+RN xn 0 1G
+* respuesta: fp = real(v(a)*conj(-i(va)) + v(b)*conj(-i(vb)) + v(c)*conj(-i(vc)))/mag(v(a)*conj(-i(va)) + v(b)*conj(-i(vb)) + v(c)*conj(-i(vc)))
+.ac lin 1 60 60
+.end

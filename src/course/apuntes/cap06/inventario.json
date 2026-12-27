@@ -10,24 +10,24 @@
   "motivo": ""
  },
  "ejemplo 6.2": {
-  "circuito": true,
-  "spice": true,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un capacitor solo con su tensión dada (v = 10 cos 6000t V) no es un circuito: i = C dv/dt, sin simulación (el esquema se conserva)"
  },
  "práctica 6.2": {
-  "circuito": true,
-  "spice": true,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un capacitor solo con su tensión dada (v = 50 sen 2000t V) no es un circuito: i = C dv/dt, sin simulación (el esquema se conserva)"
  },
  "ejemplo 6.3": {
-  "circuito": true,
-  "spice": true,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un capacitor solo con su corriente dada (i = 6e^(−3000t) mA) no es un circuito: v es la integral de i/C, sin simulación (el esquema se conserva)"
  },
  "práctica 6.3": {
-  "circuito": true,
-  "spice": true,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un capacitor solo con su corriente dada (i = 50 sen 120πt mA) no es un circuito: v es la integral de i/C, sin simulación (el esquema se conserva)"
  },
  "ejemplo 6.4": {
   "circuito": true,
@@ -70,24 +70,24 @@
   "motivo": ""
  },
  "ejemplo 6.8": {
-  "circuito": true,
-  "spice": true,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un inductor solo con su corriente dada (i = 10te^(−5t) A) no es un circuito: v = L di/dt, sin simulación (el esquema se conserva)"
  },
  "práctica 6.8": {
-  "circuito": true,
-  "spice": true,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un inductor solo con su corriente dada (i = 20 cos 100t mA) no es un circuito: v = L di/dt, sin simulación (el esquema se conserva)"
  },
  "ejemplo 6.9": {
-  "circuito": true,
-  "spice": true,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un inductor solo con su tensión dada (v = 30t² V) no es un circuito: i es la integral de v/L, sin simulación (el esquema se conserva)"
  },
  "práctica 6.9": {
-  "circuito": true,
-  "spice": true,
-  "motivo": ""
+  "circuito": false,
+  "spice": false,
+  "motivo": "un inductor solo con su tensión dada (v = 10(1 − t) V) no es un circuito: i es la integral de v/L, sin simulación (el esquema se conserva)"
  },
  "ejemplo 6.10": {
   "circuito": true,

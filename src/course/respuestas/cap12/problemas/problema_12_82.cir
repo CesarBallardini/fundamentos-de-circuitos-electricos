@@ -1,0 +1,37 @@
+Problema 12.82 - comprobacion de la linea de 2 + j6 ohm, la estrella de 400 kVA y la delta de 10 + j8 ohm
+* Comprobacion directa: la estrella que toma 400 kVA con fp 0.8 en atraso a 2400 V de linea,
+* ZY = Vp^2/(S/3)* = 11.52 + j8.64 ohm por fase (neutro xn), y la delta de 10 + j8 ohm por rama,
+* detras de la linea de 2 + j6 ohm por fase.
+* Por linealidad, el generador va con 1 V de linea; Vref es una fuente aparte que lleva el dato, la
+* tension de linea en la carga, y k = mag(v(r))/mag(v(xa)-v(xb)) es la tension de linea del generador que
+* da ese dato. Las corrientes escalan con k y las potencias con k*k.
+* La simulacion reproduce la tension de linea de la fuente y la potencia de las cargas. Sin neutro, lo
+* que entra a las cargas por las tres lineas es sum v(x) I*. Fuente en estrella con el neutro n en el
+* nodo 0; xa, xb, xc: bornes de las cargas. A 60 Hz.
+Va a 0 AC {1/sqrt(3)} 0
+Vb b 0 AC {1/sqrt(3)} -120
+Vc c 0 AC {1/sqrt(3)} 120
+RLa a mLa 2
+LLa mLa xa 0.0159154943092
+RLb b mLb 2
+LLb mLb xb 0.0159154943092
+RLc c mLc 2
+LLc mLc xc 0.0159154943092
+RYA xa mYA 11.52
+LYA mYA xn 0.0229183118052
+RYB xb mYB 11.52
+LYB mYB xn 0.0229183118052
+RYC xc mYC 11.52
+LYC mYC xn 0.0229183118052
+RDAB xa mDAB 10
+LDAB mDAB xb 0.0212206590789
+RDBC xb mDBC 10
+LDBC mDBC xc 0.0212206590789
+RDCA xc mDCA 10
+LDCA mDCA xa 0.0212206590789
+Vref r 0 AC 2400 0
+Rref r 0 1
+* respuesta: VL fuente = (mag(v(r))/mag(v(xa)-v(xb)))
+* respuesta: S cargas = (mag(v(r))/mag(v(xa)-v(xb)))*(mag(v(r))/mag(v(xa)-v(xb)))*(v(xa)*conj(-i(va)) + v(xb)*conj(-i(vb)) + v(xc)*conj(-i(vc)))
+.ac lin 1 60 60
+.end

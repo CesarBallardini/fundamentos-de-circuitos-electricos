@@ -1,0 +1,29 @@
+Problema 12.45 - comprobacion de la linea de 0.5 + j2 ohm y la estrella de 450 kW a 440 V
+* Comprobacion directa: la estrella que toma 450 kW con fp 0.708 en atraso a 440 V de linea,
+* ZY = Vp^2/(S/3)* = 0.215654912 + j0.215110423746 ohm por fase, detras de la linea de 0.5 + j2 ohm por fase.
+* Por linealidad, el generador va con 1 V de linea; Vref es una fuente aparte que lleva el dato, la
+* tension de linea en la carga, y k = mag(v(r))/mag(v(xa)-v(xb)) es la tension de linea del generador que
+* da ese dato. Las corrientes escalan con k y las potencias con k*k.
+* La simulacion reproduce la corriente de linea y la tension de linea del generador.
+* Fuente en estrella con el neutro n en el nodo 0; xa, xb, xc: bornes de la carga; xn: su neutro. A 60 Hz.
+Va a 0 AC {1/sqrt(3)} 0
+Vb b 0 AC {1/sqrt(3)} -120
+Vc c 0 AC {1/sqrt(3)} 120
+RLa a mLa 0.5
+LLa mLa xa 0.00530516476973
+RLb b mLb 0.5
+LLb mLb xb 0.00530516476973
+RLc c mLc 0.5
+LLc mLc xc 0.00530516476973
+RA xa mA 0.215654912
+LA mA xn 0.000570598120829
+RB xb mB 0.215654912
+LB mB xn 0.000570598120829
+RC xc mC 0.215654912
+LC mC xn 0.000570598120829
+Vref r 0 AC 440 0
+Rref r 0 1
+* respuesta: IL = (mag(v(r))/mag(v(xa)-v(xb)))*mag(i(va))
+* respuesta: VL generador = (mag(v(r))/mag(v(xa)-v(xb)))
+.ac lin 1 60 60
+.end
