@@ -215,7 +215,12 @@ las respuestas: los archivos sueltos la repiten de otra forma y las pruebas comp
   Una respuesta de un circuito que es una función del tiempo en texto («$17.89\cos(3t - 18.43^\circ)$») sí
   lleva `.cir`: la netlist da su fasor (valor pico, referencia coseno), y la prueba lo compara con el de la
   `Senoide` de la que sale el texto (`SENOIDES` y `esperado_spice` en `test_problemas_cap09.py` para 9.38 y
-  9.40, y en `test_problemas_cap10.py` para 10.88).
+  9.40, y en `test_problemas_cap10.py` para 10.88). Una suma de senoides de varias pulsaciones (10.40, 10.41, 10.44
+  a 10.48) se comprueba término a término: `SUMAS` en `test_problemas_cap10.py` da la clave y la `Suma`, y el `.cir`
+  nombra «io(t) w0» (la constante) e «io(t) w4» (el fasor de pulsación 4). Una respuesta que es una lista de varios
+  valores (la respuesta en varias frecuencias: 14.86, 14.89, 14.95) se comprueba elemento a elemento: `ELEMENTOS` en
+  `test_problemas_cap14.py` da el nombre de cada uno, y el `.cir` lleva una línea `* respuesta:` por nombre
+  («I en 1 Hz» … «I en 10 kHz»).
 - **Pruebas** (`test_problemas_capNN.py`): para cada problema, `cajas.python` compara `resolver()` con
   `problema_N_M()` (rel 1e-9, texto exacto) y también la salida de `main()` releída (rel 1e-5); `cajas.octave` lee la
   salida del `.m` (rel 1e-5) y `cajas.spice` evalúa las líneas `* respuesta:` (rel 1e-6, convirtiendo la clave a SI
