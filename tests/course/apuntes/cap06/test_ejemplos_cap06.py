@@ -72,7 +72,7 @@ LIBRO = {
 }
 # Tolerancia de las simulaciones de ngspice: los .tran integran con paso finito y los amplificadores tienen ganancia
 # 1e6; los .op y las rampas sobre redes de capacitores o inductores dan el valor exacto.
-SPICE = {2: 1e-4, 3: 1e-5, 8: 1e-5, 9: 1e-5, 12: 1e-5, 13: 1e-5, 14: 1e-5, 15: 1e-4}
+SPICE = {12: 1e-5, 13: 1e-5, 14: 1e-5, 15: 1e-4}
 CON_CIRCUITO = [n for n in LIBRO if (HERE / f'ejemplo_6_{n}.cir').exists()]
 
 

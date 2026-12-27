@@ -1,0 +1,24 @@
+Problema 12.78 - comprobacion del capacitor de correccion en paralelo con la estrella de 51 kW
+* Comprobacion directa: la carga en estrella que toma 51 kW y 60 kVA a 440 V de linea y 60 Hz,
+* ZY = Vp^2/(S/3)* = 2.74266666667 + j1.69975213879 ohm por fase, con el capacitor hallado, C = 0.000203383903031 F, en paralelo
+* con cada fase (entre A y N). La simulacion reproduce la potencia reactiva que entrega cada capacitor;
+* el fp de la fuente queda en 0.95 en atraso (el dato). Fuente en estrella con el neutro n en el nodo 0;
+* xn: neutro N de la carga; VmCa, VmCb, VmCc miden la corriente de cada capacitor.
+Va a 0 AC {440/sqrt(3)} 0
+Vb b 0 AC {440/sqrt(3)} -120
+Vc c 0 AC {440/sqrt(3)} 120
+RA a mA 2.74266666667
+LA mA xn 0.004508732582
+RB b mB 2.74266666667
+LB mB xn 0.004508732582
+RC c mC 2.74266666667
+LC mC xn 0.004508732582
+VmCa a pCa 0
+CCa pCa xn 0.000203383903031
+VmCb b pCb 0
+CCb pCb xn 0.000203383903031
+VmCc c pCc 0
+CCc pCc xn 0.000203383903031
+* respuesta: Qc por fase = -imag((v(a)-v(xn))*conj(i(vmca)))
+.ac lin 1 60 60
+.end

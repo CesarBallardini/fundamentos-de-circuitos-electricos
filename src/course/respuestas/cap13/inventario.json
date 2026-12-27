@@ -25,9 +25,9 @@
   "motivo": ""
  },
  "13.6": {
-  "circuito": false,
-  "spice": false,
-  "motivo": "dos bobinas acopladas solas con v1 e i2 dados: i1 y v2 salen de las ecuaciones de las bobinas, sin circuito"
+  "circuito": true,
+  "spice": true,
+  "motivo": "dos bobinas acopladas con la fuente v1 y la fuente de corriente i2 (figura 13.75): la netlist .ac comprueba los signos de las mutuas que dan I1 y V2"
  },
  "13.7": {
   "circuito": true,

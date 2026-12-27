@@ -395,12 +395,6 @@ La componente en cuadratura da la potencia reactiva de la sección 11.6, $-\tfra
 
 ??? example "Código del ejemplo 11.2"
 
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/apuntes/cap11/ejemplo_11_2.cir"
-        ```
-
     === "Python"
 
         ```python title="ejemplo_11_2.py"

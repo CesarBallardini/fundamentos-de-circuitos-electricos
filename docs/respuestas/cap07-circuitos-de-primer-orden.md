@@ -2970,12 +2970,6 @@ i = C dv/dt: una onda cuadrada de 20 µA durante 2 ms y −8 mA durante 5 µs, q
 
 ??? example "Código del problema 7.92"
 
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/respuestas/cap07/problemas/problema_7_92.cir"
-        ```
-
     === "Python"
 
         ```python title="problema_7_92.py"

@@ -24,4 +24,4 @@ $$
 La potencia es negativa: la corriente decrece y el inductor devuelve energía.
 
 *Verificación.*
-La energía es $w = Li^2/2 = 0.18e^{-t}\,\text{J}$ y su derivada en $t = 3\,\text{s}$, $-0.18e^{-3} = -8.9617\,\text{mW}$, es la misma potencia; la netlist de la caja da los mismos valores.
+La energía es $w = Li^2/2 = 0.18e^{-t}\,\text{J}$ y su derivada en $t = 3\,\text{s}$, $-0.18e^{-3} = -8.9617\,\text{mW}$, es la misma potencia.

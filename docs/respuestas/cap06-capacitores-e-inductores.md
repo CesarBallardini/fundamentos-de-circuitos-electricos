@@ -76,12 +76,6 @@ i media = C·Δv/Δt.
 
 ??? example "Código del problema 6.3"
 
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/respuestas/cap06/problemas/problema_6_3.cir"
-        ```
-
     === "Python"
 
         ```python title="problema_6_3.py"
@@ -241,12 +235,6 @@ v = (1/C)∫₀ᵗ i dτ y p = v·i.
     --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_9.md"
 
 ??? example "Código del problema 6.9"
-
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/respuestas/cap06/problemas/problema_6_9.cir"
-        ```
 
     === "Python"
 
@@ -1044,12 +1032,6 @@ v = L di/dt y p = v·i.
 
 ??? example "Código del problema 6.34"
 
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/respuestas/cap06/problemas/problema_6_34.cir"
-        ```
-
     === "Python"
 
         ```python title="problema_6_34.py"
@@ -1102,12 +1084,6 @@ v = L di/dt, p = v·i, w = Li²/2.
 
 ??? example "Código del problema 6.36"
 
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/respuestas/cap06/problemas/problema_6_36.cir"
-        ```
-
     === "Python"
 
         ```python title="problema_6_36.py"
@@ -1133,12 +1109,6 @@ v = L di/dt; en t = π/200 s la corriente es máxima (4 A) y w = Li²/2.
     --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_37.md"
 
 ??? example "Código del problema 6.37"
-
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/respuestas/cap06/problemas/problema_6_37.cir"
-        ```
 
     === "Python"
 
@@ -1220,12 +1190,6 @@ v = L di/dt con la pendiente del tramo de cada instante (±5 A/ms).
 
 ??? example "Código del problema 6.40"
 
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/respuestas/cap06/problemas/problema_6_40.cir"
-        ```
-
     === "Python"
 
         ```python title="problema_6_40.py"
@@ -1251,12 +1215,6 @@ i(t) = i(0) + (1/L)∫₀ᵗ v dτ = 10t − 4.7 + 5e^(−2t); w = Li²/2.
     --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_41.md"
 
 ??? example "Código del problema 6.41"
-
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/respuestas/cap06/problemas/problema_6_41.cir"
-        ```
 
     === "Python"
 
@@ -2561,12 +2519,6 @@ v = L di/dt, p = v·i, w = Li²/2; en t = 0.5 s la corriente es máxima y di/dt 
     --8<-- "src/course/respuestas/cap06/desarrollo/problema_6_84.md"
 
 ??? example "Código del problema 6.84"
-
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/respuestas/cap06/problemas/problema_6_84.cir"
-        ```
 
     === "Python"
 

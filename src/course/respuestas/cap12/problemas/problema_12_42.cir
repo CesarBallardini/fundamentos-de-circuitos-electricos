@@ -1,0 +1,21 @@
+Problema 12.42 - comprobacion de la estrella de 30 - j40 ohm que absorbe 7.2 kW
+* Comprobacion directa: la estrella de 30 - j40 ohm por fase. Por linealidad, la fuente va con 1 V de
+* linea y absorbe P1; la potencia escala con el cuadrado de la tension, asi que la tension de linea que
+* da 7.2 kW (el dato, que lleva la fuente aparte Vref) es VL = sqrt(7200/P1), y la corriente de linea
+* escala con VL. Fuente en estrella con el neutro n en el nodo 0; xn: neutro de la carga. A 60 Hz.
+Va a 0 AC {1/sqrt(3)} 0
+Vb b 0 AC {1/sqrt(3)} -120
+Vc c 0 AC {1/sqrt(3)} 120
+RA a mA 30
+CA mA xn 6.63145596216e-05
+RB b mB 30
+CB mB xn 6.63145596216e-05
+RC c mC 30
+CC mC xn 6.63145596216e-05
+RN xn 0 1G
+Vref r 0 AC 7200 0
+Rref r 0 1
+* respuesta: VL = sqrt(mag(v(r))/real((v(a)-v(xn))*conj(-i(va)) + (v(b)-v(xn))*conj(-i(vb)) + (v(c)-v(xn))*conj(-i(vc))))
+* respuesta: IL = mag(i(va))*sqrt(mag(v(r))/real((v(a)-v(xn))*conj(-i(va)) + (v(b)-v(xn))*conj(-i(vb)) + (v(c)-v(xn))*conj(-i(vc))))
+.ac lin 1 60 60
+.end

@@ -208,10 +208,15 @@ las respuestas: los archivos sueltos la repiten de otra forma y las pruebas comp
   clave), pero no en SPICE, que tiene un valor por nombre.
 - **Octave, `integral`**: `AbsTol` 1e-14 hace que `quadcc` avise «Error tolerance not met» donde el valor exacto es
   0, y el aviso cambia la salida en el navegador: usar `AbsTol` 1e-12 o mayor.
-- **Qué problemas llevan `.cir`**: los que tienen un circuito con valores y cuya simulación da al menos una de las
-  magnitudes pedidas. No llevan: los de diseño cuya respuesta es sólo un componente (R, Vs), los de conteo de
-  topología, la LCK o la LTK sobre elementos genéricos, las transformaciones (estrella-delta), los de potencia o
-  costo sin un circuito, y un elemento solo con su forma de onda dada (9.28, 9.29: ley de Ohm o V = I/(jωC)).
+- **Qué problemas llevan `.cir`**: los que tienen un circuito con valores y cuya simulación ayuda a calcular al
+  menos una de las magnitudes pedidas; una netlist que sólo repite una cuenta de una línea no se agrega. Un problema
+  inverso o de diseño puede llevar una comprobación directa: el circuito con los valores hallados, que reproduce una
+  respuesta (10.94: f0 del oscilador elegido; los trece inversos de 12.31 a 12.82: la impedancia hallada da la
+  corriente o la tensión pedida, y por linealidad una fuente aparte lleva el dato de la carga, como en 12.36). No
+  llevan: los de conteo de topología, la LCK o la LTK sobre elementos genéricos, las transformaciones
+  (estrella-delta), los de potencia o costo sin un circuito, y un elemento solo con su tensión o su corriente dada
+  (9.28, 9.29, 12.75; en los apuntes, los ejemplos 6.2, 6.3, 6.8, 6.9, sus problemas de práctica y el ejemplo 11.2:
+  ley de Ohm, V = I/(jωC), i = C dv/dt), que conservan su esquema.
   Una respuesta de un circuito que es una función del tiempo en texto («$17.89\cos(3t - 18.43^\circ)$») sí
   lleva `.cir`: la netlist da su fasor (valor pico, referencia coseno), y la prueba lo compara con el de la
   `Senoide` de la que sale el texto (`SENOIDES` y `esperado_spice` en `test_problemas_cap09.py` para 9.38 y

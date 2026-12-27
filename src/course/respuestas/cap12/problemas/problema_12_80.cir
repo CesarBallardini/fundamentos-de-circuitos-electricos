@@ -1,0 +1,38 @@
+Problema 12.80 - comprobacion de las tres cargas en paralelo a 208 V de linea
+* Comprobacion directa: cada carga como estrella de impedancia Vp^2/(S/3)* a 208 V de linea:
+* carga 1 (6 kVA, fp 0.83 en atraso) Z1 = 5.98485333333 + j4.02184588917 ohm, neutro xn1;
+* carga 2, la hallada (S2 de la respuesta) Z2 = 0.751686736333 + j1.51227422185 ohm, neutro xn2;
+* carga 3 (8 kW, fp 0.7071 en adelanto) Z3 = 2.70394813728 - j2.7039999995 ohm, neutro xn3.
+* Juntas toman 84.6 A de linea con fp 0.8 en atraso (el dato); la simulacion reproduce la carga 2,
+* medida con las fuentes de 0 V Vm2a, Vm2b, Vm2c. Fuente en estrella con el neutro n en el nodo 0. A 60 Hz.
+Va a 0 AC {208/sqrt(3)} 0
+Vb b 0 AC {208/sqrt(3)} -120
+Vc c 0 AC {208/sqrt(3)} 120
+R1A a m1A 5.98485333333
+L1A m1A xn1 0.0106682775603
+R1B b m1B 5.98485333333
+L1B m1B xn1 0.0106682775603
+R1C c m1C 5.98485333333
+L1C m1C xn1 0.0106682775603
+Vm2a a p2a 0
+Vm2b b p2b 0
+Vm2c c p2c 0
+R2A p2a m2A 0.751686736333
+L2A m2A xn2 0.00401143196196
+R2B p2b m2B 0.751686736333
+L2B m2B xn2 0.00401143196196
+R2C p2c m2C 0.751686736333
+L2C m2C xn2 0.00401143196196
+R3A a m3A 2.70394813728
+C3A m3A xn3 0.000980984609968
+R3B b m3B 2.70394813728
+C3B m3B xn3 0.000980984609968
+R3C c m3C 2.70394813728
+C3C m3C xn3 0.000980984609968
+* 1 Gohm da al neutro de la carga capacitiva el camino de cd que ngspice exige; no cambia nada.
+RN3 xn3 0 1G
+* respuesta: S2 = ((v(a)-v(xn2))*conj(i(vm2a)) + (v(b)-v(xn2))*conj(i(vm2b)) + (v(c)-v(xn2))*conj(i(vm2c)))
+* respuesta: |S2| = mag(((v(a)-v(xn2))*conj(i(vm2a)) + (v(b)-v(xn2))*conj(i(vm2b)) + (v(c)-v(xn2))*conj(i(vm2c))))
+* respuesta: fp2 = real(((v(a)-v(xn2))*conj(i(vm2a)) + (v(b)-v(xn2))*conj(i(vm2b)) + (v(c)-v(xn2))*conj(i(vm2c))))/mag(((v(a)-v(xn2))*conj(i(vm2a)) + (v(b)-v(xn2))*conj(i(vm2b)) + (v(c)-v(xn2))*conj(i(vm2c))))
+.ac lin 1 60 60
+.end

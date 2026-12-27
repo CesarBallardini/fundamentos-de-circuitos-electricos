@@ -27,4 +27,3 @@ $$
 
 *Verificación.*
 En $t = 0$, $i = -4.7 + 5 = 0.3\,\text{A}$, y $L\,di/dt = 2\,(10 - 10e^{-2t}) = 20\,(1 - e^{-2t})\,\text{V}$, la tensión dada.
-La netlist de la caja da la misma corriente y la misma energía.

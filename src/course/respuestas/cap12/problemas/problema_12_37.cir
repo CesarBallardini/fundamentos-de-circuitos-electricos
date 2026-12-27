@@ -1,0 +1,19 @@
+Problema 12.37 - comprobacion de la estrella de ZL a 208 V de linea
+* Comprobacion directa: la estrella con la impedancia hallada, ZL = 1.29792 - j1.73056 ohm por fase.
+* Con 208 V de linea toma 12 kW con fp 0.6 en adelanto (el dato) y la corriente de linea es IL.
+* Fuente en estrella con el neutro n en el nodo 0; xn: neutro de la carga. A 60 Hz, la parte reactiva
+* negativa de ZL es un capacitor de 1/(2 pi 60 |X|) F.
+Va a 0 AC {208/sqrt(3)} 0
+Vb b 0 AC {208/sqrt(3)} -120
+Vc c 0 AC {208/sqrt(3)} 120
+RA a mA 1.29792
+CA mA xn 0.00153278845279
+RB b mB 1.29792
+CB mB xn 0.00153278845279
+RC c mC 1.29792
+CC mC xn 0.00153278845279
+* 1 Gohm da al neutro de la carga el camino de cd que ngspice exige; no cambia nada.
+RN xn 0 1G
+* respuesta: IL = mag(i(va))
+.ac lin 1 60 60
+.end

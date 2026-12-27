@@ -29,4 +29,3 @@ $$
 
 *Verificación.*
 La energía como función del tiempo es $w = 0.006 \cdot 900\,t^2e^{-4t} = 5.4\,t^2e^{-4t}\,\text{J}$; su derivada, $5.4\,(2t - 4t^2)e^{-4t}$, vale en $t = 1$ $-10.8\,e^{-4} = -0.19781\,\text{W}$, la potencia de b).
-La netlist de la caja da la misma potencia y la misma energía.

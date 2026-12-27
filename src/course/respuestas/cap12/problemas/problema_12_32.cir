@@ -1,0 +1,19 @@
+Problema 12.32 - comprobacion de la estrella de ZY con Vab = 240 V a 0 grados
+* Comprobacion directa: la estrella con la impedancia hallada en a), ZY = 0.96 + j1.66276877527 ohm.
+* Fuente en estrella con el neutro n en el nodo 0 y Van = 240/sqrt(3) V a -30 grados, para que
+* Vab = 240 V a 0 grados; secuencia abc. Cada fase toma 5 kW con fp 0.5 en atraso (el dato), y las
+* corrientes de linea son las de b). xn: neutro de la carga, sin conductor de neutro. A 60 Hz.
+Va a 0 AC {240/sqrt(3)} -30
+Vb b 0 AC {240/sqrt(3)} -150
+Vc c 0 AC {240/sqrt(3)} 90
+RA a mA 0.96
+LA mA xn 0.00441063116337
+RB b mB 0.96
+LB mB xn 0.00441063116337
+RC c mC 0.96
+LC mC xn 0.00441063116337
+* respuesta: b) Ia = -i(va)
+* respuesta: b) Ib = -i(vb)
+* respuesta: b) Ic = -i(vc)
+.ac lin 1 60 60
+.end

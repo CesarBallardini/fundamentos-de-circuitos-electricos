@@ -327,12 +327,6 @@ La potencia es $p = v\,i = -1.5\,\text{sen}\,12\,000t$ W, de valor medio nulo, y
 
 ??? example "Código del ejemplo 6.2"
 
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/apuntes/cap06/ejemplo_6_2.cir"
-        ```
-
     === "Python"
 
         ```python title="ejemplo_6_2.py"
@@ -380,15 +374,8 @@ v(t) = \frac{1}{10 \times 10^{-6}}\int_0^t \cos 2000\tau\,d\tau = \frac{\text{se
 $$
 
 En números, en $t = 0.5\,\text{ms}$ el argumento vale 1 rad: $v = 50\,\text{sen}\,1 = 42.07\,\text{V}$ e $i = \cos 1 = 0.5403\,\text{A}$.
-La simulación en ngspice del capacitor conectado a la fuente (código de este problema) da una corriente de pico de 1 A.
 
 ??? example "Código del problema de práctica 6.2"
-
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_2.cir"
-        ```
 
     === "Python"
 
@@ -437,12 +424,6 @@ Por la energía: la que entra por los terminales es $\int_0^\infty v\,i\,dt = 6 
 
 ??? example "Código del ejemplo 6.3"
 
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/apuntes/cap06/ejemplo_6_3.cir"
-        ```
-
     === "Python"
 
         ```python title="ejemplo_6_3.py"
@@ -487,15 +468,8 @@ La tensión no oscila alrededor de cero: va de 0 a $2 \cdot 1.3263 = 2.653\,\tex
 
 *Verificación.*
 Derivando el resultado se recupera el dato: $C\,dv/dt = 100 \times 10^{-6} \cdot 1.3263 \cdot 377.0\,\text{sen}\,\omega t = 0.05\,\text{sen}\,\omega t$ A.
-La simulación en ngspice de la fuente de corriente sobre el capacitor descargado da 93.137 mV en 1 ms y 1.7361 V en 5 ms.
 
 ??? example "Código del problema de práctica 6.3"
-
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_3.cir"
-        ```
 
     === "Python"
 
@@ -1439,12 +1413,6 @@ Por el área de la tensión: $\int_0^{0.2} v\,dt = 73.58\,\text{mV·s}$, igual a
 
 ??? example "Código del ejemplo 6.8"
 
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/apuntes/cap06/ejemplo_6_8.cir"
-        ```
-
     === "Python"
 
         ```python title="ejemplo_6_8.py"
@@ -1488,15 +1456,8 @@ La tensión atrasa 90° respecto de la corriente; la energía oscila entre 0 y 0
 
 *Verificación.*
 La potencia que recibe el inductor, $p = v\,i = -2\,\text{sen}\,100t \cdot 20\cos 100t = -20\,\text{sen}\,200t\ \mu\text{W}$ (mV por mA), es la derivada de la energía: $dw/dt = 0.1 \cdot (-200)\,\text{sen}\,200t = -20\,\text{sen}\,200t\ \mu\text{W}$.
-La simulación en ngspice, con una fuente de corriente sobre el inductor, da una tensión mínima de $-2.000\,\text{mV}$ y una energía máxima de 0.2 µJ.
 
 ??? example "Código del problema de práctica 6.8"
-
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_8.cir"
-        ```
 
     === "Python"
 
@@ -1555,12 +1516,6 @@ La corriente y la energía crecen sin límite porque la tensión aplicada no dej
 
 ??? example "Código del ejemplo 6.9"
 
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/apuntes/cap06/ejemplo_6_9.cir"
-        ```
-
     === "Python"
 
         ```python title="ejemplo_6_9.py"
@@ -1609,15 +1564,8 @@ La corriente crece mientras la tensión es positiva, hasta 4.5 A en $t = 1\,\tex
 *Verificación.*
 Por el área de la tensión: $\int_0^4 10(1 - t)\,dt = 40 - 80 = -40\,\text{V·s}$, que divididos por 2 H dan un cambio de $-20\,\text{A}$ desde los 2 A iniciales.
 Por la potencia: el inductor recibe $\int_0^4 v\,i\,dt = 10\int_0^4 (2 + 3t - 7.5t^2 + 2.5t^3)\,dt = 10\,(8 + 24 - 160 + 160) = 320\,\text{J}$, que sumados a los $\tfrac{1}{2} \cdot 2 \cdot 2^2 = 4\,\text{J}$ iniciales dan los 324 J.
-La simulación en ngspice da $-18\,\text{A}$ y 324 J.
 
 ??? example "Código del problema de práctica 6.9"
-
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/apuntes/cap06/problema_de_practica_6_9.cir"
-        ```
 
     === "Python"
 

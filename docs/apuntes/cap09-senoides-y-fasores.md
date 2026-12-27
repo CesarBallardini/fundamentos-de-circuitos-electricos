@@ -1473,12 +1473,6 @@ El resultado es sólo la respuesta forzada: al conectar la fuente aparece ademá
 
 ??? example "Código del ejemplo 9.8"
 
-    === "SPICE (Interactivo)"
-
-        ```spice
-        --8<-- "src/course/apuntes/cap09/ejemplo_9_8.cir"
-        ```
-
     === "Python"
 
         ```python title="ejemplo_9_8.py"

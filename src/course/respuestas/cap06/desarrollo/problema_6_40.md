@@ -22,4 +22,3 @@ $$
 
 *Verificación.*
 El área de tensión del primer tramo, $25\,\text{V} \cdot 2\,\text{ms} = 0.05\,\text{V}\cdot\text{s}$, es $L\,\Delta i = 5 \times 10^{-3} \cdot 10$; la del último tramo, $-0.05\,\text{V}\cdot\text{s}$, devuelve la corriente a 0.
-La netlist de la caja mide las tres tensiones.
