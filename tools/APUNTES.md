@@ -34,9 +34,10 @@ Las mismas reglas de originalidad de `tools/DIAPOSITIVAS.md`, sin excepciones:
    `### Ejemplo propio 2.3: <tema>` (original) o `### Ejemplo 2.5 del libro: <tema>`, con enunciado, planteo,
    solución paso a paso y verificación (por ejemplo, el balance de potencia). Cada número se verifica con un cálculo
    en Python. El número de un ejemplo propio es el de su mazo («Ejemplo resuelto 3 (original)» del capítulo 2 da
-   «Ejemplo propio 2.3»); cada ejemplo propio de un mazo está en los apuntes con su figura, sus pasos rotulados y su
-   caja «Código del ejemplo propio 2.3» (`propio_2_3.{py,m,cir}`). Los títulos de antes, `### Ejemplo: <tema>`, se
-   renombran al completar el capítulo, sin duplicar el desarrollo.
+   «Ejemplo propio 2.3»; si el mazo no los numera, como en los capítulos 13 y 14, que dicen sólo «Ejemplo
+   propio: <tema>», k = 1, 2, … sigue el orden de los apuntes); cada ejemplo propio de un mazo está en los apuntes
+   con su figura, sus pasos rotulados y su caja «Código del ejemplo propio 2.3» (`propio_2_3.{py,m,cir}`). Los
+   títulos de antes, `### Ejemplo: <tema>`, se renombran al completar el capítulo, sin duplicar el desarrollo.
    Después de cada ejemplo del libro va su problema de práctica, `#### Problema de práctica 2.5: <tema>`: el pedido
    con palabras propias y la página, la respuesta del libro (con su errata, si la tiene), los mismos pasos rotulados,
    la figura si tiene circuito y la caja «Código del problema de práctica 2.5» (`problema_de_practica_2_5.{py,m,cir}`,
